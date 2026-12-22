@@ -1,8 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { LayoutItem } from '@marketplace/core/layout/util';
-import { GAPS, COLUMNS_DEFAULTS, readColumnsOptions } from '../columns-options';
+import { DISTANCES, LayoutItem } from '@marketplace/core/layout/util';
+import { COLUMNS_OPTIONS } from '../columns-options';
 
 /** Widgets next to each other. In a narrow place the market decides what becomes of them. */
 @Component({
@@ -12,7 +12,7 @@ import { GAPS, COLUMNS_DEFAULTS, readColumnsOptions } from '../columns-options';
     <div
       [class]="['columns', options().onPhone]"
       [class.dividers]="options().dividers"
-      [style.--gap]="gaps[options().gap]"
+      [style.--gap]="distances[options().gap]"
       [style.--tracks]="tracks()"
       [style.--tracks-between]="
         options().columns > 2 ? 'repeat(2, minmax(0, 1fr))' : null
@@ -31,9 +31,11 @@ import { GAPS, COLUMNS_DEFAULTS, readColumnsOptions } from '../columns-options';
 })
 export class Columns {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(COLUMNS_DEFAULTS, { transform: readColumnsOptions });
+  readonly options = input(COLUMNS_OPTIONS.standard, {
+    transform: COLUMNS_OPTIONS.read,
+  });
 
-  protected readonly gaps = GAPS;
+  protected readonly distances = DISTANCES;
   protected readonly tracks = computed(() => {
     const { columns, split } = this.options();
     const wide = { equal: -1, first: 0, last: columns - 1 }[split];
