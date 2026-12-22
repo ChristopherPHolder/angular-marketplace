@@ -1275,4 +1275,5 @@ export const shared: Words = {
   'Such as shifts, themes or refunds':
     'Zum Beispiel Schichten, Designs oder Erstattungen',
   'There is no page like that': 'So eine Seite gibt es nicht',
+  Optional: 'Freiwillig',
 };

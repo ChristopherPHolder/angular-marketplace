@@ -1265,4 +1265,5 @@ export const shared: Words = {
   Parts: 'Partes',
   'Such as shifts, themes or refunds': 'Por ejemplo turnos, temas o reembolsos',
   'There is no page like that': 'No hay ninguna página así',
+  Optional: 'Opcional',
 };

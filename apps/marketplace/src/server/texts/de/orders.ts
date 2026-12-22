@@ -71,4 +71,81 @@ export const orders: Words = {
   'All about it': 'Alles dazu',
   'You haven’t ordered anything yet': 'Sie haben noch nichts bestellt',
   'Your last order': 'Ihre letzte Bestellung',
+  'Add photos of what is wrong, near and from further away':
+    'Fotos davon hinzufügen, von nah und von weiter weg',
+  'Another one is on its way to you': 'Ein anderes ist zu Ihnen unterwegs',
+  'Back to the order': 'Zurück zur Bestellung',
+  'Can you send it back?': 'Können Sie es zurückschicken?',
+  'Get the label': 'Etikett holen',
+  'Hand it in by {day}': 'Bis {day} abgeben',
+  'How it goes on': 'Wie es weitergeht',
+  'How many go back': 'Wie viele zurückgehen',
+  'I don’t want it after all': 'Ich möchte es doch nicht',
+  'I keep it after all': 'Ich behalte es doch',
+  'It costs you nothing.': 'Es kostet Sie nichts.',
+  'It is broken, or it broke on the way':
+    'Es ist kaputt oder ging unterwegs kaputt',
+  'It isn’t what the listing said': 'Es ist nicht, was in der Anzeige stand',
+  'My money back': 'Mein Geld zurück',
+  'Nothing can go back at the moment': 'Zurzeit kann nichts zurückgehen',
+  'Pack it the way it came': 'Packen Sie es ein, wie es kam',
+  'Print the label': 'Etikett drucken',
+  'Put it in the post before the last day is over':
+    'Geben Sie es vor Ablauf des letzten Tages auf',
+  'Return label': 'Rücksendeetikett',
+  'Send it by {day}.': 'Schicken Sie es bis {day}.',
+  'Start a return': 'Rückgabe beginnen',
+  'The 30 days are over. When something broke, look at the warranty':
+    'Die 30 Tage sind vorbei. Wenn etwas kaputtging, sehen Sie nach der Garantie',
+  'The 30 days are over. When something broke, look at the warranty.':
+    'Die 30 Tage sind vorbei. Wenn etwas kaputtging, sehen Sie nach der Garantie.',
+  'The same again, but whole': 'Das Gleiche noch einmal, aber heil',
+  'The seller knows that you want to send back something from order {what}':
+    'Der Verkäufer weiß, dass Sie etwas aus Bestellung {what} zurückschicken möchten',
+  'The seller pays for the way back. Add photos, please.':
+    'Der Verkäufer zahlt den Rückweg. Bitte fügen Sie Fotos hinzu.',
+  'The slip goes into the parcel, the label on the outside.':
+    'Der Zettel kommt ins Paket, das Etikett außen drauf.',
+  'They have three days from when it arrives.':
+    'Sie haben drei Tage Zeit, sobald es ankommt.',
+  'This order can’t be sent back':
+    'Diese Bestellung kann nicht zurückgeschickt werden',
+  'This order can’t go back': 'Diese Bestellung kann nicht zurück',
+  'Unpack it, try it, and decide then':
+    'Auspacken, ausprobieren und dann entscheiden',
+  'What goes back?': 'Was geht zurück?',
+  'What should the seller know?': 'Was sollte der Verkäufer wissen?',
+  'What would help you?': 'Was würde Ihnen helfen?',
+  'What you get back': 'Was Sie zurückbekommen',
+  'Which order is it about?': 'Um welche Bestellung geht es?',
+  'Why do you send it back?': 'Warum schicken Sie es zurück?',
+  'You get {amount} back': 'Sie bekommen {amount} zurück',
+  'You have 30 days from the day something arrives. What came later than that may still be under warranty.':
+    'Sie haben 30 Tage ab dem Tag der Ankunft. Danach kann noch die Garantie gelten.',
+  'You pay for sending it back.': 'Sie zahlen die Rücksendung.',
+  'You pay for the parcel back.': 'Sie zahlen das Paket zurück.',
+  'You pay for the way at the counter.': 'Sie zahlen den Weg am Schalter.',
+  'You took this return back. You keep what you have.':
+    'Sie haben diese Rückgabe zurückgenommen. Sie behalten, was Sie haben.',
+  'Your money comes back the way you paid, once the seller has it.':
+    'Ihr Geld kommt so zurück, wie Sie bezahlt haben, sobald der Verkäufer es hat.',
+  'Your return': 'Ihre Rückgabe',
+  '{number} from {seller}, until {day}': '{number} von {seller}, bis {day}',
+  '{seller} has a look at it': '{seller} sieht es sich an',
+  '{seller} pays for the parcel back.': '{seller} zahlt das Paket zurück.',
+  '{things} from order {number}': '{things} aus Bestellung {number}',
+  'Choose what goes back': 'Wählen Sie, was zurückgeht',
+  'Say why you send it back': 'Sagen Sie, warum Sie es zurückschicken',
+  'Your photos are still on their way': 'Ihre Fotos sind noch unterwegs',
+  'Add at least one photo of what is wrong':
+    'Fügen Sie mindestens ein Foto davon hinzu',
+  'It isn’t here yet. You can send it back once you have it.':
+    'Es ist noch nicht da. Sie können es zurückschicken, sobald Sie es haben.',
+  'It was called off, went back already, or was never a thing to send.':
+    'Es wurde storniert, ging schon zurück oder ließ sich nie verschicken.',
+  'You have 30 days. Say what goes back, print the label, and put it in the post.':
+    'Sie haben 30 Tage. Sagen Sie, was zurückgeht, drucken Sie das Etikett und geben Sie es zur Post.',
+  'Too late': 'Zu spät',
+  'Hurry a little': 'Ein wenig beeilen',
+  'Take your time': 'Keine Eile',
 };
