@@ -35,14 +35,14 @@ export function viewOf(at, entity, kind, { view, item = 'item' } = {}) {
 }
 
 /** One thing on each line, with the columns that say most about it. */
-export function tableLook(at, entity, items) {
+export function tableLook(at, entity, items, label = 'options().title') {
   const columns = columnsOf(entity, 3);
   const { variable } = entity;
   const path = detailPathFor(domainOf(at.domain), entity);
   const title = `{{ item | ${variable}Title }}`;
   return {
     doc: 'Lines to compare, with the columns that say most.',
-    template: `<ds-table-container [label]="options().title | text">
+    template: `<ds-table-container [label]="${label} | text">
   <table dsTable>
     <thead>
       <tr>
@@ -63,6 +63,15 @@ export function tableLook(at, entity, items) {
     styles: `tbody th { font-weight: 600; text-align: start; }`,
     members: optionConstants(entity, columns),
   };
+}
+
+/** What the things in the tests have in common, their place in the order included. */
+function inOrder(entity, { sort = '', with: own = '' }) {
+  const name = sort.replace(/^-/, '');
+  const field = entity.fields.find((one) => one.name === name);
+  if (!field || new RegExp(`\\b${name}:`).test(own)) return own;
+  const same = { date: "'2026-03-02T10:00:00Z'", number: '7' }[field.kind];
+  return [own, same && `${name}: ${same}`].filter(Boolean).join(', ');
 }
 
 /**
@@ -100,7 +109,7 @@ export const collection = family((at, say) => {
   const base = several(at, say.entity, {
     request: bySeller ? '' : `{ ${request} }`,
     empty: say.empty,
-    with: bySeller ? "sellerId: 'demo:1'" : say.with,
+    with: bySeller ? "sellerId: 'demo:1'" : inOrder(entity, say),
     bySeller,
   });
   if (bySeller) {
