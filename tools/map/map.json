@@ -500,6 +500,12 @@
           "pages": ["orders", "order", "buy again"],
           "widgets": ["latest order"],
           "uses": [],
+          "parts": [
+            "advice",
+            "history progress",
+            "order pictures",
+            "order sums"
+          ],
           "entities": ["order", "listing"],
           "util": true,
           "needs": ["modules", "actions", "localization"]
