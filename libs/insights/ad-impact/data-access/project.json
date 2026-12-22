@@ -1,0 +1,36 @@
+{
+  "name": "insights-ad-impact-data-access",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/insights/ad-impact/data-access/src",
+  "prefix": "insights",
+  "projectType": "library",
+  "tags": [
+    "layer:area",
+    "type:data-access",
+    "scope:insights",
+    "origin:generated"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/insights/ad-impact/data-access/ng-package.json",
+        "tsConfig": "libs/insights/ad-impact/data-access/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/insights/ad-impact/data-access/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
