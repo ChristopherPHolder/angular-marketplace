@@ -1,0 +1,28 @@
+<div class="head">
+  <span class="label">{{ label() }}</span>
+  @if (texts().copy; as copyText) {
+    <button type="button" class="copy" (click)="copy()">
+      <span aria-live="polite">{{
+        wasCopied() ? (texts().copied ?? copyText) : copyText
+      }}</span>
+    </button>
+  }
+</div>
+<div class="scroll" role="region" tabindex="0" [attr.aria-label]="label()">
+  <!-- The numbers are drawn by CSS, so they are never selected with the code. -->
+  <pre
+    [class.numbers]="showsNumbers()"
+    [class.wraps]="wraps()"
+    [style.--_digits]="digits()"
+  ><code #text>@for (row of rows(); track row.index) {<span
+    class="line"
+    [class.marked]="row.isMarked"
+    [attr.data-number]="row.number"
+  >@if (row.isOpen !== undefined) {<button
+    type="button"
+    class="fold"
+    [attr.aria-label]="texts().fold + ' ' + row.number"
+    [attr.aria-expanded]="row.isOpen"
+    (click)="toggle(row.index)"
+  ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4" /></svg></button>}@for (token of row.tokens; track $index) {<span [class]="token.kind">{{ token.text }}</span>}@if (row.isOpen === false) {<span class="more" aria-hidden="true">…</span>}{{ '\n' }}</span>}</code></pre>
+</div>

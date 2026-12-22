@@ -5039,6 +5039,7 @@
     "checklist",
     "chip",
     "code-input",
+    "code-view",
     "color-picker",
     "combobox",
     "command-menu",
