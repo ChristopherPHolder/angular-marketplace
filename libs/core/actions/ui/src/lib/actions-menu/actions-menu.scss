@@ -1,0 +1,22 @@
+:host {
+  position: relative;
+  display: flex;
+  gap: calc(var(--space) * 2);
+}
+
+div,
+span {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+}
+
+div {
+  z-index: 2;
+  min-inline-size: 14rem;
+}
+
+span {
+  font-size: 0.75rem;
+  white-space: nowrap;
+}

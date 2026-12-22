@@ -1,0 +1,43 @@
+@if (available()[0]; as first) {
+  <button type="button" dsButton variant="secondary" (click)="run(first)">
+    <ds-icon [name]="first.icon" />
+    {{ first.label | text }}
+  </button>
+}
+<button
+  type="button"
+  dsButton
+  variant="ghost"
+  iconOnly
+  interactionOpeningMenu
+  [menu]="menu"
+  [(open)]="isOpen"
+  [attr.aria-label]="'More' | text"
+>
+  <ds-icon name="more" />
+</button>
+<div #menu [hidden]="!isOpen()">
+  <ds-menu
+    [label]="'More' | text"
+    (chosen)="isOpen.set(false)"
+    (dismissed)="isOpen.set(false)"
+  >
+    @for (action of available().slice(1); track action.name) {
+      <button
+        type="button"
+        dsMenuItem
+        [icon]="action.icon"
+        (click)="run(action)"
+      >
+        {{ action.label | text }}
+      </button>
+    }
+    <button type="button" dsMenuItem icon="link" (click)="copyLink()">
+      {{ 'Copy the link' | text }}
+    </button>
+    <button type="button" dsMenuItem icon="download" (click)="print()">
+      {{ 'Print it' | text }}
+    </button>
+  </ds-menu>
+</div>
+<span role="status">{{ said() | text }}</span>
