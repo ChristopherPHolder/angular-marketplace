@@ -1,17 +1,9 @@
 /** What people look at: pictures, things from all sides, videos, plans, maps, sizes and months. */
 import { camel } from '../../names.mjs';
 import { plain } from '../code.mjs';
-import { number, quote } from '../options.mjs';
+import { literal, number, quote } from '../options.mjs';
 import { about, several } from './about.mjs';
-import {
-  BOX,
-  MUTED,
-  PLAIN_LIST,
-  SMALL_HEADING,
-  boxes,
-  dress,
-  family,
-} from './dress.mjs';
+import { MUTED, PLAIN_LIST, boxes, dress, family } from './dress.mjs';
 import { attributesOf, rowsFrom } from './rows.mjs';
 
 const cells = (row) => row.split('|').map((cell) => cell.trim());
@@ -85,7 +77,6 @@ function picturesFrom(at, say) {
 const picturesAsked = (say) => attributesOf({ columns: PICTURE_ROWS, ...say });
 
 const SHOW = `[attr.aria-label]="'Show picture {number} in full screen' | text: { number: $index + 1 }" (click)="opened.emit($index)"`;
-const IMAGE_BUTTON = `button { display: block; inline-size: 100%; overflow: hidden; padding: 0; border: 0; border-radius: var(--radius); background: var(--color-border); cursor: zoom-in; }`;
 const image = (ratio, phone, desktop, more = '') =>
   `<core-media-image ratio="${ratio}" [picture]="picture" [sizes]="{ phone: '${phone}', desktop: '${desktop}' }"${more} />`;
 
@@ -113,44 +104,6 @@ export const pictures = family((at, say) => {
   }`,
     below: `<ds-lightbox [pictures]="pictures()" [(open)]="isOpen" [(index)]="index" [label]="options.title | text" [closeLabel]="'Close' | text" [previousLabel]="'Previous picture' | text" [nextLabel]="'Next picture' | text" />`,
     designs: {
-      full: {
-        doc: 'The first one large, with what is on it, and the others beside it.',
-        template: `<div class="pictures">
-  @for (picture of pictures(); track $index) {
-    <figure>
-      <button type="button" ${SHOW}>
-        ${image('4 / 3', '50vw', '30vw')}
-      </button>
-      @if ($first) {
-        <figcaption>{{ picture.alt }}</figcaption>
-      }
-    </figure>
-  }
-</div>`,
-        styles: `.pictures { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 11rem), 1fr)); gap: calc(var(--space) * 3); }
-figure { margin: 0; }
-figure:first-child { grid-column: span 2; grid-row: span 2; }
-figcaption { margin-block-start: var(--space); ${MUTED} font-size: 0.875rem; }
-${IMAGE_BUTTON}`,
-      },
-      compact: {
-        doc: 'Three small ones, and how many more there are.',
-        template: `<ul>
-  @for (picture of pictures().slice(0, 3); track $index) {
-    <li>
-      <button type="button" ${SHOW}>${image('1', '20vw', '5rem')}</button>
-    </li>
-  }
-</ul>
-<button type="button" dsButton variant="ghost" size="small" (click)="opened.emit(0)">
-  {{ 'All {count} pictures' | text: { count: pictures().length } }}
-</button>`,
-        styles: `${PLAIN_LIST}
-:host { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); }
-ul { display: flex; gap: calc(var(--space) * 2); }
-li { inline-size: 4.5rem; }
-li ${IMAGE_BUTTON}`,
-      },
       strip: {
         doc: 'All of the same height in one row, to push along.',
         template: `<div class="strip" role="group" tabindex="0" [attr.aria-label]="options().title | text">
@@ -174,19 +127,6 @@ button { overflow: hidden; padding: 0; border: 0; background: var(--color-border
 button:nth-child(3n + 1) { grid-column: span 2; grid-row: span 2; }
 core-media-image { block-size: 100%; }`,
       },
-      'one by one': {
-        doc: 'One at a time with what is on it, like in an album.',
-        template: `<ds-carousel [label]="options().title | text" [previousLabel]="'Previous picture' | text" [nextLabel]="'Next picture' | text">
-  @for (picture of pictures(); track $index) {
-    <ds-carousel-slide [label]="picture.alt">
-      <button type="button" ${SHOW}>${image('16 / 9', '100vw', '60vw')}</button>
-      <p>{{ picture.alt }}</p>
-    </ds-carousel-slide>
-  }
-</ds-carousel>`,
-        styles: `${IMAGE_BUTTON}
-p { margin: calc(var(--space) * 2) 0 0; text-align: center; }`,
-      },
     },
     proof: { by: 'AltText', text: feed.first },
     tests: [
@@ -200,10 +140,10 @@ p { margin: calc(var(--space) * 2) 0 0; text-align: center; }`,
     const dialog = within(await screen.findByRole('dialog'));
     expect(dialog.getAllByAltText(${feed.first})[0]).toBeInstanceOf(HTMLElement);
   });`,
-      `  it('says how many there are where it shows three', async () => {
-    mount${at.name}({ design: 'compact' });
+      `  it('shows every picture', async () => {
+    mount${at.name}();
 
-    expect(await screen.findByRole('button', { name: 'All ${feed.count} pictures' })).toBeInstanceOf(HTMLElement);
+    expect(await screen.findAllByRole('button', { name: /^Show picture/ })).toHaveLength(${feed.count});
   });`,
     ],
   });
@@ -217,10 +157,7 @@ export const turn = family((at, say) => {
   });
   const directive = `${at.name}Turning`;
   const selector = camel(`${at.prefix} ${at.widget} turning`);
-  const picture = (more = '') =>
-    `<core-media-image ratio="4 / 3" [picture]="pictures()[side()]" [sizes]="{ phone: '100vw', desktop: '50vw' }"${more} />`;
-  const SIDE = '  protected readonly side = signal(0);';
-  const FRAME = `.frame { overflow: hidden; border-radius: var(--radius); background: var(--color-border); }`;
+  const picture = `<core-media-image ratio="4 / 3" [picture]="pictures()[side()]" [sizes]="{ phone: '100vw', desktop: '50vw' }" />`;
   return dress(at, say, feed, {
     skeleton: 'picture',
     inputs: [
@@ -271,67 +208,23 @@ export class ${directive} {
       ),
     ],
     designs: {
-      full: {
+      one: {
         doc: 'Drag it, or use the buttons below it.',
-        template: `<div class="frame" [${selector}]="pictures().length" [(side)]="side">${picture()}</div>
+        template: `<div class="frame" [${selector}]="pictures().length" [(side)]="side">${picture}</div>
 <div class="buttons">
   <button type="button" dsButton variant="secondary" (click)="turn(-1)">{{ 'Turn left' | text }}</button>
   <span aria-live="polite">{{ 'Side {number} of {count}' | text: { number: side() + 1, count: pictures().length } }}</span>
   <button type="button" dsButton variant="secondary" (click)="turn(1)">{{ 'Turn right' | text }}</button>
 </div>`,
-        styles: `${FRAME}
-.frame { cursor: grab; }
+        styles: `.frame { overflow: hidden; border-radius: var(--radius); background: var(--color-border); cursor: grab; }
 .buttons { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: calc(var(--space) * 3); margin-block-start: calc(var(--space) * 3); }
 span { ${MUTED} }`,
-        members: `${SIDE}
+        members: `  protected readonly side = signal(0);
 
   protected turn(by: number): void {
     const count = this.pictures().length;
     this.side.update((side) => (side + by + count) % count);
   }`,
-      },
-      compact: {
-        doc: 'A small one that turns once when somebody presses it.',
-        template: `<button type="button" [attr.aria-label]="'Turn it' | text" (click)="side.set((side() + 1) % pictures().length)">
-  ${picture()}
-  <ds-icon name="refresh" />
-</button>`,
-        styles: `:host { display: block; max-inline-size: 16rem; }
-button { position: relative; display: block; inline-size: 100%; overflow: hidden; padding: 0; border: 0; border-radius: var(--radius); background: var(--color-border); cursor: pointer; }
-ds-icon { position: absolute; inset-block-end: calc(var(--space) * 2); inset-inline-end: calc(var(--space) * 2); padding: calc(var(--space) * 2); border-radius: 50%; background: var(--color-surface); }`,
-        members: SIDE,
-      },
-      drag: {
-        doc: 'Nothing but the thing itself, which follows the finger.',
-        template: `<div class="frame" [${selector}]="pictures().length" [(side)]="side">${picture()}</div>
-<p><ds-icon name="drag" /> {{ 'Drag to turn it' | text }}</p>`,
-        styles: `${FRAME}
-.frame { cursor: grab; }
-p { display: flex; justify-content: center; align-items: center; gap: calc(var(--space) * 2); margin: calc(var(--space) * 2) 0 0; ${MUTED} }`,
-        members: SIDE,
-      },
-      slider: {
-        doc: 'With a slider below it, which also works with a keyboard.',
-        template: `<div class="frame">${picture()}</div>
-<ds-slider [label]="'Turn it' | text" [min]="0" [max]="pictures().length - 1" [(value)]="side" />`,
-        styles: `${FRAME}
-ds-slider { display: block; margin-block-start: calc(var(--space) * 4); }`,
-        members: SIDE,
-      },
-      'all sides': {
-        doc: 'Every side at once, for who wants to compare them.',
-        template: `<ol>
-  @for (picture of pictures(); track $index) {
-    <li>
-      <core-media-image ratio="4 / 3" [picture]="picture" [sizes]="{ phone: '50vw', desktop: '20vw' }" />
-      <span>{{ 'Side {number}' | text: { number: $index + 1 } }}</span>
-    </li>
-  }
-</ol>`,
-        styles: `${PLAIN_LIST}
-ol { ${boxes('10rem')} }
-li { overflow: hidden; border-radius: var(--radius); background: var(--color-surface); }
-span { display: block; padding: calc(var(--space) * 2); font-size: 0.875rem; text-align: center; }`,
       },
     },
     proof: { by: 'AltText', text: feed.first },
@@ -407,24 +300,22 @@ export interface ${type} {
     const translate = own || say.attribute ? '' : ' | text';
     const title = feed.title ?? quote(cells(say.rows[0])[0]);
     const count = say.rows?.length ?? 1;
-    const play = (track, more = '') =>
-      say.kind === 'audio'
-        ? `<audio controls preload="none" [attr.aria-label]="${track}.title${translate}" [src]="${track}.address"></audio>`
-        : `<ds-video [src]="${track}.address" [label]="${track}.title${translate}" [playLabel]="'Play' | text" [pauseLabel]="'Pause' | text"${more} />`;
-    const FRAME =
-      say.kind === 'audio'
-        ? 'audio { display: block; inline-size: 100%; }'
-        : 'ds-video { display: block; overflow: hidden; border-radius: var(--radius); }';
+    const isAudio = say.kind === 'audio';
+    const play = isAudio
+      ? `<audio controls preload="none" [attr.aria-label]="track.title${translate}" [src]="track.address"></audio>`
+      : `<ds-video [src]="track.address" [label]="track.title${translate}" [playLabel]="'Play' | text" [pauseLabel]="'Pause' | text" />`;
+    const FRAME = isAudio
+      ? 'audio { display: block; inline-size: 100%; }'
+      : 'ds-video { display: block; overflow: hidden; border-radius: var(--radius); }';
     return dress(at, say, feed, {
-      headless: ['large'],
-      skeleton: say.kind === 'audio' ? 'bar' : 'picture',
+      skeleton: isAudio ? 'bar' : 'picture',
       designs: {
-        full: {
+        one: {
           doc: 'Each with its name below it.',
           template: `<div class="tracks">
   @for (track of tracks(); track track.address) {
     <figure>
-      ${play('track')}
+      ${play}
       <figcaption>{{ track.title${translate} }} <small>{{ track.length }}</small></figcaption>
     </figure>
   }
@@ -435,90 +326,16 @@ figcaption { display: flex; justify-content: space-between; margin-block-start: 
 small { ${MUTED} font-weight: 400; }
 ${FRAME}`,
         },
-        compact: {
-          doc: 'A button, which opens it on top of the page.',
-          template: `<button type="button" dsButton variant="secondary" (click)="isOpen.set(true)">
-  <ds-icon name="play" />
-  {{ tracks()[0].title${translate} }}
-</button>
-<ds-dialog size="large" [heading]="tracks()[0].title${translate}" [closeLabel]="'Close' | text" [(open)]="isOpen">
-  @if (isOpen()) {
-    @for (track of tracks(); track track.address) {
-      ${play('track')}
-    }
-  }
-</ds-dialog>`,
-          styles: FRAME,
-          members: '  protected readonly isOpen = signal(false);',
-        },
-        large: {
-          doc: 'As wide as the page, with the name on top.',
-          template: `<h2>{{ tracks()[0].title${translate} }}</h2>
-${play('tracks()[0]', ' cover')}`,
-          styles: `:host { display: grid; margin-inline: calc(50% - 50vw); }
-h2 { margin: 0; padding: calc(var(--space) * 5); font: 600 clamp(1.5rem, 5vw, 2.5rem) / 1.2 var(--font-heading); text-align: center; }
-${say.kind === 'audio' ? 'audio { inline-size: min(100% - 2rem, 46rem); margin-inline: auto; }' : 'ds-video { display: block; }'}`,
-        },
-        playlist: {
-          doc: 'What is playing on one side, the list of all on the other.',
-          template: `<div class="list">
-  @let playing = tracks()[index()];
-  <div>${play('playing')}</div>
-  <ol>
-    @for (track of tracks(); track track.address) {
-      <li>
-        <button type="button" [attr.aria-current]="$index === index() || null" (click)="index.set($index)">
-          <span>{{ track.title${translate} }}</span>
-          <small>{{ track.length }}</small>
-        </button>
-      </li>
-    }
-  </ol>
-</div>`,
-          styles: `${PLAIN_LIST}
-.list { display: grid; gap: calc(var(--space) * 4); }
-@container (width >= 40rem) { .list { grid-template-columns: 2fr 1fr; } }
-li button { display: flex; justify-content: space-between; gap: calc(var(--space) * 3); inline-size: 100%; min-block-size: 44px; padding: calc(var(--space) * 2) calc(var(--space) * 3); border: 0; border-radius: var(--radius); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
-[aria-current] { background: color-mix(in srgb, var(--color-primary) 12%, transparent); font-weight: 600; }
-small { ${MUTED} }
-${FRAME}`,
-          members: '  protected readonly index = signal(0);',
-        },
-        bar: {
-          doc: 'One line with a button to play, for beside a text.',
-          template: `<div class="bar">
-  <button type="button" dsButton iconOnly [attr.aria-label]="(isPlaying() ? 'Close' : 'Play') | text" [attr.aria-expanded]="isPlaying()" (click)="isPlaying.set(!isPlaying())">
-    <ds-icon [name]="isPlaying() ? 'close' : 'play'" />
-  </button>
-  <strong>{{ tracks()[0].title${translate} }}</strong>
-  <small>{{ tracks()[0].length }}</small>
-</div>
-@if (isPlaying()) {
-  ${play('tracks()[0]')}
-}`,
-          styles: `.bar { display: flex; align-items: center; gap: calc(var(--space) * 3); padding: calc(var(--space) * 2) calc(var(--space) * 3); border-radius: 99px; background: var(--color-surface); box-shadow: var(--shadow); }
-strong { flex: 1; }
-small { ${MUTED} }
-${FRAME}
-audio, ds-video { margin-block-start: calc(var(--space) * 3); }`,
-          members: '  protected readonly isPlaying = signal(false);',
-        },
       },
       proof: title,
       tests: [
-        `  it('opens on top of the page where there is little room', async () => {
-    mount${at.name}({ design: 'compact' });
+        `  it('has something to play, with its name below it', async () => {
+    mount${at.name}();
 
-    await userEvent.click(await screen.findByRole('button', { name: ${title} }));
-
-    expect(await screen.findByRole('dialog', { name: ${title} })).toBeInstanceOf(HTMLElement);
-  });`,
-        `  it('says which one is playing in the list', async () => {
-    mount${at.name}({ design: 'playlist' });
-    const choices = await within(await screen.findByRole('list')).findAllByRole('button');
-
-    expect(choices).toHaveLength(${count});
-    expect(choices[0].getAttribute('aria-current')).toBe('true');
+    const figures = await screen.findAllByRole('figure');
+    expect(figures).toHaveLength(${count});
+    expect(figures[0].textContent).toContain(${title});
+    expect(figures[0].querySelector('${isAudio ? 'audio' : 'video'}')).toBeInstanceOf(HTMLElement);
   });`,
       ],
     });
@@ -550,10 +367,7 @@ export const season = family(
     );
     const { table } = feed;
     const translate = say.attribute ? '' : ' | text';
-    const [name, text] = [
-      table.show('name', 'month'),
-      table.show('text', 'month'),
-    ];
+    const name = table.show('name', 'month');
     const rows = say.rows.map(cells);
     const best = rows.find(([, level]) => level === '3') ?? rows[0];
     const levels = rows.map(([, level]) => Number(level));
@@ -574,11 +388,6 @@ export const season = family(
       year: `Math.max(0, ${feed.value}.findIndex(({ name }) => name === String(new Date().getFullYear())))`,
       best: `indexOfHighest(${feed.value}.map(({ level }) => level))`,
     }[say.now];
-    const WORDS = `  protected readonly words = ${JSON.stringify(say.words)} as const;`;
-    const COLOURS = `[data-level='0'] { --much: 6%; }
-[data-level='1'] { --much: 25%; }
-[data-level='2'] { --much: 55%; }
-[data-level='3'] { --much: 100%; }`;
     return dress(at, say, feed, {
       skeleton: 'bar',
       before:
@@ -590,8 +399,8 @@ export const season = family(
       members: `  /** Which of them counts today. */
   protected readonly now = computed(() => ${NOW});`,
       designs: {
-        full: {
-          doc: 'A column for each month, as high as it is good.',
+        one: {
+          doc: 'A column for each, as high as it is good, and what matters now.',
           template: `<ol>
   @for (month of months(); track month.name) {
     <li [attr.aria-current]="$index === now() || null">
@@ -601,6 +410,9 @@ export const season = family(
     </li>
   }
 </ol>
+@if (months()[now()]; as month) {
+  <p class="now"><strong>${name}</strong> ${table.show('text', 'month')}</p>
+}
 <p>{{ '{level} in {months}' | text: { level: words[3] | text, months: best() } }}</p>`,
           styles: `ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; block-size: 9rem; margin: 0; padding: 0; list-style: none; }
 li { display: grid; grid-template-rows: 1fr auto; align-items: end; text-align: center; }
@@ -609,62 +421,12 @@ li { display: grid; grid-template-rows: 1fr auto; align-items: end; text-align: 
 [aria-current] abbr { font-weight: 700; }
 abbr { overflow: hidden; font-size: clamp(0.625rem, 2.5cqi, 0.8125rem); text-decoration: none; }
 .hidden { position: absolute; overflow: hidden; inline-size: 1px; block-size: 1px; clip-path: inset(50%); }
-p { margin: calc(var(--space) * 3) 0 0; ${MUTED} }`,
-          members: `${WORDS}
+p { margin: calc(var(--space) * 2) 0 0; ${MUTED} }
+.now { margin-block-start: calc(var(--space) * 3); color: inherit; }`,
+          members: `  protected readonly words = ${literal(say.words)} as const;
   protected readonly best = computed(() =>
     this.months().filter(({ level }) => level >= 3).map(({ name }) => name).join(', '),
   );`,
-        },
-        compact: {
-          doc: 'Only the best months.',
-          template: `<p><ds-icon name="calendar" /> <strong>{{ '${say.words[3]}' | text }}:</strong> {{ best() }}</p>`,
-          styles: `p { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); margin: 0; }
-ds-icon { color: var(--color-primary); }`,
-          members: `  protected readonly best = computed(() =>
-    this.months().filter(({ level }) => level >= 3).map(({ name }) => name).join(', '),
-  );`,
-        },
-        strip: {
-          doc: 'The year as a band of colour, darker where it is better.',
-          template: `<ol>
-  @for (month of months(); track month.name) {
-    <li [attr.data-level]="month.level" [dsTooltip]="month.text${translate}" tabindex="0">${name}</li>
-  }
-</ol>`,
-          styles: `ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: 2px; margin: 0; padding: 0; overflow: hidden; border-radius: var(--radius); list-style: none; }
-li { padding: calc(var(--space) * 3) var(--space); border-block-end: 4px solid color-mix(in srgb, var(--color-primary) var(--much), var(--color-border)); background: color-mix(in srgb, var(--color-primary) calc(var(--much) / 4), var(--color-surface)); font-size: 0.8125rem; text-align: center; }
-${COLOURS}`,
-        },
-        list: {
-          doc: 'What happens in each month, in words.',
-          template: `<ol>
-  @for (month of months(); track month.name) {
-    <li>
-      <strong>${name}</strong>
-      <span>${text}</span>
-      <ds-badge [tone]="month.level > 2 ? 'success' : 'neutral'">{{ words[month.level] | text }}</ds-badge>
-    </li>
-  }
-</ol>`,
-          styles: `${PLAIN_LIST}
-li { display: grid; grid-template-columns: 7rem 1fr auto; gap: calc(var(--space) * 3); padding-block: calc(var(--space) * 2); border-block-end: 1px solid var(--color-border); }
-span { ${MUTED} }
-@container (width < 28rem) { li { grid-template-columns: 1fr auto; } li span { grid-row: 2; grid-column: 1 / -1; } }`,
-          members: WORDS,
-        },
-        now: {
-          doc: 'What matters this month, and what comes next.',
-          template: `@let month = months()[now()];
-@let next = months()[(now() + 1) % months().length];
-<p class="now"><strong>${name}</strong> {{ words[month.level] | text }}</p>
-<p>${text}</p>
-<p class="next">{{ 'Then in {month}: {text}' | text: { month: next.name${translate}, text: next.text${translate} } }}</p>`,
-          styles: `:host { display: block; ${BOX} }
-p { margin: 0; }
-.now { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--space) * 3); }
-.now strong { font: 600 1.75rem var(--font-heading); }
-.next { margin-block-start: calc(var(--space) * 3); ${MUTED} }`,
-          members: WORDS,
         },
       },
       proof: undefined,
@@ -676,20 +438,16 @@ afterEach(() => vi.useRealTimers());
 `,
       },
       tests: [
-        `  it.each(['full', 'compact'])('names the best months as “%s”', async (design) => {
-    mount${at.name}({ design });
+        `  it('names the best of them in a sentence', async () => {
+    mount${at.name}();
 
-    expect((await screen.findAllByText(/${best[0]}/)).length).toBeGreaterThan(0);
+    expect(await screen.findByText(/^${say.words[3]} in .*${best[0]}/)).toBeInstanceOf(HTMLElement);
   });`,
         `  it('says what matters now', async () => {
-    mount${at.name}({ design: 'now' });
+    mount${at.name}();
 
-    expect(await screen.findByText(${quote(current[2])})).toBeInstanceOf(HTMLElement);
-  });`,
-        `  it('has something to say about every one of them', async () => {
-    mount${at.name}({ design: 'list' });
-
-    expect(await screen.findAllByRole('listitem')).toHaveLength(${rows.length});
+    expect(await screen.findByText(${quote(current[2])}, { exact: false })).toBeInstanceOf(HTMLElement);
+    expect(document.querySelectorAll('[aria-current]')).toHaveLength(1);
   });`,
       ],
     });
@@ -709,29 +467,12 @@ export const sizes = family(
     const [key, ...others] = table.names;
     const label = (name) => `{{ '${table.label(name)}' | text }}`;
     const cell = (name, row = 'size') => table.show(name, row);
-    const [first, second] = say.rows.map(cells);
-    const picked = `@if (picked(); as size) {
-  <dl aria-live="polite">
-    ${others
-      .map(
-        (name) => `<div>
-      <dt>${label(name)}</dt>
-      <dd>${cell(name)}</dd>
-    </div>`,
-      )
-      .join('\n    ')}
-  </dl>
-}`;
-    const PICKED = `  protected readonly value = linkedSignal(() => String(this.sizes()[0].${key}));
-  protected readonly picked = computed(() => this.sizes().find((size) => String(size.${key}) === this.value()));`;
-    const LIST = `dl { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2) calc(var(--space) * 8); margin: calc(var(--space) * 4) 0 0; }
-dt { ${MUTED} font-size: 0.8125rem; }
-dd { margin: 0; font: 600 1.375rem var(--font-heading); }`;
+    const [first] = say.rows.map(cells);
     return dress(at, say, feed, {
       skeleton: 'table',
       options: [],
       designs: {
-        full: {
+        one: {
           doc: 'All sizes and all systems in one table.',
           template: `<ds-table-container [label]="options().title | text">
   <table dsTable striped>
@@ -750,80 +491,20 @@ dd { margin: 0; font: 600 1.375rem var(--font-heading); }`;
 </ds-table-container>`,
           styles: 'td { font-variant-numeric: tabular-nums; }',
         },
-        compact: {
-          doc: 'A link, which opens the table on top of the page.',
-          template: `<button type="button" dsButton variant="ghost" size="small" (click)="isOpen.set(true)">
-  <ds-icon name="info" />
-  {{ options().title | text }}
-</button>
-<ds-dialog size="large" [heading]="options().title | text" [closeLabel]="'Close' | text" [(open)]="isOpen">
-  <table dsTable compact>
-    <tbody>
-      @for (size of sizes(); track size.${key}) {
-        <tr>
-          <th scope="row">${cell(key)}</th>
-          ${others.map((name) => `<td>${cell(name)}</td>`).join('\n          ')}
-        </tr>
-      }
-    </tbody>
-  </table>
-</ds-dialog>`,
-          members: '  protected readonly isOpen = signal(false);',
-        },
-        lookup: {
-          doc: 'Say what you usually take, and see the others.',
-          template: `<ds-form-field [label]="'${table.label(key)}' | text">
-  <select dsSelect [options]="choices()" [(value)]="value"></select>
-</ds-form-field>
-${picked}`,
-          styles: LIST,
-          members: `${PICKED}
-  protected readonly choices = computed(() =>
-    this.sizes().map((size) => ({ value: String(size.${key}), label: String(size.${key}) })),
-  );`,
-        },
-        chips: {
-          doc: 'One chip for each size, and what the picked one means elsewhere.',
-          template: `<ds-segmented-control [label]="'${table.label(key)}' | text" [(value)]="value">
-  @for (size of sizes(); track size.${key}) {
-    <ds-segmented-option [value]="size.${key} + ''">${cell(key)}</ds-segmented-option>
-  }
-</ds-segmented-control>
-${picked}`,
-          styles: LIST,
-          members: PICKED,
-        },
-        cards: {
-          doc: 'A card for each size, to hold next to the thing itself.',
-          template: `<ul>
-  @for (size of sizes(); track size.${key}) {
-    <li>
-      <strong>${cell(key)}</strong>
-      ${others.map((name) => `<span>${label(name)} ${cell(name)}</span>`).join('\n      ')}
-    </li>
-  }
-</ul>`,
-          styles: `${PLAIN_LIST}
-ul { ${boxes('8rem')} }
-li { display: grid; ${BOX} }
-strong { font: 600 1.5rem var(--font-heading); }
-span { ${MUTED} font-size: 0.875rem; }`,
-        },
       },
       proof: undefined,
       tests: [
-        `  it('says what a size is elsewhere', async () => {
-    mount${at.name}({ design: 'lookup' });
-
-    await userEvent.selectOptions(await screen.findByRole('combobox'), ${quote(second[0])});
-
-    expect((await screen.findByText(${quote(table.label(others[0]))})).parentElement?.textContent).toContain(${quote(second[1])});
-  });`,
         `  it('has a row for every size', async () => {
     mount${at.name}();
 
     expect((await screen.findByRole('rowheader', { name: ${quote(first[0])} })).closest('tr')?.textContent).toContain(${quote(first[1])});
     expect(screen.getAllByRole('rowheader')).toHaveLength(${say.rows.length});
+  });`,
+        `  it('has a column for every system', async () => {
+    mount${at.name}();
+
+    await screen.findAllByRole('rowheader');
+    expect(screen.getAllByRole('columnheader').map((head) => head.textContent?.trim())).toEqual(${literal(table.names.map((name) => table.label(name)))});
   });`,
       ],
     });
@@ -849,23 +530,15 @@ export const drawing = family(
       table.show('name', 'point'),
       table.show('text', 'point'),
     ];
-    const translate = say.attribute ? '' : ' | text';
-    const [first, second] = say.rows.map(cells);
-    const picture = (pin) => `<div class="picture">
+    const [, second] = say.rows.map(cells);
+    const picture = `<div class="picture">
   <core-media-image ratio="4 / 3" [picture]="picture()" [sizes]="{ phone: '100vw', desktop: '50vw' }" />
   @for (point of points(); track point.name) {
-    ${pin}
+    <span class="pin" aria-hidden="true" [style.inset-inline-start.%]="point.x" [style.inset-block-start.%]="point.y">{{ $index + 1 }}</span>
   }
 </div>`;
-    const PIN = `[style.inset-inline-start.%]="point.x" [style.inset-block-start.%]="point.y"`;
-    const number = `<span class="pin" aria-hidden="true" ${PIN}>{{ $index + 1 }}</span>`;
-    const button = `<button type="button" class="pin" [attr.aria-label]="point.name${translate}" [attr.aria-pressed]="index() === $index" ${PIN} (click)="index.set($index)">{{ $index + 1 }}</button>`;
     const PINS = `.picture { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--color-border); }
-.pin { position: absolute; display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; padding: 0; border: 2px solid var(--color-surface); border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); font: 600 0.875rem var(--font-body); translate: -50% -50%; }
-button.pin { cursor: pointer; }
-button.pin::after { content: ''; position: absolute; inset: -8px; }
-.pin[aria-pressed='true'] { outline: 3px solid var(--color-focus); }`;
-    const INDEX = '  protected readonly index = signal(0);';
+.pin { position: absolute; display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border: 2px solid var(--color-surface); border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); font: 600 0.875rem var(--font-body); translate: -50% -50%; }`;
     return dress(
       at,
       say,
@@ -887,34 +560,10 @@ button.pin::after { content: ''; position: absolute; inset: -8px; }
   <ds-empty-state [heading]="'There is no picture yet' | text" [level]="3" />
 }`,
         designs: {
-          full: {
-            doc: 'Press a number, and read about it below.',
-            template: `${picture(button)}
-@let point = points()[index()];
-<p aria-live="polite"><strong>${name}</strong> ${text}</p>`,
-            styles: `${PINS}
-p { margin: calc(var(--space) * 3) 0 0; }`,
-            members: INDEX,
-          },
-          compact: {
-            doc: 'The picture small, with the parts named beside it.',
-            template: `<div class="small">
-  ${picture(number)}
-  <ol>
-    @for (point of points(); track point.name) {
-      <li>${name}</li>
-    }
-  </ol>
-</div>`,
-            styles: `${PINS}
-.small { display: grid; grid-template-columns: minmax(8rem, 16rem) 1fr; gap: calc(var(--space) * 4); }
-.pin { inline-size: 1.25rem; block-size: 1.25rem; font-size: 0.6875rem; }
-ol { margin: 0; padding-inline-start: calc(var(--space) * 5); font-size: 0.875rem; }`,
-          },
-          'legend beside': {
+          one: {
             doc: 'All numbers explained beside the picture.',
             template: `<div class="beside">
-  ${picture(number)}
+  ${picture}
   <ol>
     @for (point of points(); track point.name) {
       <li><strong>${name}</strong> <span>${text}</span></li>
@@ -926,61 +575,24 @@ ol { margin: 0; padding-inline-start: calc(var(--space) * 5); font-size: 0.875re
 @container (width >= 44rem) { .beside { grid-template-columns: 3fr 2fr; } }
 ol { display: grid; align-content: start; gap: calc(var(--space) * 3); margin: 0; padding-inline-start: calc(var(--space) * 6); }
 li::marker { color: var(--color-primary); font-weight: 700; }
-span { display: block; ${MUTED} }`,
-          },
-          'one by one': {
-            doc: 'Walks from one number to the next.',
-            template: `${picture(button)}
-@let point = points()[index()];
-<div class="text" aria-live="polite">
-  <h3>{{ index() + 1 }}. ${name}</h3>
-  <p>${text}</p>
-</div>
-<div class="buttons">
-  <button type="button" dsButton variant="secondary" size="small" [disabled]="index() === 0" (click)="index.set(index() - 1)">{{ 'Back' | text }}</button>
-  <button type="button" dsButton size="small" [disabled]="index() === points().length - 1" (click)="index.set(index() + 1)">{{ 'Next' | text }}</button>
-</div>`,
-            styles: `${PINS}
-${SMALL_HEADING}
-.text { min-block-size: 5rem; padding-block: calc(var(--space) * 3); }
-p { margin: 0; }
-.buttons { display: flex; gap: calc(var(--space) * 2); }`,
-            members: INDEX,
-          },
-          table: {
-            doc: 'Number, part and explanation in a table, for printing.',
-            template: `${picture(number)}
-<table dsTable compact>
-  <tbody>
-    @for (point of points(); track point.name) {
-      <tr>
-        <td>{{ $index + 1 }}</td>
-        <th scope="row">${name}</th>
-        <td>${text}</td>
-      </tr>
-    }
-  </tbody>
-</table>`,
-            styles: `${PINS}
-.picture { max-inline-size: 36rem; }
-table { margin-block-start: calc(var(--space) * 4); }
-th { text-align: start; }`,
+li span { display: block; ${MUTED} }`,
           },
         },
         proof: undefined,
         tests: [
-          `  it('explains the number somebody pressed', async () => {
+          `  it('explains every number', async () => {
     mount${at.name}();
 
-    await userEvent.click(await screen.findByRole('button', { name: ${quote(second[0])} }));
-
-    expect(await screen.findByText(${quote(second[3])}, { exact: false })).toBeInstanceOf(HTMLElement);
+    const parts = await screen.findAllByRole('listitem');
+    expect(parts).toHaveLength(${say.rows.length});
+    expect(parts[1].textContent).toContain(${quote(second[3])});
   });`,
-          `  it.each(['compact', 'legend-beside', 'table'])('names every part as “%s”', async (design) => {
-    mount${at.name}({ design });
+          `  it('has a pin for every number, where it belongs', async () => {
+    mount${at.name}();
 
-    expect((await screen.findAllByText(${quote(first[0])}, { exact: false })).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(${quote(second[0])}, { exact: false }).length).toBeGreaterThan(0);
+    const pin = await screen.findByText('2', { selector: '.pin' });
+    expect(pin.style.insetInlineStart).toBe('${second[1]}%');
+    expect(pin.style.insetBlockStart).toBe('${second[2]}%');
   });`,
         ],
       },
@@ -1026,7 +638,7 @@ export const scene = family(
     return dress(at, say, feed, {
       skeleton: 'picture',
       designs: {
-        full: {
+        one: {
           doc: 'All of it on one floor, beside something everybody knows.',
           template: `<div class="floor" aria-hidden="true">
   ${known}
@@ -1047,84 +659,21 @@ ul { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2) calc(var(--spac
           before: KNOWN,
           members: SCALE,
         },
-        compact: {
-          doc: 'The sizes in one line.',
-          template: `<ul>
-  @for (thing of things(); track thing.name) {
-    <li><ds-icon name="expand" /> ${name} <strong>${size}</strong></li>
-  }
-</ul>`,
-          styles: `${PLAIN_LIST}
-li { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); padding-block: calc(var(--space) / 2); }
-ds-icon { color: var(--color-text-muted); }`,
-        },
-        slider: {
-          doc: 'Say how much room there is, and see whether it fits.',
-          template: `<ds-slider showValue [label]="'Room there is, in cm' | text" [min]="20" [max]="400" [step]="5" [(value)]="room" />
-<ul>
-  @for (thing of things(); track thing.name) {
-    <li [class.fits]="thing.width <= room()">
-      <ds-icon [name]="thing.width <= room() ? 'check' : 'close'" />
-      ${name}
-      <small>{{ (thing.width <= room() ? 'Fits, with {rest} cm to spare' : '{rest} cm too wide') | text: { rest: gap(thing.width) } }}</small>
-    </li>
-  }
-</ul>`,
-          styles: `${PLAIN_LIST}
-ul { margin-block-start: calc(var(--space) * 4); }
-li { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); padding-block: calc(var(--space) * 2); }
-ds-icon { color: var(--color-danger); }
-.fits ds-icon { color: var(--color-success); }
-small { ${MUTED} }`,
-          members: `  protected readonly room = signal(200);
-
-  protected gap(width: number): number {
-    return Math.abs(this.room() - width);
-  }`,
-        },
-        'side by side': {
-          doc: 'Each one alone beside something everybody knows.',
-          template: `<ul>
-  @for (thing of things(); track thing.name) {
-    <li>
-      <div class="floor" aria-hidden="true">
-        ${known}
-        ${drawn}
-      </div>
-      <strong>${name}</strong>
-      <small>${size}</small>
-    </li>
-  }
-</ul>`,
-          styles: `${PLAIN_LIST}
-${BOXED}
-ul { ${boxes('14rem')} }
-li { display: grid; }
-small { ${MUTED} }`,
-          before: KNOWN,
-          members: SCALE,
-        },
-        figures: {
-          doc: 'Width and height in large numbers.',
-          template: `<dl>
-  @for (thing of things(); track thing.name) {
-    <div>
-      <dt>${name}</dt>
-      <dd>${size}</dd>
-    </div>
-  }
-</dl>`,
-          styles: `dl { ${boxes('12rem')} margin: 0; }
-div { display: grid; ${BOX} }
-dt { ${MUTED} }
-dd { margin: 0; font: 600 1.375rem var(--font-heading); }`,
-        },
       },
       tests: [
-        `  it('says whether it fits', async () => {
-    mount${at.name}({ design: 'slider' });
+        `  it('says how large everything is', async () => {
+    mount${at.name}();
 
-    expect(await screen.findByText('${Number(first[1]) <= 200 ? `Fits, with ${200 - Number(first[1])} cm to spare` : `${Number(first[1]) - 200} cm too wide`}')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('${first[1]} × ${first[2]} cm', { exact: false })).toBeInstanceOf(HTMLElement);
+  });`,
+        `  it('draws everything to the same scale', async () => {
+    mount${at.name}();
+    await screen.findAllByRole('listitem');
+
+    const known = document.querySelector<HTMLElement>('.known');
+    const thing = document.querySelector<HTMLElement>('.thing');
+    const share = Number.parseFloat(thing?.style.blockSize ?? '') / Number.parseFloat(known?.style.blockSize ?? '');
+    expect(share).toBeCloseTo(${first[2]} / ${knownHeight}, 2);
   });`,
       ],
     });
@@ -1144,12 +693,8 @@ dd { margin: 0; font: 600 1.375rem var(--font-heading); }`,
 export const map = family(
   (at, say) => {
     const feed = placesFrom(at, say);
-    const whole = `<core-map [label]="options().title | text" [places]="places()"${feed.circle ? ' [circle]="around()"' : ''} [(selected)]="selected" />`;
     const SELECTED = `  protected readonly selected = signal<string | undefined>(undefined);`;
-    const link = (place) =>
-      say.path
-        ? `<a dsLink [coreMarketLink]="'${say.path}/' + ${place}.id">{{ ${place}.label }}</a>`
-        : `{{ ${place}.label }}`;
+    const whole = `<core-map [label]="options().title | text" [places]="places()"${feed.circle ? ' [circle]="around()"' : ''} [(selected)]="selected" />`;
     return dress(at, say, feed, {
       skeleton: 'picture',
       inputs: [
@@ -1174,44 +719,20 @@ export interface ${at.name}Point extends MapPlace {
         ...(feed.parts ?? []),
       ],
       designs: {
-        full: {
-          doc: 'The map, with all places named below it.',
-          template: `${whole}
-<ul>
-  @for (place of places(); track place.id) {
-    <li><strong>${link('place')}</strong> <span>{{ place.note${feed.translate} }}</span></li>
-  }
-</ul>`,
-          styles: `${PLAIN_LIST}
-core-map { display: block; block-size: 22rem; }
-ul { ${boxes('13rem')} margin-block-start: calc(var(--space) * 4); }
-span { display: block; ${MUTED} }`,
-          members: SELECTED,
-        },
-        compact: {
-          doc: 'Where it is in words. The map opens when somebody wants it.',
-          template: `<p><ds-icon name="map-pin" /> <strong>{{ places()[0].label }}</strong> <span>{{ places()[0].note${feed.translate} }}</span></p>
-<button type="button" dsButton variant="ghost" size="small" [attr.aria-expanded]="isOpen()" (click)="isOpen.set(!isOpen())">
-  {{ (isOpen() ? 'Hide the map' : 'Show the map') | text }}
-</button>
-@if (isOpen()) {
-  ${whole}
-}`,
-          styles: `p { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); margin: 0; }
-span { ${MUTED} }
-core-map { display: block; block-size: 16rem; margin-block-start: calc(var(--space) * 2); }`,
-          members: `${SELECTED}
-  protected readonly isOpen = signal(false);`,
-        },
-        'map only': {
-          doc: 'Nothing but the map, from edge to edge.',
-          template: whole,
-          styles: 'core-map { display: block; block-size: min(60svh, 34rem); }',
-          members: SELECTED,
-        },
-        'list first': {
-          doc: 'The list leads: whoever is picked in it lights up on the map.',
-          template: `<div class="beside">
+        one: feed.circle
+          ? {
+              doc: 'About where it is, and what is around it.',
+              template: `${whole}
+@let place = places()[0];
+<p><strong>{{ place.label }}</strong> {{ place.note }}</p>`,
+              styles: `core-map { display: block; block-size: 22rem; }
+p { margin: calc(var(--space) * 3) 0 0; ${MUTED} }
+strong { color: var(--color-text); }`,
+              members: SELECTED,
+            }
+          : {
+              doc: 'The list leads: whoever is picked in it lights up on the map.',
+              template: `<div class="beside">
   <ul>
     @for (place of places(); track place.id) {
       <li>
@@ -1224,52 +745,34 @@ core-map { display: block; block-size: 16rem; margin-block-start: calc(var(--spa
   </ul>
   ${whole}
 </div>`,
-          styles: `${PLAIN_LIST}
+              styles: `${PLAIN_LIST}
 .beside { display: grid; gap: calc(var(--space) * 4); }
 @container (width >= 44rem) { .beside { grid-template-columns: 1fr 2fr; } }
 core-map { display: block; block-size: 22rem; }
 button { display: grid; inline-size: 100%; min-block-size: 44px; padding: calc(var(--space) * 3); border: 0; border-block-end: 1px solid var(--color-border); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 [aria-pressed='true'] { background: color-mix(in srgb, var(--color-primary) 12%, transparent); }
 span { ${MUTED} }`,
-          members: SELECTED,
-        },
-        cards: {
-          doc: 'A card for each place, each with its own small map.',
-          template: `<ul>
-  @for (place of places(); track place.id) {
-    <li>
-      <core-map [label]="place.label" [places]="[place]" />
-      <strong>${link('place')}</strong>
-      <span>{{ place.note${feed.translate} }}</span>
-    </li>
-  }
-</ul>`,
-          styles: `${PLAIN_LIST}
-ul { ${boxes('15rem')} }
-li { display: grid; gap: var(--space); overflow: hidden; padding-block-end: calc(var(--space) * 3); border: 1px solid var(--color-border); border-radius: var(--radius); }
-core-map { display: block; block-size: 9rem; }
-strong, span { padding-inline: calc(var(--space) * 3); }
-span { ${MUTED} }`,
-        },
+              members: SELECTED,
+            },
       },
       proof: undefined,
       tests: [
-        `  it.each(['full', 'compact', 'list-first', 'cards'])('names the place as “%s”', async (design) => {
-    mount${at.name}({ design });
+        `  it('names the place beside the map', async () => {
+    mount${at.name}();
 
     expect((await screen.findAllByText(${feed.first})).length).toBeGreaterThan(0);
   });`,
-        `  it('shows the map only when somebody wants it', async () => {
-    mount${at.name}({ design: 'compact' });
-    const show = await screen.findByRole('button', { name: 'Show the map' });
+        !feed.circle &&
+          `  it('marks on the map what somebody picks in the list', async () => {
+    mount${at.name}();
+    const [place] = await within(await screen.findByRole('list')).findAllByRole('button');
 
-    await userEvent.click(show);
+    await userEvent.click(place);
 
-    expect(await screen.findByRole('button', { name: 'Hide the map' })).toBeInstanceOf(HTMLElement);
-    expect(show.getAttribute('aria-expanded')).toBe('true');
+    await expect.poll(() => place.getAttribute('aria-pressed')).toBe('true');
   });`,
         ...(feed.tests ?? []),
-      ],
+      ].filter(Boolean),
     });
   },
   (say) => (say.attribute ? attributesOf({ columns: AROUND, ...say }) : []),
