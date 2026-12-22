@@ -6,15 +6,15 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 | Where                   | Components | How it is counted                                                                                |
 | ----------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
-| Pages                   |      4,633 | 613 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs          |        547 | 96 of the 436 widgets have several designs to choose from, the others have one                   |
-| Shared parts of domains |        940 | 3 per domain                                                                                     |
+| Pages                   |      3,437 | 473 pages, 7.3 parts each on average, depending on whether it is a list, a form or a detail page |
+| Widget designs          |        517 | 96 of the 406 widgets have several designs to choose from, the others have one                   |
+| Shared parts of domains |        749 | 3 per domain                                                                                     |
 | Fields                  |        238 | 34 types, shown in 7 places                                                                      |
 | Layouts                 |        120 | 60 frames, page templates and arrangements, each with a loading state                            |
-| Entities                |        213 | 3 views each, and more where a page shows them                                                   |
-| Design system           |        255 | 85 components with 2 inner parts each                                                            |
+| Entities                |        187 | 3 views each, and more where a page shows them                                                   |
+| Design system           |        264 | 88 components with 2 inner parts each                                                            |
 | Core                    |        110 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**               |  **7,074** |                                                                                                  |
+| **Total**               |  **5,640** |                                                                                                  |
 
 <!-- /map -->
 

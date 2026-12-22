@@ -1,0 +1,133 @@
+<core-page-layout page="services/overview/service-offer">
+  <ng-template coreSlot="main">
+    @if (offer(); as offer) {
+      <core-page-heading [heading]="offer.title" [intro]="offer.provider" />
+      <core-with-summary>
+        <div class="about">
+          <core-status-way
+            [status]="offer.status"
+            [statuses]="statuses"
+            [way]="way"
+          />
+          @if (listing.hasValue() && listing.value(); as listing) {
+            <core-page-section heading="It is about" name="listing">
+              <entity-listing-row
+                [listing]="listing"
+                [link]="'listing/details/listing-details/' + listing.id"
+              />
+            </core-page-section>
+          }
+          @if (offer.includes.length) {
+            <core-page-section heading="What is in it" name="includes">
+              <ul class="includes">
+                @for (part of offer.includes; track part) {
+                  <li><ds-icon name="check" />{{ part | text }}</li>
+                }
+              </ul>
+            </core-page-section>
+          }
+          @if (offer.conditions; as conditions) {
+            <core-page-section heading="What to know first" name="conditions">
+              <p>{{ conditions | text }}</p>
+            </core-page-section>
+          }
+        </div>
+        <div slot="summary" class="price">
+          @if (offer.monthly; as monthly) {
+            <strong class="amount">{{ monthly | money }}</strong>
+            <span>{{
+              '{months} months, one payment each'
+                | text: { months: offer.months ?? 0 }
+            }}</span>
+            <dl>
+              <div>
+                <dt>{{ 'You get' | text }}</dt>
+                <dd>{{ offer.total | money }}</dd>
+              </div>
+              @if (offer.interest !== undefined) {
+                <div>
+                  <dt>{{ 'Interest a year' | text }}</dt>
+                  <dd>{{ offer.interest | amount: '%' }}</dd>
+                </div>
+              }
+              @if (extra(); as extra) {
+                <div>
+                  <dt>{{ 'What it costs on top' | text }}</dt>
+                  <dd>{{ extra | amount: 'money' }}</dd>
+                </div>
+              }
+            </dl>
+          } @else {
+            <strong class="amount">{{ offer.total | money }}</strong>
+          }
+          @switch (offer.status) {
+            @case ('requested') {
+              <p>
+                {{
+                  '{provider} has your question. The answer appears here.'
+                    | text: { provider: offer.provider }
+                }}
+              </p>
+            }
+            @case ('accepted') {
+              <ds-alert tone="success">{{
+                'You said yes. {provider} takes it from here.'
+                  | text: { provider: offer.provider }
+              }}</ds-alert>
+              @if (next(); as next) {
+                <a dsButton [coreMarketLink]="next.path">{{
+                  next.label | text
+                }}</a>
+              }
+            }
+            @case ('declined') {
+              <p>{{ 'You said no to this one.' | text }}</p>
+            }
+            @default {
+              @if (canAnswer()) {
+                <p>
+                  {{ 'You can say yes until' | text }}
+                  <time [attr.datetime]="offer.validUntil">{{
+                    offer.validUntil | date
+                  }}</time>
+                </p>
+                <services-offer-answer [offer]="offer" (answered)="reload()" />
+              } @else {
+                <p>
+                  {{ 'This offer ran out on' | text }}
+                  <time [attr.datetime]="offer.validUntil">{{
+                    offer.validUntil | date
+                  }}</time>
+                </p>
+              }
+            }
+          }
+        </div>
+        <div slot="more" class="more">
+          @if (choice().length) {
+            <core-page-section
+              heading="What others offer for the same"
+              name="comparison"
+            >
+              <services-offer-comparison
+                [offers]="choice()"
+                [current]="offer.id"
+              />
+            </core-page-section>
+          }
+          @if (offer.status !== 'requested') {
+            <services-offer-paper [offer]="offer" />
+          }
+        </div>
+      </core-with-summary>
+    } @else if (found.error()) {
+      <core-load-failure
+        [error]="found.error()"
+        message="We couldn’t load this offer"
+        (retry)="reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

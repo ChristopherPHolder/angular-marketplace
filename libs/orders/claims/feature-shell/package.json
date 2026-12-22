@@ -1,0 +1,15 @@
+{
+  "name": "@marketplace/orders/claims/feature-shell",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/layout/data-access": "0.0.1",
+    "@marketplace/core/modules/data-access": "0.0.1",
+    "@marketplace/core/session/data-access": "0.0.1",
+    "@marketplace/orders/claims/feature-claim": "0.0.1",
+    "@marketplace/orders/claims/feature-claims": "0.0.1",
+    "@marketplace/orders/claims/feature-open-a-claim": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

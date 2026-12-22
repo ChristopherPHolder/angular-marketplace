@@ -4,7 +4,7 @@
   "sourceRoot": "libs/sources/dealer-feed/listing/src",
   "prefix": "source",
   "projectType": "library",
-  "tags": ["layer:sources", "type:source", "origin:generated"],
+  "tags": ["layer:sources", "type:server", "origin:generated"],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",

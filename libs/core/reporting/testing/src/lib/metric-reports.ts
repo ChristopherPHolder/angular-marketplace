@@ -22,7 +22,16 @@ export function createMetricReport(
  */
 export function answerMetric(
   metric: string,
-  { perDay }: { readonly perDay: number },
+  {
+    perDay,
+    perDayBefore = perDay,
+    about,
+  }: {
+    readonly perDay: number;
+    readonly perDayBefore?: number;
+    /** The name of the one thing that is asked about. */
+    readonly about?: string;
+  },
 ): (request: {
   readonly params: Readonly<Record<string, unknown>>;
 }) => MetricReport {
@@ -30,7 +39,14 @@ export function answerMetric(
     const { from, to } = params as unknown as DateRange;
     const range = { from, to };
     const days = daysIn(range).map(() => perDay);
-    const value = days.length * perDay;
-    return { metric, range, days, value, before: value };
+    return {
+      metric,
+      range,
+      days,
+      daysBefore: days.map(() => perDayBefore),
+      value: days.length * perDay,
+      before: days.length * perDayBefore,
+      ...(about ? { about } : {}),
+    };
   };
 }

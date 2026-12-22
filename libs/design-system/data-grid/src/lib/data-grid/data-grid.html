@@ -1,0 +1,108 @@
+<!-- Its cells have the focus. -->
+<!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->
+<div
+  class="grid"
+  role="grid"
+  [attr.aria-label]="label()"
+  [attr.aria-describedby]="help() ? id + '-help' : null"
+  [attr.aria-rowcount]="rows().length + 1"
+  [attr.aria-colcount]="columns().length"
+  aria-multiselectable="true"
+  (keydown)="type($event)"
+  (copy)="copy($event)"
+  (paste)="paste($event)"
+>
+  <div class="row head" role="row" aria-rowindex="1">
+    @for (column of columns(); track column.name) {
+      <!-- The grid listens to the keys of all cells. -->
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
+      <div
+        class="cell"
+        role="columnheader"
+        [class.number]="column.type === 'number'"
+        [class.sortable]="column.sortable"
+        [attr.aria-sort]="directionOf(column)"
+        [attr.tabindex]="isActive(-1, $index) ? 0 : -1"
+        (mousedown)="press($event, -1, $index)"
+        (click)="sortBy(column)"
+      >
+        <span class="text">{{ column.label }}</span>
+        @if (directionOf(column); as direction) {
+          <ds-icon
+            [name]="direction === 'ascending' ? 'arrow-up' : 'arrow-down'"
+            [size]="16"
+          />
+        }
+        <!-- Alt and the arrow keys do the same. -->
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+        <span
+          class="edge"
+          (pointerdown)="pull($event, $index)"
+          (click)="$event.stopPropagation()"
+        ></span>
+      </div>
+    }
+  </div>
+  <div class="rows" [style.block-size.px]="rows().length * rowHeight()">
+    @for (line of shown(); track rowId()(line.row)) {
+      <div
+        class="row"
+        role="row"
+        [attr.aria-rowindex]="line.index + 2"
+        [style.inset-block-start.px]="line.index * rowHeight()"
+      >
+        @for (column of columns(); track column.name) {
+          @let problem = problemOf()(line.row, column);
+          @let problemId = id + '-' + line.index + '-' + $index;
+          <div
+            class="cell"
+            [class]="column.type ?? 'text'"
+            [class.chosen]="isChosen(line.index, $index)"
+            [class.wrong]="problem"
+            [attr.role]="$first ? 'rowheader' : 'gridcell'"
+            [attr.tabindex]="isActive(line.index, $index) ? 0 : -1"
+            [attr.aria-selected]="isChosen(line.index, $index) || null"
+            [attr.aria-readonly]="column.readonly || null"
+            [attr.aria-invalid]="problem ? true : null"
+            [attr.aria-describedby]="problem ? problemId : null"
+            (mousedown)="press($event, line.index, $index)"
+            (dblclick)="edit()"
+          >
+            @if (column.type === 'yes-no') {
+              <input
+                type="checkbox"
+                tabindex="-1"
+                [attr.aria-label]="column.label"
+                [checked]="valueOf(line.row, column)"
+                [disabled]="column.readonly"
+                (click)="$event.preventDefault(); toggle(line.row, column)"
+              />
+            } @else {
+              <span class="text">{{
+                format()(valueOf(line.row, column), column)
+              }}</span>
+            }
+            @if (problem) {
+              <span class="problem" [id]="problemId">{{ problem }}</span>
+            }
+            @if (editing() !== undefined && isActive(line.index, $index)) {
+              <ds-grid-editor
+                [column]="column"
+                [label]="column.label"
+                [text]="editing() ?? ''"
+                (written)="finish($event.text, $event.go)"
+                (canceled)="cancel()"
+              />
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+@if (!rows().length) {
+  <p>{{ emptyText() }}</p>
+}
+@if (help()) {
+  <p hidden [id]="id + '-help'">{{ help() }}</p>
+}

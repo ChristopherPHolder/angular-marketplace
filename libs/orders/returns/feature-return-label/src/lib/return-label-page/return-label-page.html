@@ -1,0 +1,61 @@
+<core-page-layout
+  page="orders/returns/return-label"
+  [context]="{ claimId: id(), orderId: orderId() ?? '' }"
+>
+  @if (claim.hasValue() && order.hasValue()) {
+    @let shown = claim.value();
+    <ng-template coreSlot="main">
+      <core-page-heading heading="Your return" />
+      <p>
+        {{
+          '{things} from order {number}'
+            | text: { things: shown.subject, number: shown.orderName }
+        }}
+      </p>
+      @if (shown.status === 'withdrawn') {
+        <ds-alert tone="info">{{
+          'You took this return back. You keep what you have.' | text
+        }}</ds-alert>
+      } @else {
+        <orders-return-steps
+          [claim]="shown"
+          [order]="order.value()"
+          [sendBefore]="sendBefore()"
+        />
+        <div class="buttons">
+          <button dsButton type="button" (click)="print()">
+            <ds-icon name="download" />
+            {{ 'Print the label' | text }}
+          </button>
+          @if (canWithdraw()) {
+            <button
+              dsButton
+              variant="ghost"
+              type="button"
+              [loading]="withdrawing.isBusy()"
+              (click)="withdraw(shown)"
+            >
+              {{ 'I keep it after all' | text }}
+            </button>
+          }
+        </div>
+        @if (withdrawing.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        @if (label(); as document) {
+          <div class="paper">
+            <core-return-label #paper [document]="document" />
+          </div>
+        }
+      }
+    </ng-template>
+  } @else if (claim.error() || order.error(); as error) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="error" (retry)="again()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="main">
+      <ds-loading-state like="card" [label]="'Loading' | text" [count]="1" />
+    </ng-template>
+  }
+</core-page-layout>

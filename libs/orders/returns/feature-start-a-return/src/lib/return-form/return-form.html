@@ -1,0 +1,62 @@
+<form (submit)="send($event)">
+  <section>
+    <h2>{{ 'What goes back?' | text }}</h2>
+    <orders-return-lines [lines]="order().lines" [(quantities)]="quantities" />
+  </section>
+  <section>
+    <h2>{{ 'Why do you send it back?' | text }}</h2>
+    <orders-return-reason
+      [(reason)]="reason"
+      [invalid]="wasSent() && !reason()"
+    />
+  </section>
+  <section>
+    <ds-form-field
+      [label]="'What should the seller know?' | text"
+      [note]="'Optional' | text"
+    >
+      <textarea dsTextarea rows="3" [(value)]="words"></textarea>
+    </ds-form-field>
+    @if (photosNeeded()) {
+      <core-picture-uploads
+        [uploads]="uploads.all()"
+        [most]="6"
+        (added)="uploads.add($event)"
+        (removed)="uploads.remove($event)"
+        (retried)="uploads.retry($event)"
+      >
+        {{ 'Add photos of what is wrong, near and from further away' | text }}
+      </core-picture-uploads>
+    }
+  </section>
+  @if (reason() && reason() !== 'changed-mind') {
+    <section>
+      <h2>{{ 'What would help you?' | text }}</h2>
+      <ds-radio
+        orientation="horizontal"
+        [label]="'What would help you?' | text"
+        [(value)]="wish"
+      >
+        @for (option of wishes; track option.value) {
+          <ds-radio-option [value]="option.value">{{
+            option.label | text
+          }}</ds-radio-option>
+        }
+      </ds-radio>
+    </section>
+  }
+  <orders-return-money-view
+    [order]="order()"
+    [quantities]="quantities()"
+    [reason]="reason()"
+  />
+  @if (wasSent() && missing(); as text) {
+    <ds-alert tone="warning">{{ text | text }}</ds-alert>
+  }
+  @if (sending.problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+  <button dsButton type="submit" [loading]="sending.isBusy()">
+    {{ 'Get the label' | text }}
+  </button>
+</form>

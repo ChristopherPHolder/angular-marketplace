@@ -1,0 +1,55 @@
+@let chosen = report.chosen();
+@let label = chosen.label | text;
+<ds-card>
+  <h2>{{ label }}</h2>
+  <p>{{ '{days}, compared with {others}' | text: periods() }}</p>
+  @if (isEmpty()) {
+    <ds-empty-state
+      icon="chart"
+      [level]="3"
+      [heading]="'Nothing was measured' | text"
+    >
+      {{ 'Choose other days to see more.' | text }}
+    </ds-empty-state>
+  } @else {
+    @switch (drawnAs()) {
+      @case ('funnel') {
+        <core-funnel-chart
+          [label]="label"
+          [steps]="slices()"
+          [format]="chosen.format"
+        />
+      }
+      @case ('bars') {
+        <core-horizontal-bar-chart
+          [label]="label"
+          [values]="slices()"
+          [format]="chosen.format"
+        />
+      }
+      @case ('area') {
+        <core-area-chart
+          [label]="label"
+          [categories]="names()"
+          [series]="series()"
+          [format]="chosen.format"
+        />
+      }
+      @default {
+        <core-line-chart
+          [label]="label"
+          [categories]="names()"
+          [series]="series()"
+          [format]="chosen.format"
+        />
+      }
+    }
+    <core-report-numbers
+      [label]="chosen.label"
+      [names]="names()"
+      [points]="points()"
+      [format]="chosen.format"
+      [lessIsBetter]="!!chosen.lessIsBetter"
+    />
+  }
+</ds-card>

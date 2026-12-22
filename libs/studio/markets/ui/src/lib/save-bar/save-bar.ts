@@ -2,6 +2,7 @@ import { Component, booleanAttribute, input, output } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Button } from '@marketplace/design-system/button';
+import { Icon } from '@marketplace/design-system/icon';
 
 /**
  * Stays at the bottom of a page of the studio: whether something is new, and
@@ -9,7 +10,7 @@ import { Button } from '@marketplace/design-system/button';
  */
 @Component({
   selector: 'studio-save-bar',
-  imports: [Button, MarketLink, TextPipe],
+  imports: [Button, Icon, MarketLink, TextPipe],
   templateUrl: './save-bar.html',
   styleUrl: './save-bar.scss',
 })
@@ -19,9 +20,16 @@ export class SaveBar {
   /** What is saved isn't what visitors see. */
   readonly waiting = input(false, { transform: booleanAttribute });
   readonly busy = input(false, { transform: booleanAttribute });
+  /** There is a change to take back. */
+  readonly canStepBack = input(false);
+  /** One that was taken back can be made again. */
+  readonly canStepForward = input(false);
   /** Why saving didn't work. */
   readonly problem = input<string>();
 
   readonly saved = output<void>();
-  readonly undone = output<void>();
+  readonly steppedBack = output<void>();
+  readonly steppedForward = output<void>();
+  /** Everything that isn't saved. */
+  readonly discarded = output<void>();
 }

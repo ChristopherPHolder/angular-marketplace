@@ -16,11 +16,37 @@
   dsButton
   type="button"
   variant="ghost"
-  [disabled]="!unsaved() || busy()"
-  (click)="undone.emit()"
+  iconOnly
+  [attr.aria-label]="'Undo' | text"
+  [title]="'Undo' | text"
+  [disabled]="!canStepBack() || busy()"
+  (click)="steppedBack.emit()"
 >
-  {{ 'Undo' | text }}
+  <ds-icon name="returns" />
 </button>
+<button
+  dsButton
+  type="button"
+  variant="ghost"
+  iconOnly
+  [attr.aria-label]="'Redo' | text"
+  [title]="'Redo' | text"
+  [disabled]="!canStepForward() || busy()"
+  (click)="steppedForward.emit()"
+>
+  <ds-icon class="mirrored" name="returns" />
+</button>
+@if (unsaved()) {
+  <button
+    dsButton
+    type="button"
+    variant="ghost"
+    [disabled]="busy()"
+    (click)="discarded.emit()"
+  >
+    {{ 'Discard' | text }}
+  </button>
+}
 <button
   dsButton
   type="button"

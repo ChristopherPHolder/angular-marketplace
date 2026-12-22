@@ -1,0 +1,135 @@
+<div class="head">
+  @if (!locked()) {
+    <button
+      class="handle"
+      [dsDragHandle]="at()"
+      [dsDragHandleName]="name()"
+      [attr.aria-label]="'Move {widget}' | text: { widget: name() }"
+    >
+      <ds-icon name="drag" />
+    </button>
+  }
+  @if (isForTheListing()) {
+    <p>{{ 'What the kind of listing adds' | text }}</p>
+  } @else {
+    <ds-form-field [label]="'Arranged as' | text">
+      <select
+        dsSelect
+        [value]="group().arrange"
+        [disabled]="locked()"
+        (valueChange)="arrange($event)"
+      >
+        @if (!isKnown()) {
+          <option [value]="group().arrange">
+            {{ toWords(group().arrange) | text }}
+          </option>
+        }
+        @for (arrangement of parts().arrangements(); track arrangement.name) {
+          <option [value]="arrangement.name">
+            {{ arrangement.label | text }}
+          </option>
+        }
+      </select>
+    </ds-form-field>
+  }
+  @if (!locked()) {
+    @if (!isForTheListing()) {
+      <button
+        dsButton
+        type="button"
+        variant="ghost"
+        size="small"
+        iconOnly
+        [attr.aria-label]="'Repeat {widget}' | text: { widget: name() }"
+        (click)="duplicated.emit()"
+      >
+        <ds-icon name="copy" />
+      </button>
+    }
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      size="small"
+      iconOnly
+      [attr.aria-label]="'Remove {widget}' | text: { widget: name() }"
+      (click)="removed.emit()"
+    >
+      <ds-icon name="trash" />
+    </button>
+  }
+</div>
+@if (options.hasValue()) {
+  @if (options.value(); as declaration) {
+    <details>
+      <summary>{{ 'Fine-tune the arrangement' | text }}</summary>
+      <core-layout-settings
+        [declaration]="declaration"
+        [options]="group().options ?? {}"
+        (optionsChange)="change({ options: $event })"
+      />
+    </details>
+  }
+}
+@if (!isForTheListing()) {
+  <div class="widgets">
+    @for (row of rows(); track $index) {
+      @if (!locked()) {
+        <ds-drop-place
+          [place]="row.at"
+          [name]="'before {widget}' | text: { widget: row.name }"
+        />
+      }
+      <div class="row">
+        @if (!locked()) {
+          <button
+            class="handle"
+            [dsDragHandle]="row.at"
+            [dsDragHandleName]="row.name"
+            [attr.aria-label]="'Move {widget}' | text: { widget: row.name }"
+          >
+            <ds-icon name="drag" />
+          </button>
+        }
+        <button
+          class="widget"
+          type="button"
+          [disabled]="locked()"
+          (click)="opened.emit($index)"
+        >
+          <span>{{ row.name }}</span>
+          @if (row.placement.design; as design) {
+            <small>{{ toWords(design) | text }}</small>
+          }
+          @if (row.placement.only; as only) {
+            <ds-badge size="small">{{
+              (only === 'phone' ? 'Phones only' : 'Large screens only') | text
+            }}</ds-badge>
+          }
+          @if (row.isHidden) {
+            <ds-badge size="small" tone="warning">{{
+              'Its module is off' | text
+            }}</ds-badge>
+          }
+        </button>
+      </div>
+    }
+    @if (!locked()) {
+      <ds-drop-place
+        [place]="end()"
+        [name]="'at the end of {place}' | text: { place: name() }"
+      />
+    }
+  </div>
+  @if (!locked()) {
+    <button
+      dsButton
+      type="button"
+      variant="secondary"
+      size="small"
+      (click)="added.emit()"
+    >
+      {{ 'Add a widget' | text }}
+    </button>
+  }
+}

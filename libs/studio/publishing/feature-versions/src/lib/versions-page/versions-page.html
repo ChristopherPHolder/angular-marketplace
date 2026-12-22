@@ -19,7 +19,7 @@
       <ds-alert tone="danger">{{ problem | text }}</ds-alert>
     }
     @if (rows(); as rows) {
-      <ds-form-field [label]="'Which changed' | text">
+      <ds-form-field class="part" [label]="'Which changed' | text">
         <select
           dsSelect
           [value]="chosenPart()"

@@ -1,0 +1,41 @@
+<core-page-layout [page]="about.page" [context]="context()">
+  <ng-template coreSlot="main">
+    @if (about.parent; as parent) {
+      <a class="back" [coreMarketLink]="parent.path">
+        <ds-icon name="arrow-left" [size]="16" />
+        {{ parent.title | text }}
+      </a>
+    }
+    <core-page-heading [heading]="heading()" [intro]="about.intro">
+      <core-report-controls />
+    </core-page-heading>
+    <div class="parts">
+      @if (about.actions; as actions) {
+        <core-actions-menu [actions]="actions" [params]="context()" />
+      }
+      <core-report-figures />
+      @let chosen = report.chosen();
+      @if (chosen.report()) {
+        <core-report-chart />
+      } @else if (chosen.hasFailed()) {
+        <core-error-message
+          message="We couldn’t count this"
+          (retry)="report.reload()"
+        />
+      } @else {
+        <ds-skeleton-group [label]="'Loading' | text">
+          <ds-skeleton shape="block" height="24rem" />
+        </ds-skeleton-group>
+      }
+      @if (report.splits.length) {
+        <core-report-breakdown />
+      }
+      @for (note of about.notes; track note.heading) {
+        <ds-alert>
+          <strong>{{ note.heading | text }}</strong>
+          {{ note.text | text }}
+        </ds-alert>
+      }
+    </div>
+  </ng-template>
+</core-page-layout>

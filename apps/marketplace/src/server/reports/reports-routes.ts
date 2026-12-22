@@ -1,21 +1,18 @@
 import { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import {
   BreakdownPart,
+  ComparedWith,
   DateRange,
   MetricReport,
   countDays,
-  daysIn,
-  previousRange,
 } from '@marketplace/core/reporting/util';
-import { HttpError } from '@marketplace/server/http';
+import { HttpError, sourceId } from '@marketplace/server/http';
 import { requireSignedIn } from '@marketplace/server/session';
-import { onDay, partOf, together } from './made-up-metric';
-import { madeUpNumber } from './made-up-number';
-import { partNames } from './part-names';
+import { STEPS, Subject, count, countParts } from './count';
+import { audienceOf } from './report-access';
 
 const LONGEST_RANGE = 731;
-/** Areas whose people work with numbers. */
-const AREAS = ['insights', 'analytics', 'selling', 'earnings', 'advertising'];
+const COMPARISONS: readonly ComparedWith[] = ['before', 'last-year', 'similar'];
 
 const name = { type: 'string', pattern: '^[a-z][a-z0-9-]{0,60}$' } as const;
 const day = { type: 'string', format: 'date' } as const;
@@ -24,10 +21,23 @@ const number = { type: 'number' } as const;
 const querystring = {
   type: 'object',
   required: ['from', 'to'],
-  properties: { from: day, to: day },
-  additionalProperties: { type: 'string', maxLength: 200 },
+  properties: {
+    from: day,
+    to: day,
+    /** Who asks, such as `analytics/sales`. */
+    module: { type: 'string', pattern: '^[a-z-]+/[a-z-]+$' },
+    against: { type: 'string', enum: COMPARISONS },
+    listing: sourceId,
+    category: sourceId,
+    seller: sourceId,
+    channel: name,
+  },
+  // Nobody should think that a number is about something it isn't.
+  additionalProperties: false,
 } as const;
 
+/** Nothing was measured on days to come. */
+const numberOrNothing = { type: ['number', 'null'] };
 const report = {
   type: 'object',
   required: ['metric', 'range', 'days', 'value', 'before'],
@@ -37,7 +47,9 @@ const report = {
       type: 'object',
       properties: { from: { type: 'string' }, to: { type: 'string' } },
     },
-    days: { type: 'array', items: number },
+    days: { type: 'array', items: numberOrNothing },
+    daysBefore: { type: 'array', items: numberOrNothing },
+    about: { type: 'string' },
     value: number,
     before: number,
   },
@@ -47,23 +59,33 @@ const breakdown = {
   type: 'array',
   items: {
     type: 'object',
-    properties: { label: { type: 'string' }, value: number, before: number },
+    properties: {
+      id: { type: 'string' },
+      label: { type: 'string' },
+      value: number,
+      before: number,
+    },
   },
 } as const;
 
-type Query = DateRange & Readonly<Record<string, string>>;
+/** What a number can be about: one listing, or one channel. */
+const SCOPES = ['listing', 'category', 'seller', 'channel'] as const;
+
+type Query = DateRange &
+  Readonly<
+    Partial<Record<'module' | (typeof SCOPES)[number], string>> & {
+      against?: ComparedWith;
+    }
+  >;
 type Asked<Params> = FastifyRequest<{ Params: Params; Querystring: Query }>;
 
 /**
  * `GET /reports/:metric` and `/reports/:metric/by/:part`. The numbers are made
- * up, and the same every time somebody asks.
+ * up, and the same every time somebody asks. A seller gets their own.
  */
 export const reportRoutes: FastifyPluginAsync = async (app) => {
   app.addHook('onRequest', async ({ visitor }) => {
-    const { user } = requireSignedIn(visitor);
-    if (!user.permissions.some((one) => AREAS.includes(one.split('.')[0]))) {
-      throw new HttpError(403, "You don't have access to these numbers");
-    }
+    requireSignedIn(visitor);
   });
 
   app.get<{ Params: { metric: string }; Querystring: Query }>(
@@ -75,21 +97,8 @@ export const reportRoutes: FastifyPluginAsync = async (app) => {
         response: { 200: report },
       },
     },
-    async (request): Promise<MetricReport> => {
-      const { metric } = request.params;
-      const { range, about } = read(request);
-      const days = daysIn(range).map((one) => onDay(metric, about, one));
-      const before = daysIn(previousRange(range)).map((one) =>
-        onDay(metric, about, one),
-      );
-      return {
-        metric,
-        range,
-        days,
-        value: together(metric, days),
-        before: together(metric, before),
-      };
-    },
+    async (request): Promise<MetricReport> =>
+      count(subjectOf(request, request.params.metric)),
   );
 
   app.get<{ Params: { metric: string; part: string }; Querystring: Query }>(
@@ -101,34 +110,39 @@ export const reportRoutes: FastifyPluginAsync = async (app) => {
         response: { 200: breakdown },
       },
     },
-    async (request): Promise<BreakdownPart[]> => {
+    async (request): Promise<readonly BreakdownPart[]> => {
       const { metric, part } = request.params;
-      const { range, about } = read(request);
-      const whole = together(
-        metric,
-        daysIn(range).map((one) => onDay(metric, about, one)),
-      );
-      const labels = await partNames(part, metric, request.currentMarket);
-      return labels.map((label, index) => {
-        const share = 0.45 * 0.6 ** index;
-        const change = madeUpNumber(`${metric} ${label} ${about}`, 0.8, 1.2);
-        return {
-          label,
-          value: partOf(metric, whole, share),
-          before: partOf(metric, whole * change, share),
-        };
-      });
+      const { visitor, query } = request;
+      // The steps to an order are numbers of their own.
+      if (part === 'step') {
+        for (const [step] of STEPS) audienceOf(visitor, step, query.module);
+      }
+      return countParts(subjectOf(request, metric), part);
     },
   );
 };
 
-function read({ query, currentMarket }: Asked<unknown>) {
-  const { from, to, ...scope } = query;
-  const range = { from, to };
+function subjectOf(
+  { query, visitor, currentMarket: market }: Asked<unknown>,
+  metric: string,
+): Subject {
+  const audience = audienceOf(visitor, metric, query.module);
+  if (!market) throw new HttpError(404, "This market doesn't exist");
+  const range = { from: query.from, to: query.to };
   const days = countDays(range);
   if (days <= 0 || days > LONGEST_RANGE) {
     throw new HttpError(400, 'Choose another period');
   }
-  const about = `${currentMarket?.configuration.market} ${JSON.stringify(scope)}`;
-  return { range, about };
+  if (query.against === 'similar' && !audience.sellerId) {
+    throw new HttpError(400, 'A market has no others like it');
+  }
+  const by = SCOPES.find((scope) => query[scope] !== undefined);
+  return {
+    metric,
+    market,
+    audience,
+    range,
+    against: query.against ?? 'before',
+    ...(by ? { only: { by, id: query[by] ?? '' } } : {}),
+  };
 }

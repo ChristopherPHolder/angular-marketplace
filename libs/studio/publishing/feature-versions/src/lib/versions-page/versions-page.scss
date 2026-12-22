@@ -33,3 +33,8 @@ studio-version-comparison {
   flex: 1 1 100%;
   min-inline-size: 0;
 }
+
+.part {
+  max-inline-size: 24rem;
+  margin-block-start: calc(var(--space) * 5);
+}

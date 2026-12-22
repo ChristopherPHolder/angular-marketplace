@@ -6,7 +6,9 @@
   align-items: center;
   gap: calc(var(--space) * 2);
   margin-block-start: calc(var(--space) * 6);
-  padding: calc(var(--space) * 3) 0;
+  /* Wide enough to cover the rings around colors that scroll below it. */
+  margin-inline: calc(var(--space) * -1);
+  padding: calc(var(--space) * 3) var(--space);
   border-block-start: 1px solid var(--color-border);
   background: var(--color-background);
 }
@@ -25,4 +27,8 @@ strong {
 
 button {
   flex: none;
+}
+
+.mirrored {
+  scale: -1 1;
 }

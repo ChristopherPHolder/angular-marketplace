@@ -103,8 +103,14 @@ export const widgets: readonly WidgetDefinition[] = [
     },
     () => import('./widgets/purchase').then((m) => m.loads),
   ),
-  ...widgetsOf('orders', { history: ['latest-order'] }, () =>
-    import('./widgets/orders').then((m) => m.loads),
+  ...widgetsOf(
+    'orders',
+    {
+      history: ['latest-order'],
+      returns: ['return-eligibility'],
+      claims: ['claim-status'],
+    },
+    () => import('./widgets/orders').then((m) => m.loads),
   ),
   ...widgetsOf(
     'insights',
@@ -126,7 +132,10 @@ export const widgets: readonly WidgetDefinition[] = [
   ),
   ...widgetsOf(
     'services',
-    { finance: ['monthly-cost', 'affordable-price'] },
+    {
+      overview: ['open-service-offers'],
+      finance: ['monthly-cost', 'affordable-price'],
+    },
     () => import('./widgets/services').then((m) => m.loads),
   ),
   ...widgetsOf('account', { addresses: ['address-picker'] }, () =>
@@ -166,7 +175,7 @@ export const widgets: readonly WidgetDefinition[] = [
       themes: ['theme-preview'],
       layouts: ['layout-preview', 'screen-size-preview'],
       'widget-library': ['widget-picker'],
-      catalog: ['kind-preview', 'catalog-gaps'],
+      catalog: ['kind-preview', 'listing-page-preview', 'catalog-gaps'],
       texts: ['missing-translations'],
       publishing: ['unpublished-changes'],
       modules: ['module-status'],

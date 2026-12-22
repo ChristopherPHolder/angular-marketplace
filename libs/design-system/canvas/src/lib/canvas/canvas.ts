@@ -14,6 +14,8 @@ import {
 import { Icon } from '@marketplace/design-system/icon';
 import { Rectangle, Size } from '@marketplace/toolkit/geometry';
 import { UniqueIds } from '@marketplace/toolkit/ids';
+import { CanvasGrips, Pull } from './canvas-grips';
+import { Guide, Snapped, snapBox } from './snap';
 import {
   Point,
   View,
@@ -30,11 +32,16 @@ export interface CanvasLabels {
   readonly zoomOut: string;
   /** On the button that shows everything. */
   readonly fit: string;
+  /** On the corner that makes something larger. Only where something can be. */
+  readonly resize?: string;
 }
 
 /** Around something that is chosen or has the focus, in units of the content. */
 export interface Mark extends Rectangle {
   readonly isFocused: boolean;
+  /** Somebody pulls at an edge or a corner. By how much is in units of the content. */
+  readonly resize?: (pull: Pull) => void;
+  readonly keepsRatio?: boolean;
 }
 
 const CLOSER = 1.25;
@@ -43,6 +50,8 @@ const STEP = 40;
 const LARGE_STEP = 200;
 /** A finger that moves less than this wanted to press. In pixels. */
 const STILL = 4;
+/** From here on something jumps to a line. In pixels. */
+const REACH = 6;
 
 const ARROWS: Readonly<Record<string, readonly [number, number]>> = {
   ArrowLeft: [1, 0],
@@ -68,7 +77,7 @@ const ARROWS: Readonly<Record<string, readonly [number, number]>> = {
  */
 @Component({
   selector: 'ds-canvas',
-  imports: [Icon],
+  imports: [CanvasGrips, Icon],
   templateUrl: './canvas.html',
   styleUrl: './canvas.scss',
   host: { '[style.--canvas-zoom]': 'view().zoom' },
@@ -84,6 +93,8 @@ export class Canvas {
   readonly maxZoom = input<number>();
   /** Between the lines behind the content, in its units. No lines without it. */
   readonly grid = input(0);
+  /** Lines that things stop at while they are dragged. */
+  readonly guides = input<readonly Guide[]>([]);
   readonly labels = input.required<CanvasLabels>();
   /** Says how the keys work, for people who can't see the canvas move. */
   readonly help = input<string>();
@@ -125,6 +136,8 @@ export class Canvas {
       return mark
         ? {
             isFocused: mark.isFocused,
+            keepsRatio: mark.keepsRatio ?? false,
+            resize: mark.resize,
             left: x + mark.x * zoom,
             top: y + mark.y * zoom,
             width: mark.width * zoom,
@@ -132,6 +145,17 @@ export class Canvas {
           }
         : [];
     });
+  });
+
+  /** Where something stopped just now. */
+  private readonly touched = signal<readonly Guide[]>([]);
+  protected readonly lines = computed(() => {
+    const { zoom, x, y } = this.view();
+    return this.touched().map((guide) =>
+      guide.x === undefined
+        ? { isAcross: true, at: y + (guide.y ?? 0) * zoom }
+        : { isAcross: false, at: x + guide.x * zoom },
+    );
   });
 
   /** Fingers and mouse buttons that are down, by their id. */
@@ -164,6 +188,21 @@ export class Canvas {
       this.allMarks.update((marks) => marks.filter((one) => one !== mark));
   }
 
+  /** Where a box should stop. Shows the lines until `letGo`. */
+  snap(box: Rectangle): Point {
+    const { x, y, guides }: Snapped = snapBox(
+      box,
+      this.guides(),
+      REACH / this.view().zoom,
+    );
+    this.touched.set(guides);
+    return { x, y };
+  }
+
+  letGo(): void {
+    this.touched.set([]);
+  }
+
   /** Where something happened, in units of the content. */
   pointAt(event: MouseEvent): Point {
     return toContent(this.view(), this.inFrame(event));
@@ -174,6 +213,14 @@ export class Canvas {
     if (!this.frame().width) return;
     const view = reveal(this.view(), this.frame(), point);
     if (view.x !== this.view().x || view.y !== this.view().y) this.look(view);
+  }
+
+  protected pullAt(mark: { resize?: (pull: Pull) => void }, pull: Pull): void {
+    const { zoom } = this.view();
+    mark.resize?.({
+      ...pull,
+      by: { x: pull.by.x / zoom, y: pull.by.y / zoom },
+    });
   }
 
   protected zoomBy(factor: number, at?: Point): void {

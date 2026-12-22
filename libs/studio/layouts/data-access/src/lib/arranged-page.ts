@@ -1,15 +1,9 @@
-import {
-  PageConfiguration,
-  Section,
-} from '@marketplace/core/configuration/util';
-import { SLOT_NAMES, planPage } from '@marketplace/core/layout/util';
+import { PageConfiguration, Slots } from '@marketplace/core/configuration/util';
+import { planPage } from '@marketplace/core/layout/util';
 import {
   LayoutBlock,
   PageBlock,
-  PageKind,
 } from '@marketplace/studio/markets/data-access';
-
-type Slots = PageConfiguration['slots'];
 
 /** A page of a market, and how the draft arranges it. */
 export interface ArrangedPage {
@@ -46,21 +40,6 @@ export function nameOfTemplate(
       one.name === name && one.kind !== 'arrangement' && one.kind !== 'frame',
   );
   return same.length > 1 ? `${kind}/${name}` : name;
-}
-
-/** What stood in a place the new kind of page doesn't have joins `main`. */
-export function fitSlots(slots: Slots, kind: PageKind): Slots {
-  const places = SLOT_NAMES[kind];
-  const homeless = Object.entries(slots)
-    .filter(([slot]) => !places.includes(slot))
-    .flatMap(([, sections]) => sections);
-  if (!homeless.length) return slots;
-  const fitting = Object.entries(slots).filter(([slot]) =>
-    places.includes(slot),
-  );
-  const { main = [], ...others }: Record<string, readonly Section[]> =
-    Object.fromEntries(fitting);
-  return { ...others, main: [...main, ...homeless] };
 }
 
 export const countWidgets = (slots: Slots) =>

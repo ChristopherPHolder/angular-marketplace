@@ -10,8 +10,8 @@ import { routes } from './routes';
 describe('routes of insights/conversion', () => {
   it('has a page behind every address', async () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
-      '': 'insights-sales-funnel-page',
-      'drop-off': 'insights-drop-off-page',
+      '': 'core-report-page',
+      'drop-off': 'core-report-page',
     });
   });
 

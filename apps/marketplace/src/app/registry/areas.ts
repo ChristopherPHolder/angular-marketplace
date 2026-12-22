@@ -70,7 +70,7 @@ export const areas: readonly Area[] = [
   },
   {
     path: 'orders',
-    domains: ['history'],
+    domains: ['history', 'returns', 'claims'],
     load: () => import('./areas/orders').then((m) => m.domains),
   },
   {
@@ -94,7 +94,7 @@ export const areas: readonly Area[] = [
   },
   {
     path: 'services',
-    domains: ['finance'],
+    domains: ['overview', 'finance'],
     load: () => import('./areas/services').then((m) => m.domains),
   },
   {
@@ -119,5 +119,18 @@ export const areas: readonly Area[] = [
       'interactions',
     ],
     load: () => import('./areas/studio').then((m) => m.domains),
+  },
+  {
+    path: 'analytics',
+    domains: [
+      'health',
+      'sales',
+      'acquisition',
+      'supply',
+      'seller-performance',
+      'widget-performance',
+      'service-quality',
+    ],
+    load: () => import('./areas/analytics').then((m) => m.domains),
   },
 ];

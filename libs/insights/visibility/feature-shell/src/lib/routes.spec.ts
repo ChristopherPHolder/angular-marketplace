@@ -10,8 +10,8 @@ import { routes } from './routes';
 describe('routes of insights/visibility', () => {
   it('has a page behind every address', async () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
-      '': 'insights-visibility-page',
-      'listing-visibility/:id': 'insights-listing-visibility-page',
+      '': 'core-report-page',
+      'listing-visibility/:id': 'core-report-page',
     });
   });
 

@@ -3,7 +3,7 @@
     {
       "name": "discovery",
       "purpose": "Find something worth looking at",
-      "core": ["editor"],
+      "core": [],
       "domains": [
         {
           "name": "landing",
@@ -49,6 +49,7 @@
         },
         {
           "name": "guides",
+          "needs": ["editor"],
           "pages": ["guide index", "guide", "guide topic"],
           "widgets": ["guide teaser", "related guides"],
           "uses": [],
@@ -482,7 +483,9 @@
           "pages": ["my purchases"],
           "widgets": ["waiting for you", "spending summary"],
           "uses": [],
-          "entities": ["order"]
+          "entities": ["order", "claim", "shipment"],
+          "util": true,
+          "needs": ["modules", "actions"]
         },
         {
           "name": "protection",
@@ -506,43 +509,51 @@
           "pages": ["track delivery", "delivery preferences"],
           "widgets": ["delivery estimate", "pickup points"],
           "uses": [],
-          "entities": ["shipment"]
+          "entities": ["shipment", "order"],
+          "util": true,
+          "needs": ["modules"]
         },
         {
           "name": "returns",
           "pages": ["start a return", "return label"],
           "widgets": ["return eligibility"],
           "uses": [],
-          "entities": ["claim", "order"],
-          "core": ["documents"]
+          "entities": ["claim", "order", "shipment"],
+          "core": ["documents"],
+          "util": true,
+          "needs": ["media", "documents"]
         },
         {
           "name": "refunds",
           "pages": ["refunds", "refund"],
           "widgets": ["refund status"],
           "uses": [],
-          "entities": ["payment", "order"]
+          "entities": ["payment", "order"],
+          "needs": ["modules"]
         },
         {
           "name": "claims",
           "pages": ["claims", "open a claim", "claim"],
           "widgets": ["claim status"],
           "uses": [],
-          "entities": ["claim", "order"]
+          "entities": ["claim", "order"],
+          "util": true,
+          "needs": ["media"]
         },
         {
           "name": "cancellations",
           "pages": ["cancel an order"],
           "widgets": ["cancel button"],
           "uses": ["history"],
-          "entities": ["order"]
+          "entities": ["order"],
+          "needs": ["modules"]
         },
         {
           "name": "invoices",
           "pages": ["invoices", "invoice"],
           "widgets": [],
           "uses": [],
-          "entities": ["invoice"],
+          "entities": ["invoice", "order"],
           "core": ["documents"]
         },
         {
@@ -550,14 +561,19 @@
           "pages": ["handover checklist", "transfer of ownership"],
           "widgets": ["handover status"],
           "uses": ["history"],
-          "entities": ["order"]
+          "entities": ["order"],
+          "core": ["documents"],
+          "needs": ["actions"],
+          "util": true
         },
         {
           "name": "warranties",
           "pages": ["warranties"],
           "widgets": ["warranty status"],
           "uses": [],
-          "entities": ["order"]
+          "entities": ["order", "listing"],
+          "util": true,
+          "needs": ["modules", "actions"]
         }
       ],
       "access": "signed-in",
@@ -891,7 +907,16 @@
           "widgets": ["open service offers"],
           "uses": [],
           "entities": ["quote", "booking", "listing"],
-          "signedInPages": ["my services", "service offer"]
+          "signedInPages": ["my services", "service offer"],
+          "core": ["session"],
+          "needs": [
+            "api",
+            "configuration",
+            "documents",
+            "localization",
+            "modules"
+          ],
+          "parts": ["offer line"]
         },
         {
           "name": "finance",
@@ -1163,6 +1188,7 @@
         },
         {
           "name": "groups",
+          "later": true,
           "pages": ["groups", "group"],
           "widgets": ["group card"],
           "uses": ["members"],
@@ -1188,6 +1214,7 @@
         },
         {
           "name": "experts",
+          "later": true,
           "pages": ["ask an expert", "expert"],
           "widgets": ["expert answer"],
           "uses": ["members"],
@@ -1336,7 +1363,7 @@
           "name": "places",
           "pages": [],
           "uses": [],
-          "entities": ["listing"],
+          "entities": ["listing", "store"],
           "widgets": ["store locator", "branch card"]
         },
         {
@@ -2650,10 +2677,11 @@
           "pages": ["forms", "form builder", "form answers"],
           "widgets": ["form answers today"],
           "uses": [],
-          "entities": ["form"]
+          "entities": ["form", "form-answer"]
         },
         {
           "name": "surveys",
+          "later": true,
           "pages": ["surveys", "survey builder", "survey results"],
           "widgets": [],
           "uses": ["forms"],
@@ -2669,10 +2697,13 @@
           ],
           "widgets": ["media picker"],
           "uses": [],
-          "entities": ["media-asset"]
+          "entities": ["media-asset"],
+          "util": true,
+          "needs": ["media", "editor", "localization"]
         },
         {
           "name": "social-posts",
+          "later": true,
           "pages": ["social posts", "write a social post"],
           "widgets": ["next posts"],
           "uses": ["media"],
@@ -2712,6 +2743,7 @@
         },
         {
           "name": "content-types",
+          "later": true,
           "pages": ["content types", "content type editor"],
           "widgets": [],
           "uses": ["forms"],
@@ -2719,6 +2751,7 @@
         },
         {
           "name": "print",
+          "later": true,
           "pages": ["print layouts", "print editor"],
           "widgets": [],
           "uses": ["media"],
@@ -2777,6 +2810,7 @@
         },
         {
           "name": "contests",
+          "later": true,
           "pages": ["contests", "contest", "set up a contest", "take part"],
           "widgets": ["running contest"],
           "uses": [],
@@ -2792,6 +2826,7 @@
         },
         {
           "name": "partners",
+          "later": true,
           "pages": [
             "partner program",
             "partners",
@@ -2805,6 +2840,7 @@
         },
         {
           "name": "creators",
+          "later": true,
           "pages": ["creators", "creator", "creator brief"],
           "widgets": [],
           "uses": ["partners"],
@@ -2819,6 +2855,7 @@
         },
         {
           "name": "spin-and-win",
+          "later": true,
           "pages": ["games", "game editor"],
           "widgets": ["wheel of offers", "scratch card", "advent calendar"],
           "uses": [],
@@ -2826,6 +2863,7 @@
         },
         {
           "name": "price-comparison",
+          "later": true,
           "pages": ["product feeds", "feed editor", "feed errors"],
           "widgets": ["feed health"],
           "uses": [],
@@ -2833,6 +2871,7 @@
         },
         {
           "name": "brand-kit",
+          "later": true,
           "pages": ["brand kit", "brand guidelines"],
           "widgets": [],
           "uses": [],
@@ -2885,6 +2924,7 @@
         },
         {
           "name": "investors",
+          "later": true,
           "pages": ["investors", "financial reports", "share price"],
           "widgets": ["share price"],
           "uses": [],
@@ -2892,6 +2932,7 @@
         },
         {
           "name": "responsibility",
+          "later": true,
           "pages": ["responsibility", "footprint calculator"],
           "widgets": ["climate progress"],
           "uses": [],
@@ -2899,6 +2940,7 @@
         },
         {
           "name": "product-tour",
+          "later": true,
           "pages": ["product tour", "features", "feature"],
           "widgets": ["feature finder"],
           "uses": [],
@@ -2913,6 +2955,7 @@
         },
         {
           "name": "customers-stories",
+          "later": true,
           "pages": ["customer stories", "customer story"],
           "widgets": ["story of the week"],
           "uses": [],
@@ -2920,6 +2963,7 @@
         },
         {
           "name": "partners",
+          "later": true,
           "pages": ["find a partner", "partner profile"],
           "widgets": [],
           "uses": [],
@@ -2927,6 +2971,7 @@
         },
         {
           "name": "trust",
+          "later": true,
           "pages": ["trust center", "security questions"],
           "widgets": ["service status now"],
           "uses": [],
@@ -2934,6 +2979,7 @@
         },
         {
           "name": "locations",
+          "later": true,
           "pages": ["offices", "office"],
           "widgets": [],
           "uses": [],
@@ -2972,6 +3018,7 @@
         },
         {
           "name": "api-explorer",
+          "later": true,
           "pages": ["api explorer", "endpoint"],
           "widgets": ["try a request"],
           "uses": [],
@@ -3021,6 +3068,7 @@
         },
         {
           "name": "app-review",
+          "later": true,
           "pages": ["apps to review", "app review"],
           "widgets": [],
           "uses": [],
@@ -3029,6 +3077,7 @@
         },
         {
           "name": "sandbox",
+          "later": true,
           "pages": ["sandbox", "test data"],
           "widgets": [],
           "uses": [],
@@ -3036,6 +3085,7 @@
         },
         {
           "name": "widgets-for-websites",
+          "later": true,
           "pages": ["website widgets", "website widget builder"],
           "widgets": [],
           "uses": [],
@@ -3087,6 +3137,7 @@
         },
         {
           "name": "schedules",
+          "later": true,
           "pages": ["schedules", "schedule editor"],
           "widgets": ["next runs"],
           "uses": ["workflows"],
@@ -3094,6 +3145,7 @@
         },
         {
           "name": "decision-tables",
+          "later": true,
           "pages": ["decision tables", "decision table editor"],
           "widgets": [],
           "uses": [],
@@ -3108,6 +3160,7 @@
         },
         {
           "name": "data-flows",
+          "later": true,
           "pages": ["data flows", "data flow editor"],
           "widgets": [],
           "uses": ["connectors"],
@@ -3115,6 +3168,7 @@
         },
         {
           "name": "robots",
+          "later": true,
           "pages": [
             "assistants at work",
             "assistant setup",
@@ -3130,6 +3184,7 @@
     },
     {
       "name": "learning",
+      "later": true,
       "purpose": "Teach sellers, staff and customers",
       "core": [],
       "domains": [
@@ -3211,6 +3266,7 @@
     },
     {
       "name": "documents",
+      "later": true,
       "purpose": "Write, sign and keep contracts and papers",
       "core": [],
       "domains": [
@@ -3294,6 +3350,7 @@
     },
     {
       "name": "live",
+      "later": true,
       "purpose": "Sell and entertain in live shows",
       "core": [],
       "domains": [
@@ -3417,6 +3474,7 @@
         },
         {
           "name": "guest-lists",
+          "later": true,
           "pages": ["guest list", "invite guests"],
           "widgets": [],
           "uses": ["events"],
@@ -3438,6 +3496,7 @@
         },
         {
           "name": "programs",
+          "later": true,
           "pages": ["program", "program editor"],
           "widgets": ["program today"],
           "uses": ["events"],
@@ -3445,6 +3504,7 @@
         },
         {
           "name": "speakers",
+          "later": true,
           "pages": ["speakers", "speaker", "call for talks"],
           "widgets": [],
           "uses": ["events"],
@@ -3452,6 +3512,7 @@
         },
         {
           "name": "crew",
+          "later": true,
           "pages": ["crew plan", "crew briefing"],
           "widgets": [],
           "uses": ["events"],
@@ -3459,6 +3520,7 @@
         },
         {
           "name": "exhibitors",
+          "later": true,
           "pages": ["exhibitors", "exhibitor", "stand planner"],
           "widgets": [],
           "uses": ["halls"],
@@ -3477,6 +3539,7 @@
         },
         {
           "name": "resale",
+          "later": true,
           "pages": ["tickets for resale", "offer my ticket"],
           "widgets": [],
           "uses": ["events"],
@@ -3544,11 +3607,12 @@
           "pages": [
             "listing types",
             "listing type",
+            "listing page",
             "attributes",
             "categories"
           ],
-          "widgets": ["kind preview", "catalog gaps"],
-          "uses": ["markets"],
+          "widgets": ["kind preview", "listing page preview", "catalog gaps"],
+          "uses": ["markets", "layouts"],
           "needs": [
             "catalog",
             "configuration",
@@ -3557,7 +3621,7 @@
             "layout",
             "localization"
           ],
-          "shows": ["markets"],
+          "shows": ["markets", "layouts"],
           "entities": ["category", "listing"]
         },
         {
@@ -4117,11 +4181,13 @@
     },
     {
       "name": "document",
+      "later": true,
       "uses": ["media-asset"],
       "views": ["row"]
     },
     {
       "name": "company",
+      "later": true,
       "uses": ["address"],
       "views": ["row"]
     },
@@ -4208,6 +4274,7 @@
     },
     {
       "name": "shift",
+      "later": true,
       "uses": ["user", "store"],
       "views": ["row"]
     },
@@ -4320,6 +4387,7 @@
     },
     {
       "name": "partner",
+      "later": true,
       "uses": ["user"],
       "views": ["row"]
     },
@@ -4345,16 +4413,19 @@
     },
     {
       "name": "course",
+      "later": true,
       "uses": ["user", "media-asset"],
       "views": ["row", "tile"]
     },
     {
       "name": "course-progress",
+      "later": true,
       "uses": ["course", "user"],
       "views": ["row"]
     },
     {
       "name": "live-show",
+      "later": true,
       "uses": ["user", "media-asset"],
       "views": ["row", "tile"]
     },
@@ -4573,8 +4644,24 @@
       "name": "reporting",
       "group": "page",
       "purpose": "Metrics, date ranges, breakdowns and exports",
-      "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["api", "charts"]
+      "libraries": ["feature", "ui", "data-access", "util", "testing"],
+      "uses": ["api", "charts", "navigation"],
+      "pageUses": [
+        "layout",
+        "seo",
+        "errors",
+        "configuration",
+        "permissions",
+        "actions"
+      ],
+      "pageComponents": [
+        "report page",
+        "controls",
+        "figures",
+        "chart",
+        "numbers",
+        "breakdown"
+      ]
     },
     {
       "name": "activity",
@@ -4604,7 +4691,13 @@
       "group": "page",
       "purpose": "Writing text and content made of blocks, and showing it",
       "libraries": ["ui", "util"],
-      "uses": ["media", "configuration", "localization", "navigation", "widgets"]
+      "uses": [
+        "media",
+        "configuration",
+        "localization",
+        "navigation",
+        "widgets"
+      ]
     },
     {
       "name": "documents",
@@ -4738,11 +4831,13 @@
     "combobox",
     "command-menu",
     "countdown",
+    "data-grid",
     "date-picker",
     "date-range-picker",
     "dialog",
     "diff-view",
     "divider",
+    "drag-drop",
     "drag-list",
     "drawer",
     "dropdown",

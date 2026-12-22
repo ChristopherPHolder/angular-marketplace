@@ -1,0 +1,125 @@
+import {
+  Component,
+  computed,
+  input,
+  model,
+  output,
+  resource,
+} from '@angular/core';
+import { Slots, WidgetPlacement } from '@marketplace/core/configuration/util';
+import { labelOf, toWords } from '@marketplace/core/layout/util';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Button } from '@marketplace/design-system/button';
+import { Drawer } from '@marketplace/design-system/drawer';
+import { FormField } from '@marketplace/design-system/form-field';
+import { Select } from '@marketplace/design-system/select';
+import {
+  PlacementForm,
+  WidgetChoice,
+} from '@marketplace/studio/widget-library/ui';
+import { ArrangementParts } from '../arrangement-parts';
+import {
+  Spot,
+  addWidget,
+  duplicate,
+  remove,
+  replaceWidget,
+  widgetAt,
+} from '../spots';
+
+/** Chooses a widget for a place, then says how it looks there. */
+@Component({
+  selector: 'studio-widget-drawer',
+  imports: [
+    Button,
+    Drawer,
+    FormField,
+    PlacementForm,
+    Select,
+    TextPipe,
+    WidgetChoice,
+  ],
+  templateUrl: './widget-drawer.html',
+  styleUrl: './widget-drawer.scss',
+})
+export class WidgetDrawer {
+  /** What it is about. It is closed without one. */
+  readonly spot = model<Spot>();
+  readonly slots = input.required<Slots>();
+  /** Every place of the template. */
+  readonly places = input.required<readonly string[]>();
+  readonly parts = input.required<ArrangementParts>();
+  readonly changed = output<Slots>();
+
+  protected readonly placement = computed(() => {
+    const spot = this.spot();
+    return spot && widgetAt(this.slots(), spot);
+  });
+  protected readonly block = computed(() => {
+    const placement = this.placement();
+    return this.parts()
+      .widgets()
+      .find(({ name }) => name === placement?.widget);
+  });
+  private readonly read = resource({
+    params: () => {
+      const widget = this.placement()?.widget;
+      return widget === undefined ? undefined : { widget, parts: this.parts() };
+    },
+    // Nothing to choose is an answer too.
+    loader: async ({ params: { widget, parts } }) =>
+      (await parts.settingsOf(widget)) ?? null,
+  });
+  protected readonly settings = computed(() =>
+    this.read.hasValue() ? this.read.value() : undefined,
+  );
+  protected readonly choices = computed(() =>
+    this.spot() && !this.placement() ? this.parts().widgets() : [],
+  );
+  protected readonly heading = computed(() => {
+    const placement = this.placement();
+    if (!placement) return 'Choose a widget';
+    return this.block()?.label ?? labelOf(placement);
+  });
+  protected readonly toWords = toWords;
+
+  /** Its form opens next, because most widgets have something to choose. */
+  protected add(widget: string): void {
+    const spot = this.spot();
+    if (!spot) return;
+    const slots = addWidget(this.slots(), spot, { widget });
+    this.changed.emit(slots);
+    const widgets = slots[spot.slot][spot.section].widgets;
+    this.spot.set({ ...spot, index: widgets.length - 1 });
+  }
+
+  protected change(placement: WidgetPlacement): void {
+    const spot = this.spot();
+    if (spot) this.changed.emit(replaceWidget(this.slots(), spot, placement));
+  }
+
+  protected takeAway(): void {
+    const spot = this.spot();
+    if (spot) this.changed.emit(remove(this.slots(), spot));
+    this.spot.set(undefined);
+  }
+
+  /** The same again behind it, and that one is open next. */
+  protected repeat(): void {
+    const spot = this.spot();
+    if (spot?.index === undefined) return;
+    this.changed.emit(duplicate(this.slots(), spot));
+    this.spot.set({ ...spot, index: spot.index + 1 });
+  }
+
+  /** To the end of the first group there. */
+  protected moveTo(slot: string): void {
+    const spot = this.spot();
+    const placement = this.placement();
+    if (!spot || !placement || slot === spot.slot) return;
+    const target = { slot, section: 0 };
+    const slots = addWidget(remove(this.slots(), spot), target, placement);
+    this.changed.emit(slots);
+    this.spot.set({ ...target, index: slots[slot][0].widgets.length - 1 });
+  }
+}

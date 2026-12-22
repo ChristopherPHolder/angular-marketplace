@@ -1,0 +1,31 @@
+{
+  "name": "analytics-sales-feature-shell",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/analytics/sales/feature-shell/src",
+  "prefix": "analytics",
+  "projectType": "library",
+  "tags": ["layer:area", "type:shell", "scope:analytics"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/analytics/sales/feature-shell/ng-package.json",
+        "tsConfig": "libs/analytics/sales/feature-shell/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/analytics/sales/feature-shell/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

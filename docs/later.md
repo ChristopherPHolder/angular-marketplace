@@ -20,6 +20,7 @@ One domain after the other works best, each with a commit of its own.
 
 | Area                            | Domains | Pages | Widgets |
 | ------------------------------- | ------: | ----: | ------: |
+| [`community`](#community)       |       2 |     4 |       2 |
 | [`warehouse`](#warehouse)       |      10 |    22 |       9 |
 | [`fleet`](#fleet)               |      10 |    22 |       8 |
 | [`stores`](#stores)             |      10 |    21 |       8 |
@@ -32,6 +33,30 @@ One domain after the other works best, each with a commit of its own.
 | [`staff`](#staff)               |      10 |    22 |       8 |
 | [`repairs`](#repairs)           |      10 |    20 |       8 |
 | [`saleroom`](#saleroom)         |      10 |    23 |       8 |
+| [`content`](#content)           |       4 |     9 |       1 |
+| [`marketing`](#marketing)       |       6 |    18 |       6 |
+| [`company-site`](#company-site) |       7 |    16 |       5 |
+| [`developers`](#developers)     |       4 |     8 |       1 |
+| [`automation`](#automation)     |       4 |     9 |       1 |
+| [`learning`](#learning)         |      10 |    21 |       6 |
+| [`documents`](#documents)       |      10 |    24 |       3 |
+| [`live`](#live)                 |      10 |    18 |       5 |
+| [`venues`](#venues)             |       6 |    14 |       1 |
+
+## Community
+
+Meet others with the same interest. 2 of its 5 domains are left out, the others exist.
+
+| Domain    | Pages                 | Widgets       | Needs first |
+| --------- | --------------------- | ------------- | ----------- |
+| `groups`  | groups, group         | group card    | `members`   |
+| `experts` | ask an expert, expert | expert answer | `members`   |
+
+Works with entities that don't wait: `user`, `question`.
+
+Connections that wait for it:
+
+- `listing/questions` shows "expert answer" from `community/experts`
 
 ## Warehouse
 
@@ -80,9 +105,9 @@ Bring it to the customer with vehicles of your own. The whole area is left out.
 | `failed-deliveries` | failed deliveries, try again                        | failed today          | `routes`              |
 | `costs`             | cost per delivery                                   | delivery cost trend   |                       |
 
-Works with entities that don't wait: `shipment`, `user`, `shift`, `task`, `metric`.
+Works with entities that don't wait: `shipment`, `user`, `task`, `metric`.
 
-Needs entities that wait too: `route`, `vehicle`, `delivery-area`.
+Needs entities that wait too: `route`, `shift`, `vehicle`, `delivery-area`.
 
 Connections that wait for it:
 
@@ -133,9 +158,9 @@ Buy what gets sold. The whole area is left out.
 | `agreements`       | supply agreements, supply agreement, add an agreement | agreements that end soon | `suppliers`       |
 | `supplier-quality` | supplier quality                                      | supplier score           | `suppliers`       |
 
-Works with entities that don't wait: `task`, `invoice`, `case`, `document`, `metric`.
+Works with entities that don't wait: `task`, `invoice`, `case`, `metric`.
 
-Needs entities that wait too: `purchase-order`, `supplier`, `supplier-price`, `stock-item`.
+Needs entities that wait too: `purchase-order`, `supplier`, `supplier-price`, `stock-item`, `document`.
 
 Connections that wait for it:
 
@@ -185,7 +210,9 @@ Know customers and look after them. The whole area is left out.
 | `portfolios`   | my customers, hand over customers       |                     | `timelines` |
 | `letters`      | letters, letter, write a letter         |                     | `timelines` |
 
-Works with entities that don't wait: `user`, `task`, `order`, `conversation`, `segment`, `promotion`, `company`, `document`.
+Works with entities that don't wait: `user`, `task`, `order`, `conversation`, `segment`, `promotion`.
+
+Needs entities that wait too: `company`, `document`.
 
 Connections that wait for it:
 
@@ -209,9 +236,9 @@ Know what is owed, paid and left. The whole area is left out.
 | `tax-returns`   | tax returns, tax return             | next tax return    | `ledger`      |
 | `budgets`       | budgets, budget, plan a budget      | budget used        |               |
 
-Works with entities that don't wait: `invoice`, `task`, `document`, `metric`.
+Works with entities that don't wait: `invoice`, `task`, `metric`.
 
-Needs entities that wait too: `ledger-entry`, `bank-transaction`, `ledger-account`, `supplier`, `budget`.
+Needs entities that wait too: `ledger-entry`, `bank-transaction`, `ledger-account`, `supplier`, `document`, `budget`.
 
 Connections that wait for it:
 
@@ -236,9 +263,9 @@ Buy for a company. The whole area is left out.
 | `cost-centers`  | cost centers, edit a cost center                          |                      |                |
 | `spending`      | spending report                                           | spending by team     | `cost-centers` |
 
-Works with entities that don't wait: `company`, `order`, `listing`, `collection`, `price`, `metric`.
+Works with entities that don't wait: `order`, `listing`, `collection`, `price`, `metric`.
 
-Needs entities that wait too: `requisition`, `budget`.
+Needs entities that wait too: `company`, `requisition`, `budget`.
 
 Connections that wait for it:
 
@@ -266,9 +293,9 @@ Keep the rules, and be able to prove it. The whole area is left out.
 | `policies`         | policies, policy, confirm a policy                    | policies to confirm  |             |
 | `audits`           | audits, audit, prepare an audit                       | next audit           | `records`   |
 
-Works with entities that don't wait: `task`, `item`, `case`, `user`, `document`.
+Works with entities that don't wait: `task`, `item`, `case`, `user`.
 
-Needs entities that wait too: `recall`.
+Needs entities that wait too: `recall`, `document`.
 
 Connections that wait for it:
 
@@ -294,9 +321,9 @@ Plan the work and look after the team. The whole area is left out.
 | `colleagues` | colleagues, colleague               | who is here         | `shifts`    |
 | `first-days` | first days, first days plan         | first days progress | `tasks`     |
 
-Works with entities that don't wait: `shift`, `task`, `user`, `document`.
+Works with entities that don't wait: `task`, `user`.
 
-Needs entities that wait too: `time-entry`, `absence`, `training`.
+Needs entities that wait too: `shift`, `time-entry`, `absence`, `training`, `document`.
 
 Connections that wait for it:
 
@@ -359,6 +386,184 @@ Connections that wait for it:
 - `selling/onboarding` starts `consignment.start` in `saleroom/consignments`
 - `purchase/auctions` starts `absentee-bid.start` in `saleroom/absentee-bids`
 - `purchase/auctions` shows "live sale" from `saleroom/live`
+
+## Content
+
+Create, translate and publish what people read and see. 4 of its 14 domains are left out, the others exist.
+
+| Domain          | Pages                                   | Widgets    | Needs first |
+| --------------- | --------------------------------------- | ---------- | ----------- |
+| `surveys`       | surveys, survey builder, survey results |            | `forms`     |
+| `social-posts`  | social posts, write a social post       | next posts | `media`     |
+| `content-types` | content types, content type editor      |            | `forms`     |
+| `print`         | print layouts, print editor             |            | `media`     |
+
+Works with entities that don't wait: `form`, `article`, `media-asset`.
+
+Needs entities that wait too: `document`.
+
+## Marketing
+
+Win customers and bring them back. 6 of its 14 domains are left out, the others exist.
+
+| Domain             | Pages                                                | Widgets                                        | Needs first |
+| ------------------ | ---------------------------------------------------- | ---------------------------------------------- | ----------- |
+| `contests`         | contests, contest, set up a contest, take part       | running contest                                |             |
+| `partners`         | partner program, partners, partner, become a partner | partner link                                   |             |
+| `creators`         | creators, creator, creator brief                     |                                                | `partners`  |
+| `spin-and-win`     | games, game editor                                   | wheel of offers, scratch card, advent calendar |             |
+| `price-comparison` | product feeds, feed editor, feed errors              | feed health                                    |             |
+| `brand-kit`        | brand kit, brand guidelines                          |                                                |             |
+
+Works with entities that don't wait: `marketing-campaign`, `user`, `media-asset`, `promotion`, `listing`, `source-connection`.
+
+Needs entities that wait too: `partner`.
+
+Connections that wait for it:
+
+- `marketing/contests` tells `communication/inbox` about `contest.won`
+- `discovery/landing` shows "running contest" from `marketing/contests`
+
+## Company-site
+
+Tell the world who the company is. 7 of its 14 domains are left out, the others exist.
+
+| Domain              | Pages                                     | Widgets            | Needs first |
+| ------------------- | ----------------------------------------- | ------------------ | ----------- |
+| `investors`         | investors, financial reports, share price | share price        |             |
+| `responsibility`    | responsibility, footprint calculator      | climate progress   |             |
+| `product-tour`      | product tour, features, feature           | feature finder     |             |
+| `customers-stories` | customer stories, customer story          | story of the week  |             |
+| `partners`          | find a partner, partner profile           |                    |             |
+| `trust`             | trust center, security questions          | service status now |             |
+| `locations`         | offices, office                           |                    |             |
+
+Works with entities that don't wait: `metric`, `article`, `store`.
+
+Needs entities that wait too: `document`, `partner`.
+
+## Developers
+
+Build on top of the platform. 4 of its 12 domains are left out, the others exist.
+
+| Domain                 | Pages                                   | Widgets       | Needs first |
+| ---------------------- | --------------------------------------- | ------------- | ----------- |
+| `api-explorer`         | api explorer, endpoint                  | try a request |             |
+| `app-review`           | apps to review, app review              |               |             |
+| `sandbox`              | sandbox, test data                      |               |             |
+| `widgets-for-websites` | website widgets, website widget builder |               |             |
+
+Works with entities that don't wait: `app`, `listing`.
+
+## Automation
+
+Let routine work happen by itself. 4 of its 10 domains are left out, the others exist.
+
+| Domain            | Pages                                                  | Widgets   | Needs first  |
+| ----------------- | ------------------------------------------------------ | --------- | ------------ |
+| `schedules`       | schedules, schedule editor                             | next runs | `workflows`  |
+| `decision-tables` | decision tables, decision table editor                 |           |              |
+| `data-flows`      | data flows, data flow editor                           |           | `connectors` |
+| `robots`          | assistants at work, assistant setup, try the assistant |           |              |
+
+Works with entities that don't wait: `workflow`, `source-connection`.
+
+## Learning
+
+Teach sellers, staff and customers. The whole area is left out.
+
+| Domain          | Pages                                            | Widgets             | Needs first |
+| --------------- | ------------------------------------------------ | ------------------- | ----------- |
+| `home`          | learning home                                    | continue learning   |             |
+| `catalog`       | all courses, course page                         | course tip          |             |
+| `lessons`       | lesson                                           |                     | `catalog`   |
+| `exercises`     | exercise, exercise result                        | question of the day | `lessons`   |
+| `exams`         | exam, exam result                                |                     | `lessons`   |
+| `certificates`  | my certificates, certificate check               |                     |             |
+| `paths`         | learning paths, learning path                    | path progress       | `catalog`   |
+| `webinars`      | webinars, webinar, webinar room                  | next webinar        |             |
+| `course-editor` | course editor, lesson editor, question editor    |                     | `catalog`   |
+| `groups`        | learning groups, learning group, assign a course | overdue courses     |             |
+
+Works with entities that don't wait: `booking`, `media-asset`, `user`.
+
+Needs entities that wait too: `course`, `course-progress`.
+
+Connections that wait for it:
+
+- `learning/exams` tells `learning/certificates` about `course.finished`
+- `selling/overview` shows "continue learning" from `learning/home`
+
+## Documents
+
+Write, sign and keep contracts and papers. The whole area is left out.
+
+| Domain        | Pages                                                   | Widgets                 | Needs first |
+| ------------- | ------------------------------------------------------- | ----------------------- | ----------- |
+| `home`        | documents home                                          | papers to sign          |             |
+| `library`     | documents, document viewer, compare documents           |                         |             |
+| `contracts`   | contracts, contract, contract editor                    | contracts that end soon | `library`   |
+| `clauses`     | clauses, clause editor                                  |                         |             |
+| `templates`   | document templates, template editor, fill in a template |                         | `clauses`   |
+| `signing`     | sign, signing order, signing status                     | waiting for signature   | `library`   |
+| `negotiation` | negotiation, suggest a change                           |                         | `contracts` |
+| `data-rooms`  | data rooms, data room, set up a data room               |                         | `library`   |
+| `scanning`    | scan papers, sort papers                                |                         | `library`   |
+| `labels`      | label layouts, label designer                           |                         |             |
+
+Works with entities that don't wait: `user`, `conversation`.
+
+Needs entities that wait too: `document`, `company`.
+
+Connections that wait for it:
+
+- `documents/signing` tells `documents/contracts` about `document.signed`
+- `purchase/contracts` starts `sign.start` in `documents/signing`
+- `account/profile` shows "papers to sign" from `documents/home`
+
+## Live
+
+Sell and entertain in live shows. The whole area is left out.
+
+| Domain         | Pages                              | Widgets      | Needs first |
+| -------------- | ---------------------------------- | ------------ | ----------- |
+| `home`         | live now                           | live now     |             |
+| `shows`        | shows, show                        | next show    |             |
+| `room`         | watch a show                       |              |             |
+| `replays`      | replays, replay                    | best moments |             |
+| `planning`     | my shows, plan a show, show script |              |             |
+| `control-room` | control room, camera check         |              | `planning`  |
+| `audience`     | audience questions, audience vote  | live vote    |             |
+| `moderation`   | show moderation                    |              |             |
+| `results`      | show results                       | show sales   |             |
+| `hosts`        | hosts, host, become a host         |              |             |
+
+Works with entities that don't wait: `listing`, `question`, `abuse-report`, `metric`, `user`.
+
+Needs entities that wait too: `live-show`.
+
+Connections that wait for it:
+
+- `live/control-room` tells `communication/inbox` about `show.started`
+- `live/room` starts `bag.add` in `purchase/bag`
+- `discovery/landing` shows "live now" from `live/home`
+
+## Venues
+
+Plan events, sell places and let people in. 6 of its 14 domains are left out, the others exist.
+
+| Domain        | Pages                                | Widgets       | Needs first |
+| ------------- | ------------------------------------ | ------------- | ----------- |
+| `guest-lists` | guest list, invite guests            |               | `events`    |
+| `programs`    | program, program editor              | program today | `events`    |
+| `speakers`    | speakers, speaker, call for talks    |               | `events`    |
+| `crew`        | crew plan, crew briefing             |               | `events`    |
+| `exhibitors`  | exhibitors, exhibitor, stand planner |               | `halls`     |
+| `resale`      | tickets for resale, offer my ticket  |               | `events`    |
+
+Works with entities that don't wait: `venue-event`, `user`, `task`, `ticket`, `price`.
+
+Needs entities that wait too: `shift`, `company`.
 
 ## Parts of domains that exist
 

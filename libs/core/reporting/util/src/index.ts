@@ -4,3 +4,6 @@ export * from './lib/csv';
 export * from './lib/date-range';
 export * from './lib/metric-report';
 export * from './lib/metric-format';
+export * from './lib/metrics';
+export * from './lib/report-description';
+export * from './lib/report-points';

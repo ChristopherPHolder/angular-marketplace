@@ -10,11 +10,11 @@ A first plan to get there added components by rule, such as a settings form and 
 
 ## Decision
 
-The app grows by **things people can do**. We aim for about 8,000 components. Without the company behind the shop, the plan has about 7,100.
+The app grows by **things people can do**. The first aim was about 8,000 components. With what waits left out, the plan has about 5,600.
 
-- **Later, the company behind the shop:** `warehouse`, `fleet`, `stores`, `purchasing`, `product-data`, `customers`, `finance`, `business`, `compliance`, `staff`, `repairs` and `saleroom`. They are planned in detail and wait in [Later](../later.md), so that everything around the shop gets finished first.
-- **Content and promotion:** `content` with editors for pages, emails, forms and pictures, `marketing`, `company-site` and `live` shows.
-- **Tools around it:** `developers`, `automation`, `learning`, `documents` and `venues` for events and tickets.
+- **Content and promotion:** `content` with editors for pages, emails, forms and pictures, `marketing` and `company-site`.
+- **Tools around it:** `developers`, `automation`, and `venues` for events and tickets.
+- **Later, products of their own:** the company behind the shop (such as `warehouse`, `finance` and `staff`), `learning`, `live`, `documents`, and parts of the areas above. Many companies buy these or run them as separate apps. They are planned in detail and wait in [Later](../later.md), so that everything around the shop gets finished first.
 - **Pages are complete:** they have what somebody needs who works with them all day, such as an editor with a preview, a planner or a comparison.
 
 The rules stay the same:

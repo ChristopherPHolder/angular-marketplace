@@ -3,7 +3,7 @@ import { pageLayout } from '@marketplace/core/layout/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * What a market sells, and how buyers find it.
+ * What can be sold, what is asked about it, and how people find it.
  * Only for people with `studio.catalog.view`.
  */
 export const routes: Routes = [
@@ -27,6 +27,14 @@ export const routes: Routes = [
         loadComponent: async () =>
           (await import('@marketplace/studio/catalog/feature-listing-type'))
             .ListingTypePage,
+      },
+      {
+        path: 'listing-page',
+        title: 'What a page adds for a kind',
+        resolve: { page: pageLayout('studio/catalog/listing-page') },
+        loadComponent: async () =>
+          (await import('@marketplace/studio/catalog/feature-listing-page'))
+            .ListingPagePage,
       },
       {
         path: 'attributes',

@@ -9,7 +9,7 @@ Every library is listed in [`tools/map/map.json`](../tools/map/map.json). One co
 ```sh
 npm run libraries -- design-system/button   # create what starts with this path
 npm run libraries                           # refresh all: dependencies, tags, TypeScript paths
-npm run libraries -- --check                # change nothing, fail if something is out of step
+npm run libraries -- --check                # change nothing, fail if something is out of step or used by nobody
 ```
 
 It never touches `src` once that exists. It fails when code imports a library that the map doesn't allow. `toolkit` and `design-system` are free to use everywhere above them, so the map doesn't list those imports.

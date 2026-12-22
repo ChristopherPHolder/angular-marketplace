@@ -1,0 +1,31 @@
+<button dsButton type="button" variant="ghost" (click)="isOpen.set(true)">
+  {{ 'Arrange it like another page' | text }}
+</button>
+<ds-dialog
+  [open]="isOpen()"
+  [heading]="'Arrange it like another page' | text"
+  [closeLabel]="'Close' | text"
+  (openChange)="isOpen.set($event)"
+>
+  <ds-form-field [label]="'Page' | text">
+    <select dsSelect [value]="chosen()" (valueChange)="chosen.set($event)">
+      @for (page of others(); track page.block.name) {
+        <option [value]="page.block.name">{{ page.block.label | text }}</option>
+      }
+    </select>
+  </ds-form-field>
+  @if (model(); as page) {
+    <p>
+      {{ 'Everything on this page is replaced. You can take it back.' | text }}
+    </p>
+    <studio-page-outline
+      [places]="placesOf(page)"
+      [slots]="page.configuration?.slots ?? {}"
+    />
+  }
+  <ng-container ngProjectAs="[slot=actions]">
+    <button dsButton type="button" (click)="take()">
+      {{ 'Arrange it like this' | text }}
+    </button>
+  </ng-container>
+</ds-dialog>

@@ -73,7 +73,12 @@
             [heading]="'Nothing can be sold here yet' | text"
           />
         }
-        <p>
+        <p class="links">
+          <a
+            coreMarketLink="studio/catalog/listing-page"
+            [marketLinkParams]="{ kindName: kind()?.name }"
+            >{{ 'What its page shows besides' | text }}</a
+          >
           <a coreMarketLink="studio/catalog">{{
             'All kinds of listings' | text
           }}</a>

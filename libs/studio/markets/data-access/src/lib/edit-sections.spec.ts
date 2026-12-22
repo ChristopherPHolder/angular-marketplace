@@ -23,7 +23,7 @@ describe(editSections, () => {
     draft.edit({ modules: [] });
     expect(editing.isUnsaved()).toBe(true);
 
-    editing.undo();
+    editing.discard();
     expect(draft.unsaved()).toEqual(['name']);
   });
 

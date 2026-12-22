@@ -10,8 +10,8 @@ import { routes } from './routes';
 describe('routes of insights/benchmarks', () => {
   it('has a page behind every address', async () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
-      '': 'insights-compare-with-similar-sellers-page',
-      'price-position': 'insights-price-position-page',
+      '': 'core-report-page',
+      'price-position': 'core-report-page',
     });
   });
 

@@ -1,0 +1,53 @@
+<core-page-layout page="studio/catalog/listing-page"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="What a page adds for a kind"
+      intro="Only listings of this kind show it, among what every listing shows."
+    /><studio-draft-editor
+      [editing]="editing"
+      [ready]="store.isReady() && layouts.isLoaded()"
+      ><ng-template>
+        @if (kind(); as kind) {
+          @if (store.kinds().length > 1) {
+            <ds-form-field class="kind" [label]="'Kind of listing' | text">
+              <select
+                dsSelect
+                [value]="kind.name"
+                (valueChange)="store.open($event)"
+              >
+                @for (one of store.kinds(); track one.name) {
+                  <option [value]="one.name">{{ one.label | text }}</option>
+                }
+              </select>
+            </ds-form-field>
+          }
+          <studio-arrangement-editor
+            [slots]="kind.slots ?? {}"
+            [places]="places"
+            [parts]="parts"
+            [notes]="notes()"
+            [locked]="!editing.canManage()"
+            (changed)="arrange(kind.name, $event)"
+          />
+        } @else {
+          <ds-empty-state
+            icon="tag"
+            [heading]="'Nothing can be sold here yet' | text"
+          />
+        }
+        <p class="links">
+          <a
+            coreMarketLink="studio/catalog/listing-type"
+            [marketLinkParams]="{ kindName: kind()?.name }"
+            >{{ 'What sellers are asked' | text }}</a
+          >
+          <a
+            coreMarketLink="studio/layouts/layout-editor"
+            [marketLinkParams]="{ pageName: everyListing()?.block?.name }"
+            >{{ 'What every listing shows' | text }}</a
+          >
+        </p>
+      </ng-template></studio-draft-editor
+    ></ng-template
+  ></core-page-layout
+>

@@ -2,6 +2,8 @@ import { Comparison, compareWith } from './comparison';
 
 /** One part of a metric, such as the views from one country. */
 export interface BreakdownPart {
+  /** For a part with a page of its own, such as a listing. */
+  readonly id?: string;
   readonly label: string;
   readonly value: number;
   /** In the period before. */

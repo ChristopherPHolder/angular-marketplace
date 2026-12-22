@@ -42,6 +42,7 @@ export const STAFF_PAGES: MarketConfiguration['pages'] = {
       ),
     },
   },
+  'studio/catalog/listing-page': editor('studio/catalog/listing-page-preview'),
   'studio/navigation/menus': editor(WHOLE_DRAFT),
   'studio/navigation/menu-editor': editor(WHOLE_DRAFT),
   'studio/presets/presets': editor('studio/presets/preset-preview'),

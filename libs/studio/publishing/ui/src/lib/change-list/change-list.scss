@@ -32,11 +32,11 @@ ins::before {
   content: '→ ';
 }
 
-li > ins:first-child::before {
+li > ins:only-child::before {
   content: '+ ';
 }
 
-li > del:first-child::before {
+li > del:only-child::before {
   content: '− ';
 }
 

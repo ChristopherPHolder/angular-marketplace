@@ -14,6 +14,7 @@ import {
   LayoutKind,
   OptionsDeclaration,
   SLOT_NAMES,
+  fitSlots,
 } from '@marketplace/core/layout/util';
 import {
   BuildingBlocks,
@@ -26,7 +27,6 @@ import {
   ArrangedPage,
   countWidgets,
   findTemplate,
-  fitSlots,
   nameOfTemplate,
 } from './arranged-page';
 
@@ -172,10 +172,34 @@ export class LayoutsStore {
     const { slots, interactions } = this.configuration();
     const changed: PageConfiguration = {
       template: nameOfTemplate(this.layouts(), template),
-      slots: fitSlots(slots, template.kind as PageKind),
+      slots: fitSlots(slots, SLOT_NAMES[template.kind as PageKind]),
       ...(interactions && { interactions }),
     };
     this.draft.edit({ pages: { ...pages, [page.block.name]: changed } });
+  }
+
+  /** The page looks like another one then. What fits nowhere joins `main`. */
+  arrangeLike(page: string): void {
+    const { template, options, slots } =
+      this.pages().find(({ block }) => block.name === page)?.configuration ??
+      NOTHING_YET;
+    if (!template) return;
+    const kind = findTemplate(this.layouts(), { template, slots })?.kind;
+    const isSameKind = kind === this.kind();
+    this.change(
+      isSameKind
+        ? { template, options, slots }
+        : { slots: fitSlots(slots, this.places()) },
+    );
+  }
+
+  /** As the page starts by itself, without anything the market chose. */
+  startOver(): void {
+    const pages = this.draft.configuration()?.pages;
+    const name = this.page()?.block.name;
+    if (!pages || !name) return;
+    const others = Object.entries(pages).filter(([page]) => page !== name);
+    this.draft.edit({ pages: Object.fromEntries(others) });
   }
 
   chooseFrame(frame: string): void {

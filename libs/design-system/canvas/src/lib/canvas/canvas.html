@@ -34,6 +34,22 @@
       [style.top.px]="mark.top"
       [style.width.px]="mark.width"
       [style.height.px]="mark.height"
+    >
+      @if (mark.resize) {
+        <ds-canvas-grips
+          [label]="labels().resize"
+          [onlyCorners]="mark.keepsRatio"
+          (pulled)="pullAt(mark, $event)"
+        />
+      }
+    </div>
+  }
+  @for (line of lines(); track $index) {
+    <div
+      class="line"
+      [class.across]="line.isAcross"
+      [style.left.px]="line.isAcross ? null : line.at"
+      [style.top.px]="line.isAcross ? line.at : null"
     ></div>
   }
 </div>

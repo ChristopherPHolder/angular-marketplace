@@ -16,7 +16,12 @@ export interface Editing {
   isBusy(): boolean;
   problem(): string | undefined;
   save(): unknown;
-  undo(): void;
+  canStepBack(): boolean;
+  canStepForward(): boolean;
+  stepBack(): void;
+  stepForward(): void;
+  /** Everything that isn't saved. */
+  discard(): void;
   reload(): void;
 }
 
@@ -35,6 +40,12 @@ export interface Editing {
   imports: [Alert, ErrorMessage, NgTemplateOutlet, SaveBar, Skeleton, TextPipe],
   templateUrl: './draft-editor.html',
   styleUrl: './draft-editor.scss',
+  host: {
+    '(document:keydown.control.z)': 'step($event)',
+    '(document:keydown.meta.z)': 'step($event)',
+    '(document:keydown.control.shift.z)': 'step($event)',
+    '(document:keydown.meta.shift.z)': 'step($event)',
+  },
 })
 export class DraftEditor {
   readonly editing = input.required<Editing>();
@@ -42,4 +53,20 @@ export class DraftEditor {
   readonly ready = input(true);
 
   protected readonly fields = contentChild.required(TemplateRef);
+
+  /** A field with text in it takes back what was typed there. */
+  protected step(event: Event): void {
+    const editing = this.editing();
+    const { target } = event;
+    if (!editing.canManage() || editing.isBusy() || isWriting(target)) return;
+    event.preventDefault();
+    if ((event as KeyboardEvent).shiftKey) editing.stepForward();
+    else editing.stepBack();
+  }
 }
+
+const isWriting = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  target.matches(
+    'textarea, [contenteditable], input:not([type=checkbox], [type=radio], [type=range], [type=color])',
+  );

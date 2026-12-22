@@ -11,17 +11,17 @@ This page is written by `npm run map` from [`tools/map/map.json`](../tools/map/m
 ```mermaid
 flowchart TB
   app["<b>App</b><br/>loads the market, knows every area"]
-  subgraph areas["28 areas"]
+  subgraph areas["25 areas"]
     direction LR
     buying["<b>Buying</b><br/>discovery<br/>search<br/>listing<br/>purchase<br/>orders"]
     selling["<b>Selling</b><br/>selling<br/>insights<br/>earnings<br/>advertising"]
-    everyone["<b>For everyone</b><br/>services<br/>account<br/>communication<br/>community<br/>blocks<br/>product<br/>company-site<br/>learning<br/>live"]
+    everyone["<b>For everyone</b><br/>services<br/>account<br/>communication<br/>community<br/>blocks<br/>product<br/>company-site"]
     market["<b>Running a market</b><br/>studio<br/>analytics<br/>operations"]
-    company["<b>Running the company</b><br/>content<br/>marketing<br/>automation<br/>documents<br/>venues"]
+    company["<b>Running the company</b><br/>content<br/>marketing<br/>automation<br/>venues"]
     platform["<b>Running the platform</b><br/>developers<br/>platform"]
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ company ~~~ platform
   end
-  entities["<b>Entities</b><br/>listing, order, user, seller and 50 more"]
+  entities["<b>Entities</b><br/>listing, order, user, seller and 44 more"]
   core["<b>Core</b><br/>configuration, widgets, notifications and 33 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
@@ -41,55 +41,51 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        170 |
 | [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        194 |
 | [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        90 |        225 |
-| [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        77 |        197 |
+| [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        83 |        197 |
 | [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        287 |
-| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        92 |        219 |
+| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        80 |        134 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |        120 |
 | [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        34 |         74 |
-| [`services`](#services)                                     | For everyone         |       8 |      19 |       9 |        67 |        180 |
+| [`services`](#services)                                     | For everyone         |       8 |      19 |       9 |        67 |        178 |
 | [`account`](#account)                                       | For everyone         |      10 |      24 |       9 |        73 |        212 |
 | [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        152 |
-| [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |        114 |
+| [`community`](#community)                                   | For everyone         |       3 |       8 |       3 |        23 |         75 |
 | [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      55 |        85 |         84 |
 | [`product`](#product)                                       | For everyone         |      25 |      31 |      90 |       216 |        425 |
-| [`content`](#content)                                       | Running the company  |      14 |      35 |       7 |        98 |        313 |
-| [`marketing`](#marketing)                                   | Running the company  |      14 |      40 |      11 |       107 |        356 |
-| [`company-site`](#company-site)                             | For everyone         |      14 |      35 |      10 |       101 |        314 |
-| [`developers`](#developers)                                 | Running the platform |      12 |      27 |       6 |        81 |        249 |
-| [`automation`](#automation)                                 | Running the company  |      10 |      23 |       5 |        68 |        210 |
-| [`learning`](#learning)                                     | For everyone         |      10 |      21 |       6 |        67 |        195 |
-| [`documents`](#documents)                                   | Running the company  |      10 |      24 |       3 |        67 |        212 |
-| [`live`](#live)                                             | For everyone         |      10 |      18 |       5 |        63 |        169 |
-| [`venues`](#venues)                                         | Running the company  |      14 |      32 |       4 |        92 |        285 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      48 |      17 |       149 |        446 |
-| [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        72 |        164 |
+| [`content`](#content)                                       | Running the company  |      10 |      26 |       6 |        73 |        233 |
+| [`marketing`](#marketing)                                   | Running the company  |       8 |      22 |       5 |        59 |        196 |
+| [`company-site`](#company-site)                             | For everyone         |       7 |      19 |       5 |        52 |        166 |
+| [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        56 |        176 |
+| [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        42 |        130 |
+| [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        53 |        161 |
+| [`studio`](#studio)                                         | Running a market     |      21 |      49 |      18 |       151 |        454 |
+| [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        63 |        100 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        90 |        264 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        40 |        103 |
-| [Entities](connections.md#entities)                         |                      |      54 |         |         |       268 |        213 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       115 |            |
-| [Core](core.md)                                             |                      |      36 |         |         |       118 |        110 |
+| [Entities](connections.md#entities)                         |                      |      48 |         |         |       238 |        187 |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       109 |            |
+| [Core](core.md)                                             |                      |      36 |         |         |       119 |        116 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
-| Design system                                               |                      |         |         |         |        85 |        255 |
+| Design system                                               |                      |         |         |         |        88 |        264 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |         5 |            |
-| **Total**                                                   |                      | **473** | **613** | **436** | **3,035** |  **7,074** |
+| **Total**                                                   |                      | **404** | **473** | **406** | **2,567** |  **5,640** |
 
-These libraries import each other 33,631 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 28,653 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
-| Type          | Libraries | Holds                                                      |
-| ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       613 | A page, opened by a route                                  |
-| `widget`      |       436 | A self-contained piece that a layout can place on any page |
-| `ui`          |       586 | Presentational components                                  |
-| `data-access` |       408 | State and API calls                                        |
-| `testing`     |       401 | Fakes and sample data for the tests of other libraries     |
-| `shell`       |       301 | A domain's routes                                          |
-| `util`        |       112 | Types and plain functions                                  |
-| `server`      |         4 | The server's own parts, and what an area does there        |
-| `source`      |       115 | Fulfils one contract for one outside system, on the server |
-| `contract`    |        59 | What the app needs from a source, as an interface          |
+| Type          | Libraries | Holds                                                                            |
+| ------------- | --------: | -------------------------------------------------------------------------------- |
+| `feature`     |       453 | A page opened by a route, or a few that always change together                   |
+| `widget`      |       406 | A self-contained piece that a layout can place on any page                       |
+| `ui`          |       520 | Presentational components                                                        |
+| `data-access` |       339 | State and API calls                                                              |
+| `testing`     |       332 | Fakes and sample data for the tests of other libraries                           |
+| `shell`       |       238 | A domain's routes                                                                |
+| `util`        |       113 | Types and plain functions                                                        |
+| `server`      |       113 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `contract`    |        53 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
 
@@ -627,18 +623,12 @@ flowchart LR
   community --- community_forums["<b>forums</b>"]
   community_forums --- community_forums_pages["forums<br/>thread<br/>start a thread"]:::pages
   community_forums_pages --- community_forums_widgets["latest threads"]:::widgets
-  community --- community_groups["<b>groups</b>"]
-  community_groups --- community_groups_pages["groups<br/>group"]:::pages
-  community_groups_pages --- community_groups_widgets["group card"]:::widgets
   community --- community_stories["<b>stories</b>"]
   community_stories --- community_stories_pages["stories<br/>story<br/>write a story"]:::pages
   community_stories_pages --- community_stories_widgets["story strip"]:::widgets
   community --- community_members["<b>members</b>"]
   community_members --- community_members_pages["member<br/>member directory"]:::pages
   community_members_pages --- community_members_widgets["member card"]:::widgets
-  community --- community_experts["<b>experts</b>"]
-  community_experts --- community_experts_pages["ask an expert<br/>expert"]:::pages
-  community_experts_pages --- community_experts_widgets["expert answer"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
@@ -751,14 +741,9 @@ flowchart LR
   content --- content_forms["<b>forms</b>"]
   content_forms --- content_forms_pages["forms<br/>form builder<br/>form answers"]:::pages
   content_forms_pages --- content_forms_widgets["form answers today"]:::widgets
-  content --- content_surveys["<b>surveys</b>"]
-  content_surveys --- content_surveys_pages["surveys<br/>survey builder<br/>survey results"]:::pages
   content --- content_media["<b>media</b>"]
   content_media --- content_media_pages["media<br/>media details<br/>picture editor<br/>video trimmer"]:::pages
   content_media_pages --- content_media_widgets["media picker"]:::widgets
-  content --- content_social-posts["<b>social-posts</b>"]
-  content_social-posts --- content_social-posts_pages["social posts<br/>write a social post"]:::pages
-  content_social-posts_pages --- content_social-posts_widgets["next posts"]:::widgets
   content --- content_calendar["<b>calendar</b>"]
   content_calendar --- content_calendar_pages["content calendar"]:::pages
   content_calendar_pages --- content_calendar_widgets["published this week"]:::widgets
@@ -770,10 +755,6 @@ flowchart LR
   content --- content_search-engines["<b>search-engines</b>"]
   content_search-engines --- content_search-engines_pages["search engine check<br/>page titles<br/>redirects"]:::pages
   content_search-engines_pages --- content_search-engines_widgets["search engine score"]:::widgets
-  content --- content_content-types["<b>content-types</b>"]
-  content_content-types --- content_content-types_pages["content types<br/>content type editor"]:::pages
-  content --- content_print["<b>print</b>"]
-  content_print --- content_print_pages["print layouts<br/>print editor"]:::pages
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
@@ -803,27 +784,11 @@ flowchart LR
   marketing --- marketing_coupons["<b>coupons</b>"]
   marketing_coupons --- marketing_coupons_pages["coupon codes<br/>coupon<br/>create coupons"]:::pages
   marketing_coupons_pages --- marketing_coupons_widgets["coupons used"]:::widgets
-  marketing --- marketing_contests["<b>contests</b>"]
-  marketing_contests --- marketing_contests_pages["contests<br/>contest<br/>set up a contest<br/>take part"]:::pages
-  marketing_contests_pages --- marketing_contests_widgets["running contest"]:::widgets
   marketing --- marketing_launches["<b>launches</b>"]
   marketing_launches --- marketing_launches_pages["product launches<br/>launch room<br/>plan a launch"]:::pages
   marketing_launches_pages --- marketing_launches_widgets["launch countdown"]:::widgets
-  marketing --- marketing_partners["<b>partners</b>"]
-  marketing_partners --- marketing_partners_pages["partner program<br/>partners<br/>partner<br/>become a partner"]:::pages
-  marketing_partners_pages --- marketing_partners_widgets["partner link"]:::widgets
-  marketing --- marketing_creators["<b>creators</b>"]
-  marketing_creators --- marketing_creators_pages["creators<br/>creator<br/>creator brief"]:::pages
   marketing --- marketing_recommendations["<b>recommendations</b>"]
   marketing_recommendations --- marketing_recommendations_pages["recommendation rules<br/>recommendation editor"]:::pages
-  marketing --- marketing_spin-and-win["<b>spin-and-win</b>"]
-  marketing_spin-and-win --- marketing_spin-and-win_pages["games<br/>game editor"]:::pages
-  marketing_spin-and-win_pages --- marketing_spin-and-win_widgets["wheel of offers<br/>scratch card<br/>advent calendar"]:::widgets
-  marketing --- marketing_price-comparison["<b>price-comparison</b>"]
-  marketing_price-comparison --- marketing_price-comparison_pages["product feeds<br/>feed editor<br/>feed errors"]:::pages
-  marketing_price-comparison_pages --- marketing_price-comparison_widgets["feed health"]:::widgets
-  marketing --- marketing_brand-kit["<b>brand-kit</b>"]
-  marketing_brand-kit --- marketing_brand-kit_pages["brand kit<br/>brand guidelines"]:::pages
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
@@ -851,28 +816,9 @@ flowchart LR
   company-site --- company-site_applications["<b>applications</b>"]
   company-site_applications --- company-site_applications_pages["applicants<br/>applicant<br/>hiring board"]:::pages
   company-site_applications_pages --- company-site_applications_widgets["new applicants"]:::widgets
-  company-site --- company-site_investors["<b>investors</b>"]
-  company-site_investors --- company-site_investors_pages["investors<br/>financial reports<br/>share price"]:::pages
-  company-site_investors_pages --- company-site_investors_widgets["share price"]:::widgets
-  company-site --- company-site_responsibility["<b>responsibility</b>"]
-  company-site_responsibility --- company-site_responsibility_pages["responsibility<br/>footprint calculator"]:::pages
-  company-site_responsibility_pages --- company-site_responsibility_widgets["climate progress"]:::widgets
-  company-site --- company-site_product-tour["<b>product-tour</b>"]
-  company-site_product-tour --- company-site_product-tour_pages["product tour<br/>features<br/>feature"]:::pages
-  company-site_product-tour_pages --- company-site_product-tour_widgets["feature finder"]:::widgets
   company-site --- company-site_pricing["<b>pricing</b>"]
   company-site_pricing --- company-site_pricing_pages["pricing<br/>price calculator"]:::pages
   company-site_pricing_pages --- company-site_pricing_widgets["plan advice"]:::widgets
-  company-site --- company-site_customers-stories["<b>customers-stories</b>"]
-  company-site_customers-stories --- company-site_customers-stories_pages["customer stories<br/>customer story"]:::pages
-  company-site_customers-stories_pages --- company-site_customers-stories_widgets["story of the week"]:::widgets
-  company-site --- company-site_partners["<b>partners</b>"]
-  company-site_partners --- company-site_partners_pages["find a partner<br/>partner profile"]:::pages
-  company-site --- company-site_trust["<b>trust</b>"]
-  company-site_trust --- company-site_trust_pages["trust center<br/>security questions"]:::pages
-  company-site_trust_pages --- company-site_trust_widgets["service status now"]:::widgets
-  company-site --- company-site_locations["<b>locations</b>"]
-  company-site_locations --- company-site_locations_pages["offices<br/>office"]:::pages
   company-site --- company-site_contact["<b>contact</b>"]
   company-site_contact --- company-site_contact_pages["contact<br/>talk to sales<br/>book a demo"]:::pages
   classDef pages stroke-width:2px
@@ -893,9 +839,6 @@ flowchart LR
   developers_home_pages --- developers_home_widgets["requests today"]:::widgets
   developers --- developers_docs["<b>docs</b>"]
   developers_docs --- developers_docs_pages["developer guides<br/>developer guide<br/>changelog"]:::pages
-  developers --- developers_api-explorer["<b>api-explorer</b>"]
-  developers_api-explorer --- developers_api-explorer_pages["api explorer<br/>endpoint"]:::pages
-  developers_api-explorer_pages --- developers_api-explorer_widgets["try a request"]:::widgets
   developers --- developers_api-keys["<b>api-keys</b>"]
   developers_api-keys --- developers_api-keys_pages["api keys<br/>create an api key"]:::pages
   developers --- developers_webhooks["<b>webhooks</b>"]
@@ -912,12 +855,6 @@ flowchart LR
   developers --- developers_installed-apps["<b>installed-apps</b>"]
   developers_installed-apps --- developers_installed-apps_pages["installed apps<br/>app settings"]:::pages
   developers_installed-apps_pages --- developers_installed-apps_widgets["app updates"]:::widgets
-  developers --- developers_app-review["<b>app-review</b>"]
-  developers_app-review --- developers_app-review_pages["apps to review<br/>app review"]:::pages
-  developers --- developers_sandbox["<b>sandbox</b>"]
-  developers_sandbox --- developers_sandbox_pages["sandbox<br/>test data"]:::pages
-  developers --- developers_widgets-for-websites["<b>widgets-for-websites</b>"]
-  developers_widgets-for-websites --- developers_widgets-for-websites_pages["website widgets<br/>website widget builder"]:::pages
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
@@ -944,131 +881,9 @@ flowchart LR
   automation --- automation_approvals["<b>approvals</b>"]
   automation_approvals --- automation_approvals_pages["approval chains<br/>approval chain editor<br/>my approvals"]:::pages
   automation_approvals_pages --- automation_approvals_widgets["my approvals"]:::widgets
-  automation --- automation_schedules["<b>schedules</b>"]
-  automation_schedules --- automation_schedules_pages["schedules<br/>schedule editor"]:::pages
-  automation_schedules_pages --- automation_schedules_widgets["next runs"]:::widgets
-  automation --- automation_decision-tables["<b>decision-tables</b>"]
-  automation_decision-tables --- automation_decision-tables_pages["decision tables<br/>decision table editor"]:::pages
   automation --- automation_connectors["<b>connectors</b>"]
   automation_connectors --- automation_connectors_pages["connectors<br/>connector<br/>connect an account"]:::pages
   automation_connectors_pages --- automation_connectors_widgets["connector health"]:::widgets
-  automation --- automation_data-flows["<b>data-flows</b>"]
-  automation_data-flows --- automation_data-flows_pages["data flows<br/>data flow editor"]:::pages
-  automation --- automation_robots["<b>robots</b>"]
-  automation_robots --- automation_robots_pages["assistants at work<br/>assistant setup<br/>try the assistant"]:::pages
-  classDef pages stroke-width:2px
-  classDef widgets stroke-dasharray:4 3
-```
-
-Solid boxes are pages, dashed ones are widgets.
-
-## Learning
-
-Teach sellers, staff and customers.
-
-```mermaid
-flowchart LR
-  learning(["<b>learning</b>"])
-  learning --- learning_home["<b>home</b>"]
-  learning_home --- learning_home_pages["learning home"]:::pages
-  learning_home_pages --- learning_home_widgets["continue learning"]:::widgets
-  learning --- learning_catalog["<b>catalog</b>"]
-  learning_catalog --- learning_catalog_pages["all courses<br/>course page"]:::pages
-  learning_catalog_pages --- learning_catalog_widgets["course tip"]:::widgets
-  learning --- learning_lessons["<b>lessons</b>"]
-  learning_lessons --- learning_lessons_pages["lesson"]:::pages
-  learning --- learning_exercises["<b>exercises</b>"]
-  learning_exercises --- learning_exercises_pages["exercise<br/>exercise result"]:::pages
-  learning_exercises_pages --- learning_exercises_widgets["question of the day"]:::widgets
-  learning --- learning_exams["<b>exams</b>"]
-  learning_exams --- learning_exams_pages["exam<br/>exam result"]:::pages
-  learning --- learning_certificates["<b>certificates</b>"]
-  learning_certificates --- learning_certificates_pages["my certificates<br/>certificate check"]:::pages
-  learning --- learning_paths["<b>paths</b>"]
-  learning_paths --- learning_paths_pages["learning paths<br/>learning path"]:::pages
-  learning_paths_pages --- learning_paths_widgets["path progress"]:::widgets
-  learning --- learning_webinars["<b>webinars</b>"]
-  learning_webinars --- learning_webinars_pages["webinars<br/>webinar<br/>webinar room"]:::pages
-  learning_webinars_pages --- learning_webinars_widgets["next webinar"]:::widgets
-  learning --- learning_course-editor["<b>course-editor</b>"]
-  learning_course-editor --- learning_course-editor_pages["course editor<br/>lesson editor<br/>question editor"]:::pages
-  learning --- learning_groups["<b>groups</b>"]
-  learning_groups --- learning_groups_pages["learning groups<br/>learning group<br/>assign a course"]:::pages
-  learning_groups_pages --- learning_groups_widgets["overdue courses"]:::widgets
-  classDef pages stroke-width:2px
-  classDef widgets stroke-dasharray:4 3
-```
-
-Solid boxes are pages, dashed ones are widgets.
-
-## Documents
-
-Write, sign and keep contracts and papers.
-
-```mermaid
-flowchart LR
-  documents(["<b>documents</b>"])
-  documents --- documents_home["<b>home</b>"]
-  documents_home --- documents_home_pages["documents home"]:::pages
-  documents_home_pages --- documents_home_widgets["papers to sign"]:::widgets
-  documents --- documents_library["<b>library</b>"]
-  documents_library --- documents_library_pages["documents<br/>document viewer<br/>compare documents"]:::pages
-  documents --- documents_contracts["<b>contracts</b>"]
-  documents_contracts --- documents_contracts_pages["contracts<br/>contract<br/>contract editor"]:::pages
-  documents_contracts_pages --- documents_contracts_widgets["contracts that end soon"]:::widgets
-  documents --- documents_clauses["<b>clauses</b>"]
-  documents_clauses --- documents_clauses_pages["clauses<br/>clause editor"]:::pages
-  documents --- documents_templates["<b>templates</b>"]
-  documents_templates --- documents_templates_pages["document templates<br/>template editor<br/>fill in a template"]:::pages
-  documents --- documents_signing["<b>signing</b>"]
-  documents_signing --- documents_signing_pages["sign<br/>signing order<br/>signing status"]:::pages
-  documents_signing_pages --- documents_signing_widgets["waiting for signature"]:::widgets
-  documents --- documents_negotiation["<b>negotiation</b>"]
-  documents_negotiation --- documents_negotiation_pages["negotiation<br/>suggest a change"]:::pages
-  documents --- documents_data-rooms["<b>data-rooms</b>"]
-  documents_data-rooms --- documents_data-rooms_pages["data rooms<br/>data room<br/>set up a data room"]:::pages
-  documents --- documents_scanning["<b>scanning</b>"]
-  documents_scanning --- documents_scanning_pages["scan papers<br/>sort papers"]:::pages
-  documents --- documents_labels["<b>labels</b>"]
-  documents_labels --- documents_labels_pages["label layouts<br/>label designer"]:::pages
-  classDef pages stroke-width:2px
-  classDef widgets stroke-dasharray:4 3
-```
-
-Solid boxes are pages, dashed ones are widgets.
-
-## Live
-
-Sell and entertain in live shows.
-
-```mermaid
-flowchart LR
-  live(["<b>live</b>"])
-  live --- live_home["<b>home</b>"]
-  live_home --- live_home_pages["live now"]:::pages
-  live_home_pages --- live_home_widgets["live now"]:::widgets
-  live --- live_shows["<b>shows</b>"]
-  live_shows --- live_shows_pages["shows<br/>show"]:::pages
-  live_shows_pages --- live_shows_widgets["next show"]:::widgets
-  live --- live_room["<b>room</b>"]
-  live_room --- live_room_pages["watch a show"]:::pages
-  live --- live_replays["<b>replays</b>"]
-  live_replays --- live_replays_pages["replays<br/>replay"]:::pages
-  live_replays_pages --- live_replays_widgets["best moments"]:::widgets
-  live --- live_planning["<b>planning</b>"]
-  live_planning --- live_planning_pages["my shows<br/>plan a show<br/>show script"]:::pages
-  live --- live_control-room["<b>control-room</b>"]
-  live_control-room --- live_control-room_pages["control room<br/>camera check"]:::pages
-  live --- live_audience["<b>audience</b>"]
-  live_audience --- live_audience_pages["audience questions<br/>audience vote"]:::pages
-  live_audience_pages --- live_audience_widgets["live vote"]:::widgets
-  live --- live_moderation["<b>moderation</b>"]
-  live_moderation --- live_moderation_pages["show moderation"]:::pages
-  live --- live_results["<b>results</b>"]
-  live_results --- live_results_pages["show results"]:::pages
-  live_results_pages --- live_results_widgets["show sales"]:::widgets
-  live --- live_hosts["<b>hosts</b>"]
-  live_hosts --- live_hosts_pages["hosts<br/>host<br/>become a host"]:::pages
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
@@ -1094,26 +909,13 @@ flowchart LR
   venues_price-plans_pages --- venues_price-plans_widgets["places left"]:::widgets
   venues --- venues_holds["<b>holds</b>"]
   venues_holds --- venues_holds_pages["held places<br/>hold places"]:::pages
-  venues --- venues_guest-lists["<b>guest-lists</b>"]
-  venues_guest-lists --- venues_guest-lists_pages["guest list<br/>invite guests"]:::pages
   venues --- venues_box-office["<b>box-office</b>"]
   venues_box-office --- venues_box-office_pages["box office<br/>sell at the door"]:::pages
   venues --- venues_entry["<b>entry</b>"]
   venues_entry --- venues_entry_pages["ticket check<br/>entry gates"]:::pages
   venues_entry_pages --- venues_entry_widgets["people inside"]:::widgets
-  venues --- venues_programs["<b>programs</b>"]
-  venues_programs --- venues_programs_pages["program<br/>program editor"]:::pages
-  venues_programs_pages --- venues_programs_widgets["program today"]:::widgets
-  venues --- venues_speakers["<b>speakers</b>"]
-  venues_speakers --- venues_speakers_pages["speakers<br/>speaker<br/>call for talks"]:::pages
-  venues --- venues_crew["<b>crew</b>"]
-  venues_crew --- venues_crew_pages["crew plan<br/>crew briefing"]:::pages
-  venues --- venues_exhibitors["<b>exhibitors</b>"]
-  venues_exhibitors --- venues_exhibitors_pages["exhibitors<br/>exhibitor<br/>stand planner"]:::pages
   venues --- venues_seasons["<b>seasons</b>"]
   venues_seasons --- venues_seasons_pages["season tickets<br/>season ticket<br/>set up a season ticket"]:::pages
-  venues --- venues_resale["<b>resale</b>"]
-  venues_resale --- venues_resale_pages["tickets for resale<br/>offer my ticket"]:::pages
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
@@ -1140,8 +942,8 @@ flowchart LR
   studio_widget-library --- studio_widget-library_pages["widgets<br/>widget options"]:::pages
   studio_widget-library_pages --- studio_widget-library_widgets["widget picker"]:::widgets
   studio --- studio_catalog["<b>catalog</b>"]
-  studio_catalog --- studio_catalog_pages["listing types<br/>listing type<br/>attributes<br/>categories"]:::pages
-  studio_catalog_pages --- studio_catalog_widgets["kind preview<br/>catalog gaps"]:::widgets
+  studio_catalog --- studio_catalog_pages["listing types<br/>listing type<br/>listing page<br/>attributes<br/>categories"]:::pages
+  studio_catalog_pages --- studio_catalog_widgets["kind preview<br/>listing page preview<br/>catalog gaps"]:::widgets
   studio --- studio_navigation["<b>navigation</b>"]
   studio_navigation --- studio_navigation_pages["menus<br/>menu editor"]:::pages
   studio --- studio_texts["<b>texts</b>"]

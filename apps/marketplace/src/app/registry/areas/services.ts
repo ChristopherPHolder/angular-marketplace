@@ -4,6 +4,14 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 
 export const domains: Routes = [
   {
+    path: 'overview',
+    canMatch: [moduleGuard('services/overview')],
+    loadChildren: () =>
+      import('@marketplace/services/overview/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
     path: 'finance',
     canMatch: [moduleGuard('services/finance')],
     loadChildren: () =>

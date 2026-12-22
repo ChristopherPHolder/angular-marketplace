@@ -1,0 +1,8 @@
+.kind {
+  max-inline-size: 24rem;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 4);
+}

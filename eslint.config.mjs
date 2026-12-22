@@ -131,19 +131,10 @@ const depConstraints = [
     ]),
   },
   {
-    sourceTag: 'type:source',
-    onlyDependOnLibsWithTags: tags('type', [
-      'source',
-      'contract',
-      'util',
-      'testing',
-    ]),
-  },
-  {
+    // Sources too. That they know nothing of the rest is up to their layer.
     sourceTag: 'type:server',
     onlyDependOnLibsWithTags: tags('type', [
       'server',
-      'source',
       'contract',
       'util',
       'testing',
@@ -162,7 +153,17 @@ const depConstraints = [
   { sourceTag: 'type:contract', onlyDependOnLibsWithTags: ['type:util'] },
   { sourceTag: 'type:util', onlyDependOnLibsWithTags: ['type:util'] },
   // Only `account` signs people in; everyone else asks `session` and `permissions`.
-  // On the server, sessions are built on it, so this is about the browser.
+  // On the server, `server/session` is built on it. There the areas may use that,
+  // and only what they import themselves counts.
+  ...AREAS.filter((area) => area !== 'account').map((area) => ({
+    allSourceTags: ['layer:server', `scope:${area}`],
+    onlyDependOnLibsWithTags: [
+      `scope:${area}`,
+      'scope:server',
+      ...tags('layer', ['sources', 'entities', 'toolkit']),
+      '/^mechanism:(?!authentication$)/',
+    ],
+  })),
   ...AREAS.filter((area) => area !== 'account').map((area) => ({
     allSourceTags: ['layer:area', `scope:${area}`],
     notDependOnLibsWithTags: ['mechanism:authentication'],

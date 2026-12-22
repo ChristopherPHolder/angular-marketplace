@@ -33,6 +33,13 @@ describe(Texts, () => {
     expect(texts.date('2026-03-09T23:30:00Z')).toBe('09.03.2026');
   });
 
+  it('writes short days, and a range without saying anything twice', () => {
+    const texts = createTexts({ language: 'de' });
+
+    expect(texts.day('2026-11-23')).toBe('23. Nov.');
+    expect(texts.days('2026-11-23', '2026-11-29')).toBe('23. – 29. Nov. 2026');
+  });
+
   it.each([
     [1250, undefined, '1.250'],
     [1250, 'money', '1.250\u00a0€'],

@@ -2,15 +2,21 @@ h2 {
   margin: 0;
   font-size: 1.125rem;
 }
-
-.template p {
+.template p,
+.links {
   display: flex;
   flex-wrap: wrap;
   gap: calc(var(--space) * 4);
   margin-block: calc(var(--space) * 2) calc(var(--space) * 4);
 }
-
 .places {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--space) * 3);
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+  margin-inline-start: calc(var(--space) * -2);
 }

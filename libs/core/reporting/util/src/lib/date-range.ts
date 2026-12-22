@@ -12,7 +12,11 @@ export const RANGE_PRESETS = [
   'last-month',
   'this-year',
 ] as const;
-export type RangePreset = (typeof RANGE_PRESETS)[number];
+/** For forecasts, which begin tomorrow. */
+export const PRESETS_AHEAD = ['next-2-weeks', 'next-6-weeks'] as const;
+export type RangePreset =
+  | (typeof RANGE_PRESETS)[number]
+  | (typeof PRESETS_AHEAD)[number];
 
 /** @param today such as `2026-03-09`, so everyone agrees on which day it is */
 export function rangeOf(preset: RangePreset, today: string): DateRange {
@@ -30,6 +34,10 @@ export function rangeOf(preset: RangePreset, today: string): DateRange {
       return { from: day(year, month - 1, 1), to: day(year, month, 0) };
     case 'this-year':
       return { from: day(year, 1, 1), to: today };
+    case 'next-2-weeks':
+      return { from: addDays(today, 1), to: addDays(today, 14) };
+    case 'next-6-weeks':
+      return { from: addDays(today, 1), to: addDays(today, 42) };
   }
 }
 
@@ -38,7 +46,7 @@ export function presetOf(
   { from, to }: DateRange,
   today: string,
 ): RangePreset | undefined {
-  return RANGE_PRESETS.find((preset) => {
+  return [...RANGE_PRESETS, ...PRESETS_AHEAD].find((preset) => {
     const range = rangeOf(preset, today);
     return range.from === from && range.to === to;
   });
@@ -48,6 +56,16 @@ export function presetOf(
 export function previousRange(range: DateRange): DateRange {
   const to = addDays(range.from, -1);
   return { from: addDays(to, 1 - countDays(range)), to };
+}
+
+/** What numbers are compared with: other days, or other shops on the same days. */
+export type ComparedWith = 'before' | 'last-year' | 'similar';
+
+export function comparedRange(range: DateRange, by: ComparedWith): DateRange {
+  if (by === 'similar') return range;
+  if (by === 'before') return previousRange(range);
+  // 52 weeks, so a Saturday is compared with a Saturday.
+  return { from: addDays(range.from, -364), to: addDays(range.to, -364) };
 }
 
 export function countDays({ from, to }: DateRange): number {

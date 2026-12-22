@@ -1,0 +1,15 @@
+<ng-content />
+@if (carried(); as carried) {
+  @if (carried.at; as at) {
+    <span
+      class="chip"
+      aria-hidden="true"
+      [style.translate]="at.x + 12 + 'px ' + (at.y + 12) + 'px'"
+      >{{ carried.handle.name() }}</span
+    >
+  }
+}
+<p class="hidden" aria-live="assertive">{{ announcement() }}</p>
+@if (helpId(); as id) {
+  <p class="hidden" [id]="id">{{ help() }}</p>
+}

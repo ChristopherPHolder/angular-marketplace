@@ -1,0 +1,31 @@
+{
+  "name": "services-overview-widget-open-service-offers",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/services/overview/widget-open-service-offers/src",
+  "prefix": "services",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:services"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/services/overview/widget-open-service-offers/ng-package.json",
+        "tsConfig": "libs/services/overview/widget-open-service-offers/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/services/overview/widget-open-service-offers/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

@@ -128,7 +128,11 @@ export function drawFunnel(
   const center = (names + width - numbers) / 2;
   const sizeOf = (value: number) =>
     (Math.max(0, value) / first) * (width - numbers - names);
-  const share = (value: number) => `${Math.round((value / first) * 100)}%`;
+  const share = (value: number) => {
+    const percent = (value / first) * 100;
+    // A few people did get there.
+    return percent > 0 && percent < 1 ? '<1%' : `${Math.round(percent)}%`;
+  };
   return {
     marks: steps.map(({ value }, index) => ({
       path: rectPath(

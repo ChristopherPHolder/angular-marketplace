@@ -20,6 +20,7 @@ export const people = {
       'selling.editor.manage',
       'selling.sales.view',
       'selling.promotions.manage',
+      'insights.revenue.view',
     ],
   },
   cleo: {

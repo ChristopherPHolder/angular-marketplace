@@ -89,18 +89,17 @@ flowchart TB
   data-access --> util
 ```
 
-| Type          | Holds                                                               | May use                                      |
-| ------------- | ------------------------------------------------------------------- | -------------------------------------------- |
-| `shell`       | A domain's routes, in a library named `feature-shell`               | `feature`, `data-access`, `util`             |
-| `feature`     | One page                                                            | `ui`, `data-access`, `util`                  |
-| `widget`      | One block a market can place on a page, in all its designs          | `ui`, `data-access`, `util`                  |
-| `ui`          | Components, directives and pipes. Never `HttpClient`                | `ui`, `util`                                 |
-| `data-access` | State, requests and guards                                          | `data-access`, `contract`, `util`            |
-| `contract`    | What a source has to deliver. Only types                            | `util`                                       |
-| `server`      | Routes, sessions and rules on the server. Fastify plugins           | `server`, `source`, `contract`, `util`       |
-| `source`      | An implementation of contracts for one outside system               | `source`, `contract`, `util`                 |
-| `util`        | Types, abstract services and plain functions. For entities: `model` | `util`                                       |
-| `testing`     | Fakes and sample data, for specs                                    | `testing`, `data-access`, `contract`, `util` |
+| Type          | Holds                                                                              | May use                                      |
+| ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------- |
+| `shell`       | A domain's routes, in a library named `feature-shell`                              | `feature`, `data-access`, `util`             |
+| `feature`     | One page, or a few that always change together                                     | `ui`, `data-access`, `util`                  |
+| `widget`      | One block a market can place on a page, in all its designs                         | `ui`, `data-access`, `util`                  |
+| `ui`          | Components, directives and pipes. Never `HttpClient`                               | `ui`, `util`                                 |
+| `data-access` | State, requests and guards                                                         | `data-access`, `contract`, `util`            |
+| `contract`    | What a source has to deliver. Only types                                           | `util`                                       |
+| `server`      | What runs on the server only: Fastify plugins, sessions and rules, and the sources | `server`, `contract`, `util`                 |
+| `util`        | Types, abstract services and plain functions. For entities: `model`                | `util`                                       |
+| `testing`     | Fakes and sample data, for specs                                                   | `testing`, `data-access`, `contract`, `util` |
 
 A feature may not import another feature. Nx's docs differ on this: one page allows it, [another](https://nx.dev/docs/guides/enforce-module-boundaries/tag-multiple-dimensions) doesn't. We take the strict version, because features that import each other can't be lazy-loaded or rebuilt separately.
 
@@ -121,7 +120,7 @@ Every library carries tags in its `project.json`, and ESLint checks each import 
 | `layer:`     | `layer:area`       | Only downward                                                                                     |
 | `scope:`     | `scope:listing`    | Areas don't import each other. `scope:server` are the server's own parts, which know no area      |
 | `type:`      | `type:feature`     | The table above                                                                                   |
-| `mechanism:` | `mechanism:media`  | The part of the core. Only `account` may use `authentication`                                     |
+| `mechanism:` | `mechanism:media`  | The part of the core. Only `account` and the server's own parts may use `authentication`          |
 | `origin:`    | `origin:generated` | Nothing. It says [the generator](../tools/generate/README.md) wrote the code and may overwrite it |
 
 The rules are the `depConstraints` in [`eslint.config.mjs`](../eslint.config.mjs). `nx lint` also fails on:
@@ -149,4 +148,18 @@ Don't use Nx's own generator here: it doesn't know the tags or the plan. [Buildi
 
 ## When to split a library
 
-There is no right number of libraries. [Nx suggests](https://nx.dev/docs/kb/project-size.md) splitting when different teams own the parts, or when unrelated tests keep running. Keep code together when it always changes together. We split finer than most teams would, [on purpose](decisions/0013-size.md).
+There is no right number of libraries. Split when different people own the parts, when unrelated tests keep running, or when visitors shouldn't download both at once. Keep together what always changes together: a list and its detail page can share a feature library, with [one line in the plan](decisions/0026-the-app-is-a-shell.md#pages-that-change-together).
+
+Don't prepare a library for later. `npm run libraries -- --check` fails for one that nobody uses.
+
+## What Nx advises, and where we differ
+
+We follow it in most things: folders by business domain and not by type, a shell per domain, thin apps, tags for scope and type, and [a tag of its own for server code](https://nx.dev/docs/guides/enforce-module-boundaries/tag-multiple-dimensions).
+
+| Nx says                                                                                                                                                                                          | What we do                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "You should not just go and create a library for each component. That's probably too much." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications))         | **We differ.** The design system has a library per component, because this repo measures what incremental builds do with many small libraries                   |
+| The time saved "may not warrant using incremental builds with Esbuild for Angular" ([Incremental builds](https://nx.dev/docs/kb/setup-incremental-builds-angular.md))                            | **We test it.** Every library can be built on its own, and the app can also be [built from source](builds.md#building-from-source), so that we can compare both |
+| "Keep the number of library types low", with four of them as the example ([Dependency rules](https://nx.dev/docs/kb/project-dependency-rules.md))                                                | **We have nine.** Each stops an import that the others would let through, see [decision 26](decisions/0026-the-app-is-a-shell.md#fewer-types-of-library)        |
+| "A common mistake is to think too much about the ideal end goal and prepare things 'just in case'." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications)) | We follow it, with a check for libraries nobody uses. The first version of our plan didn't                                                                      |
+| "Don't split what always changes together." ([Project size](https://nx.dev/docs/kb/project-size.md))                                                                                             | We follow it since pages can share a library. We still split [finer than most teams would](decisions/0013-size.md)                                              |

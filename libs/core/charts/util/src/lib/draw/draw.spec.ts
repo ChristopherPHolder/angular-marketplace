@@ -55,6 +55,23 @@ describe(drawLines, () => {
     expect(spots[0].entries.map(({ color }) => color)).toEqual([...inChart]);
   });
 
+  it('keeps what is only there to compare with in the background', () => {
+    const [lamps, chairs] = sales.series;
+    const { marks } = drawLines(
+      { ...sales, series: [lamps, { ...chairs, isBackground: true }] },
+      canvas,
+    );
+
+    expect(marks[0]).toMatchObject({
+      look: 'line',
+      color: expect.stringContaining('--color-primary'),
+    });
+    expect(marks[1]).toMatchObject({
+      look: 'thin-line',
+      color: 'var(--color-text-muted)',
+    });
+  });
+
   it('has the same numbers in its table', () => {
     expect(drawLines(sales, canvas).table).toEqual({
       columns: ['', 'Lamps', 'Chairs'],

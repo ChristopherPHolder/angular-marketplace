@@ -82,7 +82,8 @@ export class PublishingStore {
         ...SECTION_OWNERS[section],
         section,
         lines: compare(section, before, after, labelOf),
-      }));
+      }))
+      .filter(({ lines }) => lines.length);
   }
 
   /** Back to what people see now, whether it was saved or not. */

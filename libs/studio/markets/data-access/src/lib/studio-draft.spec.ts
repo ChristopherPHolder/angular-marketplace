@@ -8,7 +8,7 @@ import {
   provideMarket,
   useMarket,
 } from '@marketplace/core/configuration/testing';
-import { StudioDraft } from './studio-draft';
+import { Changes, StudioDraft } from './studio-draft';
 
 const published = marketMother.sneakers();
 const { theme } = published;
@@ -35,6 +35,42 @@ describe(StudioDraft, () => {
     draft.edit({ theme: { ...theme, radius: '12px' } });
     expect(draft.isEdited('theme')).toBe(true);
     draft.edit({ theme: { ...theme } });
+
+    expect(draft.isEdited('theme')).toBe(false);
+  });
+
+  it('goes back and forth through the changes of some sections', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    onTestFinished(() => void vi.useRealTimers());
+    const { draft } = await openDraft({ name: 'Saved' });
+    const change = (changes: Changes) => {
+      vi.advanceTimersByTime(1000);
+      draft.edit(changes);
+    };
+    change({ name: 'First' });
+    change({ frame: 'bottom-tabs' });
+    change({ name: 'Second' });
+
+    draft.go('back', 'name');
+    expect(draft.configuration()?.name).toBe('First');
+    draft.go('back', 'name');
+    expect(draft.configuration()?.name).toBe('Saved');
+    expect(draft.unsaved()).toEqual(['frame']);
+    expect(draft.canGo('back', 'name')).toBe(false);
+
+    draft.go('forward', 'name');
+    expect(draft.configuration()?.name).toBe('First');
+    change({ name: 'Third' });
+    expect(draft.canGo('forward', 'name')).toBe(false);
+  });
+
+  it('takes back what a slider changed as one step', async () => {
+    const { draft } = await openDraft();
+    for (const radius of ['1px', '2px', '3px']) {
+      draft.edit({ theme: { ...theme, radius } });
+    }
+
+    draft.go('back', 'theme');
 
     expect(draft.isEdited('theme')).toBe(false);
   });

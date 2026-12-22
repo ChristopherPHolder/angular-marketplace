@@ -4,7 +4,7 @@
   "sourceRoot": "libs/insights/visibility/feature-shell/src",
   "prefix": "insights",
   "projectType": "library",
-  "tags": ["layer:area", "type:shell", "scope:insights", "origin:generated"],
+  "tags": ["layer:area", "type:shell", "scope:insights"],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",

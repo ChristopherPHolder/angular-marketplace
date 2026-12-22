@@ -30,3 +30,9 @@ ds-drag-list {
 small {
   color: var(--color-text-muted);
 }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 4);
+}

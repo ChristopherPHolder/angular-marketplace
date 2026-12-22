@@ -1,0 +1,66 @@
+<core-page-layout
+  page="orders/claims/claim"
+  [context]="{ claimId: id(), orderId: orderId() }"
+>
+  @if (claim.hasValue()) {
+    @let shown = claim.value();
+    <ng-template coreSlot="summary">
+      <a class="back" coreMarketLink="orders/claims">
+        <ds-icon name="arrow-left" [size]="16" />
+        {{ 'Returns and claims' | text }}
+      </a>
+      <div class="names">
+        <h1>{{ shown | claimTitle }}</h1>
+        <entity-claim-label [claim]="shown" />
+      </div>
+      <orders-claim-turn [claim]="shown">
+        @if (shown.decision; as decision) {
+          <p>{{ decision }}</p>
+        }
+      </orders-claim-turn>
+      <orders-claim-answer [claim]="shown" (changed)="claim.set($event)" />
+    </ng-template>
+    <ng-template coreSlot="main">
+      <section>
+        <h2>{{ 'What you told us' | text }}</h2>
+        <p class="words">{{ shown.description }}</p>
+      </section>
+      <orders-claim-evidence [claim]="shown" (changed)="claim.set($event)" />
+    </ng-template>
+    <ng-template coreSlot="side">
+      <dl>
+        <div>
+          <dt>{{ 'Order' | text }}</dt>
+          <dd>
+            <a
+              dsLink
+              [coreMarketLink]="'orders/history/order/' + shown.orderId"
+              >{{ shown.orderName }}</a
+            >
+          </dd>
+        </div>
+        <div>
+          <dt>{{ 'What is wrong' | text }}</dt>
+          <dd>{{ shown.reason | choice: reasons }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'What you asked for' | text }}</dt>
+          <dd>{{ shown.wish | choice: wishes }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'Amount' | text }}</dt>
+          <dd>{{ shown.amount | money }}</dd>
+        </div>
+      </dl>
+      <core-moments [moments]="moments()" />
+    </ng-template>
+  } @else if (claim.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="claim.error()" (retry)="claim.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

@@ -1,0 +1,85 @@
+<button type="button" dsButton (click)="isAccepting.set(true)">
+  {{ 'Say yes' | text }}
+</button>
+<button
+  type="button"
+  dsButton
+  variant="secondary"
+  (click)="isDeclining.set(true)"
+>
+  {{ 'Say no' | text }}
+</button>
+
+<ds-dialog
+  size="small"
+  [heading]="'Say yes to this offer?' | text"
+  [closeLabel]="'Close' | text"
+  [(open)]="isAccepting"
+>
+  @let price = offer().monthly ?? offer().total | money;
+  <p>
+    @if (offer().monthly) {
+      {{
+        '{provider} gets {price} a month from you, {months} times.'
+          | text
+            : {
+                provider: offer().provider,
+                price: price,
+                months: offer().months ?? 0,
+              }
+      }}
+    } @else {
+      {{
+        '{provider} gets {price} from you.'
+          | text: { provider: offer().provider, price: price }
+      }}
+    }
+  </p>
+  @if (sending.problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+  <ng-container slot="actions">
+    <button
+      type="button"
+      dsButton
+      variant="secondary"
+      (click)="isAccepting.set(false)"
+    >
+      {{ 'Not yet' | text }}
+    </button>
+    <button
+      type="button"
+      dsButton
+      [loading]="sending.isBusy()"
+      (click)="accept()"
+    >
+      {{ 'Yes, I agree' | text }}
+    </button>
+  </ng-container>
+</ds-dialog>
+
+<ds-dialog
+  size="small"
+  [heading]="'Why not?' | text"
+  [closeLabel]="'Close' | text"
+  [(open)]="isDeclining"
+>
+  <ds-radio [label]="'Why not?' | text" [(value)]="why">
+    @for (reason of reasons; track reason) {
+      <ds-radio-option [value]="reason">{{ reason | text }}</ds-radio-option>
+    }
+  </ds-radio>
+  @if (sending.problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+  <button
+    slot="actions"
+    type="button"
+    dsButton
+    variant="danger"
+    [loading]="sending.isBusy()"
+    (click)="decline()"
+  >
+    {{ 'Say no to this offer' | text }}
+  </button>
+</ds-dialog>

@@ -7,6 +7,7 @@ import {
   designsOf,
   isAlwaysOn,
   kindOfPage,
+  needsAnId,
   map,
 } from '../map/libraries.mjs';
 
@@ -93,7 +94,7 @@ function pageBlock(area, domain, path, page) {
   const isFirst = told?.pages.keys().next().value === slug(page);
   const does = told?.pages.get(slug(page));
   const kind = kindOfPage(page, path);
-  const needsId = kind === 'detail' || does?.does === 'change';
+  const needsId = needsAnId(kind) || does?.does === 'change';
   const entity = does?.entity ?? told?.entity;
   return {
     name: `${path}/${slug(page)}`,
