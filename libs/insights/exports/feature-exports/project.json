@@ -1,0 +1,31 @@
+{
+  "name": "insights-exports-feature-exports",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/insights/exports/feature-exports/src",
+  "prefix": "insights",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:insights", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/insights/exports/feature-exports/ng-package.json",
+        "tsConfig": "libs/insights/exports/feature-exports/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/insights/exports/feature-exports/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
