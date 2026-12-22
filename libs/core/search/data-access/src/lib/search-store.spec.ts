@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Type, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -6,19 +6,25 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { SearchStore, injectSearch, provideSearch } from './search-store';
+import {
+  SearchStore,
+  injectSearch,
+  provideSearch,
+  provideSharedSearch,
+} from './search-store';
+import { provideMarket } from '@marketplace/core/configuration/testing';
 import { answerSearch } from '@marketplace/core/search/testing';
 
 describe(SearchStore, () => {
   it('starts with the search in the address', async () => {
-    const { store, titles } = await openSearch('/search?q=loft&sort=-rent');
+    const { store, titles } = await openResults('/search?q=loft&sort=-rent');
 
     expect(store.query()).toMatchObject({ text: 'loft', sort: '-rent' });
     await expect.poll(titles).toEqual(['Harbour loft', 'Attic loft']);
   });
 
   it('writes a filter to the address and starts on the first page', async () => {
-    const { store, titles, url } = await openSearch('/search?page=2&view=map');
+    const { store, titles, url } = await openResults('/search?page=2&view=map');
 
     await store.filter({ rent: { max: 800 } });
 
@@ -27,7 +33,7 @@ describe(SearchStore, () => {
   });
 
   it('keeps the words when the filters are cleared', async () => {
-    const { store, url } = await openSearch('/search?q=loft&f.rent=..800');
+    const { store, url } = await openResults('/search?q=loft&f.rent=..800');
 
     await store.clearFilters();
 
@@ -35,7 +41,7 @@ describe(SearchStore, () => {
   });
 
   it('keeps showing the last results while the next load', async () => {
-    const { store, titles, api } = await openSearch('/search?q=garden');
+    const { store, titles, api } = await openResults('/search?q=garden');
     await expect.poll(titles).toEqual(['Garden room']);
 
     api.onGet('search', new Promise(() => undefined));
@@ -46,7 +52,7 @@ describe(SearchStore, () => {
   });
 
   it('can be tried again after a failure', async () => {
-    const { store, titles, api } = await openSearch('/search?q=garden');
+    const { store, titles, api } = await openResults('/search?q=garden');
     api.fail('GET', 'search', 503);
     await store.search('attic');
     await expect.poll(store.error).toMatchObject({ status: 503 });
@@ -64,30 +70,80 @@ describe(SearchStore, () => {
   ];
 
   it('adds what a page always asks for, but not to the address', async () => {
-    const { titles, url } = await openSearch('/cheap?sort=rent');
+    const { titles, url } = await openResults('/cheap?sort=rent');
 
     await expect.poll(titles).toEqual(['Garden room', 'Attic loft']);
     expect(url()).toBe('/cheap?sort=rent');
   });
 
-  async function openSearch(url: string) {
+  it('shows more below what is there', async () => {
+    const { store, api, url } = await openResults('/search?sort=rent');
+    api.onGet('search', answerSearch(homes, { pageSize: 2 }));
+    store.reload();
+    const shown = () => store.shown().items.map(({ title }) => title);
+    await expect.poll(shown).toEqual(['Garden room', 'Attic loft']);
+
+    await store.showMore();
+
+    await expect
+      .poll(shown)
+      .toEqual(['Garden room', 'Attic loft', 'Harbour loft']);
+    expect(url()).toBe('/search?sort=rent&page=2');
+  });
+
+  it('starts over with another search', async () => {
+    const { store } = await openResults('/search?q=garden');
+    const shown = () => store.shown().items.map(({ title }) => title);
+    await expect.poll(shown).toEqual(['Garden room']);
+
+    await store.search('attic');
+
+    await expect.poll(shown).toEqual(['Attic loft']);
+  });
+
+  it('is one search for a page and the widgets on it', async () => {
+    const { page } = await openSearch('/widgets?q=attic', PageWithWidget);
+
+    expect(page.widget().store).toBe(page.store);
+  });
+
+  it('is a search of its own, for all there is, for a widget on any other page', async () => {
+    const { page, api } = await openSearch('/start?q=attic', StartPage);
+
+    await expect
+      .poll(() => page.widget().store.result()?.items)
+      .toMatchObject([{ title: 'Attic loft' }]);
+    expect(api.reads).toHaveLength(1);
+  });
+
+  async function openResults(url: string) {
+    const { page, ...others } = await openSearch(url, ResultsPage);
+    const { store } = page;
+    const titles = () => store.result()?.items.map(({ title }) => title);
+    return { ...others, store, titles };
+  }
+
+  async function openSearch<T>(url: string, type: Type<T>) {
     TestBed.configureTestingModule({
       providers: [
         provideApiClientFake(),
+        provideMarket({ market: 'wheels' }),
         provideRouter([
           { path: 'search', component: ResultsPage },
           { path: 'cheap', component: CheapPage },
+          { path: 'widgets', component: PageWithWidget },
+          { path: 'start', component: StartPage },
         ]),
       ],
     });
     const api = TestBed.inject(ApiClientFake);
     api.onGet('search', answerSearch(homes));
+    api.onGet('markets/wheels/search', answerSearch(homes));
     const harness = await RouterTestingHarness.create();
-    const { store } = await harness.navigateByUrl(url, ResultsPage);
+    const page = await harness.navigateByUrl(url, type);
     return {
       api,
-      store,
-      titles: () => store.result()?.items.map(({ title }) => title),
+      page,
       url: () => TestBed.inject(Router).url,
     };
   }
@@ -110,3 +166,31 @@ class ResultsPage {
   ],
 })
 class CheapPage extends ResultsPage {}
+
+@Component({
+  selector: 'core-search-widget',
+  template: '',
+  providers: [provideSharedSearch()],
+})
+class SearchWidget {
+  readonly store = injectSearch<{ title: string }>();
+}
+
+@Component({
+  selector: 'core-page-with-widget',
+  imports: [SearchWidget],
+  template: '<core-search-widget />',
+  providers: [provideSearch({ path: 'search' })],
+})
+class PageWithWidget extends ResultsPage {
+  readonly widget = viewChild.required(SearchWidget);
+}
+
+@Component({
+  selector: 'core-start-page',
+  imports: [SearchWidget],
+  template: '<core-search-widget />',
+})
+class StartPage {
+  readonly widget = viewChild.required(SearchWidget);
+}
