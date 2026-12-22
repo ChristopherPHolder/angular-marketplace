@@ -58,6 +58,7 @@ export class SchemaForm {
   /** What to start with. Setting it again replaces the answers. */
   readonly value = input<FormValues>({});
   readonly submitLabel = input.required<string>();
+  readonly busyLabel = input('Saving…');
   /** What the backend found. Each disappears once its answer changes. */
   readonly problems = input<readonly FieldProblem[]>([]);
   readonly busy = input(false, { transform: booleanAttribute });

@@ -1,4 +1,5 @@
-<form novalidate (submit)="send($event)">
+<!-- Sent before the app is ready, answers must not end up in the address. -->
+<form method="post" novalidate (submit)="send($event)">
   @if (summary().length) {
     <div #summaryBox class="summary" role="alert" tabindex="-1">
       <p>{{ 'Some answers need another look' | text }}</p>
@@ -27,6 +28,6 @@
   }
 
   <button class="submit" type="submit" [attr.aria-disabled]="busy() || null">
-    {{ (busy() ? 'Saving…' : submitLabel()) | text }}
+    {{ (busy() ? busyLabel() : submitLabel()) | text }}
   </button>
 </form>
