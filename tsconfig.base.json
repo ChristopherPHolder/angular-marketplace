@@ -1318,8 +1318,23 @@
       "@marketplace/layouts/workspace/table": [
         "./libs/layouts/workspace/table/src/index.ts"
       ],
+      "@marketplace/sources/demo/address": [
+        "./libs/sources/demo/address/src/index.ts"
+      ],
+      "@marketplace/sources/demo/client": [
+        "./libs/sources/demo/client/src/index.ts"
+      ],
       "@marketplace/sources/demo/connection": [
         "./libs/sources/demo/connection/src/index.ts"
+      ],
+      "@marketplace/sources/demo/market": [
+        "./libs/sources/demo/market/src/index.ts"
+      ],
+      "@marketplace/sources/demo/seller": [
+        "./libs/sources/demo/seller/src/index.ts"
+      ],
+      "@marketplace/sources/demo/user": [
+        "./libs/sources/demo/user/src/index.ts"
       ],
       "@marketplace/toolkit/collections": [
         "./libs/toolkit/collections/src/index.ts"

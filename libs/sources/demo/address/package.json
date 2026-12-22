@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/sources/demo/address",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/entities/address/contract": "0.0.1",
+    "@marketplace/entities/address/model": "0.0.1",
+    "@marketplace/sources/demo/connection": "0.0.1",
+    "@marketplace/toolkit/geometry": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
