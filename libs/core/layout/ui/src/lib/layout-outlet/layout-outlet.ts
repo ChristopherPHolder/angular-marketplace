@@ -17,10 +17,10 @@ import { ReportFailure } from '@marketplace/core/widgets/ui';
   selector: 'core-layout-outlet',
   imports: [NgComponentOutlet, NgTemplateOutlet, ReportFailure],
   template: `
-    @for (layout of layouts(); track layout) {
+    @for (layout of layouts(); track layout.component) {
       @boundary {
         <ng-container
-          [ngComponentOutlet]="layout"
+          [ngComponentOutlet]="layout.component"
           [ngComponentOutletInputs]="inputs()()"
         />
       }
@@ -62,7 +62,7 @@ export class LayoutOutlet {
 
   /** One or none. A list, so another layout starts without the old one's error. */
   protected readonly layouts = computed(() => {
-    const layout = this.layout();
-    return layout ? [layout] : [];
+    const component = this.layout();
+    return component ? [{ component }] : [];
   });
 }

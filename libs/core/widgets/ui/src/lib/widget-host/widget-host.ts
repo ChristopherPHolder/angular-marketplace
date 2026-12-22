@@ -38,7 +38,7 @@ interface Placed {
   selector: 'core-widget-host',
   imports: [NgComponentOutlet, ReportFailure],
   template: `
-    @for (widget of widgets(); track widget) {
+    @for (widget of widgets(); track widget.injector) {
       @boundary {
         <ng-container
           [ngComponentOutlet]="widget.component"
