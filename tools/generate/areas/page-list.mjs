@@ -158,6 +158,8 @@ function pagePart(at) {
   const base = Object.entries(page.base);
   const listTag = isBrowsing ? 'cards' : 'table';
   const prefix = tag(at);
+  // On a list of orders, the word is taken.
+  const ways = call === 'orders' ? 'waysToSort' : 'orders';
   const settings = [
     `sort: '${sorts[0][0]}'`,
     filters.length &&
@@ -177,7 +179,7 @@ function pagePart(at) {
       `${headingOf(page)}
 <core-list-toolbar
   searchLabel="Search in ${typographic(nameMany(entity))}"
-  [orders]="orders"
+  [orders]="${ways}"
   [text]="address.text()"
   [sort]="address.sort()"
   [total]="${call}.hasValue() ? ${call}.value().total : undefined"
@@ -218,7 +220,7 @@ ${filters.length ? `<${prefix}-filter-bar [filters]="address.filters()" (filters
 ${mayManage(domain) && selects ? mayManage(domain) : ''}
   protected readonly address = injectListAddress({ ${settings.join(', ')} });
   protected readonly ${call} = this.store.${call}(this.address.request);
-  protected readonly orders = ORDERS;
+  protected readonly ${ways} = ORDERS;
 ${
   selects
     ? `
