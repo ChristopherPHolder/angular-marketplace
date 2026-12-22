@@ -8,23 +8,21 @@
         <ng-container [ngTemplateOutlet]="header.content" />
       </div>
     }
-    @if (slots()['navigation']) {
+    @if (slots()['navigation']; as navigation) {
       <button
         dsButton
         iconOnly
         class="opener"
         type="button"
         variant="ghost"
-        [attr.popovertarget]="menuId"
+        [attr.popovertarget]="menuSheet.id()"
         [attr.aria-label]="'Menu' | text"
       >
         <ds-icon name="menu" [size]="20" />
       </button>
-    }
-    @if (slots()['navigation']; as navigation) {
       <nav
+        #menuSheet="dsPhoneSheet"
         dsPhoneSheet="bottom"
-        [id]="menuId"
         [closeLabel]="'Close' | text"
         [attr.aria-label]="'Main menu' | text"
       >

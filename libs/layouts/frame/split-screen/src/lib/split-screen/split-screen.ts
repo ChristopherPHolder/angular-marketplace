@@ -12,8 +12,7 @@ import { PhoneSheet } from '@marketplace/design-system/bottom-sheet';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { SkipLink } from '@marketplace/design-system/link';
-import { UniqueIds } from '@marketplace/toolkit/ids';
-import { DEFAULTS, readOptions } from '../split-screen-options';
+import { SPLIT_SCREEN_OPTIONS } from '../split-screen-options';
 
 /**
  * Two halves that scroll by themselves. Drag the line between them, or move it
@@ -32,16 +31,17 @@ import { DEFAULTS, readOptions } from '../split-screen-options';
 })
 export class SplitScreen {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(SPLIT_SCREEN_OPTIONS.standard, {
+    transform: SPLIT_SCREEN_OPTIONS.read,
+  });
 
-  protected readonly menuId = inject(UniqueIds).next('layout-menu');
   protected readonly share = linkedSignal(() => this.options().share);
   private readonly host =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
-  protected step(event: Event, by: number): void {
+  protected step(event: Event, right: number): void {
     event.preventDefault();
-    this.resize(this.share() + (this.options().asideFirst ? -by : by));
+    this.resize(this.share() + (this.isOnTheLeft() ? right : -right));
   }
 
   protected grab({ target, pointerId }: PointerEvent): void {
@@ -53,7 +53,12 @@ export class SplitScreen {
       return;
     const { left, width } = this.host.getBoundingClientRect();
     const before = ((clientX - left) / width) * 100;
-    this.resize(this.options().asideFirst ? 100 - before : before);
+    this.resize(this.isOnTheLeft() ? before : 100 - before);
+  }
+
+  /** The page, unless the other half comes first or people read from right to left. */
+  private isOnTheLeft(): boolean {
+    return this.options().asideFirst === this.host.matches(':dir(rtl)');
   }
 
   private resize(share: number): void {
