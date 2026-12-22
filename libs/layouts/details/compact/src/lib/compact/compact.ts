@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { DEFAULTS, readOptions } from '../compact-options';
+import { COMPACT_OPTIONS } from '../compact-options';
 
 /**
  * For people who open fifty of these a day: a small picture, the facts and the
@@ -17,5 +17,7 @@ import { DEFAULTS, readOptions } from '../compact-options';
 })
 export class Compact {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(COMPACT_OPTIONS.standard, {
+    transform: COMPACT_OPTIONS.read,
+  });
 }

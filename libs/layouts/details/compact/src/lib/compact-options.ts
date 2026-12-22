@@ -1,19 +1,6 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, oneOf, yesNo } from '@marketplace/core/layout/util';
 
-const THUMBNAILS = ['small', 'medium'] as const;
-
-export interface CompactOptions {
-  readonly unfolded: boolean;
-  readonly thumbnail: (typeof THUMBNAILS)[number];
-}
-
-export const DEFAULTS: CompactOptions = { unfolded: false, thumbnail: 'small' };
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({ unfolded, thumbnail }: Options): CompactOptions {
-  return {
-    unfolded: typeof unfolded === 'boolean' ? unfolded : DEFAULTS.unfolded,
-    thumbnail:
-      THUMBNAILS.find((known) => known === thumbnail) ?? DEFAULTS.thumbnail,
-  };
-}
+export const COMPACT_OPTIONS = defineOptions({
+  unfolded: yesNo(false, 'Start with everything unfolded'),
+  thumbnail: oneOf(['small', 'medium'], 'Size of the pictures'),
+});

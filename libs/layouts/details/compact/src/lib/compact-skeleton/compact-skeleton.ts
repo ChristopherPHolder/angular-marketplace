@@ -1,22 +1,25 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-details-compact-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="media" shape="block" />
-        <ds-skeleton class="summary" shape="block" />
-        <ds-skeleton class="main" shape="block" />
-        <ds-skeleton class="side" shape="block" />
-        <ds-skeleton class="actions" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="
+        'media summary summary' 104px
+        'main main side' 1fr
+        / 104px 1fr 1fr
+      "
+      phone="
+        'media summary' 104px
+        'actions actions' 48px
+        'main main' 1fr
+        / 104px 1fr
+      "
+      [gap]="3"
+      [looks]="{ main: 'rows' }"
+    />
   `,
-  styleUrl: './compact-skeleton.scss',
 })
 export class CompactSkeleton {}
