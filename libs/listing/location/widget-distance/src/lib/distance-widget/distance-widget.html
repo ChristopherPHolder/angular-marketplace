@@ -1,0 +1,83 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!known().length) {
+    <ds-empty-state
+      [heading]="'The seller hasn’t said where it can be brought' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (design !== 'one-line') {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('compact') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-distance-compact
+            [options]="options"
+            [listing]="listing.value()"
+            [answer]="answer()"
+            (asked)="check($event)"
+          />
+        } @placeholder {
+          <listing-distance-skeleton />
+        }
+      }
+      @case ('panel') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-distance-panel
+            [options]="options"
+            [listing]="listing.value()"
+            [answer]="answer()"
+            (asked)="check($event)"
+          />
+        } @placeholder {
+          <listing-distance-skeleton />
+        }
+      }
+      @case ('one-line') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-distance-one-line
+            [options]="options"
+            [listing]="listing.value()"
+            [answer]="answer()"
+            (asked)="check($event)"
+          />
+        } @placeholder {
+          <listing-distance-skeleton />
+        }
+      }
+      @case ('examples') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-distance-examples
+            [options]="options"
+            [listing]="listing.value()"
+            [answer]="answer()"
+            (asked)="check($event)"
+          />
+        } @placeholder {
+          <listing-distance-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-distance-full
+            [options]="options"
+            [listing]="listing.value()"
+            [answer]="answer()"
+            (asked)="check($event)"
+          />
+        } @placeholder {
+          <listing-distance-skeleton />
+        }
+      }
+    }
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <listing-distance-skeleton />
+}

@@ -1,0 +1,3 @@
+# listing-location-widget-map
+
+Decide whether this is the one (location). The "map" widget.
