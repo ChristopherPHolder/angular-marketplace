@@ -5,7 +5,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { SkipLink } from '@marketplace/design-system/link';
-import { DEFAULTS, readOptions } from '../kiosk-options';
+import { KIOSK_OPTIONS } from '../kiosk-options';
 
 /**
  * A screen on a wall or a counter. Nothing leaves its place, and every target is
@@ -20,7 +20,9 @@ import { DEFAULTS, readOptions } from '../kiosk-options';
 })
 export class Kiosk {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(KIOSK_OPTIONS.standard, {
+    transform: KIOSK_OPTIONS.read,
+  });
 
   protected scroll(pane: HTMLElement, pages: number): void {
     pane.scrollBy?.({
