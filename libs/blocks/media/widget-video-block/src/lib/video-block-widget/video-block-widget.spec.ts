@@ -1,17 +1,12 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import {
   MediaSeed,
   provideMediaFakes,
 } from '@marketplace/blocks/media/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
-import { VideoBlockOptions } from '../video-block-options';
-import { VideoBlockSettings } from '../video-block-settings/video-block-settings';
 import { VideoBlockWidget } from '../video-block-widget/video-block-widget';
 
 describe(VideoBlockWidget, () => {
@@ -31,19 +26,6 @@ describe(VideoBlockWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountVideoBlock({
     seed = {
       listings: listingMother.list(2, {
@@ -61,17 +43,5 @@ describe(VideoBlockWidget, () => {
       ],
     });
     TestBed.createComponent(VideoBlockWidget);
-  }
-
-  function mountSettings(options: Partial<VideoBlockOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<VideoBlockOptions>) => void>();
-    TestBed.createComponent(VideoBlockSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

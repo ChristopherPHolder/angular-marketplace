@@ -1,3 +1,3 @@
 export type { SliderHeroOptions } from './lib/slider-hero-options';
 export * from './lib/slider-hero-widget/slider-hero-widget';
-export * from './lib/slider-hero-settings/slider-hero-settings';
+export * from './lib/slider-hero-settings';

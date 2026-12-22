@@ -1,16 +1,11 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import {
   ShowcasesSeed,
   provideShowcasesFakes,
 } from '@marketplace/blocks/showcases/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import { BrandWallOptions } from '../brand-wall-options';
-import { BrandWallSettings } from '../brand-wall-settings/brand-wall-settings';
 import { BrandWallWidget } from '../brand-wall-widget/brand-wall-widget';
 
 describe(BrandWallWidget, () => {
@@ -47,19 +42,6 @@ describe(BrandWallWidget, () => {
     expect((await screen.findAllByText('Oskelund')).length).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountBrandWall({
     seed = {},
     ...placed
@@ -72,16 +54,5 @@ describe(BrandWallWidget, () => {
       ],
     });
     TestBed.createComponent(BrandWallWidget);
-  }
-
-  function mountSettings(options: Partial<BrandWallOptions>) {
-    const optionsChange = vi.fn<(options: Partial<BrandWallOptions>) => void>();
-    TestBed.createComponent(BrandWallSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

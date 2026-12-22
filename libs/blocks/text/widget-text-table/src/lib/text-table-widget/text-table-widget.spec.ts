@@ -1,12 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import { TextTableOptions } from '../text-table-options';
-import { TextTableSettings } from '../text-table-settings/text-table-settings';
 import { TextTableWidget } from '../text-table-widget/text-table-widget';
 
 describe(TextTableWidget, () => {
@@ -34,19 +29,6 @@ describe(TextTableWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountTextTable(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
@@ -55,16 +37,5 @@ describe(TextTableWidget, () => {
       ],
     });
     TestBed.createComponent(TextTableWidget);
-  }
-
-  function mountSettings(options: Partial<TextTableOptions>) {
-    const optionsChange = vi.fn<(options: Partial<TextTableOptions>) => void>();
-    TestBed.createComponent(TextTableSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

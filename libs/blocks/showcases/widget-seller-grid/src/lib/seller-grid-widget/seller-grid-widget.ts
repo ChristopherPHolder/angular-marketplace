@@ -7,12 +7,12 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SellerCard } from '@marketplace/entities/seller/ui';
 import {
   SellerGridOptions,
   readSellerGridOptions,
 } from '../seller-grid-options';
-import { SellerGridSkeleton } from '../seller-grid-skeleton/seller-grid-skeleton';
 
 /** The people and shops behind what is for sale, the best rated first. */
 @Component({
@@ -22,9 +22,9 @@ import { SellerGridSkeleton } from '../seller-grid-skeleton/seller-grid-skeleton
     EmptyState,
     ErrorMessage,
     Link,
+    LoadingState,
     MarketLink,
     SellerCard,
-    SellerGridSkeleton,
     TextPipe,
   ],
   templateUrl: './seller-grid-widget.html',

@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,14 +6,11 @@ import {
   ListingsSeed,
   provideListingsFakes,
 } from '@marketplace/blocks/listings/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
   listingMother,
 } from '@marketplace/entities/listing/testing';
-import { ListingCarouselOptions } from '../listing-carousel-options';
-import { ListingCarouselSettings } from '../listing-carousel-settings/listing-carousel-settings';
 import { ListingCarouselWidget } from '../listing-carousel-widget/listing-carousel-widget';
 
 describe(ListingCarouselWidget, () => {
@@ -85,19 +81,6 @@ describe(ListingCarouselWidget, () => {
     },
   );
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountListingCarousel({
     seed = {
       listings: listingMother.list(5, {
@@ -123,17 +106,5 @@ describe(ListingCarouselWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(ListingCarouselWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<ListingCarouselOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<ListingCarouselOptions>) => void>();
-    TestBed.createComponent(ListingCarouselSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

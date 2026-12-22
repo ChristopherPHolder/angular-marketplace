@@ -4,6 +4,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ListingCarouselCoverflow } from '../listing-carousel-coverflow/listing-carousel-coverflow';
 import { ListingCarouselFullBleed } from '../listing-carousel-full-bleed/listing-carousel-full-bleed';
 import {
@@ -11,7 +12,6 @@ import {
   readListingCarouselOptions,
 } from '../listing-carousel-options';
 import { ListingCarouselPeek } from '../listing-carousel-peek/listing-carousel-peek';
-import { ListingCarouselSkeleton } from '../listing-carousel-skeleton/listing-carousel-skeleton';
 
 /** What each choice of a market means for the list. */
 const SORT = {
@@ -32,7 +32,7 @@ const SORT = {
     ListingCarouselCoverflow,
     ListingCarouselFullBleed,
     ListingCarouselPeek,
-    ListingCarouselSkeleton,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './listing-carousel-widget.html',

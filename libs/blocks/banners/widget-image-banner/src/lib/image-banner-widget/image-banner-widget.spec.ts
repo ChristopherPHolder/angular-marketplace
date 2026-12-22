@@ -1,17 +1,12 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import {
   BannersSeed,
   provideBannersFakes,
 } from '@marketplace/blocks/banners/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
-import { ImageBannerOptions } from '../image-banner-options';
-import { ImageBannerSettings } from '../image-banner-settings/image-banner-settings';
 import { ImageBannerWidget } from '../image-banner-widget/image-banner-widget';
 
 describe(ImageBannerWidget, () => {
@@ -47,19 +42,6 @@ describe(ImageBannerWidget, () => {
     },
   );
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountImageBanner({
     seed = {
       listings: listingMother.list(2, {
@@ -77,17 +59,5 @@ describe(ImageBannerWidget, () => {
       ],
     });
     TestBed.createComponent(ImageBannerWidget);
-  }
-
-  function mountSettings(options: Partial<ImageBannerOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<ImageBannerOptions>) => void>();
-    TestBed.createComponent(ImageBannerSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

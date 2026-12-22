@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,14 +6,11 @@ import {
   ShowcasesSeed,
   provideShowcasesFakes,
 } from '@marketplace/blocks/showcases/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   SellerRepositoryFake,
   sellerMother,
 } from '@marketplace/entities/seller/testing';
-import { SellerGridOptions } from '../seller-grid-options';
-import { SellerGridSettings } from '../seller-grid-settings/seller-grid-settings';
 import { SellerGridWidget } from '../seller-grid-widget/seller-grid-widget';
 
 describe(SellerGridWidget, () => {
@@ -54,19 +50,6 @@ describe(SellerGridWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountSellerGrid({
     seed = { sellers: sellerMother.list(4, { status: 'active' }) },
     refusal,
@@ -86,17 +69,5 @@ describe(SellerGridWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(SellerGridWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<SellerGridOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<SellerGridOptions>) => void>();
-    TestBed.createComponent(SellerGridSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

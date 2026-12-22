@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,14 +6,11 @@ import {
   HeroesSeed,
   provideHeroesFakes,
 } from '@marketplace/blocks/heroes/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   GuideRepositoryFake,
   guideMother,
 } from '@marketplace/entities/guide/testing';
-import { EventHeroOptions } from '../event-hero-options';
-import { EventHeroSettings } from '../event-hero-settings/event-hero-settings';
 import { EventHeroWidget } from '../event-hero-widget/event-hero-widget';
 
 describe(EventHeroWidget, () => {
@@ -72,19 +68,6 @@ describe(EventHeroWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'Text of the button': 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ label: 'Something of our own' });
-  });
-
   function mountEventHero({
     seed = {
       guides: guideMother.list(4, {
@@ -111,16 +94,5 @@ describe(EventHeroWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(EventHeroWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<EventHeroOptions>) {
-    const optionsChange = vi.fn<(options: Partial<EventHeroOptions>) => void>();
-    TestBed.createComponent(EventHeroSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

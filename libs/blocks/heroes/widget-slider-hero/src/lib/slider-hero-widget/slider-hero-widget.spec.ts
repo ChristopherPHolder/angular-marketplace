@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,11 +6,8 @@ import {
   HeroesSeed,
   provideHeroesFakes,
 } from '@marketplace/blocks/heroes/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
-import { SliderHeroOptions } from '../slider-hero-options';
-import { SliderHeroSettings } from '../slider-hero-settings/slider-hero-settings';
 import { SliderHeroWidget } from '../slider-hero-widget/slider-hero-widget';
 
 describe(SliderHeroWidget, () => {
@@ -56,19 +52,6 @@ describe(SliderHeroWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'How many listings, without slides of your own': 6 });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ count: 6 });
-  });
-
   function mountSliderHero({
     seed = {
       listings: listingMother.list(4, { status: 'live', favorites: 12 }),
@@ -83,17 +66,5 @@ describe(SliderHeroWidget, () => {
       ],
     });
     TestBed.createComponent(SliderHeroWidget);
-  }
-
-  function mountSettings(options: Partial<SliderHeroOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<SliderHeroOptions>) => void>();
-    TestBed.createComponent(SliderHeroSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

@@ -4,13 +4,13 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { EditorialHeroMagazine } from '../editorial-hero-magazine/editorial-hero-magazine';
 import {
   EditorialHeroOptions,
   readEditorialHeroOptions,
 } from '../editorial-hero-options';
 import { EditorialHeroPortrait } from '../editorial-hero-portrait/editorial-hero-portrait';
-import { EditorialHeroSkeleton } from '../editorial-hero-skeleton/editorial-hero-skeleton';
 
 /** The newest story of the market, told like the front of a magazine. */
 @Component({
@@ -18,9 +18,9 @@ import { EditorialHeroSkeleton } from '../editorial-hero-skeleton/editorial-hero
   imports: [
     EditorialHeroMagazine,
     EditorialHeroPortrait,
-    EditorialHeroSkeleton,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
   ],
   template: `@if (guides.hasValue()) {
@@ -45,7 +45,7 @@ import { EditorialHeroSkeleton } from '../editorial-hero-skeleton/editorial-hero
         (retry)="guides.reload()"
       />
     } @else {
-      <blocks-editorial-hero-skeleton />
+      <ds-loading-state like="picture" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

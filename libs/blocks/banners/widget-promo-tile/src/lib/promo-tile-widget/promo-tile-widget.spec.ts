@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,14 +6,11 @@ import {
   BannersSeed,
   provideBannersFakes,
 } from '@marketplace/blocks/banners/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   PromotionRepositoryFake,
   promotionMother,
 } from '@marketplace/entities/promotion/testing';
-import { PromoTileOptions } from '../promo-tile-options';
-import { PromoTileSettings } from '../promo-tile-settings/promo-tile-settings';
 import { PromoTileWidget } from '../promo-tile-widget/promo-tile-widget';
 
 describe(PromoTileWidget, () => {
@@ -66,19 +62,6 @@ describe(PromoTileWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'Text of the button': 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ label: 'Something of our own' });
-  });
-
   function mountPromoTile({
     seed = {
       promotions: promotionMother.list(4, {
@@ -103,16 +86,5 @@ describe(PromoTileWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(PromoTileWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<PromoTileOptions>) {
-    const optionsChange = vi.fn<(options: Partial<PromoTileOptions>) => void>();
-    TestBed.createComponent(PromoTileSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

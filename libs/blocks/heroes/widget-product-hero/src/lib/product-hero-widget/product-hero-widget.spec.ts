@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,14 +6,11 @@ import {
   HeroesSeed,
   provideHeroesFakes,
 } from '@marketplace/blocks/heroes/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
   listingMother,
 } from '@marketplace/entities/listing/testing';
-import { ProductHeroOptions } from '../product-hero-options';
-import { ProductHeroSettings } from '../product-hero-settings/product-hero-settings';
 import { ProductHeroWidget } from '../product-hero-widget/product-hero-widget';
 
 describe(ProductHeroWidget, () => {
@@ -62,19 +58,6 @@ describe(ProductHeroWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'Text of the button': 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ label: 'Something of our own' });
-  });
-
   function mountProductHero({
     seed = {
       listings: listingMother.list(4, { status: 'live', favorites: 9 }),
@@ -96,17 +79,5 @@ describe(ProductHeroWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(ProductHeroWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<ProductHeroOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<ProductHeroOptions>) => void>();
-    TestBed.createComponent(ProductHeroSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

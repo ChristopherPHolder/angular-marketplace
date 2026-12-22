@@ -8,9 +8,9 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { GuideTitlePipe } from '@marketplace/entities/guide/ui';
 import { EventHeroOptions, readEventHeroOptions } from '../event-hero-options';
-import { EventHeroSkeleton } from '../event-hero-skeleton/event-hero-skeleton';
 
 /**
  * What happens next, and when: the events of the market that are still to
@@ -21,10 +21,10 @@ import { EventHeroSkeleton } from '../event-hero-skeleton/event-hero-skeleton';
   imports: [
     EmptyState,
     ErrorMessage,
-    EventHeroSkeleton,
     GuideTitlePipe,
     HeroesDayPipe,
     Icon,
+    LoadingState,
     MarketLink,
     MediaImage,
     TextPipe,

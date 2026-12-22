@@ -37,5 +37,5 @@
     (retry)="promotions.reload()"
   />
 } @else {
-  <blocks-promo-tile-skeleton />
+  <ds-loading-state like="picture" [label]="'Loading' | text" />
 }

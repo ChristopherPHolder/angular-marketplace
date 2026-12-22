@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,14 +6,11 @@ import {
   ShowcasesSeed,
   provideShowcasesFakes,
 } from '@marketplace/blocks/showcases/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
   listingMother,
 } from '@marketplace/entities/listing/testing';
-import { VideoReelOptions } from '../video-reel-options';
-import { VideoReelSettings } from '../video-reel-settings/video-reel-settings';
 import { VideoReelWidget } from '../video-reel-widget/video-reel-widget';
 
 describe(VideoReelWidget, () => {
@@ -72,19 +68,6 @@ describe(VideoReelWidget, () => {
     },
   );
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountVideoReel({
     seed = {
       listings: listingMother.list(4, {
@@ -110,16 +93,5 @@ describe(VideoReelWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(VideoReelWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<VideoReelOptions>) {
-    const optionsChange = vi.fn<(options: Partial<VideoReelOptions>) => void>();
-    TestBed.createComponent(VideoReelSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

@@ -25,5 +25,5 @@
     (retry)="sellers.reload()"
   />
 } @else {
-  <blocks-seller-grid-skeleton />
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
 }

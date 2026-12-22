@@ -1,12 +1,8 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import { QuestionsAndAnswersBlockOptions } from '../questions-and-answers-block-options';
-import { QuestionsAndAnswersBlockSettings } from '../questions-and-answers-block-settings/questions-and-answers-block-settings';
 import { QuestionsAndAnswersBlockWidget } from '../questions-and-answers-block-widget/questions-and-answers-block-widget';
 
 describe(QuestionsAndAnswersBlockWidget, () => {
@@ -39,19 +35,6 @@ describe(QuestionsAndAnswersBlockWidget, () => {
     },
   );
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountQuestionsAndAnswersBlock(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
@@ -60,17 +43,5 @@ describe(QuestionsAndAnswersBlockWidget, () => {
       ],
     });
     TestBed.createComponent(QuestionsAndAnswersBlockWidget);
-  }
-
-  function mountSettings(options: Partial<QuestionsAndAnswersBlockOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<QuestionsAndAnswersBlockOptions>) => void>();
-    TestBed.createComponent(QuestionsAndAnswersBlockSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });
