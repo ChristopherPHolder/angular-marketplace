@@ -379,7 +379,7 @@
           "pages": ["make an offer", "offer", "my offers"],
           "widgets": ["offer button", "offer status"],
           "uses": [],
-          "entities": ["offer"],
+          "entities": ["offer", "listing"],
           "access": "signed-in",
           "core": ["processes"]
         },
@@ -408,7 +408,7 @@
           "pages": ["payment methods", "add a payment method"],
           "widgets": ["deposit", "installment picker"],
           "uses": [],
-          "entities": ["payment"],
+          "entities": ["payment", "listing"],
           "access": "signed-in"
         },
         {
@@ -441,7 +441,7 @@
           "pages": ["subscriptions", "subscription"],
           "widgets": ["subscribe and save"],
           "uses": ["payments"],
-          "entities": ["order"],
+          "entities": ["order", "listing"],
           "access": "signed-in"
         },
         {
@@ -2784,6 +2784,12 @@
       "name": "return.start",
       "from": "communication/assistant",
       "to": "orders/returns"
+    },
+    {
+      "via": "action",
+      "name": "sign-in.start",
+      "from": "purchase/auctions",
+      "to": "account/access"
     },
     {
       "via": "action",

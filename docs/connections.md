@@ -227,6 +227,7 @@ How many of the 2,232 libraries depend on these, directly or through others. The
 | report.start     | `listing/details`         | `communication/abuse-reports` |
 | report.start     | `community/forums`        | `communication/abuse-reports` |
 | return.start     | `communication/assistant` | `orders/returns`              |
+| sign-in.start    | `purchase/auctions`       | `account/access`              |
 | sign-in.start    | `purchase/checkout`       | `account/access`              |
 | sign-in.start    | `discovery/saved`         | `account/access`              |
 | boost.start      | `selling/inventory`       | `advertising/boosts`          |
