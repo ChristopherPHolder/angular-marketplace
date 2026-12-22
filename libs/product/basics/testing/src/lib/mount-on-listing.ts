@@ -1,6 +1,7 @@
 import { EnvironmentProviders, Provider, Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { provideFieldRegistryFake } from '@marketplace/core/catalog/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import {
   AttributeDefinition,
@@ -76,6 +77,7 @@ export function mountOnListing(
       ),
       provideListingRepositoryFake(),
       provideBrowserStorageFake(),
+      provideFieldRegistryFake(),
       provideRouter([{ path: '**', children: [] }]),
       provideWidget({
         design,

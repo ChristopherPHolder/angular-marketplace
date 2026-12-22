@@ -8,7 +8,7 @@ import {
   toReadable,
   unitSystemOf,
 } from '@marketplace/toolkit/units';
-import { Amount } from '@marketplace/product/basics/util';
+import { Amount, roughly } from '@marketplace/product/basics/util';
 import { rememberedHere } from './remembered-here';
 
 /** What people write, for what the toolkit counts in. */
@@ -54,11 +54,7 @@ export class MyUnits {
       readable.unit === 'ft' && Math.abs(readable.value) < 3
         ? convert(readable, 'in')
         : readable;
-    const digits = Math.abs(value) < 10 ? 100 : Math.abs(value) < 100 ? 10 : 1;
-    return {
-      value: Math.round(value * digits) / digits,
-      unit: WRITTEN[into] ?? into,
-    };
+    return { value: roughly(value), unit: WRITTEN[into] ?? into };
   }
 }
 

@@ -17,7 +17,8 @@ export function amountIn(
   attribute?: Pick<AttributeDefinition, 'unit' | 'settings'>,
 ): Amount | undefined {
   if (!hasValue(value) || typeof value === 'boolean') return undefined;
-  const number = typeof value === 'string' ? toNumber(value) : numberIn(value);
+  if (typeof value === 'string') return amountInWords(value, attribute?.unit);
+  const number = numberIn(value);
   if (number === undefined) return undefined;
   const { unit, currency } = Object(value) as Record<string, unknown>;
   const written =
@@ -29,6 +30,21 @@ export function amountIn(
           ? '%'
           : attribute?.unit;
   return written ? { value: number, unit: written } : { value: number };
+}
+
+/** A number with a word behind it: `246 kcal`, `45 minutes`, `2.5%`. */
+const NUMBER_AND_UNIT = /^(-?\d+(?:\.\d+)?)\s*([\p{L}%°€$][^\d]*)?$/u;
+
+function amountInWords(words: string, usual?: string): Amount | undefined {
+  const [, number, unit = usual] = NUMBER_AND_UNIT.exec(words.trim()) ?? [];
+  if (number === undefined) return undefined;
+  return unit ? { value: Number(number), unit } : { value: Number(number) };
+}
+
+/** Every digit people can use, and none they can't: 2.35, 12.4, 1240. */
+export function roughly(value: number): number {
+  const digits = Math.abs(value) < 10 ? 100 : Math.abs(value) < 100 ? 10 : 1;
+  return Math.round(value * digits) / digits;
 }
 
 /** For what stands in a cell of a table: `1200`, `4.5`. Anything else is no number. */
