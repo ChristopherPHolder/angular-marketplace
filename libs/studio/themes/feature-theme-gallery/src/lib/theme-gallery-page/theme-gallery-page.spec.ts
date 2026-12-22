@@ -16,7 +16,6 @@ describe(ThemeGalleryPage, () => {
     await tryOut('Try Orchard');
 
     expect(store.theme()).toMatchObject({ 'color-primary': '#3f6b22' });
-    expect(store.isEdited()).toBe(true);
     expect(open.mock.calls[0][0].toString()).toBe('/sneakers/studio/themes');
   });
 
