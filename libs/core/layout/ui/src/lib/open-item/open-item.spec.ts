@@ -46,6 +46,18 @@ describe(OpenItem, () => {
       .toEqual(['map core-only-desktop', 'story core-only-phone']);
   });
 
+  it('lets people choose where there is more than one', async () => {
+    mountItems(MAP_ON_DESKTOP.slice(0, 2));
+    const nav = await screen.findByRole('navigation');
+    expect(nav.className).toBe('core-only-desktop');
+
+    TestBed.resetTestingModule();
+    mountItems(EVERYWHERE.slice(0, 1));
+
+    await expect.poll(getOpen).toEqual(['story']);
+    expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
   it('never opens what a phone does not have', async () => {
     usePhone();
     mountItems(MAP_ON_DESKTOP);
@@ -106,6 +118,9 @@ function mountItems(
         <li [hidden]="!shown" [coreOnly]="shown?.only">{{ item.id }}</li>
       }
     </ul>
+    @if (open.several(); as several) {
+      <nav [coreOnly]="several.only"></nav>
+    }
     @if (open.has(-1); as back) {
       <button [coreOnly]="back.only" (click)="open.move(-1)">Back</button>
     }

@@ -16,6 +16,13 @@ export type Openable = Pick<LayoutSlot, 'only'> & { readonly id: string };
 /** On which screen something is shown, for `coreOnly`. */
 export type Shown = Pick<LayoutSlot, 'only'>;
 
+/** What one kind of screen has, and which of it is open. */
+interface Here<T> {
+  readonly screen: (typeof SCREENS)[number];
+  readonly items: readonly T[];
+  readonly index: number;
+}
+
 const SCREENS = ['phone', 'desktop'] as const;
 
 /**
@@ -46,8 +53,7 @@ export class OpenItem<T extends Openable> {
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly chosen = linkedSignal(() => this.startWith());
-  /** What each kind of screen has, and which of those is open. */
-  private readonly screens = computed(() =>
+  private readonly screens = computed((): readonly Here<T>[] =>
     SCREENS.map((screen) => {
       const items = this.items().filter(({ only }) => !only || only === screen);
       const index = items.findIndex(({ id }) => id === this.chosen());
@@ -67,12 +73,17 @@ export class OpenItem<T extends Openable> {
 
   /** Whether it is open, and if so on which screen. */
   shows(item: T): Shown | undefined {
-    return this.on((one) => one === item);
+    return this.on(({ items, index }) => items[index] === item);
   }
 
   /** Whether there is one after the open one, or before it with -1. */
   has(step: 1 | -1): Shown | undefined {
-    return this.on((one) => one !== undefined, step);
+    return this.on(({ items, index }) => items[index + step] !== undefined);
+  }
+
+  /** Whether there is anything to choose from. */
+  several(): Shown | undefined {
+    return this.on(({ items }) => items.length > 1);
   }
 
   open(item: T): void {
@@ -98,18 +109,13 @@ export class OpenItem<T extends Openable> {
     if (items.length) this.open(items[index]);
   }
 
-  private here() {
+  private here(): Here<T> {
     const isPhone = this.window?.matchMedia?.('(width < 48rem)').matches;
     return this.screens()[isPhone ? 0 : 1];
   }
 
-  private on(
-    matches: (item: T | undefined) => boolean,
-    step = 0,
-  ): Shown | undefined {
-    const found = this.screens().filter(({ items, index }) =>
-      matches(items[index + step]),
-    );
+  private on(matches: (here: Here<T>) => boolean): Shown | undefined {
+    const found = this.screens().filter(matches);
     if (!found.length) return undefined;
     return { only: found.length === 1 ? found[0].screen : undefined };
   }
