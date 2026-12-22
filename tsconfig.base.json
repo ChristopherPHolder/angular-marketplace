@@ -107,10 +107,10 @@
       "@marketplace/core/layout/data-access": [
         "./libs/core/layout/data-access/src/index.ts"
       ],
-      "@marketplace/core/layout/ui": ["./libs/core/layout/ui/src/index.ts"],
       "@marketplace/core/layout/testing": [
         "./libs/core/layout/testing/src/index.ts"
       ],
+      "@marketplace/core/layout/ui": ["./libs/core/layout/ui/src/index.ts"],
       "@marketplace/core/layout/util": ["./libs/core/layout/util/src/index.ts"],
       "@marketplace/core/localization/contract": [
         "./libs/core/localization/contract/src/index.ts"
