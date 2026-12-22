@@ -41,12 +41,30 @@ const get = async (path, headers = {}) => {
   };
 };
 
+// One of every kind that visitors may see, with data in all of them.
 for (const path of [
   '/',
+  '/encore-row',
+  '/lot-and-linden',
+  '/stockroom',
   '/solestead/sign-in',
+  '/solestead/search/results?q=runner&sort=-price',
+  '/wohnhafen/search/map-search',
+  '/tierra-y-motor/search/wanted',
   '/solestead/listing/details/demo:85',
-  '/wohnhafen/sign-in',
   '/wohnhafen/listing/sellers/seller-directory',
+  '/solestead/listing/sellers/demo:43',
+  '/solestead/listing/reviews',
+  '/tierra-y-motor/discovery/categories',
+  '/tierra-y-motor/discovery/categories/category/demo:1',
+  '/solestead/discovery/collections',
+  '/learnwright/discovery/collections/collection/content-system:sel-11',
+  '/learnwright/discovery/guides',
+  '/learnwright/discovery/guides/guide/content-system:art-32',
+  '/solestead/discovery/deals',
+  '/encore-row/discovery/events',
+  '/solestead/discovery/compare',
+  '/solestead/purchase/bag',
 ]) {
   test(`${path} is the same for every device, so one copy serves all`, async () => {
     const onPhone = await get(path, { 'user-agent': PHONE });
