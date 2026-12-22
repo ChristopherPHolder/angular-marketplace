@@ -1,6 +1,6 @@
 /** Writes `sources/demo/<entity>` from `demo-entities.mjs` and the entity's own description. */
 import { entityOf } from '../entities.mjs';
-import { camel, pascal } from '../names.mjs';
+import { pascal } from '../names.mjs';
 import { DEMO_ENTITIES } from './demo-entities.mjs';
 
 const NOTHING = {
@@ -154,7 +154,7 @@ export function ${source}(
 const KNOWN_NAMES = { 'user demo:1': 'Ada Field', 'user demo:2': 'Milo Brandt', 'user demo:3': 'Noor Vale', 'seller demo:1': 'Harbour Supply' };
 
 function specFile({ entity, own, source, references }) {
-  const { name, typeName, plural, label, labelMany, statuses } = entity;
+  const { name, typeName, labelMany, statuses } = entity;
   const { draft, expects = {}, few } = own;
   const start = statuses?.find(({ value }) => value === (own.begin?.status?.replaceAll("'", '') ?? statuses[0].value));
   const refused = statuses?.find(({ value }) => value !== start.value && !start.next.includes(value));
