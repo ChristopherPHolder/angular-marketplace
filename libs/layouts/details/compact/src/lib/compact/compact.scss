@@ -3,6 +3,8 @@
 }
 
 :host {
+  --reading-margin: 0;
+
   display: block;
   --thumbnail: 104px;
   padding: calc(var(--space) * 3);
