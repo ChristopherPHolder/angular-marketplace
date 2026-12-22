@@ -9,6 +9,23 @@
 
 <ds-switch
   labelFirst
+  [checked]="isColoured()"
+  (checkedChange)="setOwn({ coloured: $event || undefined })"
+>
+  {{ 'In colours from green to red, as on an energy label' | text }}
+</ds-switch>
+@if (isColoured()) {
+  <ds-form-field [label]="'Scale on the label' | text">
+    <select
+      dsSelect
+      [options]="scales()"
+      [value]="current()"
+      (valueChange)="use($event)"
+    ></select>
+  </ds-form-field>
+}
+<ds-switch
+  labelFirst
   [checked]="settings().required ?? false"
   (checkedChange)="change({ required: $event })"
 >

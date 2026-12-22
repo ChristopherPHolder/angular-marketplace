@@ -1,0 +1,39 @@
+@if (isColoured()) {
+  <div role="radiogroup" [attr.aria-label]="'The lowest class' | text">
+    @for (grade of scale(); track grade) {
+      <label>
+        <input
+          type="radio"
+          [name]="name"
+          [checked]="grade === worst()"
+          [attr.aria-label]="
+            ($first ? '{grade}' : '{grade} or better') | text: { grade }
+          "
+          (change)="choose(grade)"
+        />
+        <field-grade-step [grade]="grade" [scale]="scale()" />
+      </label>
+    }
+  </div>
+  @if (worst()) {
+    <button dsButton type="button" variant="ghost" (click)="choose('')">
+      {{ 'Any class' | text }}
+    </button>
+  }
+} @else {
+  <ds-radio
+    [label]="attribute().label | text"
+    [value]="worst()"
+    (valueChange)="choose($event)"
+  >
+    <ds-radio-option value="">{{ 'Any' | text }}</ds-radio-option>
+    @for (grade of scale().slice(0, -1); track grade) {
+      <ds-radio-option [value]="grade">
+        {{
+          ($first ? '{grade}' : '{grade} or better')
+            | text: { grade: (grade | text) }
+        }}
+      </ds-radio-option>
+    }
+  </ds-radio>
+}

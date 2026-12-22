@@ -142,7 +142,9 @@ export const secondSitting: MarketDefinition = {
           }),
           attribute('height', 'Height', 'measurement', { unit: 'cm' }),
           attribute('colour', 'Colour', 'colour', { filter: 'list' }),
-          attribute('energy', 'Energy class', 'energy-class'),
+          attribute('energy', 'Energy class', 'grade', {
+            settings: { coloured: true },
+          }),
           attribute('works', 'Works', 'yes-or-no', {
             filter: 'yes-no',
             onCard: true,

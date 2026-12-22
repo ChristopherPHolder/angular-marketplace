@@ -2138,7 +2138,6 @@ export const blocks: Blocks = {
     { value: 'company', label: 'Company' },
     { value: 'brand', label: 'Brand' },
     { value: 'age-range', label: 'Age range' },
-    { value: 'energy-class', label: 'Energy class' },
     { value: 'material-mix', label: 'Material mix' },
     { value: 'nutrition-table', label: 'Nutrition table' },
     { value: 'coordinates', label: 'Coordinates' },

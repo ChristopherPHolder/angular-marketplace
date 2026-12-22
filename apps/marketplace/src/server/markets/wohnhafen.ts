@@ -95,7 +95,8 @@ export const wohnhafen: MarketDefinition = {
             filter: 'yes-no',
             group: 'Gebäude',
           }),
-          attribute('energy', 'Energieklasse', 'energy-class', {
+          attribute('energy', 'Energieklasse', 'grade', {
+            settings: { coloured: true },
             options: ENERGY,
             filter: 'list',
             group: 'Energie',
@@ -155,7 +156,8 @@ export const wohnhafen: MarketDefinition = {
             filter: 'range',
             group: 'Gebäude',
           }),
-          attribute('energy', 'Energieklasse', 'energy-class', {
+          attribute('energy', 'Energieklasse', 'grade', {
+            settings: { coloured: true },
             options: ENERGY,
             filter: 'list',
             group: 'Energie',

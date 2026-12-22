@@ -173,9 +173,14 @@ const MAKERS: Readonly<Record<string, Maker>> = {
   size: (chance, attribute) =>
     chance.pick(optionsOf(attribute, ['XS', 'S', 'M', 'L', 'XL'])),
   grade: (chance, attribute, { language }) =>
-    chance.pick(optionsOf(attribute, WORDS[language].grades)),
-  'energy-class': (chance, attribute) =>
-    chance.pick(optionsOf(attribute, ['A', 'B', 'C', 'D', 'E'])),
+    chance.pick(
+      optionsOf(
+        attribute,
+        attribute.settings?.['coloured']
+          ? ['A', 'B', 'C', 'D', 'E']
+          : WORDS[language].grades,
+      ),
+    ),
   brand: (_, attribute, { brand }) => ({ name: brand }),
   company: (chance) => ({ name: shopName(chance.between(1, 20)) }),
   person: (chance, { label }) => ({

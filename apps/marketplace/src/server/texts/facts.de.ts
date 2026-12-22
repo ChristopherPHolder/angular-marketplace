@@ -43,12 +43,11 @@ export const facts: Readonly<Record<string, string>> = {
   'The best there is': 'Besser geht es nicht',
   'The lowest one': 'Die niedrigste Stufe',
   '{grade} or better': '{grade} oder besser',
-  '{letter} or better': '{letter} oder besser',
   'Any class': 'Jede Klasse',
   'The lowest class': 'Die niedrigste Klasse',
   'Look for it on the label': 'Steht auf dem Etikett',
-  'Energy class {own}, on a scale from {best} to {worst}':
-    'Energieklasse {own}, auf einer Skala von {best} bis {worst}',
+  '{name} {own}, on a scale from {best} to {worst}':
+    '{name} {own}, auf einer Skala von {best} bis {worst}',
   'No {thing}': 'Ohne {thing}',
   // Days and times
   Mon: 'Mo',

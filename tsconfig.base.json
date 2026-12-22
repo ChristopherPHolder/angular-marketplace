@@ -1334,9 +1334,6 @@
       "@marketplace/fields/email-address": [
         "./libs/fields/email-address/src/index.ts"
       ],
-      "@marketplace/fields/energy-class": [
-        "./libs/fields/energy-class/src/index.ts"
-      ],
       "@marketplace/fields/file": ["./libs/fields/file/src/index.ts"],
       "@marketplace/fields/grade": ["./libs/fields/grade/src/index.ts"],
       "@marketplace/fields/image": ["./libs/fields/image/src/index.ts"],

@@ -64,7 +64,7 @@ const SHAPES: readonly (readonly [
   ['single-choice', { options: ['Gas', 'Wood'] }, from('Gas', 'Wood')],
   ['size', { options: ['38', '39'] }, from('38', '39')],
   ['grade', { options: ['A', 'B'] }, from('A', 'B')],
-  ['energy-class', { options: ['A+', 'B'] }, from('A\\+', 'B')],
+  ['grade', { settings: { coloured: true } }, expect.stringMatching(/^[A-E]$/)],
   ['multiple-choice', { options: ['Lift'] }, ['Lift']],
   ['colour', { options: ['Navy'] }, 'Navy'],
   [

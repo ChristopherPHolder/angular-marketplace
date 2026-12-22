@@ -1,9 +1,9 @@
 import { Component, computed, input } from '@angular/core';
 
-/** One class as on the label: green for the best, red for the worst. */
+/** One step of a scale, as on energy labels: green for the best, red for the worst. */
 @Component({
-  selector: 'field-energy-letter',
-  template: '{{ letter() }}',
+  selector: 'field-grade-step',
+  template: '{{ grade() }}',
   styles: `
     :host {
       display: inline-block;
@@ -52,14 +52,14 @@ import { Component, computed, input } from '@angular/core';
   `,
   host: { '[class.low]': 'depth() > 0.5', '[style.--share]': 'share()' },
 })
-export class EnergyLetter {
-  readonly letter = input.required<string>();
-  /** All classes from best to worst. */
+export class GradeStep {
+  readonly grade = input.required<string>();
+  /** All grades from best to worst. */
   readonly scale = input.required<readonly string[]>();
 
   /** From 0 for the best to 1 for the worst. */
   protected readonly depth = computed(() => {
-    const place = this.scale().indexOf(this.letter());
+    const place = this.scale().indexOf(this.grade());
     return Math.max(0, place) / Math.max(1, this.scale().length - 1);
   });
   /** How far it is through its half of the colors. */

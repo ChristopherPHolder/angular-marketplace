@@ -855,39 +855,6 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'energy-class',
-    load: {
-      display: () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassFilter,
-        ),
-      'form-input': () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassSettings,
-        ),
-    },
-  },
-  {
     type: 'material-mix',
     load: {
       display: () =>

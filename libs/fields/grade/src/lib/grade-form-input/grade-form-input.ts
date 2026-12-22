@@ -2,35 +2,14 @@ import { Component, computed, input, output } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Radio, RadioOption } from '@marketplace/design-system/radio';
-import { readGrade, scaleOf } from '../grade';
+import { Select, SelectOption } from '@marketplace/design-system/select';
+import { hasColours, readGrade, scaleOf } from '../grade';
 
 /** Grade in the sell form. */
 @Component({
   selector: 'field-grade-form-input',
-  imports: [Radio, RadioOption, TextPipe],
-  template: `
-    <ds-radio
-      appearance="card"
-      [label]="attribute().label | text"
-      [required]="attribute().required ?? false"
-      [value]="value() ?? ''"
-      (valueChange)="valueChange.emit($event)"
-    >
-      @for (grade of scale(); track grade) {
-        <ds-radio-option
-          [value]="grade"
-          [description]="
-            $first
-              ? ('The best there is' | text)
-              : $last
-                ? ('The lowest one' | text)
-                : undefined
-          "
-          >{{ grade | text }}</ds-radio-option
-        >
-      }
-    </ds-radio>
-  `,
+  imports: [Radio, RadioOption, Select, TextPipe],
+  templateUrl: './grade-form-input.html',
 })
 export class GradeFormInput {
   readonly attribute = input.required<AttributeDefinition>();
@@ -39,5 +18,11 @@ export class GradeFormInput {
   });
   readonly valueChange = output<string | undefined>();
 
+  protected readonly isColoured = computed(() =>
+    hasColours(this.attribute().settings),
+  );
   protected readonly scale = computed(() => scaleOf(this.attribute()));
+  protected readonly classes = computed<readonly SelectOption[]>(() =>
+    this.scale().map((grade) => ({ value: grade, label: grade })),
+  );
 }
