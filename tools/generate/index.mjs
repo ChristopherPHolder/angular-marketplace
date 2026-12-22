@@ -71,7 +71,8 @@ for (const library of plan.values()) {
 
 if (skipped.length) console.log(`No generator yet for ${skipped.join(', ')}`);
 console.log(`${written} libraries generated`);
-writeTexts(touched);
+// What a source says is data, not something to translate.
+writeTexts([...touched].filter((folder) => folder !== 'sources'));
 await import('../libraries/sync.mjs');
 
 /** An empty `index.ts` from `npm run libraries` counts as new. */
