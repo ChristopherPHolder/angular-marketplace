@@ -45,16 +45,16 @@ export class LocationStore {
     return computed(() => (page.hasValue() ? page.value()?.total : undefined));
   }
 
-  async create(draft: AddressDraft): Promise<Address> {
-    const created = await this.repository.create(draft);
+  async add(draft: AddressDraft): Promise<Address> {
+    const address = await this.repository.create(draft);
     this.refresh();
-    return created;
+    return address;
   }
 
   async change(id: string, changes: Partial<AddressDraft>): Promise<Address> {
-    const changed = await this.repository.change(id, changes);
+    const address = await this.repository.change(id, changes);
     this.refresh();
-    return changed;
+    return address;
   }
 
   async remove(ids: Iterable<string>): Promise<void> {

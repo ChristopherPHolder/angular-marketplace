@@ -1,26 +1,24 @@
 <core-page-layout page="listing/location/listing-map" [context]="context()">
   <ng-template coreSlot="main">
-    <header class="intro">
-      <h1>{{ 'Listing map' | text }}</h1>
-      <p>
-        {{
-          'Where it is, and what is around it. The exact address comes after you agree.'
-            | text
-        }}
-      </p>
-    </header>
+    <core-page-heading
+      heading="Listing map"
+      intro="Where it is, and what is around it. The exact address comes after you agree."
+    />
     @if (listing.hasValue()) {
       @if (listing.value(); as shown) {
         <listing-listing-map-page-main-section [listing]="shown" />
         <listing-listing-map-page-figures [listing]="shown" />
       }
     } @else if (listing.error()) {
-      <core-error-message
+      <core-load-failure
+        [error]="listing.error()"
         message="We couldn’t load the map"
         (retry)="listing.reload()"
       />
     } @else if (listingId()) {
-      <listing-listing-map-page-skeleton />
+      <ds-skeleton-group [label]="'Loading' | text"
+        ><ds-skeleton shape="block" height="28rem"
+      /></ds-skeleton-group>
     } @else {
       <ds-empty-state icon="map" [heading]="'Choose something first' | text">
         <p>

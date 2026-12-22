@@ -1,11 +1,12 @@
 import { Component, input } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-import { Address, addressTitle } from '@marketplace/entities/address/model';
+import { Address } from '@marketplace/entities/address/model';
+import { AddressTitlePipe } from '@marketplace/entities/address/ui';
 
 /** How many addresses there are, and which came last. Fits in a corner. */
 @Component({
   selector: 'listing-location-digest',
-  imports: [NumberPipe, TextPipe],
+  imports: [AddressTitlePipe, NumberPipe, TextPipe],
   template: `<p class="total">
       <strong>{{ total() | number }}</strong>
       {{ 'addresses' | text }}
@@ -13,7 +14,7 @@ import { Address, addressTitle } from '@marketplace/entities/address/model';
     @if (newest().length) {
       <ul>
         @for (address of newest(); track address.id) {
-          <li>{{ titleOf(address) }}</li>
+          <li>{{ address | addressTitle }}</li>
         }
       </ul>
     }`,
@@ -47,6 +48,4 @@ import { Address, addressTitle } from '@marketplace/entities/address/model';
 export class LocationDigest {
   readonly total = input.required<number>();
   readonly newest = input<readonly Address[]>([]);
-
-  protected readonly titleOf = addressTitle;
 }
