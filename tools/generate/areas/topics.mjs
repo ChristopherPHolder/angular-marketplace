@@ -3,6 +3,7 @@
 /**
  * @property on `create`, a status, `send` (a form was sent), `save` (settings
  *   were kept), or the operation in `OPERATIONS` that makes it happen
+ * @property when the status a new one must have, for topics on `create`
  * @property from the domains this counts for, when they differ
  */
 export const TOPICS = {
@@ -20,6 +21,7 @@ export const TOPICS = {
   },
   'auction.outbid': {
     on: 'create',
+    when: 'outbid',
     text: 'Somebody bid more than you for {what}',
     value: 'listingName',
     tone: 'warning',

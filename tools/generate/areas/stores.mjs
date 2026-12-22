@@ -50,14 +50,17 @@ const topicsOf = (domain) =>
     .map((name) => ({ name, ...TOPICS[name] }))
     .filter(({ on }) => on);
 
-function pushOf({ name, text, value, tone, action }, subject) {
-  return `this.notifications.push({
+function pushOf({ name, when, text, value, tone, action }, subject) {
+  const push = `this.notifications.push({
       topic: '${name}',
       text: ${JSON.stringify(text)},
       ${value ? `values: { what: ${subject}.${value} },` : ''}
       ${tone ? `tone: '${tone}',` : ''}
       ${action ? `action: { label: '${action[0]}', name: '${action[1]}', params: { ${action[2]}: ${subject}.id } },` : ''}
     });`;
+  return when
+    ? `if (${subject}.status === '${when}') {\n    ${push}\n    }`
+    : push;
 }
 
 function storeParts(domain) {
@@ -363,11 +366,19 @@ function storeSpec(domain, topics) {
     }
     const created = topics.find((one) => one.on === 'create');
     if (created) {
-      tests.push(`it('tells others about a new one', async () => {
+      tests.push(`it('${created.when ? `says when it is ${main.statuses.find(({ value }) => value === created.when).label.toLowerCase()}` : 'tells others about a new one'}', async () => {
     const { store } = createStore();
 
-    await store.${createVerb(domain)}(${main.propertyName}Mother.build());
+    ${
+      created.when
+        ? `await store.${createVerb(domain)}(${main.propertyName}Mother.build({ status: '${main.statuses.find(({ value }) => value !== created.when).value}' }));
+    expect(TestBed.inject(Notifications).open()).toEqual([]);
 
+    await store.${createVerb(domain)}(${main.propertyName}Mother.build({ status: '${created.when}' }));`
+        : `await store.${createVerb(domain)}(${main.propertyName}Mother.build());
+
+    `
+    }
     expect(TestBed.inject(Notifications).open()).toMatchObject([{ topic: '${created.name}' }]);
   });`);
     }
