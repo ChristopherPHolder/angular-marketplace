@@ -1,0 +1,144 @@
+<core-page-layout page="studio/publishing/publish"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Publish"
+      intro="Let everybody see what you changed. An earlier version is always one step away."
+    />
+    @if (published(); as version) {
+      <ds-alert tone="success">
+        {{
+          'Version {number} is what people see now.' | text: { number: version }
+        }}
+        <a coreMarketLink="">{{ 'Look at the market' | text }}</a>
+      </ds-alert>
+    }
+    @if (store.changes(); as changes) {
+      @if (changes.length) {
+        <form (submit)="$event.preventDefault(); publish()">
+          <h2>{{ 'This changes' | text }}</h2>
+          <ul>
+            @for (change of changes; track change.section) {
+              <li>
+                <a [coreMarketLink]="change.path">{{ change.label | text }}</a>
+                @if (change.isUnsaved) {
+                  <ds-badge size="small" tone="warning">{{
+                    'Not saved, so it stays behind' | text
+                  }}</ds-badge>
+                }
+                @for (problem of change.problems; track problem) {
+                  <p class="problem">{{ problem | text }}</p>
+                }
+              </li>
+            }
+          </ul>
+          <p>
+            <a coreMarketLink="studio/publishing">{{
+              'See every change' | text
+            }}</a>
+          </p>
+          @if (canPublish()) {
+            <ds-form-field
+              [label]="'What is new' | text"
+              [help]="
+                'Only for people who work here. It helps to find this version again.'
+                  | text
+              "
+            >
+              <textarea
+                dsTextarea
+                rows="2"
+                maxlength="500"
+                [value]="note()"
+                (input)="note.set($any($event.target).value)"
+              ></textarea>
+            </ds-form-field>
+            <button dsButton [disabled]="publishing.isBusy() || !isReady()">
+              {{ 'Publish for everybody' | text }}
+            </button>
+            @if (hasProblems()) {
+              <p class="problem">
+                {{ 'Solve what is written in red first.' | text }}
+              </p>
+            }
+            @if (publishing.problem(); as problem) {
+              <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+            }
+          } @else {
+            <ds-alert>{{
+              'Publishing takes another permission. Tell somebody who has it that you are done.'
+                | text
+            }}</ds-alert>
+          }
+        </form>
+      } @else if (!published()) {
+        <ds-empty-state icon="check" [heading]="'Nothing is waiting' | text">{{
+          'People see everything you changed.' | text
+        }}</ds-empty-state>
+      }
+    } @else if (store.error()) {
+      <core-error-message
+        message="We couldn’t load the market"
+        (retry)="store.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="240px" />
+    }
+    <section>
+      <h2>{{ 'Versions' | text }}</h2>
+      @if (restoring.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (restored(); as number) {
+        <ds-alert tone="success">{{
+          'Version {number} is your draft now. Publish it to bring it back.'
+            | text: { number }
+        }}</ds-alert>
+      }
+      @if (rows(); as rows) {
+        <ol>
+          @for (version of rows; track version.number) {
+            <li>
+              <div>
+                <strong>{{
+                  version.note ||
+                    ('Version {number}' | text: { number: version.number })
+                }}</strong>
+                @if ($first) {
+                  <ds-badge size="small" tone="success">{{
+                    'What people see now' | text
+                  }}</ds-badge>
+                }
+                <small
+                  >{{ version.date }} ·
+                  {{ version.by ?? ('How the market started' | text) }}</small
+                >
+              </div>
+              @if (canPublish() && !$first) {
+                <button
+                  dsButton
+                  type="button"
+                  variant="secondary"
+                  size="small"
+                  [disabled]="restoring.isBusy()"
+                  [attr.aria-label]="
+                    'Go back to version {number}'
+                      | text: { number: version.number }
+                  "
+                  (click)="restore(version.number)"
+                >
+                  {{ 'Go back to this' | text }}
+                </button>
+              }
+            </li>
+          }
+        </ol>
+      } @else if (versions.error()) {
+        <core-error-message
+          message="We couldn’t load the history"
+          (retry)="versions.reload()"
+        />
+      } @else {
+        <ds-skeleton shape="block" height="160px" />
+      }
+    </section> </ng-template
+></core-page-layout>

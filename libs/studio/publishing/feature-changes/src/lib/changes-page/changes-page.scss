@@ -1,0 +1,33 @@
+ds-card,
+.top {
+  margin-block-end: calc(var(--space) * 4);
+}
+
+.top,
+header,
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+}
+
+.top,
+footer {
+  justify-content: space-between;
+}
+
+article {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+h2,
+h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.when {
+  color: var(--color-text-muted);
+}

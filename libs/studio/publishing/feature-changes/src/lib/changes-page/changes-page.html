@@ -1,0 +1,93 @@
+<core-page-layout page="studio/publishing/changes"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Changes"
+      intro="What is different from what people see now. Nothing of it shows before you publish it."
+    />
+    @if (store.changes(); as changes) {
+      @if (changes.length) {
+        <div class="top">
+          <h2>
+            {{
+              (changes.length === 1 ? '1 part changes' : '{count} parts change')
+                | text: { count: changes.length }
+            }}
+          </h2>
+          <a dsButton coreMarketLink="studio/publishing/publish">{{
+            'On to publishing' | text
+          }}</a>
+        </div>
+        @if (draft.changedAt(); as changedAt) {
+          <p class="when">
+            {{
+              'Saved {date} by {name}'
+                | text
+                  : {
+                      date: texts.date(changedAt),
+                      name: draft.changedBy() ?? '',
+                    }
+            }}
+          </p>
+        }
+        @if (discarding.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        @for (change of changes; track change.section) {
+          <ds-card>
+            <article>
+              <header>
+                <h3>{{ change.label | text }}</h3>
+                @if (change.isUnsaved) {
+                  <ds-badge size="small" tone="warning">{{
+                    'Not saved yet' | text
+                  }}</ds-badge>
+                }
+              </header>
+              @for (problem of change.problems; track problem) {
+                <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+              }
+              <studio-change-list [lines]="change.lines" />
+              <footer>
+                <a
+                  [coreMarketLink]="change.path"
+                  [attr.aria-label]="
+                    'Change it again: {part}' | text: { part: change.label }
+                  "
+                  >{{ 'Change it again' | text }}</a
+                >
+                @if (mayChange(change)) {
+                  <button
+                    dsButton
+                    type="button"
+                    variant="ghost"
+                    size="small"
+                    [disabled]="discarding.isBusy()"
+                    [attr.aria-label]="
+                      'Throw away: {part}' | text: { part: change.label }
+                    "
+                    (click)="discard(change.section)"
+                  >
+                    {{ 'Throw away' | text }}
+                  </button>
+                }
+              </footer>
+            </article>
+          </ds-card>
+        }
+      } @else {
+        <ds-empty-state icon="check" [heading]="'Nothing is waiting' | text">
+          {{ 'People see everything you changed.' | text }}
+          <a slot="actions" coreMarketLink="studio/publishing/publish">{{
+            'Earlier versions' | text
+          }}</a>
+        </ds-empty-state>
+      }
+    } @else if (store.error()) {
+      <core-error-message
+        message="We couldn’t load the market"
+        (retry)="store.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="320px" />
+    }</ng-template
+></core-page-layout>
