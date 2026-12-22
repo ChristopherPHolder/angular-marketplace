@@ -8,7 +8,7 @@ import {
 } from '@marketplace/server/session';
 
 /** Areas in which a seller looks at their own business. */
-const FOR_SELLERS = ['insights', 'selling', 'earnings', 'advertising'];
+export const FOR_SELLERS = ['insights', 'selling', 'earnings', 'advertising'];
 
 /**
  * The numbers of the whole market, by the part of the business that works with

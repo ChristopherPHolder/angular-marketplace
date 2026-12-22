@@ -3,6 +3,7 @@ import { CASE_TOPIC_OPTIONS } from '@marketplace/entities/case/model';
 import { CLAIM_REASON_OPTIONS } from '@marketplace/entities/claim/model';
 import { slugify } from '@marketplace/toolkit/text';
 import { Item } from '../data/entity-access';
+import { HttpError } from '@marketplace/server/http';
 import { OpenMarket } from '../markets/open-market';
 import { Audience } from './report-access';
 
@@ -58,49 +59,65 @@ const FIXED: Readonly<Record<string, readonly Part[]>> = {
 /** The searches that found nothing. */
 const MISSED = 'missed-searches';
 
-/**
- * Countries and devices are the same everywhere. Listings, categories, sellers,
- * widgets and what people search for come from the market. A seller only finds
- * their own listings, and no other sellers.
- *
- * @param by such as `country` or `listing`
- */
+interface Asked {
+  readonly metric: string;
+  readonly market: OpenMarket;
+  readonly audience: Audience;
+}
+
+/** What comes from the market. A seller only finds their own listings, and no other sellers. */
+const FROM_MARKET: Readonly<
+  Record<string, (asked: Asked) => Promise<readonly Part[]> | readonly Part[]>
+> = {
+  listing: async (asked) =>
+    (await listingsOf(asked, 'live')).map((item) => partOf(item, 'title')),
+  // Somebody saw what is sold before, and looks for it in vain now.
+  term: async (asked) =>
+    searchesFor(
+      await listingsOf(asked, asked.metric === MISSED ? 'sold' : 'live'),
+    ),
+  category: async ({ market }) => {
+    const visible = { filters: { status: 'visible' } };
+    const categories = await market.data.all('category', visible);
+    return categories.map((item) => partOf(item, 'name'));
+  },
+  seller: async ({ market, audience }) => {
+    if (audience.sellerId) return [];
+    const sellers = await market.data.all('seller', { sort: '-sales' });
+    return sellers.map((item) => partOf(item, 'name'));
+  },
+  widget: ({ market }) => widgetsOn(market.configuration.pages),
+};
+
+/** Everything a number can be split by. The steps to an order are numbers of their own. */
+export const SPLITS: ReadonlySet<string> = new Set([
+  ...Object.keys(FIXED),
+  ...Object.keys(FROM_MARKET),
+  'step',
+]);
+
+/** @param by such as `country` or `listing` */
 export async function partsBy(
   by: string,
   metric: string,
-  { data, configuration }: OpenMarket,
-  { sellerId }: Audience,
+  market: OpenMarket,
+  audience: Audience,
 ): Promise<readonly Part[]> {
   if (Object.hasOwn(FIXED, by)) return FIXED[by];
-  const listings = (status: string) =>
-    data.all('listing', {
-      sort: '-views',
-      filters: { status, ...(sellerId ? { sellerId } : {}) },
-    });
-  switch (by) {
-    case 'listing':
-      return (await listings('live')).map((item) => partOf(item, 'title'));
-    case 'term':
-      // Somebody saw what is sold before, and looks for it in vain now.
-      return searchesFor(await listings(metric === MISSED ? 'sold' : 'live'));
-    case 'category': {
-      const visible = { filters: { status: 'visible' } };
-      return (await data.all('category', visible)).map((item) =>
-        partOf(item, 'name'),
-      );
-    }
-    case 'seller':
-      return sellerId
-        ? []
-        : (await data.all('seller', { sort: '-sales' })).map((item) =>
-            partOf(item, 'name'),
-          );
-    case 'widget':
-      return widgetsOn(configuration.pages);
-    default:
-      return [];
+  if (!Object.hasOwn(FROM_MARKET, by)) {
+    throw new HttpError(400, "Numbers can't be split by this");
   }
+  return FROM_MARKET[by]({ metric, market, audience });
 }
+
+const listingsOf = ({ market, audience }: Asked, status: string) =>
+  market.data.all('listing', {
+    sort: '-views',
+    filters: {
+      status,
+      ...(audience.sellerId ? { sellerId: audience.sellerId } : {}),
+    },
+  });
 
 /**
  * One part, and its place in the order. A listing that is sold or paused has

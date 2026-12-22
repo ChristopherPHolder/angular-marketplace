@@ -83,16 +83,19 @@ export async function countParts(
     count(subject),
     partsBy(by, metric, market, audience),
   ]);
-  return parts.slice(0, HOW_MANY).map(({ id, label }, index) => {
-    const share = shareOf(index, parts.length);
+  const shares = parts.map((_, index) => shareOf(index, parts.length));
+  // Some grew and some didn't, but together they are what the whole was.
+  const moved = parts.map(({ label }, index) => {
     const key = `${metric} ${label} ${about ?? ''} ${keyOf(subject)}`;
-    return {
-      id,
-      label,
-      value: partOf(metric, value, share),
-      before: partOf(metric, before * madeUpNumber(key, 0.8, 1.2), share),
-    };
+    return shares[index] * madeUpNumber(key, 0.8, 1.2);
   });
+  const all = moved.reduce((sum, one) => sum + one, 0);
+  return parts.slice(0, HOW_MANY).map(({ id, label }, index) => ({
+    id,
+    label,
+    value: partOf(metric, value, shares[index]),
+    before: partOf(metric, before, moved[index] / all),
+  }));
 }
 
 function countSteps(subject: Subject): Promise<readonly BreakdownPart[]> {

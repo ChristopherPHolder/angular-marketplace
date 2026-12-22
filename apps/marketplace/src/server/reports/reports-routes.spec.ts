@@ -74,6 +74,12 @@ describe('reportRoutes', () => {
       'Tablet',
     ]);
     expect(parts[0].value).toBeGreaterThan(parts[2].value);
+    const { before } = (await ben.get(`/api/reports/views?${WEEK}`)).json();
+    const sum = parts.reduce(
+      (total: number, part: { before: number }) => total + part.before,
+      0,
+    );
+    expect(Math.abs(sum - before)).toBeLessThan(3);
   });
 
   it('names what this market sells, and what people type to find it', async () => {
