@@ -13,6 +13,7 @@ dl div {
   gap: calc(var(--space) * 1.5);
   padding-block-start: calc(var(--space) * 4);
   border-block-start: 2px solid var(--color-text);
+  container-type: inline-size;
 }
 dt {
   order: 1;
@@ -22,7 +23,7 @@ dt {
 dd {
   margin: 0;
   color: var(--color-primary);
-  font: 700 clamp(2.75rem, 2rem + 3.4cqi, 5rem) / 1 var(--font-heading);
+  font: 700 clamp(2.25rem, 18cqi, 5rem) / 1 var(--font-heading);
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }

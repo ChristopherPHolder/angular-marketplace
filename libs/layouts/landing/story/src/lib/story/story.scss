@@ -12,10 +12,6 @@
   --gap: clamp(3rem, 2.25rem + 3vw, 5rem);
 }
 
-.hero {
-  margin-block-start: calc(var(--frame-over, 0px) * -1);
-}
-
 .main,
 .extra > div {
   display: grid;

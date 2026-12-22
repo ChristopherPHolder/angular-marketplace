@@ -5,8 +5,8 @@
 .stage {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-block-size: max(var(--hero-height, 0px), 26rem);
-  padding-block-start: var(--frame-over, 0px);
   overflow: clip;
   background: var(--color-primary);
   color: var(--color-on-primary);
