@@ -3,7 +3,14 @@ import { CookieSerializeOptions } from '@fastify/cookie';
 import { FastifyReply, FastifyRequest } from 'fastify';
 import { SessionUser } from '@marketplace/core/session/util';
 import { HttpError, RateLimiter } from '@marketplace/server/http';
-import { SESSION_COOKIE, SESSION_LENGTH, OpenSession, Person, SessionStore, visitorOf } from '@marketplace/server/session';
+import {
+  SESSION_COOKIE,
+  SESSION_LENGTH,
+  OpenSession,
+  Person,
+  SessionStore,
+  visitorOf,
+} from '@marketplace/server/session';
 import { SecondSteps } from './second-steps';
 
 const MINUTE = 60 * 1000;

@@ -1,6 +1,10 @@
 import { FastifyPluginAsync } from 'fastify';
 import { HttpError, anyObject } from '@marketplace/server/http';
-import { can, requirePermission, requireSignedIn } from '@marketplace/server/session';
+import {
+  can,
+  requirePermission,
+  requireSignedIn,
+} from '@marketplace/server/session';
 import { NewMarket, defineMarket, newMarketSchema } from './define-market';
 import { MarketDefinition } from './market-definition';
 import { OpenMarket } from './open-market';

@@ -4,7 +4,12 @@ import { accountOf } from './front-door';
 import type { DoorOptions } from './session-routes';
 import { SMALL, admitted, bodyOf, code } from './session-schemas';
 import { linkFor } from './time-codes';
-import { SignedIn, requireConfirmed, requireSignedIn, signedInOnly } from '@marketplace/server/session';
+import {
+  SignedIn,
+  requireConfirmed,
+  requireSignedIn,
+  signedInOnly,
+} from '@marketplace/server/session';
 
 /** `/session/second-step`: a code from an app on top of the password. */
 export const secondStepRoutes: FastifyPluginAsync<DoorOptions> = async (

@@ -9,7 +9,11 @@ import { FrontDoor, confirmedFromNow, tooMany } from './front-door';
 import { secondStepRoutes } from './second-step-routes';
 import { SecondSteps } from './second-steps';
 import { SMALL, admitted, bodyOf, password, user } from './session-schemas';
-import { SessionStore, requireSignedIn, signedInOnly } from '@marketplace/server/session';
+import {
+  SessionStore,
+  requireSignedIn,
+  signedInOnly,
+} from '@marketplace/server/session';
 
 export interface SessionOptions {
   readonly sessions: SessionStore;

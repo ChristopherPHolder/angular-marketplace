@@ -63,10 +63,13 @@ export async function createPluginServer(
     signedIn: (name: Name, ...permissions: readonly string[]) => {
       const client = visitor();
       const person: Person = people[name];
-      const { id } = sessions.open({
-        ...person,
-        permissions: [...(person.permissions ?? []), ...permissions],
-      });
+      const { id } = sessions.open(
+        {
+          ...person,
+          permissions: [...(person.permissions ?? []), ...permissions],
+        },
+        market.configuration.market,
+      );
       client.cookies[SESSION_COOKIE] = id;
       // The server only compares it with what the page sends back.
       client.cookies['XSRF-TOKEN'] = 'token';

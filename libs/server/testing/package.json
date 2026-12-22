@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "peerDependencies": {
     "@marketplace/core/authentication/contract": "0.0.1",
+    "@marketplace/core/authentication/util": "0.0.1",
     "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/server/http": "0.0.1",
     "@marketplace/server/plugins": "0.0.1",

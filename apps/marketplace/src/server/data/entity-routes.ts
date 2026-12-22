@@ -1,6 +1,15 @@
 import { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { Page, fromQueryParams } from '@marketplace/core/api/util';
-import { Body, HttpError, item as anyItem, listQuery, nothing, openObject, pageOf, sourceId } from '@marketplace/server/http';
+import {
+  Body,
+  HttpError,
+  item as anyItem,
+  listQuery,
+  nothing,
+  openObject,
+  pageOf,
+  sourceId,
+} from '@marketplace/server/http';
 import { OpenMarket } from '../markets/open-market';
 import { Visitor, requireSignedIn } from '@marketplace/server/session';
 import { countListings } from './category-tree';

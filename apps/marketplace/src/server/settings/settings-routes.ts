@@ -1,8 +1,17 @@
 import { FastifyPluginAsync, FastifyRequest } from 'fastify';
-import { Body, HttpError, anyObject, openObject } from '@marketplace/server/http';
+import {
+  Body,
+  HttpError,
+  anyObject,
+  openObject,
+} from '@marketplace/server/http';
 import { OpenMarket } from '../markets/open-market';
 import { Domain, domains } from '../registry/domains';
-import { Visitor, requirePermission, requireSignedIn } from '@marketplace/server/session';
+import {
+  Visitor,
+  requirePermission,
+  requireSignedIn,
+} from '@marketplace/server/session';
 import { FIRST_ROWS } from './first-rows';
 
 const DOMAINS: ReadonlyMap<string, Domain> = new Map(
