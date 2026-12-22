@@ -193,13 +193,20 @@ export class EntityAccess {
   }
 
   private withoutOthers(draft: Body): Body {
-    const { staffFields = [], people = [], seller } = this.rules;
-    if (this.isStaff) return without(draft, ['id']);
+    const {
+      staffFields = [],
+      systemFields = [],
+      people = [],
+      seller,
+    } = this.rules;
+    if (this.isStaff) return without(draft, ['id', ...systemFields]);
     const theirs = seller ? [...people, seller] : people;
     const own = this.partFields;
     return without(
       draft,
-      ['id', ...staffFields, ...theirs].filter((name) => !own.includes(name)),
+      ['id', ...systemFields, ...staffFields, ...theirs].filter(
+        (name) => !own.includes(name),
+      ),
     );
   }
 

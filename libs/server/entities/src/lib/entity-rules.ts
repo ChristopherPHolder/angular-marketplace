@@ -50,6 +50,11 @@ export interface EntityRules {
    * the rest, such as the stars of a review, and nobody else can say it for them.
    */
   readonly sellerFields?: readonly string[];
+  /**
+   * Fields nobody sets here, not even staff: the server itself counts and signs
+   * them, such as the published versions of a workflow.
+   */
+  readonly systemFields?: readonly string[];
   /** Settled once it is made, such as what an order costs. */
   readonly fixedFields?: readonly string[];
   /** Steps only the seller can take. */
@@ -62,6 +67,12 @@ export interface EntityRules {
   /** Those that are up to the maker after all, by the status it has now. */
   readonly makerAnswers?: Readonly<Record<string, readonly string[]>>;
 }
+
+/** The parts of automation that keep what they do as a kind of workflow. */
+const AUTOMATION = [
+  ...['workflows', 'templates', 'approvals', 'schedules'],
+  ...['decision-tables', 'data-flows', 'robots'],
+];
 
 const CONTENT = ['content.articles.manage'];
 const FORMS = [
@@ -515,6 +526,24 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     create: ['content.page-builder.manage'],
     staff: ['content.page-builder.manage'],
     publicStatuses: ['open', 'on-a-break'],
+  },
+  workflow: {
+    plural: 'workflows',
+    read: AUTOMATION.map((domain) => `automation.${domain}.view`),
+    create: AUTOMATION.map((domain) => `automation.${domain}.manage`),
+    staff: AUTOMATION.map((domain) => `automation.${domain}.manage`),
+    // What runs is the published version, and that is made by publishing.
+    systemFields: [
+      ...['version', 'versions', 'trigger', 'updatedAt'],
+      ...['runs', 'successRate', 'lastRunAt'],
+    ],
+  },
+  'workflow-run': {
+    plural: 'workflow-runs',
+    read: ['automation.runs.view', 'automation.workflows.view'],
+    // Runs are written by whoever runs them, and by nobody else.
+    create: [],
+    staff: [],
   },
 };
 
