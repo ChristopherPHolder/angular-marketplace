@@ -1,0 +1,51 @@
+<ds-skeleton-group [label]="label()">
+  <div [class]="isGrid() ? 'grid' : 'stack'">
+    @for (place of places(); track place) {
+      <div [class]="['place', like()]">
+        @switch (like()) {
+          @case ('heading') {
+            <ds-skeleton shape="block" width="60%" height="2.25rem" />
+            <ds-skeleton shape="block" width="30%" height="1.5rem" />
+            <ds-skeleton [lines]="4" />
+          }
+          @case ('card') {
+            <ds-skeleton shape="block" [ratio]="size() ?? '4 / 3'" />
+            <ds-skeleton [lines]="2" />
+          }
+          @case ('tile') {
+            <ds-skeleton shape="block" [ratio]="size() ?? '1'" />
+          }
+          @case ('picture') {
+            <ds-skeleton shape="block" [ratio]="size() ?? '16 / 9'" />
+          }
+          @case ('bar') {
+            <ds-skeleton shape="block" [height]="size() ?? '3rem'" />
+          }
+          @case ('row') {
+            <ds-skeleton shape="circle" width="3rem" height="3rem" />
+            <ds-skeleton [lines]="2" />
+          }
+          @case ('list') {
+            <ds-skeleton shape="block" width="4rem" height="3rem" />
+            <ds-skeleton [lines]="2" />
+          }
+          @case ('table') {
+            <ds-skeleton shape="block" height="2rem" />
+          }
+          @case ('form') {
+            <ds-skeleton width="25%" />
+            <ds-skeleton shape="block" height="2.75rem" />
+          }
+          @case ('chart') {
+            <ds-skeleton width="30%" />
+            <ds-skeleton shape="block" [height]="size() ?? '16rem'" />
+          }
+          @default {
+            <ds-skeleton shape="block" width="40%" height="1.5rem" />
+            <ds-skeleton [lines]="4" />
+          }
+        }
+      </div>
+    }
+  </div>
+</ds-skeleton-group>
