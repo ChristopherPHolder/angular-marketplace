@@ -7,15 +7,12 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { SavedStore } from '@marketplace/discovery/saved/data-access';
 import { FavouritesStripCarousel } from '../favourites-strip-carousel/favourites-strip-carousel';
-import { FavouritesStripCompact } from '../favourites-strip-compact/favourites-strip-compact';
-import { FavouritesStripFull } from '../favourites-strip-full/favourites-strip-full';
 import {
   FavouritesStripOptions,
   readFavouritesStripOptions,
 } from '../favourites-strip-options';
 import { FavouritesStripRows } from '../favourites-strip-rows/favourites-strip-rows';
 import { FavouritesStripSkeleton } from '../favourites-strip-skeleton/favourites-strip-skeleton';
-import { FavouritesStripTable } from '../favourites-strip-table/favourites-strip-table';
 
 /** What somebody saved, with today’s price. */
 @Component({
@@ -24,11 +21,8 @@ import { FavouritesStripTable } from '../favourites-strip-table/favourites-strip
     EmptyState,
     ErrorMessage,
     FavouritesStripCarousel,
-    FavouritesStripCompact,
-    FavouritesStripFull,
     FavouritesStripRows,
     FavouritesStripSkeleton,
-    FavouritesStripTable,
     Link,
     MarketLink,
     TextPipe,
@@ -57,7 +51,7 @@ export class FavouritesStripWidget {
   private readonly widget = injectWidget<FavouritesStripOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(SavedStore);
-  protected readonly design = this.widget.design ?? 'full';
+  protected readonly design = this.widget.design ?? 'rows';
   protected readonly options = readFavouritesStripOptions(this.widget.options);
   protected readonly listings = this.store.list();
   protected readonly shown = computed(() =>

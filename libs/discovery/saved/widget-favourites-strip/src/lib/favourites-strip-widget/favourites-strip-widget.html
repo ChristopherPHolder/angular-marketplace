@@ -11,55 +11,17 @@
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-favourites-strip-compact
-            [options]="options"
-            [listings]="shown()"
-          />
-        } @placeholder {
-          <discovery-favourites-strip-skeleton />
-        }
-      }
-      @case ('rows') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-favourites-strip-rows
-            [options]="options"
-            [listings]="shown()"
-          />
-        } @placeholder {
-          <discovery-favourites-strip-skeleton />
-        }
-      }
       @case ('carousel') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-favourites-strip-carousel
-            [options]="options"
-            [listings]="shown()"
-          />
-        } @placeholder {
-          <discovery-favourites-strip-skeleton />
-        }
-      }
-      @case ('table') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-favourites-strip-table
-            [options]="options"
-            [listings]="shown()"
-          />
-        } @placeholder {
-          <discovery-favourites-strip-skeleton />
-        }
+        <discovery-favourites-strip-carousel
+          [options]="options"
+          [listings]="shown()"
+        />
       }
       @default {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-favourites-strip-full
-            [options]="options"
-            [listings]="shown()"
-          />
-        } @placeholder {
-          <discovery-favourites-strip-skeleton />
-        }
+        <discovery-favourites-strip-rows
+          [options]="options"
+          [listings]="shown()"
+        />
       }
     }
     <a dsLink look="standalone" coreMarketLink="discovery/saved/favourites">{{
