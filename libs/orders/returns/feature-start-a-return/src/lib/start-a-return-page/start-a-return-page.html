@@ -1,0 +1,37 @@
+<core-page-layout
+  page="orders/returns/start-a-return"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Send something back"
+      intro="You have 30 days. Say what goes back, print the label, and put it in the post."
+    />
+    @if (!orderId()) {
+      <orders-return-order-choice />
+    } @else if (order.hasValue()) {
+      @let window = canReturn();
+      @if (window?.state === 'open') {
+        <orders-return-form [order]="order.value()" />
+      } @else {
+        <ds-empty-state
+          icon="returns"
+          [level]="2"
+          [heading]="'This order can’t go back' | text"
+        >
+          <p>{{ REASONS[window?.state ?? 'never'] | text }}</p>
+          <a
+            dsButton
+            variant="secondary"
+            [coreMarketLink]="'orders/history/order/' + order.value().id"
+            >{{ 'Back to the order' | text }}</a
+          >
+        </ds-empty-state>
+      }
+    } @else if (order.error()) {
+      <core-load-failure [error]="order.error()" (retry)="order.reload()" />
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
