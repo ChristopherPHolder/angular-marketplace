@@ -1,0 +1,53 @@
+/** Writes the libraries of the areas: what a market shows, sells and runs. */
+import { pascal } from '../names.mjs';
+import { pageFiles } from './pages.mjs';
+import { shellFiles } from './shells.mjs';
+import { dataAccessFiles } from './stores.mjs';
+import { readGeneratedWith } from './symbols.mjs';
+import { testingFiles } from './testing.mjs';
+import { uiFiles } from './ui.mjs';
+import { widgetFiles } from './widgets.mjs';
+
+const WRITERS = [
+  [/^data-access$/, dataAccessFiles],
+  [/^ui$/, uiFiles],
+  [/^testing$/, testingFiles],
+  [/^feature-shell$/, shellFiles],
+  [/^feature-/, pageFiles],
+  [/^widget-/, widgetFiles],
+];
+const written = new Map();
+let current;
+
+/** @returns paths in `src` → code, or `undefined` when nobody taught it this one yet */
+export function filesFor(library, { map, plan }) {
+  current = { map, plan };
+  return write(library.path);
+}
+
+function write(path) {
+  if (!written.has(path)) {
+    const [area, domain, kind] = path.split('/');
+    const [, writer] = WRITERS.find(([pattern]) => pattern.test(kind));
+    const name = kind.replace(/^(feature|widget)-/, '');
+    written.set(path, undefined);
+    written.set(
+      path,
+      writer({
+        ...current,
+        path,
+        prefix: area,
+        area,
+        domain: `${area}/${domain}`,
+        name,
+        typeName: pascal(name),
+      }),
+    );
+  }
+  return written.get(path);
+}
+
+const AREAS = /^(discovery|search|listing|purchase|orders|selling|insights|earnings|advertising|services|account|communication|community|blocks|kits|studio|analytics|operations|platform)\//;
+
+// A page needs to know what its store is called before anybody wrote it down.
+readGeneratedWith((path) => (AREAS.test(path) ? write(path) : undefined));
