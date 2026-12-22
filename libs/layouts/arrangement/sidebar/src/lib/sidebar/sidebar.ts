@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
-import { LayoutItem } from '@marketplace/core/layout/util';
-import { GAPS, SIDEBAR_DEFAULTS, readSidebarOptions } from '../sidebar-options';
+import { DISTANCES, LayoutItem } from '@marketplace/core/layout/util';
+import { SIDEBAR_OPTIONS } from '../sidebar-options';
 
 /**
  * The first widget is the main part, and the others share a narrow column beside it.
@@ -15,8 +15,10 @@ import { GAPS, SIDEBAR_DEFAULTS, readSidebarOptions } from '../sidebar-options';
 })
 export class Sidebar {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(SIDEBAR_DEFAULTS, { transform: readSidebarOptions });
+  readonly options = input(SIDEBAR_OPTIONS.standard, {
+    transform: SIDEBAR_OPTIONS.read,
+  });
 
-  protected readonly gaps = GAPS;
+  protected readonly distances = DISTANCES;
   protected readonly beside = computed(() => this.items().slice(1));
 }
