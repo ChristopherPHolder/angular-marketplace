@@ -1,4 +1,4 @@
-<ds-form-field [label]="'Compared to' | text">
+<ds-form-field class="other" [label]="'Compared to' | text">
   <select dsSelect [value]="otherName()" (valueChange)="other.set(+$event)">
     @for (one of versions(); track one.number) {
       @if (one.number !== version()) {
