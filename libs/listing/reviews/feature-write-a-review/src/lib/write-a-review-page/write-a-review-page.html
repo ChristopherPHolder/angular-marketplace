@@ -1,0 +1,27 @@
+<core-page-layout
+  page="listing/reviews/write-a-review"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <header class="intro">
+      <h1>{{ 'Write a review' | text }}</h1>
+      <p>{{ 'Tell others what you would have liked to know.' | text }}</p>
+    </header>
+    <div class="form">
+      @if (isDone()) {
+        <listing-write-a-review-page-success (again)="startAgain()" />
+      } @else {
+        @if (problem(); as text) {
+          <ds-alert tone="danger">{{ text | text }}</ds-alert>
+        }
+        <core-schema-form
+          [schema]="schema"
+          [value]="answers()"
+          submitLabel="Post the review"
+          [busy]="busy()"
+          (submitted)="send($event)"
+        />
+      }
+    </div>
+  </ng-template>
+</core-page-layout>
