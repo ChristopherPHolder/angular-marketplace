@@ -637,6 +637,7 @@ export const shared: Words = {
   'On request': 'Auf Anfrage',
   'On the home page': 'Auf der Startseite',
   'On the map': 'Auf der Karte',
+  'On this page': 'Auf dieser Seite',
   Once: 'Einmal',
   'One of the digits is wrong': 'Eine der Ziffern stimmt nicht',
   'Only letters, numbers, dots, slashes and dashes':

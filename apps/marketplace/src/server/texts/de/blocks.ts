@@ -43,7 +43,6 @@ export const blocks: Words = {
   'Nothing for sale right now': 'Gerade gibt es nichts zu kaufen',
   'Nothing planned right now': 'Gerade ist nichts geplant',
   'Nothing to read yet': 'Noch nichts zu lesen',
-  'On this page': 'Auf dieser Seite',
   'Or point the camera of your phone at the code.':
     'Oder richten Sie die Kamera Ihres Telefons auf den Code.',
   'Press play, and have a look around.':

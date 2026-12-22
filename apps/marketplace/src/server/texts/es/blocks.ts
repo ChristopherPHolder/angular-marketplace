@@ -42,7 +42,6 @@ export const blocks: Words = {
   'Nothing for sale right now': 'Ahora mismo no hay nada a la venta',
   'Nothing planned right now': 'Ahora mismo no hay nada previsto',
   'Nothing to read yet': 'Todavía no hay nada que leer',
-  'On this page': 'En esta página',
   'Or point the camera of your phone at the code.':
     'O apunta con la cámara del móvil al código.',
   'Press play, and have a look around.': 'Dale al play y echa un vistazo.',
