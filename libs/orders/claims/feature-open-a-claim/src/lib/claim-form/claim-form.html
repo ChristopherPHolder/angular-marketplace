@@ -1,0 +1,68 @@
+<form (submit)="send($event)">
+  <section>
+    <h2>{{ 'What is wrong?' | text }}</h2>
+    <ds-radio
+      appearance="card"
+      [label]="'What is wrong?' | text"
+      [invalid]="wasSent() && !problem()"
+      [(value)]="reason"
+    >
+      @for (one of problems(); track one.reason) {
+        <ds-radio-option
+          [value]="one.reason"
+          [description]="one.description | text"
+          >{{ one.label | text }}</ds-radio-option
+        >
+      }
+    </ds-radio>
+  </section>
+  @if (problem(); as chosen) {
+    <section>
+      <ds-form-field
+        [label]="'What happened?' | text"
+        [help]="
+          'The seller reads this, and we do when we have to decide.' | text
+        "
+      >
+        <textarea dsTextarea rows="4" [(value)]="words"></textarea>
+      </ds-form-field>
+      @if (chosen.needsPhotos) {
+        <core-picture-uploads
+          [uploads]="uploads.all()"
+          [most]="6"
+          (added)="uploads.add($event)"
+          (removed)="uploads.remove($event)"
+          (retried)="uploads.retry($event)"
+        >
+          {{ 'Add photos of what is wrong, near and from further away' | text }}
+        </core-picture-uploads>
+      }
+    </section>
+    <section>
+      <h2>{{ 'What would help you?' | text }}</h2>
+      <ds-radio
+        orientation="horizontal"
+        [label]="'What would help you?' | text"
+        [(value)]="wish"
+      >
+        @for (one of chosen.wishes; track one) {
+          <ds-radio-option [value]="one">{{
+            one | choice: wishNames
+          }}</ds-radio-option>
+        }
+      </ds-radio>
+      @if (wish() === 'partial-refund') {
+        <orders-claim-amount [paid]="order().total" [(share)]="share" />
+      }
+    </section>
+  }
+  @if (wasSent() && missing(); as text) {
+    <ds-alert tone="warning">{{ text | text }}</ds-alert>
+  }
+  @if (sending.problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+  <button dsButton type="submit" [loading]="sending.isBusy()">
+    {{ 'Send it to the seller' | text }}
+  </button>
+</form>

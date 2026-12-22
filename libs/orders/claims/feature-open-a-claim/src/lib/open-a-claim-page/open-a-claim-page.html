@@ -1,0 +1,51 @@
+<core-page-layout
+  page="orders/claims/open-a-claim"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Report a problem"
+      intro="The seller has 3 days to answer. If you two don’t agree, we decide, and your money stays with us until then."
+    />
+    @if (!orderId()) {
+      <orders-claim-order-choice />
+    } @else if (order.hasValue()) {
+      @if (running(); as claim) {
+        <ds-alert
+          tone="info"
+          [heading]="'You already told the seller about this order' | text"
+        >
+          <a [coreMarketLink]="'orders/claims/claim/' + claim.id">{{
+            claim.subject | text
+          }}</a>
+        </ds-alert>
+      }
+      @if (canGoWrong()) {
+        <orders-claim-form [order]="order.value()" [asked]="wish()" />
+      } @else {
+        <ds-empty-state
+          icon="package"
+          [level]="2"
+          [heading]="'It should still arrive in time' | text"
+        >
+          <p>
+            {{
+              'You can report a problem when the day it was promised for is over, or once it is with you.'
+                | text
+            }}
+          </p>
+          <a
+            dsButton
+            variant="secondary"
+            [coreMarketLink]="'orders/history/order/' + order.value().id"
+            >{{ 'Back to the order' | text }}</a
+          >
+        </ds-empty-state>
+      }
+    } @else if (order.error()) {
+      <core-load-failure [error]="order.error()" (retry)="order.reload()" />
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
