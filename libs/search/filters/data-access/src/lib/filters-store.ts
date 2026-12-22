@@ -20,13 +20,14 @@ export class FiltersStore {
   private readonly repository = inject(CategoryRepository);
   private readonly version = signal(0);
 
-  /** Categories, a page at a time. Loads again when something changed here. */
+  /** Categories, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Category> | undefined> {
     return this.categoriesLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
