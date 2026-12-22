@@ -1,0 +1,127 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  --media: 72;
+}
+
+:host([data-height='half']) {
+  --media: 48;
+}
+
+:host([data-height='full']) {
+  --media: 94;
+}
+
+.media {
+  display: grid;
+  block-size: calc(var(--frame-height, 100dvh) * var(--media) / 100);
+  margin-block-start: calc(var(--frame-over, 0px) * -1);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.sheet {
+  position: relative;
+  z-index: 1;
+}
+
+@media (width < 48rem) {
+  .media {
+    position: sticky;
+    inset-block-start: 0;
+    margin-block-end: calc(var(--space) * -8);
+  }
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space) * 8);
+    padding: calc(var(--space) * 6) calc(var(--space) * 4)
+      calc(var(--space) * 3);
+    background: var(--color-background);
+  }
+  .media + .sheet {
+    border-radius: calc(var(--radius) * 4) calc(var(--radius) * 4) 0 0;
+    box-shadow: var(--shadow);
+  }
+  .bar,
+  .body {
+    display: contents;
+  }
+  aside {
+    padding-block: calc(var(--space) * 5);
+    border-block: 1px solid var(--color-border);
+  }
+  .actions {
+    position: sticky;
+    inset-block-end: calc(
+      var(--frame-bottom, 0px) + (var(--space) * 3) +
+        var(--frame-safe-bottom, env(safe-area-inset-bottom))
+    );
+    z-index: 2;
+    order: 1;
+    padding: calc(var(--space) * 2);
+    border-radius: calc(var(--radius) * 3);
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+  }
+}
+
+@media (width >= 48rem) {
+  .media {
+    margin-block-end: calc(var(--space) * -12);
+  }
+  .bar,
+  .body {
+    inline-size: calc(100% - (var(--space) * 16));
+    max-inline-size: 1200px;
+    margin-inline: auto;
+  }
+  .bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space) * 8);
+    padding: calc(var(--space) * 5) calc(var(--space) * 8);
+    border-radius: calc(var(--radius) * 2);
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+  }
+  :host(.sticky) .bar {
+    position: sticky;
+    inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 3));
+  }
+  .summary {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .actions {
+    min-inline-size: 200px;
+  }
+  .body {
+    display: flex;
+    padding-block: calc(var(--space) * 16);
+  }
+  .main {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  aside {
+    flex: 0 0 clamp(200px, 26vw, 300px);
+    margin-inline-start: calc(var(--space) * 12);
+    padding-inline-start: calc(var(--space) * 8);
+    border-inline-start: 1px solid var(--color-border);
+  }
+  .related {
+    padding: calc(var(--space) * 14)
+      max(calc(var(--space) * 8), calc((100% - 1200px) / 2));
+    background: color-mix(
+      in srgb,
+      var(--color-text) 4%,
+      var(--color-background)
+    );
+  }
+}

@@ -1,98 +1,75 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { screen, within } from '@testing-library/dom';
+import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { GalleryFirstDesktop } from './gallery-first-desktop/gallery-first-desktop';
-import { readGalleryFirstOptions } from './gallery-first-options';
-import { GalleryFirstPhone } from './gallery-first-phone/gallery-first-phone';
 import { GalleryFirstSettings } from './gallery-first-settings/gallery-first-settings';
 import { GalleryFirstSkeleton } from './gallery-first-skeleton/gallery-first-skeleton';
+import { GalleryFirst } from './gallery-first/gallery-first';
 
-describe.each([
-  ['phone', GalleryFirstPhone],
-  ['desktop', GalleryFirstDesktop],
-])('gallery-first on a %s', (_, layout) => {
+describe(GalleryFirst, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
     await expect
-      .poll(() => getSlots())
-      .toEqual([
-        'the actions',
-        'the main',
-        'the media',
-        'the related',
-        'the side',
-        'the summary',
-      ]);
+      .poll(readSlots)
+      .toBe('media summary actions main side related');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('gallery-first options', () => {
-  it('moves the buttons from the bar into the side column', async () => {
-    mountLayout(GalleryFirstDesktop, { actionsInBar: false });
+  it('lets the bar scroll away', async () => {
+    mountPage({ stickyBar: false });
 
-    const aside = await screen.findByRole('complementary');
-    expect(
-      within(aside).getByRole('group', { name: 'Actions' }).textContent,
-    ).toBe('the actions');
-  });
+    const host = (await screen.findByText('the summary')).closest(
+      'layout-details-gallery-first',
+    );
 
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readGalleryFirstOptions({ height: 'nonsense', actionsInBar: 'nonsense' }),
-    ).toEqual({ height: 'tall', actionsInBar: true });
+    await expect.poll(() => host?.className).toBe('');
   });
 });
 
 describe(GalleryFirstSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(GalleryFirstSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          height: 'nonsense',
+          stickyBar: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
     await userEvent.click(
-      await screen.findByLabelText('Keep the buttons in view on large screens'),
+      await screen.findByRole('switch', {
+        name: 'Keep name and buttons in view on large screens',
+      }),
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
-      actionsInBar: false,
+      height: 'tall',
+      stickyBar: false,
     });
   });
 });
 
 describe(GalleryFirstSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(GalleryFirstSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(GalleryFirstSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [GalleryFirst],
   template: `
     <ng-template #media><p>the media</p></ng-template>
     <ng-template #summary><p>the summary</p></ng-template>
@@ -100,43 +77,33 @@ describe(GalleryFirstSkeleton, () => {
     <ng-template #side><p>the side</p></ng-template>
     <ng-template #related><p>the related</p></ng-template>
     <ng-template #actions><p>the actions</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full()
-            ? { media, summary, main, side, related, actions }
-            : { main },
-        }
+    <layout-details-gallery-first
+      [options]="options()"
+      [slots]="
+        full() ? { media, summary, main, side, related, actions } : { main }
       "
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

@@ -1,26 +1,18 @@
-<fieldset>
-  <legend>{{ 'Gallery first' | text }}</legend>
-  <label
-    >{{ 'Height of the pictures' | text }}
-    <select #height (change)="change({ height: height.value })">
-      <option value="half" [selected]="settings().height === 'half'">
-        {{ 'Half' | text }}
-      </option>
-      <option value="tall" [selected]="settings().height === 'tall'">
-        {{ 'Tall' | text }}
-      </option>
-      <option value="full" [selected]="settings().height === 'full'">
-        {{ 'Full' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Height of the pictures' | text">
+  <select
+    dsSelect
+    [value]="options().height"
+    (valueChange)="change({ height: $event })"
   >
-  <label class="switch"
-    ><input
-      #actionsInBar
-      type="checkbox"
-      [checked]="settings().actionsInBar"
-      (change)="change({ actionsInBar: actionsInBar.checked })"
-    />
-    {{ 'Keep the buttons in view on large screens' | text }}</label
-  >
-</fieldset>
+    <option value="half">{{ 'Half' | text }}</option>
+    <option value="tall">{{ 'Tall' | text }}</option>
+    <option value="full">{{ 'Full' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().stickyBar"
+  (checkedChange)="change({ stickyBar: $event })"
+>
+  {{ 'Keep name and buttons in view on large screens' | text }}
+</ds-switch>

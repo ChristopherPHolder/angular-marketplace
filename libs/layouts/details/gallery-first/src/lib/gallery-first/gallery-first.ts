@@ -1,0 +1,25 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, input } from '@angular/core';
+import { LayoutSlots } from '@marketplace/core/layout/util';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { DEFAULTS, readOptions } from '../gallery-first-options';
+
+/**
+ * Pictures from edge to edge. Below them one slim bar with the name, the price and
+ * the buttons stays in view. On a phone the page is pulled over the pictures like
+ * a sheet.
+ */
+@Component({
+  selector: 'layout-details-gallery-first',
+  imports: [NgTemplateOutlet, TextPipe],
+  templateUrl: './gallery-first.html',
+  styleUrl: './gallery-first.scss',
+  host: {
+    '[attr.data-height]': 'options().height',
+    '[class.sticky]': 'options().stickyBar',
+  },
+})
+export class GalleryFirst {
+  readonly slots = input.required<LayoutSlots>();
+  readonly options = input(DEFAULTS, { transform: readOptions });
+}
