@@ -17,6 +17,7 @@
     "@marketplace/design-system/tag-input": "0.0.1",
     "@marketplace/toolkit/collections": "0.0.1",
     "@marketplace/toolkit/dates": "0.0.1",
+    "@marketplace/toolkit/ids": "0.0.1",
     "@marketplace/toolkit/text": "0.0.1",
     "@marketplace/toolkit/urls": "0.0.1"
   },

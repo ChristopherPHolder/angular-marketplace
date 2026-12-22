@@ -1,7 +1,8 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
+import { Component, inject, input, linkedSignal, output } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Input } from '@marketplace/design-system/input';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { readText } from '../text';
 
 /** Text in the sell form. */
@@ -34,7 +35,7 @@ export class TextFormInput {
   });
   readonly valueChange = output<string | undefined>();
 
-  protected readonly listId = `field-text-${nextId++}`;
+  protected readonly listId = inject(UniqueIds).next('field-text');
   /** Keeps the space at the end, or nobody could type a second word. */
   protected readonly typed = linkedSignal<string | undefined, string>({
     source: this.value,
@@ -49,5 +50,3 @@ export class TextFormInput {
     this.valueChange.emit(readText(text));
   }
 }
-
-let nextId = 0;
