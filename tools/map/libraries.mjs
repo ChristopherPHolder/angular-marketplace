@@ -424,9 +424,11 @@ export function planLibraries() {
             .libraries.filter((library) => libraries.includes(library))
             .map((library) => core(name, library)),
         );
-      /** Parts of a domain it uses that it shows as well, such as a preview. */
-      const shows = (library) =>
-        (domain.shows ?? []).map((name) => `${area.name}/${name}/${library}`);
+      /** Domains whose pages this one's build on: they share a draft and a preview. */
+      const shows = (...libraries) =>
+        (domain.shows ?? []).flatMap((name) =>
+          libraries.map((library) => `${area.name}/${name}/${library}`),
+        );
       const pages = domain.pages.map((page) => at(`feature-${slug(page)}`));
       const kinds = new Map(
         domain.pages.map((page) => [
@@ -518,7 +520,7 @@ export function planLibraries() {
               : []),
             ...(sends('action', 'from') ? [core('actions', 'util')] : []),
             ...needs('ui', 'util'),
-            ...shows('ui'),
+            ...shows('ui', 'data-access'),
           ],
           map.pageParts[kinds.get(page)] ?? OVERVIEW_PARTS,
         );
@@ -542,6 +544,7 @@ export function planLibraries() {
             core('actions', 'util'),
             core('errors', 'ui'),
             core('navigation', 'ui'),
+            core('navigation', 'util'),
             core('forms', 'ui'),
             core('forms', 'util'),
             ...area.core.map((name) => core(name, 'ui')),
@@ -559,11 +562,10 @@ export function planLibraries() {
             ...(area.core.includes('reporting')
               ? [core('reporting', 'util')]
               : []),
-            ...(family === 'trail' ? [core('navigation', 'util')] : []),
             ...(area.name === 'blocks' ? BLOCKS_NEED : []),
             ...reactsWith(widget, family),
             ...needs('ui', 'util'),
-            ...shows('ui'),
+            ...shows('ui', 'data-access'),
           ],
           [
             ...designsOf(area, domain, widget),
