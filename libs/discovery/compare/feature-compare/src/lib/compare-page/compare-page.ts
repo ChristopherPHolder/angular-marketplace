@@ -6,8 +6,8 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CompareStore } from '@marketplace/discovery/compare/data-access';
-import { ListingSkeleton } from '@marketplace/entities/listing/ui';
 import { ComparePageFigures } from '../compare-page-figures/compare-page-figures';
 import { ComparePageMainSection } from '../compare-page-main-section/compare-page-main-section';
 
@@ -20,7 +20,7 @@ import { ComparePageMainSection } from '../compare-page-main-section/compare-pag
     ComparePageMainSection,
     EmptyState,
     ErrorMessage,
-    ListingSkeleton,
+    LoadingState,
     MarketLink,
     PageHeading,
     PageLayout,

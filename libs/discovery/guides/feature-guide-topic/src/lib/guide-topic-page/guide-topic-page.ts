@@ -1,15 +1,24 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { GuidesStore } from '@marketplace/discovery/guides/data-access';
 import { guideTitle } from '@marketplace/entities/guide/model';
+import {
+  GuideLabel,
+  GuideTile,
+  GuideTitlePipe,
+} from '@marketplace/entities/guide/ui';
 import { GuideTopicPageFacts } from '../guide-topic-page-facts/guide-topic-page-facts';
-import { GuideTopicPageHeading } from '../guide-topic-page-heading/guide-topic-page-heading';
-import { GuideTopicPageRelated } from '../guide-topic-page-related/guide-topic-page-related';
-import { GuideTopicPageSkeleton } from '../guide-topic-page-skeleton/guide-topic-page-skeleton';
 import { GuideTopicPageStory } from '../guide-topic-page-story/guide-topic-page-story';
 
 /** All advice about one subject. */
@@ -17,16 +26,26 @@ import { GuideTopicPageStory } from '../guide-topic-page-story/guide-topic-page-
   selector: 'discovery-guide-topic-page',
   imports: [
     ActionsMenu,
+    CardGrid,
+    GuideLabel,
+    GuideTile,
+    GuideTitlePipe,
     GuideTopicPageFacts,
-    GuideTopicPageHeading,
-    GuideTopicPageRelated,
-    GuideTopicPageSkeleton,
     GuideTopicPageStory,
     LoadFailure,
+    LoadingState,
     PageLayout,
+    RecordHeading,
     Slot,
+    TextPipe,
   ],
   templateUrl: './guide-topic-page.html',
+  styles: `
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.25rem / 1.3 var(--font-heading);
+    }
+  `,
 })
 export class GuideTopicPage {
   private readonly store = inject(GuidesStore);

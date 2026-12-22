@@ -1,27 +1,35 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageHeading,
+  PageLayout,
+  Slot,
+} from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { ListToolbar } from '@marketplace/core/tables/ui';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { Icon } from '@marketplace/design-system/icon';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SavedStore } from '@marketplace/discovery/saved/data-access';
 import { listingTitle } from '@marketplace/entities/listing/model';
-import { ListingSkeleton } from '@marketplace/entities/listing/ui';
-import { FavouritesPageCards } from '../favourites-page-cards/favourites-page-cards';
-import { FavouritesPageToolbar } from '../favourites-page-toolbar/favourites-page-toolbar';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 
 /** What you saved, with the newest price. */
 @Component({
   selector: 'discovery-favourites-page',
   imports: [
     Button,
+    CardGrid,
     EmptyState,
     ErrorMessage,
-    FavouritesPageCards,
-    FavouritesPageToolbar,
-    ListingSkeleton,
+    Icon,
+    ListToolbar,
+    ListingMinimalCard,
+    LoadingState,
     MarketLink,
     PageHeading,
     PageLayout,
@@ -29,6 +37,17 @@ import { FavouritesPageToolbar } from '../favourites-page-toolbar/favourites-pag
     TextPipe,
   ],
   templateUrl: './favourites-page.html',
+  styles: `
+    li {
+      display: grid;
+      align-content: space-between;
+      justify-items: start;
+      gap: calc(var(--space) * 2);
+    }
+    li > :first-child {
+      inline-size: 100%;
+    }
+  `,
 })
 export class FavouritesPage {
   protected readonly store = inject(SavedStore);

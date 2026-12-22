@@ -35,7 +35,7 @@
         (retry)="listings.reload()"
       />
     } @else {
-      <entity-listing-skeleton like="card" [count]="3" />
+      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>

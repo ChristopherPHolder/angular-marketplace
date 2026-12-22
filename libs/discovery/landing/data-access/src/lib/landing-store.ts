@@ -6,7 +6,12 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { CollectionLoader } from '@marketplace/entities/collection/data-access';
 import { Collection } from '@marketplace/entities/collection/model';
@@ -40,11 +45,8 @@ export class LandingStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
-    return this.listingsLoader.list(() => {
-      this.version();
-      const asked = request();
-      return asked && { ...asked };
-    });
+    const found = this.listingsLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Listing | undefined> {

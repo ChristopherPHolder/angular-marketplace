@@ -1,34 +1,53 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageHeading,
+  PageLayout,
+  Slot,
+} from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { ListToolbar } from '@marketplace/core/tables/ui';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { Icon } from '@marketplace/design-system/icon';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SavedStore } from '@marketplace/discovery/saved/data-access';
 import { sellerTitle } from '@marketplace/entities/seller/model';
-import { SellerSkeleton } from '@marketplace/entities/seller/ui';
-import { SavedSellersPageCards } from '../saved-sellers-page-cards/saved-sellers-page-cards';
-import { SavedSellersPageToolbar } from '../saved-sellers-page-toolbar/saved-sellers-page-toolbar';
+import { SellerCard } from '@marketplace/entities/seller/ui';
 
 /** The sellers you follow. We tell you when they add something. */
 @Component({
   selector: 'discovery-saved-sellers-page',
   imports: [
     Button,
+    CardGrid,
     EmptyState,
     ErrorMessage,
+    Icon,
+    ListToolbar,
+    LoadingState,
     MarketLink,
     PageHeading,
     PageLayout,
-    SavedSellersPageCards,
-    SavedSellersPageToolbar,
-    SellerSkeleton,
+    SellerCard,
     Slot,
     TextPipe,
   ],
   templateUrl: './saved-sellers-page.html',
+  styles: `
+    li {
+      display: grid;
+      align-content: space-between;
+      justify-items: start;
+      gap: calc(var(--space) * 2);
+    }
+    li > :first-child {
+      inline-size: 100%;
+    }
+  `,
 })
 export class SavedSellersPage {
   protected readonly store = inject(SavedStore);

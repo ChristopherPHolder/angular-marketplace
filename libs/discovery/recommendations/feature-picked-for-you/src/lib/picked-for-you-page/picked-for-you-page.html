@@ -6,17 +6,43 @@
     />
 
     @if (list.hasValue()) {
-      <discovery-picked-for-you-page-main-section
-        [items]="list.value().items"
-      />
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <core-card-grid small>
+          @for (listing of list.value().items; track listing.id) {
+            <li>
+              <entity-listing-minimal-card
+                [listing]="listing"
+                [link]="'listing/details/' + listing.id"
+              />
+            </li>
+          }
+        </core-card-grid>
+      } @else {
+        <ds-empty-state
+          icon="tag"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
     } @else if (list.error()) {
       <core-error-message
         message="We couldn’t load this page"
         (retry)="list.reload()"
       />
     } @else {
-      <entity-listing-skeleton like="card" [count]="3" />
+      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
     }
-    <discovery-picked-for-you-page-related-section />
+    <section>
+      <h2>{{ 'Why these' | text }}</h2>
+      <p>
+        {{
+          'We compare what you opened this month with what others liked. We never use your messages.'
+            | text
+        }}
+      </p>
+    </section>
   </ng-template>
 </core-page-layout>

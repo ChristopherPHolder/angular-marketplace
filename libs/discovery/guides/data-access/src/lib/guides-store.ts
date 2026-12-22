@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import {
   GuideLoader,
   GuideRepository,
@@ -24,11 +24,8 @@ export class GuidesStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Guide> | undefined> {
-    return this.guidesLoader.list(() => {
-      this.version();
-      const asked = request();
-      return asked && { ...asked };
-    });
+    const found = this.guidesLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Guide | undefined> {

@@ -6,17 +6,43 @@
     />
 
     @if (list.hasValue()) {
-      <discovery-event-calendar-page-main-section
-        [items]="list.value().items"
-      />
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <core-card-grid>
+          @for (guide of list.value().items; track guide.id) {
+            <li>
+              <entity-guide-card
+                [guide]="guide"
+                [link]="'discovery/events/event/' + guide.id"
+              />
+            </li>
+          }
+        </core-card-grid>
+      } @else {
+        <ds-empty-state
+          icon="file"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
     } @else if (list.error()) {
       <core-error-message
         message="We couldn’t load this page"
         (retry)="list.reload()"
       />
     } @else {
-      <entity-guide-skeleton like="card" [count]="3" />
+      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
     }
-    <discovery-event-calendar-page-related-section />
+    <section>
+      <h2>{{ 'Add your own' | text }}</h2>
+      <p>
+        {{
+          'Anyone who sells here can announce an event. We look at each before it appears.'
+            | text
+        }}
+      </p>
+    </section>
   </ng-template>
 </core-page-layout>

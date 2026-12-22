@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import { Notifications } from '@marketplace/core/notifications/util';
 import {
   ListingLoader,
@@ -26,11 +26,10 @@ export class RecommendationsStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
-    return this.listingsLoader.list(() => {
+    const found = this.listingsLoader.list(request);
+    return reloadOn(found, () => {
       this.version();
       this.notifications.about('bag.item-added')();
-      const asked = request();
-      return asked && { ...asked };
     });
   }
 

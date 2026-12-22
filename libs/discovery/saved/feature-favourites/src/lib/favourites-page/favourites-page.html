@@ -7,14 +7,33 @@
     @if (items.hasValue()) {
       @if (shown(); as all) {
         @if (items.value()?.length) {
-          <discovery-favourites-page-toolbar
-            [count]="all.length"
-            [(words)]="words"
+          <core-list-toolbar
+            searchLabel="Search in what you saved"
+            [total]="all.length"
+            live
+            [text]="words()"
+            (textChange)="words.set($event)"
           />
-          <discovery-favourites-page-cards
-            [items]="all"
-            (letGo)="store.toggle($event)"
-          />
+          <core-card-grid small>
+            @for (listing of all; track listing.id) {
+              <li>
+                <entity-listing-minimal-card
+                  [listing]="listing"
+                  [link]="'listing/details/' + listing.id"
+                />
+                <button
+                  type="button"
+                  dsButton
+                  size="small"
+                  variant="ghost"
+                  (click)="store.toggle(listing.id)"
+                >
+                  <ds-icon name="heart" [filled]="true" [size]="16" />
+                  {{ 'Let go' | text }}
+                </button>
+              </li>
+            }
+          </core-card-grid>
         } @else {
           <ds-empty-state icon="heart" [heading]="'Nothing saved yet' | text">
             <p>
@@ -35,7 +54,7 @@
         (retry)="items.reload()"
       />
     } @else {
-      <entity-listing-skeleton like="card" [count]="8" />
+      <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>

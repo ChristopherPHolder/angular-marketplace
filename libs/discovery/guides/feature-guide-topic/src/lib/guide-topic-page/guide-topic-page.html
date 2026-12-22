@@ -6,9 +6,18 @@
     @let shown = guide.value();
 
     <ng-template coreSlot="summary">
-      <discovery-guide-topic-page-heading [guide]="shown">
+      <core-record-heading
+        [heading]="shown | guideTitle"
+        back="discovery/guides"
+        backLabel="Guides and advice"
+        [cover]="shown.cover"
+      >
+        @if (shown.status !== 'published') {
+          <entity-guide-label state [guide]="shown" />
+        }
+
         <core-actions-menu [params]="{ guideId: shown.id }" />
-      </discovery-guide-topic-page-heading>
+      </core-record-heading>
     </ng-template>
     <ng-template coreSlot="main">
       <discovery-guide-topic-page-story [guide]="shown" />
@@ -17,7 +26,19 @@
       <discovery-guide-topic-page-facts [guide]="shown" />
     </ng-template>
     <ng-template coreSlot="related" use="default">
-      <discovery-guide-topic-page-related [items]="others()" />
+      @if (others().length) {
+        <h2>{{ 'More guides' | text }}</h2>
+        <core-card-grid [row]="4">
+          @for (guide of others(); track guide.id) {
+            <li>
+              <entity-guide-tile
+                [guide]="guide"
+                [link]="'discovery/guides/guide/' + guide.id"
+              />
+            </li>
+          }
+        </core-card-grid>
+      }
     </ng-template>
   } @else if (guide.error()) {
     <ng-template coreSlot="main" use="alone">
@@ -25,7 +46,7 @@
     </ng-template>
   } @else {
     <ng-template coreSlot="summary">
-      <discovery-guide-topic-page-skeleton />
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
     </ng-template>
   }
 </core-page-layout>
