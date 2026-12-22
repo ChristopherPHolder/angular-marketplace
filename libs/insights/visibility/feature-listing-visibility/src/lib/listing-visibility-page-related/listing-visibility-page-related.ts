@@ -1,18 +1,18 @@
 import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingTile } from '@marketplace/entities/listing/ui';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 
 /** A few listings that belong here. */
 @Component({
-  selector: 'insights-listing-visibility-page-related-section',
-  imports: [ListingTile, TextPipe],
+  selector: 'insights-listing-visibility-page-related',
+  imports: [ListingMinimalCard, TextPipe],
   template: `@if (items().length) {
     <h2>{{ 'Listings' | text }}</h2>
     <ul>
       @for (listing of items(); track listing.id) {
         <li>
-          <entity-listing-tile
+          <entity-listing-minimal-card
             [listing]="listing"
             [link]="'listing/details/' + listing.id"
           />
@@ -28,14 +28,17 @@ import { ListingTile } from '@marketplace/entities/listing/ui';
     }
     ul {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-      gap: calc(var(--space) * 4);
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(calc(50% - var(--space) * 1.5), 13rem), 1fr)
+      );
+      gap: calc(var(--space) * 6) calc(var(--space) * 3);
       margin: 0;
       padding: 0;
       list-style: none;
     }
   `,
 })
-export class ListingVisibilityPageRelatedSection {
+export class ListingVisibilityPageRelated {
   readonly items = input.required<readonly Listing[]>();
 }

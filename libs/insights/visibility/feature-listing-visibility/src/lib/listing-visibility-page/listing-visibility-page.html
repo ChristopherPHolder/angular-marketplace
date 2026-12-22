@@ -2,33 +2,33 @@
   page="insights/visibility/listing-visibility"
   [context]="{ metricId: id() }"
 >
-  <ng-template coreSlot="main">
-    @if (metric.hasValue()) {
-      @let shown = metric.value();
-      <insights-listing-visibility-page-header [metric]="shown">
+  @if (metric.hasValue()) {
+    @let shown = metric.value();
+
+    <ng-template coreSlot="summary">
+      <insights-listing-visibility-page-heading [metric]="shown">
         <core-actions-menu
           [actions]="actions"
           [params]="{ metricId: shown.id }"
         />
-      </insights-listing-visibility-page-header>
-
-      <div class="columns">
-        <div>
-          <insights-listing-visibility-page-main-section [metric]="shown" />
-          <section>
-            <h2>{{ 'What happened when' | text }}</h2>
-            <core-moments [moments]="moments()" />
-          </section>
-        </div>
-        <aside>
-          <insights-listing-visibility-page-summary [metric]="shown" />
-        </aside>
-      </div>
-      <insights-listing-visibility-page-related-section [items]="others()" />
-    } @else if (metric.error()) {
+      </insights-listing-visibility-page-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <insights-listing-visibility-page-story [metric]="shown" />
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <insights-listing-visibility-page-facts [metric]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      <insights-listing-visibility-page-related [items]="others()" />
+    </ng-template>
+  } @else if (metric.error()) {
+    <ng-template coreSlot="main" use="alone">
       <core-load-failure [error]="metric.error()" (retry)="metric.reload()" />
-    } @else {
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
       <insights-listing-visibility-page-skeleton />
-    }
-  </ng-template>
+    </ng-template>
+  }
 </core-page-layout>

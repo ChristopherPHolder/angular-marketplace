@@ -1,17 +1,15 @@
 import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Metric } from '@marketplace/entities/metric/model';
-import { MetricHighlight } from '@marketplace/entities/metric/ui';
 
 /** What there is to know about this number. */
 @Component({
-  selector: 'insights-search-term-page-main-section',
-  imports: [MetricHighlight, TextPipe],
-  template: `<entity-metric-highlight [metric]="metric()" />
-    <section>
-      <h2>{{ 'What it counts' | text }}</h2>
-      <p>{{ metric().explanation }}</p>
-    </section> `,
+  selector: 'insights-listing-visibility-page-story',
+  imports: [TextPipe],
+  template: `<section>
+    <h2>{{ 'What it counts' | text }}</h2>
+    <p>{{ metric().explanation }}</p>
+  </section> `,
   styles: `
     :host {
       display: grid;
@@ -30,6 +28,6 @@ import { MetricHighlight } from '@marketplace/entities/metric/ui';
     }
   `,
 })
-export class SearchTermPageMainSection {
+export class ListingVisibilityPageStory {
   readonly metric = input.required<Metric>();
 }

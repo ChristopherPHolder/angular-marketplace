@@ -2,17 +2,15 @@ import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
-import { Moment, Moments } from '@marketplace/core/processes/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { metricTitle } from '@marketplace/entities/metric/model';
 import { VisibilityStore } from '@marketplace/insights/visibility/data-access';
-import { ListingVisibilityPageHeader } from '../listing-visibility-page-header/listing-visibility-page-header';
-import { ListingVisibilityPageMainSection } from '../listing-visibility-page-main-section/listing-visibility-page-main-section';
-import { ListingVisibilityPageRelatedSection } from '../listing-visibility-page-related-section/listing-visibility-page-related-section';
+import { ListingVisibilityPageFacts } from '../listing-visibility-page-facts/listing-visibility-page-facts';
+import { ListingVisibilityPageHeading } from '../listing-visibility-page-heading/listing-visibility-page-heading';
+import { ListingVisibilityPageRelated } from '../listing-visibility-page-related/listing-visibility-page-related';
 import { ListingVisibilityPageSkeleton } from '../listing-visibility-page-skeleton/listing-visibility-page-skeleton';
-import { ListingVisibilityPageSummary } from '../listing-visibility-page-summary/listing-visibility-page-summary';
+import { ListingVisibilityPageStory } from '../listing-visibility-page-story/listing-visibility-page-story';
 
 const ACTIONS: readonly MenuAction[] = [
   { name: 'boost.start', label: 'Boost it', icon: 'sparkles' },
@@ -23,46 +21,16 @@ const ACTIONS: readonly MenuAction[] = [
   selector: 'insights-listing-visibility-page',
   imports: [
     ActionsMenu,
-    ListingVisibilityPageHeader,
-    ListingVisibilityPageMainSection,
-    ListingVisibilityPageRelatedSection,
+    ListingVisibilityPageFacts,
+    ListingVisibilityPageHeading,
+    ListingVisibilityPageRelated,
     ListingVisibilityPageSkeleton,
-    ListingVisibilityPageSummary,
+    ListingVisibilityPageStory,
     LoadFailure,
-    Moments,
     PageLayout,
     Slot,
-    TextPipe,
   ],
   templateUrl: './listing-visibility-page.html',
-  styles: `
-    .columns {
-      display: grid;
-      gap: calc(var(--space) * 8);
-      margin-block: calc(var(--space) * 6);
-    }
-    .columns > div {
-      display: grid;
-      align-content: start;
-      gap: calc(var(--space) * 8);
-      min-inline-size: 0;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-    }
-    @media (width >= 60rem) {
-      .columns {
-        grid-template-columns: minmax(0, 1fr) 22rem;
-      }
-      aside {
-        position: sticky;
-        inset-block-start: calc(var(--space) * 4);
-        align-self: start;
-      }
-    }
-  `,
 })
 export class ListingVisibilityPage {
   private readonly store = inject(VisibilityStore);
@@ -74,10 +42,6 @@ export class ListingVisibilityPage {
     this.around.hasValue() ? this.around.value().items : [],
   );
   protected readonly actions = ACTIONS;
-  protected readonly moments = computed((): readonly Moment[] => {
-    const metric = this.metric.hasValue() ? this.metric.value() : undefined;
-    return [{ label: 'Measured', at: metric?.measuredAt }];
-  });
 
   constructor() {
     describePage(() => {
