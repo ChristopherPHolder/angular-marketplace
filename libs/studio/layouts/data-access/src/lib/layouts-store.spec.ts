@@ -26,7 +26,7 @@ describe(LayoutsStore, () => {
   });
 
   it('keeps every widget when another kind of template has fewer places', async () => {
-    const { store } = await openStore();
+    const { store, draft } = await openStore();
     store.open(LISTING);
 
     store.chooseTemplate({ kind: 'landing', name: 'magazine', label: '' });
@@ -35,7 +35,7 @@ describe(LayoutsStore, () => {
     expect(template).toBe('magazine');
     expect(Object.keys(slots)).toEqual(['main']);
     expect(store.page()?.widgets).toBe(3);
-    expect(store.arePagesEdited()).toBe(true);
+    expect(draft.isEdited('pages')).toBe(true);
   });
 
   it('says which kind it means when a name exists twice', async () => {

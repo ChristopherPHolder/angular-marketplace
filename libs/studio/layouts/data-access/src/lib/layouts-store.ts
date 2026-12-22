@@ -94,19 +94,6 @@ export class LayoutsStore {
     () => this.draft.configuration()?.frameOptions ?? {},
   );
 
-  readonly arePagesEdited = computed(() => this.draft.isEdited('pages'));
-  readonly arePagesWaiting = computed(() =>
-    this.draft.waiting().includes('pages'),
-  );
-  readonly isFrameEdited = computed(() =>
-    this.draft.isEdited('frame', 'frameOptions'),
-  );
-  readonly isFrameWaiting = computed(() =>
-    this.draft
-      .waiting()
-      .some((section) => section === 'frame' || section === 'frameOptions'),
-  );
-
   layoutsOf(kind: LayoutKind): readonly LayoutBlock[] {
     return this.layouts().filter((layout) => layout.kind === kind);
   }
@@ -177,22 +164,6 @@ export class LayoutsStore {
 
   changeFrame(frameOptions: Options): void {
     this.draft.edit({ frameOptions });
-  }
-
-  savePages(): Promise<void> {
-    return this.draft.save('pages');
-  }
-
-  saveFrame(): Promise<void> {
-    return this.draft.save('frame', 'frameOptions');
-  }
-
-  undoPages(): void {
-    this.draft.undo('pages');
-  }
-
-  undoFrame(): void {
-    this.draft.undo('frame', 'frameOptions');
   }
 
   reload(): void {
