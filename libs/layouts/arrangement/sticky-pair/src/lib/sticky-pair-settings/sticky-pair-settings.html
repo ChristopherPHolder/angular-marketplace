@@ -1,0 +1,54 @@
+<fieldset>
+  <legend>{{ 'Sticky pair' | text }}</legend>
+  <label>
+    {{ 'Distance between widgets' | text }}
+    <select #gap [value]="settings().gap" (change)="change('gap', gap.value)">
+      <option value="none">{{ 'None' | text }}</option>
+      <option value="small">{{ 'Small' | text }}</option>
+      <option value="medium">{{ 'Medium' | text }}</option>
+      <option value="large">{{ 'Large' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Which widget stays in view' | text }}
+    <select
+      #sticky
+      [value]="settings().sticky"
+      (change)="change('sticky', sticky.value)"
+    >
+      <option value="first">{{ 'The first' | text }}</option>
+      <option value="last">{{ 'The last' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Its width on a desktop, in percent' | text }}
+    <input
+      #share
+      type="number"
+      min="25"
+      max="75"
+      [value]="settings().share"
+      (change)="change('share', share.valueAsNumber)"
+    />
+  </label>
+  <label>
+    {{ 'Distance from the top of the window, in pixels' | text }}
+    <input
+      #offset
+      type="number"
+      min="0"
+      max="200"
+      [value]="settings().offset"
+      (change)="change('offset', offset.valueAsNumber)"
+    />
+  </label>
+  <label class="check">
+    <input
+      #pinOnPhone
+      type="checkbox"
+      [checked]="settings().pinOnPhone"
+      (change)="change('pinOnPhone', pinOnPhone.checked)"
+    />
+    {{ 'Start pinned on a phone' | text }}
+  </label>
+</fieldset>

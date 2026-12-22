@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.pair,
+.moving {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * var(--gap) * 1.5);
+}
+
+@container (min-width: 640px) {
+  .pair {
+    grid-template-columns: var(--tracks);
+    align-items: start;
+  }
+
+  .sticky {
+    position: sticky;
+    inset-block-start: var(--offset);
+    max-block-size: calc(100dvh - var(--offset) * 2);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}

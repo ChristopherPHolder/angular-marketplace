@@ -1,0 +1,45 @@
+<fieldset>
+  <legend>{{ 'Tabs' | text }}</legend>
+  <label>
+    {{ 'Place of the tabs on a desktop' | text }}
+    <select
+      #position
+      [value]="settings().position"
+      (change)="change('position', position.value)"
+    >
+      <option value="top">{{ 'Above' | text }}</option>
+      <option value="side">{{ 'Beside' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Look on a desktop' | text }}
+    <select
+      #look
+      [value]="settings().look"
+      (change)="change('look', look.value)"
+    >
+      <option value="underline">{{ 'Underlined' | text }}</option>
+      <option value="filled">{{ 'Filled' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Open a tab with the arrow keys' | text }}
+    <select
+      #activate
+      [value]="settings().activate"
+      (change)="change('activate', activate.value)"
+    >
+      <option value="automatic">{{ 'At once' | text }}</option>
+      <option value="manual">{{ 'After pressing Enter' | text }}</option>
+    </select>
+  </label>
+  <label class="check">
+    <input
+      #nextOnPhone
+      type="checkbox"
+      [checked]="settings().nextOnPhone"
+      (change)="change('nextOnPhone', nextOnPhone.checked)"
+    />
+    {{ 'Button to the next tab on a phone' | text }}
+  </label>
+</fieldset>
