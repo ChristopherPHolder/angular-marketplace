@@ -327,6 +327,12 @@
       "@marketplace/core/offline/util": [
         "./libs/core/offline/util/src/index.ts"
       ],
+      "@marketplace/core/page-state/data-access": [
+        "./libs/core/page-state/data-access/src/index.ts"
+      ],
+      "@marketplace/core/page-state/util": [
+        "./libs/core/page-state/util/src/index.ts"
+      ],
       "@marketplace/core/permissions/data-access": [
         "./libs/core/permissions/data-access/src/index.ts"
       ],
