@@ -9,11 +9,21 @@ import { chart, scale } from '../families/numbers.mjs';
 import { records, tags } from '../families/reading.mjs';
 import { map, pictures, player, turn } from '../families/seeing.mjs';
 import { badge, progress } from '../families/telling.mjs';
+import {
+  description,
+  ratingSummary,
+  reviewList,
+  sellerCard,
+  shareMenu,
+  variantPicker,
+} from './own/listing.mjs';
 
 export const LISTING = {
   'details/gallery': gallery,
   'details/key-facts': keyFacts,
   'details/specifications': specifications,
+  'details/description': description,
+  'details/share-menu': shareMenu,
   'details/documents': records({
     doc: 'The papers that come with it, and what each one proves.',
     title: 'Documents',
@@ -84,6 +94,8 @@ export const LISTING = {
       })`,
   }),
 
+  'reviews/rating-summary': ratingSummary,
+  'reviews/review-list': reviewList,
   'reviews/review-photos': pictures({
     doc: 'What buyers photographed at home.',
     title: 'Photos from buyers',
@@ -98,6 +110,7 @@ export const LISTING = {
     },
   }),
 
+  'sellers/seller-card': sellerCard,
   'sellers/more-from-this-seller': collection({
     entity: 'listing',
     doc: 'What else whoever sells this has to offer.',
@@ -307,6 +320,8 @@ const marketShare = (market: number | undefined, asked: number) =>
     rows: ['2026-03-12 | 2026-03-16', '2026-03-27 | 2026-03-29'],
     path: 'purchase/reservations/reserve',
   }),
+
+  'variants/variant-picker': variantPicker,
 
   'location/map': map({
     from: 'listing',
