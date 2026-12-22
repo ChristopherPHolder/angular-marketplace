@@ -6,24 +6,24 @@
   [style.--tracks]="tracks()"
 >
   @for (part of parts(); track part.stays) {
-  <div [class]="part.stays ? 'sticky' : 'moving'">
-    <div class="content">
-      @for (item of part.items; track item.id) {
-      <ng-container [ngTemplateOutlet]="item.content" />
+    <div [class]="part.stays ? 'sticky' : 'moving'">
+      <div class="content">
+        @for (item of part.items; track item.id) {
+          <ng-container [ngTemplateOutlet]="item.content" />
+        }
+      </div>
+      @if (part.stays && part.items[0]; as item) {
+        <button
+          type="button"
+          [attr.aria-pressed]="pinned()"
+          [attr.aria-label]="'Keep {name} in view' | text: { name: item.label }"
+          (click)="pinned.set(!pinned())"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 3h6l-1 7 3 3v2H7v-2l3-3zM12 15v6" />
+          </svg>
+        </button>
       }
     </div>
-    @if (part.stays && part.items[0]; as item) {
-    <button
-      type="button"
-      [attr.aria-pressed]="pinned()"
-      [attr.aria-label]="'Keep {name} in view' | text: { name: item.label }"
-      (click)="pinned.set(!pinned())"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M9 3h6l-1 7 3 3v2H7v-2l3-3zM12 15v6" />
-      </svg>
-    </button>
-    }
-  </div>
   }
 </div>

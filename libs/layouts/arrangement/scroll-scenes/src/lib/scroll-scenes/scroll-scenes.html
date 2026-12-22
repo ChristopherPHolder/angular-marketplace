@@ -1,42 +1,42 @@
 <div class="story" [style.--height.svh]="heights[options().height]">
   @if (options().guide) {
-  <nav [attr.aria-label]="'Chapters' | text">
-    @for (item of items(); track item.id; let index = $index) {
-    <button
-      type="button"
-      [coreOnly]="item.only"
-      [class.seen]="index <= current()"
-      [attr.aria-current]="index === current() ? 'true' : null"
-      (click)="go(item)"
-    >
-      <span>{{ item.label }}</span>
-    </button>
-    }
-  </nav>
+    <nav [attr.aria-label]="'Chapters' | text">
+      @for (item of items(); track item.id; let index = $index) {
+        <button
+          type="button"
+          [coreOnly]="item.only"
+          [class.seen]="index <= current()"
+          [attr.aria-current]="index === current() ? 'true' : null"
+          (click)="go(item)"
+        >
+          <span>{{ item.label }}</span>
+        </button>
+      }
+    </nav>
   }
   <div class="scenes">
     @for (item of items(); track item.id; let index = $index) {
-    <section
-      #scene
-      tabindex="-1"
-      [coreOnly]="item.only"
-      [attr.aria-label]="item.label"
-      (layoutSceneInView)="current.set(index)"
-    >
-      <div class="content" [class]="options().effect">
-        <ng-container [ngTemplateOutlet]="item.content" />
-      </div>
-      @if (options().guide && after(index); as next) {
-      <button
-        type="button"
-        class="next"
-        [coreOnly]="next.only"
-        (click)="go(next)"
+      <section
+        #scene
+        tabindex="-1"
+        [coreOnly]="item.only"
+        [attr.aria-label]="item.label"
+        (layoutSceneInView)="current.set(index)"
       >
-        {{ 'Next: {name}' | text: { name: next.label } }}
-      </button>
-      }
-    </section>
+        <div class="content" [class]="options().effect">
+          <ng-container [ngTemplateOutlet]="item.content" />
+        </div>
+        @if (options().guide && after(index); as next) {
+          <button
+            type="button"
+            class="next"
+            [coreOnly]="next.only"
+            (click)="go(next)"
+          >
+            {{ 'Next: {name}' | text: { name: next.label } }}
+          </button>
+        }
+      </section>
     }
   </div>
 </div>

@@ -1,7 +1,8 @@
 <fieldset>
   <legend>{{ 'Columns' | text }}</legend>
-  <label
-    >{{ 'Distance between widgets' | text }}<select
+  <label>
+    {{ 'Distance between widgets' | text }}
+    <select
       dsSelect
       [value]="settings().gap"
       (valueChange)="change('gap', $event)"
@@ -10,19 +11,22 @@
       <option value="small">{{ 'Small' | text }}</option>
       <option value="medium">{{ 'Medium' | text }}</option>
       <option value="large">{{ 'Large' | text }}</option>
-    </select></label
-  >
-  <label
-    >{{ 'Columns' | text }}<input
+    </select>
+  </label>
+  <label>
+    {{ 'Columns' | text }}
+    <input
       dsInput
       type="number"
       min="1"
       max="4"
       [value]="'' + settings().columns"
       (change)="change('columns', numberIn($event))"
-  /></label>
-  <label
-    >{{ 'Which column is wider' | text }}<select
+    />
+  </label>
+  <label>
+    {{ 'Which column is wider' | text }}
+    <select
       dsSelect
       [value]="settings().split"
       (valueChange)="change('split', $event)"
@@ -30,15 +34,16 @@
       <option value="equal">{{ 'None' | text }}</option>
       <option value="first">{{ 'The first' | text }}</option>
       <option value="last">{{ 'The last' | text }}</option>
-    </select></label
-  >
+    </select>
+  </label>
   <ds-checkbox
     [checked]="settings().dividers"
     (checkedChange)="change('dividers', $event)"
     >{{ 'Lines between columns' | text }}</ds-checkbox
   >
-  <label
-    >{{ 'On a phone' | text }}<select
+  <label>
+    {{ 'On a phone' | text }}
+    <select
       dsSelect
       [value]="settings().onPhone"
       (valueChange)="change('onPhone', $event)"
@@ -48,6 +53,6 @@
         {{ 'Below each other, the last on top' | text }}
       </option>
       <option value="swiper">{{ 'A row to swipe' | text }}</option>
-    </select></label
-  >
+    </select>
+  </label>
 </fieldset>
