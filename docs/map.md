@@ -83,9 +83,9 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
-| Design system                                               |                      |         |         |         |        84 |        252 |
+| Design system                                               |                      |         |         |         |        85 |        255 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
-| **Total**                                                   |                      | **616** | **870** | **534** | **4,004** |  **9,568** |
+| **Total**                                                   |                      | **616** | **870** | **534** | **4,005** |  **9,571** |
 
 These libraries import each other 44,909 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
@@ -93,7 +93,7 @@ These libraries import each other 44,909 times, before counting the design syste
 | ------------- | --------: | ---------------------------------------------------------- |
 | `feature`     |       870 | A page, opened by a route                                  |
 | `widget`      |       534 | A self-contained piece that a layout can place on any page |
-| `ui`          |       728 | Presentational components                                  |
+| `ui`          |       729 | Presentational components                                  |
 | `data-access` |       551 | State and API calls                                        |
 | `testing`     |       543 | Fakes and sample data for the tests of other libraries     |
 | `shell`       |       420 | A domain's routes                                          |

@@ -539,6 +539,9 @@
       "@marketplace/design-system/form-field": [
         "./libs/design-system/form-field/src/index.ts"
       ],
+      "@marketplace/design-system/hall-plan": [
+        "./libs/design-system/hall-plan/src/index.ts"
+      ],
       "@marketplace/design-system/icon": [
         "./libs/design-system/icon/src/index.ts"
       ],
