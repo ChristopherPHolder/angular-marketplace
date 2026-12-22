@@ -1,0 +1,18 @@
+:host {
+  position: sticky;
+  inset-block-start: calc(var(--space) * 2);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  margin-block-end: calc(var(--space) * 3);
+  padding: calc(var(--space) * 3);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+strong {
+  margin-inline-end: auto;
+}
