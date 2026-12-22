@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+  font: 16px/1.6 var(--font-body);
+  white-space-collapse: preserve-breaks;
+}
+
+:host > * {
+  margin: 0 0 calc(var(--space, 4px) * 4);
+}
+
+:host > :last-child {
+  margin-block-end: 0;
+}
+
+h2,
+h3,
+h4 {
+  margin-block-start: calc(var(--space, 4px) * 6);
+  font-family: var(--font-heading);
+  line-height: 1.25;
+}
+
+ul,
+ol {
+  padding-inline-start: 1.5em;
+}
+
+blockquote {
+  padding-inline-start: calc(var(--space, 4px) * 4);
+  border-inline-start: 3px solid var(--color-primary);
+  color: var(--color-text-muted);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.italic {
+  font-style: italic;
+}
+
+core-media-image {
+  max-inline-size: 640px;
+  border-radius: var(--radius);
+}

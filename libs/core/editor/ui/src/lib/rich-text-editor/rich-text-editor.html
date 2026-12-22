@@ -1,0 +1,92 @@
+<!-- Pressing a button must not take the selection away from the text. -->
+<div
+  class="tools"
+  role="toolbar"
+  [attr.aria-label]="'Formatting' | text"
+  (mousedown)="keepSelection($event)"
+>
+  <select
+    #style
+    [attr.aria-label]="'Kind of text' | text"
+    [disabled]="disabled()"
+    (change)="turnInto(style.value)"
+  >
+    @for (one of kinds; track one.kind) {
+    <option [value]="one.kind" [selected]="one.kind === kind()">
+      {{ one.name | text }}
+    </option>
+    }
+  </select>
+  <button
+    type="button"
+    [attr.aria-label]="'Bold' | text"
+    [attr.aria-pressed]="isBold()"
+    [disabled]="disabled()"
+    (click)="mark('bold')"
+  >
+    <b>B</b>
+  </button>
+  <button
+    type="button"
+    [attr.aria-label]="'Italic' | text"
+    [attr.aria-pressed]="isItalic()"
+    [disabled]="disabled()"
+    (click)="mark('italic')"
+  >
+    <i>I</i>
+  </button>
+  <button
+    type="button"
+    [attr.aria-pressed]="hasLink()"
+    [disabled]="disabled()"
+    (click)="startLink()"
+  >
+    {{ 'Link' | text }}
+  </button>
+  @if (withPictures()) {
+  <button type="button" [disabled]="disabled()" (click)="askForPicture()">
+    {{ 'Picture' | text }}
+  </button>
+  }
+</div>
+
+@if (link() !== undefined) {
+<div class="link">
+  <input
+    #address
+    type="text"
+    inputmode="url"
+    placeholder="example.com"
+    [attr.aria-label]="'Address of the link' | text"
+    [attr.aria-invalid]="isLinkWrong()"
+    [value]="link()"
+    (keydown.enter)="$event.preventDefault(); finishLink(address.value)"
+    (keydown.escape)="link.set(undefined)"
+  />
+  <button type="button" (click)="finishLink(address.value)">
+    {{ (address.value ? 'Set link' : 'Remove link') | text }}
+  </button>
+  @if (isLinkWrong()) {
+  <p role="alert">{{ 'This is not an address we can use' | text }}</p>
+  }
+</div>
+}
+
+<div
+  #paper
+  class="paper"
+  role="textbox"
+  aria-multiline="true"
+  [attr.contenteditable]="!disabled()"
+  [attr.tabindex]="disabled() ? null : 0"
+  [attr.aria-disabled]="disabled()"
+  [attr.aria-label]="label()"
+  [attr.data-placeholder]="isEmpty() ? placeholder() : null"
+  (input)="typed()"
+  (keydown)="press($event)"
+  (keyup)="follow()"
+  (pointerup)="follow()"
+  (paste)="paste($event)"
+  (drop)="$event.preventDefault()"
+  (blur)="follow(); touch.emit()"
+></div>
