@@ -35,7 +35,7 @@ export class EntityAccess {
     const { read } = this.rules;
     if (read === 'anyone') return;
     requireSignedIn(this.visitor);
-    if (read !== 'theirs' && !this.hasOneOf(read)) refuse();
+    if (read !== 'theirs' && !this.hasOneOf(read) && !this.seesAll) refuse();
   }
 
   checkCreate(): void {
@@ -50,7 +50,7 @@ export class EntityAccess {
 
   async canSee(item: Item): Promise<boolean> {
     const { read, publicStatuses, unlistedStatuses = [] } = this.rules;
-    if (this.isStaff) return true;
+    if (this.seesAll) return true;
     if (read === 'anyone') {
       const isPublic =
         !publicStatuses ||
@@ -68,7 +68,7 @@ export class EntityAccess {
 
   /** Whether it belongs in a list that somebody only looks through. */
   async canFind(item: Item, request: ListRequest = {}): Promise<boolean> {
-    if (this.isStaff) return true;
+    if (this.seesAll) return true;
     const { unlistedStatuses = [] } = this.rules;
     if (unlistedStatuses.includes(String(item['status']))) return false;
     // Whoever may filter by a budget finds it out by guessing.
@@ -88,7 +88,10 @@ export class EntityAccess {
     requireSignedIn(this.visitor);
     if (this.isStaff) return;
     const { isMaker, isSeller } = await this.sidesOf(item);
-    if (!isMaker && !isSeller) refuse();
+    if (!isMaker && !isSeller) {
+      this.checkPartly(changes);
+      return;
+    }
     this.checkApproval(String(item['status']), changes);
     const { sellerFields, sellerStatuses = [] } = this.rules;
     if (!sellerFields || (isMaker && isSeller)) return;
@@ -147,7 +150,7 @@ export class EntityAccess {
 
   async show(item: Item): Promise<Item> {
     const { privateFields } = this.rules;
-    if (!privateFields || this.isStaff) return item;
+    if (!privateFields || this.seesAll) return item;
     return (await this.isOwner(item))
       ? item
       : (without(item, privateFields) as Item);
@@ -175,11 +178,34 @@ export class EntityAccess {
     const { staffFields = [], people = [], seller } = this.rules;
     if (this.isStaff) return without(draft, ['id']);
     const theirs = seller ? [...people, seller] : people;
-    return without(draft, ['id', ...staffFields, ...theirs]);
+    const own = this.partFields;
+    return without(
+      draft,
+      ['id', ...staffFields, ...theirs].filter((name) => !own.includes(name)),
+    );
+  }
+
+  /** Nothing at all, as when something is removed, takes more than a part. */
+  private checkPartly(changes: Body): void {
+    const names = Object.keys(changes);
+    const own = this.partFields;
+    if (!names.length || !names.every((name) => own.includes(name))) refuse();
   }
 
   private get isStaff(): boolean {
     return this.hasOneOf(this.rules.staff);
+  }
+
+  private get seesAll(): boolean {
+    const { look = [], partly = {} } = this.rules;
+    return this.isStaff || this.hasOneOf([...look, ...Object.keys(partly)]);
+  }
+
+  /** What this person may change of everybody's, without being in charge of it. */
+  private get partFields(): readonly string[] {
+    return Object.entries(this.rules.partly ?? {})
+      .filter(([permission]) => can(this.visitor, permission))
+      .flatMap(([, fields]) => fields);
   }
 
   private async sidesOf(item: Item): Promise<Sides> {

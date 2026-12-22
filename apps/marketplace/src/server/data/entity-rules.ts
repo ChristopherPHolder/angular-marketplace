@@ -15,6 +15,13 @@ export interface EntityRules {
   readonly create: 'anyone' | 'signed-in' | readonly string[];
   /** Sees and changes everything of this kind. */
   readonly staff: readonly string[];
+  /** Staff who see everything of this kind, and change nothing. */
+  readonly look?: readonly string[];
+  /**
+   * Staff who see everything of this kind and change only these fields, by
+   * permission: whoever gives out roles can't block anybody.
+   */
+  readonly partly?: Readonly<Record<string, readonly string[]>>;
   readonly publicStatuses?: readonly string[];
   /** In no list, but whoever comes from somewhere else still finds it. */
   readonly unlistedStatuses?: readonly string[];
@@ -56,6 +63,16 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: 'anyone',
     create: 'anyone',
     staff: ['operations.people.manage'],
+    look: [
+      'operations.people.view',
+      'operations.roles.view',
+      'operations.verification-queue.view',
+      'operations.support-access.view',
+    ],
+    partly: {
+      'operations.roles.manage': ['role'],
+      'operations.verification-queue.manage': ['status', 'verified'],
+    },
     publicStatuses: ['active'],
     people: ['id'],
     privateFields: ['email', 'phone', 'lastSeenAt', 'purchases'],
@@ -108,6 +125,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: 'anyone',
     create: 'signed-in',
     staff: ['operations.seller-admin.manage'],
+    look: ['operations.seller-admin.view'],
     publicStatuses: ['active', 'away'],
     people: ['userId'],
     seller: 'id',
@@ -118,6 +136,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: 'anyone',
     create: ['selling.editor.manage'],
     staff: ['operations.moderation.manage'],
+    look: ['operations.moderation.view'],
     publicStatuses: ['live', 'reserved', 'sold'],
     seller: 'sellerId',
     hiddenWithSeller: true,
@@ -194,6 +213,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: 'theirs',
     create: 'anyone',
     staff: ['operations.order-admin.manage'],
+    look: ['operations.order-admin.view', 'operations.disputes.view'],
     people: ['buyerId'],
     seller: 'sellerId',
     sellerFields: ['status', 'expectedAt'],
@@ -206,6 +226,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: 'theirs',
     create: ['selling.shipping.manage'],
     staff: ['operations.order-admin.manage'],
+    look: ['operations.order-admin.view'],
     throughOrder: true,
   },
   payment: {
@@ -213,6 +234,8 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: 'theirs',
     create: 'anyone',
     staff: ['operations.payment-admin.manage'],
+    look: ['operations.payment-admin.view', 'operations.fraud.view'],
+    partly: { 'operations.fraud.manage': ['status'] },
     people: ['payerId'],
     staffFields: ['status'],
     fixedFields: ['amount', 'orderId'],
@@ -223,6 +246,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: 'theirs',
     create: ['earnings.payouts.manage'],
     staff: ['operations.payment-admin.manage'],
+    look: ['operations.payment-admin.view'],
     seller: 'sellerId',
     staffFields: ['status'],
   },
@@ -238,6 +262,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: 'theirs',
     create: 'signed-in',
     staff: ['operations.disputes.manage'],
+    look: ['operations.disputes.view'],
     people: ['openedById'],
     throughOrder: true,
   },
@@ -269,6 +294,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: 'theirs',
     create: 'signed-in',
     staff: ['operations.support-access.manage'],
+    look: ['operations.support-access.view'],
     people: ['startedById', 'withId'],
   },
   notification: {
@@ -283,6 +309,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: 'theirs',
     create: 'anyone',
     staff: ['operations.reported.manage'],
+    look: ['operations.reported.view', 'operations.moderation.view'],
     people: ['reportedById'],
     staffFields: ['decision', 'handledById', 'priority', 'status'],
   },
@@ -291,6 +318,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: 'theirs',
     create: 'signed-in',
     staff: ['operations.support-desk.manage'],
+    look: ['operations.support-desk.view'],
     people: ['openedById'],
     staffFields: ['assigneeId'],
   },
