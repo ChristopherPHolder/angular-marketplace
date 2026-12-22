@@ -1,0 +1,31 @@
+{
+  "name": "insights-search-terms-testing",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/insights/search-terms/testing/src",
+  "prefix": "insights",
+  "projectType": "library",
+  "tags": ["layer:area", "type:testing", "scope:insights", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/insights/search-terms/testing/ng-package.json",
+        "tsConfig": "libs/insights/search-terms/testing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/insights/search-terms/testing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
