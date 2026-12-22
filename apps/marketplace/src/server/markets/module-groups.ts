@@ -27,8 +27,8 @@ export const SHOPPING = [
   'orders/*',
 ] as const;
 
-/** Everything for people who sell, except paid advertising. */
-export const SELLING = ['selling/*', 'insights/*', 'earnings/*'] as const;
+/** Everything for people who sell. */
+export const SELLING = ['selling/*', 'insights/*'] as const;
 
 export const TALKING = ['communication/*'] as const;
 

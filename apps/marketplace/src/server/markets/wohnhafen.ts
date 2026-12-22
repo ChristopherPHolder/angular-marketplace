@@ -50,9 +50,6 @@ export const wohnhafen: MarketDefinition = {
       'listing/location',
       'listing/viewings',
       'listing/pricing',
-      'services/finance',
-      'services/valuation',
-      'services/paperwork',
     ],
     catalog: {
       apartment: {

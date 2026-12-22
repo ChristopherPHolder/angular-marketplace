@@ -11,12 +11,7 @@ export const appLike: Preset = {
         template: 'endless-feed',
         options: { width: 'wide' },
         slots: {
-          hero: [
-            section('stack', ['community/stories/story-strip'], {
-              gap: 'small',
-            }),
-            section('stack', ['blocks/heroes/search-hero']),
-          ],
+          hero: [section('stack', ['blocks/heroes/search-hero'])],
           main: [
             section('stack', ['discovery/categories/category-grid']),
             section('stack', ['blocks/listings/listing-grid']),

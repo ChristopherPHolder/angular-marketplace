@@ -49,8 +49,6 @@ export const handrail: MarketDefinition = {
       'listing/location',
       'purchase/reservations',
       'purchase/contracts',
-      'community/members',
-      'community/experts',
     ],
     catalog: {
       service: {

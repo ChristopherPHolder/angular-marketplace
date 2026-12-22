@@ -45,7 +45,6 @@ export const tierraYMotor: MarketDefinition = {
       ...TALKING,
       ...MEMBERS,
       ...RUNNING,
-      'advertising/*',
       'discovery/deals',
       'discovery/trends',
       'search/map-search',
@@ -55,9 +54,6 @@ export const tierraYMotor: MarketDefinition = {
       'listing/pricing',
       'purchase/offers',
       'purchase/reservations',
-      'services/finance',
-      'services/inspections',
-      'services/transport',
       'account/organizations',
     ],
     catalog: {
@@ -179,18 +175,6 @@ export const tierraYMotor: MarketDefinition = {
         path: 'search/wanted',
         icon: 'flag',
         module: 'search/wanted',
-      },
-      {
-        label: 'Transporte',
-        path: 'services/transport',
-        icon: 'truck',
-        module: 'services/transport',
-      },
-      {
-        label: 'Financiación',
-        path: 'services/finance',
-        icon: 'wallet',
-        module: 'services/finance',
       },
     ],
     pages: {
