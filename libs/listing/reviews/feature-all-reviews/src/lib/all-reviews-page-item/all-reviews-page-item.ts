@@ -1,19 +1,20 @@
 import { Component, input } from '@angular/core';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Image } from '@marketplace/design-system/image';
+import { Link } from '@marketplace/design-system/link';
 import { Review } from '@marketplace/entities/review/model';
 import { ReviewTitlePipe } from '@marketplace/entities/review/ui';
 
 /** Tells one of the reviews from the others, and what it says. */
 @Component({
   selector: 'listing-all-reviews-page-item',
-  imports: [Image, MarketLink, ReviewTitlePipe],
+  imports: [Image, Link, MarketLink, ReviewTitlePipe],
   template: `<ds-image [src]="review().pictures[0]?.src" alt="" />
     <div>
       <strong>{{ review() | reviewTitle }}</strong>
       <small>
         <span>{{ review().authorName }}</span>
-        <a [coreMarketLink]="'listing/details/' + review().listingId">{{
+        <a dsLink [coreMarketLink]="'listing/details/' + review().listingId">{{
           review().listingName
         }}</a>
       </small>

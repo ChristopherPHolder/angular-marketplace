@@ -2,21 +2,24 @@ import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Icon } from '@marketplace/design-system/icon';
+import { Link } from '@marketplace/design-system/link';
 import { Question } from '@marketplace/entities/question/model';
 import { QuestionTitlePipe } from '@marketplace/entities/question/ui';
 
 /** Tells one of the questions from the others, and what it says. */
 @Component({
   selector: 'listing-all-questions-page-item',
-  imports: [Icon, MarketLink, QuestionTitlePipe, TextPipe],
+  imports: [Icon, Link, MarketLink, QuestionTitlePipe, TextPipe],
   template: `<span class="mark"><ds-icon name="help" [size]="20" /></span>
     <div>
       <strong>{{ question() | questionTitle }}</strong>
       <small>
         <span>{{ question().askedByName }}</span>
-        <a [coreMarketLink]="'listing/details/' + question().listingId">{{
-          question().listingName
-        }}</a>
+        <a
+          dsLink
+          [coreMarketLink]="'listing/details/' + question().listingId"
+          >{{ question().listingName }}</a
+        >
       </small>
       @if (question().answer; as answer) {
         <p>{{ answer }}</p>

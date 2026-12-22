@@ -2,33 +2,33 @@
   page="listing/sellers/seller-profile"
   [context]="{ sellerId: id() }"
 >
-  <ng-template coreSlot="main">
-    @if (seller.hasValue()) {
-      @let shown = seller.value();
-      <listing-seller-profile-page-header [seller]="shown">
+  @if (seller.hasValue()) {
+    @let shown = seller.value();
+
+    <ng-template coreSlot="summary">
+      <listing-seller-profile-page-heading [seller]="shown">
         <core-actions-menu
           [actions]="actions"
           [params]="{ sellerId: shown.id }"
         />
-      </listing-seller-profile-page-header>
-
-      <div class="columns">
-        <div>
-          <listing-seller-profile-page-main-section [seller]="shown" />
-          <section>
-            <h2>{{ 'What happened when' | text }}</h2>
-            <core-moments [moments]="moments()" />
-          </section>
-        </div>
-        <aside>
-          <listing-seller-profile-page-summary [seller]="shown" />
-        </aside>
-      </div>
-      <listing-seller-profile-page-related-section [items]="others()" />
-    } @else if (seller.error()) {
+      </listing-seller-profile-page-heading>
+    </ng-template>
+    <ng-template coreSlot="main" use="default">
+      <listing-seller-profile-page-story [seller]="shown" />
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <listing-seller-profile-page-facts [seller]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      <listing-seller-profile-page-related [items]="others()" />
+    </ng-template>
+  } @else if (seller.error()) {
+    <ng-template coreSlot="main" use="alone">
       <core-load-failure [error]="seller.error()" (retry)="seller.reload()" />
-    } @else {
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
       <listing-seller-profile-page-skeleton />
-    }
-  </ng-template>
+    </ng-template>
+  }
 </core-page-layout>

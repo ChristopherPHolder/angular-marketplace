@@ -14,11 +14,11 @@ import {
 } from '@marketplace/entities/booking/model';
 import { ViewingsStore } from '@marketplace/listing/viewings/data-access';
 import { ViewingsNextSteps } from '@marketplace/listing/viewings/ui';
-import { ViewingPageHeader } from '../viewing-page-header/viewing-page-header';
-import { ViewingPageMainSection } from '../viewing-page-main-section/viewing-page-main-section';
-import { ViewingPageRelatedSection } from '../viewing-page-related-section/viewing-page-related-section';
+import { ViewingPageFacts } from '../viewing-page-facts/viewing-page-facts';
+import { ViewingPageHeading } from '../viewing-page-heading/viewing-page-heading';
+import { ViewingPageRelated } from '../viewing-page-related/viewing-page-related';
 import { ViewingPageSkeleton } from '../viewing-page-skeleton/viewing-page-skeleton';
-import { ViewingPageSummary } from '../viewing-page-summary/viewing-page-summary';
+import { ViewingPageStory } from '../viewing-page-story/viewing-page-story';
 
 /** When, where, and who you will meet. */
 @Component({
@@ -31,40 +31,24 @@ import { ViewingPageSummary } from '../viewing-page-summary/viewing-page-summary
     PageLayout,
     Slot,
     TextPipe,
-    ViewingPageHeader,
-    ViewingPageMainSection,
-    ViewingPageRelatedSection,
+    ViewingPageFacts,
+    ViewingPageHeading,
+    ViewingPageRelated,
     ViewingPageSkeleton,
-    ViewingPageSummary,
+    ViewingPageStory,
     ViewingsNextSteps,
   ],
   templateUrl: './viewing-page.html',
   styles: `
-    .columns {
-      display: grid;
-      gap: calc(var(--space) * 8);
-      margin-block: calc(var(--space) * 6);
+    section {
+      margin-block-start: calc(var(--space) * 8);
     }
-    .columns > div {
-      display: grid;
-      align-content: start;
-      gap: calc(var(--space) * 8);
-      min-inline-size: 0;
+    section:first-child {
+      margin-block-start: 0;
     }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-    }
-    @media (width >= 60rem) {
-      .columns {
-        grid-template-columns: minmax(0, 1fr) 22rem;
-      }
-      aside {
-        position: sticky;
-        inset-block-start: calc(var(--space) * 4);
-        align-self: start;
-      }
+      font: 600 1.25rem / 1.3 var(--font-heading);
     }
   `,
 })

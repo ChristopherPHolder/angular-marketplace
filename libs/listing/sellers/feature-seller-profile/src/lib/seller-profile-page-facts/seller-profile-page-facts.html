@@ -1,0 +1,45 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = seller();
+<dl>
+  <div>
+    <dt>{{ 'Run by' | text }}</dt>
+    <dd>
+      <span>{{ shown.userName }}</span>
+    </dd>
+  </div>
+  @if (shown.addressId) {
+    <div>
+      <dt>{{ 'Address' | text }}</dt>
+      <dd>
+        <span>{{ shown.addressName }}</span>
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'City' | text }}</dt>
+    <dd>{{ shown.city }}</dd>
+  </div>
+  @if (shown.sales) {
+    <div>
+      <dt>{{ 'Sales' | text }}</dt>
+      <dd>{{ shown.sales | number }}</dd>
+    </div>
+  }
+  @if (shown.answersWithin) {
+    <div>
+      <dt>{{ 'Usually answers within' | text }}</dt>
+      <dd>
+        {{
+          shown.answersWithin
+            | number: { style: 'unit', unit: 'hour', unitDisplay: 'long' }
+        }}
+      </dd>
+    </div>
+  }
+  @if (shown.verified) {
+    <div>
+      <dt>{{ 'Checked by us' | text }}</dt>
+      <dd>{{ (shown.verified ? 'Yes' : 'No') | text }}</dd>
+    </div>
+  }
+</dl>

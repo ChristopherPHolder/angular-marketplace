@@ -2,30 +2,32 @@
   page="listing/condition/condition-report"
   [context]="{ listingId: id() }"
 >
-  <ng-template coreSlot="main">
-    @if (listing.hasValue()) {
-      @let shown = listing.value();
-      <listing-condition-report-page-header [listing]="shown">
+  @if (listing.hasValue()) {
+    @let shown = listing.value();
+    <ng-template coreSlot="media" use="default">
+      <listing-condition-report-page-media [listing]="shown" />
+    </ng-template>
+    <ng-template coreSlot="summary">
+      <listing-condition-report-page-heading [listing]="shown">
         <core-actions-menu [params]="{ listingId: shown.id }" />
-      </listing-condition-report-page-header>
-
-      <div class="columns">
-        <div>
-          <listing-condition-report-page-main-section [listing]="shown" />
-          <section>
-            <h2>{{ 'What happened when' | text }}</h2>
-            <core-moments [moments]="moments()" />
-          </section>
-        </div>
-        <aside>
-          <listing-condition-report-page-summary [listing]="shown" />
-        </aside>
-      </div>
-      <listing-condition-report-page-related-section [items]="others()" />
-    } @else if (listing.error()) {
+      </listing-condition-report-page-heading>
+    </ng-template>
+    <ng-template coreSlot="main" use="default">
+      <listing-condition-report-page-story [listing]="shown" />
+    </ng-template>
+    <ng-template coreSlot="summary" use="default">
+      <listing-condition-report-page-facts [listing]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      <listing-condition-report-page-related [items]="others()" />
+    </ng-template>
+  } @else if (listing.error()) {
+    <ng-template coreSlot="main" use="alone">
       <core-load-failure [error]="listing.error()" (retry)="listing.reload()" />
-    } @else {
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
       <listing-condition-report-page-skeleton />
-    }
-  </ng-template>
+    </ng-template>
+  }
 </core-page-layout>

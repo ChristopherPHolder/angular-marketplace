@@ -1,0 +1,15 @@
+<a class="back" coreMarketLink="listing/sellers/seller-directory">
+  <ds-icon name="arrow-left" [size]="16" />
+  {{ 'Seller directory' | text }}
+</a>
+<div class="names">
+  @if (seller().logo; as picture) {
+    <ds-image class="mark" ratio="1" [src]="picture.src" alt="" />
+  }
+  <h1>{{ seller() | sellerTitle }}</h1>
+  @if (seller().status !== 'active') {
+    <entity-seller-label [seller]="seller()" />
+  }
+</div>
+<entity-seller-highlight [seller]="seller()" />
+<div class="actions"><ng-content /></div>
