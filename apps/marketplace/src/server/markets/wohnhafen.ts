@@ -210,8 +210,9 @@ export const wohnhafen: MarketDefinition = {
       { topic: 'question.asked', show: 'inbox' },
     ],
   },
-  // What a loan for a home costs.
   sources: {
+    // What a loan for a home costs.
     quote: [{ use: 'finance-provider' }],
+    maps: [{ use: 'map-provider' }],
   },
 };
