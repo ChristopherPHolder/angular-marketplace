@@ -11,7 +11,7 @@ describe('routes of studio/markets', () => {
   it('has a page behind every address', async () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
       '': 'studio-markets-page',
-      'market-settings/:id': 'studio-market-settings-page',
+      'market-settings': 'studio-market-settings-page',
       'create-a-market': 'studio-create-a-market-page',
     });
   });

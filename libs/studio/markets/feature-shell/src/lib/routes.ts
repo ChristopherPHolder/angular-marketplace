@@ -21,7 +21,7 @@ export const routes: Routes = [
             .MarketsPage,
       },
       {
-        path: 'market-settings/:id',
+        path: 'market-settings',
         title: 'Market settings',
         resolve: { page: pageLayout('studio/markets/market-settings') },
         loadComponent: async () =>
