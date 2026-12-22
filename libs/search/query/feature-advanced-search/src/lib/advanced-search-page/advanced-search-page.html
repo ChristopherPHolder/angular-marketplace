@@ -1,0 +1,23 @@
+<core-page-layout page="search/query/advanced-search">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Advanced search"
+      intro="Say exactly what you want, and leave out what doesn’t matter."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Here is what we found."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Show the results"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import { AddressLoader } from '@marketplace/entities/address/data-access';
 import { Address } from '@marketplace/entities/address/model';
 import {
@@ -29,11 +29,8 @@ export class MapSearchStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
-    return this.listingsLoader.list(() => {
-      this.version();
-      const asked = request();
-      return asked && { ...asked };
-    });
+    const found = this.listingsLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Listing | undefined> {

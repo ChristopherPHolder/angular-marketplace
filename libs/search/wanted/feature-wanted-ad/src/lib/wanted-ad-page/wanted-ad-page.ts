@@ -1,16 +1,29 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
-import { listingTitle } from '@marketplace/entities/listing/model';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import {
+  listingPrice,
+  listingTitle,
+} from '@marketplace/entities/listing/model';
+import {
+  ListingLabel,
+  ListingMinimalCard,
+  ListingTitlePipe,
+} from '@marketplace/entities/listing/ui';
+import { PriceLabel } from '@marketplace/entities/price/ui';
 import { WantedStore } from '@marketplace/search/wanted/data-access';
 import { WantedAdPageFacts } from '../wanted-ad-page-facts/wanted-ad-page-facts';
-import { WantedAdPageHeading } from '../wanted-ad-page-heading/wanted-ad-page-heading';
 import { WantedAdPageMedia } from '../wanted-ad-page-media/wanted-ad-page-media';
-import { WantedAdPageRelated } from '../wanted-ad-page-related/wanted-ad-page-related';
-import { WantedAdPageSkeleton } from '../wanted-ad-page-skeleton/wanted-ad-page-skeleton';
 import { WantedAdPageStory } from '../wanted-ad-page-story/wanted-ad-page-story';
 
 /** What somebody is looking for, and what they would pay. */
@@ -18,17 +31,32 @@ import { WantedAdPageStory } from '../wanted-ad-page-story/wanted-ad-page-story'
   selector: 'search-wanted-ad-page',
   imports: [
     ActionsMenu,
+    CardGrid,
+    ListingLabel,
+    ListingMinimalCard,
+    ListingTitlePipe,
     LoadFailure,
+    LoadingState,
     PageLayout,
+    PriceLabel,
+    RecordHeading,
     Slot,
+    TextPipe,
     WantedAdPageFacts,
-    WantedAdPageHeading,
     WantedAdPageMedia,
-    WantedAdPageRelated,
-    WantedAdPageSkeleton,
     WantedAdPageStory,
   ],
   templateUrl: './wanted-ad-page.html',
+  styles: `
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.25rem / 1.3 var(--font-heading);
+    }
+    .amount {
+      margin: 0;
+      font: 600 1.5rem / 1.3 var(--font-heading);
+    }
+  `,
 })
 export class WantedAdPage {
   private readonly store = inject(WantedStore);
@@ -41,6 +69,11 @@ export class WantedAdPage {
       ? this.around.value().items.filter(({ id }) => id !== this.id())
       : [],
   );
+  protected readonly price = computed(() => {
+    return this.listing.hasValue()
+      ? listingPrice(this.listing.value())
+      : undefined;
+  });
 
   constructor() {
     describePage(() => {

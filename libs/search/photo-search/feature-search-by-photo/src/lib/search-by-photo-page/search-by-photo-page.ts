@@ -10,30 +10,7 @@ import { STEPS } from '../search-by-photo-steps';
 @Component({
   selector: 'search-search-by-photo-page',
   imports: [FormFlowView, FormSuccess, PageHeading, PageLayout, Slot],
-  template: `<core-page-layout
-    page="search/photo-search/search-by-photo"
-    [context]="{ listingId: listingId() ?? '' }"
-  >
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Search by photo"
-        intro="Take a photo of what you like. We look for the same shape and colour."
-      />
-      @if (flow.isDone()) {
-        <core-form-success
-          heading="These look most like your photo."
-          (again)="flow.startAgain()"
-        >
-        </core-form-success>
-      } @else {
-        <core-form-flow
-          [flow]="flow"
-          submitLabel="Find something like this"
-          (sent)="send()"
-        />
-      }
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './search-by-photo-page.html',
 })
 export class SearchByPhotoPage {
   private readonly store = inject(PhotoSearchStore);

@@ -1,0 +1,23 @@
+<core-page-layout
+  page="search/guided-search/help-me-choose"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Help me choose"
+      intro="Five questions, and you have a shortlist."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success heading="These fit best." (again)="flow.startAgain()">
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Show what fits"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

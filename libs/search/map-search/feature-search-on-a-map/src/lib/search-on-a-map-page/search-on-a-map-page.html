@@ -28,9 +28,7 @@
         (retry)="listings.reload()"
       />
     } @else {
-      <ds-skeleton-group [label]="'Loading' | text"
-        ><ds-skeleton shape="block" height="30rem"
-      /></ds-skeleton-group>
+      <ds-loading-state like="bar" size="30rem" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>

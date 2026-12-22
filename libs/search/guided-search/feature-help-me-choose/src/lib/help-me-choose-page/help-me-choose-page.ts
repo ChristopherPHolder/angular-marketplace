@@ -10,30 +10,7 @@ import { STEPS } from '../help-me-choose-steps';
 @Component({
   selector: 'search-help-me-choose-page',
   imports: [FormFlowView, FormSuccess, PageHeading, PageLayout, Slot],
-  template: `<core-page-layout
-    page="search/guided-search/help-me-choose"
-    [context]="{ listingId: listingId() ?? '' }"
-  >
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Help me choose"
-        intro="Five questions, and you have a shortlist."
-      />
-      @if (flow.isDone()) {
-        <core-form-success
-          heading="These fit best."
-          (again)="flow.startAgain()"
-        >
-        </core-form-success>
-      } @else {
-        <core-form-flow
-          [flow]="flow"
-          submitLabel="Show what fits"
-          (sent)="send()"
-        />
-      }
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './help-me-choose-page.html',
 })
 export class HelpMeChoosePage {
   private readonly store = inject(GuidedSearchStore);

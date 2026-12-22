@@ -12,16 +12,13 @@
     "@marketplace/core/tables/ui": "0.0.1",
     "@marketplace/core/tables/util": "0.0.1",
     "@marketplace/design-system/alert": "0.0.1",
-    "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/checkbox": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",
-    "@marketplace/design-system/select": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/design-system/table": "0.0.1",
     "@marketplace/entities/notification/model": "0.0.1",
     "@marketplace/entities/notification/ui": "0.0.1",
-    "@marketplace/interactions/applying-filters": "0.0.1",
-    "@marketplace/search/saved-searches/data-access": "0.0.1",
-    "@marketplace/search/saved-searches/ui": "0.0.1"
+    "@marketplace/search/saved-searches/data-access": "0.0.1"
   },
   "sideEffects": false,
   "private": true

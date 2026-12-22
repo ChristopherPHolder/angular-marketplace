@@ -10,30 +10,7 @@ import { STEPS } from '../describe-what-you-want-steps';
 @Component({
   selector: 'search-describe-what-you-want-page',
   imports: [FormFlowView, FormSuccess, PageHeading, PageLayout, Slot],
-  template: `<core-page-layout
-    page="search/chat-search/describe-what-you-want"
-    [context]="{ listingId: listingId() ?? '' }"
-  >
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Describe what you want"
-        intro="Write it the way you would say it to a friend. We turn it into a search."
-      />
-      @if (flow.isDone()) {
-        <core-form-success
-          heading="We are looking. Here is what comes closest."
-          (again)="flow.startAgain()"
-        >
-        </core-form-success>
-      } @else {
-        <core-form-flow
-          [flow]="flow"
-          submitLabel="Look for it"
-          (sent)="send()"
-        />
-      }
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './describe-what-you-want-page.html',
 })
 export class DescribeWhatYouWantPage {
   private readonly store = inject(ChatSearchStore);

@@ -10,27 +10,7 @@ import { STEPS } from '../advanced-search-steps';
 @Component({
   selector: 'search-advanced-search-page',
   imports: [FormFlowView, FormSuccess, PageHeading, PageLayout, Slot],
-  template: `<core-page-layout page="search/query/advanced-search">
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Advanced search"
-        intro="Say exactly what you want, and leave out what doesn’t matter."
-      />
-      @if (flow.isDone()) {
-        <core-form-success
-          heading="Here is what we found."
-          (again)="flow.startAgain()"
-        >
-        </core-form-success>
-      } @else {
-        <core-form-flow
-          [flow]="flow"
-          submitLabel="Show the results"
-          (sent)="send()"
-        />
-      }
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './advanced-search-page.html',
 })
 export class AdvancedSearchPage {
   private readonly store = inject(QueryStore);

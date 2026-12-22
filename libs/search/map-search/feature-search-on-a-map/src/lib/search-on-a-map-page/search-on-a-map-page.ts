@@ -4,7 +4,7 @@ import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectListAddress } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { MapSearchStore } from '@marketplace/search/map-search/data-access';
 import { Bounds, isWithin } from '@marketplace/toolkit/geometry';
 import { SearchOnAMapPageMainSection } from '../search-on-a-map-page-main-section/search-on-a-map-page-main-section';
@@ -15,12 +15,11 @@ import { SearchOnAMapPageRelatedSection } from '../search-on-a-map-page-related-
   selector: 'search-search-on-a-map-page',
   imports: [
     ErrorMessage,
+    LoadingState,
     PageHeading,
     PageLayout,
     SearchOnAMapPageMainSection,
     SearchOnAMapPageRelatedSection,
-    Skeleton,
-    SkeletonGroup,
     Slot,
     TextPipe,
   ],

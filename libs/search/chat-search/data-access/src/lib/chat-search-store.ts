@@ -6,7 +6,12 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import {
   ConversationLoader,
@@ -47,11 +52,8 @@ export class ChatSearchStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Conversation> | undefined> {
-    return this.conversationsLoader.list(() => {
-      this.version();
-      const asked = request();
-      return asked && { ...asked };
-    });
+    const found = this.conversationsLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Conversation | undefined> {

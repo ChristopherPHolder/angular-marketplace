@@ -7,9 +7,15 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Notifications } from '@marketplace/core/notifications/util';
+import { NextStep } from '@marketplace/core/processes/util';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
@@ -26,7 +32,10 @@ import { FiltersStore } from '@marketplace/search/filters/data-access';
 import { QueryStore } from '@marketplace/search/query/data-access';
 
 /** What can be done here. Others may do more elsewhere. */
-const ALLOWED: readonly NotificationStatus[] = ['read', 'archived'];
+const STEPS: readonly NextStep<NotificationStatus>[] = [
+  { value: 'read', label: 'Mark as read' },
+  { value: 'archived', label: 'Archive' },
+];
 
 /** Searches that go on by themselves. */
 @Service()
@@ -45,11 +54,10 @@ export class SavedSearchesStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Notification> | undefined> {
-    return this.notificationsLoader.list(() => {
+    const found = this.notificationsLoader.list(request);
+    return reloadOn(found, () => {
       this.version();
       this.notifications.about('listing.published')();
-      const asked = request();
-      return asked && { ...asked };
     });
   }
 
@@ -66,10 +74,9 @@ export class SavedSearchesStore {
   }
 
   /** What can be done with this one now. */
-  steps(notification: Notification): readonly NotificationStatus[] {
-    return nextNotificationStatuses(notification).filter((status) =>
-      ALLOWED.includes(status),
-    );
+  steps(notification: Notification): readonly NextStep<NotificationStatus>[] {
+    const next = nextNotificationStatuses(notification);
+    return STEPS.filter(({ value }) => next.includes(value));
   }
 
   async move(

@@ -1,6 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageHeading,
+  PageLayout,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectListAddress } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
 import {
@@ -9,9 +15,9 @@ import {
   ListPages,
   ListToolbar,
 } from '@marketplace/core/tables/ui';
-import { ListingSkeleton } from '@marketplace/entities/listing/ui';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 import { WantedStore } from '@marketplace/search/wanted/data-access';
-import { WantedAdsPageCards } from '../wanted-ads-page-cards/wanted-ads-page-cards';
 
 const ORDERS: readonly ListOrder[] = [
   { value: '-publishedAt', label: 'Newest first' },
@@ -25,15 +31,17 @@ const ORDERS: readonly ListOrder[] = [
 @Component({
   selector: 'search-wanted-ads-page',
   imports: [
+    CardGrid,
     ErrorMessage,
     ListEmpty,
     ListPages,
     ListToolbar,
-    ListingSkeleton,
+    ListingMinimalCard,
+    LoadingState,
     PageHeading,
     PageLayout,
     Slot,
-    WantedAdsPageCards,
+    TextPipe,
   ],
   templateUrl: './wanted-ads-page.html',
 })

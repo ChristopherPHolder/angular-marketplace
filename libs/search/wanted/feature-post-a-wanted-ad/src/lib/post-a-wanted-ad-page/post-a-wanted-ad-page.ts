@@ -22,29 +22,7 @@ import { STEPS } from '../post-a-wanted-ad-steps';
     Slot,
     TextPipe,
   ],
-  template: `<core-page-layout
-    page="search/wanted/post-a-wanted-ad"
-    [context]="{ listingId: listingId() ?? '' }"
-  >
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Post a wanted ad"
-        intro="Say what you want, and let sellers come to you."
-      />
-      @if (flow.isDone()) {
-        <core-form-success
-          heading="Your ad is out there. We tell you when somebody answers."
-          (again)="flow.startAgain()"
-        >
-          <a dsButton coreMarketLink="search/wanted">{{
-            'Wanted ads' | text
-          }}</a>
-        </core-form-success>
-      } @else {
-        <core-form-flow [flow]="flow" submitLabel="Post it" (sent)="send()" />
-      }
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './post-a-wanted-ad-page.html',
 })
 export class PostAWantedAdPage {
   private readonly store = inject(WantedStore);
