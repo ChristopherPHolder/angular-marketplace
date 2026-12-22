@@ -1260,4 +1260,9 @@ export const shared: Words = {
   '{name} didn’t arrive': '{name} no llegó',
   '{name} is on its way': '{name} está en camino',
   'You can add up to {count}': 'Puedes añadir hasta {count}',
+  'Find a page': 'Buscar una página',
+  'Go to another part': 'Ir a otra parte',
+  Parts: 'Partes',
+  'Such as shifts, themes or refunds': 'Por ejemplo turnos, temas o reembolsos',
+  'There is no page like that': 'No hay ninguna página así',
 };
