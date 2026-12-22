@@ -13,17 +13,18 @@ import {
 } from '@marketplace/toolkit/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { AddingChoice, AddingResponse } from './adding';
-import { AddingDirective } from './adding-directive';
+import { AddingChoice, AddingResponse } from '../adding-to-the-bag';
+import { BagTarget } from '../bag-target/bag-target';
+import { Adding } from './adding';
 
-describe(AddingDirective, () => {
+describe(Adding, () => {
   it.each([
     ['message', 'show-message'],
     ['open-the-bag', 'open-bag'],
     ['go-to-checkout', 'go-to-checkout'],
-    ['count-on-the-button', 'announce-only'],
+    ['count-on-the-button', 'announce'],
   ] as const)('answers "%s" with %s', async (choice, response) => {
-    const { responded } = mountListing(choice);
+    const { responded } = await mountListing(choice);
 
     await userEvent.click(getButton());
 
@@ -31,38 +32,49 @@ describe(AddingDirective, () => {
   });
 
   it('counts on the button, but never shows a zero', async () => {
-    const { quantity } = mountListing('count-on-the-button');
+    const { quantity } = await mountListing('count-on-the-button');
     quantity.set(120);
-    await expect.poll(() => getButton().dataset['count']).toBe('99+');
+    await expect.poll(() => getButton().textContent.trim()).toBe('Add 99+');
 
     quantity.set(0);
-    await expect.poll(() => getButton().dataset['count']).toBeUndefined();
+    await expect.poll(() => getButton().textContent.trim()).toBe('Add');
   });
 
-  it('waits for the picture to arrive, and cleans up after it', async () => {
+  it('waits for the picture to reach the bag, and cleans up after it', async () => {
     const { landed } = setUpFlying();
-    const { responded } = mountListing('fly-to-the-bag');
+    const { responded } = await mountListing('fly-to-the-bag');
 
     await userEvent.click(getButton());
     expect(countPictures()).toBe(2);
     expect(responded).not.toHaveBeenCalled();
 
     landed.resolve();
-    await expect.poll(() => responded.mock.calls).toEqual([['announce-only']]);
+    await expect.poll(() => responded.mock.calls).toEqual([['announce']]);
     expect(countPictures()).toBe(1);
   });
 
-  it('shows a message to people who asked for less movement', async () => {
+  it('shows a message when the bag has scrolled away', async () => {
     setUpFlying();
-    onTestFinished(fakeMediaQueries('(prefers-reduced-motion: reduce)'));
-    const { responded } = mountListing('fly-to-the-bag');
+    const { responded } = await mountListing('fly-to-the-bag');
+    screen.getByText('Bag').getBoundingClientRect = () =>
+      ({ x: 10, y: -500, width: 50, height: 50 }) as DOMRect;
 
     await userEvent.click(getButton());
 
     await expect.poll(() => responded.mock.calls).toEqual([['show-message']]);
   });
 
-  const getButton = () => screen.getByRole('button', { name: 'Add' });
+  it('shows a message to people who want less movement', async () => {
+    setUpFlying();
+    onTestFinished(fakeMediaQueries('(prefers-reduced-motion: reduce)'));
+    const { responded } = await mountListing('fly-to-the-bag');
+
+    await userEvent.click(getButton());
+
+    await expect.poll(() => responded.mock.calls).toEqual([['show-message']]);
+  });
+
+  const getButton = () => screen.getByRole('button', { name: /Add/ });
   const countPictures = () => document.querySelectorAll('img').length;
 
   /** jsdom has no layout and no animations. */
@@ -79,7 +91,7 @@ describe(AddingDirective, () => {
     return { landed };
   }
 
-  function mountListing(choice: AddingChoice) {
+  async function mountListing(choice: AddingChoice) {
     const quantity = signal(1);
     const responded = vi.fn<(response: AddingResponse) => void>();
     TestBed.createComponent(Listing, {
@@ -89,24 +101,26 @@ describe(AddingDirective, () => {
         outputBinding('responded', responded),
       ],
     });
+    await screen.findByRole('button', { name: /Add/ });
     return { quantity, responded };
   }
 });
 
 @Component({
   selector: 'interaction-listing',
-  imports: [AddingDirective],
-  template: `<span #bag>Bag</span>
+  imports: [Adding, BagTarget],
+  template: `<span interactionBagTarget>Bag</span>
     <img #picture alt="Oak table" />
     <button
       type="button"
       #adding="interactionAdding"
       [interactionAdding]="choice()"
+      [picture]="picture"
       [quantity]="quantity()"
-      (click)="adding.celebrate(picture, bag)"
+      (click)="adding.celebrate()"
       (responded)="responded.emit($event)"
     >
-      Add
+      Add {{ adding.count() }}
     </button>`,
 })
 class Listing {
