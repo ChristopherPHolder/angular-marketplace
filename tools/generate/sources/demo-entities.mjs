@@ -435,12 +435,12 @@ export const DEMO_ENTITIES = {
         people: chance.between(1, kind === 'stay' ? 6 : 2),
         total: total ? demo.money(total) : undefined,
         deposit: total ? demo.money(total * 0.2) : undefined,
-        place: \`\${chance.pick(STREET_NAMES)}, \${city.name}\`,
+        place: \`\${chance.pick(streetNames(demo.world.language))}, \${city.name}\`,
         note: chance.happens(0.3) ? chance.pick(['We arrive by train.', 'Can we bring a dog?', 'I have been there before.']) : undefined,
         bookedAt: demo.at(Math.min(starts, 0) - chance.mostlyLow(1, 20)),
       };
     });`,
-    from: ['STREET_NAMES'],
+    from: ['streetNames'],
     draft: { listingId: 'demo:4', guestId: 'demo:1', kind: 'viewing', startsAt: '2026-04-01T10:00:00Z', endsAt: '2026-04-01T11:00:00Z', people: 2, place: 'Ferry Quay, Port Alder' },
   },
   offer: {
