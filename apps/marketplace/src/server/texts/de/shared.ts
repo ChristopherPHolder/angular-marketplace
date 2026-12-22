@@ -379,6 +379,7 @@ export const shared: Words = {
   Hour: 'Stunde',
   'How do you want to buy?': 'Wie möchten Sie kaufen?',
   'How it went': 'Wie es lief',
+  'How many': 'Wie viele',
   'How to pay': 'Zahlungsart',
   'I am looking for': 'Ich suche',
   'Identity checked': 'Identität geprüft',
