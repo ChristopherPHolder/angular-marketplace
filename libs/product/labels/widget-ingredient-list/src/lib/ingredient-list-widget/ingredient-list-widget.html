@@ -1,0 +1,40 @@
+<ng-template #text let-pieces>
+  @for (piece of pieces; track $index) { @if (piece.avoided) {
+  <strong>{{ piece.text }}</strong>
+  } @else {
+  <span>{{ piece.text }}</span>
+  } }
+</ng-template>
+<product-frame [of]="listing" [heading]="options.title" [count]="4">
+  <ng-template>
+    <p>
+      <ng-container
+        [ngTemplateOutlet]="text"
+        [ngTemplateOutletContext]="{ $implicit: pieces() }"
+      />
+    </p>
+    @if (traces().length) {
+    <p class="traces">
+      {{ 'May contain traces of:' | text }}
+      <ng-container
+        [ngTemplateOutlet]="text"
+        [ngTemplateOutletContext]="{ $implicit: traces() }"
+      />
+    </p>
+    } @if (choices().length) {
+    <h3>{{ 'What do you avoid?' | text }}</h3>
+    <ds-chip-group [label]="'What do you avoid?' | text">
+      @for (choice of choices(); track choice.name) {
+      <ds-chip
+        selectable
+        [selected]="choice.isOn"
+        (selectedChange)="toggle(choice.name, $event)"
+        >{{ choice.name | text }}</ds-chip
+      >
+      }
+    </ds-chip-group>
+    @if (verdict(); as verdict) {
+    <ds-alert [tone]="verdict.tone">{{ verdict.text }}</ds-alert>
+    } }
+  </ng-template>
+</product-frame>
