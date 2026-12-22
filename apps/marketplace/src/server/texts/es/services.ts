@@ -6,9 +6,9 @@ export const services: Words = {
   'A driver only for you': 'Un conductor solo para usted',
   'A good look': 'Una buena ojeada',
   'A home': 'Una vivienda',
-  'A job': 'De un empleo',
+  'A job': 'Un empleo',
   'A month': 'Al mes',
-  'A pension': 'De una pensión',
+  'A pension': 'Una pensión',
   'A replacement while it is repaired': 'Un sustituto mientras se repara',
   'A report with what repairs would cost':
     'Un informe con lo que costarían las reparaciones',
@@ -64,7 +64,7 @@ export const services: Words = {
   'Move it to see how much sooner you are done.':
     'Muévalo para ver cuánto antes termina.',
   'My loan': 'Mi préstamo',
-  'My own business': 'De mi propio negocio',
+  'My own business': 'Mi propio negocio',
   'Needs work': 'Necesita reparación',
   'Nobody lends this much for that long':
     'Nadie presta tanto durante tanto tiempo',
@@ -92,7 +92,6 @@ export const services: Words = {
   'Show me what there is': 'Mostrar lo que hay',
   'Something always has to be left at the end of the month. Try more months, or lower costs.':
     'Siempre tiene que quedar algo a fin de mes. Pruebe con más meses o con menos gastos.',
-  'Something else': 'De otra cosa',
   'Something precious': 'Algo valioso',
   'Something the bank should know': 'Algo que el banco debería saber',
   'Starts high, and costs the least interest.':

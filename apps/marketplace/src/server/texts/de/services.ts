@@ -6,9 +6,9 @@ export const services: Words = {
   'A driver only for you': 'Ein Fahrer nur für Sie',
   'A good look': 'Ein genauer Blick',
   'A home': 'Ein Zuhause',
-  'A job': 'Von einer Anstellung',
+  'A job': 'Eine Anstellung',
   'A month': 'Im Monat',
-  'A pension': 'Von einer Rente',
+  'A pension': 'Eine Rente',
   'A replacement while it is repaired': 'Ersatz während der Reparatur',
   'A report with what repairs would cost':
     'Ein Bericht mit den Kosten für Reparaturen',
@@ -65,7 +65,7 @@ export const services: Words = {
   'Move it to see how much sooner you are done.':
     'Verschieben Sie den Regler und sehen Sie, wie viel früher Sie fertig sind.',
   'My loan': 'Mein Kredit',
-  'My own business': 'Vom eigenen Betrieb',
+  'My own business': 'Ein eigener Betrieb',
   'Needs work': 'Reparaturbedürftig',
   'Nobody lends this much for that long':
     'So viel verleiht niemand für so lange',
@@ -92,7 +92,6 @@ export const services: Words = {
   'Show me what there is': 'Zeigen, was es gibt',
   'Something always has to be left at the end of the month. Try more months, or lower costs.':
     'Am Monatsende muss immer etwas übrig bleiben. Versuchen Sie mehr Monate oder niedrigere Kosten.',
-  'Something else': 'Von etwas anderem',
   'Something precious': 'Etwas Wertvolles',
   'Something the bank should know': 'Was die Bank wissen sollte',
   'Starts high, and costs the least interest.':
