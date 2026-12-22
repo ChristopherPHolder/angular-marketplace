@@ -139,6 +139,10 @@ export const tierraYMotor: MarketDefinition = {
             onCard: true,
           }),
           attribute('pickup', 'Recogida en', 'place'),
+          attribute('manual', 'Manual de uso', 'file', { group: 'Papeles' }),
+          attribute('model', 'Modelo en 3D', 'model-file', {
+            group: 'Papeles',
+          }),
         ],
       },
     },

@@ -1,5 +1,8 @@
 // @vitest-environment node
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
+import { makeWorld } from '@marketplace/sources/made-up/world';
 import { problemsOf } from '../testing/configuration-problems';
 import { optionProblemsOf } from '../testing/option-problems';
 import { readPlan } from '../testing/plan';
@@ -58,6 +61,27 @@ describe('demo markets', () => {
       .map(({ use }) => use);
 
     expect(readPlan().sources).toEqual(expect.arrayContaining(used));
+  });
+
+  it.each(named)('$name names categories it sells', ({ market }) => {
+    const { catalog } = merge(market);
+
+    const named = Object.values(market.sources ?? {})
+      .flat()
+      .flatMap((route) => route.for?.category ?? []);
+
+    expect(named.filter((category) => !(category in catalog))).toEqual([]);
+  });
+
+  it.each(named)('$name has the files its listings point to', ({ market }) => {
+    const { listings } = makeWorld(merge(market), new Date('2026-05-04'));
+
+    const files = new Set(JSON.stringify(listings).match(/\/demo\/[\w.-]+/g));
+
+    const missing = [...files].filter(
+      (file) => !existsSync(join('apps/marketplace/public', file)),
+    );
+    expect(missing).toEqual([]);
   });
 
   const merge = ({ preset, configuration }: MarketDefinition) =>

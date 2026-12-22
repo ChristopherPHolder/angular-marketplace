@@ -73,6 +73,9 @@ export const encoreRow: MarketDefinition = {
           attribute('length', 'How long', 'duration', { group: 'The evening' }),
           attribute('venue', 'Venue', 'company', { group: 'The evening' }),
           attribute('city', 'City', 'place', { onCard: true }),
+          attribute('sample', 'What it sounds like', 'audio', {
+            group: 'The evening',
+          }),
           attribute('seat', 'Seat', 'single-choice', {
             options: ['Standing', 'Seated', 'Balcony', 'Box'],
             filter: 'list',

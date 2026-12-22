@@ -107,6 +107,11 @@ export const wohnhafen: MarketDefinition = {
             filter: 'list',
           }),
           attribute('fee', 'Hausgeld', 'recurring-price', { group: 'Kosten' }),
+          attribute('floor-plan', 'Grundriss', 'image', {
+            group: 'Unterlagen',
+          }),
+          attribute('tour', 'Rundgang', 'video', { group: 'Unterlagen' }),
+          attribute('brochure', 'Exposé', 'file', { group: 'Unterlagen' }),
         ],
       },
       house: {
