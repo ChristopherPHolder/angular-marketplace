@@ -1,5 +1,6 @@
 import { Component, booleanAttribute, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { anchorOf } from '../anchor-of';
 
 /** What a block starts with. Draws nothing when a market leaves both out. */
 @Component({
@@ -9,7 +10,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
       @if (level() === 1) {
         <h1>{{ heading() | text }}</h1>
       } @else {
-        <h2>{{ heading() | text }}</h2>
+        <h2 [id]="anchorOf(heading())">{{ heading() | text }}</h2>
       }
     }
     @if (text()) {
@@ -27,6 +28,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
     h1,
     h2 {
       margin: 0;
+      scroll-margin-block-start: calc(var(--space) * 24);
       font-family: var(--font-heading);
       font-size: var(--heading-size, clamp(1.25rem, 1rem + 1.5cqi, 2rem));
       line-height: 1.15;
@@ -46,4 +48,6 @@ export class BlockHeading {
   /** What a page opens with is its title, so there it is 1. */
   readonly level = input<1 | 2>(2);
   readonly centred = input(false, { transform: booleanAttribute });
+
+  protected readonly anchorOf = anchorOf;
 }
