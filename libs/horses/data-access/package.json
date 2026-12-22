@@ -1,9 +1,0 @@
-{
-  "name": "@marketplace/horses/data-access",
-  "version": "0.0.1",
-  "peerDependencies": {
-    "@angular/core": "^22.3.0"
-  },
-  "sideEffects": false,
-  "private": true
-}

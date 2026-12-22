@@ -3671,7 +3671,7 @@
       "group": "page",
       "purpose": "Picks the frame, page template and arrangements, and fills their slots",
       "libraries": ["ui", "data-access", "util"],
-      "uses": ["configuration", "widgets"]
+      "uses": ["configuration", "widgets", "errors"]
     },
     {
       "name": "interactions",
@@ -3693,14 +3693,21 @@
       "group": "page",
       "purpose": "Finds, loads and renders a widget by name",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["errors", "tracking", "modules"]
+      "uses": ["configuration", "errors", "tracking", "modules"]
     },
     {
       "name": "actions",
       "group": "page",
       "purpose": "Runs what a widget asks for by name, such as \"add to bag\"",
       "libraries": ["data-access", "util", "testing"],
-      "uses": ["permissions", "tracking", "modules"]
+      "uses": [
+        "permissions",
+        "tracking",
+        "modules",
+        "session",
+        "storage",
+        "errors"
+      ]
     },
     {
       "name": "forms",

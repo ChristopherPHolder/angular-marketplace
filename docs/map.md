@@ -59,13 +59,13 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        91 |            |
 | [Core](core.md)                                             |                      |      34 |         |         |       111 |         99 |
 | [Fields](components.md#fields)                              |                      |      52 |         |         |        52 |        364 |
-| [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        180 |
+| [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        240 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        81 |        243 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **430** | **496** | **841** | **3,047** | **10,201** |
+| **Total**                                                   |                      | **430** | **496** | **841** | **3,047** | **10,261** |
 
-These libraries import each other 9,767 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 15,433 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |

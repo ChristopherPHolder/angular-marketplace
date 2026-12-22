@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "map": "node tools/map/write-docs.mjs"
+    "map": "node tools/map/write-docs.mjs",
+    "libraries": "node tools/libraries/sync.mjs"
   },
   "private": true,
   "dependencies": {

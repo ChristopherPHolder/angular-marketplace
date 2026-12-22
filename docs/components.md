@@ -12,11 +12,11 @@
 | Seller forms                       |        455 | One per kit widget, to enter what it shows                                               |
 | Shared parts of domains            |      1,116 | 3 per domain, 6 per kit                                                                  |
 | Fields                             |        364 | 52 types, shown in 7 places                                                              |
-| Layouts                            |        180 | 60 frames, page templates and arrangements, each with a loading state and settings       |
+| Layouts                            |        240 | 60 frames, page templates and arrangements, each with a loading state and settings       |
 | Entities                           |        301 | 9 views each, and 22 more listing cards                                                  |
 | Design system                      |        243 | 81 components with 2 inner parts each                                                    |
 | Core                               |         99 | 32 chart parts, 16 printed documents and others                                          |
-| **Total**                          | **10,201** |                                                                                          |
+| **Total**                          | **10,261** |                                                                                          |
 
 <!-- /map -->
 

@@ -11,7 +11,7 @@ const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 /** The kinds of library each kind may import. `import()` counts too. */
 const ALLOWED_TYPES = {
-  shell: ['feature', 'data-access'],
+  shell: ['feature', 'data-access', 'util'],
   feature: ['ui', 'data-access', 'util'],
   widget: ['ui', 'data-access', 'util'],
   ui: ['ui', 'util'],
@@ -57,7 +57,19 @@ export function planLibraries() {
     for (const library of own) {
       const imports = library === 'util' ? [] : [core(name, 'util')];
       if (library === 'testing') imports.push(core(name, 'data-access'));
+      if (library === 'ui') {
+        // Core ui asks for services through abstract classes in `util`.
+        for (const used of uses) {
+          const { libraries: theirs } = find(map.core, used);
+          if (theirs.includes('ui')) imports.push(core(used, 'ui'));
+          imports.push(core(used, 'util'));
+        }
+      }
+      if (library === 'util') {
+        imports.push(...uses.map((used) => core(used, 'util')));
+      }
       if (library === 'data-access') {
+        imports.push(...uses.map((used) => core(used, 'util')));
         if (own.includes('contract')) imports.push(core(name, 'contract'));
         for (const used of uses) {
           const { libraries: theirs } = find(map.core, used);
@@ -93,7 +105,7 @@ export function planLibraries() {
         'core',
         'ui',
         [core('layout', 'util'), core('motion', 'ui')],
-        ['layout', 'skeleton', 'settings'],
+        ['phone', 'desktop', 'skeleton', 'settings'],
       );
     }
   }
@@ -117,12 +129,15 @@ export function planLibraries() {
       ],
       ui: [
         at(name, 'model'),
+        core('localization', 'ui'),
         ...uses.map((used) => at(used, 'ui')),
         ...(name === 'listing' ? [core('catalog', 'ui')] : []),
       ],
       testing: [
         at(name, 'model'),
-        ...(entityHas(name, 'contract') ? [at(name, 'contract')] : []),
+        ...(entityHas(name, 'contract')
+          ? [at(name, 'contract'), at(name, 'data-access')]
+          : []),
       ],
     };
     const types = { model: 'util' };
@@ -147,6 +162,7 @@ export function planLibraries() {
       add(`sources/${name}/${thing}`, 'sources', 'source', [
         connection,
         `${provided}/contract`,
+        ...(provided.startsWith('entities/') ? [`${provided}/model`] : []),
       ]);
     }
   }
@@ -176,6 +192,7 @@ export function planLibraries() {
           accessTo(area, domain) !== 'anyone' || domain.signedInPages;
         add(at('feature-shell'), 'area', 'shell', [
           ...pages,
+          core('layout', 'data-access'),
           ...(isAlwaysOn(area, domain) ? [] : [core('modules', 'data-access')]),
           ...(guarded ? [core('permissions', 'data-access')] : []),
         ]);
@@ -189,6 +206,8 @@ export function planLibraries() {
             at('ui'),
             at('data-access'),
             ...entities('ui'),
+            ...entities('model'),
+            core('localization', 'ui'),
             core('layout', 'ui'),
             core('seo', 'data-access'),
             ...area.core.map((name) => core(name, 'ui')),
@@ -205,6 +224,9 @@ export function planLibraries() {
             at('ui'),
             at('data-access'),
             ...entities('ui'),
+            ...entities('model'),
+            core('localization', 'ui'),
+            core('widgets', 'util'),
             core('actions', 'data-access'),
             ...area.core.map((name) => core(name, 'ui')),
           ],
@@ -219,11 +241,12 @@ export function planLibraries() {
         at('ui'),
         'area',
         'ui',
-        entities('ui'),
+        [...entities('ui'), ...entities('model'), core('localization', 'ui')],
         area.shared ?? ESTIMATED_PARTS,
       );
       add(at('data-access'), 'area', 'data-access', [
         ...entities('data-access'),
+        ...entities('model'),
         ...domain.uses.map((used) => `${area.name}/${used}/data-access`),
         core('api', 'data-access'),
         ...[...area.core, ...(domain.core ?? [])].map((name) =>
@@ -237,6 +260,7 @@ export function planLibraries() {
       add(at('testing'), 'area', 'testing', [
         at('data-access'),
         ...entities('testing'),
+        ...entities('model'),
       ]);
     }
   }
