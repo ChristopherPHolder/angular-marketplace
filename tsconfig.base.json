@@ -1376,11 +1376,17 @@
       "@marketplace/sources/demo/media-asset": [
         "./libs/sources/demo/media-asset/src/index.ts"
       ],
+      "@marketplace/sources/demo/media": [
+        "./libs/sources/demo/media/src/index.ts"
+      ],
       "@marketplace/sources/demo/metric": [
         "./libs/sources/demo/metric/src/index.ts"
       ],
       "@marketplace/sources/demo/notification": [
         "./libs/sources/demo/notification/src/index.ts"
+      ],
+      "@marketplace/sources/demo/notifications": [
+        "./libs/sources/demo/notifications/src/index.ts"
       ],
       "@marketplace/sources/demo/offer": [
         "./libs/sources/demo/offer/src/index.ts"
