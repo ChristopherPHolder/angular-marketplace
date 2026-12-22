@@ -1,0 +1,52 @@
+ds-segmented-control {
+  margin-block-end: calc(var(--space) * 5);
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: calc(var(--space) * 5) calc(var(--space) * 8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: calc(var(--space) * 1.5) calc(var(--space) * 3);
+  align-items: baseline;
+}
+
+.percent {
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  block-size: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--color-border);
+}
+
+.bar i {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--color);
+  transition: inline-size var(--motion);
+}
+
+small {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+em {
+  padding: 0 calc(var(--space) * 2);
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--color) 20%, var(--color-surface));
+  font-size: 0.875rem;
+  font-style: normal;
+}
