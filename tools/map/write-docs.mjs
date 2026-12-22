@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { format, resolveConfig } from 'prettier';
 import {
   accessTo,
+  families,
   findProblems,
   isAlwaysOn,
   map,
@@ -444,7 +445,12 @@ const designed = map.areas.flatMap((area) =>
   ),
 );
 const namedDesigns = sum(designed, ({ list }) => list.length);
-const otherDesigns = (widgets - designed.length) * map.designs.default.length;
+const inFamilies = [...families.widgets.values()];
+const otherDesigns = sum(
+  inFamilies,
+  (family) =>
+    map.designs.default.length + families.designs.get(family).designs.length,
+);
 const kitWidgets = sum(kits.domains, (kit) => kit.widgets.length);
 const uiIn = (folder) =>
   componentsIn(
@@ -467,12 +473,12 @@ await writeSection(
 | Where | Components | How it is counted |
 | --- | --: | --- |
 | Pages | ${number(componentsIn(ofType('feature')))} | ${pages} pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
-| Widget designs | ${number(namedDesigns + otherDesigns)} | ${namedDesigns} named below, and a full and a compact one for each of the other ${widgets - designed.length} widgets |
+| Widget designs | ${number(namedDesigns + otherDesigns)} | ${namedDesigns} named below, and five for each of the other ${inFamilies.length} widgets: full, compact and three of its family |
 | Widget loading states and settings | ${number(widgets * map.designs.extras.length)} | One of each per widget |
 | Seller forms | ${kitWidgets} | One per kit widget, to enter what it shows |
 | Shared parts of domains | ${number(areaUi)} | 3 per domain, ${kits.shared.length} per kit |
 | Fields | ${uiIn('fields')} | ${map.fields.types.length} types, shown in ${map.fields.surfaces.length} places |
-| Layouts | ${uiIn('layouts')} | ${under('layouts')} frames, page templates and arrangements, each with a loading state and settings |
+| Layouts | ${uiIn('layouts')} | ${under('layouts')} frames, page templates and arrangements, each with a loading state |
 | Entities | ${uiIn('entities')} | ${map.entityViews.length} views each, and ${map.entities.find(({ name }) => name === 'listing').views.length} more listing cards |
 | Design system | ${uiIn('design-system')} | ${map.designSystem.length} components with 2 inner parts each |
 | Core | ${uiIn('core')} | ${map.core.find(({ name }) => name === 'charts').components.length} chart parts, ${map.core.find(({ name }) => name === 'documents').components.length} printed documents and others |
@@ -483,6 +489,19 @@ await writeSection(
   'docs/components.md',
   `
 ${designTable(designed.filter(({ area }) => area !== 'blocks'))}
+
+## Families of designs
+
+The other ${inFamilies.length} widgets belong to one of ${families.designs.size} families, by what they show. A market can put a family's designs in each other's place: all of them say the same. \`tools/map/widget-families.txt\` says which widget belongs where.
+
+| Family | What it is for | Designs besides full and compact | Widgets |
+| --- | --- | --- | --: |
+${[...families.designs.values()]
+  .map(
+    ({ name, about, designs }) =>
+      `| ${name} | ${about} | ${designs.join(', ')} | ${inFamilies.filter((one) => one === name).length} |`,
+  )
+  .join('\n')}
 
 ## Blocks
 

@@ -4,19 +4,19 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 <!-- map -->
 
-| Where                              | Components | How it is counted                                                                        |
-| ---------------------------------- | ---------: | ---------------------------------------------------------------------------------------- |
-| Pages                              |      1,763 | 496 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
-| Widget designs                     |      1,909 | 571 named below, and a full and a compact one for each of the other 669 widgets          |
-| Widget loading states and settings |      1,682 | One of each per widget                                                                   |
-| Seller forms                       |        455 | One per kit widget, to enter what it shows                                               |
-| Shared parts of domains            |      1,116 | 3 per domain, 6 per kit                                                                  |
-| Fields                             |        364 | 52 types, shown in 7 places                                                              |
-| Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state and settings       |
-| Entities                           |        301 | 9 views each, and 22 more listing cards                                                  |
-| Design system                      |        243 | 81 components with 2 inner parts each                                                    |
-| Core                               |        107 | 32 chart parts, 16 printed documents and others                                          |
-| **Total**                          |  **8,078** |                                                                                          |
+| Where                              | Components | How it is counted                                                                                  |
+| ---------------------------------- | ---------: | -------------------------------------------------------------------------------------------------- |
+| Pages                              |      1,763 | 496 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page           |
+| Widget designs                     |      3,916 | 571 named below, and five for each of the other 669 widgets: full, compact and three of its family |
+| Widget loading states and settings |      1,682 | One of each per widget                                                                             |
+| Seller forms                       |        455 | One per kit widget, to enter what it shows                                                         |
+| Shared parts of domains            |      1,116 | 3 per domain, 6 per kit                                                                            |
+| Fields                             |        364 | 52 types, shown in 7 places                                                                        |
+| Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                              |
+| Entities                           |        301 | 9 views each, and 22 more listing cards                                                            |
+| Design system                      |        243 | 81 components with 2 inner parts each                                                              |
+| Core                               |        107 | 32 chart parts, 16 printed documents and others                                                    |
+| **Total**                          | **10,085** |                                                                                                    |
 
 <!-- /map -->
 
@@ -119,6 +119,50 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 | contact seller      | `communication/messages`    | form, chat, phone number, call me back                                             |
 | notification bell   | `communication/inbox`       | menu, side panel, full screen                                                      |
 | story strip         | `community/stories`         | circles, cards, full screen                                                        |
+
+## Families of designs
+
+The other 669 widgets belong to one of 37 families, by what they show. A market can put a family's designs in each other's place: all of them say the same. `tools/map/widget-families.txt` says which widget belongs where.
+
+| Family     | What it is for                                | Designs besides full and compact | Widgets |
+| ---------- | --------------------------------------------- | -------------------------------- | ------: |
+| collection | several things of one kind                    | rows, carousel, table            |      27 |
+| spotlight  | one thing worth a closer look                 | card, banner, one line           |      21 |
+| progress   | something of your own, and how far it is      | card, way, one line              |      18 |
+| stat       | a number, and how it moves                    | tile, chart, comparison          |      19 |
+| chart      | numbers over time                             | bars, table, figures             |      28 |
+| ranking    | who or what comes first                       | bars, table, podium              |      19 |
+| counter    | how much waits for somebody                   | icon, bar, list                  |       5 |
+| goal       | how far it is to the end                      | ring, thermometer, steps         |      12 |
+| match      | a score, and what it is made of               | ring, bars, verdict              |      14 |
+| scale      | where something stands on a scale             | steps, dial, badge               |      33 |
+| form       | a question to somebody, or a wish             | panel, steps, one line           |      30 |
+| check      | type something in, and get an answer          | panel, one line, examples        |      32 |
+| calculator | numbers to play with, and what they come to   | sliders, breakdown, one line     |      38 |
+| finder     | a few questions that end in advice            | one at a time, cards, short      |      10 |
+| builder    | parts to choose, and their price together     | steps, tiles, receipt            |      11 |
+| plans      | a few offers beside each other                | columns, table, picker           |      25 |
+| slots      | moments to choose from                        | week, list, next free            |      14 |
+| days       | free and taken days                           | two months, field, list          |       8 |
+| records    | what the seller wrote down, row by row        | timeline, table, cards           |      36 |
+| facts      | a few things to know                          | table, tiles, sentence           |      21 |
+| checklist  | what is there, and what is missing            | columns, progress, one by one    |      22 |
+| sizes      | one size in several systems                   | lookup, chips, cards             |       7 |
+| season     | what happens in which month                   | strip, list, now                 |       8 |
+| steps      | what happens after what                       | numbered, timeline, tabs         |      23 |
+| explainer  | something to read, in short pieces            | accordion, boxes, tabs           |      15 |
+| tags       | words that say enough                         | chips, columns, sentence         |      26 |
+| drawing    | a picture with numbers on it                  | legend beside, one by one, table |      13 |
+| scene      | how large it is, or how it looks in its place | slider, side by side, figures    |      16 |
+| pictures   | pictures on a subject                         | strip, mosaic, one by one        |      13 |
+| turn       | something seen from all sides                 | drag, slider, all sides          |       5 |
+| player     | something to hear or to watch                 | large, playlist, bar             |      12 |
+| map        | places, and what is there                     | map only, list first, cards      |      20 |
+| picker     | one of several to choose                      | menu, list, tiles                |      25 |
+| action     | one thing to do                               | icon, bar, card                  |      16 |
+| notice     | something to know right now                   | bar, card, corner                |      10 |
+| badge      | a promise somebody checked                    | seal, line, card                 |      16 |
+| trail      | the way back up                               | chips, back link, menu           |       1 |
 
 ## Blocks
 

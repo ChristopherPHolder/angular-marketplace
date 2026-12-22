@@ -1,0 +1,288 @@
+# Widgets whose designs have no name of their own in map.json belong to a family,
+# by what they show. Every widget of a family has the same five designs.
+#
+# = family: what it is for: its designs, besides "full" and "compact"
+= collection: several things of one kind: rows, carousel, table
+= spotlight: one thing worth a closer look: card, banner, one line
+= progress: something of your own, and how far it is: card, way, one line
+= stat: a number, and how it moves: tile, chart, comparison
+= chart: numbers over time: bars, table, figures
+= ranking: who or what comes first: bars, table, podium
+= counter: how much waits for somebody: icon, bar, list
+= goal: how far it is to the end: ring, thermometer, steps
+= match: a score, and what it is made of: ring, bars, verdict
+= scale: where something stands on a scale: steps, dial, badge
+= form: a question to somebody, or a wish: panel, steps, one line
+= check: type something in, and get an answer: panel, one line, examples
+= calculator: numbers to play with, and what they come to: sliders, breakdown, one line
+= finder: a few questions that end in advice: one at a time, cards, short
+= builder: parts to choose, and their price together: steps, tiles, receipt
+= plans: a few offers beside each other: columns, table, picker
+= slots: moments to choose from: week, list, next free
+= days: free and taken days: two months, field, list
+= records: what the seller wrote down, row by row: timeline, table, cards
+= facts: a few things to know: table, tiles, sentence
+= checklist: what is there, and what is missing: columns, progress, one by one
+= sizes: one size in several systems: lookup, chips, cards
+= season: what happens in which month: strip, list, now
+= steps: what happens after what: numbered, timeline, tabs
+= explainer: something to read, in short pieces: accordion, boxes, tabs
+= tags: words that say enough: chips, columns, sentence
+= drawing: a picture with numbers on it: legend beside, one by one, table
+= scene: how large it is, or how it looks in its place: slider, side by side, figures
+= pictures: pictures on a subject: strip, mosaic, one by one
+= turn: something seen from all sides: drag, slider, all sides
+= player: something to hear or to watch: large, playlist, bar
+= map: places, and what is there: map only, list first, cards
+= picker: one of several to choose: menu, list, tiles
+= action: one thing to do: icon, bar, card
+= notice: something to know right now: bar, card, corner
+= badge: a promise somebody checked: seal, line, card
+= trail: the way back up: chips, back link, menu
+
+discovery/landing: banner = notice, trust strip = explainer, market highlights = stat, newsletter signup = form
+discovery/categories: breadcrumbs = trail
+discovery/recommendations: recently viewed = collection
+discovery/guides: guide teaser = spotlight, related guides = collection
+discovery/saved: favourites strip = collection
+discovery/compare: compare tray = counter
+discovery/trends: trending now = collection, price index = chart
+discovery/events: upcoming events = collection
+search/query: recent searches = tags, spelling correction = notice
+search/filters: quick filters = picker
+search/map-search: draw an area = map, nearby listings = map, location picker = map
+search/photo-search: photo search button = action
+search/voice-search: voice search button = action
+search/chat-search: search chat = form
+search/guided-search: finder teaser = finder
+search/number-search: number field = check
+search/saved-searches: save this search = action, new matches = collection
+search/wanted: wanted card = form
+listing/details: documents = records
+listing/history: ownership timeline = records, service records = records
+listing/questions: questions and answers = collection, ask a question = form
+listing/reviews: review photos = pictures
+listing/sellers: more from this seller = collection, seller badges = tags
+listing/pricing: price rating = scale, price history = chart, price alert = form
+listing/viewings: viewing slots = slots, viewing reminder = progress
+listing/media: video player = player, 360 view = turn
+listing/condition: condition summary = scale, inspection badge = badge
+listing/availability: stock level = scale, availability calendar = days
+listing/location: map = map, distance = check
+purchase/bag: bag button = counter, saved for later = collection
+purchase/offers: offer button = action, offer status = progress
+purchase/auctions: bid history = collection
+purchase/checkout: address step = picker, delivery step = picker, payment step = picker, express checkout = action
+purchase/payments: payment form = form, deposit = action, wallet buttons = action, installment picker = plans
+purchase/vouchers: voucher field = form, voucher banner = notice
+purchase/gift-cards: gift card balance = check
+purchase/reservations: reserve button = action
+purchase/subscriptions: subscribe and save = plans
+purchase/escrow: escrow explainer = steps
+purchase/contracts: contract status = progress
+purchase/taxes: tax estimate = calculator, import duties = calculator
+orders/overview: waiting for you = collection, spending summary = chart
+orders/protection: protection badge = badge
+orders/history: latest order = progress, order status = progress
+orders/delivery: delivery estimate = progress, tracking map = map
+orders/pickup: pickup points = map
+orders/returns: return eligibility = check
+orders/refunds: refund status = progress
+orders/claims: claim status = progress
+orders/cancellations: cancel button = action
+orders/handover: handover status = progress
+orders/warranties: warranty status = progress
+selling/overview: sales today = stat, to-do list = checklist, seller news = explainer
+selling/onboarding: setup checklist = checklist
+selling/editor: listing quality = match, photo tips = explainer
+selling/inventory: stock alerts = collection, expiring listings = collection
+selling/sales: open sales = collection, sales chart = chart
+selling/repricing: price suggestion = scale
+selling/promotions: promotion status = progress
+selling/shopfront: shopfront status = checklist
+selling/reputation: reputation score = match
+selling/shipping: labels to print = collection
+selling/returns-received: open returns = collection
+selling/offers-received: new offers = collection
+selling/plans: plan usage = goal
+insights/summary: performance score = match, what changed = stat
+insights/visibility: impressions chart = chart, search position = stat, visibility tips = explainer
+insights/search-terms: top search terms = ranking, missed searches = ranking
+insights/traffic: views chart = chart, live visitors = stat
+insights/engagement: favourites trend = chart, questions trend = chart
+insights/conversion: conversion chart = chart
+insights/revenue: revenue chart = chart, best sellers = ranking
+insights/customers: buyer map = ranking
+insights/benchmarks: benchmark card = stat
+insights/ad-impact: ad contribution = chart
+insights/forecasts: demand chart = chart
+insights/alerts: latest insight alerts = collection
+earnings/balance: balance card = stat
+earnings/payouts: next payout = progress
+earnings/fees: fee estimate = calculator
+earnings/seller-credit: credit offer = calculator
+advertising/campaigns: campaign status = progress
+advertising/boosts: sponsored sellers = collection
+advertising/creatives: ad preview = spotlight
+advertising/budgets: budget left = goal
+advertising/reports: ad performance = chart
+advertising/display: display banner = spotlight
+services/finance: monthly cost = calculator, prequalify = form
+services/insurance: insurance offer = plans
+services/inspections: inspection offer = plans
+services/transport: transport estimate = calculator
+services/valuation: valuation teaser = form
+services/paperwork: paperwork checklist = checklist
+services/rentals: rental offer = calculator
+services/providers: provider card = spotlight
+account/access: account menu = picker, sign in prompt = notice
+account/profile: profile completeness = goal
+account/addresses: address picker = picker, address form = form
+account/security: security check = checklist
+account/privacy: consent banner = notice
+account/preferences: language picker = picker, currency picker = picker
+account/loyalty: points balance = goal, reward offer = spotlight
+account/verification: verified badge = badge
+account/activity: recent activity = records
+account/organizations: company switcher = picker
+account/referrals: referral banner = notice
+communication/messages: unread messages = counter, quick replies = tags
+communication/inbox: latest notifications = collection
+communication/announcements: announcement bar = notice
+communication/help: help search = check, suggested articles = collection
+communication/cases: case status = progress
+communication/assistant: chat button = action
+communication/abuse-reports: report button = action
+communication/feedback: feedback prompt = form
+community/forums: latest threads = collection
+community/groups: group card = spotlight
+community/members: member card = spotlight
+community/experts: expert answer = spotlight
+
+kits/cars: registration check = check, service history = records, mileage check = scale, wheels and tyres = facts, equipment list = tags, emissions label = scale, running costs = calculator, trade-in offer = form, test drive = slots
+kits/motorcycles: riding position = drawing, licence class = check, modifications = records, engine sound = player, running costs = calculator, gear match = match
+kits/boats: hull details = facts, engine hours = scale, berth finder = map, sea trial = slots, rigging list = checklist, cruising range = calculator, survey report = records
+kits/trucks: load capacity = calculator, axle layout = drawing, operating hours = scale, lease calculator = calculator, tachograph record = records, body options = builder
+kits/farm-machinery: attachment fit = check, working width = scene, operating hours = scale, field demo = slots, season planner = season
+kits/bicycles: frame size finder = finder, component list = facts, battery health = scale, gear range = facts, ride type match = match
+kits/vehicle-parts: fits my vehicle = check, exploded diagram = drawing, part number lookup = check, old part return = steps, fitting service = plans
+kits/homes: floor plan = drawing, energy rating = scale, neighbourhood = map, commute time = check, mortgage = calculator, open house = slots, price per area = stat, virtual tour = turn, nearby schools = map, building facts = facts
+kits/home-rentals: move-in date = days, tenant requirements = checklist, deposit breakdown = calculator, flatmates = records, application status = steps, house rules = tags
+kits/commercial-property: yield calculator = calculator, permitted use = tags, floor split = ranking, current tenants = records, footfall = chart
+kits/land: plot map = map, soil report = facts, building rights = explainer, utilities = checklist, boundaries = drawing
+kits/holiday-homes: stay calendar = days, guest picker = calculator, amenities = tags, sleeping arrangement = records, cancellation terms = steps, nightly price = calculator, local tips = map
+kits/fashion: size guide = sizes, fit finder = finder, complete the look = collection, fabric and care = explainer, colour swatches = picker, virtual try-on = scene, model measurements = facts
+kits/shoes: size converter = sizes, width guide = sizes, foot scan = steps, sole details = drawing, pair condition = scale
+kits/watches: authenticity check = checklist, movement details = facts, box and papers = checklist, service interval = goal, wrist preview = scene, reference lookup = check
+kits/jewellery: ring sizer = sizes, stone certificate = badge, metal guide = explainer, engraving preview = form, stone comparison = plans
+kits/luxury-bags: authenticity check = checklist, wear map = drawing, what fits inside = scene, strap options = builder, date code lookup = check
+kits/beauty: shade finder = finder, ingredients = tags, skin routine = steps, patch test advice = explainer, refill plan = plans, results gallery = pictures
+kits/electronics: compatibility check = check, in the box = checklist, trade-in = form, setup help = steps, warranty options = plans, repair score = scale, energy label = scale
+kits/phones: battery health = scale, network lock = check, storage picker = picker, plan bundle = plans, device number check = check, camera samples = pictures
+kits/computers: build your own = builder, benchmark chart = ranking, port overview = drawing, upgrade options = builder, game performance = chart
+kits/audio: listening samples = player, frequency chart = chart, room match = match, connection guide = steps
+kits/cameras: lens fit = check, shutter count = scale, sample photos = pictures, sensor comparison = scene, kit builder = builder
+kits/games: system requirements = checklist, age rating = badge, trailer = player, gameplay clips = player, edition comparison = plans, play time = facts
+kits/software: plan comparison = plans, licence picker = picker, release notes = records, demo access = form, integrations = tags, seat calculator = calculator
+kits/books: look inside = pictures, edition picker = picker, author card = spotlight, reading level = scale, series order = steps
+kits/records: track list = records, pressing details = facts, sleeve grading = scale, audio preview = player, discography = records
+kits/courses: curriculum = explainer, instructor = spotlight, lesson preview = player, certificate = badge, start dates = slots, skills gained = tags
+kits/furniture: room preview = scene, dimensions drawing = drawing, material samples = form, assembly = steps, delivery access check = check, matching pieces = collection
+kits/appliances: energy label = scale, space check = check, noise level = scale, installation = plans, old appliance pickup = action, programme list = records
+kits/home-decor: room scene = pictures, colour match = match, set builder = builder, size on the wall = scene
+kits/garden: hardiness zone = scale, planting calendar = season, light and water = facts, grown size = scene, pot match = finder
+kits/building-materials: quantity calculator = calculator, technical sheet = facts, pallet prices = plans, unloading options = picker, sample order = action
+kits/tools: battery platform = tags, accessory fit = check, hire option = calculator, safety class = badge, torque chart = chart
+kits/groceries: nutrition = facts, allergens = tags, freshness date = goal, recipe ideas = steps, substitutions = records, delivery slot = slots, price per unit = stat
+kits/wine: tasting notes = match, food pairing = tags, vintage chart = chart, region map = map, age check = check, drinking window = season
+kits/restaurants: menu highlights = records, dish options = builder, allergens = tags, opening hours = records, table booking = form, meal builder = builder, courier tracking = map
+kits/pharmacy: dosage = steps, interactions = check, prescription upload = form, ask a pharmacist = form, leaflet = explainer, repeat order = plans
+kits/baby: age guide = scale, safety certificate = badge, gift registry = goal, size by age = sizes, recall check = check
+kits/toys: age guide = scale, piece count = stat, play video = player, completeness check = checklist, safety marks = badge
+kits/pets: breed profile = match, health tests = records, parents = records, temperament = match, adoption check = finder, microchip check = check
+kits/livestock: pedigree = records, performance records = chart, vet check = badge, movement video = player, herd details = facts
+kits/art: artist profile = spotlight, provenance = records, view on your wall = scene, edition details = facts, certificate = badge, framing options = builder
+kits/antiques: period = season, condition map = drawing, restoration record = records, provenance = records, expert opinion = spotlight
+kits/collectibles: grading = scale, rarity report = ranking, price guide = chart, set checklist = checklist, close-up viewer = turn
+kits/coins: metal content = facts, grade scale = scale, spot price = chart, mint details = facts
+kits/handmade: maker story = spotlight, personalisation = form, production time = steps, material origin = map, custom request = form
+kits/tickets: seat map = drawing, view from the seat = turn, entry rules = explainer, ticket transfer = steps, price tiers = plans, line-up = records, venue map = map
+kits/events: agenda = records, speakers = records, ticket types = plans, directions = map, add to calendar = action, attendees = stat
+kits/travel: itinerary = steps, room picker = picker, flight picker = picker, what is included = checklist, weather = season, entry requirements = explainer
+kits/experiences: time slot = slots, meeting point = map, guide profile = spotlight, what to bring = checklist, group price = calculator
+kits/jobs: salary range = scale, application form = form, company profile = spotlight, benefits = tags, skills match = match, interview steps = steps
+kits/freelancers: portfolio = pictures, service packages = plans, rate card = records, availability = days, project brief = form, response time = stat
+kits/home-services: quote request = form, service area = map, licence check = badge, work examples = pictures, time window = slots, price estimate = calculator
+kits/healthcare: specialities = tags, appointment = slots, insurance accepted = check, clinic facilities = tags, patient advice = explainer
+kits/fitness: class schedule = slots, trainer = spotlight, membership plans = plans, equipment = tags, trial class = action
+kits/weddings: budget planner = calculator, supplier shortlist = checklist, guest count = calculator, mood board = pictures, date check = check
+kits/equipment-hire: hire calendar = days, damage cover = plans, pickup checklist = checklist, price by duration = calculator, operator option = picker
+kits/wholesale: volume prices = calculator, minimum order = goal, sample request = action, lead time = steps, trade terms = explainer, own label = form
+kits/industrial: technical drawing = drawing, certifications = badge, spare parts = records, maintenance plan = season, data sheet = facts
+kits/energy: solar estimate = calculator, tariff comparison = plans, site survey = slots, payback chart = chart, subsidy finder = finder
+kits/charity: donation amount = picker, goal progress = goal, impact report = stat, donor wall = records, monthly giving = calculator
+kits/gifts: hamper builder = builder, delivery date = days, message card = form, recipient quiz = finder, wrapping options = picker
+kits/second-hand: condition grade = scale, wear photos = pictures, reason for selling = spotlight, original price = stat, carbon saved = stat
+kits/businesses: key figures = chart, valuation = calculator, staff overview = ranking, confidentiality request = form, transition plan = steps
+kits/websites: traffic proof = chart, income proof = chart, transfer steps = steps, keyword value = ranking, technology used = tags
+kits/digital-files: licence terms = plans, file formats = tags, watermarked preview = pictures, download access = steps, version history = records
+kits/instruments: sound sample = player, playability = match, set-up service = plans, serial number lookup = check, action and strings = facts
+kits/sports: size chart = sizes, skill level = scale, weather rating = match, team order = calculator, court or pitch type = tags
+kits/outdoor: packing list = checklist, weight breakdown = ranking, season rating = season, route ideas = map, capacity = scene
+kits/crafts: project ideas = pictures, material calculator = calculator, pattern preview = turn, difficulty = scale, colour substitutes = records
+kits/flowers: delivery date = days, bouquet size = picker, message card = form, care tips = steps, vase options = builder
+kits/mobile-plans: coverage map = check, plan comparison = plans, number transfer = steps, data calculator = calculator, roaming = records
+kits/campers: sleeping layout = drawing, tank sizes = ranking, towing match = check, pitch finder = map, off-grid power = calculator, height and weight limits = facts
+kits/aircraft: flight hours = scale, maintenance log = records, avionics list = tags, range map = calculator, inspection dates = season
+kits/parking-and-storage: access hours = records, space dimensions = check, security features = tags, height limits = scene, contract length = picker
+kits/office-supplies: pack sizes = picker, printer match = check, bulk discount = calculator, reorder reminder = form
+kits/party-and-costumes: theme match = finder, guest quantities = calculator, costume size guide = sizes, hire or buy = plans
+kits/medical-equipment: certification = badge, compatibility check = check, hygiene grade = scale, training material = player, service plan = plans
+kits/performers: sample set = player, availability = days, technical needs = checklist, repertoire = tags, travel cost = calculator
+kits/care-services: carer profile = spotlight, visit schedule = slots, qualifications = badge, care level = finder, family notes = form
+kits/tutoring: subjects and levels = records, tutor profile = spotlight, lesson calendar = slots, exam results = ranking, teaching material = pictures
+kits/translation-and-writing: language pairs = tags, word count price = calculator, sample text = explainer, turnaround time = steps, specialist fields = tags
+
+studio/markets: market switcher = picker
+studio/themes: theme preview = scene
+studio/layouts: layout preview = scene, screen size preview = scene
+studio/widget-library: widget picker = picker
+studio/catalog: attribute preview = facts
+studio/texts: missing translations = goal
+studio/media-library: media picker = picker
+studio/broadcasts: broadcast status = progress
+studio/experiments: experiment result = ranking
+studio/search-tuning: ranking preview = ranking
+studio/publishing: unpublished changes = counter
+studio/sources: source health = progress
+studio/imports: import status = progress
+studio/modules: module status = checklist
+studio/presets: preset preview = scene
+studio/interactions: interaction preview = scene
+analytics/health: metric tile = stat, live activity = chart
+analytics/sales: market sales chart = chart
+analytics/acquisition: channel chart = ranking
+analytics/funnels: funnel chart = ranking
+analytics/journeys: journey map = ranking
+analytics/search-quality: zero-result rate = stat
+analytics/supply: supply gauge = scale
+analytics/cohorts: retention grid = chart
+analytics/seller-performance: top sellers = ranking
+analytics/widget-performance: widget score = match
+analytics/service-quality: complaint rate = stat
+analytics/dashboards: dashboard card = stat
+operations/moderation: queue size = counter
+operations/disputes: open disputes = collection
+operations/fraud: risk score = scale
+operations/support-desk: open cases = collection
+operations/people: person summary = spotlight
+operations/support-access: support access banner = notice
+operations/system: health light = badge
+platform/clients: client status = progress
+platform/packages: package usage = goal
+platform/blueprints: blueprint card = spotlight
+platform/source-catalog: source popularity = ranking
+platform/releases: release notice = notice
+platform/usage: usage meter = goal
+platform/billing: open bills = collection
+platform/incidents: incident notice = notice
