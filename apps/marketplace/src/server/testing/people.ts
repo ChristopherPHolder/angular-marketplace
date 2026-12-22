@@ -1,7 +1,7 @@
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
 import { Person } from '../session/person';
 
-/** Ada buys, Ben and Cleo sell, Dora works for the market. */
+/** Ada buys, Ben and Cleo sell. The others work for the market: Dora with people, Elif and Finn in the studio. */
 export const people = {
   ada: { id: 'demo:ada', name: 'Ada', secret: 'refresh-token' },
   ben: {
@@ -28,6 +28,19 @@ export const people = {
       'operations.moderation.manage',
       'operations.order-admin.manage',
     ],
+  },
+  elif: {
+    id: 'demo:elif',
+    name: 'Elif',
+    permissions: [
+      ...['markets', 'themes', 'texts', 'modules', 'layouts', 'navigation'],
+      ...['publishing', 'catalog', 'interactions'],
+    ].flatMap((domain) => [`studio.${domain}.view`, `studio.${domain}.manage`]),
+  },
+  finn: {
+    id: 'demo:finn',
+    name: 'Finn',
+    permissions: ['studio.texts.view', 'studio.texts.manage'],
   },
 } satisfies Record<string, Person>;
 

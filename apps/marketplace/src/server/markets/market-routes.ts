@@ -7,6 +7,7 @@ import { RequestStore } from '../requests/request-store';
 import { SearchIndexes } from '../search/search-indexes';
 import { searchRoutes } from '../search/search-routes';
 import { settingsRoutes } from '../settings/settings-routes';
+import { versionRoutes } from '../versions/version-routes';
 import { translate } from '../texts/translate';
 import { OpenMarket } from './open-market';
 
@@ -96,6 +97,7 @@ export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
 
   await app.register(requestRoutes, { prefix: '/requests', store: requests });
   await app.register(settingsRoutes, { prefix: '/settings' });
+  await app.register(versionRoutes);
   const indexes = new SearchIndexes();
   await app.register(searchRoutes, { indexes });
   await app.register(entityRoutes, {
