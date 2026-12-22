@@ -25,17 +25,17 @@ import {
     />
     <p aria-live="polite">
       @if (effect(); as effect) {
-        {{
-          effect.monthsLess === 1
-            ? ('You are done one month earlier and save {saved}.'
-              | text: { saved: effect.saved | amount: 'money' })
-            : ('You are done {months} months earlier and save {saved}.'
-              | text
-                : {
-                    months: effect.monthsLess,
-                    saved: effect.saved | amount: 'money',
-                  })
-        }}
+        @let saved = effect.saved | amount: 'money';
+        @if (effect.monthsLess === 1) {
+          {{
+            'You are done one month earlier and save {saved}.' | text: { saved }
+          }}
+        } @else {
+          {{
+            'You are done {months} months earlier and save {saved}.'
+              | text: { months: effect.monthsLess, saved }
+          }}
+        }
       } @else {
         {{ 'Move it to see how much sooner you are done.' | text }}
       }
