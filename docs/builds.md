@@ -36,8 +36,8 @@ sequenceDiagram
   participant Watch as watch-libs
   participant Dist as dist/libs
   participant Serve as Dev server
-  You->>Watch: edit boats/ui
-  Watch->>Dist: rebuild boats/ui and what depends on it
+  You->>Watch: edit listing/questions/ui
+  Watch->>Dist: rebuild it and what depends on it
   Dist-->>Serve: files changed
   Serve-->>You: page reloads
 ```
