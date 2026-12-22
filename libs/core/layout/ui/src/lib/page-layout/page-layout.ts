@@ -1,18 +1,21 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
+  ViewEncapsulation,
   computed,
   contentChildren,
   inject,
   input,
   viewChildren,
 } from '@angular/core';
-import { MarketStore } from '@marketplace/core/configuration/util';
+import {
+  MarketStore,
+  WidgetPlacement,
+} from '@marketplace/core/configuration/util';
 import {
   LayoutRegistry,
   LayoutSlots,
-  ScreenSize,
-  SectionPlan,
+  Only,
   planPage,
 } from '@marketplace/core/layout/util';
 import { PageContext, WidgetRegistry } from '@marketplace/core/widgets/util';
@@ -35,15 +38,16 @@ import { Slot } from '../slot/slot';
  */
 @Component({
   selector: 'core-page-layout',
-  imports: [LayoutOutlet, LayoutPart, NgTemplateOutlet, Section],
+  imports: [LayoutOutlet, LayoutPart, NgTemplateOutlet, Only, Section],
   templateUrl: './page-layout.html',
-  styles: ':host { display: block; min-width: 0; }',
+  styleUrl: './page-layout.css',
+  // Its CSS also hides what a template or an arrangement put around a widget.
+  encapsulation: ViewEncapsulation.None,
 })
 export class PageLayout {
   private readonly market = inject(MarketStore);
   private readonly layouts = inject(LayoutRegistry);
   private readonly widgets = inject(WidgetRegistry);
-  protected readonly screen = inject(ScreenSize).screen;
 
   /** Such as `listing-details`. */
   readonly page = input.required<string>();
@@ -55,13 +59,13 @@ export class PageLayout {
 
   private readonly plan = computed(() => {
     const page = this.market.configuration().pages[this.page()];
-    return planPage(page ?? { template: '', slots: {} }, this.screen());
+    return planPage(page ?? { template: '', slots: {} });
   });
 
   protected readonly template = computed(() => {
     const { kinds, name } = this.plan().template;
     return kinds
-      .map((kind) => this.layouts.find(kind, name, this.screen()))
+      .map((kind) => this.layouts.find(kind, name))
       .find((template) => template);
   });
 
@@ -78,8 +82,13 @@ export class PageLayout {
         name,
         fixed: fixed.filter((slot) => slot.coreSlot() === name),
         sections: (slots[name] ?? [])
-          .map((plan, index) => ({ name: `${name}-${index}`, plan }))
-          .filter(({ plan }) => this.hasWidgets(plan)),
+          .map((plan, index) => ({
+            name: `${name}-${index}`,
+            plan,
+            widgets: plan.widgets.filter((placement) => this.exists(placement)),
+          }))
+          .filter(({ widgets }) => widgets.length)
+          .map((section) => ({ ...section, only: onlyOf(section.widgets) })),
       }))
       .filter(({ fixed, sections }) => fixed.length || sections.length);
   });
@@ -94,7 +103,14 @@ export class PageLayout {
     this.parts().map(({ template }) => template),
   );
 
-  private hasWidgets({ widgets }: SectionPlan): boolean {
-    return widgets.some(({ widget }) => this.widgets.find(widget));
+  private exists({ widget }: WidgetPlacement): boolean {
+    return this.widgets.find(widget) !== undefined;
   }
+}
+
+/** The one screen all of them are for, if there is one. */
+function onlyOf([first, ...others]: readonly WidgetPlacement[]) {
+  return others.every(({ only }) => only === first?.only)
+    ? first?.only
+    : undefined;
 }

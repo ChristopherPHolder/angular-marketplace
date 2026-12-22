@@ -1,10 +1,6 @@
 import { Component, computed, contentChildren, inject } from '@angular/core';
-import { MarketStore, forScreen } from '@marketplace/core/configuration/util';
-import {
-  LayoutRegistry,
-  LayoutSlots,
-  ScreenSize,
-} from '@marketplace/core/layout/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
+import { LayoutRegistry, LayoutSlots } from '@marketplace/core/layout/util';
 import { LayoutOutlet } from '../layout-outlet/layout-outlet';
 import { Slot } from '../slot/slot';
 
@@ -37,14 +33,11 @@ const SLOTS = ['header', 'navigation', 'main', 'aside', 'footer'];
 export class FrameLayout {
   private readonly market = inject(MarketStore);
   private readonly layouts = inject(LayoutRegistry);
-  private readonly screen = inject(ScreenSize).screen;
   private readonly fixed = contentChildren(Slot);
 
-  protected readonly name = computed(() =>
-    forScreen(this.market.configuration().frame, this.screen()),
-  );
+  protected readonly name = computed(() => this.market.configuration().frame);
   protected readonly frame = computed(() =>
-    this.layouts.find('frame', this.name(), this.screen()),
+    this.layouts.find('frame', this.name()),
   );
   private readonly slots = computed<LayoutSlots>(() =>
     Object.fromEntries(

@@ -2,7 +2,6 @@
   "name": "@marketplace/core/layout/data-access",
   "version": "0.0.1",
   "peerDependencies": {
-    "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@marketplace/core/configuration/util": "0.0.1",

@@ -9,11 +9,7 @@ import {
   inject,
   input,
 } from '@angular/core';
-import {
-  Screen,
-  WidgetPlacement,
-  forScreen,
-} from '@marketplace/core/configuration/util';
+import { WidgetPlacement } from '@marketplace/core/configuration/util';
 import { Tracker } from '@marketplace/core/tracking/util';
 import {
   PageContext,
@@ -25,14 +21,13 @@ import { ReportFailure } from '../report-failure/report-failure';
 interface Placed {
   readonly component: Type<unknown>;
   readonly placement: WidgetPlacement;
-  readonly design: string | undefined;
   readonly context: PageContext;
 }
 
 /**
  * Draws one widget by name, at once, so it has to be loaded before. Draws
- * nothing when the widget is missing, switched off, breaks, or belongs on the
- * other screen.
+ * nothing when the widget is missing, switched off or breaks. A widget for one
+ * kind of screen is always there, and hidden with CSS on the other one.
  */
 @Component({
   selector: 'core-widget-host',
@@ -53,7 +48,26 @@ interface Placed {
       }
     }
   `,
-  styles: ':host { display: block; min-width: 0; }',
+  styles: `
+    :host {
+      display: block;
+      min-width: 0;
+    }
+    @media (width < 48rem) {
+      :host(.core-only-desktop) {
+        display: none;
+      }
+    }
+    @media (width >= 48rem) {
+      :host(.core-only-phone) {
+        display: none;
+      }
+    }
+  `,
+  host: {
+    '[class.core-only-desktop]': "placement().only === 'desktop'",
+    '[class.core-only-phone]': "placement().only === 'phone'",
+  },
 })
 export class WidgetHost {
   private readonly registry = inject(WidgetRegistry);
@@ -63,23 +77,12 @@ export class WidgetHost {
 
   readonly placement = input.required<WidgetPlacement>();
   readonly context = input<PageContext>({});
-  readonly screen = input.required<Screen>();
 
   private readonly placed = computed<Placed | undefined>(
     () => {
       const placement = this.placement();
-      const { widget, design, only } = placement;
-      const screen = this.screen();
-      const component =
-        only && only !== screen ? undefined : this.registry.find(widget);
-      return (
-        component && {
-          component,
-          placement,
-          design: design && forScreen(design, screen),
-          context: this.context(),
-        }
-      );
+      const component = this.registry.find(placement.widget);
+      return component && { component, placement, context: this.context() };
     },
     { equal: isSameWidget },
   );
@@ -88,8 +91,8 @@ export class WidgetHost {
   protected readonly widgets = computed(() => {
     const placed = this.placed();
     if (!placed) return [];
-    const { component, placement, design, context } = placed;
-    const { widget: name, options } = placement;
+    const { component, placement, context } = placed;
+    const { widget: name, design, options } = placement;
     const injector = Injector.create({
       parent: this.injector,
       providers: [provideWidget({ design, options: options ?? {}, context })],
@@ -107,7 +110,7 @@ export class WidgetHost {
         this.tracker.track({
           type: 'widget-view',
           widget: placed.placement.widget,
-          design: placed.design,
+          design: placed.placement.design,
         });
       });
       observer.observe(this.element.nativeElement);
@@ -123,7 +126,6 @@ function isSameWidget(a: Placed | undefined, b: Placed | undefined): boolean {
   return (
     a.component === b.component &&
     a.placement === b.placement &&
-    a.design === b.design &&
     keys.length === Object.keys(b.context).length &&
     keys.every((key) => a.context[key] === b.context[key])
   );

@@ -3,6 +3,7 @@ import {
   ApplicationConfig,
   Component,
   EnvironmentProviders,
+  REQUEST,
   Type,
   inject,
   input,
@@ -26,7 +27,6 @@ import {
   LayoutItem,
   LayoutRegistry,
   LayoutSlots,
-  ScreenSize,
 } from '@marketplace/core/layout/util';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import {
@@ -109,46 +109,43 @@ describe(PageLayout, () => {
     await expect.poll(() => read('main')).toBe('Comet [Bilder: opened]');
   });
 
-  it('takes the other version when the screen changes', async () => {
+  it('keeps what is for one kind of screen in the page, for the CSS to hide', async () => {
     mountPage({
-      template: { desktop: 'two-columns', phone: 'compact' },
-      slots: { side: [{ arrange: 'tabs', widgets: [PRICE] }] },
+      template: 'two-columns',
+      slots: {
+        main: [
+          {
+            arrange: 'tabs',
+            widgets: [{ ...GALLERY, only: 'desktop' }, PRICE],
+          },
+        ],
+        side: [{ arrange: 'tabs', widgets: [{ ...PRICE, only: 'phone' }] }],
+      },
     });
-    await expect.poll(() => read('side')).toContain('price');
-
-    TestBed.inject(ScreenSize).use('phone');
 
     await expect
-      .poll(() => read('page'))
-      .toBe('Phone: Comet [What it costs: demo:1 price]');
+      .poll(() => read('main'))
+      .toBe('Comet [Gallery (desktop): demo:1] [What it costs: demo:1 price]');
+    expect(namesOf('main')).toEqual(['', 'core-only-desktop', '']);
+    expect(namesOf('side')).toEqual(['core-only-phone', 'core-only-phone']);
   });
 
-  it('takes over what the server drew, without drawing it again', async () => {
+  it('is the same page on every device, from the server to a resized window', async () => {
     const warnings = vi.spyOn(console, 'warn');
+    const matchMedia = vi.fn();
+    vi.stubGlobal('matchMedia', matchMedia);
+    onTestFinished(() => void vi.unstubAllGlobals());
     const page: PageConfiguration = {
       template: 'two-columns',
       slots: {
         main: [
-          { arrange: 'tabs', widgets: [GALLERY] },
+          { arrange: 'tabs', widgets: [{ ...GALLERY, only: 'desktop' }] },
           { arrange: 'missing', widgets: [PRICE] },
         ],
       },
     };
-    // The server platform switches this on, for everything.
-    onTestFinished(() => void vi.stubGlobal('ngServerMode', false));
-    const { renderApplication, provideServerRendering } = await import(
-      '@angular/platform-server'
-    );
-    const html = await renderApplication(
-      (context) =>
-        bootstrapApplication(
-          ListingPage,
-          configure(page, provideServerRendering()),
-          context,
-        ),
-      { document: '<core-listing-page></core-listing-page>', url: '/' },
-    );
-    vi.stubGlobal('ngServerMode', false);
+    const html = await drawOnServer(page, 'iPhone; Mobile', '?1');
+    expect(await drawOnServer(page, 'Macintosh', '?0')).toBe(html);
     const drawn = new DOMParser().parseFromString(html, 'text/html');
     document.body.replaceChildren(...drawn.body.childNodes);
     const price = screen.getByText('demo:1 price');
@@ -158,9 +155,55 @@ describe(PageLayout, () => {
     await app.whenStable();
 
     expect(screen.getByText('demo:1 price')).toBe(price);
-    expect(read('frame')).toBe('Phone: Comet [Gallery: demo:1] demo:1 price');
+    expect(read('frame')).toBe(
+      'Frame: Comet [Gallery (desktop): demo:1] demo:1 price',
+    );
+
+    const changes = new MutationObserver(() => undefined);
+    changes.observe(document.body, {
+      attributes: true,
+      childList: true,
+      subtree: true,
+    });
+    vi.stubGlobal('innerWidth', 390);
+    window.dispatchEvent(new Event('resize'));
+    await app.whenStable();
+
+    expect(changes.takeRecords()).toEqual([]);
+    expect(matchMedia).not.toHaveBeenCalled();
     expect(warnings.mock.calls).toEqual([]);
   });
+
+  async function drawOnServer(
+    page: PageConfiguration,
+    userAgent: string,
+    mobile: string,
+  ) {
+    const { renderApplication, provideServerRendering } = await import(
+      '@angular/platform-server'
+    );
+    // The server platform switches this on for everything, but only once.
+    vi.stubGlobal('ngServerMode', true);
+    onTestFinished(() => void vi.stubGlobal('ngServerMode', false));
+    const request = new Request('https://demo.test/', {
+      headers: { 'user-agent': userAgent, 'sec-ch-ua-mobile': mobile },
+    });
+    const html = await renderApplication(
+      (context) =>
+        bootstrapApplication(
+          ListingPage,
+          configure(page, provideServerRendering()),
+          context,
+        ),
+      {
+        document: '<core-listing-page></core-listing-page>',
+        url: '/',
+        platformProviders: [{ provide: REQUEST, useValue: request }],
+      },
+    );
+    vi.stubGlobal('ngServerMode', false);
+    return html;
+  }
 
   /** An app with the page in it, for the server or the browser. */
   function configure(
@@ -175,6 +218,14 @@ describe(PageLayout, () => {
         provideEnvironmentInitializer(() => arrange(page)),
       ],
     };
+  }
+
+  /** Of the sections in a slot, each followed by its widgets. */
+  function namesOf(slot: string) {
+    const parts = screen
+      .getByTestId(slot)
+      .querySelectorAll('core-section, core-widget-host');
+    return [...parts].map(({ className }) => className);
   }
 
   function read(name: string) {
@@ -257,13 +308,12 @@ class TwoColumns {
 }
 
 @Component({
-  selector: 'core-compact',
+  selector: 'core-frame',
   imports: [NgTemplateOutlet],
-  template: `Phone:
-    <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
-    <ng-container [ngTemplateOutlet]="slots()['side'] ?? null" />`,
+  template: `Frame:
+    <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />`,
 })
-class Compact {
+class Frame {
   readonly slots = input.required<LayoutSlots>();
   readonly options = input({});
 }
@@ -272,7 +322,8 @@ class Compact {
   selector: 'core-tabs',
   imports: [NgTemplateOutlet],
   template: `@for (item of items(); track item.id) {
-    [{{ item.label }}: <ng-container [ngTemplateOutlet]="item.content" />]
+    [{{ item.label }}{{ item.only ? ' (' + item.only + ')' : '' }}:
+    <ng-container [ngTemplateOutlet]="item.content" />]
   }`,
 })
 class Tabs {
@@ -313,9 +364,8 @@ class LoadedLayouts extends LayoutRegistry {
   }
   find(kind: string, name: string) {
     const layouts: Readonly<Record<string, Type<unknown>>> = {
-      'frame/header-and-footer': Compact,
+      'frame/header-and-footer': Frame,
       'details/two-columns': TwoColumns,
-      'details/compact': Compact,
       'arrangement/tabs': Tabs,
       'arrangement/broken': Broken,
     };
