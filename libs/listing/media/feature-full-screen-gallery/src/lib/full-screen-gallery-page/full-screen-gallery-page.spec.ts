@@ -26,21 +26,6 @@ describe(FullScreenGalleryPage, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('counts what is in each state', async () => {
-    openPage({
-      mediaAssets: mediaAssetMother.list(3, { status: 'processing' }),
-    });
-
-    await expect
-      .poll(() =>
-        screen
-          .getAllByText('Processing')
-          .map((label) => label.closest('ds-stat')?.textContent)
-          .join(' '),
-      )
-      .toContain('3');
-  });
-
   it('says so when there is nothing yet', async () => {
     openPage({ mediaAssets: [] });
 

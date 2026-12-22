@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ListRequest } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
@@ -28,7 +28,7 @@ const REQUEST: ListRequest = { pageSize: 6 };
         heading="Full-screen gallery"
         intro="Every picture and video, as large as your screen."
       />
-      <listing-full-screen-gallery-page-figures [counts]="counts" />
+      <listing-full-screen-gallery-page-figures [total]="total()" />
       @if (list.hasValue()) {
         <listing-full-screen-gallery-page-main-section
           [items]="list.value().items"
@@ -48,12 +48,9 @@ export class FullScreenGalleryPage {
   private readonly store = inject(MediaStore);
 
   protected readonly list = this.store.list(() => REQUEST);
-  protected readonly counts = {
-    processing: this.store.count({ status: 'processing' }),
-    ready: this.store.count({ status: 'ready' }),
-    rejected: this.store.count({ status: 'rejected' }),
-    archived: this.store.count({ status: 'archived' }),
-  };
+  protected readonly total = computed(() =>
+    this.list.hasValue() ? this.list.value().total : undefined,
+  );
 
   constructor() {
     describePage(() => ({
