@@ -1318,6 +1318,9 @@
       "@marketplace/layouts/workspace/table": [
         "./libs/layouts/workspace/table/src/index.ts"
       ],
+      "@marketplace/sources/demo/connection": [
+        "./libs/sources/demo/connection/src/index.ts"
+      ],
       "@marketplace/toolkit/collections": [
         "./libs/toolkit/collections/src/index.ts"
       ],
