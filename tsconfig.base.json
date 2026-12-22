@@ -2695,6 +2695,9 @@
       "@marketplace/search/wanted/widget-wanted-card": [
         "./libs/search/wanted/widget-wanted-card/src/index.ts"
       ],
+      "@marketplace/services/finance/util": [
+        "./libs/services/finance/util/src/index.ts"
+      ],
       "@marketplace/sources/commerce-platform/category": [
         "./libs/sources/commerce-platform/category/src/index.ts"
       ],

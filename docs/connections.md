@@ -130,24 +130,24 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | Entity              | Used by                                                                                                                                                  |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `user`              | search, selling, insights, account, communication, community, fleet, customers, compliance, staff, saleroom, studio, analytics, operations               |
-| `address`           | search, listing, purchase, orders, services, account                                                                                                     |
-| `price`             | discovery, search, listing, purchase, selling, insights, earnings, services, business, studio                                                            |
+| `address`           | search, listing, purchase, orders, account                                                                                                               |
+| `price`             | discovery, search, listing, purchase, selling, insights, earnings, business, studio                                                                      |
 | `metric`            | insights, fleet, stores, purchasing, finance, business, analytics, platform                                                                              |
 | `media-asset`       | search, listing, selling, advertising, account, community, product-data, studio                                                                          |
 | `client`            | platform                                                                                                                                                 |
 | `market`            | studio, analytics, operations, platform                                                                                                                  |
 | `category`          | discovery, search, selling, insights, blocks, studio, analytics                                                                                          |
-| `seller`            | discovery, listing, selling, services, blocks, analytics, operations                                                                                     |
+| `seller`            | discovery, listing, selling, blocks, analytics, operations                                                                                               |
 | `listing`           | discovery, search, listing, purchase, selling, insights, advertising, services, blocks, product, stores, business, repairs, saleroom, studio, operations |
 | `collection`        | discovery, selling, blocks, business                                                                                                                     |
 | `guide`             | discovery, communication, community, blocks, studio                                                                                                      |
-| `review`            | listing, selling, services, blocks                                                                                                                       |
+| `review`            | listing, selling, blocks                                                                                                                                 |
 | `question`          | listing, community                                                                                                                                       |
 | `booking`           | listing, purchase, services, product, stores                                                                                                             |
 | `offer`             | purchase, selling, saleroom                                                                                                                              |
 | `bid`               | purchase, saleroom                                                                                                                                       |
-| `order`             | purchase, orders, selling, insights, services, account, warehouse, stores, customers, business, analytics, operations                                    |
-| `shipment`          | orders, selling, services, warehouse, fleet, operations                                                                                                  |
+| `order`             | purchase, orders, selling, insights, account, warehouse, stores, customers, business, analytics, operations                                              |
+| `shipment`          | orders, selling, warehouse, fleet, operations                                                                                                            |
 | `payment`           | purchase, orders, earnings, stores, operations                                                                                                           |
 | `payout`            | earnings, operations                                                                                                                                     |
 | `invoice`           | orders, earnings, purchasing, finance, saleroom, platform                                                                                                |
@@ -194,15 +194,15 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 3,228 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 3,221 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,491 |
-| `core/session/data-access`              |          1,369 |
-| `entities/listing/ui`                   |            876 |
+| `core/api/data-access`                  |          1,484 |
+| `core/session/data-access`              |          1,360 |
+| `entities/listing/ui`                   |            871 |
 | `core/reporting/ui`                     |            114 |
-| `entities/order/data-access`            |            281 |
+| `entities/order/data-access`            |            275 |
 | `purchase/bag/data-access`              |              7 |
 | `listing/reviews/ui`                    |              6 |
 | `listing/reviews/widget-rating-summary` |              0 |

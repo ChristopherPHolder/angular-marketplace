@@ -845,22 +845,13 @@ export const domains: readonly Domain[] = [
     pages: ['boost-a-listing'],
   },
   {
-    module: 'advertising/audiences',
-    access: 'permission',
-    view: 'advertising.audiences.view',
-    manage: 'advertising.audiences.manage',
-    isAlwaysOn: false,
-    uses: [],
-    pages: ['audiences', 'audience'],
-  },
-  {
     module: 'advertising/creatives',
     access: 'permission',
     view: 'advertising.creatives.view',
     manage: 'advertising.creatives.manage',
     isAlwaysOn: false,
     uses: [],
-    pages: ['ad-creatives', 'creative-editor'],
+    pages: ['creative-editor'],
   },
   {
     module: 'advertising/budgets',
@@ -878,7 +869,7 @@ export const domains: readonly Domain[] = [
     manage: 'advertising.reports.manage',
     isAlwaysOn: false,
     uses: ['advertising/campaigns'],
-    pages: ['ad-report', 'report-builder'],
+    pages: ['ad-report'],
   },
   {
     module: 'services/finance',
@@ -896,7 +887,7 @@ export const domains: readonly Domain[] = [
     manage: 'services.insurance.manage',
     isAlwaysOn: false,
     uses: [],
-    pages: ['insurance-quote', 'compare-cover', 'my-policies'],
+    pages: ['insurance-quote', 'my-policies'],
   },
   {
     module: 'services/inspections',
@@ -904,8 +895,8 @@ export const domains: readonly Domain[] = [
     view: 'services.inspections.view',
     manage: 'services.inspections.manage',
     isAlwaysOn: false,
-    uses: ['services/providers'],
-    pages: ['book-an-inspection', 'inspection-report'],
+    uses: [],
+    pages: ['book-an-inspection', 'my-inspections', 'inspection'],
   },
   {
     module: 'services/transport',
@@ -913,8 +904,8 @@ export const domains: readonly Domain[] = [
     view: 'services.transport.view',
     manage: 'services.transport.manage',
     isAlwaysOn: false,
-    uses: ['services/providers'],
-    pages: ['transport-quote', 'book-transport'],
+    uses: [],
+    pages: ['transport-quote', 'book-transport', 'my-transports'],
   },
   {
     module: 'services/valuation',
@@ -923,7 +914,7 @@ export const domains: readonly Domain[] = [
     manage: 'services.valuation.manage',
     isAlwaysOn: false,
     uses: [],
-    pages: ['value-my-item', 'valuation'],
+    pages: ['value-my-item'],
   },
   {
     module: 'services/paperwork',
@@ -932,7 +923,7 @@ export const domains: readonly Domain[] = [
     manage: 'services.paperwork.manage',
     isAlwaysOn: false,
     uses: [],
-    pages: ['paperwork-help', 'paperwork-order'],
+    pages: ['paperwork-help', 'order-paperwork', 'my-paperwork'],
   },
   {
     module: 'services/rentals',
@@ -942,15 +933,6 @@ export const domains: readonly Domain[] = [
     isAlwaysOn: false,
     uses: [],
     pages: ['rentals', 'rental-booking'],
-  },
-  {
-    module: 'services/providers',
-    access: 'anyone',
-    view: 'services.providers.view',
-    manage: 'services.providers.manage',
-    isAlwaysOn: false,
-    uses: [],
-    pages: ['provider-directory', 'provider'],
   },
   {
     module: 'account/access',

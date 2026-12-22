@@ -45,13 +45,13 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        323 |
 | [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        91 |        253 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |        128 |
-| [`advertising`](#advertising)                               | Selling              |       6 |      11 |       6 |        41 |        120 |
-| [`services`](#services)                                     | For everyone         |       8 |      18 |       9 |        59 |        187 |
+| [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        34 |         86 |
+| [`services`](#services)                                     | For everyone         |       7 |      17 |       8 |        60 |        172 |
 | [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |        298 |
 | [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        176 |
 | [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |        124 |
 | [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      55 |        85 |        194 |
-| [`product`](#product)                                       | For everyone         |      25 |      31 |      91 |       217 |        608 |
+| [`product`](#product)                                       | For everyone         |      25 |      31 |      90 |       216 |        605 |
 | [`warehouse`](#warehouse)                                   | Running the company  |      10 |      22 |       9 |        71 |        222 |
 | [`fleet`](#fleet)                                           | Running the company  |      10 |      22 |       8 |        70 |        220 |
 | [`stores`](#stores)                                         | Running the company  |      10 |      21 |       8 |        69 |        212 |
@@ -76,19 +76,19 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        82 |        246 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **499** | **650** | **487** | **3,228** |  **8,462** |
+| **Total**                                                   |                      | **497** | **645** | **485** | **3,221** |  **8,410** |
 
-These libraries import each other 35,149 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 35,009 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       650 | A page, opened by a route                                  |
-| `widget`      |       487 | A self-contained piece that a layout can place on any page |
-| `ui`          |       610 | Presentational components                                  |
-| `data-access` |       435 | State and API calls                                        |
-| `testing`     |       427 | Fakes and sample data for the tests of other libraries     |
-| `shell`       |       321 | A domain's routes                                          |
-| `util`        |       108 | Types and plain functions                                  |
+| `feature`     |       645 | A page, opened by a route                                  |
+| `widget`      |       485 | A self-contained piece that a layout can place on any page |
+| `ui`          |       608 | Presentational components                                  |
+| `data-access` |       433 | State and API calls                                        |
+| `testing`     |       425 | Fakes and sample data for the tests of other libraries     |
+| `shell`       |       319 | A domain's routes                                          |
+| `util`        |       116 | Types and plain functions                                  |
 | `source`      |       123 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        67 | What the app needs from a source, as an interface          |
 
@@ -491,16 +491,14 @@ flowchart LR
   advertising --- advertising_boosts["<b>boosts</b>"]
   advertising_boosts --- advertising_boosts_pages["boost a listing"]:::pages
   advertising_boosts_pages --- advertising_boosts_widgets["sponsored listings<br/>sponsored sellers"]:::widgets
-  advertising --- advertising_audiences["<b>audiences</b>"]
-  advertising_audiences --- advertising_audiences_pages["audiences<br/>audience"]:::pages
   advertising --- advertising_creatives["<b>creatives</b>"]
-  advertising_creatives --- advertising_creatives_pages["ad creatives<br/>creative editor"]:::pages
+  advertising_creatives --- advertising_creatives_pages["creative editor"]:::pages
   advertising_creatives_pages --- advertising_creatives_widgets["ad preview"]:::widgets
   advertising --- advertising_budgets["<b>budgets</b>"]
   advertising_budgets --- advertising_budgets_pages["budgets"]:::pages
   advertising_budgets_pages --- advertising_budgets_widgets["budget left"]:::widgets
   advertising --- advertising_reports["<b>reports</b>"]
-  advertising_reports --- advertising_reports_pages["ad report<br/>report builder"]:::pages
+  advertising_reports --- advertising_reports_pages["ad report"]:::pages
   advertising_reports_pages --- advertising_reports_widgets["ad performance"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
@@ -517,28 +515,25 @@ flowchart LR
   services(["<b>services</b>"])
   services --- services_finance["<b>finance</b>"]
   services_finance --- services_finance_pages["finance calculator<br/>finance application<br/>my finance"]:::pages
-  services_finance_pages --- services_finance_widgets["monthly cost<br/>prequalify"]:::widgets
+  services_finance_pages --- services_finance_widgets["monthly cost<br/>affordable price"]:::widgets
   services --- services_insurance["<b>insurance</b>"]
-  services_insurance --- services_insurance_pages["insurance quote<br/>compare cover<br/>my policies"]:::pages
+  services_insurance --- services_insurance_pages["insurance quote<br/>my policies"]:::pages
   services_insurance_pages --- services_insurance_widgets["insurance offer"]:::widgets
   services --- services_inspections["<b>inspections</b>"]
-  services_inspections --- services_inspections_pages["book an inspection<br/>inspection report"]:::pages
+  services_inspections --- services_inspections_pages["book an inspection<br/>my inspections<br/>inspection"]:::pages
   services_inspections_pages --- services_inspections_widgets["inspection offer"]:::widgets
   services --- services_transport["<b>transport</b>"]
-  services_transport --- services_transport_pages["transport quote<br/>book transport"]:::pages
+  services_transport --- services_transport_pages["transport quote<br/>book transport<br/>my transports"]:::pages
   services_transport_pages --- services_transport_widgets["transport estimate"]:::widgets
   services --- services_valuation["<b>valuation</b>"]
-  services_valuation --- services_valuation_pages["value my item<br/>valuation"]:::pages
+  services_valuation --- services_valuation_pages["value my item"]:::pages
   services_valuation_pages --- services_valuation_widgets["valuation teaser"]:::widgets
   services --- services_paperwork["<b>paperwork</b>"]
-  services_paperwork --- services_paperwork_pages["paperwork help<br/>paperwork order"]:::pages
+  services_paperwork --- services_paperwork_pages["paperwork help<br/>order paperwork<br/>my paperwork"]:::pages
   services_paperwork_pages --- services_paperwork_widgets["paperwork checklist"]:::widgets
   services --- services_rentals["<b>rentals</b>"]
   services_rentals --- services_rentals_pages["rentals<br/>rental booking"]:::pages
   services_rentals_pages --- services_rentals_widgets["rental offer"]:::widgets
-  services --- services_providers["<b>providers</b>"]
-  services_providers --- services_providers_pages["provider directory<br/>provider"]:::pages
-  services_providers_pages --- services_providers_widgets["provider card"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
@@ -702,7 +697,7 @@ flowchart LR
   product_bookings_pages --- product_bookings_widgets["time slots<br/>stay calendar<br/>timetable<br/>group size"]:::widgets
   product --- product_requests["<b>requests</b>"]
   product_requests --- product_requests_pages["ask for a quote<br/>compare quotes<br/>my requests<br/>request"]:::pages
-  product_requests_pages --- product_requests_widgets["quote request<br/>sample request<br/>document request<br/>made to order<br/>trade-in"]:::widgets
+  product_requests_pages --- product_requests_widgets["quote request<br/>sample request<br/>document request<br/>made to order"]:::widgets
   product --- product_drawings["<b>drawings</b>"]
   product_drawings --- product_drawings_pages["drawing viewer"]:::pages
   product_drawings_pages --- product_drawings_widgets["marked drawing<br/>dimensions<br/>floor plan"]:::widgets
