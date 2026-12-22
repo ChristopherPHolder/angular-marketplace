@@ -907,7 +907,16 @@
           "widgets": ["open service offers"],
           "uses": [],
           "entities": ["quote", "booking", "listing"],
-          "signedInPages": ["my services", "service offer"]
+          "signedInPages": ["my services", "service offer"],
+          "core": ["session"],
+          "needs": [
+            "api",
+            "configuration",
+            "documents",
+            "localization",
+            "modules"
+          ],
+          "parts": ["offer line"]
         },
         {
           "name": "finance",
