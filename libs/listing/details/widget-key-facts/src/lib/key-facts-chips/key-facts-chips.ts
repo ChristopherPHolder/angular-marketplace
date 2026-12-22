@@ -13,7 +13,7 @@ import { KeyFactsOptions } from '../key-facts-options';
     @for (fact of facts(); track fact.attribute.name) {
       <ds-chip [attr.title]="fact.attribute.label | text"
         ><core-field
-          surface="card-label"
+          surface="table-cell"
           [attribute]="fact.attribute"
           [value]="fact.value"
       /></ds-chip>

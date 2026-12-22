@@ -13,7 +13,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
         <dt>{{ fact.attribute.label | text }}</dt>
         <dd>
           <core-field
-            surface="card-label"
+            surface="table-cell"
             [attribute]="fact.attribute"
             [value]="fact.value"
           />

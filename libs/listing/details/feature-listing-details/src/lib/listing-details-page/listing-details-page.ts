@@ -14,10 +14,10 @@ import { ListingDetailsPageSkeleton } from '../listing-details-page-skeleton/lis
 import { ListingDetailsPageStory } from '../listing-details-page-story/listing-details-page-story';
 
 const ACTIONS: readonly MenuAction[] = [
-  { name: 'bag.add', label: 'Add to bag', icon: 'bag' },
+  { name: 'bag.add', label: 'Add to bag', icon: 'bag', isMain: true },
   { name: 'saved.toggle', label: 'Save it for later', icon: 'heart' },
   { name: 'compare.add', label: 'Compare', icon: 'copy' },
-  { name: 'offer.start', label: 'Make an offer', icon: 'tag' },
+  { name: 'offer.start', label: 'Make an offer', icon: 'tag', isMain: true },
   { name: 'report.start', label: 'Report it', icon: 'flag' },
 ];
 
