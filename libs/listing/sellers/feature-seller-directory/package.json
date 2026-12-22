@@ -1,0 +1,24 @@
+{
+  "name": "@marketplace/listing/sellers/feature-seller-directory",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/empty-state": "0.0.1",
+    "@marketplace/design-system/pagination": "0.0.1",
+    "@marketplace/design-system/search-field": "0.0.1",
+    "@marketplace/design-system/select": "0.0.1",
+    "@marketplace/entities/seller/model": "0.0.1",
+    "@marketplace/entities/seller/ui": "0.0.1",
+    "@marketplace/interactions/applying-filters": "0.0.1",
+    "@marketplace/listing/sellers/data-access": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

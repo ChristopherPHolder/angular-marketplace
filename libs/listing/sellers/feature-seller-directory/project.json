@@ -1,0 +1,31 @@
+{
+  "name": "listing-sellers-feature-seller-directory",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/listing/sellers/feature-seller-directory/src",
+  "prefix": "listing",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:listing", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/listing/sellers/feature-seller-directory/ng-package.json",
+        "tsConfig": "libs/listing/sellers/feature-seller-directory/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/listing/sellers/feature-seller-directory/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
