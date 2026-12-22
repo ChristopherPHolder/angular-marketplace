@@ -3,6 +3,7 @@ import {
   findContrastProblems,
   readTheme,
 } from '@marketplace/core/theming/util';
+import { blocks } from '../../app/registry/studio/blocks';
 import { readPlan } from './plan';
 
 /** Everything a configuration names that isn't in the plan, one line each. */
@@ -19,7 +20,13 @@ export function problemsOf(configuration: MarketConfiguration) {
     check(`Template of ${name}`, page.template, plan.layouts(kindOf(name)));
     for (const { arrange, widgets } of Object.values(page.slots).flat()) {
       check('Arrangement', arrange, plan.layouts('arrangement'));
-      widgets.forEach(({ widget }) => check('Widget', widget, plan.widgets));
+      for (const { widget, design } of widgets) {
+        check('Widget', widget, plan.widgets);
+        // Nobody knows yet what one looks like that isn't built.
+        const built = blocks.widgets.find(({ name }) => name === widget);
+        if (built && design)
+          check(`Design of ${widget}`, design, built.designs);
+      }
     }
   }
   for (const [name, choice] of Object.entries(configuration.interactions)) {
