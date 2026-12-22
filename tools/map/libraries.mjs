@@ -558,6 +558,17 @@ export function planLibraries() {
             core('configuration', 'util'),
             core('errors', 'util'),
             core('session', 'util'),
+            // They ask the search engine, or read what is asked from the address.
+            ...((domain.core ?? []).includes('search')
+              ? [
+                  core('search', 'data-access'),
+                  core('search', 'util'),
+                  core('catalog', 'ui'),
+                  core('catalog', 'util'),
+                  core('tables', 'ui'),
+                  core('tables', 'util'),
+                ]
+              : []),
             // What a seller said about a listing is in its attributes.
             ...(area.name === 'kits' || domain.entities.includes('listing')
               ? [core('catalog', 'util')]
@@ -566,9 +577,10 @@ export function planLibraries() {
               ? [core('reporting', 'util')]
               : []),
             ...(area.name === 'blocks' ? BLOCKS_NEED : []),
-            // The ground to draw places on.
-            ...(area.name === 'blocks' &&
-            drawsWith(widget, area, family).includes('maps')
+            // The ground to draw places on, or how far they are.
+            ...((area.name === 'blocks' &&
+              drawsWith(widget, area, family).includes('maps')) ||
+            widget === 'grouped results'
               ? [core('maps', 'data-access')]
               : []),
             ...reactsWith(widget, family),

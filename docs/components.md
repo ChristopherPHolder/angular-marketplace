@@ -7,7 +7,7 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Where                              | Components | How it is counted                                                                                  |
 | ---------------------------------- | ---------: | -------------------------------------------------------------------------------------------------- |
 | Pages                              |      1,763 | 496 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page           |
-| Widget designs                     |      3,883 | 593 named below, and five for each of the other 658 widgets: full, compact and three of its family |
+| Widget designs                     |      3,877 | 597 named below, and five for each of the other 656 widgets: full, compact and three of its family |
 | Widget loading states and settings |      1,682 | One of each per widget                                                                             |
 | Seller forms                       |        455 | One per kit widget, to enter what it shows                                                         |
 | Shared parts of domains            |      1,116 | 3 per domain, 6 per kit                                                                            |
@@ -16,7 +16,7 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Entities                           |        301 | 9 views each, and 22 more listing cards                                                            |
 | Design system                      |        243 | 81 components with 2 inner parts each                                                              |
 | Core                               |        107 | 32 chart parts, 16 printed documents and others                                                    |
-| **Total**                          | **10,052** |                                                                                                    |
+| **Total**                          | **10,046** |                                                                                                    |
 
 <!-- /map -->
 
@@ -87,7 +87,7 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 | bought together      | `discovery/recommendations` | equation, list, bundle                                                             |
 | deal of the day      | `discovery/deals`           | hero, tile, strip                                                                  |
 | deal countdown       | `discovery/deals`           | numbers, bar, flip clock                                                           |
-| result list          | `search/results`            | rows, compact rows, detailed rows, table, grouped by seller                        |
+| result list          | `search/results`            | rows, compact rows, detailed rows, table                                           |
 | result grid          | `search/results`            | small tiles, large tiles, masonry, mosaic, featured first, images only             |
 | result map           | `search/results`            | split, full screen, clusters, list on top                                          |
 | result gallery       | `search/results`            | swipe deck, full-screen feed, wall, video reel                                     |
@@ -98,9 +98,11 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 | sort menu            | `search/results`            | list, chips, sheet                                                                 |
 | search bar           | `search/query`              | simple, with category, with place and dates, segmented, overlay, conversational    |
 | suggestions          | `search/query`              | text, with images, grouped, trending                                               |
+| recent searches      | `search/query`              | full, chips, sentence                                                              |
+| spelling correction  | `search/query`              | full, bar, card                                                                    |
 | filter panel         | `search/filters`            | sidebar, drawer, top bar, full screen, step by step                                |
 | active filters       | `search/filters`            | chips, summary                                                                     |
-| price histogram      | `search/filters`            | bars, curve, simple range                                                          |
+| price histogram      | `search/filters`            | bars, simple range                                                                 |
 | gallery              | `listing/details`           | thumbnails beside, thumbnails below, grid, scroller, zoom, full bleed, video first |
 | key facts            | `listing/details`           | icons, table, chips, cards                                                         |
 | specifications       | `listing/details`           | table, grouped, tabs, accordion, highlights                                        |
@@ -133,7 +135,7 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 
 ## Families of designs
 
-The other 658 widgets belong to one of 37 families, by what they show. A market can put a family's designs in each other's place: all of them say the same. `tools/map/widget-families.txt` says which widget belongs where.
+The other 656 widgets belong to one of 37 families, by what they show. A market can put a family's designs in each other's place: all of them say the same. `tools/map/widget-families.txt` says which widget belongs where.
 
 | Family     | What it is for                                | Designs besides full and compact | Widgets |
 | ---------- | --------------------------------------------- | -------------------------------- | ------: |
@@ -162,7 +164,7 @@ The other 658 widgets belong to one of 37 families, by what they show. A market 
 | season     | what happens in which month                   | strip, list, now                 |       8 |
 | steps      | what happens after what                       | numbered, timeline, tabs         |      23 |
 | explainer  | something to read, in short pieces            | accordion, boxes, tabs           |      15 |
-| tags       | words that say enough                         | chips, columns, sentence         |      26 |
+| tags       | words that say enough                         | chips, columns, sentence         |      25 |
 | drawing    | a picture with numbers on it                  | legend beside, one by one, table |      13 |
 | scene      | how large it is, or how it looks in its place | slider, side by side, figures    |      11 |
 | pictures   | pictures on a subject                         | strip, mosaic, one by one        |      13 |
@@ -171,7 +173,7 @@ The other 658 widgets belong to one of 37 families, by what they show. A market 
 | map        | places, and what is there                     | map only, list first, cards      |      20 |
 | picker     | one of several to choose                      | menu, list, tiles                |      23 |
 | action     | one thing to do                               | icon, bar, card                  |      16 |
-| notice     | something to know right now                   | bar, card, corner                |      10 |
+| notice     | something to know right now                   | bar, card, corner                |       9 |
 | badge      | a promise somebody checked                    | seal, line, card                 |      16 |
 | trail      | the way back up                               | chips, back link, menu           |       1 |
 

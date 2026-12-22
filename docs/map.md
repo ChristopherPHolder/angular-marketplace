@@ -37,7 +37,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Piece                                                       | Part of              | Domains |   Pages | Widgets | Libraries | Components |
 | ----------------------------------------------------------- | -------------------- | ------: | ------: | ------: | --------: | ---------: |
 | [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      22 |        78 |        254 |
-| [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        251 |
+| [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        245 |
 | [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        303 |
 | [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      27 |        95 |        292 |
 | [`orders`](#orders)                                         | Buying               |      12 |      23 |      14 |        85 |        214 |
@@ -63,9 +63,9 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        81 |        243 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **430** | **496** | **841** | **3,050** | **10,052** |
+| **Total**                                                   |                      | **430** | **496** | **841** | **3,050** | **10,046** |
 
-These libraries import each other 36,034 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 36,180 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |

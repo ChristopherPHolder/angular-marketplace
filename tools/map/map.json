@@ -131,13 +131,7 @@
           "alwaysOn": true,
           "core": ["search"],
           "designs": {
-            "result list": [
-              "rows",
-              "compact rows",
-              "detailed rows",
-              "table",
-              "grouped by seller"
-            ],
+            "result list": ["rows", "compact rows", "detailed rows", "table"],
             "result grid": [
               "small tiles",
               "large tiles",
@@ -187,7 +181,9 @@
               "overlay",
               "conversational"
             ],
-            "suggestions": ["text", "with images", "grouped", "trending"]
+            "suggestions": ["text", "with images", "grouped", "trending"],
+            "recent searches": ["full", "chips", "sentence"],
+            "spelling correction": ["full", "bar", "card"]
           }
         },
         {
@@ -212,7 +208,7 @@
               "step by step"
             ],
             "active filters": ["chips", "summary"],
-            "price histogram": ["bars", "curve", "simple range"]
+            "price histogram": ["bars", "simple range"]
           }
         },
         {
@@ -3778,7 +3774,7 @@
       "group": "page",
       "purpose": "Queries, filters and results, whichever search engine answers",
       "libraries": ["contract", "data-access", "util", "testing"],
-      "uses": ["api", "catalog"]
+      "uses": ["api", "catalog", "configuration"]
     },
     {
       "name": "media",
