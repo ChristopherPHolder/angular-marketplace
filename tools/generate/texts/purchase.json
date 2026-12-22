@@ -84,6 +84,7 @@
     "Handover: any": "subscriptions/feature-subscriptions",
     "Have a look around": "bag/feature-bag",
     "Have a look at it": "offers/feature-make-an-offer",
+    "Have it delivered": "checkout/feature-confirmation",
     "Higher": "auctions/widget-bid-box",
     "Highest bid": "auctions/widget-bid-box",
     "How do you want to pay?": "checkout/feature-checkout",

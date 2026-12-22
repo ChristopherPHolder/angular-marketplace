@@ -7,7 +7,10 @@ import {
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { of } from 'rxjs';
-import { provideActionsFake } from '@marketplace/core/actions/testing';
+import {
+  ActionsFake,
+  provideActionsFake,
+} from '@marketplace/core/actions/testing';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { OrderStatus, orderTitle } from '@marketplace/entities/order/model';
 import {
@@ -59,16 +62,31 @@ describe(ConfirmationPage, () => {
       .toMatchObject([{ status: 'paid' }]);
   });
 
+  it('offers only what this market can do', async () => {
+    openPage({ unavailable: [] });
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Have it delivered' }),
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'More' }));
+
+    expect(TestBed.inject(ActionsFake).ran()).toEqual([
+      { name: 'transport.quote', params: { orderId: ONE.id } },
+    ]);
+  });
+
   const ONE = orderMother.build({ id: 'demo:4' });
 
   function openPage({
     id = ONE.id,
     refusal,
     status = ONE.status,
+    unavailable = [],
   }: {
     readonly id?: string;
     readonly refusal?: number;
     readonly status?: OrderStatus;
+    readonly unavailable?: readonly string[];
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
@@ -82,6 +100,7 @@ describe(ConfirmationPage, () => {
         },
       ],
     });
+    TestBed.inject(ActionsFake).setUnavailable(...unavailable);
     const fake = TestBed.inject(OrderRepositoryFake);
     fake.refuse(refusal);
     TestBed.createComponent(ConfirmationPage);

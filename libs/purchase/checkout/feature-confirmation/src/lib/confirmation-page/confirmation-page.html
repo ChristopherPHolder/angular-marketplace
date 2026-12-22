@@ -12,7 +12,10 @@
           [busy]="moving.isBusy()"
           (chosen)="move($event)"
         />
-        <core-actions-menu [params]="{ orderId: shown.id }" />
+        <core-actions-menu
+          [actions]="actions"
+          [params]="{ orderId: shown.id }"
+        />
       </purchase-confirmation-page-heading>
       @if (moving.problem(); as problem) {
         <ds-alert tone="danger">{{ problem | text }}</ds-alert>
