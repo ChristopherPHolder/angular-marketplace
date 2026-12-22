@@ -1,0 +1,45 @@
+@if (design !== 'compact') {
+  @if (!label) {
+    <h2>{{ options.title | text }}</h2>
+  }
+}
+@switch (design) {
+  @case ('compact') {
+    @defer (on immediate; hydrate on viewport) {
+      <discovery-market-highlights-compact [figures]="figures()" />
+    } @placeholder {
+      <discovery-market-highlights-skeleton />
+    }
+  }
+  @case ('tile') {
+    @defer (on immediate; hydrate on viewport) {
+      <discovery-market-highlights-tile [figures]="figures()" />
+    } @placeholder {
+      <discovery-market-highlights-skeleton />
+    }
+  }
+  @case ('chart') {
+    @defer (on immediate; hydrate on viewport) {
+      <discovery-market-highlights-chart
+        [options]="options"
+        [figures]="figures()"
+      />
+    } @placeholder {
+      <discovery-market-highlights-skeleton />
+    }
+  }
+  @case ('comparison') {
+    @defer (on immediate; hydrate on viewport) {
+      <discovery-market-highlights-comparison [figures]="figures()" />
+    } @placeholder {
+      <discovery-market-highlights-skeleton />
+    }
+  }
+  @default {
+    @defer (on immediate; hydrate on viewport) {
+      <discovery-market-highlights-full [figures]="figures()" />
+    } @placeholder {
+      <discovery-market-highlights-skeleton />
+    }
+  }
+}
