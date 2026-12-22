@@ -29,6 +29,8 @@ export class Notes {
   readonly notes = input.required<readonly Note[]>();
   readonly busy = input(false, { transform: booleanAttribute });
   readonly problem = input<string>();
+  /** For people who may look, but not write. */
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   /** What somebody wrote. It stays in the field until it is one of `notes`. */
   readonly written = output<string>();

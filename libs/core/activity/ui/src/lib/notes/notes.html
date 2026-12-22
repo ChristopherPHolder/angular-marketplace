@@ -1,22 +1,24 @@
-<form (submit)="write($event)">
-  <ds-form-field
-    [label]="'A note for your side' | text"
-    [help]="'Only people on your side can read it.' | text"
-  >
-    <textarea dsTextarea rows="2" [(value)]="draft"></textarea>
-  </ds-form-field>
-  @if (problem(); as problem) {
-    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
-  }
-  <button
-    dsButton
-    variant="secondary"
-    [disabled]="!draft().trim()"
-    [loading]="busy()"
-  >
-    {{ 'Keep the note' | text }}
-  </button>
-</form>
+@if (!readonly()) {
+  <form (submit)="write($event)">
+    <ds-form-field
+      [label]="'A note for your side' | text"
+      [help]="'Only people on your side can read it.' | text"
+    >
+      <textarea dsTextarea rows="2" [(value)]="draft"></textarea>
+    </ds-form-field>
+    @if (problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    <button
+      dsButton
+      variant="secondary"
+      [disabled]="!draft().trim()"
+      [loading]="busy()"
+    >
+      {{ 'Keep the note' | text }}
+    </button>
+  </form>
+}
 @if (newestFirst().length) {
   <ul>
     @for (note of newestFirst(); track note.id) {
@@ -53,7 +55,7 @@
               {{ 'Keep it' | text }}
             </button>
           </div>
-        } @else if (note.isMine) {
+        } @else if (note.isMine && !readonly()) {
           <button
             type="button"
             dsButton
