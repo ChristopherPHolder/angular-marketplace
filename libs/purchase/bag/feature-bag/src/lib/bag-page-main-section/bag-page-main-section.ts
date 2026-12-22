@@ -4,7 +4,7 @@ import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { NumberInput } from '@marketplace/design-system/number-input';
 import { ListingRow } from '@marketplace/entities/listing/ui';
-import { BagItem, BagLine } from '@marketplace/purchase/bag/data-access';
+import { BagItem } from '@marketplace/purchase/bag/data-access';
 
 /** One line for each thing, with how many of it. */
 @Component({
@@ -29,6 +29,9 @@ import { BagItem, BagLine } from '@marketplace/purchase/bag/data-access';
 })
 export class BagPageMainSection {
   readonly items = input.required<readonly BagItem[]>();
-  readonly changed = output<BagLine>();
+  readonly changed = output<{
+    readonly id: string;
+    readonly quantity: number;
+  }>();
   readonly asideForLater = output<string>();
 }

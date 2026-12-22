@@ -9,7 +9,7 @@
         <div class="columns">
           <purchase-bag-page-main-section
             [items]="items()"
-            (changed)="store.changeQuantity($event.listingId, $event.quantity)"
+            (changed)="store.changeQuantity($event.id, $event.quantity)"
             (asideForLater)="store.moveToLater($event)"
           />
           <aside><purchase-bag-page-figures [items]="items()" /></aside>

@@ -1,12 +1,17 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Actions } from '@marketplace/core/actions/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { readFromPage, shareWithPage } from '@marketplace/core/page-state/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
+  CHOSEN_QUANTITY,
+  CHOSEN_VARIANT,
   ListingSaleMode,
+  asVariant,
+  chosenVariant,
   isListingAvailable,
 } from '@marketplace/entities/listing/model';
 import { BagStore } from '@marketplace/purchase/bag/data-access';
@@ -54,14 +59,34 @@ export class BuyBoxWidget {
   private readonly widget = injectWidget<BuyBoxOptions>();
   private readonly store = inject(BagStore);
   private readonly actions = inject(Actions);
+  private readonly chosen = readFromPage(CHOSEN_VARIANT);
+  private readonly howMany = shareWithPage(CHOSEN_QUANTITY);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'stacked';
   protected readonly options = readBuyBoxOptions(this.widget.options);
   protected readonly listing = this.store.listing(() => this.listingId);
-  protected readonly quantity = signal(1);
-  protected readonly isAvailable = computed(() => {
+  protected readonly variant = computed(() =>
+    chosenVariant(
+      this.listing.hasValue() ? this.listing.value() : undefined,
+      this.chosen(),
+    ),
+  );
+  /** With the price of the version somebody chose, and how many of it are left. */
+  protected readonly version = computed(() => {
     const listing = this.listing.hasValue() ? this.listing.value() : undefined;
-    return listing !== undefined && isListingAvailable(listing);
+    return listing && asVariant(listing, this.variant());
+  });
+  /** Never more than there are: there may be fewer of another version. */
+  protected readonly quantity = computed(() =>
+    Math.max(1, Math.min(this.howMany() ?? 1, this.version()?.quantity ?? 1)),
+  );
+  protected readonly isAvailable = computed(() => {
+    const listing = this.version();
+    return (
+      listing !== undefined &&
+      isListingAvailable(listing) &&
+      this.variant()?.isAvailable !== false
+    );
   });
   /** Undefined where this market has nobody to do it. */
   protected readonly way = computed((): BuyBoxWay | undefined => {
@@ -75,8 +100,11 @@ export class BuyBoxWidget {
     const way = this.way();
     if (!listing || !way) return;
     const { id: listingId, sellerId } = listing;
+    const variant = this.variant()?.id;
     const more: Record<string, string> =
-      way === 'buy' ? { quantity: String(this.quantity()) } : { sellerId };
+      way === 'buy'
+        ? { quantity: String(this.quantity()), ...(variant && { variant }) }
+        : { sellerId };
     void this.actions.run({
       name: ACTIONS[way],
       params: { listingId, ...more },

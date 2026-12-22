@@ -1,5 +1,5 @@
 <ul>
-  @for (item of items(); track item.listingId) {
+  @for (item of items(); track item.id) {
     <li>
       <ds-image ratio="1" [src]="item.listing.pictures[0]?.src" alt="" />
       <div>
@@ -9,13 +9,14 @@
           [coreMarketLink]="'listing/details/' + item.listingId"
           >{{ item.listing | listingTitle }}</a
         >
+        @if (item.version) {
+          <span>{{ item.version }}</span>
+        }
         <span>{{ item.listing.price | money }}</span>
         <div class="many">
           <ds-number-input
             [value]="item.quantity"
-            (valueChange)="
-              changed.emit({ listingId: item.listingId, quantity: $event ?? 1 })
-            "
+            (valueChange)="changed.emit({ id: item.id, quantity: $event ?? 1 })"
             [min]="1"
             [max]="item.listing.quantity || 1"
             [label]="'How many' | text"
@@ -30,7 +31,7 @@
             [attr.aria-label]="
               'Take {title} out' | text: { title: item.listing.title }
             "
-            (click)="changed.emit({ listingId: item.listingId, quantity: 0 })"
+            (click)="changed.emit({ id: item.id, quantity: 0 })"
           >
             <ds-icon name="trash" />
           </button>

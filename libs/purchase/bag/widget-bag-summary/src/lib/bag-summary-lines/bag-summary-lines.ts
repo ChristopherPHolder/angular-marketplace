@@ -57,7 +57,7 @@ import { BagItem } from '@marketplace/purchase/bag/data-access';
 export class BagSummaryLines {
   readonly items = input.required<readonly BagItem[]>();
   readonly changed = output<{
-    readonly listingId: string;
+    readonly id: string;
     readonly quantity: number;
   }>();
 }

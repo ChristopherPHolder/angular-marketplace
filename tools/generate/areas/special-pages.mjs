@@ -23,7 +23,7 @@ function bagParts({ domain, page }) {
 @if (listings.hasValue()) {
   @if (items().length) {
     <div class="columns">
-      <purchase-bag-page-main-section [items]="items()" (changed)="store.changeQuantity($event.listingId, $event.quantity)" (asideForLater)="store.moveToLater($event)" />
+      <purchase-bag-page-main-section [items]="items()" (changed)="store.changeQuantity($event.id, $event.quantity)" (asideForLater)="store.moveToLater($event)" />
       <aside><purchase-bag-page-figures [items]="items()" /></aside>
     </div>
   } @else {
@@ -57,21 +57,21 @@ function bagParts({ domain, page }) {
       name: 'BagPageMainSection',
       doc: 'One line for each thing, with how many of it.',
       template: `<ul>
-  @for (item of items(); track item.listingId) {
+  @for (item of items(); track item.id) {
     <li>
       <entity-listing-row [listing]="item.listing" [link]="'listing/details/' + item.listingId">
         <div slot="actions" class="actions">
           <ds-number-input
             [value]="item.quantity"
-            (valueChange)="changed.emit({ listingId: item.listingId, quantity: $event ?? 1 })"
+            (valueChange)="changed.emit({ id: item.id, quantity: $event ?? 1 })"
             [min]="1"
             [max]="item.listing.quantity || 1"
             [label]="'How many' | text"
             [decreaseLabel]="'One less' | text"
             [increaseLabel]="'One more' | text"
           />
-          <button type="button" dsButton variant="ghost" size="small" (click)="asideForLater.emit(item.listingId)">{{ 'Keep for later' | text }}</button>
-          <button type="button" dsButton variant="ghost" size="small" iconOnly [attr.aria-label]="'Take {title} out' | text: { title: item.listing.title }" (click)="changed.emit({ listingId: item.listingId, quantity: 0 })">
+          <button type="button" dsButton variant="ghost" size="small" (click)="asideForLater.emit(item.id)">{{ 'Keep for later' | text }}</button>
+          <button type="button" dsButton variant="ghost" size="small" iconOnly [attr.aria-label]="'Take {title} out' | text: { title: item.listing.title }" (click)="changed.emit({ id: item.id, quantity: 0 })">
             <ds-icon name="trash" />
           </button>
         </div>
@@ -82,7 +82,7 @@ function bagParts({ domain, page }) {
       styles: `ul { display: grid; gap: calc(var(--space) * 4); margin: 0; padding: 0; list-style: none; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); }`,
       members: `  readonly items = input.required<readonly BagItem[]>();
-  readonly changed = output<BagLine>();
+  readonly changed = output<{ readonly id: string; readonly quantity: number }>();
   readonly asideForLater = output<string>();`,
     }),
     component({
