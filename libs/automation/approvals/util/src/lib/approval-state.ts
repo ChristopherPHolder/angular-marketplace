@@ -33,12 +33,15 @@ export interface ApprovalState {
   readonly answerBy?: string;
 }
 
-/** The levels this amount goes through. */
+/** The levels this amount goes through. All of them, when nobody knows how much it is. */
 export function levelsFor(
   { levels }: ApprovalChain,
-  amount = 0,
+  amount?: number,
 ): readonly ApprovalLevel[] {
-  return levels.filter(({ above }) => above === undefined || amount > above);
+  return levels.filter(
+    ({ above }) =>
+      above === undefined || amount === undefined || amount > above,
+  );
 }
 
 /** Who is asked in a level. Nobody is asked about what they want themselves. */
