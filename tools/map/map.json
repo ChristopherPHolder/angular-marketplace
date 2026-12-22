@@ -3606,8 +3606,7 @@
       "company",
       "brand",
       "material mix",
-      "nutrition table",
-      "coordinates"
+      "nutrition table"
     ]
   },
   "entityViews": ["card", "label", "skeleton"],

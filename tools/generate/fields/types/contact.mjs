@@ -328,85 +328,84 @@ legend { padding: 0; font-weight: 600; }`,
   ],
 };
 
-const place = {
-  type: 'Place',
-  model: `
-/** A town, a region or a neighborhood: somewhere to go, not where to ring. */
-export interface Place {
-  readonly name: string;
-  readonly region?: string;
-  /** Two letters, such as \`AT\`. */
-  readonly country?: string;
-}
-
-/** A name alone is enough. */
-export function readPlace(value: unknown): Place | undefined {
-  const parts = partsOf(typeof value === 'string' ? { name: value } : value);
-  const { name, region, country } = parts;
-  const known = textIn(name);
-  if (!known) return undefined;
-  const around = textIn(region);
-  const code = readCountryCode(country);
-  return {
-    name: known,
-    ...(around ? { region: around } : {}),
-    ...(code ? { country: code } : {}),
-  };
-}
-${countryList}`,
-  pipes: {
-    place: {
-      doc: 'Such as "Graz, Styria, Austria". Only the name when it is told to be short.',
-      takes: "length?: 'short'",
-      code: `
-    if (length) return value.name;
-    const country =
-      value.country && nameOfCountry(value.country, this.texts.language());
-    return [value.name, value.region, country].filter(Boolean).join(', ');`,
-    },
-  },
-  display: {
-    template: `
-@if (value(); as place) {
-  <ds-icon name="map-pin" /> {{ place | place }}
+const EXACT = { settings: { exact: true } };
+const isExact = `
+  protected readonly isExact = computed(() =>
+    isSpot(this.attribute().settings),
+  );`;
+const placeNames = nameFilter({
+  placeholder: 'A town or a region',
+  options: ['Graz', 'Linz', 'Vienna'],
+  typed: 'Graz',
+});
+const onMap = presenceFilter('Only with a place on the map');
+const pointInput = typedInput({
+  type: 'Coordinates',
+  attributes:
+    'type="text" autocomplete="off" spellcheck="false" placeholder="48.2082, 16.3738"',
+  read: 'parseCoordinates(text)',
+  write: '`${value.latitude}, ${value.longitude}`',
+  same: 'JSON.stringify(parseCoordinates(previous.value)) === JSON.stringify(value)',
+  problem: 'Copy the numbers from a map, such as 48.2082, 16.3738',
+  before: `
+<button dsButton type="button" variant="ghost" [disabled]="isLooking()" (click)="useHere()"><ds-icon name="map-pin" /> {{ 'Use where I am' | text }}</button>`,
+  after: `
+@if (isLost()) {
+  <p role="alert">{{ 'Your device does not say where you are' | text }}</p>
 }`,
-  },
-  cardLabel: "value() | place: 'short'",
-  filter: nameFilter({
-    placeholder: 'A town or a region',
-    options: ['Graz', 'Linz', 'Vienna'],
-    typed: 'Graz',
-  }),
-  formInput: partsInput({
-    type: 'Place',
-    read: 'readPlace(draft)',
-    parts: [
-      {
-        name: 'name',
-        label: 'Town',
-        attributes:
-          'autocomplete="address-level2" [required]="attribute().required ?? false"',
+  members: `
+  protected readonly isLooking = signal(false);
+  protected readonly isLost = signal(false);
+
+  protected useHere(): void {
+    this.isLooking.set(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        this.isLooking.set(false);
+        this.isLost.set(false);
+        // Four decimals are about ten meters, and more is nobody's business.
+        this.type(
+          \`\${coords.latitude.toFixed(4)}, \${coords.longitude.toFixed(4)}\`,
+        );
       },
-      {
-        name: 'region',
-        label: 'Region',
-        attributes: 'autocomplete="address-level1"',
+      () => {
+        this.isLooking.set(false);
+        this.isLost.set(true);
       },
-      {
-        name: 'country',
-        label: 'Country',
-        attributes: 'autocomplete="country"',
-        options: 'countries()',
-      },
-    ],
-    members: `
+    );
+  }`,
+});
+
+const townInput = partsInput({
+  type: 'Place',
+  read: 'readPlace(draft)',
+  parts: [
+    {
+      name: 'name',
+      label: 'Town',
+      attributes:
+        'autocomplete="address-level2" [required]="attribute().required ?? false"',
+    },
+    {
+      name: 'region',
+      label: 'Region',
+      attributes: 'autocomplete="address-level1"',
+    },
+    {
+      name: 'country',
+      label: 'Country',
+      attributes: 'autocomplete="country"',
+      options: 'countries()',
+    },
+  ],
+  members: `
   protected readonly countries = computed<SelectOption[]>(() =>
     countryOptions(this.texts.language()),
   );`,
-    tests: [
-      [
-        'needs a town, and takes what else there is to say',
-        `
+  tests: [
+    [
+      'needs a town, and takes what else there is to say',
+      `
   const changed = edit($FormInput);
 
   await userEvent.type(await screen.findByLabelText('Region'), 'Styria');
@@ -419,18 +418,307 @@ ${countryList}`,
     region: 'Styria',
     country: 'AT',
   });`,
-      ],
     ],
-  }),
+  ],
+});
+const placeInput = {
+  ...townInput,
+  template: `
+@if (isExact()) {
+  <field-point-input [attribute]="attribute()" [value]="point()" (valueChange)="place($event)" />
+} @else {
+  ${townInput.template.trim()}
+}`,
+  members: `${isExact}
+  protected readonly point = computed(() => pointIn(this.value()));
+${townInput.members}
+
+  /** What the place is called stays as it was. */
+  protected place(point: Coordinates | undefined): void {
+    this.valueChange.emit(
+      readPlace({
+        ...this.value(),
+        ...(point ?? { latitude: undefined, longitude: undefined }),
+      }),
+    );
+  }`,
+  tests: [
+    ...townInput.tests,
+    [
+      'takes what people copy from a map',
+      `
+  const changed = edit($FormInput, undefined, ${JSON.stringify(EXACT)});
+  const field = await screen.findByRole<HTMLInputElement>('textbox');
+
+  await userEvent.click(field);
+  await userEvent.paste('48.2082° N, 16.3738° E');
+
+  expect(changed).toHaveBeenLastCalledWith({
+    latitude: 48.2082,
+    longitude: 16.3738,
+  });
+  expect(field.value).toBe('48.2082° N, 16.3738° E');`,
+    ],
+    [
+      'finds out where somebody is',
+      `
+  vi.stubGlobal('navigator', {
+    ...navigator,
+    geolocation: {
+      getCurrentPosition: (found: (position: unknown) => void) =>
+        found({ coords: { latitude: 48.20821234, longitude: -16.3738 } }),
+    },
+  });
+  const changed = edit($FormInput, undefined, ${JSON.stringify(EXACT)});
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Use where I am' }));
+
+  expect(changed).toHaveBeenLastCalledWith({
+    latitude: 48.2082,
+    longitude: -16.3738,
+  });
+  vi.unstubAllGlobals();`,
+    ],
+  ],
+};
+
+const place = {
+  type: 'Place',
+  model: `
+/** A town, a region, a neighborhood or a spot on the map: somewhere to go, not where to ring. */
+export interface Place {
+  readonly name?: string;
+  readonly region?: string;
+  /** Two letters, such as \`AT\`. */
+  readonly country?: string;
+  /** In degrees, always together with the longitude. */
+  readonly latitude?: number;
+  readonly longitude?: number;
+}
+
+/** Whether the market asks for a spot on the map, and not for a town. */
+export function isSpot(settings: unknown): boolean {
+  return partsOf(settings)['exact'] === true;
+}
+
+/** A name alone is enough, and so is a spot on the map. */
+export function readPlace(value: unknown): Place | undefined {
+  const parts = partsOf(typeof value === 'string' ? { name: value } : value);
+  const { name, region, country } = parts;
+  const known = textIn(name);
+  const point = pointIn(parts);
+  if (!known) return point;
+  const around = textIn(region);
+  const code = readCountryCode(country);
+  return {
+    name: known,
+    ...(around ? { region: around } : {}),
+    ...(code ? { country: code } : {}),
+    ...point,
+  };
+}
+
+/** In degrees, south and west are negative. */
+export function pointIn(value: unknown): Coordinates | undefined {
+  const { latitude, longitude } = partsOf(value);
+  const north = finite(latitude);
+  const east = finite(longitude);
+  return north !== undefined &&
+    east !== undefined &&
+    Math.abs(north) <= 90 &&
+    Math.abs(east) <= 180
+    ? { latitude: north, longitude: east }
+    : undefined;
+}
+
+/**
+ * What maps let people copy: "48.2082, 16.3738", "48.2082° N, 16.3738° E" or
+ * "48°12'30"N 16°22'26"E".
+ */
+export function parseCoordinates(text: string): Coordinates | undefined {
+  const plain = /^\\s*(-?\\d+(?:\\.\\d+)?)\\s*[,;\\s]\\s*(-?\\d+(?:\\.\\d+)?)\\s*$/.exec(text);
+  if (plain) {
+    return pointIn({
+      latitude: Number(plain[1]),
+      longitude: Number(plain[2]),
+    });
+  }
+  const angles = Array.from(
+    text.matchAll(
+      /(\\d+(?:\\.\\d+)?)\\s*°\\s*(?:(\\d+(?:\\.\\d+)?)\\s*['′]\\s*)?(?:(\\d+(?:\\.\\d+)?)\\s*["″]\\s*)?([NSEW])/gi,
+    ),
+    ([, degrees, minutes = '0', seconds = '0', side]) => ({
+      side: side.toUpperCase(),
+      angle:
+        (Number(degrees) + Number(minutes) / 60 + Number(seconds) / 3600) *
+        (/[SW]/i.test(side) ? -1 : 1),
+    }),
+  );
+  const angle = (sides: string) =>
+    angles.find(({ side }) => sides.includes(side))?.angle;
+  return pointIn({ latitude: angle('NS'), longitude: angle('EW') });
+}
+
+/** Opens a map anybody can use, with a pin at the place. */
+export function mapLinkOf({ latitude, longitude }: Coordinates): string {
+  const place = buildQuery({ mlat: latitude, mlon: longitude });
+  return \`https://www.openstreetmap.org/?\${place}#map=15/\${latitude}/\${longitude}\`;
+}
+${countryList}`,
+  pipes: {
+    place: {
+      doc: 'Such as "Graz, Styria, Austria". Only the name when it is told to be short, and "48.2082° N, 16.3738° E" for a spot without one.',
+      takes: "length?: 'short'",
+      code: `
+    const point = pointIn(value);
+    if (!value.name) return point ? this.degrees(point) : '';
+    if (length) return value.name;
+    const country =
+      value.country && nameOfCountry(value.country, this.texts.language());
+    return [value.name, value.region, country].filter(Boolean).join(', ');
+  }
+
+  /** Four decimals are about ten meters. */
+  private degrees({ latitude, longitude }: Coordinates): string {
+    const write = (angle: number, positive: string, negative: string) => {
+      const degrees = this.texts.number(Math.abs(angle), {
+        maximumFractionDigits: 4,
+      });
+      return \`\${degrees}°\\u00a0\${angle < 0 ? negative : positive}\`;
+    };
+    return \`\${write(latitude, 'N', 'S')}, \${write(longitude, 'E', 'W')}\`;`,
+    },
+  },
+  display: {
+    template: `
+@if (value(); as place) {
+  <span><ds-icon name="map-pin" /> {{ place | place }}</span>
+}
+@if (map(); as map) {
+  <a dsLink look="standalone" [href]="map" [newTabLabel]="'opens in a new tab' | text">{{ 'Show on a map' | text }}</a>
+}`,
+    styles: `
+:host { display: flex; flex-wrap: wrap; gap: var(--space) calc(var(--space) * 3); font-variant-numeric: tabular-nums; }`,
+    members: `
+  protected readonly map = computed(() => {
+    const point = pointIn(this.value());
+    return point && mapLinkOf(point);
+  });`,
+  },
+  parts: {
+    'field-point-input': ['PointInput', '../point-input/point-input'],
+  },
+  extra: {
+    'point-input/point-input.html': pointInput.template,
+    'point-input/point-input.ts': `
+import {
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  output,
+  signal,
+} from '@angular/core';
+import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Button } from '@marketplace/design-system/button';
+import { Icon } from '@marketplace/design-system/icon';
+import { Input } from '@marketplace/design-system/input';
+import { Coordinates } from '@marketplace/toolkit/geometry';
+import { parseCoordinates } from '../place';
+
+/** A spot on the map, the way people copy it, or where they are right now. */
+@Component({
+  selector: 'field-point-input',
+  imports: [Button, Icon, Input, TextPipe],
+  templateUrl: './point-input.html',
+  styles: \`${pointInput.styles}\`,
+})
+export class PointInput {
+  readonly attribute = input.required<AttributeDefinition>();
+  readonly value = input<Coordinates>();
+  readonly valueChange = output<Coordinates | undefined>();
+${pointInput.members}
+}`,
+  },
+  cardLabel: {
+    doc: 'On a card. Numbers say nothing there, but that it can be found on a map does.',
+    template: `
+@if (value(); as place) {
+  @if (place.name) {
+    {{ place | place: 'short' }}
+  } @else {
+    <span [title]="place | place"><ds-icon name="map-pin" /> {{ 'On the map' | text }}</span>
+  }
+}`,
+  },
+  filter: {
+    reads: 'chosenOrFlag',
+    template: `
+@if (isExact()) {
+  ${onMap.template.trim().replace('"value()"', '"value() === true"')}
+} @else {
+  ${placeNames.template.trim().replaceAll('value()', 'chosen()').replace('name.chosen()', 'name.value()')}
+}`,
+    styles: placeNames.styles,
+    members: `${isExact}
+  protected readonly chosen = computed(() => {
+    const value = this.value();
+    return value === true ? [] : value;
+  });
+${placeNames.members.replace('this.value()', 'this.chosen()')}`,
+    tests: [
+      ...placeNames.tests,
+      ...onMap.tests.map(([name, code]) => [
+        name,
+        code.replace(
+          'edit($Filter)',
+          `edit($Filter, undefined, ${JSON.stringify(EXACT)})`,
+        ),
+      ]),
+    ],
+  },
+  formInput: placeInput,
   comparisonCell: 'value() | place',
   tableCell: "value() | place: 'short'",
   settings: settings({
     filter: 'list',
+    filterIs: "isExact() ? 'yes-no' : 'list'",
+    members: `
+  protected readonly isExact = computed(() =>
+    isSpot(this.settings().settings),
+  );
+
+  /** A filter by names makes no sense for spots, and the other way around. */
+  protected ask(exact: boolean): void {
+    const { filter } = this.settings();
+    this.setOwn({ exact: exact || undefined });
+    if (filter) this.change({ filter: exact ? 'yes-no' : 'list' });
+  }
+`,
     template: `
+<ds-switch labelFirst [checked]="isExact()" (checkedChange)="ask($event)">
+  {{ 'Ask for a spot on the map' | text }}
+</ds-switch>
+@if (!isExact()) {
 <ds-form-field [label]="'Places to filter by' | text" [help]="'Without any, people type a name' | text">
   <ds-tag-input [label]="'Places to filter by' | text" [removeLabel]="'Remove' | text" [value]="settings().options ?? []" (valueChange)="change({ options: $event.length ? $event : undefined })" />
-</ds-form-field>`,
+</ds-form-field>
+}`,
     tests: [
+      [
+        'lets the market ask for a spot, and changes the filter along',
+        `
+  const changed = edit($Settings, undefined, { filter: 'list' });
+
+  await userEvent.click(await screen.findByLabelText('Ask for a spot on the map'));
+
+  expect(changed).toHaveBeenLastCalledWith({
+    ...attribute,
+    ...${JSON.stringify(EXACT)},
+    filter: 'yes-no',
+  });`,
+      ],
       [
         'lets the market list the places people look in',
         `
@@ -452,12 +740,47 @@ ${countryList}`,
       'Graz, Styria, Austria',
     ],
     [{ name: 'Graz', country: 'Austria' }, 'Graz'],
+    [
+      { latitude: 48.20821, longitude: 16.3738 },
+      '48.2082° N, 16.3738° EShow on a map',
+    ],
+    [{ latitude: -33.8568, longitude: -70 }, '33.8568° S, 70° WShow on a map'],
+    [{ name: 'Graz', latitude: 47.07, longitude: 15.44 }, 'GrazShow on a map'],
   ],
-  hides: ['', { region: 'Styria' }, 8010, null, []],
+  hides: [
+    '',
+    { region: 'Styria' },
+    8010,
+    null,
+    [],
+    { latitude: 91, longitude: 0 },
+    { latitude: '48', longitude: '16' },
+    { latitude: 48 },
+    [48, 16],
+  ],
   short: [
     ['CardLabel', { name: 'Graz', country: 'AT' }, 'Graz'],
     ['TableCell', { name: 'Graz', country: 'AT' }, 'Graz'],
     ['ComparisonCell', { name: 'Graz', country: 'AT' }, 'Graz, Austria'],
+    ['CardLabel', { latitude: 48.2082, longitude: 16.3738 }, 'On the map'],
+    ['TableCell', { latitude: 0, longitude: 0 }, '0° N, 0° E'],
+    [
+      'ComparisonCell',
+      { latitude: 48.2082, longitude: 16.3738 },
+      '48.2082° N, 16.3738° E',
+    ],
+  ],
+  tests: [
+    [
+      'reads degrees with minutes and seconds',
+      `
+  expect(parseCoordinates('33°30\\'0"S 70°15\\'0"W')).toEqual({
+    latitude: -33.5,
+    longitude: -70.25,
+  });
+  expect(parseCoordinates('48.2 N')).toBeUndefined();
+  expect(parseCoordinates('91, 16')).toBeUndefined();`,
+    ],
   ],
 };
 
