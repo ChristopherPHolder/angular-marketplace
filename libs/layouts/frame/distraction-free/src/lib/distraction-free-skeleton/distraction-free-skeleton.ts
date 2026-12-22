@@ -1,19 +1,20 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-frame-distraction-free-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="header" shape="block" />
-        <ds-skeleton class="main" [lines]="8" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="'. header .' 48px '. main .' 1fr / 1fr minmax(0, 640px) 1fr"
+      phone="
+        '. header .' 44px
+        '. main .' 1fr
+        / calc(var(--space) * 2) 1fr calc(var(--space) * 2)
+      "
+      [gap]="8"
+      [looks]="{ header: 'pill', main: 'lines' }"
+    />
   `,
-  styleUrl: './distraction-free-skeleton.scss',
 })
 export class DistractionFreeSkeleton {}
