@@ -2669,7 +2669,9 @@
           ],
           "widgets": ["media picker"],
           "uses": [],
-          "entities": ["media-asset"]
+          "entities": ["media-asset"],
+          "util": true,
+          "needs": ["media", "editor", "localization"]
         },
         {
           "name": "social-posts",
@@ -4604,7 +4606,13 @@
       "group": "page",
       "purpose": "Writing text and content made of blocks, and showing it",
       "libraries": ["ui", "util"],
-      "uses": ["media", "configuration", "localization", "navigation", "widgets"]
+      "uses": [
+        "media",
+        "configuration",
+        "localization",
+        "navigation",
+        "widgets"
+      ]
     },
     {
       "name": "documents",
