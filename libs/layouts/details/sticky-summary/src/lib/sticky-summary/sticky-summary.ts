@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { DEFAULTS, readOptions } from '../sticky-summary-options';
+import { STICKY_SUMMARY_OPTIONS } from '../sticky-summary-options';
 
 /**
  * Read as long as you like: summary and buttons travel along in a card of their
@@ -20,5 +20,7 @@ import { DEFAULTS, readOptions } from '../sticky-summary-options';
 })
 export class StickySummary {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(STICKY_SUMMARY_OPTIONS.standard, {
+    transform: STICKY_SUMMARY_OPTIONS.read,
+  });
 }
