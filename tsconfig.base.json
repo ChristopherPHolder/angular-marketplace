@@ -15,40 +15,782 @@
     "skipDefaultLibCheck": true,
     "strict": true,
     "paths": {
+      "@marketplace/core/actions/data-access": [
+        "./libs/core/actions/data-access/src/index.ts"
+      ],
+      "@marketplace/core/actions/testing": [
+        "./libs/core/actions/testing/src/index.ts"
+      ],
       "@marketplace/core/actions/util": [
         "./libs/core/actions/util/src/index.ts"
       ],
+      "@marketplace/core/api/data-access": [
+        "./libs/core/api/data-access/src/index.ts"
+      ],
+      "@marketplace/core/api/testing": ["./libs/core/api/testing/src/index.ts"],
       "@marketplace/core/api/util": ["./libs/core/api/util/src/index.ts"],
+      "@marketplace/core/authentication/contract": [
+        "./libs/core/authentication/contract/src/index.ts"
+      ],
+      "@marketplace/core/authentication/data-access": [
+        "./libs/core/authentication/data-access/src/index.ts"
+      ],
+      "@marketplace/core/authentication/testing": [
+        "./libs/core/authentication/testing/src/index.ts"
+      ],
+      "@marketplace/core/authentication/util": [
+        "./libs/core/authentication/util/src/index.ts"
+      ],
+      "@marketplace/core/catalog/data-access": [
+        "./libs/core/catalog/data-access/src/index.ts"
+      ],
+      "@marketplace/core/catalog/testing": [
+        "./libs/core/catalog/testing/src/index.ts"
+      ],
+      "@marketplace/core/catalog/ui": ["./libs/core/catalog/ui/src/index.ts"],
+      "@marketplace/core/catalog/util": [
+        "./libs/core/catalog/util/src/index.ts"
+      ],
+      "@marketplace/core/charts/ui": ["./libs/core/charts/ui/src/index.ts"],
+      "@marketplace/core/charts/util": ["./libs/core/charts/util/src/index.ts"],
+      "@marketplace/core/configuration/data-access": [
+        "./libs/core/configuration/data-access/src/index.ts"
+      ],
+      "@marketplace/core/configuration/testing": [
+        "./libs/core/configuration/testing/src/index.ts"
+      ],
       "@marketplace/core/configuration/util": [
         "./libs/core/configuration/util/src/index.ts"
       ],
+      "@marketplace/core/documents/data-access": [
+        "./libs/core/documents/data-access/src/index.ts"
+      ],
+      "@marketplace/core/documents/ui": [
+        "./libs/core/documents/ui/src/index.ts"
+      ],
+      "@marketplace/core/documents/util": [
+        "./libs/core/documents/util/src/index.ts"
+      ],
+      "@marketplace/core/editor/ui": ["./libs/core/editor/ui/src/index.ts"],
+      "@marketplace/core/editor/util": ["./libs/core/editor/util/src/index.ts"],
+      "@marketplace/core/errors/data-access": [
+        "./libs/core/errors/data-access/src/index.ts"
+      ],
+      "@marketplace/core/errors/ui": ["./libs/core/errors/ui/src/index.ts"],
       "@marketplace/core/errors/util": ["./libs/core/errors/util/src/index.ts"],
+      "@marketplace/core/experiments/data-access": [
+        "./libs/core/experiments/data-access/src/index.ts"
+      ],
+      "@marketplace/core/experiments/testing": [
+        "./libs/core/experiments/testing/src/index.ts"
+      ],
+      "@marketplace/core/experiments/util": [
+        "./libs/core/experiments/util/src/index.ts"
+      ],
+      "@marketplace/core/forms/data-access": [
+        "./libs/core/forms/data-access/src/index.ts"
+      ],
+      "@marketplace/core/forms/testing": [
+        "./libs/core/forms/testing/src/index.ts"
+      ],
+      "@marketplace/core/forms/ui": ["./libs/core/forms/ui/src/index.ts"],
+      "@marketplace/core/forms/util": ["./libs/core/forms/util/src/index.ts"],
+      "@marketplace/core/interactions/data-access": [
+        "./libs/core/interactions/data-access/src/index.ts"
+      ],
+      "@marketplace/core/interactions/testing": [
+        "./libs/core/interactions/testing/src/index.ts"
+      ],
       "@marketplace/core/interactions/util": [
         "./libs/core/interactions/util/src/index.ts"
       ],
+      "@marketplace/core/layout/data-access": [
+        "./libs/core/layout/data-access/src/index.ts"
+      ],
+      "@marketplace/core/layout/ui": ["./libs/core/layout/ui/src/index.ts"],
       "@marketplace/core/layout/util": ["./libs/core/layout/util/src/index.ts"],
+      "@marketplace/core/localization/contract": [
+        "./libs/core/localization/contract/src/index.ts"
+      ],
+      "@marketplace/core/localization/data-access": [
+        "./libs/core/localization/data-access/src/index.ts"
+      ],
+      "@marketplace/core/localization/ui": [
+        "./libs/core/localization/ui/src/index.ts"
+      ],
       "@marketplace/core/localization/util": [
         "./libs/core/localization/util/src/index.ts"
+      ],
+      "@marketplace/core/maps/contract": [
+        "./libs/core/maps/contract/src/index.ts"
+      ],
+      "@marketplace/core/maps/data-access": [
+        "./libs/core/maps/data-access/src/index.ts"
+      ],
+      "@marketplace/core/maps/testing": [
+        "./libs/core/maps/testing/src/index.ts"
+      ],
+      "@marketplace/core/maps/ui": ["./libs/core/maps/ui/src/index.ts"],
+      "@marketplace/core/maps/util": ["./libs/core/maps/util/src/index.ts"],
+      "@marketplace/core/media/contract": [
+        "./libs/core/media/contract/src/index.ts"
+      ],
+      "@marketplace/core/media/data-access": [
+        "./libs/core/media/data-access/src/index.ts"
+      ],
+      "@marketplace/core/media/ui": ["./libs/core/media/ui/src/index.ts"],
+      "@marketplace/core/media/util": ["./libs/core/media/util/src/index.ts"],
+      "@marketplace/core/modules/data-access": [
+        "./libs/core/modules/data-access/src/index.ts"
+      ],
+      "@marketplace/core/modules/testing": [
+        "./libs/core/modules/testing/src/index.ts"
       ],
       "@marketplace/core/modules/util": [
         "./libs/core/modules/util/src/index.ts"
       ],
+      "@marketplace/core/motion/ui": ["./libs/core/motion/ui/src/index.ts"],
+      "@marketplace/core/motion/util": ["./libs/core/motion/util/src/index.ts"],
+      "@marketplace/core/navigation/data-access": [
+        "./libs/core/navigation/data-access/src/index.ts"
+      ],
+      "@marketplace/core/navigation/ui": [
+        "./libs/core/navigation/ui/src/index.ts"
+      ],
+      "@marketplace/core/navigation/util": [
+        "./libs/core/navigation/util/src/index.ts"
+      ],
+      "@marketplace/core/notifications/contract": [
+        "./libs/core/notifications/contract/src/index.ts"
+      ],
+      "@marketplace/core/notifications/data-access": [
+        "./libs/core/notifications/data-access/src/index.ts"
+      ],
+      "@marketplace/core/notifications/testing": [
+        "./libs/core/notifications/testing/src/index.ts"
+      ],
+      "@marketplace/core/notifications/ui": [
+        "./libs/core/notifications/ui/src/index.ts"
+      ],
       "@marketplace/core/notifications/util": [
         "./libs/core/notifications/util/src/index.ts"
+      ],
+      "@marketplace/core/offline/data-access": [
+        "./libs/core/offline/data-access/src/index.ts"
+      ],
+      "@marketplace/core/offline/ui": ["./libs/core/offline/ui/src/index.ts"],
+      "@marketplace/core/offline/util": [
+        "./libs/core/offline/util/src/index.ts"
+      ],
+      "@marketplace/core/permissions/data-access": [
+        "./libs/core/permissions/data-access/src/index.ts"
+      ],
+      "@marketplace/core/permissions/testing": [
+        "./libs/core/permissions/testing/src/index.ts"
+      ],
+      "@marketplace/core/permissions/ui": [
+        "./libs/core/permissions/ui/src/index.ts"
       ],
       "@marketplace/core/permissions/util": [
         "./libs/core/permissions/util/src/index.ts"
       ],
+      "@marketplace/core/processes/data-access": [
+        "./libs/core/processes/data-access/src/index.ts"
+      ],
+      "@marketplace/core/processes/testing": [
+        "./libs/core/processes/testing/src/index.ts"
+      ],
+      "@marketplace/core/processes/ui": [
+        "./libs/core/processes/ui/src/index.ts"
+      ],
+      "@marketplace/core/processes/util": [
+        "./libs/core/processes/util/src/index.ts"
+      ],
+      "@marketplace/core/realtime/data-access": [
+        "./libs/core/realtime/data-access/src/index.ts"
+      ],
+      "@marketplace/core/realtime/testing": [
+        "./libs/core/realtime/testing/src/index.ts"
+      ],
+      "@marketplace/core/realtime/util": [
+        "./libs/core/realtime/util/src/index.ts"
+      ],
+      "@marketplace/core/reporting/data-access": [
+        "./libs/core/reporting/data-access/src/index.ts"
+      ],
+      "@marketplace/core/reporting/testing": [
+        "./libs/core/reporting/testing/src/index.ts"
+      ],
+      "@marketplace/core/reporting/ui": [
+        "./libs/core/reporting/ui/src/index.ts"
+      ],
+      "@marketplace/core/reporting/util": [
+        "./libs/core/reporting/util/src/index.ts"
+      ],
+      "@marketplace/core/search/contract": [
+        "./libs/core/search/contract/src/index.ts"
+      ],
+      "@marketplace/core/search/data-access": [
+        "./libs/core/search/data-access/src/index.ts"
+      ],
+      "@marketplace/core/search/testing": [
+        "./libs/core/search/testing/src/index.ts"
+      ],
+      "@marketplace/core/search/util": ["./libs/core/search/util/src/index.ts"],
+      "@marketplace/core/seo/data-access": [
+        "./libs/core/seo/data-access/src/index.ts"
+      ],
+      "@marketplace/core/seo/util": ["./libs/core/seo/util/src/index.ts"],
+      "@marketplace/core/session/data-access": [
+        "./libs/core/session/data-access/src/index.ts"
+      ],
+      "@marketplace/core/session/testing": [
+        "./libs/core/session/testing/src/index.ts"
+      ],
       "@marketplace/core/session/util": [
         "./libs/core/session/util/src/index.ts"
+      ],
+      "@marketplace/core/sources/data-access": [
+        "./libs/core/sources/data-access/src/index.ts"
+      ],
+      "@marketplace/core/sources/testing": [
+        "./libs/core/sources/testing/src/index.ts"
+      ],
+      "@marketplace/core/sources/util": [
+        "./libs/core/sources/util/src/index.ts"
+      ],
+      "@marketplace/core/storage/data-access": [
+        "./libs/core/storage/data-access/src/index.ts"
+      ],
+      "@marketplace/core/storage/testing": [
+        "./libs/core/storage/testing/src/index.ts"
       ],
       "@marketplace/core/storage/util": [
         "./libs/core/storage/util/src/index.ts"
       ],
+      "@marketplace/core/tables/data-access": [
+        "./libs/core/tables/data-access/src/index.ts"
+      ],
+      "@marketplace/core/tables/ui": ["./libs/core/tables/ui/src/index.ts"],
+      "@marketplace/core/tables/util": ["./libs/core/tables/util/src/index.ts"],
+      "@marketplace/core/theming/data-access": [
+        "./libs/core/theming/data-access/src/index.ts"
+      ],
+      "@marketplace/core/theming/util": [
+        "./libs/core/theming/util/src/index.ts"
+      ],
+      "@marketplace/core/tracking/data-access": [
+        "./libs/core/tracking/data-access/src/index.ts"
+      ],
+      "@marketplace/core/tracking/testing": [
+        "./libs/core/tracking/testing/src/index.ts"
+      ],
+      "@marketplace/core/tracking/util": [
+        "./libs/core/tracking/util/src/index.ts"
+      ],
+      "@marketplace/core/widgets/data-access": [
+        "./libs/core/widgets/data-access/src/index.ts"
+      ],
+      "@marketplace/core/widgets/testing": [
+        "./libs/core/widgets/testing/src/index.ts"
+      ],
+      "@marketplace/core/widgets/ui": ["./libs/core/widgets/ui/src/index.ts"],
       "@marketplace/core/widgets/util": [
         "./libs/core/widgets/util/src/index.ts"
       ],
-      "@marketplace/toolkit/money": ["./libs/toolkit/money/src/index.ts"]
+      "@marketplace/design-system/accordion": [
+        "./libs/design-system/accordion/src/index.ts"
+      ],
+      "@marketplace/design-system/alert": [
+        "./libs/design-system/alert/src/index.ts"
+      ],
+      "@marketplace/design-system/avatar": [
+        "./libs/design-system/avatar/src/index.ts"
+      ],
+      "@marketplace/design-system/badge": [
+        "./libs/design-system/badge/src/index.ts"
+      ],
+      "@marketplace/design-system/banner": [
+        "./libs/design-system/banner/src/index.ts"
+      ],
+      "@marketplace/design-system/bottom-sheet": [
+        "./libs/design-system/bottom-sheet/src/index.ts"
+      ],
+      "@marketplace/design-system/breadcrumb": [
+        "./libs/design-system/breadcrumb/src/index.ts"
+      ],
+      "@marketplace/design-system/button-group": [
+        "./libs/design-system/button-group/src/index.ts"
+      ],
+      "@marketplace/design-system/button": [
+        "./libs/design-system/button/src/index.ts"
+      ],
+      "@marketplace/design-system/calendar": [
+        "./libs/design-system/calendar/src/index.ts"
+      ],
+      "@marketplace/design-system/card": [
+        "./libs/design-system/card/src/index.ts"
+      ],
+      "@marketplace/design-system/carousel": [
+        "./libs/design-system/carousel/src/index.ts"
+      ],
+      "@marketplace/design-system/checkbox": [
+        "./libs/design-system/checkbox/src/index.ts"
+      ],
+      "@marketplace/design-system/chip": [
+        "./libs/design-system/chip/src/index.ts"
+      ],
+      "@marketplace/design-system/code-input": [
+        "./libs/design-system/code-input/src/index.ts"
+      ],
+      "@marketplace/design-system/color-picker": [
+        "./libs/design-system/color-picker/src/index.ts"
+      ],
+      "@marketplace/design-system/combobox": [
+        "./libs/design-system/combobox/src/index.ts"
+      ],
+      "@marketplace/design-system/command-menu": [
+        "./libs/design-system/command-menu/src/index.ts"
+      ],
+      "@marketplace/design-system/countdown": [
+        "./libs/design-system/countdown/src/index.ts"
+      ],
+      "@marketplace/design-system/date-picker": [
+        "./libs/design-system/date-picker/src/index.ts"
+      ],
+      "@marketplace/design-system/date-range-picker": [
+        "./libs/design-system/date-range-picker/src/index.ts"
+      ],
+      "@marketplace/design-system/dialog": [
+        "./libs/design-system/dialog/src/index.ts"
+      ],
+      "@marketplace/design-system/divider": [
+        "./libs/design-system/divider/src/index.ts"
+      ],
+      "@marketplace/design-system/drag-list": [
+        "./libs/design-system/drag-list/src/index.ts"
+      ],
+      "@marketplace/design-system/drawer": [
+        "./libs/design-system/drawer/src/index.ts"
+      ],
+      "@marketplace/design-system/dropdown": [
+        "./libs/design-system/dropdown/src/index.ts"
+      ],
+      "@marketplace/design-system/empty-state": [
+        "./libs/design-system/empty-state/src/index.ts"
+      ],
+      "@marketplace/design-system/file-picker": [
+        "./libs/design-system/file-picker/src/index.ts"
+      ],
+      "@marketplace/design-system/form-field": [
+        "./libs/design-system/form-field/src/index.ts"
+      ],
+      "@marketplace/design-system/icon": [
+        "./libs/design-system/icon/src/index.ts"
+      ],
+      "@marketplace/design-system/image-cropper": [
+        "./libs/design-system/image-cropper/src/index.ts"
+      ],
+      "@marketplace/design-system/image": [
+        "./libs/design-system/image/src/index.ts"
+      ],
+      "@marketplace/design-system/inline-edit": [
+        "./libs/design-system/inline-edit/src/index.ts"
+      ],
+      "@marketplace/design-system/input": [
+        "./libs/design-system/input/src/index.ts"
+      ],
+      "@marketplace/design-system/kanban": [
+        "./libs/design-system/kanban/src/index.ts"
+      ],
+      "@marketplace/design-system/lightbox": [
+        "./libs/design-system/lightbox/src/index.ts"
+      ],
+      "@marketplace/design-system/link": [
+        "./libs/design-system/link/src/index.ts"
+      ],
+      "@marketplace/design-system/list": [
+        "./libs/design-system/list/src/index.ts"
+      ],
+      "@marketplace/design-system/marquee": [
+        "./libs/design-system/marquee/src/index.ts"
+      ],
+      "@marketplace/design-system/masonry": [
+        "./libs/design-system/masonry/src/index.ts"
+      ],
+      "@marketplace/design-system/menu": [
+        "./libs/design-system/menu/src/index.ts"
+      ],
+      "@marketplace/design-system/meter": [
+        "./libs/design-system/meter/src/index.ts"
+      ],
+      "@marketplace/design-system/notification-dot": [
+        "./libs/design-system/notification-dot/src/index.ts"
+      ],
+      "@marketplace/design-system/number-input": [
+        "./libs/design-system/number-input/src/index.ts"
+      ],
+      "@marketplace/design-system/page-shell": [
+        "./libs/design-system/page-shell/src/index.ts"
+      ],
+      "@marketplace/design-system/pagination": [
+        "./libs/design-system/pagination/src/index.ts"
+      ],
+      "@marketplace/design-system/phone-input": [
+        "./libs/design-system/phone-input/src/index.ts"
+      ],
+      "@marketplace/design-system/popover": [
+        "./libs/design-system/popover/src/index.ts"
+      ],
+      "@marketplace/design-system/progress": [
+        "./libs/design-system/progress/src/index.ts"
+      ],
+      "@marketplace/design-system/radio": [
+        "./libs/design-system/radio/src/index.ts"
+      ],
+      "@marketplace/design-system/range-slider": [
+        "./libs/design-system/range-slider/src/index.ts"
+      ],
+      "@marketplace/design-system/rating-input": [
+        "./libs/design-system/rating-input/src/index.ts"
+      ],
+      "@marketplace/design-system/rating": [
+        "./libs/design-system/rating/src/index.ts"
+      ],
+      "@marketplace/design-system/resizable-panel": [
+        "./libs/design-system/resizable-panel/src/index.ts"
+      ],
+      "@marketplace/design-system/scroll-area": [
+        "./libs/design-system/scroll-area/src/index.ts"
+      ],
+      "@marketplace/design-system/search-field": [
+        "./libs/design-system/search-field/src/index.ts"
+      ],
+      "@marketplace/design-system/segmented-control": [
+        "./libs/design-system/segmented-control/src/index.ts"
+      ],
+      "@marketplace/design-system/select": [
+        "./libs/design-system/select/src/index.ts"
+      ],
+      "@marketplace/design-system/signature-pad": [
+        "./libs/design-system/signature-pad/src/index.ts"
+      ],
+      "@marketplace/design-system/skeleton": [
+        "./libs/design-system/skeleton/src/index.ts"
+      ],
+      "@marketplace/design-system/slider": [
+        "./libs/design-system/slider/src/index.ts"
+      ],
+      "@marketplace/design-system/spinner": [
+        "./libs/design-system/spinner/src/index.ts"
+      ],
+      "@marketplace/design-system/split-view": [
+        "./libs/design-system/split-view/src/index.ts"
+      ],
+      "@marketplace/design-system/stat": [
+        "./libs/design-system/stat/src/index.ts"
+      ],
+      "@marketplace/design-system/stepper": [
+        "./libs/design-system/stepper/src/index.ts"
+      ],
+      "@marketplace/design-system/swiper": [
+        "./libs/design-system/swiper/src/index.ts"
+      ],
+      "@marketplace/design-system/switch": [
+        "./libs/design-system/switch/src/index.ts"
+      ],
+      "@marketplace/design-system/table": [
+        "./libs/design-system/table/src/index.ts"
+      ],
+      "@marketplace/design-system/tabs": [
+        "./libs/design-system/tabs/src/index.ts"
+      ],
+      "@marketplace/design-system/tag-input": [
+        "./libs/design-system/tag-input/src/index.ts"
+      ],
+      "@marketplace/design-system/textarea": [
+        "./libs/design-system/textarea/src/index.ts"
+      ],
+      "@marketplace/design-system/time-picker": [
+        "./libs/design-system/time-picker/src/index.ts"
+      ],
+      "@marketplace/design-system/timeline": [
+        "./libs/design-system/timeline/src/index.ts"
+      ],
+      "@marketplace/design-system/toast": [
+        "./libs/design-system/toast/src/index.ts"
+      ],
+      "@marketplace/design-system/toolbar": [
+        "./libs/design-system/toolbar/src/index.ts"
+      ],
+      "@marketplace/design-system/tooltip": [
+        "./libs/design-system/tooltip/src/index.ts"
+      ],
+      "@marketplace/design-system/tour": [
+        "./libs/design-system/tour/src/index.ts"
+      ],
+      "@marketplace/design-system/transfer-list": [
+        "./libs/design-system/transfer-list/src/index.ts"
+      ],
+      "@marketplace/design-system/tree": [
+        "./libs/design-system/tree/src/index.ts"
+      ],
+      "@marketplace/design-system/video": [
+        "./libs/design-system/video/src/index.ts"
+      ],
+      "@marketplace/design-system/virtual-list": [
+        "./libs/design-system/virtual-list/src/index.ts"
+      ],
+      "@marketplace/interactions/adding-to-the-bag": [
+        "./libs/interactions/adding-to-the-bag/src/index.ts"
+      ],
+      "@marketplace/interactions/appearing-on-screen": [
+        "./libs/interactions/appearing-on-screen/src/index.ts"
+      ],
+      "@marketplace/interactions/applying-filters": [
+        "./libs/interactions/applying-filters/src/index.ts"
+      ],
+      "@marketplace/interactions/changing-page": [
+        "./libs/interactions/changing-page/src/index.ts"
+      ],
+      "@marketplace/interactions/confirming": [
+        "./libs/interactions/confirming/src/index.ts"
+      ],
+      "@marketplace/interactions/loading-more": [
+        "./libs/interactions/loading-more/src/index.ts"
+      ],
+      "@marketplace/interactions/moving-a-carousel": [
+        "./libs/interactions/moving-a-carousel/src/index.ts"
+      ],
+      "@marketplace/interactions/opening-a-listing": [
+        "./libs/interactions/opening-a-listing/src/index.ts"
+      ],
+      "@marketplace/interactions/opening-menus": [
+        "./libs/interactions/opening-menus/src/index.ts"
+      ],
+      "@marketplace/interactions/picking-a-variant": [
+        "./libs/interactions/picking-a-variant/src/index.ts"
+      ],
+      "@marketplace/interactions/pointing-at-a-card": [
+        "./libs/interactions/pointing-at-a-card/src/index.ts"
+      ],
+      "@marketplace/interactions/scrolling": [
+        "./libs/interactions/scrolling/src/index.ts"
+      ],
+      "@marketplace/interactions/searching": [
+        "./libs/interactions/searching/src/index.ts"
+      ],
+      "@marketplace/interactions/sharing": [
+        "./libs/interactions/sharing/src/index.ts"
+      ],
+      "@marketplace/interactions/showing-feedback": [
+        "./libs/interactions/showing-feedback/src/index.ts"
+      ],
+      "@marketplace/interactions/swiping-a-card": [
+        "./libs/interactions/swiping-a-card/src/index.ts"
+      ],
+      "@marketplace/interactions/viewing-images": [
+        "./libs/interactions/viewing-images/src/index.ts"
+      ],
+      "@marketplace/interactions/waiting": [
+        "./libs/interactions/waiting/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/accordion": [
+        "./libs/layouts/arrangement/accordion/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/bento": [
+        "./libs/layouts/arrangement/bento/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/columns": [
+        "./libs/layouts/arrangement/columns/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/drawer": [
+        "./libs/layouts/arrangement/drawer/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/even-grid": [
+        "./libs/layouts/arrangement/even-grid/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/free-grid": [
+        "./libs/layouts/arrangement/free-grid/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/masonry": [
+        "./libs/layouts/arrangement/masonry/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/overlap": [
+        "./libs/layouts/arrangement/overlap/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/pop-up": [
+        "./libs/layouts/arrangement/pop-up/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/resizable-panes": [
+        "./libs/layouts/arrangement/resizable-panes/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/scroll-scenes": [
+        "./libs/layouts/arrangement/scroll-scenes/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/sidebar": [
+        "./libs/layouts/arrangement/sidebar/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/stack": [
+        "./libs/layouts/arrangement/stack/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/steps": [
+        "./libs/layouts/arrangement/steps/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/sticky-bar": [
+        "./libs/layouts/arrangement/sticky-bar/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/sticky-pair": [
+        "./libs/layouts/arrangement/sticky-pair/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/swiper": [
+        "./libs/layouts/arrangement/swiper/src/index.ts"
+      ],
+      "@marketplace/layouts/arrangement/tabs": [
+        "./libs/layouts/arrangement/tabs/src/index.ts"
+      ],
+      "@marketplace/layouts/checkout/accordion": [
+        "./libs/layouts/checkout/accordion/src/index.ts"
+      ],
+      "@marketplace/layouts/checkout/conversation": [
+        "./libs/layouts/checkout/conversation/src/index.ts"
+      ],
+      "@marketplace/layouts/checkout/one-page": [
+        "./libs/layouts/checkout/one-page/src/index.ts"
+      ],
+      "@marketplace/layouts/checkout/side-sheet": [
+        "./libs/layouts/checkout/side-sheet/src/index.ts"
+      ],
+      "@marketplace/layouts/checkout/steps": [
+        "./libs/layouts/checkout/steps/src/index.ts"
+      ],
+      "@marketplace/layouts/details/compact": [
+        "./libs/layouts/details/compact/src/index.ts"
+      ],
+      "@marketplace/layouts/details/gallery-first": [
+        "./libs/layouts/details/gallery-first/src/index.ts"
+      ],
+      "@marketplace/layouts/details/long-story": [
+        "./libs/layouts/details/long-story/src/index.ts"
+      ],
+      "@marketplace/layouts/details/split-screen": [
+        "./libs/layouts/details/split-screen/src/index.ts"
+      ],
+      "@marketplace/layouts/details/sticky-summary": [
+        "./libs/layouts/details/sticky-summary/src/index.ts"
+      ],
+      "@marketplace/layouts/details/tabs": [
+        "./libs/layouts/details/tabs/src/index.ts"
+      ],
+      "@marketplace/layouts/details/two-columns": [
+        "./libs/layouts/details/two-columns/src/index.ts"
+      ],
+      "@marketplace/layouts/frame/bottom-tabs": [
+        "./libs/layouts/frame/bottom-tabs/src/index.ts"
+      ],
+      "@marketplace/layouts/frame/dashboard": [
+        "./libs/layouts/frame/dashboard/src/index.ts"
+      ],
+      "@marketplace/layouts/frame/distraction-free": [
+        "./libs/layouts/frame/distraction-free/src/index.ts"
+      ],
+      "@marketplace/layouts/frame/embedded": [
+        "./libs/layouts/frame/embedded/src/index.ts"
+      ],
+      "@marketplace/layouts/frame/header-and-footer": [
+        "./libs/layouts/frame/header-and-footer/src/index.ts"
+      ],
+      "@marketplace/layouts/frame/immersive": [
+        "./libs/layouts/frame/immersive/src/index.ts"
+      ],
+      "@marketplace/layouts/frame/kiosk": [
+        "./libs/layouts/frame/kiosk/src/index.ts"
+      ],
+      "@marketplace/layouts/frame/magazine": [
+        "./libs/layouts/frame/magazine/src/index.ts"
+      ],
+      "@marketplace/layouts/frame/side-menu": [
+        "./libs/layouts/frame/side-menu/src/index.ts"
+      ],
+      "@marketplace/layouts/frame/split-screen": [
+        "./libs/layouts/frame/split-screen/src/index.ts"
+      ],
+      "@marketplace/layouts/landing/endless-feed": [
+        "./libs/layouts/landing/endless-feed/src/index.ts"
+      ],
+      "@marketplace/layouts/landing/link-hub": [
+        "./libs/layouts/landing/link-hub/src/index.ts"
+      ],
+      "@marketplace/layouts/landing/magazine": [
+        "./libs/layouts/landing/magazine/src/index.ts"
+      ],
+      "@marketplace/layouts/landing/search-first": [
+        "./libs/layouts/landing/search-first/src/index.ts"
+      ],
+      "@marketplace/layouts/landing/shop-window": [
+        "./libs/layouts/landing/shop-window/src/index.ts"
+      ],
+      "@marketplace/layouts/landing/single-product": [
+        "./libs/layouts/landing/single-product/src/index.ts"
+      ],
+      "@marketplace/layouts/personal/side-menu": [
+        "./libs/layouts/personal/side-menu/src/index.ts"
+      ],
+      "@marketplace/layouts/personal/tabs": [
+        "./libs/layouts/personal/tabs/src/index.ts"
+      ],
+      "@marketplace/layouts/personal/tiles": [
+        "./libs/layouts/personal/tiles/src/index.ts"
+      ],
+      "@marketplace/layouts/personal/timeline": [
+        "./libs/layouts/personal/timeline/src/index.ts"
+      ],
+      "@marketplace/layouts/results/filters-beside": [
+        "./libs/layouts/results/filters-beside/src/index.ts"
+      ],
+      "@marketplace/layouts/results/filters-on-top": [
+        "./libs/layouts/results/filters-on-top/src/index.ts"
+      ],
+      "@marketplace/layouts/results/full-screen-feed": [
+        "./libs/layouts/results/full-screen-feed/src/index.ts"
+      ],
+      "@marketplace/layouts/results/split-map": [
+        "./libs/layouts/results/split-map/src/index.ts"
+      ],
+      "@marketplace/layouts/results/table": [
+        "./libs/layouts/results/table/src/index.ts"
+      ],
+      "@marketplace/layouts/workspace/board": [
+        "./libs/layouts/workspace/board/src/index.ts"
+      ],
+      "@marketplace/layouts/workspace/dashboard-grid": [
+        "./libs/layouts/workspace/dashboard-grid/src/index.ts"
+      ],
+      "@marketplace/layouts/workspace/form-with-preview": [
+        "./libs/layouts/workspace/form-with-preview/src/index.ts"
+      ],
+      "@marketplace/layouts/workspace/list-and-detail": [
+        "./libs/layouts/workspace/list-and-detail/src/index.ts"
+      ],
+      "@marketplace/layouts/workspace/table": [
+        "./libs/layouts/workspace/table/src/index.ts"
+      ],
+      "@marketplace/toolkit/collections": [
+        "./libs/toolkit/collections/src/index.ts"
+      ],
+      "@marketplace/toolkit/colors": ["./libs/toolkit/colors/src/index.ts"],
+      "@marketplace/toolkit/dates": ["./libs/toolkit/dates/src/index.ts"],
+      "@marketplace/toolkit/files": ["./libs/toolkit/files/src/index.ts"],
+      "@marketplace/toolkit/geometry": ["./libs/toolkit/geometry/src/index.ts"],
+      "@marketplace/toolkit/ids": ["./libs/toolkit/ids/src/index.ts"],
+      "@marketplace/toolkit/money": ["./libs/toolkit/money/src/index.ts"],
+      "@marketplace/toolkit/testing": ["./libs/toolkit/testing/src/index.ts"],
+      "@marketplace/toolkit/text": ["./libs/toolkit/text/src/index.ts"],
+      "@marketplace/toolkit/units": ["./libs/toolkit/units/src/index.ts"],
+      "@marketplace/toolkit/urls": ["./libs/toolkit/urls/src/index.ts"],
+      "@marketplace/toolkit/validation": [
+        "./libs/toolkit/validation/src/index.ts"
+      ]
     },
     "isolatedModules": true,
     "noImplicitOverride": true,

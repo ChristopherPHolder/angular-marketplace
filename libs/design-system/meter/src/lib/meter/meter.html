@@ -1,0 +1,19 @@
+<div class="text" [class.hidden]="hideText()">
+  <span [id]="labelId">{{ label() }}</span>
+  @if (valueText()) {
+  <span class="value" aria-hidden="true">{{ valueText() }}</span>
+  }
+</div>
+<div
+  role="meter"
+  [class]="['bar', level()]"
+  [attr.aria-labelledby]="labelId"
+  [attr.aria-valuemin]="min()"
+  [attr.aria-valuemax]="max()"
+  [attr.aria-valuenow]="shown()"
+  [attr.aria-valuetext]="valueText()"
+>
+  @for (fill of fills(); track $index) {
+  <span class="part"><span [style.inline-size.%]="fill * 100"></span></span>
+  }
+</div>

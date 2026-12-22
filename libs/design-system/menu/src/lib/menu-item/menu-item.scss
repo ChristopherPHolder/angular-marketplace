@@ -1,0 +1,60 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  min-block-size: 36px;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 3);
+  border: 0;
+  border-radius: calc(var(--radius) * 0.75);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion);
+}
+
+:host(:hover),
+:host(:focus-visible) {
+  background: var(--color-surface);
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+:host(.danger) {
+  color: var(--color-danger);
+}
+
+:host([aria-disabled='true']) {
+  background: transparent;
+  color: var(--color-text-muted);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+ds-icon {
+  opacity: 0.8;
+}
+
+.text {
+  flex: 1;
+}
+
+.end {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+
+  &:empty {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  :host {
+    min-block-size: 44px;
+  }
+}

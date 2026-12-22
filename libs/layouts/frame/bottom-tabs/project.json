@@ -1,0 +1,31 @@
+{
+  "name": "layouts-frame-bottom-tabs",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/frame/bottom-tabs/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/frame/bottom-tabs/ng-package.json",
+        "tsConfig": "libs/layouts/frame/bottom-tabs/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/frame/bottom-tabs/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "layouts-checkout-conversation",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/checkout/conversation/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/checkout/conversation/ng-package.json",
+        "tsConfig": "libs/layouts/checkout/conversation/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/checkout/conversation/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

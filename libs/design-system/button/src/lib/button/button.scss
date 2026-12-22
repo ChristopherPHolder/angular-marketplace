@@ -1,0 +1,136 @@
+:host {
+  --background: var(--color-primary);
+  --foreground: var(--color-on-primary);
+  --edge: transparent;
+  --height: 40px;
+
+  display: inline-grid;
+  box-sizing: border-box;
+  place-items: center;
+  min-height: var(--height);
+  margin: 0;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 4);
+  border: 1px solid var(--edge);
+  border-radius: var(--ds-button-radius, var(--radius));
+  background: var(--background);
+  color: var(--foreground);
+  font: 600 0.9375rem / 1.25 var(--font-body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition-duration: var(--motion);
+  transition-property: background-color, border-color, scale;
+}
+
+:host([data-variant='secondary']) {
+  --background: var(--color-surface);
+  --foreground: var(--color-text);
+  --edge: var(--color-border);
+}
+
+:host([data-variant='ghost']) {
+  --background: transparent;
+  --foreground: var(--color-text);
+}
+
+:host([data-variant='danger']) {
+  --background: var(--color-danger);
+  --foreground: var(--color-surface);
+}
+
+:host([data-size='small']) {
+  --height: 32px;
+
+  padding: var(--space) calc(var(--space) * 3);
+  font-size: 0.8125rem;
+}
+
+:host([data-size='large']) {
+  --height: 52px;
+
+  padding-inline: calc(var(--space) * 6);
+  font-size: 1.0625rem;
+}
+
+:host(.wide) {
+  width: 100%;
+}
+
+:host(.icon-only) {
+  width: var(--height);
+  padding: 0;
+}
+
+:host(:focus-visible) {
+  z-index: 1;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+:host(:active:not([aria-disabled])) {
+  scale: 0.98;
+}
+
+:host(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:host([aria-disabled]) {
+  cursor: progress;
+}
+
+.content {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space) * 2);
+
+  :host([aria-busy]) & {
+    opacity: 0;
+  }
+}
+
+.spinner {
+  grid-area: 1 / 1;
+  width: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 32 48;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+  animation: spin 0.9s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 4s;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (hover: hover) {
+  :host(:hover:not(:disabled, [aria-disabled])) {
+    background: color-mix(in srgb, var(--background), var(--color-text) 10%);
+  }
+
+  :host([data-variant='ghost']:hover:not(:disabled, [aria-disabled])) {
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+}
+
+@media (pointer: coarse) {
+  :host {
+    min-height: max(var(--height), 44px);
+  }
+
+  :host(.icon-only) {
+    min-width: 44px;
+  }
+}

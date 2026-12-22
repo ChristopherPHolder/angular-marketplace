@@ -1,0 +1,45 @@
+<fieldset>
+  <legend>{{ 'Bottom tabs' | text }}</legend>
+  <label
+    >{{ 'Tab bar on phones' | text }}
+    <select #bar (change)="change({ bar: bar.value })">
+      <option value="floating" [selected]="settings().bar === 'floating'">
+        {{ 'Floating' | text }}
+      </option>
+      <option value="attached" [selected]="settings().bar === 'attached'">
+        {{ 'Attached' | text }}
+      </option>
+    </select></label
+  >
+  <label
+    >{{ 'Footer on phones' | text }}
+    <select #footer (change)="change({ footer: footer.value })">
+      <option value="open" [selected]="settings().footer === 'open'">
+        {{ 'Open' | text }}
+      </option>
+      <option value="folded" [selected]="settings().footer === 'folded'">
+        {{ 'Folded' | text }}
+      </option>
+    </select></label
+  >
+  <label
+    >{{ 'Side of the rail on large screens' | text }}
+    <select #rail (change)="change({ rail: rail.value })">
+      <option value="start" [selected]="settings().rail === 'start'">
+        {{ 'Start' | text }}
+      </option>
+      <option value="end" [selected]="settings().rail === 'end'">
+        {{ 'End' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #hideOnScroll
+      type="checkbox"
+      [checked]="settings().hideOnScroll"
+      (change)="change({ hideOnScroll: hideOnScroll.checked })"
+    />
+    {{ 'Hide the tab bar on the way down' | text }}</label
+  >
+</fieldset>

@@ -1,0 +1,100 @@
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  Component,
+  computed,
+  contentChildren,
+  inject,
+  input,
+  viewChildren,
+} from '@angular/core';
+import { MarketStore } from '@marketplace/core/configuration/util';
+import {
+  LayoutRegistry,
+  LayoutSlots,
+  ScreenSize,
+  SectionPlan,
+  planPage,
+} from '@marketplace/core/layout/util';
+import { PageContext, WidgetRegistry } from '@marketplace/core/widgets/util';
+import { LayoutOutlet } from '../layout-outlet/layout-outlet';
+import { LayoutPart } from '../layout-outlet/layout-part';
+import { Section } from '../section/section';
+import { Slot } from '../slot/slot';
+
+/**
+ * A page the way the market arranged it, around what the code itself brings:
+ *
+ * ```html
+ * <core-page-layout page="listing-details" [context]="{ listingId: id() }">
+ *   <ng-template coreSlot="main"><h1>…</h1></ng-template>
+ * </core-page-layout>
+ * ```
+ *
+ * The route loads what it needs with `pageLayout()`. A page the market didn't
+ * arrange shows only what the code brings.
+ */
+@Component({
+  selector: 'core-page-layout',
+  imports: [LayoutOutlet, LayoutPart, NgTemplateOutlet, Section],
+  templateUrl: './page-layout.html',
+  styles: ':host { display: block; min-width: 0; }',
+})
+export class PageLayout {
+  private readonly market = inject(MarketStore);
+  private readonly layouts = inject(LayoutRegistry);
+  private readonly widgets = inject(WidgetRegistry);
+  protected readonly screen = inject(ScreenSize).screen;
+
+  /** Such as `listing-details`. */
+  readonly page = input.required<string>();
+  /** What the page is about. Every widget on it gets this. */
+  readonly context = input<PageContext>({});
+
+  private readonly fixed = contentChildren(Slot);
+  private readonly parts = viewChildren<LayoutPart<string>>(LayoutPart);
+
+  private readonly plan = computed(() => {
+    const page = this.market.configuration().pages[this.page()];
+    return planPage(page ?? { template: '', slots: {} }, this.screen());
+  });
+
+  protected readonly template = computed(() => {
+    const { kinds, name } = this.plan().template;
+    return kinds
+      .map((kind) => this.layouts.find(kind, name, this.screen()))
+      .find((template) => template);
+  });
+
+  /** The slots with something in them. */
+  protected readonly filled = computed(() => {
+    const { slots } = this.plan();
+    const fixed = this.fixed();
+    const names = [
+      ...fixed.map((slot) => slot.coreSlot()),
+      ...Object.keys(slots),
+    ];
+    return [...new Set(names)]
+      .map((name) => ({
+        name,
+        fixed: fixed.filter((slot) => slot.coreSlot() === name),
+        sections: (slots[name] ?? [])
+          .map((plan, index) => ({ name: `${name}-${index}`, plan }))
+          .filter(({ plan }) => this.hasWidgets(plan)),
+      }))
+      .filter(({ fixed, sections }) => fixed.length || sections.length);
+  });
+
+  protected readonly inputs = computed(() => ({
+    slots: Object.fromEntries(
+      this.parts().map((part) => [part.coreLayoutPart(), part.template]),
+    ) satisfies LayoutSlots,
+    options: this.plan().options,
+  }));
+  protected readonly contents = computed(() =>
+    this.parts().map(({ template }) => template),
+  );
+
+  private hasWidgets({ widgets }: SectionPlan): boolean {
+    return widgets.some(({ widget }) => this.widgets.find(widget));
+  }
+}

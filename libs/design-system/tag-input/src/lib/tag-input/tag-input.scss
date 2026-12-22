@@ -1,0 +1,129 @@
+:host {
+  display: block;
+}
+
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 1.5);
+  min-height: 40px;
+  padding: calc(var(--space) * 1.5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: var(--color-text);
+  transition: border-color var(--motion);
+}
+
+.box:hover:not(.disabled) {
+  border-color: var(--color-text-muted);
+}
+
+.box:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -1px;
+}
+
+.box.invalid {
+  border-color: var(--color-danger);
+}
+
+.box.disabled {
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+/* The tags and the field flow as one line of text. */
+ul {
+  display: contents;
+  list-style: none;
+}
+
+li {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 28px;
+  padding-inline: calc(var(--space) * 2.5);
+  border-radius: calc(var(--radius) * 0.75);
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 12%,
+    var(--color-background)
+  );
+  font-size: 0.875rem;
+}
+
+li:has(button) {
+  padding-inline-end: 0;
+}
+
+li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  align-self: stretch;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+button:hover {
+  color: var(--color-danger);
+}
+
+button:focus-visible {
+  outline-offset: -2px;
+}
+
+svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+input {
+  flex: 1;
+  min-width: 100px;
+  min-height: 28px;
+  padding: 0 calc(var(--space) * 1.5);
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  li,
+  input {
+    min-height: 44px;
+  }
+
+  button {
+    width: 44px;
+  }
+
+  input {
+    /* Safari on phones zooms in on anything smaller. */
+    font-size: max(16px, 1em);
+  }
+}

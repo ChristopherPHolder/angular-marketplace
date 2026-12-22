@@ -1,0 +1,59 @@
+import {
+  AttributeValues,
+  matchesFilters,
+  numberIn,
+} from '@marketplace/core/catalog/util';
+import { Facet, SearchQuery, SearchResult } from './search-query';
+
+/** How to look inside the things that are searched. */
+export interface Searchable<T> {
+  readonly text: (item: T) => string;
+  readonly values: (item: T) => AttributeValues;
+  readonly pageSize?: number;
+  /** The attributes to count the options of. */
+  readonly facets?: readonly string[];
+}
+
+/** Searches a list that is already here, such as the saved listings. */
+export function searchWithin<T>(
+  items: readonly T[],
+  { text, filters, sort, page }: SearchQuery,
+  { text: textOf, values, pageSize = 24, facets = [] }: Searchable<T>,
+): SearchResult<T> {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  const found = items.filter((item) => {
+    const own = textOf(item).toLowerCase();
+    return (
+      words.every((word) => own.includes(word)) &&
+      matchesFilters(values(item), filters)
+    );
+  });
+  const name = sort.replace(/^-/, '');
+  if (name) {
+    const direction = sort.startsWith('-') ? -1 : 1;
+    found.sort((a, b) => direction * compare(values(a)[name], values(b)[name]));
+  }
+  const start = (page - 1) * pageSize;
+  return {
+    items: found.slice(start, start + pageSize),
+    total: found.length,
+    pageSize,
+    facets: facets.map((facet) => countOptions(facet, found.map(values))),
+  };
+}
+
+function compare(a: unknown, b: unknown): number {
+  const [left, right] = [numberIn(a), numberIn(b)];
+  if (left !== undefined && right !== undefined) return left - right;
+  return String(a ?? '').localeCompare(String(b ?? ''));
+}
+
+function countOptions(name: string, all: readonly AttributeValues[]): Facet {
+  const counts = new Map<string, number>();
+  for (const option of all.flatMap((values) => values[name] ?? [])) {
+    const value = String(option);
+    counts.set(value, (counts.get(value) ?? 0) + 1);
+  }
+  const options = [...counts].map(([value, count]) => ({ value, count }));
+  return { name, options: options.sort((a, b) => b.count - a.count) };
+}

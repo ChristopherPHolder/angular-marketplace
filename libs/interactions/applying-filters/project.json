@@ -1,0 +1,31 @@
+{
+  "name": "interactions-applying-filters",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/interactions/applying-filters/src",
+  "prefix": "interaction",
+  "projectType": "library",
+  "tags": ["layer:core", "type:util"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/interactions/applying-filters/ng-package.json",
+        "tsConfig": "libs/interactions/applying-filters/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/interactions/applying-filters/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

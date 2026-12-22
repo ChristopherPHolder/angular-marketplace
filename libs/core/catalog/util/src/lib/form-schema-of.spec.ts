@@ -1,0 +1,32 @@
+import { AttributeDefinition } from '@marketplace/core/configuration/util';
+import { formSchemaOf } from './form-schema-of';
+
+describe(formSchemaOf, () => {
+  it('asks for a choice from the options', () => {
+    expect(
+      fieldFor({ type: 'single-choice', options: ['Gas'], required: true }),
+    ).toMatchObject({
+      type: 'choice',
+      required: true,
+      options: [{ value: 'Gas', label: 'Gas' }],
+    });
+  });
+
+  it('leaves what a plain input cannot ask to the field itself', () => {
+    expect(fieldFor({ type: 'opening-hours' })).toMatchObject({
+      type: 'custom',
+    });
+  });
+
+  it('accepts "no" as an answer to a required question', () => {
+    expect(fieldFor({ type: 'yes-or-no', required: true })).toMatchObject({
+      type: 'yes-no',
+      required: false,
+    });
+  });
+
+  function fieldFor(changes: Partial<AttributeDefinition>) {
+    const attribute = { name: 'a', label: 'A', type: 'text', ...changes };
+    return formSchemaOf({ label: 'Home', attributes: [attribute] }).fields[0];
+  }
+});

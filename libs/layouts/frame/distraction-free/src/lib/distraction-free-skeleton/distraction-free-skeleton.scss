@@ -1,0 +1,52 @@
+:host {
+  display: block;
+  background: var(--color-background);
+}
+
+div {
+  display: grid;
+  gap: calc(var(--space) * 8);
+  min-block-size: 100dvh;
+}
+
+.phone {
+  grid-template:
+    '. header .' 44px
+    '. main .' 1fr / calc(var(--space) * 2) 1fr calc(var(--space) * 2);
+}
+
+.desktop {
+  grid-template:
+    '. header .' 48px
+    '. main .' 1fr / 1fr minmax(0, 640px) 1fr;
+  .header {
+    justify-self: center;
+    inline-size: 160px;
+  }
+}
+
+span {
+  border-radius: var(--radius);
+  background: var(--color-border);
+  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
+}
+
+.header {
+  border-radius: 999px;
+}
+
+.main {
+  background: repeating-linear-gradient(
+    var(--color-border) 0 12px,
+    transparent 12px 28px
+  );
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.8;
+  }
+}

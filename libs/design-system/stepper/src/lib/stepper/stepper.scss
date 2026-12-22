@@ -1,0 +1,162 @@
+:host {
+  display: block;
+  container: ds-stepper / inline-size;
+}
+
+ol {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  --_color: var(--color-border);
+
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+li.completed {
+  --_color: var(--color-primary);
+}
+
+li.invalid {
+  --_color: var(--color-danger);
+}
+
+/* The line to the next step. */
+li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(var(--space) * 2 + 15px);
+  inset-inline: calc(50% + 22px) calc(-50% + 22px);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--_color);
+  transition: background-color var(--motion);
+}
+
+button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  width: 100%;
+  padding: calc(var(--space) * 2) var(--space);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+button:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--_color);
+  border-radius: 50%;
+  background: var(--color-background);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    background-color var(--motion),
+    border-color var(--motion);
+}
+
+.completed .marker {
+  background: var(--_color);
+  color: var(--color-on-primary);
+}
+
+.invalid .marker {
+  background: var(--color-background);
+  color: var(--color-danger);
+}
+
+li:not(.invalid) [aria-current] .marker {
+  border-color: var(--color-primary);
+  background: var(--color-background);
+  color: var(--color-primary);
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.text {
+  display: grid;
+  max-width: 100%;
+  font-size: 0.875rem;
+  overflow-wrap: break-word;
+}
+
+[aria-current] .label {
+  font-weight: 650;
+}
+
+.description {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* With little room only the current step is written out, next to its number. */
+@container ds-stepper (width < 560px) {
+  li {
+    flex: 0 1 auto;
+    min-width: 44px;
+  }
+
+  li:has([aria-current]) {
+    flex: 1;
+  }
+
+  li:not(:last-child)::after {
+    content: none;
+  }
+
+  button {
+    flex-direction: row;
+    min-height: 48px;
+    padding: var(--space) 6px;
+    text-align: start;
+  }
+
+  .marker {
+    flex: none;
+  }
+
+  button:not([aria-current]) .text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

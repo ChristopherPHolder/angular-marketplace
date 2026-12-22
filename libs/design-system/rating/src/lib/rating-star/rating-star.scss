@@ -1,0 +1,23 @@
+:host {
+  display: inline-block;
+  position: relative;
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  color: color-mix(in srgb, var(--color-text) 18%, transparent);
+}
+
+svg {
+  display: block;
+  inline-size: 1em;
+  block-size: 1em;
+  fill: currentcolor;
+}
+
+.filled {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+  color: var(--color-warning);
+}

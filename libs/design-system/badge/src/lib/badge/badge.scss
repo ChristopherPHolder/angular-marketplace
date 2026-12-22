@@ -1,0 +1,74 @@
+:host {
+  --tone: var(--color-text-muted);
+
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  max-width: 100%;
+  padding: calc(var(--space) * 0.75) calc(var(--space) * 2.25);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 14%, var(--color-surface));
+  color: color-mix(in srgb, var(--tone) 60%, var(--color-text));
+  font: 600 0.8125rem / 1.25 var(--font-body);
+  white-space: nowrap;
+}
+
+:host([data-tone='primary']) {
+  --tone: var(--color-primary);
+}
+
+:host([data-tone='success']) {
+  --tone: var(--color-success);
+}
+
+:host([data-tone='warning']) {
+  --tone: var(--color-warning);
+}
+
+:host([data-tone='danger']) {
+  --tone: var(--color-danger);
+}
+
+:host([data-variant='solid']) {
+  background: var(--tone);
+  color: var(--color-surface);
+}
+
+:host([data-variant='solid'][data-tone='primary']) {
+  color: var(--color-on-primary);
+}
+
+:host([data-variant='outline']) {
+  border-color: color-mix(in srgb, var(--tone) 45%, var(--color-border));
+  background: transparent;
+}
+
+:host([data-size='small']) {
+  padding: 1px calc(var(--space) * 1.75);
+  font-size: 0.6875rem;
+}
+
+.dot {
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    animation: pulse 1.6s ease-out infinite;
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 currentColor;
+  }
+
+  to {
+    box-shadow: 0 0 0 0.5em transparent;
+  }
+}

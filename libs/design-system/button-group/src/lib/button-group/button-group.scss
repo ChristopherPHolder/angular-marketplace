@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+
+  :host(.vertical) & {
+    flex-direction: column;
+  }
+
+  :host([data-align='end']) & {
+    justify-content: flex-end;
+  }
+
+  :host([data-align='fill']:not(.vertical)) & {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+  }
+
+  :host(.attached) & {
+    --ds-button-radius: 0;
+
+    flex-wrap: nowrap;
+    gap: 0;
+    width: fit-content;
+    overflow: clip;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow-clip-margin: 4px;
+  }
+
+  :host(.attached[data-align='fill']) & {
+    width: auto;
+  }
+}
+
+/* Too narrow for a row: one under the other, the most important one first. */
+@container (width < 18rem) {
+  :host(:not(.attached)) .buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "core-authentication-data-access",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/authentication/data-access/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:data-access", "mechanism:authentication"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/authentication/data-access/ng-package.json",
+        "tsConfig": "libs/core/authentication/data-access/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/authentication/data-access/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

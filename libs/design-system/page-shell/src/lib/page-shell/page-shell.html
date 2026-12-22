@@ -1,0 +1,15 @@
+<button type="button" class="skip" (click)="skip()">{{ skipLabel() }}</button>
+
+<header><ng-content select="[slot=header]" /></header>
+
+<div class="middle">
+  <aside class="start" [attr.aria-label]="startLabel()">
+    <ng-content select="[slot=start]" />
+  </aside>
+  <main #main tabindex="-1"><ng-content /></main>
+  <aside class="end" [attr.aria-label]="endLabel()">
+    <ng-content select="[slot=end]" />
+  </aside>
+</div>
+
+<footer><ng-content select="[slot=footer]" /></footer>

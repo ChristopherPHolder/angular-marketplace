@@ -1,0 +1,25 @@
+:host,
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--space, 4px) * 5);
+}
+
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space, 4px) * 2);
+  min-block-size: 44px;
+}
+
+input {
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

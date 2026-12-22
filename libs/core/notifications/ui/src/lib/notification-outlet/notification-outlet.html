@@ -1,0 +1,22 @@
+<!-- Always there, because screen readers only follow what they already know. -->
+<div class="banners" role="status">
+  @for (banner of banners(); track banner.id) {
+  <core-notification-card
+    class="banner"
+    [notification]="banner"
+    (action)="action.emit($event)"
+    (closed)="close(banner)"
+  />
+  }
+</div>
+<div class="toasts" role="status">
+  @for (toast of toasts(); track toast.id) {
+  <core-notification-card
+    class="toast"
+    [notification]="toast"
+    [closesAfter]="toast.tone === 'danger' ? undefined : toastDuration()"
+    (action)="action.emit($event)"
+    (closed)="close(toast)"
+  />
+  }
+</div>

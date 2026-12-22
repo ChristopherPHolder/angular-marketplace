@@ -1,0 +1,13 @@
+@if (image() && !failed()) {
+<img
+  [src]="image()"
+  alt=""
+  loading="lazy"
+  decoding="async"
+  (error)="failed.set(true)"
+/>
+} @else {
+<span class="initials">{{ initials() }}</span>
+} @if (statusLabel()) {
+<span class="status"></span>
+}

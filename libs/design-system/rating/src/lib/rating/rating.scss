@@ -1,0 +1,19 @@
+:host {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15em 0.4em;
+  color: var(--color-text-muted);
+  line-height: 1.2;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 0.1em;
+}
+
+.value {
+  color: var(--color-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

@@ -9,7 +9,7 @@ export class Interactions {
   private readonly page = signal<string | undefined>(undefined);
 
   /** Called when a page opens, because it may have choices of its own. */
-  enter(page: string): void {
+  enter(page: string | undefined): void {
     this.page.set(page);
   }
 
@@ -18,7 +18,7 @@ export class Interactions {
     const { interactions, pages } = this.market.configuration();
     const page = this.page();
     const chosen =
-      (page && pages[page]?.interactions?.[interaction.name]) ??
+      pages[page ?? '']?.interactions?.[interaction.name] ??
       interactions[interaction.name];
     return (
       interaction.choices.find((choice) => choice === chosen) ??

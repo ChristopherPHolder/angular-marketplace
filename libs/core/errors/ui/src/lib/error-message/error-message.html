@@ -1,0 +1,6 @@
+<p role="alert">{{ message() | text }}</p>
+@if (canRetry()) {
+<button dsButton variant="secondary" type="button" (click)="retry.emit()">
+  {{ 'Try again' | text }}
+</button>
+}

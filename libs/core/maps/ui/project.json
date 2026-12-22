@@ -1,0 +1,25 @@
+{
+  "name": "core-maps-ui",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/maps/ui/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui", "mechanism:maps"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/maps/ui/ng-package.json",
+        "tsConfig": "libs/core/maps/ui/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/maps/ui/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+:host {
+  --tone: var(--color-danger);
+
+  display: inline-flex;
+  position: relative;
+}
+
+:host(.primary) {
+  --tone: var(--color-primary);
+}
+
+:host(.success) {
+  --tone: var(--color-success);
+}
+
+.dot {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  box-sizing: border-box;
+  min-inline-size: calc(var(--space) * 2.5);
+  block-size: calc(var(--space) * 2.5);
+  border-radius: 999px;
+  background: var(--tone);
+  // Separates it from whatever is underneath.
+  box-shadow: 0 0 0 2px var(--color-surface);
+  // Clicks are for the content.
+  pointer-events: none;
+  animation: pop var(--motion) ease-out;
+
+  &.number {
+    inset-block-start: calc(var(--space) * -1);
+    inset-inline-end: calc(var(--space) * -1);
+    min-inline-size: calc(var(--space) * 4.5);
+    block-size: calc(var(--space) * 4.5);
+    padding-inline: var(--space);
+    color: var(--color-surface);
+    font-size: calc(var(--space) * 2.75);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: calc(var(--space) * 4.5);
+    text-align: center;
+  }
+
+  &.pulsing::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--tone);
+    opacity: 0;
+    animation: pulse calc(var(--motion) * 8) ease-out infinite;
+  }
+}
+
+.label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes pop {
+  from {
+    scale: 0.4;
+  }
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.6;
+  }
+
+  to {
+    opacity: 0;
+    scale: 2.2;
+  }
+}

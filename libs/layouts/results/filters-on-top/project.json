@@ -1,0 +1,25 @@
+{
+  "name": "layouts-results-filters-on-top",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/results/filters-on-top/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/results/filters-on-top/ng-package.json",
+        "tsConfig": "libs/layouts/results/filters-on-top/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/results/filters-on-top/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

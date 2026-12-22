@@ -1,0 +1,151 @@
+import {
+  Component,
+  ElementRef,
+  TemplateRef,
+  afterRenderEffect,
+  booleanAttribute,
+  computed,
+  contentChild,
+  effect,
+  inject,
+  input,
+  linkedSignal,
+  output,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { form, submit } from '@angular/forms/signals';
+import {
+  FieldProblem,
+  FormSchema,
+  FormValues,
+  fieldOf,
+  schemaRules,
+  startingValues,
+  validate,
+} from '@marketplace/core/forms/util';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { CustomField, CustomFieldContext } from '../custom-field/custom-field';
+import { SchemaFormField } from '../schema-form-field/schema-form-field';
+
+let lastId = 0;
+
+/**
+ * A whole form, drawn from its schema:
+ * `<core-schema-form [schema]="address" submitLabel="Save" (submitted)="save($event)" />`.
+ */
+@Component({
+  selector: 'core-schema-form',
+  imports: [SchemaFormField, TextPipe],
+  templateUrl: './schema-form.html',
+  styleUrl: './schema-form.scss',
+})
+export class SchemaForm {
+  readonly schema = input.required<FormSchema>();
+  /** What to start with. Setting it again replaces the answers. */
+  readonly value = input<FormValues>({});
+  readonly submitLabel = input.required<string>();
+  /** What the backend found. Each disappears once its answer changes. */
+  readonly problems = input<readonly FieldProblem[]>([]);
+  readonly busy = input(false, { transform: booleanAttribute });
+
+  /** After every change the person makes, to keep a draft. */
+  readonly valueChange = output<FormValues>();
+  /** Only when nothing is wrong. */
+  readonly submitted = output<FormValues>();
+
+  protected readonly custom = contentChild<
+    CustomField,
+    TemplateRef<CustomFieldContext>
+  >(CustomField, { read: TemplateRef });
+
+  private readonly model = linkedSignal<
+    { schema: FormSchema; value: FormValues },
+    Record<string, unknown>
+  >({
+    source: () => ({ schema: this.schema(), value: this.value() }),
+    computation: ({ schema, value }, previous) =>
+      // A field that appears later must not wipe the answers given so far.
+      startingValues(
+        schema,
+        previous?.source.value === value ? previous.value : value,
+      ),
+    equal: hasSameValues,
+  });
+  private readonly sent = signal<FormValues>({});
+  private readonly unsolved = computed(() =>
+    this.problems().filter(
+      ({ field }) => this.model()[field] === this.sent()[field],
+    ),
+  );
+  private readonly form = form(
+    this.model,
+    schemaRules(this.schema, this.unsolved),
+  );
+
+  private readonly id = `core-form-${++lastId}`;
+  protected readonly fields = computed(() =>
+    this.schema()
+      .fields.filter(({ name }) => name in this.model())
+      .map((field) => ({
+        field,
+        id: `${this.id}-${field.name}`,
+        tree: fieldOf(this.form, field.name),
+      })),
+  );
+  /** Sending was tried, and not everything has been corrected since. */
+  private readonly tried = signal(false);
+  private readonly mistakes = computed(() =>
+    validate(this.schema(), this.model()),
+  );
+  protected readonly summary = computed(() => {
+    const found = [
+      ...(this.tried() ? this.mistakes() : []),
+      ...this.unsolved(),
+    ];
+    return this.fields().flatMap(({ field, id }) => {
+      const problem = found.find((one) => one.field === field.name);
+      return problem ? [{ problem, label: field.label, id }] : [];
+    });
+  });
+
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly summaryBox =
+    viewChild<ElementRef<HTMLElement>>('summaryBox');
+
+  constructor() {
+    effect(() => {
+      const values = this.model();
+      if (this.form().dirty()) untracked(() => this.valueChange.emit(values));
+    });
+    // A summary that comes back while somebody types would take the focus away.
+    effect(() => {
+      if (this.mistakes().length === 0) this.tried.set(false);
+    });
+    // It appears where the person isn't looking, so go there.
+    afterRenderEffect(() => this.summaryBox()?.nativeElement.focus());
+  }
+
+  protected async send(event: Event): Promise<void> {
+    event.preventDefault();
+    if (this.busy()) return;
+    this.tried.set(false);
+    const isValid = await submit(this.form, async () => undefined);
+    if (!isValid) return this.tried.set(true);
+    this.sent.set(this.model());
+    this.submitted.emit(this.model());
+  }
+
+  protected goTo(id: string): void {
+    this.host.nativeElement.querySelector<HTMLElement>(`[id="${id}"]`)?.focus();
+  }
+}
+
+function hasSameValues(a: FormValues, b: FormValues): boolean {
+  const names = Object.keys(a);
+  return (
+    names.length === Object.keys(b).length &&
+    names.every((name) => Object.is(a[name], b[name]))
+  );
+}

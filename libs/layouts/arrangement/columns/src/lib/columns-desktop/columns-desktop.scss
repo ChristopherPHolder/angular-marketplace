@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.columns {
+  --distance: calc(var(--space) * var(--gap) * 1.5);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--distance);
+}
+
+.column {
+  min-inline-size: 0;
+}
+
+@container (min-width: 560px) {
+  .columns {
+    grid-template-columns: var(--tracks);
+  }
+
+  .columns.many {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  // The first line of a row falls outside and is cut off.
+  .dividers {
+    overflow: clip;
+  }
+
+  .dividers .column {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(var(--distance) / -2);
+      border-inline-start: 1px solid var(--color-border);
+    }
+  }
+}
+
+@container (min-width: 860px) {
+  .columns.many {
+    grid-template-columns: var(--tracks);
+  }
+}

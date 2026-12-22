@@ -1,0 +1,35 @@
+<div class="paper">
+  @if (background(); as picture) {
+  <div class="picture" [style.mask-image]="picture"></div>
+  } @else if (!strokes().length) {
+  <span class="hint">{{ hint() }}</span>
+  }
+  <!-- For the pointer only. The keyboard and screen readers have the name below. -->
+  <svg
+    #pad
+    aria-hidden="true"
+    data-testid="pad"
+    [attr.viewBox]="viewBox"
+    (pointerdown)="start($event)"
+    (pointermove)="draw($event)"
+    (pointerup)="stop()"
+    (pointercancel)="stop()"
+  >
+    <path [attr.d]="path()" />
+  </svg>
+  @if (value() && !disabled()) {
+  <button type="button" (click)="clear()">{{ clearLabel() }}</button>
+  }
+</div>
+<label>
+  <span>{{ nameLabel() }}</span>
+  <input
+    #field
+    type="text"
+    autocomplete="name"
+    [value]="typedName()"
+    [disabled]="disabled()"
+    [attr.aria-invalid]="invalid() && touched() ? true : null"
+    (input)="typeName(field.value)"
+  />
+</label>

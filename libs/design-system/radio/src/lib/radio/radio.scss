@@ -1,0 +1,11 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+:host(.horizontal) {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(var(--space) * 40)), 1fr)
+  );
+}

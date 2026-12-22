@@ -1,0 +1,75 @@
+@use '../shared';
+
+:host {
+  display: block;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  min-block-size: 100dvh;
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-background));
+  --gap: calc(var(--space) * 3);
+}
+
+:host([data-density='compact']) {
+  --gap: calc(var(--space) * 1.5);
+}
+
+header {
+  min-block-size: 52px;
+  padding: calc(var(--space) * 2) calc(var(--space) * 4);
+  background: var(--color-surface);
+}
+
+nav {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+  padding: calc(var(--space) * 2) calc(var(--space) * 4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-surface);
+  scroll-snap-type: x proximity;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black calc(var(--space) * 4),
+    black calc(100% - (var(--space) * 8)),
+    transparent
+  );
+}
+
+nav ~ main {
+  --frame-top: 60px;
+}
+
+aside {
+  margin: var(--gap);
+  padding: 0 calc(var(--space) * 4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 600;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+  }
+}
+
+main {
+  margin: var(--gap);
+  outline: none;
+}
+
+footer {
+  padding: calc(var(--space) * 4) calc(var(--space) * 4)
+    calc((var(--space) * 4) + env(safe-area-inset-bottom));
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}

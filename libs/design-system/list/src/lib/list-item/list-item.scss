@@ -1,0 +1,62 @@
+:host {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  padding: var(--ds-list-padding) calc(var(--space) * 2);
+  transition: background-color var(--motion);
+}
+
+:host(:not(:last-child)) {
+  border-block-end: var(--ds-list-line) solid var(--color-border);
+}
+
+:host(.selected) {
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+:host(:has(.ds-list-item-link:hover)) {
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+}
+
+.main {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.start,
+.end {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+.end {
+  position: relative;
+  z-index: 1;
+  text-align: end;
+}
+
+:is(.start, .end):empty {
+  display: none;
+}
+
+/* Too narrow for three columns: the end moves below. */
+@container (inline-size < 18rem) {
+  :host {
+    flex-wrap: wrap;
+  }
+
+  .end {
+    flex-basis: 100%;
+  }
+}

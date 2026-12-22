@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+/* Rows have no gap, so the space below belongs to what is measured. */
+.brick {
+  display: flow-root;
+  padding-block-end: var(--ds-masonry-gap);
+}

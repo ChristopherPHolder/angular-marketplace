@@ -1,0 +1,25 @@
+{
+  "name": "layouts-results-full-screen-feed",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/results/full-screen-feed/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/results/full-screen-feed/ng-package.json",
+        "tsConfig": "libs/layouts/results/full-screen-feed/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/results/full-screen-feed/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

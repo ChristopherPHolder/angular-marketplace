@@ -1,0 +1,12 @@
+<div class="content">
+  <ng-content select="[slot=picture]">
+    @if (icon(); as name) {
+    <span class="icon"><ds-icon [name]="name" [size]="28" /></span>
+    }
+  </ng-content>
+  <p class="heading" role="heading" [attr.aria-level]="level()">
+    {{ heading() }}
+  </p>
+  <div class="text"><ng-content /></div>
+  <div class="actions"><ng-content select="[slot=actions]" /></div>
+</div>

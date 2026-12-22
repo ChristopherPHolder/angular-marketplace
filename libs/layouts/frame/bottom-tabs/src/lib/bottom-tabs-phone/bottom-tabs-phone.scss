@@ -1,0 +1,80 @@
+@use '../shared';
+
+:host {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  padding-block-end: calc(80px + env(safe-area-inset-bottom));
+}
+
+header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+  min-block-size: 52px;
+  padding: calc(var(--space) * 2) calc(var(--space) * 4);
+  background: color-mix(in srgb, var(--color-background) 82%, transparent);
+  backdrop-filter: blur(16px) saturate(1.6);
+}
+
+header ~ main {
+  --frame-top: 52px;
+}
+
+main {
+  flex: 1;
+  min-inline-size: 0;
+  outline: none;
+  --frame-bottom: calc(76px + env(safe-area-inset-bottom));
+  --frame-safe-bottom: 0px;
+  --frame-height: calc(100dvh - 128px - env(safe-area-inset-bottom));
+}
+
+aside {
+  padding: calc(var(--space) * 4);
+}
+
+footer {
+  padding: calc(var(--space) * 2) calc(var(--space) * 4) calc(var(--space) * 4);
+  color: var(--color-text-muted);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+  }
+}
+
+nav {
+  position: fixed;
+  inset: auto calc(var(--space) * 3)
+    calc((var(--space) * 2) + env(safe-area-inset-bottom));
+  z-index: 4;
+  min-block-size: 60px;
+  padding: calc(var(--space) * 2);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(20px);
+  transition: translate var(--motion) ease;
+}
+
+:host([data-bar='attached']) nav {
+  inset: auto 0 0;
+  padding-block-end: calc((var(--space) * 2) + env(safe-area-inset-bottom));
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
+
+.tucked:not(:focus-within) {
+  translate: 0 calc(100% + (var(--space) * 4) + env(safe-area-inset-bottom));
+}

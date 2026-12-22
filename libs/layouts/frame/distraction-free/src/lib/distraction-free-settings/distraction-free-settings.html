@@ -1,0 +1,25 @@
+<fieldset>
+  <legend>{{ 'Distraction free' | text }}</legend>
+  <label
+    >{{ 'Page width' | text }}
+    <select #width (change)="change({ width: width.value })">
+      <option value="narrow" [selected]="settings().width === 'narrow'">
+        {{ 'Narrow' | text }}
+      </option>
+      <option value="medium" [selected]="settings().width === 'medium'">
+        {{ 'Medium' | text }}
+      </option>
+    </select></label
+  >
+  <label
+    >{{ 'Where the menu is' | text }}
+    <select #menu (change)="change({ menu: menu.value })">
+      <option value="corner" [selected]="settings().menu === 'corner'">
+        {{ 'Corner' | text }}
+      </option>
+      <option value="footer" [selected]="settings().menu === 'footer'">
+        {{ 'Footer' | text }}
+      </option>
+    </select></label
+  >
+</fieldset>

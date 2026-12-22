@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>{{ 'Side menu' | text }}</legend>
+  <label
+    >{{ 'Side of the menu' | text }}
+    <select #side (change)="change({ side: side.value })">
+      <option value="start" [selected]="settings().side === 'start'">
+        {{ 'Start' | text }}
+      </option>
+      <option value="end" [selected]="settings().side === 'end'">
+        {{ 'End' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #folded
+      type="checkbox"
+      [checked]="settings().folded"
+      (change)="change({ folded: folded.checked })"
+    />
+    {{ 'Start with the menu folded away' | text }}</label
+  >
+</fieldset>

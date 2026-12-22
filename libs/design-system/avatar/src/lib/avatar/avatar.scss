@@ -1,0 +1,61 @@
+:host {
+  --size: 40px;
+
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  margin-inline-start: var(--ds-avatar-overlap, 0);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tint) 18%, var(--color-surface));
+  color: color-mix(in srgb, var(--tint) 60%, var(--color-text));
+  font: 600 calc(var(--size) * 0.38) / 1 var(--font-body);
+  box-shadow: var(--ds-avatar-ring, none);
+  vertical-align: middle;
+}
+
+:host([data-size='small']) {
+  --size: 28px;
+}
+
+:host([data-size='large']) {
+  --size: 56px;
+}
+
+:host([data-size='huge']) {
+  --size: 96px;
+}
+
+:host(.square) {
+  border-radius: var(--radius);
+}
+
+img,
+.initials {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+img {
+  object-fit: cover;
+}
+
+.initials {
+  display: grid;
+  place-items: center;
+  letter-spacing: 0.02em;
+}
+
+.status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: max(8px, calc(var(--size) * 0.24));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 0 2px var(--color-surface);
+}

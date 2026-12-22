@@ -1,0 +1,58 @@
+<div class="header">
+  <button
+    type="button"
+    [attr.aria-label]="previousLabel()"
+    [disabled]="!previous()"
+    (click)="current.set(previous() ?? current())"
+  >
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5" /></svg>
+  </button>
+  <strong aria-live="polite">{{ monthName() }}</strong>
+  <button
+    type="button"
+    [attr.aria-label]="nextLabel()"
+    [disabled]="!next()"
+    (click)="current.set(next() ?? current())"
+  >
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg>
+  </button>
+</div>
+<table role="grid" [attr.aria-label]="monthName()">
+  <thead>
+    <tr>
+      @for (weekday of weekdays(); track $index) {
+      <th scope="col" [abbr]="weekday.long">{{ weekday.short }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (week of weeks(); track week[0].day) {
+    <tr>
+      @for (cell of week; track cell.day) {
+      <td
+        role="gridcell"
+        [attr.aria-selected]="cell.selected"
+        [class.between]="cell.between"
+        [class.from]="cell.from"
+        [class.to]="cell.to"
+      >
+        <button
+          type="button"
+          [class.outside]="cell.outside"
+          [tabindex]="cell.day === current() ? 0 : -1"
+          [attr.aria-label]="cell.name"
+          [attr.aria-current]="cell.day === today() ? 'date' : null"
+          [attr.aria-disabled]="cell.available ? null : true"
+          (click)="pick(cell.day)"
+          (keydown)="move($event)"
+        >
+          {{ cell.number }} @if (cell.note) {
+          <small>{{ cell.note }}</small>
+          }
+        </button>
+      </td>
+      }
+    </tr>
+    }
+  </tbody>
+</table>

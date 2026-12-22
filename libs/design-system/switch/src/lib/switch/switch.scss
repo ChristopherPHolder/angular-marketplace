@@ -1,0 +1,100 @@
+:host {
+  display: inline-block;
+}
+
+:host(.label-first) {
+  display: block;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+:host(.label-first) label {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+.text:empty {
+  display: none;
+}
+
+input {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border-radius: 13px;
+  background: color-mix(
+    in srgb,
+    var(--color-text-muted) 70%,
+    var(--color-background)
+  );
+  appearance: none;
+  cursor: inherit;
+  transition: background-color var(--motion);
+}
+
+input::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--color-background);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+  transition:
+    inset-inline-start var(--motion),
+    width var(--motion);
+}
+
+input:checked {
+  background: var(--color-primary);
+}
+
+input:checked::before {
+  inset-inline-start: 21px;
+}
+
+/* It stretches towards where it is going while held. */
+input:active:not(:disabled)::before {
+  width: 24px;
+}
+
+input:checked:active:not(:disabled)::before {
+  inset-inline-start: 17px;
+}
+
+input[aria-invalid='true'] {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 2px;
+}
+
+label:has(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* High contrast mode drops the colors, so the frame has to be there. */
+@media (forced-colors: active) {
+  input {
+    border: 1px solid ButtonText;
+  }
+
+  input::before {
+    background: ButtonText;
+  }
+}
+
+@media (pointer: coarse) {
+  label {
+    min-height: 44px;
+  }
+}

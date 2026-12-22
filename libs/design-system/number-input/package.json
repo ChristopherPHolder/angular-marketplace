@@ -1,0 +1,10 @@
+{
+  "name": "@marketplace/design-system/number-input",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0"
+  },
+  "sideEffects": false,
+  "private": true
+}

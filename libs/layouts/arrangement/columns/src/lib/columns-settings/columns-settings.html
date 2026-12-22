@@ -1,0 +1,53 @@
+<fieldset>
+  <legend>{{ 'Columns' | text }}</legend>
+  <label>
+    {{ 'Distance between widgets' | text }}
+    <select #gap [value]="settings().gap" (change)="change('gap', gap.value)">
+      <option value="none">{{ 'None' | text }}</option>
+      <option value="small">{{ 'Small' | text }}</option>
+      <option value="medium">{{ 'Medium' | text }}</option>
+      <option value="large">{{ 'Large' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Columns' | text }}
+    <input
+      #columns
+      type="number"
+      min="1"
+      max="4"
+      [value]="settings().columns"
+      (change)="change('columns', columns.valueAsNumber)"
+    />
+  </label>
+  <label>
+    {{ 'Which column is wider' | text }}
+    <select
+      #split
+      [value]="settings().split"
+      (change)="change('split', split.value)"
+    >
+      <option value="equal">{{ 'None' | text }}</option>
+      <option value="first">{{ 'The first' | text }}</option>
+      <option value="last">{{ 'The last' | text }}</option>
+    </select>
+  </label>
+  <label class="check">
+    <input
+      #dividers
+      type="checkbox"
+      [checked]="settings().dividers"
+      (change)="change('dividers', dividers.checked)"
+    />
+    {{ 'Lines between columns' | text }}
+  </label>
+  <label class="check">
+    <input
+      #lastFirstOnPhone
+      type="checkbox"
+      [checked]="settings().lastFirstOnPhone"
+      (change)="change('lastFirstOnPhone', lastFirstOnPhone.checked)"
+    />
+    {{ 'Start with the last widget on a phone' | text }}
+  </label>
+</fieldset>

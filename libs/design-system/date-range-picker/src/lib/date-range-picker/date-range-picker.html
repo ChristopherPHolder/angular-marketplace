@@ -1,0 +1,56 @@
+<ds-picker-popup
+  #popup
+  [(open)]="open"
+  [openLabel]="openLabel()"
+  [disabled]="disabled()"
+  [invalid]="wrong()"
+  (left)="touch.emit()"
+>
+  <div slot="field" class="fields">
+    <input
+      #firstField
+      type="date"
+      [value]="draft().from"
+      [min]="earliest() ?? ''"
+      [max]="draft().to || latest() || ''"
+      [disabled]="disabled()"
+      [required]="required()"
+      [attr.aria-label]="fromLabel()"
+      [attr.aria-invalid]="wrong() || null"
+      (input)="type('from', $event)"
+    />
+    <span aria-hidden="true">–</span>
+    <input
+      type="date"
+      [value]="draft().to"
+      [min]="draft().from || earliest() || ''"
+      [max]="latest() ?? ''"
+      [disabled]="disabled()"
+      [required]="required()"
+      [attr.aria-label]="toLabel()"
+      [attr.aria-invalid]="wrong() || null"
+      (input)="type('to', $event)"
+    />
+  </div>
+  @if (open()) {
+  <ds-calendar
+    [range]="draft()"
+    [min]="earliest()"
+    [max]="latest()"
+    [unavailable]="unavailable()"
+    [language]="language()"
+    [weekStart]="weekStart()"
+    [previousLabel]="previousLabel()"
+    [nextLabel]="nextLabel()"
+    (picked)="pick($event, popup)"
+  />
+  @if (presets().length) {
+  <div class="presets">
+    @for (preset of presets(); track preset.label) {
+    <button type="button" (click)="usePreset(preset, popup)">
+      {{ preset.label }}
+    </button>
+    }
+  </div>
+  } }
+</ds-picker-popup>

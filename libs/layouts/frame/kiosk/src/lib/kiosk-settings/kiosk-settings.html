@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>{{ 'Kiosk' | text }}</legend>
+  <label class="switch"
+    ><input
+      #scrollButtons
+      type="checkbox"
+      [checked]="settings().scrollButtons"
+      (change)="change({ scrollButtons: scrollButtons.checked })"
+    />
+    {{ 'Large buttons to scroll' | text }}</label
+  >
+  <label
+    >{{ 'Size of text and buttons' | text }}
+    <select #size (change)="change({ size: size.value })">
+      <option value="large" [selected]="settings().size === 'large'">
+        {{ 'Large' | text }}
+      </option>
+      <option value="huge" [selected]="settings().size === 'huge'">
+        {{ 'Huge' | text }}
+      </option>
+    </select></label
+  >
+</fieldset>

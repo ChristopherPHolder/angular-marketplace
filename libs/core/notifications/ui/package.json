@@ -1,0 +1,11 @@
+{
+  "name": "@marketplace/core/notifications/ui",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/notifications/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

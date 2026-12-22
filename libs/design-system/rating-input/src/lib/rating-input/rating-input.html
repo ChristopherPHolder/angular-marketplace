@@ -1,0 +1,18 @@
+<div class="stars" (pointerleave)="pointedAt.set(0)">
+  @for (option of optionLabels(); track $index; let index = $index) {
+  <label (pointerenter)="pointAt(index + 1, $event)">
+    <input
+      type="radio"
+      [name]="groupName()"
+      [value]="index + 1"
+      [disabled]="disabled()"
+      [checked]="value() === index + 1"
+      [attr.aria-label]="option"
+      (change)="value.set(index + 1)"
+    />
+    <ds-rating-star [fill]="index < shown() ? 1 : 0" />
+  </label>
+  }
+</div>
+<!-- Screen readers know it from the star itself. -->
+<span class="meaning" aria-hidden="true">{{ meaning() }}</span>

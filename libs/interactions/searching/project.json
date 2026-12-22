@@ -1,0 +1,25 @@
+{
+  "name": "interactions-searching",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/interactions/searching/src",
+  "prefix": "interaction",
+  "projectType": "library",
+  "tags": ["layer:core", "type:util"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/interactions/searching/ng-package.json",
+        "tsConfig": "libs/interactions/searching/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/interactions/searching/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

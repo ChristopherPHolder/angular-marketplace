@@ -1,0 +1,61 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  block-size: var(--segment-height);
+  padding-inline: calc(var(--space) * 3);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--motion),
+    box-shadow var(--motion),
+    color var(--motion);
+
+  &:hover {
+    color: var(--color-text);
+  }
+
+  &:has(:checked) {
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+    color: var(--color-text);
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--color-focus);
+  }
+
+  &:has(:disabled) {
+    cursor: default;
+  }
+}
+
+:host(:has(:disabled)) span {
+  opacity: 0.55;
+}
+
+// Invisible but in place, so screen readers can find it by touch.
+input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,75 @@
+:host {
+  --height: calc(var(--space) * 10);
+  --arrow: 6px;
+
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--height);
+  padding-inline: calc(var(--space) * 3) calc(var(--space) * 9);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  // Two triangles make an arrow: a picture couldn't follow the theme's colors.
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-text-muted) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--color-text-muted) 50%);
+  background-position:
+    right calc(var(--space) * 4 + var(--arrow)) center,
+    right calc(var(--space) * 4) center;
+  background-size: var(--arrow) var(--arrow);
+  background-repeat: no-repeat;
+  color: var(--color-text);
+  font: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color var(--motion);
+}
+
+:host(:dir(rtl)) {
+  background-position:
+    left calc(var(--space) * 4) center,
+    left calc(var(--space) * 4 + var(--arrow)) center;
+}
+
+:host(:hover:enabled) {
+  border-color: var(--color-text-muted);
+}
+
+:host(:focus-visible) {
+  border-color: var(--color-focus);
+  outline: 1px solid var(--color-focus);
+}
+
+:host(.large) {
+  --height: calc(var(--space) * 13);
+
+  font-size: 1.125em;
+}
+
+:host(.empty) {
+  color: var(--color-text-muted);
+}
+
+:host([aria-invalid]) {
+  border-color: var(--color-danger);
+}
+
+:host(:disabled) {
+  cursor: default;
+  opacity: 0.55;
+}
+
+option {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+@media (pointer: coarse) {
+  :host {
+    --height: 48px;
+
+    // Smaller text makes iOS zoom in on the field.
+    font-size: max(1em, 16px);
+  }
+}

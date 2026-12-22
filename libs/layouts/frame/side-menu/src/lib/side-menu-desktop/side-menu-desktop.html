@@ -1,0 +1,43 @@
+@if (slots()['header'] || slots()['navigation']) {
+  <a
+    class="skip"
+    href="#content"
+    (click)="$event.preventDefault(); content.focus()"
+    >{{ 'Skip to content' | text }}</a
+  >
+}
+@if (slots()['header'] || slots()['navigation'] || slots()['footer']) {
+  <div class="column">
+    <button
+      type="button"
+      aria-controls="side-menu"
+      aria-keyshortcuts="Control+B"
+      [attr.aria-expanded]="!folded()"
+      [attr.aria-label]="(folded() ? 'Show the menu' : 'Fold the menu') | text"
+      (click)="folded.set(!folded())"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 5h16v14H4zM14 5v14" />
+      </svg>
+    </button>
+    <div id="side-menu" class="content" [attr.inert]="folded() ? '' : null">
+      @if (slots()['header']; as header) {
+        <header><ng-container [ngTemplateOutlet]="header" /></header>
+      }
+      @if (slots()['navigation']; as navigation) {
+        <nav [attr.aria-label]="'Main menu' | text">
+          <ng-container [ngTemplateOutlet]="navigation" />
+        </nav>
+      }
+      @if (slots()['footer']; as footer) {
+        <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+      }
+    </div>
+  </div>
+}
+<main #content id="content" tabindex="-1">
+  <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
+</main>
+@if (slots()['aside']; as aside) {
+  <aside><ng-container [ngTemplateOutlet]="aside" /></aside>
+}

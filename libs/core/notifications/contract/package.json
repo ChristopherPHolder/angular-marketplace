@@ -1,0 +1,9 @@
+{
+  "name": "@marketplace/core/notifications/contract",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/notifications/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

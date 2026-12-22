@@ -1,0 +1,77 @@
+/** How a field is filled in. `custom` is drawn by whoever shows the form. */
+export type FieldType =
+  | 'text'
+  | 'long-text'
+  | 'number'
+  | 'date'
+  | 'time'
+  | 'email'
+  | 'phone'
+  | 'link'
+  | 'password'
+  | 'yes-no'
+  | 'choice'
+  | 'choices'
+  | 'custom';
+
+export interface FieldOption {
+  readonly value: string;
+  readonly label: string;
+}
+
+/** One question in a form. Data only, so it can come from the configuration. */
+export interface FieldSchema {
+  readonly name: string;
+  readonly label: string;
+  readonly type: FieldType;
+  /** For `yes-no` it means it has to be ticked, such as agreeing to the terms. */
+  readonly required?: boolean;
+  /** The lowest number, the earliest date, the shortest text or the fewest choices. */
+  readonly min?: number | string;
+  readonly max?: number | string;
+  readonly options?: readonly FieldOption[];
+  readonly help?: string;
+  /** Shown after the input, such as `m²`. */
+  readonly unit?: string;
+  /** What the browser may fill in, such as `street-address`. */
+  readonly autocomplete?: string;
+}
+
+export interface FormSchema {
+  readonly fields: readonly FieldSchema[];
+}
+
+/** By the field's name. */
+export type FormValues = Readonly<Record<string, unknown>>;
+
+/** For options whose label is their value. */
+export function toOptions(values: readonly string[]): FieldOption[] {
+  return values.map((value) => ({ value, label: value }));
+}
+
+/**
+ * What a form starts with. Every field is there, because signal forms only
+ * know fields that exist in their model. Unknown values are left out.
+ */
+export function startingValues(
+  { fields }: FormSchema,
+  known: FormValues = {},
+): Record<string, unknown> {
+  return Object.fromEntries(
+    fields.map((field) => [field.name, known[field.name] ?? emptyValue(field)]),
+  );
+}
+
+function emptyValue({ type }: FieldSchema): unknown {
+  switch (type) {
+    case 'yes-no':
+      return false;
+    case 'choices':
+      return [];
+    case 'number':
+    case 'custom':
+      return null;
+    default:
+      return '';
+  }
+}

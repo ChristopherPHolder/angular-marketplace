@@ -1,0 +1,51 @@
+<dialog
+  [dsModal]="open()"
+  [attr.aria-label]="label()"
+  (dismissed)="open.set(false)"
+>
+  @if (open() && picture(); as shown) {
+  <div class="stage">
+    <figure
+      aria-live="polite"
+      (pointerdown)="startSwipe($event)"
+      (pointerup)="endSwipe($event)"
+      (pointercancel)="endSwipe($event)"
+    >
+      <img
+        draggable="false"
+        [class.loading]="loading()"
+        [src]="shown.src"
+        [alt]="shown.alt"
+        (load)="loading.set(false)"
+        (error)="loading.set(false)"
+      />
+      @if (shown.caption) {
+      <figcaption>{{ shown.caption }}</figcaption>
+      }
+    </figure>
+
+    @if (last() > 0) {
+    <p class="count">{{ current() + 1 }} / {{ pictures().length }}</p>
+    <button
+      type="button"
+      class="previous"
+      [attr.aria-disabled]="current() === 0"
+      (click)="show(current() - 1)"
+    >
+      <ds-icon name="chevron-left" [size]="28" [label]="previousLabel()" />
+    </button>
+    <button
+      type="button"
+      class="next"
+      [attr.aria-disabled]="current() === last()"
+      (click)="show(current() + 1)"
+    >
+      <ds-icon name="chevron-right" [size]="28" [label]="nextLabel()" />
+    </button>
+    }
+    <button type="button" class="close" (click)="open.set(false)">
+      <ds-icon name="close" [size]="24" [label]="closeLabel()" />
+    </button>
+  </div>
+  }
+</dialog>

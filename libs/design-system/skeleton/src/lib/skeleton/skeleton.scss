@@ -1,0 +1,60 @@
+:host {
+  display: grid;
+  inline-size: 100%;
+}
+
+:host(.block) {
+  min-block-size: calc(var(--space) * 4);
+}
+
+:host(.circle) {
+  inline-size: calc(var(--space) * 10);
+  aspect-ratio: 1;
+}
+
+.bar {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-text) 9%, transparent);
+
+  // With `--motion: 0s` this doesn't move at all, and the bar stays plain.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-surface) 60%, transparent),
+      transparent
+    );
+    transform: translateX(-100%);
+    animation: shimmer calc(var(--motion) * 8) ease-in-out infinite;
+  }
+}
+
+:host(.text) {
+  gap: 0.6em;
+  padding-block: 0.3em;
+
+  .bar {
+    block-size: 0.9em;
+    border-radius: min(var(--radius), 0.45em);
+
+    &:last-child:not(:first-child) {
+      inline-size: 60%;
+    }
+  }
+}
+
+:host(.circle) .bar {
+  border-radius: 50%;
+}
+
+@keyframes shimmer {
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}

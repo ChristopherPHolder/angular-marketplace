@@ -1,0 +1,30 @@
+:host {
+  --ds-masonry-gap: calc(var(--space) * 4);
+  display: block;
+  container-type: inline-size;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(var(--column), 100%), 1fr)
+  );
+  column-gap: var(--ds-masonry-gap);
+  align-items: start;
+}
+
+.packed {
+  grid-auto-rows: 4px;
+}
+
+@container (inline-size < 30rem) {
+  .wall {
+    --ds-masonry-gap: calc(var(--space) * 2);
+    /* Two columns still fit on a phone. */
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(var(--column), 40%), 1fr)
+    );
+  }
+}

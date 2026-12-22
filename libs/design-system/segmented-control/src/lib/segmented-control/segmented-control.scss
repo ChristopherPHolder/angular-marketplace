@@ -1,0 +1,35 @@
+:host {
+  --segment-height: calc(var(--space) * 8);
+
+  display: inline-grid;
+  grid-auto-columns: minmax(0, auto);
+  grid-auto-flow: column;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: 3px;
+  border-radius: calc(var(--radius) + 3px);
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  color: var(--color-text);
+}
+
+:host(.stretched) {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+:host(.small) {
+  --segment-height: calc(var(--space) * 6);
+
+  font-size: 0.875em;
+}
+
+:host(.disabled) {
+  opacity: 0.55;
+}
+
+@media (pointer: coarse) {
+  :host,
+  :host(.small) {
+    --segment-height: 44px;
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "design-system-code-input",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/design-system/code-input/src",
+  "prefix": "ds",
+  "projectType": "library",
+  "tags": ["layer:design-system", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/design-system/code-input/ng-package.json",
+        "tsConfig": "libs/design-system/code-input/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/design-system/code-input/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

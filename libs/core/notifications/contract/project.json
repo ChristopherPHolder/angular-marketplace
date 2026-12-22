@@ -1,0 +1,25 @@
+{
+  "name": "core-notifications-contract",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/notifications/contract/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:contract", "mechanism:notifications"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/notifications/contract/ng-package.json",
+        "tsConfig": "libs/core/notifications/contract/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/notifications/contract/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

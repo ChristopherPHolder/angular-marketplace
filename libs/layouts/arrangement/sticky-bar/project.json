@@ -1,0 +1,25 @@
+{
+  "name": "layouts-arrangement-sticky-bar",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/arrangement/sticky-bar/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/arrangement/sticky-bar/ng-package.json",
+        "tsConfig": "libs/layouts/arrangement/sticky-bar/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/arrangement/sticky-bar/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

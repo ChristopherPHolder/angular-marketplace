@@ -1,0 +1,37 @@
+:host {
+  display: inline-block;
+}
+
+.panel {
+  position: fixed;
+  inset: auto;
+  z-index: 1;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: min(calc(var(--space) * 96), calc(100vw - 16px));
+  margin: 0;
+  padding: calc(var(--space) * 4);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  color: var(--color-text);
+  animation: appear var(--motion) ease-out;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--space) * -1);
+  }
+}

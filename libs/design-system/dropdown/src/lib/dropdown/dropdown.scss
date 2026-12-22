@@ -1,0 +1,109 @@
+:host {
+  position: relative;
+  display: inline-block;
+  anchor-scope: --ds-dropdown;
+}
+
+button {
+  anchor-name: --ds-dropdown;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  min-block-size: 40px;
+  padding-inline: calc(var(--space) * 4) calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: inherit;
+  background: var(--color-background);
+  font-weight: 600;
+  transition: border-color var(--motion);
+
+  button:hover:enabled & {
+    border-color: var(--color-text-muted);
+  }
+
+  ds-icon {
+    transition: rotate var(--motion);
+  }
+
+  [aria-expanded='true'] & ds-icon {
+    rotate: 180deg;
+  }
+}
+
+.panel {
+  position-anchor: --ds-dropdown;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks:
+    flip-block,
+    flip-inline,
+    flip-block flip-inline;
+  inset: auto;
+  inline-size: max-content;
+  max-inline-size: min(22rem, 100vw - var(--space) * 4);
+  max-block-size: 60dvh;
+  margin: var(--space) 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+  transition:
+    opacity var(--motion),
+    translate var(--motion);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 calc(var(--space) * -1);
+  }
+
+  &.end {
+    position-area: block-end span-inline-start;
+  }
+}
+
+/* Older browsers: right below the button, but not above everything. */
+@supports not (position-area: block-end) {
+  .panel {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+
+    &.end {
+      inset-inline: auto 0;
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  button {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+
+  .label {
+    min-block-size: 44px;
+  }
+}

@@ -1,0 +1,37 @@
+:host {
+  display: block;
+  background: var(--color-background);
+}
+
+div {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  min-block-size: 100dvh;
+}
+
+.phone {
+  grid-template: 'main' 1fr / 100%;
+}
+
+.desktop {
+  grid-template: 'main' 1fr / 100%;
+}
+
+span {
+  border-radius: var(--radius);
+  background: var(--color-border);
+  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
+}
+
+.main {
+  border-radius: 0;
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.8;
+  }
+}

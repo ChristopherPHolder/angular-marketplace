@@ -1,0 +1,56 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * var(--gap));
+}
+
+.sticky {
+  position: relative;
+}
+
+.pinned {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: var(--offset);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  box-shadow: var(--shadow);
+
+  // Never more than half of the screen, or nothing is left to read.
+  .content {
+    max-block-size: 45svh;
+    overflow-y: auto;
+    border-radius: inherit;
+  }
+}
+
+.moving {
+  min-inline-size: 0;
+}
+
+button {
+  position: absolute;
+  inset-block-start: calc(var(--space) * 2);
+  inset-inline-end: calc(var(--space) * 2);
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-background);
+  color: var(--color-text);
+
+  &[aria-pressed='true'] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+}
+
+svg {
+  inline-size: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}

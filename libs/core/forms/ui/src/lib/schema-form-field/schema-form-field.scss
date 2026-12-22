@@ -1,0 +1,53 @@
+.field {
+  display: grid;
+  gap: var(--space, 4px);
+  border-radius: var(--radius);
+}
+
+.name {
+  min-block-size: 0;
+  font-weight: 600;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875em;
+  font-weight: 400;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space, 4px) * 2);
+}
+
+textarea,
+select,
+.control > input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 44px;
+  padding: calc(var(--space, 4px) * 2) calc(var(--space, 4px) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  // Below 16px, phones zoom in on the field.
+  font: 16px / 1.5 var(--font-body);
+}
+
+.wrong > :is(input, select, textarea) {
+  border-color: var(--color-danger);
+}
+
+:is(input, select, textarea, .field):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.problem {
+  margin: 0;
+  color: var(--color-danger);
+}

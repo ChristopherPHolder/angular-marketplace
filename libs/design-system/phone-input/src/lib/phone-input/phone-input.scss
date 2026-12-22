@@ -1,0 +1,102 @@
+:host {
+  display: block;
+}
+
+.box {
+  --height: calc(var(--space) * 10);
+
+  display: flex;
+  box-sizing: border-box;
+  block-size: var(--height);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--motion);
+
+  &:hover {
+    border-color: var(--color-text-muted);
+  }
+
+  &:has(input:focus) {
+    border-color: var(--color-focus);
+    outline: 1px solid var(--color-focus);
+  }
+
+  &.wrong {
+    border-color: var(--color-danger);
+  }
+
+  &.disabled {
+    opacity: 0.55;
+  }
+}
+
+.country {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space);
+  padding-inline: calc(var(--space) * 3) calc(var(--space) * 2);
+  border-inline-end: 1px solid var(--color-border);
+  white-space: nowrap;
+
+  &:has(:focus-visible) {
+    border-radius: var(--radius);
+    outline: 2px solid var(--color-focus);
+  }
+}
+
+.dial-code {
+  color: var(--color-text-muted);
+}
+
+svg {
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+select {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+option {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+input {
+  flex: 1;
+  min-inline-size: 0;
+  padding-inline: calc(var(--space) * 3);
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+}
+
+@media (pointer: coarse) {
+  .box {
+    --height: 48px;
+
+    // Smaller text makes iOS zoom in on the field.
+    font-size: max(1em, 16px);
+  }
+}

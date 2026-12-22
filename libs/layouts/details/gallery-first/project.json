@@ -1,0 +1,25 @@
+{
+  "name": "layouts-details-gallery-first",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/details/gallery-first/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/details/gallery-first/ng-package.json",
+        "tsConfig": "libs/layouts/details/gallery-first/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/details/gallery-first/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}
