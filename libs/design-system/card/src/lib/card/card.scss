@@ -1,0 +1,120 @@
+:host {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+.card {
+  display: grid;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: clip;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  background: var(--color-surface);
+  transition-duration: var(--motion);
+  transition-property: border-color, box-shadow, translate;
+
+  :host([data-variant='outlined']) & {
+    border-color: var(--color-border);
+  }
+
+  :host([data-variant='raised']) & {
+    box-shadow: var(--shadow);
+  }
+
+  :host([data-variant='plain']) & {
+    background: none;
+  }
+
+  :host(.selected) & {
+    border-color: var(--color-primary);
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+  }
+}
+
+.media:empty,
+.header:empty,
+.content:empty,
+.footer:empty {
+  display: none;
+}
+
+.media {
+  display: grid;
+  overflow: clip;
+  min-height: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 3);
+  min-width: 0;
+  padding: calc(var(--space) * 4);
+
+  :host(.flush) & {
+    padding: 0;
+  }
+
+  :host([data-variant='plain']) & {
+    padding-inline: 0;
+  }
+}
+
+.header {
+  font: 600 1.0625rem / 1.35 var(--font-heading);
+}
+
+.content {
+  flex: 1;
+  line-height: 1.5;
+}
+
+/* Above the link that covers the card, so its buttons can be pressed. */
+.footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+@mixin horizontal {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+
+  &:has(> .media:empty) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+:host([data-layout='horizontal']) .card {
+  @include horizontal;
+}
+
+@container (width > 32rem) {
+  :host([data-layout='auto']) .card {
+    @include horizontal;
+  }
+
+  .body {
+    padding: calc(var(--space) * 6);
+  }
+}
+
+/* The whole card is a link: see `CardLink`. */
+@media (hover: hover) {
+  :host(:has([dsCardLink]):hover) .card {
+    border-color: color-mix(
+      in srgb,
+      var(--color-text) 25%,
+      var(--color-border)
+    );
+    box-shadow: var(--shadow);
+    translate: 0 -2px;
+  }
+}
