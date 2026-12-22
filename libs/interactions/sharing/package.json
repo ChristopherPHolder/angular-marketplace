@@ -1,6 +1,11 @@
 {
   "name": "@marketplace/interactions/sharing",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/interactions/util": "0.0.1",
+    "@marketplace/toolkit/urls": "0.0.1"
+  },
   "sideEffects": false,
   "private": true
 }
