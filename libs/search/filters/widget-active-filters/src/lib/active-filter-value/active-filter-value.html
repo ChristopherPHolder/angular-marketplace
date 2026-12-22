@@ -1,0 +1,26 @@
+@if (range(); as limits) {
+  @if (limits.min !== undefined && limits.max !== undefined) {
+    {{
+      '{from} to {to}'
+        | text: { from: (limits.min | number), to: (limits.max | number) }
+    }}
+  } @else if (limits.min !== undefined) {
+    {{ 'From {count}' | text: { count: (limits.min | number) } }}
+  } @else {
+    {{ 'Up to {count}' | text: { count: (limits.max ?? 0 | number) } }}
+  }
+  {{ filter().attribute?.unit }}
+} @else if (isYes()) {
+  {{ 'Yes' | text }}
+} @else {
+  @for (word of words(); track word; let isFirst = $first) {
+    @if (!isFirst) {
+      ,
+    }
+    @if (filter().attribute; as attribute) {
+      <core-field surface="table-cell" [attribute]="attribute" [value]="word" />
+    } @else {
+      {{ catalog()[word]?.label ?? word | text }}
+    }
+  }
+}

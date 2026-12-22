@@ -1,0 +1,39 @@
+<button
+  type="button"
+  dsButton
+  variant="secondary"
+  class="toggle"
+  #toggle
+  [attr.aria-controls]="id"
+  [attr.aria-expanded]="isOpen()"
+  (click)="isOpen.set(!isOpen())"
+>
+  <ds-icon name="filter" /> {{ options().title | text }}
+  @if (count()) {
+    <ds-badge tone="primary" variant="solid">{{ count() }}</ds-badge>
+  }
+</button>
+<form
+  [id]="id"
+  [class.open]="isOpen()"
+  (keydown.escape)="close($event)"
+  [interactionApplyingFilters]="filters()"
+  #draft="interactionApplyingFilters"
+  (applied)="applied.emit($event)"
+>
+  <h3>{{ options().title | text }}</h3>
+  <search-filter-panel-fields
+    [draft]="draft.draft()"
+    (changed)="draft.change($event)"
+  />
+  <div class="buttons">
+    @if (draft.needsButton() && draft.hasChanges()) {
+      <button type="submit" dsButton>{{ 'Show these' | text }}</button>
+    }
+    @if (count()) {
+      <button type="button" dsButton variant="ghost" (click)="applied.emit({})">
+        {{ 'Clear all' | text }}
+      </button>
+    }
+  </div>
+</form>
