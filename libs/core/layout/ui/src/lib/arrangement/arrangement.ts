@@ -1,0 +1,59 @@
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  Component,
+  booleanAttribute,
+  contentChild,
+  input,
+} from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Swiper, SwiperSlide } from '@marketplace/design-system/swiper';
+import { Each } from '../each/each';
+
+/**
+ * The ways to place several things of one kind:
+ *
+ * - `grid`: beside each other, as many as fit
+ * - `large-tiles`: few beside each other, with room for their pictures
+ * - `mosaic`: tiles of different sizes, the first one large
+ * - `masonry`: columns without gaps, for pictures of every shape
+ * - `wall`: edge to edge
+ * - `rows`: below each other, with a line between them
+ * - `carousel`: on to the side, a few at a time
+ */
+export type ArrangementName =
+  | 'grid'
+  | 'large-tiles'
+  | 'mosaic'
+  | 'masonry'
+  | 'wall'
+  | 'rows'
+  | 'carousel';
+
+/**
+ * Several things in one of the usual arrangements. Says how one of them looks,
+ * and nothing about where it goes:
+ *
+ * ```html
+ * <core-arrangement like="carousel" [label]="'Guides' | text">
+ *   <entity-guide-card *coreEach="let guide of guides()" [guide]="guide" />
+ * </core-arrangement>
+ * ```
+ */
+@Component({
+  selector: 'core-arrangement',
+  imports: [NgTemplateOutlet, Swiper, SwiperSlide, TextPipe],
+  templateUrl: './arrangement.html',
+  styleUrl: './arrangement.scss',
+})
+export class Arrangement {
+  readonly like = input<ArrangementName>('grid');
+  /** What they are together, for people who can't see them. */
+  readonly label = input.required<string>();
+  /** For cards with little on them, so that two fit beside each other on a phone. */
+  readonly small = input(false, { transform: booleanAttribute });
+  /** For a fixed number of them: a grid with columns that leave nobody alone in the last row. */
+  readonly even = input(false, { transform: booleanAttribute });
+
+  protected readonly each =
+    contentChild.required<Each<{ readonly id: string }>>(Each);
+}

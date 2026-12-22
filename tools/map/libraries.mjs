@@ -431,6 +431,7 @@ export function planLibraries() {
               core('catalog', 'ui'),
               core('catalog', 'util'),
               core('configuration', 'util'),
+              core('layout', 'ui'),
               'interactions/opening-a-listing',
               'interactions/pointing-at-a-card',
             ]
