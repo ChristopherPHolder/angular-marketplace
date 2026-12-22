@@ -4,11 +4,12 @@
 
 :host {
   display: block;
-  --gap: calc(var(--space) * 3);
-  --pane: calc(var(--radius) * 1.5);
   background: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-body);
+  box-sizing: border-box;
+  --gap: calc(var(--space) * 3);
+  --pane: calc(var(--radius) * 1.5);
   background: color-mix(in srgb, var(--color-text) 5%, var(--color-background));
 }
 
@@ -123,6 +124,9 @@ footer {
     grid-area: main;
     overflow-y: auto;
     --frame-height: calc(100dvh - 56px - var(--gap) * 3);
+  }
+  main:has(~ footer) {
+    --frame-height: calc(100dvh - 80px - (var(--gap) * 4));
   }
   aside {
     grid-area: aside;

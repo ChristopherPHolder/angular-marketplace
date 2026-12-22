@@ -5,6 +5,7 @@
 :host {
   display: block;
   position: relative;
+  box-sizing: border-box;
   block-size: var(--frame-height, 100dvh);
 }
 

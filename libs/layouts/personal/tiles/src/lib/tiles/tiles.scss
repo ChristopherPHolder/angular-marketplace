@@ -4,6 +4,7 @@
 
 :host {
   --gap: calc(var(--space) * 4);
+  box-sizing: border-box;
   display: grid;
   grid-auto-flow: dense;
   align-content: start;
