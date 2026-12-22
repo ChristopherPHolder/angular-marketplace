@@ -271,7 +271,14 @@ export function planLibraries() {
     const { name, libraries: own, uses, components, interactions = [] } = entry;
     for (const library of own) {
       const imports = library === 'util' ? [] : [core(name, 'util')];
-      if (library === 'testing') imports.push(core(name, 'data-access'));
+      if (library === 'testing') {
+        imports.push(core(name, 'data-access'));
+        // A fake of something that talks to the backend answers in its place.
+        for (const used of uses) {
+          const { libraries: theirs } = find(map.core, used);
+          if (theirs.includes('testing')) imports.push(core(used, 'testing'));
+        }
+      }
       if (library === 'ui') {
         // Core ui asks for services through abstract classes in `util`.
         for (const used of uses) {

@@ -1,0 +1,64 @@
+@if (uploads().length < most()) {
+  <ds-file-picker
+    icon="camera"
+    [multiple]="true"
+    [removeLabel]="nameOf"
+    [value]="chosen()"
+    (valueChange)="take($event)"
+  >
+    <ng-content />
+  </ds-file-picker>
+}
+@if (problems().length) {
+  <ds-alert tone="warning">
+    @for (problem of problems(); track $index) {
+      <p>{{ problem.text | text: problem.values }}</p>
+    }
+  </ds-alert>
+}
+@if (uploads().length) {
+  <ul [attr.aria-label]="'Your photos' | text">
+    @for (upload of uploads(); track upload) {
+      <li>
+        @if (upload.picture(); as picture) {
+          <ds-image ratio="1" [src]="picture.src" [alt]="upload.name" />
+        } @else if (upload.state() === 'failed') {
+          <div class="state">
+            <span>{{
+              '{name} didn’t arrive' | text: { name: upload.name }
+            }}</span>
+            <button
+              dsButton
+              variant="secondary"
+              size="small"
+              type="button"
+              (click)="retried.emit(upload)"
+            >
+              {{ 'Try again' | text }}
+            </button>
+          </div>
+        } @else {
+          <div class="state">
+            <ds-progress
+              shape="ring"
+              [value]="upload.progress() * 100"
+              [label]="'{name} is on its way' | text: { name: upload.name }"
+            />
+          </div>
+        }
+        <button
+          dsButton
+          class="remove"
+          variant="secondary"
+          size="small"
+          iconOnly
+          type="button"
+          [attr.aria-label]="'Remove {name}' | text: { name: upload.name }"
+          (click)="removed.emit(upload)"
+        >
+          <ds-icon name="close" [size]="16" />
+        </button>
+      </li>
+    }
+  </ul>
+}

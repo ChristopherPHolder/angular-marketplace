@@ -1256,4 +1256,8 @@ export const shared: Words = {
   '{tax} tax included': '{tax} de impuestos incluidos',
   '{value} left': 'Quedan {value}',
   '“{name}” is gone.': '«{name}» ya no está.',
+  'Your photos': 'Tus fotos',
+  '{name} didn’t arrive': '{name} no llegó',
+  '{name} is on its way': '{name} está en camino',
+  'You can add up to {count}': 'Puedes añadir hasta {count}',
 };

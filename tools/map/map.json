@@ -4461,7 +4461,7 @@
       "name": "media",
       "group": "page",
       "purpose": "Image sizes, uploads and galleries",
-      "libraries": ["contract", "ui", "data-access", "util"],
+      "libraries": ["contract", "ui", "data-access", "util", "testing"],
       "uses": ["api"]
     },
     {

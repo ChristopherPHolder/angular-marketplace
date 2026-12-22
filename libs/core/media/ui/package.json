@@ -4,7 +4,13 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@marketplace/core/localization/ui": "0.0.1",
-    "@marketplace/core/media/util": "0.0.1"
+    "@marketplace/core/media/util": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/file-picker": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/image": "0.0.1",
+    "@marketplace/design-system/progress": "0.0.1"
   },
   "sideEffects": false,
   "private": true
