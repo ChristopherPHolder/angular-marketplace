@@ -5,11 +5,11 @@
  *   npm run measure -- build serve           only these
  *   npm run measure -- --parallel=8 --runs=3
  *
- * It empties the Nx cache and edits files (and puts them back), so run it in a
+ * It empties every cache and edits files (and puts them back), so run it in a
  * clone of its own, with nothing else running. The results go to `tmp/measure`.
  */
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism, cpus, totalmem } from 'node:os';
 import { join } from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -17,6 +17,18 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
+const folder = join(root, 'tmp/measure');
+/** Nx shares its cache between the clones of a repository. This one is ours. */
+const env = {
+  ...process.env,
+  NX_CACHE_DIRECTORY: join(folder, 'nx/cache'),
+  NX_WORKSPACE_DATA_DIRECTORY: join(folder, 'nx/workspace-data'),
+  NX_TUI: 'false',
+  FORCE_COLOR: '0',
+};
+/** What else keeps results from one run to the next. */
+const LEFTOVERS = ['.angular', 'node_modules/.cache', 'dist'];
+
 const args = process.argv.slice(2);
 const optionOf = (name, fallback) =>
   Number(
@@ -126,6 +138,9 @@ function runMany(target) {
 
 function reset() {
   nx('reset');
+  for (const path of LEFTOVERS) {
+    rmSync(join(root, path), { recursive: true, force: true });
+  }
 }
 
 /** Changes a file, does something and puts the file back, whatever happens. */
@@ -146,6 +161,7 @@ async function serve(from, options) {
   const start = performance.now();
   const server = spawn('npx', ['nx', 'serve', 'marketplace', ...options], {
     cwd: root,
+    env,
     stdio: 'ignore',
     detached: true,
   });
@@ -200,7 +216,7 @@ function run(command, options) {
       cwd: root,
       encoding: 'utf8',
       maxBuffer: 1024 ** 3,
-      env: { ...process.env, NX_TUI: 'false', FORCE_COLOR: '0' },
+      env,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     return { seconds: secondsSince(start), output };
@@ -258,7 +274,6 @@ function save() {
     projects: JSON.parse(nx('show', 'projects', '--json').output).length,
     results,
   };
-  const folder = join(root, 'tmp/measure');
   mkdirSync(folder, { recursive: true });
   const file = join(folder, `${commit}-parallel-${parallel}.json`);
   writeFileSync(file, `${JSON.stringify(report, null, 2)}\n`);
