@@ -38,6 +38,7 @@ const configuration = {
     catalog: anyObject,
     navigation: list,
     frame: text,
+    frameOptions: anyObject,
     pages: anyObject,
     interactions: values,
     notifications: list,

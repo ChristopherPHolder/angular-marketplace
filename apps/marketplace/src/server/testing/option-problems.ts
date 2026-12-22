@@ -8,9 +8,13 @@ import { kindOf } from './configuration-problems';
 
 /** Options no layout knows, or that it would replace by its standard, one line each. */
 export async function optionProblemsOf({
+  frame,
+  frameOptions,
   pages,
-}: Pick<MarketConfiguration, 'pages'>): Promise<readonly string[]> {
-  const used = Object.entries(pages).flatMap(
+}: Pick<MarketConfiguration, 'frame' | 'frameOptions' | 'pages'>): Promise<
+  readonly string[]
+> {
+  const inPages = Object.entries(pages).flatMap(
     ([page, { template, options, slots }]) => [
       { layout: `${kindOf(page)}/${template}`, options },
       ...Object.values(slots)
@@ -21,6 +25,10 @@ export async function optionProblemsOf({
         })),
     ],
   );
+  const used = [
+    { layout: `frame/${frame}`, options: frameOptions },
+    ...inPages,
+  ];
   const problems = used.map(async ({ layout, options = {} }) => {
     // The plan has layouts that aren't built yet.
     const declaration = await layoutOptions[layout]?.();
