@@ -1,0 +1,76 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+ol {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  place-items: center;
+  padding: calc(var(--space) * 2) var(--space);
+  background: var(--color-border);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+li:first-child {
+  border-start-start-radius: 99px;
+  border-end-start-radius: 99px;
+}
+
+li:last-child {
+  border-start-end-radius: 99px;
+  border-end-end-radius: 99px;
+}
+
+[aria-current] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+}
+
+/* Too narrow for all names: a bar, with only the marked one named below it. */
+@container (inline-size < 30rem) {
+  ol {
+    padding-block-end: calc(var(--space) * 6);
+  }
+
+  li {
+    position: relative;
+    block-size: calc(var(--space) * 3);
+    padding: 0;
+  }
+
+  li:not([aria-current]) span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  [aria-current] span {
+    position: absolute;
+    inset-block-start: calc(var(--space) * 4);
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+
+  li:first-child span {
+    inset-inline-start: 0;
+  }
+
+  li:last-child span {
+    inset-inline-end: 0;
+  }
+}
