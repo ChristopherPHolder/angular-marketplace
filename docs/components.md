@@ -13,8 +13,8 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Layouts                 |        120 | 60 frames, page templates and arrangements, each with a loading state                            |
 | Entities                |        306 | 3 views each, and more where a page shows them                                                   |
 | Design system           |        246 | 82 components with 2 inner parts each                                                            |
-| Core                    |        108 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**               |  **9,557** |                                                                                                  |
+| Core                    |        110 | 32 chart parts, 16 printed documents and others                                                  |
+| **Total**               |  **9,559** |                                                                                                  |
 
 <!-- /map -->
 

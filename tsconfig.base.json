@@ -162,6 +162,10 @@
       "@marketplace/core/actions/util": [
         "./libs/core/actions/util/src/index.ts"
       ],
+      "@marketplace/core/activity/ui": ["./libs/core/activity/ui/src/index.ts"],
+      "@marketplace/core/activity/util": [
+        "./libs/core/activity/util/src/index.ts"
+      ],
       "@marketplace/core/api/data-access": [
         "./libs/core/api/data-access/src/index.ts"
       ],
