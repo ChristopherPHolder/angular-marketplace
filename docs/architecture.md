@@ -4,7 +4,11 @@ The app is thin and almost all code lives in libraries, following Nx's guidance 
 
 Libraries are grouped by **domain** first and **type** second: `libs/<domain>/<type>`, imported as `@marketplace/<domain>/<type>`. Each has two tags in its `project.json`, `scope:<domain>` and `type:<type>`. ESLint checks every import against both.
 
+Code follows the [Angular style guide](https://angular.dev/style-guide). The reasons behind this structure are in the [decisions](decisions/README.md).
+
 ## Domains
+
+These exist today. The [domain map](domains.md) has the ones we plan to add.
 
 | Domain        | Holds                                      | May use                      |
 | ------------- | ------------------------------------------ | ---------------------------- |
