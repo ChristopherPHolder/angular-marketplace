@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { DEFAULTS, readOptions } from '../two-columns-options';
+import { TWO_COLUMNS_OPTIONS } from '../two-columns-options';
 
 /**
  * The one everybody knows: pictures on one side, everything to decide with on the
@@ -21,5 +21,7 @@ import { DEFAULTS, readOptions } from '../two-columns-options';
 })
 export class TwoColumns {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(TWO_COLUMNS_OPTIONS.standard, {
+    transform: TWO_COLUMNS_OPTIONS.read,
+  });
 }
