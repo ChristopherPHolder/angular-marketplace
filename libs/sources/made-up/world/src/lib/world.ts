@@ -18,6 +18,7 @@ import {
 import { describe } from './descriptions';
 import { MADE_UP_FORMS, formAbout } from './form-about';
 import { examplesOf } from './examples/examples-of';
+import { WORLD_APPS, WORLD_KEYS, WORLD_WEBHOOKS } from './developers';
 import { Goods, Per, goodsOf, roundPrice } from './goods';
 import { InEveryLanguage, Language, languageOf } from './languages';
 import { exampleValue, fits, shownValue } from './shown-attributes';
@@ -172,6 +173,9 @@ export type WorldKind =
   | 'form'
   | CompanyKind
   | 'workflow'
+  | 'app'
+  | 'api-key'
+  | 'webhook'
   | VenueKind;
 
 const DAY = 86_400_000;
@@ -298,6 +302,9 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
     conversation: named(world.conversations),
     form: named(world.forms),
     workflow: named(WORLD_WORKFLOWS),
+    app: named(WORLD_APPS),
+    'api-key': named(WORLD_KEYS),
+    webhook: named(WORLD_WEBHOOKS),
   };
   let company: CompanyWorld | undefined;
   const behindTheShop = () => (company ??= makeCompany(world, market.market));
