@@ -1,0 +1,45 @@
+<div class="head">
+  <blocks-block-heading [heading]="options().title" [text]="options().text" />
+  @if (options().label && options().link) {
+    <a dsLink [coreMarketLink]="options().link">{{ options().label | text }}</a>
+  }
+</div>
+<div class="scene">
+  @for (panel of panels(); track $index) {
+    <div class="panel">
+      <core-media-image
+        ratio="auto"
+        [picture]="panel.picture"
+        [sizes]="{
+          phone: '100vw',
+          desktop: panels().length > 1 ? '33vw' : '100vw',
+        }"
+      />
+      @for (spot of panel.spots; track spot.listing.id) {
+        <ds-popover
+          class="spot"
+          [style.inset-inline-start.%]="spot.left"
+          [style.inset-block-start.%]="spot.top"
+          [label]="spot.listing | listingTitle"
+          side="above"
+          alignment="center"
+        >
+          <button
+            dsPopoverTrigger
+            type="button"
+            [attr.aria-label]="spot.listing | listingTitle"
+          >
+            <ds-icon name="plus" />
+          </button>
+          <a
+            class="card"
+            [coreMarketLink]="'listing/details/' + spot.listing.id"
+            ><b>{{ spot.listing | listingTitle }}</b>
+            <span>{{ spot.listing.price | money }}</span>
+            <ds-icon name="arrow-right"
+          /></a>
+        </ds-popover>
+      }
+    </div>
+  }
+</div>

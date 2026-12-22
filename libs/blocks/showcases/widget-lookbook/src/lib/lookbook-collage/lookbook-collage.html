@@ -1,0 +1,24 @@
+<div class="table">
+  <div class="words">
+    <blocks-block-heading [heading]="options().title" [text]="options().text" />
+    @if (options().label && options().link) {
+      <a dsButton [coreMarketLink]="options().link">{{
+        options().label | text
+      }}</a>
+    }
+  </div>
+  @for (one of listings().slice(0, 4); track one.id) {
+    <a class="cutting" [coreMarketLink]="'listing/details/' + one.id">
+      @if (one.pictures[0]; as picture) {
+        <core-media-image
+          [picture]="picture"
+          [sizes]="{ phone: '60vw', desktop: '30vw' }"
+          ratio="var(--shape)"
+        />
+      }
+      <span class="note"
+        ><b>{{ one | listingTitle }}</b> {{ one.price | money }}</span
+      >
+    </a>
+  }
+</div>

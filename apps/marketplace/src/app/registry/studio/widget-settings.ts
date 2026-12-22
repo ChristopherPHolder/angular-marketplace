@@ -249,6 +249,22 @@ export const widgetSettings: Readonly<
     import('@marketplace/blocks/listings/widget-listing-grid').then(
       (m) => m.ListingGridSettings,
     ),
+  'blocks/showcases/brand-wall': () =>
+    import('@marketplace/blocks/showcases/widget-brand-wall').then(
+      (m) => m.BrandWallSettings,
+    ),
+  'blocks/showcases/lookbook': () =>
+    import('@marketplace/blocks/showcases/widget-lookbook').then(
+      (m) => m.LookbookSettings,
+    ),
+  'blocks/showcases/seller-grid': () =>
+    import('@marketplace/blocks/showcases/widget-seller-grid').then(
+      (m) => m.SellerGridSettings,
+    ),
+  'blocks/showcases/video-reel': () =>
+    import('@marketplace/blocks/showcases/widget-video-reel').then(
+      (m) => m.VideoReelSettings,
+    ),
   'studio/themes/theme-preview': () =>
     import('@marketplace/studio/themes/widget-theme-preview').then(
       (m) => m.ThemePreviewSettings,

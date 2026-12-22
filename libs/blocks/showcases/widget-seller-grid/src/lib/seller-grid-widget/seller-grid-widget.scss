@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+.top {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: calc(var(--space) * 4);
+  margin-block-end: calc(var(--space) * 4);
+  color: var(--color-text);
+}
+.top a {
+  flex: none;
+  font: 600 1rem var(--font-body);
+}
+.items {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: grid;
+}
+.items {
+  grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
+}
+@container (width >= 34rem) {
+  .items {
+    --columns: 2;
+  }
+}
+@container (width >= 48rem) {
+  .items:has(> :last-child:nth-child(3n)) {
+    --columns: 3;
+  }
+}
+@container (width >= 64rem) {
+  .items {
+    --columns: 3;
+  }
+  .items:has(> :last-child:nth-child(4n)),
+  .items:has(> :last-child:nth-child(3n + 1)) {
+    --columns: 4;
+  }
+}

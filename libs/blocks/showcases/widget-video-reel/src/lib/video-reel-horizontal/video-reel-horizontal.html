@@ -1,0 +1,55 @@
+@let shown = listings()[chosen()] ?? listings()[0];
+<div class="cinema">
+  <blocks-block-heading [heading]="options().title" />
+  @for (one of [shown]; track one.id) {
+    <ds-video
+      cover
+      ratio="16 / 9"
+      [src]="one.videoAddress ?? ''"
+      [poster]="one.pictures[0]?.src"
+      [label]="one | listingTitle"
+      [playLabel]="'Play' | text"
+    />
+    <a class="about" [coreMarketLink]="'listing/details/' + one.id"
+      ><b>{{ one | listingTitle }}</b> {{ one.price | money }}
+      <ds-icon name="arrow-right"
+    /></a>
+  }
+  <ds-swiper
+    interactionMoving
+    #moving="interactionMoving"
+    #swiper
+    itemsPerView="2.6"
+    [itemsPerViewWide]="6.4"
+    gap="calc(var(--space) * 2)"
+    [dots]="false"
+    [arrows]="false"
+    [label]="options().title | text"
+    [previousLabel]="'Previous' | text"
+    [nextLabel]="'Next' | text"
+    [pauseLabel]="'Pause' | text"
+    [playLabel]="'Play' | text"
+    [autoplay]="moving.controls().autoplay"
+    (moved)="$event === 'next' ? swiper.next() : swiper.previous()"
+  >
+    @for (one of listings(); track one.id) {
+      <ds-swiper-slide>
+        <button
+          type="button"
+          [attr.aria-pressed]="one === shown"
+          [attr.aria-label]="one | listingTitle"
+          (click)="chosen.set($index)"
+        >
+          @if (one.pictures[0]; as picture) {
+            <core-media-image
+              ratio="auto"
+              [picture]="picture"
+              [sizes]="{ phone: '40vw', desktop: '12rem' }"
+            />
+          }
+          <ds-icon name="play" />
+        </button>
+      </ds-swiper-slide>
+    }
+  </ds-swiper>
+</div>

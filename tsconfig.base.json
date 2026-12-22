@@ -71,6 +71,24 @@
         "./libs/blocks/listings/widget-listing-grid/src/index.ts"
       ],
       "@marketplace/blocks/parts/ui": ["./libs/blocks/parts/ui/src/index.ts"],
+      "@marketplace/blocks/showcases/data-access": [
+        "./libs/blocks/showcases/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/showcases/testing": [
+        "./libs/blocks/showcases/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/showcases/widget-brand-wall": [
+        "./libs/blocks/showcases/widget-brand-wall/src/index.ts"
+      ],
+      "@marketplace/blocks/showcases/widget-lookbook": [
+        "./libs/blocks/showcases/widget-lookbook/src/index.ts"
+      ],
+      "@marketplace/blocks/showcases/widget-seller-grid": [
+        "./libs/blocks/showcases/widget-seller-grid/src/index.ts"
+      ],
+      "@marketplace/blocks/showcases/widget-video-reel": [
+        "./libs/blocks/showcases/widget-video-reel/src/index.ts"
+      ],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"
       ],

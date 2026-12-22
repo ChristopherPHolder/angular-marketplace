@@ -46,4 +46,20 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/listings/widget-listing-grid').then(
       (m) => m.ListingGridWidget,
     ),
+  'showcases/brand-wall': () =>
+    import('@marketplace/blocks/showcases/widget-brand-wall').then(
+      (m) => m.BrandWallWidget,
+    ),
+  'showcases/lookbook': () =>
+    import('@marketplace/blocks/showcases/widget-lookbook').then(
+      (m) => m.LookbookWidget,
+    ),
+  'showcases/seller-grid': () =>
+    import('@marketplace/blocks/showcases/widget-seller-grid').then(
+      (m) => m.SellerGridWidget,
+    ),
+  'showcases/video-reel': () =>
+    import('@marketplace/blocks/showcases/widget-video-reel').then(
+      (m) => m.VideoReelWidget,
+    ),
 };

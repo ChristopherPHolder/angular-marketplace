@@ -1,0 +1,22 @@
+<blocks-block-heading [heading]="options().title" />
+<ul class="items">
+  @for (one of options().brands; track one.brand) {
+    <li [attr.data-tone]="$index % 4">
+      @if (one.picture) {
+        <img [src]="one.picture" alt="" loading="lazy" />
+      } @else {
+        <span class="letter" aria-hidden="true">{{ one.brand.charAt(0) }}</span>
+      }
+      <h3>
+        @if (one.link) {
+          <a [coreMarketLink]="one.link">{{ one.brand }}</a>
+        } @else {
+          {{ one.brand }}
+        }
+      </h3>
+      @if (one.text) {
+        <p>{{ one.text | text }}</p>
+      }
+    </li>
+  }
+</ul>

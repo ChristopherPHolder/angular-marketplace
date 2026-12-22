@@ -1,0 +1,76 @@
+.reel {
+  display: grid;
+  gap: calc(var(--space) * 5);
+  color: var(--color-text);
+  --heading-size: clamp(1.5rem, 1rem + 4cqi, 4rem);
+}
+ul {
+  box-sizing: border-box;
+  inline-size: min(100%, 22rem);
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+  padding: 0;
+  overflow-y: auto;
+  border: calc(var(--space) * 2) solid var(--color-text);
+  border-radius: 2rem;
+  background: var(--color-text);
+  list-style: none;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+ul:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+li {
+  position: relative;
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+ds-video {
+  block-size: 100%;
+  border-radius: inherit;
+}
+a {
+  position: absolute;
+  inset: auto calc(var(--space) * 16) calc(var(--space) * 3)
+    calc(var(--space) * 3);
+  padding: calc(var(--space) * 2.5) calc(var(--space) * 4);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 400 0.9375rem / 1.35 var(--font-body);
+  text-decoration: none;
+}
+a ds-icon {
+  display: inline-block;
+  vertical-align: middle;
+}
+b {
+  display: block;
+}
+a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+@container (width >= 40rem) {
+  .reel {
+    grid-template-columns: minmax(0, 24rem) auto;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--space) * 16);
+    padding: calc(var(--space) * 8) calc(var(--space) * 12);
+    border-radius: var(--radius);
+    background: color-mix(
+      in srgb,
+      var(--color-primary) 10%,
+      var(--color-surface)
+    );
+  }
+  ul {
+    inline-size: 20rem;
+  }
+}
