@@ -1318,6 +1318,9 @@
       "@marketplace/layouts/workspace/table": [
         "./libs/layouts/workspace/table/src/index.ts"
       ],
+      "@marketplace/sources/demo/abuse-report": [
+        "./libs/sources/demo/abuse-report/src/index.ts"
+      ],
       "@marketplace/sources/demo/address": [
         "./libs/sources/demo/address/src/index.ts"
       ],
@@ -1328,8 +1331,14 @@
       "@marketplace/sources/demo/campaign": [
         "./libs/sources/demo/campaign/src/index.ts"
       ],
+      "@marketplace/sources/demo/case": [
+        "./libs/sources/demo/case/src/index.ts"
+      ],
       "@marketplace/sources/demo/category": [
         "./libs/sources/demo/category/src/index.ts"
+      ],
+      "@marketplace/sources/demo/claim": [
+        "./libs/sources/demo/claim/src/index.ts"
       ],
       "@marketplace/sources/demo/client": [
         "./libs/sources/demo/client/src/index.ts"
@@ -1358,6 +1367,9 @@
       "@marketplace/sources/demo/media-asset": [
         "./libs/sources/demo/media-asset/src/index.ts"
       ],
+      "@marketplace/sources/demo/metric": [
+        "./libs/sources/demo/metric/src/index.ts"
+      ],
       "@marketplace/sources/demo/notification": [
         "./libs/sources/demo/notification/src/index.ts"
       ],
@@ -1379,6 +1391,9 @@
       "@marketplace/sources/demo/question": [
         "./libs/sources/demo/question/src/index.ts"
       ],
+      "@marketplace/sources/demo/quote": [
+        "./libs/sources/demo/quote/src/index.ts"
+      ],
       "@marketplace/sources/demo/review": [
         "./libs/sources/demo/review/src/index.ts"
       ],
@@ -1387,6 +1402,9 @@
       ],
       "@marketplace/sources/demo/shipment": [
         "./libs/sources/demo/shipment/src/index.ts"
+      ],
+      "@marketplace/sources/demo/source-connection": [
+        "./libs/sources/demo/source-connection/src/index.ts"
       ],
       "@marketplace/sources/demo/user": [
         "./libs/sources/demo/user/src/index.ts"
