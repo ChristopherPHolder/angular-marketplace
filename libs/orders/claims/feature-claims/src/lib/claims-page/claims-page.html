@@ -1,0 +1,40 @@
+<core-page-layout page="orders/claims/claims">
+  <ng-template coreSlot="main">
+    <header>
+      <core-page-heading
+        heading="Returns and claims"
+        intro="What you sent back or reported, and who has to do something now."
+      />
+      <a dsButton coreMarketLink="orders/claims/open-a-claim">{{
+        'Report a problem' | text
+      }}</a>
+    </header>
+    @if (open.hasValue() && closed.hasValue()) {
+      <orders-claims-group heading="It is your turn" [claims]="yours()" />
+      <orders-claims-group
+        heading="Somebody else is busy"
+        [claims]="others()"
+      />
+      <orders-claims-group heading="Done" [claims]="closed.value().items" />
+      @if (!open.value().total && !closed.value().total) {
+        <core-list-empty
+          icon="shield"
+          heading="You have no claims. Good"
+          hint="When something is missing or broken, report it here. Your money is safe until it is solved."
+        />
+      }
+      <core-list-pages
+        [count]="address.pageCount(closed.value().total)"
+        [page]="address.page()"
+        (pageChange)="address.show({ page: $event })"
+      />
+    } @else if (open.error() || closed.error()) {
+      <core-error-message
+        message="We couldn’t load the claims"
+        (retry)="again()"
+      />
+    } @else {
+      <entity-claim-skeleton like="card" [count]="3" />
+    }
+  </ng-template>
+</core-page-layout>
