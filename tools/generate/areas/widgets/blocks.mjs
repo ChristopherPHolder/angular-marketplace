@@ -1,14 +1,18 @@
 /** The blocks for any page: `<domain>/<widget>`, one file per domain. */
 import { BANNERS } from './blocks-banners.mjs';
+import { CALLS_TO_ACTION } from './blocks-calls-to-action.mjs';
 import { HEROES } from './blocks-heroes.mjs';
 import { LISTINGS } from './blocks-listings.mjs';
+import { MEDIA } from './blocks-media.mjs';
 import { SHOWCASES } from './blocks-showcases.mjs';
 import { TEXT } from './blocks-text.mjs';
 
 const DOMAINS = {
   banners: BANNERS,
+  'calls-to-action': CALLS_TO_ACTION,
   heroes: HEROES,
   listings: LISTINGS,
+  media: MEDIA,
   showcases: SHOWCASES,
   text: TEXT,
 };

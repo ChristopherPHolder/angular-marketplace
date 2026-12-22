@@ -1,0 +1,47 @@
+<div class="about">
+  <a
+    coreMarketLink="studio/catalog/listing-type"
+    [marketLinkParams]="{ kindName: kind().name }"
+    >{{ kind().label | text }}</a
+  >
+  <small
+    >{{ '{count} questions' | text: { count: kind().attributes.length } }} ·
+    {{ filters() }}</small
+  >
+</div>
+<p>
+  @if (listings() === undefined) {
+    <ds-skeleton width="6rem" />
+  } @else if (listings()) {
+    {{ '{count} listings' | text: { count: listings() ?? 0 } }}
+  } @else {
+    {{ 'No listings so far' | text }}
+  }
+</p>
+@if (!locked()) {
+  <div class="actions">
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      size="small"
+      [attr.aria-label]="'Copy {kind}' | text: { kind: kind().label }"
+      (click)="copied.emit()"
+    >
+      {{ 'Copy' | text }}
+    </button>
+    <!-- Listings without a kind would lose everything they say. -->
+    @if (listings() === 0) {
+      <button
+        dsButton
+        type="button"
+        variant="ghost"
+        size="small"
+        [attr.aria-label]="'Remove {kind}' | text: { kind: kind().label }"
+        (click)="removed.emit()"
+      >
+        {{ 'Remove' | text }}
+      </button>
+    }
+  </div>
+}

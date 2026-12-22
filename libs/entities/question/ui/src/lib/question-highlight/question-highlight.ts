@@ -3,7 +3,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Question } from '@marketplace/entities/question/model';
 
-/** What people look for in a question. Cards, headers and hover cards share it. */
+/** What people look for in a question. Every larger view has it in it. */
 @Component({
   selector: 'entity-question-highlight',
   imports: [Icon, TextPipe],

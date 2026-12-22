@@ -135,6 +135,7 @@ export const widgets: readonly WidgetDefinition[] = [
       ],
       listings: ['listing-carousel', 'listing-grid'],
       showcases: ['brand-wall', 'lookbook', 'seller-grid', 'video-reel'],
+      media: ['image-block', 'gallery-block', 'video-block', 'audio-block'],
       text: [
         'rich-text',
         'quote',
@@ -143,6 +144,7 @@ export const widgets: readonly WidgetDefinition[] = [
         'text-table',
         'contents-list',
       ],
+      'calls-to-action': ['button-row', 'contact-card', 'download-card'],
     },
     () => import('./widgets/blocks').then((m) => m.loads),
   ),
@@ -153,6 +155,7 @@ export const widgets: readonly WidgetDefinition[] = [
       themes: ['theme-preview'],
       layouts: ['layout-preview', 'screen-size-preview'],
       'widget-library': ['widget-picker'],
+      catalog: ['kind-preview', 'catalog-gaps'],
       texts: ['missing-translations'],
       publishing: ['unpublished-changes'],
       modules: ['module-status'],

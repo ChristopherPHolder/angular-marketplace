@@ -1,12 +1,14 @@
 import { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { HttpError } from '../http/http-error';
 import { Body, anyObject, openObject } from '../http/schemas';
+import { OpenMarket } from '../markets/open-market';
 import { Domain, domains } from '../registry/domains';
 import {
   Visitor,
   requirePermission,
   requireSignedIn,
 } from '../session/visitor';
+import { FIRST_ROWS } from './first-rows';
 
 const DOMAINS: ReadonlyMap<string, Domain> = new Map(
   domains.map((domain) => [domain.module, domain]),
@@ -20,20 +22,32 @@ interface Address {
 
 /** The people who run a market work on the same settings. */
 const FOR_STAFF = ['studio', 'analytics', 'operations', 'platform'];
+/** What the server knows itself. Nobody can change it, whatever they may do. */
+const WRITTEN_BY_THE_SERVER: Readonly<
+  Record<string, (market: OpenMarket) => readonly object[]>
+> = {
+  'operations/audit/audit-log': ({ audit }) => audit.lines,
+  'operations/support-access/access-log': ({ audit }) => audit.looks,
+  'operations/system/service-status': () => [],
+  'operations/system/background-jobs': () => [],
+};
 /** People and pages together. What was saved longest ago goes first. */
 const MOST = 2000;
 
 /**
  * `/settings/:area/:domain/:page` of one market, in memory. Whose they are
  * depends on the page: everybody's who runs the market, a seller's, or one
- * person's.
+ * person's. A list starts with its first rows, until somebody changes it.
  */
 export const settingsRoutes: FastifyPluginAsync = async (app) => {
   const saved = new Map<string, Body>();
   const keyOf = (request: FastifyRequest<{ Params: Address }>) => {
     const { market, params, visitor } = request;
-    const page = `${params.area}/${params.domain}/${params.page}`;
-    return [market.configuration.market, page, ownerOf(params, visitor)].join();
+    return [
+      market.configuration.market,
+      pathOf(params),
+      ownerOf(params, visitor),
+    ].join();
   };
 
   app.get<{ Params: Address }>(
@@ -43,7 +57,9 @@ export const settingsRoutes: FastifyPluginAsync = async (app) => {
         requireAccess(visitor, domainOf(params), 'view'),
       schema: { response: { 200: anyObject } },
     },
-    async (request) => saved.get(keyOf(request)) ?? {},
+    async (request) =>
+      saved.get(keyOf(request)) ??
+      startOf(pathOf(request.params), request.market),
   );
 
   app.put<{ Params: Address; Body: Body }>(
@@ -55,11 +71,18 @@ export const settingsRoutes: FastifyPluginAsync = async (app) => {
       schema: { body: openObject, response: { 200: anyObject } },
     },
     async (request) => {
+      const { market, params, visitor } = request;
+      if (Object.hasOwn(WRITTEN_BY_THE_SERVER, pathOf(params))) {
+        throw new HttpError(403, 'Nobody can change this');
+      }
       const key = keyOf(request);
       saved.delete(key);
       saved.set(key, request.body);
       const [oldest] = saved.keys();
       if (saved.size > MOST) saved.delete(oldest);
+      if (FOR_STAFF.includes(params.area)) {
+        market.audit.add(visitor, 'Changed the settings', titleOf(params.page));
+      }
       return request.body;
     },
   );
@@ -73,6 +96,18 @@ function requireAccess(
 ): void {
   if (domain.access === 'permission') requirePermission(visitor, domain[to]);
   else requireSignedIn(visitor);
+}
+
+const pathOf = ({ area, domain, page }: Address) => `${area}/${domain}/${page}`;
+
+/** `reply-templates` → `Reply templates` */
+const titleOf = (page: string) =>
+  page.charAt(0).toUpperCase() + page.slice(1).replaceAll('-', ' ');
+
+function startOf(page: string, market: OpenMarket): Body {
+  const first = FIRST_ROWS[page];
+  const written = WRITTEN_BY_THE_SERVER[page]?.(market) ?? [];
+  return first ? { rows: [...written, ...first] } : {};
 }
 
 function ownerOf(address: Address, visitor: Visitor): string {

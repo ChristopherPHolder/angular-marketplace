@@ -1,0 +1,16 @@
+{
+  "name": "@marketplace/studio/catalog/widget-kind-preview",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/catalog/ui": "0.0.1",
+    "@marketplace/core/catalog/util": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/design-system/empty-state": "0.0.1",
+    "@marketplace/design-system/tabs": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1",
+    "@marketplace/studio/catalog/data-access": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

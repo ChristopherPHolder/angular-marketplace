@@ -1,0 +1,67 @@
+<core-page-layout page="studio/catalog/attributes"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Questions of all kinds"
+      intro="Everything any kind of listing asks. A filter works across kinds only when all of them ask in the same way." /><studio-draft-editor
+      [editing]="editing"
+      [ready]="store.isReady()"
+      ><ng-template>
+        <div class="tools">
+          <ds-search-field
+            [label]="'Search the questions' | text"
+            [clearLabel]="'Clear' | text"
+            [(value)]="wanted"
+          />
+          @if (conflicts()) {
+            <ds-checkbox [(checked)]="onlyConflicts">{{
+              'Only where kinds disagree ({count})'
+                | text: { count: conflicts() }
+            }}</ds-checkbox>
+          }
+        </div>
+        <ul role="list">
+          @for (use of found(); track use.name) {
+            <li>
+              <div>
+                <strong>{{ use.label | text }}</strong>
+                <studio-attribute-traits
+                  [attribute]="use.askedBy[0].attribute"
+                  [type]="store.labelOf(use.askedBy[0].attribute.type)"
+                />
+              </div>
+              @if (use.differences.length) {
+                <details>
+                  <summary>
+                    {{
+                      '{count} kinds ask it in different ways'
+                        | text: { count: use.askedBy.length }
+                    }}
+                  </summary>
+                  <studio-attribute-comparison
+                    [use]="use"
+                    [locked]="!editing.canManage()"
+                    (unified)="store.unify($event)"
+                  />
+                </details>
+              } @else {
+                <p>
+                  @for (one of use.askedBy; track one.kind.name) {
+                    <a
+                      coreMarketLink="studio/catalog/listing-type"
+                      [marketLinkParams]="{ kindName: one.kind.name }"
+                      >{{ one.kind.label | text }}</a
+                    >
+                  }
+                </p>
+              }
+            </li>
+          } @empty {
+            <li>
+              <ds-empty-state
+                icon="search"
+                [heading]="'Nobody asks that yet' | text"
+              />
+            </li>
+          }
+        </ul> </ng-template></studio-draft-editor></ng-template
+></core-page-layout>

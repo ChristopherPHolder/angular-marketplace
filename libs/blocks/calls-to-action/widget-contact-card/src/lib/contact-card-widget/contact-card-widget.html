@@ -1,0 +1,37 @@
+<div class="card">
+  @if (options.name) {
+    <div class="who">
+      <ds-avatar size="huge" [name]="options.name" [image]="options.picture" />
+      <div>
+        <b>{{ options.name }}</b>
+        @if (options.about) {
+          <span>{{ options.about | text }}</span>
+        }
+      </div>
+    </div>
+  } @else {
+    <ds-icon class="sign" name="message" [size]="40" />
+  }
+  <div class="words">
+    <blocks-block-heading [heading]="options.title" [text]="options.text" />
+    <ul>
+      @if (options.phone; as phone) {
+        <li>
+          <ds-icon name="phone" />
+          <a [href]="'tel:' + phone.replaceAll(' ', '')">{{ phone }}</a>
+        </li>
+      }
+      @if (options.email; as email) {
+        <li>
+          <ds-icon name="mail" /> <a [href]="'mailto:' + email">{{ email }}</a>
+        </li>
+      }
+      @if (options.hours) {
+        <li><ds-icon name="clock" /> {{ options.hours | text }}</li>
+      }
+    </ul>
+    @if (options.label && options.link) {
+      <a dsButton [coreMarketLink]="options.link">{{ options.label | text }}</a>
+    }
+  </div>
+</div>

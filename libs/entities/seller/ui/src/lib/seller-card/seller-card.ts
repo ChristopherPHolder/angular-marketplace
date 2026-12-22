@@ -3,7 +3,6 @@ import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Avatar } from '@marketplace/design-system/avatar';
 import { Card, CardLink } from '@marketplace/design-system/card';
 import { Seller } from '@marketplace/entities/seller/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { SellerHighlight } from '../seller-highlight/seller-highlight';

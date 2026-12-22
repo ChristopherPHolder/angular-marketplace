@@ -6,16 +6,16 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 | Where                              | Components | How it is counted                                                                                |
 | ---------------------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
-| Pages                              |      4,929 | 650 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs                     |        601 | 97 of the 489 widgets have several designs to choose from, the others have one                   |
-| Widget loading states and settings |        978 | One of each per widget                                                                           |
-| Shared parts of domains            |        996 | 3 per domain                                                                                     |
+| Pages                              |      6,610 | 874 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
+| Widget designs                     |        650 | 96 of the 539 widgets have several designs to choose from, the others have one                   |
+| Widget loading states and settings |      1,078 | One of each per widget                                                                           |
+| Shared parts of domains            |      1,293 | 3 per domain                                                                                     |
 | Fields                             |        238 | 34 types, shown in 7 places                                                                      |
 | Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                            |
-| Entities                           |        236 | 3 views each, and more where a page shows them                                                   |
+| Entities                           |        306 | 3 views each, and more where a page shows them                                                   |
 | Design system                      |        246 | 82 components with 2 inner parts each                                                            |
 | Core                               |        107 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**                          |  **8,469** |                                                                                                  |
+| **Total**                          | **10,666** |                                                                                                  |
 
 <!-- /map -->
 
@@ -113,18 +113,18 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | Family     | What it is for                                | Designs to choose from | Widgets |
 | ---------- | --------------------------------------------- | ---------------------- | ------: |
 | collection | several things of one kind                    | rows, carousel         |      28 |
-| spotlight  | one thing worth a closer look                 | one                    |      11 |
+| spotlight  | one thing worth a closer look                 | one                    |       9 |
 | progress   | something of your own, and how far it is      | one                    |      18 |
 | stat       | a number, and how it moves                    | one                    |      12 |
 | chart      | numbers over time                             | one                    |      16 |
-| ranking    | who or what comes first                       | one                    |      13 |
+| ranking    | who or what comes first                       | one                    |      12 |
 | counter    | how much waits for somebody                   | one                    |       4 |
-| goal       | how far it is to the end                      | one                    |       7 |
+| goal       | how far it is to the end                      | one                    |       6 |
 | match      | a score, and what it is made of               | one                    |       5 |
 | scale      | where something stands on a scale             | steps, dial            |      11 |
-| form       | a question to somebody, or a wish             | one                    |      15 |
+| form       | a question to somebody, or a wish             | one                    |      13 |
 | check      | type something in, and get an answer          | one                    |      11 |
-| calculator | numbers to play with, and what they come to   | one                    |      11 |
+| calculator | numbers to play with, and what they come to   | one                    |      12 |
 | finder     | a few questions that end in advice            | one                    |       3 |
 | builder    | parts to choose, and their price together     | one                    |       2 |
 | plans      | a few offers beside each other                | columns, table         |       7 |
@@ -152,7 +152,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 
 ## Blocks
 
-Sections that fit on any page: 15 groups, 57 blocks and 42 designs.
+Sections that fit on any page: 15 groups, 55 blocks and 40 designs.
 
 | Widget                      | From                  | Designs                       |
 | --------------------------- | --------------------- | ----------------------------- |
@@ -166,7 +166,6 @@ Sections that fit on any page: 15 groups, 57 blocks and 42 designs.
 | lookbook                    | `blocks/showcases`    | hotspots, collage             |
 | video reel                  | `blocks/showcases`    | vertical, horizontal          |
 | gallery block               | `blocks/media`        | mosaic, strip                 |
-| video block                 | `blocks/media`        | player, background            |
 | testimonials                | `blocks/social-proof` | wall, single                  |
 | quote                       | `blocks/text`         | large, with portrait          |
 | questions and answers block | `blocks/text`         | accordion, two columns        |

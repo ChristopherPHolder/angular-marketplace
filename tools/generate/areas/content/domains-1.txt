@@ -144,32 +144,24 @@ sign a contract | ask | Sign the contract | Signed. Both of you get a copy by e-
   Check: I have read the contract!~yes; Something that should be added~long
   Sign: Your full name!; Place!; Day!~date
 # purchase/taxes | - | | What the state gets.
-# orders/overview | order | cancelled | Everything somebody bought, at a glance.
+# orders/overview | order | | Everything somebody bought, at a glance.
 my purchases | What is on its way, and what needs you.
 # orders/protection | order | | What happens when something goes wrong.
 buyer protection | We hold your payment until you have what you ordered.
   * What is covered: It didn't arrive, it is damaged, or it isn't what the listing said.
   * What isn't: You paid outside this market, or you changed your mind after thirty days.
   * How long: Thirty days from the day it arrived. For vehicles and machines, fourteen.
-# orders/history | order | paid,cancelled | What somebody ordered so far.
+# orders/history | order | delivered | What somebody ordered so far.
 orders | Everything you ordered, with the newest on top.
 order | What you ordered, where it is, and what you paid.
-buy again | ask | Put it in my bag | It is in your bag. | The same things, at today's prices.
-  Again: Everything in the same amount~yes; What should be different?~long
+buy again status=delivered | What you liked once, at today's price.
 # orders/delivery | shipment | | Where a parcel is.
 track delivery | Where it is now, and when it will be with you.
 delivery preferences | settings | Save | Saved for all your deliveries. | Where the driver may leave it when you are out.
   At home: Leave it with~choice A neighbour/The shop around the corner/Nobody; A safe place; Ring the bell~yes
   Times: Best day~choice Weekdays/Saturday/Any day; Not before~time
-# orders/pickup | shipment | | Picking it up instead.
-arrange a pickup | ask | Book the pickup | Booked. Bring the code from the e-mail. | Choose a place and a time. Your order waits there for seven days.
-  Where: Place!~choice Harbour Street 12/Station Square/Mill Lane depot; Somebody else picks it up~yes; Their name
-  When: Day!~date; Time!~time
-# orders/returns | order | returned | Sending something back.
-start a return | ask | Ask for the return | The seller knows. The label is in your e-mail. | You have thirty days, and don't have to say why. It helps the seller if you do.
-  What: Reason!~choice Doesn't fit/Damaged/Not as described/Changed my mind; What happened?~long; Opened or used~yes
-  How: How does it go back?!~choice Drop it at a shop/Have it picked up; What do you want instead?!~choice My money/Another one/Store credit
-return | How far your return is.
+# orders/returns | claim | | Sending something back.
+start a return | +claim | Ask for the return | The seller knows. They have three days to answer. | You have thirty days, and don't have to say why. It helps the seller if you do.
 return label | Print it, or show the code at the counter.
 # orders/refunds | payment | | Getting money back.
 refunds | What comes back to you, and when.
@@ -178,13 +170,13 @@ refund | How much, where to, and when it arrives.
 claims | What you reported, and where it stands.
 open a claim | +claim | Send the claim | We told the seller. They have three days to answer. | Tell us what went wrong. We read both sides before we decide.
 claim | What both sides said, and what we decided.
-# orders/cancellations | order | cancelled | Stopping an order in time.
-cancel an order | ask | Cancel the order | Cancelled. You get your money back within five days. | You can cancel until the seller has sent it.
+# orders/cancellations | order | | Stopping an order in time.
+cancel an order | ask | Cancel the order | Cancelled. If you paid already, your money is on its way back. | You can cancel until the seller has sent it.
   Why: Reason!~choice Ordered by mistake/Found it cheaper/It takes too long/Another reason; Anything the seller should know?~long
 # orders/invoices | invoice | | What belongs in the books.
 invoices | For your books. Download them one by one, or all together.
 invoice | What was bought, with the tax shown.
-# orders/handover | order | delivered | Handing over something large in person.
+# orders/handover | order | | Handing over something large in person.
 handover checklist | ask | We agree | Both of you have a copy. The payment goes to the seller now. | Go through it together, before the keys change hands.
   Look at it: It is what the listing said!~yes; It works as it should!~yes; Marks or damage~long
   Papers: All papers are here!~yes; Number of keys~number 0-10; Meter reading~number 0-10000000
@@ -193,9 +185,6 @@ transfer of ownership | ask | Send the transfer | Sent. The office needs about t
   Handover: Day of the handover!~date; Registration number!
 # orders/warranties | order | | What is still covered.
 warranties status=delivered | What is still covered, and for how long.
-warranty claim | ask | Send the claim | We passed it on. You hear from the maker within five days. | Have the receipt at hand. Ours counts.
-  What broke: What doesn't work?!~long; Since when?!~date; Has anybody tried to repair it?~yes
-  What next: What would you like?~choice Repair/Another one/My money
 # selling/overview | order | preparing,ready,shipped | A seller's day.
 seller home | What needs you today, and how it is going.
   * This week: Listings with six pictures or more sell twice as fast. Yours have four on average.
@@ -352,14 +341,7 @@ create a campaign | +campaign | Send it for review | Sent. We look at it within 
 boost a listing | ask | Boost it | It moves up within the hour. | Moves your listing to the top of matching searches.
   How: For how many days!~number 1-30; Spend per day!~number 1-500
   Where: Where!~choice Search/Similar listings/Both; Stop when it is sold~yes
-# advertising/audiences | campaign | | Who should see an ad.
-audiences | rows Name; People~number; Who they are; Updated~date | Groups you can show your ads to.
-  Weekend cooks | 18200 | Looked at kitchens twice this month | 2026-03-08
-  Came back | 960 | Bought from you before | 2026-03-09
-  Close by | 41000 | Within twenty kilometres | 2026-03-02
-audience | Who they are, and what they answered to.
 # advertising/creatives | campaign | | What an ad looks like.
-ad creatives | Pictures and words, with how they did.
 creative editor | settings | Save the ad | Saved as a draft. | One picture, one sentence, one button.
   Words: Headline!; Text~long; Button~choice Have a look/Buy now/Ask the seller
   Picture: Address of the picture!~link; What it shows!
@@ -367,7 +349,3 @@ creative editor | settings | Save the ad | Saved as a draft. | One picture, one 
 budgets | How much is left, and how long it lasts.
 # advertising/reports | campaign | | Whether ads were worth it.
 ad report | What you spent, and what came back.
-report builder | settings | Save the report | Saved. You find it under your reports. | Choose the numbers and the days.
-  Report: Name!; Numbers!~choices Views/Clicks/Sales/Cost; Split by~choice Day/Campaign/Place
-  Send: Send it every~choice Week/Month/Never; To~email
-# advertising/display | campaign | | Ads that are pictures.

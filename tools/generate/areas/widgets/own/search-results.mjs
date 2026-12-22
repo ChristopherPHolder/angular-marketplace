@@ -160,7 +160,7 @@ export function resultGrid(at) {
     designs: drawn(at, {
       'small tiles': { view: 'minimal-card' },
       'large tiles': { view: 'card' },
-      masonry: { view: 'hover-card' },
+      masonry: { view: 'minimal-card' },
     }),
     proof: { text: '/Harbour loft/' },
     tests: [counted(at), more(at), hidden(at), retried(at)],
@@ -177,7 +177,7 @@ export function resultGallery(at) {
     skeleton: 'picture',
     designs: drawn(at, {
       'swipe deck': { view: 'overlay-card' },
-      wall: { view: 'hover-card' },
+      wall: { view: 'overlay-card' },
     }),
     proof: { text: '/Harbour loft/' },
     tests: [

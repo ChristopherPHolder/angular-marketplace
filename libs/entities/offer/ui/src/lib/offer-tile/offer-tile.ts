@@ -3,7 +3,6 @@ import { MoneyPipe } from '@marketplace/core/localization/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
 import { Offer } from '@marketplace/entities/offer/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { OfferTitlePipe } from '../offer-title-pipe';

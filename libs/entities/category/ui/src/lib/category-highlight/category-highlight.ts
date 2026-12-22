@@ -3,7 +3,7 @@ import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Category } from '@marketplace/entities/category/model';
 
-/** What people look for in a category. Cards, headers and hover cards share it. */
+/** What people look for in a category. Every larger view has it in it. */
 @Component({
   selector: 'entity-category-highlight',
   imports: [Icon, NumberPipe, TextPipe],

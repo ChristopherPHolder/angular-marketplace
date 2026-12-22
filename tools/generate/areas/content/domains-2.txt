@@ -1,21 +1,22 @@
+# services/overview | quote | accepted,declined | Everything around what you buy.
+my services | What you asked for, what we offer, and what comes next.
+service offer | What is in it, what it costs, and until when it holds.
 # services/finance | quote | accepted,declined | Paying over time.
 finance calculator | ask | Work it out | This is what it costs each month. | See what it costs a month before you decide.
-  Loan: Price!~number 100-1000000; Down payment~number 0-1000000; Months!~number 6-120
-  Terms: A last large payment~yes; My income each month~number 0-100000
+  Loan: Price!~number 100-1000000; Down payment~number 0-1000000; Months!~number 6-420
 finance application | ask | Send the application | We ask three banks and answer within a day. | One form for three banks. Asking doesn't change your score.
   You: Full name!; Date of birth!~date; Address!; Living there since~date
   Income: Work!~choice Employed/Self-employed/Retired/Studying; Income each month!~number 0-100000; Rent or mortgage~number 0-100000
-  Loan: Amount!~number 500-500000; Months!~number 6-120; You may ask the credit office!~yes
-my finance kind=loan | What you asked for, and what the banks said.
+  Loan: Amount!~number 500-1000000; Months!~number 6-420; You may ask the credit office!~yes
+my loan | What is paid, what is left, and what paying more would change.
 # services/insurance | quote | accepted,declined | Covering what somebody buys.
 insurance quote | ask | Show the price | Here is your price. It holds for thirty days. | Four questions, no phone call.
-  What: What do you want to cover?!~choice A vehicle/A home/A device/A trip; What is it worth?!~number 50-5000000
-  You: Year of birth!~number 1920-2010; Postal code!; Claims in the last three years~number 0-20
-compare cover kind=insurance | What each one covers, and what it leaves out.
-my policies status=accepted | What you are covered for.
-# services/inspections | booking | confirmed,cancelled | Having somebody look at it first.
+  Cover: What do you want to cover?!~choice A vehicle/A home/A device/A trip; What is it worth?!~number 50-5000000; Claims in the last three years~number 0-20; What you pay yourself each time~number 0-5000
+my policies kind=insurance | What you are covered for, and what we offered you.
+# services/inspections | booking | cancelled | Having somebody look at it first.
 book an inspection | +booking | Book the inspector | Booked. You get the report the same day. | Somebody who knows goes and looks, so you don't have to.
-inspection report | What the inspector saw, tested and measured.
+my inspections kind=appointment | Who looks at what, and when.
+inspection | When the inspector goes, where, and what they look at.
 # services/transport | quote | accepted,declined | Getting something large home.
 transport quote | ask | Show the price | Here are three prices. | For everything that doesn't fit in a parcel.
   Way: From!; To!; Day~date
@@ -23,22 +24,20 @@ transport quote | ask | Show the price | Here are three prices. | For everything
 book transport | ask | Book it | Booked. The driver calls you the evening before. | The driver calls the evening before.
   When: Day!~date; Time~choice Morning/Afternoon/Evening
   Who: Person at the start!; Their phone!~phone; Person at the end!; Phone there!~phone
+my transports kind=transport | What is on its way, and what you asked about.
 # services/valuation | quote | | What something is worth.
-value my item | ask | Show me the value | This is what similar ones went for. | An honest number, from what was really paid.
-  What: What is it?!; Year or age; Condition!~choice Like new/Good/Used/Needs work
-  More: Something special about it~long; I want to sell it soon~yes
-valuation | What it is worth, and how we got there.
-# services/paperwork | order | | Forms, offices and stamps.
+value my item | ask | Show me the value | This is what similar ones cost here. | An honest range, from what similar ones cost here.
+  What: What is it?!; Condition!~choice Like new/Good/Used/Needs work; I want to sell it soon~yes
+# services/paperwork | quote | accepted,declined | Forms, offices and stamps.
 paperwork help | We fill in the forms, and stand in the line.
   * What we need: A copy of your identity card and the sales contract. Photos are fine.
   * How long it takes: Three working days for vehicles, two weeks for homes.
-paperwork order | How far the office is.
-# services/rentals | booking | confirmed,completed,cancelled | Borrowing for money.
+order paperwork | ask | Order it | We have it. You hear from us within a day. | Say what it is about, and we do the rest.
+  What: What do you need?!~choice Register it/Change the owner/Take it off the register/Papers for abroad; Number or address on the papers!; Full name!; By when~date
+my paperwork kind=paperwork | How far the office is.
+# services/rentals | booking | cancelled | Borrowing for money.
 rentals kind=reservation | What you rent, and when it goes back.
 rental booking | When to pick it up, and when to bring it back.
-# services/providers | seller | | People who help with a purchase.
-provider directory kind=professional | Inspectors, drivers and fitters we have worked with.
-provider | What they do, and what others say.
 # account/access | user | | Getting in.
 sign in | ask | Sign in | Welcome back. | Good to see you again.
   Account: E-mail!~email; Password!~password; Keep me signed in~yes
@@ -217,12 +216,6 @@ menus | rows Menu; Where; Links~number; Changed~date | The menus of this market.
 menu editor | settings | Save the menu | Saved as a change. | One line for each link. Put the most important ones first.
   Menu: Name!; Where~choice Top/Bottom/Side; Links~long
   Look: Look~choice Words/Words and icons/With pictures; Open on hover~yes
-# studio/content | guide | published,archived | Words and pictures that aren't listings.
-guides | What is written, and what is waiting.
-guide editor | +guide | Save the guide | Saved. Publish it when it is ready. | Short sentences, one idea in each.
-banners | rows Banner; Where; From~date; Until~date | What is announced, where and until when.
-  Spring sale | Home | 2026-03-20 | 2026-04-05
-  New: pickup points | Checkout | 2026-03-01 | 2026-03-31
 # studio/texts | market | | Every word of the interface.
 texts | rows English; Instead; Changed~date | Say it in your own words.
   Add to bag | Take it home | 2026-02-11
@@ -231,9 +224,6 @@ translations | rows Language; Done; Missing~number | How far each language is.
   German | 100% | 0
   French | 96% | 71
   Dutch | 61% | 702
-# studio/media-library | media-asset | archived,ready | Pictures and files for pages.
-media | Every picture, video and file of this market.
-media details | What it shows, and where it is used.
 # studio/broadcasts | notification | archived | Messages to many.
 broadcasts | What you sent, and who read it.
 create a broadcast | +notification | Send it | It goes out in ten minutes. Until then you can stop it. | Say one thing, and say why it matters today.
@@ -330,7 +320,6 @@ interaction settings | settings | Save | Saved as a change. | What happens when 
 market health | The six numbers that say whether a market is well.
 # analytics/sales | metric | | What is sold on a market.
 market sales | What was sold, and what you earned from it.
-sales by category | Which categories carry the market.
 # analytics/acquisition | metric | | Where people come from.
 acquisition | Where new people come from, and what they cost.
 acquisition channel | How this channel does.
@@ -339,11 +328,6 @@ funnels | rows Funnel; Steps~number; Get through; Changed~date | The ways throug
   Search to order | 5 | 2.8% | 2026-03-01
   First listing | 4 | 41% | 2026-02-12
 funnel | Where people go on, and where they leave.
-# analytics/journeys | metric | | The ways people really take.
-buyer journeys | rows Journey; People~number; Days~number; Bought | The ways people really take.
-  Search, compare, buy | 8120 | 4 | 6.1%
-  Ad, listing, gone | 14100 | 1 | 0.4%
-journey | From the first visit to the order.
 # analytics/search-quality | metric | | Whether people find things.
 search quality | How often people find what they typed.
 searches without results | rows Typed; Times~number; Try | People wanted this, and got nothing.
@@ -351,20 +335,14 @@ searches without results | rows Typed; Times~number; Try | People wanted this, a
   second hand cot | 144 | Add a category
 # analytics/supply | metric | | Whether there is enough of everything.
 supply and demand | What people look for, and what there is.
-category gaps @category | Where people look and find too little.
 # analytics/cohorts | metric | | Who stays.
 cohorts | rows Joined; People~number; After a month; After three months | Who came back after a week, a month and a quarter.
   January | 2140 | 38% | 24%
   December | 3010 | 31% | 19%
-segment | A group of people, and what they do.
 # analytics/seller-performance | metric | | How sellers are doing.
 seller performance | Who sells, who answers, and who needs help.
-compare sellers @seller status=active | Side by side, by what matters to buyers.
 # analytics/widget-performance | metric | | What each part of a page brings.
 widget performance | Which widgets people see, use and buy from.
-compare layouts | rows Layout; Seen~number; Used; Sales~number | The same page, laid out differently.
-  Buy box at the side | 18200 | 14% | 412
-  Buy box below | 17900 | 11% | 366
 # analytics/service-quality | metric | | How well people are looked after.
 quality of service | How fast we answer, and how often we solve it.
 # analytics/dashboards | metric | | Numbers on one page.
@@ -375,14 +353,6 @@ dashboard | Your numbers, on one page.
 dashboard editor | settings | Save the dashboard | Saved. | Up to twelve numbers. Fewer are read more often.
   Dashboard: Name!; Numbers!~choices Sales/Visitors/New sellers/Open claims/Answer time; Compare with~choice The time before/Last year/Nothing
   Share: Share with~choice Only me/The team/Everyone
-# analytics/reports | metric | | Numbers on paper.
-reports | rows Report; Made~date; Pages~number; By | Reports you and others made.
-  Quarter in numbers | 2026-03-04 | 12 | Ada Field
-  Sellers at risk | 2026-02-28 | 3 | Milo Brandt
-report builder | settings | Save the report | Saved. You find it under your reports. | Choose numbers, days and how to split them.
-  Report: Name!; Numbers!~choices Sales/Visitors/Revenue/Claims; Split by~choice Day/Week/Category
-scheduled reports | rows Report; Every; Goes to; Next~date | Reports that send themselves.
-  Quarter in numbers | Quarter | board@harbour.example | 2026-04-01
 # operations/moderation | listing | live,rejected,review | Looking at listings before others do.
 review queue status=review | The oldest first. Most take less than a minute.
 listing review | Read it, look at the pictures, then decide.
@@ -397,9 +367,7 @@ fraud alerts | Payments that look odd. Most are fine.
 fraud case | Why we stopped it, and what else we know.
 # operations/support-desk | case | open,waiting,solved,closed | Helping people.
 case queue | Whoever waits longest comes first.
-answer a case | ask | Send the answer | Sent. The case waits for the other side. | Say what you did first, then why.
-  Answer: Your answer!~long; Use a template~choice None/Where is my order/How to return/When is my payout
-  After: Then it is~choice Waiting for them/Solved; Only for the team~long
+case | What they wrote, what we answered, and what comes next.
 reply templates | rows Name; Topic; Used~number; Changed~date | Good answers, ready to use.
   Where is my order | Orders | 812 | 2026-02-01
   How to return | Returns | 540 | 2026-01-14
@@ -413,7 +381,6 @@ roles | rows Role; People~number; May see; May change | What each role may do. G
   Finance | 3 | Payments, payouts | Refunds up to 500
   Administrator | 2 | Everything | Everything
 role | What this role may do, and who has it.
-access review role=staff | Does everyone still need what they have?
 # operations/support-access | user | | Seeing what a person sees.
 request access to an account | ask | Ask for access | We asked them. You get a message once they agree. | They see who looked, when and why.
   Whose: Their e-mail!~email; Number of the case!
@@ -429,7 +396,6 @@ order lookup | Find any order by its number, buyer or seller.
 order record | Everything about it, for the team.
 # operations/payment-admin | payment | paid,refunded,cancelled | Looking into payments.
 payment lookup | Find any payment by its reference.
-refunds to approve status=disputed | Large refunds need a second person.
 # operations/verification-queue | user | active,blocked | Checking who people are.
 identity queue status=invited | People who sent us their document.
 identity review | Compare the card, the photo and the name.
@@ -457,32 +423,15 @@ packages | rows Package; Markets~number; Listings~number; Per month~number | Wha
   Growth | 5 | 100000 | 1200
   Enterprise | 50 | 5000000 | 6500
 package | What is in it, and who has it.
-# platform/blueprints | market | | Markets to start from.
-blueprints | rows Blueprint; For; Modules~number; Used by~number | A finished market, ready to change.
-  Wheels | Cars, vans and motorcycles | 24 | 11
-  Keys | Homes to buy and rent | 19 | 7
-  Wardrobe | Clothes and shoes | 21 | 16
-blueprint editor | settings | Save the blueprint | Saved. New markets start with it. | What a new market has on its first day.
-  Blueprint: Name!; Made for~long; Modules!~choices Auctions/Offers/Community/Insights/Advertising
-  Defaults: Theme~choice Harbour/Orchard/Ledger; Currency~choice Euro/Pound/Dollar
 # platform/source-catalog | source-connection | | Systems a market can connect.
 available sources | rows Source; Gives; Markets~number; Since~date | What a market can get its things from.
   Larder | Orders and customers | 41 | 2025-03-01
   Stockroom | Listings and prices | 88 | 2025-01-10
   Quill | Guides and texts | 23 | 2025-06-05
-source details | What it gives, and what it needs.
 # platform/releases | market | | New versions.
 releases | rows Version; From~date; What is new; Markets~number | What we shipped, and who has it.
   14.2 | 2026-03-02 | Pickup points | 61
   14.1 | 2026-02-03 | Faster search | 97
-upgrade check | ask | Check the upgrade | Nothing in the way. You can upgrade tonight. | We look for what would change before anything does.
-  Which: Version!~choice 14.2/14.1; Markets!~choices Wheels/Keys/Wardrobe; Also check own texts~yes
-# platform/usage | client | | How much clients use.
-usage by client | Who is close to the edge of their package.
-limits | rows What; Starter~number; Growth~number; Enterprise~number | How much each package allows.
-  Requests a second | 20 | 200 | 2000
-  Pictures | 20000 | 500000 | 20000000
-  Team members | 3 | 25 | 500
 # platform/billing | invoice | paid,cancelled | What clients owe.
 client bills | Every bill, with the ones that are late on top.
 client bill | What was used, and what it costs.
@@ -490,4 +439,3 @@ client bill | What was used, and what it costs.
 incidents | rows What; Since~date; Hit~number; State | What went wrong, and what we did.
   Pictures load slowly | 2026-03-09 | 3 | Working on it
   Search answered late | 2026-02-22 | 12 | Solved
-incident | What happened, when, and what we changed.

@@ -2,8 +2,11 @@ import { Words } from '../words';
 
 /** What only `blocks` says, in German. */
 export const blocks: Words = {
+  'A few pages to read later, or to print.':
+    'Ein paar Seiten zum späteren Lesen oder Ausdrucken.',
   'A reward with your order': 'Ein Dankeschön zu Ihrer Bestellung',
   'Ask about it': 'Nachfragen',
+  'Ask whatever you want to know.': 'Fragen Sie alles, was Sie wissen möchten.',
   'Bought here, repaired here, passed on here.':
     'Hier gekauft, hier repariert, hier weitergegeben.',
   'Can I ask something before I decide?':
@@ -25,38 +28,52 @@ export const blocks: Words = {
   'Find your next favourite': 'Finden Sie Ihr nächstes Lieblingsstück',
   'For Android': 'Für Android',
   'For iPhone and iPad': 'Für iPhone und iPad',
+  'Get help': 'Hilfe holen',
   'Good things deserve a second look.':
     'Gute Dinge verdienen einen zweiten Blick.',
   'Have a closer look': 'Genauer ansehen',
+  'Have a look inside': 'Werfen Sie einen Blick hinein',
   Highlights: 'Höhepunkte',
   'How do I find something again?': 'Wie finde ich etwas wieder?',
   'How it works here': 'So geht es hier',
+  'Listen in': 'Hören Sie rein',
   'Looks good together': 'Passt gut zusammen',
   'Made to be used': 'Zum Benutzen gemacht',
   'Names you know': 'Namen, die Sie kennen',
   'Nothing for sale right now': 'Gerade gibt es nichts zu kaufen',
   'Nothing planned right now': 'Gerade ist nichts geplant',
   'Nothing to read yet': 'Noch nichts zu lesen',
-  'On this page': 'Auf dieser Seite',
   'Or point the camera of your phone at the code.':
     'Oder richten Sie die Kamera Ihres Telefons auf den Code.',
+  'Press play, and have a look around.':
+    'Drücken Sie auf Start und sehen Sie sich um.',
+  'Press play, and keep looking around meanwhile.':
+    'Drücken Sie auf Start und sehen Sie sich dabei weiter um.',
   'Press the heart. What you saved waits for you in one place.':
     'Tippen Sie auf das Herz. Was Sie gemerkt haben, wartet an einem Ort auf Sie.',
   'Questions people ask': 'Häufige Fragen',
+  'Read it instead': 'Lieber lesen',
   'Read on: {title}': 'Weiterlesen: {title}',
   'Save your search, and we tell you when something new fits.':
     'Speichern Sie Ihre Suche, und wir sagen Ihnen, wenn etwas Neues passt.',
   'Search, or look through the categories.':
     'Suchen Sie, oder sehen Sie die Kategorien durch.',
   'See all of it': 'Alles davon ansehen',
+  'See how it is done': 'Sehen Sie, wie es gemacht wird',
   'See it move': 'In Bewegung sehen',
   'See the details': 'Einzelheiten ansehen',
   'See what people here have for sale, and save what you like.':
     'Sehen Sie, was hier angeboten wird, und merken Sie sich, was Ihnen gefällt.',
+  'See what you saved': 'Gemerktes ansehen',
+  'Sell something': 'Etwas verkaufen',
+  'Something to sell?': 'Etwas zu verkaufen?',
+  Sound: 'Ton',
   'Start looking': 'Jetzt suchen',
+  'Take it with you': 'Zum Mitnehmen',
   'Take the market with you': 'Nehmen Sie den Markt mit',
   'Take your time. What you save is easy to find again.':
     'Lassen Sie sich Zeit. Was Sie merken, finden Sie leicht wieder.',
+  'Talk to us': 'Sprechen Sie mit uns',
   'The Reader': 'Das Magazin',
   'There are no promotions right now': 'Gerade gibt es keine Aktionen',
   'There are no sellers yet': 'Noch gibt es keine Anbieter',
@@ -69,6 +86,7 @@ export const blocks: Words = {
   'What you saved | Behind the heart in the menu':
     'Was Sie gemerkt haben | Hinter dem Herz im Menü',
   'Where to find what': 'Wo Sie was finden',
+  'Where to next?': 'Wohin als Nächstes?',
   'Who am I dealing with?': 'Mit wem habe ich es zu tun?',
   'Who offers it | On its page, with what others say about them':
     'Wer es anbietet | Auf seiner Seite, mit dem, was andere sagen',
@@ -76,6 +94,7 @@ export const blocks: Words = {
   'Worth a look': 'Einen Blick wert',
   'Write to the seller about anything you want to know.':
     'Schreiben Sie dem Anbieter, was Sie wissen möchten.',
+  'Write to us': 'Schreiben Sie uns',
   'Yes. The page of everything here has a way to write to the seller.':
     'Ja. Auf jeder Seite können Sie dem Anbieter schreiben.',
   'You find it': 'Das finden Sie',

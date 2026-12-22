@@ -8,10 +8,12 @@
  *             empty list are there already. Knows `draft` and `number`
  *   settle    computed again after every change, from `item`
  *   refuses   what is checked before there is a new one
+ *   problem   why it can't be like this: code that knows `after`, `before` and `table`, and gives a text or nothing
  *   made      what else happens when there is a new one
  *   top, helpers   more code, above the function that makes the source and inside it
  *   uses      names from the model, `from` names from the connection
  */
+import { COMPANY_DEMO_ENTITIES } from '../company/demo.mjs';
 export const DEMO_ENTITIES = {
   user: {
     make: `return demo.world.people.map(({ id, name, email, role, city }, index) => ({
@@ -963,4 +965,6 @@ const FEE = 0.06;`,
     ] as const;`,
     draft: { title: 'Cover against storms', provider: 'Calm Cover', kind: 'insurance', customerId: 'demo:1', total: { amount: 60, currency: 'EUR' }, includes: ['Wind'], validUntil: '2026-04-01T00:00:00Z' },
   },
+
+  ...COMPANY_DEMO_ENTITIES,
 };

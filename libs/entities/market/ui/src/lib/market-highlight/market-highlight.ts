@@ -3,7 +3,7 @@ import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 
 import { Market } from '@marketplace/entities/market/model';
 
-/** What people look for in a market. Cards, headers and hover cards share it. */
+/** What people look for in a market. Every larger view has it in it. */
 @Component({
   selector: 'entity-market-highlight',
   imports: [NumberPipe, TextPipe],

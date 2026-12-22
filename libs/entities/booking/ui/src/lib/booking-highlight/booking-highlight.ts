@@ -7,7 +7,7 @@ import {
 import { Icon } from '@marketplace/design-system/icon';
 import { Booking, bookingNights } from '@marketplace/entities/booking/model';
 
-/** What people look for in a booking. Cards, headers and hover cards share it. */
+/** What people look for in a booking. Every larger view has it in it. */
 @Component({
   selector: 'entity-booking-highlight',
   imports: [DatePipe, Icon, NumberPipe, TextPipe],

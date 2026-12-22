@@ -9,7 +9,6 @@ import {
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
   OpenedHere,

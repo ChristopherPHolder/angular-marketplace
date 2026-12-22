@@ -20,6 +20,11 @@ const editor = (widget: string | WidgetPlacement): PageConfiguration => ({
   slots: { detail: beside(widget) },
 });
 
+const WHOLE_DRAFT: WidgetPlacement = {
+  widget: 'studio/layouts/layout-preview',
+  options: { changes: 'the whole draft' },
+};
+
 /** How the pages for staff are arranged: with the same layouts and widgets as a market. */
 export const STAFF_PAGES: MarketConfiguration['pages'] = {
   'studio/themes/theme-editor': editor('studio/themes/theme-preview'),
@@ -27,5 +32,20 @@ export const STAFF_PAGES: MarketConfiguration['pages'] = {
   'studio/layouts/choose-a-frame': editor('studio/layouts/layout-preview'),
   'studio/layouts/choose-a-page-template': editor(
     'studio/layouts/layout-preview',
+  ),
+  'studio/catalog/listing-type': {
+    template: 'workspace/form-with-preview',
+    slots: {
+      detail: beside(
+        'studio/catalog/kind-preview',
+        'studio/catalog/catalog-gaps',
+      ),
+    },
+  },
+  'studio/navigation/menus': editor(WHOLE_DRAFT),
+  'studio/navigation/menu-editor': editor(WHOLE_DRAFT),
+  'studio/presets/presets': editor('studio/presets/preset-preview'),
+  'studio/interactions/interaction-settings': editor(
+    'studio/interactions/interaction-preview',
   ),
 };

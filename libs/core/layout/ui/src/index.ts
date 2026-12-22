@@ -6,3 +6,6 @@ export * from './lib/layout-settings/layout-settings';
 export * from './lib/page-skeleton/page-skeleton';
 export * from './lib/items-skeleton/items-skeleton';
 export * from './lib/page-heading/page-heading';
+export * from './lib/page-section/page-section';
+export * from './lib/page-sections/page-sections';
+export * from './lib/with-summary/with-summary';

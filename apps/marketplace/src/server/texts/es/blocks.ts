@@ -2,8 +2,11 @@ import { Words } from '../words';
 
 /** What only `blocks` says, in Spanish. */
 export const blocks: Words = {
+  'A few pages to read later, or to print.':
+    'Unas páginas para leer más tarde o imprimir.',
   'A reward with your order': 'Un regalo con tu pedido',
   'Ask about it': 'Pregunta',
+  'Ask whatever you want to know.': 'Pregunta todo lo que quieras saber.',
   'Bought here, repaired here, passed on here.':
     'Comprado aquí, reparado aquí, traspasado aquí.',
   'Can I ask something before I decide?':
@@ -25,36 +28,49 @@ export const blocks: Words = {
   'Find your next favourite': 'Encuentra tu próximo favorito',
   'For Android': 'Para Android',
   'For iPhone and iPad': 'Para iPhone y iPad',
+  'Get help': 'Pedir ayuda',
   'Good things deserve a second look.': 'Lo bueno merece una segunda mirada.',
   'Have a closer look': 'Verlo de cerca',
+  'Have a look inside': 'Echa un vistazo por dentro',
   Highlights: 'Destacados',
   'How do I find something again?': '¿Cómo vuelvo a encontrar algo?',
   'How it works here': 'Así funciona',
+  'Listen in': 'Escucha un poco',
   'Looks good together': 'Queda bien junto',
   'Made to be used': 'Hecho para usarse',
   'Names you know': 'Nombres que conoces',
   'Nothing for sale right now': 'Ahora mismo no hay nada a la venta',
   'Nothing planned right now': 'Ahora mismo no hay nada previsto',
   'Nothing to read yet': 'Todavía no hay nada que leer',
-  'On this page': 'En esta página',
   'Or point the camera of your phone at the code.':
     'O apunta con la cámara del móvil al código.',
+  'Press play, and have a look around.': 'Dale al play y echa un vistazo.',
+  'Press play, and keep looking around meanwhile.':
+    'Dale al play y sigue mirando mientras tanto.',
   'Press the heart. What you saved waits for you in one place.':
     'Pulsa el corazón. Lo que guardas te espera en un solo sitio.',
   'Questions people ask': 'Preguntas frecuentes',
+  'Read it instead': 'Prefiero leerlo',
   'Read on: {title}': 'Seguir leyendo: {title}',
   'Save your search, and we tell you when something new fits.':
     'Guarda tu búsqueda y te avisamos cuando haya algo nuevo que encaje.',
   'Search, or look through the categories.': 'Busca o mira las categorías.',
   'See all of it': 'Verlo todo',
+  'See how it is done': 'Mira cómo se hace',
   'See it move': 'Míralo en movimiento',
   'See the details': 'Ver los detalles',
   'See what people here have for sale, and save what you like.':
     'Mira lo que se vende aquí y guarda lo que te guste.',
+  'See what you saved': 'Ver lo que guardaste',
+  'Sell something': 'Vender algo',
+  'Something to sell?': '¿Tienes algo que vender?',
+  Sound: 'Sonido',
   'Start looking': 'Empezar a buscar',
+  'Take it with you': 'Para llevar contigo',
   'Take the market with you': 'Llévate el mercado contigo',
   'Take your time. What you save is easy to find again.':
     'Tómate tu tiempo. Lo que guardas es fácil de volver a encontrar.',
+  'Talk to us': 'Habla con nosotros',
   'The Reader': 'La revista',
   'There are no promotions right now': 'Ahora mismo no hay promociones',
   'There are no sellers yet': 'Todavía no hay vendedores',
@@ -67,6 +83,7 @@ export const blocks: Words = {
   'What you saved | Behind the heart in the menu':
     'Lo que guardaste | Detrás del corazón del menú',
   'Where to find what': 'Dónde está cada cosa',
+  'Where to next?': '¿Adónde ahora?',
   'Who am I dealing with?': '¿Con quién trato?',
   'Who offers it | On its page, with what others say about them':
     'Quién lo ofrece | En su página, con lo que opinan los demás',
@@ -74,6 +91,7 @@ export const blocks: Words = {
   'Worth a look': 'Vale la pena mirarlo',
   'Write to the seller about anything you want to know.':
     'Escribe al vendedor para saber lo que necesites.',
+  'Write to us': 'Escríbenos',
   'Yes. The page of everything here has a way to write to the seller.':
     'Sí. Desde la página de cada cosa puedes escribir al vendedor.',
   'You find it': 'Lo encuentras',

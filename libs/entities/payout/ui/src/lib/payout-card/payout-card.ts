@@ -3,7 +3,6 @@ import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Card, CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
 import { Payout } from '@marketplace/entities/payout/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { PayoutHighlight } from '../payout-highlight/payout-highlight';

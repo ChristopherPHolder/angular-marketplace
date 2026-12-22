@@ -112,6 +112,11 @@ export const versionRoutes: FastifyPluginAsync = async (app) => {
         note,
         nameOf(visitor),
       );
+      market.audit.add(
+        visitor,
+        `Published version ${published.number}`,
+        market.configuration.name,
+      );
       return reply.code(201).send(published);
     },
   );

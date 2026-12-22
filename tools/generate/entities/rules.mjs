@@ -2,6 +2,8 @@
  * What is special about each entity, beyond its statuses: plain functions that
  * pages, sources and tests share. `tests` can use `create(changes?)`.
  */
+import { COMPANY_RULES } from '../company/rules.mjs';
+
 const MONEY = `import type { Money } from '@marketplace/toolkit/money';`;
 
 export const RULES = {
@@ -653,6 +655,8 @@ const PROGRESS: Readonly<Record<ShipmentStatus, number>> = {
   returned: 100,
   lost: 100,
   cancelled: 0,
+
+  ...COMPANY_RULES,
 };
 
 /** From 0 to 100, for a progress bar. */

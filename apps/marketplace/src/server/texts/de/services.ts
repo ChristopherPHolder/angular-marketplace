@@ -1,4 +1,115 @@
 import { Words } from '../words';
 
 /** What only `services` says, in German. */
-export const services: Words = {};
+export const services: Words = {
+  'A device': 'Ein Gerät',
+  'A driver only for you': 'Ein Fahrer nur für Sie',
+  'A good look': 'Ein genauer Blick',
+  'A home': 'Ein Zuhause',
+  'A month': 'Im Monat',
+  'A replacement while it is repaired': 'Ersatz während der Reparatur',
+  'A report with what repairs would cost':
+    'Ein Bericht mit den Kosten für Reparaturen',
+  'A vehicle': 'Ein Fahrzeug',
+  'A video call from there': 'Ein Videoanruf von dort',
+  'Accidents that were your own fault': 'Selbst verschuldete Unfälle',
+  'All-round': 'Rundum',
+  'Also for people who work for themselves': 'Auch für Selbstständige',
+  'An example with made-up banks, not an offer. What you really pay depends on you and on the day.':
+    'Ein Beispiel mit erfundenen Banken, kein Angebot. Was Sie wirklich zahlen, hängt von Ihnen und vom Tag ab.',
+  'Apply with this': 'Damit beantragen',
+  Basics: 'Basis',
+  'Before you pay for something large': 'Bevor Sie etwas Großes bezahlen',
+  'Change the owner': 'Umschreiben',
+  Comfort: 'Komfort',
+  'Costs the least': 'Am günstigsten',
+  'Damage somebody else did': 'Schäden, die andere verursachen',
+  'Easy to plan with.': 'Leicht einzuplanen.',
+  'Every payment': 'Jede Zahlung',
+  'Everything measured and tried out': 'Alles gemessen und ausprobiert',
+  'Fairlane Finance': 'Fairlane Finance',
+  'Finance application': 'Kredit beantragen',
+  'Finance calculator': 'Kreditrechner',
+  'Fire and water': 'Feuer und Wasser',
+  First: 'Erste',
+  'For what you can’t do without':
+    'Für alles, worauf Sie nicht verzichten können',
+  'For what you could replace yourself':
+    'Für alles, was Sie selbst ersetzen könnten',
+  'For what you use every day': 'Für alles, was Sie täglich nutzen',
+  'For when you know that money comes later, such as from selling it again.':
+    'Wenn Sie wissen, dass später Geld kommt, etwa durch den Weiterverkauf.',
+  'Forty pictures': 'Vierzig Bilder',
+  'How you pay it back': 'So zahlen Sie zurück',
+  'If you pay a little more': 'Wenn Sie etwas mehr zahlen',
+  'Less every month': 'Jeden Monat weniger',
+  'Little now, a lot at the end': 'Jetzt wenig, am Ende viel',
+  'Month {number}': 'Monat {number}',
+  'Move it to see how much sooner you are done.':
+    'Verschieben Sie den Regler und sehen Sie, wie viel früher Sie fertig sind.',
+  'Needs work': 'Reparaturbedürftig',
+  'Nobody lends this much for that long':
+    'So viel verleiht niemand für so lange',
+  'Oldbridge Mutual': 'Oldbridge Mutual',
+  'On the next tour': 'Mit der nächsten Tour',
+  'On top every month': 'Jeden Monat zusätzlich',
+  'On your day': 'An Ihrem Wunschtag',
+  'One month a year without a payment': 'Ein Monat im Jahr ohne Rate',
+  'Papers and numbers compared': 'Papiere und Nummern verglichen',
+  'Papers for another country': 'Papiere für ein anderes Land',
+  'Pay it over time': 'In Raten zahlen',
+  'Paying it back earlier costs nothing': 'Früher zurückzahlen kostet nichts',
+  'Proof that it is safe': 'Nachweis der Sicherheit',
+  'Quarrystone Bank': 'Quarrystone Bank',
+  'Real interest a year': 'Effektiver Jahreszins',
+  'Register it for the first time': 'Erstmals anmelden',
+  'Something precious': 'Etwas Wertvolles',
+  'Starts high, and costs the least interest.':
+    'Beginnt hoch und kostet am wenigsten Zinsen.',
+  'Storm and hail': 'Sturm und Hagel',
+  'Take it off the register': 'Abmelden',
+  'Tallowmere Home Loans': 'Tallowmere Home Loans',
+  'The address it goes to': 'Die Zieladresse',
+  'The first month': 'Im ersten Monat',
+  'The full check': 'Der volle Check',
+  'The interest stays the same for ten years':
+    'Die Zinsen bleiben zehn Jahre gleich',
+  'The last payment': 'Die letzte Rate',
+  'The papers it has': 'Die vorhandenen Papiere',
+  'The sales contract': 'Der Kaufvertrag',
+  'The same every month': 'Jeden Monat gleich viel',
+  Tomorrow: 'Morgen',
+  'Try another number of months, or pay more yourself.':
+    'Versuchen Sie eine andere Laufzeit, oder zahlen Sie mehr selbst.',
+  'Until it is paid': 'Bis alles bezahlt ist',
+  'Up to 5 % a year can be paid back extra':
+    'Bis zu 5 % im Jahr können extra getilgt werden',
+  'What is left': 'Was noch offen ist',
+  'What it costs a month, who lends the money, and every payment until it is yours.':
+    'Was es im Monat kostet, wer das Geld leiht und jede Rate, bis es Ihnen gehört.',
+  'What the chart shows': 'Was das Diagramm zeigt',
+  'What you pay': 'Was Sie zahlen',
+  'When it has had more than one owner':
+    'Wenn es mehr als einen Vorbesitzer hatte',
+  'When it is close, but you can’t go yourself':
+    'Wenn es in der Nähe ist, Sie aber nicht selbst hinkönnen',
+  'Who lends you the money': 'Wer Ihnen das Geld leiht',
+  'With all the papers': 'Mit allen Papieren',
+  'Within ten days, together with others':
+    'Innerhalb von zehn Tagen, zusammen mit anderen',
+  'Wrenfield Savings': 'Wrenfield Savings',
+  'Year {number}': 'Jahr {number}',
+  'You are done one month earlier and save {saved}.':
+    'Sie sind einen Monat früher fertig und sparen {saved}.',
+  'You are done {months} months earlier and save {saved}.':
+    'Sie sind {months} Monate früher fertig und sparen {saved}.',
+  'You borrow': 'Sie leihen',
+  'You choose the day': 'Sie wählen den Tag',
+  'You pay': 'Sie zahlen',
+  'You pay at once': 'Sie zahlen sofort',
+  'You pay back': 'Sie zahlen zurück',
+  'You pay it back over': 'Rückzahlung über',
+  'Your identity card': 'Ihr Ausweis',
+  months: 'Monate',
+  '{interest} a year': '{interest} im Jahr',
+};

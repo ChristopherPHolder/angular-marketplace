@@ -8,7 +8,6 @@ import {
   Guide,
   guideOption,
 } from '@marketplace/entities/guide/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { GuideLabel } from '../guide-label/guide-label';

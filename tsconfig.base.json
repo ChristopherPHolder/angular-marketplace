@@ -33,6 +33,15 @@
       "@marketplace/blocks/banners/widget-promo-tile": [
         "./libs/blocks/banners/widget-promo-tile/src/index.ts"
       ],
+      "@marketplace/blocks/calls-to-action/widget-button-row": [
+        "./libs/blocks/calls-to-action/widget-button-row/src/index.ts"
+      ],
+      "@marketplace/blocks/calls-to-action/widget-contact-card": [
+        "./libs/blocks/calls-to-action/widget-contact-card/src/index.ts"
+      ],
+      "@marketplace/blocks/calls-to-action/widget-download-card": [
+        "./libs/blocks/calls-to-action/widget-download-card/src/index.ts"
+      ],
       "@marketplace/blocks/heroes/data-access": [
         "./libs/blocks/heroes/data-access/src/index.ts"
       ],
@@ -69,6 +78,24 @@
       ],
       "@marketplace/blocks/listings/widget-listing-grid": [
         "./libs/blocks/listings/widget-listing-grid/src/index.ts"
+      ],
+      "@marketplace/blocks/media/data-access": [
+        "./libs/blocks/media/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/media/testing": [
+        "./libs/blocks/media/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/media/widget-audio-block": [
+        "./libs/blocks/media/widget-audio-block/src/index.ts"
+      ],
+      "@marketplace/blocks/media/widget-gallery-block": [
+        "./libs/blocks/media/widget-gallery-block/src/index.ts"
+      ],
+      "@marketplace/blocks/media/widget-image-block": [
+        "./libs/blocks/media/widget-image-block/src/index.ts"
+      ],
+      "@marketplace/blocks/media/widget-video-block": [
+        "./libs/blocks/media/widget-video-block/src/index.ts"
       ],
       "@marketplace/blocks/parts/ui": ["./libs/blocks/parts/ui/src/index.ts"],
       "@marketplace/blocks/showcases/data-access": [
@@ -2668,6 +2695,27 @@
       "@marketplace/search/wanted/widget-wanted-card": [
         "./libs/search/wanted/widget-wanted-card/src/index.ts"
       ],
+      "@marketplace/services/finance/util": [
+        "./libs/services/finance/util/src/index.ts"
+      ],
+      "@marketplace/services/inspections/util": [
+        "./libs/services/inspections/util/src/index.ts"
+      ],
+      "@marketplace/services/insurance/util": [
+        "./libs/services/insurance/util/src/index.ts"
+      ],
+      "@marketplace/services/paperwork/util": [
+        "./libs/services/paperwork/util/src/index.ts"
+      ],
+      "@marketplace/services/rentals/util": [
+        "./libs/services/rentals/util/src/index.ts"
+      ],
+      "@marketplace/services/transport/util": [
+        "./libs/services/transport/util/src/index.ts"
+      ],
+      "@marketplace/services/valuation/util": [
+        "./libs/services/valuation/util/src/index.ts"
+      ],
       "@marketplace/sources/commerce-platform/category": [
         "./libs/sources/commerce-platform/category/src/index.ts"
       ],
@@ -2941,6 +2989,33 @@
       ],
       "@marketplace/sources/support-tool/conversation": [
         "./libs/sources/support-tool/conversation/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/data-access": [
+        "./libs/studio/catalog/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/feature-attributes": [
+        "./libs/studio/catalog/feature-attributes/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/feature-categories": [
+        "./libs/studio/catalog/feature-categories/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/feature-listing-type": [
+        "./libs/studio/catalog/feature-listing-type/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/feature-listing-types": [
+        "./libs/studio/catalog/feature-listing-types/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/feature-shell": [
+        "./libs/studio/catalog/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/ui": [
+        "./libs/studio/catalog/ui/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/widget-catalog-gaps": [
+        "./libs/studio/catalog/widget-catalog-gaps/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/widget-kind-preview": [
+        "./libs/studio/catalog/widget-kind-preview/src/index.ts"
       ],
       "@marketplace/studio/interactions/data-access": [
         "./libs/studio/interactions/data-access/src/index.ts"

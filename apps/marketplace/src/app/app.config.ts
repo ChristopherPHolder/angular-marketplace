@@ -25,6 +25,7 @@ import { provideExperiments } from '@marketplace/core/experiments/data-access';
 import { provideInteractions } from '@marketplace/core/interactions/data-access';
 import { provideLayouts } from '@marketplace/core/layout/data-access';
 import { provideLocalization } from '@marketplace/core/localization/data-access';
+import { provideAnchors } from '@marketplace/core/navigation/data-access';
 import { provideNotifications } from '@marketplace/core/notifications/data-access';
 import { provideOffline } from '@marketplace/core/offline/data-access';
 import { provideRealtime } from '@marketplace/core/realtime/data-access';
@@ -62,6 +63,7 @@ export const appConfig: ApplicationConfig = {
       }),
       withPageTransitions(),
     ),
+    provideAnchors(),
     provideMarketTitles(),
 
     // Before `provideApi()`, which adds its own to these and has the last word.

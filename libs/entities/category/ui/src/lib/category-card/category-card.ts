@@ -3,7 +3,6 @@ import { Component, input } from '@angular/core';
 import { Card, CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
 import { Category } from '@marketplace/entities/category/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { CategoryHighlight } from '../category-highlight/category-highlight';

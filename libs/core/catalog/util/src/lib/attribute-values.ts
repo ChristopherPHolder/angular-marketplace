@@ -53,7 +53,7 @@ export function hasValue(value: unknown): boolean {
 /**
  * The number behind a value, to sort and filter by: the amount of a price, the
  * value of a measurement, the start of a range, the width of something with
- * dimensions. A day counts in milliseconds and a time of day in minutes.
+ * dimensions. A day and a moment count in milliseconds and a time of day in minutes.
  */
 export function numberIn(value: unknown): number | undefined {
   if (typeof value === 'number') return value;
@@ -87,7 +87,7 @@ export function wordsIn(value: unknown): string[] {
 }
 
 function momentIn(text: string): number | undefined {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+  if (/^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:\d{2})?)?$/.test(text)) {
     const time = Date.parse(text);
     return Number.isNaN(time) ? undefined : time;
   }

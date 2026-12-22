@@ -1,7 +1,0 @@
-<span class="mark icon"><ds-icon name="gift" [size]="24" /></span>
-@if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{ promotion() | promotionTitle }}</a>
-} @else {
-  <span>{{ promotion() | promotionTitle }}</span>
-}
-<span class="main">{{ promotion().used | number }}</span>

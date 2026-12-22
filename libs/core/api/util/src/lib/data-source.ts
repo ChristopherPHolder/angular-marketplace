@@ -6,7 +6,7 @@ export interface ListRequest {
   /** Starts at 1. */
   readonly page?: number;
   readonly pageSize?: number;
-  /** Only the ones with exactly these values. */
+  /** Only the ones with these values: `open`, `open,sold`, `100..500` or `2026-03-01..`. */
   readonly filters?: Readonly<Record<string, string>>;
   /**
    * Only what the person who asks bought, or only what they sell. Our server

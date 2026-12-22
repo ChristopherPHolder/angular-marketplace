@@ -4,7 +4,7 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Rating } from '@marketplace/design-system/rating';
 import { Case } from '@marketplace/entities/case/model';
 
-/** What people look for in a case. Cards, headers and hover cards share it. */
+/** What people look for in a case. Every larger view has it in it. */
 @Component({
   selector: 'entity-case-highlight',
   imports: [DatePipe, Icon, Rating, TextPipe],

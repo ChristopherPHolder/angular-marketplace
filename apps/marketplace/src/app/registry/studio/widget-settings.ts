@@ -533,6 +533,22 @@ export const widgetSettings: Readonly<
     import('@marketplace/blocks/showcases/widget-video-reel').then(
       (m) => m.VideoReelSettings,
     ),
+  'blocks/media/image-block': () =>
+    import('@marketplace/blocks/media/widget-image-block').then(
+      (m) => m.ImageBlockSettings,
+    ),
+  'blocks/media/gallery-block': () =>
+    import('@marketplace/blocks/media/widget-gallery-block').then(
+      (m) => m.GalleryBlockSettings,
+    ),
+  'blocks/media/video-block': () =>
+    import('@marketplace/blocks/media/widget-video-block').then(
+      (m) => m.VideoBlockSettings,
+    ),
+  'blocks/media/audio-block': () =>
+    import('@marketplace/blocks/media/widget-audio-block').then(
+      (m) => m.AudioBlockSettings,
+    ),
   'blocks/text/rich-text': () =>
     import('@marketplace/blocks/text/widget-rich-text').then(
       (m) => m.RichTextSettings,
@@ -556,6 +572,18 @@ export const widgetSettings: Readonly<
   'blocks/text/contents-list': () =>
     import('@marketplace/blocks/text/widget-contents-list').then(
       (m) => m.ContentsListSettings,
+    ),
+  'blocks/calls-to-action/button-row': () =>
+    import('@marketplace/blocks/calls-to-action/widget-button-row').then(
+      (m) => m.ButtonRowSettings,
+    ),
+  'blocks/calls-to-action/contact-card': () =>
+    import('@marketplace/blocks/calls-to-action/widget-contact-card').then(
+      (m) => m.ContactCardSettings,
+    ),
+  'blocks/calls-to-action/download-card': () =>
+    import('@marketplace/blocks/calls-to-action/widget-download-card').then(
+      (m) => m.DownloadCardSettings,
     ),
   'studio/themes/theme-preview': () =>
     import('@marketplace/studio/themes/widget-theme-preview').then(

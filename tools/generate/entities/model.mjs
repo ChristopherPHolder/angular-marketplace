@@ -132,7 +132,14 @@ const titleCode = (title, item) =>
     : `${item}.${title}`;
 
 function rulesFile(entity) {
-  const { typeName, name, propertyName: item, variable: it, statuses, title } = entity;
+  const {
+    typeName,
+    name,
+    propertyName: item,
+    variable: it,
+    statuses,
+    title,
+  } = entity;
   const special = RULES[name];
   const from = `./${name}`;
   return `${special?.imports ?? ''}
@@ -361,7 +368,8 @@ function selectFile(entity) {
   const {
     typeName,
     plural,
-    propertyName: item, variable: it,
+    propertyName: item,
+    variable: it,
     search,
     fields,
     sort,
@@ -387,7 +395,7 @@ function selectFile(entity) {
       ? '{ ...listing.attributes, ...listing.location, ...listing }'
       : `{ ...${it} }`;
   return `import type { ListRequest, Page } from '@marketplace/core/api/util';
-import { searchWithin } from '@marketplace/core/search/util';
+import { askedFilters, searchWithin } from '@marketplace/core/search/util';
 import type { ${typeName} } from './${name}';
 
 /** ${sort.startsWith('-') ? 'The newest or highest first' : 'From the start'}, unless asked otherwise. */
@@ -399,7 +407,7 @@ export function ${item}Words(${it}: ${typeName}): string {
 }
 
 /**
- * Answers a request from a list that is already here: words, exact filters,
+ * Answers a request from a list that is already here: words, filters,
  * order and pages. Sources and fakes share it, so they agree.
  */
 export function select${pascal(plural)}(
@@ -412,9 +420,7 @@ export function select${pascal(plural)}(
       text,
       sort,
       page,
-      filters: Object.fromEntries(
-        Object.entries(filters).map(([name, value]) => [name, [value]]),
-      ),
+      filters: askedFilters(filters),
     },
     { text: ${item}Words, values: (${it}) => (${values}), pageSize },
   );
@@ -476,7 +482,14 @@ export function sampleJson(entity, changes = {}) {
 const literal = (value) => JSON.stringify(value);
 
 function rulesSpec(entity) {
-  const { typeName, name, propertyName: item, variable: it, statuses, title } = entity;
+  const {
+    typeName,
+    name,
+    propertyName: item,
+    variable: it,
+    statuses,
+    title,
+  } = entity;
   const special = RULES[name];
   const first = statuses?.find(({ next }) => next.length);
   const last = statuses?.find(
@@ -532,7 +545,8 @@ function readSpec(entity) {
     typeName,
     name,
     plural,
-    propertyName: item, variable: it,
+    propertyName: item,
+    variable: it,
     fields,
     statuses,
   } = entity;
@@ -586,6 +600,16 @@ describe(select${pascal(plural)}, () => {
     expect(select${pascal(plural)}(all, { filters: { id: 'demo:3' } }).items).toEqual([others[1]]);
     expect(select${pascal(plural)}(all, { text: 'zebra crossing' }).total).toBe(0);
   });
-});
+${(entity.neverFoundBy ?? [])
+  .map(
+    (field) => `
+  it('finds nobody by their ${field}', () => {
+    const one = { ...${it}, ${field}: 'zebra-crossing' };
+
+    expect(select${pascal(plural)}([one], { text: 'zebra-crossing' }).total).toBe(0);
+  });
+`,
+  )
+  .join('')}});
 `;
 }

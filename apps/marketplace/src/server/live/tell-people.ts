@@ -5,7 +5,14 @@ import { MarketData } from '../data/market-data';
 import { LiveHub } from './live-hub';
 import { writeTo } from './write-to-people';
 
-type Told = Pick<NewNotification, 'topic' | 'text' | 'tone'>;
+interface Told extends Pick<NewNotification, 'topic' | 'text' | 'tone'> {
+  /** A button. `about` is what the action calls the id of the thing. */
+  readonly action?: {
+    readonly label: string;
+    readonly name: string;
+    readonly about: string;
+  };
+}
 
 /** The seller hears about these when somebody makes one. */
 const NEW: Readonly<Record<string, Told>> = {
@@ -37,8 +44,9 @@ const NEXT: Readonly<Record<string, Readonly<Record<string, Told>>>> = {
   offer: {
     accepted: {
       topic: 'offer.accepted',
-      text: 'Your offer was accepted',
+      text: 'Your offer was accepted. Pay within two days to keep it.',
       tone: 'success',
+      action: { label: 'Pay now', name: 'checkout.start', about: 'offerId' },
     },
     countered: {
       topic: 'offer.countered',
@@ -117,8 +125,19 @@ export async function tellPeople(
     // Nobody needs to hear what they did themselves.
     if (!told || typeof personId !== 'string') return;
     if (personId === visitor.user?.id) return;
-    if (hub.countFor(personId)) hub.notify(personId, told);
-    else await writeTo(personId, told, market);
+    const { action, ...said } = told;
+    const message = action
+      ? {
+          ...said,
+          action: {
+            label: action.label,
+            name: action.name,
+            params: { [action.about]: item.id },
+          },
+        }
+      : said;
+    if (hub.countFor(personId)) hub.notify(personId, message);
+    else await writeTo(personId, message, market);
   };
 
   if (kind === 'conversation') {

@@ -475,6 +475,15 @@ export function planLibraries() {
       const hasUi = !isBlocks || Boolean(domain.parts);
       const hasStore = !isBlocks || domain.entities.length > 0 || domain.asks;
       const at = (library) => `${area.name}/${domain.name}/${library}`;
+      /** Calculations and rules of its own, written by hand: `"util": true`. */
+      const rules = domain.util ? [at('util')] : [];
+      if (domain.util) {
+        add(at('util'), 'area', 'util', [
+          ...domain.entities
+            .filter((entity) => entityHas(entity, 'model'))
+            .map((entity) => `entities/${entity}/model`),
+        ]);
+      }
       const entities = (library) =>
         domain.entities
           .filter((entity) => entityHas(entity, library))
@@ -527,6 +536,7 @@ export function planLibraries() {
           [
             at('ui'),
             at('data-access'),
+            ...rules,
             ...entities('ui'),
             ...entities('model'),
             core('localization', 'ui'),
@@ -606,6 +616,7 @@ export function planLibraries() {
             ...shared,
             ...(hasUi ? [at('ui')] : []),
             ...(hasStore ? [at('data-access')] : []),
+            ...rules,
             ...entities('ui'),
             ...entities('model'),
             core('localization', 'ui'),
@@ -663,6 +674,7 @@ export function planLibraries() {
           'area',
           'ui',
           [
+            ...rules,
             ...entities('ui'),
             ...entities('model'),
             core('localization', 'ui'),
@@ -684,6 +696,7 @@ export function planLibraries() {
       }
       if (!hasStore) continue;
       add(at('data-access'), 'area', 'data-access', [
+        ...rules,
         ...entities('data-access'),
         ...entities('model'),
         ...domain.uses.map((used) => `${area.name}/${used}/data-access`),
@@ -757,6 +770,16 @@ export function isAlwaysOn(area, domain) {
 /** Everything wrong with the plan, as readable sentences. */
 export function findProblems(libraries) {
   const problems = [];
+  // Without its name there, an area could import any other one.
+  const [, linted] = readFileSync(
+    new URL('../../eslint.config.mjs', import.meta.url),
+    'utf8',
+  ).match(/AREAS = \[([^\]]*)\]/);
+  for (const { name } of map.areas) {
+    if (!linted.includes(`'${name}'`)) {
+      problems.push(`eslint.config.mjs doesn't know the area ${name}`);
+    }
+  }
   for (const { path, layer, type, imports } of libraries.values()) {
     for (const target of imports) {
       const other = libraries.get(target);

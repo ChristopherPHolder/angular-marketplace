@@ -14,6 +14,18 @@ describe('settingsRoutes', () => {
     expect((await ben.get(PAGE)).json()).toEqual({ days: 7, labels: ['New'] });
   });
 
+  it('starts a list with its first rows, until somebody changes it', async () => {
+    const ben = await (await createTestServer()).signedIn('ben');
+    const rules =
+      '/api/markets/sneakers/settings/account/security/connected-apps';
+    const { rows } = (await ben.get(rules)).json();
+    expect(rows.length).toBeGreaterThan(0);
+
+    await ben.put(rules, { rows: [] });
+
+    expect((await ben.get(rules)).json()).toEqual({ rows: [] });
+  });
+
   it('keeps every page and every market apart', async () => {
     const ben = await (await createTestServer()).signedIn('ben');
     await ben.put(PAGE, { days: 30 });

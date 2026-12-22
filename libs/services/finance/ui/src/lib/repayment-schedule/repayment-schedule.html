@@ -1,0 +1,53 @@
+<ds-table-container [label]="'Every payment' | text">
+  <table dsTable compact>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'When' | text }}</th>
+        <th scope="col" data-numeric>{{ 'You pay' | text }}</th>
+        <th scope="col" data-numeric>{{ 'Interest' | text }}</th>
+        <th scope="col" data-numeric>{{ 'Paid back' | text }}</th>
+        <th scope="col" data-numeric>{{ 'What is left' | text }}</th>
+      </tr>
+    </thead>
+    @for (year of years(); track year.year) {
+      <tbody>
+        <tr>
+          <th scope="row">
+            <button
+              type="button"
+              [attr.aria-expanded]="open() === year.year"
+              (click)="toggle(year.year)"
+            >
+              <ds-icon name="chevron-right" [size]="16" />
+              {{ 'Year {number}' | text: { number: year.year } }}
+            </button>
+          </th>
+          <td data-numeric>{{ year.amount | amount: 'money' }}</td>
+          <td data-numeric>{{ year.interest | amount: 'money' }}</td>
+          <td data-numeric>{{ year.repaid | amount: 'money' }}</td>
+          <td data-numeric>{{ year.left | amount: 'money' }}</td>
+        </tr>
+        @if (open() === year.year) {
+          @for (payment of year.payments; track payment.month) {
+            <tr class="month" [class.paid]="payment.month <= paid()">
+              <th scope="row">
+                {{
+                  start()
+                    ? (dateOf(payment.month) | date)
+                    : ('Month {number}' | text: { number: payment.month })
+                }}
+                @if (payment.month <= paid()) {
+                  <ds-icon name="check" [size]="14" [label]="'Paid' | text" />
+                }
+              </th>
+              <td data-numeric>{{ payment.amount | amount: 'money' }}</td>
+              <td data-numeric>{{ payment.interest | amount: 'money' }}</td>
+              <td data-numeric>{{ payment.repaid | amount: 'money' }}</td>
+              <td data-numeric>{{ payment.left | amount: 'money' }}</td>
+            </tr>
+          }
+        }
+      </tbody>
+    }
+  </table>
+</ds-table-container>

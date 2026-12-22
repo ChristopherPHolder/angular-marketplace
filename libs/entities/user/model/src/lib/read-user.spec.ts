@@ -47,4 +47,16 @@ describe(selectUsers, () => {
     ]);
     expect(selectUsers(all, { text: 'zebra crossing' }).total).toBe(0);
   });
+
+  it('finds nobody by their email', () => {
+    const one = { ...user, email: 'zebra-crossing' };
+
+    expect(selectUsers([one], { text: 'zebra-crossing' }).total).toBe(0);
+  });
+
+  it('finds nobody by their phone', () => {
+    const one = { ...user, phone: 'zebra-crossing' };
+
+    expect(selectUsers([one], { text: 'zebra-crossing' }).total).toBe(0);
+  });
 });

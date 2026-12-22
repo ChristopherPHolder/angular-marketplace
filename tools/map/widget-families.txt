@@ -84,7 +84,7 @@ orders/overview: waiting for you = collection, spending summary = chart
 orders/protection: protection badge = badge
 orders/history: latest order = progress
 orders/delivery: delivery estimate = progress
-orders/pickup: pickup points = map
+orders/delivery: pickup points = map
 orders/returns: return eligibility = check
 orders/refunds: refund status = progress
 orders/claims: claim status = progress
@@ -125,14 +125,13 @@ advertising/boosts: sponsored sellers = collection
 advertising/creatives: ad preview = spotlight
 advertising/budgets: budget left = goal
 advertising/reports: ad performance = chart
-services/finance: monthly cost = calculator, prequalify = form
+services/finance: monthly cost = calculator, affordable price = calculator
 services/insurance: insurance offer = plans
 services/inspections: inspection offer = plans
 services/transport: transport estimate = calculator
 services/valuation: valuation teaser = form
 services/paperwork: paperwork checklist = checklist
 services/rentals: rental offer = calculator
-services/providers: provider card = spotlight
 account/access: account menu = picker, sign in prompt = notice
 account/profile: profile completeness = goal
 account/addresses: address picker = picker, address form = form
@@ -169,7 +168,7 @@ product/advice: needs quiz = finder, match score = match
 product/configurator: option picker = picker, finish picker = picker, part builder = builder, set builder = builder, personalisation = form
 product/plans: plan comparison = plans, licence picker = picker, hire or buy = plans
 product/bookings: time slots = slots, stay calendar = days, timetable = slots, group size = picker
-product/requests: quote request = form, sample request = action, document request = form, made to order = form, trade-in = form
+product/requests: quote request = form, sample request = action, document request = form, made to order = form
 product/drawings: marked drawing = drawing, dimensions = drawing, floor plan = drawing
 product/seating: seat map = drawing, view from the seat = turn, price zones = plans
 product/previews: in your room = scene, true to scale = scene, try it on = scene, before and after = pictures
@@ -183,7 +182,7 @@ product/guidance: step guide = steps, care advice = explainer, rules and conditi
 product/progress: goal progress = goal, stage tracker = progress, lead time = steps
 product/sets: goes well with = collection, substitutes = collection, missing from my set = checklist
 
-studio/media-library: media picker = picker
+content/media: media picker = picker
 studio/broadcasts: broadcast status = progress
 studio/experiments: experiment result = ranking
 studio/search-tuning: ranking preview = ranking
@@ -193,7 +192,6 @@ analytics/health: metric tile = stat, live activity = chart
 analytics/sales: market sales chart = chart
 analytics/acquisition: channel chart = ranking
 analytics/funnels: funnel chart = ranking
-analytics/journeys: journey map = ranking
 analytics/search-quality: zero-result rate = stat
 analytics/supply: supply gauge = scale
 analytics/cohorts: retention grid = chart
@@ -210,9 +208,7 @@ operations/support-access: support access banner = notice
 operations/system: health light = badge
 platform/clients: client status = progress
 platform/packages: package usage = goal
-platform/blueprints: blueprint card = spotlight
 platform/source-catalog: source popularity = ranking
 platform/releases: release notice = notice
-platform/usage: usage meter = goal
 platform/billing: open bills = collection
 platform/incidents: incident notice = notice

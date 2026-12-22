@@ -2,6 +2,7 @@ import { ListRequest, Side } from '@marketplace/core/api/util';
 import { HttpError } from '../http/http-error';
 import { Body } from '../http/schemas';
 import { Visitor, can, requireSignedIn } from '../session/visitor';
+import { HistorySide } from '../history/history';
 import { ENTITY_RULES, EntityRules } from './entity-rules';
 
 export interface Item extends Body {
@@ -35,7 +36,7 @@ export class EntityAccess {
     const { read } = this.rules;
     if (read === 'anyone') return;
     requireSignedIn(this.visitor);
-    if (read !== 'theirs' && !this.hasOneOf(read)) refuse();
+    if (read !== 'theirs' && !this.hasOneOf(read) && !this.seesAll) refuse();
   }
 
   checkCreate(): void {
@@ -50,7 +51,7 @@ export class EntityAccess {
 
   async canSee(item: Item): Promise<boolean> {
     const { read, publicStatuses, unlistedStatuses = [] } = this.rules;
-    if (this.isStaff) return true;
+    if (this.seesAll) return true;
     if (read === 'anyone') {
       const isPublic =
         !publicStatuses ||
@@ -68,7 +69,7 @@ export class EntityAccess {
 
   /** Whether it belongs in a list that somebody only looks through. */
   async canFind(item: Item, request: ListRequest = {}): Promise<boolean> {
-    if (this.isStaff) return true;
+    if (this.seesAll) return true;
     const { unlistedStatuses = [] } = this.rules;
     if (unlistedStatuses.includes(String(item['status']))) return false;
     // Whoever may filter by a budget finds it out by guessing.
@@ -88,9 +89,14 @@ export class EntityAccess {
     requireSignedIn(this.visitor);
     if (this.isStaff) return;
     const { isMaker, isSeller } = await this.sidesOf(item);
-    if (!isMaker && !isSeller) refuse();
+    if (!isMaker && !isSeller) {
+      this.checkPartly(changes);
+      return;
+    }
     this.checkApproval(String(item['status']), changes);
-    const { sellerFields, sellerStatuses = [] } = this.rules;
+    // Nobody gives themselves a role, or lets their own payment through.
+    if (this.partFields.some((name) => name in changes)) refuse();
+    const { sellerFields, sellerStatuses = [], makerAnswers = {} } = this.rules;
     if (!sellerFields || (isMaker && isSeller)) return;
     const isAllowed = Object.keys(changes).every((name) =>
       isSeller
@@ -98,7 +104,10 @@ export class EntityAccess {
         : name === 'status' || !sellerFields.includes(name),
     );
     if (!isAllowed) refuse();
-    if (isMaker && sellerStatuses.includes(String(changes['status']))) {
+    if (isSeller) return;
+    const answers = makerAnswers[String(item['status'])] ?? [];
+    const status = String(changes['status']);
+    if (sellerStatuses.includes(status) && !answers.includes(status)) {
       throw new HttpError(403, 'That is up to the seller');
     }
   }
@@ -117,15 +126,17 @@ export class EntityAccess {
       seller,
       create,
       sellerFields = [],
-      approvals = {},
+      approvals,
     } = this.rules;
     const [maker, other] = people;
     const { user, sellerId } = this.visitor;
     const isSeller = Array.isArray(create);
     const owner = isSeller ? sellerId : listingSellerId;
+    // Nothing begins as if it had been approved, or paused after that.
     const skipsApproval =
+      approvals &&
       !this.isStaff &&
-      Object.values(approvals).flat().includes(String(draft['status']));
+      !['draft', ...Object.keys(approvals)].includes(String(draft['status']));
     return {
       // A new offer isn't accepted yet, and a new review has no answer.
       ...without(
@@ -144,11 +155,27 @@ export class EntityAccess {
   }
 
   async show(item: Item): Promise<Item> {
-    const { privateFields } = this.rules;
-    if (!privateFields || this.isStaff) return item;
-    return (await this.isOwner(item))
-      ? item
-      : (without(item, privateFields) as Item);
+    return without(item, await this.hiddenFields(item)) as Item;
+  }
+
+  /** What this visitor doesn't get to know about it. */
+  async hiddenFields(item: Item): Promise<readonly string[]> {
+    const { privateFields = [] } = this.rules;
+    if (!privateFields.length || this.seesAll) return [];
+    return (await this.isOwner(item)) ? [] : privateFields;
+  }
+
+  /** Everybody sees a listing. What happened to it is between its people. */
+  async canFollow(item: Item): Promise<boolean> {
+    return this.seesAll || (await this.sidesOf(item)).canRead;
+  }
+
+  /** As who somebody acts here. Nobody, for staff who only look. */
+  async sideOf(item: Item): Promise<HistorySide | undefined> {
+    const { isMaker, isSeller, canRead } = await this.sidesOf(item);
+    if (isSeller) return 'seller';
+    if (isMaker || canRead) return 'maker';
+    return this.isStaff || this.partFields.length ? 'staff' : undefined;
   }
 
   private asksForPrivate({ filters = {}, sort = '' }: ListRequest): boolean {
@@ -173,11 +200,34 @@ export class EntityAccess {
     const { staffFields = [], people = [], seller } = this.rules;
     if (this.isStaff) return without(draft, ['id']);
     const theirs = seller ? [...people, seller] : people;
-    return without(draft, ['id', ...staffFields, ...theirs]);
+    const own = this.partFields;
+    return without(
+      draft,
+      ['id', ...staffFields, ...theirs].filter((name) => !own.includes(name)),
+    );
+  }
+
+  /** Nothing at all, as when something is removed, takes more than a part. */
+  private checkPartly(changes: Body): void {
+    const names = Object.keys(changes);
+    const own = this.partFields;
+    if (!names.length || !names.every((name) => own.includes(name))) refuse();
   }
 
   private get isStaff(): boolean {
     return this.hasOneOf(this.rules.staff);
+  }
+
+  get seesAll(): boolean {
+    const { look = [], partly = {} } = this.rules;
+    return this.isStaff || this.hasOneOf([...look, ...Object.keys(partly)]);
+  }
+
+  /** What this person may change of everybody's, without being in charge of it. */
+  private get partFields(): readonly string[] {
+    return Object.entries(this.rules.partly ?? {})
+      .filter(([permission]) => can(this.visitor, permission))
+      .flatMap(([, fields]) => fields);
   }
 
   private async sidesOf(item: Item): Promise<Sides> {

@@ -3,7 +3,7 @@ import { DatePipe } from '@marketplace/core/localization/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Guide } from '@marketplace/entities/guide/model';
 
-/** What people look for in a guide. Cards, headers and hover cards share it. */
+/** What people look for in a guide. Every larger view has it in it. */
 @Component({
   selector: 'entity-guide-highlight',
   imports: [DatePipe, Icon],

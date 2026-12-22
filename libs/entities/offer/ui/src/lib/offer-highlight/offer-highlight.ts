@@ -11,7 +11,7 @@ import {
   belowAskingPrice,
 } from '@marketplace/entities/offer/model';
 
-/** What people look for in an offer. Cards, headers and hover cards share it. */
+/** What people look for in an offer. Every larger view has it in it. */
 @Component({
   selector: 'entity-offer-highlight',
   imports: [MoneyPipe, NumberPipe, TextPipe],

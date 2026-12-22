@@ -1,5 +1,5 @@
 import type { ListRequest, Page } from '@marketplace/core/api/util';
-import { searchWithin } from '@marketplace/core/search/util';
+import { askedFilters, searchWithin } from '@marketplace/core/search/util';
 import type { SourceConnection } from './source-connection';
 
 /** From the start, unless asked otherwise. */
@@ -19,7 +19,7 @@ export function sourceConnectionWords(
 }
 
 /**
- * Answers a request from a list that is already here: words, exact filters,
+ * Answers a request from a list that is already here: words, filters,
  * order and pages. Sources and fakes share it, so they agree.
  */
 export function selectSourceConnections(
@@ -38,9 +38,7 @@ export function selectSourceConnections(
       text,
       sort,
       page,
-      filters: Object.fromEntries(
-        Object.entries(filters).map(([name, value]) => [name, [value]]),
-      ),
+      filters: askedFilters(filters),
     },
     {
       text: sourceConnectionWords,

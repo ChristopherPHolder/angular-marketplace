@@ -1,0 +1,48 @@
+<ds-table-container [label]="'How the kinds ask it' | text">
+  <table dsTable>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        @for (part of use().differences; track part) {
+          <th scope="col">{{ parts[part] | text }}</th>
+        }
+        @if (!locked()) {
+          <td></td>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of use().askedBy; track one.kind.name) {
+        <tr>
+          <th scope="row">
+            <a
+              coreMarketLink="studio/catalog/listing-type"
+              [marketLinkParams]="{ kindName: one.kind.name }"
+              >{{ one.kind.label | text }}</a
+            >
+          </th>
+          @for (part of use().differences; track part) {
+            <td>{{ describe(one.attribute, part) }}</td>
+          }
+          @if (!locked()) {
+            <td>
+              <button
+                dsButton
+                type="button"
+                variant="ghost"
+                size="small"
+                [attr.aria-label]="
+                  'Ask it everywhere like {kind}'
+                    | text: { kind: one.kind.label }
+                "
+                (click)="unified.emit(one.attribute)"
+              >
+                {{ 'Use this one everywhere' | text }}
+              </button>
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

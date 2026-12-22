@@ -138,6 +138,7 @@ export function ${source}(
     ${touched ? 'touch: (item) => ({ ...item, updatedAt: demo.at(0) }),' : ''}
     ${own.refuses ? `check: (draft) => { ${own.refuses} },` : ''}
     ${statuses ? `canBecome: ${canBecome},` : ''}
+    ${own.problem ? `problem: (after${/\bbefore\b/.test(own.problem) ? ', before' : ''}) => ${own.problem},` : ''}
     ${own.made ? `made: (${variable}) => { ${own.made} },` : ''}
   });
 }

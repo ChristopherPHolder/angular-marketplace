@@ -1,5 +1,12 @@
 import { Preset } from '../market-definition';
-import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
+import {
+  DETAILS,
+  LANDING,
+  RESULTS,
+  labelled,
+  section,
+  widget,
+} from '../page-parts';
 
 export const appLike: Preset = {
   name: 'app-like',
@@ -17,7 +24,17 @@ export const appLike: Preset = {
             section('stack', ['blocks/listings/listing-grid']),
             section('stack', ['discovery/deals/deal-of-the-day']),
           ],
-          extra: [section('stack', ['blocks/calls-to-action/button-row'])],
+          extra: [
+            section('stack', [
+              widget('blocks/calls-to-action/button-row', {
+                title: 'Something to sell?',
+                buttons: [
+                  { label: 'Sell something', link: 'selling/overview' },
+                  { label: 'See what you saved', link: 'discovery/saved' },
+                ],
+              }),
+            ]),
+          ],
         },
       },
       [RESULTS]: {

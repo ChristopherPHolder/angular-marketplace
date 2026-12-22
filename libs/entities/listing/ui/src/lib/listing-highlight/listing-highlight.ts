@@ -8,7 +8,7 @@ import { CardAttributes } from '@marketplace/core/catalog/ui';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 
-/** What people look for in a listing. Cards, headers and hover cards share it. */
+/** What people look for in a listing. Every larger view has it in it. */
 @Component({
   selector: 'entity-listing-highlight',
   imports: [CardAttributes, Icon, PriceLabel],

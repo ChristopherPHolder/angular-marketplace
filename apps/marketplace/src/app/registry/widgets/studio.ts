@@ -22,6 +22,14 @@ export const loads: WidgetLoads = {
     import('@marketplace/studio/widget-library/widget-widget-picker').then(
       (m) => m.WidgetPickerWidget,
     ),
+  'catalog/kind-preview': () =>
+    import('@marketplace/studio/catalog/widget-kind-preview').then(
+      (m) => m.KindPreviewWidget,
+    ),
+  'catalog/catalog-gaps': () =>
+    import('@marketplace/studio/catalog/widget-catalog-gaps').then(
+      (m) => m.CatalogGapsWidget,
+    ),
   'texts/missing-translations': () =>
     import('@marketplace/studio/texts/widget-missing-translations').then(
       (m) => m.MissingTranslationsWidget,

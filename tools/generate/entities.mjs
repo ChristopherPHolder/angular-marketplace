@@ -21,90 +21,35 @@
  *   type, fields  of an object or items: the name of its interface, and its own fields
  *   examples, range, days   believable values. `days` are from now, `range` includes both ends
  */
+import { COMPANY_ENTITIES } from './company/entities.mjs';
+import {
+  attributes,
+  choice,
+  CITIES,
+  coordinates,
+  COUNTRIES,
+  date,
+  flag,
+  future,
+  items,
+  list,
+  long,
+  MADE_UP_MAIL,
+  money,
+  number,
+  object,
+  optional,
+  past,
+  percentage,
+  picture,
+  pictures,
+  rating,
+  reference,
+  status,
+  system,
+  text,
+} from './describe.mjs';
 import { camel, pascal } from './names.mjs';
-
-const field = (kind) => (name, label, more) => ({ name, label, kind, ...more });
-const text = field('text');
-const long = field('long-text');
-const number = field('number');
-const percentage = field('percentage');
-const rating = field('rating');
-const money = field('money');
-const date = field('date');
-const flag = field('flag');
-const list = field('list');
-const picture = field('picture');
-const pictures = field('pictures');
-const attributes = field('attributes');
-const coordinates = field('coordinates');
-const options = (all) =>
-  Object.entries(all).map(([value, one]) => {
-    const [label, tone = 'neutral'] = [one].flat();
-    return { value, label, tone };
-  });
-const choice = (name, label, all, more) => ({
-  name,
-  label,
-  kind: 'choice',
-  options: options(all),
-  ...more,
-});
-/** `buyerId` also brings `buyerName`, which whoever answers fills in. */
-const reference = (name, label, entity, more) => ({
-  name,
-  label,
-  kind: 'reference',
-  entity,
-  nameField: name.replace(/Id$/, 'Name'),
-  ...more,
-});
-const object = (name, label, type, fields, more) => ({
-  name,
-  label,
-  kind: 'object',
-  type,
-  fields,
-  ...more,
-});
-const items = (name, label, type, fields, more) => ({
-  name,
-  label,
-  kind: 'items',
-  type,
-  fields,
-  ...more,
-});
-/** [value, label, tone, what may come next]. `open` marks where there is still something to do. */
-const status = (...all) =>
-  all.map(([value, label, tone, next = '', open = next !== '']) => ({
-    value,
-    label,
-    tone,
-    next: next.split(' ').filter(Boolean),
-    open,
-  }));
-
-const optional = { optional: true };
-const system = { system: true };
-const past = (days) => ({ days: [-days, 0] });
-const future = (days) => ({ days: [1, days] });
-
-const CITIES = [
-  'Eastmere',
-  'Northfield',
-  'Lindenau',
-  'Port Alder',
-  'Westbrook',
-  'Rivermouth',
-  'Hollowdale',
-  'Saint Orla',
-];
-const COUNTRIES = ['AT', 'DE', 'ES', 'CH', 'IT'];
-const MADE_UP_MAIL = [
-  'ada@mail.invalid',
-  'milo@mail.invalid',
-  'noor@mail.invalid',
-];
 
 const DESCRIPTIONS = {
   user: {
@@ -114,7 +59,9 @@ const DESCRIPTIONS = {
     icon: 'user',
     title: 'name',
     sort: 'name',
-    search: ['name', 'email', 'city'],
+    // Everybody can search, and nobody should learn who has an account here.
+    search: ['name', 'city'],
+    neverFoundBy: ['email', 'phone'],
     count: 80,
     fields: [
       text('name', 'Name', {
@@ -1718,6 +1665,8 @@ const DESCRIPTIONS = {
       ['expired', 'Expired', 'neutral', 'requested', false],
     ),
   },
+
+  ...COMPANY_ENTITIES,
 };
 
 /** By name. In the order of the plan, so each one only needs those before it. */

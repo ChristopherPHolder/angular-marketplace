@@ -3,7 +3,7 @@ import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Collection } from '@marketplace/entities/collection/model';
 
-/** What people look for in a collection. Cards, headers and hover cards share it. */
+/** What people look for in a collection. Every larger view has it in it. */
 @Component({
   selector: 'entity-collection-highlight',
   imports: [Icon, NumberPipe, TextPipe],

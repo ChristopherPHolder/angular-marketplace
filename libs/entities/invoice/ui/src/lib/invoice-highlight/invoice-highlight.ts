@@ -7,7 +7,7 @@ import {
 
 import { Invoice } from '@marketplace/entities/invoice/model';
 
-/** What people look for in an invoice. Cards, headers and hover cards share it. */
+/** What people look for in an invoice. Every larger view has it in it. */
 @Component({
   selector: 'entity-invoice-highlight',
   imports: [DatePipe, MoneyPipe, TextPipe],

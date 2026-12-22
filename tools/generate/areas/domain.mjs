@@ -23,6 +23,34 @@ const ON_SHOW = [
   'media-asset',
 ];
 
+/** On which side of a sale the people of an area stand. The others see both. */
+const SIDES = {
+  orders: 'buying',
+  selling: 'selling',
+  insights: 'selling',
+  earnings: 'selling',
+};
+/** What has a buyer and a seller, so a list of it asks for one side. */
+const TRADED = [
+  'listing',
+  'order',
+  'shipment',
+  'payment',
+  'payout',
+  'invoice',
+  'claim',
+  'offer',
+  'review',
+  'campaign',
+  'seller',
+];
+/** Records of what happened. People move them on, but nobody deletes one. */
+const RECORDS = ['order', 'shipment', 'payment', 'payout', 'invoice', 'claim'];
+
+/** `buying` or `selling`, for lists of what belongs to whoever is asking. */
+export const sideOf = (areaName, entity) =>
+  TRADED.includes(entity.name) ? SIDES[areaName] : undefined;
+
 export function domainOf(path) {
   if (!known.has(path)) known.set(path, readDomain(path));
   return known.get(path);
@@ -58,6 +86,9 @@ function readDomain(path) {
       content.purpose ??
       `Finds what the ${name.replaceAll('-', ' ')} of a page show.`,
     isOnShow,
+    /** Buyers look at one thing at a time: no ticking of several to change them together. */
+    canChooseSeveral: SIDES[areaName] !== 'buying',
+    canRemove: Boolean(main) && !RECORDS.includes(content.entity),
     verbs: isOnShow ? [] : content.verbs,
     pages,
     uses: planned.uses,

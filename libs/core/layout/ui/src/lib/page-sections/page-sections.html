@@ -1,0 +1,19 @@
+@if (hasRow()) {
+  <nav #row [attr.aria-label]="'On this page' | text">
+    <ul>
+      @for (section of sections(); track section) {
+        <li>
+          <a
+            queryParamsHandling="preserve"
+            [routerLink]="[]"
+            [fragment]="section.name()"
+            [attr.aria-current]="section === current() ? 'location' : null"
+            (click)="show(section)"
+            >{{ section.heading() | text }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
+}
+<ng-content />

@@ -1,0 +1,50 @@
+:host {
+  display: block;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space);
+  min-block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+button ds-icon {
+  transition: rotate var(--motion);
+}
+
+button[aria-expanded='true'] ds-icon {
+  rotate: 90deg;
+}
+
+.month {
+  background: var(--color-surface);
+}
+
+.month th {
+  padding-inline-start: calc(var(--space) * 8);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.paid {
+  color: var(--color-text-muted);
+}
+
+@media (pointer: coarse) {
+  button {
+    min-block-size: 44px;
+  }
+}

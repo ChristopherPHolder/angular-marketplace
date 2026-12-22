@@ -3,7 +3,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { User } from '@marketplace/entities/user/model';
 
-/** What people look for in a person. Cards, headers and hover cards share it. */
+/** What people look for in a person. Every larger view has it in it. */
 @Component({
   selector: 'entity-user-highlight',
   imports: [Icon, TextPipe],

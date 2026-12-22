@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+.stack,
+.grid {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+// As many as fit, and two beside each other on the smallest phone.
+.grid {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(calc(50% - var(--space) * 2), 13rem), 1fr)
+  );
+}
+
+.place {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+.row,
+.list {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}

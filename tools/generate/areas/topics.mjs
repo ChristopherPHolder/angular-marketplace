@@ -1,4 +1,8 @@
-/** What a domain says when something happened, and when it says so. */
+/**
+ * What a domain says when something happened, and when it says so. Whoever did
+ * it reads this. The other side hears about it from the server, in words of
+ * its own: see `live/tell-people.ts` in the app.
+ */
 
 /**
  * @property on `create`, a status, `send` (a form was sent), `save` (settings
@@ -14,10 +18,9 @@ export const TOPICS = {
   },
   'offer.accepted': {
     on: 'accepted',
-    text: 'Your offer for {what} was accepted. Pay within two days to keep it.',
+    text: 'You accepted the offer for {what}. The buyer has two days to pay.',
     value: 'listingName',
     tone: 'success',
-    action: ['Pay now', 'checkout.start', 'offerId'],
   },
   'auction.outbid': {
     on: 'create',
@@ -33,28 +36,29 @@ export const TOPICS = {
   },
   'order.shipped': {
     on: 'sent',
-    text: 'Parcel {what} is on its way',
+    text: 'We told the buyer that parcel {what} is on its way',
     value: 'trackingNumber',
+    tone: 'success',
   },
   'order.cancelled': {
     on: 'send',
-    text: 'An order was cancelled before it was sent',
-    tone: 'warning',
+    text: 'The order is cancelled',
   },
   'return.requested': {
-    on: 'send',
-    text: 'A buyer wants to send something back',
+    on: 'create',
+    text: 'The seller knows that you want to send back something from order {what}',
+    value: 'orderName',
   },
   'refund.sent': {
-    on: 'send',
-    text: 'The seller decided about your return',
+    on: 'decided',
+    text: 'The buyer has your answer about order {what}',
+    value: 'orderName',
     tone: 'success',
   },
   'claim.opened': {
     on: 'create',
-    text: 'New claim: {what}',
+    text: 'We passed “{what}” on to the seller',
     value: 'subject',
-    tone: 'warning',
   },
   'claim.resolved': {
     on: 'decided',

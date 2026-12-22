@@ -1,25 +1,13 @@
-import {
-  Binding,
-  Type,
-  inputBinding,
-  signal,
-  twoWayBinding,
-} from '@angular/core';
+import { Binding, Type, inputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { guideMother } from '@marketplace/entities/guide/testing';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { GuideCard } from './guide-card/guide-card';
-import { GuideHeader } from './guide-header/guide-header';
-import { GuideHoverCard } from './guide-hover-card/guide-hover-card';
 import { GuideLabel } from './guide-label/guide-label';
-import { GuidePicker } from './guide-picker/guide-picker';
 import { GuideRow } from './guide-row/guide-row';
 import { GuideSkeleton } from './guide-skeleton/guide-skeleton';
-import { GuideSummary } from './guide-summary/guide-summary';
 import { GuideTile } from './guide-tile/guide-tile';
-
 import { provideRouter } from '@angular/router';
 
 describe('the views of a guide', () => {
@@ -43,14 +31,6 @@ describe('the views of a guide', () => {
     expect(screen.queryByRole('link')).toBeNull();
   });
 
-  it('is the heading of its page', async () => {
-    mount(GuideHeader);
-
-    expect(
-      await screen.findByRole('heading', { level: 1, name: 'Comet' }),
-    ).toBeTruthy();
-  });
-
   it('says where it stands', async () => {
     mount(GuideLabel);
 
@@ -64,52 +44,6 @@ describe('the views of a guide', () => {
 
     // Not by its word: a date can be called "Published" as well.
     expect(document.querySelector('entity-guide-label')).toBeNull();
-  });
-
-  it('lists everything known, and leaves out the rest', async () => {
-    mount(GuideSummary);
-
-    expect(await screen.findAllByText('Comet')).toBeTruthy();
-    expect(screen.queryByText('undefined')).toBeNull();
-  });
-
-  it('tells more when somebody reaches it, until they press escape', async () => {
-    mount(GuideHoverCard);
-    await expect
-      .poll(() => screen.queryAllByText(/Comet|€/).length)
-      .toBeGreaterThan(0);
-    expect(screen.queryByRole('tooltip')).toBeNull();
-
-    await userEvent.tab();
-    expect(await screen.findByRole('tooltip')).toBeTruthy();
-    await userEvent.keyboard('{Escape}');
-
-    await expect.poll(() => screen.queryByRole('tooltip')).toBeNull();
-  });
-
-  it('picks one by typing', async () => {
-    const value = signal('');
-    const guides = [
-      guideMother.build({ id: 'demo:1', title: 'Comet', status: 'draft' }),
-      guideMother.build({ id: 'demo:2', title: 'Zephyr', status: 'draft' }),
-    ];
-    TestBed.createComponent(GuidePicker, {
-      bindings: [
-        inputBinding('guides', () => guides),
-        inputBinding('label', () => 'Which one'),
-        twoWayBinding('value', value),
-      ],
-    });
-
-    await userEvent.type(
-      await screen.findByRole('combobox', { name: 'Which one' }),
-      'zeph',
-    );
-    await userEvent.click(
-      await screen.findByRole('option', { name: /Zephyr/ }),
-    );
-
-    await expect.poll(value).toBe('demo:2');
   });
 
   it('says once that they are loading', async () => {

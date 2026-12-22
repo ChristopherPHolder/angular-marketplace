@@ -1,0 +1,32 @@
+@if (kind(); as kind) {
+  <p>
+    {{
+      (example()
+        ? 'With what the newest listing says. Change an answer, and the others follow.'
+        : 'With made-up answers, because nobody sells one yet.'
+      ) | text
+    }}
+  </p>
+  <ds-tabs [label]="'Where to look at it' | text" stretch>
+    <ds-tab value="sell" [label]="'Selling' | text"
+      ><core-attribute-form
+        [type]="kind"
+        [values]="answers()"
+        [submitLabel]="'Try it' | text"
+        (valuesChange)="answers.set($event)"
+    /></ds-tab>
+    <ds-tab value="page" [label]="'Its page' | text"
+      ><core-specifications [type]="kind" [values]="answers()"
+    /></ds-tab>
+    <ds-tab value="card" [label]="'Card' | text"
+      ><article>
+        <strong>{{ example()?.title ?? kind.label | text }}</strong
+        ><core-card-attributes [type]="kind" [values]="answers()" /></article
+    ></ds-tab>
+    <ds-tab value="filters" [label]="'Filters' | text"
+      ><core-attribute-filters [type]="kind"
+    /></ds-tab>
+  </ds-tabs>
+} @else {
+  <ds-empty-state icon="eye" [heading]="'Nothing to look at yet' | text" />
+}

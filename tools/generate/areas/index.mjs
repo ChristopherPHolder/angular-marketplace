@@ -9,6 +9,8 @@ import { uiFiles } from './ui.mjs';
 import { widgetFiles } from './widgets.mjs';
 
 const WRITERS = [
+  // What a domain calculates is written by hand.
+  [/^util$/, () => undefined],
   [/^data-access$/, dataAccessFiles],
   [/^ui$/, uiFiles],
   [/^testing$/, testingFiles],

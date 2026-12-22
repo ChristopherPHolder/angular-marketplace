@@ -131,7 +131,7 @@ export const ORDERS = {
       lost: 'We can’t find it. Your money is on its way back.',
     },
   }),
-  'pickup/pickup-points': map({
+  'delivery/pickup-points': map({
     doc: 'Where parcels can wait for people who aren’t at home.',
     title: 'Pick it up nearby',
     rowsLabel: 'Pickup points',
