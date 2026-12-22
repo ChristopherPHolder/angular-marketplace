@@ -4,12 +4,7 @@
   "sourceRoot": "libs/orders/history/data-access/src",
   "prefix": "orders",
   "projectType": "library",
-  "tags": [
-    "layer:area",
-    "type:data-access",
-    "scope:orders",
-    "origin:generated"
-  ],
+  "tags": ["layer:area", "type:data-access", "scope:orders"],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",
