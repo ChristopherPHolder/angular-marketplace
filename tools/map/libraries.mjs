@@ -221,12 +221,6 @@ const usedEntities = (area, { uses }) =>
     return [...used.entities, ...usedEntities(area, used)];
   });
 
-/** The small parts a domain's pages and widgets share. */
-const partsOf = ({ entities }) =>
-  entities.length
-    ? ['facts', 'status filter', 'next steps']
-    : ['choice list', 'figures', 'note'];
-
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 /** The kinds of library each kind may import. `import()` counts too. */
@@ -543,7 +537,7 @@ export function planLibraries() {
   }
 
   for (const area of map.areas) {
-    /** Blocks share their parts across the whole area, so only some groups have more. */
+    /** Blocks share their parts across the whole area. */
     const isBlocks = area.name === 'blocks';
     const shared = area.parts ? [`${area.name}/parts/ui`] : [];
     /** `"lean": true`: only what it says, so no store where nothing is loaded. */
@@ -591,7 +585,7 @@ export function planLibraries() {
       ]);
     }
     for (const domain of area.domains) {
-      const hasUi = !isLean || Boolean(domain.parts);
+      const hasUi = Boolean(domain.parts);
       const hasStore = loadsSomething(domain);
       const at = (library) => `${area.name}/${domain.name}/${library}`;
       /** Calculations and rules of its own, written by hand: `"util": true`. */
@@ -833,7 +827,7 @@ export function planLibraries() {
             // Parts of theirs inside of ours, such as the form of a widget.
             ...shows('ui'),
           ],
-          domain.parts ?? partsOf(domain),
+          domain.parts,
         );
       }
       if (!hasStore) continue;
@@ -859,6 +853,8 @@ export function planLibraries() {
         ...(sends('action', 'to')
           ? [core('actions', 'util'), core('navigation', 'util')]
           : []),
+        // What can be done next with one of these.
+        ...(domain.entities.length ? [core('processes', 'util')] : []),
         ...(REMEMBERS.includes(`${area.name}/${domain.name}`) ||
         domain.asks === 'browser'
           ? [core('storage', 'util')]

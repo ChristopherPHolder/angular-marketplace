@@ -3594,6 +3594,14 @@
           "name": "markets",
           "pages": ["markets", "market settings", "create a market"],
           "widgets": ["market switcher"],
+          "parts": [
+            "choice row",
+            "draft editor",
+            "live preview",
+            "market tile",
+            "page preview",
+            "save bar"
+          ],
           "uses": [],
           "needs": [
             "configuration",
@@ -3609,6 +3617,7 @@
           "name": "themes",
           "pages": ["theme editor", "theme gallery"],
           "widgets": ["theme preview"],
+          "parts": ["contrast list", "theme sample"],
           "uses": ["markets"],
           "needs": ["configuration", "theming", "layout", "localization"],
           "shows": ["markets"],
@@ -3623,6 +3632,7 @@
             "choose a page template"
           ],
           "widgets": ["layout preview", "screen size preview"],
+          "parts": ["layout choice", "page outline"],
           "uses": ["markets", "widget-library"],
           "needs": ["configuration", "layout", "widgets", "localization"],
           "shows": ["markets", "widget-library"],
@@ -3632,6 +3642,7 @@
           "name": "widget-library",
           "pages": ["widgets", "widget options"],
           "widgets": ["widget picker"],
+          "parts": ["placement form", "widget choice"],
           "uses": ["markets"],
           "needs": ["configuration", "forms", "layout", "widgets"],
           "shows": ["markets"],
@@ -3647,6 +3658,7 @@
             "categories"
           ],
           "widgets": ["kind preview", "listing page preview", "catalog gaps"],
+          "parts": ["attribute traits"],
           "uses": ["markets", "layouts"],
           "needs": [
             "catalog",
@@ -3672,6 +3684,7 @@
           "name": "texts",
           "pages": ["texts", "translations"],
           "widgets": ["missing translations"],
+          "parts": ["text row"],
           "uses": ["markets"],
           "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
@@ -3731,6 +3744,7 @@
           "name": "publishing",
           "pages": ["changes", "publish", "versions"],
           "widgets": ["unpublished changes"],
+          "parts": ["change list"],
           "uses": ["markets"],
           "needs": [
             "configuration",
@@ -3765,6 +3779,7 @@
           "name": "modules",
           "pages": ["modules", "module settings"],
           "widgets": ["module status"],
+          "parts": ["module row"],
           "uses": ["markets"],
           "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
@@ -4549,12 +4564,20 @@
       "group": "page",
       "purpose": "Picks the frame, page template and arrangements, and fills their slots",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["configuration", "widgets", "page-state", "errors"],
+      "uses": [
+        "configuration",
+        "widgets",
+        "page-state",
+        "errors",
+        "navigation"
+      ],
       "components": [
         "page layout",
         "frame layout",
         "section",
         "layout settings",
+        "record heading",
+        "card grid",
         "page skeleton",
         "items skeleton",
         "open item",
@@ -4716,9 +4739,11 @@
         "list toolbar",
         "list pages",
         "list empty",
-        "bulk actions"
+        "bulk actions",
+        "list filters",
+        "range filter"
       ],
-      "interactions": ["confirming"],
+      "interactions": ["applying-filters", "confirming"],
       "uses": []
     },
     {
@@ -6256,35 +6281,9 @@
   },
   "entityViews": ["card", "label", "skeleton"],
   "pageParts": {
-    "list": [
-      "page",
-      "filter bar",
-      "row",
-      "summary",
-      "bulk actions",
-      "side panel",
-      "empty state",
-      "saved views"
-    ],
-    "form": [
-      "page",
-      "section 1",
-      "section 2",
-      "section 3",
-      "repeated group",
-      "summary",
-      "errors"
-    ],
-    "detail": [
-      "page",
-      "header",
-      "summary",
-      "main section",
-      "related section",
-      "history",
-      "notes",
-      "action dialog"
-    ]
+    "list": ["page", "row", "table", "details"],
+    "form": ["page", "section 1", "section 2", "summary"],
+    "detail": ["page", "facts", "main section", "action dialog"]
   },
   "layouts": [
     {
