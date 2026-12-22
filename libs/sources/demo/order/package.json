@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/sources/demo/order",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/entities/order/contract": "0.0.1",
+    "@marketplace/entities/order/model": "0.0.1",
+    "@marketplace/sources/demo/connection": "0.0.1",
+    "@marketplace/toolkit/money": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

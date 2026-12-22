@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/sources/demo/bid",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/entities/bid/contract": "0.0.1",
+    "@marketplace/entities/bid/model": "0.0.1",
+    "@marketplace/sources/demo/connection": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

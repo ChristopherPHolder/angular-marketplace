@@ -1321,6 +1321,10 @@
       "@marketplace/sources/demo/address": [
         "./libs/sources/demo/address/src/index.ts"
       ],
+      "@marketplace/sources/demo/bid": ["./libs/sources/demo/bid/src/index.ts"],
+      "@marketplace/sources/demo/booking": [
+        "./libs/sources/demo/booking/src/index.ts"
+      ],
       "@marketplace/sources/demo/category": [
         "./libs/sources/demo/category/src/index.ts"
       ],
@@ -1351,6 +1355,12 @@
       "@marketplace/sources/demo/notification": [
         "./libs/sources/demo/notification/src/index.ts"
       ],
+      "@marketplace/sources/demo/offer": [
+        "./libs/sources/demo/offer/src/index.ts"
+      ],
+      "@marketplace/sources/demo/order": [
+        "./libs/sources/demo/order/src/index.ts"
+      ],
       "@marketplace/sources/demo/question": [
         "./libs/sources/demo/question/src/index.ts"
       ],
@@ -1359,6 +1369,9 @@
       ],
       "@marketplace/sources/demo/seller": [
         "./libs/sources/demo/seller/src/index.ts"
+      ],
+      "@marketplace/sources/demo/shipment": [
+        "./libs/sources/demo/shipment/src/index.ts"
       ],
       "@marketplace/sources/demo/user": [
         "./libs/sources/demo/user/src/index.ts"
