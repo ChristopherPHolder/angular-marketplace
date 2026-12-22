@@ -1,0 +1,73 @@
+<core-page-layout page="studio/layouts/choose-a-page-template">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Choose a page template"
+      intro="It says where widgets can go. Everything on the page moves along."
+    />
+    @if (store.isLoaded()) {
+      @if (!canManage()) {
+        <ds-alert>{{
+          'You can look around here. Changing it takes another permission.'
+            | text
+        }}</ds-alert>
+      }
+      <p>
+        <strong>{{ store.page()?.block?.label ?? '' | text }}</strong>
+        <a
+          coreMarketLink="studio/layouts/layout-editor"
+          [marketLinkParams]="{ page: store.page()?.block?.name }"
+          >{{ 'What goes where' | text }}</a
+        >
+        <a coreMarketLink="studio/layouts">{{ 'Another page' | text }}</a>
+      </p>
+      <div class="choices">
+        @for (group of groups(); track group.kind) {
+          <studio-layout-choice
+            [label]="group.label"
+            [layouts]="group.layouts"
+            [value]="chosen()?.kind === group.kind ? chosen()?.name : undefined"
+            [disabled]="!canManage()"
+            (valueChange)="choose(group.kind, $event)"
+          />
+        }
+        @if (!isEverythingShown()) {
+          <button
+            dsButton
+            type="button"
+            variant="ghost"
+            (click)="isEverythingShown.set(true)"
+          >
+            {{ 'Show templates for other pages' | text }}
+          </button>
+        }
+        @if (options(); as declaration) {
+          <fieldset [disabled]="!canManage()">
+            <legend>{{ 'Fine-tune the template' | text }}</legend>
+            <core-layout-settings
+              [declaration]="declaration"
+              [options]="store.configuration().options ?? {}"
+              (optionsChange)="store.change({ options: $event })"
+            />
+          </fieldset>
+        }
+      </div>
+      @if (canManage()) {
+        <studio-save-bar
+          [unsaved]="store.arePagesEdited()"
+          [waiting]="store.arePagesWaiting()"
+          [busy]="saving.isBusy()"
+          [problem]="saving.problem()"
+          (saved)="save()"
+          (undone)="store.undoPages()"
+        />
+      }
+    } @else if (store.error()) {
+      <core-error-message
+        message="We couldn’t load the templates"
+        (retry)="store.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="420px" />
+    }
+  </ng-template>
+</core-page-layout>
