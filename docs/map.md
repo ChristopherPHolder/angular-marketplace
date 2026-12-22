@@ -43,7 +43,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        90 |        225 |
 | [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        83 |        197 |
 | [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        287 |
-| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        92 |        219 |
+| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        80 |        134 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |        120 |
 | [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        34 |         74 |
 | [`services`](#services)                                     | For everyone         |       8 |      19 |       9 |        67 |        180 |
@@ -62,25 +62,25 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`live`](#live)                                             | For everyone         |      10 |      18 |       5 |        63 |        169 |
 | [`venues`](#venues)                                         | Running the company  |      14 |      32 |       4 |        92 |        285 |
 | [`studio`](#studio)                                         | Running a market     |      21 |      48 |      17 |       149 |        446 |
-| [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        72 |        164 |
+| [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        63 |        100 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        90 |        264 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        40 |        103 |
 | [Entities](connections.md#entities)                         |                      |      55 |         |         |       273 |        217 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       116 |            |
-| [Core](core.md)                                             |                      |      36 |         |         |       118 |        110 |
+| [Core](core.md)                                             |                      |      36 |         |         |       119 |        116 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        87 |        261 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |         5 |            |
-| **Total**                                                   |                      | **474** | **613** | **436** | **3,050** |  **7,084** |
+| **Total**                                                   |                      | **474** | **593** | **436** | **3,030** |  **6,941** |
 
-These libraries import each other 34,164 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 33,760 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       613 | A page, opened by a route                                  |
+| `feature`     |       593 | A page, opened by a route                                  |
 | `widget`      |       436 | A self-contained piece that a layout can place on any page |
 | `ui`          |       589 | Presentational components                                  |
 | `data-access` |       409 | State and API calls                                        |

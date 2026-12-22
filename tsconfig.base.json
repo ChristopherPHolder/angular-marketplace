@@ -33,6 +33,27 @@
       "@marketplace/account/addresses/widget-address-picker": [
         "./libs/account/addresses/widget-address-picker/src/index.ts"
       ],
+      "@marketplace/analytics/acquisition/feature-shell": [
+        "./libs/analytics/acquisition/feature-shell/src/index.ts"
+      ],
+      "@marketplace/analytics/health/feature-shell": [
+        "./libs/analytics/health/feature-shell/src/index.ts"
+      ],
+      "@marketplace/analytics/sales/feature-shell": [
+        "./libs/analytics/sales/feature-shell/src/index.ts"
+      ],
+      "@marketplace/analytics/seller-performance/feature-shell": [
+        "./libs/analytics/seller-performance/feature-shell/src/index.ts"
+      ],
+      "@marketplace/analytics/service-quality/feature-shell": [
+        "./libs/analytics/service-quality/feature-shell/src/index.ts"
+      ],
+      "@marketplace/analytics/supply/feature-shell": [
+        "./libs/analytics/supply/feature-shell/src/index.ts"
+      ],
+      "@marketplace/analytics/widget-performance/feature-shell": [
+        "./libs/analytics/widget-performance/feature-shell/src/index.ts"
+      ],
       "@marketplace/blocks/banners/data-access": [
         "./libs/blocks/banners/data-access/src/index.ts"
       ],
@@ -371,6 +392,9 @@
       ],
       "@marketplace/core/reporting/data-access": [
         "./libs/core/reporting/data-access/src/index.ts"
+      ],
+      "@marketplace/core/reporting/feature": [
+        "./libs/core/reporting/feature/src/index.ts"
       ],
       "@marketplace/core/reporting/testing": [
         "./libs/core/reporting/testing/src/index.ts"
@@ -1571,9 +1595,6 @@
       "@marketplace/insights/ad-impact/data-access": [
         "./libs/insights/ad-impact/data-access/src/index.ts"
       ],
-      "@marketplace/insights/ad-impact/feature-ad-impact": [
-        "./libs/insights/ad-impact/feature-ad-impact/src/index.ts"
-      ],
       "@marketplace/insights/ad-impact/feature-shell": [
         "./libs/insights/ad-impact/feature-shell/src/index.ts"
       ],
@@ -1610,12 +1631,6 @@
       "@marketplace/insights/benchmarks/data-access": [
         "./libs/insights/benchmarks/data-access/src/index.ts"
       ],
-      "@marketplace/insights/benchmarks/feature-compare-with-similar-sellers": [
-        "./libs/insights/benchmarks/feature-compare-with-similar-sellers/src/index.ts"
-      ],
-      "@marketplace/insights/benchmarks/feature-price-position": [
-        "./libs/insights/benchmarks/feature-price-position/src/index.ts"
-      ],
       "@marketplace/insights/benchmarks/feature-shell": [
         "./libs/insights/benchmarks/feature-shell/src/index.ts"
       ],
@@ -1630,12 +1645,6 @@
       ],
       "@marketplace/insights/conversion/data-access": [
         "./libs/insights/conversion/data-access/src/index.ts"
-      ],
-      "@marketplace/insights/conversion/feature-drop-off": [
-        "./libs/insights/conversion/feature-drop-off/src/index.ts"
-      ],
-      "@marketplace/insights/conversion/feature-sales-funnel": [
-        "./libs/insights/conversion/feature-sales-funnel/src/index.ts"
       ],
       "@marketplace/insights/conversion/feature-shell": [
         "./libs/insights/conversion/feature-shell/src/index.ts"
@@ -1673,9 +1682,6 @@
       "@marketplace/insights/engagement/data-access": [
         "./libs/insights/engagement/data-access/src/index.ts"
       ],
-      "@marketplace/insights/engagement/feature-engagement": [
-        "./libs/insights/engagement/feature-engagement/src/index.ts"
-      ],
       "@marketplace/insights/engagement/feature-shell": [
         "./libs/insights/engagement/feature-shell/src/index.ts"
       ],
@@ -1709,9 +1715,6 @@
       "@marketplace/insights/forecasts/data-access": [
         "./libs/insights/forecasts/data-access/src/index.ts"
       ],
-      "@marketplace/insights/forecasts/feature-demand-forecast": [
-        "./libs/insights/forecasts/feature-demand-forecast/src/index.ts"
-      ],
       "@marketplace/insights/forecasts/feature-shell": [
         "./libs/insights/forecasts/feature-shell/src/index.ts"
       ],
@@ -1726,12 +1729,6 @@
       ],
       "@marketplace/insights/revenue/data-access": [
         "./libs/insights/revenue/data-access/src/index.ts"
-      ],
-      "@marketplace/insights/revenue/feature-revenue-by-listing": [
-        "./libs/insights/revenue/feature-revenue-by-listing/src/index.ts"
-      ],
-      "@marketplace/insights/revenue/feature-revenue": [
-        "./libs/insights/revenue/feature-revenue/src/index.ts"
       ],
       "@marketplace/insights/revenue/feature-shell": [
         "./libs/insights/revenue/feature-shell/src/index.ts"
@@ -1803,9 +1800,6 @@
       "@marketplace/insights/traffic/feature-traffic-sources": [
         "./libs/insights/traffic/feature-traffic-sources/src/index.ts"
       ],
-      "@marketplace/insights/traffic/feature-traffic": [
-        "./libs/insights/traffic/feature-traffic/src/index.ts"
-      ],
       "@marketplace/insights/traffic/testing": [
         "./libs/insights/traffic/testing/src/index.ts"
       ],
@@ -1818,14 +1812,8 @@
       "@marketplace/insights/visibility/data-access": [
         "./libs/insights/visibility/data-access/src/index.ts"
       ],
-      "@marketplace/insights/visibility/feature-listing-visibility": [
-        "./libs/insights/visibility/feature-listing-visibility/src/index.ts"
-      ],
       "@marketplace/insights/visibility/feature-shell": [
         "./libs/insights/visibility/feature-shell/src/index.ts"
-      ],
-      "@marketplace/insights/visibility/feature-visibility": [
-        "./libs/insights/visibility/feature-visibility/src/index.ts"
       ],
       "@marketplace/insights/visibility/testing": [
         "./libs/insights/visibility/testing/src/index.ts"
