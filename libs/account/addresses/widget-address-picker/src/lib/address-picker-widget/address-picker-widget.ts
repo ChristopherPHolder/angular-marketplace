@@ -8,7 +8,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Link } from '@marketplace/design-system/link';
 import { Radio, RadioOption } from '@marketplace/design-system/radio';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Address } from '@marketplace/entities/address/model';
 import { AddressTitlePipe } from '@marketplace/entities/address/ui';
 import {
@@ -27,11 +27,10 @@ import {
     AddressTitlePipe,
     ErrorMessage,
     Link,
+    LoadingState,
     MarketLink,
     Radio,
     RadioOption,
-    Skeleton,
-    SkeletonGroup,
     TextPipe,
   ],
   template: `@if (!isAsked()) {
@@ -69,17 +68,11 @@ import {
         (retry)="addresses.reload()"
       />
     } @else if (addresses.isLoading()) {
-      <ds-skeleton-group [label]="'Loading' | text">
-        <ds-skeleton shape="block" height="4rem" />
-        <ds-skeleton shape="block" height="4rem" />
-      </ds-skeleton-group>
+      <ds-loading-state like="list" [count]="2" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {
       display: block;
-    }
-    ds-skeleton + ds-skeleton {
-      margin-block-start: calc(var(--space) * 3);
     }
     p {
       margin: calc(var(--space) * 3) 0 0;
