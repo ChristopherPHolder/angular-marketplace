@@ -70,7 +70,5 @@ export function problemsOf(configuration: MarketConfiguration) {
 
 /** Which page templates fit a page. */
 export function kindOf(page: string): string {
-  if (page.startsWith('discovery/landing/')) return 'landing';
-  if (page.startsWith('purchase/checkout/')) return 'checkout';
-  return page.startsWith('search/results/') ? 'results' : 'details';
+  return blocks.pages.find(({ name }) => name === page)?.kind ?? 'details';
 }
