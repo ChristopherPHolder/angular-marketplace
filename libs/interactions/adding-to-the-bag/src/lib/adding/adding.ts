@@ -8,7 +8,7 @@ import {
   output,
 } from '@angular/core';
 import { Interactions } from '@marketplace/core/interactions/util';
-import { motionDuration } from '@marketplace/core/motion/util';
+import { Movement } from '@marketplace/core/motion/ui';
 import { overlapOf } from '@marketplace/toolkit/geometry';
 import {
   AddingChoice,
@@ -41,9 +41,11 @@ import { BagTargets } from '../bag-target/bag-target';
 @Directive({
   selector: 'button[interactionAdding]',
   exportAs: 'interactionAdding',
+  hostDirectives: [Movement],
 })
 export class Adding {
   private readonly interactions = inject(Interactions);
+  private readonly movement = inject(Movement, { self: true });
   private readonly bags = inject(BagTargets);
   private readonly document = inject(DOCUMENT);
 
@@ -91,7 +93,7 @@ export class Adding {
     const picture = this.picture();
     if (!picture || !this.isVisible(picture)) return false;
     const bag = this.bags.findVisible((bag) => this.isVisible(bag));
-    const duration = motionDuration(picture) * 2.5;
+    const duration = this.movement.duration() * 2.5;
     if (!bag || !duration || !picture.animate) return false;
 
     const from = picture.getBoundingClientRect();
