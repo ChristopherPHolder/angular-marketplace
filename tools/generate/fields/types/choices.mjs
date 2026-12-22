@@ -240,59 +240,90 @@ const singleChoice = {
   ],
 };
 
-const readWords = (name) => `
-/** Every word once. One word alone is a list of one. */
-export function read${name}(value: unknown): readonly string[] | undefined {
-  const words = (Array.isArray(value) ? value : [value]).flatMap(
-    (one) => textIn(one) ?? [],
-  );
-  return words.length ? [...new Set(words)] : undefined;
-}`;
+const OWN = { settings: { own: true } };
+const isOpen = `
+  protected readonly isOpen = computed(() =>
+    takesOwnWords(this.attribute().settings),
+  );`;
 
-/** The first few words and how many more there are. */
-const fewPipe = {
-  doc: 'The first two, and how many more there are: "Lift, Garden +3".',
-  from: 'readonly string[] | undefined',
-  takes: 'most = 2',
-  code: `
+const multipleChoice = {
+  type: 'readonly string[]',
+  model: `
+/** Every word once, whether somebody wrote "Vintage", "vintage" or "#vintage". */
+export function readMultipleChoice(
+  value: unknown,
+): readonly string[] | undefined {
+  const written = typeof value === 'string' ? value.split(',') : value;
+  if (!Array.isArray(written)) return undefined;
+  const words = uniqueBy(
+    written.flatMap((one) => textIn(one)?.replace(/^#/, '').trim() || []),
+    (word) => word.toLowerCase(),
+  );
+  return words.length ? words : undefined;
+}
+
+/** Whether people can write what the market doesn't list, as with tags. */
+export function takesOwnWords(settings: unknown): boolean {
+  return partsOf(settings)['own'] === true;
+}`,
+  pipes: {
+    few: {
+      doc: 'The first two, and how many more there are: "Lift, Garden +3".',
+      from: 'readonly string[] | undefined',
+      takes: 'most = 2',
+      code: `
     const shown = value
       .slice(0, most)
       .map((word) => this.texts.text(word))
       .join(', ');
     const more = value.length - most;
     return more > 0 ? \`\${shown} +\${more}\` : shown;`,
-};
-
-const multipleChoice = {
-  type: 'readonly string[]',
-  model: readWords('MultipleChoice'),
-  pipes: { few: fewPipe },
+    },
+  },
   display: {
     template: `
 @if (value(); as chosen) {
-  <ul>
-    @for (option of chosen; track option) {
-      <li><ds-icon name="check" /> {{ option | text }}</li>
-    }
-  </ul>
+  @if (isOpen()) {
+    <ds-chip-group [label]="attribute().label | text">
+      @for (word of chosen; track word) {
+        <ds-chip>{{ word | text }}</ds-chip>
+      }
+    </ds-chip-group>
+  } @else {
+    <ul>
+      @for (option of chosen; track option) {
+        <li><ds-icon name="check" /> {{ option | text }}</li>
+      }
+    </ul>
+  }
 }`,
     styles: `
 ul { display: flex; flex-wrap: wrap; gap: var(--space) calc(var(--space) * 4); margin: 0; padding: 0; list-style: none; }
 ds-icon { color: var(--color-success); }`,
+    members: isOpen,
   },
   cardLabel: 'value() | few',
   filter: {
+    doc: 'Beside the search results. Where people write words of their own, they can also look for them.',
     reads: 'chosen',
     template: `
-<ds-chip-group [label]="attribute().label | text">
-  @for (option of attribute().options; track option) {
-    <ds-chip selectable [selected]="value().includes(option)" (selectedChange)="toggle(option)">{{ option | text }}</ds-chip>
-  }
-</ds-chip-group>`,
-    members: `
+@if (isOpen()) {
+  <ds-tag-input [label]="attribute().label | text" [removeLabel]="'Remove' | text" [placeholder]="'Add a tag' | text" [suggestions]="attribute().options ?? []" [value]="value()" (valueChange)="choose($event)" />
+} @else {
+  <ds-chip-group [label]="attribute().label | text">
+    @for (option of attribute().options; track option) {
+      <ds-chip selectable [selected]="value().includes(option)" (selectedChange)="toggle(option)">{{ option | text }}</ds-chip>
+    }
+  </ds-chip-group>
+}`,
+    members: `${isOpen}
+
   protected toggle(option: string): void {
-    const chosen = toggleItem(this.value(), option);
-    this.valueChange.emit(chosen.length ? chosen : undefined);
+    this.choose(toggleItem(this.value(), option));
+  }
+
+  protected choose(words: readonly string[]): void {
+    this.valueChange.emit(words.length ? words : undefined);
   }`,
     tests: [
       [
@@ -306,16 +337,37 @@ ds-icon { color: var(--color-success); }`,
   await userEvent.click(screen.getByRole('button', { name: 'Garden' }));
   expect(changed).toHaveBeenLastCalledWith(undefined);`,
       ],
+      [
+        'filters by words people type',
+        `
+  const changed = edit($Filter, undefined, ${JSON.stringify(OWN)});
+
+  await userEvent.type(await screen.findByRole('textbox'), 'vintage,handmade{Enter}');
+  expect(changed).toHaveBeenLastCalledWith(['vintage', 'handmade']);
+
+  await userEvent.type(screen.getByRole('textbox'), '{Backspace}{Backspace}');
+  expect(changed).toHaveBeenLastCalledWith(undefined);`,
+      ],
     ],
   },
   formInput: {
     template: `
-@for (option of options(); track option) {
-  <ds-checkbox [checked]="value()?.includes(option) ?? false" (checkedChange)="toggle(option)">{{ option | text }}</ds-checkbox>
+@if (isOpen()) {
+  <ds-tag-input [label]="attribute().label | text" [removeLabel]="'Remove' | text" [placeholder]="'Such as vintage or handmade' | text" [maxLength]="most" [suggestions]="attribute().options ?? []" [value]="value() ?? []" (valueChange)="valueChange.emit(read($event))" />
+  <p>{{ 'Up to {most} tags help people find it' | text: { most } }}</p>
+} @else {
+  <div>
+    @for (option of options(); track option) {
+      <ds-checkbox [checked]="value()?.includes(option) ?? false" (checkedChange)="toggle(option)">{{ option | text }}</ds-checkbox>
+    }
+  </div>
 }`,
     styles: `
-:host { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12em), 1fr)); gap: var(--space) calc(var(--space) * 4); }`,
-    members: `
+div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12em), 1fr)); gap: var(--space) calc(var(--space) * 4); }
+p { margin: var(--space) 0 0; color: var(--color-text-muted); font-size: 0.875em; }`,
+    members: `${isOpen}
+  protected readonly most = 10;
+  protected readonly read = readMultipleChoice;
   /** Together with what the seller chose before the market took it away. */
   protected readonly options = computed(() => [
     ...new Set([...(this.attribute().options ?? []), ...(this.value() ?? [])]),
@@ -336,10 +388,13 @@ ds-icon { color: var(--color-success); }`,
     template: `
 @if (value(); as chosen) {
   <ul>
-    @for (option of attribute().options ?? chosen; track option) {
+    @for (option of options() ?? chosen; track option) {
       @let has = chosen.includes(option);
       <li [class.missing]="!has">
-        <ds-icon [name]="has ? 'check' : 'close'" [label]="(has ? 'Yes' : 'No') | text" /> {{ option | text }}
+        @if (options()) {
+          <ds-icon [name]="has ? 'check' : 'close'" [label]="(has ? 'Yes' : 'No') | text" />
+        }
+        {{ option | text }}
       </li>
     }
   </ul>
@@ -347,6 +402,12 @@ ds-icon { color: var(--color-success); }`,
     styles: `
 ul { margin: 0; padding: 0; list-style: none; }
 .missing { color: var(--color-text-muted); }`,
+    members: `
+  /** Nothing where people write what they like: nobody could have all of it. */
+  protected readonly options = computed(() => {
+    const { settings, options } = this.attribute();
+    return takesOwnWords(settings) ? undefined : options;
+  });`,
   },
   tableCell: 'value() | few: 3',
   settings: optionSettings({
@@ -354,13 +415,35 @@ ul { margin: 0; padding: 0; list-style: none; }
     label: 'Choices',
     help: 'Sellers can choose several of them',
     typed: ['Lift', 'Garden'],
+    template: `
+<ds-switch labelFirst [checked]="isOpen()" (checkedChange)="setOwn({ own: $event || undefined })">
+  {{ 'People can add words of their own' | text }}
+</ds-switch>`,
+    members: `
+  protected readonly isOpen = computed(() =>
+    takesOwnWords(this.settings().settings),
+  );
+`,
+    tests: [
+      [
+        'lets people add words of their own',
+        `
+  const changed = edit($Settings);
+
+  await userEvent.click(await screen.findByLabelText('People can add words of their own'));
+
+  expect(changed).toHaveBeenLastCalledWith({ ...attribute, ...${JSON.stringify(OWN)} });`,
+      ],
+    ],
   }),
   shows: [
     [['Lift', 'Garden'], 'Lift Garden'],
     [['Lift', 'Lift', 3], 'Lift'],
     ['Lift', 'Lift'],
+    [['vintage', 'handmade'], 'vintagehandmade', OWN],
+    ['#Vintage, vintage, rare', 'Vintagerare', OWN],
   ],
-  hides: [[], '', [null], { lift: true }],
+  hides: [[], '', 12, [null], [' ', '#'], { lift: true }],
   short: [
     ['CardLabel', ['Lift', 'Garden', 'Sauna', 'Pool'], 'Lift, Garden +2'],
     [
@@ -369,6 +452,12 @@ ul { margin: 0; padding: 0; list-style: none; }
       'Lift, Garden, Sauna +1',
     ],
     ['ComparisonCell', ['Lift'], 'Lift'],
+    [
+      'ComparisonCell',
+      ['vintage'],
+      'vintage',
+      { options: ['handmade'], ...OWN },
+    ],
   ],
   tests: [
     [
@@ -393,6 +482,18 @@ ul { margin: 0; padding: 0; list-style: none; }
       screen.queryAllByRole('img').map((one) => one.getAttribute('aria-label')),
     )
     .toEqual(['Yes', 'No']);`,
+    ],
+    [
+      'adds a word with Enter and takes it back with Backspace',
+      `
+  const changed = edit($FormInput, ['vintage'], ${JSON.stringify(OWN)});
+  const field = await screen.findByRole('textbox');
+
+  await userEvent.type(field, '#Rare{Enter}');
+  expect(changed).toHaveBeenLastCalledWith(['vintage', 'Rare']);
+
+  await userEvent.type(field, '{Backspace}');
+  expect(changed).toHaveBeenLastCalledWith(['vintage']);`,
     ],
   ],
 };
@@ -1254,104 +1355,6 @@ label:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offse
   ],
 };
 
-const tags = {
-  type: 'readonly string[]',
-  model: `
-/** Every tag once, whether somebody wrote "Vintage", "vintage" or "#vintage". */
-export function readTags(value: unknown): readonly string[] | undefined {
-  const written = typeof value === 'string' ? value.split(',') : value;
-  if (!Array.isArray(written)) return undefined;
-  const tags = uniqueBy(
-    written.flatMap((one) => textIn(one)?.replace(/^#/, '').trim() || []),
-    (tag) => tag.toLowerCase(),
-  );
-  return tags.length ? tags : undefined;
-}`,
-  pipes: {
-    few: {
-      ...fewPipe,
-      doc: 'The first two, and how many more there are: "vintage, handmade +3".',
-    },
-  },
-  display: {
-    template: `
-@if (value(); as tags) {
-  <ds-chip-group [label]="attribute().label | text">
-    @for (tag of tags; track tag) {
-      <ds-chip>{{ tag | text }}</ds-chip>
-    }
-  </ds-chip-group>
-}`,
-  },
-  cardLabel: 'value() | few',
-  filter: {
-    doc: 'Beside the search results. The market suggests tags, and people can type others.',
-    reads: 'chosen',
-    template: `
-<ds-tag-input [label]="attribute().label | text" [removeLabel]="'Remove' | text" [placeholder]="'Add a tag' | text" [suggestions]="attribute().options ?? []" [value]="value()" (valueChange)="valueChange.emit($event.length ? $event : undefined)" />`,
-    tests: [
-      [
-        'filters by tags people type',
-        `
-  const changed = edit($Filter);
-
-  await userEvent.type(await screen.findByRole('textbox'), 'vintage,handmade{Enter}');
-  expect(changed).toHaveBeenLastCalledWith(['vintage', 'handmade']);
-
-  await userEvent.type(screen.getByRole('textbox'), '{Backspace}{Backspace}');
-  expect(changed).toHaveBeenLastCalledWith(undefined);`,
-      ],
-    ],
-  },
-  formInput: {
-    template: `
-<ds-tag-input [label]="attribute().label | text" [removeLabel]="'Remove' | text" [placeholder]="'Such as vintage or handmade' | text" [maxLength]="most" [suggestions]="attribute().options ?? []" [value]="value() ?? []" (valueChange)="valueChange.emit(read($event))" />
-<p>{{ 'Up to {most} tags help people find it' | text: { most } }}</p>`,
-    styles: `
-p { margin: var(--space) 0 0; color: var(--color-text-muted); font-size: 0.875em; }`,
-    members: `
-  protected readonly most = 10;
-  protected readonly read = readTags;`,
-  },
-  comparisonCell: {
-    template: `
-@for (tag of value(); track tag) {
-  <div>{{ tag | text }}</div>
-}`,
-  },
-  tableCell: 'value() | few: 3',
-  settings: optionSettings({
-    filter: 'list',
-    label: 'Suggested tags',
-    help: 'Sellers and buyers can still use their own',
-    typed: ['vintage', 'handmade'],
-  }),
-  shows: [
-    [['vintage', 'handmade'], 'vintagehandmade'],
-    ['#Vintage, vintage, rare', 'Vintagerare'],
-  ],
-  hides: [[], '', 12, [' ', '#'], null],
-  short: [
-    ['CardLabel', ['a', 'b', 'c', 'd'], 'a, b +2'],
-    ['TableCell', ['a', 'b', 'c', 'd'], 'a, b, c +1'],
-    ['ComparisonCell', ['vintage'], 'vintage'],
-  ],
-  tests: [
-    [
-      'adds a tag with Enter and takes it back with Backspace',
-      `
-  const changed = edit($FormInput, ['vintage']);
-  const field = await screen.findByRole('textbox');
-
-  await userEvent.type(field, '#Rare{Enter}');
-  expect(changed).toHaveBeenLastCalledWith(['vintage', 'Rare']);
-
-  await userEvent.type(field, '{Backspace}');
-  expect(changed).toHaveBeenLastCalledWith(['vintage']);`,
-    ],
-  ],
-};
-
 export const choices = {
   'yes or no': yesOrNo,
   'single choice': singleChoice,
@@ -1360,5 +1363,4 @@ export const choices = {
   size,
   grade,
   'energy class': energyClass,
-  tags,
 };

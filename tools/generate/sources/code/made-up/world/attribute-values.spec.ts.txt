@@ -45,7 +45,6 @@ const SHAPES: readonly (readonly [string, Partial<AttributeDefinition>, unknown]
   ['grade', { options: ['A', 'B'] }, from('A', 'B')],
   ['energy-class', { options: ['A+', 'B'] }, from('A\\+', 'B')],
   ['multiple-choice', { options: ['Lift'] }, ['Lift']],
-  ['tags', { options: ['Rare'] }, ['Rare']],
   ['colour', { options: ['Navy'] }, 'Navy'],
   ['language', {}, expect.arrayContaining([expect.stringMatching(/^[a-z]{2}$/)])],
   ['country', {}, 'AT'],
