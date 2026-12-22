@@ -69,6 +69,7 @@ export const insightsServer: AreaPlugin = async (app, { marketOf }) => {
 - **Its address** is `/api/markets/<market>/areas/<area>/…`.
 - **`request.visitor`** is who is asking, from their session. `requireSignedIn`, `requirePermission` and `can` come from `server/session`. Check in `onRequest`, before the body is read.
 - **`marketOf(request)`** has the market's configuration, its data and its audit log. The data comes unchecked: the route decides what this person may see of it. The same goes for writing: `data.create` and `data.change` ask who did it, for the history and the messages to others, and not whether they may.
+- **`listen`** hears every change in every market once it is stored, and **`markets()`** has all of them for what happens without a request, such as a clock. Stop the clock in an `onClose` hook.
 - **Cookies, forged requests, error messages and caching** are taken care of before the plugin runs.
 - **State** belongs inside the plugin function, by market. A variable of the module would be shared by all of them.
 - **Rules that both sides need** go into `<area>/<domain>/util` as plain functions.

@@ -1,6 +1,11 @@
 // @vitest-environment node
 import fastify from 'fastify';
-import { AreaMarket, AreaPlugin, registerAreaPlugins } from './area-plugin';
+import {
+  AreaMarket,
+  AreaPlugin,
+  AreaPluginOptions,
+  registerAreaPlugins,
+} from './area-plugin';
 
 describe(registerAreaPlugins, () => {
   it('gives every area an address of its own and the market asked for', async () => {
@@ -17,9 +22,7 @@ describe(registerAreaPlugins, () => {
         { area: 'documents', plugin: nameOfMarket },
         { area: 'venues', plugin: nameOfMarket },
       ],
-      {
-        marketOf: () => ({ configuration: { market: 'homes' } }) as AreaMarket,
-      },
+      optionsFor({ configuration: { market: 'homes' } } as AreaMarket),
     );
 
     for (const url of ['/areas/documents', '/areas/venues']) {
@@ -45,10 +48,16 @@ describe(registerAreaPlugins, () => {
         { area: 'finance', plugin: closed },
         { area: 'venues', plugin: open },
       ],
-      { marketOf: () => ({}) as AreaMarket },
+      optionsFor({} as AreaMarket),
     );
 
     expect((await app.inject('/areas/finance')).statusCode).toBe(403);
     expect((await app.inject('/areas/venues')).body).toBe('hello');
+  });
+
+  const optionsFor = (market: AreaMarket): AreaPluginOptions => ({
+    marketOf: () => market,
+    markets: () => [market],
+    listen: () => undefined,
   });
 });

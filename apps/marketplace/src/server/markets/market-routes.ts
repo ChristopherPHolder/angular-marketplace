@@ -1,5 +1,6 @@
 import { FastifyPluginAsync } from 'fastify';
 import {
+  ChangeListeners,
   EntityChange,
   entityRoutes,
   historyRoutes,
@@ -32,12 +33,14 @@ export interface MarketRoutesOptions {
   readonly markets: ReadonlyMap<string, OpenMarket>;
   readonly requests: RequestStore;
   readonly onChange: (change: EntityChange) => void;
+  /** Where areas listen. It gets what happens by itself as well. */
+  readonly listeners: ChangeListeners;
 }
 
 /** Everything under `/markets/:market`. */
 export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
   app,
-  { markets, requests, onChange },
+  { markets, requests, onChange, listeners },
 ) => {
   app.addHook('onRequest', marketInAddress(markets));
 
@@ -89,6 +92,11 @@ export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
 >>>>>>> dc23c8205 (feat(server): what an area writes is in the history, and people hear about it)
   await registerAreaPlugins(app, areaPlugins, {
     marketOf: ({ market }) => areaMarketOf(market),
+    markets: () => [...markets.values()].map(areaMarketOf),
+    listen: (hear) =>
+      listeners.add(({ market, visitor, ...change }) =>
+        hear({ ...change, by: visitor }, areaMarketOf(market)),
+      ),
   });
   await app.register(requestRoutes, { prefix: '/requests', store: requests });
   await app.register(settingsRoutes, { prefix: '/settings' });

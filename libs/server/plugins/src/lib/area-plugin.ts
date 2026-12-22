@@ -47,9 +47,31 @@ export interface AreaMarket {
   readonly audit: { add(visitor: Visitor, did: string, toWhat: string): void };
 }
 
+/** Something was made or changed, by somebody on a page, an area or by itself. */
+export interface MarketChange {
+  readonly kind: string;
+  readonly item: MarketItem;
+  /** Nothing, when it is new. */
+  readonly before?: MarketItem;
+  readonly by: Visitor;
+}
+
+export type ChangeListener = (
+  change: MarketChange,
+  market: AreaMarket,
+) => void | Promise<void>;
+
 export interface AreaPluginOptions {
   /** The same object for every request to a market, so it can be a key. */
   readonly marketOf: (request: FastifyRequest) => AreaMarket;
+  /** Every market there is right now, for what happens without a request. */
+  readonly markets: () => readonly AreaMarket[];
+  /**
+   * Hears about every change in every market, after it was stored. Nobody waits
+   * for the listener, and nothing breaks when it fails. What it changes itself
+   * is heard as well, so it needs an end: after a few in a row nobody hears it.
+   */
+  readonly listen: (listener: ChangeListener) => void;
 }
 
 /** The routes of an area, in its own library `<area>/server`. */

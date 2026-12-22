@@ -8,6 +8,8 @@ import { HttpError, sendError } from '@marketplace/server/http';
 import {
   AreaMarket,
   AreaPlugin,
+  ChangeListener,
+  MarketChange,
   MarketItem,
   registerAreaPlugins,
 } from '@marketplace/server/plugins';
@@ -38,13 +40,16 @@ export async function createPluginServer(
 ) {
   const app = fastify({ ajv: { customOptions: { allowUnionTypes: true } } });
   const sessions = new SessionStore();
+  const listeners: ChangeListener[] = [];
   const audited: { who?: string; did: string; toWhat: string }[] = [];
   const market: AreaMarket = {
     configuration: mergeConfiguration(
       { market: 'sneakers', name: 'Sneakers' },
       configuration,
     ),
-    data: itemsOf(items, services),
+    data: itemsOf(items, services, (change) =>
+      listeners.forEach((hear) => void hear(change, market)),
+    ),
     audit: {
       add: ({ user }, did, toWhat) =>
         audited.push({ who: user?.name, did, toWhat }),
@@ -54,6 +59,8 @@ export async function createPluginServer(
   await knowVisitors(app, sessions);
   await registerAreaPlugins(app, [{ area: 'area', plugin }], {
     marketOf: () => market,
+    markets: () => [market],
+    listen: (hear) => listeners.push(hear),
   });
   onTestFinished(() => app.close());
   await app.ready();
@@ -88,6 +95,7 @@ export async function createPluginServer(
 function itemsOf(
   start: NonNullable<PluginServerOptions['items']>,
   services: NonNullable<PluginServerOptions['services']>,
+  tell: (change: MarketChange) => void,
 ): AreaMarket['data'] {
   const items = new Map<string, readonly MarketItem[]>(
     Object.entries(start) as [string, readonly MarketItem[]][],
@@ -107,17 +115,20 @@ function itemsOf(
       ),
     find: async (kind, ids) => find(kind, ids),
     findOne: async (kind, id) => findOne(kind, id),
-    create: async (kind, draft) => {
+    create: async (kind, draft, by) => {
       const item = { ...draft, id: `demo:new-${all(kind).length + 1}` };
       items.set(kind, [...all(kind), item]);
+      tell({ kind, item, by });
       return item;
     },
-    change: async (kind, id, changes) => {
-      const item = { ...findOne(kind, id), ...changes, id };
+    change: async (kind, id, changes, by) => {
+      const before = findOne(kind, id);
+      const item = { ...before, ...changes, id };
       items.set(
         kind,
         all(kind).map((one) => (one.id === id ? item : one)),
       );
+      tell({ kind, item, before, by });
       return item;
     },
     service: <Contract>(kind: string) => services[kind] as Contract | undefined,

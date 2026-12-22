@@ -47,6 +47,21 @@ describe(createPluginServer, () => {
     });
   });
 
+  it('tells a plugin what changed', async () => {
+    const heard: unknown[] = [];
+    const listening: AreaPlugin = async (_app, { listen }) =>
+      listen(({ kind, before, item, by }) => {
+        heard.push([kind, before?.['note'], item['note'], by.user?.name]);
+      });
+    const server = await createPluginServer(listening, {
+      items: { order: [{ id: 'demo:1' }] },
+    });
+
+    await server.data.change('order', 'demo:1', { note: 'Knock' }, {});
+
+    expect(heard).toEqual([['order', undefined, 'Knock', undefined]]);
+  });
+
   it('lets in only who may, and tells what they did', async () => {
     const server = await createPluginServer(plugin);
 
