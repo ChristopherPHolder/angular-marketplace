@@ -863,13 +863,22 @@ export const domains: readonly Domain[] = [
     pages: ['ad-report'],
   },
   {
+    module: 'services/overview',
+    access: 'anyone',
+    view: 'services.overview.view',
+    manage: 'services.overview.manage',
+    isAlwaysOn: false,
+    uses: [],
+    pages: ['my-services', 'service-offer'],
+  },
+  {
     module: 'services/finance',
     access: 'anyone',
     view: 'services.finance.view',
     manage: 'services.finance.manage',
     isAlwaysOn: false,
     uses: [],
-    pages: ['finance-calculator', 'finance-application', 'my-finance'],
+    pages: ['finance-calculator', 'finance-application', 'my-loan'],
   },
   {
     module: 'services/insurance',

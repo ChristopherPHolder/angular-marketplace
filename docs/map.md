@@ -46,7 +46,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        91 |        253 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |        128 |
 | [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        34 |         86 |
-| [`services`](#services)                                     | For everyone         |       7 |      17 |       8 |        60 |        172 |
+| [`services`](#services)                                     | For everyone         |       8 |      19 |       9 |        67 |        198 |
 | [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |        298 |
 | [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        176 |
 | [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |        124 |
@@ -79,24 +79,24 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        40 |        115 |
 | [Entities](connections.md#entities)                         |                      |      77 |         |         |       383 |        306 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       138 |            |
-| [Core](core.md)                                             |                      |      34 |         |         |       113 |        107 |
+| [Core](core.md)                                             |                      |      34 |         |         |       113 |        108 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        82 |        246 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **613** | **874** | **539** | **3,998** | **10,666** |
+| **Total**                                                   |                      | **614** | **876** | **540** | **4,005** | **10,693** |
 
-These libraries import each other 43,297 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 43,430 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       874 | A page, opened by a route                                  |
-| `widget`      |       539 | A self-contained piece that a layout can place on any page |
-| `ui`          |       724 | Presentational components                                  |
-| `data-access` |       549 | State and API calls                                        |
-| `testing`     |       541 | Fakes and sample data for the tests of other libraries     |
-| `shell`       |       420 | A domain's routes                                          |
+| `feature`     |       876 | A page, opened by a route                                  |
+| `widget`      |       540 | A self-contained piece that a layout can place on any page |
+| `ui`          |       725 | Presentational components                                  |
+| `data-access` |       550 | State and API calls                                        |
+| `testing`     |       542 | Fakes and sample data for the tests of other libraries     |
+| `shell`       |       421 | A domain's routes                                          |
 | `util`        |       131 | Types and plain functions                                  |
 | `source`      |       138 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        82 | What the app needs from a source, as an interface          |
@@ -519,8 +519,11 @@ Finance, insure, inspect and move it.
 ```mermaid
 flowchart LR
   services(["<b>services</b>"])
+  services --- services_overview["<b>overview</b>"]
+  services_overview --- services_overview_pages["my services<br/>service offer"]:::pages
+  services_overview_pages --- services_overview_widgets["open service offers"]:::widgets
   services --- services_finance["<b>finance</b>"]
-  services_finance --- services_finance_pages["finance calculator<br/>finance application<br/>my finance"]:::pages
+  services_finance --- services_finance_pages["finance calculator<br/>finance application<br/>my loan"]:::pages
   services_finance_pages --- services_finance_widgets["monthly cost<br/>affordable price"]:::widgets
   services --- services_insurance["<b>insurance</b>"]
   services_insurance --- services_insurance_pages["insurance quote<br/>my policies"]:::pages

@@ -2695,6 +2695,18 @@
       "@marketplace/search/wanted/widget-wanted-card": [
         "./libs/search/wanted/widget-wanted-card/src/index.ts"
       ],
+      "@marketplace/services/finance/data-access": [
+        "./libs/services/finance/data-access/src/index.ts"
+      ],
+      "@marketplace/services/finance/feature-finance-calculator": [
+        "./libs/services/finance/feature-finance-calculator/src/index.ts"
+      ],
+      "@marketplace/services/finance/testing": [
+        "./libs/services/finance/testing/src/index.ts"
+      ],
+      "@marketplace/services/finance/ui": [
+        "./libs/services/finance/ui/src/index.ts"
+      ],
       "@marketplace/services/finance/util": [
         "./libs/services/finance/util/src/index.ts"
       ],
