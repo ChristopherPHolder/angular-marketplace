@@ -1,0 +1,218 @@
+# The core
+
+**Status: proposed.** Nothing here is built yet.
+
+The core is what makes one codebase able to be any marketplace. It has no idea what a bag, a review or a boat is. Areas build on it; it never imports them.
+
+It isn't one thing but a set of mechanisms:
+
+| Mechanism       | What it does                                                                              |
+| --------------- | ----------------------------------------------------------------------------------------- |
+| `configuration` | Loads and validates the market: what it sells, looks like and allows                      |
+| `theming`       | Turns theme values into CSS variables                                                     |
+| `layout`        | Picks a page layout and fills its slots                                                   |
+| `widgets`       | Finds, loads and renders a widget by name                                                 |
+| `catalog`       | Knows listing types and their attributes; draws cards, specs, filters and forms from them |
+| `actions`       | Runs what a widget asks for by name, such as "add to bag"                                 |
+| `notifications` | Takes messages from anywhere and delivers them where they belong                          |
+| `realtime`      | One live connection to the backend                                                        |
+| `session`       | The current user                                                                          |
+| `permissions`   | What the current user may see and do                                                      |
+| `localization`  | Language, currency, units and formats                                                     |
+| `experiments`   | Feature flags and test variants                                                           |
+| `tracking`      | Page views, widget views and clicks                                                       |
+| `forms`         | Form fields and validation, drawn from a schema                                           |
+| `media`         | Image sizes, uploads and galleries                                                        |
+| `errors`        | Error reporting and fallback screens                                                      |
+| `api`           | HTTP client, authentication headers, retries and caching                                  |
+
+Four of them carry the design: **configuration**, **layout with widgets**, **catalog** and **notifications**. Arrows show what feeds or uses what:
+
+```mermaid
+flowchart TB
+  subgraph market["Decides what this market is"]
+    direction LR
+    configuration --> theming & localization & experiments & catalog
+  end
+  subgraph page["Builds the page"]
+    direction LR
+    layout --> widgets --> actions
+    forms ~~~ media
+  end
+  subgraph live["Keeps people informed"]
+    direction LR
+    realtime --> notifications
+  end
+  subgraph base["Everything relies on"]
+    direction LR
+    api ~~~ session ~~~ permissions ~~~ tracking ~~~ errors
+  end
+  market --> page --> base
+  market --> live --> base
+```
+
+## Configuration: what a market is
+
+The market is part of the address: `/boats/search`, `/horses/search`. The app loads its configuration on the server before rendering anything.
+
+```mermaid
+sequenceDiagram
+  actor Visitor
+  participant Server as App on the server
+  participant Config as core/configuration
+  participant API as Backend
+  participant Page as core/layout
+  Visitor->>Server: GET /horses
+  Server->>Config: load "horses"
+  Config->>API: fetch the market
+  API-->>Config: theme, catalog, layouts, rules
+  Config->>Config: validate, fill gaps with defaults
+  Config-->>Server: market is ready
+  Server->>Page: render the "landing" page
+  Page-->>Visitor: HTML with the horse theme and widgets
+  Note over Visitor,Page: The browser reuses the same configuration and doesn't fetch it again
+```
+
+A shortened example:
+
+```json
+{
+  "market": "horses",
+  "theme": { "color-primary": "#6b4226", "radius": "12px", "font-heading": "Fraunces" },
+  "catalog": {
+    "horse": {
+      "attributes": [
+        { "name": "height", "type": "number", "unit": "cm", "filter": "range", "onCard": true },
+        { "name": "breed", "type": "choice", "options": ["Hanoverian", "Arabian"], "filter": "list" }
+      ]
+    }
+  },
+  "selling": { "modes": ["offer", "deposit"] },
+  "layouts": {
+    "listing-details": {
+      "main": [{ "widget": "listing.gallery" }, { "widget": "listing.key-facts", "options": { "columns": 3 } }, { "widget": "listing.pedigree" }],
+      "side": [{ "widget": "listing.seller-card" }, { "widget": "purchase.offer-button" }]
+    }
+  }
+}
+```
+
+Configuration is **data, never code**. It can't contain HTML, CSS rules or scripts. A widget or action that the app doesn't know is skipped and reported, so a bad configuration can't break a page.
+
+## Layout and widgets: what goes where
+
+A layout has named slots. Each slot holds a list of widgets. The page doesn't know which ones it will get.
+
+```mermaid
+flowchart LR
+  config["Layout from the backend<br/><code>side: purchase.offer-button</code>"] --> layout["<b>core/layout</b><br/>goes through the slots"]
+  layout --> host["<b>core/widgets</b><br/>widget host"]
+  host -->|"looks up the name"| registry[("Registry")]
+  registry -->|"import()"| widget["purchase/offers/<br/>widget-offer-button"]
+  widget --> host
+  host --> page["Rendered in the slot"]
+  app["App at startup"] -. "adds each area's widgets" .-> registry
+```
+
+This is what keeps areas apart. The listing page shows an offer button owned by `purchase` without importing it. Only the app knows every area, and it passes their widget lists to the registry.
+
+A widget:
+
+- gets its options and the page's context (such as the listing's id) as inputs
+- loads its own data through its domain's `data-access`
+- never assumes which page, slot or neighbour it has
+- asks for things to happen through actions
+
+The same page in two markets:
+
+```mermaid
+flowchart LR
+  code["One page<br/><b>listing/details</b>"]
+  code --> boats["<b>/boats/listing/42</b><br/>listing.gallery<br/>listing.specifications<br/>listing.documents<br/>purchase.deposit<br/>purchase.monthly-cost"]
+  code --> horses["<b>/horses/listing/42</b><br/>listing.gallery<br/>listing.key-facts<br/>listing.pedigree<br/>purchase.offer-button<br/>listing.viewing-slots"]
+```
+
+### Not every page is free-form
+
+Checkout and the listing editor are flows with rules. Their steps stay in code, and the layout only fills the slots around them.
+
+## Actions: how widgets ask for things
+
+```mermaid
+sequenceDiagram
+  participant Card as Listing card
+  participant Actions as core/actions
+  participant Saved as discovery/saved
+  participant Notify as core/notifications
+  Card->>Actions: run "saved.toggle" for listing 42
+  Actions->>Saved: load the handler and call it
+  Saved->>Saved: save it
+  Saved->>Notify: push "saved.added"
+```
+
+An area registers the actions it can handle. Anyone can run one by name, including a button in the configuration. This also avoids loading a separate widget for every heart on every card.
+
+## Catalog: what is being sold
+
+A listing type is a list of attributes. Each one says how it behaves, and the core draws the rest from that.
+
+```mermaid
+flowchart LR
+  type["Listing type <b>horse</b><br/>height, breed, age"] --> card["Listing card"]
+  type --> spec["Specifications"]
+  type --> filters["Search filters"]
+  type --> compare["Compare table"]
+  type --> form["Sell form"]
+  type --> validation["Validation"]
+```
+
+Adding "hull material" to boats is a configuration change, and it appears in all six places.
+
+## Notifications: one place to push, many places to show
+
+Anything can push a notification: a feature in the browser or the backend over the live connection. Rules in the configuration decide where it appears. Areas subscribe to the topics they care about.
+
+```mermaid
+flowchart LR
+  subgraph from["Who pushes"]
+    f1["A feature<br/><code>bag.item-added</code>"]
+    f2["The backend<br/><code>offer.accepted</code>"]
+    f3["Staff, from the studio<br/><code>market.announcement</code>"]
+  end
+  f2 & f3 --> realtime["core/realtime"]
+  f1 --> notifier
+  realtime --> notifier["<b>core/notifications</b><br/>remove duplicates, check the user's<br/>preferences, apply the rules"]
+  notifier --> toast["Toast"] & banner["Banner"] & bell["Notification bell"] & inbox["Inbox page"]
+  notifier --> subs["Areas that subscribed<br/>purchase refreshes the offer"]
+```
+
+A notification has a topic, a text key, values for the text, and an optional action:
+
+```ts
+notifications.push({
+  topic: 'offer.accepted',
+  text: 'notifications.offer-accepted',
+  values: { listing: 'Comet' },
+  action: { name: 'checkout.start', params: { offer: '7' } },
+});
+```
+
+Email and mobile push are sent by the backend, using the same topics and preferences.
+
+## What could go wrong
+
+| Risk                                                             | How we handle it                                                       |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Lint can't see a widget that is only named in configuration      | Test every sample market against the registry                          |
+| Each widget loads its own data, so a page can make many requests | Share requests in `core/api`, and measure                              |
+| Loading configuration delays every page                          | Cache it on the server                                                 |
+| Hydrating dozens of dynamic widgets is slow                      | Try it on one page first, before building more                         |
+| Configuration grows into a programming language                  | No conditions or expressions in it; a real difference becomes a widget |
+
+## Where this comes from
+
+- [Airbnb](https://www.infoq.com/news/2021/07/airbnb-server-driven-ui): sections, screens and actions sent by the backend
+- [Zalando](https://engineering.zalando.com/posts/2021/09/micro-frontends-part2.html): self-contained renderers that work on any page, chosen by rules
+- [Shopify](https://shopify.engineering/server-driven-ui-in-shop-app): the backend picks the store's sections and layout
+- [Sharetribe](https://www.sharetribe.com/docs/template/configuration/hosted-and-local-configurations/): a marketplace template with hosted listing types, fields and branding, validated and merged with defaults
+- [Angular: rendering components programmatically](https://angular.dev/guide/components/programmatic-rendering): `NgComponentOutlet`, which the widget host would use
