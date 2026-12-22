@@ -74,7 +74,15 @@ export class Swiper implements SlidePositions {
   readonly current = model(0);
 
   private readonly window = inject(DOCUMENT).defaultView;
-  private readonly slides = contentChildren(SwiperSlide);
+  private readonly allSlides = contentChildren(SwiperSlide);
+  /** Slides that CSS hides at this size. Known once there is a layout to measure. */
+  private readonly hiddenSlides = signal<ReadonlySet<SwiperSlide>>(new Set(), {
+    equal: (a, b) => a.size === b.size && [...a].every((slide) => b.has(slide)),
+  });
+  /** The ones there are to see. Everything here counts only these. */
+  private readonly slides = computed(() =>
+    this.allSlides().filter((slide) => !this.hiddenSlides().has(slide)),
+  );
   private readonly viewport =
     viewChild.required<ElementRef<HTMLElement>>('viewport');
 
@@ -207,7 +215,13 @@ export class Swiper implements SlidePositions {
   /** Counts how many slides fit, then scrolls to the current one if it isn't there yet. */
   private align(): void {
     const viewport = this.viewport().nativeElement;
-    if (!viewport.clientWidth || !this.slides().length) return;
+    if (!viewport.clientWidth) return;
+    this.hiddenSlides.set(
+      new Set(
+        this.allSlides().filter(({ element }) => element.offsetWidth === 0),
+      ),
+    );
+    if (!this.slides().length) return;
 
     const offsets = this.offsets();
     if (offsets.length > 1) {
