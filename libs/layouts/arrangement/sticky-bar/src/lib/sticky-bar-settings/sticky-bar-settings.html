@@ -1,0 +1,43 @@
+<fieldset>
+  <legend>{{ 'Sticky bar' | text }}</legend>
+  <label>
+    {{ 'Edge of the screen' | text }}
+    <select
+      #edge
+      [value]="settings().edge"
+      (change)="change('edge', edge.value)"
+    >
+      <option value="top">{{ 'Top' | text }}</option>
+      <option value="bottom">{{ 'Bottom' | text }}</option>
+    </select>
+  </label>
+  <label class="check">
+    <input
+      #closable
+      type="checkbox"
+      [checked]="settings().closable"
+      (change)="change('closable', closable.checked)"
+    />
+    {{ 'Let people close it' | text }}
+  </label>
+  <label>
+    {{ 'Widgets a phone shows before "More"' | text }}
+    <input
+      #shownOnPhone
+      type="number"
+      min="1"
+      max="3"
+      [value]="settings().shownOnPhone"
+      (change)="change('shownOnPhone', shownOnPhone.valueAsNumber)"
+    />
+  </label>
+  <label class="check">
+    <input
+      #hideOnScrollDown
+      type="checkbox"
+      [checked]="settings().hideOnScrollDown"
+      (change)="change('hideOnScrollDown', hideOnScrollDown.checked)"
+    />
+    {{ 'Hide on a phone while scrolling down' | text }}
+  </label>
+</fieldset>

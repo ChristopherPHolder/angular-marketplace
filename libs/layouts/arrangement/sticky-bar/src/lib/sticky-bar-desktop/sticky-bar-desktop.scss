@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.bar {
+  padding: calc(var(--space) * 2) calc(var(--space) * 6);
+  background: var(--color-background);
+}
+
+.stuck {
+  position: fixed;
+  z-index: 10;
+  inset-inline: 0;
+  inset-block-end: 0;
+  border-block-start: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-background) 88%, transparent);
+  backdrop-filter: blur(12px);
+
+  &.top {
+    inset-block: 0 auto;
+    border-block: 0 1px solid var(--color-border);
+    animation: arrive var(--motion);
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 6);
+  max-inline-size: 1200px;
+  margin-inline: auto;
+}
+
+.item {
+  min-inline-size: 0;
+
+  // The last widget, often the button to buy, goes to the far side.
+  &:last-of-type:not(:first-child) {
+    margin-inline-start: auto;
+  }
+}
+
+button {
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  font: 1.5rem/1 var(--font-body);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-surface);
+  }
+}
+
+@keyframes arrive {
+  from {
+    translate: 0 -100%;
+  }
+}

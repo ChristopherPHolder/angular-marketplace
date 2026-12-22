@@ -1,0 +1,114 @@
+:host {
+  display: block;
+}
+
+.trigger {
+  min-block-size: 48px;
+  padding-inline: calc(var(--space) * 5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+dialog {
+  --outside: 100%;
+
+  inline-size: 420px;
+  max-inline-size: 90vw;
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+  translate: var(--outside);
+  transition:
+    translate var(--motion),
+    overlay var(--motion) allow-discrete,
+    display var(--motion) allow-discrete;
+
+  &.start {
+    --outside: -100%;
+
+    margin: 0 auto 0 0;
+  }
+
+  &.narrow {
+    inline-size: 320px;
+  }
+
+  &.wide {
+    inline-size: 640px;
+  }
+
+  &[open] {
+    translate: 0;
+
+    @starting-style {
+      translate: var(--outside);
+    }
+  }
+}
+
+dialog::backdrop {
+  background: rgb(from var(--color-text) r g b / 50%);
+  opacity: 0;
+  transition:
+    opacity var(--motion),
+    overlay var(--motion) allow-discrete,
+    display var(--motion) allow-discrete;
+}
+
+dialog[open]::backdrop {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  padding: calc(var(--space) * 4) calc(var(--space) * 6);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.title {
+  font: 600 1.25rem/1.2 var(--font-heading);
+}
+
+.close {
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  margin-inline-start: auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 1.5rem/1 var(--font-body);
+  cursor: pointer;
+}
+
+.content {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--space) * 6);
+}

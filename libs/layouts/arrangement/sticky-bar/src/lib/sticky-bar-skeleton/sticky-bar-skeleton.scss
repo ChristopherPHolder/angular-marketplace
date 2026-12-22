@@ -1,0 +1,24 @@
+:host {
+  display: block;
+}
+
+.shape {
+  min-block-size: 64px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-text) 9%, var(--color-background));
+  animation: pulse calc(var(--motion) * 5) ease-in-out infinite alternate;
+}
+
+.shape + .shape {
+  display: none;
+}
+
+.phone .shape {
+  min-block-size: 72px;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}

@@ -1,0 +1,41 @@
+@if (!isClosed()) {
+<div #place="layoutPlaceOnPage" [layoutPlaceOnPage]="settings().edge">
+  <div
+    class="bar"
+    [class]="settings().edge"
+    [class.stuck]="place.isStuck()"
+    [class.away]="isAway() && place.isStuck()"
+    (focusin)="isAway.set(false)"
+  >
+    <div class="more" [id]="id" [hidden]="!isOpen()">
+      @for (item of more(); track item.id) {
+      <ng-container [ngTemplateOutlet]="item.content" />
+      }
+    </div>
+    <div class="row">
+      @for (item of shown(); track item.id) {
+      <div class="item">
+        <ng-container [ngTemplateOutlet]="item.content" />
+      </div>
+      } @if (more().length) {
+      <button
+        type="button"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="id"
+        (click)="isOpen.set(!isOpen())"
+      >
+        {{ (isOpen() ? 'Less' : 'More') | text }}
+      </button>
+      } @if (settings().closable) {
+      <button
+        type="button"
+        [attr.aria-label]="'Close' | text"
+        (click)="isClosed.set(true)"
+      >
+        ×
+      </button>
+      }
+    </div>
+  </div>
+</div>
+}
