@@ -1,0 +1,36 @@
+{
+  "name": "discovery-trends-data-access",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/discovery/trends/data-access/src",
+  "prefix": "discovery",
+  "projectType": "library",
+  "tags": [
+    "layer:area",
+    "type:data-access",
+    "scope:discovery",
+    "origin:generated"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/discovery/trends/data-access/ng-package.json",
+        "tsConfig": "libs/discovery/trends/data-access/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/discovery/trends/data-access/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
