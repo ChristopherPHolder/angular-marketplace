@@ -1,0 +1,11 @@
+{
+  "name": "@marketplace/sources/message-provider/notifications",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/notifications/contract": "0.0.1",
+    "@marketplace/sources/message-provider/connection": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

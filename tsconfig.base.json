@@ -1674,6 +1674,12 @@
       "@marketplace/sources/made-up/world": [
         "./libs/sources/made-up/world/src/index.ts"
       ],
+      "@marketplace/sources/message-provider/connection": [
+        "./libs/sources/message-provider/connection/src/index.ts"
+      ],
+      "@marketplace/sources/message-provider/notifications": [
+        "./libs/sources/message-provider/notifications/src/index.ts"
+      ],
       "@marketplace/sources/partner-marketplace/category": [
         "./libs/sources/partner-marketplace/category/src/index.ts"
       ],
