@@ -25,7 +25,7 @@ export async function writeFirstRows(root) {
     .map(([name, page]) => `'${name}': ${JSON.stringify(exampleRows(page))}`);
   const file = join(root, FILE);
   const code = `// Written by \`npm run generate\` from tools/generate/areas/content. Changes are overwritten.
-import { Body } from '../http/schemas';
+import { Body } from '@marketplace/server/http';
 
 /** What a list holds until somebody changes it, by its page. */
 export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
