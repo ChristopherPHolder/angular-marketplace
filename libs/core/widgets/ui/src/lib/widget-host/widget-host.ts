@@ -20,7 +20,7 @@ import {
   WidgetRegistry,
   provideWidget,
 } from '@marketplace/core/widgets/util';
-import { WidgetFailure } from './widget-failure';
+import { ReportFailure } from '../report-failure/report-failure';
 
 interface Placed {
   readonly component: Type<unknown>;
@@ -36,7 +36,7 @@ interface Placed {
  */
 @Component({
   selector: 'core-widget-host',
-  imports: [NgComponentOutlet, WidgetFailure],
+  imports: [NgComponentOutlet, ReportFailure],
   template: `
     @for (widget of widgets(); track widget) {
       @boundary {
@@ -46,7 +46,10 @@ interface Placed {
         />
       }
       @error {
-        <ng-container [coreWidgetFailure]="widget.name" [error]="$error" />
+        <ng-container
+          [coreReportFailure]="'widget ' + widget.name"
+          [error]="$error"
+        />
       }
     }
   `,
