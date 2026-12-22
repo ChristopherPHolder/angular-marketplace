@@ -14,6 +14,7 @@ import {
   listingMother,
   provideListingRepositoryFake,
 } from '@marketplace/entities/listing/testing';
+import { wordsOf } from './words-of';
 
 /** A widget on the page of one listing. Say only what the test is about. */
 export interface OnListingSetup {
@@ -90,7 +91,7 @@ export function mountOnListing(
   return {
     host,
     repository,
-    /** Everything it says, without the spaces between the elements. */
-    read: () => host.textContent.replace(/\s+/g, ' ').trim(),
+    /** Everything it says. */
+    read: () => wordsOf(host),
   };
 }
