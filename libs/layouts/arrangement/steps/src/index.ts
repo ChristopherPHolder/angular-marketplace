@@ -1,4 +1,3 @@
-export { STEPS_DEFAULTS, type StepsOptions } from './lib/steps-options';
 export * from './lib/steps/steps';
 export * from './lib/steps-skeleton/steps-skeleton';
-export * from './lib/steps-settings/steps-settings';
+export { STEPS_OPTIONS } from './lib/steps-options';
