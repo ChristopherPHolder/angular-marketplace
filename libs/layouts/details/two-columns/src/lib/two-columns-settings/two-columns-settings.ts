@@ -1,22 +1,20 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { readTwoColumnsOptions } from '../two-columns-options';
+import { FormField } from '@marketplace/design-system/form-field';
+import { Select } from '@marketplace/design-system/select';
+import { DEFAULTS, readOptions } from '../two-columns-options';
 
 /** Edits the options of this layout in the studio. */
 @Component({
   selector: 'layout-details-two-columns-settings',
-  imports: [TextPipe],
+  imports: [FormField, Select, TextPipe],
   templateUrl: './two-columns-settings.html',
-  styleUrl: './two-columns-settings.scss',
+  styles: ':host { display: grid; gap: calc(var(--space) * 4); }',
 })
 export class TwoColumnsSettings {
-  readonly options = input<Options>({});
+  readonly options = input(DEFAULTS, { transform: readOptions });
   readonly optionsChange = output<Options>();
-
-  protected readonly settings = computed(() =>
-    readTwoColumnsOptions(this.options()),
-  );
 
   protected change(changed: Options): void {
     this.optionsChange.emit({ ...this.options(), ...changed });

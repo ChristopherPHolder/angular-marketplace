@@ -5,57 +5,32 @@
 
 div {
   display: grid;
-  gap: calc(var(--space) * 4);
-  min-block-size: 100dvh;
-}
-
-.phone {
-  grid-template:
-    'media' 100vw
-    'summary' 1fr
-    'actions' 72px / 100%;
-}
-
-.desktop {
   grid-template:
     'media summary' 40dvh
     'media actions' 56px
     '. main' 1fr / 1fr 1fr;
+  gap: calc(var(--space) * 4);
+  min-block-size: 100dvh;
 }
 
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
-}
-
-.media {
-  border-radius: 0;
-}
-
-.summary {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 12px,
-    transparent 12px 28px
-  );
+@each $part in (media, summary, actions, main) {
+  .#{$part} {
+    grid-area: $part;
+  }
 }
 
 .actions {
-  border-radius: 0;
+  --radius: 0;
 }
 
-.main {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 12px,
-    transparent 12px 28px
-  );
-}
-
-@keyframes breathe {
-  from {
-    opacity: 0.35;
+@media (width < 48rem) {
+  div {
+    grid-template:
+      'media' 100vw
+      'summary' 1fr
+      'actions' 72px / 100%;
   }
-  to {
-    opacity: 0.8;
+  .main {
+    display: none;
   }
 }

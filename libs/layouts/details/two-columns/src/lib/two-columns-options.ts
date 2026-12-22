@@ -8,21 +8,13 @@ export interface TwoColumnsOptions {
   readonly actions: (typeof ACTIONS_CHOICES)[number];
 }
 
-export const TWO_COLUMNS_DEFAULTS: TwoColumnsOptions = {
-  media: 'even',
-  actions: 'bar',
-};
+export const DEFAULTS: TwoColumnsOptions = { media: 'even', actions: 'bar' };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readTwoColumnsOptions({
-  media,
-  actions,
-}: Options): TwoColumnsOptions {
+export function readOptions({ media, actions }: Options): TwoColumnsOptions {
   return {
-    media:
-      MEDIAS.find((known) => known === media) ?? TWO_COLUMNS_DEFAULTS.media,
+    media: MEDIAS.find((known) => known === media) ?? DEFAULTS.media,
     actions:
-      ACTIONS_CHOICES.find((known) => known === actions) ??
-      TWO_COLUMNS_DEFAULTS.actions,
+      ACTIONS_CHOICES.find((known) => known === actions) ?? DEFAULTS.actions,
   };
 }
