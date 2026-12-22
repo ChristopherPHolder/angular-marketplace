@@ -23,6 +23,17 @@ describe(fetchTokenBeforeWriting, () => {
     backend.expectOne('/api/markets/shoes/offers').flush({});
   });
 
+  it('sends the token it got along with that first write', () => {
+    const { http, backend, setCookie } = setUp();
+
+    http.post('/api/markets/shoes/requests', {}).subscribe();
+    setCookie('XSRF-TOKEN=abc');
+    backend.expectOne('/api/session').flush(null);
+
+    const { request } = backend.expectOne('/api/markets/shoes/requests');
+    expect(request.headers.get('X-XSRF-TOKEN')).toBe('abc');
+  });
+
   it('writes at once when there is a token', () => {
     const { http, backend } = setUp('theme=dark; XSRF-TOKEN=abc');
 
@@ -61,8 +72,11 @@ describe(fetchTokenBeforeWriting, () => {
         provideHttpClientTesting(),
       ],
     });
-    vi.spyOn(TestBed.inject(DOCUMENT), 'cookie', 'get').mockReturnValue(cookie);
+    const cookies = vi
+      .spyOn(TestBed.inject(DOCUMENT), 'cookie', 'get')
+      .mockReturnValue(cookie);
     return {
+      setCookie: (value: string) => void cookies.mockReturnValue(value),
       http: TestBed.inject(HttpClient),
       backend: TestBed.inject(HttpTestingController),
     };
