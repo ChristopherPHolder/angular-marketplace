@@ -14,8 +14,7 @@
     "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/segmented-control": "0.0.1",
     "@marketplace/design-system/select": "0.0.1",
-    "@marketplace/design-system/skeleton": "0.0.1",
-    "@marketplace/studio/markets/data-access": "0.0.1"
+    "@marketplace/design-system/skeleton": "0.0.1"
   },
   "sideEffects": false,
   "private": true
