@@ -1692,6 +1692,15 @@
       "@marketplace/sources/map-provider/maps": [
         "./libs/sources/map-provider/maps/src/index.ts"
       ],
+      "@marketplace/sources/media-host/connection": [
+        "./libs/sources/media-host/connection/src/index.ts"
+      ],
+      "@marketplace/sources/media-host/media-asset": [
+        "./libs/sources/media-host/media-asset/src/index.ts"
+      ],
+      "@marketplace/sources/media-host/media": [
+        "./libs/sources/media-host/media/src/index.ts"
+      ],
       "@marketplace/sources/message-provider/connection": [
         "./libs/sources/message-provider/connection/src/index.ts"
       ],
