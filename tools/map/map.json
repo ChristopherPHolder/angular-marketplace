@@ -3538,7 +3538,9 @@
           "pages": ["halls", "hall", "seating plan editor"],
           "widgets": [],
           "uses": [],
-          "entities": ["venue"]
+          "entities": ["venue", "venue-event"],
+          "util": true,
+          "needs": ["editor", "localization", "forms"]
         },
         {
           "name": "price-plans",
