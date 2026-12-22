@@ -1,36 +1,22 @@
-import nx from '@nx/eslint-plugin';
-import baseConfig from '../../eslint.config.mjs';
+import { angularConfig } from '../../eslint.config.mjs';
 
-const eslintConfig = [
-  ...nx.configs['flat/angular'],
-  ...nx.configs['flat/angular-template'],
-  ...baseConfig,
+export default [
+  ...angularConfig('mkt'),
   {
-    files: ['**/*.ts'],
+    // Sources need secret keys, so they may never reach the browser.
+    files: ['src/app/**/*.ts', 'src/main.ts'],
     rules: {
-      '@angular-eslint/directive-selector': [
+      'no-restricted-imports': [
         'error',
         {
-          type: 'attribute',
-          prefix: 'mkt',
-          style: 'camelCase',
-        },
-      ],
-      '@angular-eslint/component-selector': [
-        'error',
-        {
-          type: 'element',
-          prefix: 'mkt',
-          style: 'kebab-case',
+          patterns: [
+            {
+              group: ['@marketplace/sources/*'],
+              message: 'Sources run on the server only. Ask our API instead.',
+            },
+          ],
         },
       ],
     },
   },
-  {
-    files: ['**/*.html'],
-    // Override or add rules here
-    rules: {},
-  },
 ];
-
-export default eslintConfig;

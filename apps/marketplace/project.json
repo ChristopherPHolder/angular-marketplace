@@ -4,7 +4,7 @@
   "projectType": "application",
   "prefix": "mkt",
   "sourceRoot": "apps/marketplace/src",
-  "tags": ["scope:marketplace", "type:app"],
+  "tags": ["layer:app", "type:app"],
   "targets": {
     "build": {
       "executor": "@nx/angular:application",

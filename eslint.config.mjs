@@ -1,14 +1,131 @@
 import nx from '@nx/eslint-plugin';
 
+/** The parts of the business. `npm run map` checks this list against the plan. */
+export const AREAS = [
+  'account',
+  'advertising',
+  'analytics',
+  'blocks',
+  'communication',
+  'community',
+  'discovery',
+  'earnings',
+  'insights',
+  'kits',
+  'listing',
+  'operations',
+  'orders',
+  'platform',
+  'purchase',
+  'search',
+  'selling',
+  'services',
+  'studio',
+];
+
+/** From top to bottom. Each may use itself and what is below. */
+const LAYERS = ['area', 'entities', 'core', 'design-system', 'toolkit'];
+const tags = (dimension, names) => names.map((name) => `${dimension}:${name}`);
+
+// The rules and the reasons for them: docs/architecture.md
+const depConstraints = [
+  // Which layer it is in.
+  {
+    sourceTag: 'layer:app',
+    onlyDependOnLibsWithTags: ['layer:*'],
+  },
+  ...LAYERS.map((layer, index) => ({
+    sourceTag: `layer:${layer}`,
+    onlyDependOnLibsWithTags: tags('layer', LAYERS.slice(index)),
+  })),
+  {
+    sourceTag: 'layer:sources',
+    onlyDependOnLibsWithTags: tags('layer', [
+      'sources',
+      'entities',
+      'core',
+      'toolkit',
+    ]),
+  },
+
+  // Which area it belongs to. Areas meet through widgets, actions, topics and routes.
+  ...AREAS.map((area) => ({
+    sourceTag: `scope:${area}`,
+    onlyDependOnLibsWithTags: [
+      `scope:${area}`,
+      ...tags('layer', LAYERS.slice(1)),
+    ],
+  })),
+
+  // What it is for.
+  { sourceTag: 'type:app', onlyDependOnLibsWithTags: ['type:*'] },
+  {
+    sourceTag: 'type:shell',
+    onlyDependOnLibsWithTags: tags('type', ['feature', 'data-access', 'util']),
+  },
+  ...['feature', 'widget'].map((type) => ({
+    sourceTag: `type:${type}`,
+    onlyDependOnLibsWithTags: tags('type', [
+      'ui',
+      'data-access',
+      'util',
+      'testing',
+    ]),
+  })),
+  {
+    sourceTag: 'type:ui',
+    onlyDependOnLibsWithTags: tags('type', ['ui', 'util', 'testing']),
+    bannedExternalImports: ['@angular/common/http'],
+  },
+  {
+    sourceTag: 'type:data-access',
+    onlyDependOnLibsWithTags: tags('type', [
+      'data-access',
+      'contract',
+      'util',
+      'testing',
+    ]),
+  },
+  {
+    sourceTag: 'type:source',
+    onlyDependOnLibsWithTags: tags('type', [
+      'source',
+      'contract',
+      'util',
+      'testing',
+    ]),
+  },
+  {
+    sourceTag: 'type:testing',
+    onlyDependOnLibsWithTags: tags('type', [
+      'testing',
+      'data-access',
+      'contract',
+      'util',
+    ]),
+  },
+  { sourceTag: 'type:contract', onlyDependOnLibsWithTags: ['type:util'] },
+  { sourceTag: 'type:util', onlyDependOnLibsWithTags: ['type:util'] },
+  // Only `account` signs people in; everyone else asks `session` and `permissions`.
+  ...AREAS.filter((area) => area !== 'account').map((area) => ({
+    sourceTag: `scope:${area}`,
+    notDependOnLibsWithTags: ['mechanism:authentication'],
+  })),
+  {
+    sourceTag: 'layer:entities',
+    notDependOnLibsWithTags: ['mechanism:authentication'],
+  },
+];
+
 const eslintConfig = [
   ...nx.configs['flat/base'],
   ...nx.configs['flat/typescript'],
   ...nx.configs['flat/javascript'],
   {
-    ignores: ['**/dist', '**/out-tsc'],
+    ignores: ['**/dist', '**/out-tsc', '**/.claude'],
   },
   {
-    files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
+    files: ['**/*.ts', '**/*.js', '**/*.mjs'],
     rules: {
       '@nx/enforce-module-boundaries': [
         'error',
@@ -16,103 +133,52 @@ const eslintConfig = [
           enforceBuildableLibDependency: true,
           allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?[jt]s$'],
           banTransitiveDependencies: true,
-          // The rules and the reasons for them: docs/architecture.md
-          depConstraints: [
-            // What a library is for.
-            {
-              sourceTag: 'type:app',
-              onlyDependOnLibsWithTags: [
-                'type:shell',
-                'type:feature',
-                'type:ui',
-                'type:data-access',
-                'type:util',
-              ],
-            },
-            {
-              sourceTag: 'type:shell',
-              onlyDependOnLibsWithTags: [
-                'type:feature',
-                'type:ui',
-                'type:data-access',
-                'type:util',
-              ],
-            },
-            {
-              sourceTag: 'type:feature',
-              onlyDependOnLibsWithTags: [
-                'type:ui',
-                'type:data-access',
-                'type:util',
-              ],
-            },
-            {
-              sourceTag: 'type:ui',
-              onlyDependOnLibsWithTags: ['type:ui', 'type:util'],
-              bannedExternalImports: ['@angular/common/http'],
-            },
-            {
-              sourceTag: 'type:data-access',
-              onlyDependOnLibsWithTags: ['type:data-access', 'type:util'],
-            },
-            { sourceTag: 'type:util', onlyDependOnLibsWithTags: ['type:util'] },
-            // Which part of the business it belongs to.
-            {
-              sourceTag: 'scope:marketplace',
-              onlyDependOnLibsWithTags: ['scope:*'],
-            },
-            {
-              sourceTag: 'scope:boats',
-              onlyDependOnLibsWithTags: [
-                'scope:boats',
-                'scope:payments',
-                'scope:auth',
-                'scope:shared',
-              ],
-            },
-            {
-              sourceTag: 'scope:horses',
-              onlyDependOnLibsWithTags: [
-                'scope:horses',
-                'scope:payments',
-                'scope:auth',
-                'scope:shared',
-              ],
-            },
-            {
-              sourceTag: 'scope:payments',
-              onlyDependOnLibsWithTags: [
-                'scope:payments',
-                'scope:auth',
-                'scope:shared',
-              ],
-            },
-            {
-              sourceTag: 'scope:auth',
-              onlyDependOnLibsWithTags: ['scope:auth', 'scope:shared'],
-            },
-            {
-              sourceTag: 'scope:shared',
-              onlyDependOnLibsWithTags: ['scope:shared'],
-            },
-          ],
+          depConstraints,
         },
       ],
     },
   },
-  {
-    files: [
-      '**/*.ts',
-      '**/*.tsx',
-      '**/*.cts',
-      '**/*.mts',
-      '**/*.js',
-      '**/*.jsx',
-      '**/*.cjs',
-      '**/*.mjs',
+];
+
+const selectors = (prefix) => ({
+  files: ['**/*.ts'],
+  rules: {
+    '@angular-eslint/directive-selector': [
+      'error',
+      { type: 'attribute', prefix, style: 'camelCase' },
     ],
-    // Override or add rules here
-    rules: {},
+    '@angular-eslint/component-selector': [
+      'error',
+      { type: 'element', prefix, style: 'kebab-case' },
+    ],
+  },
+});
+
+/** Everything with Angular code in it. */
+export const angularConfig = (prefix) => [
+  ...nx.configs['flat/angular'],
+  ...nx.configs['flat/angular-template'],
+  ...eslintConfig,
+  selectors(prefix),
+];
+
+/** A library, which also has to say what it depends on. */
+export const libraryConfig = async (prefix) => [
+  ...angularConfig(prefix),
+  {
+    files: ['**/*.json'],
+    rules: {
+      '@nx/dependency-checks': [
+        'error',
+        {
+          ignoredFiles: [
+            '{projectRoot}/eslint.config.mjs',
+            '{projectRoot}/src/**/*.spec.ts',
+          ],
+        },
+      ],
+    },
+    languageOptions: { parser: await import('jsonc-eslint-parser') },
   },
 ];
 

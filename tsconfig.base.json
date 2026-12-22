@@ -5,52 +5,62 @@
     "sourceMap": true,
     "declaration": false,
     "moduleResolution": "bundler",
-    "emitDecoratorMetadata": true,
+    "emitDecoratorMetadata": false,
     "experimentalDecorators": true,
     "importHelpers": true,
-    "target": "es2015",
-    "module": "esnext",
-    "lib": ["es2020", "dom"],
+    "target": "es2022",
+    "module": "preserve",
+    "lib": ["es2023", "dom", "dom.iterable"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
-    "strict": false,
+    "strict": true,
     "paths": {
-      "@marketplace/shared/ui": ["./libs/shared/ui/src/index.ts"],
-      "@marketplace/shared/util": ["./libs/shared/util/src/index.ts"],
-      "@marketplace/shared/data-access": [
-        "./libs/shared/data-access/src/index.ts"
+      "@marketplace/core/actions/util": [
+        "./libs/core/actions/util/src/index.ts"
       ],
-      "@marketplace/auth/data-access": ["./libs/auth/data-access/src/index.ts"],
-      "@marketplace/auth/feature-sign-in": [
-        "./libs/auth/feature-sign-in/src/index.ts"
+      "@marketplace/core/api/util": ["./libs/core/api/util/src/index.ts"],
+      "@marketplace/core/configuration/util": [
+        "./libs/core/configuration/util/src/index.ts"
       ],
-      "@marketplace/payments/data-access": [
-        "./libs/payments/data-access/src/index.ts"
+      "@marketplace/core/errors/util": ["./libs/core/errors/util/src/index.ts"],
+      "@marketplace/core/interactions/util": [
+        "./libs/core/interactions/util/src/index.ts"
       ],
-      "@marketplace/payments/feature-checkout": [
-        "./libs/payments/feature-checkout/src/index.ts"
+      "@marketplace/core/layout/util": ["./libs/core/layout/util/src/index.ts"],
+      "@marketplace/core/localization/util": [
+        "./libs/core/localization/util/src/index.ts"
       ],
-      "@marketplace/boats/data-access": [
-        "./libs/boats/data-access/src/index.ts"
+      "@marketplace/core/modules/util": [
+        "./libs/core/modules/util/src/index.ts"
       ],
-      "@marketplace/boats/ui": ["./libs/boats/ui/src/index.ts"],
-      "@marketplace/boats/feature-listings": [
-        "./libs/boats/feature-listings/src/index.ts"
+      "@marketplace/core/notifications/util": [
+        "./libs/core/notifications/util/src/index.ts"
       ],
-      "@marketplace/boats/feature-shell": [
-        "./libs/boats/feature-shell/src/index.ts"
+      "@marketplace/core/permissions/util": [
+        "./libs/core/permissions/util/src/index.ts"
       ],
-      "@marketplace/horses/data-access": [
-        "./libs/horses/data-access/src/index.ts"
+      "@marketplace/core/session/util": [
+        "./libs/core/session/util/src/index.ts"
       ],
-      "@marketplace/horses/ui": ["./libs/horses/ui/src/index.ts"],
-      "@marketplace/horses/feature-listings": [
-        "./libs/horses/feature-listings/src/index.ts"
+      "@marketplace/core/storage/util": [
+        "./libs/core/storage/util/src/index.ts"
       ],
-      "@marketplace/horses/feature-shell": [
-        "./libs/horses/feature-shell/src/index.ts"
-      ]
-    }
+      "@marketplace/core/widgets/util": [
+        "./libs/core/widgets/util/src/index.ts"
+      ],
+      "@marketplace/toolkit/money": ["./libs/toolkit/money/src/index.ts"]
+    },
+    "isolatedModules": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true
   },
-  "exclude": ["node_modules", "tmp"]
+  "exclude": ["node_modules", "tmp"],
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  }
 }
