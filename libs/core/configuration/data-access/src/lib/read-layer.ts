@@ -1,5 +1,6 @@
 import {
   ConfigurationLayer,
+  ListingType,
   MarketConfiguration,
 } from '@marketplace/core/configuration/util';
 
@@ -15,6 +16,22 @@ const isLanguage = (value: unknown) => {
     return false;
   }
 };
+
+const isListingType = (value: unknown): value is ListingType =>
+  isObject(value) && isText(value['label']) && isList(value['attributes']);
+const isSlots = (value: unknown) =>
+  isObject(value) && Object.values(value).every(isList);
+
+/** A kind of listing nobody can use must not take the others with it. */
+function readCatalog(catalog: Record<string, unknown>) {
+  return Object.fromEntries(
+    Object.entries(catalog).flatMap(([name, type]) => {
+      if (!isListingType(type)) return [];
+      const { slots, ...rest } = type;
+      return [[name, isSlots(slots) ? { ...rest, slots } : rest]];
+    }),
+  );
+}
 
 /** What each setting has to be, so the code that uses it can rely on that. */
 const CHECKS: Record<keyof MarketConfiguration, (value: unknown) => boolean> = {
@@ -41,9 +58,13 @@ const CHECKS: Record<keyof MarketConfiguration, (value: unknown) => boolean> = {
  */
 export function readLayer(answer: unknown): ConfigurationLayer {
   if (!isObject(answer)) return {};
-  return Object.fromEntries(
+  const layer = Object.fromEntries(
     Object.entries(CHECKS).flatMap(([setting, isUsable]) =>
       isUsable(answer[setting]) ? [[setting, answer[setting]]] : [],
     ),
   );
+  const { catalog } = layer;
+  return isObject(catalog)
+    ? { ...layer, catalog: readCatalog(catalog) }
+    : layer;
 }
