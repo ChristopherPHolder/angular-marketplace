@@ -17,7 +17,16 @@
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
-        <search-wanted-ads-page-cards [items]="found.items" />
+        <core-card-grid small>
+          @for (listing of found.items; track listing.id) {
+            <li>
+              <entity-listing-minimal-card
+                [listing]="listing"
+                [link]="'search/wanted/wanted-ad/' + listing.id"
+              />
+            </li>
+          }
+        </core-card-grid>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"
@@ -38,7 +47,7 @@
         (retry)="list.reload()"
       />
     } @else {
-      <entity-listing-skeleton like="card" [count]="8" />
+      <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>

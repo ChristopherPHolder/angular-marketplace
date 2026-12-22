@@ -1,0 +1,22 @@
+// Written by `npm run libraries` from the plan. Changes are overwritten.
+import { Routes } from '@angular/router';
+import { moduleGuard } from '@marketplace/core/modules/data-access';
+
+export const domains: Routes = [
+  {
+    path: 'home',
+    canMatch: [moduleGuard('company-site/home')],
+    loadChildren: () =>
+      import('@marketplace/company-site/home/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'about',
+    canMatch: [moduleGuard('company-site/about')],
+    loadChildren: () =>
+      import('@marketplace/company-site/about/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+];

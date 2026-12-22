@@ -13,7 +13,8 @@
       (textChange)="address.show({ text: $event })"
       (sortChange)="address.show({ sort: $event })"
     />
-    <insights-search-terms-page-filter-bar
+    <core-list-filters
+      [fields]="fields"
       [filters]="address.filters()"
       (filtersChange)="address.show($event)"
     />
@@ -57,7 +58,7 @@
         (retry)="list.reload()"
       />
     } @else {
-      <entity-metric-skeleton like="row" [count]="6" />
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>

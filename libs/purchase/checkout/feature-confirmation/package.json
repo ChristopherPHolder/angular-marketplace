@@ -10,6 +10,7 @@
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/navigation/data-access": "0.0.1",
     "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/processes/ui": "0.0.1",
     "@marketplace/core/seo/data-access": "0.0.1",
     "@marketplace/design-system/alert": "0.0.1",
     "@marketplace/design-system/image": "0.0.1",
@@ -17,8 +18,7 @@
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/entities/order/model": "0.0.1",
     "@marketplace/entities/order/ui": "0.0.1",
-    "@marketplace/purchase/checkout/data-access": "0.0.1",
-    "@marketplace/purchase/checkout/ui": "0.0.1"
+    "@marketplace/purchase/checkout/data-access": "0.0.1"
   },
   "sideEffects": false,
   "private": true

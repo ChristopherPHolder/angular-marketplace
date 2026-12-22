@@ -33,7 +33,7 @@ describe(SavedSearchesStore, () => {
 
     expect(
       store.steps(notificationMother.build({ status: 'unread' })),
-    ).toContain('read');
+    ).toContainEqual({ value: 'read', label: 'Mark as read' });
   });
 
   it('takes a step', async () => {

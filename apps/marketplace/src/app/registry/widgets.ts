@@ -191,6 +191,20 @@ export const widgets: readonly WidgetDefinition[] = [
     () => import('./widgets/product').then((m) => m.loads),
   ),
   ...widgetsOf(
+    'company-site',
+    {
+      home: ['opening', 'what-we-do', 'company-in-numbers', 'ways-on'],
+      about: [
+        'principles',
+        'where-the-money-goes',
+        'milestones',
+        'leadership-team',
+        'who-decides-what',
+      ],
+    },
+    () => import('./widgets/company-site').then((m) => m.loads),
+  ),
+  ...widgetsOf(
     'studio',
     {
       markets: ['market-switcher'],

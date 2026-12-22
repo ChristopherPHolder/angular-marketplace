@@ -6,9 +6,15 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Notifications } from '@marketplace/core/notifications/util';
+import { NextStep } from '@marketplace/core/processes/util';
 import { AddressLoader } from '@marketplace/entities/address/data-access';
 import { Address } from '@marketplace/entities/address/model';
 import {
@@ -25,7 +31,10 @@ import { PaymentsStore } from '@marketplace/purchase/payments/data-access';
 import { TaxesStore } from '@marketplace/purchase/taxes/data-access';
 
 /** What can be done here. Others may do more elsewhere. */
-const ALLOWED: readonly OrderStatus[] = ['paid', 'cancelled'];
+const STEPS: readonly NextStep<OrderStatus>[] = [
+  { value: 'paid', label: 'Mark as paid' },
+  { value: 'cancelled', label: 'Cancel', isFinal: true },
+];
 
 /** What became of a form somebody sent. */
 export interface SentForm {
@@ -54,11 +63,11 @@ export class CheckoutStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Order> | undefined> {
-    return this.ordersLoader.list(() => {
-      this.version();
+    const found = this.ordersLoader.list(() => {
       const asked = request();
-      return asked && { ...asked };
+      return asked && { side: 'buying', ...asked };
     });
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Order | undefined> {
@@ -74,10 +83,9 @@ export class CheckoutStore {
   }
 
   /** What can be done with this one now. */
-  steps(order: Order): readonly OrderStatus[] {
-    return nextOrderStatuses(order).filter((status) =>
-      ALLOWED.includes(status),
-    );
+  steps(order: Order): readonly NextStep<OrderStatus>[] {
+    const next = nextOrderStatuses(order);
+    return STEPS.filter(({ value }) => next.includes(value));
   }
 
   async move(order: Order, status: OrderStatus): Promise<Order> {
@@ -96,11 +104,6 @@ export class CheckoutStore {
     const order = await this.repository.change(id, changes);
     this.refresh();
     return order;
-  }
-
-  async remove(ids: Iterable<string>): Promise<void> {
-    await Promise.all([...ids].map((id) => this.repository.remove(id)));
-    this.refresh();
   }
 
   /** Lists that are open load again, also where this one leaves traces. */

@@ -8,9 +8,20 @@
       <search-wanted-ad-page-media [listing]="shown" />
     </ng-template>
     <ng-template coreSlot="summary">
-      <search-wanted-ad-page-heading [listing]="shown">
+      <core-record-heading
+        [heading]="shown | listingTitle"
+        back="search/wanted"
+        backLabel="Wanted ads"
+      >
+        @if (shown.status !== 'live') {
+          <entity-listing-label state [listing]="shown" />
+        }
+        @if (price(); as price) {
+          <entity-price-label summary class="amount" [price]="price" />
+        }
+
         <core-actions-menu [params]="{ listingId: shown.id }" />
-      </search-wanted-ad-page-heading>
+      </core-record-heading>
     </ng-template>
     <ng-template coreSlot="main" use="default">
       <search-wanted-ad-page-story [listing]="shown" />
@@ -19,7 +30,19 @@
       <search-wanted-ad-page-facts [listing]="shown" />
     </ng-template>
     <ng-template coreSlot="related" use="default">
-      <search-wanted-ad-page-related [items]="others()" />
+      @if (others().length) {
+        <h2>{{ 'More listings' | text }}</h2>
+        <core-card-grid small [row]="4">
+          @for (listing of others(); track listing.id) {
+            <li>
+              <entity-listing-minimal-card
+                [listing]="listing"
+                [link]="'search/wanted/wanted-ad/' + listing.id"
+              />
+            </li>
+          }
+        </core-card-grid>
+      }
     </ng-template>
   } @else if (listing.error()) {
     <ng-template coreSlot="main" use="alone">
@@ -27,7 +50,7 @@
     </ng-template>
   } @else {
     <ng-template coreSlot="summary">
-      <search-wanted-ad-page-skeleton />
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
     </ng-template>
   }
 </core-page-layout>

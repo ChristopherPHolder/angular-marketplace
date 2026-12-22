@@ -584,6 +584,129 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         ],
       },
     ],
+    campers: [
+      {
+        name: 'first-registered',
+        example: '2018-05-04',
+        others: ['2012-06-22', '2022-04-11'],
+      },
+      { name: 'mileage', example: 61000, others: [128000, 19500] },
+      {
+        name: 'kind',
+        example: 'Panel van',
+        others: ['Semi-integrated', 'Alcove', 'Fully integrated', 'Caravan'],
+      },
+      { name: 'sleeps', example: 2, others: [4, 6] },
+      { name: 'seats-with-belts', example: 4, others: [2, 5] },
+      { name: 'length', example: 5.99, others: [6.9, 7.4] },
+      { name: 'height', example: 2.65, others: [2.95, 3.1] },
+      { name: 'gross-weight', example: 3500, others: [4250, 3300] },
+      { name: 'payload-left', example: 420, others: [610, 280] },
+      { name: 'fresh-water', example: 100, others: [120, 40] },
+      { name: 'heating', example: 'Gas', others: ['Diesel', 'Electric'] },
+      { name: 'battery-on-board', example: 190, others: [95, 300] },
+      { name: 'solar-panels', example: 200, others: [0, 320] },
+      { name: 'shower-and-toilet', example: true, others: [false] },
+      {
+        name: 'beds',
+        example: [
+          'Bed at the back | 74 | 46 | Across, 194 × 140 cm. The boot is below it.',
+          'Dinette | 38 | 52 | Becomes a bed for a child, 160 × 80 cm.',
+          'Pop-up roof | 48 | 18 | 200 × 120 cm, only up to 5 °C outside.',
+        ],
+      },
+      {
+        name: 'tanks',
+        example: [
+          'Fresh water | 100',
+          'Waste water | 92',
+          'Fuel | 90',
+          'Gas | 48',
+          'Toilet | 18',
+        ],
+      },
+      {
+        name: 'towed-by',
+        example: [
+          'Orrin Atlas | Up to 2,000 kg. It has 650 kg to spare.',
+          'Kestrel Van | Up to 2,500 kg. Easy.',
+          'Orrin Comet diesel | Up to 1,500 kg. Just enough, and only with a stabiliser.',
+        ],
+      },
+      {
+        name: 'limits',
+        example: [
+          'Height with roof box | 2.88 m | Most car parks end at 2.10 m',
+          'Width with mirrors | 2.42 m | Left lanes at roadworks often allow 2.10 m',
+          'Gross weight | 3,500 kg | A car licence is enough',
+          'Empty weight | 3,080 kg | Leaves 420 kg for people, water and bags',
+        ],
+      },
+    ],
+    aircraft: [
+      { name: 'built-in', example: 1998, others: [1979, 2014] },
+      {
+        name: 'kind',
+        example: 'Single-engine',
+        others: ['Twin-engine', 'Glider', 'Helicopter', 'Ultralight'],
+      },
+      { name: 'total-time', example: 3180, others: [6420, 410] },
+      { name: 'engine-time-since-overhaul', example: 640, others: [1750, 410] },
+      { name: 'seats', example: 4, others: [2, 6] },
+      { name: 'useful-load', example: 390, others: [210, 620] },
+      { name: 'cruise-speed', example: 122, others: [98, 174] },
+      { name: 'range', example: 690, others: [380, 1100] },
+      {
+        name: 'fuel',
+        example: 'Avgas',
+        others: ['Jet fuel', 'Car petrol', 'None'],
+      },
+      {
+        name: 'airworthiness-review-until',
+        example: '2026-10-30',
+        others: ['2026-06-12'],
+      },
+      { name: 'instrument-flight', example: true, others: [false] },
+      { name: 'hangared', example: true, others: [false] },
+      { name: 'damage-history', example: false, others: [true] },
+      {
+        name: 'maintenance-log',
+        example: [
+          '2025-11-14 | Yearly inspection, no findings | 3172 | Saint Orla Aero',
+          '2025-05-03 | 50-hour check, oil and filter | 3125 | Saint Orla Aero',
+          '2024-11-20 | New magnetos, both sides | 3081 | Ridge Aviation',
+          '2022-08-09 | Propeller overhauled | 2904 | Ridge Aviation',
+        ],
+      },
+      {
+        name: 'avionics',
+        example: [
+          'Glass cockpit, two screens',
+          'Two-axis autopilot',
+          'Approach-capable GPS',
+          'Mode S transponder',
+          'Two radios, 8.33 kHz',
+          'Engine monitor',
+        ],
+      },
+      {
+        name: 'inspection-months',
+        example: [
+          'January | 0 | Flying as usual',
+          'February | 0 | Flying as usual',
+          'March | 1 | Database updates',
+          'April | 0 | Flying as usual',
+          'May | 2 | 50-hour check',
+          'June | 1 | Weigh the fire extinguisher',
+          'July | 0 | Flying as usual',
+          'August | 0 | Flying as usual',
+          'September | 1 | Emergency beacon battery',
+          'October | 2 | Airworthiness review',
+          'November | 3 | Yearly inspection',
+          'December | 0 | Flying as usual',
+        ],
+      },
+    ],
     homes: [
       {
         name: 'kind',
@@ -1015,6 +1138,59 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           'Market in the old town | 4.2 | Saturdays until noon, bring cash',
           'Lighthouse | 6.5 | Go up for the sunset',
         ],
+      },
+    ],
+    'parking-and-storage': [
+      {
+        name: 'kind',
+        example: 'Garage',
+        others: ['Parking space', 'Storage room', 'Container', 'Hall'],
+      },
+      { name: 'length', example: 520, others: [300, 610] },
+      { name: 'width', example: 275, others: [200, 245] },
+      { name: 'height', example: 210, others: [240, 250] },
+      { name: 'power-socket', example: true, others: [false] },
+      { name: 'charging-station', example: false, others: [true] },
+      { name: 'dry', example: true, others: [false] },
+      { name: 'heated', example: false, others: [true] },
+      { name: 'free-from', example: '2026-04-01', others: ['2026-03-15'] },
+      { name: 'shortest-rental', example: 3, others: [1, 12] },
+      {
+        name: 'entrance',
+        example: 'Remote control',
+        others: ['Key', 'Code', 'Staffed'],
+      },
+      {
+        name: 'access-hours',
+        example: [
+          'Monday to Friday | 05:30 to 23:00 | With your code at the gate',
+          'Saturday | 07:00 to 23:00 | With your code at the gate',
+          'Sunday and holidays | 08:00 to 20:00 | Ring the bell, somebody is there',
+        ],
+      },
+      {
+        name: 'holds',
+        example: [
+          'Small car | With 80 cm to spare on each side.',
+          'Estate car | Yes, but fold in the mirrors.',
+          'Motorcycle | Two of them, side by side.',
+          'Furniture of a two-room flat | Stacked up to the ceiling.',
+          'Bicycles | Up to nine.',
+        ],
+      },
+      {
+        name: 'security',
+        example: [
+          'Cameras at the entrance',
+          'Own steel door',
+          'Alarm to a control room',
+          'Light all night',
+          'Smoke detectors',
+        ],
+      },
+      {
+        name: 'clearances',
+        example: ['Gate | 240 | 200', 'Inside | 275 | 210'],
       },
     ],
     fashion: [
@@ -1704,6 +1880,60 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         example: ['This one | 3.6 | 2.4', 'APS-C | 2.35 | 1.56'],
       },
     ],
+    appliances: [
+      {
+        name: 'kind',
+        example: 'Washing machine',
+        others: ['Fridge', 'Dishwasher', 'Oven', 'Dryer', 'Hob'],
+      },
+      {
+        name: 'energy-class',
+        example: 'A',
+        others: ['B', 'C', 'D', 'E', 'F', 'G'],
+      },
+      { name: 'power-use-a-year', example: 152, others: [98, 310] },
+      { name: 'water-for-each-run', example: 44, others: [9.5, 0] },
+      { name: 'noise', example: 51, others: [38, 72] },
+      {
+        name: 'holds',
+        example: '8 kg',
+        others: ['14 place settings', '280 l'],
+      },
+      { name: 'width', example: 60, others: [45, 90] },
+      { name: 'height', example: 85, others: [178, 82] },
+      { name: 'depth', example: 58, others: [65, 55] },
+      {
+        name: 'door-opens',
+        example: 'To the left',
+        others: ['To the right', 'Either way', 'Downwards'],
+      },
+      {
+        name: 'built-in',
+        example: 'Stands free',
+        others: ['Built in', 'Below the worktop'],
+      },
+      { name: 'spare-parts-until', example: 2034, others: [2030] },
+      { name: 'bought-on', example: '2022-10-10', others: ['2025-01-20'] },
+      {
+        name: 'gaps',
+        example: [
+          '60 cm | It fits, but only just. It has to go in straight.',
+          '61 cm | It fits.',
+          '62 cm | It fits, with air on both sides.',
+          '65 cm | It fits. A strip closes the rest.',
+        ],
+      },
+      {
+        name: 'programmes',
+        example: [
+          'Eco 40-60 | 208 | 44 | 0.49',
+          'Mixed 40 °C | 95 | 52 | 0.72',
+          'Quick 20 °C | 30 | 38 | 0.21',
+          'Wool by hand | 42 | 60 | 0.24',
+          'Cotton 90 °C | 135 | 58 | 2.1',
+        ],
+      },
+    ],
     games: [
       {
         name: 'plays-on',
@@ -2050,6 +2280,220 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         ],
       },
     ],
+    'digital-files': [
+      {
+        name: 'kind',
+        example: 'Photo',
+        others: ['Drawing', 'Font', 'Template', 'Sound', '3D model', 'Video'],
+      },
+      { name: 'file-size', example: '48 MB', others: ['2.1 GB', '340 KB'] },
+      { name: 'resolution', example: '6000 × 4000', others: ['Vector', '4K'] },
+      {
+        name: 'licence',
+        example: 'For one project',
+        others: ['Private', 'For everything', 'Editorial only'],
+      },
+      {
+        name: 'opens-with',
+        example: 'Any drawing program',
+        others: ['Any office program'],
+      },
+      { name: 'downloads-allowed', example: 5, others: [3, 10] },
+      { name: 'version', example: '1.4', others: ['2.0'] },
+      { name: 'changed-on', example: '2026-01-20', others: ['2025-06-11'] },
+      { name: 'free-updates', example: true, others: [false] },
+      { name: 'made-with-help-of-ai', example: false, others: [true] },
+      { name: 'layers', example: true, others: [false] },
+      {
+        name: 'file-formats',
+        example: [
+          'SVG',
+          'PDF, ready to print',
+          'PNG without background',
+          'PSD with layers',
+          'EPS',
+        ],
+      },
+      {
+        name: 'previews',
+        example: [
+          'drawn:frame:200:0 | The poster, portrait, with a watermark',
+          'drawn:frame:200:1 | The same poster, landscape',
+          'drawn:screen:260:0 | All 24 icons on one sheet',
+        ],
+      },
+      {
+        name: 'file-versions',
+        example: [
+          '2026-01-20 | 1.4 | Twelve more icons',
+          '2025-09-02 | 1.3 | Lines are a little thicker, for small sizes',
+          '2025-03-15 | 1.0 | The first one',
+        ],
+      },
+    ],
+    websites: [
+      {
+        name: 'kind',
+        example: 'Shop',
+        others: ['Blog', 'App', 'Community', 'Service', 'Only the name'],
+      },
+      { name: 'online-since', example: 2017, others: [2022, 2010] },
+      {
+        name: 'profit-a-month',
+        example: { amount: 2400, currency: 'EUR' },
+        others: [
+          { amount: 350, currency: 'EUR' },
+          { amount: 11800, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'income-a-month',
+        example: { amount: 4100, currency: 'EUR' },
+        others: [
+          { amount: 520, currency: 'EUR' },
+          { amount: 23500, currency: 'EUR' },
+        ],
+      },
+      { name: 'visitors-a-month', example: 48200, others: [6100, 310000] },
+      {
+        name: 'costs-a-month',
+        example: { amount: 310, currency: 'EUR' },
+        others: [
+          { amount: 45, currency: 'EUR' },
+          { amount: 5400, currency: 'EUR' },
+        ],
+      },
+      { name: 'hours-of-work-a-week', example: 6, others: [2, 35] },
+      { name: 'newsletter-readers', example: 8900, others: [0, 41000] },
+      {
+        name: 'name-ends-with',
+        example: '.com',
+        others: ['.shop', '.app', '.org'],
+      },
+      { name: 'staff', example: 0, others: [1, 4] },
+      { name: 'stock-included', example: true, others: [false] },
+      {
+        name: 'traffic',
+        example: [
+          'September | 39800',
+          'October | 41200',
+          'November | 58900',
+          'December | 63400',
+          'January | 45100',
+          'February | 48200',
+        ],
+      },
+      {
+        name: 'monthly-income',
+        example: [
+          'September | 3600',
+          'October | 3900',
+          'November | 6200',
+          'December | 7100',
+          'January | 3800',
+          'February | 4100',
+        ],
+      },
+      {
+        name: 'keywords',
+        example: [
+          'wool socks for hiking | 6400',
+          'darning a hole | 5100',
+          'how to wash wool | 3900',
+          'gift for knitters | 1200',
+        ],
+      },
+      {
+        name: 'technology',
+        example: [
+          'Open source shop system',
+          'Hosted in the EU',
+          'Newsletter tool',
+          'Payment by card and invoice',
+          'No code of its own',
+        ],
+      },
+    ],
+    instruments: [
+      {
+        name: 'kind',
+        example: 'Guitar',
+        others: [
+          'Piano',
+          'Violin',
+          'Saxophone',
+          'Drums',
+          'Synthesizer',
+          'Flute',
+        ],
+      },
+      { name: 'made-in', example: 2004, others: [1978, 2020] },
+      {
+        name: 'maker',
+        example: 'Harbour Strings',
+        others: ['Orrin', 'Built by a luthier in Lindenau'],
+      },
+      {
+        name: 'level',
+        example: 'Some practice',
+        others: ['Beginner', 'Concert'],
+      },
+      {
+        name: 'body',
+        example: 'Spruce and rosewood',
+        others: ['Mahogany', 'Maple', 'Brass', 'Plastic'],
+      },
+      {
+        name: 'size',
+        example: 'Full size',
+        others: ['Three quarters', 'Half'],
+      },
+      { name: 'left-handed', example: false, others: [true] },
+      { name: 'last-set-up', example: '2025-10-02', others: ['2023-05-20'] },
+      { name: 'case-included', example: true, others: [false] },
+      {
+        name: 'repairs',
+        example: 'None',
+        others: ['A crack in the top, repaired in 2016'],
+      },
+      { name: 'tuned-to', example: '440 Hz', others: ['442 Hz'] },
+      { name: 'serial-number', example: 'HS-040917', others: ['OR-78221'] },
+      {
+        name: 'sound-samples',
+        example: [
+          'Played with fingers | /demo/sample.wav | 0:48',
+          'Played with a pick | /demo/sample.wav | 0:36',
+          'Every open string | /demo/sample.wav | 0:15',
+        ],
+      },
+      {
+        name: 'playability',
+        example: [
+          'Neck | 90 | Slim, and rounded at the edges',
+          'Strings press down easily | 80 | Low, without buzzing',
+          'Stays in tune | 85 | A quarter tone after an evening',
+          'Loud enough for a group | 60 | Use a microphone with drums',
+        ],
+      },
+      {
+        name: 'serials',
+        example: [
+          'HS-040917 | Built on 17 September 2004 in the Eastmere workshop.',
+          'HS-04 | Every number that starts like this is from 2004.',
+        ],
+      },
+      {
+        name: 'set-up',
+        example: [
+          'Action at the 12th fret | 2.2 mm low, 1.7 mm high',
+          'Strings | 12 to 53, bronze, new',
+          'Scale | 648 mm',
+          'Neck relief | 0.2 mm',
+          'Nut | 44 mm, bone',
+          'Frets | 80 % left',
+        ],
+      },
+    ],
     furniture: [
       {
         name: 'kind',
@@ -2120,60 +2564,6 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           'Door of 70 cm | Only the top on its own.',
           'Spiral stairs | Yes, but plan half an hour.',
           'Lift for four people | The legs yes. The top goes by the stairs.',
-        ],
-      },
-    ],
-    appliances: [
-      {
-        name: 'kind',
-        example: 'Washing machine',
-        others: ['Fridge', 'Dishwasher', 'Oven', 'Dryer', 'Hob'],
-      },
-      {
-        name: 'energy-class',
-        example: 'A',
-        others: ['B', 'C', 'D', 'E', 'F', 'G'],
-      },
-      { name: 'power-use-a-year', example: 152, others: [98, 310] },
-      { name: 'water-for-each-run', example: 44, others: [9.5, 0] },
-      { name: 'noise', example: 51, others: [38, 72] },
-      {
-        name: 'holds',
-        example: '8 kg',
-        others: ['14 place settings', '280 l'],
-      },
-      { name: 'width', example: 60, others: [45, 90] },
-      { name: 'height', example: 85, others: [178, 82] },
-      { name: 'depth', example: 58, others: [65, 55] },
-      {
-        name: 'door-opens',
-        example: 'To the left',
-        others: ['To the right', 'Either way', 'Downwards'],
-      },
-      {
-        name: 'built-in',
-        example: 'Stands free',
-        others: ['Built in', 'Below the worktop'],
-      },
-      { name: 'spare-parts-until', example: 2034, others: [2030] },
-      { name: 'bought-on', example: '2022-10-10', others: ['2025-01-20'] },
-      {
-        name: 'gaps',
-        example: [
-          '60 cm | It fits, but only just. It has to go in straight.',
-          '61 cm | It fits.',
-          '62 cm | It fits, with air on both sides.',
-          '65 cm | It fits. A strip closes the rest.',
-        ],
-      },
-      {
-        name: 'programmes',
-        example: [
-          'Eco 40-60 | 208 | 44 | 0.49',
-          'Mixed 40 °C | 95 | 52 | 0.72',
-          'Quick 20 °C | 30 | 38 | 0.21',
-          'Wool by hand | 42 | 60 | 0.24',
-          'Cotton 90 °C | 135 | 58 | 2.1',
         ],
       },
     ],
@@ -2403,6 +2793,50 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           '1200 | 33',
           '1600 | 21',
           '2000 | 12',
+        ],
+      },
+    ],
+    'office-supplies': [
+      {
+        name: 'kind',
+        example: 'Paper',
+        others: ['Pens', 'Ink', 'Folders', 'Labels', 'Furniture'],
+      },
+      { name: 'article-number', example: 'OF-20118', others: ['OF-7741'] },
+      { name: 'in-a-pack', example: 500, others: [12, 1] },
+      {
+        name: 'price-of-a-piece',
+        example: { amount: 0.01, currency: 'EUR' },
+        others: [
+          { amount: 0.85, currency: 'EUR' },
+          { amount: 24, currency: 'EUR' },
+        ],
+      },
+      { name: 'format', example: 'A4', others: ['A5', 'A3', 'Letter'] },
+      { name: 'colour', example: 'White', others: ['Blue', 'Black'] },
+      { name: 'recycled', example: true, others: [false] },
+      {
+        name: 'fits-printers',
+        example: 'Orrin LX 400 series',
+        others: ['Any laser printer'],
+      },
+      { name: 'lasts-for', example: 2600, others: [0, 9000] },
+      { name: 'delivered-in', example: 1, others: [3] },
+      {
+        name: 'pack-sizes',
+        example: [
+          'One pack | 500 sheets',
+          'A box | 5 packs, 2,500 sheets',
+          'Four boxes | A year for an office of ten',
+          'A pallet | 200 packs, brought to your storage',
+        ],
+      },
+      {
+        name: 'printers',
+        example: [
+          'Orrin LX 410 | Fits. About 2,600 pages.',
+          'Orrin LX 420 dn | Fits. About 2,600 pages.',
+          'Kestrel Print 8 | Fits after the update of 2024.',
         ],
       },
     ],
@@ -3335,6 +3769,187 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         ],
       },
     ],
+    gifts: [
+      {
+        name: 'for',
+        example: 'Everybody',
+        others: ['Her', 'Him', 'Children', 'Parents', 'Colleagues'],
+      },
+      {
+        name: 'occasion',
+        example: ['Birthday', 'Thank you'],
+        others: [['Wedding', 'New home']],
+      },
+      { name: 'wrapped', example: true, others: [false] },
+      { name: 'card-included', example: true, others: [false] },
+      { name: 'can-be-sent-directly', example: true, others: [false] },
+      { name: 'arrives-in', example: 2, others: [1, 5] },
+      { name: 'can-be-exchanged-for', example: 60, others: [30] },
+      { name: 'keeps-for', example: 'Six weeks', others: ['Forever'] },
+      { name: 'contains-alcohol', example: false, others: [true] },
+      {
+        name: 'weight',
+        example: { value: 1.2, unit: 'kg' },
+        others: [
+          { value: 0.3, unit: 'kg' },
+          { value: 4.5, unit: 'kg' },
+        ],
+      },
+      {
+        name: 'no-delivery',
+        example: ['2026-03-15 | 2026-03-16', '2026-04-03 | 2026-04-06'],
+      },
+    ],
+    'second-hand': [
+      {
+        name: 'condition',
+        example: 'Good',
+        others: ['New', 'Like new', 'Worn', 'For repair'],
+      },
+      { name: 'owned-for', example: 26, others: [4, 120] },
+      {
+        name: 'reason-for-selling',
+        example: 'Not used',
+        others: ['Too small', 'Moving', 'Got a new one'],
+      },
+      {
+        name: 'original-price',
+        example: { amount: 180, currency: 'EUR' },
+        others: [
+          { amount: 45, currency: 'EUR' },
+          { amount: 1200, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'flaws',
+        example: 'Small marks',
+        others: ['None', 'One repair', 'Something is missing'],
+      },
+      { name: 'smoke-free-home', example: true, others: [false] },
+      { name: 'pets-at-home', example: false, others: [true] },
+      { name: 'washed-or-cleaned', example: true, others: [false] },
+      { name: 'bill-is-there', example: true, others: [false] },
+      { name: 'carbon-saved', example: 32, others: [4, 210] },
+      { name: 'pick-up-only', example: false, others: [true] },
+      {
+        name: 'wear-pictures',
+        example: [
+          'drawn:shirt:28:1 | A pulled thread on the left cuff',
+          'drawn:shirt:28:2 | A button that was sewn on again',
+        ],
+      },
+      {
+        name: 'why-it-goes',
+        example: [
+          'It hangs in the wardrobe | Two years | “Bought for one winter in the mountains, and then I moved to the sea. It deserves somebody who freezes.”',
+        ],
+      },
+      { name: 'carbon-of-a-parcel', example: 2 },
+    ],
+    crafts: [
+      {
+        name: 'kind',
+        example: 'Yarn',
+        others: ['Fabric', 'Beads', 'Paint', 'Paper', 'Tools', 'Pattern'],
+      },
+      {
+        name: 'made-of',
+        example: [{ name: 'Merino', share: 100 }],
+        others: [
+          [
+            { name: 'Cotton', share: 80 },
+            { name: 'Linen', share: 20 },
+          ],
+        ],
+      },
+      { name: 'colour', example: 'Moss', others: ['Rust', 'Natural'] },
+      {
+        name: 'contents',
+        example: '100 g, 220 m',
+        others: ['1 m × 1.4 m', '250 pieces'],
+      },
+      {
+        name: 'difficulty',
+        example: 'Easy',
+        others: ['Beginner', 'Some practice', 'Hard'],
+      },
+      { name: 'needle-size', example: 4, others: [3, 6] },
+      { name: 'stitches-on-10-cm', example: 22, others: [28, 14] },
+      { name: 'dye-lot', example: '4107', others: ['88-B'] },
+      { name: 'metres-in-one', example: 220, others: [100, 400] },
+      { name: 'washed-at', example: 30, others: [40] },
+      {
+        name: 'made-of-it',
+        example: [
+          'drawn:shirt:120:0 | A jumper with a round yoke, four balls',
+          'drawn:shoe:120:0 | Thick socks for boots, one ball',
+          'drawn:bag:120:0 | A net for the market, two balls',
+        ],
+      },
+      {
+        name: 'pattern-pages',
+        example: [
+          'drawn:frame:40:0 | The finished piece',
+          'drawn:frame:40:1 | The chart, 24 stitches wide',
+          'drawn:frame:40:2 | The first ten rows in words',
+        ],
+      },
+      {
+        name: 'similar-colours',
+        example: [
+          'Lichen, 4112 | A little greyer | yes',
+          'Fern, 4130 | Brighter in the sun | yes',
+          'Old Forest, 7-31 | Almost the same, but thinner | no',
+        ],
+      },
+    ],
+    flowers: [
+      {
+        name: 'kind',
+        example: 'Bouquet',
+        others: ['Single stems', 'Pot plant', 'Dried', 'Wreath'],
+      },
+      {
+        name: 'flowers',
+        example: ['Tulips', 'Ranunculus', 'Eucalyptus'],
+        others: [['Roses'], ['Dried grasses']],
+      },
+      { name: 'colour', example: 'Peach', others: ['White', 'Deep red'] },
+      { name: 'fresh-for', example: 7, others: [5, 90] },
+      { name: 'height', example: 45, others: [30, 70] },
+      { name: 'stems', example: 20, others: [12, 1] },
+      {
+        name: 'grown-in',
+        example: 'Greenhouse in Lindenau',
+        others: ['Fields near Saint Orla'],
+      },
+      { name: 'scent', example: 'Light', others: ['None', 'Strong'] },
+      { name: 'safe-for-cats', example: false, others: [true] },
+      { name: 'vase-included', example: false, others: [true] },
+      { name: 'order-until', example: '14:00', others: ['11:00'] },
+      {
+        name: 'closed-days',
+        example: ['2026-03-15 | 2026-03-15', '2026-03-22 | 2026-03-23'],
+      },
+      {
+        name: 'bouquet-sizes',
+        example: [
+          'Small | 12 stems, for a bedside table',
+          'Medium | 20 stems, for a dining table',
+          'Large | 35 stems, for a hall or a stage',
+        ],
+      },
+      {
+        name: 'flower-care',
+        example: [
+          'Cut them | Two centimetres, at an angle, with a sharp knife.',
+          'Take off low leaves | Nothing green below the water.',
+          'Cold water | Tulips want a hand’s width, roses a full vase.',
+          'Every other day | New water, and a new cut.',
+          'At night | Somewhere cool. Never beside apples.',
+        ],
+      },
+    ],
     tickets: [
       {
         name: 'kind',
@@ -3658,6 +4273,392 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         ],
       },
     ],
+    performers: [
+      {
+        name: 'kind',
+        example: 'Band',
+        others: [
+          'DJ',
+          'Magician',
+          'Speaker',
+          'Dancer',
+          'Clown',
+          'Solo musician',
+        ],
+      },
+      {
+        name: 'plays-for',
+        example: 'Weddings and parties',
+        others: ['Companies', 'Children'],
+      },
+      { name: 'people-on-stage', example: 4, others: [1, 9] },
+      { name: 'plays-for-how-long', example: 120, others: [45, 300] },
+      {
+        name: 'fee-from',
+        example: { amount: 1400, currency: 'EUR' },
+        others: [
+          { amount: 350, currency: 'EUR' },
+          { amount: 6000, currency: 'EUR' },
+        ],
+      },
+      { name: 'lives-in', example: 'Westbrook', others: ['Rivermouth'] },
+      { name: 'travels-up-to', example: 300, others: [50, 1000] },
+      { name: 'languages', example: ['en', 'de'], others: [['es']] },
+      { name: 'brings-own-sound', example: true, others: [false] },
+      { name: 'room-needed-on-stage', example: '4 × 3 m', others: ['2 × 2 m'] },
+      { name: 'shows-a-year', example: 60, others: [12, 140] },
+      {
+        name: 'cost-of-a-kilometre',
+        example: { amount: 0.6, currency: 'EUR' },
+        others: [{ amount: 0.45, currency: 'EUR' }],
+      },
+      {
+        name: 'sample-set',
+        example: [
+          'First dance, slowly | /demo/sample.wav | 3:10',
+          'Eleven at night | /demo/sample.wav | 4:25',
+          'Last song | /demo/sample.wav | 2:58',
+        ],
+      },
+      {
+        name: 'booked-evenings',
+        example: [
+          '2026-03-13 | 2026-03-14',
+          '2026-03-20 | 2026-03-21',
+          '2026-04-04 | 2026-04-04',
+        ],
+      },
+      {
+        name: 'technical-needs',
+        example: [
+          'Two sockets of their own | Not the ones of the kitchen',
+          'A stage of 4 × 3 m | Dry, and level',
+          'Light from the front | Two lamps are enough',
+          'A room to change | With a mirror and water',
+          'Parking for a van | From four in the afternoon',
+        ],
+      },
+      {
+        name: 'repertoire',
+        example: [
+          'Soul of the sixties',
+          'Swing for dinner',
+          'Everything with a chorus',
+          'Waltz, on request',
+          'One song of your choice',
+        ],
+      },
+    ],
+    weddings: [
+      {
+        name: 'kind',
+        example: 'Venue',
+        others: [
+          'Dress',
+          'Photographer',
+          'Catering',
+          'Rings',
+          'Flowers',
+          'Music',
+        ],
+      },
+      {
+        name: 'style',
+        example: 'Classic',
+        others: ['Boho', 'Country', 'Modern', 'By the sea'],
+      },
+      { name: 'guests-up-to', example: 120, others: [40, 300] },
+      {
+        name: 'price-for-a-guest',
+        example: { amount: 95, currency: 'EUR' },
+        others: [
+          { amount: 60, currency: 'EUR' },
+          { amount: 180, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'free-on-saturdays',
+        example: 'A few left',
+        others: ['Many', 'None this year'],
+      },
+      { name: 'booked-ahead', example: 12, others: [4, 18] },
+      { name: 'overnight-stays', example: 24, others: [0, 80] },
+      { name: 'outside-possible', example: true, others: [false] },
+      { name: 'music-until', example: '03:00', others: ['23:00'] },
+      { name: 'own-caterer-allowed', example: false, others: [true] },
+      { name: 'deposit', example: 30, others: [20] },
+      {
+        name: 'mood-board',
+        example: [
+          'drawn:plate:20:0 | A long table under the trees',
+          'drawn:plant:110:0 | Eucalyptus and peach roses',
+          'drawn:ring:45:0 | Rings on a book of poems',
+          'drawn:landscape:200:0 | The last light over the bay',
+        ],
+      },
+      {
+        name: 'free-days',
+        example: [
+          'Saturday 13 June | The last Saturday in June.',
+          'Friday 26 June | 15 % less than on a Saturday.',
+          'Saturday 5 September | Free, and usually still warm.',
+          'Saturday 10 October | Free.',
+        ],
+      },
+    ],
+    'party-and-costumes': [
+      {
+        name: 'kind',
+        example: 'Costume',
+        others: ['Decoration', 'Tableware', 'Games', 'Sound and light'],
+      },
+      {
+        name: 'theme',
+        example: 'Pirates',
+        others: ['Space', 'The twenties', 'Jungle', 'Halloween', 'Unicorns'],
+      },
+      {
+        name: 'size',
+        example: 'M',
+        others: ['S', 'L', 'XL', '104', '116', '128', '140'],
+      },
+      { name: 'for-how-many', example: 8, others: [1, 30] },
+      { name: 'for-hire', example: true, others: [false] },
+      {
+        name: 'price-for-a-day',
+        example: { amount: 18, currency: 'EUR' },
+        others: [
+          { amount: 5, currency: 'EUR' },
+          { amount: 90, currency: 'EUR' },
+        ],
+      },
+      { name: 'washed-after-every-party', example: true, others: [false] },
+      { name: 'used-again', example: true, others: [false] },
+      {
+        name: 'includes',
+        example: ['Coat', 'Hat', 'Belt'],
+        others: [['Plates', 'Cups', 'Napkins']],
+      },
+      { name: 'needs-power', example: false, others: [true] },
+    ],
+    fitness: [
+      {
+        name: 'kind',
+        example: 'Gym',
+        others: ['Studio', 'Personal training', 'Equipment', 'Online course'],
+      },
+      {
+        name: 'sport',
+        example: 'Strength',
+        others: ['Yoga', 'Boxing', 'Spinning', 'Dance', 'Climbing'],
+      },
+      { name: 'open-from', example: '06:00', others: ['08:00'] },
+      { name: 'open-until', example: '23:00', others: ['21:00'] },
+      { name: 'area', example: 1200, others: [140] },
+      { name: 'shortest-contract', example: 1, others: [12, 0] },
+      { name: 'group-size', example: 14, others: [8, 25] },
+      { name: 'showers', example: true, others: [false] },
+      { name: 'sauna', example: true, others: [false] },
+      { name: 'childcare', example: false, others: [true] },
+      { name: 'trial-class-free', example: true, others: [false] },
+      {
+        name: 'level',
+        example: 'Everybody',
+        others: ['Beginners', 'Trained people'],
+      },
+      {
+        name: 'class-times',
+        example: [
+          '2026-03-10 | 07:00; 12:15; 18:30',
+          '2026-03-11 | 07:00; 19:00',
+          '2026-03-12 | 12:15; 18:30; 20:00',
+          '2026-03-14 | 09:30; 11:00',
+        ],
+      },
+      {
+        name: 'trainer',
+        example: [
+          'Robin Tarn | Strength, and backs that hurt | Was a nurse before. Corrects your knees before you notice them, and never shouts.',
+        ],
+      },
+      {
+        name: 'memberships',
+        example: [
+          'Mornings | 24 | You are up before the others. | Until 3 p.m.; All machines; Stop every month',
+          'All day | 39 | You decide in the evening. | Any time; All machines; Two classes a week',
+          'Everything | 59 | You nearly live here. | Any time; All classes; Sauna; A plan every eight weeks',
+        ],
+      },
+      {
+        name: 'training-equipment',
+        example: [
+          'Six racks',
+          'Dumbbells up to 50 kg',
+          '14 rowing machines',
+          'Climbing wall',
+          'Mats and rollers',
+          'A sledge to push',
+        ],
+      },
+    ],
+    sports: [
+      {
+        name: 'sport',
+        example: 'Football',
+        others: [
+          'Tennis',
+          'Running',
+          'Swimming',
+          'Basketball',
+          'Skiing',
+          'Badminton',
+        ],
+      },
+      { name: 'size', example: 'M', others: ['S', 'L', 'XL', '5', '42'] },
+      {
+        name: 'level',
+        example: 'Club player',
+        others: ['Beginner', 'Plays every week', 'Competition'],
+      },
+      {
+        name: 'made-of',
+        example: 'Recycled polyester',
+        others: ['Carbon', 'Leather'],
+      },
+      { name: 'colour', example: 'Blue', others: ['White', 'Orange'] },
+      {
+        name: 'weight',
+        example: { value: 300, unit: 'g' },
+        others: [
+          { value: 1.4, unit: 'kg' },
+          { value: 430, unit: 'g' },
+        ],
+      },
+      { name: 'made-for', example: ['Hall', 'Clay'], others: [['Grass']] },
+      {
+        name: 'age-group',
+        example: { from: 18 },
+        others: [
+          { from: 4, to: 12 },
+          { from: 13, to: 17 },
+        ],
+      },
+      { name: 'can-be-printed', example: true, others: [false] },
+      { name: 'condition', example: 'New', others: ['Hardly used', 'Used'] },
+      {
+        name: 'price-for-ten',
+        example: { amount: 22, currency: 'EUR' },
+        others: [{ amount: 14, currency: 'EUR' }],
+      },
+      {
+        name: 'sport-sizes',
+        example: [
+          'S | 86 to 92 | 72 to 78 | 165 to 172',
+          'M | 93 to 100 | 79 to 86 | 173 to 180',
+          'L | 101 to 108 | 87 to 94 | 181 to 187',
+          'XL | 109 to 117 | 95 to 103 | 188 to 194',
+        ],
+      },
+      {
+        name: 'weather-rating',
+        example: [
+          'Heat | 90 | Dries before you do',
+          'Wind | 60 | Fine with something thin below',
+          'Rain | 35 | Keeps off a shower, not a match',
+          'Frost | 20 | Only for warming up',
+        ],
+      },
+      {
+        name: 'grounds',
+        example: ['Clay', 'Hard court', 'Hall', 'Artificial grass'],
+      },
+    ],
+    outdoor: [
+      {
+        name: 'kind',
+        example: 'Tent',
+        others: [
+          'Sleeping bag',
+          'Backpack',
+          'Stove',
+          'Jacket',
+          'Boots',
+          'Climbing gear',
+        ],
+      },
+      {
+        name: 'weight',
+        example: { value: 1.9, unit: 'kg' },
+        others: [
+          { value: 780, unit: 'g' },
+          { value: 14, unit: 'kg' },
+        ],
+      },
+      {
+        name: 'packed-size',
+        example: { width: 45, height: 16, depth: 16, unit: 'cm' },
+        others: [{ width: 30, height: 20, depth: 20, unit: 'cm' }],
+      },
+      { name: 'sleeps', example: 2, others: [1, 5] },
+      { name: 'holds-rain-of', example: 3000, others: [10000] },
+      { name: 'warm-down-to', example: -4, others: [5, -18] },
+      { name: 'room', example: 45, others: [28, 65] },
+      {
+        name: 'made-of',
+        example: 'Nylon with a silicone coat',
+        others: ['Down of ducks'],
+      },
+      { name: 'set-up-in', example: 6, others: [2, 20] },
+      { name: 'colour', example: 'Moss', others: ['Orange', 'Sand'] },
+      {
+        name: 'repaired',
+        example: 'Never',
+        others: ['One patch', 'Zip replaced'],
+      },
+      { name: 'nights-outside', example: 12, others: [0, 60] },
+      {
+        name: 'packing-list',
+        example: [
+          'Pegs, and two spare ones | One always stays in the ground',
+          'Head torch | With a second battery',
+          'Water for a day | Or a filter',
+          'Something warm for the night | Even in July',
+          'Plasters | Before you feel the blister',
+          'Paper map | It never runs out of power',
+        ],
+      },
+      {
+        name: 'weights',
+        example: [
+          'Outer tent | 720',
+          'Inner tent | 510',
+          'Poles | 390',
+          'Pegs and lines | 180',
+          'Bag | 100',
+        ],
+      },
+      {
+        name: 'good-months',
+        example: [
+          'January | 0 | Too much snow for the poles',
+          'February | 0 | Too much snow for the poles',
+          'March | 1 | Nights below zero',
+          'April | 2 | Rain is no problem',
+          'May | 3 | Cool nights, dry inside',
+          'June | 3 | Leave the outer tent open',
+          'July | 3 | Two doors, a little wind',
+          'August | 3 | Holds a thunderstorm',
+          'September | 3 | The best month',
+          'October | 2 | Storms: use all the lines',
+          'November | 1 | Damp in the morning',
+          'December | 0 | Stay in a hut',
+        ],
+      },
+      {
+        name: 'outside-sizes',
+        example: ['Set up | 230 | 115', 'Packed | 45 | 16'],
+      },
+    ],
     jobs: [
       {
         name: 'job-title',
@@ -3979,120 +4980,216 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         ],
       },
     ],
-    fitness: [
+    'care-services': [
       {
         name: 'kind',
-        example: 'Gym',
-        others: ['Studio', 'Personal training', 'Equipment', 'Online course'],
-      },
-      {
-        name: 'sport',
-        example: 'Strength',
-        others: ['Yoga', 'Boxing', 'Spinning', 'Dance', 'Climbing'],
-      },
-      { name: 'open-from', example: '06:00', others: ['08:00'] },
-      { name: 'open-until', example: '23:00', others: ['21:00'] },
-      { name: 'area', example: 1200, others: [140] },
-      { name: 'shortest-contract', example: 1, others: [12, 0] },
-      { name: 'group-size', example: 14, others: [8, 25] },
-      { name: 'showers', example: true, others: [false] },
-      { name: 'sauna', example: true, others: [false] },
-      { name: 'childcare', example: false, others: [true] },
-      { name: 'trial-class-free', example: true, others: [false] },
-      {
-        name: 'level',
-        example: 'Everybody',
-        others: ['Beginners', 'Trained people'],
-      },
-      {
-        name: 'class-times',
-        example: [
-          '2026-03-10 | 07:00; 12:15; 18:30',
-          '2026-03-11 | 07:00; 19:00',
-          '2026-03-12 | 12:15; 18:30; 20:00',
-          '2026-03-14 | 09:30; 11:00',
+        example: 'Care at home',
+        others: [
+          'Day care',
+          'Company',
+          'Night watch',
+          'Childcare',
+          'Care home',
         ],
       },
       {
-        name: 'trainer',
+        name: 'price-for-an-hour',
+        example: { amount: 28, currency: 'EUR' },
+        others: [
+          { amount: 19, currency: 'EUR' },
+          { amount: 46, currency: 'EUR' },
+        ],
+      },
+      { name: 'hours-a-week', example: 12, others: [4, 40] },
+      { name: 'paid-by-insurance', example: 'Partly', others: ['Fully', 'No'] },
+      { name: 'languages', example: ['en', 'es'], others: [['de'], ['en']] },
+      { name: 'level-of-care', example: ['2', '3'], others: [['4', '5']] },
+      {
+        name: 'same-person-comes',
+        example: 'Always',
+        others: ['Mostly', 'Changes'],
+      },
+      { name: 'at-night', example: true, others: [false] },
+      { name: 'cooks', example: true, others: [false] },
+      { name: 'drives', example: true, others: [false] },
+      { name: 'comes-within', example: 15, others: [5, 40] },
+      { name: 'experience', example: 11, others: [2, 25] },
+      {
+        name: 'carer',
         example: [
-          'Robin Tarn | Strength, and backs that hurt | Was a nurse before. Corrects your knees before you notice them, and never shouts.',
+          'Pilar Ostrander | Care at home, and long walks | Eleven years with people who forget. Cooks what her grandmother cooked, plays cards for matches, and doesn’t let anybody win on purpose.',
         ],
       },
       {
-        name: 'memberships',
+        name: 'visits',
         example: [
-          'Mornings | 24 | You are up before the others. | Until 3 p.m.; All machines; Stop every month',
-          'All day | 39 | You decide in the evening. | Any time; All machines; Two classes a week',
-          'Everything | 59 | You nearly live here. | Any time; All classes; Sauna; A plan every eight weeks',
+          '2026-03-10 | 07:30; 12:00; 19:00',
+          '2026-03-11 | 07:30; 19:00',
+          '2026-03-12 | 07:30; 12:00; 19:00',
         ],
       },
       {
-        name: 'training-equipment',
+        name: 'care-qualifications',
         example: [
-          'Six racks',
-          'Dumbbells up to 50 kg',
-          '14 rowing machines',
-          'Climbing wall',
-          'Mats and rollers',
-          'A sledge to push',
+          'Trained nurse for the elderly | Three years, with an exam. May give medicine | School of Care, Lindenau | 2015-07-30',
+          'Clean record | No entries, asked for again every two years | Town hall of Westbrook | 2025-11-04',
+          'First aid | Practised on dolls, and once for real | Rescue Service Westbrook | 2025-09-18',
         ],
       },
     ],
-    weddings: [
+    tutoring: [
       {
-        name: 'kind',
-        example: 'Venue',
+        name: 'subject',
+        example: 'Maths',
         others: [
-          'Dress',
-          'Photographer',
-          'Catering',
-          'Rings',
-          'Flowers',
+          'English',
+          'Physics',
+          'Chemistry',
           'Music',
+          'Spanish',
+          'Drawing',
         ],
       },
       {
-        name: 'style',
-        example: 'Classic',
-        others: ['Boho', 'Country', 'Modern', 'By the sea'],
+        name: 'for-whom',
+        example: 'Year 5 to 10',
+        others: ['Primary school', 'Before the final exam', 'Adults'],
       },
-      { name: 'guests-up-to', example: 120, others: [40, 300] },
       {
-        name: 'price-for-a-guest',
-        example: { amount: 95, currency: 'EUR' },
+        name: 'price-for-an-hour',
+        example: { amount: 32, currency: 'EUR' },
         others: [
+          { amount: 18, currency: 'EUR' },
           { amount: 60, currency: 'EUR' },
-          { amount: 180, currency: 'EUR' },
+        ],
+      },
+      { name: 'a-lesson-takes', example: 60, others: [45, 90] },
+      {
+        name: 'where',
+        example: 'Online',
+        others: ['At your place', 'At mine'],
+      },
+      { name: 'group-up-to', example: 1, others: [4, 8] },
+      {
+        name: 'language-of-the-lesson',
+        example: ['en'],
+        others: [['de'], ['es']],
+      },
+      { name: 'years-of-teaching', example: 7, others: [2, 30] },
+      { name: 'first-lesson-free', example: true, others: [false] },
+      { name: 'can-be-paid-by-the-school', example: false, others: [true] },
+      { name: 'homework', example: 'A little', others: ['None', 'Every time'] },
+      {
+        name: 'subjects',
+        example: [
+          'Maths | The final exam | yes',
+          'Physics | Year 10 | yes',
+          'Learning how to learn | Everybody | no',
         ],
       },
       {
-        name: 'free-on-saturdays',
-        example: 'A few left',
-        others: ['Many', 'None this year'],
-      },
-      { name: 'booked-ahead', example: 12, others: [4, 18] },
-      { name: 'overnight-stays', example: 24, others: [0, 80] },
-      { name: 'outside-possible', example: true, others: [false] },
-      { name: 'music-until', example: '03:00', others: ['23:00'] },
-      { name: 'own-caterer-allowed', example: false, others: [true] },
-      { name: 'deposit', example: 30, others: [20] },
-      {
-        name: 'mood-board',
+        name: 'tutor',
         example: [
-          'drawn:plate:20:0 | A long table under the trees',
-          'drawn:plant:110:0 | Eucalyptus and peach roses',
-          'drawn:ring:45:0 | Rings on a book of poems',
-          'drawn:landscape:200:0 | The last light over the bay',
+          'Bram Calder | Maths, with cake | Failed maths once, and knows exactly where it gets lost. We start with what you can do, draw a lot, and stop when the hour is over.',
         ],
       },
       {
-        name: 'free-days',
+        name: 'free-lessons',
         example: [
-          'Saturday 13 June | The last Saturday in June.',
-          'Friday 26 June | 15 % less than on a Saturday.',
-          'Saturday 5 September | Free, and usually still warm.',
-          'Saturday 10 October | Free.',
+          '2026-03-10 | 15:00; 16:15',
+          '2026-03-12 | 15:00; 17:30; 18:45',
+          '2026-03-14 | 10:00',
+        ],
+      },
+      {
+        name: 'exam-results',
+        example: [
+          'Two grades better | 9',
+          'One grade better | 21',
+          'The same grade | 6',
+          'Stopped early | 3',
+        ],
+      },
+      {
+        name: 'teaching-material',
+        example: [
+          'drawn:frame:20:0 | Fractions, explained with a pizza',
+          'drawn:book:200:0 | 40 exercises, from easy to nasty',
+          'drawn:book:40:0 | The notebook every student gets',
+        ],
+      },
+    ],
+    'translation-and-writing': [
+      {
+        name: 'service',
+        example: 'Translation',
+        others: ['Proofreading', 'Writing', 'Interpreting', 'Subtitles'],
+      },
+      { name: 'from', example: ['en'], others: [['de'], ['es']] },
+      { name: 'into', example: ['de'], others: [['en'], ['es']] },
+      {
+        name: 'price-for-a-word',
+        example: { amount: 0.12, currency: 'EUR' },
+        others: [
+          { amount: 0.08, currency: 'EUR' },
+          { amount: 0.22, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'smallest-order',
+        example: { amount: 40, currency: 'EUR' },
+        others: [
+          { amount: 25, currency: 'EUR' },
+          { amount: 90, currency: 'EUR' },
+        ],
+      },
+      { name: 'words-a-day', example: 2200, others: [5000, 1200] },
+      { name: 'sworn', example: true, others: [false] },
+      { name: 'mother-tongue', example: ['de'], others: [['en'], ['es']] },
+      {
+        name: 'second-pair-of-eyes',
+        example: 'Included',
+        others: ['For a third more', 'No'],
+      },
+      {
+        name: 'files',
+        example: ['DOCX', 'PDF', 'HTML'],
+        others: [['Subtitles']],
+      },
+      { name: 'years-doing-this', example: 12, others: [4] },
+      {
+        name: 'language-pairs',
+        example: [
+          'English to German',
+          'Spanish to German',
+          'German to English, with a colleague',
+        ],
+      },
+      {
+        name: 'sample-text',
+        example: [
+          'Before | “The product is distinguished by a high degree of quietness during its operation.”',
+          'After | “You won’t hear it.”',
+          'Why | Nobody says “distinguished by”. And the short one fits on a label.',
+        ],
+      },
+      {
+        name: 'turnaround',
+        example: [
+          'Today | You send the file | You get a price within two hours.',
+          'Day 1 | First version | With questions, if a sentence can mean two things.',
+          'Day 2 | A colleague reads it | Without having seen the original.',
+          'Day 3 | You get it | In the same layout. Changes are free for two weeks.',
+        ],
+      },
+      {
+        name: 'specialist-fields',
+        example: [
+          'Contracts',
+          'Medical devices',
+          'Recipes',
+          'Software texts',
+          'Letters to an authority',
         ],
       },
     ],
@@ -4451,83 +5548,6 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         ],
       },
     ],
-    gifts: [
-      {
-        name: 'for',
-        example: 'Everybody',
-        others: ['Her', 'Him', 'Children', 'Parents', 'Colleagues'],
-      },
-      {
-        name: 'occasion',
-        example: ['Birthday', 'Thank you'],
-        others: [['Wedding', 'New home']],
-      },
-      { name: 'wrapped', example: true, others: [false] },
-      { name: 'card-included', example: true, others: [false] },
-      { name: 'can-be-sent-directly', example: true, others: [false] },
-      { name: 'arrives-in', example: 2, others: [1, 5] },
-      { name: 'can-be-exchanged-for', example: 60, others: [30] },
-      { name: 'keeps-for', example: 'Six weeks', others: ['Forever'] },
-      { name: 'contains-alcohol', example: false, others: [true] },
-      {
-        name: 'weight',
-        example: { value: 1.2, unit: 'kg' },
-        others: [
-          { value: 0.3, unit: 'kg' },
-          { value: 4.5, unit: 'kg' },
-        ],
-      },
-      {
-        name: 'no-delivery',
-        example: ['2026-03-15 | 2026-03-16', '2026-04-03 | 2026-04-06'],
-      },
-    ],
-    'second-hand': [
-      {
-        name: 'condition',
-        example: 'Good',
-        others: ['New', 'Like new', 'Worn', 'For repair'],
-      },
-      { name: 'owned-for', example: 26, others: [4, 120] },
-      {
-        name: 'reason-for-selling',
-        example: 'Not used',
-        others: ['Too small', 'Moving', 'Got a new one'],
-      },
-      {
-        name: 'original-price',
-        example: { amount: 180, currency: 'EUR' },
-        others: [
-          { amount: 45, currency: 'EUR' },
-          { amount: 1200, currency: 'EUR' },
-        ],
-      },
-      {
-        name: 'flaws',
-        example: 'Small marks',
-        others: ['None', 'One repair', 'Something is missing'],
-      },
-      { name: 'smoke-free-home', example: true, others: [false] },
-      { name: 'pets-at-home', example: false, others: [true] },
-      { name: 'washed-or-cleaned', example: true, others: [false] },
-      { name: 'bill-is-there', example: true, others: [false] },
-      { name: 'carbon-saved', example: 32, others: [4, 210] },
-      { name: 'pick-up-only', example: false, others: [true] },
-      {
-        name: 'wear-pictures',
-        example: [
-          'drawn:shirt:28:1 | A pulled thread on the left cuff',
-          'drawn:shirt:28:2 | A button that was sewn on again',
-        ],
-      },
-      {
-        name: 'why-it-goes',
-        example: [
-          'It hangs in the wardrobe | Two years | “Bought for one winter in the mountains, and then I moved to the sea. It deserves somebody who freezes.”',
-        ],
-      },
-      { name: 'carbon-of-a-parcel', example: 2 },
-    ],
     businesses: [
       {
         name: 'kind',
@@ -4610,482 +5630,6 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         ],
       },
     ],
-    websites: [
-      {
-        name: 'kind',
-        example: 'Shop',
-        others: ['Blog', 'App', 'Community', 'Service', 'Only the name'],
-      },
-      { name: 'online-since', example: 2017, others: [2022, 2010] },
-      {
-        name: 'profit-a-month',
-        example: { amount: 2400, currency: 'EUR' },
-        others: [
-          { amount: 350, currency: 'EUR' },
-          { amount: 11800, currency: 'EUR' },
-        ],
-      },
-      {
-        name: 'income-a-month',
-        example: { amount: 4100, currency: 'EUR' },
-        others: [
-          { amount: 520, currency: 'EUR' },
-          { amount: 23500, currency: 'EUR' },
-        ],
-      },
-      { name: 'visitors-a-month', example: 48200, others: [6100, 310000] },
-      {
-        name: 'costs-a-month',
-        example: { amount: 310, currency: 'EUR' },
-        others: [
-          { amount: 45, currency: 'EUR' },
-          { amount: 5400, currency: 'EUR' },
-        ],
-      },
-      { name: 'hours-of-work-a-week', example: 6, others: [2, 35] },
-      { name: 'newsletter-readers', example: 8900, others: [0, 41000] },
-      {
-        name: 'name-ends-with',
-        example: '.com',
-        others: ['.shop', '.app', '.org'],
-      },
-      { name: 'staff', example: 0, others: [1, 4] },
-      { name: 'stock-included', example: true, others: [false] },
-      {
-        name: 'traffic',
-        example: [
-          'September | 39800',
-          'October | 41200',
-          'November | 58900',
-          'December | 63400',
-          'January | 45100',
-          'February | 48200',
-        ],
-      },
-      {
-        name: 'monthly-income',
-        example: [
-          'September | 3600',
-          'October | 3900',
-          'November | 6200',
-          'December | 7100',
-          'January | 3800',
-          'February | 4100',
-        ],
-      },
-      {
-        name: 'keywords',
-        example: [
-          'wool socks for hiking | 6400',
-          'darning a hole | 5100',
-          'how to wash wool | 3900',
-          'gift for knitters | 1200',
-        ],
-      },
-      {
-        name: 'technology',
-        example: [
-          'Open source shop system',
-          'Hosted in the EU',
-          'Newsletter tool',
-          'Payment by card and invoice',
-          'No code of its own',
-        ],
-      },
-    ],
-    'digital-files': [
-      {
-        name: 'kind',
-        example: 'Photo',
-        others: ['Drawing', 'Font', 'Template', 'Sound', '3D model', 'Video'],
-      },
-      { name: 'file-size', example: '48 MB', others: ['2.1 GB', '340 KB'] },
-      { name: 'resolution', example: '6000 × 4000', others: ['Vector', '4K'] },
-      {
-        name: 'licence',
-        example: 'For one project',
-        others: ['Private', 'For everything', 'Editorial only'],
-      },
-      {
-        name: 'opens-with',
-        example: 'Any drawing program',
-        others: ['Any office program'],
-      },
-      { name: 'downloads-allowed', example: 5, others: [3, 10] },
-      { name: 'version', example: '1.4', others: ['2.0'] },
-      { name: 'changed-on', example: '2026-01-20', others: ['2025-06-11'] },
-      { name: 'free-updates', example: true, others: [false] },
-      { name: 'made-with-help-of-ai', example: false, others: [true] },
-      { name: 'layers', example: true, others: [false] },
-      {
-        name: 'file-formats',
-        example: [
-          'SVG',
-          'PDF, ready to print',
-          'PNG without background',
-          'PSD with layers',
-          'EPS',
-        ],
-      },
-      {
-        name: 'previews',
-        example: [
-          'drawn:frame:200:0 | The poster, portrait, with a watermark',
-          'drawn:frame:200:1 | The same poster, landscape',
-          'drawn:screen:260:0 | All 24 icons on one sheet',
-        ],
-      },
-      {
-        name: 'file-versions',
-        example: [
-          '2026-01-20 | 1.4 | Twelve more icons',
-          '2025-09-02 | 1.3 | Lines are a little thicker, for small sizes',
-          '2025-03-15 | 1.0 | The first one',
-        ],
-      },
-    ],
-    instruments: [
-      {
-        name: 'kind',
-        example: 'Guitar',
-        others: [
-          'Piano',
-          'Violin',
-          'Saxophone',
-          'Drums',
-          'Synthesizer',
-          'Flute',
-        ],
-      },
-      { name: 'made-in', example: 2004, others: [1978, 2020] },
-      {
-        name: 'maker',
-        example: 'Harbour Strings',
-        others: ['Orrin', 'Built by a luthier in Lindenau'],
-      },
-      {
-        name: 'level',
-        example: 'Some practice',
-        others: ['Beginner', 'Concert'],
-      },
-      {
-        name: 'body',
-        example: 'Spruce and rosewood',
-        others: ['Mahogany', 'Maple', 'Brass', 'Plastic'],
-      },
-      {
-        name: 'size',
-        example: 'Full size',
-        others: ['Three quarters', 'Half'],
-      },
-      { name: 'left-handed', example: false, others: [true] },
-      { name: 'last-set-up', example: '2025-10-02', others: ['2023-05-20'] },
-      { name: 'case-included', example: true, others: [false] },
-      {
-        name: 'repairs',
-        example: 'None',
-        others: ['A crack in the top, repaired in 2016'],
-      },
-      { name: 'tuned-to', example: '440 Hz', others: ['442 Hz'] },
-      { name: 'serial-number', example: 'HS-040917', others: ['OR-78221'] },
-      {
-        name: 'sound-samples',
-        example: [
-          'Played with fingers | /demo/sample.wav | 0:48',
-          'Played with a pick | /demo/sample.wav | 0:36',
-          'Every open string | /demo/sample.wav | 0:15',
-        ],
-      },
-      {
-        name: 'playability',
-        example: [
-          'Neck | 90 | Slim, and rounded at the edges',
-          'Strings press down easily | 80 | Low, without buzzing',
-          'Stays in tune | 85 | A quarter tone after an evening',
-          'Loud enough for a group | 60 | Use a microphone with drums',
-        ],
-      },
-      {
-        name: 'serials',
-        example: [
-          'HS-040917 | Built on 17 September 2004 in the Eastmere workshop.',
-          'HS-04 | Every number that starts like this is from 2004.',
-        ],
-      },
-      {
-        name: 'set-up',
-        example: [
-          'Action at the 12th fret | 2.2 mm low, 1.7 mm high',
-          'Strings | 12 to 53, bronze, new',
-          'Scale | 648 mm',
-          'Neck relief | 0.2 mm',
-          'Nut | 44 mm, bone',
-          'Frets | 80 % left',
-        ],
-      },
-    ],
-    sports: [
-      {
-        name: 'sport',
-        example: 'Football',
-        others: [
-          'Tennis',
-          'Running',
-          'Swimming',
-          'Basketball',
-          'Skiing',
-          'Badminton',
-        ],
-      },
-      { name: 'size', example: 'M', others: ['S', 'L', 'XL', '5', '42'] },
-      {
-        name: 'level',
-        example: 'Club player',
-        others: ['Beginner', 'Plays every week', 'Competition'],
-      },
-      {
-        name: 'made-of',
-        example: 'Recycled polyester',
-        others: ['Carbon', 'Leather'],
-      },
-      { name: 'colour', example: 'Blue', others: ['White', 'Orange'] },
-      {
-        name: 'weight',
-        example: { value: 300, unit: 'g' },
-        others: [
-          { value: 1.4, unit: 'kg' },
-          { value: 430, unit: 'g' },
-        ],
-      },
-      { name: 'made-for', example: ['Hall', 'Clay'], others: [['Grass']] },
-      {
-        name: 'age-group',
-        example: { from: 18 },
-        others: [
-          { from: 4, to: 12 },
-          { from: 13, to: 17 },
-        ],
-      },
-      { name: 'can-be-printed', example: true, others: [false] },
-      { name: 'condition', example: 'New', others: ['Hardly used', 'Used'] },
-      {
-        name: 'price-for-ten',
-        example: { amount: 22, currency: 'EUR' },
-        others: [{ amount: 14, currency: 'EUR' }],
-      },
-      {
-        name: 'sport-sizes',
-        example: [
-          'S | 86 to 92 | 72 to 78 | 165 to 172',
-          'M | 93 to 100 | 79 to 86 | 173 to 180',
-          'L | 101 to 108 | 87 to 94 | 181 to 187',
-          'XL | 109 to 117 | 95 to 103 | 188 to 194',
-        ],
-      },
-      {
-        name: 'weather-rating',
-        example: [
-          'Heat | 90 | Dries before you do',
-          'Wind | 60 | Fine with something thin below',
-          'Rain | 35 | Keeps off a shower, not a match',
-          'Frost | 20 | Only for warming up',
-        ],
-      },
-      {
-        name: 'grounds',
-        example: ['Clay', 'Hard court', 'Hall', 'Artificial grass'],
-      },
-    ],
-    outdoor: [
-      {
-        name: 'kind',
-        example: 'Tent',
-        others: [
-          'Sleeping bag',
-          'Backpack',
-          'Stove',
-          'Jacket',
-          'Boots',
-          'Climbing gear',
-        ],
-      },
-      {
-        name: 'weight',
-        example: { value: 1.9, unit: 'kg' },
-        others: [
-          { value: 780, unit: 'g' },
-          { value: 14, unit: 'kg' },
-        ],
-      },
-      {
-        name: 'packed-size',
-        example: { width: 45, height: 16, depth: 16, unit: 'cm' },
-        others: [{ width: 30, height: 20, depth: 20, unit: 'cm' }],
-      },
-      { name: 'sleeps', example: 2, others: [1, 5] },
-      { name: 'holds-rain-of', example: 3000, others: [10000] },
-      { name: 'warm-down-to', example: -4, others: [5, -18] },
-      { name: 'room', example: 45, others: [28, 65] },
-      {
-        name: 'made-of',
-        example: 'Nylon with a silicone coat',
-        others: ['Down of ducks'],
-      },
-      { name: 'set-up-in', example: 6, others: [2, 20] },
-      { name: 'colour', example: 'Moss', others: ['Orange', 'Sand'] },
-      {
-        name: 'repaired',
-        example: 'Never',
-        others: ['One patch', 'Zip replaced'],
-      },
-      { name: 'nights-outside', example: 12, others: [0, 60] },
-      {
-        name: 'packing-list',
-        example: [
-          'Pegs, and two spare ones | One always stays in the ground',
-          'Head torch | With a second battery',
-          'Water for a day | Or a filter',
-          'Something warm for the night | Even in July',
-          'Plasters | Before you feel the blister',
-          'Paper map | It never runs out of power',
-        ],
-      },
-      {
-        name: 'weights',
-        example: [
-          'Outer tent | 720',
-          'Inner tent | 510',
-          'Poles | 390',
-          'Pegs and lines | 180',
-          'Bag | 100',
-        ],
-      },
-      {
-        name: 'good-months',
-        example: [
-          'January | 0 | Too much snow for the poles',
-          'February | 0 | Too much snow for the poles',
-          'March | 1 | Nights below zero',
-          'April | 2 | Rain is no problem',
-          'May | 3 | Cool nights, dry inside',
-          'June | 3 | Leave the outer tent open',
-          'July | 3 | Two doors, a little wind',
-          'August | 3 | Holds a thunderstorm',
-          'September | 3 | The best month',
-          'October | 2 | Storms: use all the lines',
-          'November | 1 | Damp in the morning',
-          'December | 0 | Stay in a hut',
-        ],
-      },
-      {
-        name: 'outside-sizes',
-        example: ['Set up | 230 | 115', 'Packed | 45 | 16'],
-      },
-    ],
-    crafts: [
-      {
-        name: 'kind',
-        example: 'Yarn',
-        others: ['Fabric', 'Beads', 'Paint', 'Paper', 'Tools', 'Pattern'],
-      },
-      {
-        name: 'made-of',
-        example: [{ name: 'Merino', share: 100 }],
-        others: [
-          [
-            { name: 'Cotton', share: 80 },
-            { name: 'Linen', share: 20 },
-          ],
-        ],
-      },
-      { name: 'colour', example: 'Moss', others: ['Rust', 'Natural'] },
-      {
-        name: 'contents',
-        example: '100 g, 220 m',
-        others: ['1 m × 1.4 m', '250 pieces'],
-      },
-      {
-        name: 'difficulty',
-        example: 'Easy',
-        others: ['Beginner', 'Some practice', 'Hard'],
-      },
-      { name: 'needle-size', example: 4, others: [3, 6] },
-      { name: 'stitches-on-10-cm', example: 22, others: [28, 14] },
-      { name: 'dye-lot', example: '4107', others: ['88-B'] },
-      { name: 'metres-in-one', example: 220, others: [100, 400] },
-      { name: 'washed-at', example: 30, others: [40] },
-      {
-        name: 'made-of-it',
-        example: [
-          'drawn:shirt:120:0 | A jumper with a round yoke, four balls',
-          'drawn:shoe:120:0 | Thick socks for boots, one ball',
-          'drawn:bag:120:0 | A net for the market, two balls',
-        ],
-      },
-      {
-        name: 'pattern-pages',
-        example: [
-          'drawn:frame:40:0 | The finished piece',
-          'drawn:frame:40:1 | The chart, 24 stitches wide',
-          'drawn:frame:40:2 | The first ten rows in words',
-        ],
-      },
-      {
-        name: 'similar-colours',
-        example: [
-          'Lichen, 4112 | A little greyer | yes',
-          'Fern, 4130 | Brighter in the sun | yes',
-          'Old Forest, 7-31 | Almost the same, but thinner | no',
-        ],
-      },
-    ],
-    flowers: [
-      {
-        name: 'kind',
-        example: 'Bouquet',
-        others: ['Single stems', 'Pot plant', 'Dried', 'Wreath'],
-      },
-      {
-        name: 'flowers',
-        example: ['Tulips', 'Ranunculus', 'Eucalyptus'],
-        others: [['Roses'], ['Dried grasses']],
-      },
-      { name: 'colour', example: 'Peach', others: ['White', 'Deep red'] },
-      { name: 'fresh-for', example: 7, others: [5, 90] },
-      { name: 'height', example: 45, others: [30, 70] },
-      { name: 'stems', example: 20, others: [12, 1] },
-      {
-        name: 'grown-in',
-        example: 'Greenhouse in Lindenau',
-        others: ['Fields near Saint Orla'],
-      },
-      { name: 'scent', example: 'Light', others: ['None', 'Strong'] },
-      { name: 'safe-for-cats', example: false, others: [true] },
-      { name: 'vase-included', example: false, others: [true] },
-      { name: 'order-until', example: '14:00', others: ['11:00'] },
-      {
-        name: 'closed-days',
-        example: ['2026-03-15 | 2026-03-15', '2026-03-22 | 2026-03-23'],
-      },
-      {
-        name: 'bouquet-sizes',
-        example: [
-          'Small | 12 stems, for a bedside table',
-          'Medium | 20 stems, for a dining table',
-          'Large | 35 stems, for a hall or a stage',
-        ],
-      },
-      {
-        name: 'flower-care',
-        example: [
-          'Cut them | Two centimetres, at an angle, with a sharp knife.',
-          'Take off low leaves | Nothing green below the water.',
-          'Cold water | Tulips want a hand’s width, roses a full vase.',
-          'Every other day | New water, and a new cut.',
-          'At night | Somewhere cool. Never beside apples.',
-        ],
-      },
-    ],
     'mobile-plans': [
       {
         name: 'kind',
@@ -5151,261 +5695,6 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           'On a ship | 19 | 2.5 | Better switch it off',
         ],
       },
-    ],
-    campers: [
-      {
-        name: 'first-registered',
-        example: '2018-05-04',
-        others: ['2012-06-22', '2022-04-11'],
-      },
-      { name: 'mileage', example: 61000, others: [128000, 19500] },
-      {
-        name: 'kind',
-        example: 'Panel van',
-        others: ['Semi-integrated', 'Alcove', 'Fully integrated', 'Caravan'],
-      },
-      { name: 'sleeps', example: 2, others: [4, 6] },
-      { name: 'seats-with-belts', example: 4, others: [2, 5] },
-      { name: 'length', example: 5.99, others: [6.9, 7.4] },
-      { name: 'height', example: 2.65, others: [2.95, 3.1] },
-      { name: 'gross-weight', example: 3500, others: [4250, 3300] },
-      { name: 'payload-left', example: 420, others: [610, 280] },
-      { name: 'fresh-water', example: 100, others: [120, 40] },
-      { name: 'heating', example: 'Gas', others: ['Diesel', 'Electric'] },
-      { name: 'battery-on-board', example: 190, others: [95, 300] },
-      { name: 'solar-panels', example: 200, others: [0, 320] },
-      { name: 'shower-and-toilet', example: true, others: [false] },
-      {
-        name: 'beds',
-        example: [
-          'Bed at the back | 74 | 46 | Across, 194 × 140 cm. The boot is below it.',
-          'Dinette | 38 | 52 | Becomes a bed for a child, 160 × 80 cm.',
-          'Pop-up roof | 48 | 18 | 200 × 120 cm, only up to 5 °C outside.',
-        ],
-      },
-      {
-        name: 'tanks',
-        example: [
-          'Fresh water | 100',
-          'Waste water | 92',
-          'Fuel | 90',
-          'Gas | 48',
-          'Toilet | 18',
-        ],
-      },
-      {
-        name: 'towed-by',
-        example: [
-          'Orrin Atlas | Up to 2,000 kg. It has 650 kg to spare.',
-          'Kestrel Van | Up to 2,500 kg. Easy.',
-          'Orrin Comet diesel | Up to 1,500 kg. Just enough, and only with a stabiliser.',
-        ],
-      },
-      {
-        name: 'limits',
-        example: [
-          'Height with roof box | 2.88 m | Most car parks end at 2.10 m',
-          'Width with mirrors | 2.42 m | Left lanes at roadworks often allow 2.10 m',
-          'Gross weight | 3,500 kg | A car licence is enough',
-          'Empty weight | 3,080 kg | Leaves 420 kg for people, water and bags',
-        ],
-      },
-    ],
-    aircraft: [
-      { name: 'built-in', example: 1998, others: [1979, 2014] },
-      {
-        name: 'kind',
-        example: 'Single-engine',
-        others: ['Twin-engine', 'Glider', 'Helicopter', 'Ultralight'],
-      },
-      { name: 'total-time', example: 3180, others: [6420, 410] },
-      { name: 'engine-time-since-overhaul', example: 640, others: [1750, 410] },
-      { name: 'seats', example: 4, others: [2, 6] },
-      { name: 'useful-load', example: 390, others: [210, 620] },
-      { name: 'cruise-speed', example: 122, others: [98, 174] },
-      { name: 'range', example: 690, others: [380, 1100] },
-      {
-        name: 'fuel',
-        example: 'Avgas',
-        others: ['Jet fuel', 'Car petrol', 'None'],
-      },
-      {
-        name: 'airworthiness-review-until',
-        example: '2026-10-30',
-        others: ['2026-06-12'],
-      },
-      { name: 'instrument-flight', example: true, others: [false] },
-      { name: 'hangared', example: true, others: [false] },
-      { name: 'damage-history', example: false, others: [true] },
-      {
-        name: 'maintenance-log',
-        example: [
-          '2025-11-14 | Yearly inspection, no findings | 3172 | Saint Orla Aero',
-          '2025-05-03 | 50-hour check, oil and filter | 3125 | Saint Orla Aero',
-          '2024-11-20 | New magnetos, both sides | 3081 | Ridge Aviation',
-          '2022-08-09 | Propeller overhauled | 2904 | Ridge Aviation',
-        ],
-      },
-      {
-        name: 'avionics',
-        example: [
-          'Glass cockpit, two screens',
-          'Two-axis autopilot',
-          'Approach-capable GPS',
-          'Mode S transponder',
-          'Two radios, 8.33 kHz',
-          'Engine monitor',
-        ],
-      },
-      {
-        name: 'inspection-months',
-        example: [
-          'January | 0 | Flying as usual',
-          'February | 0 | Flying as usual',
-          'March | 1 | Database updates',
-          'April | 0 | Flying as usual',
-          'May | 2 | 50-hour check',
-          'June | 1 | Weigh the fire extinguisher',
-          'July | 0 | Flying as usual',
-          'August | 0 | Flying as usual',
-          'September | 1 | Emergency beacon battery',
-          'October | 2 | Airworthiness review',
-          'November | 3 | Yearly inspection',
-          'December | 0 | Flying as usual',
-        ],
-      },
-    ],
-    'parking-and-storage': [
-      {
-        name: 'kind',
-        example: 'Garage',
-        others: ['Parking space', 'Storage room', 'Container', 'Hall'],
-      },
-      { name: 'length', example: 520, others: [300, 610] },
-      { name: 'width', example: 275, others: [200, 245] },
-      { name: 'height', example: 210, others: [240, 250] },
-      { name: 'power-socket', example: true, others: [false] },
-      { name: 'charging-station', example: false, others: [true] },
-      { name: 'dry', example: true, others: [false] },
-      { name: 'heated', example: false, others: [true] },
-      { name: 'free-from', example: '2026-04-01', others: ['2026-03-15'] },
-      { name: 'shortest-rental', example: 3, others: [1, 12] },
-      {
-        name: 'entrance',
-        example: 'Remote control',
-        others: ['Key', 'Code', 'Staffed'],
-      },
-      {
-        name: 'access-hours',
-        example: [
-          'Monday to Friday | 05:30 to 23:00 | With your code at the gate',
-          'Saturday | 07:00 to 23:00 | With your code at the gate',
-          'Sunday and holidays | 08:00 to 20:00 | Ring the bell, somebody is there',
-        ],
-      },
-      {
-        name: 'holds',
-        example: [
-          'Small car | With 80 cm to spare on each side.',
-          'Estate car | Yes, but fold in the mirrors.',
-          'Motorcycle | Two of them, side by side.',
-          'Furniture of a two-room flat | Stacked up to the ceiling.',
-          'Bicycles | Up to nine.',
-        ],
-      },
-      {
-        name: 'security',
-        example: [
-          'Cameras at the entrance',
-          'Own steel door',
-          'Alarm to a control room',
-          'Light all night',
-          'Smoke detectors',
-        ],
-      },
-      {
-        name: 'clearances',
-        example: ['Gate | 240 | 200', 'Inside | 275 | 210'],
-      },
-    ],
-    'office-supplies': [
-      {
-        name: 'kind',
-        example: 'Paper',
-        others: ['Pens', 'Ink', 'Folders', 'Labels', 'Furniture'],
-      },
-      { name: 'article-number', example: 'OF-20118', others: ['OF-7741'] },
-      { name: 'in-a-pack', example: 500, others: [12, 1] },
-      {
-        name: 'price-of-a-piece',
-        example: { amount: 0.01, currency: 'EUR' },
-        others: [
-          { amount: 0.85, currency: 'EUR' },
-          { amount: 24, currency: 'EUR' },
-        ],
-      },
-      { name: 'format', example: 'A4', others: ['A5', 'A3', 'Letter'] },
-      { name: 'colour', example: 'White', others: ['Blue', 'Black'] },
-      { name: 'recycled', example: true, others: [false] },
-      {
-        name: 'fits-printers',
-        example: 'Orrin LX 400 series',
-        others: ['Any laser printer'],
-      },
-      { name: 'lasts-for', example: 2600, others: [0, 9000] },
-      { name: 'delivered-in', example: 1, others: [3] },
-      {
-        name: 'pack-sizes',
-        example: [
-          'One pack | 500 sheets',
-          'A box | 5 packs, 2,500 sheets',
-          'Four boxes | A year for an office of ten',
-          'A pallet | 200 packs, brought to your storage',
-        ],
-      },
-      {
-        name: 'printers',
-        example: [
-          'Orrin LX 410 | Fits. About 2,600 pages.',
-          'Orrin LX 420 dn | Fits. About 2,600 pages.',
-          'Kestrel Print 8 | Fits after the update of 2024.',
-        ],
-      },
-    ],
-    'party-and-costumes': [
-      {
-        name: 'kind',
-        example: 'Costume',
-        others: ['Decoration', 'Tableware', 'Games', 'Sound and light'],
-      },
-      {
-        name: 'theme',
-        example: 'Pirates',
-        others: ['Space', 'The twenties', 'Jungle', 'Halloween', 'Unicorns'],
-      },
-      {
-        name: 'size',
-        example: 'M',
-        others: ['S', 'L', 'XL', '104', '116', '128', '140'],
-      },
-      { name: 'for-how-many', example: 8, others: [1, 30] },
-      { name: 'for-hire', example: true, others: [false] },
-      {
-        name: 'price-for-a-day',
-        example: { amount: 18, currency: 'EUR' },
-        others: [
-          { amount: 5, currency: 'EUR' },
-          { amount: 90, currency: 'EUR' },
-        ],
-      },
-      { name: 'washed-after-every-party', example: true, others: [false] },
-      { name: 'used-again', example: true, others: [false] },
-      {
-        name: 'includes',
-        example: ['Coat', 'Hat', 'Belt'],
-        others: [['Plates', 'Cups', 'Napkins']],
-      },
-      { name: 'needs-power', example: false, others: [true] },
     ],
     'medical-equipment': [
       {
@@ -5480,295 +5769,6 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           'Inspection | 49 | You change a tyre yourself. | The inspection the law asks for; A reminder',
           'Inspection and repair | 119 | It has to work every day. | The inspection; Repairs with parts; Within three days',
           'Never without | 189 | You can’t do a day without it. | The inspection; Repairs with parts; Another one within four hours',
-        ],
-      },
-    ],
-    performers: [
-      {
-        name: 'kind',
-        example: 'Band',
-        others: [
-          'DJ',
-          'Magician',
-          'Speaker',
-          'Dancer',
-          'Clown',
-          'Solo musician',
-        ],
-      },
-      {
-        name: 'plays-for',
-        example: 'Weddings and parties',
-        others: ['Companies', 'Children'],
-      },
-      { name: 'people-on-stage', example: 4, others: [1, 9] },
-      { name: 'plays-for-how-long', example: 120, others: [45, 300] },
-      {
-        name: 'fee-from',
-        example: { amount: 1400, currency: 'EUR' },
-        others: [
-          { amount: 350, currency: 'EUR' },
-          { amount: 6000, currency: 'EUR' },
-        ],
-      },
-      { name: 'lives-in', example: 'Westbrook', others: ['Rivermouth'] },
-      { name: 'travels-up-to', example: 300, others: [50, 1000] },
-      { name: 'languages', example: ['en', 'de'], others: [['es']] },
-      { name: 'brings-own-sound', example: true, others: [false] },
-      { name: 'room-needed-on-stage', example: '4 × 3 m', others: ['2 × 2 m'] },
-      { name: 'shows-a-year', example: 60, others: [12, 140] },
-      {
-        name: 'cost-of-a-kilometre',
-        example: { amount: 0.6, currency: 'EUR' },
-        others: [{ amount: 0.45, currency: 'EUR' }],
-      },
-      {
-        name: 'sample-set',
-        example: [
-          'First dance, slowly | /demo/sample.wav | 3:10',
-          'Eleven at night | /demo/sample.wav | 4:25',
-          'Last song | /demo/sample.wav | 2:58',
-        ],
-      },
-      {
-        name: 'booked-evenings',
-        example: [
-          '2026-03-13 | 2026-03-14',
-          '2026-03-20 | 2026-03-21',
-          '2026-04-04 | 2026-04-04',
-        ],
-      },
-      {
-        name: 'technical-needs',
-        example: [
-          'Two sockets of their own | Not the ones of the kitchen',
-          'A stage of 4 × 3 m | Dry, and level',
-          'Light from the front | Two lamps are enough',
-          'A room to change | With a mirror and water',
-          'Parking for a van | From four in the afternoon',
-        ],
-      },
-      {
-        name: 'repertoire',
-        example: [
-          'Soul of the sixties',
-          'Swing for dinner',
-          'Everything with a chorus',
-          'Waltz, on request',
-          'One song of your choice',
-        ],
-      },
-    ],
-    'care-services': [
-      {
-        name: 'kind',
-        example: 'Care at home',
-        others: [
-          'Day care',
-          'Company',
-          'Night watch',
-          'Childcare',
-          'Care home',
-        ],
-      },
-      {
-        name: 'price-for-an-hour',
-        example: { amount: 28, currency: 'EUR' },
-        others: [
-          { amount: 19, currency: 'EUR' },
-          { amount: 46, currency: 'EUR' },
-        ],
-      },
-      { name: 'hours-a-week', example: 12, others: [4, 40] },
-      { name: 'paid-by-insurance', example: 'Partly', others: ['Fully', 'No'] },
-      { name: 'languages', example: ['en', 'es'], others: [['de'], ['en']] },
-      { name: 'level-of-care', example: ['2', '3'], others: [['4', '5']] },
-      {
-        name: 'same-person-comes',
-        example: 'Always',
-        others: ['Mostly', 'Changes'],
-      },
-      { name: 'at-night', example: true, others: [false] },
-      { name: 'cooks', example: true, others: [false] },
-      { name: 'drives', example: true, others: [false] },
-      { name: 'comes-within', example: 15, others: [5, 40] },
-      { name: 'experience', example: 11, others: [2, 25] },
-      {
-        name: 'carer',
-        example: [
-          'Pilar Ostrander | Care at home, and long walks | Eleven years with people who forget. Cooks what her grandmother cooked, plays cards for matches, and doesn’t let anybody win on purpose.',
-        ],
-      },
-      {
-        name: 'visits',
-        example: [
-          '2026-03-10 | 07:30; 12:00; 19:00',
-          '2026-03-11 | 07:30; 19:00',
-          '2026-03-12 | 07:30; 12:00; 19:00',
-        ],
-      },
-      {
-        name: 'care-qualifications',
-        example: [
-          'Trained nurse for the elderly | Three years, with an exam. May give medicine | School of Care, Lindenau | 2015-07-30',
-          'Clean record | No entries, asked for again every two years | Town hall of Westbrook | 2025-11-04',
-          'First aid | Practised on dolls, and once for real | Rescue Service Westbrook | 2025-09-18',
-        ],
-      },
-    ],
-    tutoring: [
-      {
-        name: 'subject',
-        example: 'Maths',
-        others: [
-          'English',
-          'Physics',
-          'Chemistry',
-          'Music',
-          'Spanish',
-          'Drawing',
-        ],
-      },
-      {
-        name: 'for-whom',
-        example: 'Year 5 to 10',
-        others: ['Primary school', 'Before the final exam', 'Adults'],
-      },
-      {
-        name: 'price-for-an-hour',
-        example: { amount: 32, currency: 'EUR' },
-        others: [
-          { amount: 18, currency: 'EUR' },
-          { amount: 60, currency: 'EUR' },
-        ],
-      },
-      { name: 'a-lesson-takes', example: 60, others: [45, 90] },
-      {
-        name: 'where',
-        example: 'Online',
-        others: ['At your place', 'At mine'],
-      },
-      { name: 'group-up-to', example: 1, others: [4, 8] },
-      {
-        name: 'language-of-the-lesson',
-        example: ['en'],
-        others: [['de'], ['es']],
-      },
-      { name: 'years-of-teaching', example: 7, others: [2, 30] },
-      { name: 'first-lesson-free', example: true, others: [false] },
-      { name: 'can-be-paid-by-the-school', example: false, others: [true] },
-      { name: 'homework', example: 'A little', others: ['None', 'Every time'] },
-      {
-        name: 'subjects',
-        example: [
-          'Maths | The final exam | yes',
-          'Physics | Year 10 | yes',
-          'Learning how to learn | Everybody | no',
-        ],
-      },
-      {
-        name: 'tutor',
-        example: [
-          'Bram Calder | Maths, with cake | Failed maths once, and knows exactly where it gets lost. We start with what you can do, draw a lot, and stop when the hour is over.',
-        ],
-      },
-      {
-        name: 'free-lessons',
-        example: [
-          '2026-03-10 | 15:00; 16:15',
-          '2026-03-12 | 15:00; 17:30; 18:45',
-          '2026-03-14 | 10:00',
-        ],
-      },
-      {
-        name: 'exam-results',
-        example: [
-          'Two grades better | 9',
-          'One grade better | 21',
-          'The same grade | 6',
-          'Stopped early | 3',
-        ],
-      },
-      {
-        name: 'teaching-material',
-        example: [
-          'drawn:frame:20:0 | Fractions, explained with a pizza',
-          'drawn:book:200:0 | 40 exercises, from easy to nasty',
-          'drawn:book:40:0 | The notebook every student gets',
-        ],
-      },
-    ],
-    'translation-and-writing': [
-      {
-        name: 'service',
-        example: 'Translation',
-        others: ['Proofreading', 'Writing', 'Interpreting', 'Subtitles'],
-      },
-      { name: 'from', example: ['en'], others: [['de'], ['es']] },
-      { name: 'into', example: ['de'], others: [['en'], ['es']] },
-      {
-        name: 'price-for-a-word',
-        example: { amount: 0.12, currency: 'EUR' },
-        others: [
-          { amount: 0.08, currency: 'EUR' },
-          { amount: 0.22, currency: 'EUR' },
-        ],
-      },
-      {
-        name: 'smallest-order',
-        example: { amount: 40, currency: 'EUR' },
-        others: [
-          { amount: 25, currency: 'EUR' },
-          { amount: 90, currency: 'EUR' },
-        ],
-      },
-      { name: 'words-a-day', example: 2200, others: [5000, 1200] },
-      { name: 'sworn', example: true, others: [false] },
-      { name: 'mother-tongue', example: ['de'], others: [['en'], ['es']] },
-      {
-        name: 'second-pair-of-eyes',
-        example: 'Included',
-        others: ['For a third more', 'No'],
-      },
-      {
-        name: 'files',
-        example: ['DOCX', 'PDF', 'HTML'],
-        others: [['Subtitles']],
-      },
-      { name: 'years-doing-this', example: 12, others: [4] },
-      {
-        name: 'language-pairs',
-        example: [
-          'English to German',
-          'Spanish to German',
-          'German to English, with a colleague',
-        ],
-      },
-      {
-        name: 'sample-text',
-        example: [
-          'Before | “The product is distinguished by a high degree of quietness during its operation.”',
-          'After | “You won’t hear it.”',
-          'Why | Nobody says “distinguished by”. And the short one fits on a label.',
-        ],
-      },
-      {
-        name: 'turnaround',
-        example: [
-          'Today | You send the file | You get a price within two hours.',
-          'Day 1 | First version | With questions, if a sentence can mean two things.',
-          'Day 2 | A colleague reads it | Without having seen the original.',
-          'Day 3 | You get it | In the same layout. Changes are free for two weeks.',
-        ],
-      },
-      {
-        name: 'specialist-fields',
-        example: [
-          'Contracts',
-          'Medical devices',
-          'Recipes',
-          'Software texts',
-          'Letters to an authority',
         ],
       },
     ],

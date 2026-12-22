@@ -7,9 +7,15 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Notifications } from '@marketplace/core/notifications/util';
+import { NextStep } from '@marketplace/core/processes/util';
 import { Reports } from '@marketplace/core/reporting/data-access';
 import { DateRange, MetricReport } from '@marketplace/core/reporting/util';
 import { MetricLoader } from '@marketplace/entities/metric/data-access';
@@ -28,7 +34,10 @@ import { TrafficStore } from '@marketplace/insights/traffic/data-access';
 import { VisibilityStore } from '@marketplace/insights/visibility/data-access';
 
 /** What can be done here. Others may do more elsewhere. */
-const ALLOWED: readonly NotificationStatus[] = ['read', 'archived'];
+const STEPS: readonly NextStep<NotificationStatus>[] = [
+  { value: 'read', label: 'Mark as read' },
+  { value: 'archived', label: 'Archive' },
+];
 
 /** The numbers this is about, the most telling one first. */
 export const ALERTS_METRICS = [
@@ -53,11 +62,8 @@ export class AlertsStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Notification> | undefined> {
-    return this.notificationsLoader.list(() => {
-      this.version();
-      const asked = request();
-      return asked && { ...asked };
-    });
+    const found = this.notificationsLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Notification | undefined> {
@@ -73,10 +79,9 @@ export class AlertsStore {
   }
 
   /** What can be done with this one now. */
-  steps(notification: Notification): readonly NotificationStatus[] {
-    return nextNotificationStatuses(notification).filter((status) =>
-      ALLOWED.includes(status),
-    );
+  steps(notification: Notification): readonly NextStep<NotificationStatus>[] {
+    const next = nextNotificationStatuses(notification);
+    return STEPS.filter(({ value }) => next.includes(value));
   }
 
   async move(

@@ -6,7 +6,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
+import { Notifications } from '@marketplace/core/notifications/util';
 import {
   ListingLoader,
   ListingRepository,
@@ -21,16 +22,17 @@ export class DealsStore {
   private readonly listingsLoader = inject(ListingLoader);
   private readonly promotionsLoader = inject(PromotionLoader);
   private readonly repository = inject(ListingRepository);
+  private readonly notifications = inject(Notifications);
   private readonly version = signal(0);
 
-  /** Listings, a page at a time. Loads again when something changed here, and nothing while there is no request. */
+  /** Listings, a page at a time. Loads again when something changed here, or when others say so, and nothing while there is no request. */
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
-    return this.listingsLoader.list(() => {
+    const found = this.listingsLoader.list(request);
+    return reloadOn(found, () => {
       this.version();
-      const asked = request();
-      return asked && { ...asked };
+      this.notifications.about('campaign.started')();
     });
   }
 

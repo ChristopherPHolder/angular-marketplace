@@ -2,20 +2,31 @@ import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   ListingSaleMode,
   isListingAvailable,
+  listingPrice,
   listingTitle,
 } from '@marketplace/entities/listing/model';
+import {
+  ListingLabel,
+  ListingMinimalCard,
+  ListingTitlePipe,
+} from '@marketplace/entities/listing/ui';
+import { PriceLabel } from '@marketplace/entities/price/ui';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { ListingDetailsPageFacts } from '../listing-details-page-facts/listing-details-page-facts';
-import { ListingDetailsPageHeading } from '../listing-details-page-heading/listing-details-page-heading';
 import { ListingDetailsPageMedia } from '../listing-details-page-media/listing-details-page-media';
-import { ListingDetailsPageRelated } from '../listing-details-page-related/listing-details-page-related';
-import { ListingDetailsPageSkeleton } from '../listing-details-page-skeleton/listing-details-page-skeleton';
 import { ListingDetailsPageStory } from '../listing-details-page-story/listing-details-page-story';
 
 /** How something is sold for these to make sense, and the widget that does the same. */
@@ -52,17 +63,32 @@ const ACTIONS: readonly MenuAction[] = [
   selector: 'listing-listing-details-page',
   imports: [
     ActionsMenu,
+    CardGrid,
     ListingDetailsPageFacts,
-    ListingDetailsPageHeading,
     ListingDetailsPageMedia,
-    ListingDetailsPageRelated,
-    ListingDetailsPageSkeleton,
     ListingDetailsPageStory,
+    ListingLabel,
+    ListingMinimalCard,
+    ListingTitlePipe,
     LoadFailure,
+    LoadingState,
     PageLayout,
+    PriceLabel,
+    RecordHeading,
     Slot,
+    TextPipe,
   ],
   templateUrl: './listing-details-page.html',
+  styles: `
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.25rem / 1.3 var(--font-heading);
+    }
+    .amount {
+      margin: 0;
+      font: 600 1.5rem / 1.3 var(--font-heading);
+    }
+  `,
 })
 export class ListingDetailsPage {
   private readonly store = inject(DetailsStore);
@@ -77,6 +103,11 @@ export class ListingDetailsPage {
       ? this.around.value().items.filter(({ id }) => id !== this.id())
       : [],
   );
+  protected readonly price = computed(() => {
+    return this.listing.hasValue()
+      ? listingPrice(this.listing.value())
+      : undefined;
+  });
   /** Only what fits how it is sold, and what no widget on the page does already. */
   protected readonly actions = computed(() => {
     const listing = this.listing.hasValue() ? this.listing.value() : undefined;

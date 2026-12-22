@@ -6,7 +6,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
+import { NextStep } from '@marketplace/core/processes/util';
 import { OrderLoader } from '@marketplace/entities/order/data-access';
 import { Order } from '@marketplace/entities/order/model';
 import {
@@ -22,7 +23,10 @@ import {
 import { PaymentsStore } from '@marketplace/purchase/payments/data-access';
 
 /** What can be done here. Others may do more elsewhere. */
-const ALLOWED: readonly PaymentStatus[] = ['refunded', 'disputed'];
+const STEPS: readonly NextStep<PaymentStatus>[] = [
+  { value: 'refunded', label: 'Pay it back', isFinal: true },
+  { value: 'disputed', label: 'Dispute it' },
+];
 
 /** Money that waits until both sides are happy. */
 @Service()
@@ -37,11 +41,11 @@ export class EscrowStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Payment> | undefined> {
-    return this.paymentsLoader.list(() => {
-      this.version();
+    const found = this.paymentsLoader.list(() => {
       const asked = request();
-      return asked && { ...asked };
+      return asked && { side: 'buying', ...asked };
     });
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Payment | undefined> {
@@ -57,10 +61,9 @@ export class EscrowStore {
   }
 
   /** What can be done with this one now. */
-  steps(payment: Payment): readonly PaymentStatus[] {
-    return nextPaymentStatuses(payment).filter((status) =>
-      ALLOWED.includes(status),
-    );
+  steps(payment: Payment): readonly NextStep<PaymentStatus>[] {
+    const next = nextPaymentStatuses(payment);
+    return STEPS.filter(({ value }) => next.includes(value));
   }
 
   async move(payment: Payment, status: PaymentStatus): Promise<Payment> {
@@ -81,11 +84,6 @@ export class EscrowStore {
     return payment;
   }
 
-  async remove(ids: Iterable<string>): Promise<void> {
-    await Promise.all([...ids].map((id) => this.repository.remove(id)));
-    this.refresh();
-  }
-
   /** Lists that are open load again, also where this one leaves traces. */
   refresh(): void {
     this.version.update((version) => version + 1);
@@ -95,7 +93,10 @@ export class EscrowStore {
   orders(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Order> | undefined> {
-    return this.ordersLoader.list(request);
+    return this.ordersLoader.list(() => {
+      const asked = request();
+      return asked && { side: 'buying', ...asked };
+    });
   }
 
   order(id: () => string | undefined): ResourceRef<Order | undefined> {

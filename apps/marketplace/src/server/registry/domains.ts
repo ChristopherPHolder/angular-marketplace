@@ -1667,7 +1667,7 @@ export const domains: readonly Domain[] = [
     view: 'company-site.about.view',
     manage: 'company-site.about.manage',
     isAlwaysOn: false,
-    uses: [],
+    uses: ['company-site/home'],
     pages: ['about-us', 'our-history', 'leadership'],
   },
   {
@@ -1676,7 +1676,7 @@ export const domains: readonly Domain[] = [
     view: 'company-site.press.view',
     manage: 'company-site.press.manage',
     isAlwaysOn: false,
-    uses: [],
+    uses: ['company-site/home'],
     pages: ['press-room', 'press-release', 'press-pictures'],
   },
   {
@@ -1685,7 +1685,7 @@ export const domains: readonly Domain[] = [
     view: 'company-site.careers.view',
     manage: 'company-site.careers.manage',
     isAlwaysOn: false,
-    uses: [],
+    uses: ['company-site/home'],
     pages: ['open-jobs', 'job', 'apply', 'life-at-the-company'],
   },
   {
@@ -1694,7 +1694,7 @@ export const domains: readonly Domain[] = [
     view: 'company-site.applications.view',
     manage: 'company-site.applications.manage',
     isAlwaysOn: false,
-    uses: ['company-site/careers'],
+    uses: ['company-site/careers', 'company-site/home'],
     pages: ['applicants', 'applicant', 'hiring-board'],
   },
   {
@@ -1703,7 +1703,7 @@ export const domains: readonly Domain[] = [
     view: 'company-site.pricing.view',
     manage: 'company-site.pricing.manage',
     isAlwaysOn: false,
-    uses: [],
+    uses: ['company-site/home'],
     pages: ['pricing', 'price-calculator'],
   },
   {
@@ -1712,7 +1712,7 @@ export const domains: readonly Domain[] = [
     view: 'company-site.contact.view',
     manage: 'company-site.contact.manage',
     isAlwaysOn: false,
-    uses: [],
+    uses: ['company-site/home'],
     pages: ['contact', 'talk-to-sales', 'book-a-demo'],
   },
   {

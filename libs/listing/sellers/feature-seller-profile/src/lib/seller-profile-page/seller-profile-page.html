@@ -6,12 +6,22 @@
     @let shown = seller.value();
 
     <ng-template coreSlot="summary">
-      <listing-seller-profile-page-heading [seller]="shown">
+      <core-record-heading
+        [heading]="shown | sellerTitle"
+        back="listing/sellers/seller-directory"
+        backLabel="Seller directory"
+        [mark]="shown.logo"
+      >
+        @if (shown.status !== 'active') {
+          <entity-seller-label state [seller]="shown" />
+        }
+        <entity-seller-highlight summary [seller]="shown" />
+
         <core-actions-menu
           [actions]="actions"
           [params]="{ sellerId: shown.id }"
         />
-      </listing-seller-profile-page-heading>
+      </core-record-heading>
     </ng-template>
     <ng-template coreSlot="main" use="default">
       <listing-seller-profile-page-story [seller]="shown" />
@@ -20,7 +30,19 @@
       <listing-seller-profile-page-facts [seller]="shown" />
     </ng-template>
     <ng-template coreSlot="related" use="default">
-      <listing-seller-profile-page-related [items]="others()" />
+      @if (others().length) {
+        <h2>{{ 'Listings' | text }}</h2>
+        <core-card-grid small [row]="4">
+          @for (listing of others(); track listing.id) {
+            <li>
+              <entity-listing-minimal-card
+                [listing]="listing"
+                [link]="'listing/details/' + listing.id"
+              />
+            </li>
+          }
+        </core-card-grid>
+      }
     </ng-template>
   } @else if (seller.error()) {
     <ng-template coreSlot="main" use="alone">
@@ -28,7 +50,7 @@
     </ng-template>
   } @else {
     <ng-template coreSlot="summary">
-      <listing-seller-profile-page-skeleton />
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
     </ng-template>
   }
 </core-page-layout>

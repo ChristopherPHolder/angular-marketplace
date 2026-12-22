@@ -1,15 +1,25 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 import { sellerTitle } from '@marketplace/entities/seller/model';
+import {
+  SellerHighlight,
+  SellerLabel,
+  SellerTitlePipe,
+} from '@marketplace/entities/seller/ui';
 import { SellersStore } from '@marketplace/listing/sellers/data-access';
 import { SellerProfilePageFacts } from '../seller-profile-page-facts/seller-profile-page-facts';
-import { SellerProfilePageHeading } from '../seller-profile-page-heading/seller-profile-page-heading';
-import { SellerProfilePageRelated } from '../seller-profile-page-related/seller-profile-page-related';
-import { SellerProfilePageSkeleton } from '../seller-profile-page-skeleton/seller-profile-page-skeleton';
 import { SellerProfilePageStory } from '../seller-profile-page-story/seller-profile-page-story';
 
 const ACTIONS: readonly MenuAction[] = [
@@ -26,16 +36,27 @@ const ACTIONS: readonly MenuAction[] = [
   selector: 'listing-seller-profile-page',
   imports: [
     ActionsMenu,
+    CardGrid,
+    ListingMinimalCard,
     LoadFailure,
+    LoadingState,
     PageLayout,
+    RecordHeading,
+    SellerHighlight,
+    SellerLabel,
     SellerProfilePageFacts,
-    SellerProfilePageHeading,
-    SellerProfilePageRelated,
-    SellerProfilePageSkeleton,
     SellerProfilePageStory,
+    SellerTitlePipe,
     Slot,
+    TextPipe,
   ],
   templateUrl: './seller-profile-page.html',
+  styles: `
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.25rem / 1.3 var(--font-heading);
+    }
+  `,
 })
 export class SellerProfilePage {
   private readonly store = inject(SellersStore);
@@ -46,6 +67,7 @@ export class SellerProfilePage {
   protected readonly others = computed(() =>
     this.around.hasValue() ? this.around.value().items : [],
   );
+
   protected readonly actions = ACTIONS;
 
   constructor() {

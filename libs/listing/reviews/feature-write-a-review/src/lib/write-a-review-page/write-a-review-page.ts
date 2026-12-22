@@ -24,33 +24,7 @@ import { STEPS } from '../write-a-review-steps';
     Slot,
     TextPipe,
   ],
-  template: `<core-page-layout
-    page="listing/reviews/write-a-review"
-    [context]="{ listingId: listingId() ?? '' }"
-  >
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Write a review"
-        intro="Tell others what you would have liked to know."
-      />
-      @if (flow.isDone()) {
-        <core-form-success
-          heading="Thank you. It appears as soon as we have read it."
-          (again)="flow.startAgain()"
-        >
-          <a dsButton coreMarketLink="listing/reviews">{{
-            'All reviews' | text
-          }}</a>
-        </core-form-success>
-      } @else {
-        <core-form-flow
-          [flow]="flow"
-          submitLabel="Post the review"
-          (sent)="send()"
-        />
-      }
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './write-a-review-page.html',
 })
 export class WriteAReviewPage {
   private readonly store = inject(ReviewsStore);

@@ -6,7 +6,12 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { OfferLoader } from '@marketplace/entities/offer/data-access';
 import { Offer } from '@marketplace/entities/offer/model';
@@ -40,11 +45,11 @@ export class ContractsStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Order> | undefined> {
-    return this.ordersLoader.list(() => {
-      this.version();
+    const found = this.ordersLoader.list(() => {
       const asked = request();
-      return asked && { ...asked };
+      return asked && { side: 'buying', ...asked };
     });
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Order | undefined> {
@@ -71,11 +76,6 @@ export class ContractsStore {
     return order;
   }
 
-  async remove(ids: Iterable<string>): Promise<void> {
-    await Promise.all([...ids].map((id) => this.repository.remove(id)));
-    this.refresh();
-  }
-
   /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
@@ -84,7 +84,10 @@ export class ContractsStore {
   offers(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Offer> | undefined> {
-    return this.offersLoader.list(request);
+    return this.offersLoader.list(() => {
+      const asked = request();
+      return asked && { side: 'buying', ...asked };
+    });
   }
 
   offer(id: () => string | undefined): ResourceRef<Offer | undefined> {

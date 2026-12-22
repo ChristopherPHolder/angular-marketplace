@@ -1,0 +1,28 @@
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  float: inline-start;
+  padding: 0;
+  font-weight: 600;
+}
+
+label,
+span {
+  color: var(--color-text-muted);
+}
+
+input {
+  inline-size: 6.5rem;
+
+  &[type='date'] {
+    inline-size: 9.5rem;
+  }
+}

@@ -5,21 +5,33 @@ import {
   TextPipe,
 } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
+import { StatusWay } from '@marketplace/core/processes/ui';
 import { Image } from '@marketplace/design-system/image';
 import { Link } from '@marketplace/design-system/link';
-import { Order } from '@marketplace/entities/order/model';
-import { CheckoutProgress } from '@marketplace/purchase/checkout/ui';
+import {
+  ORDER_STATUSES,
+  Order,
+  OrderStatus,
+} from '@marketplace/entities/order/model';
+
+const WAY: readonly OrderStatus[] = [
+  'placed',
+  'paid',
+  'preparing',
+  'shipped',
+  'delivered',
+];
 
 /** What there is to know about this order. */
 @Component({
   selector: 'purchase-confirmation-page-story',
   imports: [
-    CheckoutProgress,
     Image,
     Link,
     MarketLink,
     MoneyPipe,
     NumberPipe,
+    StatusWay,
     TextPipe,
   ],
   templateUrl: './confirmation-page-story.html',
@@ -56,4 +68,7 @@ import { CheckoutProgress } from '@marketplace/purchase/checkout/ui';
 })
 export class ConfirmationPageStory {
   readonly order = input.required<Order>();
+
+  protected readonly statuses = ORDER_STATUSES;
+  protected readonly way = WAY;
 }

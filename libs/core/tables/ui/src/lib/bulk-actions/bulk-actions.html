@@ -11,7 +11,9 @@
     {{ step.label | text }} ({{ step.count }})
   </button>
 }
-@if (isAsking()) {
+@if (!canRemove()) {
+  <!-- Some records stay, whatever happens to them. -->
+} @else if (isAsking()) {
   <button
     type="button"
     dsButton

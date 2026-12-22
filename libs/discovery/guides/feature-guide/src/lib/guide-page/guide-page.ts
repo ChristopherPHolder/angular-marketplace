@@ -1,15 +1,24 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { GuidesStore } from '@marketplace/discovery/guides/data-access';
 import { guideTitle } from '@marketplace/entities/guide/model';
+import {
+  GuideLabel,
+  GuideTile,
+  GuideTitlePipe,
+} from '@marketplace/entities/guide/ui';
 import { GuidePageFacts } from '../guide-page-facts/guide-page-facts';
-import { GuidePageHeading } from '../guide-page-heading/guide-page-heading';
-import { GuidePageRelated } from '../guide-page-related/guide-page-related';
-import { GuidePageSkeleton } from '../guide-page-skeleton/guide-page-skeleton';
 import { GuidePageStory } from '../guide-page-story/guide-page-story';
 
 /** Read it now, or keep it for later. */
@@ -17,16 +26,26 @@ import { GuidePageStory } from '../guide-page-story/guide-page-story';
   selector: 'discovery-guide-page',
   imports: [
     ActionsMenu,
+    CardGrid,
+    GuideLabel,
     GuidePageFacts,
-    GuidePageHeading,
-    GuidePageRelated,
-    GuidePageSkeleton,
     GuidePageStory,
+    GuideTile,
+    GuideTitlePipe,
     LoadFailure,
+    LoadingState,
     PageLayout,
+    RecordHeading,
     Slot,
+    TextPipe,
   ],
   templateUrl: './guide-page.html',
+  styles: `
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.25rem / 1.3 var(--font-heading);
+    }
+  `,
 })
 export class GuidePage {
   private readonly store = inject(GuidesStore);

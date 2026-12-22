@@ -6,14 +6,20 @@
     @let shown = order.value();
 
     <ng-template coreSlot="summary">
-      <purchase-subscription-page-heading [order]="shown">
-        <purchase-subscriptions-next-steps
-          [statuses]="steps()"
+      <core-record-heading
+        [heading]="shown | orderTitle"
+        back="purchase/subscriptions"
+        backLabel="Subscriptions"
+      >
+        <entity-order-label state [order]="shown" />
+        <p summary class="amount">{{ shown.total | money }}</p>
+        <core-next-steps
+          [steps]="steps()"
           [busy]="moving.isBusy()"
           (chosen)="move($event)"
         />
         <core-actions-menu [params]="{ orderId: shown.id }" />
-      </purchase-subscription-page-heading>
+      </core-record-heading>
       @if (moving.problem(); as problem) {
         <ds-alert tone="danger">{{ problem | text }}</ds-alert>
       }
@@ -29,7 +35,19 @@
       <purchase-subscription-page-facts [order]="shown" />
     </ng-template>
     <ng-template coreSlot="related" use="default">
-      <purchase-subscription-page-related [items]="others()" />
+      @if (others().length) {
+        <h2>{{ 'Listings' | text }}</h2>
+        <core-card-grid small [row]="4">
+          @for (listing of others(); track listing.id) {
+            <li>
+              <entity-listing-minimal-card
+                [listing]="listing"
+                [link]="'listing/details/' + listing.id"
+              />
+            </li>
+          }
+        </core-card-grid>
+      }
     </ng-template>
   } @else if (order.error()) {
     <ng-template coreSlot="main" use="alone">
@@ -37,7 +55,7 @@
     </ng-template>
   } @else {
     <ng-template coreSlot="summary">
-      <purchase-subscription-page-skeleton />
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
     </ng-template>
   }
 </core-page-layout>

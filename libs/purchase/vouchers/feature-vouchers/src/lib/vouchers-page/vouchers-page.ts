@@ -1,39 +1,52 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageHeading,
+  PageLayout,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectListAddress } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
 import {
   ListEmpty,
+  ListFilters,
   ListOrder,
   ListPages,
   ListToolbar,
 } from '@marketplace/core/tables/ui';
-import { PromotionSkeleton } from '@marketplace/entities/promotion/ui';
+import { ListFilter } from '@marketplace/core/tables/util';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import { PROMOTION_KIND_OPTIONS } from '@marketplace/entities/promotion/model';
+import { PromotionCard } from '@marketplace/entities/promotion/ui';
 import { VouchersStore } from '@marketplace/purchase/vouchers/data-access';
-import { VouchersPageCards } from '../vouchers-page-cards/vouchers-page-cards';
-import { VouchersPageFilterBar } from '../vouchers-page-filter-bar/vouchers-page-filter-bar';
 
 const ORDERS: readonly ListOrder[] = [
   { value: 'endsAt', label: 'Oldest first' },
   { value: '-endsAt', label: 'Newest first' },
   { value: '-used', label: 'Used: highest first' },
 ];
+const FILTERS: readonly ListFilter[] = [
+  { name: 'kind', label: 'Kind', options: PROMOTION_KIND_OPTIONS },
+];
 
 /** The codes you can use right now. */
 @Component({
   selector: 'purchase-vouchers-page',
   imports: [
+    CardGrid,
     ErrorMessage,
     ListEmpty,
+    ListFilters,
     ListPages,
     ListToolbar,
+    LoadingState,
     PageHeading,
     PageLayout,
-    PromotionSkeleton,
+    PromotionCard,
     Slot,
-    VouchersPageCards,
-    VouchersPageFilterBar,
+    TextPipe,
   ],
   templateUrl: './vouchers-page.html',
 })
@@ -48,6 +61,7 @@ export class VouchersPage {
   });
   protected readonly list = this.store.list(this.address.request);
   protected readonly orders = ORDERS;
+  protected readonly fields = FILTERS;
 
   constructor() {
     describePage(() => ({

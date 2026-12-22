@@ -6,8 +6,9 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import { Notifications } from '@marketplace/core/notifications/util';
+import { NextStep } from '@marketplace/core/processes/util';
 import {
   BidLoader,
   BidRepository,
@@ -22,7 +23,9 @@ import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
 
 /** What can be done here. Others may do more elsewhere. */
-const ALLOWED: readonly BidStatus[] = ['withdrawn'];
+const STEPS: readonly NextStep<BidStatus>[] = [
+  { value: 'withdrawn', label: 'Withdraw', isFinal: true },
+];
 
 /** Bidding until the time is up. */
 @Service()
@@ -37,11 +40,8 @@ export class AuctionsStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Bid> | undefined> {
-    return this.bidsLoader.list(() => {
-      this.version();
-      const asked = request();
-      return asked && { ...asked };
-    });
+    const found = this.bidsLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Bid | undefined> {
@@ -57,8 +57,9 @@ export class AuctionsStore {
   }
 
   /** What can be done with this one now. */
-  steps(bid: Bid): readonly BidStatus[] {
-    return nextBidStatuses(bid).filter((status) => ALLOWED.includes(status));
+  steps(bid: Bid): readonly NextStep<BidStatus>[] {
+    const next = nextBidStatuses(bid);
+    return STEPS.filter(({ value }) => next.includes(value));
   }
 
   async move(bid: Bid, status: BidStatus): Promise<Bid> {

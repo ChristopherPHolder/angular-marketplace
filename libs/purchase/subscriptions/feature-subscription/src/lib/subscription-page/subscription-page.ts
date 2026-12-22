@@ -2,19 +2,23 @@ import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
-import { Moment, Moments } from '@marketplace/core/processes/ui';
+import { Moment, Moments, NextSteps } from '@marketplace/core/processes/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 import { OrderStatus, orderTitle } from '@marketplace/entities/order/model';
+import { OrderLabel, OrderTitlePipe } from '@marketplace/entities/order/ui';
 import { SubscriptionsStore } from '@marketplace/purchase/subscriptions/data-access';
-import { SubscriptionsNextSteps } from '@marketplace/purchase/subscriptions/ui';
 import { SubscriptionPageFacts } from '../subscription-page-facts/subscription-page-facts';
-import { SubscriptionPageHeading } from '../subscription-page-heading/subscription-page-heading';
-import { SubscriptionPageRelated } from '../subscription-page-related/subscription-page-related';
-import { SubscriptionPageSkeleton } from '../subscription-page-skeleton/subscription-page-skeleton';
 import { SubscriptionPageStory } from '../subscription-page-story/subscription-page-story';
 
 /** When it comes, what it costs, and how to pause it. */
@@ -23,16 +27,20 @@ import { SubscriptionPageStory } from '../subscription-page-story/subscription-p
   imports: [
     ActionsMenu,
     Alert,
+    CardGrid,
+    ListingMinimalCard,
     LoadFailure,
+    LoadingState,
     Moments,
+    MoneyPipe,
+    NextSteps,
+    OrderLabel,
+    OrderTitlePipe,
     PageLayout,
+    RecordHeading,
     Slot,
     SubscriptionPageFacts,
-    SubscriptionPageHeading,
-    SubscriptionPageRelated,
-    SubscriptionPageSkeleton,
     SubscriptionPageStory,
-    SubscriptionsNextSteps,
     TextPipe,
   ],
   templateUrl: './subscription-page.html',
@@ -46,6 +54,10 @@ import { SubscriptionPageStory } from '../subscription-page-story/subscription-p
     h2 {
       margin: 0 0 calc(var(--space) * 4);
       font: 600 1.25rem / 1.3 var(--font-heading);
+    }
+    .amount {
+      margin: 0;
+      font: 600 1.5rem / 1.3 var(--font-heading);
     }
   `,
 })

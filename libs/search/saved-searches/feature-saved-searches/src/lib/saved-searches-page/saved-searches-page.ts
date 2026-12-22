@@ -4,25 +4,45 @@ import { Attempt } from '@marketplace/core/errors/util';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectListAddress } from '@marketplace/core/navigation/data-access';
+import { sharedSteps } from '@marketplace/core/processes/util';
 import { describePage } from '@marketplace/core/seo/data-access';
 import {
+  BulkActions,
   ListEmpty,
+  ListFilters,
   ListOrder,
   ListPages,
   ListToolbar,
 } from '@marketplace/core/tables/ui';
-import { NOTHING_SELECTED, Selection } from '@marketplace/core/tables/util';
+import {
+  ListFilter,
+  NOTHING_SELECTED,
+  Selection,
+} from '@marketplace/core/tables/util';
 import { Alert } from '@marketplace/design-system/alert';
-import { NotificationStatus } from '@marketplace/entities/notification/model';
-import { NotificationSkeleton } from '@marketplace/entities/notification/ui';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import {
+  NOTIFICATION_CHANNEL_OPTIONS,
+  NOTIFICATION_STATUSES,
+  NOTIFICATION_TONE_OPTIONS,
+  NotificationStatus,
+} from '@marketplace/entities/notification/model';
 import { SavedSearchesStore } from '@marketplace/search/saved-searches/data-access';
-import { SavedSearchesPageBulkActions } from '../saved-searches-page-bulk-actions/saved-searches-page-bulk-actions';
-import { SavedSearchesPageFilterBar } from '../saved-searches-page-filter-bar/saved-searches-page-filter-bar';
 import { SavedSearchesPageTable } from '../saved-searches-page-table/saved-searches-page-table';
 
 const ORDERS: readonly ListOrder[] = [
   { value: '-sentAt', label: 'Newest first' },
   { value: 'sentAt', label: 'Oldest first' },
+];
+const FILTERS: readonly ListFilter[] = [
+  {
+    name: 'status',
+    label: 'Status',
+    options: NOTIFICATION_STATUSES,
+    isMain: true,
+  },
+  { name: 'tone', label: 'Tone', options: NOTIFICATION_TONE_OPTIONS },
+  { name: 'channel', label: 'Sent by', options: NOTIFICATION_CHANNEL_OPTIONS },
 ];
 
 /** We tell you when something new fits. */
@@ -30,15 +50,15 @@ const ORDERS: readonly ListOrder[] = [
   selector: 'search-saved-searches-page',
   imports: [
     Alert,
+    BulkActions,
     ErrorMessage,
     ListEmpty,
+    ListFilters,
     ListPages,
     ListToolbar,
-    NotificationSkeleton,
+    LoadingState,
     PageHeading,
     PageLayout,
-    SavedSearchesPageBulkActions,
-    SavedSearchesPageFilterBar,
     SavedSearchesPageTable,
     Slot,
     TextPipe,
@@ -54,6 +74,7 @@ export class SavedSearchesPage {
   });
   protected readonly list = this.store.list(this.address.request);
   protected readonly orders = ORDERS;
+  protected readonly fields = FILTERS;
 
   protected readonly nothing = NOTHING_SELECTED;
   protected readonly chosen = signal<Selection>(NOTHING_SELECTED);
@@ -61,6 +82,9 @@ export class SavedSearchesPage {
     this.list.hasValue()
       ? this.list.value().items.filter(({ id }) => this.chosen().has(id))
       : [],
+  );
+  protected readonly steps = computed(() =>
+    sharedSteps(this.chosenOnes(), (one) => this.store.steps(one)),
   );
   protected readonly work = new Attempt(
     'That didn’t work for all of them. Try again in a moment.',
@@ -76,7 +100,7 @@ export class SavedSearchesPage {
 
   protected async moveAll(status: NotificationStatus): Promise<void> {
     const possible = this.chosenOnes().filter((one) =>
-      this.store.steps(one).includes(status),
+      this.store.steps(one).some(({ value }) => value === status),
     );
     const isDone = await this.work.run(() =>
       Promise.all(possible.map((one) => this.store.move(one, status))),

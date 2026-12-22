@@ -1,0 +1,36 @@
+<ds-card>
+  <ds-image
+    slot="media"
+    ratio="4 / 3"
+    [src]="store().picture?.src"
+    [alt]="store().picture?.alt ?? ''"
+  />
+  <div slot="header" class="head">
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ store() | storeTitle }}</a>
+      } @else {
+        <span>{{ store() | storeTitle }}</span>
+      }
+      <span class="subtitle">{{ store().city }}</span>
+    </div>
+    <entity-store-label [store]="store()" />
+  </div>
+  <entity-store-highlight [store]="store()" />
+  @let noteValue = store().note;
+  @if (noteValue !== undefined) {
+    <p class="text">{{ noteValue }}</p>
+  }
+  <div slot="footer" class="foot">
+    @let openedAtValue = store().openedAt;
+    @if (openedAtValue !== undefined) {
+      <span class="moment"
+        >{{ 'Open since' | text }}
+        <time [attr.datetime]="openedAtValue">{{
+          openedAtValue | date
+        }}</time></span
+      >
+    }
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

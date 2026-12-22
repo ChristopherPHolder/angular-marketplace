@@ -6,9 +6,15 @@
     @let shown = metric.value();
 
     <ng-template coreSlot="summary">
-      <insights-search-term-page-heading [metric]="shown">
+      <core-record-heading
+        [heading]="shown | metricTitle"
+        back="insights/search-terms"
+        backLabel="Search terms"
+      >
+        <entity-metric-highlight summary [metric]="shown" />
+
         <core-actions-menu [params]="{ metricId: shown.id }" />
-      </insights-search-term-page-heading>
+      </core-record-heading>
     </ng-template>
     <ng-template coreSlot="main">
       <insights-search-term-page-story [metric]="shown" />
@@ -17,7 +23,19 @@
       <insights-search-term-page-facts [metric]="shown" />
     </ng-template>
     <ng-template coreSlot="related" use="default">
-      <insights-search-term-page-related [items]="others()" />
+      @if (others().length) {
+        <h2>{{ 'Listings' | text }}</h2>
+        <core-card-grid small [row]="4">
+          @for (listing of others(); track listing.id) {
+            <li>
+              <entity-listing-minimal-card
+                [listing]="listing"
+                [link]="'listing/details/' + listing.id"
+              />
+            </li>
+          }
+        </core-card-grid>
+      }
     </ng-template>
   } @else if (metric.error()) {
     <ng-template coreSlot="main" use="alone">
@@ -25,7 +43,7 @@
     </ng-template>
   } @else {
     <ng-template coreSlot="summary">
-      <insights-search-term-page-skeleton />
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
     </ng-template>
   }
 </core-page-layout>

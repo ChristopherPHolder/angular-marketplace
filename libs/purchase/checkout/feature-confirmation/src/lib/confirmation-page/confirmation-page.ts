@@ -2,18 +2,26 @@ import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
+import { NextSteps } from '@marketplace/core/processes/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { OrderStatus, orderTitle } from '@marketplace/entities/order/model';
+import {
+  OrderLabel,
+  OrderTile,
+  OrderTitlePipe,
+} from '@marketplace/entities/order/ui';
 import { CheckoutStore } from '@marketplace/purchase/checkout/data-access';
-import { CheckoutNextSteps } from '@marketplace/purchase/checkout/ui';
 import { ConfirmationPageFacts } from '../confirmation-page-facts/confirmation-page-facts';
-import { ConfirmationPageHeading } from '../confirmation-page-heading/confirmation-page-heading';
-import { ConfirmationPageRelated } from '../confirmation-page-related/confirmation-page-related';
-import { ConfirmationPageSkeleton } from '../confirmation-page-skeleton/confirmation-page-skeleton';
 import { ConfirmationPageStory } from '../confirmation-page-story/confirmation-page-story';
 
 const ACTIONS: readonly MenuAction[] = [
@@ -26,18 +34,32 @@ const ACTIONS: readonly MenuAction[] = [
   imports: [
     ActionsMenu,
     Alert,
-    CheckoutNextSteps,
+    CardGrid,
     ConfirmationPageFacts,
-    ConfirmationPageHeading,
-    ConfirmationPageRelated,
-    ConfirmationPageSkeleton,
     ConfirmationPageStory,
     LoadFailure,
+    LoadingState,
+    MoneyPipe,
+    NextSteps,
+    OrderLabel,
+    OrderTile,
+    OrderTitlePipe,
     PageLayout,
+    RecordHeading,
     Slot,
     TextPipe,
   ],
   templateUrl: './confirmation-page.html',
+  styles: `
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.25rem / 1.3 var(--font-heading);
+    }
+    .amount {
+      margin: 0;
+      font: 600 1.5rem / 1.3 var(--font-heading);
+    }
+  `,
 })
 export class ConfirmationPage {
   private readonly store = inject(CheckoutStore);
@@ -50,6 +72,7 @@ export class ConfirmationPage {
       ? this.around.value().items.filter(({ id }) => id !== this.id())
       : [],
   );
+
   protected readonly actions = ACTIONS;
 
   protected readonly steps = computed(() =>

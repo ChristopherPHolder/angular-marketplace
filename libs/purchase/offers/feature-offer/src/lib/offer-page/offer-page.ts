@@ -2,19 +2,27 @@ import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
-import { Moment, Moments } from '@marketplace/core/processes/ui';
+import { Moment, Moments, NextSteps } from '@marketplace/core/processes/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 import { OfferStatus, offerTitle } from '@marketplace/entities/offer/model';
+import {
+  OfferHighlight,
+  OfferLabel,
+  OfferTitlePipe,
+} from '@marketplace/entities/offer/ui';
 import { OffersStore } from '@marketplace/purchase/offers/data-access';
-import { OffersNextSteps } from '@marketplace/purchase/offers/ui';
 import { OfferPageFacts } from '../offer-page-facts/offer-page-facts';
-import { OfferPageHeading } from '../offer-page-heading/offer-page-heading';
-import { OfferPageRelated } from '../offer-page-related/offer-page-related';
-import { OfferPageSkeleton } from '../offer-page-skeleton/offer-page-skeleton';
 import { OfferPageStory } from '../offer-page-story/offer-page-story';
 
 const ACTIONS: readonly MenuAction[] = [
@@ -32,15 +40,19 @@ const ACTIONS: readonly MenuAction[] = [
   imports: [
     ActionsMenu,
     Alert,
+    CardGrid,
+    ListingMinimalCard,
     LoadFailure,
+    LoadingState,
     Moments,
+    NextSteps,
+    OfferHighlight,
+    OfferLabel,
     OfferPageFacts,
-    OfferPageHeading,
-    OfferPageRelated,
-    OfferPageSkeleton,
     OfferPageStory,
-    OffersNextSteps,
+    OfferTitlePipe,
     PageLayout,
+    RecordHeading,
     Slot,
     TextPipe,
   ],
@@ -67,6 +79,7 @@ export class OfferPage {
   protected readonly others = computed(() =>
     this.around.hasValue() ? this.around.value().items : [],
   );
+
   protected readonly actions = ACTIONS;
   protected readonly moments = computed((): readonly Moment[] => {
     const offer = this.offer.hasValue() ? this.offer.value() : undefined;

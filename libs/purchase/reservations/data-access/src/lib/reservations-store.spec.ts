@@ -27,9 +27,9 @@ describe(ReservationsStore, () => {
   it('offers only the steps that make sense now', () => {
     const { store } = createStore();
 
-    expect(store.steps(bookingMother.build({ status: 'requested' }))).toContain(
-      'confirmed',
-    );
+    expect(
+      store.steps(bookingMother.build({ status: 'requested' })),
+    ).toContainEqual({ value: 'confirmed', label: 'Confirm' });
     expect(store.steps(bookingMother.build({ status: 'completed' }))).toEqual(
       [],
     );

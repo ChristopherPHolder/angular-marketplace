@@ -1,6 +1,7 @@
 /** Lists that come from the search engine: what somebody looked for, narrowed down by what the market's catalog asks. */
+import { entityOf } from './about.mjs';
 import { filterFields } from './filter-fields.mjs';
-import { gridOf } from './grids.mjs';
+import { cardGrid } from './grids.mjs';
 import { component, describePage, headingOf, spec } from './pages.mjs';
 
 /** Which pages these are, and what they always ask for. */
@@ -55,13 +56,15 @@ export function searchedParts({ domain, page }) {
     } @else if (search.result(); as result) {
       @if (result.items.length) {
         <${prefix}-counts [facets]="result.facets" [filters]="filters()" (filtersChange)="show($event)" />
-        <${prefix}-cards [items]="result.items" [attr.aria-busy]="search.isLoading()" />
+        <div class="results" [attr.aria-busy]="search.isLoading()">
+          ${cardGrid(entityOf('listing'), 'result.items', { link: 'listing/details' })}
+        </div>
         <core-list-pages [count]="search.pages()" [page]="search.query().page" (pageChange)="search.goToPage($event)" />
       } @else {
         <core-list-empty icon="search" heading="Nothing here yet" [isNarrowed]="isNarrowed()" (cleared)="clear()" />
       }
     } @else {
-      <entity-listing-skeleton like="card" [count]="8" />
+      <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>`,
@@ -189,18 +192,6 @@ interface CountedOption {
     const chosen = this.filters()[name];
     return Array.isArray(chosen) ? (chosen as readonly string[]) : [];
   }`,
-    }),
-    component({
-      name: `${name}Cards`,
-      doc: 'The listings beside each other, as many as fit.',
-      template: `<ul>
-  @for (listing of items(); track listing.id) {
-    <li><entity-listing-minimal-card [listing]="listing" [link]="'listing/details/' + listing.id" /></li>
-  }
-</ul>`,
-      styles: `:host { display: block; margin-block-end: calc(var(--space) * 6); }
-${gridOf({ name: 'listing' })}`,
-      members: '  readonly items = input.required<readonly Listing[]>();',
     }),
     spec(
       name,

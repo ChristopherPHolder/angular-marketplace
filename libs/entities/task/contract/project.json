@@ -1,0 +1,25 @@
+{
+  "name": "entities-task-contract",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/entities/task/contract/src",
+  "prefix": "entity",
+  "projectType": "library",
+  "tags": ["layer:entities", "type:contract", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/entities/task/contract/ng-package.json",
+        "tsConfig": "libs/entities/task/contract/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/entities/task/contract/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

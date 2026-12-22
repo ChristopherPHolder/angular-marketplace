@@ -11,17 +11,16 @@ import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Permissions } from '@marketplace/core/permissions/util';
 import { describePage } from '@marketplace/core/seo/data-access';
-import { ListEmpty } from '@marketplace/core/tables/ui';
+import { ListEmpty, ListToolbar } from '@marketplace/core/tables/ui';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ExportsStore } from '@marketplace/insights/exports/data-access';
 import {
   ScheduledExportsRow,
   readScheduledExportsRows,
 } from '../read-scheduled-exports';
 import { ScheduledExportsPageTable } from '../scheduled-exports-page-table/scheduled-exports-page-table';
-import { ScheduledExportsPageToolbar } from '../scheduled-exports-page-toolbar/scheduled-exports-page-toolbar';
 
 /** Files that come by themselves. */
 @Component({
@@ -31,12 +30,11 @@ import { ScheduledExportsPageToolbar } from '../scheduled-exports-page-toolbar/s
     Button,
     ErrorMessage,
     ListEmpty,
+    ListToolbar,
+    LoadingState,
     PageHeading,
     PageLayout,
     ScheduledExportsPageTable,
-    ScheduledExportsPageToolbar,
-    Skeleton,
-    SkeletonGroup,
     Slot,
     TextPipe,
   ],

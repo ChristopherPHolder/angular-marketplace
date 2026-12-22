@@ -1,0 +1,28 @@
+<fieldset>
+  <legend>
+    {{ label() | text }}
+    @if (unit(); as unit) {
+      <span>({{ unit }})</span>
+    }
+  </legend>
+  <label [attr.for]="id + '-from'">{{ 'From' | text }}</label>
+  <input
+    #from
+    dsInput
+    inputmode="decimal"
+    [id]="id + '-from'"
+    [type]="type()"
+    [value]="ends()[0]"
+    (change)="narrow(from.value(), to.value())"
+  />
+  <label [attr.for]="id + '-to'">{{ 'to' | text }}</label>
+  <input
+    #to
+    dsInput
+    inputmode="decimal"
+    [id]="id + '-to'"
+    [type]="type()"
+    [value]="ends()[1]"
+    (change)="narrow(from.value(), to.value())"
+  />
+</fieldset>

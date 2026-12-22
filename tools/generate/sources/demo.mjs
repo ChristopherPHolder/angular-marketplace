@@ -101,7 +101,7 @@ import { DemoConnection, demoSource } from '${connection}';
 import type { ${typeName}Source } from '@marketplace/entities/${name}/contract';
 import { ${[typeName, `${typeName}Draft`, ...(statuses ? [canBecome] : []), title, `select${many}`, ...uses].join(', ')} } from '${model}';
 ${imports.join('\n')}
-import { ${missing.length ? `${record}, ` : ''}${make} } from './make-${plural}';
+import { ${[...(missing.length ? [record] : []), make, ...(own.shares ?? [])].join(', ')} } from './make-${plural}';
 
 ${own.top ?? ''}
 

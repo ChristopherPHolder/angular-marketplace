@@ -1,7 +1,12 @@
 import { Component, computed } from '@angular/core';
 import { FilterValues } from '@marketplace/core/catalog/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageHeading,
+  PageLayout,
+  Slot,
+} from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import {
   injectSearch,
@@ -14,9 +19,9 @@ import {
   ListPages,
   ListToolbar,
 } from '@marketplace/core/tables/ui';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingSkeleton } from '@marketplace/entities/listing/ui';
-import { ResultsPageCards } from '../results-page-cards/results-page-cards';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 import { ResultsPageCounts } from '../results-page-counts/results-page-counts';
 import { ResultsPageFilters } from '../results-page-filters/results-page-filters';
 
@@ -31,14 +36,15 @@ const ORDERS: readonly ListOrder[] = [
 @Component({
   selector: 'search-results-page',
   imports: [
+    CardGrid,
     ErrorMessage,
     ListEmpty,
     ListPages,
     ListToolbar,
-    ListingSkeleton,
+    ListingMinimalCard,
+    LoadingState,
     PageHeading,
     PageLayout,
-    ResultsPageCards,
     ResultsPageCounts,
     ResultsPageFilters,
     Slot,

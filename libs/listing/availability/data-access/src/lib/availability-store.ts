@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import {
   BookingLoader,
   BookingRepository,
@@ -27,11 +27,8 @@ export class AvailabilityStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Booking> | undefined> {
-    return this.bookingsLoader.list(() => {
-      this.version();
-      const asked = request();
-      return asked && { ...asked };
-    });
+    const found = this.bookingsLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Booking | undefined> {

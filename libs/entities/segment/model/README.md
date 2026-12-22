@@ -1,0 +1,3 @@
+# entities-segment-model
+
+Segment. What it is: types and the rules that only need its own data.

@@ -1,6 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageHeading,
+  PageLayout,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectListAddress } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
 import {
@@ -9,9 +15,9 @@ import {
   ListPages,
   ListToolbar,
 } from '@marketplace/core/tables/ui';
-import { CategorySkeleton } from '@marketplace/entities/category/ui';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import { CategoryCard } from '@marketplace/entities/category/ui';
 import { FiltersStore } from '@marketplace/search/filters/data-access';
-import { AllFiltersPageCards } from '../all-filters-page-cards/all-filters-page-cards';
 
 const ORDERS: readonly ListOrder[] = [
   { value: 'position', label: 'Position: lowest first' },
@@ -23,15 +29,17 @@ const ORDERS: readonly ListOrder[] = [
 @Component({
   selector: 'search-all-filters-page',
   imports: [
-    AllFiltersPageCards,
-    CategorySkeleton,
+    CardGrid,
+    CategoryCard,
     ErrorMessage,
     ListEmpty,
     ListPages,
     ListToolbar,
+    LoadingState,
     PageHeading,
     PageLayout,
     Slot,
+    TextPipe,
   ],
   templateUrl: './all-filters-page.html',
 })

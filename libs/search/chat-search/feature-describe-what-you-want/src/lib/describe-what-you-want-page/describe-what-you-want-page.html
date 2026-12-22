@@ -1,0 +1,22 @@
+<core-page-layout
+  page="search/chat-search/describe-what-you-want"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Describe what you want"
+      intro="Write it the way you would say it to a friend. We turn it into a search."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We are looking. Here is what comes closest."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Look for it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

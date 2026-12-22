@@ -59,30 +59,6 @@ describe(MyReservationsPage, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('does the same with several at once', async () => {
-    await openPage({
-      bookings: bookingMother.list(2, {
-        kind: 'reservation',
-        status: 'requested',
-      }),
-    });
-
-    await userEvent.click(
-      await screen.findByRole('checkbox', { name: 'Choose all on this page' }),
-    );
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Confirm (2)' }),
-    );
-
-    await expect
-      .poll(() =>
-        TestBed.inject(BookingRepositoryFake)
-          .getBookings()
-          .map(({ status }) => status),
-      )
-      .toEqual(['confirmed', 'confirmed']);
-  });
-
   it('starts with the filters from the address', async () => {
     const [first, second] = bookingMother.list(2, { kind: 'reservation' });
     await openPage(

@@ -25,35 +25,7 @@ import { offerDraftFrom } from '../offer-draft';
     Slot,
     TextPipe,
   ],
-  template: `<core-page-layout
-    page="purchase/offers/make-an-offer"
-    [context]="{ listingId: listingId() ?? '' }"
-  >
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Make an offer"
-        intro="A fair offer gets an answer sooner."
-      />
-      @if (flow.isDone()) {
-        <core-form-success
-          heading="Your offer is on its way. The seller has two days to answer."
-          (again)="flow.startAgain()"
-        >
-          <a
-            dsButton
-            [coreMarketLink]="'purchase/offers/offer/' + createdId()"
-            >{{ 'Have a look at it' | text }}</a
-          >
-        </core-form-success>
-      } @else {
-        <core-form-flow
-          [flow]="flow"
-          submitLabel="Send the offer"
-          (sent)="send()"
-        />
-      }
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './make-an-offer-page.html',
 })
 export class MakeAnOfferPage {
   private readonly store = inject(OffersStore);

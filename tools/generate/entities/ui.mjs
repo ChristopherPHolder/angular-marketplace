@@ -230,7 +230,7 @@ function optionCode(entity, fields) {
     code: chosen
       .map(
         (field) =>
-          `protected readonly ${optionOf(field)} = computed(() => ${item}Option(${optionsName(entity, field)}, this.${item}().${field.name}));`,
+          `protected readonly ${optionOf(field)} = computed(() => ${item}Option(${optionsName(entity, field)}, this.${item}().${field.name}${field.optional ? ` ?? ${optionsName(entity, field)}[0].value` : ''}));`,
       )
       .join('\n'),
     uses: chosen.length ? [`${item}Option`, ...chosen.map((field) => optionsName(entity, field))] : [],

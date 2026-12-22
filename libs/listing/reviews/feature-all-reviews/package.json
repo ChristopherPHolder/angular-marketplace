@@ -12,6 +12,7 @@
     "@marketplace/core/tables/ui": "0.0.1",
     "@marketplace/design-system/image": "0.0.1",
     "@marketplace/design-system/link": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/design-system/table": "0.0.1",
     "@marketplace/entities/review/model": "0.0.1",
     "@marketplace/entities/review/ui": "0.0.1",

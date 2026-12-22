@@ -21,29 +21,40 @@ footer {
   .summary {
     padding: calc(var(--space) * 4);
   }
+  // The buttons stay in a bar above the results, never on top of a card.
+  .body {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .side,
+  .group {
+    display: block;
+    flex: 1;
+    position: sticky;
+    inset-block-start: var(--frame-top, 0px);
+    z-index: 2;
+    padding: calc(var(--space) * 2) calc(var(--space) * 4);
+    background: var(--color-background);
+  }
   .results {
+    display: contents;
+  }
+  .results > section {
+    flex: 1 0 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
     min-block-size: 60dvh;
-    padding: 0 calc(var(--space) * 4) calc(var(--space) * 6);
+    padding: calc(var(--space) * 2) calc(var(--space) * 4)
+      calc(var(--space) * 6);
   }
   .opener {
-    position: fixed;
-    inset-block-end: calc(
-      var(--frame-bottom, 0px) + (var(--space) * 3) +
-        var(--frame-safe-bottom, env(safe-area-inset-bottom))
-    );
-    inset-inline-end: calc(var(--space) * 4);
-    z-index: 2;
-    box-shadow: var(--shadow);
-  }
-  .group .opener {
-    inset-inline: calc(var(--space) * 4) auto;
+    inline-size: 100%;
   }
   .map .content {
     block-size: 60dvh;
   }
   footer {
-    padding: calc(var(--space) * 8) calc(var(--space) * 4)
-      calc(var(--space) * 20);
+    padding: calc(var(--space) * 8) calc(var(--space) * 4);
   }
 }
 

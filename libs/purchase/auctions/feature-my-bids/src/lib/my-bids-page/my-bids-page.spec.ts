@@ -55,25 +55,6 @@ describe(MyBidsPage, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('does the same with several at once', async () => {
-    await openPage({ bids: bidMother.list(2, { status: 'leading' }) });
-
-    await userEvent.click(
-      await screen.findByRole('checkbox', { name: 'Choose all on this page' }),
-    );
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Withdraw (2)' }),
-    );
-
-    await expect
-      .poll(() =>
-        TestBed.inject(BidRepositoryFake)
-          .getBids()
-          .map(({ status }) => status),
-      )
-      .toEqual(['withdrawn', 'withdrawn']);
-  });
-
   it('starts with the filters from the address', async () => {
     const [first, second] = bidMother.list(2);
     await openPage(

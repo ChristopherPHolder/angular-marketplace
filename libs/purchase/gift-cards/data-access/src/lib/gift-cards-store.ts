@@ -6,7 +6,12 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import {
   PaymentLoader,
@@ -39,11 +44,11 @@ export class GiftCardsStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Payment> | undefined> {
-    return this.paymentsLoader.list(() => {
-      this.version();
+    const found = this.paymentsLoader.list(() => {
       const asked = request();
-      return asked && { ...asked };
+      return asked && { side: 'buying', ...asked };
     });
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Payment | undefined> {
@@ -68,11 +73,6 @@ export class GiftCardsStore {
     const payment = await this.repository.change(id, changes);
     this.refresh();
     return payment;
-  }
-
-  async remove(ids: Iterable<string>): Promise<void> {
-    await Promise.all([...ids].map((id) => this.repository.remove(id)));
-    this.refresh();
   }
 
   /** Lists that are open load again, also where this one leaves traces. */

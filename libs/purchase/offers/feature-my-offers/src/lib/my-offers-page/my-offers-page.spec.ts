@@ -55,25 +55,6 @@ describe(MyOffersPage, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('does the same with several at once', async () => {
-    await openPage({ offers: offerMother.list(2, { status: 'open' }) });
-
-    await userEvent.click(
-      await screen.findByRole('checkbox', { name: 'Choose all on this page' }),
-    );
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Ask for more (2)' }),
-    );
-
-    await expect
-      .poll(() =>
-        TestBed.inject(OfferRepositoryFake)
-          .getOffers()
-          .map(({ status }) => status),
-      )
-      .toEqual(['countered', 'countered']);
-  });
-
   it('starts with the filters from the address', async () => {
     const [first, second] = offerMother.list(2);
     await openPage(

@@ -1,14 +1,24 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
 import { categoryTitle } from '@marketplace/entities/category/model';
-import { CategoryPageHeading } from '../category-page-heading/category-page-heading';
-import { CategoryPageRelated } from '../category-page-related/category-page-related';
-import { CategoryPageSkeleton } from '../category-page-skeleton/category-page-skeleton';
+import {
+  CategoryHighlight,
+  CategoryLabel,
+  CategoryTile,
+  CategoryTitlePipe,
+} from '@marketplace/entities/category/ui';
 import { CategoryPageStory } from '../category-page-story/category-page-story';
 
 /** What belongs here, and what is close to it. */
@@ -16,15 +26,26 @@ import { CategoryPageStory } from '../category-page-story/category-page-story';
   selector: 'discovery-category-page',
   imports: [
     ActionsMenu,
-    CategoryPageHeading,
-    CategoryPageRelated,
-    CategoryPageSkeleton,
+    CardGrid,
+    CategoryHighlight,
+    CategoryLabel,
     CategoryPageStory,
+    CategoryTile,
+    CategoryTitlePipe,
     LoadFailure,
+    LoadingState,
     PageLayout,
+    RecordHeading,
     Slot,
+    TextPipe,
   ],
   templateUrl: './category-page.html',
+  styles: `
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.25rem / 1.3 var(--font-heading);
+    }
+  `,
 })
 export class CategoryPage {
   private readonly store = inject(CategoriesStore);

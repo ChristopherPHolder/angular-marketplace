@@ -20,6 +20,7 @@
     "@marketplace/design-system/icon": "0.0.1",
     "@marketplace/design-system/input": "0.0.1",
     "@marketplace/design-system/select": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/entities/listing/model": "0.0.1",
     "@marketplace/entities/listing/ui": "0.0.1",
     "@marketplace/interactions/applying-filters": "0.0.1"

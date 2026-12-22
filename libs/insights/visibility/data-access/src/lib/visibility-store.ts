@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import { Reports } from '@marketplace/core/reporting/data-access';
 import {
   BreakdownPart,
@@ -41,11 +41,8 @@ export class VisibilityStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Metric> | undefined> {
-    return this.metricsLoader.list(() => {
-      this.version();
-      const asked = request();
-      return asked && { ...asked };
-    });
+    const found = this.metricsLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Metric | undefined> {

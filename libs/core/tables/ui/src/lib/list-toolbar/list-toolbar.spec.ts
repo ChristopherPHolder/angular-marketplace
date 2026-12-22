@@ -15,6 +15,14 @@ describe(ListToolbar, () => {
     expect(textChange).toHaveBeenCalledExactlyOnceWith('lamp');
   });
 
+  it('finds while somebody types where the whole list is here', async () => {
+    const { textChange } = mountToolbar({ live: true });
+
+    await userEvent.type(await screen.findByRole('searchbox'), 'la');
+
+    expect(textChange.mock.calls).toEqual([['l'], ['la']]);
+  });
+
   it('shows everything again when the field is emptied', async () => {
     const { textChange } = mountToolbar({ text: 'lamp' });
 
@@ -46,10 +54,12 @@ describe(ListToolbar, () => {
     text = '',
     sort = '',
     total,
+    live = false,
   }: {
     readonly text?: string;
     readonly sort?: string;
     readonly total?: number;
+    readonly live?: boolean;
   }) {
     const textChange = vi.fn<(text: string) => void>();
     const sortChange = vi.fn<(sort: string) => void>();
@@ -63,6 +73,7 @@ describe(ListToolbar, () => {
         inputBinding('text', () => text),
         inputBinding('sort', () => sort),
         inputBinding('total', () => total),
+        inputBinding('live', () => live),
         outputBinding('textChange', textChange),
         outputBinding('sortChange', sortChange),
       ],

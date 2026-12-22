@@ -4,8 +4,7 @@ import { detailPathFor } from './domain.mjs';
 import {
   component,
   describePage,
-  framed,
-  headingOf,
+  framedForm,
   spec,
   titleOf,
 } from './pages.mjs';
@@ -139,9 +138,7 @@ function pagePart(at) {
 } @else if (${source}.error()) {
   <core-load-failure [error]="${source}.error()" message="We couldn’t load what is there now" (retry)="${source}.reload()" />
 } @else {
-  <ds-skeleton-group [label]="'Loading' | text">
-    <ds-skeleton shape="block" height="${Math.min(5, steps.flatMap(({ fields }) => fields).length) * 5}rem" />
-  </ds-skeleton-group>
+  <ds-loading-state like="form" [count]="${Math.min(5, steps.flatMap(({ fields }) => fields).length)}" [label]="'Loading' | text" />
 }`
     : `@if (flow.isDone()) {
   <core-form-success heading="${said(page.done)}" (again)="flow.startAgain()">
@@ -189,8 +186,8 @@ function pagePart(at) {
   return component({
     name,
     doc: page.intro,
-    template: framed(page, `${headingOf(page)}\n${content}`, context),
-    styles: `ds-skeleton-group { display: block; max-inline-size: 42rem; }
+    template: framedForm(page, content, context),
+    styles: `ds-loading-state { display: block; max-inline-size: 42rem; }
 ds-alert { margin-block-end: calc(var(--space) * 4); }`,
     members: `  private readonly store = inject(${domain.storeName});
 ${isEntity && !isChange ? '  private readonly session = inject(Session);' : ''}

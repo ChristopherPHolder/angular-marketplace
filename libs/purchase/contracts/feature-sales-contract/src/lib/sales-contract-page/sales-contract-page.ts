@@ -1,17 +1,25 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { Moment, Moments } from '@marketplace/core/processes/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { orderTitle } from '@marketplace/entities/order/model';
+import {
+  OrderLabel,
+  OrderTile,
+  OrderTitlePipe,
+} from '@marketplace/entities/order/ui';
 import { ContractsStore } from '@marketplace/purchase/contracts/data-access';
 import { SalesContractPageFacts } from '../sales-contract-page-facts/sales-contract-page-facts';
-import { SalesContractPageHeading } from '../sales-contract-page-heading/sales-contract-page-heading';
-import { SalesContractPageRelated } from '../sales-contract-page-related/sales-contract-page-related';
-import { SalesContractPageSkeleton } from '../sales-contract-page-skeleton/sales-contract-page-skeleton';
 import { SalesContractPageStory } from '../sales-contract-page-story/sales-contract-page-story';
 
 /** What you both agreed on, in plain words. */
@@ -19,13 +27,17 @@ import { SalesContractPageStory } from '../sales-contract-page-story/sales-contr
   selector: 'purchase-sales-contract-page',
   imports: [
     ActionsMenu,
+    CardGrid,
     LoadFailure,
+    LoadingState,
     Moments,
+    MoneyPipe,
+    OrderLabel,
+    OrderTile,
+    OrderTitlePipe,
     PageLayout,
+    RecordHeading,
     SalesContractPageFacts,
-    SalesContractPageHeading,
-    SalesContractPageRelated,
-    SalesContractPageSkeleton,
     SalesContractPageStory,
     Slot,
     TextPipe,
@@ -41,6 +53,10 @@ import { SalesContractPageStory } from '../sales-contract-page-story/sales-contr
     h2 {
       margin: 0 0 calc(var(--space) * 4);
       font: 600 1.25rem / 1.3 var(--font-heading);
+    }
+    .amount {
+      margin: 0;
+      font: 600 1.5rem / 1.3 var(--font-heading);
     }
   `,
 })

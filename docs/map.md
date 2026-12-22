@@ -37,53 +37,53 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 | Piece                                                       | Part of              | Domains |   Pages | Widgets | Libraries | Components |
 | ----------------------------------------------------------- | -------------------- | ------: | ------: | ------: | --------: | ---------: |
-| [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      20 |        76 |        187 |
-| [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        170 |
-| [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        194 |
-| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        90 |        225 |
-| [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        83 |        197 |
-| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        287 |
-| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        80 |        134 |
-| [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |        120 |
-| [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        34 |         74 |
-| [`services`](#services)                                     | For everyone         |       8 |      19 |       9 |        67 |        178 |
-| [`account`](#account)                                       | For everyone         |      10 |      24 |       9 |        73 |        212 |
-| [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        152 |
-| [`community`](#community)                                   | For everyone         |       3 |       8 |       3 |        23 |         75 |
+| [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      20 |        66 |        109 |
+| [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        73 |         96 |
+| [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        78 |        116 |
+| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        78 |        117 |
+| [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        74 |        103 |
+| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |        90 |        144 |
+| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        67 |         60 |
+| [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        35 |         62 |
+| [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        29 |         38 |
+| [`services`](#services)                                     | For everyone         |       8 |      19 |       9 |        61 |         96 |
+| [`account`](#account)                                       | For everyone         |      10 |      24 |       9 |        64 |        112 |
+| [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        51 |         80 |
+| [`community`](#community)                                   | For everyone         |       3 |       8 |       3 |        20 |         36 |
 | [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      55 |        85 |         84 |
-| [`product`](#product)                                       | For everyone         |      25 |      31 |      90 |       150 |        345 |
-| [`content`](#content)                                       | Running the company  |      10 |      26 |       6 |        73 |        233 |
-| [`marketing`](#marketing)                                   | Running the company  |       8 |      22 |       5 |        59 |        196 |
-| [`company-site`](#company-site)                             | For everyone         |       7 |      19 |       5 |        52 |        166 |
-| [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        56 |        176 |
-| [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        42 |        130 |
-| [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        53 |        161 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      49 |      18 |       151 |        454 |
-| [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        63 |        100 |
-| [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        90 |        264 |
-| [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        40 |        103 |
+| [`product`](#product)                                       | For everyone         |      25 |      31 |      90 |       150 |        262 |
+| [`content`](#content)                                       | Running the company  |      10 |      26 |       6 |        63 |        119 |
+| [`marketing`](#marketing)                                   | Running the company  |       8 |      22 |       5 |        51 |         99 |
+| [`company-site`](#company-site)                             | For everyone         |       7 |      19 |      13 |        49 |         91 |
+| [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        48 |         84 |
+| [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        36 |         63 |
+| [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        45 |         87 |
+| [`studio`](#studio)                                         | Running a market     |      21 |      49 |      18 |       138 |        239 |
+| [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        52 |         40 |
+| [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        76 |        115 |
+| [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        34 |         46 |
 | [Entities](connections.md#entities)                         |                      |      48 |         |         |       238 |        187 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       109 |            |
-| [Core](core.md)                                             |                      |      36 |         |         |       119 |        116 |
+| [Core](core.md)                                             |                      |      36 |         |         |       119 |        120 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
-| [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
+| [Layouts](layouts.md)                                       |                      |       8 |         |         |        61 |        122 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        88 |        264 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |         6 |            |
-| **Total**                                                   |                      | **404** | **473** | **406** | **2,502** |  **5,560** |
+| **Total**                                                   |                      | **404** | **473** | **414** | **2,298** |  **3,447** |
 
-These libraries import each other 28,471 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 27,509 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       453 | A page opened by a route, or a few that always change together                   |
-| `widget`      |       406 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       496 | Presentational components                                                        |
-| `data-access` |       318 | State and API calls                                                              |
-| `testing`     |       310 | Fakes and sample data for the tests of other libraries                           |
+| `feature`     |       450 | A page opened by a route, or a few that always change together                   |
+| `widget`      |       414 | A self-contained piece that a layout can place on any page                       |
+| `ui`          |       289 | Presentational components                                                        |
+| `data-access` |       316 | State and API calls                                                              |
+| `testing`     |       308 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
-| `util`        |       114 | Types and plain functions                                                        |
+| `util`        |       116 | Types and plain functions                                                        |
 | `server`      |       114 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        53 | What the app needs from a source, as an interface                                |
 
@@ -804,9 +804,10 @@ flowchart LR
   company-site(["<b>company-site</b>"])
   company-site --- company-site_home["<b>home</b>"]
   company-site_home --- company-site_home_pages["company home"]:::pages
-  company-site_home_pages --- company-site_home_widgets["company in numbers"]:::widgets
+  company-site_home_pages --- company-site_home_widgets["opening<br/>what we do<br/>company in numbers<br/>ways on"]:::widgets
   company-site --- company-site_about["<b>about</b>"]
   company-site_about --- company-site_about_pages["about us<br/>our history<br/>leadership"]:::pages
+  company-site_about_pages --- company-site_about_widgets["principles<br/>where the money goes<br/>milestones<br/>leadership team<br/>who decides what"]:::widgets
   company-site --- company-site_press["<b>press</b>"]
   company-site_press --- company-site_press_pages["press room<br/>press release<br/>press pictures"]:::pages
   company-site_press_pages --- company-site_press_widgets["latest press releases"]:::widgets

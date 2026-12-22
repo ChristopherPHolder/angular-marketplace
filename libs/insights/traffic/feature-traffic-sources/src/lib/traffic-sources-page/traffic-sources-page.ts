@@ -11,17 +11,16 @@ import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Permissions } from '@marketplace/core/permissions/util';
 import { describePage } from '@marketplace/core/seo/data-access';
-import { ListEmpty } from '@marketplace/core/tables/ui';
+import { ListEmpty, ListToolbar } from '@marketplace/core/tables/ui';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { TrafficStore } from '@marketplace/insights/traffic/data-access';
 import {
   TrafficSourcesRow,
   readTrafficSourcesRows,
 } from '../read-traffic-sources';
 import { TrafficSourcesPageTable } from '../traffic-sources-page-table/traffic-sources-page-table';
-import { TrafficSourcesPageToolbar } from '../traffic-sources-page-toolbar/traffic-sources-page-toolbar';
 
 /** Where your visitors come from. */
 @Component({
@@ -31,14 +30,13 @@ import { TrafficSourcesPageToolbar } from '../traffic-sources-page-toolbar/traff
     Button,
     ErrorMessage,
     ListEmpty,
+    ListToolbar,
+    LoadingState,
     PageHeading,
     PageLayout,
-    Skeleton,
-    SkeletonGroup,
     Slot,
     TextPipe,
     TrafficSourcesPageTable,
-    TrafficSourcesPageToolbar,
   ],
   templateUrl: './traffic-sources-page.html',
   styles: `

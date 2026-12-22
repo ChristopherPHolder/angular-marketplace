@@ -1,0 +1,32 @@
+nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: calc(var(--space) * 3);
+}
+
+a {
+  display: grid;
+  align-content: start;
+  gap: var(--space);
+  padding: calc(var(--space) * 4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--color-primary);
+    }
+  }
+}
+
+span {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}

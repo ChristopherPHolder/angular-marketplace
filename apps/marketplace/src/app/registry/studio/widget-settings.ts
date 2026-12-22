@@ -145,6 +145,42 @@ export const widgetSettings: Readonly<
     import('@marketplace/product/checklists/widget-requirements').then(
       (m) => m.requirementsSettings,
     ),
+  'company-site/home/opening': () =>
+    import('@marketplace/company-site/home/widget-opening').then(
+      (m) => m.openingSettings,
+    ),
+  'company-site/home/what-we-do': () =>
+    import('@marketplace/company-site/home/widget-what-we-do').then(
+      (m) => m.whatWeDoSettings,
+    ),
+  'company-site/home/company-in-numbers': () =>
+    import('@marketplace/company-site/home/widget-company-in-numbers').then(
+      (m) => m.companyInNumbersSettings,
+    ),
+  'company-site/home/ways-on': () =>
+    import('@marketplace/company-site/home/widget-ways-on').then(
+      (m) => m.waysOnSettings,
+    ),
+  'company-site/about/principles': () =>
+    import('@marketplace/company-site/about/widget-principles').then(
+      (m) => m.principlesSettings,
+    ),
+  'company-site/about/where-the-money-goes': () =>
+    import('@marketplace/company-site/about/widget-where-the-money-goes').then(
+      (m) => m.whereTheMoneyGoesSettings,
+    ),
+  'company-site/about/milestones': () =>
+    import('@marketplace/company-site/about/widget-milestones').then(
+      (m) => m.milestonesSettings,
+    ),
+  'company-site/about/leadership-team': () =>
+    import('@marketplace/company-site/about/widget-leadership-team').then(
+      (m) => m.leadershipTeamSettings,
+    ),
+  'company-site/about/who-decides-what': () =>
+    import('@marketplace/company-site/about/widget-who-decides-what').then(
+      (m) => m.whoDecidesWhatSettings,
+    ),
   'studio/themes/theme-preview': () =>
     import('@marketplace/studio/themes/widget-theme-preview').then(
       (m) => m.themePreviewSettings,

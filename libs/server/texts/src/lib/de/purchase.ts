@@ -290,4 +290,6 @@ export const purchase: Words = {
   '{answer} isn’t one of ours. They start with GC and have ten signs':
     '{answer} ist keiner von unseren. Sie beginnen mit GC und haben zehn Zeichen',
   '{count} things': '{count} Artikel',
+  'The seller has your offer for {what}':
+    'Ihr Preisvorschlag für {what} liegt beim Anbieter',
 };

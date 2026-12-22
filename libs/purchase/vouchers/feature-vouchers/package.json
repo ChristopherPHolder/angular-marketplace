@@ -9,11 +9,10 @@
     "@marketplace/core/navigation/data-access": "0.0.1",
     "@marketplace/core/seo/data-access": "0.0.1",
     "@marketplace/core/tables/ui": "0.0.1",
-    "@marketplace/design-system/button": "0.0.1",
-    "@marketplace/design-system/select": "0.0.1",
+    "@marketplace/core/tables/util": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/entities/promotion/model": "0.0.1",
     "@marketplace/entities/promotion/ui": "0.0.1",
-    "@marketplace/interactions/applying-filters": "0.0.1",
     "@marketplace/purchase/vouchers/data-access": "0.0.1"
   },
   "sideEffects": false,

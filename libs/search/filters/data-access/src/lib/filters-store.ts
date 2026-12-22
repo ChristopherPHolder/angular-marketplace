@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import {
   CategoryLoader,
   CategoryRepository,
@@ -24,11 +24,8 @@ export class FiltersStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Category> | undefined> {
-    return this.categoriesLoader.list(() => {
-      this.version();
-      const asked = request();
-      return asked && { ...asked };
-    });
+    const found = this.categoriesLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Category | undefined> {

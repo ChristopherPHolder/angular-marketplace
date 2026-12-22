@@ -5,9 +5,12 @@
       intro="The cards and accounts you can pay with."
     />
     @if (kept.hasValue()) {
-      <purchase-payment-methods-page-toolbar
-        [(words)]="words"
-        [count]="shown().length"
+      <core-list-toolbar
+        searchLabel="Search in this list"
+        live
+        [total]="shown().length"
+        [text]="words()"
+        (textChange)="words.set($event)"
       />
       @if (keeping.problem(); as problem) {
         <ds-alert tone="danger">{{ problem | text }}</ds-alert>
@@ -48,9 +51,7 @@
         (retry)="kept.reload()"
       />
     } @else {
-      <ds-skeleton-group [label]="'Loading' | text">
-        <ds-skeleton shape="block" height="12rem" />
-      </ds-skeleton-group>
+      <ds-loading-state like="table" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>

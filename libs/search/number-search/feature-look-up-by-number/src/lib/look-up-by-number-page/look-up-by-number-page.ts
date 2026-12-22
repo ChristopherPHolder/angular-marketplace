@@ -10,27 +10,7 @@ import { STEPS } from '../look-up-by-number-steps';
 @Component({
   selector: 'search-look-up-by-number-page',
   imports: [FormFlowView, FormSuccess, PageHeading, PageLayout, Slot],
-  template: `<core-page-layout
-    page="search/number-search/look-up-by-number"
-    [context]="{ listingId: listingId() ?? '' }"
-  >
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Look up by number"
-        intro="For a part number, a licence plate, an ISBN or an article number."
-      />
-      @if (flow.isDone()) {
-        <core-form-success heading="We found it." (again)="flow.startAgain()">
-        </core-form-success>
-      } @else {
-        <core-form-flow
-          [flow]="flow"
-          submitLabel="Look it up"
-          (sent)="send()"
-        />
-      }
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './look-up-by-number-page.html',
 })
 export class LookUpByNumberPage {
   private readonly store = inject(NumberSearchStore);

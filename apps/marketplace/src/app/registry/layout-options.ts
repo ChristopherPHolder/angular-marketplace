@@ -67,6 +67,8 @@ export const layoutOptions: Readonly<
     import('@marketplace/layouts/landing/link-hub').then(
       (m) => m.LINK_HUB_OPTIONS,
     ),
+  'landing/story': () =>
+    import('@marketplace/layouts/landing/story').then((m) => m.STORY_OPTIONS),
   'results/filters-beside': () =>
     import('@marketplace/layouts/results/filters-beside').then(
       (m) => m.FILTERS_BESIDE_OPTIONS,

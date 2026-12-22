@@ -287,4 +287,6 @@ export const purchase: Words = {
   '{answer} isn’t one of ours. They start with GC and have ten signs':
     '{answer} no es de las nuestras. Empiezan por GC y tienen diez caracteres',
   '{count} things': '{count} artículos',
+  'The seller has your offer for {what}':
+    'El vendedor ya tiene tu oferta por {what}',
 };

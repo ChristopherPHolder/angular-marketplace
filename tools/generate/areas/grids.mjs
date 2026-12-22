@@ -7,6 +7,29 @@
 export const gridView = ({ name }) =>
   name === 'listing' ? 'minimal-card' : 'card';
 
+/**
+ * The cards of these as a list, each leading to its page.
+ *
+ * @param items the expression for them
+ * @param more { link, row, view, below }: where they lead, how many there are when a
+ *   wide page should have them in one row, another view, and what stands under each
+ */
+export const cardGrid = (
+  entity,
+  items,
+  { link, row, view, below = '' } = {},
+) => {
+  const { name, variable, propertyName } = entity;
+  return `<core-card-grid${name === 'listing' ? ' small' : ''}${row ? ` [row]="${row}"` : ''}>
+  @for (${variable} of ${items}; track ${variable}.id) {
+    <li>
+      <entity-${name}-${view ?? gridView(entity)} [${propertyName}]="${variable}"${link ? ` [link]="'${link}/' + ${variable}.id"` : ''} />
+      ${below}
+    </li>
+  }
+</core-card-grid>`;
+};
+
 /** Two beside each other on the smallest phone, for the ones with a small view. */
 export const pairs = (least) =>
   `repeat(auto-fill, minmax(min(calc(50% - var(--space) * 1.5), ${least}), 1fr))`;

@@ -25,33 +25,7 @@ import { STEPS } from '../reserve-steps';
     Slot,
     TextPipe,
   ],
-  template: `<core-page-layout
-    page="purchase/reservations/reserve"
-    [context]="{ listingId: listingId() ?? '' }"
-  >
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Reserve"
-        intro="The seller holds it for you, and nobody else can buy it."
-      />
-      @if (flow.isDone()) {
-        <core-form-success
-          heading="It is held for you. We told the seller."
-          (again)="flow.startAgain()"
-        >
-          <a dsButton coreMarketLink="purchase/reservations/my-reservations">{{
-            'My reservations' | text
-          }}</a>
-        </core-form-success>
-      } @else {
-        <core-form-flow
-          [flow]="flow"
-          submitLabel="Reserve it"
-          (sent)="send()"
-        />
-      }
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './reserve-page.html',
 })
 export class ReservePage {
   private readonly store = inject(ReservationsStore);

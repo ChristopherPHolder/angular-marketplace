@@ -399,7 +399,7 @@ ${[
   'core/reporting/ui',
   'entities/order/data-access',
   'purchase/bag/data-access',
-  'listing/reviews/ui',
+  'listing/reviews/data-access',
   'listing/reviews/widget-rating-summary',
 ]
   .map((path) => `| \`${path}\` | ${number(countDependants(path))} |`)
@@ -568,7 +568,7 @@ await writeSection(
 | --- | --: | --- |
 | Pages | ${number(componentsIn(ofType('feature')))} | ${pages} pages, ${(componentsIn(ofType('feature')) / pages).toFixed(1)} parts each on average, depending on whether it is a list, a form or a detail page |
 | Widget designs | ${number(widgetDesigns)} | ${withChoice} of the ${widgets} widgets have several designs to choose from, the others have one |
-| Shared parts of domains | ${number(areaUi)} | 3 per domain |
+| Shared parts of domains | ${number(areaUi)} | What several pages and widgets of a domain show, where there is any |
 | Fields | ${uiIn('fields')} | ${map.fields.types.length} types, shown in ${map.fields.surfaces.length} places |
 | Layouts | ${uiIn('layouts')} | ${under('layouts')} frames, page templates and arrangements, each with a loading state |
 | Entities | ${uiIn('entities')} | ${map.entityViews.length} views each, and more where a page shows them |

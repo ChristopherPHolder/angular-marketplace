@@ -1,15 +1,24 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { EventsStore } from '@marketplace/discovery/events/data-access';
 import { guideTitle } from '@marketplace/entities/guide/model';
+import {
+  GuideLabel,
+  GuideTile,
+  GuideTitlePipe,
+} from '@marketplace/entities/guide/ui';
 import { EventPageFacts } from '../event-page-facts/event-page-facts';
-import { EventPageHeading } from '../event-page-heading/event-page-heading';
-import { EventPageRelated } from '../event-page-related/event-page-related';
-import { EventPageSkeleton } from '../event-page-skeleton/event-page-skeleton';
 import { EventPageStory } from '../event-page-story/event-page-story';
 
 /** When, where, and what to expect. */
@@ -17,16 +26,26 @@ import { EventPageStory } from '../event-page-story/event-page-story';
   selector: 'discovery-event-page',
   imports: [
     ActionsMenu,
+    CardGrid,
     EventPageFacts,
-    EventPageHeading,
-    EventPageRelated,
-    EventPageSkeleton,
     EventPageStory,
+    GuideLabel,
+    GuideTile,
+    GuideTitlePipe,
     LoadFailure,
+    LoadingState,
     PageLayout,
+    RecordHeading,
     Slot,
+    TextPipe,
   ],
   templateUrl: './event-page.html',
+  styles: `
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.25rem / 1.3 var(--font-heading);
+    }
+  `,
 })
 export class EventPage {
   private readonly store = inject(EventsStore);

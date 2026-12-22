@@ -3,9 +3,15 @@
     @let shown = offer.value();
 
     <ng-template coreSlot="summary">
-      <purchase-offer-page-heading [offer]="shown">
-        <purchase-offers-next-steps
-          [statuses]="steps()"
+      <core-record-heading
+        [heading]="shown | offerTitle"
+        back="purchase/offers/my-offers"
+        backLabel="My offers"
+      >
+        <entity-offer-label state [offer]="shown" />
+        <entity-offer-highlight summary [offer]="shown" />
+        <core-next-steps
+          [steps]="steps()"
           [busy]="moving.isBusy()"
           (chosen)="move($event)"
         />
@@ -13,7 +19,7 @@
           [actions]="actions"
           [params]="{ offerId: shown.id }"
         />
-      </purchase-offer-page-heading>
+      </core-record-heading>
       @if (moving.problem(); as problem) {
         <ds-alert tone="danger">{{ problem | text }}</ds-alert>
       }
@@ -29,7 +35,19 @@
       <purchase-offer-page-facts [offer]="shown" />
     </ng-template>
     <ng-template coreSlot="related" use="default">
-      <purchase-offer-page-related [items]="others()" />
+      @if (others().length) {
+        <h2>{{ 'Listings' | text }}</h2>
+        <core-card-grid small [row]="4">
+          @for (listing of others(); track listing.id) {
+            <li>
+              <entity-listing-minimal-card
+                [listing]="listing"
+                [link]="'listing/details/' + listing.id"
+              />
+            </li>
+          }
+        </core-card-grid>
+      }
     </ng-template>
   } @else if (offer.error()) {
     <ng-template coreSlot="main" use="alone">
@@ -37,7 +55,7 @@
     </ng-template>
   } @else {
     <ng-template coreSlot="summary">
-      <purchase-offer-page-skeleton />
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
     </ng-template>
   }
 </core-page-layout>

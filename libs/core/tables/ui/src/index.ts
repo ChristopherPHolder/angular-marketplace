@@ -5,3 +5,5 @@ export * from './lib/list-empty/list-empty';
 export * from './lib/list-pages/list-pages';
 export * from './lib/list-toolbar/list-toolbar';
 export * from './lib/sorted-by/sorted-by';
+export * from './lib/list-filters/list-filters';
+export * from './lib/range-filter/range-filter';

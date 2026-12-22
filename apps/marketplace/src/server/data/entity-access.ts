@@ -89,7 +89,8 @@ export class EntityAccess {
     if (this.isStaff) return;
     const { isMaker, isSeller } = await this.sidesOf(item);
     if (!isMaker && !isSeller) {
-      this.checkPartly(changes);
+      if (this.isGiven(item)) this.checkGiven(changes);
+      else this.checkPartly(changes);
       return;
     }
     this.checkApproval(String(item['status']), changes);
@@ -206,6 +207,23 @@ export class EntityAccess {
     );
   }
 
+  /** Whoever something was given to works on it, and can't turn it into something else. */
+  private checkGiven(changes: Body): void {
+    const { changes: own = {} } = this.rules.givenTo ?? {};
+    const names = Object.keys(changes);
+    const isAllowed = names.every((name) => {
+      const values = own[name] ?? [];
+      return values === 'any' || values.includes(String(changes[name]));
+    });
+    if (!names.length || !isAllowed) refuse();
+  }
+
+  private isGiven(item: Item): boolean {
+    const { givenTo } = this.rules;
+    const { user } = this.visitor;
+    return Boolean(givenTo && user && item[givenTo.field] === user.id);
+  }
+
   /** Nothing at all, as when something is removed, takes more than a part. */
   private checkPartly(changes: Body): void {
     const names = Object.keys(changes);
@@ -244,7 +262,8 @@ export class EntityAccess {
       (order ? sells(order, 'sellerId') : false) ||
       (listing ? sells(listing, 'sellerId') : false);
     const isBuyer = order ? order['buyerId'] === user.id : false;
-    return { isMaker, isSeller, canRead: isMaker || isSeller || isBuyer };
+    const canRead = isMaker || isSeller || isBuyer || this.isGiven(item);
+    return { isMaker, isSeller, canRead };
   }
 
   private async isHiddenWithSeller(item: Item): Promise<boolean> {

@@ -7,7 +7,12 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Reports } from '@marketplace/core/reporting/data-access';
 import {
@@ -45,11 +50,8 @@ export class TrafficStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Metric> | undefined> {
-    return this.metricsLoader.list(() => {
-      this.version();
-      const asked = request();
-      return asked && { ...asked };
-    });
+    const found = this.metricsLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Metric | undefined> {

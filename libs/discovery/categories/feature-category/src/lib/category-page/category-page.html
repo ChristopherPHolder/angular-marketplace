@@ -6,16 +6,38 @@
     @let shown = category.value();
 
     <ng-template coreSlot="summary">
-      <discovery-category-page-heading [category]="shown">
+      <core-record-heading
+        [heading]="shown | categoryTitle"
+        back="discovery/categories"
+        backLabel="All categories"
+        [cover]="shown.picture"
+      >
+        @if (shown.status !== 'visible') {
+          <entity-category-label state [category]="shown" />
+        }
+        <entity-category-highlight summary [category]="shown" />
+
         <core-actions-menu [params]="{ categoryId: shown.id }" />
-      </discovery-category-page-heading>
+      </core-record-heading>
     </ng-template>
     <ng-template coreSlot="main" use="default">
       <discovery-category-page-story [category]="shown" />
     </ng-template>
 
     <ng-template coreSlot="related" use="default">
-      <discovery-category-page-related [items]="others()" />
+      @if (others().length) {
+        <h2>{{ 'More categories' | text }}</h2>
+        <core-card-grid [row]="4">
+          @for (category of others(); track category.id) {
+            <li>
+              <entity-category-tile
+                [category]="category"
+                [link]="'discovery/categories/category/' + category.id"
+              />
+            </li>
+          }
+        </core-card-grid>
+      }
     </ng-template>
   } @else if (category.error()) {
     <ng-template coreSlot="main" use="alone">
@@ -26,7 +48,7 @@
     </ng-template>
   } @else {
     <ng-template coreSlot="summary">
-      <discovery-category-page-skeleton />
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
     </ng-template>
   }
 </core-page-layout>

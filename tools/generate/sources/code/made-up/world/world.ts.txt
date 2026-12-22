@@ -5,6 +5,7 @@ import type { Money } from '@marketplace/toolkit/money';
 import { draw } from './artwork';
 import { attributeValue } from './attribute-values';
 import { Chance } from './chance';
+import { CompanyKind, CompanyWorld, isCompanyKind, makeCompany } from './company';
 import { describe } from './descriptions';
 import { MADE_UP_FORMS, formAbout } from './form-about';
 import { Goods, Per, goodsOf, roundPrice } from './goods';
@@ -109,13 +110,15 @@ export interface World {
   readonly venues: VenueWorld;
   /** What visitors can fill in. */
   readonly forms: readonly NamedThing[];
+  /** Behind the shop. Made when somebody first asks: most markets never do. */
+  readonly company: CompanyWorld;
   /** Somebody to write or buy something. The buyer to sign in as is chosen often. */
   somebody(chance: Chance): WorldPerson;
   nameOf(kind: WorldKind, id: string): string | undefined;
 }
 export type WorldKind =
   | 'user' | 'address' | 'seller' | 'category' | 'listing' | 'order' | 'client'
-  | 'market' | 'promotion' | 'conversation' | 'form' | VenueKind;
+  | 'market' | 'promotion' | 'conversation' | 'form' | CompanyKind | VenueKind;
 
 const DAY = 86_400_000;
 const FALLBACK: ListingType = { label: 'Item', attributes: [] };
@@ -178,18 +181,24 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
     conversation: named(world.conversations),
     form: named(world.forms),
   };
+  let company: CompanyWorld | undefined;
+  const behindTheShop = () => (company ??= makeCompany(world, market.market));
   let venues: VenueWorld | undefined;
   const halls = () => (venues ??= makeVenues(people, market.market, market.currency, now));
   return {
     ...world,
     somebody,
+    get company() {
+      return behindTheShop();
+    },
     get venues() {
       return halls();
     },
     nameOf: (kind, id) => {
       const whole = id.includes(':') ? id : `demo:${id}`;
       const known = names[kind];
-      return known ? known.get(whole) : halls().nameOf(kind as VenueKind, whole);
+      if (known) return known.get(whole);
+      return isCompanyKind(kind) ? behindTheShop().nameOf(kind, whole) : halls().nameOf(kind as VenueKind, whole);
     },
   };
 }
@@ -203,7 +212,7 @@ function makePeople(): readonly WorldPerson[] {
       id: idOf(number),
       name,
       email: `${slug(name).replace('-', '.')}@mail.invalid`,
-      role: number === 3 || number % 27 === 0 ? 'staff' : number === 2 || (number > 4 && number < 64) ? 'seller' : 'member',
+      role: number === 3 || number % 27 === 0 || (number > 65 && number < 78) ? 'staff' : number === 2 || (number > 4 && number < 64) ? 'seller' : 'member',
       city: CITIES[number % CITIES.length],
       addressId: idOf(number),
     };

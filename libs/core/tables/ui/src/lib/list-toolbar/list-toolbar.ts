@@ -1,4 +1,10 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
+import {
+  Component,
+  booleanAttribute,
+  input,
+  linkedSignal,
+  output,
+} from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { SearchField } from '@marketplace/design-system/search-field';
 import { Select } from '@marketplace/design-system/select';
@@ -22,9 +28,12 @@ export interface ListOrder {
 export class ListToolbar {
   /** Such as `Search in questions`. */
   readonly searchLabel = input.required<string>();
-  readonly orders = input.required<readonly ListOrder[]>();
+  /** Not asked for when there is only one. */
+  readonly orders = input<readonly ListOrder[]>([]);
   readonly text = input('');
   readonly sort = input('');
+  /** For a list that is here already: it narrows down while somebody types. */
+  readonly live = input(false, { transform: booleanAttribute });
   /** Unknown while the list loads. */
   readonly total = input<number>();
 
@@ -37,6 +46,6 @@ export class ListToolbar {
 
   protected type(text: string): void {
     this.typed.set(text);
-    if (!text) this.textChange.emit('');
+    if (!text || this.live()) this.textChange.emit(text);
   }
 }

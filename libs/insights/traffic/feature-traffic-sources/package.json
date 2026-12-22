@@ -14,7 +14,6 @@
     "@marketplace/design-system/alert": "0.0.1",
     "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",
-    "@marketplace/design-system/search-field": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/design-system/table": "0.0.1",
     "@marketplace/insights/traffic/data-access": "0.0.1"

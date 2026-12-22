@@ -9,7 +9,7 @@
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/seo/data-access": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
-    "@marketplace/entities/media-asset/model": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/entities/media-asset/ui": "0.0.1",
     "@marketplace/listing/media/data-access": "0.0.1"
   },

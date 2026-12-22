@@ -4,6 +4,8 @@
       heading="Search alert"
       intro="Choose how soon you want to hear about new matches."
     />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
     @if (kept.hasValue()) {
       @if (flow.isDone()) {
         <ds-alert tone="success">{{ 'We let you know.' | text }}</ds-alert>
@@ -20,9 +22,7 @@
         (retry)="kept.reload()"
       />
     } @else {
-      <ds-skeleton-group [label]="'Loading' | text">
-        <ds-skeleton shape="block" height="25rem" />
-      </ds-skeleton-group>
+      <ds-loading-state like="form" [count]="5" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>

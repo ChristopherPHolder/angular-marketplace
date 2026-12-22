@@ -92,6 +92,11 @@ export const layouts: readonly LayoutDefinition[] = [
     load: () => import('./layouts/landing/link-hub').then((m) => m.LinkHub),
   },
   {
+    kind: 'landing',
+    name: 'story',
+    load: () => import('./layouts/landing/story').then((m) => m.Story),
+  },
+  {
     kind: 'results',
     name: 'filters-beside',
     load: () =>

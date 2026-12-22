@@ -1,16 +1,29 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
-import { listingTitle } from '@marketplace/entities/listing/model';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import {
+  listingPrice,
+  listingTitle,
+} from '@marketplace/entities/listing/model';
+import {
+  ListingLabel,
+  ListingMinimalCard,
+  ListingTitlePipe,
+} from '@marketplace/entities/listing/ui';
+import { PriceLabel } from '@marketplace/entities/price/ui';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { ListingPreviewPageFacts } from '../listing-preview-page-facts/listing-preview-page-facts';
-import { ListingPreviewPageHeading } from '../listing-preview-page-heading/listing-preview-page-heading';
 import { ListingPreviewPageMedia } from '../listing-preview-page-media/listing-preview-page-media';
-import { ListingPreviewPageRelated } from '../listing-preview-page-related/listing-preview-page-related';
-import { ListingPreviewPageSkeleton } from '../listing-preview-page-skeleton/listing-preview-page-skeleton';
 import { ListingPreviewPageStory } from '../listing-preview-page-story/listing-preview-page-story';
 
 /** This is how it looks once it is published. */
@@ -18,17 +31,32 @@ import { ListingPreviewPageStory } from '../listing-preview-page-story/listing-p
   selector: 'listing-listing-preview-page',
   imports: [
     ActionsMenu,
+    CardGrid,
+    ListingLabel,
+    ListingMinimalCard,
     ListingPreviewPageFacts,
-    ListingPreviewPageHeading,
     ListingPreviewPageMedia,
-    ListingPreviewPageRelated,
-    ListingPreviewPageSkeleton,
     ListingPreviewPageStory,
+    ListingTitlePipe,
     LoadFailure,
+    LoadingState,
     PageLayout,
+    PriceLabel,
+    RecordHeading,
     Slot,
+    TextPipe,
   ],
   templateUrl: './listing-preview-page.html',
+  styles: `
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.25rem / 1.3 var(--font-heading);
+    }
+    .amount {
+      margin: 0;
+      font: 600 1.5rem / 1.3 var(--font-heading);
+    }
+  `,
 })
 export class ListingPreviewPage {
   private readonly store = inject(DetailsStore);
@@ -41,6 +69,11 @@ export class ListingPreviewPage {
       ? this.around.value().items.filter(({ id }) => id !== this.id())
       : [],
   );
+  protected readonly price = computed(() => {
+    return this.listing.hasValue()
+      ? listingPrice(this.listing.value())
+      : undefined;
+  });
 
   constructor() {
     describePage(() => {

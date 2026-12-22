@@ -11,6 +11,7 @@ import {
   SPLITS,
   TOPICS,
   createVerb,
+  stepOf,
 } from './topics.mjs';
 
 export { createVerb };
@@ -69,10 +70,6 @@ function pushOf({ name, when, text, value, tone, action }, subject) {
     : push;
 }
 
-/** Until every list asks `canRemove`, only buyers go without. */
-const removes = ({ canRemove, canChooseSeveral }) =>
-  canRemove || canChooseSeveral;
-
 function storeParts(domain) {
   const { main, others, storeName, uses, verbs, asks, keeps, hears, area } =
     domain;
@@ -85,7 +82,7 @@ function storeParts(domain) {
   const fields = [];
   const methods = [];
   const before = [];
-  const mayRemove = removes(domain);
+  const mayRemove = domain.canRemove;
   const isNotifying = topics.length > 0 || hears.length > 0;
 
   for (const entity of [main, ...others].filter(Boolean)) {
@@ -112,17 +109,27 @@ function storeParts(domain) {
 
   if (main) {
     const { typeName, variable } = main;
-    const refreshes = [
-      ...hears.map((topic) => `this.notifications.about('${topic}')();`),
-    ];
+    const refreshes = hears.map(
+      (topic) => `this.notifications.about('${topic}')();`,
+    );
     fields.push('private readonly version = signal(0);');
     methods.push(`/** ${main.labelMany}, a page at a time. Loads again when something changed here${hears.length ? ', or when others say so' : ''}, and nothing while there is no request. */
   list(request: () => ListRequest | undefined = () => ({})): ResourceRef<Page<${typeName}> | undefined> {
-    return this.${many(main)}Loader.list(() => {
-      this.version();
-      ${refreshes.join('\n      ')}
+    const found = this.${many(main)}Loader.list(${
+      sideOf(domain.areaName, main)
+        ? `() => {
       const asked = request();
       return asked && ${asking(domain, main)};
+    }`
+        : 'request'
+    });
+    return reloadOn(found, ${
+      refreshes.length
+        ? `() => {
+      this.version();
+      ${refreshes.join('\n      ')}
+    }`
+        : 'this.version'
     });
   }
 
@@ -139,10 +146,13 @@ function storeParts(domain) {
       const allowed = verbs.length ? verbs : [];
       if (allowed.length) {
         before.push(`/** What can be done here. Others may do more elsewhere. */
-const ALLOWED: readonly ${typeName}Status[] = [${allowed.map((one) => `'${one}'`).join(', ')}];`);
+const STEPS: readonly NextStep<${typeName}Status>[] = [
+  ${allowed.map(stepOf).join(',\n  ')},
+];`);
         methods.push(`/** What can be done with this one now. */
-  steps(${variable}: ${typeName}): readonly ${typeName}Status[] {
-    return next${typeName}Statuses(${variable}).filter((status) => ALLOWED.includes(status));
+  steps(${variable}: ${typeName}): readonly NextStep<${typeName}Status>[] {
+    const next = next${typeName}Statuses(${variable});
+    return STEPS.filter(({ value }) => next.includes(value));
   }
 
   async move(${variable}: ${typeName}, status: ${typeName}Status): Promise<${typeName}> {
@@ -335,7 +345,7 @@ function storeSpec(domain, topics) {
         next.some((one) => verbs.includes(one)) && value,
     );
     const to = from?.next.find((one) => verbs.includes(one));
-    if (removes(domain))
+    if (domain.canRemove)
       tests.push(`it('lists again after something was removed', async () => {
     const { store, ${variable}Fake } = createStore();
     ${variable}Fake.set${manyName}(${main.propertyName}Mother.list(3));
@@ -355,7 +365,7 @@ function storeSpec(domain, topics) {
       tests.push(`it('offers only the steps that make sense now', () => {
     const { store } = createStore();
 
-    expect(store.steps(${main.propertyName}Mother.build({ status: '${from.value}' }))).toContain('${to}');
+    expect(store.steps(${main.propertyName}Mother.build({ status: '${from.value}' }))).toContainEqual(${stepOf(to).replace(' }', ' }')});
     ${forbidden ? `expect(store.steps(${main.propertyName}Mother.build({ status: '${forbidden.value}' }))).toEqual([]);` : ''}
   });`);
       tests.push(`it('takes a step${topic ? ' and tells others' : ''}', async () => {

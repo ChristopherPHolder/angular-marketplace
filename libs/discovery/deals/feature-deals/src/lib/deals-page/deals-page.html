@@ -33,10 +33,18 @@
           [filters]="filters()"
           (filtersChange)="show($event)"
         />
-        <discovery-deals-page-cards
-          [items]="result.items"
-          [attr.aria-busy]="search.isLoading()"
-        />
+        <div class="results" [attr.aria-busy]="search.isLoading()">
+          <core-card-grid small>
+            @for (listing of result.items; track listing.id) {
+              <li>
+                <entity-listing-minimal-card
+                  [listing]="listing"
+                  [link]="'listing/details/' + listing.id"
+                />
+              </li>
+            }
+          </core-card-grid>
+        </div>
         <core-list-pages
           [count]="search.pages()"
           [page]="search.query().page"
@@ -51,7 +59,7 @@
         />
       }
     } @else {
-      <entity-listing-skeleton like="card" [count]="8" />
+      <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>

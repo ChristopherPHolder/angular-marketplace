@@ -6,8 +6,9 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import { Notifications } from '@marketplace/core/notifications/util';
+import { NextStep } from '@marketplace/core/processes/util';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
@@ -22,11 +23,11 @@ import {
 } from '@marketplace/entities/offer/model';
 
 /** What can be done here. Others may do more elsewhere. */
-const ALLOWED: readonly OfferStatus[] = [
-  'countered',
-  'accepted',
-  'declined',
-  'withdrawn',
+const STEPS: readonly NextStep<OfferStatus>[] = [
+  { value: 'countered', label: 'Ask for more' },
+  { value: 'accepted', label: 'Accept' },
+  { value: 'declined', label: 'Decline', isFinal: true },
+  { value: 'withdrawn', label: 'Withdraw', isFinal: true },
 ];
 
 /** Agreeing on a price. */
@@ -42,11 +43,13 @@ export class OffersStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Offer> | undefined> {
-    return this.offersLoader.list(() => {
+    const found = this.offersLoader.list(() => {
+      const asked = request();
+      return asked && { side: 'buying', ...asked };
+    });
+    return reloadOn(found, () => {
       this.version();
       this.notifications.about('offer.accepted')();
-      const asked = request();
-      return asked && { ...asked };
     });
   }
 
@@ -63,10 +66,9 @@ export class OffersStore {
   }
 
   /** What can be done with this one now. */
-  steps(offer: Offer): readonly OfferStatus[] {
-    return nextOfferStatuses(offer).filter((status) =>
-      ALLOWED.includes(status),
-    );
+  steps(offer: Offer): readonly NextStep<OfferStatus>[] {
+    const next = nextOfferStatuses(offer);
+    return STEPS.filter(({ value }) => next.includes(value));
   }
 
   async move(offer: Offer, status: OfferStatus): Promise<Offer> {
@@ -79,7 +81,7 @@ export class OffersStore {
     const created = await this.repository.create(draft);
     this.notifications.push({
       topic: 'offer.received',
-      text: 'New offer for {what}',
+      text: 'The seller has your offer for {what}',
       values: { what: created.listingName },
     });
     this.refresh();
