@@ -1,0 +1,31 @@
+{
+  "name": "insights-visibility-widget-visibility-tips",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/insights/visibility/widget-visibility-tips/src",
+  "prefix": "insights",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:insights", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/insights/visibility/widget-visibility-tips/ng-package.json",
+        "tsConfig": "libs/insights/visibility/widget-visibility-tips/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/insights/visibility/widget-visibility-tips/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
