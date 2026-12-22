@@ -12,12 +12,14 @@ import { Texts } from '@marketplace/core/localization/util';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Input } from '@marketplace/design-system/input';
 import { Select, SelectOption } from '@marketplace/design-system/select';
-import { Place, countryOptions, readPlace } from '../place';
+import { Coordinates } from '@marketplace/toolkit/geometry';
+import { Place, countryOptions, isSpot, pointIn, readPlace } from '../place';
+import { PointInput } from '../point-input/point-input';
 
 /** Place in the sell form. */
 @Component({
   selector: 'field-place-form-input',
-  imports: [FormField, Input, Select, TextPipe],
+  imports: [FormField, Input, PointInput, Select, TextPipe],
   templateUrl: './place-form-input.html',
   styles: `
     :host {
@@ -36,6 +38,11 @@ export class PlaceFormInput {
 
   private readonly texts = inject(Texts);
 
+  protected readonly isExact = computed(() =>
+    isSpot(this.attribute().settings),
+  );
+  protected readonly point = computed(() => pointIn(this.value()));
+
   /** Stays as it was typed for as long as it means the same. */
   protected readonly draft = linkedSignal<Place | undefined, Draft>({
     source: this.value,
@@ -52,6 +59,16 @@ export class PlaceFormInput {
   protected change(changes: Draft): void {
     this.draft.update((draft) => ({ ...draft, ...changes }));
     this.valueChange.emit(readDraftOf(this.draft()));
+  }
+
+  /** What the place is called stays as it was. */
+  protected place(point: Coordinates | undefined): void {
+    this.valueChange.emit(
+      readPlace({
+        ...this.value(),
+        ...(point ?? { latitude: undefined, longitude: undefined }),
+      }),
+    );
   }
 }
 

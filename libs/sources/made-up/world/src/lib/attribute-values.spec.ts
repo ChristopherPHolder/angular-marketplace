@@ -79,7 +79,11 @@ const SHAPES: readonly (readonly [
     {},
     { street: word, postcode: '1020', town: 'Eastmere', country: 'AT' },
   ],
-  ['coordinates', {}, { latitude: 44.12, longitude: -30.21 }],
+  [
+    'place',
+    { settings: { exact: true } },
+    { latitude: 44.12, longitude: -30.21 },
+  ],
   ['phone-number', {}, expect.stringMatching(/^\+447700900\d{3}$/)],
   ['email-address', {}, expect.stringMatching(/^\S+@mail\.invalid$/)],
   ['link', {}, { url: 'https://more.invalid/', label: 'Something' }],

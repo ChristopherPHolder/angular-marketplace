@@ -190,17 +190,16 @@ const MAKERS: Readonly<Record<string, Maker>> = {
   country: (_, attribute, { city }) => city.country,
   language: (chance) =>
     chance.some(['en', 'de', 'es', 'it'], chance.between(1, 2)),
-  place: (_, attribute, { city }) => ({
-    name: city.name,
-    country: city.country,
-  }),
+  place: (_, { settings }, { city }) =>
+    settings?.['exact']
+      ? city.coordinates
+      : { name: city.name, country: city.country },
   address: (chance, _, { city, language }) => ({
     street: streetName(chance.between(1, 90), language),
     postcode: city.postalCode,
     town: city.name,
     country: city.country,
   }),
-  coordinates: (_, attribute, { city }) => city.coordinates,
   'phone-number': (chance) => `+447700900${chance.between(100, 999)}`,
   'email-address': (chance) => `hello${chance.between(1, 80)}@mail.invalid`,
   link: (_, { label }) => ({ url: 'https://more.invalid/', label }),

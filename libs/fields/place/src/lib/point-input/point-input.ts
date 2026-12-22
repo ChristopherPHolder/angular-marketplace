@@ -12,13 +12,13 @@ import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { Input } from '@marketplace/design-system/input';
 import { Coordinates } from '@marketplace/toolkit/geometry';
-import { parseCoordinates, readCoordinates } from '../coordinates';
+import { parseCoordinates } from '../place';
 
-/** Coordinates in the sell form. */
+/** A spot on the map, the way people copy it, or where they are right now. */
 @Component({
-  selector: 'field-coordinates-form-input',
+  selector: 'field-point-input',
   imports: [Button, Icon, Input, TextPipe],
-  templateUrl: './coordinates-form-input.html',
+  templateUrl: './point-input.html',
   styles: `
     :host {
       display: block;
@@ -29,11 +29,9 @@ import { parseCoordinates, readCoordinates } from '../coordinates';
     }
   `,
 })
-export class CoordinatesFormInput {
+export class PointInput {
   readonly attribute = input.required<AttributeDefinition>();
-  readonly value = input<Coordinates | undefined, unknown>(undefined, {
-    transform: readCoordinates,
-  });
+  readonly value = input<Coordinates>();
   readonly valueChange = output<Coordinates | undefined>();
 
   /** Stays as it was typed for as long as it means the same. */

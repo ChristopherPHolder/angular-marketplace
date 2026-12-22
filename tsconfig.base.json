@@ -1315,9 +1315,6 @@
       ],
       "@marketplace/fields/colour": ["./libs/fields/colour/src/index.ts"],
       "@marketplace/fields/company": ["./libs/fields/company/src/index.ts"],
-      "@marketplace/fields/coordinates": [
-        "./libs/fields/coordinates/src/index.ts"
-      ],
       "@marketplace/fields/country": ["./libs/fields/country/src/index.ts"],
       "@marketplace/fields/date-range": [
         "./libs/fields/date-range/src/index.ts"

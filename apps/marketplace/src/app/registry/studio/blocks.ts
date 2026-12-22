@@ -2138,6 +2138,5 @@ export const blocks: Blocks = {
     { value: 'number-range', label: 'Number range' },
     { value: 'material-mix', label: 'Material mix' },
     { value: 'nutrition-table', label: 'Nutrition table' },
-    { value: 'coordinates', label: 'Coordinates' },
   ],
 };

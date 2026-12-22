@@ -862,37 +862,4 @@ export const fields: readonly FieldDefinition[] = [
         ),
     },
   },
-  {
-    type: 'coordinates',
-    load: {
-      display: () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesFilter,
-        ),
-      'form-input': () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesSettings,
-        ),
-    },
-  },
 ];
