@@ -7,7 +7,7 @@ export const STANDARD_USER_SORT = 'name';
 
 /** The words one is found by. */
 export function userWords(user: User): string {
-  return [user.name, user.email, user.city].filter(Boolean).join(' ');
+  return [user.name, user.city].filter(Boolean).join(' ');
 }
 
 /**
