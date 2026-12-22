@@ -104,6 +104,14 @@ main {
   .opener {
     display: none;
   }
+  /* At the foot of the column, so the header has all of its width. */
+  .fold {
+    position: absolute;
+    inset: auto calc(var(--space) * 2.5) calc(var(--space) * 2) auto;
+  }
+  .column:has(.fold) {
+    padding-block-end: 56px;
+  }
   .column {
     position: sticky;
     inset-block-start: 0;
