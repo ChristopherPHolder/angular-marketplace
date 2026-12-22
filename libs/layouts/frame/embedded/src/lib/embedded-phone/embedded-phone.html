@@ -1,26 +1,23 @@
 @if (slots()['header']; as header) {
-  <header><ng-container [ngTemplateOutlet]="header" /></header>
-}
-@if (slots()['navigation']; as navigation) {
-  @if (settings().menu === 'button') {
-    <details>
-      <summary>{{ 'Menu' | text }}</summary>
-      <nav [attr.aria-label]="'Main menu' | text">
-        <ng-container [ngTemplateOutlet]="navigation" />
-      </nav>
-    </details>
-  } @else {
-    <nav class="row" [attr.aria-label]="'Main menu' | text">
-      <ng-container [ngTemplateOutlet]="navigation" />
-    </nav>
-  }
-}
+<header><ng-container [ngTemplateOutlet]="header" /></header>
+} @if (slots()['navigation']; as navigation) { @if (settings().menu ===
+'button') {
+<details>
+  <summary>{{ 'Menu' | text }}</summary>
+  <nav [attr.aria-label]="'Main menu' | text">
+    <ng-container [ngTemplateOutlet]="navigation" />
+  </nav>
+</details>
+} @else {
+<nav class="row" [attr.aria-label]="'Main menu' | text">
+  <ng-container [ngTemplateOutlet]="navigation" />
+</nav>
+} }
 <main #content id="content" tabindex="-1">
   <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
 </main>
 @if (slots()['aside']; as aside) {
-  <aside><ng-container [ngTemplateOutlet]="aside" /></aside>
-}
-@if (slots()['footer']; as footer) {
-  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+<aside><ng-container [ngTemplateOutlet]="aside" /></aside>
+} @if (slots()['footer']; as footer) {
+<footer><ng-container [ngTemplateOutlet]="footer" /></footer>
 }

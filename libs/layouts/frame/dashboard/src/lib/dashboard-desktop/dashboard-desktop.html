@@ -1,46 +1,42 @@
 @if (slots()['header'] || slots()['navigation']) {
-  <a
-    class="skip"
-    href="#content"
-    (click)="$event.preventDefault(); content.focus()"
-    >{{ 'Skip to content' | text }}</a
-  >
-}
-@if (slots()['navigation']; as navigation) {
-  <nav [attr.aria-label]="'Main menu' | text">
-    <ng-container [ngTemplateOutlet]="navigation" />
-  </nav>
-}
-@if (slots()['header'] || slots()['aside']) {
-  <header>
-    @if (slots()['header']; as header) {
-      <div class="brand"><ng-container [ngTemplateOutlet]="header" /></div>
-    }
-    @if (slots()['aside']) {
-      <button
-        type="button"
-        aria-controls="panel"
-        [attr.aria-expanded]="asideOpen()"
-        [attr.aria-label]="
+<a
+  class="skip"
+  href="#content"
+  (click)="$event.preventDefault(); content.focus()"
+  >{{ 'Skip to content' | text }}</a
+>
+} @if (slots()['navigation']; as navigation) {
+<nav [attr.aria-label]="'Main menu' | text">
+  <ng-container [ngTemplateOutlet]="navigation" />
+</nav>
+} @if (slots()['header'] || slots()['aside']) {
+<header>
+  @if (slots()['header']; as header) {
+  <div class="brand"><ng-container [ngTemplateOutlet]="header" /></div>
+  } @if (slots()['aside']) {
+  <button
+    type="button"
+    aria-controls="panel"
+    [attr.aria-expanded]="asideOpen()"
+    [attr.aria-label]="
           (asideOpen() ? 'Close the panel' : 'Open the panel') | text
         "
-        (click)="asideOpen.set(!asideOpen())"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 5h16v14H4zM14 5v14" />
-        </svg>
-      </button>
-    }
-  </header>
+    (click)="asideOpen.set(!asideOpen())"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 5h16v14H4zM14 5v14" />
+    </svg>
+  </button>
+  }
+</header>
 }
 <main #content id="content" tabindex="-1">
   <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
 </main>
 @if (slots()['aside']; as aside) {
-  <aside id="panel" [hidden]="!asideOpen()">
-    <ng-container [ngTemplateOutlet]="aside" />
-  </aside>
-}
-@if (slots()['footer']; as footer) {
-  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+<aside id="panel" [hidden]="!asideOpen()">
+  <ng-container [ngTemplateOutlet]="aside" />
+</aside>
+} @if (slots()['footer']; as footer) {
+<footer><ng-container [ngTemplateOutlet]="footer" /></footer>
 }

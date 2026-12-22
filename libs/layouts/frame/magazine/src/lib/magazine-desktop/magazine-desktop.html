@@ -1,30 +1,28 @@
 @if (slots()['header'] || slots()['navigation']) {
-  <a
-    class="skip"
-    href="#content"
-    (click)="$event.preventDefault(); content.focus()"
-    >{{ 'Skip to content' | text }}</a
-  >
-}
-@if (slots()['header']; as header) {
-  <header><ng-container [ngTemplateOutlet]="header" /></header>
-}
-@if (slots()['navigation']; as navigation) {
-  <nav [attr.aria-label]="'Sections' | text">
-    <ng-container [ngTemplateOutlet]="navigation" />
-  </nav>
+<a
+  class="skip"
+  href="#content"
+  (click)="$event.preventDefault(); content.focus()"
+  >{{ 'Skip to content' | text }}</a
+>
+} @if (slots()['header']; as header) {
+<header><ng-container [ngTemplateOutlet]="header" /></header>
+} @if (slots()['navigation']; as navigation) {
+<nav [attr.aria-label]="'Sections' | text">
+  <ng-container [ngTemplateOutlet]="navigation" />
+</nav>
 }
 <div class="spread">
   <main #content id="content" tabindex="-1">
     <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
   </main>
   @if (slots()['aside']; as aside) {
-    <aside>
-      <h2>{{ settings().asideTitle | text }}</h2>
-      <ng-container [ngTemplateOutlet]="aside" />
-    </aside>
+  <aside>
+    <h2>{{ settings().asideTitle | text }}</h2>
+    <ng-container [ngTemplateOutlet]="aside" />
+  </aside>
   }
 </div>
 @if (slots()['footer']; as footer) {
-  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+<footer><ng-container [ngTemplateOutlet]="footer" /></footer>
 }

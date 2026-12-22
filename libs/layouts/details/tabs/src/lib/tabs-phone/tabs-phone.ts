@@ -51,6 +51,7 @@ export class TabsPhone {
     const tabs = this.tabs();
     const from = tabs.findIndex(({ slot }) => slot === this.open());
     const to = Math.min(tabs.length - 1, Math.max(0, from + by));
+    if (!tabs[to]) return;
     this.chosen.set(tabs[to].slot);
     if (focus) this.buttons()[to].nativeElement.focus();
   }

@@ -1,34 +1,29 @@
 @if (slots()['media'] || slots()['summary']) {
-  <div class="top">
-    @if (slots()['media']; as media) {
-      <section class="media">
-        <ng-container [ngTemplateOutlet]="media" />
-      </section>
-    }
-    @if (slots()['summary']; as summary) {
-      <section class="summary">
-        <ng-container [ngTemplateOutlet]="summary" />
-      </section>
-    }
-  </div>
-}
-@if (slots()['actions']; as actions) {
-  <div class="actions" role="group" [attr.aria-label]="'Actions' | text">
-    <ng-container [ngTemplateOutlet]="actions" />
-  </div>
-}
-@if (slots()['main']; as main) {
-  <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
-}
-@if (slots()['side']; as side) {
-  <details [open]="settings().unfolded">
-    <summary>{{ 'Good to know' | text }}</summary>
-    <ng-container [ngTemplateOutlet]="side" />
-  </details>
-}
-@if (slots()['related']; as related) {
-  <details [open]="settings().unfolded">
-    <summary>{{ 'Similar' | text }}</summary>
-    <ng-container [ngTemplateOutlet]="related" />
-  </details>
+<div class="top">
+  @if (slots()['media']; as media) {
+  <section class="media">
+    <ng-container [ngTemplateOutlet]="media" />
+  </section>
+  } @if (slots()['summary']; as summary) {
+  <section class="summary">
+    <ng-container [ngTemplateOutlet]="summary" />
+  </section>
+  }
+</div>
+} @if (slots()['actions']; as actions) {
+<div class="actions" role="group" [attr.aria-label]="'Actions' | text">
+  <ng-container [ngTemplateOutlet]="actions" />
+</div>
+} @if (slots()['main']; as main) {
+<section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+} @if (slots()['side']; as side) {
+<details [open]="settings().unfolded">
+  <summary>{{ 'Good to know' | text }}</summary>
+  <ng-container [ngTemplateOutlet]="side" />
+</details>
+} @if (slots()['related']; as related) {
+<details [open]="settings().unfolded">
+  <summary>{{ 'Similar' | text }}</summary>
+  <ng-container [ngTemplateOutlet]="related" />
+</details>
 }

@@ -1,19 +1,11 @@
 @if (slots()['hero']; as hero) {
-  <section class="who"><ng-container [ngTemplateOutlet]="hero" /></section>
-}
-@if (settings().extraFirst) {
-  @if (slots()['extra']; as extra) {
-    <section><ng-container [ngTemplateOutlet]="extra" /></section>
-  }
-}
-@if (slots()['main']; as main) {
-  <section class="links"><ng-container [ngTemplateOutlet]="main" /></section>
-}
-@if (!settings().extraFirst) {
-  @if (slots()['extra']; as extra) {
-    <section><ng-container [ngTemplateOutlet]="extra" /></section>
-  }
-}
-@if (slots()['footer']; as footer) {
-  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+<section class="who"><ng-container [ngTemplateOutlet]="hero" /></section>
+} @if (settings().extraFirst) { @if (slots()['extra']; as extra) {
+<section><ng-container [ngTemplateOutlet]="extra" /></section>
+} } @if (slots()['main']; as main) {
+<section class="links"><ng-container [ngTemplateOutlet]="main" /></section>
+} @if (!settings().extraFirst) { @if (slots()['extra']; as extra) {
+<section><ng-container [ngTemplateOutlet]="extra" /></section>
+} } @if (slots()['footer']; as footer) {
+<footer><ng-container [ngTemplateOutlet]="footer" /></footer>
 }

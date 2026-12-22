@@ -1,25 +1,22 @@
 @if (slots()['header'] || slots()['navigation']) {
-  <a
-    class="skip"
-    href="#content"
-    (click)="$event.preventDefault(); content.focus()"
-    >{{ 'Skip to content' | text }}</a
-  >
-}
-@if (slots()['header'] || slots()['footer']) {
-  <div class="top">
-    @if (slots()['header']; as header) {
-      <header><ng-container [ngTemplateOutlet]="header" /></header>
-    }
-    @if (slots()['footer']; as footer) {
-      <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
-    }
-  </div>
-}
-@if (slots()['navigation']; as navigation) {
-  <nav [attr.aria-label]="'Main menu' | text">
-    <ng-container [ngTemplateOutlet]="navigation" />
-  </nav>
+<a
+  class="skip"
+  href="#content"
+  (click)="$event.preventDefault(); content.focus()"
+  >{{ 'Skip to content' | text }}</a
+>
+} @if (slots()['header'] || slots()['footer']) {
+<div class="top">
+  @if (slots()['header']; as header) {
+  <header><ng-container [ngTemplateOutlet]="header" /></header>
+  } @if (slots()['footer']; as footer) {
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  }
+</div>
+} @if (slots()['navigation']; as navigation) {
+<nav [attr.aria-label]="'Main menu' | text">
+  <ng-container [ngTemplateOutlet]="navigation" />
+</nav>
 }
 <div class="stage">
   <div #pane class="pane">
@@ -28,28 +25,28 @@
     </main>
   </div>
   @if (settings().scrollButtons) {
-    <div class="scroll">
-      <button
-        type="button"
-        [attr.aria-label]="'Scroll up' | text"
-        (click)="scroll(pane, -1)"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 15l6-6 6 6" />
-        </svg>
-      </button>
-      <button
-        type="button"
-        [attr.aria-label]="'Scroll down' | text"
-        (click)="scroll(pane, 1)"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 9l6 6 6-6" />
-        </svg>
-      </button>
-    </div>
+  <div class="scroll">
+    <button
+      type="button"
+      [attr.aria-label]="'Scroll up' | text"
+      (click)="scroll(pane, -1)"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 15l6-6 6 6" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      [attr.aria-label]="'Scroll down' | text"
+      (click)="scroll(pane, 1)"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" />
+      </svg>
+    </button>
+  </div>
   }
 </div>
 @if (slots()['aside']; as aside) {
-  <aside><ng-container [ngTemplateOutlet]="aside" /></aside>
+<aside><ng-container [ngTemplateOutlet]="aside" /></aside>
 }

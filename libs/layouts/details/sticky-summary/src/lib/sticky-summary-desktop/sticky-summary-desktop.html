@@ -1,43 +1,36 @@
 <div class="columns">
   <div class="long">
     @if (slots()['media']; as media) {
-      <section><ng-container [ngTemplateOutlet]="media" /></section>
-    }
-    @if (slots()['main']; as main) {
-      <section><ng-container [ngTemplateOutlet]="main" /></section>
-    }
-    @if (settings().related === 'beside') {
-      @if (slots()['related']; as related) {
-        <section><ng-container [ngTemplateOutlet]="related" /></section>
-      }
-    }
+    <section><ng-container [ngTemplateOutlet]="media" /></section>
+    } @if (slots()['main']; as main) {
+    <section><ng-container [ngTemplateOutlet]="main" /></section>
+    } @if (settings().related === 'beside') { @if (slots()['related']; as
+    related) {
+    <section><ng-container [ngTemplateOutlet]="related" /></section>
+    } }
   </div>
   @if (slots()['summary'] || slots()['actions'] || slots()['side']) {
-    <aside [attr.aria-label]="'Summary' | text">
-      @if (slots()['summary'] || slots()['actions']) {
-        <div class="card">
-          @if (slots()['summary']; as summary) {
-            <section><ng-container [ngTemplateOutlet]="summary" /></section>
-          }
-          @if (slots()['actions']; as actions) {
-            <div role="group" [attr.aria-label]="'Actions' | text">
-              <ng-container [ngTemplateOutlet]="actions" />
-            </div>
-          }
-        </div>
+  <aside [attr.aria-label]="'Summary' | text">
+    @if (slots()['summary'] || slots()['actions']) {
+    <div class="card">
+      @if (slots()['summary']; as summary) {
+      <section><ng-container [ngTemplateOutlet]="summary" /></section>
+      } @if (slots()['actions']; as actions) {
+      <div role="group" [attr.aria-label]="'Actions' | text">
+        <ng-container [ngTemplateOutlet]="actions" />
+      </div>
       }
-      @if (slots()['side']; as side) {
-        <section class="side">
-          <ng-container [ngTemplateOutlet]="side" />
-        </section>
-      }
-    </aside>
+    </div>
+    } @if (slots()['side']; as side) {
+    <section class="side">
+      <ng-container [ngTemplateOutlet]="side" />
+    </section>
+    }
+  </aside>
   }
 </div>
-@if (settings().related === 'below') {
-  @if (slots()['related']; as related) {
-    <section class="related">
-      <ng-container [ngTemplateOutlet]="related" />
-    </section>
-  }
-}
+@if (settings().related === 'below') { @if (slots()['related']; as related) {
+<section class="related">
+  <ng-container [ngTemplateOutlet]="related" />
+</section>
+} }

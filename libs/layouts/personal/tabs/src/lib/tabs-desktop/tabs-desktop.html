@@ -1,26 +1,22 @@
 <div class="cover">
   @if (slots()['header']; as header) {
-    <section class="header">
-      <ng-container [ngTemplateOutlet]="header" />
-    </section>
-  }
-  @if (slots()['navigation']; as navigation) {
-    <nav [attr.aria-label]="'Your account' | text">
-      <ng-container [ngTemplateOutlet]="navigation" />
-    </nav>
+  <section class="header">
+    <ng-container [ngTemplateOutlet]="header" />
+  </section>
+  } @if (slots()['navigation']; as navigation) {
+  <nav [attr.aria-label]="'Your account' | text">
+    <ng-container [ngTemplateOutlet]="navigation" />
+  </nav>
   }
 </div>
 <div class="sheet">
   @if (slots()['main']; as main) {
-    <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
-  }
-  @if (slots()['side']; as side) {
-    @if (settings().side === 'beside') {
-      <aside><ng-container [ngTemplateOutlet]="side" /></aside>
-    } @else {
-      <section class="below">
-        <ng-container [ngTemplateOutlet]="side" />
-      </section>
-    }
-  }
+  <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+  } @if (slots()['side']; as side) { @if (settings().side === 'beside') {
+  <aside><ng-container [ngTemplateOutlet]="side" /></aside>
+  } @else {
+  <section class="below">
+    <ng-container [ngTemplateOutlet]="side" />
+  </section>
+  } }
 </div>

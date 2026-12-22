@@ -1,33 +1,29 @@
 @if (slots()['hero']; as hero) {
-  <section><ng-container [ngTemplateOutlet]="hero" /></section>
-}
-@if (slots()['extra']; as extra) {
-  <section class="extra"><ng-container [ngTemplateOutlet]="extra" /></section>
-}
-@if (slots()['main']; as main) {
-  <section class="feed"><ng-container [ngTemplateOutlet]="main" /></section>
-}
-@if (slots()['footer'] || (isDeep() && settings().backToTop)) {
-  <div class="float">
-    @if (isDeep() && settings().backToTop) {
-      <button
-        type="button"
-        class="up"
-        [attr.aria-label]="'Back to the top' | text"
-        (click)="goUp()"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 15l6-6 6 6" />
-        </svg>
-      </button>
-    }
-    @if (slots()['footer']; as footer) {
-      <button type="button" [attr.popovertarget]="aboutId">
-        {{ 'About' | text }}
-      </button>
-      <footer popover class="about" [id]="aboutId">
-        <ng-container [ngTemplateOutlet]="footer" />
-      </footer>
-    }
-  </div>
+<section><ng-container [ngTemplateOutlet]="hero" /></section>
+} @if (slots()['extra']; as extra) {
+<section class="extra"><ng-container [ngTemplateOutlet]="extra" /></section>
+} @if (slots()['main']; as main) {
+<section class="feed"><ng-container [ngTemplateOutlet]="main" /></section>
+} @if (slots()['footer'] || (isDeep() && settings().backToTop)) {
+<div class="float">
+  @if (isDeep() && settings().backToTop) {
+  <button
+    type="button"
+    class="up"
+    [attr.aria-label]="'Back to the top' | text"
+    (click)="goUp()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 15l6-6 6 6" />
+    </svg>
+  </button>
+  } @if (slots()['footer']; as footer) {
+  <button type="button" [attr.popovertarget]="aboutId">
+    {{ 'About' | text }}
+  </button>
+  <footer popover class="about" [id]="aboutId">
+    <ng-container [ngTemplateOutlet]="footer" />
+  </footer>
+  }
+</div>
 }

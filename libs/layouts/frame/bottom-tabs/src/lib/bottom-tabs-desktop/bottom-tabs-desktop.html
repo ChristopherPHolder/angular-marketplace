@@ -1,29 +1,28 @@
 @if (slots()['header'] || slots()['navigation']) {
-  <a
-    class="skip"
-    href="#content"
-    (click)="$event.preventDefault(); content.focus()"
-    >{{ 'Skip to content' | text }}</a
-  >
-}
-@if (slots()['navigation']; as navigation) {
-  <nav [attr.aria-label]="'Main menu' | text">
-    <ng-container [ngTemplateOutlet]="navigation" />
-  </nav>
+<a
+  class="skip"
+  href="#content"
+  (click)="$event.preventDefault(); content.focus()"
+  >{{ 'Skip to content' | text }}</a
+>
+} @if (slots()['navigation']; as navigation) {
+<nav [attr.aria-label]="'Main menu' | text">
+  <ng-container [ngTemplateOutlet]="navigation" />
+</nav>
 }
 <div class="page">
   @if (slots()['header']; as header) {
-    <header><ng-container [ngTemplateOutlet]="header" /></header>
+  <header><ng-container [ngTemplateOutlet]="header" /></header>
   }
   <div class="body">
     <main #content id="content" tabindex="-1">
       <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
     </main>
     @if (slots()['aside']; as aside) {
-      <aside><ng-container [ngTemplateOutlet]="aside" /></aside>
+    <aside><ng-container [ngTemplateOutlet]="aside" /></aside>
     }
   </div>
   @if (slots()['footer']; as footer) {
-    <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
   }
 </div>

@@ -4,10 +4,9 @@
   color: var(--color-text);
   font-family: var(--font-body);
   display: grid;
-  grid-template: 'nav header header' auto 'nav main aside' minmax(
-      0,
-      1fr
-    ) 'nav footer footer' auto / auto minmax(0, 1fr) auto;
+  grid-template:
+    'nav header header' auto 'nav main aside' minmax(0, 1fr)
+    'nav footer footer' auto / auto minmax(0, 1fr) auto;
   gap: var(--gap);
   block-size: 100dvh;
   padding: var(--gap);

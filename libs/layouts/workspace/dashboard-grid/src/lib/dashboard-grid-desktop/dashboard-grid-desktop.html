@@ -1,30 +1,26 @@
 @if (slots()['toolbar'] || slots()['navigation']) {
-  <div class="top">
-    @if (slots()['toolbar']; as toolbar) {
-      <section class="toolbar">
-        <ng-container [ngTemplateOutlet]="toolbar" />
-      </section>
-    }
-    @if (slots()['navigation']; as navigation) {
-      <nav [attr.aria-label]="'Workspace' | text">
-        <ng-container [ngTemplateOutlet]="navigation" />
-      </nav>
-    }
-  </div>
+<div class="top">
+  @if (slots()['toolbar']; as toolbar) {
+  <section class="toolbar">
+    <ng-container [ngTemplateOutlet]="toolbar" />
+  </section>
+  } @if (slots()['navigation']; as navigation) {
+  <nav [attr.aria-label]="'Workspace' | text">
+    <ng-container [ngTemplateOutlet]="navigation" />
+  </nav>
+  }
+</div>
 }
 <div class="body">
   @if (slots()['main']; as main) {
-    <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
-  }
-  @if (slots()['detail']; as detail) {
-    @if (settings().detail === 'beside') {
-      <aside [attr.aria-label]="'Details' | text">
-        <ng-container [ngTemplateOutlet]="detail" />
-      </aside>
-    } @else {
-      <section class="below" [attr.aria-label]="'Details' | text">
-        <ng-container [ngTemplateOutlet]="detail" />
-      </section>
-    }
-  }
+  <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+  } @if (slots()['detail']; as detail) { @if (settings().detail === 'beside') {
+  <aside [attr.aria-label]="'Details' | text">
+    <ng-container [ngTemplateOutlet]="detail" />
+  </aside>
+  } @else {
+  <section class="below" [attr.aria-label]="'Details' | text">
+    <ng-container [ngTemplateOutlet]="detail" />
+  </section>
+  } }
 </div>

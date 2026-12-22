@@ -1,16 +1,14 @@
 @if (slots()['hero']; as hero) {
-  <section class="hero"><ng-container [ngTemplateOutlet]="hero" /></section>
+<section class="hero"><ng-container [ngTemplateOutlet]="hero" /></section>
 }
 <div class="shop">
   @if (slots()['main']; as main) {
-    <section><ng-container [ngTemplateOutlet]="main" /></section>
-  }
-  @if (slots()['extra']; as extra) {
-    <section class="extra" coreReveal="slide">
-      <ng-container [ngTemplateOutlet]="extra" />
-    </section>
-  }
-  @if (slots()['footer']; as footer) {
-    <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  <section><ng-container [ngTemplateOutlet]="main" /></section>
+  } @if (slots()['extra']; as extra) {
+  <section class="extra" coreReveal="slide">
+    <ng-container [ngTemplateOutlet]="extra" />
+  </section>
+  } @if (slots()['footer']; as footer) {
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
   }
 </div>
