@@ -42,6 +42,7 @@ export function sortedBy<T extends object>(
   sort: string,
   language = 'en',
 ): readonly T[] {
+  if (!sort) return rows;
   const key = sort.replace('-', '');
   return sortRows(
     rows,
