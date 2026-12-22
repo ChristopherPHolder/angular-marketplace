@@ -127,12 +127,20 @@ export function registryFiles(root) {
 
   const areas = domains
     .filter(({ path }) => has(`${path}/feature-shell`, 'routes'))
-    .map(
-      ({ path }) =>
-        `{ path: '${path}', loadChildren: ${load(`${path}/feature-shell`, 'routes')} }`,
-    );
+    .map(({ area, domain, path }) => {
+      // Nothing of a domain that is switched off is downloaded.
+      const guard = isAlwaysOn(area, domain)
+        ? ''
+        : `canMatch: [moduleGuard('${path}')], `;
+      const permission =
+        accessTo(area, domain) === 'permission'
+          ? `data: { domainPermission: '${permissionFor(area.name, domain.name)}' }, `
+          : '';
+      return `{ path: '${path}', ${guard}${permission}loadChildren: ${load(`${path}/feature-shell`, 'routes')} }`;
+    });
+  const guarded = areas.some((area) => area.includes('moduleGuard('));
   files[`${APP}/areas.ts`] = `${HEADER}import { Routes } from '@angular/router';
-
+${guarded ? "import { moduleGuard } from '@marketplace/core/modules/data-access';\n" : ''}
 /** Every domain with pages, at the same address in every market. */
 export const areas: Routes = [${areas.join(',\n')}];
 `;
@@ -155,7 +163,8 @@ export const areas: Routes = [${areas.join(',\n')}];
     imports.push(`import { ${create} } from '${importPathOf(library)}';`);
     return [`'${source}': ${create}`];
   });
-  files[`${SERVER}/sources.ts`] = `${HEADER}import { MarketConfiguration } from '@marketplace/core/configuration/util';
+  files[`${SERVER}/sources.ts`] =
+    `${HEADER}import { MarketConfiguration } from '@marketplace/core/configuration/util';
 ${imports.join('\n')}
 
 export interface PlannedSource {
