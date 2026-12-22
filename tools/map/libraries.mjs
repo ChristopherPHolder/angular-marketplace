@@ -1,8 +1,42 @@
 import { readFileSync } from 'node:fs';
 
-export const map = JSON.parse(
+/** Everything we thought of, also what isn't built for now. */
+export const wholeMap = JSON.parse(
   readFileSync(new URL('./map.json', import.meta.url), 'utf8'),
 );
+
+/**
+ * What the libraries are generated from. An area or domain with `"later": true`
+ * isn't in it, and neither is what leads there. See docs/later.md.
+ */
+export const map = withoutLater(wholeMap);
+
+function withoutLater({ areas, links, ...others }) {
+  const now = areas
+    .filter(({ later }) => !later)
+    .map((area) => {
+      const domains = area.domains.filter(({ later }) => !later);
+      const isPlanned = (name) => domains.some((one) => one.name === name);
+      return {
+        ...area,
+        domains: domains.map((domain) => ({
+          ...domain,
+          uses: domain.uses.filter(isPlanned),
+          ...(domain.shows && { shows: domain.shows.filter(isPlanned) }),
+        })),
+      };
+    });
+  const isPlanned = (path) =>
+    !areas.some(({ name }) => name === path.split('/')[0]) ||
+    now.some(({ name, domains }) =>
+      domains.some((domain) => `${name}/${domain.name}` === path),
+    );
+  return {
+    ...others,
+    areas: now,
+    links: links.filter(({ from, to }) => isPlanned(from) && isPlanned(to)),
+  };
+}
 
 /** Stands for small components that aren't planned by name. */
 const ESTIMATED_PARTS = ['part 1', 'part 2', 'part 3'];
@@ -766,7 +800,7 @@ export function findProblems(libraries) {
 
   for (const path of families.widgets.keys()) {
     const [area, domain, widget] = path.split('/');
-    const widgets = map.areas
+    const widgets = wholeMap.areas
       .find(({ name }) => name === area)
       ?.domains.find(({ name }) => name === domain)?.widgets;
     if (!widgets?.includes(widget)) {

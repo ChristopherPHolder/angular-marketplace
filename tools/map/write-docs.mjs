@@ -9,6 +9,7 @@ import {
   isAlwaysOn,
   map,
   planLibraries,
+  wholeMap,
 } from './libraries.mjs';
 
 const libraries = planLibraries();
@@ -71,7 +72,7 @@ await write(
   `
 # The map
 
-This is the plan the libraries are generated from. A library whose folder is missing in \`libs\` isn't built yet.
+This is the plan the libraries are generated from. A library whose folder is missing in \`libs\` isn't built yet. What we thought of but don't build for now is in [Later](later.md).
 
 One app that can become any marketplace and sell anything: sneakers, homes, concert tickets, groceries, tractors, or all of them at once. The backend sends a configuration that says what is sold, how it looks, which features exist and where the data comes from. Such a configuration is called a **market**.
 
@@ -170,6 +171,74 @@ flowchart TB
 `)}
 
 ${map.areas.map(describeArea).join('\n\n')}
+`,
+);
+
+const isLater = (path) => {
+  const [area, domain] = path.split('/');
+  const found = wholeMap.areas.find(({ name }) => name === area);
+  return Boolean(
+    found?.later || found?.domains.find(({ name }) => name === domain)?.later,
+  );
+};
+const later = wholeMap.areas
+  .map((area) => ({
+    ...area,
+    all: Boolean(area.later),
+    domains: area.domains.filter((domain) => area.later || domain.later),
+  }))
+  .filter(({ domains: list }) => list.length);
+const smaller = wholeMap.areas.flatMap((area) =>
+  area.domains
+    .filter(({ laterPages, laterWidgets }) => laterPages || laterWidgets)
+    .map((domain) => ({ path: `${area.name}/${domain.name}`, ...domain })),
+);
+const laterLinks = wholeMap.links.filter(
+  ({ from, to }) => isLater(from) || isLater(to),
+);
+const LINK_KINDS = {
+  widget: ({ name, from, to }) => `\`${to}\` shows "${name}" from \`${from}\``,
+  action: ({ name, from, to }) => `\`${from}\` starts \`${name}\` in \`${to}\``,
+  topic: ({ name, from, to }) =>
+    `\`${from}\` tells \`${to}\` about \`${name}\``,
+};
+const describeLater = (area) => {
+  const links = laterLinks.filter(({ from, to }) =>
+    [from, to].some(
+      (path) => path.startsWith(`${area.name}/`) && isLater(path),
+    ),
+  );
+  const needs = [
+    ...new Set(area.domains.flatMap(({ entities }) => entities)),
+  ].map((name) => `\`${name}\``);
+  return `## ${title(area.name)}
+
+${area.purpose}. ${area.all ? 'The whole area is left out.' : `${area.domains.length} of its ${wholeMap.areas.find(({ name }) => name === area.name).domains.length} domains are left out, the others exist.`}
+
+| Domain | Pages | Widgets | Needs first |
+| --- | --- | --- | --- |
+${area.domains
+  .map(
+    (domain) =>
+      `| \`${domain.name}\` | ${domain.pages.join(', ')} | ${domain.widgets.join(', ')} | ${domain.uses.map((name) => `\`${name}\``).join(', ')} |`,
+  )
+  .join('\n')}
+${needs.length ? `\nWorks with ${needs.join(', ')}. These entities and their demo data exist.\n` : ''}${links.length ? `\nConnections that wait for it:\n\n${links.map((link) => `- ${LINK_KINDS[link.via](link)}`).join('\n')}\n` : ''}`;
+};
+await writeSection(
+  'docs/later.md',
+  `
+| Area | Domains | Pages | Widgets |
+| --- | --: | --: | --: |
+${later
+  .map(
+    ({ name, domains: list }) =>
+      `| [\`${name}\`](#${name}) | ${list.length} | ${sum(list, (one) => one.pages.length)} | ${sum(list, (one) => one.widgets.length)} |`,
+  )
+  .join('\n')}
+
+${later.map(describeLater).join('\n\n')}
+${smaller.length ? `\n## Parts of domains that exist\n\n${smaller.map(({ path, laterPages = [], laterWidgets = [] }) => `- \`${path}\`: ${[...laterPages.map((one) => `the page "${one}"`), ...laterWidgets.map((one) => `the widget "${one}"`)].join(', ')}`).join('\n')}\n` : ''}
 `,
 );
 
