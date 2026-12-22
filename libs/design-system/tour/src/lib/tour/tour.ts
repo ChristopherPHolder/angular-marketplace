@@ -51,7 +51,7 @@ export class Tour {
   readonly skipLabel = input.required<string>();
 
   readonly open = model(false);
-  /** Counted from 0. */
+  /** Counted from 0. After skipping, the tour goes on here when it opens again. */
   readonly current = model(0);
   readonly finished = output<void>();
   readonly skipped = output<void>();
@@ -94,6 +94,7 @@ export class Tour {
   protected next(): void {
     if (this.isLast()) {
       this.open.set(false);
+      this.current.set(0);
       this.finished.emit();
     } else {
       this.current.update((step) => step + 1);

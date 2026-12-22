@@ -1,0 +1,72 @@
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+video.cover {
+  object-fit: cover;
+}
+
+button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.start {
+  inset: 0;
+}
+
+.toggle {
+  inset-block-end: calc(var(--space) * 2);
+  inset-inline-end: calc(var(--space) * 2);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-background) 80%, transparent);
+  color: var(--color-text);
+}
+
+.start:focus-visible {
+  outline-offset: -4px;
+}
+
+.start span {
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 14%, 72px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-background) 92%, transparent);
+  box-shadow: var(--shadow);
+  color: var(--color-text);
+  transition: scale var(--motion);
+}
+
+.start:hover span {
+  scale: 1.08;
+}
+
+svg {
+  width: 45%;
+  fill: currentcolor;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
