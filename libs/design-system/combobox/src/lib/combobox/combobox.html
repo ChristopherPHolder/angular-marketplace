@@ -1,0 +1,85 @@
+<div class="field" [class.invalid]="invalid()">
+  <input
+    #field
+    type="text"
+    role="combobox"
+    autocomplete="off"
+    spellcheck="false"
+    aria-autocomplete="list"
+    [name]="name()"
+    [value]="text()"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
+    [required]="required()"
+    [attr.aria-label]="label() || null"
+    [attr.aria-invalid]="invalid() || null"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="open() ? listId : null"
+    [attr.aria-activedescendant]="open() && active() >= 0 ? listId + '-' + active() : null"
+    (input)="type()"
+    (click)="show()"
+    (keydown)="press($event)"
+    (blur)="leave()"
+  />
+  @if (clearLabel() && value() && !disabled()) {
+  <button
+    type="button"
+    [attr.aria-label]="clearLabel()"
+    (pointerdown)="$event.preventDefault()"
+    (click)="clear()"
+  >
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="m6 6 8 8m0-8-8 8" />
+    </svg>
+  </button>
+  } @else {
+  <svg class="chevron" viewBox="0 0 20 20" aria-hidden="true">
+    <path d="m5 7.5 5 5 5-5" />
+  </svg>
+  }
+</div>
+@if (open()) {
+<!-- Pressing the list keeps the focus in the field. -->
+<div
+  #list
+  class="list"
+  (pointerdown)="$event.preventDefault()"
+  (mousedown)="$event.preventDefault()"
+>
+  @if (loading()) {
+  <div class="loading"></div>
+  }
+  <ul
+    role="listbox"
+    [id]="listId"
+    [attr.aria-label]="label() || null"
+    [attr.aria-busy]="loading()"
+  >
+    @for (option of matches(); track option.value) {
+    <!-- The keyboard is dealt with in the field. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+    <li
+      role="option"
+      [id]="listId + '-' + $index"
+      [class.active]="$index === active()"
+      [attr.aria-selected]="option.value === value()"
+      [attr.aria-disabled]="option.disabled || null"
+      (click)="choose(option)"
+    >
+      <span>
+        @for (part of option.parts; track $index) {<span
+          [class.match]="part.matches"
+          >{{ part.text }}</span
+        >}
+      </span>
+      @if (option.hint) {
+      <small>{{ option.hint }}</small>
+      }
+    </li>
+    }
+  </ul>
+  <p role="status">
+    @if (!matches().length && !loading()) { {{ emptyLabel() }} }
+  </p>
+</div>
+}
