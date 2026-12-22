@@ -51,14 +51,46 @@ export function hasValue(value: unknown): boolean {
 }
 
 /**
- * The number behind a value, to sort and filter by: the amount of a price,
- * the value of a measurement, or the number itself.
+ * The number behind a value, to sort and filter by: the amount of a price, the
+ * value of a measurement, the start of a range, the width of something with
+ * dimensions. A day counts in milliseconds and a time of day in minutes.
  */
 export function numberIn(value: unknown): number | undefined {
   if (typeof value === 'number') return value;
+  if (typeof value === 'string') return momentIn(value);
   if (typeof value !== 'object' || value === null) return undefined;
-  const { amount, value: inner } = value as Record<string, unknown>;
-  return [amount, inner].find((one) => typeof one === 'number') as
-    | number
-    | undefined;
+  const {
+    amount,
+    value: inner,
+    from,
+    to,
+    width,
+  } = value as Record<string, unknown>;
+  const main = amount ?? inner ?? from ?? width;
+  if (main !== undefined) {
+    return typeof main === 'object' ? undefined : numberIn(main);
+  }
+  // "Up to 12 years" starts at none.
+  return typeof to === 'number' ? 0 : undefined;
+}
+
+/**
+ * The words behind a value, to choose by: the value itself, the name of a
+ * person or place, the town of an address, the days something is open.
+ */
+export function wordsIn(value: unknown): string[] {
+  if (Array.isArray(value)) return value.flatMap(wordsIn);
+  if (value === undefined || value === null) return [];
+  if (typeof value !== 'object') return [String(value)];
+  const { name, town, weekday } = value as Record<string, unknown>;
+  return wordsIn(name ?? town ?? weekday);
+}
+
+function momentIn(text: string): number | undefined {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+    const time = Date.parse(text);
+    return Number.isNaN(time) ? undefined : time;
+  }
+  const [, hours, minutes] = /^(\d{2}):(\d{2})$/.exec(text) ?? [];
+  return hours ? Number(hours) * 60 + Number(minutes) : undefined;
 }

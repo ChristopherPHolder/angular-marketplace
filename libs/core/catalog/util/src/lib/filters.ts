@@ -2,7 +2,7 @@ import {
   AttributeDefinition,
   ListingType,
 } from '@marketplace/core/configuration/util';
-import { AttributeValues, numberIn } from './attribute-values';
+import { AttributeValues, numberIn, wordsIn } from './attribute-values';
 
 export interface RangeFilter {
   readonly min?: number;
@@ -54,8 +54,7 @@ function matches(value: unknown, wanted: FilterValue): boolean {
   if (!isFilterSet(wanted)) return true;
   if (typeof wanted === 'boolean') return Boolean(value) === wanted;
   if (isList(wanted)) {
-    const own = Array.isArray(value) ? value : [value];
-    return own.some((one) => wanted.includes(String(one)));
+    return wordsIn(value).some((word) => wanted.includes(word));
   }
   const number = numberIn(value);
   if (number === undefined) return false;

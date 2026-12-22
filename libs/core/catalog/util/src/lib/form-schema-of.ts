@@ -42,7 +42,8 @@ function fieldOf(attribute: AttributeDefinition): FieldSchema {
     type,
     // "No balcony" is an answer too, so nobody has to tick it.
     required: type === 'yes-no' ? false : required,
-    unit,
+    // A field that draws itself also shows its unit.
+    unit: type === 'custom' ? undefined : unit,
     options: options && toOptions(options),
   };
 }
