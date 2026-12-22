@@ -16,9 +16,7 @@
     "@marketplace/design-system/lightbox": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/design-system/swiper": "0.0.1",
-    "@marketplace/design-system/video": "0.0.1",
     "@marketplace/entities/listing/model": "0.0.1",
-    "@marketplace/entities/listing/ui": "0.0.1",
     "@marketplace/interactions/changing-page": "0.0.1",
     "@marketplace/interactions/viewing-images": "0.0.1",
     "@marketplace/listing/details/data-access": "0.0.1"

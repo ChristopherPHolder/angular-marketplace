@@ -1,0 +1,47 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  <div class="around">
+    <button
+      type="button"
+      dsButton
+      variant="secondary"
+      [interactionSharing]="shared()"
+      choice="own-menu"
+      #sharing="interactionSharing"
+      (shared)="isCopied.set($event === 'copied')"
+    >
+      <ds-icon name="share" /> {{ 'Share' | text }}
+    </button>
+    @if (sharing.isMenuOpen()) {
+      <ul>
+        <li>
+          <button type="button" (click)="sharing.copy()">
+            <ds-icon name="copy" /> {{ 'Copy the link' | text }}
+          </button>
+        </li>
+        @for (target of sharing.targets(); track target.name) {
+          <li>
+            <a
+              [href]="target.url"
+              target="_blank"
+              rel="noopener"
+              (click)="sharing.close()"
+              >{{ names[target.name] | text }}</a
+            >
+          </li>
+        }
+      </ul>
+    }
+    <span class="copied" role="status">{{
+      (isCopied() ? 'Link copied' : '') | text
+    }}</span>
+  </div>
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <listing-share-menu-skeleton />
+}

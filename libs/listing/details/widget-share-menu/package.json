@@ -9,7 +9,6 @@
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/localization/util": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
-    "@marketplace/design-system/bottom-sheet": "0.0.1",
     "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",

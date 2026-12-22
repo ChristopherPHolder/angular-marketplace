@@ -5,7 +5,7 @@ import { DescriptionOptions } from '../description-options';
 
 /** The first lines, and the rest when somebody wants to read on. */
 @Component({
-  selector: 'listing-description-expandable',
+  selector: 'listing-description-view',
   imports: [Button, TextPipe],
   template: `<div
       class="text"
@@ -41,7 +41,7 @@ import { DescriptionOptions } from '../description-options';
     }
   `,
 })
-export class DescriptionExpandable {
+export class DescriptionView {
   readonly options = input.required<DescriptionOptions>();
   readonly description = input.required<string>();
 

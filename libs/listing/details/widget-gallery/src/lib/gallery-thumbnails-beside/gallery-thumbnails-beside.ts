@@ -5,16 +5,14 @@ import { GalleryOptions } from '../gallery-options';
 import { GalleryStage } from '../gallery-stage/gallery-stage';
 import { GalleryThumbnails } from '../gallery-thumbnails/gallery-thumbnails';
 
-/** The small pictures in a column beside the large one. */
+/**
+ * The small pictures in a column beside the large one, or in a row below it.
+ */
 @Component({
   selector: 'listing-gallery-thumbnails-beside',
   imports: [GalleryStage, GalleryThumbnails],
   template: `<div class="gallery">
-    <listing-gallery-thumbnails
-      along="column"
-      [pictures]="pictures()"
-      [(index)]="index"
-    />
+    <listing-gallery-thumbnails [pictures]="pictures()" [(index)]="index" />
     <listing-gallery-stage
       [picture]="pictures()[index()]"
       [ratio]="options().ratio"

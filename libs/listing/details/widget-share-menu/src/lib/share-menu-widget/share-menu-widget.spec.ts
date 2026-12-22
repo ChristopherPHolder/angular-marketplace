@@ -34,7 +34,7 @@ describe(ShareMenuWidget, () => {
 
   it('says that the link was copied', async () => {
     const user = userEvent.setup();
-    mountShareMenu({ design: 'sheet' });
+    mountShareMenu();
     await user.click(await screen.findByRole('button', { name: 'Share' }));
 
     await user.click(
@@ -42,17 +42,6 @@ describe(ShareMenuWidget, () => {
     );
 
     expect(await screen.findByText('Link copied')).toBeInstanceOf(HTMLElement);
-  });
-
-  it('draws a code for the phone', async () => {
-    mountShareMenu({ design: 'with-a-code-to-scan' });
-
-    const code = await screen.findByRole('img', {
-      name: 'Code to open this page on a phone',
-    });
-    expect(code.querySelector('path')?.getAttribute('d')).toMatch(
-      /^M0 0h1v1h-1z/,
-    );
   });
 
   it('needs a page that is about one', async () => {
@@ -75,16 +64,13 @@ describe(ShareMenuWidget, () => {
       .toBeNull();
   });
 
-  it.each(['menu', 'sheet', 'with-a-code-to-scan'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountShareMenu({ design });
+  it('says what matters', async () => {
+    mountShareMenu();
 
-      expect(
-        (await screen.findAllByRole('button', { name: 'Share' })).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByRole('button', { name: 'Share' })).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -111,7 +97,7 @@ describe(ShareMenuWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideDetailsFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

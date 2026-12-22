@@ -11,43 +11,11 @@
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
-      @case ('grouped') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-specifications-grouped [groups]="groups()" />
-        } @placeholder {
-          <listing-specifications-skeleton />
-        }
-      }
-      @case ('tabs') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-specifications-tabs
-            [options]="options"
-            [groups]="groups()"
-          />
-        } @placeholder {
-          <listing-specifications-skeleton />
-        }
-      }
       @case ('accordion') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-specifications-accordion [groups]="groups()" />
-        } @placeholder {
-          <listing-specifications-skeleton />
-        }
-      }
-      @case ('highlights') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-specifications-highlights [groups]="groups()" />
-        } @placeholder {
-          <listing-specifications-skeleton />
-        }
+        <listing-specifications-accordion [groups]="groups()" />
       }
       @default {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-specifications-table [groups]="groups()" />
-        } @placeholder {
-          <listing-specifications-skeleton />
-        }
+        <listing-specifications-table [groups]="groups()" />
       }
     }
   }

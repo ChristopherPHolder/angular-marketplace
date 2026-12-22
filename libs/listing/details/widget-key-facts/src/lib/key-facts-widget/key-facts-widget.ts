@@ -6,8 +6,6 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
-import { KeyFactsCards } from '../key-facts-cards/key-facts-cards';
-import { KeyFactsChips } from '../key-facts-chips/key-facts-chips';
 import { KeyFactsIcons } from '../key-facts-icons/key-facts-icons';
 import { KeyFactsOptions, readKeyFactsOptions } from '../key-facts-options';
 import { KeyFactsSkeleton } from '../key-facts-skeleton/key-facts-skeleton';
@@ -19,8 +17,6 @@ import { KeyFactsTable } from '../key-facts-table/key-facts-table';
   imports: [
     EmptyState,
     ErrorMessage,
-    KeyFactsCards,
-    KeyFactsChips,
     KeyFactsIcons,
     KeyFactsSkeleton,
     KeyFactsTable,

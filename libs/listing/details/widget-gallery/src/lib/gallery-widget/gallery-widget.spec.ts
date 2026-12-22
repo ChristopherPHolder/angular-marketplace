@@ -74,21 +74,16 @@ describe(GalleryWidget, () => {
       .toBeNull();
   });
 
-  it.each([
-    'thumbnails-beside',
-    'thumbnails-below',
-    'grid',
-    'scroller',
-    'zoom',
-    'full-bleed',
-    'video-first',
-  ])('says what matters as “%s”', async (design) => {
-    mountGallery({ design });
+  it.each(['thumbnails-beside', 'grid', 'full-bleed', 'scroller'])(
+    'says what matters as “%s”',
+    async (design) => {
+      mountGallery({ design });
 
-    expect(
-      (await screen.findAllByAltText(listing.pictures[0].alt)).length,
-    ).toBeGreaterThan(0);
-  });
+      expect(
+        (await screen.findAllByAltText(listing.pictures[0].alt)).length,
+      ).toBeGreaterThan(0);
+    },
+  );
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -115,7 +110,7 @@ describe(GalleryWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideDetailsFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

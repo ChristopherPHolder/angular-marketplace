@@ -52,16 +52,14 @@ import { Picture } from '@marketplace/core/media/util';
       border-color: var(--color-primary);
     }
     @container (width >= 36rem) {
-      :host([data-along='column']) ul {
+      ul {
         flex-direction: column;
         max-block-size: 34rem;
       }
     }
   `,
-  host: { '[attr.data-along]': 'along()' },
 })
 export class GalleryThumbnails {
   readonly pictures = input.required<readonly Picture[]>();
-  readonly along = input<'row' | 'column'>('row');
   readonly index = model(0);
 }

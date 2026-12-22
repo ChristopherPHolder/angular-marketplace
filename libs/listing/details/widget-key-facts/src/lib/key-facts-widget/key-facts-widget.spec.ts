@@ -86,14 +86,11 @@ describe(KeyFactsWidget, () => {
       .toBeNull();
   });
 
-  it.each(['icons', 'table', 'chips', 'cards'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountKeyFacts({ design });
+  it.each(['icons', 'table'])('says what matters as “%s”', async (design) => {
+    mountKeyFacts({ design });
 
-      expect((await screen.findAllByText(/^82/)).length).toBeGreaterThan(0);
-    },
-  );
+    expect((await screen.findAllByText(/^82/)).length).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -120,7 +117,7 @@ describe(KeyFactsWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideDetailsFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
         provideFieldRegistryFake(),
       ],
     });

@@ -1,6 +1,7 @@
 <core-page-layout
   page="listing/details/listing-details"
   [context]="{ listingId: id() }"
+  [listingType]="listing.hasValue() ? listing.value().type : undefined"
 >
   @if (listing.hasValue()) {
     @let shown = listing.value();
@@ -10,7 +11,7 @@
     <ng-template coreSlot="summary">
       <listing-listing-details-page-heading [listing]="shown">
         <core-actions-menu
-          [actions]="actions"
+          [actions]="actions()"
           [params]="{ listingId: shown.id }"
         />
       </listing-listing-details-page-heading>

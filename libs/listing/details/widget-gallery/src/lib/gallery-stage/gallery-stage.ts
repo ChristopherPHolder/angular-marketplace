@@ -9,7 +9,6 @@ import {
   Magnifier,
   ViewedPicture,
   Viewing,
-  ViewingChoice,
 } from '@marketplace/interactions/viewing-images';
 
 /** One large picture. How people look closer is what the market chose. */
@@ -29,7 +28,7 @@ import {
       class="frame"
       tabindex="0"
       role="group"
-      [interactionViewing]="viewing()"
+      interactionViewing
       [interactionSharedPicture]="listingId()"
       [attr.aria-label]="picture().alt"
       (opened)="opened.emit()"
@@ -78,6 +77,5 @@ export class GalleryStage {
   readonly ratio = input('4 / 3');
   /** The card somebody came from shows the same picture, which then moves here. */
   readonly listingId = input('');
-  readonly viewing = input<ViewingChoice | ''>('');
   readonly opened = output<void>();
 }

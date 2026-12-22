@@ -10,10 +10,7 @@ import { GalleryGrid } from '../gallery-grid/gallery-grid';
 import { GalleryOptions, readGalleryOptions } from '../gallery-options';
 import { GalleryScroller } from '../gallery-scroller/gallery-scroller';
 import { GallerySkeleton } from '../gallery-skeleton/gallery-skeleton';
-import { GalleryThumbnailsBelow } from '../gallery-thumbnails-below/gallery-thumbnails-below';
 import { GalleryThumbnailsBeside } from '../gallery-thumbnails-beside/gallery-thumbnails-beside';
-import { GalleryVideoFirst } from '../gallery-video-first/gallery-video-first';
-import { GalleryZoom } from '../gallery-zoom/gallery-zoom';
 
 /** The pictures of a listing, and all of them in full screen. */
 @Component({
@@ -25,10 +22,7 @@ import { GalleryZoom } from '../gallery-zoom/gallery-zoom';
     GalleryGrid,
     GalleryScroller,
     GallerySkeleton,
-    GalleryThumbnailsBelow,
     GalleryThumbnailsBeside,
-    GalleryVideoFirst,
-    GalleryZoom,
     Lightbox,
     TextPipe,
   ],
