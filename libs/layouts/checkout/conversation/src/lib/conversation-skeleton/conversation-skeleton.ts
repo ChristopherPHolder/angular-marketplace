@@ -1,20 +1,26 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-checkout-conversation-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="says" shape="block" />
-        <ds-skeleton class="order" shape="block" />
-        <ds-skeleton class="answer" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="
+        '. says says order .' 88px
+        '. . answer . .' 320px
+        '. . . . .' 1fr
+        / 1fr minmax(0, 260px) minmax(0, 420px) minmax(0, 280px) 1fr
+      "
+      phone="
+        '. .' 1fr
+        'says .' 72px
+        'order .' 140px
+        'answer answer' 40dvh
+        / 78% 1fr
+      "
+      [looks]="{ answer: 'rows' }"
+    />
   `,
-  styleUrl: './conversation-skeleton.scss',
 })
 export class ConversationSkeleton {}

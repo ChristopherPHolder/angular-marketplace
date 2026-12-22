@@ -1,5 +1,5 @@
 <ds-table-container [label]="'All reviews' | text">
-  <table dsTable stacked [sort]="tableSort()" (sortChange)="sortBy($event)">
+  <table dsTable stacked [(coreSortedBy)]="sort">
     <thead>
       <tr>
         <th scope="col">{{ 'Review' | text }}</th>
@@ -18,9 +18,7 @@
             <listing-all-reviews-page-item [review]="review" />
           </th>
           <td [attr.data-label]="'Status' | text">
-            <ds-badge [tone]="statusOf(review).tone">{{
-              statusOf(review).label | text
-            }}</ds-badge>
+            <entity-review-label [review]="review" />
           </td>
           <td [attr.data-label]="'Written' | text">
             <time [attr.datetime]="review.writtenAt">{{

@@ -1,12 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PhoneSheet } from '@marketplace/design-system/bottom-sheet';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
-import { UniqueIds } from '@marketplace/toolkit/ids';
-import { DEFAULTS, readOptions } from '../endless-feed-options';
+import { ENDLESS_FEED_OPTIONS } from '../endless-feed-options';
 
 /**
  * A feed without an end. The parts that would come after it stay in view at its
@@ -24,9 +23,10 @@ import { DEFAULTS, readOptions } from '../endless-feed-options';
 })
 export class EndlessFeed {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(ENDLESS_FEED_OPTIONS.standard, {
+    transform: ENDLESS_FEED_OPTIONS.read,
+  });
 
-  protected readonly aboutId = inject(UniqueIds).next('layout-about');
   protected readonly isDeep = signal(false);
 
   protected isFarDown(): boolean {

@@ -4,7 +4,7 @@ import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
-import { DEFAULTS, readOptions } from '../split-screen-options';
+import { SPLIT_SCREEN_OPTIONS } from '../split-screen-options';
 
 /**
  * Half the window belongs to the pictures and never moves, the other half is the
@@ -22,7 +22,9 @@ import { DEFAULTS, readOptions } from '../split-screen-options';
 })
 export class SplitScreen {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(SPLIT_SCREEN_OPTIONS.standard, {
+    transform: SPLIT_SCREEN_OPTIONS.read,
+  });
 
   protected readonly large = signal(false);
 }

@@ -13,7 +13,7 @@
     class="opener"
     type="button"
     variant="ghost"
-    [attr.popovertarget]="menuId"
+    [attr.popovertarget]="menuSheet.id()"
     [attr.aria-label]="'Menu' | text"
   >
     <ds-icon name="menu" [size]="20" />
@@ -21,8 +21,8 @@
   <nav
     class="menu"
     everywhere
+    #menuSheet="dsPhoneSheet"
     dsPhoneSheet="full"
-    [id]="menuId"
     [closeLabel]="'Close' | text"
     [attr.aria-label]="'Main menu' | text"
   >

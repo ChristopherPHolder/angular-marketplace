@@ -5,11 +5,6 @@ import { Select } from '@marketplace/design-system/select';
 import { SELLER_KIND_OPTIONS } from '@marketplace/entities/seller/model';
 import { FilterDraft } from '@marketplace/interactions/applying-filters';
 
-/** What was chosen, by the name it has in the address. Empty means anything. */
-export interface SellerDirectoryPageFilters {
-  readonly kind: string;
-}
-
 /** Narrows the list down. When it applies is up to the market. */
 @Component({
   selector: 'listing-seller-directory-page-filter-bar',
@@ -50,7 +45,8 @@ export interface SellerDirectoryPageFilters {
   `,
 })
 export class SellerDirectoryPageFilterBar {
-  readonly filters = input.required<SellerDirectoryPageFilters>();
+  /** What was chosen, by the name it has in the address. Empty means anything. */
+  readonly filters = input.required<Readonly<Record<'kind', string>>>();
   readonly filtersChange = output<Readonly<Record<string, string>>>();
 
   protected readonly kindOptions = SELLER_KIND_OPTIONS;

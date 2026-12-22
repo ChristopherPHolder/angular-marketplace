@@ -4,7 +4,7 @@ import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
-import { DEFAULTS, readOptions } from '../filters-on-top-options';
+import { FILTERS_ON_TOP_OPTIONS } from '../filters-on-top-options';
 
 /**
  * One row of filters across the whole width leaves every column to the results. On
@@ -19,7 +19,9 @@ import { DEFAULTS, readOptions } from '../filters-on-top-options';
 })
 export class FiltersOnTop {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(FILTERS_ON_TOP_OPTIONS.standard, {
+    transform: FILTERS_ON_TOP_OPTIONS.read,
+  });
 
   protected readonly mapOpen = linkedSignal(
     () => this.options().startWith === 'map',

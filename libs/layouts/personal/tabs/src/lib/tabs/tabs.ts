@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { DEFAULTS, readOptions } from '../tabs-options';
+import { TABS_OPTIONS } from '../tabs-options';
 
 /**
  * A folder with tabs: the menu sits on the upper edge of the sheet that holds the
@@ -20,5 +20,7 @@ import { DEFAULTS, readOptions } from '../tabs-options';
 })
 export class Tabs {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(TABS_OPTIONS.standard, {
+    transform: TABS_OPTIONS.read,
+  });
 }

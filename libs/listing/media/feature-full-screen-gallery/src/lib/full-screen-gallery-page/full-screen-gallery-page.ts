@@ -1,35 +1,37 @@
 import { Component, inject } from '@angular/core';
 import { ListRequest } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
-import { Seo } from '@marketplace/core/seo/data-access';
+import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
+import { describePage } from '@marketplace/core/seo/data-access';
+import { MediaAssetSkeleton } from '@marketplace/entities/media-asset/ui';
 import { MediaStore } from '@marketplace/listing/media/data-access';
 import { FullScreenGalleryPageFigures } from '../full-screen-gallery-page-figures/full-screen-gallery-page-figures';
-import { FullScreenGalleryPageHeader } from '../full-screen-gallery-page-header/full-screen-gallery-page-header';
 import { FullScreenGalleryPageMainSection } from '../full-screen-gallery-page-main-section/full-screen-gallery-page-main-section';
-import { FullScreenGalleryPageSkeleton } from '../full-screen-gallery-page-skeleton/full-screen-gallery-page-skeleton';
 
 const REQUEST: ListRequest = { pageSize: 6 };
 
-/** Full-screen gallery: Every picture and video, as large as your screen. */
+/** Every picture and video, as large as your screen. */
 @Component({
   selector: 'listing-full-screen-gallery-page',
   imports: [
     ErrorMessage,
     FullScreenGalleryPageFigures,
-    FullScreenGalleryPageHeader,
     FullScreenGalleryPageMainSection,
-    FullScreenGalleryPageSkeleton,
+    MediaAssetSkeleton,
+    PageHeading,
     PageLayout,
     Slot,
   ],
   template: `<core-page-layout page="listing/media/full-screen-gallery">
     <ng-template coreSlot="main">
-      <listing-full-screen-gallery-page-header />
+      <core-page-heading
+        heading="Full-screen gallery"
+        intro="Every picture and video, as large as your screen."
+      />
       <listing-full-screen-gallery-page-figures [counts]="counts" />
       @if (list.hasValue()) {
         <listing-full-screen-gallery-page-main-section
-          [items]="list.value()?.items ?? []"
+          [items]="list.value().items"
         />
       } @else if (list.error()) {
         <core-error-message
@@ -37,7 +39,7 @@ const REQUEST: ListRequest = { pageSize: 6 };
           (retry)="list.reload()"
         />
       } @else {
-        <listing-full-screen-gallery-page-skeleton />
+        <entity-media-asset-skeleton like="card" [count]="3" />
       }
     </ng-template>
   </core-page-layout>`,
@@ -54,9 +56,9 @@ export class FullScreenGalleryPage {
   };
 
   constructor() {
-    inject(Seo).describe({
+    describePage(() => ({
       title: 'Full-screen gallery',
       description: 'Every picture and video, as large as your screen.',
-    });
+    }));
   }
 }

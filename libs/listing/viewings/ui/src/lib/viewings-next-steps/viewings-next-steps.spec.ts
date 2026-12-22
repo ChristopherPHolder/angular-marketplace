@@ -6,12 +6,10 @@ import { BookingStatus } from '@marketplace/entities/booking/model';
 import { ViewingsNextSteps } from '../viewings-next-steps/viewings-next-steps';
 
 describe(ViewingsNextSteps, () => {
-  it('says which step was chosen', async () => {
+  it('offers only what is possible now', async () => {
     const chosen = mountViewingsNextSteps(['confirmed']);
 
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Confirm' }),
-    );
+    await userEvent.click(await screen.findByRole('button'));
     expect(chosen).toHaveBeenCalledExactlyOnceWith('confirmed');
   });
 
@@ -26,7 +24,6 @@ describe(ViewingsNextSteps, () => {
     );
 
     expect(chosen).not.toHaveBeenCalled();
-    expect(screen.queryByRole('alertdialog')).toBeNull();
   });
 
   function mountViewingsNextSteps(statuses: readonly BookingStatus[]) {

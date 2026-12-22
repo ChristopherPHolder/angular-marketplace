@@ -460,6 +460,7 @@ export function planLibraries() {
         ...entities('testing'),
         ...entities('model'),
         core('configuration', 'testing'),
+        core('configuration', 'util'),
         core('session', 'testing'),
         ...(pages.length
           ? [

@@ -1,20 +1,16 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-frame-split-screen-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="header" shape="block" />
-        <ds-skeleton class="aside" shape="block" />
-        <ds-skeleton class="main" [lines]="8" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="'header aside' 68px 'main aside' 1fr / 1fr 1fr"
+      phone="'header' 60px 'aside' 45dvh 'main' 1fr / 100%"
+      [gap]="3"
+      [looks]="{ aside: 'flat', main: 'lines' }"
+    />
   `,
-  styleUrl: './split-screen-skeleton.scss',
 })
 export class SplitScreenSkeleton {}

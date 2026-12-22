@@ -1,19 +1,25 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-landing-link-hub-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="who" shape="block" />
-        <ds-skeleton class="links" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="
+        '. . . .' 1fr
+        '. who links .' 520px
+        '. . . .' 1fr
+        / 1fr minmax(0, 360px) minmax(0, 560px) 1fr
+      "
+      phone="
+        '. . .' calc(var(--space) * 6)
+        '. who .' 120px
+        '. links .' 1fr
+        / calc(var(--space) * 4) 1fr calc(var(--space) * 4)
+      "
+      [looks]="{ links: 'rows' }"
+    />
   `,
-  styleUrl: './link-hub-skeleton.scss',
 })
 export class LinkHubSkeleton {}

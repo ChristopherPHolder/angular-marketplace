@@ -7,7 +7,7 @@ import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { SkipLink } from '@marketplace/design-system/link';
 import { UniqueIds } from '@marketplace/toolkit/ids';
-import { DEFAULTS, readOptions } from '../side-menu-options';
+import { SIDE_MENU_OPTIONS } from '../side-menu-options';
 
 /**
  * Header, menu and footer share one column at the side, which folds away with a
@@ -26,7 +26,9 @@ import { DEFAULTS, readOptions } from '../side-menu-options';
 })
 export class SideMenu {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(SIDE_MENU_OPTIONS.standard, {
+    transform: SIDE_MENU_OPTIONS.read,
+  });
 
   protected readonly menuId = inject(UniqueIds).next('layout-menu');
   protected readonly folded = linkedSignal(() => this.options().folded);

@@ -1,20 +1,15 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-frame-side-menu-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="menu" shape="block" />
-        <ds-skeleton class="main" [lines]="8" />
-        <ds-skeleton class="aside" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="'menu main aside' 1fr / 272px 1fr 300px"
+      phone="'menu' 56px 'main' 1fr / 100%"
+      [looks]="{ menu: 'flat', main: 'lines' }"
+    />
   `,
-  styleUrl: './side-menu-skeleton.scss',
 })
 export class SideMenuSkeleton {}

@@ -3,7 +3,7 @@ import { Component, input } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { SkipLink } from '@marketplace/design-system/link';
-import { DEFAULTS, readOptions } from '../magazine-options';
+import { MAGAZINE_OPTIONS } from '../magazine-options';
 
 /**
  * A printed page: a large name between double lines, a text column and a narrow
@@ -21,5 +21,7 @@ import { DEFAULTS, readOptions } from '../magazine-options';
 })
 export class Magazine {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(MAGAZINE_OPTIONS.standard, {
+    transform: MAGAZINE_OPTIONS.read,
+  });
 }

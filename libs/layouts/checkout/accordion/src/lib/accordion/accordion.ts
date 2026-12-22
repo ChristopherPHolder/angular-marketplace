@@ -3,7 +3,7 @@ import { Component, inject, input } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { UniqueIds } from '@marketplace/toolkit/ids';
-import { DEFAULTS, readOptions } from '../accordion-options';
+import { ACCORDION_OPTIONS } from '../accordion-options';
 
 /**
  * A stack of cards in the middle of the page, one open at a time. On a phone they
@@ -18,7 +18,9 @@ import { DEFAULTS, readOptions } from '../accordion-options';
 })
 export class Accordion {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(ACCORDION_OPTIONS.standard, {
+    transform: ACCORDION_OPTIONS.read,
+  });
 
   /** Browsers close the other parts with the same name by themselves. */
   protected readonly name = inject(UniqueIds).next('layout-checkout');

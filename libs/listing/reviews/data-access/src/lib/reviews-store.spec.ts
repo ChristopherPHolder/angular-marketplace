@@ -25,7 +25,7 @@ describe(ReviewsStore, () => {
   it('tells others about a new one', async () => {
     const { store } = createStore();
 
-    await store.create(reviewMother.build());
+    await store.write(reviewMother.build());
 
     expect(TestBed.inject(Notifications).open()).toMatchObject([
       { topic: 'review.posted' },

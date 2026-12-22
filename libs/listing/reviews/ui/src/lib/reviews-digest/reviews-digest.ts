@@ -1,11 +1,12 @@
 import { Component, input } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-import { Review, reviewTitle } from '@marketplace/entities/review/model';
+import { Review } from '@marketplace/entities/review/model';
+import { ReviewTitlePipe } from '@marketplace/entities/review/ui';
 
 /** How many reviews there are, and which came last. Fits in a corner. */
 @Component({
   selector: 'listing-reviews-digest',
-  imports: [NumberPipe, TextPipe],
+  imports: [NumberPipe, ReviewTitlePipe, TextPipe],
   template: `<p class="total">
       <strong>{{ total() | number }}</strong>
       {{ 'reviews' | text }}
@@ -13,7 +14,7 @@ import { Review, reviewTitle } from '@marketplace/entities/review/model';
     @if (newest().length) {
       <ul>
         @for (review of newest(); track review.id) {
-          <li>{{ titleOf(review) }}</li>
+          <li>{{ review | reviewTitle }}</li>
         }
       </ul>
     }`,
@@ -47,6 +48,4 @@ import { Review, reviewTitle } from '@marketplace/entities/review/model';
 export class ReviewsDigest {
   readonly total = input.required<number>();
   readonly newest = input<readonly Review[]>([]);
-
-  protected readonly titleOf = reviewTitle;
 }

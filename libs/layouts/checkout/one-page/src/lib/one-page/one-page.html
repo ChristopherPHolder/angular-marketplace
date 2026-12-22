@@ -6,13 +6,13 @@
       class="opener"
       type="button"
       variant="secondary"
-      [attr.popovertarget]="orderId"
+      [attr.popovertarget]="orderSheet.id()"
     >
       {{ 'Your order' | text }} <ds-icon name="chevron-down" [size]="20" />
     </button>
     <aside
+      #orderSheet="dsPhoneSheet"
       dsPhoneSheet="bottom"
-      [id]="orderId"
       [closeLabel]="'Close' | text"
       [attr.aria-label]="'Your order' | text"
     >

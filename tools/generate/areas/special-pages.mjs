@@ -1,6 +1,6 @@
 /** Pages that are the reason people come: the bag, comparing, and maps. */
 import { component, spec } from './code.mjs';
-import { HEADING_STYLES, describePage, framed, headingOf, titleOf } from './pages.mjs';
+import { describePage, framed, headingOf, titleOf } from './pages.mjs';
 
 const COLUMNS = `.columns { display: grid; gap: calc(var(--space) * 8); }
 @media (width >= 60rem) { .columns { grid-template-columns: minmax(0, 1fr) 22rem; } aside { position: sticky; inset-block-start: calc(var(--space) * 4); align-self: start; } }`;
@@ -16,7 +16,7 @@ function bagParts({ domain, page }) {
   return [
     component({
       name: 'BagPage',
-      doc: `The bag: ${page.intro}`,
+      doc: page.intro,
       template: framed(
         page,
         `${headingOf(page)}
@@ -35,13 +35,13 @@ function bagParts({ domain, page }) {
 } @else if (listings.error()) {
   <core-error-message message="We couldn’t load your bag" (retry)="listings.reload()" />
 } @else {
-  <purchase-bag-page-skeleton />
+  <entity-listing-skeleton like="row" [count]="2" />
 }
 @if (later.hasValue()) {
-  <purchase-bag-page-related-section [listings]="later.value() ?? []" (back)="store.add($event)" />
+  <purchase-bag-page-related-section [listings]="later.value()" (back)="store.add($event)" />
 }`,
       ),
-      styles: `${HEADING_STYLES}\n${COLUMNS}`,
+      styles: COLUMNS,
       members: `  protected readonly store = inject(BagStore);
   protected readonly listings = this.store.listings();
   protected readonly later = this.store.savedForLater();
@@ -126,12 +126,6 @@ ul { display: grid; gap: calc(var(--space) * 4); margin: 0; padding: 0; list-sty
       members: `  readonly listings = input.required<readonly Listing[]>();
   readonly back = output<string>();`,
     }),
-    component({
-      name: 'BagPageSkeleton',
-      doc: 'Two lines and a total, while the bag loads.',
-      template: '<entity-listing-skeleton like="row" [count]="2" />',
-      members: '',
-    }),
     spec(
       'BagPage',
       `describe(BagPage, () => {
@@ -202,14 +196,14 @@ function compareParts({ domain, page }) {
   return [
     component({
       name: 'ComparePage',
-      doc: `Comparing: ${page.intro}`,
+      doc: page.intro,
       template: framed(
         page,
         `${headingOf(page)}
 @if (listings.hasValue()) {
-  @if (listings.value()?.length) {
-    <discovery-compare-page-figures [count]="listings.value()?.length ?? 0" [(onlyDifferences)]="onlyDifferences" (cleared)="store.clear()" />
-    <discovery-compare-page-main-section [listings]="listings.value() ?? []" [onlyDifferences]="onlyDifferences()" (letGo)="store.remove($event)" />
+  @if (listings.value().length) {
+    <discovery-compare-page-figures [count]="listings.value().length" [(onlyDifferences)]="onlyDifferences" (cleared)="store.clear()" />
+    <discovery-compare-page-main-section [listings]="listings.value()" [onlyDifferences]="onlyDifferences()" (letGo)="store.remove($event)" />
   } @else {
     <ds-empty-state icon="copy" [heading]="'Nothing to compare yet' | text">
       <p>{{ 'Choose “Compare” on two things you like, and see them side by side.' | text }}</p>
@@ -219,10 +213,10 @@ function compareParts({ domain, page }) {
 } @else if (listings.error()) {
   <core-error-message message="We couldn’t load what you compare" (retry)="listings.reload()" />
 } @else {
-  <discovery-compare-page-skeleton />
+  <entity-listing-skeleton like="card" [count]="3" />
 }`,
       ),
-      styles: HEADING_STYLES,
+
       members: `  protected readonly store = inject(CompareStore);
   protected readonly listings = this.store.list();
   protected readonly onlyDifferences = signal(false);
@@ -314,12 +308,6 @@ tbody th { position: sticky; inset-inline-start: 0; background: var(--color-surf
     return this.onlyDifferences() ? all.filter(({ values }) => new Set(values).size > 1) : all;
   });`,
     }),
-    component({
-      name: 'ComparePageSkeleton',
-      doc: 'Columns to come.',
-      template: '<entity-listing-skeleton like="card" [count]="3" />',
-      members: '',
-    }),
     spec(
       'ComparePage',
       `describe(ComparePage, () => {
@@ -382,8 +370,7 @@ function mapSearchParts({ domain, page }) {
   return [
     component({
       name: page.className,
-      doc: `${titleOf(page)}: ${page.intro}`,
-      before: `const textOf = (value: string | undefined) => value ?? '';`,
+      doc: page.intro,
       template: framed(
         page,
         `${headingOf(page)}
@@ -396,18 +383,15 @@ function mapSearchParts({ domain, page }) {
 } @else if (listings.error()) {
   <core-error-message message="We couldn’t load the map" (retry)="listings.reload()" />
 } @else {
-  <search-search-on-a-map-page-skeleton />
+  <ds-skeleton-group [label]="'Loading' | text"><ds-skeleton shape="block" height="30rem" /></ds-skeleton-group>
 }`,
       ),
-      styles: `${HEADING_STYLES}
-.columns { display: grid; gap: calc(var(--space) * 5); }
+      styles: `.columns { display: grid; gap: calc(var(--space) * 5); }
 @media (width >= 60rem) { .columns { grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr); } }`,
       members: `  private readonly store = inject(${domain.storeName});
 
-  /** From the address: what somebody looks for. */
-  readonly q = input('', { transform: textOf });
-
-  protected readonly listings = this.store.list(() => ({ text: this.q(), pageSize: 100 }));
+  private readonly address = injectListAddress({ sort: '-publishedAt', pageSize: 100 });
+  protected readonly listings = this.store.list(this.address.request);
   protected readonly all = computed(() => this.listings.value()?.items ?? []);
   protected readonly selected = signal<string | undefined>(undefined);
   protected readonly area = signal<Bounds | undefined>(undefined);
@@ -461,12 +445,6 @@ function mapSearchParts({ domain, page }) {
   readonly selected = input<string>();
   readonly chosen = output<string>();`,
     }),
-    component({
-      name: `${page.className}Skeleton`,
-      doc: 'A map to come.',
-      template: `<ds-skeleton-group [label]="'Loading' | text"><ds-skeleton shape="block" height="30rem" /></ds-skeleton-group>`,
-      members: '',
-    }),
     spec(
       page.className,
       `describe(${page.className}, () => {
@@ -518,7 +496,7 @@ function placeParts({ domain, page }) {
   return [
     component({
       name,
-      doc: `${titleOf(page)}: ${page.intro}`,
+      doc: page.intro,
       template: framed(
         page,
         `${headingOf(page)}
@@ -528,9 +506,9 @@ function placeParts({ domain, page }) {
     <listing-listing-map-page-figures [listing]="shown" />
   }
 } @else if (listing.error()) {
-  <core-error-message message="We couldn’t load the map" (retry)="listing.reload()" />
+  <core-load-failure [error]="listing.error()" message="We couldn’t load the map" (retry)="listing.reload()" />
 } @else if (listingId()) {
-  <listing-listing-map-page-skeleton />
+  <ds-skeleton-group [label]="'Loading' | text"><ds-skeleton shape="block" height="28rem" /></ds-skeleton-group>
 } @else {
   <ds-empty-state icon="map" [heading]="'Choose something first' | text">
     <p>{{ 'The map belongs to a listing. Open one, and follow the link to its map.' | text }}</p>
@@ -539,7 +517,7 @@ function placeParts({ domain, page }) {
 }`,
         'context()',
       ),
-      styles: HEADING_STYLES,
+
       members: `  private readonly query = toSignal(inject(ActivatedRoute).queryParams, { requireSync: true });
   /** From the address: \`?listingId=demo:12\`. */
   protected readonly listingId = computed((): string | undefined => this.query()['listingId']);
@@ -577,12 +555,6 @@ function placeParts({ domain, page }) {
       styles: `h2 { margin: calc(var(--space) * 5) 0 calc(var(--space) * 2); font-family: var(--font-heading); font-size: 1.25rem; }
 p { color: var(--color-text-muted); }`,
       members: '  readonly listing = input.required<Listing>();',
-    }),
-    component({
-      name: `${name}Skeleton`,
-      doc: 'A map to come.',
-      template: `<ds-skeleton-group [label]="'Loading' | text"><ds-skeleton shape="block" height="28rem" /></ds-skeleton-group>`,
-      members: '',
     }),
     spec(
       name,

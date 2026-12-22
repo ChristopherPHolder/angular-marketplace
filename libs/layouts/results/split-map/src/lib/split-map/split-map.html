@@ -12,14 +12,14 @@
           class="opener"
           type="button"
           variant="secondary"
-          [attr.popovertarget]="filtersId"
+          [attr.popovertarget]="filtersSheet.id()"
         >
           <ds-icon name="filter" [size]="20" /> {{ 'Filters' | text }}
         </button>
         <section
           everywhere
+          #filtersSheet="dsPhoneSheet"
           dsPhoneSheet="end"
-          [id]="filtersId"
           [closeLabel]="'Show results' | text"
           [attr.aria-label]="'Filters' | text"
         >

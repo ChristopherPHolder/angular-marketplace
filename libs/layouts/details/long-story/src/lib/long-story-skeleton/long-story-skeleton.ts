@@ -1,20 +1,21 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-details-long-story-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="media" shape="block" />
-        <ds-skeleton class="opening" shape="block" />
-        <ds-skeleton class="story" [lines]="8" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="
+        'media media media' 64dvh
+        '. opening .' 120px
+        '. story .' 1fr
+        / 1fr minmax(0, 640px) 1fr
+      "
+      phone="'media' 80vw 'opening' 120px 'story' 1fr / 100%"
+      [gap]="8"
+      [looks]="{ media: 'flat', story: 'lines' }"
+    />
   `,
-  styleUrl: './long-story-skeleton.scss',
 })
 export class LongStorySkeleton {}

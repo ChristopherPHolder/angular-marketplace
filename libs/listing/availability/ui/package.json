@@ -4,10 +4,10 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@marketplace/core/localization/ui": "0.0.1",
-    "@marketplace/design-system/badge": "0.0.1",
+    "@marketplace/core/processes/ui": "0.0.1",
     "@marketplace/design-system/segmented-control": "0.0.1",
-    "@marketplace/design-system/timeline": "0.0.1",
-    "@marketplace/entities/booking/model": "0.0.1"
+    "@marketplace/entities/booking/model": "0.0.1",
+    "@marketplace/entities/booking/ui": "0.0.1"
   },
   "sideEffects": false,
   "private": true

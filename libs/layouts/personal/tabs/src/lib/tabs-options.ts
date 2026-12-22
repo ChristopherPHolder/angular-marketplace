@@ -1,19 +1,9 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, oneOf } from '@marketplace/core/layout/util';
 
-const TABS_ATS = ['top', 'bottom'] as const;
-const SIDES = ['beside', 'below'] as const;
-
-export interface TabsOptions {
-  readonly tabsAt: (typeof TABS_ATS)[number];
-  readonly side: (typeof SIDES)[number];
-}
-
-export const DEFAULTS: TabsOptions = { tabsAt: 'top', side: 'beside' };
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({ tabsAt, side }: Options): TabsOptions {
-  return {
-    tabsAt: TABS_ATS.find((known) => known === tabsAt) ?? DEFAULTS.tabsAt,
-    side: SIDES.find((known) => known === side) ?? DEFAULTS.side,
-  };
-}
+export const TABS_OPTIONS = defineOptions({
+  tabsAt: oneOf(['top', 'bottom'], 'Where the tabs are on phones'),
+  side: oneOf(
+    ['beside', 'below'],
+    'Where the extra part goes on large screens',
+  ),
+});

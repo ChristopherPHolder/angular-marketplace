@@ -11,7 +11,7 @@
         class="opener"
         type="button"
         variant="secondary"
-        [attr.popovertarget]="filtersId"
+        [attr.popovertarget]="filtersSheet.id()"
       >
         <ds-icon name="filter" [size]="20" /> {{ 'Filters' | text }}
       </button>
@@ -28,8 +28,8 @@
       </button>
       <aside
         class="filters"
+        #filtersSheet="dsPhoneSheet"
         dsPhoneSheet="bottom"
-        [id]="filtersId"
         [closeLabel]="'Show results' | text"
         [attr.aria-label]="'Filters' | text"
       >
@@ -47,14 +47,14 @@
           class="opener"
           type="button"
           variant="secondary"
-          [attr.popovertarget]="mapId"
+          [attr.popovertarget]="mapSheet.id()"
         >
           <ds-icon name="map" [size]="20" /> {{ 'Map' | text }}
         </button>
         <section
           class="map"
+          #mapSheet="dsPhoneSheet"
           dsPhoneSheet="bottom"
-          [id]="mapId"
           [closeLabel]="'Close' | text"
           [attr.aria-label]="'Map' | text"
         >

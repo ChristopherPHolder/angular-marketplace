@@ -43,22 +43,43 @@ import { createCommercePlatformMediaAssetSource } from '@marketplace/sources/com
 import { createCommercePlatformOrderSource } from '@marketplace/sources/commerce-platform/order';
 import { createCommercePlatformPromotionSource } from '@marketplace/sources/commerce-platform/promotion';
 import { createCommercePlatformUserSource } from '@marketplace/sources/commerce-platform/user';
+import { createDealerFeedListingSource } from '@marketplace/sources/dealer-feed/listing';
+import { createDealerFeedSellerSource } from '@marketplace/sources/dealer-feed/seller';
+import { createDealerFeedMediaAssetSource } from '@marketplace/sources/dealer-feed/media-asset';
+import { createPartnerMarketplaceListingSource } from '@marketplace/sources/partner-marketplace/listing';
+import { createPartnerMarketplaceSellerSource } from '@marketplace/sources/partner-marketplace/seller';
+import { createPartnerMarketplaceCategorySource } from '@marketplace/sources/partner-marketplace/category';
+import { createPartnerMarketplaceOfferSource } from '@marketplace/sources/partner-marketplace/offer';
+import { createPartnerMarketplaceConversationSource } from '@marketplace/sources/partner-marketplace/conversation';
 import { createPaymentProviderPaymentSource } from '@marketplace/sources/payment-provider/payment';
 import { createPaymentProviderPayoutSource } from '@marketplace/sources/payment-provider/payout';
 import { createPaymentProviderInvoiceSource } from '@marketplace/sources/payment-provider/invoice';
 import { createPaymentProviderClaimSource } from '@marketplace/sources/payment-provider/claim';
 import { createShippingProviderShipmentSource } from '@marketplace/sources/shipping-provider/shipment';
 import { createShippingProviderQuoteSource } from '@marketplace/sources/shipping-provider/quote';
+import { createFinanceProviderQuoteSource } from '@marketplace/sources/finance-provider/quote';
+import { createFinanceProviderPayoutSource } from '@marketplace/sources/finance-provider/payout';
+import { createSearchEngineSearchSource } from '@marketplace/sources/search-engine/search';
+import { createContentSystemGuideSource } from '@marketplace/sources/content-system/guide';
+import { createContentSystemCollectionSource } from '@marketplace/sources/content-system/collection';
+import { createContentSystemLocalizationSource } from '@marketplace/sources/content-system/localization';
 import { createReviewProviderReviewSource } from '@marketplace/sources/review-provider/review';
 import { createReviewProviderQuestionSource } from '@marketplace/sources/review-provider/question';
 import { createSupportToolCaseSource } from '@marketplace/sources/support-tool/case';
 import { createSupportToolConversationSource } from '@marketplace/sources/support-tool/conversation';
+import { createDataWarehouseMetricSource } from '@marketplace/sources/data-warehouse/metric';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import { createCommercePlatformConnection } from '@marketplace/sources/commerce-platform/connection';
+import { createDealerFeedConnection } from '@marketplace/sources/dealer-feed/connection';
+import { createPartnerMarketplaceConnection } from '@marketplace/sources/partner-marketplace/connection';
 import { createPaymentProviderConnection } from '@marketplace/sources/payment-provider/connection';
 import { createShippingProviderConnection } from '@marketplace/sources/shipping-provider/connection';
+import { createFinanceProviderConnection } from '@marketplace/sources/finance-provider/connection';
+import { createSearchEngineConnection } from '@marketplace/sources/search-engine/connection';
+import { createContentSystemConnection } from '@marketplace/sources/content-system/connection';
 import { createReviewProviderConnection } from '@marketplace/sources/review-provider/connection';
 import { createSupportToolConnection } from '@marketplace/sources/support-tool/connection';
+import { createDataWarehouseConnection } from '@marketplace/sources/data-warehouse/connection';
 
 export interface PlannedSource {
   readonly source: string;
@@ -165,6 +186,46 @@ export const sources: readonly PlannedSource[] = [
     create: createCommercePlatformUserSource,
   },
   {
+    source: 'dealer-feed',
+    kind: 'listing',
+    create: createDealerFeedListingSource,
+  },
+  {
+    source: 'dealer-feed',
+    kind: 'seller',
+    create: createDealerFeedSellerSource,
+  },
+  {
+    source: 'dealer-feed',
+    kind: 'media-asset',
+    create: createDealerFeedMediaAssetSource,
+  },
+  {
+    source: 'partner-marketplace',
+    kind: 'listing',
+    create: createPartnerMarketplaceListingSource,
+  },
+  {
+    source: 'partner-marketplace',
+    kind: 'seller',
+    create: createPartnerMarketplaceSellerSource,
+  },
+  {
+    source: 'partner-marketplace',
+    kind: 'category',
+    create: createPartnerMarketplaceCategorySource,
+  },
+  {
+    source: 'partner-marketplace',
+    kind: 'offer',
+    create: createPartnerMarketplaceOfferSource,
+  },
+  {
+    source: 'partner-marketplace',
+    kind: 'conversation',
+    create: createPartnerMarketplaceConversationSource,
+  },
+  {
     source: 'payment-provider',
     kind: 'payment',
     create: createPaymentProviderPaymentSource,
@@ -195,6 +256,36 @@ export const sources: readonly PlannedSource[] = [
     create: createShippingProviderQuoteSource,
   },
   {
+    source: 'finance-provider',
+    kind: 'quote',
+    create: createFinanceProviderQuoteSource,
+  },
+  {
+    source: 'finance-provider',
+    kind: 'payout',
+    create: createFinanceProviderPayoutSource,
+  },
+  {
+    source: 'search-engine',
+    kind: 'search',
+    create: createSearchEngineSearchSource,
+  },
+  {
+    source: 'content-system',
+    kind: 'guide',
+    create: createContentSystemGuideSource,
+  },
+  {
+    source: 'content-system',
+    kind: 'collection',
+    create: createContentSystemCollectionSource,
+  },
+  {
+    source: 'content-system',
+    kind: 'localization',
+    create: createContentSystemLocalizationSource,
+  },
+  {
     source: 'review-provider',
     kind: 'review',
     create: createReviewProviderReviewSource,
@@ -210,14 +301,25 @@ export const sources: readonly PlannedSource[] = [
     kind: 'conversation',
     create: createSupportToolConversationSource,
   },
+  {
+    source: 'data-warehouse',
+    kind: 'metric',
+    create: createDataWarehouseMetricSource,
+  },
 ];
 
 /** How to reach each of them. Once per server is enough. */
 export const connections: Readonly<Record<string, () => unknown>> = {
   demo: createDemoConnection,
   'commerce-platform': createCommercePlatformConnection,
+  'dealer-feed': createDealerFeedConnection,
+  'partner-marketplace': createPartnerMarketplaceConnection,
   'payment-provider': createPaymentProviderConnection,
   'shipping-provider': createShippingProviderConnection,
+  'finance-provider': createFinanceProviderConnection,
+  'search-engine': createSearchEngineConnection,
+  'content-system': createContentSystemConnection,
   'review-provider': createReviewProviderConnection,
   'support-tool': createSupportToolConnection,
+  'data-warehouse': createDataWarehouseConnection,
 };

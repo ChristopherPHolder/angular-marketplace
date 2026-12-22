@@ -1,12 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, inject, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PhoneSheet } from '@marketplace/design-system/bottom-sheet';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
-import { UniqueIds } from '@marketplace/toolkit/ids';
-import { DEFAULTS, readOptions } from '../full-screen-feed-options';
+import { FULL_SCREEN_FEED_OPTIONS } from '../full-screen-feed-options';
 
 /**
  * One result per screen, like short videos, on a tall stage with the tools at its
@@ -21,9 +20,9 @@ import { DEFAULTS, readOptions } from '../full-screen-feed-options';
 })
 export class FullScreenFeed {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
-
-  protected readonly panelId = inject(UniqueIds).next('layout-panel');
+  readonly options = input(FULL_SCREEN_FEED_OPTIONS.standard, {
+    transform: FULL_SCREEN_FEED_OPTIONS.read,
+  });
 
   protected move(feed: HTMLElement, screens: number, event?: Event): void {
     event?.preventDefault();

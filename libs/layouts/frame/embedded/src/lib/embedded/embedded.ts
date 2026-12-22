@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { DEFAULTS, readOptions } from '../embedded-options';
+import { EMBEDDED_OPTIONS } from '../embedded-options';
 
 /**
  * Small enough for a corner of somebody else's site: one slim toolbar and the
@@ -18,5 +18,7 @@ import { DEFAULTS, readOptions } from '../embedded-options';
 })
 export class Embedded {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(EMBEDDED_OPTIONS.standard, {
+    transform: EMBEDDED_OPTIONS.read,
+  });
 }

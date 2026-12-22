@@ -1,22 +1,6 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, oneOf } from '@marketplace/core/layout/util';
 
-const WIDTH_CHOICES = ['narrow', 'medium'] as const;
-const MENUS = ['corner', 'footer'] as const;
-
-export interface DistractionFreeOptions {
-  readonly width: (typeof WIDTH_CHOICES)[number];
-  readonly menu: (typeof MENUS)[number];
-}
-
-export const DEFAULTS: DistractionFreeOptions = {
-  width: 'narrow',
-  menu: 'corner',
-};
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({ width, menu }: Options): DistractionFreeOptions {
-  return {
-    width: WIDTH_CHOICES.find((known) => known === width) ?? DEFAULTS.width,
-    menu: MENUS.find((known) => known === menu) ?? DEFAULTS.menu,
-  };
-}
+export const DISTRACTION_FREE_OPTIONS = defineOptions({
+  width: oneOf(['narrow', 'medium'], 'Page width'),
+  menu: oneOf(['corner', 'footer'], 'Where the menu is'),
+});

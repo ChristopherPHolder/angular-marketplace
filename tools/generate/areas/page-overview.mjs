@@ -2,7 +2,15 @@
 import { entityOf } from './about.mjs';
 import { detailPathFor } from './domain.mjs';
 import { needsApi, tag } from './page-list.mjs';
-import { HEADING_STYLES, component, describePage, framed, headingOf, said, spec, titleOf } from './pages.mjs';
+import {
+  component,
+  describePage,
+  framed,
+  headingOf,
+  said,
+  spec,
+  titleOf,
+} from './pages.mjs';
 import { SPECIAL_PAGES } from './special-pages.mjs';
 import { many, nameMany } from './stores.mjs';
 import { REPORTS, SPLITS } from './topics.mjs';
@@ -12,8 +20,11 @@ export function overviewParts({ domain, page }) {
   if (special) return special({ domain, page });
   const at = { domain, page, name: page.className };
   at.prefix = tag(at);
-  if (domain.area.core.includes('reporting') && REPORTS[domain.path]) return reportParts(at);
-  const entity = page.entity ? entityOf(page.entity) : domain.main ?? domain.others[0];
+  if (domain.area.core.includes('reporting') && REPORTS[domain.path])
+    return reportParts(at);
+  const entity = page.entity
+    ? entityOf(page.entity)
+    : (domain.main ?? domain.others[0]);
   Object.assign(at, {
     entity,
     call: entity === domain.main ? 'list' : many(entity),
@@ -21,7 +32,13 @@ export function overviewParts({ domain, page }) {
     links: domain.pages.filter((one) => one !== page && !one.needsId),
     counts: entity === domain.main ? entity.statuses.slice(0, 4) : [],
   });
-  return [homePart(at), homeHeader(at), homeFigures(at), homeMain(at), ...[homeRelated(at)].flat(), homeSkeleton(at), homeSpec(at)];
+  return [
+    homePart(at),
+    homeFigures(at),
+    homeMain(at),
+    ...[homeRelated(at)].flat(),
+    homeSpec(at),
+  ];
 }
 
 /** Which way a report is drawn, by its page. */
@@ -41,7 +58,11 @@ const DRAWN = {
 function reportParts({ domain, page, name, prefix }) {
   const metrics = REPORTS[domain.path];
   const split = SPLITS[domain.path];
-  const drawn = split ? (DRAWN[page.slug] ?? 'line') : DRAWN[page.slug] === 'area' ? 'area' : 'line';
+  const drawn = split
+    ? (DRAWN[page.slug] ?? 'line')
+    : DRAWN[page.slug] === 'area'
+      ? 'area'
+      : 'line';
   const constant = `${domain.name.replaceAll('-', '_').toUpperCase()}_METRICS`;
   const [first] = metrics;
   const usesParts = Boolean(split);
@@ -57,13 +78,12 @@ function reportParts({ domain, page, name, prefix }) {
   return [
     component({
       name,
-      doc: `${titleOf(page)}: ${page.intro}`,
-      before: `/** Percentages and money are written differently from plain numbers. */
-const formatFor = (unit: string, currency: string): Intl.NumberFormatOptions =>
-  unit === 'money' ? { style: 'currency', currency, maximumFractionDigits: 0 } : { maximumFractionDigits: 1 };`,
+      doc: page.intro,
       template: framed(
         page,
-        `<${prefix}-header [(range)]="range" />
+        `${headingOf(page).replace(' />', '>')}
+  <core-date-range-picker [(range)]="range" />
+</core-page-heading>
 <${prefix}-figures [figures]="figures()" [(chosen)]="chosen" />
 @if (failed()) {
   <core-error-message message="We couldn’t count this" (retry)="reload()" />
@@ -71,7 +91,9 @@ const formatFor = (unit: string, currency: string): Intl.NumberFormatOptions =>
   <${prefix}-main-section [label]="chosenOne().label" [report]="shown" [format]="chosenOne().format"${drawsParts ? ' [parts]="parts.value() ?? []"' : ''} />
   ${usesParts || notes.length ? `<${prefix}-related-section${usesParts ? ` [parts]="parts.value() ?? []" [format]="${drawsParts ? 'firstFormat' : 'firstFormat'}"` : ''} />` : ''}
 } @else {
-  <${prefix}-skeleton />
+  <ds-skeleton-group [label]="'Loading' | text">
+    <ds-skeleton shape="block" height="18rem" />
+  </ds-skeleton-group>
 }`,
       ),
       members: `  private readonly store = inject(${domain.storeName});
@@ -81,7 +103,7 @@ const formatFor = (unit: string, currency: string): Intl.NumberFormatOptions =>
   private readonly reports = ${constant}.map(({ name, label, unit }) => ({
     name,
     label,
-    format: formatFor(unit, this.currency),
+    format: metricFormat(unit, this.currency),
     report: this.store.report(name, this.range),
   }));
   ${usesParts ? `protected readonly parts = this.store.parts(this.range);\n  protected readonly firstFormat = this.reports[0].format;` : ''}
@@ -112,14 +134,6 @@ const formatFor = (unit: string, currency: string): Intl.NumberFormatOptions =>
   }`,
     }),
     component({
-      name: `${name}Header`,
-      doc: 'What this counts, and for which days.',
-      template: `${headingOf(page)}
-<core-date-range-picker [(range)]="range" />`,
-      styles: `:host { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: calc(var(--space) * 4); }\n${HEADING_STYLES}`,
-      members: '  readonly range = model.required<DateRange>();',
-    }),
-    component({
       name: `${name}Figures`,
       doc: 'Each number with how it changed. Pressing one draws it below.',
       before: `export interface ${name}Figure {
@@ -140,18 +154,27 @@ button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2p
       members: `  readonly figures = input.required<readonly ${name}Figure[]>();
   readonly chosen = model.required<string>();
 ${
-  metrics.some(([one]) => /refund|cost|empty|answer-time|claims|cases|spend/.test(one))
+  metrics.some(([one]) =>
+    /refund|cost|empty|answer-time|claims|cases|spend/.test(one),
+  )
     ? `
   /** Fewer of these is good news. */
   protected isBadWhenHigh(name: string): boolean {
-    return [${metrics.filter(([one]) => /refund|cost|empty|answer-time|claims|cases|spend/.test(one)).map(([one]) => `'${one}'`).join(', ')}].includes(name);
+    return [${metrics
+      .filter(([one]) =>
+        /refund|cost|empty|answer-time|claims|cases|spend/.test(one),
+      )
+      .map(([one]) => `'${one}'`)
+      .join(', ')}].includes(name);
   }`
     : ''
 }`,
     }),
     component({
       name: `${name}MainSection`,
-      doc: drawsParts ? `Where most of it is, split by ${split}.` : 'The chosen number, day by day.',
+      doc: drawsParts
+        ? `Where most of it is, split by ${split}.`
+        : 'The chosen number, day by day.',
       template: `<ds-card>
   <h2>{{ label() | text }}</h2>
   ${chart}
@@ -176,7 +199,9 @@ ${
       ? [
           component({
             name: `${name}RelatedSection`,
-            doc: usesParts ? `The same by ${split}, with what changed.` : 'What to do about it.',
+            doc: usesParts
+              ? `The same by ${split}, with what changed.`
+              : 'What to do about it.',
             template: `${
               usesParts
                 ? `<ds-card>
@@ -195,16 +220,6 @@ h2 { margin: 0 0 calc(var(--space) * 4); font-family: var(--font-heading); font-
           }),
         ]
       : []),
-    component({
-      name: `${name}Skeleton`,
-      doc: 'The shape of the report while it counts.',
-      template: `<ds-skeleton-group [label]="'Loading' | text">
-  <ds-skeleton width="30%" height="1.5rem" shape="block" />
-  <ds-skeleton shape="block" height="18rem" />
-</ds-skeleton-group>`,
-      styles: 'ds-skeleton-group { display: grid; gap: calc(var(--space) * 4); }',
-      members: '',
-    }),
     spec(
       name,
       `describe(${name}, () => {
@@ -259,10 +274,14 @@ h2 { margin: 0 0 calc(var(--space) * 4); font-family: var(--font-heading); font-
 
   function answer(api: ApiClientFake): void {
     ${metrics.map(([one], index) => `api.onGet('reports/${one}', answerMetric('${one}', { perDay: ${(index + 2) * 3} }));`).join('\n    ')}
-    ${usesParts ? `api.onGet('reports/${first[0]}/by/${split}', [
+    ${
+      usesParts
+        ? `api.onGet('reports/${first[0]}/by/${split}', [
       { label: 'Harbour', value: 64, before: 50 },
       { label: 'Old town', value: 31, before: 40 },
-    ]);` : ''}
+    ]);`
+        : ''
+    }
   }
 });
 `,
@@ -275,27 +294,29 @@ function homePart({ domain, page, name, prefix, call, counts, entity, links }) {
   const notes = page.notes.length > 0;
   return component({
     name,
-    doc: `${titleOf(page)}: ${page.intro}`,
+    doc: page.intro,
     before: Object.keys(page.base).length
-      ? `const REQUEST: ListRequest = { filters: { ${Object.entries(page.base).map(([key, value]) => `${key}: '${value}'`).join(', ')} }, pageSize: 6 };`
+      ? `const REQUEST: ListRequest = { filters: { ${Object.entries(page.base)
+          .map(([key, value]) => `${key}: '${value}'`)
+          .join(', ')} }, pageSize: 6 };`
       : 'const REQUEST: ListRequest = { pageSize: 6 };',
     template: framed(
       page,
-      `<${prefix}-header />
+      `${headingOf(page)}
 ${counts.length ? `<${prefix}-figures [counts]="counts" />` : `<${prefix}-figures [total]="total()" />`}
 @if (${call}.hasValue()) {
-  <${prefix}-main-section [items]="${call}.value()?.items ?? []" />
+  <${prefix}-main-section [items]="${call}.value().items" />
 } @else if (${call}.error()) {
   <core-error-message message="We couldn’t load this page" (retry)="${call}.reload()" />
 } @else {
-  <${prefix}-skeleton />
+  <entity-${entity.name}-skeleton like="${domain.access === 'anyone' ? 'card' : 'row'}" [count]="3" />
 }
 ${links.length || notes ? `<${prefix}-related-section />` : ''}`,
     ),
     members: `  private readonly store = inject(${domain.storeName});
 
   protected readonly ${call} = this.store.${call}(() => REQUEST);
-  ${counts.length ? '' : `protected readonly total = computed(() => (this.${call}.hasValue() ? this.${call}.value()?.total : undefined));`}
+  ${counts.length ? '' : `protected readonly total = computed(() => (this.${call}.hasValue() ? this.${call}.value().total : undefined));`}
 ${
   counts.length
     ? `  protected readonly counts = {
@@ -311,19 +332,12 @@ ${
   });
 }
 
-const homeHeader = ({ name, page }) =>
-  component({
-    name: `${name}Header`,
-    doc: 'What this page is for.',
-    template: headingOf(page),
-    styles: HEADING_STYLES,
-    members: '',
-  });
-
 const homeFigures = ({ name, counts, entity }) =>
   component({
     name: `${name}Figures`,
-    doc: counts.length ? `How many ${nameMany(entity)} there are in each state.` : `How many ${nameMany(entity)} there are.`,
+    doc: counts.length
+      ? `How many ${nameMany(entity)} there are in each state.`
+      : `How many ${nameMany(entity)} there are.`,
     template: `<ds-stat-group divided>
   ${
     counts.length
@@ -333,7 +347,8 @@ const homeFigures = ({ name, counts, entity }) =>
       : `<ds-stat [label]="'${entity.labelMany}' | text" [value]="(total() ?? 0) | number" />`
   }
 </ds-stat-group>`,
-    styles: ':host { display: block; margin-block-end: calc(var(--space) * 8); }',
+    styles:
+      ':host { display: block; margin-block-end: calc(var(--space) * 8); }',
     members: counts.length
       ? `  readonly counts = input.required<Readonly<Record<(typeof FIGURES)[number]['status'], Signal<number | undefined>>>>();
 
@@ -375,7 +390,10 @@ function homeRelated({ name, links, page }) {
     name: `${name}RelatedSection`,
     doc: 'Good to know, and where to go from here.',
     template: `${page.notes
-      .map(({ heading, text }) => `<section>\n  <h2>${said(heading)}</h2>\n  <p>${said(text)}</p>\n</section>`)
+      .map(
+        ({ heading, text }) =>
+          `<section>\n  <h2>${said(heading)}</h2>\n  <p>${said(text)}</p>\n</section>`,
+      )
       .join('\n')}
 ${
   links.length
@@ -402,14 +420,6 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
     members: '',
   });
 }
-
-const homeSkeleton = ({ name, entity, domain }) =>
-  component({
-    name: `${name}Skeleton`,
-    doc: 'Keeps the place free while the newest load.',
-    template: `<entity-${entity.name}-skeleton like="${domain.access === 'anyone' ? 'card' : 'row'}" [count]="3" />`,
-    members: '',
-  });
 
 function homeSpec({ domain, page, name, entity, counts, links, call }) {
   const { typeName: Type, propertyName } = entity;
@@ -482,4 +492,3 @@ function homeSpec({ domain, page, name, entity, counts, links, call }) {
 `,
   );
 }
-

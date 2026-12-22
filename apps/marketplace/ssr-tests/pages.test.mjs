@@ -78,6 +78,7 @@ for (const [what, path] of [
     const { status, html } = await get(path);
 
     assert.equal(status, 404);
-    assert.match(html, /<h1/);
+    // Says so, instead of an empty page.
+    assert.match(html, /doesn.t exist|isn.t here any more/);
   });
 }

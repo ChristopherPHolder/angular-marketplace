@@ -1,13 +1,12 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, inject, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PhoneSheet } from '@marketplace/design-system/bottom-sheet';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { SkipLink } from '@marketplace/design-system/link';
-import { UniqueIds } from '@marketplace/toolkit/ids';
-import { DEFAULTS, readOptions } from '../distraction-free-options';
+import { DISTRACTION_FREE_OPTIONS } from '../distraction-free-options';
 
 /**
  * One quiet column in the middle. Whatever is around it stays grey until somebody
@@ -22,7 +21,7 @@ import { DEFAULTS, readOptions } from '../distraction-free-options';
 })
 export class DistractionFree {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
-
-  protected readonly menuId = inject(UniqueIds).next('layout-menu');
+  readonly options = input(DISTRACTION_FREE_OPTIONS.standard, {
+    transform: DISTRACTION_FREE_OPTIONS.read,
+  });
 }

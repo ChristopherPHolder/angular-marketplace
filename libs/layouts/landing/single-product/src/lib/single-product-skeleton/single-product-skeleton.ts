@@ -1,19 +1,16 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-landing-single-product-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="product" shape="block" />
-        <ds-skeleton class="story" [lines]="8" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="'product .' 14dvh 'product story' 1fr / 1fr 1fr"
+      phone="'product' 88dvh 'story' 1fr / 100%"
+      [gap]="8"
+      [looks]="{ product: 'flat', story: 'lines' }"
+    />
   `,
-  styleUrl: './single-product-skeleton.scss',
 })
 export class SingleProductSkeleton {}

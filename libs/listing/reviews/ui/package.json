@@ -6,7 +6,8 @@
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/navigation/ui": "0.0.1",
     "@marketplace/design-system/segmented-control": "0.0.1",
-    "@marketplace/entities/review/model": "0.0.1"
+    "@marketplace/entities/review/model": "0.0.1",
+    "@marketplace/entities/review/ui": "0.0.1"
   },
   "sideEffects": false,
   "private": true

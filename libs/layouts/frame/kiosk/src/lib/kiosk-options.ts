@@ -1,22 +1,7 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, oneOf, yesNo } from '@marketplace/core/layout/util';
 
-const SIZES = ['large', 'huge'] as const;
-
-export interface KioskOptions {
-  /** Not everybody knows that a screen in a shop can be swiped. */
-  readonly scrollButtons: boolean;
-  readonly size: (typeof SIZES)[number];
-}
-
-export const DEFAULTS: KioskOptions = { scrollButtons: true, size: 'large' };
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({ scrollButtons, size }: Options): KioskOptions {
-  return {
-    scrollButtons:
-      typeof scrollButtons === 'boolean'
-        ? scrollButtons
-        : DEFAULTS.scrollButtons,
-    size: SIZES.find((known) => known === size) ?? DEFAULTS.size,
-  };
-}
+export const KIOSK_OPTIONS = defineOptions({
+  // Not everybody knows that a screen in a shop can be swiped.
+  scrollButtons: yesNo(true, 'Large buttons to scroll'),
+  size: oneOf(['large', 'huge'], 'Size of text and buttons'),
+});

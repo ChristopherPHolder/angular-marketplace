@@ -45,16 +45,16 @@ export class SellersStore {
     return computed(() => (page.hasValue() ? page.value()?.total : undefined));
   }
 
-  async create(draft: SellerDraft): Promise<Seller> {
-    const created = await this.repository.create(draft);
+  async apply(draft: SellerDraft): Promise<Seller> {
+    const seller = await this.repository.create(draft);
     this.refresh();
-    return created;
+    return seller;
   }
 
   async change(id: string, changes: Partial<SellerDraft>): Promise<Seller> {
-    const changed = await this.repository.change(id, changes);
+    const seller = await this.repository.change(id, changes);
     this.refresh();
-    return changed;
+    return seller;
   }
 
   async remove(ids: Iterable<string>): Promise<void> {

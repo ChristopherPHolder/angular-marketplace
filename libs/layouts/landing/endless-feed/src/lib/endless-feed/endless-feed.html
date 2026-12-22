@@ -22,13 +22,13 @@
           class="opener"
           type="button"
           variant="secondary"
-          [attr.popovertarget]="aboutId"
+          [attr.popovertarget]="aboutSheet.id()"
         >
           {{ 'About' | text }}
         </button>
         <footer
+          #aboutSheet="dsPhoneSheet"
           dsPhoneSheet="bottom"
-          [id]="aboutId"
           [closeLabel]="'Close' | text"
         >
           <ng-container [ngTemplateOutlet]="footer.content" />

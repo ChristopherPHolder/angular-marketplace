@@ -1,44 +1,173 @@
 /** What a domain says when something happened, and when it says so. */
 
 /**
- * @property on `create`, a status, `ask` (a form was sent), `save` (settings
- *   were kept), or `tell`: a method somebody calls when they notice
+ * @property on `create`, a status, `send` (a form was sent), `save` (settings
+ *   were kept), or the operation in `OPERATIONS` that makes it happen
  * @property from the domains this counts for, when they differ
  */
 export const TOPICS = {
-  'offer.received': { on: 'create', text: 'New offer for {what}', value: 'listingName' },
-  'offer.accepted': { on: 'accepted', text: 'Your offer for {what} was accepted. Pay within two days to keep it.', value: 'listingName', tone: 'success', action: ['Pay now', 'checkout.start', 'offerId'] },
-  'auction.outbid': { on: 'tell', method: 'tellOutbid', about: 'Somebody was quicker, so the bidder can bid again.', text: 'Somebody bid more than you for {what}', value: 'listingName', tone: 'warning' },
-  'order.placed': { on: 'ask', text: 'Your order is in. Thank you!', tone: 'success' },
-  'order.shipped': { on: 'sent', text: 'Parcel {what} is on its way', value: 'trackingNumber' },
-  'order.cancelled': { on: 'ask', text: 'An order was cancelled before it was sent', tone: 'warning' },
-  'return.requested': { on: 'ask', text: 'A buyer wants to send something back' },
-  'refund.sent': { on: 'ask', text: 'The seller decided about your return', tone: 'success' },
-  'claim.opened': { on: 'create', text: 'New claim: {what}', value: 'subject', tone: 'warning' },
-  'claim.resolved': { on: 'decided', text: 'We decided about “{what}”', value: 'subject', tone: 'success' },
-  'payout.sent': { on: 'paid', text: 'Payment {what} went out', value: 'reference', tone: 'success' },
-  'listing.published': { on: 'create', text: 'New here: {what}', value: 'title' },
-  'listing.price-dropped': { on: 'tell', method: 'tellPriceDrop', about: 'Everyone who saved it wants to know.', text: '{what} costs less than before', value: 'title', tone: 'success' },
-  'listing.reported': { on: 'create', text: 'Somebody reported {what}', value: 'subjectText', tone: 'warning' },
-  'listing.blocked': { on: 'rejected', text: '{what} was taken offline. Open it to see why.', value: 'title', tone: 'danger' },
+  'offer.received': {
+    on: 'create',
+    text: 'New offer for {what}',
+    value: 'listingName',
+  },
+  'offer.accepted': {
+    on: 'accepted',
+    text: 'Your offer for {what} was accepted. Pay within two days to keep it.',
+    value: 'listingName',
+    tone: 'success',
+    action: ['Pay now', 'checkout.start', 'offerId'],
+  },
+  'auction.outbid': {
+    on: 'create',
+    text: 'Somebody bid more than you for {what}',
+    value: 'listingName',
+    tone: 'warning',
+  },
+  'order.placed': {
+    on: 'send',
+    text: 'Your order is in. Thank you!',
+    tone: 'success',
+  },
+  'order.shipped': {
+    on: 'sent',
+    text: 'Parcel {what} is on its way',
+    value: 'trackingNumber',
+  },
+  'order.cancelled': {
+    on: 'send',
+    text: 'An order was cancelled before it was sent',
+    tone: 'warning',
+  },
+  'return.requested': {
+    on: 'send',
+    text: 'A buyer wants to send something back',
+  },
+  'refund.sent': {
+    on: 'send',
+    text: 'The seller decided about your return',
+    tone: 'success',
+  },
+  'claim.opened': {
+    on: 'create',
+    text: 'New claim: {what}',
+    value: 'subject',
+    tone: 'warning',
+  },
+  'claim.resolved': {
+    on: 'decided',
+    text: 'We decided about “{what}”',
+    value: 'subject',
+    tone: 'success',
+  },
+  'payout.sent': {
+    on: 'paid',
+    text: 'Payment {what} went out',
+    value: 'reference',
+    tone: 'success',
+  },
+  'listing.published': {
+    on: 'create',
+    text: 'New here: {what}',
+    value: 'title',
+  },
+  'listing.price-dropped': {
+    on: 'reprice',
+    text: '{what} costs less than before',
+    value: 'title',
+    tone: 'success',
+  },
+  'listing.reported': {
+    on: 'create',
+    text: 'Somebody reported {what}',
+    value: 'subjectText',
+    tone: 'warning',
+  },
+  'listing.blocked': {
+    on: 'rejected',
+    text: '{what} was taken offline. Open it to see why.',
+    value: 'title',
+    tone: 'danger',
+  },
   'case.opened': { on: 'create', text: 'New case: {what}', value: 'subject' },
-  'case.answered': { on: 'ask', text: 'We answered your question', tone: 'success' },
-  'identity.submitted': { on: 'ask', text: 'Somebody sent us their document' },
-  'identity.approved': { on: 'active', text: 'We know who you are now. Your badge is on your profile.', tone: 'success' },
+  'case.answered': {
+    on: 'send',
+    text: 'We answered your question',
+    tone: 'success',
+  },
+  'identity.submitted': { on: 'send', text: 'Somebody sent us their document' },
+  'identity.approved': {
+    on: 'active',
+    text: 'We know who you are now. Your badge is on your profile.',
+    tone: 'success',
+  },
   'review.posted': { on: 'create', text: 'New review: {what}', value: 'title' },
-  'question.asked': { on: 'tell', method: 'tellQuestion', about: 'The seller should answer it soon.', text: 'New question: {what}', value: 'text' },
-  'market.published': { on: 'ask', text: 'A new version of the market is live', tone: 'success' },
+  'question.asked': {
+    on: 'create',
+    text: 'New question: {what}',
+    value: 'text',
+  },
+  'market.published': {
+    on: 'send',
+    text: 'A new version of the market is live',
+    tone: 'success',
+  },
   'market.announcement': { on: 'create', text: '{what}', value: 'title' },
-  'campaign.budget-spent': { on: 'tell', method: 'tellBudgetSpent', about: 'The ads stop until somebody adds money.', text: 'The budget of {what} is used up', value: 'name', tone: 'warning' },
-  'insight.triggered': { on: 'tell', method: 'tellInsight', about: 'A number moved further than its owner wanted.', text: '{what}', value: 'title', tone: 'warning' },
-  'search.new-match': { on: 'tell', method: 'tellNewMatch', about: 'Something new fits a saved search.', text: 'New match for your search: {what}', value: 'title' },
-  'wanted.posted': { on: 'ask', text: 'Somebody is looking for something you may have' },
-  'session.new-device': { on: 'tell', method: 'tellNewDevice', about: 'Somebody signed in from somewhere new.', text: '{what} signed in on a new device', value: 'name', tone: 'warning' },
-  'role.changed': { on: 'tell', method: 'tellRoleChange', about: 'What this person may do is different now.', text: '{what} has a new role', value: 'name' },
-  'support-access.requested': { on: 'ask', text: 'Our support would like to look into your account' },
-  'support-access.started': { on: 'tell', method: 'tellAccessStarted', about: 'Goes into the log, so everybody can check it later.', text: 'Support opened the account of {what}', value: 'name' },
-  'source.failed': { on: 'tell', method: 'tellFailure', about: 'It stopped answering.', text: '{what} stopped answering', value: 'name', tone: 'danger' },
-  'import.finished': { on: 'tell', method: 'tellFinished', about: 'What came in is waiting to be looked at.', text: 'The import from {what} is done', value: 'name', tone: 'success' },
+  'campaign.budget-spent': {
+    on: 'spend',
+    text: 'The budget of {what} is used up',
+    value: 'name',
+    tone: 'warning',
+  },
+  'insight.triggered': {
+    on: 'create',
+    text: '{what}',
+    value: 'title',
+    tone: 'warning',
+  },
+  'search.new-match': {
+    on: 'create',
+    text: 'New match for your search: {what}',
+    value: 'title',
+  },
+  'wanted.posted': {
+    on: 'send',
+    text: 'Somebody is looking for something you may have',
+  },
+  'session.new-device': {
+    on: 'recordSignIn',
+    text: '{what} signed in on a new device',
+    value: 'name',
+    tone: 'warning',
+  },
+  'role.changed': {
+    on: 'assign',
+    text: '{what} has a new role',
+    value: 'name',
+  },
+  'support-access.requested': {
+    on: 'send',
+    text: 'Our support would like to look into your account',
+  },
+  'support-access.started': {
+    on: 'openAccount',
+    text: 'Support opened the account of {what}',
+    value: 'name',
+  },
+  'source.failed': {
+    on: 'check',
+    when: 'failing',
+    text: '{what} stopped answering',
+    value: 'name',
+    tone: 'danger',
+  },
+  'import.finished': {
+    on: 'check',
+    when: 'connected',
+    text: 'The import from {what} is done',
+    value: 'name',
+    tone: 'success',
+  },
   'module.switched': { on: 'save', text: 'A module was switched on or off' },
 };
 
@@ -62,54 +191,401 @@ export const OPENS = {
 
 /** What the button that leads to a status says. */
 export const VERBS = {
-  accepted: 'Accept', 'action-taken': 'Take it down', active: 'Make active', answered: 'Mark as answered',
-  archived: 'Archive', authorized: 'Approve', away: 'Close for a while', blocked: 'Block', cancelled: 'Cancel',
-  closed: 'Close', completed: 'Mark as done', confirmed: 'Confirm', connected: 'Connect', countered: 'Ask for more',
-  decided: 'Decide', declined: 'Decline', delivered: 'Mark as delivered', dismissed: 'Dismiss', disputed: 'Dispute it',
-  draft: 'Back to draft', ended: 'End it', escalated: 'Ask us to decide', hidden: 'Hide', investigating: 'Look into it',
-  live: 'Put it online', maintenance: 'Close for repairs', off: 'Switch off', open: 'Open again', paid: 'Mark as paid',
-  paused: 'Pause', preparing: 'Start preparing', published: 'Publish', read: 'Mark as read', ready: 'Ready for pickup',
-  refunded: 'Pay it back', rejected: 'Reject', returned: 'Send it back', review: 'Send for review', running: 'Start',
-  scheduled: 'Schedule again', sent: 'Mark as sent', shipped: 'Mark as sent', sold: 'Mark as sold', solved: 'Mark as solved',
-  visible: 'Show', waiting: 'Wait for an answer', 'waiting-for-buyer': 'Ask the buyer', 'waiting-for-seller': 'Ask the seller',
-  withdrawn: 'Withdraw', planned: 'Plan it',
+  accepted: 'Accept',
+  'action-taken': 'Take it down',
+  active: 'Make active',
+  answered: 'Mark as answered',
+  archived: 'Archive',
+  authorized: 'Approve',
+  away: 'Close for a while',
+  blocked: 'Block',
+  cancelled: 'Cancel',
+  closed: 'Close',
+  completed: 'Mark as done',
+  confirmed: 'Confirm',
+  connected: 'Connect',
+  countered: 'Ask for more',
+  decided: 'Decide',
+  declined: 'Decline',
+  delivered: 'Mark as delivered',
+  dismissed: 'Dismiss',
+  disputed: 'Dispute it',
+  draft: 'Back to draft',
+  ended: 'End it',
+  escalated: 'Ask us to decide',
+  hidden: 'Hide',
+  investigating: 'Look into it',
+  live: 'Put it online',
+  maintenance: 'Close for repairs',
+  off: 'Switch off',
+  open: 'Open again',
+  paid: 'Mark as paid',
+  paused: 'Pause',
+  preparing: 'Start preparing',
+  published: 'Publish',
+  read: 'Mark as read',
+  ready: 'Ready for pickup',
+  refunded: 'Pay it back',
+  rejected: 'Reject',
+  returned: 'Send it back',
+  review: 'Send for review',
+  running: 'Start',
+  scheduled: 'Schedule again',
+  sent: 'Mark as sent',
+  shipped: 'Mark as sent',
+  sold: 'Mark as sold',
+  solved: 'Mark as solved',
+  visible: 'Show',
+  waiting: 'Wait for an answer',
+  'waiting-for-buyer': 'Ask the buyer',
+  'waiting-for-seller': 'Ask the seller',
+  withdrawn: 'Withdraw',
+  planned: 'Plan it',
 };
 /** Asks before it does these. */
-export const FINAL = ['blocked', 'cancelled', 'closed', 'declined', 'dismissed', 'ended', 'refunded', 'rejected', 'withdrawn'];
+export const FINAL = [
+  'blocked',
+  'cancelled',
+  'closed',
+  'declined',
+  'dismissed',
+  'ended',
+  'refunded',
+  'rejected',
+  'withdrawn',
+];
 
 /** The numbers of a domain that reports, and what they can be split by. */
 export const REPORTS = {
-  'insights/summary': [['revenue', 'Revenue', 'money'], ['orders', 'Orders'], ['views', 'Views'], ['rating', 'Rating']],
-  'insights/visibility': [['impressions', 'Times shown'], ['position', 'Average place'], ['click-rate', 'Clicks per 100']],
-  'insights/search-terms': [['searches', 'Searches'], ['search-clicks', 'Clicks from search']],
-  'insights/traffic': [['views', 'Views'], ['visitors', 'Visitors'], ['time-on-page', 'Seconds on a page']],
-  'insights/engagement': [['favorites', 'Saved'], ['questions', 'Questions'], ['shares', 'Shared']],
-  'insights/conversion': [['orders', 'Orders'], ['bag-adds', 'Put in a bag'], ['conversion', 'Orders per 100 views']],
-  'insights/revenue': [['revenue', 'Revenue', 'money'], ['orders', 'Orders'], ['refunds', 'Paid back', 'money']],
-  'insights/customers': [['buyers', 'Buyers'], ['repeat-buyers', 'Came back']],
-  'insights/benchmarks': [['price-index', 'Price against others'], ['answer-time', 'Hours to answer']],
-  'insights/ad-impact': [['ad-orders', 'Orders from ads'], ['ad-spend', 'Spent on ads', 'money']],
-  'insights/forecasts': [['demand', 'Expected searches'], ['supply', 'Expected listings']],
+  'insights/summary': [
+    ['revenue', 'Revenue', 'money'],
+    ['orders', 'Orders'],
+    ['views', 'Views'],
+    ['rating', 'Rating'],
+  ],
+  'insights/visibility': [
+    ['impressions', 'Times shown'],
+    ['position', 'Average place'],
+    ['click-rate', 'Clicks per 100'],
+  ],
+  'insights/search-terms': [
+    ['searches', 'Searches'],
+    ['search-clicks', 'Clicks from search'],
+  ],
+  'insights/traffic': [
+    ['views', 'Views'],
+    ['visitors', 'Visitors'],
+    ['time-on-page', 'Seconds on a page'],
+  ],
+  'insights/engagement': [
+    ['favorites', 'Saved'],
+    ['questions', 'Questions'],
+    ['shares', 'Shared'],
+  ],
+  'insights/conversion': [
+    ['orders', 'Orders'],
+    ['bag-adds', 'Put in a bag'],
+    ['conversion', 'Orders per 100 views'],
+  ],
+  'insights/revenue': [
+    ['revenue', 'Revenue', 'money'],
+    ['orders', 'Orders'],
+    ['refunds', 'Paid back', 'money'],
+  ],
+  'insights/customers': [
+    ['buyers', 'Buyers'],
+    ['repeat-buyers', 'Came back'],
+  ],
+  'insights/benchmarks': [
+    ['price-index', 'Price against others'],
+    ['answer-time', 'Hours to answer'],
+  ],
+  'insights/ad-impact': [
+    ['ad-orders', 'Orders from ads'],
+    ['ad-spend', 'Spent on ads', 'money'],
+  ],
+  'insights/forecasts': [
+    ['demand', 'Expected searches'],
+    ['supply', 'Expected listings'],
+  ],
   'insights/alerts': [['alerts', 'Alerts']],
   'insights/exports': [['exports', 'Files made']],
-  'analytics/health': [['visitors', 'Visitors'], ['orders', 'Orders'], ['new-listings', 'New listings'], ['open-claims', 'Open claims'], ['revenue', 'Revenue', 'money'], ['answer-time', 'Hours to answer']],
-  'analytics/sales': [['revenue', 'Revenue', 'money'], ['orders', 'Orders'], ['average-order', 'Average order', 'money']],
-  'analytics/acquisition': [['new-visitors', 'New visitors'], ['sign-ups', 'New accounts'], ['cost-per-account', 'Cost of an account', 'money']],
-  'analytics/funnels': [['started', 'Started'], ['finished', 'Finished']],
-  'analytics/journeys': [['journeys', 'Journeys'], ['steps', 'Steps each']],
-  'analytics/search-quality': [['searches', 'Searches'], ['empty-searches', 'Without results'], ['search-clicks', 'Clicks on results']],
-  'analytics/supply': [['new-listings', 'New listings'], ['searches', 'Searches'], ['sell-through', 'Sold per 100 listed']],
-  'analytics/cohorts': [['returning', 'Came back'], ['sign-ups', 'New accounts']],
-  'analytics/seller-performance': [['active-sellers', 'Active sellers'], ['answer-time', 'Hours to answer'], ['revenue', 'Revenue', 'money']],
-  'analytics/widget-performance': [['widget-views', 'Seen'], ['widget-clicks', 'Clicked']],
-  'analytics/service-quality': [['cases', 'Cases'], ['claims', 'Claims'], ['answer-time', 'Hours to answer']],
-  'analytics/dashboards': [['revenue', 'Revenue', 'money'], ['visitors', 'Visitors'], ['orders', 'Orders']],
-  'analytics/reports': [['orders', 'Orders'], ['revenue', 'Revenue', 'money']],
+  'analytics/health': [
+    ['visitors', 'Visitors'],
+    ['orders', 'Orders'],
+    ['new-listings', 'New listings'],
+    ['open-claims', 'Open claims'],
+    ['revenue', 'Revenue', 'money'],
+    ['answer-time', 'Hours to answer'],
+  ],
+  'analytics/sales': [
+    ['revenue', 'Revenue', 'money'],
+    ['orders', 'Orders'],
+    ['average-order', 'Average order', 'money'],
+  ],
+  'analytics/acquisition': [
+    ['new-visitors', 'New visitors'],
+    ['sign-ups', 'New accounts'],
+    ['cost-per-account', 'Cost of an account', 'money'],
+  ],
+  'analytics/funnels': [
+    ['started', 'Started'],
+    ['finished', 'Finished'],
+  ],
+  'analytics/journeys': [
+    ['journeys', 'Journeys'],
+    ['steps', 'Steps each'],
+  ],
+  'analytics/search-quality': [
+    ['searches', 'Searches'],
+    ['empty-searches', 'Without results'],
+    ['search-clicks', 'Clicks on results'],
+  ],
+  'analytics/supply': [
+    ['new-listings', 'New listings'],
+    ['searches', 'Searches'],
+    ['sell-through', 'Sold per 100 listed'],
+  ],
+  'analytics/cohorts': [
+    ['returning', 'Came back'],
+    ['sign-ups', 'New accounts'],
+  ],
+  'analytics/seller-performance': [
+    ['active-sellers', 'Active sellers'],
+    ['answer-time', 'Hours to answer'],
+    ['revenue', 'Revenue', 'money'],
+  ],
+  'analytics/widget-performance': [
+    ['widget-views', 'Seen'],
+    ['widget-clicks', 'Clicked'],
+  ],
+  'analytics/service-quality': [
+    ['cases', 'Cases'],
+    ['claims', 'Claims'],
+    ['answer-time', 'Hours to answer'],
+  ],
+  'analytics/dashboards': [
+    ['revenue', 'Revenue', 'money'],
+    ['visitors', 'Visitors'],
+    ['orders', 'Orders'],
+  ],
+  'analytics/reports': [
+    ['orders', 'Orders'],
+    ['revenue', 'Revenue', 'money'],
+  ],
 };
 /** What the first number of a domain is split by. */
 export const SPLITS = {
-  'insights/visibility': 'place', 'insights/search-terms': 'term', 'insights/traffic': 'source', 'insights/conversion': 'step',
-  'insights/revenue': 'listing', 'insights/customers': 'country', 'analytics/sales': 'category', 'analytics/acquisition': 'channel',
-  'analytics/funnels': 'step', 'analytics/journeys': 'path', 'analytics/search-quality': 'term', 'analytics/supply': 'category',
-  'analytics/seller-performance': 'seller', 'analytics/widget-performance': 'widget', 'analytics/service-quality': 'reason',
+  'insights/visibility': 'place',
+  'insights/search-terms': 'term',
+  'insights/traffic': 'source',
+  'insights/conversion': 'step',
+  'insights/revenue': 'listing',
+  'insights/customers': 'country',
+  'analytics/sales': 'category',
+  'analytics/acquisition': 'channel',
+  'analytics/funnels': 'step',
+  'analytics/journeys': 'path',
+  'analytics/search-quality': 'term',
+  'analytics/supply': 'category',
+  'analytics/seller-performance': 'seller',
+  'analytics/widget-performance': 'widget',
+  'analytics/service-quality': 'reason',
+};
+
+/** What a new one is called where it is made: people ask a question and book a viewing. */
+const CREATING = {
+  question: 'ask',
+  offer: 'offer',
+  bid: 'bid',
+  review: 'write',
+  claim: 'open',
+  case: 'open',
+  'abuse-report': 'report',
+  booking: 'book',
+  conversation: 'start',
+  payment: 'pay',
+  listing: 'publish',
+  order: 'place',
+  quote: 'request',
+  user: 'invite',
+  campaign: 'plan',
+  promotion: 'plan',
+  seller: 'apply',
+  guide: 'publish',
+  'source-connection': 'connect',
+  shipment: 'announce',
+  payout: 'schedule',
+  invoice: 'issue',
+};
+const CREATING_AT = {
+  'insights/alerts': 'raise',
+  'search/saved-searches': 'match',
+  'studio/broadcasts': 'announce',
+};
+export const createVerb = (domain) =>
+  CREATING_AT[domain.path] ?? CREATING[domain.main?.name] ?? 'add';
+
+/**
+ * Operations with a rule of their own, and what they say when it applies.
+ *
+ * @property code the method. `push` is replaced by telling others about `subject`
+ * @property test what happens, and that others hear of it
+ */
+export const OPERATIONS = {
+  reprice: {
+    code: (
+      push,
+    ) => `/** Remembers what it cost before. Everybody who saved it hears of a lower price. */
+  async reprice(listing: Listing, price: Listing['price']): Promise<Listing> {
+    const repriced = await this.change(listing.id, { price, previousPrice: listing.price });
+    if (price.amount < listing.price.amount) {
+      ${push('repriced')}
+    }
+    return repriced;
+  }`,
+    tests: (topic) => [
+      `it('tells others when something gets cheaper', async () => {
+    const { store, listingFake } = createStore();
+    const listing = listingMother.build({ price: { amount: 80, currency: 'EUR' } });
+    listingFake.setListings([listing]);
+
+    await store.reprice(listing, { amount: 60, currency: 'EUR' });
+
+    expect(listingFake.getListings()).toMatchObject([{ price: { amount: 60 }, previousPrice: { amount: 80 } }]);
+    expect(TestBed.inject(Notifications).open()).toMatchObject([{ topic: '${topic}' }]);
+  });`,
+      `it('keeps quiet when it gets more expensive', async () => {
+    const { store, listingFake } = createStore();
+    const listing = listingMother.build({ price: { amount: 80, currency: 'EUR' } });
+    listingFake.setListings([listing]);
+
+    await store.reprice(listing, { amount: 90, currency: 'EUR' });
+
+    expect(TestBed.inject(Notifications).open()).toEqual([]);
+  });`,
+    ],
+  },
+  spend: {
+    code: (
+      push,
+    ) => `/** Takes money from the budget. Nothing left pauses the campaign. */
+  async spend(campaign: Campaign, amount: number): Promise<Campaign> {
+    const spent = { ...campaign.spent, amount: campaign.spent.amount + amount };
+    const isUsedUp = spent.amount >= campaign.budget.amount;
+    const changed = await this.repository.change(campaign.id, { spent, ...(isUsedUp && { status: 'paused' }) });
+    if (isUsedUp) {
+      ${push('changed')}
+    }
+    this.refresh();
+    return changed;
+  }`,
+    tests: (topic) => [
+      `it('pauses a campaign without money, and says so', async () => {
+    const { store, campaignFake } = createStore();
+    const campaign = campaignMother.build({
+      status: 'running',
+      budget: { amount: 100, currency: 'EUR' },
+      spent: { amount: 95, currency: 'EUR' },
+    });
+    campaignFake.setCampaigns([campaign]);
+
+    const running = await store.spend(campaign, 2);
+    expect(running.status).toBe('running');
+    await store.spend(running, 3);
+
+    expect(campaignFake.getCampaigns()).toMatchObject([{ status: 'paused', spent: { amount: 100 } }]);
+    expect(TestBed.inject(Notifications).open()).toMatchObject([{ topic: '${topic}' }]);
+  });`,
+    ],
+  },
+  recordSignIn: {
+    code: (
+      push,
+    ) => `/** Somebody signed in from somewhere new, and wants to know if it wasn’t them. */
+  async recordSignIn(user: User): Promise<User> {
+    const seen = await this.repository.change(user.id, { lastSeenAt: new Date().toISOString() });
+    ${push('seen')}
+    this.refresh();
+    return seen;
+  }`,
+    tests: (topic) => [
+      `it('warns about a new device', async () => {
+    const { store, userFake } = createStore();
+    const user = userMother.build({ lastSeenAt: undefined });
+    userFake.setUsers([user]);
+
+    const seen = await store.recordSignIn(user);
+
+    expect(seen.lastSeenAt).toBeDefined();
+    expect(TestBed.inject(Notifications).open()).toMatchObject([{ topic: '${topic}' }]);
+  });`,
+    ],
+  },
+  assign: {
+    code: (
+      push,
+    ) => `/** Gives somebody another role. Nothing happens when they have it already. */
+  async assign(user: User, role: UserRole): Promise<User> {
+    if (user.role === role) return user;
+    const assigned = await this.repository.change(user.id, { role });
+    ${push('assigned')}
+    this.refresh();
+    return assigned;
+  }`,
+    tests: (topic) => [
+      `it('tells others about a new role, once', async () => {
+    const { store, userFake } = createStore();
+    const user = userMother.build({ role: USER_ROLE_OPTIONS[0].value });
+    userFake.setUsers([user]);
+
+    const assigned = await store.assign(user, USER_ROLE_OPTIONS[1].value);
+    await store.assign(assigned, USER_ROLE_OPTIONS[1].value);
+
+    expect(userFake.getUsers()).toMatchObject([{ role: USER_ROLE_OPTIONS[1].value }]);
+    expect(TestBed.inject(Notifications).open()).toMatchObject([{ topic: '${topic}' }]);
+  });`,
+    ],
+  },
+  openAccount: {
+    code: (
+      push,
+    ) => `/** Goes into the log with the reason, so everybody can check it later. */
+  async openAccount(user: User, reason: string): Promise<void> {
+    await this.send('open-an-account', { reason }, user.id);
+    ${push('user')}
+  }`,
+    tests: (topic) => [
+      `it('writes down why support opened an account', async () => {
+    const { store, api } = createStore();
+
+    await store.openAccount(userMother.build({ id: 'demo:7' }), 'A parcel got lost');
+
+    expect(api.writes).toMatchObject([{ body: { about: 'demo:7', answers: { reason: 'A parcel got lost' } } }]);
+    expect(TestBed.inject(Notifications).about('${topic}')()).toBeDefined();
+  });`,
+    ],
+  },
+  check: {
+    code: (push, { when }) => `/** Asks again how it is doing. */
+  async check(connection: SourceConnection): Promise<SourceConnection> {
+    const checked = await this.repository.get(connection.id);
+    if (checked.status === '${when}') {
+      ${push('checked')}
+    }
+    this.refresh();
+    return checked;
+  }`,
+    tests: (topic, { when }) => [
+      `it('says so when ${when === 'failing' ? 'a source stopped answering' : 'everything came in'}', async () => {
+    const { store, sourceConnectionFake } = createStore();
+    const connection = sourceConnectionMother.build({ status: 'setup' });
+    sourceConnectionFake.setSourceConnections([{ ...connection, status: '${when}' }]);
+
+    await store.check(connection);
+
+    expect(TestBed.inject(Notifications).open()).toMatchObject([{ topic: '${topic}' }]);
+  });`,
+    ],
+  },
 };

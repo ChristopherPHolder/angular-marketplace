@@ -3,7 +3,7 @@ import { Component, input, signal } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { SkipLink } from '@marketplace/design-system/link';
-import { DEFAULTS, readOptions } from '../bottom-tabs-options';
+import { BOTTOM_TABS_OPTIONS } from '../bottom-tabs-options';
 
 /**
  * Like an app: the menu is a tab bar within reach of the thumb. On a large screen
@@ -22,7 +22,9 @@ import { DEFAULTS, readOptions } from '../bottom-tabs-options';
 })
 export class BottomTabs {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(BOTTOM_TABS_OPTIONS.standard, {
+    transform: BOTTOM_TABS_OPTIONS.read,
+  });
 
   protected readonly tucked = signal(false);
   private scrolledTo = 0;

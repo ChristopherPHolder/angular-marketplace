@@ -1,52 +1,61 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Image } from '@marketplace/design-system/image';
-import { Review, reviewTitle } from '@marketplace/entities/review/model';
+import { Review } from '@marketplace/entities/review/model';
+import { ReviewTitlePipe } from '@marketplace/entities/review/ui';
 
-/**
- * What tells one of the reviews from the others: the first cell of its row.
- */
+/** Tells one of the reviews from the others, and what it says. */
 @Component({
   selector: 'listing-all-reviews-page-item',
-  imports: [Image],
+  imports: [Image, MarketLink, ReviewTitlePipe],
   template: `<ds-image [src]="review().pictures[0]?.src" alt="" />
     <div>
-      <strong>{{ title() }}</strong>
-      <small>{{ review().authorName }}</small>
+      <strong>{{ review() | reviewTitle }}</strong>
+      <small>
+        <span>{{ review().authorName }}</span>
+        <a [coreMarketLink]="'listing/details/' + review().listingId">{{
+          review().listingName
+        }}</a>
+      </small>
+      <p>{{ review().text }}</p>
     </div>`,
   styles: `
     :host {
       display: grid;
       grid-template-columns: auto 1fr;
-      align-items: center;
+      align-items: start;
       gap: calc(var(--space) * 3);
       text-align: start;
     }
-    ds-image,
-    .mark {
+    ds-image {
       inline-size: 3rem;
       aspect-ratio: 1;
       border-radius: var(--radius);
       overflow: hidden;
     }
-    .mark {
-      display: grid;
-      place-content: center;
-      background: color-mix(in srgb, var(--color-primary) 12%, transparent);
-      color: var(--color-primary);
-    }
-    a,
     strong {
       color: inherit;
       font-weight: 600;
     }
     small {
-      display: block;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: calc(var(--space) * 3);
       color: var(--color-text-muted);
+    }
+    small a {
+      color: inherit;
+    }
+    p {
+      display: -webkit-box;
+      max-inline-size: 60ch;
+      margin: var(--space) 0 0;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
     }
   `,
 })
 export class AllReviewsPageItem {
   readonly review = input.required<Review>();
-
-  protected readonly title = computed(() => reviewTitle(this.review()));
 }

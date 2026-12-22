@@ -1,5 +1,8 @@
+import { things } from './things.de';
+
 /** The app's words in German, by the English text in the code. */
 export const de: Readonly<Record<string, string>> = {
+  ...things,
   // Around every page
   Close: 'Schließen',
   More: 'Mehr',

@@ -44,7 +44,7 @@ export class ReviewsStore {
     return computed(() => (page.hasValue() ? page.value()?.total : undefined));
   }
 
-  async create(draft: ReviewDraft): Promise<Review> {
+  async write(draft: ReviewDraft): Promise<Review> {
     const created = await this.repository.create(draft);
     this.notifications.push({
       topic: 'review.posted',
@@ -56,9 +56,9 @@ export class ReviewsStore {
   }
 
   async change(id: string, changes: Partial<ReviewDraft>): Promise<Review> {
-    const changed = await this.repository.change(id, changes);
+    const review = await this.repository.change(id, changes);
     this.refresh();
-    return changed;
+    return review;
   }
 
   async remove(ids: Iterable<string>): Promise<void> {

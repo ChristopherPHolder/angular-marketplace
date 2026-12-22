@@ -151,4 +151,11 @@ export const stockroom: MarketDefinition = {
       { topic: 'listing.price-dropped', show: 'inbox' },
     ],
   },
+  // Everything it sells is in the shop system it had before this market.
+  sources: {
+    listing: [{ use: 'commerce-platform' }],
+    category: [{ use: 'commerce-platform' }],
+    collection: [{ use: 'commerce-platform' }],
+    promotion: [{ use: 'commerce-platform' }],
+  },
 };

@@ -3,7 +3,16 @@ import { camel, pascal, slug } from '../names.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
 import { SPECIAL_STORES } from './special-stores.mjs';
-import { OPENS, REPORTS, SPLITS, TOPICS } from './topics.mjs';
+import {
+  OPENS,
+  OPERATIONS,
+  REPORTS,
+  SPLITS,
+  TOPICS,
+  createVerb,
+} from './topics.mjs';
+
+export { createVerb };
 
 export function dataAccessFiles(at) {
   const domain = domainOf(at.domain);
@@ -33,7 +42,9 @@ export const nameOne = (entity) => lower(entity.label);
 
 /** What a store says about each topic it sends. */
 const topicsOf = (domain) =>
-  domain.sends.map((name) => ({ name, ...TOPICS[name] })).filter(({ on }) => on);
+  domain.sends
+    .map((name) => ({ name, ...TOPICS[name] }))
+    .filter(({ on }) => on);
 
 function pushOf({ name, text, value, tone, action }, subject) {
   return `this.notifications.push({
@@ -46,10 +57,13 @@ function pushOf({ name, text, value, tone, action }, subject) {
 }
 
 function storeParts(domain) {
-  const { main, others, storeName, uses, verbs, asks, keeps, hears, area } = domain;
+  const { main, others, storeName, uses, verbs, asks, keeps, hears, area } =
+    domain;
   const topics = topicsOf(domain);
   const on = (moment) => topics.filter((topic) => topic.on === moment);
-  const reports = area.core.includes('reporting') ? REPORTS[domain.path] : undefined;
+  const reports = area.core.includes('reporting')
+    ? REPORTS[domain.path]
+    : undefined;
   const reading = [];
   const fields = [];
   const methods = [];
@@ -61,8 +75,12 @@ function storeParts(domain) {
       `private readonly ${many(entity)}Loader = inject(${entity.typeName}Loader);`,
     );
   }
-  if (main) fields.push(`private readonly repository = inject(${main.typeName}Repository);`);
-  if (isNotifying) fields.push('private readonly notifications = inject(Notifications);');
+  if (main)
+    fields.push(
+      `private readonly repository = inject(${main.typeName}Repository);`,
+    );
+  if (isNotifying)
+    fields.push('private readonly notifications = inject(Notifications);');
   if (reports) fields.push('private readonly reports = inject(Reports);');
   if (asks || keeps) {
     fields.push('private readonly api = inject(ApiClient);');
@@ -112,41 +130,50 @@ const ALLOWED: readonly ${typeName}Status[] = [${allowed.map((one) => `'${one}'`
     const moved = await this.repository.change(${variable}.id, { status });
     ${topics
       .filter((topic) => main.statuses.some(({ value }) => value === topic.on))
-      .map((topic) => `if (status === '${topic.on}') {\n    ${pushOf(topic, 'moved')}\n    }`)
+      .map(
+        (topic) =>
+          `if (status === '${topic.on}') {\n    ${pushOf(topic, 'moved')}\n    }`,
+      )
       .join('\n    ')}
     this.refresh();
     return moved;
   }`);
       }
     }
-    methods.push(`async create(draft: ${typeName}Draft): Promise<${typeName}> {
-    const created = await this.repository.create(draft);
-    ${on('create').map((topic) => pushOf(topic, 'created')).join('\n    ')}
+    const creating = createVerb(domain);
+    const isTold = on('create').length > 0;
+    methods.push(`async ${creating}(draft: ${typeName}Draft): Promise<${typeName}> {
+    const ${isTold ? 'created' : variable} = await this.repository.create(draft);
+    ${on('create')
+      .map((topic) => pushOf(topic, 'created'))
+      .join('\n    ')}
     this.refresh();
-    return created;
+    return ${isTold ? 'created' : variable};
   }
 
   async change(id: string, changes: Partial<${typeName}Draft>): Promise<${typeName}> {
-    const changed = await this.repository.change(id, changes);
+    const ${variable} = await this.repository.change(id, changes);
     this.refresh();
-    return changed;
+    return ${variable};
   }
 
   async remove(ids: Iterable<string>): Promise<void> {
     await Promise.all([...ids].map((id) => this.repository.remove(id)));
     this.refresh();
   }`);
+    for (const topic of topics.filter((one) => one.on in OPERATIONS)) {
+      methods.push(
+        OPERATIONS[topic.on].code((subject) => pushOf(topic, subject), topic),
+      );
+    }
     methods.push(`/** Lists that are open load again${uses.length ? ', also where this one leaves traces' : ''}. */
   refresh(): void {
     this.version.update((version) => version + 1);
-    ${uses.filter((used) => canRefresh(domain, used)).map((used) => `this.${camel(used)}.refresh();`).join('\n    ')}
+    ${uses
+      .filter((used) => canRefresh(domain, used))
+      .map((used) => `this.${camel(used)}.refresh();`)
+      .join('\n    ')}
   }`);
-    for (const topic of on('tell')) {
-      methods.push(`/** ${topic.about} */
-  ${topic.method}(${variable}: ${typeName}): void {
-    ${pushOf(topic, variable)}
-  }`);
-    }
   }
   for (const entity of others) {
     methods.push(`${many(entity)}(request: () => ListRequest = () => ({})): ResourceRef<Page<${entity.typeName}> | undefined> {
@@ -177,8 +204,8 @@ export const ${constantOf(domain.name)}_METRICS = [
   }`);
   }
   if (asks) {
-    before.push(`/** What became of something somebody asked for. */
-export interface Asked {
+    before.push(`/** What became of a form somebody sent. */
+export interface SentForm {
   readonly id: string;
   readonly kind: string;
   readonly about?: string;
@@ -192,15 +219,17 @@ export interface Asked {
    * @param what the form, such as \`${domain.pages.find(({ does }) => does === 'ask')?.slug ?? 'call-back'}\`
    * @param about the id of what it is about, if anything
    */
-  async ask(what: string, answers: Readonly<Record<string, unknown>>, about?: string): Promise<Asked> {
-    const asked = await this.api.post<Asked>(\`markets/\${this.market.configuration().market}/requests\`, {
+  async send(what: string, answers: Readonly<Record<string, unknown>>, about?: string): Promise<SentForm> {
+    const sent = await this.api.post<SentForm>(\`markets/\${this.market.configuration().market}/requests\`, {
       kind: \`${domain.path}/\${what}\`,
       about,
       answers,
     });
-    ${on('ask').map((topic) => pushOf(topic)).join('\n    ')}
+    ${on('send')
+      .map((topic) => pushOf(topic))
+      .join('\n    ')}
     ${main ? 'this.refresh();' : ''}
-    return asked;
+    return sent;
   }`);
   }
   if (keeps) {
@@ -215,7 +244,9 @@ export interface Asked {
 
   async keep(page: string, values: Readonly<Record<string, unknown>>): Promise<void> {
     await this.api.put(this.settingsPath(page), values);
-    ${on('save').map((topic) => pushOf(topic)).join('\n    ')}
+    ${on('save')
+      .map((topic) => pushOf(topic))
+      .join('\n    ')}
   }
 
   private settingsPath(page: string): string {
@@ -245,7 +276,8 @@ const canRefresh = (domain, used) => {
   return Boolean(other.main) && !SPECIAL_STORES[other.path];
 };
 
-export const constantOf = (name) => slug(name).replaceAll('-', '_').toUpperCase();
+export const constantOf = (name) =>
+  slug(name).replaceAll('-', '_').toUpperCase();
 
 function storeSpec(domain, topics) {
   const { main, storeName, verbs, asks, keeps, others } = domain;
@@ -254,7 +286,10 @@ function storeSpec(domain, topics) {
   if (main) {
     const { typeName, variable } = main;
     const manyName = pascal(main.plural);
-    const from = main.statuses.find(({ next = [], value }) => next.some((one) => verbs.includes(one)) && value);
+    const from = main.statuses.find(
+      ({ next = [], value }) =>
+        next.some((one) => verbs.includes(one)) && value,
+    );
     const to = from?.next.find((one) => verbs.includes(one));
     tests.push(`it('lists again after something was removed', async () => {
     const { store, ${variable}Fake } = createStore();
@@ -267,7 +302,10 @@ function storeSpec(domain, topics) {
     await expect.poll(() => page.value()?.items.map(({ id }) => id)).toEqual(['demo:2']);
   });`);
     if (from) {
-      const forbidden = main.statuses.find(({ value, next = [] }) => !next.some((one) => verbs.includes(one)) && value !== from.value);
+      const forbidden = main.statuses.find(
+        ({ value, next = [] }) =>
+          !next.some((one) => verbs.includes(one)) && value !== from.value,
+      );
       const topic = topics.find((one) => one.on === to);
       tests.push(`it('offers only the steps that make sense now', () => {
     const { store } = createStore();
@@ -285,9 +323,14 @@ function storeSpec(domain, topics) {
     expect(${variable}Fake.get${manyName}()).toMatchObject([{ status: '${to}' }]);
     ${topic ? `expect(TestBed.inject(Notifications).open()).toMatchObject([{ topic: '${topic.name}' }]);` : ''}
   });`);
-      const other = topics.find((one) => one.on !== to && main.statuses.some(({ value }) => value === one.on));
+      const other = topics.find(
+        (one) =>
+          one.on !== to && main.statuses.some(({ value }) => value === one.on),
+      );
       if (other) {
-        const start = main.statuses.find(({ next = [] }) => next.includes(other.on));
+        const start = main.statuses.find(({ next = [] }) =>
+          next.includes(other.on),
+        );
         tests.push(`it('tells others once it is ${main.statuses.find(({ value }) => value === other.on).label.toLowerCase()}', async () => {
     const { store, ${variable}Fake } = createStore();
     const ${variable} = ${main.propertyName}Mother.build({ status: '${start.value}' });
@@ -304,7 +347,7 @@ function storeSpec(domain, topics) {
       tests.push(`it('tells others about a new one', async () => {
     const { store } = createStore();
 
-    await store.create(${main.propertyName}Mother.build());
+    await store.${createVerb(domain)}(${main.propertyName}Mother.build());
 
     expect(TestBed.inject(Notifications).open()).toMatchObject([{ topic: '${created.name}' }]);
   });`);
@@ -319,14 +362,8 @@ function storeSpec(domain, topics) {
     await expect.poll(count).toBe(4);
   });`);
     }
-    for (const topic of topics.filter((one) => one.on === 'tell')) {
-      tests.push(`it('says it when somebody notices', () => {
-    const { store } = createStore();
-
-    store.${topic.method}(${main.propertyName}Mother.build());
-
-    expect(TestBed.inject(Notifications).open()).toMatchObject([{ topic: '${topic.name}' }]);
-  });`);
+    for (const topic of topics.filter((one) => one.on in OPERATIONS)) {
+      tests.push(...OPERATIONS[topic.on].tests(topic.name, topic));
     }
     if (domain.hears.length) {
       tests.push(`it('loads again when it hears something', async () => {
@@ -343,12 +380,13 @@ function storeSpec(domain, topics) {
     }
   }
   if (asks) {
-    const topic = topics.find((one) => one.on === 'ask');
-    const what = domain.pages.find(({ does }) => does === 'ask')?.slug ?? 'call-back';
+    const topic = topics.find((one) => one.on === 'send');
+    const what =
+      domain.pages.find(({ does }) => does === 'ask')?.slug ?? 'call-back';
     tests.push(`it('sends what somebody filled in${topic ? ', and says so' : ''}', async () => {
     const { store, api } = createStore();
 
-    await store.ask('${what}', { note: 'Tuesday, please' }, 'demo:7');
+    await store.send('${what}', { note: 'Tuesday, please' }, 'demo:7');
 
     expect(api.writes).toMatchObject([
       {
@@ -360,7 +398,9 @@ function storeSpec(domain, topics) {
   });`);
   }
   if (keeps) {
-    const page = domain.pages.find(({ does, columns }) => does === 'settings' || columns).slug;
+    const page = domain.pages.find(
+      ({ does, columns }) => does === 'settings' || columns,
+    ).slug;
     tests.push(`it('reads and keeps what belongs to a page', async () => {
     const { store, api } = createStore();
     const path = 'markets/wheels/settings/${domain.path}/${page}';
@@ -386,7 +426,8 @@ function storeSpec(domain, topics) {
     expect(api.reads).toMatchObject([{ path: 'reports/${first[0]}', params: range }]);
   });`);
   }
-  const usesApi = asks || keeps || Boolean(domain.area.core.includes('reporting'));
+  const usesApi =
+    asks || keeps || Boolean(domain.area.core.includes('reporting'));
   return `describe(${storeName}, () => {
   ${tests.slice(0, 7).join('\n\n  ')}
 
@@ -395,13 +436,21 @@ function storeSpec(domain, topics) {
       providers: [
         provideMarket({ market: 'wheels' }),
         ${usesApi || hasApiAround(domain) ? 'provideApiClientFake(),' : ''}
-        ${allEntities(domain).map(({ typeName }) => `provide${typeName}RepositoryFake(),`).join('\n        ')}
+        ${allEntities(domain)
+          .map(({ typeName }) => `provide${typeName}RepositoryFake(),`)
+          .join('\n        ')}
       ],
     });
     return {
       store: TestBed.inject(${storeName}),
       ${usesApi ? 'api: TestBed.inject(ApiClientFake),' : ''}
-      ${fakes.filter((one) => one === main).map(({ typeName, variable }) => `${variable}Fake: TestBed.inject(${typeName}RepositoryFake),`).join('\n      ')}
+      ${fakes
+        .filter((one) => one === main)
+        .map(
+          ({ typeName, variable }) =>
+            `${variable}Fake: TestBed.inject(${typeName}RepositoryFake),`,
+        )
+        .join('\n      ')}
     };
   }
 });
@@ -412,7 +461,8 @@ function storeSpec(domain, topics) {
 export function allDomains(domain, seen = new Map()) {
   if (seen.has(domain.path)) return seen;
   seen.set(domain.path, domain);
-  for (const used of domain.uses) allDomains(domainOf(`${domain.areaName}/${used}`), seen);
+  for (const used of domain.uses)
+    allDomains(domainOf(`${domain.areaName}/${used}`), seen);
   return seen;
 }
 export const allEntities = (domain) => [
@@ -430,7 +480,8 @@ export const hasApiAround = (domain) =>
 function handlerParts(domain, action) {
   const name = camel(action);
   const page = domain.pages.find((one) => one.slug === OPENS[action]);
-  if (OPENS[action] && !page) throw new Error(`${domain.path} has no page for ${action}`);
+  if (OPENS[action] && !page)
+    throw new Error(`${domain.path} has no page for ${action}`);
   const path = page?.path ?? domain.path;
   return [
     plain(

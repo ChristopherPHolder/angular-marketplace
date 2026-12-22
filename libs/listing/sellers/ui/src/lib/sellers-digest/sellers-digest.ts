@@ -1,11 +1,12 @@
 import { Component, input } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-import { Seller, sellerTitle } from '@marketplace/entities/seller/model';
+import { Seller } from '@marketplace/entities/seller/model';
+import { SellerTitlePipe } from '@marketplace/entities/seller/ui';
 
 /** How many sellers there are, and which came last. Fits in a corner. */
 @Component({
   selector: 'listing-sellers-digest',
-  imports: [NumberPipe, TextPipe],
+  imports: [NumberPipe, SellerTitlePipe, TextPipe],
   template: `<p class="total">
       <strong>{{ total() | number }}</strong>
       {{ 'sellers' | text }}
@@ -13,7 +14,7 @@ import { Seller, sellerTitle } from '@marketplace/entities/seller/model';
     @if (newest().length) {
       <ul>
         @for (seller of newest(); track seller.id) {
-          <li>{{ titleOf(seller) }}</li>
+          <li>{{ seller | sellerTitle }}</li>
         }
       </ul>
     }`,
@@ -47,6 +48,4 @@ import { Seller, sellerTitle } from '@marketplace/entities/seller/model';
 export class SellersDigest {
   readonly total = input.required<number>();
   readonly newest = input<readonly Seller[]>([]);
-
-  protected readonly titleOf = sellerTitle;
 }

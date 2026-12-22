@@ -1,18 +1,6 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, oneOf, yesNo } from '@marketplace/core/layout/util';
 
-const SIDES = ['start', 'end'] as const;
-
-export interface SideMenuOptions {
-  readonly side: (typeof SIDES)[number];
-  readonly card: boolean;
-}
-
-export const DEFAULTS: SideMenuOptions = { side: 'start', card: true };
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({ side, card }: Options): SideMenuOptions {
-  return {
-    side: SIDES.find((known) => known === side) ?? DEFAULTS.side,
-    card: typeof card === 'boolean' ? card : DEFAULTS.card,
-  };
-}
+export const SIDE_MENU_OPTIONS = defineOptions({
+  side: oneOf(['start', 'end'], 'Side of the menu on large screens'),
+  card: yesNo(true, 'Put the extra part on a card'),
+});

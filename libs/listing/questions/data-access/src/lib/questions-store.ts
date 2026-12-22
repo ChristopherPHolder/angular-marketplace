@@ -44,16 +44,21 @@ export class QuestionsStore {
     return computed(() => (page.hasValue() ? page.value()?.total : undefined));
   }
 
-  async create(draft: QuestionDraft): Promise<Question> {
+  async ask(draft: QuestionDraft): Promise<Question> {
     const created = await this.repository.create(draft);
+    this.notifications.push({
+      topic: 'question.asked',
+      text: 'New question: {what}',
+      values: { what: created.text },
+    });
     this.refresh();
     return created;
   }
 
   async change(id: string, changes: Partial<QuestionDraft>): Promise<Question> {
-    const changed = await this.repository.change(id, changes);
+    const question = await this.repository.change(id, changes);
     this.refresh();
-    return changed;
+    return question;
   }
 
   async remove(ids: Iterable<string>): Promise<void> {
@@ -64,14 +69,5 @@ export class QuestionsStore {
   /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
-  }
-
-  /** The seller should answer it soon. */
-  tellQuestion(question: Question): void {
-    this.notifications.push({
-      topic: 'question.asked',
-      text: 'New question: {what}',
-      values: { what: question.text },
-    });
   }
 }

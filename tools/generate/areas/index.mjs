@@ -47,7 +47,8 @@ function write(path) {
   return written.get(path);
 }
 
-const AREAS = /^(discovery|search|listing|purchase|orders|selling|insights|earnings|advertising|services|account|communication|community|blocks|kits|studio|analytics|operations|platform)\//;
+const AREAS =
+  /^(discovery|search|listing|purchase|orders|selling|insights|earnings|advertising|services|account|communication|community|blocks|kits|studio|analytics|operations|platform)\//;
 
 // A page needs to know what its store is called before anybody wrote it down.
 readGeneratedWith((path) => (AREAS.test(path) ? write(path) : undefined));

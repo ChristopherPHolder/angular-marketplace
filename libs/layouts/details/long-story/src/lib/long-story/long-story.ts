@@ -3,7 +3,7 @@ import { Component, input } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
-import { DEFAULTS, readOptions } from '../long-story-options';
+import { LONG_STORY_OPTIONS } from '../long-story-options';
 
 /**
  * Set like an article: a narrow text, notes in the margin, chapters to jump
@@ -18,7 +18,9 @@ import { DEFAULTS, readOptions } from '../long-story-options';
 })
 export class LongStory {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(LONG_STORY_OPTIONS.standard, {
+    transform: LONG_STORY_OPTIONS.read,
+  });
 
   /** Links to `#part` would leave the page, because a market has a base address. */
   protected goTo(part: HTMLElement): void {

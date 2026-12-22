@@ -1,23 +1,13 @@
-import { Options } from '@marketplace/core/configuration/util';
+import {
+  defineOptions,
+  wholeNumber,
+  yesNo,
+} from '@marketplace/core/layout/util';
 
-export interface SplitScreenOptions {
-  readonly share: number;
-  readonly asideFirst: boolean;
-}
-
-export const DEFAULTS: SplitScreenOptions = { share: 50, asideFirst: false };
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({
-  share,
-  asideFirst,
-}: Options): SplitScreenOptions {
-  return {
-    share:
-      typeof share === 'number' && share >= 30 && share <= 70
-        ? share
-        : DEFAULTS.share,
-    asideFirst:
-      typeof asideFirst === 'boolean' ? asideFirst : DEFAULTS.asideFirst,
-  };
-}
+export const SPLIT_SCREEN_OPTIONS = defineOptions({
+  share: wholeNumber(
+    { standard: 50, min: 30, max: 70, step: 5 },
+    'Share of the page, in percent',
+  ),
+  asideFirst: yesNo(false, 'Put the second half first'),
+});

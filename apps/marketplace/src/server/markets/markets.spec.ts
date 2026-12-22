@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { problemsOf } from '../testing/configuration-problems';
+import { optionProblemsOf } from '../testing/option-problems';
 import { readPlan } from '../testing/plan';
 import { expandModules } from './expand-modules';
 import { markets } from './index';
@@ -21,6 +22,13 @@ describe('demo markets', () => {
   it.each(named)('$name names only what the plan has', ({ market }) => {
     expect(problemsOf(merge(market))).toEqual([]);
   });
+
+  it.each(named)(
+    '$name gives layouts options they know',
+    async ({ market }) => {
+      expect(await optionProblemsOf(merge(market))).toEqual([]);
+    },
+  );
 
   it.each(named)('$name switched on what its pages show', ({ market }) => {
     const { modules, pages, navigation } = merge(market);

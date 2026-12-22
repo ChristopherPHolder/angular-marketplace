@@ -1,11 +1,12 @@
 import { Component, input } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-import { Booking, bookingTitle } from '@marketplace/entities/booking/model';
+import { Booking } from '@marketplace/entities/booking/model';
+import { BookingTitlePipe } from '@marketplace/entities/booking/ui';
 
 /** How many bookings there are, and which came last. Fits in a corner. */
 @Component({
   selector: 'listing-availability-digest',
-  imports: [NumberPipe, TextPipe],
+  imports: [BookingTitlePipe, NumberPipe, TextPipe],
   template: `<p class="total">
       <strong>{{ total() | number }}</strong>
       {{ 'bookings' | text }}
@@ -13,7 +14,7 @@ import { Booking, bookingTitle } from '@marketplace/entities/booking/model';
     @if (newest().length) {
       <ul>
         @for (booking of newest(); track booking.id) {
-          <li>{{ titleOf(booking) }}</li>
+          <li>{{ booking | bookingTitle }}</li>
         }
       </ul>
     }`,
@@ -47,6 +48,4 @@ import { Booking, bookingTitle } from '@marketplace/entities/booking/model';
 export class AvailabilityDigest {
   readonly total = input.required<number>();
   readonly newest = input<readonly Booking[]>([]);
-
-  protected readonly titleOf = bookingTitle;
 }

@@ -1,20 +1,16 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-landing-magazine-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="cover" shape="block" />
-        <ds-skeleton class="stories" [lines]="8" />
-        <ds-skeleton class="main" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="'cover stories' 60dvh 'main main' 1fr / 2fr 1fr"
+      phone="'cover' 125vw 'stories' 1fr / 100%"
+      [gap]="8"
+      [looks]="{ stories: 'lines', main: 'cards' }"
+    />
   `,
-  styleUrl: './magazine-skeleton.scss',
 })
 export class MagazineSkeleton {}

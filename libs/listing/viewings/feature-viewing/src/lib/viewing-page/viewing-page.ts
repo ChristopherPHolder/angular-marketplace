@@ -1,40 +1,37 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
-import { ApiError } from '@marketplace/core/api/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { Component, computed, inject } from '@angular/core';
+import { ActionsMenu } from '@marketplace/core/actions/ui';
+import { LoadFailure } from '@marketplace/core/errors/ui';
+import { Attempt } from '@marketplace/core/errors/util';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { Seo } from '@marketplace/core/seo/data-access';
+import { injectRouteId } from '@marketplace/core/navigation/data-access';
+import { Moment, Moments } from '@marketplace/core/processes/ui';
+import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import {
   BookingStatus,
   bookingTitle,
 } from '@marketplace/entities/booking/model';
 import { ViewingsStore } from '@marketplace/listing/viewings/data-access';
 import { ViewingsNextSteps } from '@marketplace/listing/viewings/ui';
-import { ViewingPageActionsMenu } from '../viewing-page-actions-menu/viewing-page-actions-menu';
 import { ViewingPageHeader } from '../viewing-page-header/viewing-page-header';
-import { ViewingPageHistory } from '../viewing-page-history/viewing-page-history';
 import { ViewingPageMainSection } from '../viewing-page-main-section/viewing-page-main-section';
 import { ViewingPageRelatedSection } from '../viewing-page-related-section/viewing-page-related-section';
 import { ViewingPageSkeleton } from '../viewing-page-skeleton/viewing-page-skeleton';
 import { ViewingPageSummary } from '../viewing-page-summary/viewing-page-summary';
 
-/** Viewing: When, where, and who you will meet. */
+/** When, where, and who you will meet. */
 @Component({
   selector: 'listing-viewing-page',
   imports: [
+    ActionsMenu,
     Alert,
-    EmptyState,
-    ErrorMessage,
+    LoadFailure,
+    Moments,
     PageLayout,
     Slot,
     TextPipe,
-    ViewingPageActionsMenu,
     ViewingPageHeader,
-    ViewingPageHistory,
     ViewingPageMainSection,
     ViewingPageRelatedSection,
     ViewingPageSkeleton,
@@ -54,6 +51,11 @@ import { ViewingPageSummary } from '../viewing-page-summary/viewing-page-summary
       gap: calc(var(--space) * 8);
       min-inline-size: 0;
     }
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+    }
     @media (width >= 60rem) {
       .columns {
         grid-template-columns: minmax(0, 1fr) 22rem;
@@ -68,55 +70,46 @@ import { ViewingPageSummary } from '../viewing-page-summary/viewing-page-summary
 })
 export class ViewingPage {
   private readonly store = inject(ViewingsStore);
-  private readonly seo = inject(Seo);
 
-  private readonly params = toSignal(inject(ActivatedRoute).params, {
-    requireSync: true,
-  });
-  /** From the address. */
-  protected readonly id = computed((): string => this.params()['id']);
-
+  protected readonly id = injectRouteId();
   protected readonly booking = this.store.one(this.id);
-  protected readonly isGone = computed(() => {
-    const error = this.booking.error();
-    return error instanceof ApiError && error.status === 404;
-  });
   private readonly around = this.store.list(() => ({ pageSize: 5 }));
   protected readonly others = computed(() =>
-    (this.around.hasValue() ? (this.around.value()?.items ?? []) : [])
-      .filter(({ id }) => id !== this.id())
-      .slice(0, 4),
+    this.around.hasValue()
+      ? this.around.value().items.filter(({ id }) => id !== this.id())
+      : [],
   );
-  protected readonly steps = computed(() => {
-    const booking = this.booking.value();
-    return booking ? this.store.steps(booking) : [];
+
+  protected readonly moments = computed((): readonly Moment[] => {
+    const booking = this.booking.hasValue() ? this.booking.value() : undefined;
+    return [
+      { label: 'Starts', at: booking?.startsAt },
+      { label: 'Ends', at: booking?.endsAt },
+      { label: 'Booked', at: booking?.bookedAt },
+    ];
   });
-  protected readonly busy = signal(false);
-  protected readonly problem = signal(false);
+  protected readonly steps = computed(() =>
+    this.booking.hasValue() ? this.store.steps(this.booking.value()) : [],
+  );
+  protected readonly moving = new Attempt();
 
   constructor() {
-    effect(() => {
+    describePage(() => {
       const booking = this.booking.hasValue()
         ? this.booking.value()
         : undefined;
-      this.seo.describe({
+      return {
         title: booking ? bookingTitle(booking) : 'Viewing',
         description: booking?.note,
-      });
+      };
     });
   }
 
   protected async move(status: BookingStatus): Promise<void> {
     const booking = this.booking.value();
     if (!booking) return;
-    this.busy.set(true);
-    this.problem.set(false);
-    try {
-      this.booking.set(await this.store.move(booking, status));
-    } catch {
-      this.problem.set(true);
-    } finally {
-      this.busy.set(false);
-    }
+    await this.moving.run(async () =>
+      this.booking.set(await this.store.move(booking, status)),
+    );
   }
 }

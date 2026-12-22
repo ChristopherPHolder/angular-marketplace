@@ -16,6 +16,14 @@
   --away: -1;
 }
 
+:host(:dir(rtl)) {
+  --away: -1;
+}
+
+:host([data-side='end']:dir(rtl)) {
+  --away: 1;
+}
+
 .top {
   display: flex;
   align-items: center;

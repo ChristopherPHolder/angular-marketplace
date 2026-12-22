@@ -1,20 +1,19 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-landing-endless-feed-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="extra" shape="block" />
-        <ds-skeleton class="hero" shape="block" />
-        <ds-skeleton class="feed" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="
+        'extra hero .' 180px
+        '. feed .' 1fr
+        / 1fr minmax(0, 620px) 1fr
+      "
+      phone="'hero' 120px 'feed' 1fr / 100%"
+      [looks]="{ feed: 'cards' }"
+    />
   `,
-  styleUrl: './endless-feed-skeleton.scss',
 })
 export class EndlessFeedSkeleton {}

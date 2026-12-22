@@ -1,14 +1,9 @@
-import { FormSchema } from '@marketplace/core/forms/util';
+import { FormStep } from '@marketplace/core/forms/util';
 
-export interface WriteAReviewStep {
-  readonly name: string;
-  readonly schema: FormSchema;
-}
-
-/** What “Write a review” asks, in the order it asks it. */
-export const STEPS: readonly WriteAReviewStep[] = [
+/** What “Write a review” asks. */
+export const STEPS: readonly FormStep[] = [
   {
-    name: 'In a few words',
+    name: 'Write a review',
     schema: {
       fields: [
         {

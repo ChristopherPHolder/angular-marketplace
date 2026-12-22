@@ -1,5 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRoute, provideRouter } from '@angular/router';
+import {
+  ActivatedRoute,
+  convertToParamMap,
+  provideRouter,
+} from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { of } from 'rxjs';
@@ -74,7 +78,10 @@ describe(SellerProfilePage, () => {
         provideSellersFakes({ sellers: [ONE] }),
         provideActionsFake(),
         provideRouter([]),
-        { provide: ActivatedRoute, useValue: { params: of({ id }) } },
+        {
+          provide: ActivatedRoute,
+          useValue: { paramMap: of(convertToParamMap({ id })) },
+        },
       ],
     });
     TestBed.inject(ActionsFake).setUnavailable(...unavailable);

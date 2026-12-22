@@ -3,7 +3,7 @@ import { Component, input, linkedSignal } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { SwipeArea } from '@marketplace/core/motion/ui';
-import { DEFAULTS, readOptions } from '../side-sheet-options';
+import { SIDE_SHEET_OPTIONS } from '../side-sheet-options';
 
 /**
  * A panel at the edge of the window, as if it had slid over the shop, with the
@@ -23,7 +23,9 @@ import { DEFAULTS, readOptions } from '../side-sheet-options';
 })
 export class SideSheet {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(SIDE_SHEET_OPTIONS.standard, {
+    transform: SIDE_SHEET_OPTIONS.read,
+  });
 
   protected readonly tall = linkedSignal(() => this.options().tall);
 }

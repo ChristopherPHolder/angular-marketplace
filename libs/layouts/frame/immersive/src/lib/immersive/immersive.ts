@@ -1,13 +1,12 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PhoneSheet } from '@marketplace/design-system/bottom-sheet';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { SkipLink } from '@marketplace/design-system/link';
-import { UniqueIds } from '@marketplace/toolkit/ids';
-import { DEFAULTS, readOptions } from '../immersive-options';
+import { IMMERSIVE_OPTIONS } from '../immersive-options';
 
 /**
  * The page fills the window up to its edges. Header, menu button and extra panel
@@ -25,9 +24,10 @@ import { DEFAULTS, readOptions } from '../immersive-options';
 })
 export class Immersive {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(IMMERSIVE_OPTIONS.standard, {
+    transform: IMMERSIVE_OPTIONS.read,
+  });
 
-  protected readonly menuId = inject(UniqueIds).next('layout-menu');
   protected readonly scrolled = signal(false);
 
   protected isScrolled(): boolean {

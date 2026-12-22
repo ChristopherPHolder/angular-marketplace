@@ -102,6 +102,24 @@ export const widgets: readonly WidgetDefinition[] = [${widgets.join(',\n')}];
     layouts,
   );
 
+  const options = map.layouts.flatMap(({ kind, options }) =>
+    options.flatMap((option) => {
+      const library = `layouts/${kind}/${slug(option)}`;
+      const name = `${slug(option).replaceAll('-', '_').toUpperCase()}_OPTIONS`;
+      return libraries.exportsOf(library).has(name)
+        ? [`'${kind}/${slug(option)}': ${load(library, name)}`]
+        : [];
+    }),
+  );
+  files[`${APP}/layout-options.ts`] =
+    `${HEADER}import { OptionsDeclaration } from '@marketplace/core/layout/util';
+
+/** What a market can choose about each layout, by \`<kind>/<name>\`. */
+export const layoutOptions: Readonly<
+  Record<string, () => Promise<OptionsDeclaration>>
+> = {${options.join(',\n')}};
+`;
+
   const fields = map.fields.types.flatMap((type) => {
     const library = `fields/${slug(type)}`;
     const surfaces = map.fields.surfaces.map((surface) => ({

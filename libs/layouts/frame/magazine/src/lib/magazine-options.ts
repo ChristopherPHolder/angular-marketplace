@@ -1,33 +1,7 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, oneOf, text } from '@marketplace/core/layout/util';
 
-const MASTHEADS = ['centered', 'start'] as const;
-const RULES_CHOICES = ['thick', 'thin', 'none'] as const;
-
-export interface MagazineOptions {
-  readonly masthead: (typeof MASTHEADS)[number];
-  readonly rules: (typeof RULES_CHOICES)[number];
-  readonly asideTitle: string;
-}
-
-export const DEFAULTS: MagazineOptions = {
-  masthead: 'centered',
-  rules: 'thick',
-  asideTitle: 'In this issue',
-};
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({
-  masthead,
-  rules,
-  asideTitle,
-}: Options): MagazineOptions {
-  return {
-    masthead:
-      MASTHEADS.find((known) => known === masthead) ?? DEFAULTS.masthead,
-    rules: RULES_CHOICES.find((known) => known === rules) ?? DEFAULTS.rules,
-    asideTitle:
-      typeof asideTitle === 'string' && asideTitle.trim()
-        ? asideTitle
-        : DEFAULTS.asideTitle,
-  };
-}
+export const MAGAZINE_OPTIONS = defineOptions({
+  masthead: oneOf(['centered', 'start'], 'Name of the magazine'),
+  rules: oneOf(['thick', 'thin', 'none'], 'Lines around it'),
+  asideTitle: text('In this issue', 'Title of the side column'),
+});

@@ -1,12 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, inject, input, linkedSignal } from '@angular/core';
+import { Component, input, linkedSignal } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PhoneSheet } from '@marketplace/design-system/bottom-sheet';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
-import { UniqueIds } from '@marketplace/toolkit/ids';
-import { DEFAULTS, readOptions } from '../filters-beside-options';
+import { FILTERS_BESIDE_OPTIONS } from '../filters-beside-options';
 
 /**
  * Filters stay in view beside the results and fold away with a button. On a phone
@@ -24,10 +23,10 @@ import { DEFAULTS, readOptions } from '../filters-beside-options';
 })
 export class FiltersBeside {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(FILTERS_BESIDE_OPTIONS.standard, {
+    transform: FILTERS_BESIDE_OPTIONS.read,
+  });
 
-  protected readonly filtersId = inject(UniqueIds).next('layout-filters');
-  protected readonly mapId = inject(UniqueIds).next('layout-map');
   protected readonly filtersOpen = linkedSignal(
     () => this.options().filtersOpen,
   );

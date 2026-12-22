@@ -1,21 +1,6 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, oneOf, yesNo } from '@marketplace/core/layout/util';
 
-const WIDTH_CHOICES = ['narrow', 'wide'] as const;
-
-export interface EndlessFeedOptions {
-  readonly width: (typeof WIDTH_CHOICES)[number];
-  readonly backToTop: boolean;
-}
-
-export const DEFAULTS: EndlessFeedOptions = {
-  width: 'narrow',
-  backToTop: true,
-};
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({ width, backToTop }: Options): EndlessFeedOptions {
-  return {
-    width: WIDTH_CHOICES.find((known) => known === width) ?? DEFAULTS.width,
-    backToTop: typeof backToTop === 'boolean' ? backToTop : DEFAULTS.backToTop,
-  };
-}
+export const ENDLESS_FEED_OPTIONS = defineOptions({
+  width: oneOf(['narrow', 'wide'], 'Width of the feed on large screens'),
+  backToTop: yesNo(true, 'Offer a way back to the top'),
+});

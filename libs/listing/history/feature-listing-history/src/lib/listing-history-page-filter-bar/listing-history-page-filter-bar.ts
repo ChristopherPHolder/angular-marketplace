@@ -5,11 +5,6 @@ import { Select } from '@marketplace/design-system/select';
 import { LISTING_SALE_MODE_OPTIONS } from '@marketplace/entities/listing/model';
 import { FilterDraft } from '@marketplace/interactions/applying-filters';
 
-/** What was chosen, by the name it has in the address. Empty means anything. */
-export interface ListingHistoryPageFilters {
-  readonly saleMode: string;
-}
-
 /** Narrows the list down. When it applies is up to the market. */
 @Component({
   selector: 'listing-listing-history-page-filter-bar',
@@ -50,7 +45,8 @@ export interface ListingHistoryPageFilters {
   `,
 })
 export class ListingHistoryPageFilterBar {
-  readonly filters = input.required<ListingHistoryPageFilters>();
+  /** What was chosen, by the name it has in the address. Empty means anything. */
+  readonly filters = input.required<Readonly<Record<'saleMode', string>>>();
   readonly filtersChange = output<Readonly<Record<string, string>>>();
 
   protected readonly saleModeOptions = LISTING_SALE_MODE_OPTIONS;

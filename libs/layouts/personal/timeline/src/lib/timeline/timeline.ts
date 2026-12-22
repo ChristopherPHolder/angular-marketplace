@@ -3,7 +3,7 @@ import { Component, input } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Reveal } from '@marketplace/core/motion/ui';
-import { DEFAULTS, readOptions } from '../timeline-options';
+import { TIMELINE_OPTIONS } from '../timeline-options';
 
 /**
  * A line from today into the past, with what happened on one side and what is
@@ -18,5 +18,7 @@ import { DEFAULTS, readOptions } from '../timeline-options';
 })
 export class Timeline {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(TIMELINE_OPTIONS.standard, {
+    transform: TIMELINE_OPTIONS.read,
+  });
 }

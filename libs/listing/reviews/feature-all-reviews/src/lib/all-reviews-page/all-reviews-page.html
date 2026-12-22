@@ -1,48 +1,48 @@
 <core-page-layout page="listing/reviews/all-reviews">
   <ng-template coreSlot="main">
-    <header class="intro">
-      <h1>{{ 'All reviews' | text }}</h1>
-      <p>{{ 'From people who really bought it.' | text }}</p>
-    </header>
-    <listing-all-reviews-page-toolbar
-      [query]="q()"
-      [sort]="sort()"
-      [total]="shown()?.total"
-      (queryChange)="show({ q: $event })"
-      (sortChange)="show({ sort: $event })"
+    <core-page-heading
+      heading="All reviews"
+      intro="From people who really bought it."
+    />
+    <core-list-toolbar
+      searchLabel="Search in reviews"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
     />
 
     @if (list.hasValue()) {
-      @if (shown()?.items; as items) {
-        @if (items.length) {
-          <listing-all-reviews-page-table
-            [items]="items"
-            [sort]="sort()"
-            (sortChange)="show({ sort: $event })"
-          />
-          <ds-pagination
-            [pageCount]="pageCount()"
-            [page]="p()"
-            (pageChange)="show({ p: $event })"
-            [label]="'Pages' | text"
-            [previousLabel]="'Previous page' | text"
-            [nextLabel]="'Next page' | text"
-            [pageLabel]="'Page' | text"
-          />
-        } @else {
-          <listing-all-reviews-page-empty
-            [isNarrowed]="isNarrowed()"
-            (cleared)="clear()"
-          />
-        }
+      @let found = list.value();
+      @if (found.items.length) {
+        <listing-all-reviews-page-table
+          [items]="found.items"
+          [sort]="address.sort()"
+          (sortChange)="address.show({ sort: $event })"
+        />
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="star"
+          heading="No reviews yet"
+          hint="New reviews show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
       }
     } @else if (list.error()) {
       <core-error-message
-        message="We couldn’t load this list"
+        message="We couldn’t load the reviews"
         (retry)="list.reload()"
       />
     } @else {
-      <listing-all-reviews-page-skeleton />
+      <entity-review-skeleton like="row" [count]="6" />
     }
   </ng-template>
 </core-page-layout>

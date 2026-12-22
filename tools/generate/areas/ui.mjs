@@ -7,7 +7,30 @@ import { nameMany } from './stores.mjs';
 import { FINAL, VERBS } from './topics.mjs';
 
 /** Where a status leads away from how things usually go. */
-const ASIDE = ['returned', 'archived', 'hidden', 'blocked', 'partly-refunded', 'disputed', 'failed', 'closed', 'refunded', 'cancelled', 'away', 'off', 'expired', 'rejected', 'declined', 'withdrawn', 'missed', 'dismissed', 'paused', 'escalated', 'maintenance', 'read'];
+const ASIDE = [
+  'returned',
+  'archived',
+  'hidden',
+  'blocked',
+  'partly-refunded',
+  'disputed',
+  'failed',
+  'closed',
+  'refunded',
+  'cancelled',
+  'away',
+  'off',
+  'expired',
+  'rejected',
+  'declined',
+  'withdrawn',
+  'missed',
+  'dismissed',
+  'paused',
+  'escalated',
+  'maintenance',
+  'read',
+];
 
 /** The names of the parts, as pages and widgets use them. */
 export function partsOf(domain) {
@@ -20,8 +43,12 @@ export function partsOf(domain) {
     filter: `${typeName}Filter`,
     steps: hasSteps ? `${typeName}NextSteps` : undefined,
     links: !hasSteps && links.length > 1 ? `${typeName}Links` : undefined,
-    progress: !domain.isOnShow && path.length > 2 ? `${typeName}Progress` : undefined,
-    digest: domain.isOnShow || (!hasSteps && links.length < 2) || path.length <= 2 ? `${typeName}Digest` : undefined,
+    progress:
+      !domain.isOnShow && path.length > 2 ? `${typeName}Progress` : undefined,
+    digest:
+      domain.isOnShow || (!hasSteps && links.length < 2) || path.length <= 2
+        ? `${typeName}Digest`
+        : undefined,
   };
 }
 
@@ -49,7 +76,16 @@ export function uiFiles(at) {
         : domain.main
           ? entityParts(domain, at)
           : plainParts(domain, at);
-  return library({ plan: at.plan, path: at.path, prefix: at.prefix, parts, testing: ['core/configuration/testing', ...domain.entities.map(({ name }) => `entities/${name}/testing`)] });
+  return library({
+    plan: at.plan,
+    path: at.path,
+    prefix: at.prefix,
+    parts,
+    testing: [
+      'core/configuration/testing',
+      ...domain.entities.map(({ name }) => `entities/${name}/testing`),
+    ],
+  });
 }
 
 function entityParts(domain, at) {
@@ -58,10 +94,22 @@ function entityParts(domain, at) {
   const { typeName: Type, variable, statuses, propertyName } = main;
   const parts = [];
   const tests = [];
-  const choice = main.fields.find(({ kind, system }) => kind === 'choice' && !system) ?? main.fields.find(({ kind }) => kind === 'choice');
+  const choice =
+    main.fields.find(({ kind, system }) => kind === 'choice' && !system) ??
+    main.fields.find(({ kind }) => kind === 'choice');
   const options = statuses.length
-    ? { constant: `${main.name.replaceAll('-', '_').toUpperCase()}_STATUSES`, type: `${Type}Status`, list: statuses, label: 'Status' }
-    : { constant: `${main.name.replaceAll('-', '_').toUpperCase()}_${choice.name.replace(/([A-Z])/g, '_$1').toUpperCase()}_OPTIONS`, type: `${Type}${pascal(choice.name.replace(/([A-Z])/g, '-$1'))}`, list: choice.options, label: choice.label };
+    ? {
+        constant: `${main.name.replaceAll('-', '_').toUpperCase()}_STATUSES`,
+        type: `${Type}Status`,
+        list: statuses,
+        label: 'Status',
+      }
+    : {
+        constant: `${main.name.replaceAll('-', '_').toUpperCase()}_${choice.name.replace(/([A-Z])/g, '_$1').toUpperCase()}_OPTIONS`,
+        type: `${Type}${pascal(choice.name.replace(/([A-Z])/g, '-$1'))}`,
+        list: choice.options,
+        label: choice.label,
+      };
   parts.push(
     component({
       name: names.filter,
@@ -72,7 +120,8 @@ function entityParts(domain, at) {
     <ds-segmented-option [value]="option.value">{{ option.label | text }}</ds-segmented-option>
   }
 </ds-segmented-control>`,
-      styles: ':host { display: block; max-inline-size: 100%; overflow-x: auto; scrollbar-width: thin; }',
+      styles:
+        ':host { display: block; max-inline-size: 100%; overflow-x: auto; scrollbar-width: thin; }',
       members: `  readonly value = model('');
 
   protected readonly options = ${options.constant};`,
@@ -97,68 +146,33 @@ function entityParts(domain, at) {
   ]);
 
   if (names.steps) {
-    const labels = Object.fromEntries(verbs.map((status) => [status, VERBS[status]]));
     const regretted = verbs.filter((status) => FINAL.includes(status));
-    const [first] = verbs;
-    const other = regretted[0];
+    const harmless = verbs.find((one) => !regretted.includes(one)) ?? verbs[0];
+    const [other] = regretted;
     parts.push(
       component({
         name: names.steps,
-        doc: `The buttons for what can be done next with ${nameMany(main)}. The first one stands out${regretted.length ? ', and what people may regret asks twice' : ''}.`,
-        before: `const LABELS: Partial<Record<${Type}Status, string>> = ${JSON.stringify(labels, null, 2)};
-${regretted.length ? `\nconst REGRETTED: readonly ${Type}Status[] = [${regretted.map((one) => `'${one}'`).join(', ')}];` : ''}`,
-        template: regretted.length
-          ? `@for (step of steps(); track step.status) {
-  @if (step.isRegretted) {
-    <button type="button" dsButton variant="ghost" interactionConfirming [disabled]="busy()" (asked)="asking.set(step.status)" (confirmed)="chosen.emit(step.status)">
-      {{ step.label | text }}
-    </button>
-  } @else {
-    <button type="button" dsButton [variant]="$first ? 'primary' : 'secondary'" [disabled]="busy()" (click)="chosen.emit(step.status)">
-      {{ step.label | text }}
-    </button>
-  }
-}
-@if (asking(); as status) {
-  <div class="question" role="alertdialog" [attr.aria-label]="'Are you sure?' | text">
-    <span>{{ 'Are you sure?' | text }}</span>
-    <button type="button" dsButton size="small" variant="danger" (click)="asking.set(undefined); chosen.emit(status)">
-      {{ 'Yes, go on' | text }}
-    </button>
-    <button type="button" dsButton size="small" variant="ghost" (click)="asking.set(undefined)">
-      {{ 'No, leave it' | text }}
-    </button>
-  </div>
-}`
-          : `@for (step of steps(); track step.status) {
-  <button type="button" dsButton [variant]="$first ? 'primary' : 'secondary'" [disabled]="busy()" (click)="chosen.emit(step.status)">
-    {{ step.label | text }}
-  </button>
-}`,
-        styles: `:host { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); align-items: center; }${regretted.length ? `
-.question { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); padding: calc(var(--space) * 2) calc(var(--space) * 3); border: 1px solid var(--color-danger); border-radius: var(--radius); }` : ''}`,
+        doc: `The buttons for what can be done next with ${nameMany(main)}${regretted.length ? '. What people may regret asks twice' : ''}.`,
+        before: `const STEPS: readonly NextStep<${Type}Status>[] = [
+  ${verbs.map((status) => `{ value: '${status}', label: '${VERBS[status]}'${FINAL.includes(status) ? ', isFinal: true' : ''} }`).join(',\n  ')},
+];`,
+        template: `<core-next-steps [steps]="steps()" [busy]="busy()" (chosen)="chosen.emit($event)" />`,
         members: `  /** What the store says is possible now. */
   readonly statuses = input.required<readonly ${Type}Status[]>();
   readonly busy = input(false, { transform: booleanAttribute });
   readonly chosen = output<${Type}Status>();
-${regretted.length ? `\n  protected readonly asking = signal<${Type}Status | undefined>(undefined);` : ''}
-  protected readonly steps = computed(() =>
-    this.statuses().map((status) => ({
-      status,
-      label: LABELS[status] ?? ${statusLabel(main)},
-      ${regretted.length ? 'isRegretted: REGRETTED.includes(status),' : ''}
-    })),
-  );`,
+
+  protected readonly steps = computed(() => STEPS.filter(({ value }) => this.statuses().includes(value)));`,
       }),
     );
     tests.push([
       names.steps,
-      `it('says which step was chosen', async () => {
-    const chosen = mount${names.steps}(['${verbs.find((one) => !regretted.includes(one)) ?? first}']);
+      `it('offers only what is possible now', async () => {
+    const chosen = mount${names.steps}(['${harmless}']);
 
-    await userEvent.click(await screen.findByRole('button', { name: '${VERBS[verbs.find((one) => !regretted.includes(one)) ?? first]}' }));
-    ${verbs.every((one) => regretted.includes(one)) ? `await userEvent.click(await screen.findByRole('button', { name: 'Yes, go on' }));\n` : ''}
-    expect(chosen).toHaveBeenCalledExactlyOnceWith('${verbs.find((one) => !regretted.includes(one)) ?? first}');
+    await userEvent.click(await screen.findByRole('button'));
+    ${regretted.includes(harmless) ? `await userEvent.click(await screen.findByRole('button', { name: 'Yes, go on' }));\n` : ''}
+    expect(chosen).toHaveBeenCalledExactlyOnceWith('${harmless}');
   });${
     other
       ? `
@@ -170,7 +184,6 @@ ${regretted.length ? `\n  protected readonly asking = signal<${Type}Status | und
     await userEvent.click(await screen.findByRole('button', { name: 'No, leave it' }));
 
     expect(chosen).not.toHaveBeenCalled();
-    expect(screen.queryByRole('alertdialog')).toBeNull();
   });`
       : ''
   }`,
@@ -233,40 +246,26 @@ span { color: var(--color-text-muted); font-size: 0.875rem; }`,
       component({
         name: names.progress,
         doc: `How far one is on its usual way from “${path[0].label}” to “${path.at(-1).label}”.`,
-        before: `/** The usual way. Everything else is a way out of it. */
-const WAY: readonly ${Type}Status[] = [${path.map(({ value }) => `'${value}'`).join(', ')}];`,
-        template: `@if (isOnTheWay()) {
-  <ds-timeline [label]="'Progress' | text" orientation="horizontal">
-    @for (stop of stops(); track stop.value) {
-      <ds-timeline-item [heading]="stop.label | text" [state]="stop.state" />
-    }
-  </ds-timeline>
-} @else {
-  <ds-badge [tone]="current().tone">{{ current().label | text }}</ds-badge>
-}`,
+        before: `const WAY: readonly ${Type}Status[] = [${path.map(({ value }) => `'${value}'`).join(', ')}];`,
+        template: `<core-status-way [status]="status()" [statuses]="statuses" [way]="way" />`,
         members: `  readonly status = input.required<${Type}Status>();
 
-  protected readonly current = computed(() => ${main.propertyName}Option(${options.constant}, this.status()));
-  protected readonly isOnTheWay = computed(() => WAY.includes(this.status()));
-  protected readonly stops = computed(() => {
-    const at = WAY.indexOf(this.status());
-    return WAY.map((status, index) => ({
-      ...${main.propertyName}Option(${options.constant}, status),
-      state: stateOf(index, at),
-    }));
-  });`,
+  protected readonly statuses = ${options.constant};
+  protected readonly way = WAY;`,
       }),
     );
-    parts.at(-1).before += `
-
-const stateOf = (index: number, current: number): TimelineState =>
-  index < current ? 'done' : index === current ? 'current' : 'upcoming';`;
     tests.push([
       names.progress,
       `it('shows the whole way with where it is now', async () => {
     mount${names.progress}('${path[1].value}');
 
-    ${path.map(({ label }) => `expect(await screen.findByText('${label}')).toBeInstanceOf(HTMLElement);`).slice(0, 3).join('\n    ')}
+    ${path
+      .map(
+        ({ label }) =>
+          `expect(await screen.findByText('${label}')).toBeInstanceOf(HTMLElement);`,
+      )
+      .slice(0, 3)
+      .join('\n    ')}
     expect(screen.getAllByRole('listitem')).toHaveLength(${path.length});
   });${
     aside
@@ -298,7 +297,7 @@ const stateOf = (index: number, current: number): TimelineState =>
 @if (newest().length) {
   <ul>
     @for (${variable} of newest(); track ${variable}.id) {
-      <li>{{ titleOf(${variable}) }}</li>
+      <li>{{ ${variable} | ${propertyName}Title }}</li>
     }
   </ul>
 }`,
@@ -307,9 +306,7 @@ strong { display: block; color: var(--color-text); font-family: var(--font-headi
 ul { display: grid; gap: var(--space); margin: calc(var(--space) * 3) 0 0; padding: 0; list-style: none; font-size: 0.875rem; }
 li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }`,
         members: `  readonly total = input.required<number>();
-  readonly newest = input<readonly ${Type}[]>([]);
-
-  protected readonly titleOf = ${title};`,
+  readonly newest = input<readonly ${Type}[]>([]);`,
       }),
     );
     tests.push([
@@ -328,12 +325,15 @@ li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }`,
   }`,
     ]);
   }
-  return [...parts, ...tests.map(([name, body, mount]) => spec(name, `describe(${name}, () => {\n  ${body}\n\n  ${mount}\n});\n`))];
+  return [
+    ...parts,
+    ...tests.map(([name, body, mount]) =>
+      spec(name, `describe(${name}, () => {\n  ${body}\n\n  ${mount}\n});\n`),
+    ),
+  ];
 }
 
 const label = (page) => page.name[0].toUpperCase() + page.name.slice(1);
-const statusLabel = (entity) =>
-  `${entity.propertyName}Option(${entity.name.replaceAll('-', '_').toUpperCase()}_STATUSES, status).label`;
 
 /** For domains about nothing that is kept: what they show is made of these. */
 function plainParts(domain) {

@@ -5,7 +5,17 @@ import { pascal, slug } from '../names.mjs';
 import { DOMAINS } from './content.mjs';
 
 const known = new Map();
-const ON_SHOW = ['listing', 'seller', 'guide', 'review', 'question', 'collection', 'category', 'promotion', 'media-asset'];
+const ON_SHOW = [
+  'listing',
+  'seller',
+  'guide',
+  'review',
+  'question',
+  'collection',
+  'category',
+  'promotion',
+  'media-asset',
+];
 
 export function domainOf(path) {
   if (!known.has(path)) known.set(path, readDomain(path));
@@ -18,7 +28,9 @@ function readDomain(path) {
   const planned = area.domains.find((one) => one.name === name);
   const content = DOMAINS.get(path) ?? { verbs: [], pages: new Map() };
   // Prices come with listings: nobody keeps them on their own.
-  const entities = planned.entities.filter((one) => one !== 'price').map(entityOf);
+  const entities = planned.entities
+    .filter((one) => one !== 'price')
+    .map(entityOf);
   const main = content.entity ? entityOf(content.entity) : undefined;
   const links = (via, side) =>
     map.links.filter((link) => link.via === via && link[side] === path);
@@ -50,14 +62,19 @@ function readDomain(path) {
     hears: [...new Set(links('topic', 'to').map((link) => link.name))],
     handles: [...new Set(links('action', 'to').map((link) => link.name))],
     runs: [...new Set(links('action', 'from').map((link) => link.name))],
-    asks: pages.some(({ does }) => does === 'ask') || ['kits', 'blocks'].includes(areaName),
+    asks:
+      pages.some(({ does }) => does === 'ask') ||
+      ['kits', 'blocks'].includes(areaName),
     keeps: pages.some(({ does, columns }) => does === 'settings' || columns),
   };
 }
 
 function pageOf(path, page, content) {
   const told = content.pages.get(slug(page));
-  if (!told) throw new Error(`content/domains-*.txt says nothing about ${path}: ${page}`);
+  if (!told)
+    throw new Error(
+      `content/domains-*.txt says nothing about ${path}: ${page}`,
+    );
   const kind = kindOfPage(page, path);
   const isFirst = content.pages.keys().next().value === slug(page);
   const needsId = kind === 'detail' || told.does === 'change';
@@ -78,7 +95,9 @@ function pageOf(path, page, content) {
 /** The page that shows one of these, to link to from a list. */
 export function detailPathFor(domain, entity) {
   const page = domain.pages.find(
-    (one) => one.kind === 'detail' && (one.entity ?? domain.main?.name) === entity.name,
+    (one) =>
+      one.kind === 'detail' &&
+      (one.entity ?? domain.main?.name) === entity.name,
   );
   return page?.path ?? HOMES[entity.name];
 }

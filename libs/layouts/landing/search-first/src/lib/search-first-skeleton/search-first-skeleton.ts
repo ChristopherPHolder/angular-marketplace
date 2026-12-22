@@ -1,19 +1,21 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-landing-search-first-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="search" shape="block" />
-        <ds-skeleton class="main" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="
+        '. . .' 20dvh
+        '. search .' 64px
+        '. . .' 16dvh
+        'main main main' 1fr
+        / 1fr minmax(0, 760px) 1fr
+      "
+      phone="'main' 1fr 'search' 96px / 100%"
+      [looks]="{ main: 'cards' }"
+    />
   `,
-  styleUrl: './search-first-skeleton.scss',
 })
 export class SearchFirstSkeleton {}

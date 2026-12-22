@@ -45,19 +45,19 @@ export class MediaStore {
     return computed(() => (page.hasValue() ? page.value()?.total : undefined));
   }
 
-  async create(draft: MediaAssetDraft): Promise<MediaAsset> {
-    const created = await this.repository.create(draft);
+  async add(draft: MediaAssetDraft): Promise<MediaAsset> {
+    const mediaAsset = await this.repository.create(draft);
     this.refresh();
-    return created;
+    return mediaAsset;
   }
 
   async change(
     id: string,
     changes: Partial<MediaAssetDraft>,
   ): Promise<MediaAsset> {
-    const changed = await this.repository.change(id, changes);
+    const mediaAsset = await this.repository.change(id, changes);
     this.refresh();
-    return changed;
+    return mediaAsset;
   }
 
   async remove(ids: Iterable<string>): Promise<void> {

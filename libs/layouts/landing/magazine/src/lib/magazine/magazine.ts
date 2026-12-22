@@ -3,7 +3,7 @@ import { Component, input } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Reveal } from '@marketplace/core/motion/ui';
-import { DEFAULTS, readOptions } from '../magazine-options';
+import { MAGAZINE_OPTIONS } from '../magazine-options';
 
 /**
  * A cover story with the smaller ones running down its side, and everything else
@@ -18,5 +18,7 @@ import { DEFAULTS, readOptions } from '../magazine-options';
 })
 export class Magazine {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(MAGAZINE_OPTIONS.standard, {
+    transform: MAGAZINE_OPTIONS.read,
+  });
 }

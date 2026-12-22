@@ -4,41 +4,29 @@
 >
   <ng-template coreSlot="main">
     @if (seller.hasValue()) {
-      @if (seller.value(); as shown) {
-        <listing-seller-profile-page-header [seller]="shown">
-          <listing-seller-profile-page-actions-menu [seller]="shown" />
-        </listing-seller-profile-page-header>
-
-        <div class="columns">
-          <div>
-            <listing-seller-profile-page-main-section [seller]="shown" />
-            <listing-seller-profile-page-history [seller]="shown" />
-          </div>
-          <aside>
-            <listing-seller-profile-page-summary [seller]="shown" />
-          </aside>
-        </div>
-        <listing-seller-profile-page-related-section [items]="others()" />
-      }
-    } @else if (seller.error()) {
-      @if (isGone()) {
-        <ds-empty-state
-          icon="store"
-          [heading]="'This isn’t here any more' | text"
-        >
-          <p>
-            {{
-              'It may have been removed, or the address has a mistake in it.'
-                | text
-            }}
-          </p>
-        </ds-empty-state>
-      } @else {
-        <core-error-message
-          message="We couldn’t load this page"
-          (retry)="seller.reload()"
+      @let shown = seller.value();
+      <listing-seller-profile-page-header [seller]="shown">
+        <core-actions-menu
+          [actions]="actions"
+          [params]="{ sellerId: shown.id }"
         />
-      }
+      </listing-seller-profile-page-header>
+
+      <div class="columns">
+        <div>
+          <listing-seller-profile-page-main-section [seller]="shown" />
+          <section>
+            <h2>{{ 'What happened when' | text }}</h2>
+            <core-moments [moments]="moments()" />
+          </section>
+        </div>
+        <aside>
+          <listing-seller-profile-page-summary [seller]="shown" />
+        </aside>
+      </div>
+      <listing-seller-profile-page-related-section [items]="others()" />
+    } @else if (seller.error()) {
+      <core-load-failure [error]="seller.error()" (retry)="seller.reload()" />
     } @else {
       <listing-seller-profile-page-skeleton />
     }

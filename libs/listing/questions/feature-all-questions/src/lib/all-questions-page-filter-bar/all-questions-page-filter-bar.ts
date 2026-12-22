@@ -4,11 +4,6 @@ import { Button } from '@marketplace/design-system/button';
 import { FilterDraft } from '@marketplace/interactions/applying-filters';
 import { QuestionsFilter } from '@marketplace/listing/questions/ui';
 
-/** What was chosen, by the name it has in the address. Empty means anything. */
-export interface AllQuestionsPageFilters {
-  readonly status: string;
-}
-
 /** Narrows the list down. When it applies is up to the market. */
 @Component({
   selector: 'listing-all-questions-page-filter-bar',
@@ -36,12 +31,10 @@ export interface AllQuestionsPageFilters {
       gap: calc(var(--space) * 3);
       margin-block-end: calc(var(--space) * 5);
     }
-    select {
-      flex: 0 1 12rem;
-    }
   `,
 })
 export class AllQuestionsPageFilterBar {
-  readonly filters = input.required<AllQuestionsPageFilters>();
+  /** What was chosen, by the name it has in the address. Empty means anything. */
+  readonly filters = input.required<Readonly<Record<'status', string>>>();
   readonly filtersChange = output<Readonly<Record<string, string>>>();
 }

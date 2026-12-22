@@ -22,6 +22,16 @@ describe(QuestionsStore, () => {
       .toEqual(['demo:2']);
   });
 
+  it('tells others about a new one', async () => {
+    const { store } = createStore();
+
+    await store.ask(questionMother.build());
+
+    expect(TestBed.inject(Notifications).open()).toMatchObject([
+      { topic: 'question.asked' },
+    ]);
+  });
+
   it('counts the ones that fit', async () => {
     const { store, questionFake } = createStore();
     questionFake.setQuestions(questionMother.list(4));
@@ -29,16 +39,6 @@ describe(QuestionsStore, () => {
     const count = TestBed.runInInjectionContext(() => store.count());
 
     await expect.poll(count).toBe(4);
-  });
-
-  it('says it when somebody notices', () => {
-    const { store } = createStore();
-
-    store.tellQuestion(questionMother.build());
-
-    expect(TestBed.inject(Notifications).open()).toMatchObject([
-      { topic: 'question.asked' },
-    ]);
   });
 
   function createStore() {

@@ -9,16 +9,30 @@ export const optionsConstant = (entity, field) =>
     : `${upper(entity)}_STATUSES`;
 
 /** The name of the field a title is made of, unless it is made of several. */
-export const titleExpression = (entity) => (entity.title.includes('{') ? undefined : entity.title);
+export const titleExpression = (entity) =>
+  entity.title.includes('{') ? undefined : entity.title;
 
 export function pictureOf(entity, item) {
-  const field = entity.fields.find(({ kind }) => kind === 'picture' || kind === 'pictures');
+  const field = entity.fields.find(
+    ({ kind }) => kind === 'picture' || kind === 'pictures',
+  );
   if (!field) return undefined;
   if (field.kind === 'pictures') return `${item}.${field.name}[0]?.src`;
-  return field.optional ? `${item}.${field.name}?.src` : `${item}.${field.name}.src`;
+  return field.optional
+    ? `${item}.${field.name}?.src`
+    : `${item}.${field.name}.src`;
 }
 
-const TELLING = ['money', 'date', 'rating', 'percentage', 'number', 'choice', 'flag', 'text'];
+const TELLING = [
+  'money',
+  'date',
+  'rating',
+  'percentage',
+  'number',
+  'choice',
+  'flag',
+  'text',
+];
 
 /** The four columns that say most, besides its name. */
 export function columnsOf(entity, count = 4) {
@@ -29,15 +43,24 @@ export function columnsOf(entity, count = 4) {
       TELLING.includes(field.kind) &&
       !title.includes(field.name) &&
       field !== subtitle &&
-      !(field.kind === 'text' && /address|key|error|language|currency|path/i.test(field.name)) &&
+      !(
+        field.kind === 'text' &&
+        /address|key|error|language|currency|path/i.test(field.name)
+      ) &&
       field.name !== 'position',
   );
   const byKind = (kind) => found.find((field) => field.kind === kind);
   const picked = [
-    ...(entity.statuses.length ? [{ name: 'status', label: 'Status', kind: 'status' }] : []),
+    ...(entity.statuses.length
+      ? [{ name: 'status', label: 'Status', kind: 'status' }]
+      : []),
     byKind('money'),
     byKind('choice'),
-    found.filter(({ kind }) => kind === 'date').sort((a, b) => Number(Boolean(a.optional)) - Number(Boolean(b.optional)))[0],
+    found
+      .filter(({ kind }) => kind === 'date')
+      .sort(
+        (a, b) => Number(Boolean(a.optional)) - Number(Boolean(b.optional)),
+      )[0],
     byKind('rating'),
     byKind('percentage'),
     byKind('number'),
@@ -50,31 +73,92 @@ export function columnsOf(entity, count = 4) {
 /** The template of a value. `item` is the expression for the entity. */
 export function cellFor(entity, field, item) {
   const value = `${item}.${field.name}`;
-  const inside = {
-    status: `<ds-badge [tone]="statusOf(${item}).tone">{{ statusOf(${item}).label | text }}</ds-badge>`,
-    choice: `{{ ${field.name}Of(${item}).label | text }}`,
-    money: `{{ ${value} | money }}`,
-    date: `<time [attr.datetime]="${value}">{{ ${value} | date }}</time>`,
-    number: `{{ ${value} | number }}${field.unit ? ` ${field.unit}` : ''}`,
-    percentage: `{{ ${value} | number }} %`,
-    rating: `{{ ${value} | number }} / 5`,
-    flag: `{{ (${value} ? 'Yes' : 'No') | text }}`,
-  }[field.kind] ?? `{{ ${value} }}`;
-  return field.optional ? `@if (${value} !== undefined) { ${inside} } @else { – }` : inside;
+  const inside =
+    {
+      status: `<entity-${entity.name}-label [${entity.propertyName}]="${item}" />`,
+      choice: `{{ ${value} | choice: ${field.name}Options }}`,
+      money: `{{ ${value} | money }}`,
+      date: `<time [attr.datetime]="${value}">{{ ${value} | date }}</time>`,
+      number: `{{ ${value} | number }}${field.unit ? ` ${field.unit}` : ''}`,
+      percentage: `{{ ${value} | number }} %`,
+      rating: `{{ ${value} | number }} / 5`,
+      flag: `{{ (${value} ? 'Yes' : 'No') | text }}`,
+    }[field.kind] ?? `{{ ${value} }}`;
+  return field.optional
+    ? `@if (${value} !== undefined) { ${inside} } @else { – }`
+    : inside;
 }
 
-/** What `cellFor()` calls to say a status or a choice in words. */
-export function optionReaders(entity, fields) {
-  return fields
-    .filter(({ kind }) => kind === 'status' || kind === 'choice')
-    .map((field) => {
-      const constant = field.kind === 'status' ? optionsConstant(entity) : optionsConstant(entity, field);
-      return `
-  protected ${field.name}Of(${entity.variable}: ${entity.typeName}) {
-    return ${entity.propertyName}Option(${constant}, ${entity.variable}.${field.name}${field.optional ? ` ?? '${field.options?.[0]?.value}'` : ''});
-  }`;
-    })
+/** The words the `choice` pipe in `cellFor()` needs, for the body of the class. */
+export const optionConstants = (entity, fields) =>
+  fields
+    .filter(({ kind }) => kind === 'choice')
+    .map(
+      (field) =>
+        `  protected readonly ${field.name}Options = ${optionsConstant(entity, field)};`,
+    )
     .join('\n');
+
+/** The text that makes each of them worth opening, and what to say when it is still missing. */
+const WORDS = {
+  question: ['answer', 'Nobody answered yet'],
+  review: ['text'],
+  case: ['text'],
+  claim: ['description'],
+  'abuse-report': ['description'],
+  notification: ['text'],
+  guide: ['summary'],
+  collection: ['description'],
+  metric: ['explanation'],
+  booking: ['note'],
+  offer: ['message'],
+  market: ['claim'],
+  category: ['description'],
+  seller: ['about'],
+};
+/** Where a reference leads, for people who may go there. */
+export const REFERENCE_HOMES = {
+  listing: 'listing/details',
+  seller: 'listing/sellers',
+  category: 'discovery/categories/category',
+};
+
+/** Who and what it is about, and the words in it. */
+export function tellingOf(entity, domain) {
+  const references = entity.fields.filter(({ nameField }) => nameField);
+  const isMine = domain.access !== 'permission' && domain.access !== 'anyone';
+  const around = references
+    // Everything on somebody's own pages is about them.
+    .filter(
+      (field) =>
+        !(
+          isMine &&
+          field.entity === 'user' &&
+          !['withId', 'answeredById'].includes(field.name)
+        ),
+    )
+    .filter((field) => !entity.title.includes(field.nameField))
+    .slice(0, 2);
+  const [name, missing] = WORDS[entity.name] ?? [];
+  const words = name && {
+    ...entity.fields.find((field) => field.name === name),
+    missing,
+  };
+  return { around, words: words || undefined };
+}
+
+export function aroundCell(field, item) {
+  const home = REFERENCE_HOMES[field.entity];
+  const said = `{{ ${item}.${field.nameField} }}`;
+  const cell = home
+    ? `<a [coreMarketLink]="'${home}/' + ${item}.${field.name}">${said}</a>`
+    : `<span>${said}</span>`;
+  return field.optional ? `@if (${item}.${field.name}) { ${cell} }` : cell;
+}
+
+export function wordsCell({ name, optional, missing }, item) {
+  if (!optional) return `<p>{{ ${item}.${name} }}</p>`;
+  return `@if (${item}.${name}; as ${name}) { <p>{{ ${name} }}</p> }${missing ? ` @else { <p class="none">{{ '${missing}' | text }}</p> }` : ''}`;
 }
 
 export { pascal };

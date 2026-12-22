@@ -1,19 +1,7 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, oneOf, yesNo } from '@marketplace/core/layout/util';
 
-const SIDES = ['start', 'end'] as const;
-
-export interface SideMenuOptions {
-  readonly side: (typeof SIDES)[number];
-  /** On large screens. A phone always starts without it. */
-  readonly folded: boolean;
-}
-
-export const DEFAULTS: SideMenuOptions = { side: 'start', folded: false };
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({ side, folded }: Options): SideMenuOptions {
-  return {
-    side: SIDES.find((known) => known === side) ?? DEFAULTS.side,
-    folded: typeof folded === 'boolean' ? folded : DEFAULTS.folded,
-  };
-}
+export const SIDE_MENU_OPTIONS = defineOptions({
+  side: oneOf(['start', 'end'], 'Side of the menu'),
+  // On large screens. A phone always starts without it.
+  folded: yesNo(false, 'Start with the menu folded away'),
+});

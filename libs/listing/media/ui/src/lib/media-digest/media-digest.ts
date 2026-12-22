@@ -1,14 +1,12 @@
 import { Component, input } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-import {
-  MediaAsset,
-  mediaAssetTitle,
-} from '@marketplace/entities/media-asset/model';
+import { MediaAsset } from '@marketplace/entities/media-asset/model';
+import { MediaAssetTitlePipe } from '@marketplace/entities/media-asset/ui';
 
 /** How many files there are, and which came last. Fits in a corner. */
 @Component({
   selector: 'listing-media-digest',
-  imports: [NumberPipe, TextPipe],
+  imports: [MediaAssetTitlePipe, NumberPipe, TextPipe],
   template: `<p class="total">
       <strong>{{ total() | number }}</strong>
       {{ 'files' | text }}
@@ -16,7 +14,7 @@ import {
     @if (newest().length) {
       <ul>
         @for (mediaAsset of newest(); track mediaAsset.id) {
-          <li>{{ titleOf(mediaAsset) }}</li>
+          <li>{{ mediaAsset | mediaAssetTitle }}</li>
         }
       </ul>
     }`,
@@ -50,6 +48,4 @@ import {
 export class MediaDigest {
   readonly total = input.required<number>();
   readonly newest = input<readonly MediaAsset[]>([]);
-
-  protected readonly titleOf = mediaAssetTitle;
 }

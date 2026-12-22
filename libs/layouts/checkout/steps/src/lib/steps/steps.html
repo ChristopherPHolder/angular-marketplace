@@ -23,13 +23,13 @@
       class="opener"
       type="button"
       variant="ghost"
-      [attr.popovertarget]="orderId"
+      [attr.popovertarget]="orderSheet.id()"
     >
       {{ 'Show my order' | text }} <ds-icon name="chevron-up" [size]="20" />
     </button>
     <aside
+      #orderSheet="dsPhoneSheet"
       dsPhoneSheet="bottom"
-      [id]="orderId"
       [closeLabel]="'Close' | text"
       [attr.aria-label]="'Your order' | text"
     >
