@@ -37,7 +37,9 @@ import { ReportFailure } from '@marketplace/core/widgets/ui';
 
     <ng-template #plain>
       @for (content of contents(); track content) {
-        <div class="part"><ng-container [ngTemplateOutlet]="content" /></div>
+        <div class="part" [attr.data-slot]="names()[$index]">
+          <ng-container [ngTemplateOutlet]="content" />
+        </div>
       }
     </ng-template>
   `,
@@ -46,7 +48,7 @@ import { ReportFailure } from '@marketplace/core/widgets/ui';
       display: contents;
     }
     .part + .part {
-      margin-top: calc(var(--space, 4px) * 6);
+      margin-top: var(--part-gap, calc(var(--space, 4px) * 6));
     }
   `,
 })
@@ -59,6 +61,8 @@ export class LayoutOutlet {
    */
   readonly inputs = input.required<Signal<Record<string, unknown>>>();
   readonly contents = input.required<readonly TemplateRef<unknown>[]>();
+  /** Of the slots the contents are for, for whoever places them without a layout. */
+  readonly names = input<readonly string[]>([]);
 
   /** One or none. A list, so another layout starts without the old one's error. */
   protected readonly layouts = computed(() => {

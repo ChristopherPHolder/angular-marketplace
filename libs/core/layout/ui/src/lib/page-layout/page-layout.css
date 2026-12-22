@@ -47,3 +47,45 @@ core-page-layout:has(> core-layout-outlet > .part) {
   padding: calc(var(--space, 4px) * 6)
     var(--frame-edge, calc(var(--space, 4px) * 4)) calc(var(--space, 4px) * 8);
 }
+
+/* Even so, what goes together stands beside each other where there is room. */
+@media (width >= 60rem) {
+  core-page-layout:has(
+    > core-layout-outlet > :is([data-slot='media'], [data-slot='side'])
+  ) {
+    --part-gap: 0;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: start;
+    gap: calc(var(--space, 4px) * 8) calc(var(--space, 4px) * 10);
+  }
+
+  core-page-layout > core-layout-outlet > .part {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  core-page-layout
+    > core-layout-outlet
+    > :is([data-slot='media'], [data-slot='main']) {
+    grid-column: 1;
+  }
+
+  core-page-layout > core-layout-outlet > [data-slot='side'],
+  core-page-layout
+    > core-layout-outlet
+    > [data-slot='media']
+    ~ [data-slot='summary'] {
+    grid-column: 2;
+    position: sticky;
+    top: calc(var(--frame-top, 0px) + var(--space, 4px) * 6);
+  }
+
+  core-page-layout
+    > core-layout-outlet
+    > [data-slot='media']
+    ~ [data-slot='summary'] {
+    grid-row: 1 / span 2;
+  }
+}

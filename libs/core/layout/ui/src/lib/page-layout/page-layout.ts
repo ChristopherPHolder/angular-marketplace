@@ -17,6 +17,7 @@ import {
   LayoutSlot,
   LayoutSlots,
   Only,
+  SLOT_NAMES,
   onlyOf,
   planPage,
 } from '@marketplace/core/layout/util';
@@ -38,7 +39,9 @@ type FilledSlot = Pick<LayoutSlot, 'only'> & { readonly name: string };
  * ```
  *
  * The route loads what it needs with `pageLayout()`. A page the market didn't
- * arrange shows only what the code brings.
+ * arrange shows only what the code brings. It may bring something for several
+ * slots: what a template has no slot for joins `main`, and `use="default"` makes
+ * room for whatever the market chose instead.
  */
 @Component({
   selector: 'core-page-layout',
@@ -69,31 +72,50 @@ export class PageLayout {
   protected readonly template = computed(() => {
     const { kinds, name } = this.plan().template;
     return kinds
-      .map((kind) => this.layouts.find(kind, name))
-      .find((template) => template);
+      .map((kind) => ({ kind, component: this.layouts.find(kind, name) }))
+      .find(({ component }) => component);
+  });
+
+  /** What the code itself brings, by the slots there are. */
+  private readonly brought = computed(() => {
+    const kind = this.template()?.kind;
+    const known = kind && kind !== 'arrangement' ? SLOT_NAMES[kind] : undefined;
+    return this.fixed().map((slot) => {
+      const name = slot.coreSlot();
+      return {
+        name: known?.includes(name) === false ? 'main' : name,
+        use: slot.use(),
+        template: slot.template,
+      };
+    });
   });
 
   /** The slots with something in them. */
   protected readonly filled = computed(() => {
-    const { slots } = this.plan();
-    const fixed = this.fixed();
-    const names = [
-      ...fixed.map((slot) => slot.coreSlot()),
-      ...Object.keys(slots),
-    ];
+    const alone = this.brought().filter(({ use }) => use === 'alone');
+    const brought = alone.length ? alone : this.brought();
+    const slots = alone.length ? {} : this.plan().slots;
+    const names = [...brought.map(({ name }) => name), ...Object.keys(slots)];
     return [...new Set(names)]
-      .map((name) => ({
-        name,
-        fixed: fixed.filter((slot) => slot.coreSlot() === name),
-        sections: (slots[name] ?? [])
+      .map((name) => {
+        const sections = (slots[name] ?? [])
           .map((plan, index) => ({
             name: `${name}-${index}`,
             plan,
             widgets: plan.widgets.filter((placement) => this.exists(placement)),
           }))
           .filter(({ widgets }) => widgets.length)
-          .map((section) => ({ ...section, only: onlyOf(section.widgets) })),
-      }))
+          .map((section) => ({ ...section, only: onlyOf(section.widgets) }));
+        return {
+          name,
+          sections,
+          fixed: brought.filter(
+            (slot) =>
+              slot.name === name &&
+              (slot.use !== 'default' || !sections.length),
+          ),
+        };
+      })
       .filter(({ fixed, sections }) => fixed.length || sections.length)
       .map((slot) => ({
         ...slot,
@@ -113,6 +135,10 @@ export class PageLayout {
   }));
   protected readonly contents = computed(() =>
     this.parts().map(({ template }) => template),
+  );
+
+  protected readonly names = computed(() =>
+    this.filled().map(({ name }) => name),
   );
 
   private exists({ widget }: WidgetPlacement): boolean {

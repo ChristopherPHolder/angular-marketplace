@@ -7,6 +7,7 @@ import {
   Type,
   inject,
   input,
+  inputBinding,
   provideEnvironmentInitializer,
   signal,
 } from '@angular/core';
@@ -42,7 +43,14 @@ const GALLERY = { widget: 'listing/details/gallery' };
 const PRICE = { widget: 'listing/pricing/price', label: 'What it costs' };
 const GONE = { widget: 'kits/gone/gone' };
 
+const GONE_ALONE = { arrange: 'tabs', widgets: [GONE] };
+
 type Slots = PageConfiguration['slots'];
+
+interface BlocksOptions {
+  readonly slots: Slots;
+  readonly isGone?: boolean;
+}
 
 describe(PageLayout, () => {
   it("puts the market's sections after what the page brings", async () => {
@@ -70,6 +78,32 @@ describe(PageLayout, () => {
       .poll(() => read('page'))
       .toMatch(/^Comet demo:1 ?demo:1 price$/);
     expect(reported).toEqual(['layout arrangement/broken']);
+  });
+
+  it('makes room for what the market chose instead', async () => {
+    const chosen = [{ arrange: 'tabs', widgets: [PRICE] }];
+    mountBlocks({ slots: { main: chosen, detail: [GONE_ALONE] } });
+
+    await expect
+      .poll(() => read('main'))
+      .toBe('Comet [What it costs: demo:1 price]');
+    expect(read('detail')).toBe('Facts');
+  });
+
+  it('puts what a template has no slot for into the main one', async () => {
+    mountBlocks({ slots: {} });
+
+    await expect.poll(() => read('main')).toBe('Comet About it');
+    expect(read('page')).toBe('Comet About it Facts');
+  });
+
+  it('shows nothing else when there is nothing to have a page about', async () => {
+    mountBlocks({
+      slots: { detail: [{ arrange: 'tabs', widgets: [PRICE] }] },
+      isGone: true,
+    });
+
+    await expect.poll(() => read('page')).toBe('Gone');
   });
 
   it('keeps widgets as they are while other code loads', async () => {
@@ -187,6 +221,15 @@ describe(PageLayout, () => {
     };
   }
 
+  function mountBlocks({ slots, isGone = false }: BlocksOptions) {
+    TestBed.configureTestingModule({
+      providers: providePage(slots, 'workspace/two-columns'),
+    });
+    TestBed.createComponent(BlocksPage, {
+      bindings: [inputBinding('isGone', () => isGone)],
+    });
+  }
+
   function providePage(
     slots: Slots,
     template: string,
@@ -237,11 +280,32 @@ describe(PageLayout, () => {
 })
 class ListingPage {}
 
+/** It brings something for several slots. A workspace has none called `summary`. */
+@Component({
+  selector: 'core-blocks-page',
+  imports: [PageLayout, Slot],
+  template: `<core-page-layout
+    data-testid="page"
+    page="listing-details"
+    [context]="{ listingId: 'demo:1' }"
+  >
+    <ng-template coreSlot="summary">Comet </ng-template>
+    <ng-template coreSlot="main" use="default">About it </ng-template>
+    <ng-template coreSlot="detail" use="default">Facts</ng-template>
+    @if (isGone()) {
+      <ng-template coreSlot="main" use="alone">Gone</ng-template>
+    }
+  </core-page-layout>`,
+})
+class BlocksPage {
+  readonly isGone = input(false);
+}
+
 @Component({
   selector: 'core-two-columns',
   imports: [NgTemplateOutlet],
   template: `
-    @for (name of ['main', 'side']; track name) {
+    @for (name of ['main', 'side', 'detail']; track name) {
       @if (slots()[name]; as slot) {
         <div [attr.data-testid]="name" [attr.data-only]="slot.only">
           <ng-container [ngTemplateOutlet]="slot.content" />
@@ -309,6 +373,7 @@ const WIDGETS = { [GALLERY.widget]: Gallery, [PRICE.widget]: Price };
 const LAYOUTS: Readonly<Record<string, Type<unknown>>> = {
   'frame/header-and-footer': Frame,
   'details/two-columns': TwoColumns,
+  'workspace/two-columns': TwoColumns,
   'arrangement/tabs': Tabs,
   'arrangement/broken': Broken,
 };
