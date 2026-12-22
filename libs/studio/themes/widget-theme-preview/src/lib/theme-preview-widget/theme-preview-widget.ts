@@ -6,25 +6,20 @@ import {
   StudioDraft,
 } from '@marketplace/studio/markets/data-access';
 import { PagePreview } from '@marketplace/studio/markets/ui';
-import { ThemeSample } from '@marketplace/studio/themes/ui';
 import {
   ThemePreviewOptions,
   readThemePreviewOptions,
 } from '../theme-preview-options';
 
-/** The theme being edited, on a real page or on a few things everybody sees. */
+/** The theme being edited, on real pages of the market. */
 @Component({
   selector: 'studio-theme-preview-widget',
-  imports: [PagePreview, ThemeSample],
-  template: `@if (design === 'palette') {
-      <studio-theme-sample [theme]="draft.configuration()?.theme ?? {}" />
-    } @else {
-      <studio-page-preview
-        [market]="market()"
-        [pages]="pages()"
-        [changes]="changes()"
-      />
-    }`,
+  imports: [PagePreview],
+  template: `<studio-page-preview
+    [market]="market()"
+    [pages]="pages()"
+    [changes]="changes()"
+  />`,
   styles: `
     :host {
       display: block;
@@ -33,10 +28,10 @@ import {
   `,
 })
 export class ThemePreviewWidget {
-  private readonly widget = injectWidget<ThemePreviewOptions>();
-  private readonly options = readThemePreviewOptions(this.widget.options);
-  protected readonly design = this.widget.design ?? 'live-page';
-  protected readonly draft = inject(StudioDraft);
+  private readonly options = readThemePreviewOptions(
+    injectWidget<ThemePreviewOptions>().options,
+  );
+  private readonly draft = inject(StudioDraft);
   private readonly store = inject(MarketStore);
 
   protected readonly market = computed(() => this.store.configuration().market);

@@ -8,8 +8,7 @@
     "@marketplace/core/forms/util": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/studio/markets/data-access": "0.0.1",
-    "@marketplace/studio/markets/ui": "0.0.1",
-    "@marketplace/studio/themes/ui": "0.0.1"
+    "@marketplace/studio/markets/ui": "0.0.1"
   },
   "sideEffects": false,
   "private": true
