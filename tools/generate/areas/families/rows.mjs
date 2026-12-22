@@ -23,13 +23,13 @@ const KINDS = {
     option: 'number',
     read: (cell) => `Number(${cell})`,
     show: (value, { unit }) =>
-      `{{ ${value} | number }}${unit ? ` {{ '${unit}' | text }}` : ''}`,
+      `{{ ${value} | ${unit ? `amount: '${unit}'` : 'number'} }}`,
   },
   money: {
     type: 'number',
     option: 'number',
     read: (cell) => `Number(${cell})`,
-    show: (value) => `{{ { amount: ${value}, currency: currency() } | money }}`,
+    show: (value) => `{{ ${value} | amount: 'money' }}`,
   },
   yes: {
     type: 'boolean',
