@@ -761,6 +761,7 @@ export function planLibraries() {
             ...(domain.entities.includes('listing')
               ? [core('catalog', 'util')]
               : []),
+            ...(area.basics ? [core('catalog', 'ui')] : []),
             ...(area.core.includes('reporting')
               ? [core('reporting', 'util')]
               : []),
@@ -897,7 +898,7 @@ function addBasics({ name }, add) {
     listing('model'),
     listing('testing'),
     ...core('configuration/testing', 'configuration/util', 'widgets/util'),
-    ...core('storage/testing', 'storage/util'),
+    ...core('catalog/testing', 'storage/testing', 'storage/util'),
   ]);
   return ['util', 'ui', 'data-access'].map(at);
 }
