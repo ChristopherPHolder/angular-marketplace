@@ -1,0 +1,137 @@
+<svg:defs>
+  @if (matrix(); as values) {
+    <svg:filter [attr.id]="id + '-look'" color-interpolation-filters="sRGB">
+      <svg:feColorMatrix type="matrix" [attr.values]="values" />
+    </svg:filter>
+  }
+  @if (hidden().length) {
+    <svg:filter
+      [attr.id]="id + '-blur'"
+      x="0"
+      y="0"
+      width="1"
+      height="1"
+      color-interpolation-filters="sRGB"
+    >
+      <svg:feGaussianBlur [attr.stdDeviation]="blur()" edgeMode="duplicate" />
+      @if (matrix(); as values) {
+        <svg:feColorMatrix type="matrix" [attr.values]="values" />
+      }
+    </svg:filter>
+    <svg:clipPath [attr.id]="id + '-hidden'">
+      @for (shape of hidden(); track shape.mark.id) {
+        <svg:rect
+          [attr.x]="shape.x"
+          [attr.y]="shape.y"
+          [attr.width]="shape.width"
+          [attr.height]="shape.height"
+        />
+      }
+    </svg:clipPath>
+  }
+</svg:defs>
+<svg:image
+  [attr.href]="source()"
+  [attr.width]="size().width"
+  [attr.height]="size().height"
+  preserveAspectRatio="none"
+  [attr.transform]="transform()"
+  [attr.filter]="matrix() ? 'url(#' + id + '-look)' : null"
+/>
+@if (hidden().length) {
+  <svg:g [attr.clip-path]="'url(#' + id + '-hidden)'">
+    <svg:image
+      [attr.href]="source()"
+      [attr.width]="size().width"
+      [attr.height]="size().height"
+      preserveAspectRatio="none"
+      [attr.transform]="transform()"
+      [attr.filter]="'url(#' + id + '-blur)'"
+    />
+  </svg:g>
+}
+@for (shape of drawn(); track shape.mark.id) {
+  @switch (shape.mark.kind) {
+    @case ('arrow') {
+      <svg:path
+        [attr.d]="shape.path"
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        [attr.stroke]="shape.edge"
+        [attr.stroke-width]="shape.thick * 1.7"
+      />
+      <svg:path
+        [attr.d]="shape.path"
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        [attr.stroke]="shape.mark.color"
+        [attr.stroke-width]="shape.thick"
+      />
+    }
+    @case ('box') {
+      <svg:rect
+        [attr.x]="shape.x"
+        [attr.y]="shape.y"
+        [attr.width]="shape.width"
+        [attr.height]="shape.height"
+        fill="none"
+        [attr.stroke]="shape.mark.color"
+        [attr.stroke-width]="shape.thick"
+      />
+    }
+    @case ('circle') {
+      <svg:ellipse
+        [attr.cx]="shape.centerX"
+        [attr.cy]="shape.centerY"
+        [attr.rx]="shape.width / 2"
+        [attr.ry]="shape.height / 2"
+        fill="none"
+        [attr.stroke]="shape.mark.color"
+        [attr.stroke-width]="shape.thick"
+      />
+    }
+    @case ('number') {
+      <svg:ellipse
+        [attr.cx]="shape.centerX"
+        [attr.cy]="shape.centerY"
+        [attr.rx]="shape.width / 2"
+        [attr.ry]="shape.height / 2"
+        [attr.fill]="shape.mark.color"
+        [attr.stroke]="shape.edge"
+        [attr.stroke-width]="shape.thick / 2"
+      />
+      <svg:text
+        [attr.x]="shape.centerX"
+        [attr.y]="shape.centerY"
+        dy="0.36em"
+        text-anchor="middle"
+        font-family="system-ui, sans-serif"
+        font-weight="700"
+        [attr.font-size]="shape.letters"
+        [attr.fill]="shape.edge"
+      >
+        {{ shape.mark.text }}
+      </svg:text>
+    }
+    @case ('text') {
+      <svg:text
+        [attr.x]="shape.centerX"
+        [attr.y]="shape.centerY"
+        dy="0.36em"
+        text-anchor="middle"
+        font-family="system-ui, sans-serif"
+        font-weight="700"
+        paint-order="stroke"
+        stroke-linejoin="round"
+        [attr.stroke]="shape.edge"
+        [attr.stroke-width]="shape.letters * 0.14"
+        [attr.font-size]="shape.letters"
+        [attr.fill]="shape.mark.color"
+      >
+        {{ shape.mark.text }}
+      </svg:text>
+    }
+  }
+}
