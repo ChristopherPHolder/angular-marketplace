@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>{{ 'Timeline' | text }}</legend>
+  <label
+    >{{ 'The line on large screens' | text }}
+    <select #line (change)="change({ line: line.value })">
+      <option value="side" [selected]="settings().line === 'side'">
+        {{ 'Side' | text }}
+      </option>
+      <option value="middle" [selected]="settings().line === 'middle'">
+        {{ 'Middle' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #now
+      type="checkbox"
+      [checked]="settings().now"
+      (change)="change({ now: now.checked })"
+    />
+    {{ 'Mark the present' | text }}</label
+  >
+</fieldset>

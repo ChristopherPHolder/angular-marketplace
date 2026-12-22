@@ -1,0 +1,36 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: grid;
+  gap: var(--gap);
+  min-block-size: var(--frame-height, 100dvh);
+  align-content: start;
+  padding: 0 var(--gap) calc(var(--space) * 8);
+  background: color-mix(in srgb, var(--color-text) 5%, var(--color-background));
+  --gap: calc(var(--space) * 4);
+}
+
+:host([data-size='snug']) {
+  --gap: calc(var(--space) * 2);
+}
+
+.header {
+  margin-inline: calc(var(--gap) * -1);
+  padding: calc(var(--space) * 8) calc(var(--space) * 5) calc(var(--space) * 14);
+  border-radius: 0 0 calc(var(--radius) * 4) calc(var(--radius) * 4);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.header + * {
+  margin-block-start: calc((var(--space) * -10) - var(--gap));
+}
+
+.tile {
+  padding: calc(var(--space) * 5);
+  border-radius: calc(var(--radius) * 2.5);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
