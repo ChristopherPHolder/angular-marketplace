@@ -1,0 +1,103 @@
+import {
+  ResourceRef,
+  Service,
+  Signal,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  BookingLoader,
+  BookingRepository,
+} from '@marketplace/entities/booking/data-access';
+import {
+  Booking,
+  BookingDraft,
+  BookingStatus,
+  nextBookingStatuses,
+} from '@marketplace/entities/booking/model';
+import { ListingLoader } from '@marketplace/entities/listing/data-access';
+import { Listing } from '@marketplace/entities/listing/model';
+import { PaymentsStore } from '@marketplace/purchase/payments/data-access';
+
+/** What can be done here. Others may do more elsewhere. */
+const ALLOWED: readonly BookingStatus[] = ['cancelled', 'confirmed'];
+
+/** Holding something for a while. */
+@Service()
+export class ReservationsStore {
+  private readonly bookingsLoader = inject(BookingLoader);
+  private readonly listingsLoader = inject(ListingLoader);
+  private readonly repository = inject(BookingRepository);
+  private readonly payments = inject(PaymentsStore);
+  private readonly version = signal(0);
+
+  /** Bookings, a page at a time. Loads again when something changed here. */
+  list(
+    request: () => ListRequest = () => ({}),
+  ): ResourceRef<Page<Booking> | undefined> {
+    return this.bookingsLoader.list(() => {
+      this.version();
+      return { ...request() };
+    });
+  }
+
+  one(id: () => string | undefined): ResourceRef<Booking | undefined> {
+    return this.bookingsLoader.one(id);
+  }
+
+  /** How many there are, such as `count({ status: 'requested' })`. */
+  count(
+    filters: Readonly<Record<string, string>> = {},
+  ): Signal<number | undefined> {
+    const page = this.list(() => ({ filters, pageSize: 1 }));
+    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
+  }
+
+  /** What can be done with this one now. */
+  steps(booking: Booking): readonly BookingStatus[] {
+    return nextBookingStatuses(booking).filter((status) =>
+      ALLOWED.includes(status),
+    );
+  }
+
+  async move(booking: Booking, status: BookingStatus): Promise<Booking> {
+    const moved = await this.repository.change(booking.id, { status });
+    this.refresh();
+    return moved;
+  }
+
+  async book(draft: BookingDraft): Promise<Booking> {
+    const booking = await this.repository.create(draft);
+    this.refresh();
+    return booking;
+  }
+
+  async change(id: string, changes: Partial<BookingDraft>): Promise<Booking> {
+    const booking = await this.repository.change(id, changes);
+    this.refresh();
+    return booking;
+  }
+
+  async remove(ids: Iterable<string>): Promise<void> {
+    await Promise.all([...ids].map((id) => this.repository.remove(id)));
+    this.refresh();
+  }
+
+  /** Lists that are open load again, also where this one leaves traces. */
+  refresh(): void {
+    this.version.update((version) => version + 1);
+    this.payments.refresh();
+  }
+
+  listings(
+    request: () => ListRequest = () => ({}),
+  ): ResourceRef<Page<Listing> | undefined> {
+    return this.listingsLoader.list(request);
+  }
+
+  listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
+    return this.listingsLoader.one(id);
+  }
+}
