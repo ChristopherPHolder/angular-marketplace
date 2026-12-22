@@ -1,4 +1,7 @@
 /** `entities/<entity>/model`: what one is, what may happen to it, and how to read it. */
+import { globSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   choiceType,
   constant,
@@ -13,8 +16,21 @@ import {
 import { camel, pascal } from '../names.mjs';
 import { RULES } from './rules.mjs';
 
+/** What only one entity knows, written by hand: `code/<entity>/*.ts.txt`. */
+const OWN = fileURLToPath(new URL('./code', import.meta.url));
+const ownFiles = ({ name }) =>
+  Object.fromEntries(
+    globSync('*.txt', { cwd: join(OWN, name) })
+      .sort()
+      .map((file) => [
+        `lib/${file.replace(/\.txt$/, '')}`,
+        readFileSync(join(OWN, name, file), 'utf8'),
+      ]),
+  );
+
 export function modelFiles(entity) {
   const files = {
+    ...ownFiles(entity),
     [`lib/${entity.name}.ts`]: interfaceFile(entity),
     [`lib/${entity.name}-options.ts`]: optionsFile(entity),
     [`lib/${entity.name}-rules.ts`]: rulesFile(entity),

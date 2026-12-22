@@ -5,6 +5,7 @@
     "@marketplace/core/api/util": "0.0.1",
     "@marketplace/core/catalog/util": "0.0.1",
     "@marketplace/core/media/util": "0.0.1",
+    "@marketplace/core/page-state/util": "0.0.1",
     "@marketplace/core/search/util": "0.0.1",
     "@marketplace/entities/price/model": "0.0.1",
     "@marketplace/toolkit/geometry": "0.0.1",
