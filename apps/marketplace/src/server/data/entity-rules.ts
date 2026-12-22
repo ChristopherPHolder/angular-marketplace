@@ -192,7 +192,8 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     seller: 'sellerId',
     sellerFields: ['status', 'expectedAt'],
     fixedFields: ['lines', 'subtotal', 'delivery', 'tax', 'total'],
-    sellerStatuses: ['paid', 'preparing', 'ready', 'shipped', 'delivered'],
+    // A buyer may say that it arrived, before the carrier does.
+    sellerStatuses: ['paid', 'preparing', 'ready', 'shipped'],
   },
   shipment: {
     plural: 'shipments',

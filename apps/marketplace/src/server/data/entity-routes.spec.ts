@@ -4,6 +4,7 @@ import { conversationMother } from '@marketplace/entities/conversation/testing';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { offerMother } from '@marketplace/entities/offer/testing';
 import { orderMother } from '@marketplace/entities/order/testing';
+import { paymentMother } from '@marketplace/entities/payment/testing';
 import { reviewMother } from '@marketplace/entities/review/testing';
 import {
   TestServerOptions,
@@ -188,6 +189,65 @@ describe('entityRoutes', () => {
       await seenBy('ben'),
       await seenBy('cleo'),
     ]).toEqual([1, 1, 0]);
+  });
+
+  it('keeps apart what somebody bought and what they sell', async () => {
+    const bought = orderMother.build({
+      id: 'demo:1',
+      buyerId: 'demo:ben',
+      sellerId: 'demo:other',
+    });
+    const sold = orderMother.build({
+      id: 'demo:2',
+      buyerId: 'demo:ada',
+      sellerId: 'demo:kicks',
+    });
+    const server = await setup({ order: [bought, sold], listing });
+    const ben = await server.signedIn('ben');
+    const idsOf = async (query: string) =>
+      (await ben.get(`${MARKET}/${query}`))
+        .json()
+        .items.map(({ id }: Item) => id);
+
+    expect(await idsOf('orders')).toHaveLength(2);
+    expect(await idsOf('orders?side=buying')).toEqual(['demo:1']);
+    expect(await idsOf('orders?side=selling')).toEqual(['demo:2']);
+    expect(await idsOf('listings?side=selling')).toHaveLength(2);
+
+    const answers = [
+      await ben.get(`${MARKET}/orders?side=both`),
+      await server.visitor().get(`${MARKET}/listings?side=selling`),
+      await (
+        await server.signedIn('ada')
+      ).get(`${MARKET}/listings?side=selling`),
+    ];
+    expect(answers.map(({ statusCode }) => statusCode)).toEqual([
+      400, 401, 200,
+    ]);
+    expect(answers[2].json().items).toEqual([]);
+  });
+
+  it('pays a buyer back once an order is cancelled', async () => {
+    const order = orderMother.build({
+      id: 'demo:1',
+      status: 'paid',
+      buyerId: 'demo:ada',
+      sellerId: 'demo:kicks',
+    });
+    const payment = paymentMother.build({
+      id: 'demo:1',
+      status: 'paid',
+      orderId: 'demo:1',
+      payerId: 'demo:ada',
+    });
+    const server = await setup({ order: [order], payment: [payment] });
+    const ada = await server.signedIn('ada');
+
+    await ada.put(`${MARKET}/orders/demo:1`, { status: 'cancelled' });
+
+    await expect
+      .poll(async () => (await ada.get(`${MARKET}/payments/demo:1`)).json())
+      .toMatchObject({ status: 'refunded' });
   });
 
   it("keeps what an order costs, and leaves the seller's steps to them", async () => {
