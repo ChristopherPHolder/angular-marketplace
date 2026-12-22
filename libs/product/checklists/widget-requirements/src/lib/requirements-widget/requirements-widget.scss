@@ -1,0 +1,15 @@
+ul {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0 0 calc(var(--space) * 4);
+  padding: 0;
+  list-style: none;
+}
+
+small {
+  color: var(--color-text-muted);
+}
+
+p {
+  margin: calc(var(--space) * 2) 0;
+}

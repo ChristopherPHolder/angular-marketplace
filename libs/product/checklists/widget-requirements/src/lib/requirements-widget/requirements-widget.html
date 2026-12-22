@@ -1,0 +1,40 @@
+<product-frame [of]="listing" [heading]="options.title" like="list">
+  <ng-template>
+    <ul>
+      @for (one of requirements(); track one.name) {
+        <li>
+          <ds-checkbox
+            [checked]="one.isDone"
+            [hint]="one.why | text"
+            (checkedChange)="tick(one.name, $event)"
+          >
+            {{ one.name | text }}
+            @if (one.isOptional) {
+              <small>{{ 'Good to have' | text }}</small>
+            }
+          </ds-checkbox>
+        </li>
+      }
+    </ul>
+    @if (needed().length) {
+      @let isReady = done() === needed().length;
+      @let counted =
+        '{count} of {all} done' | text: { count: done(), all: needed().length };
+      <ds-progress
+        [value]="done()"
+        [max]="needed().length"
+        [tone]="isReady ? 'success' : 'primary'"
+        [label]="options.title | text"
+        [valueText]="counted"
+      />
+      <p role="status">
+        {{ isReady ? (options.ready | text) : counted }}
+      </p>
+    }
+    @if (isStarted()) {
+      <a dsLink coreMarketLink="product/checklists">{{
+        'See all your checklists' | text
+      }}</a>
+    }
+  </ng-template>
+</product-frame>
