@@ -3,28 +3,75 @@ import { form } from '../families/asking.mjs';
 import { collection } from '../families/collection.mjs';
 import { chart, stat } from '../families/numbers.mjs';
 import { explainer } from '../families/reading.mjs';
-import { counter, notice, spotlight, trail } from '../families/telling.mjs';
+import { counter, spotlight, trail } from '../families/telling.mjs';
 import {
   boughtTogether,
   categoryMenu,
   dealCountdown,
   dealOfTheDay,
-  hero,
   similarListings,
 } from './own/discovery.mjs';
 
 const KEEP_FOUR = (store, does) => `const kept = TestBed.inject(${store});
     ['demo:4', 'demo:3', 'demo:2', 'demo:1'].forEach((id) => kept.${does}(id));`;
 
+/** Nobody wants to open a category with nothing in it. */
+const FILLED = '({ listings }) => listings > 0';
+const LEAVES_OUT_EMPTY = (
+  name,
+) => `  it('leaves out categories with nothing in them', async () => {
+    mount${name}({
+      seed: {
+        categories: [
+          categoryMother.build({ id: 'demo:1', name: 'Bikes', status: 'visible', listings: 3 }),
+          categoryMother.build({ id: 'demo:2', name: 'Boats', status: 'visible', listings: 0 }),
+        ],
+      },
+    });
+
+    await screen.findByText('Bikes');
+    expect(screen.queryByText('Boats')).toBeNull();
+  });`;
+
+const CATEGORY_PAGE = "'discovery/categories/category/' + item.id";
+const CIRCLES = {
+  doc: 'Round pictures with the name below.',
+  template: `<ul>
+  @for (item of categories(); track item.id) {
+    <li>
+      <ds-image ratio="1" [src]="item.picture?.src" alt="" />
+      <a dsLink look="quiet" [coreMarketLink]="${CATEGORY_PAGE}">{{ item | categoryTitle }}</a>
+    </li>
+  }
+</ul>`,
+  styles: `ul { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--space) * 5) calc(var(--space) * 4); margin: 0; padding: 0; list-style: none; }
+li { position: relative; inline-size: 6.5rem; text-align: center; overflow-wrap: anywhere; }
+ds-image { display: block; overflow: hidden; margin-block-end: calc(var(--space) * 2); border-radius: 50%; }
+a::after { content: ''; position: absolute; inset: 0; }`,
+};
+const CHARTS = {
+  doc: 'The first few in their order, with how much there is of each.',
+  template: `<ol>
+  @for (item of categories(); track item.id) {
+    <li>
+      <span aria-hidden="true">{{ $index + 1 }}</span>
+      <ds-image ratio="1" [src]="item.picture?.src" alt="" />
+      <div>
+        <a dsLink look="quiet" [coreMarketLink]="${CATEGORY_PAGE}">{{ item | categoryTitle }}</a>
+        <small>{{ '{count} listings' | text: { count: item.listings } }}</small>
+      </div>
+    </li>
+  }
+</ol>`,
+  styles: `ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: calc(var(--space) * 2) calc(var(--space) * 8); margin: 0; padding: 0; list-style: none; }
+li { position: relative; display: grid; grid-template-columns: 1.5rem 3.5rem 1fr; align-items: center; gap: calc(var(--space) * 3); padding-block: calc(var(--space) * 2); border-block-end: 1px solid var(--color-border); }
+li > span { color: var(--color-primary); font: 700 1.25rem / 1 var(--font-heading); text-align: center; }
+ds-image { overflow: hidden; border-radius: var(--radius); }
+a::after { content: ''; position: absolute; inset: 0; }
+small { display: block; color: var(--color-text-muted); }`,
+};
+
 export const DISCOVERY = {
-  'landing/hero': hero,
-  'landing/banner': notice({
-    doc: 'News for everybody: a sale, a new category, longer opening hours.',
-    title: 'Spring cleaning',
-    text: 'List what you don’t need any more. Selling is free until the end of April.',
-    icon: 'sparkles',
-    link: { label: 'Start selling', path: 'selling/editor/create-a-listing' },
-  }),
   'landing/trust-strip': explainer({
     doc: 'Why people can buy here without worrying.',
     title: 'Good to know before you buy',
@@ -67,8 +114,11 @@ export const DISCOVERY = {
     empty: 'This market doesn’t sort what it has yet',
     sort: 'position',
     filters: "status: 'visible'",
-    with: "status: 'visible'",
+    where: FILLED,
+    with: "status: 'visible', listings: 12",
     count: 8,
+    designs: { circles: CIRCLES },
+    moreTests: [LEAVES_OUT_EMPTY('CategoryGrid')],
     all: {
       path: 'discovery/categories/category-index',
       label: 'All categories',
@@ -214,7 +264,11 @@ export const DISCOVERY = {
     empty: 'It is quiet at the moment',
     sort: '-listings',
     filters: "status: 'visible'",
+    where: FILLED,
     with: "status: 'visible', listings: 7",
+    as: 'list',
+    designs: { list: CHARTS },
+    moreTests: [LEAVES_OUT_EMPTY('TrendingNow')],
     all: { path: 'discovery/trends/trends', label: 'All trends' },
   }),
   'trends/price-index': chart({
