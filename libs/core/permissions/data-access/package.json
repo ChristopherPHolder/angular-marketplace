@@ -1,6 +1,13 @@
 {
   "name": "@marketplace/core/permissions/data-access",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/permissions/util": "0.0.1",
+    "@marketplace/core/session/data-access": "0.0.1",
+    "@marketplace/core/session/util": "0.0.1"
+  },
   "sideEffects": false,
   "private": true
 }

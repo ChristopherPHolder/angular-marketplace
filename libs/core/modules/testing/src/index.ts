@@ -1,1 +1,1 @@
-export {};
+export * from './lib/modules-fake';
