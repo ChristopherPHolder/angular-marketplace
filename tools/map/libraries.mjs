@@ -380,7 +380,14 @@ export function planLibraries() {
 
   const entityHas = (name, library) =>
     (find(map.entities, name)?.libraries ?? ENTITY_LIBRARIES).includes(library);
-  for (const { name, uses, views = [], labelOnly } of map.entities) {
+  for (const {
+    name,
+    uses,
+    views = [],
+    labelOnly,
+    // Core mechanisms that describe a part of it, such as the blocks of an article.
+    core: describedBy = [],
+  } of map.entities) {
     const at = (entity, library) => `entities/${entity}/${library}`;
     const imports = {
       model: [
@@ -388,6 +395,7 @@ export function planLibraries() {
         core('api', 'util'),
         core('search', 'util'),
         core('media', 'util'),
+        ...describedBy.map((one) => core(one, 'util')),
         ...(name === 'listing'
           ? [core('catalog', 'util'), core('page-state', 'util')]
           : []),
@@ -448,6 +456,8 @@ export function planLibraries() {
     core('configuration', 'util'),
     core('media', 'util'),
     core('catalog', 'util'),
+    core('editor', 'util'),
+    core('forms', 'util'),
   ]);
   for (const { name, provides } of map.sources) {
     const connection = `sources/${name}/connection`;
