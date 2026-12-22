@@ -3101,7 +3101,7 @@
           "pages": ["developer home"],
           "widgets": ["requests today"],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["app", "api-request", "webhook"]
         },
         {
           "name": "docs",
@@ -3117,28 +3117,28 @@
           "pages": ["api explorer", "endpoint"],
           "widgets": ["try a request"],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["api-key"]
         },
         {
           "name": "api-keys",
           "pages": ["api keys", "create an api key"],
           "widgets": [],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["api-key"]
         },
         {
           "name": "webhooks",
           "pages": ["webhooks", "webhook", "add a webhook"],
           "widgets": ["failed webhooks"],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["webhook", "webhook-delivery"]
         },
         {
           "name": "request-log",
           "pages": ["request log", "request details"],
           "widgets": ["error rate"],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["api-request", "api-key"]
         },
         {
           "name": "my-apps",
@@ -3152,14 +3152,14 @@
           "pages": ["app store", "app page", "install an app"],
           "widgets": ["featured apps"],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["app", "installed-app"]
         },
         {
           "name": "installed-apps",
           "pages": ["installed apps", "app settings"],
           "widgets": ["app updates"],
           "uses": ["app-store"],
-          "entities": ["app"]
+          "entities": ["installed-app", "app"]
         },
         {
           "name": "app-review",
@@ -3176,7 +3176,7 @@
           "pages": ["sandbox", "test data"],
           "widgets": [],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["api-key"]
         },
         {
           "name": "widgets-for-websites",
@@ -3207,7 +3207,9 @@
           "pages": ["workflows", "workflow editor", "workflow versions"],
           "widgets": [],
           "uses": [],
-          "entities": ["workflow"]
+          "entities": ["workflow"],
+          "util": true,
+          "needs": ["forms"]
         },
         {
           "name": "templates",
@@ -3228,7 +3230,8 @@
           "pages": ["approval chains", "approval chain editor", "my approvals"],
           "widgets": ["my approvals"],
           "uses": ["workflows"],
-          "entities": ["workflow", "task"]
+          "entities": ["workflow", "task"],
+          "util": true
         },
         {
           "name": "schedules",
@@ -3236,7 +3239,8 @@
           "pages": ["schedules", "schedule editor"],
           "widgets": ["next runs"],
           "uses": ["workflows"],
-          "entities": ["workflow"]
+          "entities": ["workflow"],
+          "util": true
         },
         {
           "name": "decision-tables",
@@ -3244,7 +3248,8 @@
           "pages": ["decision tables", "decision table editor"],
           "widgets": [],
           "uses": [],
-          "entities": ["workflow"]
+          "entities": ["workflow"],
+          "util": true
         },
         {
           "name": "connectors",
@@ -3259,7 +3264,8 @@
           "pages": ["data flows", "data flow editor"],
           "widgets": [],
           "uses": ["connectors"],
-          "entities": ["workflow", "source-connection"]
+          "entities": ["workflow", "source-connection"],
+          "util": true
         },
         {
           "name": "robots",
@@ -3271,7 +3277,8 @@
           ],
           "widgets": [],
           "uses": [],
-          "entities": ["workflow"]
+          "entities": ["workflow"],
+          "util": true
         }
       ],
       "access": "permission",
@@ -4557,6 +4564,31 @@
     {
       "name": "workflow-run",
       "uses": ["workflow"],
+      "views": ["row"]
+    },
+    {
+      "name": "installed-app",
+      "uses": ["app", "user"],
+      "views": ["row"]
+    },
+    {
+      "name": "api-key",
+      "uses": ["user", "app"],
+      "views": ["row"]
+    },
+    {
+      "name": "webhook",
+      "uses": ["user", "app"],
+      "views": ["row"]
+    },
+    {
+      "name": "webhook-delivery",
+      "uses": ["webhook"],
+      "views": ["row"]
+    },
+    {
+      "name": "api-request",
+      "uses": ["api-key", "user"],
       "views": ["row"]
     },
     {
@@ -6357,6 +6389,11 @@
         "entities/app",
         "entities/workflow",
         "entities/workflow-run",
+        "entities/installed-app",
+        "entities/api-key",
+        "entities/webhook",
+        "entities/webhook-delivery",
+        "entities/api-request",
         "entities/course",
         "entities/course-progress",
         "entities/live-show",

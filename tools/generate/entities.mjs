@@ -12,7 +12,7 @@
  * A field has:
  *   name, label   the property, and what people read (goes through the `text` pipe)
  *   kind          text, long-text, number, percentage, rating, money, date, choice, flag,
- *                 list (of texts), reference, picture, pictures, attributes, coordinates,
+ *                 list (of texts), record (its shape is up to an area), reference, picture, pictures, attributes, coordinates,
  *                 object (one nested thing), items (several) or
  *                 format (a type written by hand in another library)
  *   optional      may be missing
@@ -27,6 +27,7 @@
 import { COMPANY_ENTITIES } from './company/entities.mjs';
 import { EVENTS_ENTITIES } from './events/entities.mjs';
 import { BLOCKS, CONTENT_ENTITIES } from './content/entities.mjs';
+import { PLATFORM_ENTITIES } from './platform/entities.mjs';
 import {
   attributes,
   choice,
@@ -1677,6 +1678,7 @@ const DESCRIPTIONS = {
   ...COMPANY_ENTITIES,
   ...EVENTS_ENTITIES,
   ...CONTENT_ENTITIES,
+  ...PLATFORM_ENTITIES,
 };
 
 /** By name. In the order of the plan, so each one only needs those before it. */
