@@ -83,6 +83,10 @@ function textsInTemplate(template) {
       }
     }
   }
+  // A unit is a text too, but not the sign of a currency.
+  for (const [, unit] of template.matchAll(/\|\s*amount:\s*'([^']+)'/g)) {
+    if (unit !== 'money') texts.push(unit);
+  }
   for (const [, attributes] of template.matchAll(
     /<core-[\w-]+((?:\s+[^\s=>]+(?:="[^"]*")?)*)/g,
   )) {
@@ -132,6 +136,8 @@ function textsIn(code) {
 
 const isForPeople = (text, key = '') =>
   /\p{L}{2}/u.test(text) &&
-  (FOR_PEOPLE.test(key)
-    ? !/^[a-z]\S*$/.test(text)
-    : /^[“‘{]?\p{Lu}[\s\S]*\s\S/u.test(text));
+  (key === 'unit'
+    ? text !== 'money'
+    : FOR_PEOPLE.test(key)
+      ? !/^[a-z]\S*$/.test(text)
+      : /^[“‘{]?\p{Lu}[\s\S]*\s\S/u.test(text));
