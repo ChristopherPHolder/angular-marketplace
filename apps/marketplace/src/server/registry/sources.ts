@@ -44,10 +44,6 @@ import { createDemoArticleSource } from '@marketplace/sources/demo/article';
 import { createDemoMessageTemplateSource } from '@marketplace/sources/demo/message-template';
 import { createDemoFormSource } from '@marketplace/sources/demo/form';
 import { createDemoFormAnswerSource } from '@marketplace/sources/demo/form-answer';
-import { createDemoVenueSource } from '@marketplace/sources/demo/venue';
-import { createDemoVenueEventSource } from '@marketplace/sources/demo/venue-event';
-import { createDemoSeasonSource } from '@marketplace/sources/demo/season';
-import { createDemoTicketSource } from '@marketplace/sources/demo/ticket';
 import { createDemoAppSource } from '@marketplace/sources/demo/app';
 import { createDemoWorkflowSource } from '@marketplace/sources/demo/workflow';
 import { createDemoWorkflowRunSource } from '@marketplace/sources/demo/workflow-run';
@@ -197,10 +193,6 @@ export const sources: readonly PlannedSource[] = [
   },
   { source: 'demo', kind: 'form', create: createDemoFormSource },
   { source: 'demo', kind: 'form-answer', create: createDemoFormAnswerSource },
-  { source: 'demo', kind: 'venue', create: createDemoVenueSource },
-  { source: 'demo', kind: 'venue-event', create: createDemoVenueEventSource },
-  { source: 'demo', kind: 'season', create: createDemoSeasonSource },
-  { source: 'demo', kind: 'ticket', create: createDemoTicketSource },
   { source: 'demo', kind: 'app', create: createDemoAppSource },
   { source: 'demo', kind: 'workflow', create: createDemoWorkflowSource },
   { source: 'demo', kind: 'workflow-run', create: createDemoWorkflowRunSource },
