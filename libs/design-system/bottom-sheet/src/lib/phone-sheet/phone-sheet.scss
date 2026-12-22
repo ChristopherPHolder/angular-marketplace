@@ -25,13 +25,23 @@
   :host(#{$where}[data-from='start']) {
     --away: -100% 0;
 
-    inset: 0 auto 0 0;
+    inset-block: 0;
+    inset-inline: 0 auto;
   }
 
   :host(#{$where}[data-from='end']) {
     --away: 100% 0;
 
-    inset: 0 0 0 auto;
+    inset-block: 0;
+    inset-inline: auto 0;
+  }
+
+  :host(#{$where}[data-from='start']:dir(rtl)) {
+    --away: 100% 0;
+  }
+
+  :host(#{$where}[data-from='end']:dir(rtl)) {
+    --away: -100% 0;
   }
 
   :host(#{$where}:is([data-from='start'], [data-from='end'])) {
