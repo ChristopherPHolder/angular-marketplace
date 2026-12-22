@@ -11,14 +11,14 @@ import {
 import {
   Flow,
   actionOf,
+  aroundFlow,
   checkFlow,
   isFlowReady,
   readFlow,
 } from '@marketplace/automation/workflows/util';
-import {
+import type {
   Workflow,
   WorkflowVersion,
-  publishedDefinition,
 } from '@marketplace/entities/workflow/model';
 import type { KeptWorkflow } from './automation-items';
 import { AutomationWorld, Colleague, Refusal } from './automation-world';
@@ -72,26 +72,7 @@ async function refuseBrokenFlow(
   flow: Flow,
 ): Promise<void> {
   const others = (await items.all('workflow')) as readonly KeptWorkflow[];
-  const usable = others.filter(
-    ({ version, status }) => version > 0 && status !== 'archived',
-  );
-  const idsOf = (kind: Workflow['kind']) =>
-    usable.filter((one) => one.kind === kind).map((one) => one.id);
-  const tables = usable
-    .filter(({ kind }) => kind === 'table')
-    .map((table) => [
-      table.id,
-      readTable(publishedDefinition(table)).outputs.map((output) => ({
-        ...output,
-        example: '',
-      })),
-    ]);
-  const problems = checkFlow(flow, {
-    id,
-    tables: Object.fromEntries(tables),
-    approvals: idsOf('approval'),
-    workflows: idsOf('flow'),
-  });
+  const problems = checkFlow(flow, aroundFlow(others, id));
   if (!isFlowReady(problems)) refuseBroken();
 }
 

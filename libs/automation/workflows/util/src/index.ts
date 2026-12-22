@@ -1,3 +1,4 @@
+export * from './lib/around-flow';
 export * from './lib/check-flow';
 export * from './lib/compare-flows';
 export * from './lib/conditions';

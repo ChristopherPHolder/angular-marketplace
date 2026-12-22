@@ -1,0 +1,54 @@
+import { workflowMother } from '@marketplace/entities/workflow/testing';
+import { aroundFlow, decideWith } from './around-flow';
+
+const table = {
+  inputs: [{ name: 'total', label: 'Total', type: 'money', min: 0 }],
+  outputs: [{ name: 'box', label: 'Box', type: 'text' }],
+  hit: 'first',
+  rows: [
+    { id: 'r1', when: { total: { from: 0, to: 100 } }, then: { box: 'Small' } },
+  ],
+};
+const workflows = [
+  publish('demo:1', 'flow'),
+  publish('demo:2', 'approval'),
+  publish('demo:3', 'table', table),
+  { ...publish('demo:4', 'table', table), version: 0 },
+  { ...publish('demo:5', 'approval'), status: 'archived' as const },
+];
+
+describe(aroundFlow, () => {
+  it('knows what was published and is still there', () => {
+    expect(aroundFlow(workflows, 'demo:9')).toEqual({
+      id: 'demo:9',
+      workflows: ['demo:1'],
+      approvals: ['demo:2'],
+      tables: { 'demo:3': [expect.objectContaining({ name: 'box' })] },
+    });
+  });
+});
+
+describe(decideWith, () => {
+  it('asks the table that was published', () => {
+    const decide = decideWith(workflows);
+
+    expect(decide('demo:3', { total: 50 })).toEqual({ box: 'Small' });
+    expect(decide('demo:3', { total: 500 })).toBeUndefined();
+    expect(decide('demo:4', { total: 50 })).toBeUndefined();
+  });
+});
+
+function publish(
+  id: string,
+  kind: 'flow' | 'approval' | 'table',
+  definition: Readonly<Record<string, unknown>> = {},
+) {
+  const [version] = workflowMother.build().versions;
+  return workflowMother.build({
+    id,
+    kind,
+    status: 'on',
+    version: 1,
+    versions: [{ ...version, number: 1, definition }],
+  });
+}
