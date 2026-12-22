@@ -5,9 +5,7 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { RecommendationsStore } from '@marketplace/discovery/recommendations/data-access';
 import { SimilarListingsCarousel } from '../similar-listings-carousel/similar-listings-carousel';
-import { SimilarListingsComparison } from '../similar-listings-comparison/similar-listings-comparison';
 import { SimilarListingsGrid } from '../similar-listings-grid/similar-listings-grid';
-import { SimilarListingsList } from '../similar-listings-list/similar-listings-list';
 import {
   SimilarListingsOptions,
   readSimilarListingsOptions,
@@ -21,9 +19,7 @@ import { SimilarListingsSkeleton } from '../similar-listings-skeleton/similar-li
     EmptyState,
     ErrorMessage,
     SimilarListingsCarousel,
-    SimilarListingsComparison,
     SimilarListingsGrid,
-    SimilarListingsList,
     SimilarListingsSkeleton,
     TextPipe,
   ],

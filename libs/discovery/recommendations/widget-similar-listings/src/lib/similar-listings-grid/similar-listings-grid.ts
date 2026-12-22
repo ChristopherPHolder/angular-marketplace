@@ -30,10 +30,27 @@ import { SimilarListingsOptions } from '../similar-listings-options';
       list-style: none;
     }
     .items {
-      grid-template-columns: repeat(
-        auto-fill,
-        minmax(min(calc(50% - var(--space) * 2), 14rem), 1fr)
-      );
+      grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
+    }
+    @container (width >= 36rem) {
+      .items {
+        --columns: 3;
+      }
+      .items:has(> :last-child:nth-child(3n + 1)) {
+        --columns: 4;
+      }
+    }
+    @container (width >= 60rem) {
+      .items {
+        --columns: 4;
+      }
+      .items:has(> :last-child:nth-child(4n + 1)),
+      .items:has(> :last-child:nth-child(5n)) {
+        --columns: 5;
+      }
+      .items:has(> :last-child:nth-child(6n)) {
+        --columns: 6;
+      }
     }
   `,
 })

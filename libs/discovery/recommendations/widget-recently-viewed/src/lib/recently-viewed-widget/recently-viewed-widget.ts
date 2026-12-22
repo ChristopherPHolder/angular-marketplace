@@ -8,15 +8,12 @@ import {
   SeenListings,
 } from '@marketplace/discovery/recommendations/data-access';
 import { RecentlyViewedCarousel } from '../recently-viewed-carousel/recently-viewed-carousel';
-import { RecentlyViewedCompact } from '../recently-viewed-compact/recently-viewed-compact';
-import { RecentlyViewedFull } from '../recently-viewed-full/recently-viewed-full';
 import {
   RecentlyViewedOptions,
   readRecentlyViewedOptions,
 } from '../recently-viewed-options';
 import { RecentlyViewedRows } from '../recently-viewed-rows/recently-viewed-rows';
 import { RecentlyViewedSkeleton } from '../recently-viewed-skeleton/recently-viewed-skeleton';
-import { RecentlyViewedTable } from '../recently-viewed-table/recently-viewed-table';
 
 /** What somebody looked at before, in case it was the right one after all. */
 @Component({
@@ -25,11 +22,8 @@ import { RecentlyViewedTable } from '../recently-viewed-table/recently-viewed-ta
     EmptyState,
     ErrorMessage,
     RecentlyViewedCarousel,
-    RecentlyViewedCompact,
-    RecentlyViewedFull,
     RecentlyViewedRows,
     RecentlyViewedSkeleton,
-    RecentlyViewedTable,
     TextPipe,
   ],
   templateUrl: './recently-viewed-widget.html',
@@ -57,7 +51,7 @@ export class RecentlyViewedWidget {
   private readonly remembered = afterNextRender(() => {
     if (this.listingId) this.seen.remember(this.listingId);
   });
-  protected readonly design = this.widget.design ?? 'full';
+  protected readonly design = this.widget.design ?? 'rows';
   protected readonly options = readRecentlyViewedOptions(this.widget.options);
   protected readonly listings = this.seen.list();
   protected readonly shown = computed(() =>

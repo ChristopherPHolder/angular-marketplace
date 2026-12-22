@@ -26,17 +26,6 @@
             (added)="addAll()"
           />
         }
-        @case ('bundle') {
-          <discovery-bought-together-bundle
-            [listings]="together()"
-            [leftOut]="leftOut()"
-            [total]="total()"
-            [count]="chosen().length"
-            [canBuy]="canBuy()"
-            (toggled)="toggle($event)"
-            (added)="addAll()"
-          />
-        }
         @default {
           <discovery-bought-together-equation
             [listings]="together()"

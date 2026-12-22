@@ -115,14 +115,11 @@ describe(BoughtTogetherWidget, () => {
       .toBeNull();
   });
 
-  it.each(['equation', 'list', 'bundle'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountBoughtTogether({ design });
+  it.each(['equation', 'list'])('says what matters as “%s”', async (design) => {
+    mountBoughtTogether({ design });
 
-      expect((await screen.findAllByText('€1,000')).length).toBeGreaterThan(0);
-    },
-  );
+    expect((await screen.findAllByText('€1,000')).length).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});

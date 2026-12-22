@@ -25,28 +25,7 @@ const REQUEST: ListRequest = { pageSize: 6 };
     PickedForYouPageRelatedSection,
     Slot,
   ],
-  template: `<core-page-layout page="discovery/recommendations/picked-for-you">
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Picked for you"
-        intro="Chosen from what you looked at and saved. Hide what doesn’t fit, and it gets better."
-      />
-
-      @if (list.hasValue()) {
-        <discovery-picked-for-you-page-main-section
-          [items]="list.value().items"
-        />
-      } @else if (list.error()) {
-        <core-error-message
-          message="We couldn’t load this page"
-          (retry)="list.reload()"
-        />
-      } @else {
-        <entity-listing-skeleton like="card" [count]="3" />
-      }
-      <discovery-picked-for-you-page-related-section />
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './picked-for-you-page.html',
 })
 export class PickedForYouPage {
   private readonly store = inject(RecommendationsStore);
