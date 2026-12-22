@@ -48,6 +48,8 @@ import { createDemoVenueSource } from '@marketplace/sources/demo/venue';
 import { createDemoVenueEventSource } from '@marketplace/sources/demo/venue-event';
 import { createDemoSeasonSource } from '@marketplace/sources/demo/season';
 import { createDemoTicketSource } from '@marketplace/sources/demo/ticket';
+import { createDemoWorkflowSource } from '@marketplace/sources/demo/workflow';
+import { createDemoWorkflowRunSource } from '@marketplace/sources/demo/workflow-run';
 import { createCommercePlatformListingSource } from '@marketplace/sources/commerce-platform/listing';
 import { createCommercePlatformCategorySource } from '@marketplace/sources/commerce-platform/category';
 import { createCommercePlatformCollectionSource } from '@marketplace/sources/commerce-platform/collection';
@@ -189,6 +191,8 @@ export const sources: readonly PlannedSource[] = [
   { source: 'demo', kind: 'venue-event', create: createDemoVenueEventSource },
   { source: 'demo', kind: 'season', create: createDemoSeasonSource },
   { source: 'demo', kind: 'ticket', create: createDemoTicketSource },
+  { source: 'demo', kind: 'workflow', create: createDemoWorkflowSource },
+  { source: 'demo', kind: 'workflow-run', create: createDemoWorkflowRunSource },
   {
     source: 'commerce-platform',
     kind: 'listing',
