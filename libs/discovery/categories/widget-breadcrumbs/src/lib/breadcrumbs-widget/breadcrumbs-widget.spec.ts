@@ -26,7 +26,7 @@ const category = categoryMother.build({
 
 describe(BreadcrumbsWidget, () => {
   it('leads up from where somebody is', async () => {
-    mountBreadcrumbs({ design: 'compact' });
+    mountBreadcrumbs();
 
     expect(await screen.findByRole('link', { name: 'Bikes' })).toBeInstanceOf(
       HTMLElement,
@@ -36,12 +36,13 @@ describe(BreadcrumbsWidget, () => {
     );
   });
 
-  it('goes one step back', async () => {
-    mountBreadcrumbs({ design: 'back-link' });
+  it('has a link for every step but the one somebody is at', async () => {
+    mountBreadcrumbs();
 
+    await screen.findByRole('link', { name: 'Bikes' });
     expect(
-      await screen.findByRole('link', { name: 'Back to Bikes' }),
-    ).toBeInstanceOf(HTMLElement);
+      screen.getAllByRole('link').map((link) => link.textContent?.trim()),
+    ).toEqual(['All categories', 'Bikes']);
   });
 
   it('needs a page that is about one', async () => {

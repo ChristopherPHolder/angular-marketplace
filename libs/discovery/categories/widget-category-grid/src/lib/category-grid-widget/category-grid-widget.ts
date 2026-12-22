@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -6,7 +6,6 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
-import { CategoryGridBento } from '../category-grid-bento/category-grid-bento';
 import { CategoryGridCircles } from '../category-grid-circles/category-grid-circles';
 import { CategoryGridEqual } from '../category-grid-equal/category-grid-equal';
 import {
@@ -19,7 +18,6 @@ import { CategoryGridSkeleton } from '../category-grid-skeleton/category-grid-sk
 @Component({
   selector: 'discovery-category-grid-widget',
   imports: [
-    CategoryGridBento,
     CategoryGridCircles,
     CategoryGridEqual,
     CategoryGridSkeleton,
@@ -58,6 +56,13 @@ export class CategoryGridWidget {
   protected readonly categories = this.store.list(() => ({
     sort: 'position',
     filters: { status: 'visible' },
-    pageSize: this.options.count,
+    pageSize: 60,
   }));
+  protected readonly shown = computed(() => {
+    const all = this.categories.hasValue()
+      ? (this.categories.value()?.items ?? [])
+      : [];
+    const fitting = all.filter(({ listings }) => listings > 0);
+    return (fitting.length ? fitting : all).slice(0, this.options.count);
+  });
 }

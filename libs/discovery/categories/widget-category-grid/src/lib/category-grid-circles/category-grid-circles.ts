@@ -1,41 +1,56 @@
 import { Component, input } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
+import { Image } from '@marketplace/design-system/image';
+import { Link } from '@marketplace/design-system/link';
 import { Category } from '@marketplace/entities/category/model';
-import { CategoryTile } from '@marketplace/entities/category/ui';
-import { CategoryGridOptions } from '../category-grid-options';
+import { CategoryTitlePipe } from '@marketplace/entities/category/ui';
 
 /** Round pictures with the name below. */
 @Component({
   selector: 'discovery-category-grid-circles',
-  imports: [CategoryTile, TextPipe],
-  template: `<ul class="items" [attr.aria-label]="options().title | text">
+  imports: [CategoryTitlePipe, Image, Link, MarketLink],
+  template: `<ul>
     @for (item of categories(); track item.id) {
       <li>
-        <entity-category-tile
-          [category]="item"
-          [link]="'discovery/categories/category/' + item.id"
-        />
+        <ds-image ratio="1" [src]="item.picture?.src" alt="" />
+        <a
+          dsLink
+          look="quiet"
+          [coreMarketLink]="'discovery/categories/category/' + item.id"
+          >{{ item | categoryTitle }}</a
+        >
       </li>
     }
   </ul>`,
   styles: `
-    :host {
-      display: block;
-    }
-    .items {
-      display: grid;
-      gap: calc(var(--space) * 4);
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: calc(var(--space) * 5) calc(var(--space) * 4);
       margin: 0;
       padding: 0;
       list-style: none;
     }
-    .items {
-      grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    li {
+      position: relative;
+      inline-size: 6.5rem;
       text-align: center;
+      overflow-wrap: anywhere;
+    }
+    ds-image {
+      display: block;
+      overflow: hidden;
+      margin-block-end: calc(var(--space) * 2);
+      border-radius: 50%;
+    }
+    a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
     }
   `,
 })
 export class CategoryGridCircles {
-  readonly options = input.required<CategoryGridOptions>();
   readonly categories = input.required<readonly Category[]>();
 }

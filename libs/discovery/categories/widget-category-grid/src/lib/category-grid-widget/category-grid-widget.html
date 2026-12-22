@@ -9,22 +9,13 @@
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
-      @case ('bento') {
-        <discovery-category-grid-bento
-          [options]="options"
-          [categories]="categories.value().items"
-        />
-      }
       @case ('circles') {
-        <discovery-category-grid-circles
-          [options]="options"
-          [categories]="categories.value().items"
-        />
+        <discovery-category-grid-circles [categories]="shown()" />
       }
       @default {
         <discovery-category-grid-equal
           [options]="options"
-          [categories]="categories.value().items"
+          [categories]="shown()"
         />
       }
     }
