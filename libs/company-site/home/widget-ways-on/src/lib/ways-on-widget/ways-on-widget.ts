@@ -1,9 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   CompanyTextPipe,
+  OpenPlaces,
   Part,
-  ReachablePipe,
 } from '@marketplace/company-site/parts/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
@@ -16,10 +16,10 @@ import { WaysOnOptions, readWaysOnOptions } from '../ways-on-options';
  */
 @Component({
   selector: 'company-site-ways-on-widget',
-  imports: [CompanyTextPipe, Icon, MarketLink, Part, ReachablePipe],
+  imports: [CompanyTextPipe, Icon, MarketLink, Part],
   template: `<company-site-part [heading]="heading">
     <ul>
-      @for (way of ways | reachable; track way.path) {
+      @for (way of ways(); track way.path) {
         <li>
           <a [coreMarketLink]="way.path">
             <strong>{{ way.title | companyText }}</strong>
@@ -31,14 +31,19 @@ import { WaysOnOptions, readWaysOnOptions } from '../ways-on-options';
     </ul>
   </company-site-part>`,
   styleUrl: './ways-on-widget.scss',
+  // Nowhere to go is no reason for a heading.
+  host: { '[hidden]': '!ways().length' },
 })
 export class WaysOnWidget {
   private readonly widget = injectWidget<WaysOnOptions>();
+  private readonly places = inject(OpenPlaces);
   private readonly address = inject(Router).url.split(/[?#]/)[0];
 
   protected readonly options = readWaysOnOptions(this.widget.options);
   protected readonly heading = this.widget.label ? '' : this.options.heading;
-  protected readonly ways = this.options.ways.filter(
-    ({ path }) => !path || !this.address.endsWith(`/${path}`),
+  protected readonly ways = computed(() =>
+    this.places
+      .among(this.options.ways)
+      .filter(({ path }) => !path || !this.address.endsWith(`/${path}`)),
   );
 }

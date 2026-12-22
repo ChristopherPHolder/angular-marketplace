@@ -27,17 +27,27 @@ describe(WaysOnWidget, () => {
     expect(await readWays()).toEqual(['Contact']);
   });
 
+  it('leaves no heading behind when there is nowhere to go', async () => {
+    await openPage('/sneakers/company-site/about', ['company-site/about']);
+
+    const heading = await screen.findByText('Get to know us');
+    await expect.poll(() => heading.closest('[hidden]')).not.toBeNull();
+  });
+
   async function readWays() {
     const links = await screen.findAllByRole('link');
     return links.map((link) => link.querySelector('strong')?.textContent);
   }
 
-  async function openPage(address: string) {
+  async function openPage(
+    address: string,
+    modules = ['company-site/about', 'company-site/contact'],
+  ) {
     TestBed.configureTestingModule({
       providers: [
         provideMarket(
           marketMother.sneakers({
-            modules: ['company-site/about', 'company-site/contact'],
+            modules,
           }),
         ),
         provideWidget({}),

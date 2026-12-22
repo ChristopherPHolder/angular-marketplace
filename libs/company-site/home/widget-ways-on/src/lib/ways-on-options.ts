@@ -15,6 +15,11 @@ export const WAYS_ON_DEFAULTS: WaysOnOptions = {
   heading: 'Get to know us',
   ways: [
     {
+      title: 'What we do',
+      text: 'For whom we are here, and how large we are',
+      path: 'company-site/home',
+    },
+    {
       title: 'Who we are',
       text: 'What we believe in, and how we earn our money',
       path: 'company-site/about',
