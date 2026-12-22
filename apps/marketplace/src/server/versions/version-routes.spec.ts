@@ -38,6 +38,26 @@ describe('versionRoutes', () => {
     ]);
   });
 
+  it('gives people the words of a market in their language', async () => {
+    const { elif, visitor } = await openStudio();
+    await elif.post(DRAFT, {
+      revision: 1,
+      changes: {
+        translations: { de: { 'Fresh kicks': 'Frisch eingetroffen' } },
+      },
+    });
+    await elif.post(VERSIONS, { revision: 2 });
+
+    const german = await visitor.get('/api/markets/sneakers/texts/de');
+    const spanish = await visitor.get('/api/markets/sneakers/texts/es');
+
+    expect(german.json().texts['Fresh kicks']).toBe('Frisch eingetroffen');
+    expect(spanish.json().texts).not.toHaveProperty('Fresh kicks');
+    expect((await visitor.get(CONFIGURATION)).json()).not.toHaveProperty(
+      'translations',
+    );
+  });
+
   it('leaves the other markets alone', async () => {
     const { elif, visitor } = await openStudio();
     await elif.post(DRAFT, { revision: 1, changes: { name: 'Laces' } });

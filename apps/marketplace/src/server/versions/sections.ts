@@ -16,6 +16,7 @@ const OWNERS: Readonly<Record<SectionName, string>> = {
   currency: 'markets',
   theme: 'themes',
   texts: 'texts',
+  translations: 'texts',
   modules: 'modules',
   catalog: 'catalog',
   navigation: 'navigation',
@@ -121,6 +122,7 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
   currency: text(3, { pattern: '^[A-Z]{3}$' }),
   theme: byName(text(200), 40),
   texts: byName(text(2000), 3000),
+  translations: byName(byName(text(2000), 3000), 20),
   modules: list(path, 500),
   catalog: byName(
     only(

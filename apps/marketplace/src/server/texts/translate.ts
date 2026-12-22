@@ -13,7 +13,7 @@ const OURS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   es,
 };
 
-/** The app's own words, then the source's, then what the market changed. */
+/** The source's words, then the app's own, then what the market says its own way. */
 export async function translate(
   { configuration, data }: OpenMarket,
   wanted: string,
@@ -22,15 +22,19 @@ export async function translate(
   if (!Object.hasOwn(OURS, language)) {
     throw new HttpError(404, "We don't speak this language here");
   }
-  const { market, texts } = configuration;
+  const { market, texts, translations } = configuration;
   const fromSource = await data
     .service<TextSource>('localization')
     ?.translation({ market, language })
     .catch(() => undefined);
-  // The market's words are in its own language only.
+  // What a market changes is in its own language. For others it has translations.
   const isOwn = configuration.language.startsWith(language);
   return {
     language,
-    texts: { ...fromSource?.texts, ...OURS[language], ...(isOwn && texts) },
+    texts: {
+      ...fromSource?.texts,
+      ...OURS[language],
+      ...(isOwn ? texts : translations?.[language]),
+    },
   };
 }
