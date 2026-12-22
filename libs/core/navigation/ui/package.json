@@ -7,7 +7,8 @@
     "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/navigation/util": "0.0.1",
-    "@marketplace/design-system/icon": "0.0.1"
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/toolkit/urls": "0.0.1"
   },
   "sideEffects": false,
   "private": true

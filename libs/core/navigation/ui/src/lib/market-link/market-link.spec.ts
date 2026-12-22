@@ -39,6 +39,37 @@ describe(MarketLink, () => {
       .toBe('/homes/search?from=home');
   });
 
+  it('opens another site in a new tab, and leaves the router alone', async () => {
+    const { path } = mountLink('https://harbour.example/fair?day=2');
+    await expect.poll(getAddress).toBe('https://harbour.example/fair?day=2');
+    const link = screen.getByRole<HTMLAnchorElement>('link');
+    expect(link.target).toBe('_blank');
+    expect(link.rel).toBe('noopener');
+
+    path.set('search');
+
+    await expect.poll(getAddress).toBe('/homes/search?from=home');
+    expect(link.hasAttribute('target')).toBe(false);
+    expect(link.hasAttribute('rel')).toBe(false);
+  });
+
+  it('keeps the address of another site while people move around', async () => {
+    mountLink('https://harbour.example/fair');
+
+    await TestBed.inject(Router).navigateByUrl('/homes/search');
+
+    await expect.poll(getAddress).toBe('https://harbour.example/fair');
+  });
+
+  it.each(['javascript:alert(1)', '//harbour.example', 'data:text/html,1'])(
+    'never runs or follows %s',
+    async (address) => {
+      mountLink(address);
+
+      await expect.poll(getAddress).toMatch(/^\/homes\/[^/]/);
+    },
+  );
+
   function getAddress() {
     return screen.getByRole('link').getAttribute('href');
   }
