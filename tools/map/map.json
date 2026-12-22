@@ -2839,7 +2839,7 @@
         },
         {
           "name": "sales",
-          "pages": ["market sales", "sales by category"],
+          "pages": ["market sales"],
           "widgets": ["market sales chart"],
           "uses": [],
           "entities": ["metric", "order"]
@@ -2859,13 +2859,6 @@
           "entities": ["metric"]
         },
         {
-          "name": "journeys",
-          "pages": ["buyer journeys", "journey"],
-          "widgets": ["journey map"],
-          "uses": ["funnels"],
-          "entities": ["metric"]
-        },
-        {
           "name": "search-quality",
           "pages": ["search quality", "searches without results"],
           "widgets": ["zero-result rate"],
@@ -2874,28 +2867,28 @@
         },
         {
           "name": "supply",
-          "pages": ["supply and demand", "category gaps"],
+          "pages": ["supply and demand"],
           "widgets": ["supply gauge"],
           "uses": [],
           "entities": ["metric", "category"]
         },
         {
           "name": "cohorts",
-          "pages": ["cohorts", "segment"],
+          "pages": ["cohorts"],
           "widgets": ["retention grid"],
           "uses": [],
           "entities": ["metric", "user"]
         },
         {
           "name": "seller-performance",
-          "pages": ["seller performance", "compare sellers"],
+          "pages": ["seller performance"],
           "widgets": ["top sellers"],
           "uses": ["sales"],
           "entities": ["metric", "seller"]
         },
         {
           "name": "widget-performance",
-          "pages": ["widget performance", "compare layouts"],
+          "pages": ["widget performance"],
           "widgets": ["widget score"],
           "uses": ["funnels"],
           "entities": ["metric", "market"]
@@ -2911,13 +2904,6 @@
           "name": "dashboards",
           "pages": ["dashboards", "dashboard", "dashboard editor"],
           "widgets": ["dashboard card"],
-          "uses": [],
-          "entities": ["metric"]
-        },
-        {
-          "name": "reports",
-          "pages": ["reports", "report builder", "scheduled reports"],
-          "widgets": [],
           "uses": [],
           "entities": ["metric"]
         }
@@ -2962,7 +2948,7 @@
         },
         {
           "name": "support-desk",
-          "pages": ["case queue", "answer a case", "reply templates"],
+          "pages": ["case queue", "case", "reply templates"],
           "widgets": ["open cases"],
           "uses": ["people"],
           "entities": ["case", "conversation"]
@@ -2976,7 +2962,7 @@
         },
         {
           "name": "roles",
-          "pages": ["roles", "role", "access review"],
+          "pages": ["roles", "role"],
           "widgets": [],
           "uses": ["people"],
           "entities": ["user"]
@@ -3004,7 +2990,7 @@
         },
         {
           "name": "payment-admin",
-          "pages": ["payment lookup", "refunds to approve"],
+          "pages": ["payment lookup"],
           "widgets": [],
           "uses": ["order-admin"],
           "entities": ["payment", "payout"]
@@ -3044,7 +3030,7 @@
           "name": "clients",
           "pages": ["clients", "client", "set up a client"],
           "widgets": ["client status"],
-          "uses": ["blueprints", "packages"],
+          "uses": ["packages"],
           "entities": ["client", "market"]
         },
         {
@@ -3055,43 +3041,29 @@
           "entities": ["client"]
         },
         {
-          "name": "blueprints",
-          "pages": ["blueprints", "blueprint editor"],
-          "widgets": ["blueprint card"],
-          "uses": [],
-          "entities": ["market"]
-        },
-        {
           "name": "source-catalog",
-          "pages": ["available sources", "source details"],
+          "pages": ["available sources"],
           "widgets": ["source popularity"],
           "uses": [],
           "entities": ["source-connection"]
         },
         {
           "name": "releases",
-          "pages": ["releases", "upgrade check"],
+          "pages": ["releases"],
           "widgets": ["release notice"],
           "uses": [],
           "entities": ["market"]
         },
         {
-          "name": "usage",
-          "pages": ["usage by client", "limits"],
-          "widgets": ["usage meter"],
-          "uses": [],
-          "entities": ["client", "metric"]
-        },
-        {
           "name": "billing",
           "pages": ["client bills", "client bill"],
           "widgets": ["open bills"],
-          "uses": ["usage", "packages"],
+          "uses": ["packages"],
           "entities": ["client", "invoice"]
         },
         {
           "name": "incidents",
-          "pages": ["incidents", "incident"],
+          "pages": ["incidents"],
           "widgets": ["incident notice"],
           "uses": [],
           "entities": ["client"]

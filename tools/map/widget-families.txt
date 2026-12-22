@@ -192,7 +192,6 @@ analytics/health: metric tile = stat, live activity = chart
 analytics/sales: market sales chart = chart
 analytics/acquisition: channel chart = ranking
 analytics/funnels: funnel chart = ranking
-analytics/journeys: journey map = ranking
 analytics/search-quality: zero-result rate = stat
 analytics/supply: supply gauge = scale
 analytics/cohorts: retention grid = chart
@@ -209,9 +208,7 @@ operations/support-access: support access banner = notice
 operations/system: health light = badge
 platform/clients: client status = progress
 platform/packages: package usage = goal
-platform/blueprints: blueprint card = spotlight
 platform/source-catalog: source popularity = ranking
 platform/releases: release notice = notice
-platform/usage: usage meter = goal
 platform/billing: open bills = collection
 platform/incidents: incident notice = notice
