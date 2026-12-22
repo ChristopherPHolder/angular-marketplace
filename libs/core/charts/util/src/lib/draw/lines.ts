@@ -45,12 +45,15 @@ export function drawLines(
     values.map((value, index): Point | null =>
       value === null ? null : { x: x(index), y: plot.y(value) },
     );
-  const marks = series.flatMap(({ values }, index): Mark[] => {
-    const color = chartColor(index, series.length);
+  const colors = seriesColors(series);
+  const marks = series.flatMap(({ values, isBackground }, index): Mark[] => {
+    const color = colors[index];
     const ranges = stacked?.[index];
     const top = lineOf(ranges?.map(([, end]) => end) ?? values);
-    const line: Mark = { path: linePath(top), color, look: 'line' };
-    if (style === 'line') return [line, ...lonelyPoints(top, color)];
+    const look = isBackground ? 'thin-line' : 'line';
+    const line: Mark = { path: linePath(top), color, look };
+    if (style === 'line' || isBackground)
+      return [line, ...lonelyPoints(top, color)];
     const base = lineOf(ranges?.map(([start]) => start) ?? values.map(() => 0));
     return [{ path: areaPath(top, base), color, look: 'wash' }, line];
   });
@@ -99,6 +102,7 @@ export function seriesSpots(
   plot: Plot,
   place: (index: number) => number,
 ): Spot[] {
+  const colors = seriesColors(series);
   const { step } = bandScale(categories.length, [plot.left, plot.right]);
   return categories.map((title, index) => {
     const known = series.flatMap(({ values }) => values[index] ?? []);
@@ -115,7 +119,7 @@ export function seriesSpots(
       entries: series.map(({ name, values }, order) => ({
         name,
         value: writeOrGap(values[index], write),
-        color: chartColor(order, series.length),
+        color: colors[order],
       })),
     };
   });
@@ -126,10 +130,11 @@ export function describeSeries(
   { categories, series }: SeriesData,
   { write }: Canvas,
 ): Pick<Drawing, 'legend' | 'table'> {
+  const colors = seriesColors(series);
   return {
     legend:
       series.length > 1
-        ? series.map(({ name }, index) => ({ name, color: chartColor(index) }))
+        ? series.map(({ name }, index) => ({ name, color: colors[index] }))
         : [],
     table: {
       columns: ['', ...series.map(({ name }) => name)],
@@ -139,6 +144,15 @@ export function describeSeries(
       ]),
     },
   };
+}
+
+/** What is only there to compare with doesn't use up a color. */
+function seriesColors(series: readonly ChartSeries[]): readonly string[] {
+  const count = series.filter(({ isBackground }) => !isBackground).length;
+  let next = 0;
+  return series.map(({ isBackground }) =>
+    isBackground ? 'var(--color-text-muted)' : chartColor(next++, count),
+  );
 }
 
 /** A value between two gaps has no line to show it. */

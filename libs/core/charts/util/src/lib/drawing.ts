@@ -2,6 +2,8 @@
 export interface ChartSeries {
   readonly name: string;
   readonly values: readonly (number | null)[];
+  /** Only there to compare with, such as last year. Thin and gray. */
+  readonly isBackground?: boolean;
 }
 
 /** One part of a whole, or one bar. */
