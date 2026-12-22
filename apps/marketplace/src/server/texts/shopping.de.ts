@@ -50,7 +50,7 @@ export const shopping: Readonly<Record<string, string>> = {
   Landing: 'Startseite',
   'New today, close to you, and worth a look.':
     'Heute neu, in Ihrer Nähe und einen Blick wert.',
-  Deals: 'Angebote',
+  Deals: 'Schnäppchen',
   'Prices that really dropped, checked against the last thirty days.':
     'Preise, die wirklich gefallen sind, geprüft gegen die letzten dreißig Tage.',
   Trends: 'Trends',
