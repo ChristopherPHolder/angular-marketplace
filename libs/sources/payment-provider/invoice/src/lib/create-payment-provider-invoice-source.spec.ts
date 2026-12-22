@@ -148,6 +148,31 @@ describe(createPaymentProviderInvoiceSource, () => {
     ]);
   });
 
+  it('refuses a step that makes no sense', async () => {
+    const source = setup();
+    const { id } = await source.create({
+      status: 'open',
+      orderId: 'demo:7',
+      issuer: 'Fennel & Finch',
+      recipient: 'Ada Field',
+      kind: 'fees',
+      lines: [
+        {
+          text: 'Item as ordered',
+          quantity: 2,
+          price: { amount: 129.5, currency: 'EUR' },
+        },
+      ],
+      taxRate: 20,
+      dueAt: '2026-03-09T00:00:00.000Z',
+      paidAt: '2026-03-09T00:00:00.000Z',
+    });
+
+    await expect(source.change(id, { status: 'draft' })).rejects.toMatchObject({
+      status: 409,
+    });
+  });
+
   it('says what it can’t do, and refuses it', async () => {
     const source = setup();
 

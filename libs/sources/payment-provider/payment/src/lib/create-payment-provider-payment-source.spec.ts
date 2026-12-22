@@ -120,6 +120,23 @@ describe(createPaymentProviderPaymentSource, () => {
     ]);
   });
 
+  it('refuses a step that makes no sense', async () => {
+    const source = setup();
+    const { id } = await source.create({
+      status: 'authorized',
+      orderId: 'demo:7',
+      payerId: 'demo:7',
+      purpose: 'deposit',
+      amount: { amount: 129.5, currency: 'EUR' },
+      method: 'bank-transfer',
+      methodText: 'Card ending in 4242',
+    });
+
+    await expect(
+      source.change(id, { status: 'pending' }),
+    ).rejects.toMatchObject({ status: 409 });
+  });
+
   it('says what it can’t do, and refuses it', async () => {
     const source = setup();
 
