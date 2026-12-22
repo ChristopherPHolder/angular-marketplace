@@ -1,0 +1,38 @@
+@if (slots()['header']; as header) {
+  <section class="header"><ng-container [ngTemplateOutlet]="header" /></section>
+}
+<div class="columns">
+  <div class="column">
+    @if (slots()['navigation']; as navigation) {
+      <div class="menu core-around-slot">
+        <button
+          dsButton
+          wide
+          class="opener"
+          type="button"
+          variant="secondary"
+          [attr.popovertarget]="menuId"
+        >
+          {{ 'Your account' | text }}
+          <ds-icon name="chevron-down" [size]="20" />
+        </button>
+        <nav
+          dsPhoneSheet="bottom"
+          [id]="menuId"
+          [closeLabel]="'Close' | text"
+          [attr.aria-label]="'Your account' | text"
+        >
+          <div class="core-slot">
+            <ng-container [ngTemplateOutlet]="navigation" />
+          </div>
+        </nav>
+      </div>
+    }
+    @if (slots()['side']; as side) {
+      <aside><ng-container [ngTemplateOutlet]="side" /></aside>
+    }
+  </div>
+  @if (slots()['main']; as main) {
+    <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+</div>
