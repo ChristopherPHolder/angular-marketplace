@@ -85,6 +85,7 @@ describe(tellPeople, () => {
   }): Promise<[string, string][]> {
     const told: [string, string][] = [];
     const hub = {
+      countFor: () => 1,
       notify: (person: string, { topic }: { topic: string }) =>
         told.push([person, topic]),
     } as unknown as LiveHub;

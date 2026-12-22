@@ -3,6 +3,7 @@ import { Item } from '../data/entity-access';
 import { EntityChange } from '../data/entity-routes';
 import { MarketData } from '../data/market-data';
 import { LiveHub } from './live-hub';
+import { writeTo } from './write-to-people';
 
 type Told = Pick<NewNotification, 'topic' | 'text' | 'tone'>;
 
@@ -69,26 +70,31 @@ const MAKERS: Readonly<Record<string, string>> = {
   booking: 'guestId',
 };
 
-/** Tells the other side about a change, while they are looking at the app. */
+/** Tells the other side about a change: at once, or by email if they aren't here. */
 export async function tellPeople(
   hub: LiveHub,
-  { market: { data }, kind, item, before, visitor }: EntityChange,
+  { market, kind, item, before, visitor }: EntityChange,
 ): Promise<void> {
-  const tell = (personId: unknown, told: Told | undefined) => {
+  const { data } = market;
+  const tell = async (personId: unknown, told: Told | undefined) => {
     // Nobody needs to hear what they did themselves.
     if (!told || typeof personId !== 'string') return;
-    if (personId !== visitor.user?.id) hub.notify(personId, told);
+    if (personId === visitor.user?.id) return;
+    if (hub.countFor(personId)) hub.notify(personId, told);
+    else await writeTo(personId, told, market);
   };
 
   if (kind === 'conversation') {
     const told = { topic: 'message.received', text: 'You have a new message' };
-    tell(item['startedById'], told);
-    tell(item['withId'], told);
+    await Promise.all([
+      tell(item['startedById'], told),
+      tell(item['withId'], told),
+    ]);
     return;
   }
   if (kind === 'bid' && !before) {
     const text = 'Somebody bid more than you';
-    tell(await previousBidder(data, item), {
+    await tell(await previousBidder(data, item), {
       topic: 'auction.outbid',
       text,
       tone: 'warning',
@@ -96,15 +102,15 @@ export async function tellPeople(
     return;
   }
   if (!before) {
-    if (NEW[kind]) tell(await sellerBehind(data, item), NEW[kind]);
+    if (NEW[kind]) await tell(await sellerBehind(data, item), NEW[kind]);
     return;
   }
   if (before['status'] === item['status']) return;
   const told = NEXT[kind]?.[String(item['status'])];
   if (!told) return;
-  tell(item[MAKERS[kind] ?? ''], told);
+  await tell(item[MAKERS[kind] ?? ''], told);
   if (item['status'] === 'cancelled')
-    tell(await sellerBehind(data, item), told);
+    await tell(await sellerBehind(data, item), told);
 }
 
 async function sellerBehind(data: MarketData, item: Item): Promise<unknown> {
