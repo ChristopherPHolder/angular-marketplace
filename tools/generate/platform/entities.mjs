@@ -116,7 +116,6 @@ export const PLATFORM_ENTITIES = {
       number('runs', 'Runs so far', { ...system, range: [0, 900] }),
       percentage('successRate', 'Went well', { ...system, range: [70, 100] }),
       date('lastRunAt', 'Last run', { ...own, ...past(9) }),
-      date('nextRunAt', 'Next run', { ...own, ...future(7) }),
       date('updatedAt', 'Changed', { ...system, ...past(90) }),
     ],
     statuses: status(
