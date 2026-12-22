@@ -20,6 +20,8 @@
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
+  /* What slides stack inside stays below the arrows. */
+  isolation: isolate;
   border-radius: var(--radius);
 }
 
