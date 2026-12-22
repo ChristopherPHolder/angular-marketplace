@@ -9,6 +9,7 @@ import {
   ListingType,
   MarketStore,
 } from '@marketplace/core/configuration/util';
+import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
@@ -26,17 +27,13 @@ import {
 const NOTHING_SAID: AttributeValues = {};
 
 /**
- * The listing a widget stands beside, and what its seller said about it. Fields
+ * The listing a widget or a page is about, and what its seller said about it. Fields
  * go by the name the market gave them, and one that doesn't exist or isn't
  * filled in is just missing.
  */
 export class OnListing implements Shown {
-  private readonly widget = injectWidget();
   private readonly market = inject(MarketStore);
-
-  readonly id: string | undefined = this.widget.context['listingId'];
-  readonly label = this.widget.label;
-  private readonly loading = inject(ListingLoader).one(() => this.id);
+  private readonly loading = inject(ListingLoader).one(() => this.id());
 
   readonly listing: Signal<Listing | undefined> = computed(() =>
     this.loading.hasValue() ? this.loading.value() : undefined,
@@ -51,7 +48,7 @@ export class OnListing implements Shown {
   });
 
   readonly state = computed((): ShownState => {
-    if (!this.id) return 'nowhere';
+    if (!this.id()) return 'nowhere';
     if (!this.listing()) return this.loading.error() ? 'failed' : 'loading';
     return this.hasSomething() ? 'shown' : 'empty';
   });
@@ -62,8 +59,10 @@ export class OnListing implements Shown {
   );
 
   constructor(
-    private readonly whenEmpty: WhenEmpty,
+    readonly id: () => string | undefined,
     private readonly hasSomething: () => boolean,
+    private readonly whenEmpty: WhenEmpty = 'say',
+    readonly label?: string,
   ) {}
 
   retry(): void {
@@ -108,5 +107,19 @@ export function injectListing(
   whenEmpty: WhenEmpty,
   hasSomething: () => boolean,
 ): OnListing {
-  return new OnListing(whenEmpty, hasSomething);
+  const { context, label } = injectWidget();
+  return new OnListing(
+    () => context['listingId'],
+    hasSomething,
+    whenEmpty,
+    label,
+  );
+}
+
+/**
+ * For a page about one listing, by the `:id` in its address:
+ * `readonly listing = injectListingOfPage(() => this.tables().length > 0);`
+ */
+export function injectListingOfPage(hasSomething: () => boolean): OnListing {
+  return new OnListing(injectRouteId(), hasSomething);
 }
