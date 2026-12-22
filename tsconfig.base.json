@@ -617,6 +617,9 @@
       "@marketplace/design-system/scale": [
         "./libs/design-system/scale/src/index.ts"
       ],
+      "@marketplace/design-system/scheduler": [
+        "./libs/design-system/scheduler/src/index.ts"
+      ],
       "@marketplace/design-system/scroll-area": [
         "./libs/design-system/scroll-area/src/index.ts"
       ],
