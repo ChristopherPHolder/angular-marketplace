@@ -1,7 +1,9 @@
-@if (slots()['trust']; as trust) {
-  <section class="behind"><ng-container [ngTemplateOutlet]="trust" /></section>
-}
-<div class="sheet" [class.tall]="tall()">
+<div class="behind">
+  @if (slots()['trust']; as trust) {
+    <section class="trust"><ng-container [ngTemplateOutlet]="trust" /></section>
+  }
+</div>
+<div class="sheet">
   <button
     type="button"
     class="grip"
