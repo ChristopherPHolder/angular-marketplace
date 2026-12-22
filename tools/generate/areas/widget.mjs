@@ -1,6 +1,7 @@
 /** Puts a widget library together: the widget, its designs, skeleton, settings and tests. */
 import { pascal, sentence, slug } from '../names.mjs';
 import { component, kebab, library, spec } from './code.mjs';
+import { domainOf } from './domain.mjs';
 import {
   literal,
   optionsPart,
@@ -18,16 +19,20 @@ const TOGETHER = 3;
  * @param make what a family decided:
  *   doc         what the widget is for, in one sentence
  *   options     what a market can choose, from `options.mjs`
- *   resources   what it loads: [{ name, call, isEmpty, empty, failed }]
+ *   about       what the page has to be about: { id, member, hint }, from `families/about.mjs`
+ *   resources   what it loads: [{ name, call, isEmpty, empty, failed, failing, again }]
  *   inputs      what each design gets besides `options`: [{ name, type, value }]
  *   outputs     what a design can ask for: [{ name, type, call }]
  *   members     more of the widget's class
  *   designs     { [design]: { doc, template, styles, members, before } }
  *   skeleton    the template of the placeholder, or its shape
  *   parts       more parts, such as calculations and the tests of them
- *   proof       a text every design shows
+ *   proof       a text every design shows, or `{ by: 'AltText', text }`
  *   tests       more tests of the widget
- *   mount       { placed, providers, arrange }
+ *   below       what stands under every design, such as a dialog
+ *   wrapDesigns puts something around the design that is drawn, such as `@if`
+ *   above       what stands over every design, such as a heading
+ *   mount       { context, seed, repository, emptySeed, fixtures, providers, arrange, returns, isAsync, after }
  *   sellerForm  a part with the seller's questions
  */
 export function widgetLibrary(at, make) {
@@ -36,9 +41,7 @@ export function widgetLibrary(at, make) {
     doc,
     options,
     resources = [],
-    inputs = [],
     outputs = [],
-    members = '',
     parts = [],
     proof,
     tests = [],
@@ -46,6 +49,20 @@ export function widgetLibrary(at, make) {
     sellerForm,
     testing = [],
   } = make;
+  const usesCurrency = designs.some((design) =>
+    /\bcurrency\(\)/.test(
+      `${make.designs[design]?.template}${make.designs[design]?.members}`,
+    ),
+  );
+  const inputs = [
+    ...(make.inputs ?? []),
+    ...(usesCurrency
+      ? [{ name: 'currency', type: 'string', value: 'currency()' }]
+      : []),
+  ];
+  const members = [withCurrency(make, usesCurrency), make.members]
+    .filter(Boolean)
+    .join('\n');
   const heading = `“${sentence(at.widget)}”`;
   const optionsName = `${name}Options`;
   const designParts = designs.map((design) => {
@@ -108,7 +125,10 @@ export function widgetLibrary(at, make) {
     @default { ${draw(first)} }
   }`
     : tagOf(first);
-  const template = resources.reduceRight((inside, one) => {
+  const all = [make.above, make.wrapDesigns?.(drawn) ?? drawn, make.below]
+    .filter(Boolean)
+    .join('\n');
+  const loaded = resources.reduceRight((inside, one) => {
     const { name: resource, isEmpty, empty, failed } = one;
     return `@if (${resource}.hasValue()) {
   ${
@@ -120,12 +140,23 @@ export function widgetLibrary(at, make) {
   }`
       : inside
   }
-} @else if (${resource}.error()) {
-  <core-error-message message="${failed}" (retry)="${resource}.reload()" />
+} @else if (${one.failing ?? `${resource}.error()`}) {
+  <core-error-message message="${failed}" (retry)="${one.again ?? `${resource}.reload()`}" />
 } @else {
   ${skeletonTag}
 }`;
-  }, drawn);
+  }, all);
+  const template = make.about
+    ? `@if (!${make.about.member}) {
+  <ds-empty-state [heading]="${quoteText(make.about.hint)} | text" [level]="3" />
+} @else ${
+        resources.length
+          ? loaded.replace('@if', 'if')
+          : `{
+  ${loaded}
+}`
+      }`
+    : loaded;
 
   const usesOptions =
     /\boptions\b/.test(members) ||
@@ -145,6 +176,8 @@ export function widgetLibrary(at, make) {
     members: [
       `  private readonly widget = injectWidget<${optionsName}>();`,
       make.injects,
+      make.about &&
+        `  protected readonly ${make.about.member} = ${make.about.value ?? `this.widget.context['${make.about.id}']`};`,
       [
         others.length &&
           `  protected readonly design = this.widget.design ?? '${slug(first.design)}';`,
@@ -169,31 +202,78 @@ export function widgetLibrary(at, make) {
   });
   const settings = settingsPart(name, heading, options);
 
+  const { asks: sends, keeps } = domainOf(at.domain);
+  const { context, seed, fixtures, repository, emptySeed } = mount;
   const providers = [
-    'provideWidget(placed)',
+    context
+      ? `provideWidget({ context: ${context}, ...placed })`
+      : 'provideWidget(placed)',
+    ...(seed ? [`${seed.provide}(seed)`] : []),
     'provideRouter([])',
-    ...(mount.providers ?? []),
+    ...new Set([
+      // The store of these sends or keeps something itself.
+      ...(sends || keeps ? ['provideApiClientFake()'] : []),
+      ...(mount.providers ?? []),
+    ]),
   ];
   const needsProof = proof && designs.length > 1;
+  const settingsCheck = settingsTest(name, options);
+  const nothing = resources.find(
+    ({ empty }) => empty && !empty.startsWith('<'),
+  );
   const body = [
     ...tests,
+    emptySeed &&
+      nothing &&
+      `  it('says so when there is nothing to show', async () => {
+    mount${name}({ seed: ${emptySeed} });
+
+    expect(await screen.findByText(${quote(nothing.empty)})).toBeInstanceOf(HTMLElement);
+  });`,
+    make.about &&
+      `  it('needs a page that is about one', async () => {
+    mount${name}({ context: {} });
+
+    expect(await screen.findByText(${quote(make.about.hint)})).toBeInstanceOf(HTMLElement);
+  });`,
+    repository &&
+      `  it('can be tried again when loading failed', async () => {
+    const repository = mount${name}({ refusal: 503 });
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    repository.refuse(undefined);
+    await userEvent.click(again);
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
+      .toBeNull();
+  });`,
     needsProof &&
       `  it.each(${literal(designs.map(slug))})('says what matters as “%s”', async (design) => {
     ${mount.isAsync ? 'await ' : ''}mount${name}({ design });
 
-    expect((await screen.findAllByText(${proof})).length).toBeGreaterThan(0);
+    expect((await screen.findAllBy${proof.by ?? 'Text'}(${proof.text ?? proof})).length).toBeGreaterThan(0);
   });`,
-    settingsTest(name, options),
+    settingsCheck,
   ].filter(Boolean);
-  const mountCode = `  ${mount.isAsync ? 'async ' : ''}function mount${name}(placed: Partial<PlacedWidget> = {}) {
+  const more = [
+    seed && `readonly seed?: ${seed.type}`,
+    repository && 'readonly refusal?: number',
+  ].filter(Boolean);
+  const parameter = more.length
+    ? `{ ${[seed && `seed = ${seed.value}`, repository && 'refusal'].filter(Boolean).join(', ')}, ...placed }: Partial<PlacedWidget> & { ${more.join('; ')} } = {}`
+    : 'placed: Partial<PlacedWidget> = {}';
+  const returns = mount.returns ?? (repository && 'repository');
+  const mountCode = `  ${mount.isAsync ? 'async ' : ''}function mount${name}(${parameter}) {
     TestBed.configureTestingModule({
       providers: [${providers.join(', ')}],
     });
+    ${repository ? `const repository = TestBed.inject(${repository});\n    repository.refuse(refusal);` : ''}
     ${mount.arrange ?? ''}
     TestBed.createComponent(${name}Widget);
-    ${mount.returns ? `return ${mount.returns};` : ''}
+    ${returns ? `return ${returns};` : ''}
   }`;
-  const all = [
+  const written = [
     optionsPart(name, options),
     ...parts,
     widget,
@@ -203,7 +283,7 @@ export function widgetLibrary(at, make) {
     ...(sellerForm ? [sellerForm] : []),
     spec(
       `${name}Widget`,
-      `describe(${name}Widget, () => {
+      `${fixtures ? `${fixtures}\n\n` : ''}describe(${name}Widget, () => {
 ${body.join('\n\n')}
 
 ${mountCode}
@@ -218,7 +298,7 @@ ${mount.after ?? ''}`,
     plan: at.plan,
     path: at.path,
     prefix: at.prefix,
-    parts: all,
+    parts: written,
     testing: [
       'core/widgets/util',
       'core/forms/testing',
@@ -229,6 +309,13 @@ ${mount.after ?? ''}`,
       ...testing,
     ],
   });
+}
+
+/** Amounts are written in the currency of the market. */
+function withCurrency({ injects = '', members = '' }, usesCurrency) {
+  if (!usesCurrency && !/this\.currency\(\)/.test(members)) return '';
+  const hasMarket = /inject\(MarketStore\)/.test(`${injects}${members}`);
+  return `${hasMarket ? '' : '  private readonly market = inject(MarketStore);\n'}  protected readonly currency = computed(() => this.market.configuration().currency);`;
 }
 
 const quoteText = (text) => `'${text.replaceAll("'", "\\'")}'`;
