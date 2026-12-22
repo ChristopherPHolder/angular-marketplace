@@ -1,7 +1,14 @@
-import { Component, computed, input, model } from '@angular/core';
+import {
+  Component,
+  booleanAttribute,
+  computed,
+  input,
+  model,
+} from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import {
   DateRange,
+  PRESETS_AHEAD,
   RANGE_PRESETS,
   RangePreset,
   presetOf,
@@ -16,6 +23,8 @@ const NAMES: Record<RangePreset, string> = {
   'this-month': 'This month',
   'last-month': 'Last month',
   'this-year': 'This year',
+  'next-2-weeks': 'Next 2 weeks',
+  'next-6-weeks': 'Next 6 weeks',
 };
 
 /** Which period a report is about: `[(range)]="range"`. */
@@ -27,10 +36,21 @@ const NAMES: Record<RangePreset, string> = {
 })
 export class DateRangePicker {
   readonly range = model.required<DateRange>();
-  /** The last day there are numbers for. */
+  /** Until here it is known, and from here on it is a guess. */
   readonly today = input(toDay(new Date()));
 
-  protected readonly presets = RANGE_PRESETS;
+  /** For a forecast: days to come instead of days that were. */
+  readonly looksAhead = input(false, { transform: booleanAttribute });
+
+  protected readonly presets = computed(() =>
+    this.looksAhead() ? PRESETS_AHEAD : RANGE_PRESETS,
+  );
+  protected readonly first = computed(() =>
+    this.looksAhead() ? this.today() : null,
+  );
+  protected readonly last = computed(() =>
+    this.looksAhead() ? null : this.today(),
+  );
   protected readonly names = NAMES;
   protected readonly preset = computed(() =>
     presetOf(this.range(), this.today()),

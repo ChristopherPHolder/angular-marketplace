@@ -17,6 +17,8 @@ describe(rangeOf, () => {
     ['this-month', '2026-03-01', '2026-03-09'],
     ['last-month', '2026-02-01', '2026-02-28'],
     ['this-year', '2026-01-01', '2026-03-09'],
+    ['next-2-weeks', '2026-03-10', '2026-03-23'],
+    ['next-6-weeks', '2026-03-10', '2026-04-20'],
   ] as const)('knows %s', (preset, from, to) => {
     expect(rangeOf(preset, '2026-03-09')).toEqual({ from, to });
   });
@@ -55,6 +57,14 @@ describe(comparedRange, () => {
       from: '2025-03-08',
       to: '2025-03-09',
     });
+  });
+});
+
+describe('others on the same days', () => {
+  it('have the same range', () => {
+    const range = { from: '2026-03-07', to: '2026-03-08' };
+
+    expect(comparedRange(range, 'similar')).toEqual(range);
   });
 });
 

@@ -163,12 +163,25 @@ describe(DateRangePicker, () => {
     await expect.poll(() => readValue('Period')).toBe('');
   });
 
-  function mountPicker() {
+  it('looks ahead for a forecast', async () => {
+    const { range } = mountPicker(inputBinding('looksAhead', () => true));
+
+    await userEvent.selectOptions(
+      await screen.findByLabelText('Period'),
+      'next-2-weeks',
+    );
+
+    expect(range()).toEqual({ from: '2026-03-10', to: '2026-03-23' });
+    expect(screen.queryByRole('option', { name: 'Last month' })).toBeNull();
+  });
+
+  function mountPicker(...more: Binding[]) {
     const range = signal<DateRange>({ from: '2026-03-03', to: '2026-03-09' });
     TestBed.createComponent(DateRangePicker, {
       bindings: [
         twoWayBinding('range', range),
         inputBinding('today', () => '2026-03-09'),
+        ...more,
       ],
     });
     return { range };

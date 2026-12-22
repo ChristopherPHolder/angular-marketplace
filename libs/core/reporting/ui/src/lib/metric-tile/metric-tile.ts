@@ -4,6 +4,12 @@ import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { ComparedWith, MetricReport } from '@marketplace/core/reporting/util';
 import { Change } from '../change/change';
 
+const VERSUS: Readonly<Record<ComparedWith, string>> = {
+  before: 'vs. the period before',
+  'last-year': 'vs. last year',
+  similar: 'vs. shops like yours',
+};
+
 /** One number, how it changed and the shape of its trend. */
 @Component({
   selector: 'core-metric-tile',
@@ -18,12 +24,7 @@ import { Change } from '../change/change';
           [before]="report.before"
           [lessIsBetter]="lessIsBetter()"
         />
-        <span class="muted">{{
-          (comparedWith() === 'last-year'
-            ? 'vs. last year'
-            : 'vs. the period before'
-          ) | text
-        }}</span>
+        <span class="muted">{{ versus[comparedWith()] | text }}</span>
       </p>
       <core-sparkline
         [label]="label() | text"
@@ -49,4 +50,6 @@ export class MetricTile {
   readonly lessIsBetter = input(false, { transform: booleanAttribute });
   readonly hasFailed = input(false, { transform: booleanAttribute });
   readonly comparedWith = input<ComparedWith>('before');
+
+  protected readonly versus = VERSUS;
 }

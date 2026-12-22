@@ -1,7 +1,7 @@
 <label>
   {{ 'Period' | text }}
   <select (change)="usePreset($event)">
-    @for (one of presets; track one) {
+    @for (one of presets(); track one) {
       <option
         [value]="one"
         [attr.selected]="one === preset() ? '' : null"
@@ -18,7 +18,8 @@
   <input
     #from
     type="date"
-    [max]="today()"
+    [attr.min]="first()"
+    [attr.max]="last()"
     [value]="range().from"
     (change)="useDates(from.value, range().to)"
   />
@@ -28,7 +29,8 @@
   <input
     #to
     type="date"
-    [max]="today()"
+    [attr.min]="first()"
+    [attr.max]="last()"
     [value]="range().to"
     (change)="useDates(range().from, to.value)"
   />

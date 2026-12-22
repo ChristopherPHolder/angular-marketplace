@@ -3,7 +3,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
 import { DateRangePicker } from '@marketplace/core/reporting/ui';
 import { Select } from '@marketplace/design-system/select';
-import { OpenReport } from '../open-report';
+import { COMPARISONS, OpenReport } from '../open-report';
 
 /** Which days a report is about, and what they are compared with. */
 @Component({
@@ -13,6 +13,7 @@ import { OpenReport } from '../open-report';
     <core-date-range-picker
       [range]="report.range()"
       [today]="report.today"
+      [looksAhead]="!!report.description.looksAhead"
       (rangeChange)="report.ask($event)"
     />
     <label>
@@ -31,13 +32,16 @@ export class ReportControls {
   private readonly texts = inject(Texts);
   protected readonly report = inject(OpenReport);
 
-  protected readonly choices = computed(() => [
-    { value: 'before', label: this.texts.text('The days before') },
-    { value: 'last-year', label: this.texts.text('The same days last year') },
-  ]);
+  protected readonly choices = computed(() =>
+    this.report.comparisons.map((value) => ({
+      value,
+      label: this.texts.text(COMPARISONS[value]),
+    })),
+  );
 
   /** What is usual isn't in the address. */
   protected compareWith(against: string): void {
-    this.report.ask({ against: against === 'before' ? undefined : against });
+    const [usual] = this.report.comparisons;
+    this.report.ask({ against: against === usual ? undefined : against });
   }
 }

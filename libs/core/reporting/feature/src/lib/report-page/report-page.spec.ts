@@ -52,6 +52,14 @@ const ONE_LISTING: ReportDescription = {
   actions: [{ name: 'boost.start', label: 'Boost it', icon: 'sparkles' }],
 };
 
+const BENCHMARK: ReportDescription = {
+  page: 'insights/benchmarks/compare-with-similar-sellers',
+  title: 'Compare with similar sellers',
+  intro: 'You and thirty shops like yours.',
+  metrics: ['views'],
+  comparedWith: 'similar',
+};
+
 const MARCH = 'from=2026-03-01&to=2026-03-07';
 
 describe(ReportPage, () => {
@@ -118,6 +126,25 @@ describe(ReportPage, () => {
       await screen.findByText(/compared with Mar 2 .* 8, 2025/),
     ).toBeInstanceOf(HTMLElement);
     expect(api.reads.at(-1)?.params).toMatchObject({ against: 'last-year' });
+  });
+
+  it('compares with other shops where that is what it is about', async () => {
+    const { api } = await open({ path: 'insights/benchmarks' });
+
+    expect(
+      await screen.findByText(
+        'Mar 1 – 7, 2026, compared with shops like yours',
+      ),
+    ).toBeInstanceOf(HTMLElement);
+    expect(api.reads[0].params).toMatchObject({ against: 'similar' });
+
+    await userEvent.selectOptions(
+      screen.getByLabelText('Compared with'),
+      'before',
+    );
+    expect(await screen.findByText(/compared with Feb 22/)).toBeInstanceOf(
+      HTMLElement,
+    );
   });
 
   it('shows the last days when the address has nonsense', async () => {
@@ -313,6 +340,11 @@ describe(ReportPage, () => {
             path: 'wheels/insights/traffic',
             component: ReportPage,
             data: { report: TRAFFIC },
+          },
+          {
+            path: 'wheels/insights/benchmarks',
+            component: ReportPage,
+            data: { report: BENCHMARK },
           },
           {
             path: 'wheels/insights/visibility/listing-visibility/:id',

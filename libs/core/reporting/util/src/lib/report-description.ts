@@ -33,6 +33,13 @@ export interface ReportDescription {
    */
   readonly drawnAs?: 'line' | 'area' | 'bars' | 'funnel';
   readonly splits?: readonly ReportSplit[];
+  /**
+   * `similar` for a report that compares a shop with others like it. People can
+   * choose days instead. The others start with the days before.
+   */
+  readonly comparedWith?: 'similar';
+  /** For a forecast: it is about the next weeks instead of the last days. */
+  readonly looksAhead?: true;
   /** What the id in the address is, such as `listing`. The rest is about all of them. */
   readonly scope?: string;
   /** The report about all of them. */

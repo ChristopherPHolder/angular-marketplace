@@ -20,6 +20,13 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/;
 /** The server doesn't count further. */
 const MOST_DAYS = 731;
 
+/** What the other numbers are called. */
+export const COMPARISONS: Readonly<Record<ComparedWith, string>> = {
+  before: 'The days before',
+  'last-year': 'The same days last year',
+  similar: 'Shops like yours',
+};
+
 interface Question {
   readonly from?: string;
   readonly to?: string;
@@ -54,15 +61,27 @@ export class OpenReport {
 
   readonly range = computed((): DateRange => {
     const [from, to] = ['from', 'to'].map((name) => this.query().get(name));
-    const usual = rangeOf('last-30-days', this.today);
+    const usual = rangeOf(
+      this.description.looksAhead ? 'next-6-weeks' : 'last-30-days',
+      this.today,
+    );
     if (!from || !to || !DAY.test(from) || !DAY.test(to)) return usual;
     const days = countDays({ from, to });
     return days > 0 && days <= MOST_DAYS ? { from, to } : usual;
   });
-  readonly against = computed(
-    (): ComparedWith =>
-      this.query().get('against') === 'last-year' ? 'last-year' : 'before',
-  );
+  /** What this report can be compared with, the usual first. */
+  readonly comparisons: readonly ComparedWith[] =
+    this.description.comparedWith === 'similar'
+      ? ['similar', 'before', 'last-year']
+      : ['before', 'last-year'];
+  readonly against = computed((): ComparedWith => {
+    const asked = this.query().get('against');
+    return (
+      this.comparisons.find((one) => one === asked) ??
+      this.description.comparedWith ??
+      'before'
+    );
+  });
 
   private readonly scope = computed((): ReportScope => {
     const { page, scope } = this.description;
