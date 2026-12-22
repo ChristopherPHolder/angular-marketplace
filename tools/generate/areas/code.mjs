@@ -109,6 +109,10 @@ export function library({ plan, path, prefix, parts, testing = [] }) {
         name: part.name,
         selector: selectorOf(part, prefix),
       });
+    } else {
+      for (const [name, { selector }] of declarationsIn(code)) {
+        if (selector) localSelectors.push({ name, selector });
+      }
     }
   }
   const allowed = [
@@ -267,7 +271,8 @@ function withImports(code, file, context, from = {}, declared = [], own) {
     wanted.get(module).add(name);
   };
   const names = new Set(declared);
-  for (const [name] of bare.matchAll(/(?<![\w.$])[A-Za-z_]\w*/g))
+  // Not what comes after a dot, unless it is spread.
+  for (const [name] of bare.matchAll(/(?<![\w$])(?<!(?<!\.\.)\.)[A-Za-z_]\w*/g))
     names.add(name);
   const isMeant = (name) =>
     declared.includes(name) ||
@@ -276,9 +281,9 @@ function withImports(code, file, context, from = {}, declared = [], own) {
       !new RegExp(
         `\\b(?:const|let|readonly|protected|private) ${name}\\b`,
       ).test(bare)) ||
-    new RegExp(`(?<![\\w.$])${name}(?:<[^;()]*>)?(?:\\(|\\.required)`).test(
-      bare,
-    );
+    new RegExp(
+      `(?<![\\w$])(?<!(?<!\\.\\.)\\.)${name}(?:<[^;()]*>)?(?:\\(|\\.required)`,
+    ).test(bare);
 
   for (const name of names) {
     if (mine.has(name) && !declared.includes(name)) continue;
