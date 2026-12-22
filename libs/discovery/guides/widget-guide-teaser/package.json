@@ -10,13 +10,10 @@
     "@marketplace/core/navigation/ui": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/design-system/button": "0.0.1",
-    "@marketplace/design-system/card": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
     "@marketplace/design-system/image": "0.0.1",
-    "@marketplace/design-system/link": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/discovery/guides/data-access": "0.0.1",
-    "@marketplace/entities/guide/model": "0.0.1",
     "@marketplace/entities/guide/ui": "0.0.1"
   },
   "sideEffects": false,

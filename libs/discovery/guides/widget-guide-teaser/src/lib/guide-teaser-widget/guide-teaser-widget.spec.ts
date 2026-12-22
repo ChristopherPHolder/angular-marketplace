@@ -58,16 +58,13 @@ describe(GuideTeaserWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'card', 'banner', 'one-line'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountGuideTeaser({ design });
+  it('says what matters', async () => {
+    mountGuideTeaser();
 
-      expect(
-        (await screen.findAllByText(guideTitle(guide))).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText(guideTitle(guide))).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});

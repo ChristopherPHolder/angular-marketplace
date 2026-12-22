@@ -2,63 +2,33 @@
   @if (!guides.value().items.length) {
     <ds-empty-state [heading]="'There are no guides yet' | text" [level]="3" />
   } @else {
-    @if (design !== 'full' && design !== 'banner' && design !== 'one-line') {
-      @if (!label) {
-        <h2>{{ options.title | text }}</h2>
-      }
-    }
-    @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-guide-teaser-compact
-            [options]="options"
-            [one]="guides.value().items[0]"
-          />
-        } @placeholder {
-          <discovery-guide-teaser-skeleton />
-        }
-      }
-      @case ('card') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-guide-teaser-card
-            [options]="options"
-            [one]="guides.value().items[0]"
-          />
-        } @placeholder {
-          <discovery-guide-teaser-skeleton />
-        }
-      }
-      @case ('banner') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-guide-teaser-banner
-            [options]="options"
-            [one]="guides.value().items[0]"
-          />
-        } @placeholder {
-          <discovery-guide-teaser-skeleton />
-        }
-      }
-      @case ('one-line') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-guide-teaser-one-line
-            [options]="options"
-            [one]="guides.value().items[0]"
-          />
-        } @placeholder {
-          <discovery-guide-teaser-skeleton />
-        }
-      }
-      @default {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-guide-teaser-full
-            [options]="options"
-            [one]="guides.value().items[0]"
-          />
-        } @placeholder {
-          <discovery-guide-teaser-skeleton />
-        }
-      }
-    }
+    <div class="wide">
+      <ds-image
+        class="picture"
+        ratio="4 / 3"
+        [src]="guides.value().items[0].cover?.src"
+        alt=""
+      />
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ guides.value().items[0] | guideTitle }}</h2>
+        <p>{{ guides.value().items[0].summary | text }}</p>
+        <p class="small">
+          {{
+            '{count} minutes to read'
+              | text: { count: guides.value().items[0].minutes }
+          }}
+        </p>
+        <a
+          dsButton
+          size="large"
+          [coreMarketLink]="
+            'discovery/guides/guide/' + guides.value().items[0].id
+          "
+          >{{ options.link | text }}</a
+        >
+      </div>
+    </div>
   }
 } @else if (guides.error()) {
   <core-error-message
