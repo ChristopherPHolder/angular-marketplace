@@ -23,13 +23,14 @@ export class SellersStore {
   private readonly repository = inject(SellerRepository);
   private readonly version = signal(0);
 
-  /** Sellers, a page at a time. Loads again when something changed here. */
+  /** Sellers, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Seller> | undefined> {
     return this.sellersLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -68,7 +69,7 @@ export class SellersStore {
   }
 
   listings(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
     return this.listingsLoader.list(request);
   }
