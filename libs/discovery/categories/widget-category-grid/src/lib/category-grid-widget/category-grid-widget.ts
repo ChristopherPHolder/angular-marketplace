@@ -5,6 +5,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
 import { CategoryGridCircles } from '../category-grid-circles/category-grid-circles';
 import { CategoryGridEqual } from '../category-grid-equal/category-grid-equal';
@@ -12,7 +13,6 @@ import {
   CategoryGridOptions,
   readCategoryGridOptions,
 } from '../category-grid-options';
-import { CategoryGridSkeleton } from '../category-grid-skeleton/category-grid-skeleton';
 
 /** Categories as pictures, to start from. */
 @Component({
@@ -20,10 +20,10 @@ import { CategoryGridSkeleton } from '../category-grid-skeleton/category-grid-sk
   imports: [
     CategoryGridCircles,
     CategoryGridEqual,
-    CategoryGridSkeleton,
     EmptyState,
     ErrorMessage,
     Link,
+    LoadingState,
     MarketLink,
     TextPipe,
   ],

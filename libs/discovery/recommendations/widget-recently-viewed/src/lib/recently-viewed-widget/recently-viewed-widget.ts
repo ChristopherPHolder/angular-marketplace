@@ -3,6 +3,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   RecommendationsStore,
   SeenListings,
@@ -13,7 +14,6 @@ import {
   readRecentlyViewedOptions,
 } from '../recently-viewed-options';
 import { RecentlyViewedRows } from '../recently-viewed-rows/recently-viewed-rows';
-import { RecentlyViewedSkeleton } from '../recently-viewed-skeleton/recently-viewed-skeleton';
 
 /** What somebody looked at before, in case it was the right one after all. */
 @Component({
@@ -21,9 +21,9 @@ import { RecentlyViewedSkeleton } from '../recently-viewed-skeleton/recently-vie
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     RecentlyViewedCarousel,
     RecentlyViewedRows,
-    RecentlyViewedSkeleton,
     TextPipe,
   ],
   templateUrl: './recently-viewed-widget.html',

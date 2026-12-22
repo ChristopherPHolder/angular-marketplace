@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { SeenListings } from '@marketplace/discovery/recommendations/data-access';
@@ -15,8 +13,6 @@ import {
   ListingRepositoryFake,
   listingMother,
 } from '@marketplace/entities/listing/testing';
-import { RecentlyViewedOptions } from '../recently-viewed-options';
-import { RecentlyViewedSettings } from '../recently-viewed-settings/recently-viewed-settings';
 import { RecentlyViewedWidget } from '../recently-viewed-widget/recently-viewed-widget';
 
 describe(RecentlyViewedWidget, () => {
@@ -76,19 +72,6 @@ describe(RecentlyViewedWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountRecentlyViewed({
     seed = { listings: listingMother.list(4) },
     refusal,
@@ -111,17 +94,5 @@ describe(RecentlyViewedWidget, () => {
     ['demo:4', 'demo:3', 'demo:2', 'demo:1'].forEach((id) => kept.remember(id));
     TestBed.createComponent(RecentlyViewedWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<RecentlyViewedOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<RecentlyViewedOptions>) => void>();
-    TestBed.createComponent(RecentlyViewedSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

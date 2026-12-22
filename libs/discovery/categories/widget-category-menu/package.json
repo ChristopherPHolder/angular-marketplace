@@ -6,7 +6,6 @@
     "@angular/router": "^22.3.0",
     "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/errors/ui": "0.0.1",
-    "@marketplace/core/forms/ui": "0.0.1",
     "@marketplace/core/forms/util": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/navigation/util": "0.0.1",

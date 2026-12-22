@@ -5,6 +5,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CollectionsStore } from '@marketplace/discovery/collections/data-access';
 import { CollectionGridCovers } from '../collection-grid-covers/collection-grid-covers';
 import {
@@ -12,7 +13,6 @@ import {
   readCollectionGridOptions,
 } from '../collection-grid-options';
 import { CollectionGridRows } from '../collection-grid-rows/collection-grid-rows';
-import { CollectionGridSkeleton } from '../collection-grid-skeleton/collection-grid-skeleton';
 
 /** Collections at a glance, the ones most people follow first. */
 @Component({
@@ -20,10 +20,10 @@ import { CollectionGridSkeleton } from '../collection-grid-skeleton/collection-g
   imports: [
     CollectionGridCovers,
     CollectionGridRows,
-    CollectionGridSkeleton,
     EmptyState,
     ErrorMessage,
     Link,
+    LoadingState,
     MarketLink,
     TextPipe,
   ],

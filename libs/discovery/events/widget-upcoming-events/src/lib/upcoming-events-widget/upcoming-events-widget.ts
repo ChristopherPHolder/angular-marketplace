@@ -5,6 +5,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { EventsStore } from '@marketplace/discovery/events/data-access';
 import { UpcomingEventsCarousel } from '../upcoming-events-carousel/upcoming-events-carousel';
 import {
@@ -12,7 +13,6 @@ import {
   readUpcomingEventsOptions,
 } from '../upcoming-events-options';
 import { UpcomingEventsRows } from '../upcoming-events-rows/upcoming-events-rows';
-import { UpcomingEventsSkeleton } from '../upcoming-events-skeleton/upcoming-events-skeleton';
 
 /** Meetings, courses and fairs around the market. */
 @Component({
@@ -21,11 +21,11 @@ import { UpcomingEventsSkeleton } from '../upcoming-events-skeleton/upcoming-eve
     EmptyState,
     ErrorMessage,
     Link,
+    LoadingState,
     MarketLink,
     TextPipe,
     UpcomingEventsCarousel,
     UpcomingEventsRows,
-    UpcomingEventsSkeleton,
   ],
   templateUrl: './upcoming-events-widget.html',
   styles: `

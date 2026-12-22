@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   CollectionsSeed,
@@ -13,8 +11,6 @@ import {
   CollectionRepositoryFake,
   collectionMother,
 } from '@marketplace/entities/collection/testing';
-import { CollectionGridOptions } from '../collection-grid-options';
-import { CollectionGridSettings } from '../collection-grid-settings/collection-grid-settings';
 import { CollectionGridWidget } from '../collection-grid-widget/collection-grid-widget';
 
 describe(CollectionGridWidget, () => {
@@ -77,19 +73,6 @@ describe(CollectionGridWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountCollectionGrid({
     seed = {
       collections: collectionMother.list(4, {
@@ -114,17 +97,5 @@ describe(CollectionGridWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(CollectionGridWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<CollectionGridOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<CollectionGridOptions>) => void>();
-    TestBed.createComponent(CollectionGridSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

@@ -5,6 +5,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SavedStore } from '@marketplace/discovery/saved/data-access';
 import { FavouritesStripCarousel } from '../favourites-strip-carousel/favourites-strip-carousel';
 import {
@@ -12,7 +13,6 @@ import {
   readFavouritesStripOptions,
 } from '../favourites-strip-options';
 import { FavouritesStripRows } from '../favourites-strip-rows/favourites-strip-rows';
-import { FavouritesStripSkeleton } from '../favourites-strip-skeleton/favourites-strip-skeleton';
 
 /** What somebody saved, with today’s price. */
 @Component({
@@ -22,8 +22,8 @@ import { FavouritesStripSkeleton } from '../favourites-strip-skeleton/favourites
     ErrorMessage,
     FavouritesStripCarousel,
     FavouritesStripRows,
-    FavouritesStripSkeleton,
     Link,
+    LoadingState,
     MarketLink,
     TextPipe,
   ],

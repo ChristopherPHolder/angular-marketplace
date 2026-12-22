@@ -3,13 +3,13 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { DealsStore } from '@marketplace/discovery/deals/data-access';
 import { DealOfTheDayHero } from '../deal-of-the-day-hero/deal-of-the-day-hero';
 import {
   DealOfTheDayOptions,
   readDealOfTheDayOptions,
 } from '../deal-of-the-day-options';
-import { DealOfTheDaySkeleton } from '../deal-of-the-day-skeleton/deal-of-the-day-skeleton';
 import { DealOfTheDayTile } from '../deal-of-the-day-tile/deal-of-the-day-tile';
 import { savedOn } from '../saved-on';
 
@@ -18,10 +18,10 @@ import { savedOn } from '../saved-on';
   selector: 'discovery-deal-of-the-day-widget',
   imports: [
     DealOfTheDayHero,
-    DealOfTheDaySkeleton,
     DealOfTheDayTile,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './deal-of-the-day-widget.html',

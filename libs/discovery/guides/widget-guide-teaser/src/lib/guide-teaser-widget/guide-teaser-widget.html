@@ -36,5 +36,5 @@
     (retry)="guides.reload()"
   />
 } @else {
-  <discovery-guide-teaser-skeleton />
+  <ds-loading-state like="card" [label]="'Loading' | text" />
 }

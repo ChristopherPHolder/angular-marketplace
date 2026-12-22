@@ -3,6 +3,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { RecommendationsStore } from '@marketplace/discovery/recommendations/data-access';
 import { SimilarListingsCarousel } from '../similar-listings-carousel/similar-listings-carousel';
 import { SimilarListingsGrid } from '../similar-listings-grid/similar-listings-grid';
@@ -10,7 +11,6 @@ import {
   SimilarListingsOptions,
   readSimilarListingsOptions,
 } from '../similar-listings-options';
-import { SimilarListingsSkeleton } from '../similar-listings-skeleton/similar-listings-skeleton';
 
 /** Others of the same kind, for people who aren’t sure yet. */
 @Component({
@@ -18,9 +18,9 @@ import { SimilarListingsSkeleton } from '../similar-listings-skeleton/similar-li
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     SimilarListingsCarousel,
     SimilarListingsGrid,
-    SimilarListingsSkeleton,
     TextPipe,
   ],
   templateUrl: './similar-listings-widget.html',

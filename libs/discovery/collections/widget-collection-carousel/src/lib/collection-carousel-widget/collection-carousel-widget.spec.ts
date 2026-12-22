@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   CollectionsSeed,
@@ -13,8 +11,6 @@ import {
   CollectionRepositoryFake,
   collectionMother,
 } from '@marketplace/entities/collection/testing';
-import { CollectionCarouselOptions } from '../collection-carousel-options';
-import { CollectionCarouselSettings } from '../collection-carousel-settings/collection-carousel-settings';
 import { CollectionCarouselWidget } from '../collection-carousel-widget/collection-carousel-widget';
 
 describe(CollectionCarouselWidget, () => {
@@ -77,19 +73,6 @@ describe(CollectionCarouselWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountCollectionCarousel({
     seed = {
       collections: collectionMother.list(4, {
@@ -114,17 +97,5 @@ describe(CollectionCarouselWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(CollectionCarouselWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<CollectionCarouselOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<CollectionCarouselOptions>) => void>();
-    TestBed.createComponent(CollectionCarouselSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

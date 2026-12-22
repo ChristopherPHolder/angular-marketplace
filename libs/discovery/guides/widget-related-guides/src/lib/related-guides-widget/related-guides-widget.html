@@ -32,5 +32,5 @@
     (retry)="guides.reload()"
   />
 } @else {
-  <discovery-related-guides-skeleton />
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
 }

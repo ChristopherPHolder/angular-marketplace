@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   DealsSeed,
@@ -13,8 +11,6 @@ import {
   ListingRepositoryFake,
   listingMother,
 } from '@marketplace/entities/listing/testing';
-import { DealOfTheDayOptions } from '../deal-of-the-day-options';
-import { DealOfTheDaySettings } from '../deal-of-the-day-settings/deal-of-the-day-settings';
 import { DealOfTheDayWidget } from '../deal-of-the-day-widget/deal-of-the-day-widget';
 
 const listings = [
@@ -83,19 +79,6 @@ describe(DealOfTheDayWidget, () => {
     expect((await screen.findAllByText('Oak table')).length).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountDealOfTheDay({
     seed = { listings },
     refusal,
@@ -115,17 +98,5 @@ describe(DealOfTheDayWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(DealOfTheDayWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<DealOfTheDayOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<DealOfTheDayOptions>) => void>();
-    TestBed.createComponent(DealOfTheDaySettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

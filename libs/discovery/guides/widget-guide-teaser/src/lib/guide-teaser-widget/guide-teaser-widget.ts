@@ -6,13 +6,13 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Image } from '@marketplace/design-system/image';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { GuidesStore } from '@marketplace/discovery/guides/data-access';
 import { GuideTitlePipe } from '@marketplace/entities/guide/ui';
 import {
   GuideTeaserOptions,
   readGuideTeaserOptions,
 } from '../guide-teaser-options';
-import { GuideTeaserSkeleton } from '../guide-teaser-skeleton/guide-teaser-skeleton';
 
 /** The newest guide, for people who don’t know yet what matters. */
 @Component({
@@ -21,9 +21,9 @@ import { GuideTeaserSkeleton } from '../guide-teaser-skeleton/guide-teaser-skele
     Button,
     EmptyState,
     ErrorMessage,
-    GuideTeaserSkeleton,
     GuideTitlePipe,
     Image,
+    LoadingState,
     MarketLink,
     TextPipe,
   ],

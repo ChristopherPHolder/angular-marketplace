@@ -12,13 +12,13 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { DealsStore } from '@marketplace/discovery/deals/data-access';
 import { PromotionTitlePipe } from '@marketplace/entities/promotion/ui';
 import {
   DealCountdownOptions,
   readDealCountdownOptions,
 } from '../deal-countdown-options';
-import { DealCountdownSkeleton } from '../deal-countdown-skeleton/deal-countdown-skeleton';
 import { timeUntil } from '../time-left';
 
 /**
@@ -27,10 +27,10 @@ import { timeUntil } from '../time-left';
 @Component({
   selector: 'discovery-deal-countdown-widget',
   imports: [
-    DealCountdownSkeleton,
     EmptyState,
     ErrorMessage,
     Link,
+    LoadingState,
     MarketLink,
     NumberPipe,
     PromotionTitlePipe,

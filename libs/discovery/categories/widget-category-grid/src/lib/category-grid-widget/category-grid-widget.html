@@ -32,5 +32,5 @@
     (retry)="categories.reload()"
   />
 } @else {
-  <discovery-category-grid-skeleton />
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
 }

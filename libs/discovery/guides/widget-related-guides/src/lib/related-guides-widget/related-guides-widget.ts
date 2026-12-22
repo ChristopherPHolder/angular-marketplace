@@ -5,6 +5,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { GuidesStore } from '@marketplace/discovery/guides/data-access';
 import { RelatedGuidesCarousel } from '../related-guides-carousel/related-guides-carousel';
 import {
@@ -12,7 +13,6 @@ import {
   readRelatedGuidesOptions,
 } from '../related-guides-options';
 import { RelatedGuidesRows } from '../related-guides-rows/related-guides-rows';
-import { RelatedGuidesSkeleton } from '../related-guides-skeleton/related-guides-skeleton';
 
 /** More to read, the most read first. */
 @Component({
@@ -21,10 +21,10 @@ import { RelatedGuidesSkeleton } from '../related-guides-skeleton/related-guides
     EmptyState,
     ErrorMessage,
     Link,
+    LoadingState,
     MarketLink,
     RelatedGuidesCarousel,
     RelatedGuidesRows,
-    RelatedGuidesSkeleton,
     TextPipe,
   ],
   templateUrl: './related-guides-widget.html',

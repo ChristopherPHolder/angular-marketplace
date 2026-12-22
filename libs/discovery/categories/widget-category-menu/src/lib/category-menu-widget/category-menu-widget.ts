@@ -6,13 +6,13 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { marketUrl } from '@marketplace/core/navigation/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
 import { groupCategories } from '../category-menu-group';
 import {
   CategoryMenuOptions,
   readCategoryMenuOptions,
 } from '../category-menu-options';
-import { CategoryMenuSkeleton } from '../category-menu-skeleton/category-menu-skeleton';
 import { CategoryMenuTiles } from '../category-menu-tiles/category-menu-tiles';
 import { CategoryMenuTree } from '../category-menu-tree/category-menu-tree';
 
@@ -20,11 +20,11 @@ import { CategoryMenuTree } from '../category-menu-tree/category-menu-tree';
 @Component({
   selector: 'discovery-category-menu-widget',
   imports: [
-    CategoryMenuSkeleton,
     CategoryMenuTiles,
     CategoryMenuTree,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './category-menu-widget.html',

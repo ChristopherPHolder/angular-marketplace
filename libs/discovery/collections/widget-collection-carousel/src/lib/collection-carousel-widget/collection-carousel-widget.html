@@ -29,5 +29,5 @@
     (retry)="collections.reload()"
   />
 } @else {
-  <discovery-collection-carousel-skeleton />
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
 }

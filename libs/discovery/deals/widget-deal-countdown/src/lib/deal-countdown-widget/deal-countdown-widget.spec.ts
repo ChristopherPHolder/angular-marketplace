@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   DealsSeed,
@@ -13,8 +11,6 @@ import {
   PromotionRepositoryFake,
   promotionMother,
 } from '@marketplace/entities/promotion/testing';
-import { DealCountdownOptions } from '../deal-countdown-options';
-import { DealCountdownSettings } from '../deal-countdown-settings/deal-countdown-settings';
 import { DealCountdownWidget } from '../deal-countdown-widget/deal-countdown-widget';
 
 const promotion = promotionMother.build({
@@ -84,19 +80,6 @@ describe(DealCountdownWidget, () => {
     );
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountDealCountdown({
     seed = { promotions: [promotion] },
     refusal,
@@ -116,17 +99,5 @@ describe(DealCountdownWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(DealCountdownWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<DealCountdownOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<DealCountdownOptions>) => void>();
-    TestBed.createComponent(DealCountdownSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

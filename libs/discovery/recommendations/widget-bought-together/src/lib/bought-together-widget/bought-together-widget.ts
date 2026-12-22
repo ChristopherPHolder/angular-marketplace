@@ -4,6 +4,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { RecommendationsStore } from '@marketplace/discovery/recommendations/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
 import { sumMoney } from '@marketplace/toolkit/money';
@@ -13,7 +14,6 @@ import {
   BoughtTogetherOptions,
   readBoughtTogetherOptions,
 } from '../bought-together-options';
-import { BoughtTogetherSkeleton } from '../bought-together-skeleton/bought-together-skeleton';
 
 /**
  * What others buy with it: choose what you need, and put all of it in the bag
@@ -24,9 +24,9 @@ import { BoughtTogetherSkeleton } from '../bought-together-skeleton/bought-toget
   imports: [
     BoughtTogetherEquation,
     BoughtTogetherList,
-    BoughtTogetherSkeleton,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './bought-together-widget.html',
