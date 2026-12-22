@@ -864,3 +864,11 @@ export function suggestionsFor(text: () => string): ResourceRef<readonly string[
     ),
   ],
 };
+
+/** Whether something of a domain, or of the ones it uses, stays in the browser. */
+export const usesBrowserStorage = ({ path, areaName, uses }) =>
+  [path, ...uses.map((used) => `${areaName}/${used}`)].some((one) =>
+    [SPECIAL_STORES, MORE_STORES].some((stores) =>
+      stores[one]?.().some(({ code = '' }) => /\bBrowserStorage\b/.test(code)),
+    ),
+  );

@@ -44,6 +44,7 @@ const OUTSIDE = {
   '@angular/core/testing': ['TestBed'],
   '@angular/router': [
     'ActivatedRoute',
+    'Params',
     'Router',
     'RouterLink',
     'Routes',
