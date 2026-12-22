@@ -11,19 +11,31 @@ import { TrustStripSettings } from '../trust-strip-settings/trust-strip-settings
 import { TrustStripWidget } from '../trust-strip-widget/trust-strip-widget';
 
 describe(TrustStripWidget, () => {
-  it('keeps the rest for who wants to read on', async () => {
-    mountTrustStrip({ design: 'compact' });
-    const more = await screen.findByRole('button', { name: 'Read more' });
-    expect(screen.queryByText('Somebody answers')).toBeNull();
+  it('opens what somebody wants to read', async () => {
+    mountTrustStrip({ design: 'accordion' });
+    const heading = await screen.findByText('Thirty days to return');
+    expect(heading.closest('details')?.open).toBe(false);
 
-    await userEvent.click(more);
+    await userEvent.click(heading);
 
-    expect(await screen.findByText('Somebody answers')).toBeInstanceOf(
-      HTMLElement,
-    );
+    await expect.poll(() => heading.closest('details')?.open).toBe(true);
   });
 
-  it.each(['full', 'compact', 'accordion', 'boxes', 'tabs'])(
+  it('has a heading for each text', async () => {
+    mountTrustStrip({ design: 'boxes' });
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Thirty days to return',
+        level: 3,
+      }),
+    ).toBeInstanceOf(HTMLElement);
+    expect(
+      screen.getByText('Send it back when it isn’t what you expected.'),
+    ).toBeInstanceOf(HTMLElement);
+  });
+
+  it.each(['accordion', 'boxes'])(
     'says what matters as “%s”',
     async (design) => {
       mountTrustStrip({ design });

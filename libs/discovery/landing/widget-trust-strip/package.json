@@ -8,9 +8,7 @@
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/design-system/accordion": "0.0.1",
-    "@marketplace/design-system/button": "0.0.1",
-    "@marketplace/design-system/skeleton": "0.0.1",
-    "@marketplace/design-system/tabs": "0.0.1"
+    "@marketplace/design-system/skeleton": "0.0.1"
   },
   "sideEffects": false,
   "private": true

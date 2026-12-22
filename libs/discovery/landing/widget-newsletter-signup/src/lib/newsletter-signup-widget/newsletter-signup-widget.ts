@@ -1,37 +1,43 @@
 import { Component, inject, signal } from '@angular/core';
 import { Attempt } from '@marketplace/core/errors/util';
-import { FormSuccess } from '@marketplace/core/forms/ui';
+import { FormSuccess, SchemaForm } from '@marketplace/core/forms/ui';
 import { FormValues } from '@marketplace/core/forms/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Alert } from '@marketplace/design-system/alert';
 import { LandingStore } from '@marketplace/discovery/landing/data-access';
-import { NewsletterSignupCompact } from '../newsletter-signup-compact/newsletter-signup-compact';
-import { NewsletterSignupFull } from '../newsletter-signup-full/newsletter-signup-full';
-import { NewsletterSignupOneLine } from '../newsletter-signup-one-line/newsletter-signup-one-line';
 import {
   NewsletterSignupOptions,
   readNewsletterSignupOptions,
 } from '../newsletter-signup-options';
-import { NewsletterSignupPanel } from '../newsletter-signup-panel/newsletter-signup-panel';
-import { NewsletterSignupSkeleton } from '../newsletter-signup-skeleton/newsletter-signup-skeleton';
-import { NewsletterSignupSteps } from '../newsletter-signup-steps/newsletter-signup-steps';
+import { NEWSLETTER_SIGNUP_QUESTIONS } from '../newsletter-signup-questions';
 
 /** New things by e-mail, for people who want them. */
 @Component({
   selector: 'discovery-newsletter-signup-widget',
-  imports: [
-    Alert,
-    FormSuccess,
-    NewsletterSignupCompact,
-    NewsletterSignupFull,
-    NewsletterSignupOneLine,
-    NewsletterSignupPanel,
-    NewsletterSignupSkeleton,
-    NewsletterSignupSteps,
-    TextPipe,
-  ],
-  templateUrl: './newsletter-signup-widget.html',
+  imports: [Alert, FormSuccess, SchemaForm, TextPipe],
+  template: `@if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @if (isSent()) {
+      <core-form-success
+        [heading]="options.thanks | text"
+        (again)="isSent.set(false)"
+      />
+    } @else {
+      <div class="view">
+        <p>{{ options.text | text }}</p>
+        <core-schema-form
+          [schema]="questions"
+          [submitLabel]="options.submit"
+          [busy]="sending.isBusy()"
+          (submitted)="send($event)"
+        />
+      </div>
+      @if (sending.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    }`,
   styles: `
     :host {
       display: block;
@@ -42,13 +48,25 @@ import { NewsletterSignupSteps } from '../newsletter-signup-steps/newsletter-sig
       font: 600 1.375rem / 1.3 var(--font-heading);
       text-wrap: balance;
     }
+    .view {
+      display: grid;
+      gap: calc(var(--space) * 5);
+    }
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+    @container (width >= 44rem) {
+      .view {
+        grid-template-columns: 2fr 3fr;
+      }
+    }
   `,
 })
 export class NewsletterSignupWidget {
   private readonly widget = injectWidget<NewsletterSignupOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(LandingStore);
-  protected readonly design = this.widget.design ?? 'full';
   protected readonly options = readNewsletterSignupOptions(this.widget.options);
   protected readonly sending = new Attempt();
   protected readonly isSent = signal(false);
@@ -60,4 +78,5 @@ export class NewsletterSignupWidget {
       ),
     );
   }
+  protected readonly questions = NEWSLETTER_SIGNUP_QUESTIONS;
 }

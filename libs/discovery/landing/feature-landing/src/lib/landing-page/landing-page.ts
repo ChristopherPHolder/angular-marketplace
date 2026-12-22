@@ -23,26 +23,7 @@ const REQUEST: ListRequest = { pageSize: 6 };
     PageLayout,
     Slot,
   ],
-  template: `<core-page-layout page="discovery/landing/landing">
-    <ng-template coreSlot="main">
-      <core-page-heading
-        [heading]="market().name"
-        intro="New today, close to you, and worth a look."
-      />
-
-      @if (list.hasValue()) {
-        <discovery-landing-page-main-section [items]="list.value().items" />
-      } @else if (list.error()) {
-        <core-error-message
-          message="We couldn’t load this page"
-          (retry)="list.reload()"
-        />
-      } @else {
-        <entity-listing-skeleton like="card" [count]="3" />
-      }
-      <discovery-landing-page-related-section />
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './landing-page.html',
 })
 export class LandingPage {
   private readonly store = inject(LandingStore);

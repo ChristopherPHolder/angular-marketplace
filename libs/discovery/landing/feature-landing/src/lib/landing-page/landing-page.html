@@ -1,0 +1,20 @@
+<core-page-layout page="discovery/landing/landing">
+  <ng-template coreSlot="hero" use="default"
+    ><core-page-heading
+      [heading]="market().name"
+      intro="New today, close to you, and worth a look."
+  /></ng-template>
+  <ng-template coreSlot="main">
+    @if (list.hasValue()) {
+      <discovery-landing-page-main-section [items]="list.value().items" />
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <entity-listing-skeleton like="card" [count]="3" />
+    }
+    <discovery-landing-page-related-section />
+  </ng-template>
+</core-page-layout>
