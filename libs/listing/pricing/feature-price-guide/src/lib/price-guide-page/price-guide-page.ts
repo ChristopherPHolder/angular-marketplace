@@ -5,7 +5,6 @@ import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { ListingSkeleton } from '@marketplace/entities/listing/ui';
 import { PricingStore } from '@marketplace/listing/pricing/data-access';
-import { PriceGuidePageFigures } from '../price-guide-page-figures/price-guide-page-figures';
 import { PriceGuidePageMainSection } from '../price-guide-page-main-section/price-guide-page-main-section';
 import { PriceGuidePageRelatedSection } from '../price-guide-page-related-section/price-guide-page-related-section';
 
@@ -19,7 +18,6 @@ const REQUEST: ListRequest = { pageSize: 6 };
     ListingSkeleton,
     PageHeading,
     PageLayout,
-    PriceGuidePageFigures,
     PriceGuidePageMainSection,
     PriceGuidePageRelatedSection,
     Slot,
@@ -30,7 +28,7 @@ const REQUEST: ListRequest = { pageSize: 6 };
         heading="Price guide"
         intro="What things like this cost right now."
       />
-      <listing-price-guide-page-figures [counts]="counts" />
+
       @if (list.hasValue()) {
         <listing-price-guide-page-main-section [items]="list.value().items" />
       } @else if (list.error()) {
@@ -49,12 +47,6 @@ export class PriceGuidePage {
   private readonly store = inject(PricingStore);
 
   protected readonly list = this.store.list(() => REQUEST);
-  protected readonly counts = {
-    draft: this.store.count({ status: 'draft' }),
-    review: this.store.count({ status: 'review' }),
-    live: this.store.count({ status: 'live' }),
-    reserved: this.store.count({ status: 'reserved' }),
-  };
 
   constructor() {
     describePage(() => ({

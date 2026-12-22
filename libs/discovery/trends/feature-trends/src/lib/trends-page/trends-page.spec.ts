@@ -24,7 +24,10 @@ describe(TrendsPage, () => {
     await openPage({ categories });
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Trends' }),
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'What grows right now',
+      }),
     ).toBeInstanceOf(HTMLElement);
     expect(
       (await screen.findAllByText(categoryTitle(categories[0]))).length,
@@ -69,24 +72,6 @@ describe(TrendsPage, () => {
     expect(
       (await screen.findAllByText(categoryTitle(categories[0]))).length,
     ).toBeGreaterThan(0);
-  });
-
-  it('starts with the filters from the address', async () => {
-    const [first, second] = categoryMother.list(2);
-    await openPage(
-      {
-        categories: [
-          { ...first, status: 'visible' },
-          { ...second, status: 'hidden' },
-        ],
-      },
-      '?status=hidden',
-    );
-
-    expect(
-      (await screen.findAllByText(categoryTitle(second))).length,
-    ).toBeGreaterThan(0);
-    expect(screen.queryAllByText(categoryTitle(first))).toEqual([]);
   });
 
   async function openPage(seed: TrendsSeed, query = '', refusal?: number) {

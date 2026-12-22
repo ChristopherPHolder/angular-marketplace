@@ -12,7 +12,6 @@ import {
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
 import { CategorySkeleton } from '@marketplace/entities/category/ui';
 import { CategoryIndexPageCards } from '../category-index-page-cards/category-index-page-cards';
-import { CategoryIndexPageFilterBar } from '../category-index-page-filter-bar/category-index-page-filter-bar';
 
 const ORDERS: readonly ListOrder[] = [
   { value: 'position', label: 'Position: lowest first' },
@@ -25,7 +24,6 @@ const ORDERS: readonly ListOrder[] = [
   selector: 'discovery-category-index-page',
   imports: [
     CategoryIndexPageCards,
-    CategoryIndexPageFilterBar,
     CategorySkeleton,
     ErrorMessage,
     ListEmpty,
@@ -42,7 +40,6 @@ export class CategoryIndexPage {
 
   protected readonly address = injectListAddress({
     sort: 'position',
-    filters: ['status'],
     pageSize: 24,
   });
   protected readonly list = this.store.list(this.address.request);
@@ -50,7 +47,7 @@ export class CategoryIndexPage {
 
   constructor() {
     describePage(() => ({
-      title: 'Category index',
+      title: 'All categories',
       description: 'All categories, from the broadest to the most particular.',
     }));
   }

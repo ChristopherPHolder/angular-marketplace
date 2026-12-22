@@ -24,16 +24,26 @@ import {
 export interface SearchOptions {
   /** Where to ask, such as `search` or `sellers/demo:4/listings`. */
   readonly path: string;
+  /** What is always asked for, such as a lower price than before. Not in the address. */
+  readonly always?: FilterValues;
 }
 
 const SEARCH_OPTIONS = new InjectionToken<SearchOptions>('SearchOptions');
 
 /**
  * For the `providers` of a page component, so everything on that page shares
- * one search and it ends with the page.
+ * one search and it ends with the page. A function may `inject()` what the path
+ * depends on, such as the market.
  */
-export function provideSearch(options: SearchOptions): Provider[] {
-  return [{ provide: SEARCH_OPTIONS, useValue: options }, SearchStore];
+export function provideSearch(
+  options: SearchOptions | (() => SearchOptions),
+): Provider[] {
+  return [
+    typeof options === 'function'
+      ? { provide: SEARCH_OPTIONS, useFactory: options }
+      : { provide: SEARCH_OPTIONS, useValue: options },
+    SearchStore,
+  ];
 }
 
 /** The search of the page this is on, for whoever knows what it finds. */
@@ -68,7 +78,13 @@ export class SearchStore<T = unknown> {
     id: `search:${this.options.path}?${this.key()}`,
     params: this.query,
     loader: ({ params }) =>
-      this.api.get<SearchResult<T>>(this.options.path, toSearchParams(params)),
+      this.api.get<SearchResult<T>>(
+        this.options.path,
+        toSearchParams({
+          ...params,
+          filters: { ...params.filters, ...this.options.always },
+        }),
+      ),
   });
 
   /** Stays while the next one loads, so the page doesn't jump. */

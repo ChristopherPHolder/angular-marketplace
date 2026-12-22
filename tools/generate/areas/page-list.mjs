@@ -25,6 +25,7 @@ import { many, nameMany } from './stores.mjs';
 import { VERBS } from './topics.mjs';
 import { partsOf } from './ui.mjs';
 import { rowsParts } from './page-rows.mjs';
+import { SEARCHED, searchedParts } from './page-search.mjs';
 import { entityOf } from './about.mjs';
 
 const REMEMBERED = {
@@ -38,6 +39,7 @@ const REMEMBERED = {
 export function listParts({ domain, page }) {
   if (page.columns) return rowsParts({ domain, page });
   const entity = page.entity ? entityOf(page.entity) : domain.main;
+  if (SEARCHED[page.configName]) return searchedParts({ domain, page });
   if (REMEMBERED[page.configName])
     return rememberedParts({ domain, page, entity });
   const isMain = entity === domain.main;
@@ -81,9 +83,10 @@ export function listParts({ domain, page }) {
 }
 
 /** What a list can be narrowed down by, besides words. */
-function filtersOf({ entity, page }) {
+function filtersOf({ entity, page, isBrowsing }) {
   const fields = [];
-  if (entity.statuses.length && !page.base.status) {
+  // Visitors only ever get what is public, so there is nothing to choose.
+  if (entity.statuses.length && !page.base.status && !isBrowsing) {
     fields.push({ name: 'status', label: 'Status', kind: 'status' });
   }
   const choices = entity.fields.filter(

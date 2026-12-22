@@ -14,7 +14,7 @@ export const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        title: 'Collection index',
+        title: 'Collections',
         resolve: { page: pageLayout('discovery/collections/collection-index') },
         loadComponent: async () =>
           (

@@ -32,6 +32,14 @@ describe(Seo, () => {
     );
   });
 
+  it("says the market's name once on its start page", () => {
+    const { seo, page } = createSeo();
+
+    seo.describe({ title: 'Sneakers' });
+
+    expect(page.title).toBe('Sneakers');
+  });
+
   it('points copies of a page to the one without filters', () => {
     const { seo, page } = createSeo();
 

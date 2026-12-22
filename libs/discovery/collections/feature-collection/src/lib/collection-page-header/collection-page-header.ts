@@ -11,7 +11,7 @@ import { CollectionHeader } from '@marketplace/entities/collection/ui';
   imports: [CollectionHeader, Icon, MarketLink, TextPipe],
   template: `<a class="back" coreMarketLink="discovery/collections">
       <ds-icon name="arrow-left" [size]="16" />
-      {{ 'Collection index' | text }}
+      {{ 'Collections' | text }}
     </a>
     <div class="top">
       <entity-collection-header [collection]="collection()" />

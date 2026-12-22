@@ -158,5 +158,8 @@ export const learnwright: MarketDefinition = {
     search: [{ use: 'search-engine' }],
     review: [{ use: 'review-provider' }],
     question: [{ use: 'review-provider' }],
+    // Editors write about learning, and pick the courses to start with.
+    guide: [{ use: 'content-system' }],
+    collection: [{ use: 'content-system' }],
   },
 };

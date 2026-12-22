@@ -21,6 +21,7 @@
       "@marketplace/core/actions/testing": [
         "./libs/core/actions/testing/src/index.ts"
       ],
+      "@marketplace/core/actions/ui": ["./libs/core/actions/ui/src/index.ts"],
       "@marketplace/core/actions/util": [
         "./libs/core/actions/util/src/index.ts"
       ],
@@ -543,6 +544,174 @@
       ],
       "@marketplace/design-system/virtual-list": [
         "./libs/design-system/virtual-list/src/index.ts"
+      ],
+      "@marketplace/discovery/categories/data-access": [
+        "./libs/discovery/categories/data-access/src/index.ts"
+      ],
+      "@marketplace/discovery/categories/feature-category-index": [
+        "./libs/discovery/categories/feature-category-index/src/index.ts"
+      ],
+      "@marketplace/discovery/categories/feature-category": [
+        "./libs/discovery/categories/feature-category/src/index.ts"
+      ],
+      "@marketplace/discovery/categories/feature-shell": [
+        "./libs/discovery/categories/feature-shell/src/index.ts"
+      ],
+      "@marketplace/discovery/categories/testing": [
+        "./libs/discovery/categories/testing/src/index.ts"
+      ],
+      "@marketplace/discovery/categories/ui": [
+        "./libs/discovery/categories/ui/src/index.ts"
+      ],
+      "@marketplace/discovery/collections/data-access": [
+        "./libs/discovery/collections/data-access/src/index.ts"
+      ],
+      "@marketplace/discovery/collections/feature-collection-index": [
+        "./libs/discovery/collections/feature-collection-index/src/index.ts"
+      ],
+      "@marketplace/discovery/collections/feature-collection": [
+        "./libs/discovery/collections/feature-collection/src/index.ts"
+      ],
+      "@marketplace/discovery/collections/feature-shell": [
+        "./libs/discovery/collections/feature-shell/src/index.ts"
+      ],
+      "@marketplace/discovery/collections/testing": [
+        "./libs/discovery/collections/testing/src/index.ts"
+      ],
+      "@marketplace/discovery/collections/ui": [
+        "./libs/discovery/collections/ui/src/index.ts"
+      ],
+      "@marketplace/discovery/compare/data-access": [
+        "./libs/discovery/compare/data-access/src/index.ts"
+      ],
+      "@marketplace/discovery/compare/feature-compare": [
+        "./libs/discovery/compare/feature-compare/src/index.ts"
+      ],
+      "@marketplace/discovery/compare/feature-shell": [
+        "./libs/discovery/compare/feature-shell/src/index.ts"
+      ],
+      "@marketplace/discovery/compare/testing": [
+        "./libs/discovery/compare/testing/src/index.ts"
+      ],
+      "@marketplace/discovery/compare/ui": [
+        "./libs/discovery/compare/ui/src/index.ts"
+      ],
+      "@marketplace/discovery/deals/data-access": [
+        "./libs/discovery/deals/data-access/src/index.ts"
+      ],
+      "@marketplace/discovery/deals/feature-deals": [
+        "./libs/discovery/deals/feature-deals/src/index.ts"
+      ],
+      "@marketplace/discovery/deals/feature-shell": [
+        "./libs/discovery/deals/feature-shell/src/index.ts"
+      ],
+      "@marketplace/discovery/deals/testing": [
+        "./libs/discovery/deals/testing/src/index.ts"
+      ],
+      "@marketplace/discovery/deals/ui": [
+        "./libs/discovery/deals/ui/src/index.ts"
+      ],
+      "@marketplace/discovery/events/data-access": [
+        "./libs/discovery/events/data-access/src/index.ts"
+      ],
+      "@marketplace/discovery/events/feature-event-calendar": [
+        "./libs/discovery/events/feature-event-calendar/src/index.ts"
+      ],
+      "@marketplace/discovery/events/feature-event": [
+        "./libs/discovery/events/feature-event/src/index.ts"
+      ],
+      "@marketplace/discovery/events/feature-shell": [
+        "./libs/discovery/events/feature-shell/src/index.ts"
+      ],
+      "@marketplace/discovery/events/testing": [
+        "./libs/discovery/events/testing/src/index.ts"
+      ],
+      "@marketplace/discovery/events/ui": [
+        "./libs/discovery/events/ui/src/index.ts"
+      ],
+      "@marketplace/discovery/guides/data-access": [
+        "./libs/discovery/guides/data-access/src/index.ts"
+      ],
+      "@marketplace/discovery/guides/feature-guide-index": [
+        "./libs/discovery/guides/feature-guide-index/src/index.ts"
+      ],
+      "@marketplace/discovery/guides/feature-guide-topic": [
+        "./libs/discovery/guides/feature-guide-topic/src/index.ts"
+      ],
+      "@marketplace/discovery/guides/feature-guide": [
+        "./libs/discovery/guides/feature-guide/src/index.ts"
+      ],
+      "@marketplace/discovery/guides/feature-shell": [
+        "./libs/discovery/guides/feature-shell/src/index.ts"
+      ],
+      "@marketplace/discovery/guides/testing": [
+        "./libs/discovery/guides/testing/src/index.ts"
+      ],
+      "@marketplace/discovery/guides/ui": [
+        "./libs/discovery/guides/ui/src/index.ts"
+      ],
+      "@marketplace/discovery/landing/data-access": [
+        "./libs/discovery/landing/data-access/src/index.ts"
+      ],
+      "@marketplace/discovery/landing/feature-landing": [
+        "./libs/discovery/landing/feature-landing/src/index.ts"
+      ],
+      "@marketplace/discovery/landing/feature-shell": [
+        "./libs/discovery/landing/feature-shell/src/index.ts"
+      ],
+      "@marketplace/discovery/landing/testing": [
+        "./libs/discovery/landing/testing/src/index.ts"
+      ],
+      "@marketplace/discovery/landing/ui": [
+        "./libs/discovery/landing/ui/src/index.ts"
+      ],
+      "@marketplace/discovery/recommendations/data-access": [
+        "./libs/discovery/recommendations/data-access/src/index.ts"
+      ],
+      "@marketplace/discovery/recommendations/feature-picked-for-you": [
+        "./libs/discovery/recommendations/feature-picked-for-you/src/index.ts"
+      ],
+      "@marketplace/discovery/recommendations/feature-shell": [
+        "./libs/discovery/recommendations/feature-shell/src/index.ts"
+      ],
+      "@marketplace/discovery/recommendations/testing": [
+        "./libs/discovery/recommendations/testing/src/index.ts"
+      ],
+      "@marketplace/discovery/recommendations/ui": [
+        "./libs/discovery/recommendations/ui/src/index.ts"
+      ],
+      "@marketplace/discovery/saved/data-access": [
+        "./libs/discovery/saved/data-access/src/index.ts"
+      ],
+      "@marketplace/discovery/saved/feature-favourites": [
+        "./libs/discovery/saved/feature-favourites/src/index.ts"
+      ],
+      "@marketplace/discovery/saved/feature-saved-sellers": [
+        "./libs/discovery/saved/feature-saved-sellers/src/index.ts"
+      ],
+      "@marketplace/discovery/saved/feature-shell": [
+        "./libs/discovery/saved/feature-shell/src/index.ts"
+      ],
+      "@marketplace/discovery/saved/testing": [
+        "./libs/discovery/saved/testing/src/index.ts"
+      ],
+      "@marketplace/discovery/saved/ui": [
+        "./libs/discovery/saved/ui/src/index.ts"
+      ],
+      "@marketplace/discovery/trends/data-access": [
+        "./libs/discovery/trends/data-access/src/index.ts"
+      ],
+      "@marketplace/discovery/trends/feature-shell": [
+        "./libs/discovery/trends/feature-shell/src/index.ts"
+      ],
+      "@marketplace/discovery/trends/feature-trends": [
+        "./libs/discovery/trends/feature-trends/src/index.ts"
+      ],
+      "@marketplace/discovery/trends/testing": [
+        "./libs/discovery/trends/testing/src/index.ts"
+      ],
+      "@marketplace/discovery/trends/ui": [
+        "./libs/discovery/trends/ui/src/index.ts"
       ],
       "@marketplace/entities/abuse-report/contract": [
         "./libs/entities/abuse-report/contract/src/index.ts"
@@ -1087,6 +1256,228 @@
       "@marketplace/fields/weight": ["./libs/fields/weight/src/index.ts"],
       "@marketplace/fields/year": ["./libs/fields/year/src/index.ts"],
       "@marketplace/fields/yes-or-no": ["./libs/fields/yes-or-no/src/index.ts"],
+      "@marketplace/insights/ad-impact/data-access": [
+        "./libs/insights/ad-impact/data-access/src/index.ts"
+      ],
+      "@marketplace/insights/ad-impact/feature-ad-impact": [
+        "./libs/insights/ad-impact/feature-ad-impact/src/index.ts"
+      ],
+      "@marketplace/insights/ad-impact/feature-shell": [
+        "./libs/insights/ad-impact/feature-shell/src/index.ts"
+      ],
+      "@marketplace/insights/ad-impact/testing": [
+        "./libs/insights/ad-impact/testing/src/index.ts"
+      ],
+      "@marketplace/insights/ad-impact/ui": [
+        "./libs/insights/ad-impact/ui/src/index.ts"
+      ],
+      "@marketplace/insights/alerts/data-access": [
+        "./libs/insights/alerts/data-access/src/index.ts"
+      ],
+      "@marketplace/insights/alerts/feature-create-an-alert": [
+        "./libs/insights/alerts/feature-create-an-alert/src/index.ts"
+      ],
+      "@marketplace/insights/alerts/feature-insight-alerts": [
+        "./libs/insights/alerts/feature-insight-alerts/src/index.ts"
+      ],
+      "@marketplace/insights/alerts/feature-shell": [
+        "./libs/insights/alerts/feature-shell/src/index.ts"
+      ],
+      "@marketplace/insights/alerts/testing": [
+        "./libs/insights/alerts/testing/src/index.ts"
+      ],
+      "@marketplace/insights/alerts/ui": [
+        "./libs/insights/alerts/ui/src/index.ts"
+      ],
+      "@marketplace/insights/benchmarks/data-access": [
+        "./libs/insights/benchmarks/data-access/src/index.ts"
+      ],
+      "@marketplace/insights/benchmarks/feature-compare-with-similar-sellers": [
+        "./libs/insights/benchmarks/feature-compare-with-similar-sellers/src/index.ts"
+      ],
+      "@marketplace/insights/benchmarks/feature-price-position": [
+        "./libs/insights/benchmarks/feature-price-position/src/index.ts"
+      ],
+      "@marketplace/insights/benchmarks/feature-shell": [
+        "./libs/insights/benchmarks/feature-shell/src/index.ts"
+      ],
+      "@marketplace/insights/benchmarks/testing": [
+        "./libs/insights/benchmarks/testing/src/index.ts"
+      ],
+      "@marketplace/insights/benchmarks/ui": [
+        "./libs/insights/benchmarks/ui/src/index.ts"
+      ],
+      "@marketplace/insights/conversion/data-access": [
+        "./libs/insights/conversion/data-access/src/index.ts"
+      ],
+      "@marketplace/insights/conversion/feature-drop-off": [
+        "./libs/insights/conversion/feature-drop-off/src/index.ts"
+      ],
+      "@marketplace/insights/conversion/feature-sales-funnel": [
+        "./libs/insights/conversion/feature-sales-funnel/src/index.ts"
+      ],
+      "@marketplace/insights/conversion/feature-shell": [
+        "./libs/insights/conversion/feature-shell/src/index.ts"
+      ],
+      "@marketplace/insights/conversion/testing": [
+        "./libs/insights/conversion/testing/src/index.ts"
+      ],
+      "@marketplace/insights/conversion/ui": [
+        "./libs/insights/conversion/ui/src/index.ts"
+      ],
+      "@marketplace/insights/customers/data-access": [
+        "./libs/insights/customers/data-access/src/index.ts"
+      ],
+      "@marketplace/insights/customers/feature-customers": [
+        "./libs/insights/customers/feature-customers/src/index.ts"
+      ],
+      "@marketplace/insights/customers/feature-repeat-buyers": [
+        "./libs/insights/customers/feature-repeat-buyers/src/index.ts"
+      ],
+      "@marketplace/insights/customers/feature-shell": [
+        "./libs/insights/customers/feature-shell/src/index.ts"
+      ],
+      "@marketplace/insights/customers/testing": [
+        "./libs/insights/customers/testing/src/index.ts"
+      ],
+      "@marketplace/insights/customers/ui": [
+        "./libs/insights/customers/ui/src/index.ts"
+      ],
+      "@marketplace/insights/engagement/data-access": [
+        "./libs/insights/engagement/data-access/src/index.ts"
+      ],
+      "@marketplace/insights/engagement/feature-engagement": [
+        "./libs/insights/engagement/feature-engagement/src/index.ts"
+      ],
+      "@marketplace/insights/engagement/feature-shell": [
+        "./libs/insights/engagement/feature-shell/src/index.ts"
+      ],
+      "@marketplace/insights/engagement/testing": [
+        "./libs/insights/engagement/testing/src/index.ts"
+      ],
+      "@marketplace/insights/engagement/ui": [
+        "./libs/insights/engagement/ui/src/index.ts"
+      ],
+      "@marketplace/insights/exports/data-access": [
+        "./libs/insights/exports/data-access/src/index.ts"
+      ],
+      "@marketplace/insights/exports/feature-exports": [
+        "./libs/insights/exports/feature-exports/src/index.ts"
+      ],
+      "@marketplace/insights/exports/feature-scheduled-exports": [
+        "./libs/insights/exports/feature-scheduled-exports/src/index.ts"
+      ],
+      "@marketplace/insights/exports/feature-shell": [
+        "./libs/insights/exports/feature-shell/src/index.ts"
+      ],
+      "@marketplace/insights/exports/testing": [
+        "./libs/insights/exports/testing/src/index.ts"
+      ],
+      "@marketplace/insights/exports/ui": [
+        "./libs/insights/exports/ui/src/index.ts"
+      ],
+      "@marketplace/insights/forecasts/data-access": [
+        "./libs/insights/forecasts/data-access/src/index.ts"
+      ],
+      "@marketplace/insights/forecasts/feature-demand-forecast": [
+        "./libs/insights/forecasts/feature-demand-forecast/src/index.ts"
+      ],
+      "@marketplace/insights/forecasts/feature-shell": [
+        "./libs/insights/forecasts/feature-shell/src/index.ts"
+      ],
+      "@marketplace/insights/forecasts/testing": [
+        "./libs/insights/forecasts/testing/src/index.ts"
+      ],
+      "@marketplace/insights/forecasts/ui": [
+        "./libs/insights/forecasts/ui/src/index.ts"
+      ],
+      "@marketplace/insights/revenue/data-access": [
+        "./libs/insights/revenue/data-access/src/index.ts"
+      ],
+      "@marketplace/insights/revenue/feature-revenue-by-listing": [
+        "./libs/insights/revenue/feature-revenue-by-listing/src/index.ts"
+      ],
+      "@marketplace/insights/revenue/feature-revenue": [
+        "./libs/insights/revenue/feature-revenue/src/index.ts"
+      ],
+      "@marketplace/insights/revenue/feature-shell": [
+        "./libs/insights/revenue/feature-shell/src/index.ts"
+      ],
+      "@marketplace/insights/revenue/testing": [
+        "./libs/insights/revenue/testing/src/index.ts"
+      ],
+      "@marketplace/insights/revenue/ui": [
+        "./libs/insights/revenue/ui/src/index.ts"
+      ],
+      "@marketplace/insights/search-terms/data-access": [
+        "./libs/insights/search-terms/data-access/src/index.ts"
+      ],
+      "@marketplace/insights/search-terms/feature-search-term": [
+        "./libs/insights/search-terms/feature-search-term/src/index.ts"
+      ],
+      "@marketplace/insights/search-terms/feature-search-terms": [
+        "./libs/insights/search-terms/feature-search-terms/src/index.ts"
+      ],
+      "@marketplace/insights/search-terms/feature-shell": [
+        "./libs/insights/search-terms/feature-shell/src/index.ts"
+      ],
+      "@marketplace/insights/search-terms/testing": [
+        "./libs/insights/search-terms/testing/src/index.ts"
+      ],
+      "@marketplace/insights/search-terms/ui": [
+        "./libs/insights/search-terms/ui/src/index.ts"
+      ],
+      "@marketplace/insights/summary/data-access": [
+        "./libs/insights/summary/data-access/src/index.ts"
+      ],
+      "@marketplace/insights/summary/feature-insights-home": [
+        "./libs/insights/summary/feature-insights-home/src/index.ts"
+      ],
+      "@marketplace/insights/summary/feature-shell": [
+        "./libs/insights/summary/feature-shell/src/index.ts"
+      ],
+      "@marketplace/insights/summary/testing": [
+        "./libs/insights/summary/testing/src/index.ts"
+      ],
+      "@marketplace/insights/summary/ui": [
+        "./libs/insights/summary/ui/src/index.ts"
+      ],
+      "@marketplace/insights/traffic/data-access": [
+        "./libs/insights/traffic/data-access/src/index.ts"
+      ],
+      "@marketplace/insights/traffic/feature-shell": [
+        "./libs/insights/traffic/feature-shell/src/index.ts"
+      ],
+      "@marketplace/insights/traffic/feature-traffic-sources": [
+        "./libs/insights/traffic/feature-traffic-sources/src/index.ts"
+      ],
+      "@marketplace/insights/traffic/feature-traffic": [
+        "./libs/insights/traffic/feature-traffic/src/index.ts"
+      ],
+      "@marketplace/insights/traffic/testing": [
+        "./libs/insights/traffic/testing/src/index.ts"
+      ],
+      "@marketplace/insights/traffic/ui": [
+        "./libs/insights/traffic/ui/src/index.ts"
+      ],
+      "@marketplace/insights/visibility/data-access": [
+        "./libs/insights/visibility/data-access/src/index.ts"
+      ],
+      "@marketplace/insights/visibility/feature-listing-visibility": [
+        "./libs/insights/visibility/feature-listing-visibility/src/index.ts"
+      ],
+      "@marketplace/insights/visibility/feature-shell": [
+        "./libs/insights/visibility/feature-shell/src/index.ts"
+      ],
+      "@marketplace/insights/visibility/feature-visibility": [
+        "./libs/insights/visibility/feature-visibility/src/index.ts"
+      ],
+      "@marketplace/insights/visibility/testing": [
+        "./libs/insights/visibility/testing/src/index.ts"
+      ],
+      "@marketplace/insights/visibility/ui": [
+        "./libs/insights/visibility/ui/src/index.ts"
+      ],
       "@marketplace/interactions/adding-to-the-bag": [
         "./libs/interactions/adding-to-the-bag/src/index.ts"
       ],
@@ -1499,6 +1890,372 @@
       "@marketplace/listing/viewings/ui": [
         "./libs/listing/viewings/ui/src/index.ts"
       ],
+      "@marketplace/purchase/auctions/data-access": [
+        "./libs/purchase/auctions/data-access/src/index.ts"
+      ],
+      "@marketplace/purchase/auctions/feature-auction": [
+        "./libs/purchase/auctions/feature-auction/src/index.ts"
+      ],
+      "@marketplace/purchase/auctions/feature-my-bids": [
+        "./libs/purchase/auctions/feature-my-bids/src/index.ts"
+      ],
+      "@marketplace/purchase/auctions/feature-shell": [
+        "./libs/purchase/auctions/feature-shell/src/index.ts"
+      ],
+      "@marketplace/purchase/auctions/testing": [
+        "./libs/purchase/auctions/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/auctions/ui": [
+        "./libs/purchase/auctions/ui/src/index.ts"
+      ],
+      "@marketplace/purchase/bag/data-access": [
+        "./libs/purchase/bag/data-access/src/index.ts"
+      ],
+      "@marketplace/purchase/bag/feature-bag": [
+        "./libs/purchase/bag/feature-bag/src/index.ts"
+      ],
+      "@marketplace/purchase/bag/feature-shell": [
+        "./libs/purchase/bag/feature-shell/src/index.ts"
+      ],
+      "@marketplace/purchase/bag/testing": [
+        "./libs/purchase/bag/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/bag/ui": ["./libs/purchase/bag/ui/src/index.ts"],
+      "@marketplace/purchase/checkout/data-access": [
+        "./libs/purchase/checkout/data-access/src/index.ts"
+      ],
+      "@marketplace/purchase/checkout/feature-checkout": [
+        "./libs/purchase/checkout/feature-checkout/src/index.ts"
+      ],
+      "@marketplace/purchase/checkout/feature-confirmation": [
+        "./libs/purchase/checkout/feature-confirmation/src/index.ts"
+      ],
+      "@marketplace/purchase/checkout/feature-guest-checkout": [
+        "./libs/purchase/checkout/feature-guest-checkout/src/index.ts"
+      ],
+      "@marketplace/purchase/checkout/feature-shell": [
+        "./libs/purchase/checkout/feature-shell/src/index.ts"
+      ],
+      "@marketplace/purchase/checkout/testing": [
+        "./libs/purchase/checkout/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/checkout/ui": [
+        "./libs/purchase/checkout/ui/src/index.ts"
+      ],
+      "@marketplace/purchase/contracts/data-access": [
+        "./libs/purchase/contracts/data-access/src/index.ts"
+      ],
+      "@marketplace/purchase/contracts/feature-sales-contract": [
+        "./libs/purchase/contracts/feature-sales-contract/src/index.ts"
+      ],
+      "@marketplace/purchase/contracts/feature-shell": [
+        "./libs/purchase/contracts/feature-shell/src/index.ts"
+      ],
+      "@marketplace/purchase/contracts/feature-sign-a-contract": [
+        "./libs/purchase/contracts/feature-sign-a-contract/src/index.ts"
+      ],
+      "@marketplace/purchase/contracts/testing": [
+        "./libs/purchase/contracts/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/contracts/ui": [
+        "./libs/purchase/contracts/ui/src/index.ts"
+      ],
+      "@marketplace/purchase/escrow/data-access": [
+        "./libs/purchase/escrow/data-access/src/index.ts"
+      ],
+      "@marketplace/purchase/escrow/feature-escrow-status": [
+        "./libs/purchase/escrow/feature-escrow-status/src/index.ts"
+      ],
+      "@marketplace/purchase/escrow/feature-shell": [
+        "./libs/purchase/escrow/feature-shell/src/index.ts"
+      ],
+      "@marketplace/purchase/escrow/testing": [
+        "./libs/purchase/escrow/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/escrow/ui": [
+        "./libs/purchase/escrow/ui/src/index.ts"
+      ],
+      "@marketplace/purchase/gift-cards/data-access": [
+        "./libs/purchase/gift-cards/data-access/src/index.ts"
+      ],
+      "@marketplace/purchase/gift-cards/feature-buy-a-gift-card": [
+        "./libs/purchase/gift-cards/feature-buy-a-gift-card/src/index.ts"
+      ],
+      "@marketplace/purchase/gift-cards/feature-redeem-a-gift-card": [
+        "./libs/purchase/gift-cards/feature-redeem-a-gift-card/src/index.ts"
+      ],
+      "@marketplace/purchase/gift-cards/feature-shell": [
+        "./libs/purchase/gift-cards/feature-shell/src/index.ts"
+      ],
+      "@marketplace/purchase/gift-cards/testing": [
+        "./libs/purchase/gift-cards/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/gift-cards/ui": [
+        "./libs/purchase/gift-cards/ui/src/index.ts"
+      ],
+      "@marketplace/purchase/offers/data-access": [
+        "./libs/purchase/offers/data-access/src/index.ts"
+      ],
+      "@marketplace/purchase/offers/feature-make-an-offer": [
+        "./libs/purchase/offers/feature-make-an-offer/src/index.ts"
+      ],
+      "@marketplace/purchase/offers/feature-my-offers": [
+        "./libs/purchase/offers/feature-my-offers/src/index.ts"
+      ],
+      "@marketplace/purchase/offers/feature-offer": [
+        "./libs/purchase/offers/feature-offer/src/index.ts"
+      ],
+      "@marketplace/purchase/offers/feature-shell": [
+        "./libs/purchase/offers/feature-shell/src/index.ts"
+      ],
+      "@marketplace/purchase/offers/testing": [
+        "./libs/purchase/offers/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/offers/ui": [
+        "./libs/purchase/offers/ui/src/index.ts"
+      ],
+      "@marketplace/purchase/payments/data-access": [
+        "./libs/purchase/payments/data-access/src/index.ts"
+      ],
+      "@marketplace/purchase/payments/feature-add-a-payment-method": [
+        "./libs/purchase/payments/feature-add-a-payment-method/src/index.ts"
+      ],
+      "@marketplace/purchase/payments/feature-payment-methods": [
+        "./libs/purchase/payments/feature-payment-methods/src/index.ts"
+      ],
+      "@marketplace/purchase/payments/feature-shell": [
+        "./libs/purchase/payments/feature-shell/src/index.ts"
+      ],
+      "@marketplace/purchase/payments/testing": [
+        "./libs/purchase/payments/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/payments/ui": [
+        "./libs/purchase/payments/ui/src/index.ts"
+      ],
+      "@marketplace/purchase/reservations/data-access": [
+        "./libs/purchase/reservations/data-access/src/index.ts"
+      ],
+      "@marketplace/purchase/reservations/feature-my-reservations": [
+        "./libs/purchase/reservations/feature-my-reservations/src/index.ts"
+      ],
+      "@marketplace/purchase/reservations/feature-reserve": [
+        "./libs/purchase/reservations/feature-reserve/src/index.ts"
+      ],
+      "@marketplace/purchase/reservations/feature-shell": [
+        "./libs/purchase/reservations/feature-shell/src/index.ts"
+      ],
+      "@marketplace/purchase/reservations/testing": [
+        "./libs/purchase/reservations/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/reservations/ui": [
+        "./libs/purchase/reservations/ui/src/index.ts"
+      ],
+      "@marketplace/purchase/subscriptions/data-access": [
+        "./libs/purchase/subscriptions/data-access/src/index.ts"
+      ],
+      "@marketplace/purchase/subscriptions/feature-shell": [
+        "./libs/purchase/subscriptions/feature-shell/src/index.ts"
+      ],
+      "@marketplace/purchase/subscriptions/feature-subscription": [
+        "./libs/purchase/subscriptions/feature-subscription/src/index.ts"
+      ],
+      "@marketplace/purchase/subscriptions/feature-subscriptions": [
+        "./libs/purchase/subscriptions/feature-subscriptions/src/index.ts"
+      ],
+      "@marketplace/purchase/subscriptions/testing": [
+        "./libs/purchase/subscriptions/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/subscriptions/ui": [
+        "./libs/purchase/subscriptions/ui/src/index.ts"
+      ],
+      "@marketplace/purchase/taxes/data-access": [
+        "./libs/purchase/taxes/data-access/src/index.ts"
+      ],
+      "@marketplace/purchase/taxes/testing": [
+        "./libs/purchase/taxes/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/taxes/ui": [
+        "./libs/purchase/taxes/ui/src/index.ts"
+      ],
+      "@marketplace/purchase/vouchers/data-access": [
+        "./libs/purchase/vouchers/data-access/src/index.ts"
+      ],
+      "@marketplace/purchase/vouchers/feature-shell": [
+        "./libs/purchase/vouchers/feature-shell/src/index.ts"
+      ],
+      "@marketplace/purchase/vouchers/feature-vouchers": [
+        "./libs/purchase/vouchers/feature-vouchers/src/index.ts"
+      ],
+      "@marketplace/purchase/vouchers/testing": [
+        "./libs/purchase/vouchers/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/vouchers/ui": [
+        "./libs/purchase/vouchers/ui/src/index.ts"
+      ],
+      "@marketplace/search/chat-search/data-access": [
+        "./libs/search/chat-search/data-access/src/index.ts"
+      ],
+      "@marketplace/search/chat-search/feature-describe-what-you-want": [
+        "./libs/search/chat-search/feature-describe-what-you-want/src/index.ts"
+      ],
+      "@marketplace/search/chat-search/feature-shell": [
+        "./libs/search/chat-search/feature-shell/src/index.ts"
+      ],
+      "@marketplace/search/chat-search/testing": [
+        "./libs/search/chat-search/testing/src/index.ts"
+      ],
+      "@marketplace/search/chat-search/ui": [
+        "./libs/search/chat-search/ui/src/index.ts"
+      ],
+      "@marketplace/search/filters/data-access": [
+        "./libs/search/filters/data-access/src/index.ts"
+      ],
+      "@marketplace/search/filters/feature-all-filters": [
+        "./libs/search/filters/feature-all-filters/src/index.ts"
+      ],
+      "@marketplace/search/filters/feature-shell": [
+        "./libs/search/filters/feature-shell/src/index.ts"
+      ],
+      "@marketplace/search/filters/testing": [
+        "./libs/search/filters/testing/src/index.ts"
+      ],
+      "@marketplace/search/filters/ui": [
+        "./libs/search/filters/ui/src/index.ts"
+      ],
+      "@marketplace/search/guided-search/data-access": [
+        "./libs/search/guided-search/data-access/src/index.ts"
+      ],
+      "@marketplace/search/guided-search/feature-help-me-choose": [
+        "./libs/search/guided-search/feature-help-me-choose/src/index.ts"
+      ],
+      "@marketplace/search/guided-search/feature-shell": [
+        "./libs/search/guided-search/feature-shell/src/index.ts"
+      ],
+      "@marketplace/search/guided-search/testing": [
+        "./libs/search/guided-search/testing/src/index.ts"
+      ],
+      "@marketplace/search/guided-search/ui": [
+        "./libs/search/guided-search/ui/src/index.ts"
+      ],
+      "@marketplace/search/map-search/data-access": [
+        "./libs/search/map-search/data-access/src/index.ts"
+      ],
+      "@marketplace/search/map-search/feature-search-on-a-map": [
+        "./libs/search/map-search/feature-search-on-a-map/src/index.ts"
+      ],
+      "@marketplace/search/map-search/feature-shell": [
+        "./libs/search/map-search/feature-shell/src/index.ts"
+      ],
+      "@marketplace/search/map-search/testing": [
+        "./libs/search/map-search/testing/src/index.ts"
+      ],
+      "@marketplace/search/map-search/ui": [
+        "./libs/search/map-search/ui/src/index.ts"
+      ],
+      "@marketplace/search/number-search/data-access": [
+        "./libs/search/number-search/data-access/src/index.ts"
+      ],
+      "@marketplace/search/number-search/feature-look-up-by-number": [
+        "./libs/search/number-search/feature-look-up-by-number/src/index.ts"
+      ],
+      "@marketplace/search/number-search/feature-shell": [
+        "./libs/search/number-search/feature-shell/src/index.ts"
+      ],
+      "@marketplace/search/number-search/testing": [
+        "./libs/search/number-search/testing/src/index.ts"
+      ],
+      "@marketplace/search/number-search/ui": [
+        "./libs/search/number-search/ui/src/index.ts"
+      ],
+      "@marketplace/search/photo-search/data-access": [
+        "./libs/search/photo-search/data-access/src/index.ts"
+      ],
+      "@marketplace/search/photo-search/feature-search-by-photo": [
+        "./libs/search/photo-search/feature-search-by-photo/src/index.ts"
+      ],
+      "@marketplace/search/photo-search/feature-shell": [
+        "./libs/search/photo-search/feature-shell/src/index.ts"
+      ],
+      "@marketplace/search/photo-search/testing": [
+        "./libs/search/photo-search/testing/src/index.ts"
+      ],
+      "@marketplace/search/photo-search/ui": [
+        "./libs/search/photo-search/ui/src/index.ts"
+      ],
+      "@marketplace/search/query/data-access": [
+        "./libs/search/query/data-access/src/index.ts"
+      ],
+      "@marketplace/search/query/feature-advanced-search": [
+        "./libs/search/query/feature-advanced-search/src/index.ts"
+      ],
+      "@marketplace/search/query/feature-shell": [
+        "./libs/search/query/feature-shell/src/index.ts"
+      ],
+      "@marketplace/search/query/testing": [
+        "./libs/search/query/testing/src/index.ts"
+      ],
+      "@marketplace/search/query/ui": ["./libs/search/query/ui/src/index.ts"],
+      "@marketplace/search/results/data-access": [
+        "./libs/search/results/data-access/src/index.ts"
+      ],
+      "@marketplace/search/results/feature-results": [
+        "./libs/search/results/feature-results/src/index.ts"
+      ],
+      "@marketplace/search/results/feature-shell": [
+        "./libs/search/results/feature-shell/src/index.ts"
+      ],
+      "@marketplace/search/results/testing": [
+        "./libs/search/results/testing/src/index.ts"
+      ],
+      "@marketplace/search/results/ui": [
+        "./libs/search/results/ui/src/index.ts"
+      ],
+      "@marketplace/search/saved-searches/data-access": [
+        "./libs/search/saved-searches/data-access/src/index.ts"
+      ],
+      "@marketplace/search/saved-searches/feature-saved-searches": [
+        "./libs/search/saved-searches/feature-saved-searches/src/index.ts"
+      ],
+      "@marketplace/search/saved-searches/feature-search-alert": [
+        "./libs/search/saved-searches/feature-search-alert/src/index.ts"
+      ],
+      "@marketplace/search/saved-searches/feature-shell": [
+        "./libs/search/saved-searches/feature-shell/src/index.ts"
+      ],
+      "@marketplace/search/saved-searches/testing": [
+        "./libs/search/saved-searches/testing/src/index.ts"
+      ],
+      "@marketplace/search/saved-searches/ui": [
+        "./libs/search/saved-searches/ui/src/index.ts"
+      ],
+      "@marketplace/search/voice-search/data-access": [
+        "./libs/search/voice-search/data-access/src/index.ts"
+      ],
+      "@marketplace/search/voice-search/testing": [
+        "./libs/search/voice-search/testing/src/index.ts"
+      ],
+      "@marketplace/search/voice-search/ui": [
+        "./libs/search/voice-search/ui/src/index.ts"
+      ],
+      "@marketplace/search/wanted/data-access": [
+        "./libs/search/wanted/data-access/src/index.ts"
+      ],
+      "@marketplace/search/wanted/feature-post-a-wanted-ad": [
+        "./libs/search/wanted/feature-post-a-wanted-ad/src/index.ts"
+      ],
+      "@marketplace/search/wanted/feature-shell": [
+        "./libs/search/wanted/feature-shell/src/index.ts"
+      ],
+      "@marketplace/search/wanted/feature-wanted-ad": [
+        "./libs/search/wanted/feature-wanted-ad/src/index.ts"
+      ],
+      "@marketplace/search/wanted/feature-wanted-ads": [
+        "./libs/search/wanted/feature-wanted-ads/src/index.ts"
+      ],
+      "@marketplace/search/wanted/testing": [
+        "./libs/search/wanted/testing/src/index.ts"
+      ],
+      "@marketplace/search/wanted/ui": ["./libs/search/wanted/ui/src/index.ts"],
       "@marketplace/sources/commerce-platform/category": [
         "./libs/sources/commerce-platform/category/src/index.ts"
       ],

@@ -35,9 +35,9 @@ describe(WriteAReviewPage, () => {
       await screen.findByRole('button', { name: 'Post the review' }),
     );
 
-    await expect
-      .poll(() => document.querySelectorAll('[aria-invalid="true"]').length)
-      .toBeGreaterThan(0);
+    expect((await screen.findAllByText('Fill this in')).length).toBeGreaterThan(
+      0,
+    );
     expect(TestBed.inject(ReviewRepositoryFake).getReviews()).toEqual([]);
   });
 

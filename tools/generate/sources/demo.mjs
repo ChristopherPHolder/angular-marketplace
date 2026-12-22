@@ -67,7 +67,7 @@ export function demoEntityFiles(name) {
   const canBecome = `can${typeName}Become`;
 
   const world = [...(usesChance || own.before?.includes('Chance') ? ['type Chance'] : []), ...from];
-  const makeFile = `import type { DemoMarket } from '${connection}';
+  const makeFile = `import type { DemoStart } from '${connection}';
 ${world.length ? `import { ${world.join(', ')} } from '@marketplace/sources/made-up/world';` : ''}
 import type { ${typeName} } from '${model}';
 ${types.join('\n')}
@@ -82,7 +82,7 @@ export type ${record} = ${without(typeName, missing)};
 ${own.before ?? ''}
 
 /** ${entity.labelMany} on the first day, the same ones every time the server starts. */
-export function ${make}(demo: DemoMarket${usesChance ? ', chance: Chance' : ''}): readonly ${record}[] {
+export function ${make}(demo: DemoStart${usesChance ? ', chance: Chance' : ''}): readonly ${record}[] {
   ${own.make}
 }
 ${
@@ -120,8 +120,8 @@ export function ${source}(
         ? `({ ...item, ${added.join(', ')} })`
         : 'item'
   };
-  const table = demo.table<${typeName}>('${name}', ${title}, ${usesChance ? '(chance)' : '()'} =>
-    ${make}(demo${usesChance ? ', chance' : ''}).map(settle));
+  const table = demo.table<${typeName}>('${name}', ${title}, ${usesChance ? '(start, chance)' : '(start)'} =>
+    ${make}(start${usesChance ? ', chance' : ''}).map(settle));
   ${own.helpers?.includes('table') ? own.helpers : ''}
 
   return demoSource<${typeName}, ${typeName}Draft, ${record}>({

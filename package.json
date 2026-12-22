@@ -5,7 +5,8 @@
   "scripts": {
     "map": "node tools/map/write-docs.mjs",
     "libraries": "node tools/libraries/sync.mjs",
-    "generate": "node tools/generate/index.mjs"
+    "generate": "node tools/generate/index.mjs",
+    "measure": "node tools/measure/index.mjs"
   },
   "private": true,
   "dependencies": {

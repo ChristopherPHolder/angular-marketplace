@@ -1,0 +1,38 @@
+<core-page-layout page="purchase/offers/offer" [context]="{ offerId: id() }">
+  <ng-template coreSlot="main">
+    @if (offer.hasValue()) {
+      @let shown = offer.value();
+      <purchase-offer-page-header [offer]="shown">
+        <purchase-offers-next-steps
+          [statuses]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu
+          [actions]="actions"
+          [params]="{ offerId: shown.id }"
+        />
+      </purchase-offer-page-header>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <div class="columns">
+        <div>
+          <purchase-offer-page-main-section [offer]="shown" />
+          <section>
+            <h2>{{ 'What happened when' | text }}</h2>
+            <core-moments [moments]="moments()" />
+          </section>
+        </div>
+        <aside>
+          <purchase-offer-page-summary [offer]="shown" />
+        </aside>
+      </div>
+      <purchase-offer-page-related-section [items]="others()" />
+    } @else if (offer.error()) {
+      <core-load-failure [error]="offer.error()" (retry)="offer.reload()" />
+    } @else {
+      <purchase-offer-page-skeleton />
+    }
+  </ng-template>
+</core-page-layout>

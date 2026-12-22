@@ -1,0 +1,31 @@
+<core-page-layout
+  page="search/wanted/wanted-ad"
+  [context]="{ listingId: id() }"
+>
+  <ng-template coreSlot="main">
+    @if (listing.hasValue()) {
+      @let shown = listing.value();
+      <search-wanted-ad-page-header [listing]="shown">
+        <core-actions-menu [params]="{ listingId: shown.id }" />
+      </search-wanted-ad-page-header>
+
+      <div class="columns">
+        <div>
+          <search-wanted-ad-page-main-section [listing]="shown" />
+          <section>
+            <h2>{{ 'What happened when' | text }}</h2>
+            <core-moments [moments]="moments()" />
+          </section>
+        </div>
+        <aside>
+          <search-wanted-ad-page-summary [listing]="shown" />
+        </aside>
+      </div>
+      <search-wanted-ad-page-related-section [items]="others()" />
+    } @else if (listing.error()) {
+      <core-load-failure [error]="listing.error()" (retry)="listing.reload()" />
+    } @else {
+      <search-wanted-ad-page-skeleton />
+    }
+  </ng-template>
+</core-page-layout>

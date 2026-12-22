@@ -1,0 +1,14 @@
+{
+  "name": "@marketplace/purchase/gift-cards/ui",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/processes/ui": "0.0.1",
+    "@marketplace/design-system/segmented-control": "0.0.1",
+    "@marketplace/entities/payment/model": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

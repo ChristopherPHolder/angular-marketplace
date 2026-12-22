@@ -5,7 +5,6 @@ import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { MediaAssetSkeleton } from '@marketplace/entities/media-asset/ui';
 import { MediaStore } from '@marketplace/listing/media/data-access';
-import { FullScreenGalleryPageFigures } from '../full-screen-gallery-page-figures/full-screen-gallery-page-figures';
 import { FullScreenGalleryPageMainSection } from '../full-screen-gallery-page-main-section/full-screen-gallery-page-main-section';
 
 const REQUEST: ListRequest = { pageSize: 6 };
@@ -15,7 +14,6 @@ const REQUEST: ListRequest = { pageSize: 6 };
   selector: 'listing-full-screen-gallery-page',
   imports: [
     ErrorMessage,
-    FullScreenGalleryPageFigures,
     FullScreenGalleryPageMainSection,
     MediaAssetSkeleton,
     PageHeading,
@@ -28,7 +26,7 @@ const REQUEST: ListRequest = { pageSize: 6 };
         heading="Full-screen gallery"
         intro="Every picture and video, as large as your screen."
       />
-      <listing-full-screen-gallery-page-figures [counts]="counts" />
+
       @if (list.hasValue()) {
         <listing-full-screen-gallery-page-main-section
           [items]="list.value().items"
@@ -48,12 +46,6 @@ export class FullScreenGalleryPage {
   private readonly store = inject(MediaStore);
 
   protected readonly list = this.store.list(() => REQUEST);
-  protected readonly counts = {
-    processing: this.store.count({ status: 'processing' }),
-    ready: this.store.count({ status: 'ready' }),
-    rejected: this.store.count({ status: 'rejected' }),
-    archived: this.store.count({ status: 'archived' }),
-  };
 
   constructor() {
     describePage(() => ({

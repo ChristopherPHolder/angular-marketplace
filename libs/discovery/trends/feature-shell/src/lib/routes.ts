@@ -14,7 +14,7 @@ export const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        title: 'Trends',
+        title: 'What grows right now',
         resolve: { page: pageLayout('discovery/trends/trends') },
         loadComponent: async () =>
           (await import('@marketplace/discovery/trends/feature-trends'))

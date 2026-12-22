@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/purchase/vouchers/feature-shell",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/layout/data-access": "0.0.1",
+    "@marketplace/core/modules/data-access": "0.0.1",
+    "@marketplace/core/session/data-access": "0.0.1",
+    "@marketplace/purchase/vouchers/feature-vouchers": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

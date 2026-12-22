@@ -153,5 +153,8 @@ export const lotAndLinden: MarketDefinition = {
     ],
   },
   // Whoever is outbid has to know before the hammer falls.
-  sources: { notifications: [{ use: 'message-provider' }] },
+  sources: {
+    notifications: [{ use: 'message-provider' }],
+    'media-asset': [{ use: 'media-host' }],
+  },
 };

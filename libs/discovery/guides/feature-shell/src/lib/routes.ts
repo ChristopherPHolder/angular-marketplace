@@ -14,7 +14,7 @@ export const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        title: 'Guide index',
+        title: 'Guides and advice',
         resolve: { page: pageLayout('discovery/guides/guide-index') },
         loadComponent: async () =>
           (await import('@marketplace/discovery/guides/feature-guide-index'))

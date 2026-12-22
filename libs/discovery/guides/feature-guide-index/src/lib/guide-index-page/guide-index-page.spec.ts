@@ -24,7 +24,10 @@ describe(GuideIndexPage, () => {
     await openPage({ guides });
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Guide index' }),
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Guides and advice',
+      }),
     ).toBeInstanceOf(HTMLElement);
     expect(
       (await screen.findAllByText(guideTitle(guides[0]))).length,

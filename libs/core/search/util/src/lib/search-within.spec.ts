@@ -28,6 +28,28 @@ describe(searchWithin, () => {
     ]);
   });
 
+  it('counts things with a name by that name, once each', () => {
+    const saved = [
+      { brand: { name: 'Norrfolk', logo: '/n.svg' }, colours: ['red', 'red'] },
+      { brand: { name: 'Norrfolk' }, colours: ['red', 'blue'] },
+    ];
+    const { facets } = searchWithin(saved, EMPTY_QUERY, {
+      text: () => '',
+      values: (item) => item,
+      facets: ['brand', 'colours'],
+    });
+    expect(facets).toEqual([
+      { name: 'brand', options: [{ value: 'Norrfolk', count: 2 }] },
+      {
+        name: 'colours',
+        options: [
+          { value: 'red', count: 2 },
+          { value: 'blue', count: 1 },
+        ],
+      },
+    ]);
+  });
+
   function search(query: Partial<SearchQuery>) {
     const homes = [
       { title: 'Harbour loft', rent: 1200, heating: 'Heat pump' },

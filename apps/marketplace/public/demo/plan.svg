@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720">
+  <style>text{font:600 20px system-ui,sans-serif;text-anchor:middle;fill:#23282d}.size{font-weight:400;font-size:17px}</style>
+  <rect width="960" height="720" fill="#fff"/>
+  <rect x="77" y="14" width="461" height="374" fill="#e7efe9" stroke="#23282d" stroke-width="8"/>
+  <text x="307.5" y="201">Living</text>
+  <text class="size" x="307.5" y="227">33.3 m²</text>
+  <rect x="538" y="14" width="346" height="245" fill="#f4ead9" stroke="#23282d" stroke-width="8"/>
+  <text x="711" y="136.5">Kitchen</text>
+  <text class="size" x="711" y="162.5">16.3 m²</text>
+  <rect x="538" y="259" width="158" height="130" fill="#dfe9f1" stroke="#23282d" stroke-width="8"/>
+  <text x="617" y="324">Bath</text>
+  <text class="size" x="617" y="350">4.0 m²</text>
+  <rect x="77" y="388" width="806" height="101" fill="#f1f0ec" stroke="#23282d" stroke-width="8"/>
+  <text x="480" y="438.5">Hall</text>
+  <text class="size" x="480" y="464.5">15.7 m²</text>
+  <rect x="696" y="259" width="187" height="130" fill="#eceaf2" stroke="#23282d" stroke-width="8"/>
+  <text x="789.5" y="324">Store</text>
+  <text class="size" x="789.5" y="350">4.7 m²</text>
+  <rect x="77" y="489" width="418" height="216" fill="#f0e4e4" stroke="#23282d" stroke-width="8"/>
+  <text x="286" y="597">Bedroom</text>
+  <text class="size" x="286" y="623">17.4 m²</text>
+  <rect x="495" y="489" width="389" height="216" fill="#e6ecdd" stroke="#23282d" stroke-width="8"/>
+  <text x="689.5" y="597">Study</text>
+  <text class="size" x="689.5" y="623">16.2 m²</text>
+  <rect x="533" y="115" width="10" height="65" fill="#fff"/>
+  <rect x="293" y="383" width="65" height="10" fill="#fff"/>
+  <rect x="581" y="383" width="65" height="10" fill="#fff"/>
+  <rect x="754" y="383" width="65" height="10" fill="#fff"/>
+  <rect x="250" y="484" width="65" height="10" fill="#fff"/>
+  <rect x="653" y="484" width="65" height="10" fill="#fff"/>
+</svg>

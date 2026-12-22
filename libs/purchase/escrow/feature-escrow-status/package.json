@@ -1,0 +1,28 @@
+{
+  "name": "@marketplace/purchase/escrow/feature-escrow-status",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/data-access": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/core/tables/ui": "0.0.1",
+    "@marketplace/core/tables/util": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/checkbox": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/select": "0.0.1",
+    "@marketplace/design-system/table": "0.0.1",
+    "@marketplace/entities/payment/model": "0.0.1",
+    "@marketplace/entities/payment/ui": "0.0.1",
+    "@marketplace/interactions/applying-filters": "0.0.1",
+    "@marketplace/purchase/escrow/data-access": "0.0.1",
+    "@marketplace/purchase/escrow/ui": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

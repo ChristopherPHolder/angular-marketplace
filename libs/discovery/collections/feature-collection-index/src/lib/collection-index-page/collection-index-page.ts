@@ -51,7 +51,7 @@ export class CollectionIndexPage {
 
   constructor() {
     describePage(() => ({
-      title: 'Collection index',
+      title: 'Collections',
       description: 'Put together by people who know what they like.',
     }));
   }

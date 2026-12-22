@@ -246,6 +246,40 @@ describe('entityRoutes', () => {
     expect(await idsNow()).toEqual(['demo:1', 'feed:1']);
   });
 
+  it('takes each category from the system it belongs to', async () => {
+    const category = (id: string, type: string) => ({
+      ...{ id, name: type, path: `all-${type}`, types: [type] },
+      ...{ status: 'visible', marketId: 'demo:1' },
+    });
+    const one = (id: string, categoryId: string) => ({
+      ...sneaker,
+      id,
+      categoryId,
+    });
+    const server = await createTestServer({
+      items: {
+        category: [category('demo:1', 'new'), category('demo:2', 'used')],
+        listing: [one('demo:1', 'demo:1'), one('demo:2', 'demo:2')],
+      },
+      feed: { listing: [one('feed:1', 'demo:1'), one('feed:2', 'demo:2')] },
+      sources: {
+        listing: [{ for: { category: 'used' }, use: 'feed' }, { use: 'demo' }],
+        category: [{ use: 'demo' }],
+      },
+    });
+    const idsIn = async (query: string) =>
+      (await server.visitor().get(`${MARKET}/listings${query}`))
+        .json()
+        .items.map(({ id }: Item) => id);
+
+    expect(await idsIn('')).toEqual(
+      expect.arrayContaining(['demo:1', 'feed:2']),
+    );
+    expect(await idsIn('')).toHaveLength(2);
+    expect(await idsIn('?filter.categoryId=demo:1')).toEqual(['demo:1']);
+    expect(await idsIn('?filter.categoryId=demo:2')).toEqual(['feed:2']);
+  });
+
   it("says when it can't reach something, instead of that it is gone", async () => {
     const server = await setup({ listing });
     server.source('demo', 'listing').isDown = true;

@@ -1,0 +1,22 @@
+import { Component } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { OrderSkeleton } from '@marketplace/entities/order/ui';
+
+/** The shape of the page while it loads. */
+@Component({
+  selector: 'purchase-subscription-page-skeleton',
+  imports: [OrderSkeleton, Skeleton, SkeletonGroup, TextPipe],
+  template: `<entity-order-skeleton like="row" [count]="1" />
+    <ds-skeleton-group [label]="'Loading' | text">
+      <ds-skeleton shape="block" ratio="16 / 7" />
+      <ds-skeleton [lines]="4" />
+    </ds-skeleton-group>`,
+  styles: `
+    :host {
+      display: grid;
+      gap: calc(var(--space) * 6);
+    }
+  `,
+})
+export class SubscriptionPageSkeleton {}

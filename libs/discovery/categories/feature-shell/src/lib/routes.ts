@@ -14,7 +14,7 @@ export const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        title: 'Category index',
+        title: 'All categories',
         resolve: { page: pageLayout('discovery/categories/category-index') },
         loadComponent: async () =>
           (

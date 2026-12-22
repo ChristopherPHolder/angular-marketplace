@@ -1,0 +1,31 @@
+{
+  "name": "search-results-feature-results",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/search/results/feature-results/src",
+  "prefix": "search",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:search", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/search/results/feature-results/ng-package.json",
+        "tsConfig": "libs/search/results/feature-results/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/search/results/feature-results/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

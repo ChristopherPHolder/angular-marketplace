@@ -107,6 +107,11 @@ export const wohnhafen: MarketDefinition = {
             filter: 'list',
           }),
           attribute('fee', 'Hausgeld', 'recurring-price', { group: 'Kosten' }),
+          attribute('floor-plan', 'Grundriss', 'image', {
+            group: 'Unterlagen',
+          }),
+          attribute('tour', 'Rundgang', 'video', { group: 'Unterlagen' }),
+          attribute('brochure', 'Exposé', 'file', { group: 'Unterlagen' }),
         ],
       },
       house: {
@@ -205,8 +210,9 @@ export const wohnhafen: MarketDefinition = {
       { topic: 'question.asked', show: 'inbox' },
     ],
   },
-  // What a loan for a home costs.
   sources: {
+    // What a loan for a home costs.
     quote: [{ use: 'finance-provider' }],
+    maps: [{ use: 'map-provider' }],
   },
 };

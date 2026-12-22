@@ -78,7 +78,7 @@ export class InsightsHomePage {
 
   constructor() {
     describePage(() => ({
-      title: 'Insights home',
+      title: 'How your shop is doing',
       description: 'How your shop did, and what changed most.',
       isPrivate: true,
     }));

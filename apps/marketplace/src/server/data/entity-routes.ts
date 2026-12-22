@@ -83,7 +83,7 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
         pageSize = PAGE_SIZE,
         ...wanted
       } = fromQueryParams(request.query);
-      const category = await categoryPath(data, wanted.filters?.['categoryId']);
+      const category = await data.catalogNameOf(wanted.filters?.['categoryId']);
       const all = await data.all(kind, wanted, { ...facts, category });
       const visible = await filterAsync(all, (item) => access.canSee(item));
       const start = (page - 1) * pageSize;
@@ -123,7 +123,7 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
       const { kind, access, visitor, market, data, facts } = open(request);
       const seller = await sellerOf(data, listingIn(request.body));
       const draft = withOwnMessages(access.sign(request.body, seller), visitor);
-      const category = await categoryPath(data, draft['categoryId']);
+      const category = await data.catalogNameOf(draft['categoryId']);
       const item = await data.create(kind, draft, { ...facts, category });
       onChange({ market, kind, item, visitor });
       reply.code(201);
@@ -214,16 +214,6 @@ async function sellerOf(
   if (typeof listingId !== 'string') return undefined;
   const listing = await data.findOne('listing', listingId);
   return listing['sellerId'] as string | undefined;
-}
-
-/** A market can take each category from another source, and names it by its path. */
-async function categoryPath(
-  data: MarketData,
-  id: unknown,
-): Promise<string | undefined> {
-  if (typeof id !== 'string') return undefined;
-  const [category] = await data.find('category', [id]);
-  return category?.['path'] as string | undefined;
 }
 
 async function showAll(access: EntityAccess, items: readonly Item[]) {

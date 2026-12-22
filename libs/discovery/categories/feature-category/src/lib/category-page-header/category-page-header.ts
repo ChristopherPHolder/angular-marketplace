@@ -11,7 +11,7 @@ import { CategoryHeader } from '@marketplace/entities/category/ui';
   imports: [CategoryHeader, Icon, MarketLink, TextPipe],
   template: `<a class="back" coreMarketLink="discovery/categories">
       <ds-icon name="arrow-left" [size]="16" />
-      {{ 'Category index' | text }}
+      {{ 'All categories' | text }}
     </a>
     <div class="top">
       <entity-category-header [category]="category()" />

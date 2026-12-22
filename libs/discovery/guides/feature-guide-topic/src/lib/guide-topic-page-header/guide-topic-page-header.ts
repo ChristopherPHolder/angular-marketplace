@@ -11,7 +11,7 @@ import { GuideHeader } from '@marketplace/entities/guide/ui';
   imports: [GuideHeader, Icon, MarketLink, TextPipe],
   template: `<a class="back" coreMarketLink="discovery/guides">
       <ds-icon name="arrow-left" [size]="16" />
-      {{ 'Guide index' | text }}
+      {{ 'Guides and advice' | text }}
     </a>
     <div class="top">
       <entity-guide-header [guide]="guide()" />

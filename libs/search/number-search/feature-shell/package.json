@@ -1,0 +1,12 @@
+{
+  "name": "@marketplace/search/number-search/feature-shell",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/layout/data-access": "0.0.1",
+    "@marketplace/core/modules/data-access": "0.0.1",
+    "@marketplace/search/number-search/feature-look-up-by-number": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

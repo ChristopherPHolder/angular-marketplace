@@ -63,11 +63,21 @@ describe(SearchStore, () => {
     { title: 'Garden room', rent: 700 },
   ];
 
+  it('adds what a page always asks for, but not to the address', async () => {
+    const { titles, url } = await openSearch('/cheap?sort=rent');
+
+    await expect.poll(titles).toEqual(['Garden room', 'Attic loft']);
+    expect(url()).toBe('/cheap?sort=rent');
+  });
+
   async function openSearch(url: string) {
     TestBed.configureTestingModule({
       providers: [
         provideApiClientFake(),
-        provideRouter([{ path: 'search', component: ResultsPage }]),
+        provideRouter([
+          { path: 'search', component: ResultsPage },
+          { path: 'cheap', component: CheapPage },
+        ]),
       ],
     });
     const api = TestBed.inject(ApiClientFake);
@@ -91,3 +101,12 @@ describe(SearchStore, () => {
 class ResultsPage {
   readonly store = injectSearch<{ title: string }>();
 }
+
+@Component({
+  selector: 'core-cheap-page',
+  template: '',
+  providers: [
+    provideSearch(() => ({ path: 'search', always: { rent: { max: 1000 } } })),
+  ],
+})
+class CheapPage extends ResultsPage {}

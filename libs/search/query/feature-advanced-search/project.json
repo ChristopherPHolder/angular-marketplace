@@ -1,0 +1,31 @@
+{
+  "name": "search-query-feature-advanced-search",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/search/query/feature-advanced-search/src",
+  "prefix": "search",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:search", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/search/query/feature-advanced-search/ng-package.json",
+        "tsConfig": "libs/search/query/feature-advanced-search/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/search/query/feature-advanced-search/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
