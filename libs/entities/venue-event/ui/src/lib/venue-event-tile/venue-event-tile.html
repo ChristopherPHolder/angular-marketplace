@@ -1,0 +1,19 @@
+<ds-image
+  ratio="1"
+  [src]="venueEvent().picture?.src"
+  [alt]="venueEvent().picture?.alt ?? ''"
+/>
+<div class="caption">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      venueEvent() | venueEventTitle
+    }}</a>
+  } @else {
+    <span>{{ venueEvent() | venueEventTitle }}</span>
+  }
+  <span class="main"
+    ><time [attr.datetime]="venueEvent().startsAt">{{
+      venueEvent().startsAt | date
+    }}</time></span
+  >
+</div>
