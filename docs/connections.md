@@ -1,6 +1,6 @@
 # Connections
 
-**Status: proposed.** Written by `npm run map` from [`tools/map/map.json`](../tools/map/map.json).
+Written by `npm run map` from [`tools/map/map.json`](../tools/map/map.json).
 
 Areas can't import each other, but they still have to work together. They do so in four ways:
 

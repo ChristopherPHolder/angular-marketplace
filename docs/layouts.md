@@ -1,6 +1,6 @@
 # Layouts and interactions
 
-**Status: proposed.** Nothing here is built yet. The lists come from [`tools/map/map.json`](../tools/map/map.json).
+The lists on this page come from [`tools/map/map.json`](../tools/map/map.json).
 
 A market can change how it is arranged and how it behaves, not only its colors. There are six separate choices, from the outside in:
 

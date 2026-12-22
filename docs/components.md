@@ -1,6 +1,6 @@
 # Components
 
-**Status: proposed.** These are planned, not built. The numbers come from [`tools/map/map.json`](../tools/map/map.json), but most are counted by rule: a page of a certain kind is planned with a certain number of parts. Real pages will have more or fewer.
+This is the plan the libraries are generated from. The numbers come from [`tools/map/map.json`](../tools/map/map.json), but most are counted by rule: a page of a certain kind is planned with a certain number of parts. Real pages will have more or fewer.
 
 <!-- map -->
 

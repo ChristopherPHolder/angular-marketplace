@@ -1,6 +1,6 @@
 # The map
 
-**Status: proposed.** Today only a few placeholder libraries exist. This is the target.
+This is the plan the libraries are generated from. A library whose folder is missing in `libs` isn't built yet.
 
 One app that can become any marketplace and sell anything: sneakers, homes, concert tickets, groceries, tractors, or all of them at once. The backend sends a configuration that says what is sold, how it looks, which features exist and where the data comes from. Such a configuration is called a **market**.
 

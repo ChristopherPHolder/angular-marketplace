@@ -1,7 +1,5 @@
 # The core
 
-**Status: proposed.** Nothing here is built yet.
-
 The core is what makes one codebase able to be any marketplace. It has no idea what a bag, a review or a sneaker is. Areas and entities build on it; it never imports them.
 
 It isn't one thing but a set of mechanisms:
