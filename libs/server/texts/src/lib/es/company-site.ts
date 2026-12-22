@@ -1,0 +1,225 @@
+import { Words } from '../words';
+
+/** What only `company-site` says, in Spanish. */
+export const companySite: Words = {
+  'A few pictures, a price, and it is online':
+    'Unas fotos, un precio y ya está en línea',
+  'A list on a wall': 'Una lista en la pared',
+  'A person answers': 'Responde una persona',
+  'A principle that costs nothing isn’t one. So we also say what we don’t do because of it.':
+    'Un principio que no cuesta nada no lo es. Por eso también decimos a qué renunciamos por él.',
+  'A second city': 'Una segunda ciudad',
+  'A trade where one of the two feels cheated is the last one they make here.':
+    'Una venta en la que alguien se siente engañado es la última que hace aquí.',
+  'A way out that is as easy as the way in':
+    'Una salida tan fácil como la entrada',
+  'An agreement you can read in ten minutes':
+    'Un acuerdo que se lee en diez minutos',
+  'And never this': 'Y nunca esto',
+  'And what {company} does with {amount}': 'Y qué hace {company} con {amount}',
+  'Ask about': 'Temas',
+  'Asked four weeks after they paid':
+    'Preguntados cuatro semanas después de pagar',
+  'Being found': 'Darse a conocer',
+  'Being listed costs nothing': 'Publicar no cuesta nada',
+  Bookkeeping: 'Contabilidad',
+  'Both sides have to win': 'Las dos partes tienen que ganar',
+  'Building it': 'Desarrollo',
+  Chair: 'Presidencia',
+  'Chief executive': 'Dirección general',
+  'Companies connect their stock, look after our customers nearby or build something on top of {company}.':
+    'Hay empresas que conectan sus existencias, atienden a nuestros clientes cercanos o construyen algo sobre {company}.',
+  'Counted on {date}': 'Contado el {date}',
+  'Customer service': 'Atención al cliente',
+  'Customer service and checks': 'Atención al cliente y comprobaciones',
+  'Decisions belong to whoever knows most about them. Open a group to see who is in it.':
+    'Decide quien más sabe del tema. Abra un grupo para ver quién forma parte de él.',
+  Design: 'Diseño',
+  'Elected by the sellers': 'Por elección de los vendedores',
+  'Elected by the staff': 'Por elección de la plantilla',
+  'Every offer says what condition something is in, who sells it and what it costs in the end.':
+    'Cada oferta dice en qué estado está algo, quién lo vende y cuánto cuesta al final.',
+  'Everybody here spends two days a year in customer service.':
+    'Todos aquí pasan dos días al año en atención al cliente.',
+  'Fees and shipping are part of the price from the first page on.':
+    'Las comisiones y el envío forman parte del precio desde la primera página.',
+  Finance: 'Finanzas',
+  'Find something': 'Encontrar algo',
+  'For moving the money, and holding it until all is well':
+    'Por mover el dinero y guardarlo hasta que todo esté bien',
+  'For whom we are here, and how large we are':
+    'Para quién estamos y qué tamaño tenemos',
+  'Get to know us': 'Conózcanos',
+  'Good things deserve another owner': 'Las cosas buenas merecen otro dueño',
+  Group: 'Grupo',
+  'Hedda led a chain of repair shops for twenty years. The board meets six times a year and appoints the management.':
+    'Hedda dirigió durante veinte años una cadena de talleres de reparación. El consejo se reúne seis veces al año y nombra al equipo directivo.',
+  'Hide {count} below': 'Ocultar {count} por debajo',
+  Hiring: 'Contratación',
+  'How money is held, and when it is paid out':
+    'Cómo se guarda el dinero y cuándo se paga',
+  'How we got here': 'Cómo llegamos hasta aquí',
+  'How we work, and with whom': 'Cómo trabajamos y con quién',
+  'How {company} became what it is.': 'Cómo {company} llegó a ser lo que es.',
+  'In four cities': 'En cuatro ciudades',
+  'Ines sold bicycles before joining, first in a shop and later here. Every Friday morning is reserved for calls from customers.':
+    'Ines vendía bicicletas antes de incorporarse, primero en una tienda y luego aquí. Las mañanas de los viernes son para las llamadas de clientes.',
+  Investors: 'Inversores',
+  'It started with a list on a wall': 'Todo empezó con una lista en la pared',
+  'It was a used bread knife. Both sides wrote to us because they couldn’t believe it.':
+    'Fue un cuchillo de pan usado. Las dos partes nos escribieron porque no se lo creían.',
+  Jobs: 'Empleo',
+  'Jonte looks after how we hire, learn and work together, and after the four houses we do it in.':
+    'Jonte se ocupa de cómo contratamos, aprendemos y trabajamos juntos, y de las cuatro casas donde lo hacemos.',
+  Leadership: 'Dirección',
+  'Lioba works in customer service and brings to the board what goes wrong every day.':
+    'Lioba trabaja en atención al cliente y lleva al consejo lo que falla cada día.',
+  Management: 'Equipo directivo',
+  'Mirela wrote the first search of the market and still answers when it is down. Leads 140 people who build and run everything.':
+    'Mirela escribió el primer buscador del mercado y sigue respondiendo cuando falla. Dirige a 140 personas que lo construyen y mantienen todo.',
+  'Money and planning': 'Dinero y planificación',
+  'News, pictures and somebody who picks up the phone':
+    'Noticias, imágenes y alguien que atiende el teléfono',
+  'of buyers would buy here again':
+    'de los compradores volverían a comprar aquí',
+  'of us work on it': 'personas trabajamos en ello',
+  Offices: 'Oficinas',
+  'One million trades': 'Un millón de ventas',
+  'One person who knows you': 'Una persona que le conoce',
+  'Open jobs, and what a week looks like':
+    'Puestos abiertos y cómo es una semana',
+  'Our history': 'Nuestra historia',
+  'Payment provider': 'Proveedor de pagos',
+  Payments: 'Pagos',
+  'People and places': 'Personas y lugares',
+  'people and shops sell here': 'personas y tiendas venden aquí',
+  'People who help': 'Personas que ayudan',
+  'People you can ask': 'Personas a las que puede preguntar',
+  'Product and technology': 'Producto y tecnología',
+  'Refunds we pay ourselves': 'Reembolsos que pagamos nosotros',
+  'Reports, dates and the share': 'Informes, fechas y la acción',
+  Responsibility: 'Responsabilidad',
+  'Samir sells restored radios and speaks for everybody who sells here. A change of the fees needs this vote.':
+    'Samir vende radios restauradas y habla por todos los que venden aquí. Sin este voto no cambian las comisiones.',
+  Security: 'Seguridad',
+  Sellers: 'Vendedores',
+  'Sellers get a say': 'Los vendedores tienen voz',
+  'Show {count} below': 'Mostrar {count} por debajo',
+  'Since you opened this page, about {count} more found a new owner.':
+    'Desde que abrió esta página, unas {count} más han encontrado dueño.',
+  'since {year}': 'desde {year}',
+  'Six neighbours pinned up what they no longer needed. After a month there was more demand than wall.':
+    'Seis vecinos colgaron lo que ya no necesitaban. Al cabo de un mes había más demanda que pared.',
+  'So that sellers have buyers': 'Para que los vendedores tengan compradores',
+  'So we do this': 'Por eso hacemos esto',
+  'Software, servers and design': 'Software, servidores y diseño',
+  'Sold and not sent back, since the first day':
+    'Vendidas y no devueltas, desde el primer día',
+  'Start selling': 'Empezar a vender',
+  Strategy: 'Estrategia',
+  'Supervisory board': 'Consejo de supervisión',
+  'The best thing is often the one that exists already.':
+    'Lo mejor suele ser lo que ya existe.',
+  'The company': 'La empresa',
+  'The first version was built in eleven evenings. It could show forty things, and forgot them every night.':
+    'La primera versión se hizo en once tardes. Podía mostrar cuarenta cosas y las olvidaba cada noche.',
+  'The list goes online': 'La lista pasa a internet',
+  'The price is the price': 'El precio es el precio',
+  'The seller': 'El vendedor',
+  'The shortest way to the right person':
+    'El camino más corto a la persona adecuada',
+  'things found another owner': 'cosas han encontrado otro dueño',
+  'Tobiah makes sure that money we hold for others is never money we use. Before that: ten years of checking the books of cooperatives.':
+    'Tobiah se asegura de que nunca usemos el dinero que guardamos para otros. Antes: diez años revisando las cuentas de cooperativas.',
+  'Too many trades went wrong. We stopped taking new sellers for five months and learned to hold the money until both sides are happy.':
+    'Demasiadas ventas salieron mal. Dejamos de admitir vendedores durante cinco meses y aprendimos a guardar el dinero hasta que ambas partes están contentas.',
+  'Twelve sellers, elected by the others, can stop a change of the fees. They have done it once.':
+    'Doce vendedores, elegidos por los demás, pueden frenar un cambio de comisiones. Lo han hecho una vez.',
+  'Used is good': 'Lo usado es bueno',
+  'We are 380 people in four cities, and we still answer the phone.':
+    'Somos 380 personas en cuatro ciudades y seguimos atendiendo el teléfono.',
+  'We earn something when a trade works out, and nothing when it doesn’t. Move the price to see who gets what.':
+    'Ganamos algo cuando una venta sale bien y nada cuando no. Mueva el precio para ver cuánto recibe cada uno.',
+  'We grow with the people around us': 'Crecemos con quienes nos rodean',
+  'We help to check, repair and describe what had an owner before.':
+    'Ayudamos a revisar, reparar y describir lo que ya tuvo dueño.',
+  'We hold your payment until it arrived': 'Guardamos su pago hasta que llegue',
+  'We learned that people trust each other in the same way everywhere, and trust companies in very different ways.':
+    'Aprendimos que las personas confían unas en otras igual en todas partes, pero en las empresas de formas muy distintas.',
+  'We like things that had a life before':
+    'Nos gustan las cosas que ya han vivido',
+  'We nearly closed': 'Casi cerramos',
+  'We never hide the phone number.': 'Nunca escondemos el número de teléfono.',
+  'We never invent a countdown or the last one in stock.':
+    'Nunca inventamos una cuenta atrás ni una última unidad.',
+  'We never rank new things higher because they earn us more.':
+    'Nunca ponemos lo nuevo más arriba porque nos dé más dinero.',
+  'We never tell one side what the other one is ready to pay.':
+    'Nunca le decimos a una parte cuánto está dispuesta a pagar la otra.',
+  'We show buyers and sellers the same numbers, also what we earn.':
+    'Mostramos a compradores y vendedores las mismas cifras, también lo que ganamos.',
+  'We suggest a price from what similar things sold for. You decide whether you follow it.':
+    'Le proponemos un precio según lo que costaron cosas parecidas. Usted decide si lo sigue.',
+  'We take our share only when it sells':
+    'Solo cobramos nuestra parte si se vende',
+  'What do you want to do?': '¿Qué quiere hacer?',
+  'What every number in our reports means':
+    'Qué significa cada cifra de nuestros informes',
+  'What is fair when something went wrong, without asking':
+    'Qué es justo cuando algo salió mal, sin consultar',
+  'What isn’t as described goes back':
+    'Lo que no es como se describe se devuelve',
+  'What people find first, never for money':
+    'Qué se encuentra primero, nunca por dinero',
+  'What somebody sees first is what they pay in the end.':
+    'Lo que alguien ve al principio es lo que paga al final.',
+  'What we believe in, and how we earn our money':
+    'En qué creemos y cómo ganamos dinero',
+  'What we build, and when it is good enough':
+    'Qué construimos y cuándo es lo bastante bueno',
+  'What we can afford': 'Qué nos podemos permitir',
+  'What we do': 'Qué hacemos',
+  'What we hold ourselves to': 'A qué nos comprometemos',
+  'What we keep': 'Lo que nos queda',
+  'What we use, what we save and what we still owe':
+    'Qué gastamos, qué ahorramos y qué nos queda pendiente',
+  'What went wrong': 'Lo que salió mal',
+  'What worked, what didn’t, and what we learned from it.':
+    'Lo que salió bien, lo que no y lo que aprendimos.',
+  'What {company} believes in, and where every part of a price goes.':
+    'En qué cree {company} y adónde va cada parte de un precio.',
+  'What {company} does, how large it is and where to find out more.':
+    'Qué hace {company}, qué tamaño tiene y dónde saber más.',
+  'When something goes wrong, people want to talk to somebody who can decide.':
+    'Cuando algo sale mal, se quiere hablar con alguien que pueda decidir.',
+  'When something has to be switched off, at any hour':
+    'Cuándo hay que apagar algo, a cualquier hora',
+  'Where we go, and what we don’t do': 'Hacia dónde vamos y qué no hacemos',
+  'Where your money goes': 'Adónde va su dinero',
+  'Whether everybody can use it': 'Si todo el mundo puede usarlo',
+  'Who decides what': 'Quién decide qué',
+  'Who joins us, together with the team':
+    'Quién se incorpora, junto con el equipo',
+  'Who leads the company, and whether the fees may change':
+    'Quién dirige la empresa y si pueden cambiar las comisiones',
+  'Who leads us': 'Quién nos dirige',
+  'Who leads {company}': 'Quién dirige {company}',
+  'Who leads {company}, and who decides what.':
+    'Quién dirige {company} y quién decide qué.',
+  'Who leads {company}, who watches over them, and who decides what.':
+    'Quién dirige {company}, quién lo supervisa y quién decide qué.',
+  'Who we are': 'Quiénes somos',
+  'With at least one sale in the last twelve months':
+    'Con al menos una venta en los últimos doce meses',
+  'Work here': 'Trabajar aquí',
+  'Work with us': 'Colaborar con nosotros',
+  'You can ask before you decide': 'Puede preguntar antes de decidir',
+  'You see what it is before you pay for it': 'Sabe lo que es antes de pagarlo',
+  'Your money arrives within three working days':
+    'Su dinero llega en tres días laborables',
+  '{company} brings together people who have something and people who are looking for it.':
+    '{company} reúne a quienes tienen algo con quienes lo buscan.',
+  '{company} exists because somebody always needs what somebody else no longer does. We make sure that both of them are glad about it.':
+    '{company} existe porque siempre hay alguien que necesita lo que otra persona ya no usa. Nos ocupamos de que las dos se alegren.',
+  '{company} in numbers': '{company} en cifras',
+};
