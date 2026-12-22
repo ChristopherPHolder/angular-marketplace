@@ -1680,7 +1680,7 @@
           "pages": ["theme editor", "theme gallery"],
           "widgets": ["theme preview"],
           "uses": ["markets"],
-          "needs": ["configuration", "theming"],
+          "needs": ["configuration", "theming", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -1713,7 +1713,7 @@
           "pages": ["listing types", "attributes", "categories"],
           "widgets": ["attribute preview"],
           "uses": ["markets"],
-          "needs": ["configuration", "catalog"],
+          "needs": ["configuration", "catalog", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["category"]
         },
@@ -1722,7 +1722,7 @@
           "pages": ["menus", "menu editor"],
           "widgets": [],
           "uses": ["markets"],
-          "needs": ["configuration"],
+          "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market", "category"]
         },
@@ -1738,7 +1738,7 @@
           "pages": ["texts", "translations"],
           "widgets": ["missing translations"],
           "uses": ["markets"],
-          "needs": ["configuration"],
+          "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -1761,7 +1761,7 @@
           "pages": ["notification rules", "rule editor"],
           "widgets": [],
           "uses": ["markets"],
-          "needs": ["configuration"],
+          "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["notification"]
         },
@@ -1777,7 +1777,7 @@
           "pages": ["experiments", "experiment", "feature flags"],
           "widgets": ["experiment result"],
           "uses": ["audience-rules", "markets"],
-          "needs": ["configuration"],
+          "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -1786,7 +1786,7 @@
           "pages": ["ways to sell", "fees and limits", "sale steps"],
           "widgets": [],
           "uses": ["markets"],
-          "needs": ["configuration"],
+          "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market", "price"],
           "core": ["processes"]
@@ -1803,7 +1803,7 @@
           "pages": ["changes", "publish"],
           "widgets": ["unpublished changes"],
           "uses": ["markets"],
-          "needs": ["configuration"],
+          "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -1831,7 +1831,7 @@
           "pages": ["modules", "module settings"],
           "widgets": ["module status"],
           "uses": ["markets"],
-          "needs": ["configuration"],
+          "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -1840,7 +1840,7 @@
           "pages": ["terms by country", "required notices"],
           "widgets": [],
           "uses": ["markets"],
-          "needs": ["configuration"],
+          "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -1849,7 +1849,7 @@
           "pages": ["web addresses"],
           "widgets": [],
           "uses": ["markets"],
-          "needs": ["configuration"],
+          "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -1858,7 +1858,7 @@
           "pages": ["presets", "preset editor"],
           "widgets": ["preset preview"],
           "uses": ["themes", "layouts", "interactions"],
-          "needs": ["configuration", "theming"],
+          "needs": ["configuration", "theming", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -1867,7 +1867,7 @@
           "pages": ["interaction settings"],
           "widgets": ["interaction preview"],
           "uses": ["markets"],
-          "needs": ["configuration"],
+          "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market"]
         }
