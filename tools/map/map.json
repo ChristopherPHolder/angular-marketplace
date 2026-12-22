@@ -3947,8 +3947,7 @@
     },
     {
       "name": "address",
-      "uses": [],
-      "labelOnly": true
+      "uses": []
     },
     {
       "name": "price",
@@ -3989,6 +3988,8 @@
       "views": [
         "row",
         "tile",
+        "horizontal card",
+        "detailed card",
         "minimal card",
         "overlay card",
         "comparison card",
@@ -4026,7 +4027,8 @@
     },
     {
       "name": "bid",
-      "uses": ["listing", "user", "price"]
+      "uses": ["listing", "user", "price"],
+      "views": ["row"]
     },
     {
       "name": "order",
