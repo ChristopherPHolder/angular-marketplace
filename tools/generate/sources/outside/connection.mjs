@@ -2,9 +2,10 @@
 import { pascal } from '../../names.mjs';
 import { formatsFile } from './formats.mjs';
 import { bookFile, recordsFile } from './records.mjs';
+import { DEMO_KEY, standInFile } from './stand-in.mjs';
 
 export function connectionFiles(system) {
-  const { name, what, dialect, resources = [], extra = {} } = system;
+  const { name, what, resources, extra = {} } = system;
   const Name = pascal(name);
   const records = resources.map((resource) => ({ resource, ...recordsFile(system, resource) }));
   const writable = records.filter(({ cannotMake }) => !cannotMake);
@@ -43,7 +44,7 @@ ${writable.map(({ resource: { path, record } }) => `  readonly ${/^\w+$/.test(pa
 }
 `;
   files[`lib/${name}-account.ts`] = accountFile(system, Name, writable.length > 0);
-  files[`lib/${name}-in-memory.ts`] = memoryFile(system, Name, records, importsOf);
+  files[`lib/${name}-in-memory.ts`] = standInFile(system, records, importsOf);
   files[`lib/create-${name}-connection.ts`] = createFile(system, Name);
   files[`lib/create-${name}-connection.spec.ts`] = specFile(system, Name, records);
   files['index.ts'] = `export * from './lib/create-${name}-connection';
@@ -52,11 +53,9 @@ export * from './lib/${name}-records';
 export * from './lib/formats';
 ${resources.map(({ path, record }) => `export type { ${record}${writable.some((one) => one.resource.path === path) ? `, ${record}Input` : ''} } from './lib/${path}';`).join('\n')}
 ${extra.index ?? ''}`;
-  void dialect;
   return { ...files, ...extra.files };
 }
 
-const DEMO_KEY = 'demo-key';
 /** Their answer to something they refuse, as a test writes it down. */
 const refused = (code) =>
   code
@@ -65,8 +64,9 @@ const refused = (code) =>
     .replace(/: status\b/, ': 400')
     .replace(/([{,]\s*)status(?=\s*[,}])/, '$1status: 400');
 
-function accountFile({ name, what, dialect }, Name, canWrite) {
-  const { address, headers, all, oneType = 'T', onePath = '', wrap = 'input', change = 'PUT', waitFor, problemType, problem, members = '', top = '', fields = '', path = '`/${this.market}/${resource}${id ? `/${encodeURIComponent(id)}` : \'\'}`', beforeAsk = '', body = 'JSON.stringify(body)', contentType = 'application/json', retry = '', checkOk = 'response.ok', imports = '' } = dialect;
+function accountFile({ name, what, dialect, resources = [] }, Name, canWrite) {
+  const { address, headers, all, oneType = 'T', onePath = '', wrap = 'input', change = 'PUT', waitFor, problemType, problem, members = '', top = '', fields = '', path = '`/${this.market}/${resource}${id ? `/${encodeURIComponent(id)}` : \'\'}`', beforeAsk = '', body = 'JSON.stringify(body)', contentType = 'application/json', retry = '', checkOk = 'response.ok', imports = '', once = false, one } = dialect;
+  const canRemove = resources.some(({ cannot = [] }) => !cannot.includes('remove'));
   const typeOne = (type) => oneType.replace(/\bT\b/, type);
   return `import { ApiError } from '@marketplace/core/api/util';
 import type { ${canWrite ? `${Name}Inputs, ` : ''}${Name}Records, ${Name}Resource } from './${name}-records';
@@ -101,11 +101,14 @@ export class ${Name}Account {
   }
 
   async one<R extends ${Name}Resource>(resource: R, id: string): Promise<${Name}Records[R] | undefined> {
-    try {
+    ${
+      one ??
+      `try {
       return await this.read<R>(await this.send('GET', this.path(resource, id)));
     } catch (error) {
       if (error instanceof ApiError && error.isMissing) return undefined;
       throw error;
+    }`
     }
   }
 ${
@@ -119,27 +122,37 @@ ${
     return this.read<R>(await this.send('${change}', this.path(resource, id), ${wrap}));
   }
 
-  async remove(resource: keyof ${Name}Inputs, id: string): Promise<void> {
+${
+        canRemove
+          ? `  async remove(resource: keyof ${Name}Inputs, id: string): Promise<void> {
     await this.send('DELETE', this.path(resource, id));
   }
 `
+          : ''
+      }`
     : ''
 }
   ${members}
 
-  private path(resource: ${Name}Resource, id?: string): string {
+  private path(resource: ${Name}Resource${one ? '' : ', id?: string'}): string {
     return ${path};
   }
-
+${
+  one
+    ? ''
+    : `
   private async read<R extends ${Name}Resource>(response: Response): Promise<${Name}Records[R]> {
     const answer = (await response.json()) as ${typeOne(`${Name}Records[R]`)};
     return answer${onePath};
   }
-
+`
+}
   /** Waits when they ask for it, and tells what went wrong in our terms. */
   private async send(method: string, path: string, body?: unknown): Promise<Response> {
+    ${once ? `// The same for every attempt, so nobody pays twice.
+    const once = crypto.randomUUID();` : ''}
     for (let attempt = 1; ; attempt++) {
-      const response = await this.ask(method, path, body);
+      const response = await this.ask(method, path, body${once ? ', once' : ''});
       if (${checkOk}) return response;
       ${retry}
       if (response.status === 429 && attempt < ATTEMPTS) {
@@ -151,14 +164,18 @@ ${
     }
   }
 
-  private async ask(method: string, path: string, body?: unknown): Promise<Response> {
+  private async ask(method: string, path: string, body${once ? ': unknown, once: string' : '?: unknown'}): Promise<Response> {
     ${beforeAsk}
+    return this.reachOut(path, {
+      method,
+      headers: { ${headers}${contentType ? `, ...(body !== undefined && { 'Content-Type': '${contentType}' })` : ''} },
+      ...(body !== undefined && { body: ${body} }),
+    });
+  }
+
+  private async reachOut(path: string, init: RequestInit): Promise<Response> {
     try {
-      return await this.reach.fetch(ADDRESS + path, {
-        method,
-        headers: { ${headers}${contentType ? `, ...(body !== undefined && { 'Content-Type': '${contentType}' })` : ''} },
-        ...(body !== undefined && { body: ${body} }),
-      });
+      return await this.reach.fetch(ADDRESS + path, init);
     } catch {
       throw new ApiError(0, '${what[0].toUpperCase() + what.slice(1)} doesn’t answer');
     }
@@ -170,115 +187,6 @@ function ourStatus(status: number): number {
   if (status === 401 || status === 403 || status >= 500) return 502;
   if (status === 429) return 503;
   return status === 400 ? 422 : status;
-}
-`;
-}
-
-function memoryFile({ name, what, dialect }, Name, records, importsOf) {
-  const { address, allowed, refusal, page, wrapOne = 'row', unwrap = 'body', change = 'PUT', routes = '', helpers = '', memoryImports = '', readBody = '(await request.json()) as unknown', parse } = dialect;
-  const base = new URL(address).pathname.replace(/\/$/, '');
-  const cases = records.map(({ resource: { path, record, prefix = '' }, cannotMake, readsBook }) =>
-    `'${path}': { prefix: '${prefix}', first: first${pascal(path)}${cannotMake ? '' : `, fresh: (input, id${readsBook ? ', book' : ''}) => new${record}(input as ${record}Input, id${readsBook ? ', book' : ''})`} }`,
-  );
-  return `import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-import { Book, openBook } from './book';
-${importsOf(({ resource, cannotMake }) => [`first${pascal(resource.path)}`, ...(cannotMake ? [] : [`${resource.record}Input`, `new${resource.record}`])]).replace(/, (\w+Input)/g, ', type $1')}
-${memoryImports}
-
-interface Row {
-  readonly id: string;
-}
-interface Kind {
-  /** What their ids start with. */
-  readonly prefix: string;
-  readonly first: (book: Book) => readonly Row[];
-  readonly fresh?: (input: unknown, id: string, book: Book) => Row;
-}
-const KINDS: Readonly<Record<string, Kind>> = {
-  ${cases.join(',\n  ')},
-};
-
-interface Shelf {
-  readonly book: Book;
-  readonly rows: Map<string, Map<string, Row>>;
-}
-
-export const DEMO_KEY = '${DEMO_KEY}';
-${helpers}
-
-/**
- * Stands in for ${what} as long as a client has none: answers the same requests
- * in the same way, from memory.
- */
-export class ${Name}InMemory {
-  private readonly shelves = new Map<string, Shelf>();
-  ${dialect.memoryFields ?? ''}
-
-  constructor(private readonly now: () => Date) {}
-
-  /** Fills in what the market sells. Asking twice changes nothing. */
-  open(market: MarketConfiguration): void {
-    if (this.shelves.has(market.market)) return;
-    this.shelves.set(market.market, { book: openBook(market, this.now()), rows: new Map() });
-  }
-
-  readonly fetch: typeof globalThis.fetch = async (input, init) => {
-    const request = new Request(input, init);
-    const url = new URL(request.url);
-    const [market = '', resource = '', id] = url.pathname
-      .slice(${base.length + 1})
-      .split('/')
-      .map(decodeURIComponent);
-    ${routes.includes('BEFORE_AUTH') ? routes.split('BEFORE_AUTH')[0] : ''}
-    const isKnown = ${allowed};
-    if (!isKnown) return refuse(401, 'This key is not known');
-    const shelf = this.shelves.get(market);
-    ${routes.includes('BEFORE_AUTH') ? routes.split('BEFORE_AUTH')[1] : routes}
-    const kind = KINDS[resource];
-    if (!shelf || !kind) return refuse(404, 'There is nothing here');
-    const rows = this.rowsOf(shelf, resource, kind);
-
-    if (!id) {
-      if (request.method === 'GET') return page([...rows.values()], url);
-      if (!kind.fresh) return refuse(405, 'This can only be read');
-      const body = ${readBody};
-      let number = rows.size + 1;
-      while (rows.has(kind.prefix + number)) number++;
-      const row = kind.fresh(${unwrap}, kind.prefix + number, shelf.book);
-      rows.set(row.id, row);
-      return Response.json(${wrapOne}, { status: 201 });
-    }
-    const row = rows.get(id);
-    if (!row) return refuse(404, \`There is no \${id}\`);
-    if (request.method === 'GET') return Response.json(${wrapOne});
-    if (!kind.fresh) return refuse(405, 'This can only be read');
-    if (request.method === 'DELETE') {
-      rows.delete(id);
-      return new Response(null, { status: 204 });
-    }
-    const body = ${readBody};
-    const changed = { ...row, ...(${unwrap} as object) };
-    rows.set(id, changed);
-    return Response.json(${wrapOne.replace(/\brow\b/, 'changed')});
-  };
-
-  private rowsOf({ book, rows }: Shelf, resource: string, kind: Kind): Map<string, Row> {
-    let known = rows.get(resource);
-    if (!known) {
-      known = new Map(kind.first(book).map((row) => [row.id, row]));
-      rows.set(resource, known);
-    }
-    return known;
-  }
-}
-
-/** One page of a list, the way they cut it. */
-function page(rows: readonly Row[], url: URL): Response {
-  ${page}
-}
-
-function refuse(status: number, message: string): Response {
-  return Response.json(${refusal}, { status });
 }
 `;
 }
@@ -344,7 +252,7 @@ const mentions = (records) =>
   );
 
 function specFile({ name, dialect, resources, tests = '' }, Name, records) {
-  const { emptyPage, sentHeaders, busyHeaders, waited, refusalSample, before = '' } = dialect;
+  const { emptyPage, sentHeaders, busyHeaders = '{}', busy, waited, refusalSample, refused: refusedAnswer, before = '', testAnswer = '' } = dialect;
   const [first] = resources;
   const biggest = resources.find(({ big }) => big) ?? first;
   return `import { mergeConfiguration } from '@marketplace/core/configuration/util';
@@ -382,14 +290,14 @@ describe(create${Name}Connection, () => {
   });
 
   it('waits as long as they ask for, and tries again', async () => {
-    const { account, waits } = setup(new Response('{}', { status: 429, headers: ${busyHeaders ?? '{}'} }), ${emptyPage});
+    const { account, waits } = setup(${busy ?? `new Response('{}', { status: 429, headers: ${busyHeaders} })`}, ${emptyPage});
 
     expect(await account.all('${first.path}')).toEqual([]);
     expect(waits).toEqual([${waited}]);
   });
 
   it('passes on why they refused', async () => {
-    const { account } = setup(Response.json(${refusalSample ?? refused(dialect.refusal)}, { status: 400 }));
+    const { account } = setup(${refusedAnswer ?? `Response.json(${refusalSample ?? refused(dialect.refusal)}, { status: 400 })`});
 
     await expect(account.all('${first.path}')).rejects.toMatchObject({ status: 422, message: 'Not today' });
   });
@@ -425,6 +333,7 @@ function setup(...answers: Response[]) {
   ${before}
   const connection = create${Name}Connection({
     fetch: async (input, init) => {
+      ${testAnswer}
       requests.push(new Request(input, init));
       return answers.shift() ?? new Response(null, { status: 500 });
     },
