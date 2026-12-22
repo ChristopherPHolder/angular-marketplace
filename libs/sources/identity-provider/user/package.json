@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/sources/identity-provider/user",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/entities/user/contract": "0.0.1",
+    "@marketplace/entities/user/model": "0.0.1",
+    "@marketplace/sources/identity-provider/connection": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

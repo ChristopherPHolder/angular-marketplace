@@ -1671,6 +1671,15 @@
       "@marketplace/sources/finance-provider/quote": [
         "./libs/sources/finance-provider/quote/src/index.ts"
       ],
+      "@marketplace/sources/identity-provider/authentication": [
+        "./libs/sources/identity-provider/authentication/src/index.ts"
+      ],
+      "@marketplace/sources/identity-provider/connection": [
+        "./libs/sources/identity-provider/connection/src/index.ts"
+      ],
+      "@marketplace/sources/identity-provider/user": [
+        "./libs/sources/identity-provider/user/src/index.ts"
+      ],
       "@marketplace/sources/made-up/world": [
         "./libs/sources/made-up/world/src/index.ts"
       ],
