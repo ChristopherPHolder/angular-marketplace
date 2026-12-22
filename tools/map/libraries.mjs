@@ -894,6 +894,7 @@ function addBasics({ name }, add) {
   ]);
   add(at('testing'), 'area', 'testing', [
     at('data-access'),
+    listing('model'),
     listing('testing'),
     ...core('configuration/testing', 'configuration/util', 'widgets/util'),
   ]);
