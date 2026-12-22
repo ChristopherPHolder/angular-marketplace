@@ -8,7 +8,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { demoEntityFiles } from './demo.mjs';
-import { kitAttributesFile } from './kit-attributes.mjs';
 import { peopleFile } from './people.mjs';
 import { outsideFiles } from './outside.mjs';
 
@@ -16,7 +15,6 @@ export async function filesFor({ path }, { map }) {
   const [, source, thing] = path.split('/');
   const files = written(source, thing);
   if (path === 'sources/made-up/world') {
-    files['lib/kit-attributes.ts'] = await kitAttributesFile();
     files['lib/accounts.ts'] = peopleFile(map);
   }
   const isEntity = map.entities.some(({ name }) => name === thing);
@@ -34,9 +32,12 @@ function written(source, thing) {
   const folder = fileURLToPath(new URL(`./code/${source}/${thing}`, import.meta.url));
   if (!existsSync(folder)) return {};
   return Object.fromEntries(
-    readdirSync(folder).map((file) => {
+    textsBelow(folder).map((file) => {
       const name = file.replace(/\.txt$/, '');
       return [name === 'index.ts' ? name : `lib/${name}`, readFileSync(`${folder}/${file}`, 'utf8')];
     }),
   );
 }
+
+const textsBelow = (folder) =>
+  readdirSync(folder, { recursive: true }).filter((file) => file.endsWith('.txt'));

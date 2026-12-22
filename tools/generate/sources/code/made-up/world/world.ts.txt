@@ -1,18 +1,35 @@
 import type { AttributeDefinition } from '@marketplace/core/catalog/util';
-import type { ListingType, MarketConfiguration } from '@marketplace/core/configuration/util';
+import type {
+  ListingType,
+  MarketConfiguration,
+} from '@marketplace/core/configuration/util';
 import type { Picture } from '@marketplace/core/media/util';
 import type { Money } from '@marketplace/toolkit/money';
 import { draw } from './artwork';
 import { attributeValue } from './attribute-values';
 import { Chance } from './chance';
-import { CompanyKind, CompanyWorld, isCompanyKind, makeCompany } from './company';
+import {
+  CompanyKind,
+  CompanyWorld,
+  isCompanyKind,
+  makeCompany,
+} from './company';
 import { describe } from './descriptions';
 import { MADE_UP_FORMS, formAbout } from './form-about';
+import { examplesOf } from './examples/examples-of';
 import { Goods, Per, goodsOf, roundPrice } from './goods';
-import { KIT_ATTRIBUTES, KitAttribute } from './kit-attributes';
 import { InEveryLanguage, Language, languageOf } from './languages';
 import { exampleValue, fits, shownValue } from './shown-attributes';
-import { BRANDS, CITIES, City, MODELS, personName, shopName, streetName } from './made-up-names';
+import {
+  BRANDS,
+  CITIES,
+  City,
+  MODELS,
+  personName,
+  shopName,
+  streetName,
+} from './made-up-names';
+import { SAID_ANYWHERE } from './said-anywhere';
 import { titleOf } from './titles';
 import { VenueKind, VenueWorld, makeVenues } from './venues';
 import { versionsOf } from './versions';
@@ -51,9 +68,22 @@ export interface WorldCategory {
   readonly type: string;
   readonly goods: Goods;
 }
-export type SaleMode = 'fixed-price' | 'offers' | 'auction' | 'rental' | 'booking' | 'contact';
+export type SaleMode =
+  | 'fixed-price'
+  | 'offers'
+  | 'auction'
+  | 'rental'
+  | 'booking'
+  | 'contact';
 export type WorldStatus =
-  | 'draft' | 'review' | 'live' | 'reserved' | 'paused' | 'sold' | 'expired' | 'rejected';
+  | 'draft'
+  | 'review'
+  | 'live'
+  | 'reserved'
+  | 'paused'
+  | 'sold'
+  | 'expired'
+  | 'rejected';
 export interface WorldListing {
   readonly id: string;
   readonly type: string;
@@ -78,13 +108,24 @@ export interface WorldOrder {
   readonly number: string;
   readonly buyerId: string;
   readonly sellerId: string;
-  readonly lines: readonly { readonly listing: WorldListing; readonly quantity: number }[];
+  readonly lines: readonly {
+    readonly listing: WorldListing;
+    readonly quantity: number;
+  }[];
   readonly subtotal: Money;
   readonly delivery: Money;
   readonly tax: Money;
   readonly total: Money;
   readonly addressId: string;
-  readonly status: 'placed' | 'paid' | 'preparing' | 'ready' | 'shipped' | 'delivered' | 'returned' | 'cancelled';
+  readonly status:
+    | 'placed'
+    | 'paid'
+    | 'preparing'
+    | 'ready'
+    | 'shipped'
+    | 'delivered'
+    | 'returned'
+    | 'cancelled';
   readonly placedAt: string;
 }
 interface NamedThing {
@@ -117,18 +158,52 @@ export interface World {
   nameOf(kind: WorldKind, id: string): string | undefined;
 }
 export type WorldKind =
-  | 'user' | 'address' | 'seller' | 'category' | 'listing' | 'order' | 'client'
-  | 'market' | 'promotion' | 'conversation' | 'form' | CompanyKind | VenueKind;
+  | 'user'
+  | 'address'
+  | 'seller'
+  | 'category'
+  | 'listing'
+  | 'order'
+  | 'client'
+  | 'market'
+  | 'promotion'
+  | 'conversation'
+  | 'form'
+  | CompanyKind
+  | VenueKind;
 
 const DAY = 86_400_000;
 const FALLBACK: ListingType = { label: 'Item', attributes: [] };
-const PICTURE: InEveryLanguage<string> = { en: 'picture', de: 'Bild', es: 'foto' };
+const PICTURE: InEveryLanguage<string> = {
+  en: 'picture',
+  de: 'Bild',
+  es: 'foto',
+};
 const SUBJECTS = [
-  'Is it still available?', 'Picking it up on Friday', 'A question about the size',
-  'Can you hold it for me?', 'Thank you!', 'Where is my parcel?', 'More pictures, please',
+  'Is it still available?',
+  'Picking it up on Friday',
+  'A question about the size',
+  'Can you hold it for me?',
+  'Thank you!',
+  'Where is my parcel?',
+  'More pictures, please',
 ];
-const OFFERS = ['Welcome', 'Spring clean', 'Free delivery week', 'Second one half price', 'Early birds', 'Thank you'];
-const COMPANIES = ['Alder Group', 'Fennwick Trade', 'Lumenary Media', 'Oskelund Haus', 'Tarnwick Motors', 'Velmora Retail'];
+const OFFERS = [
+  'Welcome',
+  'Spring clean',
+  'Free delivery week',
+  'Second one half price',
+  'Early birds',
+  'Thank you',
+];
+const COMPANIES = [
+  'Alder Group',
+  'Fennwick Trade',
+  'Lumenary Media',
+  'Oskelund Haus',
+  'Tarnwick Motors',
+  'Velmora Retail',
+];
 
 const idOf = (number: number) => `demo:${number}`;
 const count = <T>(length: number, make: (number: number) => T): readonly T[] =>
@@ -138,19 +213,32 @@ const numbered = (names: readonly string[], number: number) => {
   const round = Math.floor((number - 1) / names.length);
   return names[(number - 1) % names.length] + (round ? ` ${round + 1}` : '');
 };
-const slug = (text: string) => text.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '');
+const slug = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\d]+/gu, '-')
+    .replace(/^-|-$/g, '');
 
 /** Everything that exists on the first day of the demo. The same market always gets the same. */
 export function makeWorld(market: MarketConfiguration, now: Date): World {
-  const chanceFor = (what: string) => new Chance(`${market.market}/world/${what}`);
+  const chanceFor = (what: string) =>
+    new Chance(`${market.market}/world/${what}`);
   const language = languageOf(market.language);
   const people = makePeople();
   const sellers = makeSellers(people);
   const categories = makeCategories(market);
-  const listings = makeListings(market, now, { sellers, categories }, chanceFor('listings'), 180);
+  const listings = makeListings(
+    market,
+    now,
+    { sellers, categories },
+    chanceFor('listings'),
+    180,
+  );
   const somebody = (chance: Chance) =>
     // The first is who most people sign in as, the next two sell and moderate.
-    chance.happens(0.2) ? people[0] : people[chance.between(3, people.length - 1)];
+    chance.happens(0.2)
+      ? people[0]
+      : people[chance.between(3, people.length - 1)];
   const world = {
     language,
     people,
@@ -158,19 +246,46 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
     categories,
     listings,
     addresses: makeAddresses(people, language),
-    orders: makeOrders(market, now, { people, sellers, listings, somebody }, chanceFor('orders')),
-    clients: count(60, (number) => ({ id: idOf(number), name: numbered(COMPANIES, number) })),
+    orders: makeOrders(
+      market,
+      now,
+      { people, sellers, listings, somebody },
+      chanceFor('orders'),
+    ),
+    clients: count(60, (number) => ({
+      id: idOf(number),
+      name: numbered(COMPANIES, number),
+    })),
     markets: count(60, (number) => ({
       id: idOf(number),
-      name: number === 1 ? market.name || 'This market' : `${COMPANIES[number % COMPANIES.length].split(' ')[0]} ${CITIES[number % CITIES.length].name}${number > 24 ? ` ${Math.ceil(number / 24)}` : ''}`,
+      name:
+        number === 1
+          ? market.name || 'This market'
+          : `${COMPANIES[number % COMPANIES.length].split(' ')[0]} ${CITIES[number % CITIES.length].name}${number > 24 ? ` ${Math.ceil(number / 24)}` : ''}`,
     })),
-    promotions: count(60, (number) => ({ id: idOf(number), name: numbered(OFFERS, number) })),
-    conversations: count(80, (number) => ({ id: idOf(number), name: SUBJECTS[number % SUBJECTS.length] })),
-    forms: count(MADE_UP_FORMS, (number) => ({ id: idOf(number), name: formAbout(language, number - 1).name })),
+    promotions: count(60, (number) => ({
+      id: idOf(number),
+      name: numbered(OFFERS, number),
+    })),
+    conversations: count(80, (number) => ({
+      id: idOf(number),
+      name: SUBJECTS[number % SUBJECTS.length],
+    })),
+    forms: count(MADE_UP_FORMS, (number) => ({
+      id: idOf(number),
+      name: formAbout(language, number - 1).name,
+    })),
   };
-  const names: Readonly<Partial<Record<WorldKind, ReadonlyMap<string, string>>>> = {
+  const names: Readonly<
+    Partial<Record<WorldKind, ReadonlyMap<string, string>>>
+  > = {
     user: named(people),
-    address: new Map(world.addresses.map(({ id, street, city }) => [id, `${street}, ${city.name}`])),
+    address: new Map(
+      world.addresses.map(({ id, street, city }) => [
+        id,
+        `${street}, ${city.name}`,
+      ]),
+    ),
     seller: named(sellers),
     category: named(categories),
     listing: new Map(listings.map(({ id, title }) => [id, title])),
@@ -184,7 +299,8 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
   let company: CompanyWorld | undefined;
   const behindTheShop = () => (company ??= makeCompany(world, market.market));
   let venues: VenueWorld | undefined;
-  const halls = () => (venues ??= makeVenues(people, market.market, market.currency, now));
+  const halls = () =>
+    (venues ??= makeVenues(people, market.market, market.currency, now));
   return {
     ...world,
     somebody,
@@ -198,12 +314,15 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
       const whole = id.includes(':') ? id : `demo:${id}`;
       const known = names[kind];
       if (known) return known.get(whole);
-      return isCompanyKind(kind) ? behindTheShop().nameOf(kind, whole) : halls().nameOf(kind as VenueKind, whole);
+      return isCompanyKind(kind)
+        ? behindTheShop().nameOf(kind, whole)
+        : halls().nameOf(kind as VenueKind, whole);
     },
   };
 }
 
-const named = (things: readonly NamedThing[]) => new Map(things.map(({ id, name }) => [id, name]));
+const named = (things: readonly NamedThing[]) =>
+  new Map(things.map(({ id, name }) => [id, name]));
 
 function makePeople(): readonly WorldPerson[] {
   return count(80, (number) => {
@@ -212,7 +331,12 @@ function makePeople(): readonly WorldPerson[] {
       id: idOf(number),
       name,
       email: `${slug(name).replace('-', '.')}@mail.invalid`,
-      role: number === 3 || number % 27 === 0 || (number > 65 && number < 78) ? 'staff' : number === 2 || (number > 4 && number < 64) ? 'seller' : 'member',
+      role:
+        number === 3 || number % 27 === 0 || (number > 65 && number < 78)
+          ? 'staff'
+          : number === 2 || (number > 4 && number < 64)
+            ? 'seller'
+            : 'member',
       city: CITIES[number % CITIES.length],
       addressId: idOf(number),
     };
@@ -220,7 +344,10 @@ function makePeople(): readonly WorldPerson[] {
 }
 
 /** One for everybody, and a second one for the first twenty. */
-function makeAddresses(people: readonly WorldPerson[], language: Language): readonly WorldAddress[] {
+function makeAddresses(
+  people: readonly WorldPerson[],
+  language: Language,
+): readonly WorldAddress[] {
   return count(100, (number) => {
     const person = people[(number - 1) % people.length];
     const isFirst = number <= people.length;
@@ -237,7 +364,12 @@ function makeAddresses(people: readonly WorldPerson[], language: Language): read
 /** The first one belongs to the seller people can sign in as. */
 function makeSellers(people: readonly WorldPerson[]): readonly WorldSeller[] {
   return count(60, (number) => {
-    const { id: userId, name, city, addressId } = people[number === 1 ? 1 : number + 2];
+    const {
+      id: userId,
+      name,
+      city,
+      addressId,
+    } = people[number === 1 ? 1 : number + 2];
     const isShop = number === 1 || number % 3 !== 0;
     return {
       id: idOf(number),
@@ -251,7 +383,10 @@ function makeSellers(people: readonly WorldPerson[]): readonly WorldSeller[] {
 }
 
 /** One for each listing type, and a few below it: its first choice, or a mood. */
-function makeCategories({ catalog, language }: MarketConfiguration): readonly WorldCategory[] {
+function makeCategories({
+  catalog,
+  language,
+}: MarketConfiguration): readonly WorldCategory[] {
   const { moods } = WORDS[languageOf(language)];
   const all: WorldCategory[] = [];
   for (const [type, { label, attributes }] of typesOf(catalog)) {
@@ -259,7 +394,10 @@ function makeCategories({ catalog, language }: MarketConfiguration): readonly Wo
     const goods = goodsOf(type, label);
     all.push({ id: parentId, name: label, path: slug(label), type, goods });
     const choice = attributes.find(isMainChoice)?.options ?? [];
-    for (const name of [...new Set([...choice.slice(0, 6), ...moods])].slice(0, 9)) {
+    for (const name of [...new Set([...choice.slice(0, 6), ...moods])].slice(
+      0,
+      9,
+    )) {
       const path = `${slug(label)}-${slug(name)}`;
       all.push({ id: idOf(all.length + 1), name, path, parentId, type, goods });
     }
@@ -267,7 +405,9 @@ function makeCategories({ catalog, language }: MarketConfiguration): readonly Wo
   return all;
 }
 
-const typesOf = (catalog: MarketConfiguration['catalog']): readonly (readonly [string, ListingType])[] => {
+const typesOf = (
+  catalog: MarketConfiguration['catalog'],
+): readonly (readonly [string, ListingType])[] => {
   const types = Object.entries(catalog);
   return types.length ? types : [['item', FALLBACK]];
 };
@@ -303,30 +443,41 @@ export function makeListings(
       today: now,
       language,
     };
+    // What widgets show. Drawn apart, so a new one leaves everything else as it was.
+    const apart = new Chance(`${market.market}/shown/${number}`);
+    const which = apart.between(0, 11);
+    const examples = examplesOf(language, type);
     const attributes: Record<string, unknown> = {};
     for (const attribute of definition.attributes) {
+      const written = examples[attribute.name];
+      const from = written ? apart : chance;
       // Not everybody fills in everything.
-      if (!attribute.required && !attribute.onCard && chance.happens(0.08)) continue;
-      const value = attributeValue(chance, attribute, about);
+      if (!attribute.required && !attribute.onCard && from.happens(0.08))
+        continue;
+      const value = written
+        ? exampleValue(written, which, {
+            currency: market.currency,
+            today: now,
+          })
+        : attributeValue(chance, attribute, about);
       if (value !== undefined) attributes[attribute.name] = value;
     }
-    // What widgets show besides. Drawn apart, so a new one leaves everything else as it was.
-    const apart = new Chance(`${market.market}/shown/${number}`);
-    const which = apart.between(0, 5);
-    for (const attribute of kitAttributesOf(market, type)) {
-      if (!apart.happens(0.08)) attributes[attribute.name] ??= exampleValue(attribute, which, { currency: market.currency, today: now });
-    }
-    const versions = versionsOf({ goods, definitions: definition.attributes, attributes, language }, apart);
+    const versions = versionsOf(
+      { goods, definitions: definition.attributes, attributes, language },
+      apart,
+    );
     if (versions) attributes['variants'] ??= versions;
-    for (const attribute of KIT_ATTRIBUTES['listing'] ?? []) {
-      if (attribute.name === 'variants' || !fits(attribute.name, goods)) continue;
+    for (const attribute of SAID_ANYWHERE) {
+      if (attribute.name === 'variants' || !fits(attribute.name, goods))
+        continue;
       const value = shownValue(attribute, about, apart);
       if (value !== undefined) attributes[attribute.name] ??= value;
     }
     const choice = definition.attributes.find(isMainChoice);
     const own = categories.filter((category) => category.type === type);
     const category =
-      own.find(({ name }) => choice && name === attributes[choice.name]) ?? chance.pick(own);
+      own.find(({ name }) => choice && name === attributes[choice.name]) ??
+      chance.pick(own);
     const kind = choice && attributes[choice.name];
     const title = titleOf(
       {
@@ -334,14 +485,19 @@ export function makeListings(
         goods,
         label: definition.label,
         kind: typeof kind === 'string' ? kind : undefined,
-      }, chance);
+      },
+      chance,
+    );
     const hue = chance.between(0, 359);
     return {
       id: idOf(number),
       type,
       status: statusOf(new Chance(`${market.market}/status/${number}`)),
       title,
-      description: describe({ goods, city: seller.city.name, language }, new Chance(`${market.market}/description/${number}`)),
+      description: describe(
+        { goods, city: seller.city.name, language },
+        new Chance(`${market.market}/description/${number}`),
+      ),
       goods,
       price,
       per: goods.per,
@@ -352,29 +508,42 @@ export function makeListings(
       categoryName: category.name,
       attributes,
       pictures: count(chance.between(2, 4), (view) =>
-        draw({ motif: goods.motif, hue, view: view - 1, alt: view === 1 ? title : `${title}, ${PICTURE[language]} ${view}` }),
+        draw({
+          motif: goods.motif,
+          hue,
+          view: view - 1,
+          alt: view === 1 ? title : `${title}, ${PICTURE[language]} ${view}`,
+        }),
       ),
       city: seller.city,
-      publishedAt: new Date(now.getTime() - chance.mostlyLow(0.1, 120) * DAY).toISOString(),
+      publishedAt: new Date(
+        now.getTime() - chance.mostlyLow(0.1, 120) * DAY,
+      ).toISOString(),
     };
   });
 }
 
 const statusOf = (chance: Chance): WorldStatus =>
-  chance.weighted({ live: 40, reserved: 2, paused: 2, sold: 4, draft: 2, review: 2, expired: 1, rejected: 1 });
-
-/** What the kit of a business shows, when this market has that kit. */
-function kitAttributesOf({ modules }: MarketConfiguration, type: string): readonly KitAttribute[] {
-  const kits = modules.filter((module) => module.startsWith('kits/')).map((module) => module.slice(5));
-  // With several kits, one belongs to the type it is named like.
-  const own = kits.length > 1 ? kits.filter((kit) => kit.startsWith(type) || type.startsWith(kit.replace(/s$/, ''))) : kits;
-  return own.flatMap((kit) => KIT_ATTRIBUTES[kit] ?? []);
-}
+  chance.weighted({
+    live: 40,
+    reserved: 2,
+    paused: 2,
+    sold: 4,
+    draft: 2,
+    review: 2,
+    expired: 1,
+    rejected: 1,
+  });
 
 /** Only ways of selling this market switched on. */
-function saleModeOf({ modules }: MarketConfiguration, { per, nature }: Goods, chance: Chance): SaleMode {
+function saleModeOf(
+  { modules }: MarketConfiguration,
+  { per, nature }: Goods,
+  chance: Chance,
+): SaleMode {
   if (per === 'night') return 'booking';
-  if (per !== 'once' && per !== 'kilogram') return nature === 'service' ? 'contact' : 'rental';
+  if (per !== 'once' && per !== 'kilogram')
+    return nature === 'service' ? 'contact' : 'rental';
   const can = (module: string) => !modules.length || modules.includes(module);
   if (can('purchase/auctions') && chance.happens(0.18)) return 'auction';
   if (can('purchase/offers') && chance.happens(0.35)) return 'offers';
@@ -386,26 +555,52 @@ const TAX = 20;
 function makeOrders(
   { currency }: MarketConfiguration,
   now: Date,
-  { people, sellers, listings, somebody }: Pick<World, 'people' | 'sellers' | 'listings' | 'somebody'>,
+  {
+    people,
+    sellers,
+    listings,
+    somebody,
+  }: Pick<World, 'people' | 'sellers' | 'listings' | 'somebody'>,
   chance: Chance,
 ): readonly WorldOrder[] {
-  const euros = (amount: number): Money => ({ amount: Math.round(amount * 100) / 100, currency });
+  const euros = (amount: number): Money => ({
+    amount: Math.round(amount * 100) / 100,
+    currency,
+  });
   return count(120, (number) => {
     const first = chance.pick(listings);
-    const more = listings.filter(({ sellerId, id }) => sellerId === first.sellerId && id !== first.id);
-    const lines = [first, ...(chance.happens(0.3) ? more.slice(0, 1) : [])].map((listing) => ({
-      listing,
-      quantity: listing.price.amount < 100 ? chance.between(1, 3) : 1,
-    }));
-    const subtotal = lines.reduce((sum, { listing, quantity }) => sum + listing.price.amount * quantity, 0);
+    const more = listings.filter(
+      ({ sellerId, id }) => sellerId === first.sellerId && id !== first.id,
+    );
+    const lines = [first, ...(chance.happens(0.3) ? more.slice(0, 1) : [])].map(
+      (listing) => ({
+        listing,
+        quantity: listing.price.amount < 100 ? chance.between(1, 3) : 1,
+      }),
+    );
+    const subtotal = lines.reduce(
+      (sum, { listing, quantity }) => sum + listing.price.amount * quantity,
+      0,
+    );
     const delivery = subtotal > 500 ? 0 : 5.9;
     const seller = sellers.find(({ id }) => id === first.sellerId);
     const wanted = somebody(chance);
     // Nobody buys from themselves.
     const buyer = wanted.id === seller?.userId ? people[0] : wanted;
-    const status = chance.weighted({ placed: 1, paid: 1, preparing: 2, ready: 1, shipped: 3, delivered: 9, returned: 1, cancelled: 1 });
+    const status = chance.weighted({
+      placed: 1,
+      paid: 1,
+      preparing: 2,
+      ready: 1,
+      shipped: 3,
+      delivered: 9,
+      returned: 1,
+      cancelled: 1,
+    });
     // What is still on its way was ordered a few days ago, not last year.
-    const days = ['delivered', 'returned', 'cancelled'].includes(status) ? chance.mostlyLow(8, 300) : chance.mostlyLow(0.1, 7);
+    const days = ['delivered', 'returned', 'cancelled'].includes(status)
+      ? chance.mostlyLow(8, 300)
+      : chance.mostlyLow(0.1, 7);
     return {
       id: idOf(number),
       number: `A-${10_400 + number}`,

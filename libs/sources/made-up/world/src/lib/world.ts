@@ -16,8 +16,8 @@ import {
 } from './company';
 import { describe } from './descriptions';
 import { MADE_UP_FORMS, formAbout } from './form-about';
+import { examplesOf } from './examples/examples-of';
 import { Goods, Per, goodsOf, roundPrice } from './goods';
-import { KIT_ATTRIBUTES, KitAttribute } from './kit-attributes';
 import { InEveryLanguage, Language, languageOf } from './languages';
 import { exampleValue, fits, shownValue } from './shown-attributes';
 import {
@@ -29,6 +29,7 @@ import {
   shopName,
   streetName,
 } from './made-up-names';
+import { SAID_ANYWHERE } from './said-anywhere';
 import { titleOf } from './titles';
 import { VenueKind, VenueWorld, makeVenues } from './venues';
 import { versionsOf } from './versions';
@@ -442,30 +443,31 @@ export function makeListings(
       today: now,
       language,
     };
+    // What widgets show. Drawn apart, so a new one leaves everything else as it was.
+    const apart = new Chance(`${market.market}/shown/${number}`);
+    const which = apart.between(0, 11);
+    const examples = examplesOf(language, type);
     const attributes: Record<string, unknown> = {};
     for (const attribute of definition.attributes) {
+      const written = examples[attribute.name];
+      const from = written ? apart : chance;
       // Not everybody fills in everything.
-      if (!attribute.required && !attribute.onCard && chance.happens(0.08))
+      if (!attribute.required && !attribute.onCard && from.happens(0.08))
         continue;
-      const value = attributeValue(chance, attribute, about);
+      const value = written
+        ? exampleValue(written, which, {
+            currency: market.currency,
+            today: now,
+          })
+        : attributeValue(chance, attribute, about);
       if (value !== undefined) attributes[attribute.name] = value;
-    }
-    // What widgets show besides. Drawn apart, so a new one leaves everything else as it was.
-    const apart = new Chance(`${market.market}/shown/${number}`);
-    const which = apart.between(0, 5);
-    for (const attribute of kitAttributesOf(market, type)) {
-      if (!apart.happens(0.08))
-        attributes[attribute.name] ??= exampleValue(attribute, which, {
-          currency: market.currency,
-          today: now,
-        });
     }
     const versions = versionsOf(
       { goods, definitions: definition.attributes, attributes, language },
       apart,
     );
     if (versions) attributes['variants'] ??= versions;
-    for (const attribute of KIT_ATTRIBUTES['listing'] ?? []) {
+    for (const attribute of SAID_ANYWHERE) {
       if (attribute.name === 'variants' || !fits(attribute.name, goods))
         continue;
       const value = shownValue(attribute, about, apart);
@@ -532,25 +534,6 @@ const statusOf = (chance: Chance): WorldStatus =>
     expired: 1,
     rejected: 1,
   });
-
-/** What the kit of a business shows, when this market has that kit. */
-function kitAttributesOf(
-  { modules }: MarketConfiguration,
-  type: string,
-): readonly KitAttribute[] {
-  const kits = modules
-    .filter((module) => module.startsWith('kits/'))
-    .map((module) => module.slice(5));
-  // With several kits, one belongs to the type it is named like.
-  const own =
-    kits.length > 1
-      ? kits.filter(
-          (kit) =>
-            kit.startsWith(type) || type.startsWith(kit.replace(/s$/, '')),
-        )
-      : kits;
-  return own.flatMap((kit) => KIT_ATTRIBUTES[kit] ?? []);
-}
 
 /** Only ways of selling this market switched on. */
 function saleModeOf(
