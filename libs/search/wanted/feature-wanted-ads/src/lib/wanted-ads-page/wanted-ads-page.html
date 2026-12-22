@@ -1,0 +1,47 @@
+<core-page-layout page="search/wanted/wanted-ads">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Wanted ads"
+      intro="People looking for something. Maybe you have it in the attic."
+    />
+    <core-list-toolbar
+      searchLabel="Search in listings"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <search-wanted-ads-page-filter-bar
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        <search-wanted-ads-page-cards [items]="found.items" />
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="tag"
+          heading="No listings yet"
+          hint="As soon as something is there, you find it here."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the listings"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <entity-listing-skeleton like="card" [count]="8" />
+    }
+  </ng-template>
+</core-page-layout>
