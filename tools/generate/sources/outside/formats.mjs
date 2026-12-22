@@ -125,6 +125,27 @@ export const toDotted = (moment: string): string =>
 export const toYesNo = (value: boolean): 'Y' | 'N' => (value ? 'Y' : 'N');`,
     sample: (value) => (value ? 'Y' : 'N'),
   },
+  digits: {
+    type: 'string',
+    from: 'fromDigits',
+    to: 'toDigits',
+    code: `/** A cell only holds text. */
+export const fromDigits = (text: string): number => Number(text);
+export const toDigits = (value: number): string => String(value);`,
+    sample: (value) => String(value),
+  },
+  // Texts
+  localized: {
+    type: 'Localized',
+    from: 'fromLocalized',
+    to: 'toLocalized',
+    code: `/** By language: \`{ "en": "Buying a boat" }\`. We write English, and read what there is. */
+export type Localized = Readonly<Record<string, string>>;
+export const fromLocalized = (texts: Localized): string =>
+  texts['en'] ?? Object.values(texts)[0] ?? '';
+export const toLocalized = (text: string): Localized => ({ en: text });`,
+    sample: (text) => ({ en: text }),
+  },
   // Lists
   piped: {
     type: 'string',

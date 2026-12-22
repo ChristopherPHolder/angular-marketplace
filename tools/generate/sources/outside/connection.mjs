@@ -65,7 +65,7 @@ const refused = (code) =>
     .replace(/([{,]\s*)status(?=\s*[,}])/, '$1status: 400');
 
 function accountFile({ name, what, dialect, resources = [] }, Name, canWrite) {
-  const { address, headers, all, oneType = 'T', onePath = '', wrap = 'input', change = 'PUT', waitFor, problemType, problem, members = '', top = '', fields = '', path = '`/${this.market}/${resource}${id ? `/${encodeURIComponent(id)}` : \'\'}`', beforeAsk = '', body = 'JSON.stringify(body)', contentType = 'application/json', retry = '', checkOk = 'response.ok', imports = '', once = false, one } = dialect;
+  const { address, headers, all, oneType = 'T', onePath = '', wrap = 'input', change = 'PUT', waitFor, problemType, problem, members = '', top = '', fields = '', path = '`/${this.market}/${resource}${id ? `/${encodeURIComponent(id)}` : \'\'}`', beforeAsk = '', body = 'JSON.stringify(body)', contentType = 'application/json', retry = '', checkOk = 'response.ok', imports = '', once = false, one, pathMethod = true, writes, send } = dialect;
   const canRemove = resources.some(({ cannot = [] }) => !cannot.includes('remove'));
   const typeOne = (type) => oneType.replace(/\bT\b/, type);
   return `import { ApiError } from '@marketplace/core/api/util';
@@ -112,7 +112,8 @@ export class ${Name}Account {
     }
   }
 ${
-  canWrite
+  writes ??
+  (canWrite
     ? `
   async create<R extends keyof ${Name}Inputs>(resource: R, input: ${Name}Inputs[R]): Promise<${Name}Records[R]> {
     return this.read<R>(await this.send('POST', this.path(resource), ${wrap}));
@@ -130,13 +131,13 @@ ${
 `
           : ''
       }`
-    : ''
+    : '')
 }
   ${members}
 
-  private path(resource: ${Name}Resource${one ? '' : ', id?: string'}): string {
+${pathMethod ? `  private path(resource: ${Name}Resource${one ? '' : ', id?: string'}): string {
     return ${path};
-  }
+  }` : ''}
 ${
   one
     ? ''
@@ -147,7 +148,9 @@ ${
   }
 `
 }
-  /** Waits when they ask for it, and tells what went wrong in our terms. */
+${
+    send ??
+    `  /** Waits when they ask for it, and tells what went wrong in our terms. */
   private async send(method: string, path: string, body?: unknown): Promise<Response> {
     ${once ? `// The same for every attempt, so nobody pays twice.
     const once = crypto.randomUUID();` : ''}
@@ -162,6 +165,8 @@ ${
       const answer = (await response.json().catch(() => ({}))) as ${problemType};
       throw new ApiError(ourStatus(response.status), ${problem} ?? '${what[0].toUpperCase() + what.slice(1)} refused, and didn’t say why');
     }
+  }
+`
   }
 
   private async ask(method: string, path: string, body${once ? ': unknown, once: string' : '?: unknown'}): Promise<Response> {

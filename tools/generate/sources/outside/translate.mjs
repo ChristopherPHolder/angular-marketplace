@@ -43,6 +43,8 @@ export function describeResource(system, resource) {
       attributes: style.attributes,
       coordinates: style.coordinates,
       percentage: style.percentage,
+      number: style.number,
+      rating: style.number,
     }[field.kind];
   };
 
@@ -72,7 +74,7 @@ export function describeResource(system, resource) {
     switch (field.kind) {
       case 'text':
       case 'long-text':
-        return plain('string', examples[0]);
+        return formatOf(field) ? format(formatOf(field), examples[0]) : plain('string', examples[0]);
       case 'number':
       case 'rating':
       case 'percentage': {
@@ -153,6 +155,19 @@ export function describeResource(system, resource) {
           );
           return isMany ? `${x}.map((one) => ({ ${parts.join(', ')} }))` : `((one) => ({ ${parts.join(', ')} }))(${x})`;
         };
+        if (style.object === 'json') {
+          return {
+            ...base,
+            inner,
+            innerType: type,
+            type: 'string',
+            uses: [type, ...inner.flatMap(({ uses = [] }) => uses)],
+            read: (x) => each('read')(`(JSON.parse(${x}) as ${isMany ? `readonly ${type}[]` : type})`),
+            write: (x) => `JSON.stringify(${each('write')(x)})`,
+            sample: isMany ? [literal('sample')] : literal('sample'),
+            foreign: JSON.stringify(isMany ? [literal('foreign')] : literal('foreign')),
+          };
+        }
         return {
           ...base,
           inner,
