@@ -133,15 +133,19 @@ export class CommercePlatformAccount {
     path: string,
     body?: unknown,
   ): Promise<Response> {
+    return this.reachOut(path, {
+      method,
+      headers: {
+        'X-Shop-Token': this.reach.key,
+        ...(body !== undefined && { 'Content-Type': 'application/json' }),
+      },
+      ...(body !== undefined && { body: JSON.stringify(body) }),
+    });
+  }
+
+  private async reachOut(path: string, init: RequestInit): Promise<Response> {
     try {
-      return await this.reach.fetch(ADDRESS + path, {
-        method,
-        headers: {
-          'X-Shop-Token': this.reach.key,
-          ...(body !== undefined && { 'Content-Type': 'application/json' }),
-        },
-        ...(body !== undefined && { body: JSON.stringify(body) }),
-      });
+      return await this.reach.fetch(ADDRESS + path, init);
     } catch {
       throw new ApiError(0, 'The shop system doesn’t answer');
     }
