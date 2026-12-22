@@ -1,0 +1,3 @@
+export type { SpecificationsOptions } from './lib/specifications-options';
+export * from './lib/specifications-widget/specifications-widget';
+export * from './lib/specifications-settings/specifications-settings';

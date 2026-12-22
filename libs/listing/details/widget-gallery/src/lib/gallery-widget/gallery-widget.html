@@ -1,0 +1,109 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!listing.value().pictures.length) {
+    <ds-empty-state
+      [heading]="'There are no pictures yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @switch (design) {
+      @case ('thumbnails-below') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-gallery-thumbnails-below
+            [options]="options"
+            [listing]="listing.value()"
+            [pictures]="listing.value().pictures"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <listing-gallery-skeleton />
+        }
+      }
+      @case ('grid') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-gallery-grid
+            [pictures]="listing.value().pictures"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <listing-gallery-skeleton />
+        }
+      }
+      @case ('scroller') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-gallery-scroller
+            [options]="options"
+            [listing]="listing.value()"
+            [pictures]="listing.value().pictures"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <listing-gallery-skeleton />
+        }
+      }
+      @case ('zoom') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-gallery-zoom
+            [options]="options"
+            [listing]="listing.value()"
+            [pictures]="listing.value().pictures"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <listing-gallery-skeleton />
+        }
+      }
+      @case ('full-bleed') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-gallery-full-bleed
+            [pictures]="listing.value().pictures"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <listing-gallery-skeleton />
+        }
+      }
+      @case ('video-first') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-gallery-video-first
+            [options]="options"
+            [listing]="listing.value()"
+            [pictures]="listing.value().pictures"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <listing-gallery-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-gallery-thumbnails-beside
+            [options]="options"
+            [listing]="listing.value()"
+            [pictures]="listing.value().pictures"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <listing-gallery-skeleton />
+        }
+      }
+    }
+    <ds-lightbox
+      [pictures]="listing.value().pictures"
+      [(open)]="isOpen"
+      [(index)]="index"
+      [label]="'Pictures' | text"
+      [closeLabel]="'Close' | text"
+      [previousLabel]="'Previous picture' | text"
+      [nextLabel]="'Next picture' | text"
+    />
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <listing-gallery-skeleton />
+}

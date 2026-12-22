@@ -1,0 +1,20 @@
+<ds-table-container [label]="options().title | text">
+  <table dsTable stacked>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Document' | text }}</th>
+        <th scope="col">{{ 'What it shows' | text }}</th>
+        <th scope="col">{{ 'Pages' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track $index) {
+        <tr>
+          <td [attr.data-label]="'Document' | text">{{ row.name }}</td>
+          <td [attr.data-label]="'What it shows' | text">{{ row.says }}</td>
+          <td [attr.data-label]="'Pages' | text">{{ row.pages | number }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>
