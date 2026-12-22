@@ -1,0 +1,34 @@
+@switch (of().state()) {
+  @case ('shown') {
+    @if (heading() && !of().label) {
+      <h2>{{ heading() | text }}</h2>
+    }
+    @if (intro()) {
+      <p>{{ intro() | text }}</p>
+    }
+    <ng-container [ngTemplateOutlet]="content()" />
+  }
+  @case ('loading') {
+    <ds-loading-state
+      [like]="like()"
+      [count]="count()"
+      [size]="size()"
+      [label]="'Loading' | text"
+    />
+  }
+  @case ('failed') {
+    <core-error-message
+      message="We couldn’t load this listing"
+      (retry)="of().retry()"
+    />
+  }
+  @case ('empty') {
+    <ds-empty-state [heading]="nothing() | text" [level]="3" />
+  }
+  @case ('nowhere') {
+    <ds-empty-state
+      [heading]="'Open a listing to see this' | text"
+      [level]="3"
+    />
+  }
+}
