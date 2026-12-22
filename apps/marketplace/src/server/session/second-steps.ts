@@ -5,7 +5,7 @@ import { codeAt, newKey, periodOf } from './time-codes';
 interface Protection {
   readonly key: string;
   /** Hashed, so that whoever reads our memory can't use them. */
-  readonly recovery: Set<string>;
+  recovery: Set<string>;
   /** The half minute of the last code. It doesn't work a second time. */
   last: number;
 }
@@ -42,13 +42,17 @@ export class SecondSteps {
     const key = this.offered.get(account);
     const period = key && this.periodOfCode(key, code);
     if (!key || !period) return undefined;
-    const codes = Array.from({ length: RECOVERY_CODES }, recoveryCode);
-    this.on.set(account, {
-      key,
-      recovery: new Set(codes.map(hashOf)),
-      last: period,
-    });
+    this.on.set(account, { key, recovery: new Set(), last: period });
     this.offered.delete(account);
+    return this.renewCodes(account);
+  }
+
+  /** @returns codes instead of the ones before, or nothing without a second step */
+  renewCodes(account: string): readonly string[] | undefined {
+    const protection = this.on.get(account);
+    if (!protection) return undefined;
+    const codes = Array.from({ length: RECOVERY_CODES }, recoveryCode);
+    protection.recovery = new Set(codes.map(hashOf));
     return codes;
   }
 

@@ -1,6 +1,6 @@
 import { FastifyPluginAsync } from 'fastify';
-import { nothing } from '@marketplace/server/http';
-import { accountOf } from './front-door';
+import { HttpError, nothing } from '@marketplace/server/http';
+import { accountIn } from './front-door';
 import type { DoorOptions } from './session-routes';
 import { SMALL, admitted, bodyOf, code } from './session-schemas';
 import { linkFor } from './time-codes';
@@ -11,13 +11,17 @@ import {
   signedInOnly,
 } from '@marketplace/server/session';
 
+const recoveryCodesSchema = {
+  type: 'object',
+  properties: { recoveryCodes: { type: 'array', items: { type: 'string' } } },
+} as const;
+
 /** `/session/second-step`: a code from an app on top of the password. */
 export const secondStepRoutes: FastifyPluginAsync<DoorOptions> = async (
   app,
   { door },
 ) => {
-  const mine = ({ session }: SignedIn) =>
-    accountOf(session.person, session.signedInAt);
+  const mine = ({ session }: SignedIn) => accountIn(session);
 
   app.get(
     '/',
@@ -78,14 +82,7 @@ export const secondStepRoutes: FastifyPluginAsync<DoorOptions> = async (
       bodyLimit: SMALL,
       schema: {
         body: bodyOf({ code }),
-        response: {
-          200: {
-            type: 'object',
-            properties: {
-              recoveryCodes: { type: 'array', items: { type: 'string' } },
-            },
-          },
-        },
+        response: { 200: recoveryCodesSchema },
       },
     },
     async ({ visitor, body }) => {
@@ -95,6 +92,22 @@ export const secondStepRoutes: FastifyPluginAsync<DoorOptions> = async (
         recoveryCodes = door.secondSteps.turnOn(account, body.code);
         return recoveryCodes !== undefined;
       });
+      return { recoveryCodes };
+    },
+  );
+
+  app.post(
+    '/recovery-codes',
+    {
+      onRequest: signedInOnly,
+      schema: { response: { 201: recoveryCodesSchema } },
+    },
+    async ({ visitor }, reply) => {
+      const recoveryCodes = door.secondSteps.renewCodes(
+        mine(requireConfirmed(visitor)),
+      );
+      if (!recoveryCodes) throw new HttpError(409, 'There is no second step');
+      reply.code(201);
       return { recoveryCodes };
     },
   );

@@ -61,6 +61,38 @@ describe('secondStepRoutes', () => {
     expect((await enter()).statusCode).toBe(422);
   });
 
+  it('gives out new recovery codes, and the old ones stop working', async () => {
+    const { server, ada, recoveryCodes } = await createProtected();
+
+    const renewed = await ada.post(`${SECOND_STEP}/recovery-codes`);
+
+    expect(renewed.statusCode).toBe(201);
+    const enterWith = async (code: string) => {
+      const client = server.visitor();
+      await client.signIn('ada@example.com');
+      return (await client.post(SECOND_STEP, { code })).statusCode;
+    };
+    expect(await enterWith(recoveryCodes[0])).toBe(422);
+    expect(await enterWith(renewed.json().recoveryCodes[0])).toBe(201);
+  });
+
+  it('has no recovery codes for somebody without a second step', async () => {
+    const ada = await (await createTestServer()).signedIn('ada');
+    await ada.post('/api/session/confirmation', { password: 'demo' });
+
+    const answer = await ada.post(`${SECOND_STEP}/recovery-codes`);
+
+    expect(answer.statusCode).toBe(409);
+  });
+
+  it('never locks out others who share the account', async () => {
+    const { server } = await createProtected('fay');
+
+    const other = await server.visitor().signIn('fay@example.com');
+
+    expect(other.statusCode).toBe(201);
+  });
+
   it('changes nothing before "is it still you?"', async () => {
     const ada = await (await createTestServer()).signedIn('ada');
 
@@ -81,9 +113,9 @@ describe('secondStepRoutes', () => {
     expect(answer.statusCode).toBe(201);
   });
 
-  async function createProtected() {
+  async function createProtected(name: 'ada' | 'fay' = 'ada') {
     const server = await createTestServer();
-    const ada = await server.signedIn('ada');
+    const ada = await server.signedIn(name);
     await ada.post('/api/session/confirmation', { password: 'demo' });
     const { key } = (await ada.post(`${SECOND_STEP}/key`)).json();
     /** What the app shows so many half minutes from now. */

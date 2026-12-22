@@ -56,8 +56,11 @@ export class SessionStore {
   }
 
   /** Everywhere the same person is signed in, the latest first. */
-  ofTheSamePerson({ person, signedInAt }: OpenSession): readonly OpenSession[] {
+  ofTheSamePerson(session: OpenSession): readonly OpenSession[] {
     this.closeOld();
+    const { person, signedInAt } = session;
+    // The others are somebody else who tries the same account.
+    if (person.isShared) return [session];
     return [...this.sessions.values()]
       .filter(
         (one) => one.person.id === person.id && one.signedInAt === signedInAt,

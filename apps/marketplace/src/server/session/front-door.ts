@@ -63,7 +63,10 @@ export class FrontDoor {
     market: string | undefined,
     { confirmedUntil = 0 }: Admission = {},
   ): Admitted {
-    if (!this.secondSteps.stateOf(accountOf(person, market)).isOn) {
+    const isProtected = this.secondSteps.stateOf(
+      accountOf(person, market),
+    ).isOn;
+    if (person.isShared || !isProtected) {
       return this.open(request, reply, person, market, { confirmedUntil });
     }
     this.forgetOld();
@@ -147,8 +150,14 @@ export class FrontDoor {
 export const confirmedFromNow = () => Date.now() + CONFIRMED_FOR;
 
 /** The same id is somebody else in another market. */
-export const accountOf = ({ id }: Person, market: string | undefined) =>
+const accountOf = ({ id }: Person, market: string | undefined) =>
   `${market ?? ''}/${id}`;
+
+/** An account that several people share is another one in each session. */
+export const accountIn = ({ id, person, signedInAt }: OpenSession) =>
+  person.isShared
+    ? `${accountOf(person, signedInAt)}/${id}`
+    : accountOf(person, signedInAt);
 
 export const tooMany = () =>
   new HttpError(429, 'Too many attempts. Try again later');

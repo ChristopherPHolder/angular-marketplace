@@ -40,6 +40,19 @@ describe('deviceRoutes', () => {
     expect((await here.get(DEVICES)).json()).toHaveLength(1);
   });
 
+  it('keeps people apart who share an account', async () => {
+    const server = await createTestServer();
+    const [one, other] = [
+      await server.signedIn('fay'),
+      await server.signedIn('fay'),
+    ];
+
+    expect((await one.get(DEVICES)).json()).toHaveLength(1);
+    await one.delete(DEVICES);
+
+    expect((await other.get('/api/session')).json()).not.toBeNull();
+  });
+
   it("can't end what belongs to somebody else", async () => {
     const { server, here } = await createTwo();
     const ben = await server.signedIn('ben');
