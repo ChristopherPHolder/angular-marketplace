@@ -2,26 +2,9 @@ import { Component, input, inputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { ScrollingChoice, choiceFor, headerAfter } from './scrolling';
-import { ScrollingHeader } from './scrolling-header';
-import { SectionScrolling } from './section-scrolling';
-
-describe(headerAfter, () => {
-  it('waits for a real movement', () => {
-    const choice = 'hide-header-on-the-way-down';
-
-    expect(headerAfter(choice, 500, 503)).toBeUndefined();
-    expect(headerAfter(choice, 500, 520)).toBe('hidden');
-    expect(headerAfter(choice, 500, 480)).toBe('full');
-  });
-});
-
-describe(choiceFor, () => {
-  it('pins nothing on a phone', () => {
-    expect(choiceFor('phone', 'pinned-sections')).toBe('normal');
-    expect(choiceFor('phone', 'shrinking-header')).toBe('shrinking-header');
-  });
-});
+import { ScrollingChoice } from './scrolling';
+import { ScrollingHeader } from './scrolling-header/scrolling-header';
+import { ScrollingSection } from './scrolling-section/scrolling-section';
 
 describe(ScrollingHeader, () => {
   it('hides on the way down and is back on the way up', async () => {
@@ -29,6 +12,12 @@ describe(ScrollingHeader, () => {
 
     scrollTo(400);
     await expect.poll(getHeader).toBe('hidden');
+    expect(screen.getByRole('banner').style.translate).toBe('0 -100%');
+
+    // A trembling finger isn't a change of direction.
+    scrollTo(397);
+    scrollTo(420);
+    expect(getHeader()).toBe('hidden');
 
     scrollTo(350);
     await expect.poll(getHeader).toBe('full');
@@ -55,7 +44,18 @@ describe(ScrollingHeader, () => {
   });
 });
 
-describe(SectionScrolling, () => {
+describe(ScrollingSection, () => {
+  it('lets the page snap for as long as there are sections', async () => {
+    const page = await mountPage('snap');
+    const readPage = () =>
+      document.documentElement.style.getPropertyValue('scroll-snap-type');
+    await expect.poll(readPage).toBe('y proximity');
+
+    page.destroy();
+
+    expect(readPage()).toBe('');
+  });
+
   it('pins a section, unless it is higher than the screen', async () => {
     await mountPage('pinned-sections');
     const section = screen.getByRole('region');
@@ -81,15 +81,16 @@ function scrollTo(position: number) {
 
 async function mountPage(choice: ScrollingChoice) {
   scrollTo(0);
-  TestBed.createComponent(Page, {
+  const page = TestBed.createComponent(Page, {
     bindings: [inputBinding('choice', () => choice)],
   });
   await screen.findByText('Page is ready');
+  return page;
 }
 
 @Component({
   selector: 'interaction-page',
-  imports: [ScrollingHeader, SectionScrolling],
+  imports: [ScrollingHeader, ScrollingSection],
   template: `<header [interactionScrollingHeader]="choice()">
       <a href="#bag">Bag</a>
     </header>
