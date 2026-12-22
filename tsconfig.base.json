@@ -1367,6 +1367,9 @@
       "@marketplace/sources/demo/localization": [
         "./libs/sources/demo/localization/src/index.ts"
       ],
+      "@marketplace/sources/demo/maps": [
+        "./libs/sources/demo/maps/src/index.ts"
+      ],
       "@marketplace/sources/demo/market": [
         "./libs/sources/demo/market/src/index.ts"
       ],
