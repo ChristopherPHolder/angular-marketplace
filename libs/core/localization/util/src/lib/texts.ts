@@ -36,4 +36,17 @@ export class Texts {
   number(value: number, options?: Intl.NumberFormatOptions): string {
     return new Intl.NumberFormat(this.language(), options).format(value);
   }
+
+  /** @param unit `money` in the currency of the market, `%`, or a word such as `km` */
+  amount(value: number, unit = ''): string {
+    if (unit === 'money') {
+      const { currency } = this.market.configuration();
+      return this.money({ amount: value, currency });
+    }
+    if (unit === '%') {
+      return this.number(value, { style: 'unit', unit: 'percent' });
+    }
+    const written = this.number(value);
+    return unit ? `${written} ${this.text(unit)}` : written;
+  }
 }
