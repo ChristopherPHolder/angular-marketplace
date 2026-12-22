@@ -1,0 +1,21 @@
+{
+  "name": "@marketplace/orders/claims/widget-claim-status",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/forms/util": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/processes/ui": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/empty-state": "0.0.1",
+    "@marketplace/design-system/link": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/entities/claim/model": "0.0.1",
+    "@marketplace/entities/claim/ui": "0.0.1",
+    "@marketplace/orders/claims/data-access": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
