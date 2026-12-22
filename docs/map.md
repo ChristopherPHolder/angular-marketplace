@@ -74,22 +74,21 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                      |         |         |         |        88 |        264 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |         5 |            |
-| **Total**                                                   |                      | **474** | **594** | **437** | **3,033** |  **6,950** |
+| **Total**                                                   |                      | **474** | **614** | **437** | **3,033** |  **6,950** |
 
 These libraries import each other 33,894 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
-| Type          | Libraries | Holds                                                      |
-| ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       594 | A page, opened by a route                                  |
-| `widget`      |       437 | A self-contained piece that a layout can place on any page |
-| `ui`          |       590 | Presentational components                                  |
-| `data-access` |       409 | State and API calls                                        |
-| `testing`     |       402 | Fakes and sample data for the tests of other libraries     |
-| `shell`       |       301 | A domain's routes                                          |
-| `util`        |       120 | Types and plain functions                                  |
-| `server`      |         4 | The server's own parts, and what an area does there        |
-| `source`      |       116 | Fulfils one contract for one outside system, on the server |
-| `contract`    |        60 | What the app needs from a source, as an interface          |
+| Type          | Libraries | Holds                                                                            |
+| ------------- | --------: | -------------------------------------------------------------------------------- |
+| `feature`     |       594 | A page opened by a route, or a few that always change together                   |
+| `widget`      |       437 | A self-contained piece that a layout can place on any page                       |
+| `ui`          |       590 | Presentational components                                                        |
+| `data-access` |       409 | State and API calls                                                              |
+| `testing`     |       402 | Fakes and sample data for the tests of other libraries                           |
+| `shell`       |       301 | A domain's routes                                                                |
+| `util`        |       120 | Types and plain functions                                                        |
+| `server`      |       120 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `contract`    |        60 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
 

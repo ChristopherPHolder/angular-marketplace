@@ -6,7 +6,7 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 | Where                   | Components | How it is counted                                                                                |
 | ----------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
-| Pages                   |      4,497 | 594 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
+| Pages                   |      4,497 | 614 pages, 7.3 parts each on average, depending on whether it is a list, a form or a detail page |
 | Widget designs          |        548 | 96 of the 437 widgets have several designs to choose from, the others have one                   |
 | Shared parts of domains |        938 | 3 per domain                                                                                     |
 | Fields                  |        238 | 34 types, shown in 7 places                                                                      |
