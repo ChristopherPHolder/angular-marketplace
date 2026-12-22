@@ -3206,10 +3206,10 @@
           "name": "workflows",
           "pages": ["workflows", "workflow editor", "workflow versions"],
           "widgets": [],
-          "uses": [],
+          "uses": ["decision-tables"],
           "entities": ["workflow"],
           "util": true,
-          "needs": ["forms"]
+          "needs": ["forms", "localization"]
         },
         {
           "name": "templates",
@@ -3231,7 +3231,8 @@
           "widgets": ["my approvals"],
           "uses": ["workflows"],
           "entities": ["workflow", "task"],
-          "util": true
+          "util": true,
+          "needs": ["localization"]
         },
         {
           "name": "schedules",
@@ -3240,7 +3241,8 @@
           "widgets": ["next runs"],
           "uses": ["workflows"],
           "entities": ["workflow"],
-          "util": true
+          "util": true,
+          "needs": ["localization"]
         },
         {
           "name": "decision-tables",
@@ -3249,7 +3251,8 @@
           "widgets": [],
           "uses": [],
           "entities": ["workflow"],
-          "util": true
+          "util": true,
+          "needs": ["localization"]
         },
         {
           "name": "connectors",
@@ -3265,7 +3268,8 @@
           "widgets": [],
           "uses": ["connectors"],
           "entities": ["workflow", "source-connection"],
-          "util": true
+          "util": true,
+          "needs": ["localization"]
         },
         {
           "name": "robots",
@@ -3278,7 +3282,8 @@
           "widgets": [],
           "uses": [],
           "entities": ["workflow"],
-          "util": true
+          "util": true,
+          "needs": ["localization"]
         }
       ],
       "access": "permission",
