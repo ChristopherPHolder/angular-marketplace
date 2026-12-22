@@ -416,7 +416,7 @@ ${isChange ? `\n  const ONE = ${entity.propertyName}Mother.build({ id: 'demo:4' 
 
 /** What a form says below a question somebody has to answer. */
 const missingText = ({ type }) =>
-  type === 'yes-no'
+  /^yes/.test(type)
     ? 'Tick this to continue'
     : /^(single-)?choices?$/.test(type)
       ? 'Choose an option'
