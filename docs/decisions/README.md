@@ -28,3 +28,4 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [23](0023-nothing-twice.md)                     | Nothing twice                                                  | Accepted |
 | [25](0025-the-most-complete-platform.md)        | The most complete platform we can build                        | Accepted |
 | [26](0026-the-app-is-a-shell.md)                | The app is a shell                                             | Accepted |
+| [27](0027-widgets-share-through-the-page.md)    | Widgets share what somebody chose through their page           | Accepted |

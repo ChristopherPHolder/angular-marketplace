@@ -162,6 +162,38 @@ Checkout and the listing editor are flows with rules. Their steps stay in code, 
 
 A layout is more than a list of slots: a market also chooses its frame, page templates, arrangements and interactions. [Layouts and interactions](layouts.md) covers those.
 
+## Page state: what widgets of a page share
+
+Somebody picks a size in one widget, and the price, the pictures and the bag follow. None of these widgets knows the others. They share a key.
+
+```mermaid
+flowchart LR
+  picker["listing/variants<br/><b>variant picker</b>"] -->|"shareWithPage<br/>CHOSEN_VARIANT"| state[("<b>PageState</b><br/>one for each page")]
+  state <-->|"?v.Size=42"| address["Address"]
+  state -->|readFromPage| gallery["listing/details<br/><b>gallery</b>"]
+  state -->|readFromPage| box["purchase/bag<br/><b>buy box</b>"]
+  state -->|readFromPage| together["discovery/recommendations<br/><b>bought together</b>"]
+```
+
+```ts
+private readonly chosen = readFromPage(CHOSEN_VARIANT);
+protected readonly version = computed(() => chosenVariant(this.listing.value(), this.chosen()));
+```
+
+| Call                                     | For                                                                   |
+| ---------------------------------------- | --------------------------------------------------------------------- |
+| `readFromPage(KEY)`                      | What somebody chose elsewhere on the page. `undefined` until they do  |
+| `shareWithPage(KEY)`                     | The same, to set it too. The last one to set it wins                  |
+| `contributeToPage(LIST, 'key', () => …)` | One entry of a list, such as what an engraving adds to the price      |
+| `stillOpen('size', () => …)`             | What people still have to do. The buy button says so, and leads there |
+
+- Keys live in the model of the entity they are about: `CHOSEN_VARIANT`, `CHOSEN_QUANTITY` and others are in `entities/listing/model`.
+- The page holds only what people chose. What everybody shows before that comes from one function next to the key, such as `chosenVariant()`.
+- A widget works without the others. A market may place it alone.
+- A new key gets an `address` when a link should bring it back. Never for something personal.
+
+In a test: `TestBed.inject(PageState).set(CHOSEN_QUANTITY, 2)`. Why it is built this way: [decision 27](decisions/0027-widgets-share-through-the-page.md).
+
 ## Actions: how widgets ask for things
 
 ```mermaid
@@ -230,7 +262,7 @@ Email and mobile push are sent by the backend, using the same topics and prefere
 | Risk                                                             | How we handle it                                                                                    |
 | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | Lint can't see a widget that is only named in configuration      | Test every sample market against the registry                                                       |
-| Each widget loads its own data, so a page can make many requests | Share requests in `core/api`, and measure                                                           |
+| Each widget loads its own data, so a page can make many requests | Widgets that ask for the same thing share one request (`SharedLoads` in `core/api`)                 |
 | Loading configuration delays every page                          | Cache it on the server                                                                              |
 | Hydrating dozens of dynamic widgets is slow                      | Try it on one page first, before building more                                                      |
 | Configuration grows into a programming language                  | No free-form conditions or expressions in it; a real difference becomes a widget, source or process |
