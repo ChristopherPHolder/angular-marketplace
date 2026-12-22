@@ -3,8 +3,8 @@ core-page-layout {
   min-width: 0;
 }
 
-/* Below what the page brings, and below other sections. */
-core-page-layout * + core-section {
+/* Below what the page brings, and below other sections, but close to a title. */
+core-page-layout :not(summary, h2) + core-section {
   margin-top: calc(var(--space, 4px) * 8);
 }
 
