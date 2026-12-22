@@ -46,6 +46,13 @@ describe(CategoryPage, () => {
     ).toBeGreaterThan(0);
   });
 
+  it('leaves the record of it to those who work with it', async () => {
+    openPage();
+
+    await screen.findAllByText(categoryTitle(ONE));
+    expect(screen.queryByText('In the address')).toBeNull();
+  });
+
   const ONE = categoryMother.build({ id: 'demo:4' });
 
   function openPage({

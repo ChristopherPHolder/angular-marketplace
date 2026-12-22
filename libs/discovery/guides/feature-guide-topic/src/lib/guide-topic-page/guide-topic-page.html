@@ -2,30 +2,30 @@
   page="discovery/guides/guide-topic"
   [context]="{ guideId: id() }"
 >
-  <ng-template coreSlot="main">
-    @if (guide.hasValue()) {
-      @let shown = guide.value();
-      <discovery-guide-topic-page-header [guide]="shown">
-        <core-actions-menu [params]="{ guideId: shown.id }" />
-      </discovery-guide-topic-page-header>
+  @if (guide.hasValue()) {
+    @let shown = guide.value();
 
-      <div class="columns">
-        <div>
-          <discovery-guide-topic-page-main-section [guide]="shown" />
-          <section>
-            <h2>{{ 'What happened when' | text }}</h2>
-            <core-moments [moments]="moments()" />
-          </section>
-        </div>
-        <aside>
-          <discovery-guide-topic-page-summary [guide]="shown" />
-        </aside>
-      </div>
-      <discovery-guide-topic-page-related-section [items]="others()" />
-    } @else if (guide.error()) {
+    <ng-template coreSlot="summary">
+      <discovery-guide-topic-page-heading [guide]="shown">
+        <core-actions-menu [params]="{ guideId: shown.id }" />
+      </discovery-guide-topic-page-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <discovery-guide-topic-page-story [guide]="shown" />
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <discovery-guide-topic-page-facts [guide]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      <discovery-guide-topic-page-related [items]="others()" />
+    </ng-template>
+  } @else if (guide.error()) {
+    <ng-template coreSlot="main" use="alone">
       <core-load-failure [error]="guide.error()" (retry)="guide.reload()" />
-    } @else {
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
       <discovery-guide-topic-page-skeleton />
-    }
-  </ng-template>
+    </ng-template>
+  }
 </core-page-layout>

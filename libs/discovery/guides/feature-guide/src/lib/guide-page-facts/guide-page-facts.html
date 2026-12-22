@@ -1,0 +1,49 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = guide();
+<dl>
+  <div>
+    <dt>{{ 'Topic' | text }}</dt>
+    <dd>{{ shown.topic }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Written by' | text }}</dt>
+    <dd>{{ shown.authorName }}</dd>
+  </div>
+  @if (shown.minutes) {
+    <div>
+      <dt>{{ 'Reading time' | text }}</dt>
+      <dd>
+        {{
+          shown.minutes
+            | number: { style: 'unit', unit: 'minute', unitDisplay: 'long' }
+        }}
+      </dd>
+    </div>
+  }
+  @if (shown.startsAt) {
+    <div>
+      <dt>{{ 'Starts' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="shown.startsAt">{{
+          shown.startsAt | date
+        }}</time>
+      </dd>
+    </div>
+  }
+  @if (shown.place) {
+    <div>
+      <dt>{{ 'Place' | text }}</dt>
+      <dd>{{ shown.place }}</dd>
+    </div>
+  }
+  @if (shown.publishedAt) {
+    <div>
+      <dt>{{ 'Published' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="shown.publishedAt">{{
+          shown.publishedAt | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>

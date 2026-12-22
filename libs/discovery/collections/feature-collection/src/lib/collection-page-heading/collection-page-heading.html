@@ -1,0 +1,21 @@
+<a class="back" coreMarketLink="discovery/collections">
+  <ds-icon name="arrow-left" [size]="16" />
+  {{ 'Collections' | text }}
+</a>
+@if (collection().cover; as picture) {
+  <ds-image
+    class="cover"
+    ratio="3 / 1"
+    [priority]="true"
+    [src]="picture.src"
+    [alt]="picture.alt"
+  />
+}
+<div class="names">
+  <h1>{{ collection() | collectionTitle }}</h1>
+  @if (collection().status !== 'published') {
+    <entity-collection-label [collection]="collection()" />
+  }
+</div>
+<entity-collection-highlight [collection]="collection()" />
+<div class="actions"><ng-content /></div>

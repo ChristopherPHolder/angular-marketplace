@@ -2,29 +2,31 @@
   page="discovery/categories/category"
   [context]="{ categoryId: id() }"
 >
-  <ng-template coreSlot="main">
-    @if (category.hasValue()) {
-      @let shown = category.value();
-      <discovery-category-page-header [category]="shown">
-        <core-actions-menu [params]="{ categoryId: shown.id }" />
-      </discovery-category-page-header>
+  @if (category.hasValue()) {
+    @let shown = category.value();
 
-      <div class="columns">
-        <div>
-          <discovery-category-page-main-section [category]="shown" />
-        </div>
-        <aside>
-          <discovery-category-page-summary [category]="shown" />
-        </aside>
-      </div>
-      <discovery-category-page-related-section [items]="others()" />
-    } @else if (category.error()) {
+    <ng-template coreSlot="summary">
+      <discovery-category-page-heading [category]="shown">
+        <core-actions-menu [params]="{ categoryId: shown.id }" />
+      </discovery-category-page-heading>
+    </ng-template>
+    <ng-template coreSlot="main" use="default">
+      <discovery-category-page-story [category]="shown" />
+    </ng-template>
+
+    <ng-template coreSlot="related" use="default">
+      <discovery-category-page-related [items]="others()" />
+    </ng-template>
+  } @else if (category.error()) {
+    <ng-template coreSlot="main" use="alone">
       <core-load-failure
         [error]="category.error()"
         (retry)="category.reload()"
       />
-    } @else {
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
       <discovery-category-page-skeleton />
-    }
-  </ng-template>
+    </ng-template>
+  }
 </core-page-layout>

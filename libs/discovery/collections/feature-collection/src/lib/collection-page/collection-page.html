@@ -2,33 +2,33 @@
   page="discovery/collections/collection"
   [context]="{ collectionId: id() }"
 >
-  <ng-template coreSlot="main">
-    @if (collection.hasValue()) {
-      @let shown = collection.value();
-      <discovery-collection-page-header [collection]="shown">
-        <core-actions-menu [params]="{ collectionId: shown.id }" />
-      </discovery-collection-page-header>
+  @if (collection.hasValue()) {
+    @let shown = collection.value();
 
-      <div class="columns">
-        <div>
-          <discovery-collection-page-main-section [collection]="shown" />
-          <section>
-            <h2>{{ 'What happened when' | text }}</h2>
-            <core-moments [moments]="moments()" />
-          </section>
-        </div>
-        <aside>
-          <discovery-collection-page-summary [collection]="shown" />
-        </aside>
-      </div>
-      <discovery-collection-page-related-section [items]="others()" />
-    } @else if (collection.error()) {
+    <ng-template coreSlot="summary">
+      <discovery-collection-page-heading [collection]="shown">
+        <core-actions-menu [params]="{ collectionId: shown.id }" />
+      </discovery-collection-page-heading>
+    </ng-template>
+    <ng-template coreSlot="main" use="default">
+      <discovery-collection-page-story [collection]="shown" />
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <discovery-collection-page-facts [collection]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      <discovery-collection-page-related [items]="others()" />
+    </ng-template>
+  } @else if (collection.error()) {
+    <ng-template coreSlot="main" use="alone">
       <core-load-failure
         [error]="collection.error()"
         (retry)="collection.reload()"
       />
-    } @else {
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
       <discovery-collection-page-skeleton />
-    }
-  </ng-template>
+    </ng-template>
+  }
 </core-page-layout>
