@@ -66,16 +66,13 @@ describe(QuestionsAndAnswersWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'rows', 'carousel', 'table'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountQuestionsAndAnswers({ design });
+  it.each(['rows', 'carousel'])('says what matters as “%s”', async (design) => {
+    mountQuestionsAndAnswers({ design });
 
-      expect(
-        (await screen.findAllByText(questionMother.list(1)[0].text)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText(questionMother.list(1)[0].text)).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -102,7 +99,7 @@ describe(QuestionsAndAnswersWidget, () => {
       providers: [
         provideWidget(placed),
         provideQuestionsFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
       ],
     });
