@@ -73,14 +73,14 @@ describe('the rules of an order', () => {
     expect(canCancelOrder(create({ status: 'shipped' }))).toBe(false);
   });
 
-  it('can be returned for two weeks', () => {
+  it('can be returned for thirty days', () => {
     const order = create({
       status: 'delivered',
       placedAt: '2026-03-01T12:00:00Z',
     });
 
-    expect(canReturnOrder(order, new Date('2026-03-10T12:00:00Z'))).toBe(true);
-    expect(canReturnOrder(order, new Date('2026-03-20T12:00:00Z'))).toBe(false);
+    expect(canReturnOrder(order, new Date('2026-03-30T12:00:00Z'))).toBe(true);
+    expect(canReturnOrder(order, new Date('2026-04-02T12:00:00Z'))).toBe(false);
     expect(
       canReturnOrder(
         { ...order, deliveryMode: 'digital' },
