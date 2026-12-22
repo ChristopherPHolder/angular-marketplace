@@ -23,5 +23,5 @@
     (retry)="reviews.reload()"
   />
 } @else {
-  <listing-rating-summary-skeleton />
+  <ds-loading-state like="bar" [label]="'Loading' | text" />
 }

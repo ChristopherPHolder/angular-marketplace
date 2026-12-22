@@ -5,13 +5,13 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ReviewsStore } from '@marketplace/listing/reviews/data-access';
 import { ReviewListCards } from '../review-list-cards/review-list-cards';
 import {
   ReviewListOptions,
   readReviewListOptions,
 } from '../review-list-options';
-import { ReviewListSkeleton } from '../review-list-skeleton/review-list-skeleton';
 import { ReviewListWithPhotos } from '../review-list-with-photos/review-list-with-photos';
 
 /** What buyers write about it. */
@@ -21,9 +21,9 @@ import { ReviewListWithPhotos } from '../review-list-with-photos/review-list-wit
     EmptyState,
     ErrorMessage,
     Link,
+    LoadingState,
     MarketLink,
     ReviewListCards,
-    ReviewListSkeleton,
     ReviewListWithPhotos,
     TextPipe,
   ],

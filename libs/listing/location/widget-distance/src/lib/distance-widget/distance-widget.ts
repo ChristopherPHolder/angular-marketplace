@@ -5,15 +5,15 @@ import { CheckAnswer, QuickCheck } from '@marketplace/core/forms/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { LocationStore } from '@marketplace/listing/location/data-access';
 import { DistanceKnown } from '../distance-known';
 import { DistanceOptions, readDistanceOptions } from '../distance-options';
-import { DistanceSkeleton } from '../distance-skeleton/distance-skeleton';
 
 /** Whether it can be brought or picked up where somebody lives. */
 @Component({
   selector: 'listing-distance-widget',
-  imports: [DistanceSkeleton, EmptyState, ErrorMessage, QuickCheck, TextPipe],
+  imports: [EmptyState, ErrorMessage, LoadingState, QuickCheck, TextPipe],
   templateUrl: './distance-widget.html',
   styles: `
     :host {

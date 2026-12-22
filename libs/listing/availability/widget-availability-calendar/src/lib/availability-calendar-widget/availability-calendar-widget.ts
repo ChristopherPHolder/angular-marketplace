@@ -8,6 +8,7 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
 import { Calendar } from '@marketplace/design-system/calendar';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { AvailabilityStore } from '@marketplace/listing/availability/data-access';
 import {
   Day,
@@ -20,19 +21,18 @@ import {
   AvailabilityCalendarOptions,
   readAvailabilityCalendarOptions,
 } from '../availability-calendar-options';
-import { AvailabilityCalendarSkeleton } from '../availability-calendar-skeleton/availability-calendar-skeleton';
 import { AvailabilityCalendarStay } from '../availability-calendar-stay';
 
 /** When it is free, for things people borrow, rent or book. */
 @Component({
   selector: 'listing-availability-calendar-widget',
   imports: [
-    AvailabilityCalendarSkeleton,
     Button,
     Calendar,
     DatePipe,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     MarketLink,
     TextPipe,
   ],

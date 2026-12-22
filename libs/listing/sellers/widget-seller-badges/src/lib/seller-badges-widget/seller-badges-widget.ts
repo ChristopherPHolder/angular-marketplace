@@ -3,6 +3,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SellersStore } from '@marketplace/listing/sellers/data-access';
 import { SellerBadgesChips } from '../seller-badges-chips/seller-badges-chips';
 import { SellerBadgesColumns } from '../seller-badges-columns/seller-badges-columns';
@@ -10,7 +11,6 @@ import {
   SellerBadgesOptions,
   readSellerBadgesOptions,
 } from '../seller-badges-options';
-import { SellerBadgesSkeleton } from '../seller-badges-skeleton/seller-badges-skeleton';
 import { SellerBadgesTag } from '../seller-badges-tag';
 
 /** What somebody has shown to be true about themselves, in a few words. */
@@ -19,9 +19,9 @@ import { SellerBadgesTag } from '../seller-badges-tag';
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     SellerBadgesChips,
     SellerBadgesColumns,
-    SellerBadgesSkeleton,
     TextPipe,
   ],
   templateUrl: './seller-badges-widget.html',

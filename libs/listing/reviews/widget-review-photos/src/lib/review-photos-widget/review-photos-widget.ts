@@ -5,13 +5,13 @@ import { Picture } from '@marketplace/core/media/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Lightbox } from '@marketplace/design-system/lightbox';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ReviewsStore } from '@marketplace/listing/reviews/data-access';
 import { ReviewPhotosMosaic } from '../review-photos-mosaic/review-photos-mosaic';
 import {
   ReviewPhotosOptions,
   readReviewPhotosOptions,
 } from '../review-photos-options';
-import { ReviewPhotosSkeleton } from '../review-photos-skeleton/review-photos-skeleton';
 import { ReviewPhotosStrip } from '../review-photos-strip/review-photos-strip';
 
 /** What buyers photographed at home. */
@@ -21,8 +21,8 @@ import { ReviewPhotosStrip } from '../review-photos-strip/review-photos-strip';
     EmptyState,
     ErrorMessage,
     Lightbox,
+    LoadingState,
     ReviewPhotosMosaic,
-    ReviewPhotosSkeleton,
     ReviewPhotosStrip,
     TextPipe,
   ],

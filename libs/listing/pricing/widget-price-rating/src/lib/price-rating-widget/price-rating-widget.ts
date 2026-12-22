@@ -4,13 +4,13 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { PricingStore } from '@marketplace/listing/pricing/data-access';
 import { PriceRatingDial } from '../price-rating-dial/price-rating-dial';
 import {
   PriceRatingOptions,
   readPriceRatingOptions,
 } from '../price-rating-options';
-import { PriceRatingSkeleton } from '../price-rating-skeleton/price-rating-skeleton';
 import { PriceRatingStanding } from '../price-rating-standing';
 import { PriceRatingSteps } from '../price-rating-steps/price-rating-steps';
 
@@ -26,8 +26,8 @@ const TONES = ['success', 'warning', 'danger'] as const;
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     PriceRatingDial,
-    PriceRatingSkeleton,
     PriceRatingSteps,
     TextPipe,
   ],

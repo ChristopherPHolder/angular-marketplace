@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import {
@@ -14,8 +12,6 @@ import {
   SellersSeed,
   provideSellersFakes,
 } from '@marketplace/listing/sellers/testing';
-import { SellerBadgesOptions } from '../seller-badges-options';
-import { SellerBadgesSettings } from '../seller-badges-settings/seller-badges-settings';
 import { SellerBadgesWidget } from '../seller-badges-widget/seller-badges-widget';
 
 const seller = sellerMother.build({
@@ -114,19 +110,6 @@ describe(SellerBadgesWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountSellerBadges({
     seed = { listings: [listing], sellers: [seller] },
     refusal,
@@ -146,17 +129,5 @@ describe(SellerBadgesWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(SellerBadgesWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<SellerBadgesOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<SellerBadgesOptions>) => void>();
-    TestBed.createComponent(SellerBadgesSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

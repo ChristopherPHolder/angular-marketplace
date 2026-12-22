@@ -4,6 +4,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SellersStore } from '@marketplace/listing/sellers/data-access';
 import { SellerCardBanner } from '../seller-card-banner/seller-card-banner';
 import { SellerCardDetailed } from '../seller-card-detailed/seller-card-detailed';
@@ -11,7 +12,6 @@ import {
   SellerCardOptions,
   readSellerCardOptions,
 } from '../seller-card-options';
-import { SellerCardSkeleton } from '../seller-card-skeleton/seller-card-skeleton';
 
 /** Who sells it, what others think of them, and a way to write to them. */
 @Component({
@@ -19,9 +19,9 @@ import { SellerCardSkeleton } from '../seller-card-skeleton/seller-card-skeleton
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     SellerCardBanner,
     SellerCardDetailed,
-    SellerCardSkeleton,
     TextPipe,
   ],
   template: `@if (!subject) {
@@ -52,7 +52,7 @@ import { SellerCardSkeleton } from '../seller-card-skeleton/seller-card-skeleton
         (retry)="offered.reload(); seller.reload()"
       />
     } @else {
-      <listing-seller-card-skeleton />
+      <ds-loading-state like="row" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

@@ -3,12 +3,12 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ViewingsStore } from '@marketplace/listing/viewings/data-access';
 import {
   ViewingReminderOptions,
   readViewingReminderOptions,
 } from '../viewing-reminder-options';
-import { ViewingReminderSkeleton } from '../viewing-reminder-skeleton/viewing-reminder-skeleton';
 import { ViewingReminderView } from '../viewing-reminder-view/viewing-reminder-view';
 
 /** Somebody’s next viewing: when, where and what to bring. */
@@ -17,8 +17,8 @@ import { ViewingReminderView } from '../viewing-reminder-view/viewing-reminder-v
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
-    ViewingReminderSkeleton,
     ViewingReminderView,
   ],
   template: `@if (bookings.hasValue()) {
@@ -39,7 +39,7 @@ import { ViewingReminderView } from '../viewing-reminder-view/viewing-reminder-v
         (retry)="bookings.reload()"
       />
     } @else {
-      <listing-viewing-reminder-skeleton />
+      <ds-loading-state like="card" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

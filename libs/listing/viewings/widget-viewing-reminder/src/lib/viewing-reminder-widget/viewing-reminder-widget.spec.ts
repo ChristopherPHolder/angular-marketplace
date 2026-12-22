@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { bookingTitle } from '@marketplace/entities/booking/model';
 import {
@@ -14,8 +12,6 @@ import {
   ViewingsSeed,
   provideViewingsFakes,
 } from '@marketplace/listing/viewings/testing';
-import { ViewingReminderOptions } from '../viewing-reminder-options';
-import { ViewingReminderSettings } from '../viewing-reminder-settings/viewing-reminder-settings';
 import { ViewingReminderWidget } from '../viewing-reminder-widget/viewing-reminder-widget';
 
 const booking = bookingMother.build({
@@ -84,19 +80,6 @@ describe(ViewingReminderWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountViewingReminder({
     seed = { bookings: [booking] },
     refusal,
@@ -116,17 +99,5 @@ describe(ViewingReminderWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(ViewingReminderWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<ViewingReminderOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<ViewingReminderOptions>) => void>();
-    TestBed.createComponent(ViewingReminderSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

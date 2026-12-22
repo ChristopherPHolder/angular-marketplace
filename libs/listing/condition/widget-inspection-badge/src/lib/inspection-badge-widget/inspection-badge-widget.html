@@ -34,5 +34,5 @@
     (retry)="listing.reload()"
   />
 } @else {
-  <listing-inspection-badge-skeleton />
+  <ds-loading-state like="row" [label]="'Loading' | text" />
 }

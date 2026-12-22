@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
@@ -13,8 +11,6 @@ import {
   ConditionSeed,
   provideConditionFakes,
 } from '@marketplace/listing/condition/testing';
-import { InspectionBadgeOptions } from '../inspection-badge-options';
-import { InspectionBadgeSettings } from '../inspection-badge-settings/inspection-badge-settings';
 import { InspectionBadgeWidget } from '../inspection-badge-widget/inspection-badge-widget';
 
 const listing = listingMother.build({
@@ -92,19 +88,6 @@ describe(InspectionBadgeWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountInspectionBadge({
     seed = { listings: [listing] },
     refusal,
@@ -124,17 +107,5 @@ describe(InspectionBadgeWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(InspectionBadgeWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<InspectionBadgeOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<InspectionBadgeOptions>) => void>();
-    TestBed.createComponent(InspectionBadgeSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

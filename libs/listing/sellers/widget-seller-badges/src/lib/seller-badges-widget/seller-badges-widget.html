@@ -25,5 +25,5 @@
     (retry)="offered.reload(); seller.reload()"
   />
 } @else {
-  <listing-seller-badges-skeleton />
+  <ds-loading-state like="bar" [label]="'Loading' | text" />
 }

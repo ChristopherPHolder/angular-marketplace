@@ -3,19 +3,19 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Video } from '@marketplace/design-system/video';
 import { MediaStore } from '@marketplace/listing/media/data-access';
 import {
   VideoPlayerOptions,
   readVideoPlayerOptions,
 } from '../video-player-options';
-import { VideoPlayerSkeleton } from '../video-player-skeleton/video-player-skeleton';
 import { VideoPlayerTrack } from '../video-player-track';
 
 /** The seller’s video. */
 @Component({
   selector: 'listing-video-player-widget',
-  imports: [EmptyState, ErrorMessage, TextPipe, Video, VideoPlayerSkeleton],
+  imports: [EmptyState, ErrorMessage, LoadingState, TextPipe, Video],
   templateUrl: './video-player-widget.html',
   styles: `
     :host {

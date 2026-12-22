@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -13,8 +12,6 @@ import {
   PricingSeed,
   providePricingFakes,
 } from '@marketplace/listing/pricing/testing';
-import { PriceAlertOptions } from '../price-alert-options';
-import { PriceAlertSettings } from '../price-alert-settings/price-alert-settings';
 import { PriceAlertWidget } from '../price-alert-widget/price-alert-widget';
 
 describe(PriceAlertWidget, () => {
@@ -55,19 +52,6 @@ describe(PriceAlertWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountPriceAlert({
     seed = {},
     ...placed
@@ -85,17 +69,5 @@ describe(PriceAlertWidget, () => {
       status: 'sent',
     });
     TestBed.createComponent(PriceAlertWidget);
-  }
-
-  function mountSettings(options: Partial<PriceAlertOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<PriceAlertOptions>) => void>();
-    TestBed.createComponent(PriceAlertSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

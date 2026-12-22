@@ -3,6 +3,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ReviewsStore } from '@marketplace/listing/reviews/data-access';
 import { RatingSummaryBreakdown } from '../rating-summary-breakdown/rating-summary-breakdown';
 import { summarizeRatings } from '../rating-summary-of-reviews';
@@ -10,7 +11,6 @@ import {
   RatingSummaryOptions,
   readRatingSummaryOptions,
 } from '../rating-summary-options';
-import { RatingSummarySkeleton } from '../rating-summary-skeleton/rating-summary-skeleton';
 import { RatingSummaryStars } from '../rating-summary-stars/rating-summary-stars';
 
 /** How good buyers find it, all of them together. */
@@ -19,8 +19,8 @@ import { RatingSummaryStars } from '../rating-summary-stars/rating-summary-stars
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     RatingSummaryBreakdown,
-    RatingSummarySkeleton,
     RatingSummaryStars,
     TextPipe,
   ],

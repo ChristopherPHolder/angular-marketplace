@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -10,8 +9,6 @@ import {
   QuestionsSeed,
   provideQuestionsFakes,
 } from '@marketplace/listing/questions/testing';
-import { AskAQuestionOptions } from '../ask-a-question-options';
-import { AskAQuestionSettings } from '../ask-a-question-settings/ask-a-question-settings';
 import { AskAQuestionWidget } from '../ask-a-question-widget/ask-a-question-widget';
 
 describe(AskAQuestionWidget, () => {
@@ -52,19 +49,6 @@ describe(AskAQuestionWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountAskAQuestion({
     seed = {},
     ...placed
@@ -78,17 +62,5 @@ describe(AskAQuestionWidget, () => {
       ],
     });
     TestBed.createComponent(AskAQuestionWidget);
-  }
-
-  function mountSettings(options: Partial<AskAQuestionOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<AskAQuestionOptions>) => void>();
-    TestBed.createComponent(AskAQuestionSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

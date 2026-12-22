@@ -29,5 +29,5 @@
     (retry)="listing.reload()"
   />
 } @else {
-  <listing-video-player-skeleton />
+  <ds-loading-state like="picture" [label]="'Loading' | text" />
 }

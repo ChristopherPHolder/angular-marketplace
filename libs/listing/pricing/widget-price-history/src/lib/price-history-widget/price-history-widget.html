@@ -44,5 +44,5 @@
     (retry)="listing.reload()"
   />
 } @else {
-  <listing-price-history-skeleton />
+  <ds-loading-state like="chart" [label]="'Loading' | text" />
 }

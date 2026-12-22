@@ -3,13 +3,13 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { AvailabilityStore } from '@marketplace/listing/availability/data-access';
 import { StockLevelDial } from '../stock-level-dial/stock-level-dial';
 import {
   StockLevelOptions,
   readStockLevelOptions,
 } from '../stock-level-options';
-import { StockLevelSkeleton } from '../stock-level-skeleton/stock-level-skeleton';
 import { StockLevelStanding } from '../stock-level-standing';
 import { StockLevelSteps } from '../stock-level-steps/stock-level-steps';
 
@@ -21,8 +21,8 @@ const TONES = ['danger', 'warning', 'success'] as const;
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     StockLevelDial,
-    StockLevelSkeleton,
     StockLevelSteps,
     TextPipe,
   ],

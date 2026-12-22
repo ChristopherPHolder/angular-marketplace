@@ -5,15 +5,15 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { PlaceMap } from '@marketplace/core/maps/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { LocationStore } from '@marketplace/listing/location/data-access';
 import { MapOptions, readMapOptions } from '../map-options';
 import { MapPoint } from '../map-point';
-import { MapSkeleton } from '../map-skeleton/map-skeleton';
 
 /** About where it is. The exact place is between buyer and seller. */
 @Component({
   selector: 'listing-map-widget',
-  imports: [EmptyState, ErrorMessage, MapSkeleton, PlaceMap, TextPipe],
+  imports: [EmptyState, ErrorMessage, LoadingState, PlaceMap, TextPipe],
   template: `@if (!listingId) {
       <ds-empty-state
         [heading]="'Open a listing to see this' | text"
@@ -39,7 +39,7 @@ import { MapSkeleton } from '../map-skeleton/map-skeleton';
         (retry)="listing.reload()"
       />
     } @else {
-      <listing-map-skeleton />
+      <ds-loading-state like="picture" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {
