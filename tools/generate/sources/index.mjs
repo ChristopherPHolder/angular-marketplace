@@ -8,12 +8,16 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { demoEntityFiles } from './demo.mjs';
 import { kitAttributesFile } from './kit-attributes.mjs';
+import { peopleFile } from './people.mjs';
 
 export async function filesFor({ path }, { map }) {
   const [, source, thing] = path.split('/');
   const files = written(source, thing);
   if (path === 'sources/demo/connection') {
     files['lib/kit-attributes.ts'] = await kitAttributesFile(map);
+  }
+  if (path === 'sources/demo/authentication') {
+    files['lib/demo-people.ts'] = peopleFile(map);
   }
   const isEntity = map.entities.some(({ name }) => name === thing);
   if (source === 'demo' && isEntity) Object.assign(files, demoEntityFiles(thing));
