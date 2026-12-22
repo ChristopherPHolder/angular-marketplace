@@ -1,2 +1,2 @@
-export * from './lib/swiping';
-export * from './lib/swiping-directive';
+export * from './lib/swiping-a-card';
+export * from './lib/swiping/swiping';
