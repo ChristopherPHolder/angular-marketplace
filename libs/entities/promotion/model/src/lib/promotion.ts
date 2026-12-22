@@ -7,6 +7,8 @@ export interface Promotion {
   readonly id: string;
   readonly status: PromotionStatus;
   readonly name: string;
+  readonly sellerId?: string;
+  readonly sellerName?: string;
   readonly code?: string;
   readonly kind: PromotionKind;
   /** From 0 to 100. */
@@ -21,7 +23,10 @@ export interface Promotion {
 }
 
 /** What somebody fills in. Everything else is up to whoever keeps it. */
-export type PromotionDraft = Omit<Promotion, 'id' | 'used' | 'status'> & {
+export type PromotionDraft = Omit<
+  Promotion,
+  'id' | 'sellerName' | 'used' | 'status'
+> & {
   /** Without it, a new one starts as `draft`. */
   readonly status?: PromotionStatus;
 };

@@ -2,11 +2,14 @@ import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Promotion } from '@marketplace/entities/promotion/model';
 
+/** Without what is worked out each time: names that follow from the rest. */
+export type PromotionRecord = Omit<Promotion, 'sellerName'>;
+
 /** Promotions on the first day, the same ones every time the server starts. */
 export function makePromotions(
   demo: DemoStart,
   chance: Chance,
-): readonly Promotion[] {
+): readonly PromotionRecord[] {
   return demo.world.promotions.map(({ id, name }, index) => {
     const kind = chance.weighted({
       percentage: 4,
@@ -26,6 +29,11 @@ export function makePromotions(
       id,
       name,
       status,
+      // The market itself gives every fifth, and the seller people sign in as most of the others.
+      sellerId:
+        index % 5 === 4
+          ? undefined
+          : demo.world.sellers[index % 3 ? 0 : index].id,
       kind,
       code: chance.happens(0.7)
         ? `${name

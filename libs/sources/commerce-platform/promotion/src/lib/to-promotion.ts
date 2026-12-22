@@ -33,6 +33,8 @@ export function toPromotion(discount: Discount): Promotion {
     id: fromOwnId(discount.id),
     status: ourWord(STATUS_WORDS, discount.status, 'draft'),
     name: discount.title,
+    sellerId: discount.vendor_id ?? undefined,
+    sellerName: discount.vendor_name ?? undefined,
     code: discount.code ?? undefined,
     kind: ourWord(KIND_WORDS, discount.type, 'percentage'),
     percentage: discount.percent_off ?? undefined,
@@ -54,6 +56,7 @@ export function fromPromotion(promotion: PromotionDraft): DiscountInput {
   return {
     status: STATUS_WORDS[promotion.status ?? 'draft'],
     title: promotion.name,
+    vendor_id: promotion.sellerId ?? null,
     code: promotion.code ?? null,
     type: KIND_WORDS[promotion.kind],
     percent_off: promotion.percentage ?? null,

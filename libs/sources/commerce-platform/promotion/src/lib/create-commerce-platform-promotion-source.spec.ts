@@ -8,6 +8,8 @@ const theirs = {
   id: '7',
   status: 'PLANNED',
   title: 'Welcome present',
+  vendor_id: 'demo:7',
+  vendor_name: 'A name',
   code: 'WELCOME10',
   type: 'AMOUNT',
   percent_off: 20,
@@ -23,6 +25,8 @@ const ours = {
   id: 'commerce-platform:7',
   status: 'planned',
   name: 'Welcome present',
+  sellerId: 'demo:7',
+  sellerName: 'A name',
   code: 'WELCOME10',
   kind: 'amount',
   percentage: 20,
@@ -52,6 +56,7 @@ describe(fromPromotion, () => {
     expect(fromPromotion(ours)).toEqual({
       status: 'PLANNED',
       title: 'Welcome present',
+      vendor_id: 'demo:7',
       code: 'WELCOME10',
       type: 'AMOUNT',
       percent_off: 20,
@@ -96,6 +101,7 @@ describe(createCommercePlatformPromotionSource, () => {
     const made = await source.create({
       status: 'planned',
       name: 'Welcome present',
+      sellerId: 'demo:7',
       code: 'WELCOME10',
       kind: 'amount',
       percentage: 20,
@@ -129,6 +135,7 @@ describe(createCommercePlatformPromotionSource, () => {
     const { id } = await source.create({
       status: 'planned',
       name: 'Welcome present',
+      sellerId: 'demo:7',
       code: 'WELCOME10',
       kind: 'amount',
       percentage: 20,

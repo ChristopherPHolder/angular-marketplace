@@ -13,7 +13,7 @@ import {
   selectPromotions,
 } from '@marketplace/entities/promotion/model';
 
-import { makePromotions } from './make-promotions';
+import { PromotionRecord, makePromotions } from './make-promotions';
 
 /** Promotions that live in memory. What people change stays until the server stops. */
 export function createDemoPromotionSource(
@@ -22,14 +22,19 @@ export function createDemoPromotionSource(
 ): PromotionSource {
   const demo = connection.market(market);
 
-  const settle = (item: Promotion): Promotion => item;
+  const settle = (item: PromotionRecord): Promotion => ({
+    ...item,
+    sellerName: item.sellerId
+      ? demo.nameOf('seller', item.sellerId)
+      : undefined,
+  });
   const table = demo.table<Promotion>(
     'promotion',
     promotionTitle,
     (start, chance) => makePromotions(start, chance).map(settle),
   );
 
-  return demoSource<Promotion, PromotionDraft, Promotion>({
+  return demoSource<Promotion, PromotionDraft, PromotionRecord>({
     label: 'promotion',
     table,
     select: selectPromotions,

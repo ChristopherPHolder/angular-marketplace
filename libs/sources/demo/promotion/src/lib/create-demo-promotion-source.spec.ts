@@ -39,6 +39,14 @@ describe(createDemoPromotionSource, () => {
     expect(new Set(items.map(({ id }) => id)).size).toBe(total);
   });
 
+  it('only mentions what exists', async () => {
+    const { items } = await setup().list({ pageSize: 200 });
+
+    // Something unknown would be shown by its id.
+    const names = items.flatMap((item) => [item.sellerName]);
+    expect(names.filter((name) => name?.startsWith('demo:'))).toEqual([]);
+  });
+
   it('finds them in the order asked for, and leaves out what is missing', async () => {
     const found = await setup().find(['demo:2', '1', 'demo:9999']);
 

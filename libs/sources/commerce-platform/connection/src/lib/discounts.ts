@@ -7,6 +7,8 @@ export interface Discount {
   readonly id: string;
   readonly status: string;
   readonly title: string;
+  readonly vendor_id: string | null;
+  readonly vendor_name: string | null;
   readonly code: string | null;
   readonly type: string;
   readonly percent_off: number | null;
@@ -20,19 +22,26 @@ export interface Discount {
 }
 
 /** What can be said about one. The rest is up to them. */
-export type DiscountInput = Omit<Discount, 'id' | 'usage_count'>;
+export type DiscountInput = Omit<
+  Discount,
+  'id' | 'vendor_name' | 'usage_count'
+>;
 
 /** What is there on the first day. */
 export function firstDiscounts({
+  world,
   chance,
   at,
   money,
 }: Book): readonly Discount[] {
   return Array.from({ length: 20 }, (_, index) => index).map((_, index) => {
+    const sellerId = world.sellers[index % 3 ? 0 : index].id;
     return {
       id: `disc_${index + 1}`,
       status: chance.weighted({ ACTIVE: 5, PLANNED: 1, ENDED: 2 }),
       title: `${chance.pick(['Welcome', 'Clear out', 'Second one', 'Weekend'])} ${index + 1}`,
+      vendor_id: sellerId ? sellerId : null,
+      vendor_name: sellerId ? (world.nameOf('seller', sellerId) ?? '') : null,
       code: chance.happens(0.6)
         ? chance.pick(['WELCOME10', 'SPRING', 'FREESHIP'])
         : null,
@@ -65,6 +74,17 @@ export function firstDiscounts({
 }
 
 /** Fills in what they add themselves when somebody makes one. */
-export function newDiscount(input: DiscountInput, id: string): Discount {
-  return { usage_count: 0, ...input, id };
+export function newDiscount(
+  input: DiscountInput,
+  id: string,
+  { world }: Book,
+): Discount {
+  return {
+    vendor_name: input.vendor_id
+      ? (world.nameOf('seller', input.vendor_id) ?? input.vendor_id)
+      : null,
+    usage_count: 0,
+    ...input,
+    id,
+  };
 }
