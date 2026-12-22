@@ -1,4 +1,4 @@
-import { Canvas, Drawing } from '../drawing';
+import { Canvas, Drawing, gapAround } from '../drawing';
 import { shade } from '../math/colors';
 import { polygonPath } from '../math/paths';
 import { extentOf, linearScale } from '../math/scales';
@@ -41,10 +41,7 @@ export function drawRegions(
   return {
     marks: regions.flatMap(({ value }, index) => {
       const path = polygonPath(shapes[index]);
-      return [
-        { path, color: shade(share(value)) },
-        { path, color: 'var(--color-surface)', look: 'line' as const },
-      ];
+      return [{ path, color: shade(share(value)) }, gapAround(path)];
     }),
     spots: regions.map(({ label, value }, index) => {
       const [left, right] = extentOf(shapes[index].map(({ x }) => x));

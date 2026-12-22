@@ -94,3 +94,8 @@ export interface Drawing {
   readonly legend?: readonly LegendEntry[];
   readonly table: ChartTable;
 }
+
+/** A thin gap around a shape, so neighbors don't run into each other. */
+export function gapAround(path: string): Mark {
+  return { path, color: 'var(--color-surface)', look: 'line' };
+}

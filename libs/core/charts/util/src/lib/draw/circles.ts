@@ -1,4 +1,4 @@
-import { Canvas, ChartSlice, Drawing, Mark, Spot } from '../drawing';
+import { Canvas, ChartSlice, Drawing, Mark, Spot, gapAround } from '../drawing';
 import { chartColor, tint } from '../math/colors';
 import { onCircle, ringPath } from '../math/paths';
 import { listTable } from './bars';
@@ -16,10 +16,10 @@ export function drawPie(
   const total = slices.reduce((sum, { value }) => sum + Math.max(0, value), 0);
   const parts = turnsOf(slices, total);
   return {
-    marks: parts.map(({ from, to }, index) => ({
-      path: ringPath(ring, from, to),
-      color: chartColor(index),
-    })),
+    marks: parts.flatMap(({ from, to }, index) => {
+      const path = ringPath(ring, from, to);
+      return [{ path, color: chartColor(index) }, gapAround(path)];
+    }),
     labels: hole
       ? [
           { ...center, text: write(total), anchor: 'middle', tone: 'big' },
@@ -82,7 +82,7 @@ export function drawSunburst(
     color: string,
   ) => {
     const path = ringPath(ring, from, to);
-    marks.push({ path, color });
+    marks.push({ path, color }, gapAround(path));
     spots.push({
       title: slice.label,
       ...onCircle(center, (ring.inner + ring.outer) / 2, (from + to) / 2),

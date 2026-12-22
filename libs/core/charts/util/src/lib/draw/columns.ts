@@ -39,9 +39,11 @@ export function drawColumns(
       const color = chartColor(order);
       const x = bands.start(index) + (isStacked ? 0 : order * (width + GAP));
       const [from, to] = stacked?.[order][index] ?? [0, value];
-      const isOnTop = !series
-        .slice(order + 1)
-        .some((above) => (above.values[index] ?? 0) * value > 0);
+      const isOnTop =
+        !isStacked ||
+        !series
+          .slice(order + 1)
+          .some((above) => (above.values[index] ?? 0) * value > 0);
       if (isOnTop)
         return [
           { path: columnPath(x, width, plot.y(from), plot.y(to)), color },

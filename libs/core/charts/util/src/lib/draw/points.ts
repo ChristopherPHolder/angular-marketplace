@@ -1,4 +1,4 @@
-import { Canvas, Drawing, Point } from '../drawing';
+import { Canvas, Drawing, Point, gapAround } from '../drawing';
 import { chartColor } from '../math/colors';
 import { circlePath } from '../math/paths';
 import { extentOf, linearScale, niceTicks } from '../math/scales';
@@ -50,10 +50,10 @@ export function drawPoints(
       : []),
   ];
   return {
-    marks: placed.map(({ point, at }) => ({
-      path: circlePath(at, radius(point)),
-      color: colorOf(point),
-    })),
+    marks: placed.flatMap(({ point, at }) => {
+      const path = circlePath(at, radius(point));
+      return [gapAround(path), { path, color: colorOf(point) }];
+    }),
     axes: [
       plot.axis,
       {
