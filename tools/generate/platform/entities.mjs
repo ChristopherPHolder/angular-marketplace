@@ -144,6 +144,7 @@ export const PLATFORM_ENTITIES = {
       text('startedBy', 'Started by', {
         examples: [...TOPICS, 'schedule', 'by-hand'],
       }),
+      reference('startedById', 'By whom', 'user', own),
       ...about,
       items(
         'steps',
