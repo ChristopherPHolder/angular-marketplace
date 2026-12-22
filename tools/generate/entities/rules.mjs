@@ -3,6 +3,7 @@
  * pages, sources and tests share. `tests` can use `create(changes?)`.
  */
 import { COMPANY_RULES } from '../company/rules.mjs';
+import { EVENTS_RULES } from '../events/rules.mjs';
 
 const MONEY = `import type { Money } from '@marketplace/toolkit/money';`;
 
@@ -655,8 +656,6 @@ const PROGRESS: Readonly<Record<ShipmentStatus, number>> = {
   returned: 100,
   lost: 100,
   cancelled: 0,
-
-  ...COMPANY_RULES,
 };
 
 /** From 0 to 100, for a progress bar. */
@@ -1086,4 +1085,7 @@ export function bestQuote(quotes: readonly Quote[], now = new Date()): Quote | u
     expect(bestQuote(quotes, new Date('2026-03-09T12:00:00Z'))?.id).toBe('demo:2');
   });`,
   },
+
+  ...COMPANY_RULES,
+  ...EVENTS_RULES,
 };
