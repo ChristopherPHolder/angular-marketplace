@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { camel, pascal, permissionFor, slug } from '../generate/names.mjs';
 import { accessTo, isAlwaysOn, map } from '../map/libraries.mjs';
+import { studioBlocks } from './blocks.mjs';
 import { importPathOf } from './config-files.mjs';
 
 export const REGISTRY_FOLDERS = [
@@ -235,6 +236,31 @@ export const sources: readonly PlannedSource[] = [${sources.join(',\n')}];
 export const connections: Readonly<Record<string, () => unknown>> = {${connections.join(',\n')}};
 `;
 
+  // The studio offers what there is, and the app is the only one that knows.
+  files[`${APP}/studio/blocks.ts`] =
+    `${HEADER}import { Blocks } from '@marketplace/studio/markets/data-access';
+
+/** Everything a market can be made of. */
+export const blocks: Blocks = ${JSON.stringify(studioBlocks(libraries.exportsOf, libraries.standardOf))};
+`;
+  const settings = domains.flatMap(({ domain, path }) =>
+    domain.widgets.flatMap((widget) => {
+      const library = `${path}/widget-${slug(widget)}`;
+      const name = `${pascal(widget)}Settings`;
+      return libraries.exportsOf(library).has(name)
+        ? [`'${path}/${slug(widget)}': ${load(library, name)}`]
+        : [];
+    }),
+  );
+  files[`${APP}/studio/widget-settings.ts`] =
+    `${HEADER}import { Type } from '@angular/core';
+
+/** The form each widget brings for its own options. */
+export const widgetSettings: Readonly<
+  Record<string, () => Promise<Type<unknown>>>
+> = {${settings.join(',\n')}};
+`;
+
   const facts = domains.map(({ area, domain, path }) => {
     const uses = domain.uses.map((used) => `'${area.name}/${used}'`);
     const pages = domain.pages.map((page) => `'${slug(page)}'`);
@@ -280,6 +306,12 @@ function createReader(root) {
         known.set(path, exportsOf(join(root, 'libs', path, 'src/index.ts')));
       }
       return known.get(path);
+    },
+    /** What an interaction does when a market doesn't choose. */
+    standardOf(name) {
+      const file = join(root, 'libs/interactions', name, `src/lib/${name}.ts`);
+      if (!existsSync(file)) return undefined;
+      return /^ {2}standard: '([^']+)'/m.exec(readFileSync(file, 'utf8'))?.[1];
     },
   };
 }
