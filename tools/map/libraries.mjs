@@ -33,6 +33,14 @@ const DRAWS = [
     /chart|curve|histogram|trend|price (history|index|drops)|payback|figure row|progress block|price ticker|ranking|performance|sources|score|gauge|rate$|views|visitors|benchmark|frequency|torque|vintage|traffic proof|income proof|impressions|metric|what changed|retention|journey|ad contribution|searches|search position|best sellers|top sellers|live activity|tips|buyer map/,
   ],
   [
+    'media',
+    /^gallery|gallery$|photos|image|picture|hero$|samples$|portfolio|look inside|lookbook|before and after|preview$/,
+  ],
+  [
+    'catalog',
+    /^specifications$|^key facts$|equipment list|component list|technical sheet|data sheet|comparison/,
+  ],
+  [
     'maps',
     /\bmaps?\b(?! pin)|locator|route|nearby|neighbourhood|distance|draw an area|points|area|berth|pitch finder|directions|meeting point|location|local tips|commute|delivery area|branch|open house|footer|courier/,
   ],
@@ -411,7 +419,14 @@ export function planLibraries() {
             core('forms', 'ui'),
             core('forms', 'util'),
             ...area.core.map((name) => core(name, 'ui')),
-            ...drawsWith(widget, area).map((name) => core(name, 'ui')),
+            ...drawsWith(widget, area).flatMap((name) => [
+              core(name, 'ui'),
+              core(name, 'util'),
+            ]),
+            core('configuration', 'util'),
+            ...(['listing', 'kits'].includes(area.name)
+              ? [core('catalog', 'util')]
+              : []),
             ...reactsWith(widget),
           ],
           [
