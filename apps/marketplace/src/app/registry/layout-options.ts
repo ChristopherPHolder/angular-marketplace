@@ -157,4 +157,74 @@ export const layoutOptions: Readonly<
     import('@marketplace/layouts/personal/timeline').then(
       (m) => m.TIMELINE_OPTIONS,
     ),
+  'arrangement/stack': () =>
+    import('@marketplace/layouts/arrangement/stack').then(
+      (m) => m.STACK_OPTIONS,
+    ),
+  'arrangement/columns': () =>
+    import('@marketplace/layouts/arrangement/columns').then(
+      (m) => m.COLUMNS_OPTIONS,
+    ),
+  'arrangement/sidebar': () =>
+    import('@marketplace/layouts/arrangement/sidebar').then(
+      (m) => m.SIDEBAR_OPTIONS,
+    ),
+  'arrangement/even-grid': () =>
+    import('@marketplace/layouts/arrangement/even-grid').then(
+      (m) => m.EVEN_GRID_OPTIONS,
+    ),
+  'arrangement/masonry': () =>
+    import('@marketplace/layouts/arrangement/masonry').then(
+      (m) => m.MASONRY_OPTIONS,
+    ),
+  'arrangement/bento': () =>
+    import('@marketplace/layouts/arrangement/bento').then(
+      (m) => m.BENTO_OPTIONS,
+    ),
+  'arrangement/free-grid': () =>
+    import('@marketplace/layouts/arrangement/free-grid').then(
+      (m) => m.FREE_GRID_OPTIONS,
+    ),
+  'arrangement/swiper': () =>
+    import('@marketplace/layouts/arrangement/swiper').then(
+      (m) => m.SWIPER_OPTIONS,
+    ),
+  'arrangement/tabs': () =>
+    import('@marketplace/layouts/arrangement/tabs').then((m) => m.TABS_OPTIONS),
+  'arrangement/accordion': () =>
+    import('@marketplace/layouts/arrangement/accordion').then(
+      (m) => m.ACCORDION_OPTIONS,
+    ),
+  'arrangement/steps': () =>
+    import('@marketplace/layouts/arrangement/steps').then(
+      (m) => m.STEPS_OPTIONS,
+    ),
+  'arrangement/overlap': () =>
+    import('@marketplace/layouts/arrangement/overlap').then(
+      (m) => m.OVERLAP_OPTIONS,
+    ),
+  'arrangement/sticky-pair': () =>
+    import('@marketplace/layouts/arrangement/sticky-pair').then(
+      (m) => m.STICKY_PAIR_OPTIONS,
+    ),
+  'arrangement/scroll-scenes': () =>
+    import('@marketplace/layouts/arrangement/scroll-scenes').then(
+      (m) => m.SCROLL_SCENES_OPTIONS,
+    ),
+  'arrangement/resizable-panes': () =>
+    import('@marketplace/layouts/arrangement/resizable-panes').then(
+      (m) => m.RESIZABLE_PANES_OPTIONS,
+    ),
+  'arrangement/drawer': () =>
+    import('@marketplace/layouts/arrangement/drawer').then(
+      (m) => m.DRAWER_OPTIONS,
+    ),
+  'arrangement/pop-up': () =>
+    import('@marketplace/layouts/arrangement/pop-up').then(
+      (m) => m.POP_UP_OPTIONS,
+    ),
+  'arrangement/sticky-bar': () =>
+    import('@marketplace/layouts/arrangement/sticky-bar').then(
+      (m) => m.STICKY_BAR_OPTIONS,
+    ),
 };
