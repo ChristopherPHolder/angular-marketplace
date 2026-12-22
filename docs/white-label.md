@@ -1,0 +1,204 @@
+# White label
+
+**Status: proposed.** Nothing here is built yet.
+
+This app is meant to be sold to many clients, each running their own marketplaces on it. This page says what a client can change without a release, where their data comes from, and what stays fixed.
+
+## Who is who
+
+```mermaid
+flowchart LR
+  platform["<b>Platform</b><br/>us: runs the software"] --> c1["<b>Client</b><br/>a boat dealer group"] & c2["<b>Client</b><br/>a horse magazine"]
+  c1 --> m1["<b>Market</b><br/>used boats, Spain"] & m2["<b>Market</b><br/>charter, Italy"]
+  c2 --> m3["<b>Market</b><br/>horses, Germany"]
+  m3 --> s1["Sellers"] & b1["Buyers"]
+```
+
+- A **client** pays for the platform and can run several markets.
+- A **market** is one website with its own look, rules and data.
+- Buying and selling are things people _do_, not kinds of user. The same person can do both, with one account.
+
+Clients never see each other's data. The backend adds the client and market to every request from the session and the web address, never from something the browser sends.
+
+## What can be changed
+
+|               | What                                      | Where in the studio                        |
+| ------------- | ----------------------------------------- | ------------------------------------------ |
+| **Look**      | Colors, fonts, spacing, logo              | themes                                     |
+| **Words**     | Every text, in every language             | texts, content, legal                      |
+| **Structure** | Menus, page layouts, which features exist | navigation, layouts, modules               |
+| **Business**  | What is sold, how it is sold, fees, roles | catalog, selling-rules, notification-rules |
+| **Data**      | Where each kind of data comes from        | sources, imports                           |
+
+Settings are applied in layers, and a later one wins:
+
+```mermaid
+flowchart LR
+  defaults["<b>Defaults</b><br/>a working marketplace"] --> blueprint["<b>Blueprint</b><br/>vehicles, animals,<br/>rentals"] --> client["<b>Client</b><br/>brand and contracts"] --> market["<b>Market</b><br/>country and language"] --> test["<b>Experiment</b><br/>half the visitors"]
+```
+
+A new client starts from a blueprint and changes only what is different. Changes are drafted, previewed, published as a version, and can be rolled back.
+
+## Modules: switching features off
+
+Every domain is a module. Some are always on; a market chooses the rest, within what the client's package includes.
+
+Switching one off removes its routes, menu links, widgets and actions together. Nothing else breaks, because modules reach each other through widgets and actions, which are skipped when missing. Where a module does need another one directly, the studio switches both.
+
+`npm run map` checks that nothing that is always on needs something that can be off.
+
+<!-- map -->
+
+117 of the 186 domains can be switched off:
+
+| Area            | Always on                                       | Can be switched off                                                                                                                                                                                                                                                                                                      |
+| --------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `discovery`     | landing                                         | categories, collections, recommendations, guides, saved, compare, deals, trends (needs categories), events                                                                                                                                                                                                               |
+| `search`        | results, query, filters                         | map-search, photo-search, voice-search, chat-search, guided-search, number-search, saved-searches, wanted                                                                                                                                                                                                                |
+| `listing`       | details, sellers, media                         | history, lineage, questions, reviews, pricing, viewings (needs availability), condition, availability, variants (needs availability), location                                                                                                                                                                           |
+| `purchase`      |                                                 | bag, offers, auctions, checkout (needs bag, payments, taxes), payments, vouchers, gift-cards (needs payments), reservations (needs payments), subscriptions (needs payments), escrow (needs payments), contracts, taxes                                                                                                  |
+| `orders`        |                                                 | overview (needs history), protection, history, delivery (needs history), pickup (needs history), returns (needs history, refunds), refunds, claims (needs history, refunds), cancellations (needs history, refunds), invoices (needs history), handover (needs history), warranties (needs history)                      |
+| `selling`       |                                                 | overview (needs sales, inventory), onboarding, editor (needs inventory), inventory, sales, repricing (needs inventory), promotions (needs inventory), shopfront, reputation, shipping (needs sales), returns-received (needs sales), offers-received (needs inventory), team, plans                                      |
+| `insights`      |                                                 | summary (needs visibility, traffic, revenue), visibility, search-terms (needs visibility), traffic, engagement, conversion (needs traffic), revenue, customers, benchmarks (needs visibility, revenue), ad-impact (needs visibility, conversion), forecasts (needs revenue), alerts (needs visibility, traffic), exports |
+| `earnings`      |                                                 | balance, payouts (needs balance), fees, statements (needs balance), tax-reports (needs statements), seller-credit (needs balance)                                                                                                                                                                                        |
+| `advertising`   |                                                 | campaigns (needs budgets, creatives), boosts (needs campaigns), audiences, creatives, budgets, reports (needs campaigns), display                                                                                                                                                                                        |
+| `services`      |                                                 | finance, insurance, inspections (needs providers), transport (needs providers), valuation, paperwork, rentals, providers                                                                                                                                                                                                 |
+| `account`       | access, profile, security, privacy, preferences | addresses, loyalty, verification, activity, organizations, referrals (needs loyalty)                                                                                                                                                                                                                                     |
+| `communication` | inbox                                           | messages, announcements, help, cases (needs help), assistant (needs help, cases), abuse-reports, feedback                                                                                                                                                                                                                |
+| `community`     |                                                 | forums (needs members), groups (needs members), stories (needs members), members, experts (needs members)                                                                                                                                                                                                                |
+| `studio`        | all                                             |                                                                                                                                                                                                                                                                                                                          |
+| `analytics`     | all                                             |                                                                                                                                                                                                                                                                                                                          |
+| `operations`    | all                                             |                                                                                                                                                                                                                                                                                                                          |
+| `platform`      | all                                             |                                                                                                                                                                                                                                                                                                                          |
+
+<!-- /map -->
+
+## Sources: where the data comes from
+
+Each kind of data has a **contract**: an interface that says what the app needs, in the app's own terms. A **source** fulfils it for one outside system. The rest of the app never learns which one answered.
+
+```mermaid
+flowchart LR
+  subgraph browser["Browser"]
+    page["Pages and widgets"] --> data["entities/listing/<br/>data-access"]
+  end
+  subgraph server["Our server"]
+    router["<b>core/sources</b><br/>who answers this?"]
+    router --> demo["sources/demo/<br/>listing"] & shop["sources/commerce-platform/<br/>listing"] & feed["sources/dealer-feed/<br/>listing"]
+  end
+  data -->|"one API"| router
+  shop --> s[("A shop system")]
+  feed --> f[("A nightly file")]
+  contract["<b>entities/listing/contract</b>"] -. "both sides follow it" .- data & router
+```
+
+Sources run **on our server only**. They need secret keys, and a browser can't keep a secret. The browser always talks to one API: ours.
+
+A market says who answers for what. The first match wins:
+
+```json
+{
+  "sources": {
+    "listing": [{ "for": { "category": "new-boats" }, "use": "commerce-platform" }, { "for": { "category": "used-boats" }, "use": "dealer-feed" }, { "use": "demo" }],
+    "payment": [{ "for": { "country": "ES" }, "use": "payment-provider" }]
+  }
+}
+```
+
+`for` only knows a short, fixed list of fields, such as category and country. It isn't a rule language.
+
+### Mixing sources
+
+```mermaid
+sequenceDiagram
+  participant Page as search/results
+  participant Sources as core/sources
+  participant Index as Search index
+  participant Feed as dealer-feed
+  participant Shop as commerce-platform
+  Note over Index: Filled in advance from every source
+  Page->>Sources: used and new boats under 50,000
+  Sources->>Index: search
+  Index-->>Sources: 24 ids, ranked together
+  Sources->>Feed: details of 15
+  Sources->>Shop: details of 9
+  Shop--xSources: no answer in time
+  Sources-->>Page: 24 results, 9 from the last known copy
+```
+
+| Problem                           | Rule                                                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Two sources use the same id       | Ids include the source: `dealer-feed:812`                                                              |
+| Searching several sources at once | Not done live. Rankings from different systems can't be merged fairly, so every source feeds one index |
+| Who may change a thing            | The source it came from. The others only read                                                          |
+| A bag with items from two sources | One payment for the buyer, one order per source                                                        |
+| A source can't do something       | It says so in its contract, for example "no reservations", and the button isn't shown                  |
+| A source is down                  | The page still loads, with the last known data or without that widget                                  |
+| A source has other field names    | Matched in the studio, and turned into our terms inside the source                                     |
+
+The sources in the plan. The systems named are examples; none is connected.
+
+<!-- sources -->
+
+| Source                | Stands for                                                   | Provides                                                           |
+| --------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `demo`                | Made-up data, so everything runs without an account anywhere | everything                                                         |
+| `commerce-platform`   | A shop system, such as Shopify                               | listing, category, collection, media-asset, order, promotion, user |
+| `dealer-feed`         | A file a dealer uploads every night                          | listing, seller, media-asset                                       |
+| `partner-marketplace` | Another marketplace's API                                    | listing, seller, category, offer, conversation                     |
+| `payment-provider`    | Card payments and payouts, such as Stripe or Adyen           | payment, payout, invoice, claim                                    |
+| `shipping-provider`   | Parcel and freight carriers                                  | shipment, quote                                                    |
+| `finance-provider`    | Loans and insurance                                          | quote, payout                                                      |
+| `search-engine`       | A hosted search index, such as Algolia                       | search                                                             |
+| `identity-provider`   | Sign-in for companies and social accounts                    | user, authentication                                               |
+| `map-provider`        | Maps and addresses                                           | address, maps                                                      |
+| `media-host`          | Image and video storage                                      | media-asset, media                                                 |
+| `message-provider`    | Email, text messages and mobile push                         | notifications                                                      |
+| `content-system`      | A content editor outside the studio                          | guide, collection, localization                                    |
+| `review-provider`     | Verified reviews                                             | review, question                                                   |
+| `support-tool`        | A help desk                                                  | case, conversation                                                 |
+| `data-warehouse`      | Numbers for insights and analytics                           | metric                                                             |
+
+<!-- /sources -->
+
+Every source has to pass the same tests for its contract, so adding one means writing an adapter and running them.
+
+## Ways to sell
+
+Buying now, making an offer, bidding, reserving with a deposit and renting are different **processes**. Each has its own steps. A market chooses which to use and sets their options, such as "a deposit of 10%, held for 48 hours".
+
+```mermaid
+flowchart LR
+  offer["Offer"] --> accepted["Accepted"] --> deposit["Deposit paid"] --> viewing["Viewing"] --> paid["Paid in full"] --> handover["Handover"]
+  offer --> declined["Declined"]
+  accepted -->|"48 hours"| expired["Expired"]
+```
+
+The backend owns the state. `core/processes` shows the current step and what this person can do next.
+
+## What stays fixed
+
+"Everything is configurable" is where white-label products go wrong: configuration turns into a programming language without tests. So these stay in code:
+
+- **The steps of a process.** Clients pick and tune processes; they don't draw their own.
+- **Permission checks.** Configuration can only hide more.
+- **How a widget works inside.** Clients choose, place and set options.
+- **Accessibility and security.** A theme with unreadable contrast can't be published.
+
+When a client really needs something new, it becomes a widget, a source or a process, built and tested like the others. If only one client may have it, it goes in `libs/extensions/<client>` under the same rules.
+
+## Still open
+
+- **Who the seller is by law**, and who handles tax. It differs per country and changes checkout, invoices and payouts.
+- **Moving a live market to another source.** Orders in progress have to finish on the old one.
+- **Upgrades.** A new version must understand every client's older configuration, so it needs migrations and a check before release.
+- **Separate installations.** Some clients will ask for their own database or their own copy of the app.
+
+## Sources for this page
+
+- [Ports and adapters](https://alistair.cockburn.us/hexagonal-architecture), Alistair Cockburn: the contract and source split
+- [Alokai's unified data layer](https://docs.alokai.com/unified-data-layer): one data model and one set of methods over many shop systems
+- [Medusa's payment providers](https://docs.medusajs.com/resources/commerce-modules/payment/payment-provider): replaceable providers behind one module
+- [Sharetribe's transaction processes](https://www.sharetribe.com/docs/concepts/transactions/transaction-process/): a process per way of selling
+- [Anti-corruption layer](https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer), Microsoft: translating at the edge
+- [Merging search results](https://patents.google.com/patent/US6728704): why rankings from several systems are hard to combine

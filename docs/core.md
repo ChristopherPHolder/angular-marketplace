@@ -10,25 +10,28 @@ It isn't one thing but a set of mechanisms:
 
 ```mermaid
 flowchart TB
-  market["<b>Decides what this market is</b><br/>configuration, theming, localization, experiments, catalog"]
-  page["<b>Builds the page</b><br/>navigation, layout, widgets, actions, forms, media, charts, maps, reporting, tables, editor, seo"]
+  market["<b>Decides what this market is</b><br/>configuration, modules, theming, localization, experiments, catalog, processes"]
+  page["<b>Builds the page</b><br/>navigation, layout, widgets, actions, forms, search, media, charts, maps, reporting, tables, editor, seo"]
   live["<b>Keeps people informed</b><br/>notifications, realtime, offline"]
-  base["<b>Everything relies on</b><br/>authentication, session, permissions, tracking, errors, storage, api"]
+  base["<b>Everything relies on</b><br/>authentication, session, permissions, tracking, errors, storage, api, sources"]
   market --> page & live --> base
 ```
 
 | Mechanism        | What it does                                                                                |
 | ---------------- | ------------------------------------------------------------------------------------------- |
 | `configuration`  | Loads and validates the market: what it sells, looks like and allows                        |
+| `modules`        | Knows which features are switched on                                                        |
 | `theming`        | Turns theme values into CSS variables                                                       |
 | `localization`   | Language, currency, units and formats                                                       |
 | `experiments`    | Feature flags and test variants                                                             |
 | `catalog`        | Knows listing types and their attributes; draws specifications, filters and forms from them |
+| `processes`      | Runs the steps of a sale, booking or claim, in the order the market chose                   |
 | `navigation`     | Menus and links that work in every market                                                   |
 | `layout`         | Picks a page layout and fills its slots                                                     |
 | `widgets`        | Finds, loads and renders a widget by name                                                   |
 | `actions`        | Runs what a widget asks for by name, such as "add to bag"                                   |
 | `forms`          | Form fields and validation, drawn from a schema                                             |
+| `search`         | Queries, filters and results, whichever search engine answers                               |
 | `media`          | Image sizes, uploads and galleries                                                          |
 | `charts`         | Charts for seller and staff pages                                                           |
 | `maps`           | Maps, geocoding and distance                                                                |
@@ -46,10 +49,11 @@ flowchart TB
 | `errors`         | Error reporting and fallback screens                                                        |
 | `storage`        | Browser storage that also works on the server                                               |
 | `api`            | HTTP client, protection against forged requests, retries and caching                        |
+| `sources`        | On the server: picks the source that answers a request, and combines answers                |
 
 <!-- /map -->
 
-Four of them carry the design: **configuration**, **layout with widgets**, **catalog** and **notifications**.
+The rest of this page explains the ones that carry the design. [Sign-in and permissions](access.md) and [sources and modules](white-label.md) have their own pages.
 
 ## Configuration: what a market is
 
@@ -113,6 +117,8 @@ A shortened example:
 ```
 
 Configuration is **data, never code**. It can't contain HTML, CSS rules or scripts. A widget or action that the app doesn't know is skipped and reported, so a bad configuration can't break a page.
+
+It also says which features are switched on and where each kind of data comes from. [White label](white-label.md) covers both.
 
 ## Layout and widgets: what goes where
 
@@ -216,13 +222,13 @@ Email and mobile push are sent by the backend, using the same topics and prefere
 
 ## What could go wrong
 
-| Risk                                                             | How we handle it                                                       |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Lint can't see a widget that is only named in configuration      | Test every sample market against the registry                          |
-| Each widget loads its own data, so a page can make many requests | Share requests in `core/api`, and measure                              |
-| Loading configuration delays every page                          | Cache it on the server                                                 |
-| Hydrating dozens of dynamic widgets is slow                      | Try it on one page first, before building more                         |
-| Configuration grows into a programming language                  | No conditions or expressions in it; a real difference becomes a widget |
+| Risk                                                             | How we handle it                                                                                    |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Lint can't see a widget that is only named in configuration      | Test every sample market against the registry                                                       |
+| Each widget loads its own data, so a page can make many requests | Share requests in `core/api`, and measure                                                           |
+| Loading configuration delays every page                          | Cache it on the server                                                                              |
+| Hydrating dozens of dynamic widgets is slow                      | Try it on one page first, before building more                                                      |
+| Configuration grows into a programming language                  | No free-form conditions or expressions in it; a real difference becomes a widget, source or process |
 
 ## Where this comes from
 

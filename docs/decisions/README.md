@@ -16,5 +16,7 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [10](0010-pages-are-built-from-widgets.md)      | Pages are built from widgets                                   | Accepted |
 | [11](0011-one-notification-mechanism.md)        | One notification mechanism                                     | Accepted |
 | [12](0012-areas-domains-and-core.md)            | Areas, domains and a core                                      | Proposed |
-| [13](0013-size.md)                              | Aim for about 1,500 libraries                                  | Accepted |
+| [13](0013-size.md)                              | Aim for well over 1,000 libraries                              | Accepted |
 | [14](0014-sign-in-and-permissions.md)           | The backend decides access, the core asks                      | Proposed |
+| [15](0015-pluggable-sources.md)                 | Every kind of data has a contract, and sources plug into it    | Proposed |
+| [16](0016-modules-and-limits.md)                | Features are modules, and not everything is configurable       | Proposed |

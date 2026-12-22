@@ -18,10 +18,11 @@ Without boats and horses as the main split, we need another one. The biggest mar
 
 ## Decision
 
-- Sixteen **areas** by what people do. Buyers have `discovery`, `search`, `listing`, `purchase`, `orders` and `services`; sellers have `selling`, `insights`, `earnings` and `advertising`; everyone has `account`, `communication` and `community`; staff have `studio`, `analytics` and `operations`.
+- Seventeen **areas** by what people do. For buying: `discovery`, `search`, `listing`, `purchase` and `orders`. For selling: `selling`, `insights`, `earnings` and `advertising`. For everyone: `services`, `account`, `communication` and `community`. For running a market: `studio`, `analytics` and `operations`. For running the platform: `platform`.
+- These groups only sort the areas. They aren't kinds of user, since one person can buy and sell.
 - Each area holds several **domains**, and each domain is cut into the usual library types plus `widget` and `testing`.
 - **Entities**, such as `listing` and `order`, sit below the areas. Buyers, sellers and staff all look at the same order, so no single area can own it.
-- A **core** of separate mechanisms sits below them, then the design system and shared code.
+- A **core** of separate mechanisms sits below them, then the design system and a toolkit of plain functions.
 - Areas never import each other. Domains in the same area may use each other's `data-access`.
 - Analytics comes twice: `insights` for one seller about their own listings, and `analytics` for staff about the whole market. Both use `core/reporting`.
 - Everything stays in one app, in line with [decision 1](0001-one-app-default-nx-setup.md).
