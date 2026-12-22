@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+
+.plan {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  padding: calc(var(--space) * 3);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+ds-hall-picture {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: calc(var(--space) * 3);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+p {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(var(--space) * 3);
+  margin: 0;
+}
+
+.where,
+span {
+  color: var(--color-text-muted);
+}
+
+.next {
+  font-size: 0.875rem;
+}

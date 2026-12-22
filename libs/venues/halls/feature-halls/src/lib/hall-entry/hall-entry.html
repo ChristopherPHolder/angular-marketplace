@@ -1,0 +1,43 @@
+<ds-card>
+  <div slot="media" class="plan">
+    @if (venue().plan.parts.length) {
+      <ds-hall-picture label="" [plan]="venue().plan" [floor]="floor()" />
+    } @else {
+      <p>{{ 'Nothing is drawn yet' | text }}</p>
+    }
+  </div>
+  <div slot="header" class="head">
+    <h2>
+      <a dsCardLink [coreMarketLink]="'venues/halls/hall/' + venue().id">{{
+        venue().name
+      }}</a>
+    </h2>
+    <entity-venue-label [venue]="venue()" />
+  </div>
+  <p class="where">{{ kind() | text }} · {{ venue().city }}</p>
+  <p>
+    <strong>{{
+      'Room for {count}' | text: { count: (numbers().capacity | number) }
+    }}</strong>
+    @if (numbers().standing && numbers().seated) {
+      <span>{{
+        '{count} of them standing'
+          | text: { count: (numbers().standing | number) }
+      }}</span>
+    }
+    @if (numbers().marks.wheelchair; as count) {
+      <span>{{
+        '{count} for wheelchairs' | text: { count: (count | number) }
+      }}</span>
+    }
+  </p>
+  <p slot="footer" class="next">
+    @if (next(); as event) {
+      <span>{{ 'Next' | text }}</span>
+      <time [attr.datetime]="event.startsAt">{{ event.startsAt | date }}</time>
+      <strong>{{ event.title }}</strong>
+    } @else {
+      <span>{{ 'Nothing planned' | text }}</span>
+    }
+  </p>
+</ds-card>
