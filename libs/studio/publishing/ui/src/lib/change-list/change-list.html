@@ -1,0 +1,39 @@
+<ul>
+  @for (line of shown(); track $index) {
+    <li>
+      @if (line.what) {
+        <span class="what">{{ line.what | text }}</span>
+      }
+      @if (line.before) {
+        <del>
+          @if (isColor(line.before)) {
+            <i [style.background]="line.before"></i>
+          }
+          {{ line.before | text }}
+        </del>
+      }
+      @if (line.after) {
+        <ins>
+          @if (isColor(line.after)) {
+            <i [style.background]="line.after"></i>
+          }
+          {{ line.after | text }}
+        </ins>
+      }
+      @if (!line.before && !line.after) {
+        <span>{{ 'is different' | text }}</span>
+      }
+    </li>
+  }
+</ul>
+@if (lines().length > shown().length) {
+  <button
+    dsButton
+    type="button"
+    variant="ghost"
+    size="small"
+    (click)="showsAll.set(true)"
+  >
+    {{ 'Show {count} more' | text: { count: lines().length - shown().length } }}
+  </button>
+}
