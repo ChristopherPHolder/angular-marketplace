@@ -49,7 +49,7 @@ for (const address of [
   '/encore-row',
   '/lot-and-linden',
   '/stockroom',
-  '/solestead/sign-in',
+  '/solestead/account/access',
   '/solestead/search/results?q=runner&sort=-price',
   '/wohnhafen/search/map-search',
   '/tierra-y-motor/search/wanted',
@@ -101,7 +101,7 @@ test('every market opens with one title, whatever stands at its top', async () =
 });
 
 test('a page has its content, language and colors before any script runs', async () => {
-  const { html } = await get('/wohnhafen/sign-in');
+  const { html } = await get('/wohnhafen/account/access');
 
   assert.match(html, /<html[^>]* lang="de"/);
   assert.match(html, /Wohnhafen/);
