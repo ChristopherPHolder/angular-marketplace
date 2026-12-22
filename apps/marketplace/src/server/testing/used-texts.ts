@@ -75,7 +75,7 @@ export function textsIn(source: string): readonly string[] {
     ...[...code.matchAll(DEFINED), ...code.matchAll(STANDARD)]
       .map(([, text]) => valueOf(text))
       // Such as the name of a field or an icon.
-      .filter((text) => !/^[a-z\d_-]*$/.test(text)),
+      .filter((text) => !/^[a-z\d_-][\w-]*$/.test(text)),
   ];
   return [...new Set(texts)].filter(hasWords);
 }
