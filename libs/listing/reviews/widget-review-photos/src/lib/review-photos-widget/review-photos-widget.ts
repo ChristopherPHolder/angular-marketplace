@@ -6,10 +6,7 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Lightbox } from '@marketplace/design-system/lightbox';
 import { ReviewsStore } from '@marketplace/listing/reviews/data-access';
-import { ReviewPhotosCompact } from '../review-photos-compact/review-photos-compact';
-import { ReviewPhotosFull } from '../review-photos-full/review-photos-full';
 import { ReviewPhotosMosaic } from '../review-photos-mosaic/review-photos-mosaic';
-import { ReviewPhotosOneByOne } from '../review-photos-one-by-one/review-photos-one-by-one';
 import {
   ReviewPhotosOptions,
   readReviewPhotosOptions,
@@ -24,10 +21,7 @@ import { ReviewPhotosStrip } from '../review-photos-strip/review-photos-strip';
     EmptyState,
     ErrorMessage,
     Lightbox,
-    ReviewPhotosCompact,
-    ReviewPhotosFull,
     ReviewPhotosMosaic,
-    ReviewPhotosOneByOne,
     ReviewPhotosSkeleton,
     ReviewPhotosStrip,
     TextPipe,
@@ -53,7 +47,7 @@ export class ReviewPhotosWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(ReviewsStore);
   private readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
+  protected readonly design = this.widget.design ?? 'strip';
   protected readonly options = readReviewPhotosOptions(this.widget.options);
   protected readonly reviews = this.store.list(() => ({
     sort: '-helpful',

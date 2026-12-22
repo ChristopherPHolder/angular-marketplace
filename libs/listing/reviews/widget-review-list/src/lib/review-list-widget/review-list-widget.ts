@@ -7,7 +7,6 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { ReviewsStore } from '@marketplace/listing/reviews/data-access';
 import { ReviewListCards } from '../review-list-cards/review-list-cards';
-import { ReviewListCompact } from '../review-list-compact/review-list-compact';
 import {
   ReviewListOptions,
   readReviewListOptions,
@@ -24,7 +23,6 @@ import { ReviewListWithPhotos } from '../review-list-with-photos/review-list-wit
     Link,
     MarketLink,
     ReviewListCards,
-    ReviewListCompact,
     ReviewListSkeleton,
     ReviewListWithPhotos,
     TextPipe,

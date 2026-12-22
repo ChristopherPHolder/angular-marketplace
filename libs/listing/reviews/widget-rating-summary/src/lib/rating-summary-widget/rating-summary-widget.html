@@ -12,12 +12,6 @@
       @case ('breakdown') {
         <listing-rating-summary-breakdown [summary]="summary()" />
       }
-      @case ('by-topic') {
-        <listing-rating-summary-by-topic
-          [summary]="summary()"
-          [topics]="topics()"
-        />
-      }
       @default {
         <listing-rating-summary-stars [summary]="summary()" />
       }

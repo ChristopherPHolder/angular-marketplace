@@ -18,17 +18,23 @@ import { RatingSummarySettings } from '../rating-summary-settings/rating-summary
 import { RatingSummaryWidget } from '../rating-summary-widget/rating-summary-widget';
 
 describe(RatingSummaryWidget, () => {
-  it('rates a topic by who wrote about it', async () => {
-    mountRatingSummary({ design: 'by-topic' });
+  it('counts how many gave how many stars', async () => {
+    mountRatingSummary({ design: 'breakdown' });
 
-    const topics = await screen.findAllByRole('listitem');
-    expect(
-      topics.map(({ textContent }) => textContent?.replace(/\s+/g, ' ').trim()),
-    ).toEqual([
-      expect.stringMatching(/^Quality.*4\.5$/),
-      expect.stringMatching(/^Delivery.*3\.5$/),
-      expect.stringMatching(/^Price.*4$/),
+    const rows = await screen.findAllByRole('listitem');
+    expect(rows.map((row) => row.lastElementChild?.textContent)).toEqual([
+      '1',
+      '1',
+      '0',
+      '1',
+      '0',
     ]);
+  });
+
+  it('says the average with one digit', async () => {
+    mountRatingSummary({ design: 'stars' });
+
+    expect(await screen.findByText('3.7')).toBeInstanceOf(HTMLElement);
   });
 
   it('disappears when there is nothing to show', async () => {
@@ -62,7 +68,7 @@ describe(RatingSummaryWidget, () => {
       .toBeNull();
   });
 
-  it.each(['stars', 'breakdown', 'by-topic'])(
+  it.each(['stars', 'breakdown'])(
     'says what matters as “%s”',
     async (design) => {
       mountRatingSummary({ design });
@@ -119,7 +125,7 @@ describe(RatingSummaryWidget, () => {
       providers: [
         provideWidget(placed),
         provideReviewsFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ReviewRepositoryFake);

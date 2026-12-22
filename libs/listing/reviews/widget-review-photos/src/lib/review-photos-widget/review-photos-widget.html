@@ -9,57 +9,18 @@
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-review-photos-compact
-            [pictures]="pictures()"
-            (opened)="open($event)"
-          />
-        } @placeholder {
-          <listing-review-photos-skeleton />
-        }
-      }
-      @case ('strip') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-review-photos-strip
-            [options]="options"
-            [pictures]="pictures()"
-            (opened)="open($event)"
-          />
-        } @placeholder {
-          <listing-review-photos-skeleton />
-        }
-      }
       @case ('mosaic') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-review-photos-mosaic
-            [pictures]="pictures()"
-            (opened)="open($event)"
-          />
-        } @placeholder {
-          <listing-review-photos-skeleton />
-        }
-      }
-      @case ('one-by-one') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-review-photos-one-by-one
-            [options]="options"
-            [pictures]="pictures()"
-            (opened)="open($event)"
-          />
-        } @placeholder {
-          <listing-review-photos-skeleton />
-        }
+        <listing-review-photos-mosaic
+          [pictures]="pictures()"
+          (opened)="open($event)"
+        />
       }
       @default {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-review-photos-full
-            [pictures]="pictures()"
-            (opened)="open($event)"
-          />
-        } @placeholder {
-          <listing-review-photos-skeleton />
-        }
+        <listing-review-photos-strip
+          [options]="options"
+          [pictures]="pictures()"
+          (opened)="open($event)"
+        />
       }
     }
     <ds-lightbox

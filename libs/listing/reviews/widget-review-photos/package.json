@@ -10,8 +10,6 @@
     "@marketplace/core/media/ui": "0.0.1",
     "@marketplace/core/media/util": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
-    "@marketplace/design-system/button": "0.0.1",
-    "@marketplace/design-system/carousel": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
     "@marketplace/design-system/lightbox": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
