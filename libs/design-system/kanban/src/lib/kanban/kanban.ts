@@ -231,14 +231,13 @@ export class Kanban<T> {
     );
   }
 
-  private findHandle(card: T): HTMLElement | null | undefined {
+  private findHandle(card: T): HTMLElement | null {
     const place = placeOf(this.columns(), card);
-    if (!place) return null;
-    const column = this.columns().findIndex(({ id }) => id === place.column);
-    return this.host
-      .querySelectorAll('section')
-      [column]?.querySelectorAll('li')
-      [place.index]?.querySelector<HTMLElement>('.handle');
+    const at = this.columns().findIndex(({ id }) => id === place?.column);
+    const row = `li:nth-of-type(${(place?.index ?? 0) + 1})`;
+    return this.host.querySelector(
+      `section:nth-of-type(${at + 1}) ${row} .handle`,
+    );
   }
 
   private card(): HTMLElement | null {

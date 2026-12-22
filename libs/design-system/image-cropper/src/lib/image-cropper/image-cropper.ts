@@ -1,6 +1,7 @@
 import {
   Component,
   ElementRef,
+  afterNextRender,
   computed,
   input,
   model,
@@ -79,6 +80,11 @@ export class ImageCropper {
 
   private readonly picture =
     viewChild.required<ElementRef<HTMLImageElement>>('picture');
+
+  constructor() {
+    // A picture from the server can be there before Angular listens to it.
+    afterNextRender(() => this.measure());
+  }
 
   /**
    * Draws the chosen part, no longer than `longest` pixels on a side. Pictures
