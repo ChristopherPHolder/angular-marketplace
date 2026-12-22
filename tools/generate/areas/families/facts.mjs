@@ -5,22 +5,24 @@ import { about } from './about.mjs';
 const field = (fact) =>
   `<core-field [attribute]="${fact}.attribute" [value]="${fact}.value" />`;
 
+/** Only the value, in few words: a grade says its name, not the whole scale. */
+const value = (fact) =>
+  field(fact).replace('<core-field', '<core-field surface="card-label"');
+
 const FACTS = {
   icons: {
-    doc: 'A row of facts with a mark in front, to take in at a glance.',
-    template: `<ul>
+    doc: 'The facts beside each other, to take in at a glance.',
+    template: `<dl>
   @for (fact of facts(); track fact.attribute.name) {
-    <li>
-      <ds-icon name="check" />
-      <span>{{ fact.attribute.label | text }}</span>
-      <strong>${field('fact')}</strong>
-    </li>
+    <div>
+      <dt>{{ fact.attribute.label | text }}</dt>
+      <dd>${value('fact')}</dd>
+    </div>
   }
-</ul>`,
-    styles: `ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: calc(var(--space) * 4); margin: 0; padding: 0; list-style: none; }
-li { display: grid; grid-template-columns: auto 1fr; column-gap: calc(var(--space) * 2); align-items: center; }
-ds-icon { grid-row: span 2; color: var(--color-primary); }
-span { color: var(--color-text-muted); font-size: 0.8125rem; }`,
+</dl>`,
+    styles: `dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: calc(var(--space) * 4); margin: 0; }
+dt { color: var(--color-text-muted); font-size: 0.8125rem; }
+dd { margin: 0; font-weight: 600; }`,
   },
   table: {
     doc: 'Name and value on one line each.',
@@ -28,7 +30,7 @@ span { color: var(--color-text-muted); font-size: 0.8125rem; }`,
   @for (fact of facts(); track fact.attribute.name) {
     <div>
       <dt>{{ fact.attribute.label | text }}</dt>
-      <dd>${field('fact')}</dd>
+      <dd>${value('fact')}</dd>
     </div>
   }
 </dl>`,
@@ -41,7 +43,7 @@ dd { margin: 0; text-align: end; font-weight: 600; }`,
     doc: 'Only the values, for facts that explain themselves.',
     template: `<ds-chip-group [label]="options().title | text">
   @for (fact of facts(); track fact.attribute.name) {
-    <ds-chip [attr.title]="fact.attribute.label | text">${field('fact')}</ds-chip>
+    <ds-chip [attr.title]="fact.attribute.label | text">${value('fact')}</ds-chip>
   }
 </ds-chip-group>`,
   },
@@ -51,7 +53,7 @@ dd { margin: 0; text-align: end; font-weight: 600; }`,
   @for (fact of facts(); track fact.attribute.name) {
     <div>
       <dt>{{ fact.attribute.label | text }}</dt>
-      <dd>${field('fact')}</dd>
+      <dd>${value('fact')}</dd>
     </div>
   }
 </dl>`,
