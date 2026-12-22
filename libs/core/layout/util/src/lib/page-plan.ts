@@ -1,6 +1,9 @@
 import {
+  OF_THE_LISTING,
   Options,
   PageConfiguration,
+  Section,
+  Slots,
   WidgetPlacement,
 } from '@marketplace/core/configuration/util';
 import { LayoutKind } from './layout-definition';
@@ -18,6 +21,10 @@ export interface SectionPlan {
   readonly arrangement: string;
   readonly options: Options;
   readonly widgets: readonly WidgetPlacement[];
+  /** Different from every other one on the page, and the same whatever comes before it. */
+  readonly name: string;
+  /** It comes with the kind of listing the page is about. */
+  readonly isOfTheListing?: boolean;
 }
 
 export interface TemplateName {
@@ -35,22 +42,35 @@ const PAGE_KINDS: readonly LayoutKind[] = [
   'personal',
 ];
 
-/** Leaves out sections and slots with nothing in them. */
-export function planPage({
-  template,
-  options = {},
-  slots,
-}: PageConfiguration): PagePlan {
-  const planned = Object.entries(slots)
-    .map(([slot, sections]) => {
-      const visible = sections
-        .map(({ arrange, options = {}, widgets }) => ({
-          arrangement: arrange,
-          options,
-          widgets,
-        }))
-        .filter(({ widgets }) => widgets.length > 0);
-      return [slot, visible] as const;
+/**
+ * Leaves out sections and slots with nothing in them.
+ *
+ * @param added what the kind of listing on the page brings for each slot. It
+ *   stands where the market marked the place, or comes last.
+ */
+export function planPage(
+  { template, options = {}, slots }: PageConfiguration,
+  added: Slots = {},
+): PagePlan {
+  const names = new Set([...Object.keys(slots), ...Object.keys(added)]);
+  const planned = [...names]
+    .map((slot) => {
+      const own = (slots[slot] ?? []).map((section, index) =>
+        planSection(section, `${slot}-${index}`),
+      );
+      const others = (added[slot] ?? []).map((section, index) => ({
+        ...planSection(section, `${slot}-${OF_THE_LISTING}-${index}`),
+        isOfTheListing: true,
+      }));
+      const marked = own.findIndex(
+        ({ arrangement }) => arrangement === OF_THE_LISTING,
+      );
+      const at = marked < 0 ? own.length : marked;
+      const sections = own.toSpliced(at, 0, ...others);
+      return [
+        slot,
+        sections.filter(({ widgets }) => widgets.length > 0),
+      ] as const;
     })
     .filter(([, sections]) => sections.length > 0);
   return {
@@ -60,11 +80,28 @@ export function planPage({
   };
 }
 
+/** What a template has no slot for joins `main`. */
+export function fitSlots(slots: Slots, known: readonly string[]): Slots {
+  const fitting: Record<string, readonly Section[]> = {};
+  for (const [name, sections] of Object.entries(slots)) {
+    const slot = known.includes(name) ? name : 'main';
+    fitting[slot] = [...(fitting[slot] ?? []), ...sections];
+  }
+  return fitting;
+}
+
+function planSection(
+  { arrange, options = {}, widgets }: Section,
+  name: string,
+): SectionPlan {
+  return { name, arrangement: arrange, options, widgets };
+}
+
 /**
  * Most names exist once: `sticky-summary`. A few exist for several kinds of
  * page, and then the configuration says which one it means: `personal/tabs`.
  */
-function readTemplate(template: string): TemplateName {
+export function readTemplate(template: string): TemplateName {
   const [kind, name] = template.split('/');
   return name
     ? { kinds: PAGE_KINDS.filter((known) => known === kind), name }
