@@ -2,7 +2,8 @@
   "name": "@marketplace/core/notifications/testing",
   "version": "0.0.1",
   "peerDependencies": {
-    "@marketplace/core/notifications/util": "0.0.1"
+    "@marketplace/core/notifications/util": "0.0.1",
+    "@marketplace/toolkit/ids": "0.0.1"
   },
   "sideEffects": false,
   "private": true
