@@ -1,0 +1,28 @@
+<form novalidate (submit)="send($event)">
+  @if (summary().length) {
+  <div #summaryBox class="summary" role="alert" tabindex="-1">
+    <p>{{ 'Some answers need another look' | text }}</p>
+    <ul>
+      @for (entry of summary(); track entry.id) {
+      <li>
+        <button type="button" (click)="goTo(entry.id)">
+          {{ entry.label | text }}: {{ entry.problem.text | text:
+          entry.problem.values }}
+        </button>
+      </li>
+      }
+    </ul>
+  </div>
+  } @for (entry of fields(); track entry.field.name) {
+  <core-schema-form-field
+    [field]="entry.field"
+    [tree]="entry.tree"
+    [controlId]="entry.id"
+    [custom]="custom()"
+  />
+  }
+
+  <button class="submit" type="submit" [attr.aria-disabled]="busy() || null">
+    {{ (busy() ? 'Saving…' : submitLabel()) | text }}
+  </button>
+</form>

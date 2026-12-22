@@ -1,0 +1,113 @@
+@let id = controlId();
+<div
+  class="field"
+  [attr.role]="isGroup() ? 'group' : null"
+  [attr.id]="isGroup() ? id : null"
+  [attr.tabindex]="isGroup() ? -1 : null"
+  [attr.aria-labelledby]="isGroup() ? id + '-label' : null"
+  [attr.aria-describedby]="isGroup() ? describedBy() : null"
+>
+  @if (control() === 'yes-no') {
+  <label class="tick">
+    <input
+      type="checkbox"
+      [id]="id"
+      [formField]="flag()"
+      [attr.aria-required]="field().required || null"
+      [attr.aria-invalid]="problem() ? true : null"
+      [attr.aria-describedby]="describedBy()"
+    />
+    {{ field().label | text }}
+  </label>
+  } @else {
+  <label class="name" [id]="id + '-label'" [attr.for]="isGroup() ? null : id">
+    {{ field().label | text }} @if (!field().required) {
+    <span class="muted">{{ '(optional)' | text }}</span>
+    }
+  </label>
+  } @if (field().help; as help) {
+  <p class="muted" [id]="id + '-help'">{{ help | text }}</p>
+  }
+
+  <div class="control" [class.wrong]="problem()">
+    @switch (control()) { @case ('yes-no') {} @case ('long-text') {
+    <textarea
+      rows="5"
+      [id]="id"
+      [formField]="text()"
+      [attr.aria-required]="field().required || null"
+      [attr.aria-invalid]="problem() ? true : null"
+      [attr.aria-describedby]="describedBy()"
+    ></textarea>
+    } @case ('number') {
+    <input
+      type="number"
+      step="any"
+      inputmode="decimal"
+      [id]="id"
+      [formField]="number()"
+      [attr.aria-required]="field().required || null"
+      [attr.aria-invalid]="problem() ? true : null"
+      [attr.aria-describedby]="describedBy()"
+    />
+    } @case ('select') {
+    <select
+      [id]="id"
+      [formField]="text()"
+      [attr.aria-required]="field().required || null"
+      [attr.aria-invalid]="problem() ? true : null"
+      [attr.aria-describedby]="describedBy()"
+    >
+      <option value="">{{ 'Choose…' | text }}</option>
+      @for (option of field().options; track option.value) {
+      <option [value]="option.value">{{ option.label | text }}</option>
+      }
+    </select>
+    } @case ('radios') {
+    <div class="options">
+      @for (option of field().options; track option.value) {
+      <label>
+        <input type="radio" [value]="option.value" [formField]="text()" />
+        {{ option.label | text }}
+      </label>
+      }
+    </div>
+    } @case ('choices') {
+    <core-choice-list [options]="field().options ?? []" [formField]="list()" />
+    } @case ('custom') {
+    <ng-container
+      [ngTemplateOutlet]="custom() ?? null"
+      [ngTemplateOutletContext]="context()"
+    />
+    } @case ('date') {
+    <input
+      type="date"
+      [id]="id"
+      [min]="limit(field().min)"
+      [max]="limit(field().max)"
+      [formField]="text()"
+      [attr.aria-required]="field().required || null"
+      [attr.aria-invalid]="problem() ? true : null"
+      [attr.aria-describedby]="describedBy()"
+    />
+    } @default {
+    <input
+      [type]="inputType()"
+      [id]="id"
+      [formField]="text()"
+      [attr.autocomplete]="field().autocomplete"
+      [attr.aria-required]="field().required || null"
+      [attr.aria-invalid]="problem() ? true : null"
+      [attr.aria-describedby]="describedBy()"
+    />
+    } } @if (field().unit; as unit) {
+    <span class="muted">{{ unit }}</span>
+    }
+  </div>
+
+  @if (problem(); as problem) {
+  <p class="problem" [id]="id + '-problem'">
+    {{ problem.text ?? 'Check this answer' | text: problem.values }}
+  </p>
+  }
+</div>

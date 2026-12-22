@@ -1,0 +1,60 @@
+:host {
+  display: block;
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+form {
+  display: grid;
+  gap: calc(var(--space, 4px) * 5);
+}
+
+.summary {
+  padding: calc(var(--space, 4px) * 4);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius);
+
+  p {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 0;
+    padding-inline-start: calc(var(--space, 4px) * 5);
+  }
+
+  button {
+    min-block-size: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-danger);
+    font: inherit;
+    text-align: start;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+.submit {
+  justify-self: start;
+  min-block-size: 44px;
+  padding-inline: calc(var(--space, 4px) * 6);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: 600 1em var(--font-body);
+  cursor: pointer;
+
+  &[aria-disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+
+:is(button, .summary):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
