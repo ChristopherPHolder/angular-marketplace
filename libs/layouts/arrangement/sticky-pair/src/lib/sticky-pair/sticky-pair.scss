@@ -1,0 +1,87 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.pair,
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * var(--gap));
+}
+
+button {
+  position: absolute;
+  inset-block-start: calc(var(--space) * 2);
+  inset-inline-end: calc(var(--space) * 2);
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-background);
+  color: var(--color-text);
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+}
+
+svg {
+  inline-size: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+@container (width < 40rem) {
+  .pair {
+    // The keyboard follows what people see when the last one is on top.
+    reading-flow: grid-order;
+  }
+
+  .sticky {
+    position: relative;
+    order: -1;
+  }
+
+  .pinned .sticky {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: var(--offset);
+    border-radius: var(--radius);
+    background: var(--color-background);
+    box-shadow: var(--shadow);
+
+    // Never more than half of the screen, or nothing is left to read.
+    .content {
+      max-block-size: 45svh;
+      overflow-y: auto;
+      border-radius: inherit;
+    }
+  }
+}
+
+@container (width >= 40rem) {
+  .pair {
+    grid-template-columns: var(--tracks);
+    align-items: start;
+    column-gap: calc(var(--space) * var(--gap) * 1.5);
+  }
+
+  .sticky {
+    position: sticky;
+    inset-block-start: var(--offset);
+    max-block-size: calc(100dvh - var(--offset) * 2);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  button {
+    display: none;
+  }
+}

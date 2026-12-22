@@ -39,14 +39,8 @@ export const SCENE_HEIGHTS: Readonly<
   Record<ScrollScenesOptions['height'], number>
 > = { content: 0, most: 75, full: 100 };
 
-function oneOf<T extends string>(
-  value: unknown,
-  choices: readonly T[],
-  otherwise: T,
-): T {
-  return choices.find((choice) => choice === value) ?? otherwise;
-}
+const oneOf = <T>(value: unknown, choices: readonly T[], otherwise: T) =>
+  choices.find((choice) => choice === value) ?? otherwise;
 
-function yesOrNo(value: unknown, otherwise: boolean): boolean {
-  return typeof value === 'boolean' ? value : otherwise;
-}
+const yesOrNo = (value: unknown, otherwise: boolean) =>
+  typeof value === 'boolean' ? value : otherwise;

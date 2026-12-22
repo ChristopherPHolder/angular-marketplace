@@ -1,37 +1,31 @@
 <fieldset>
   <legend>{{ 'Scroll scenes' | text }}</legend>
-  <label>
-    {{ 'How a scene appears' | text }}
-    <select
-      #effect
+  <label
+    >{{ 'How a scene appears' | text }}<select
+      dsSelect
       [value]="settings().effect"
-      (change)="change('effect', effect.value)"
+      (valueChange)="change('effect', $event)"
     >
       <option value="none">{{ 'Without movement' | text }}</option>
       <option value="fade">{{ 'Fade in' | text }}</option>
       <option value="slide">{{ 'Slide up' | text }}</option>
       <option value="scale">{{ 'Grow' | text }}</option>
-    </select>
-  </label>
-  <label>
-    {{ 'Height of a scene' | text }}
-    <select
-      #height
+    </select></label
+  >
+  <label
+    >{{ 'Height of a scene' | text }}<select
+      dsSelect
       [value]="settings().height"
-      (change)="change('height', height.value)"
+      (valueChange)="change('height', $event)"
     >
       <option value="content">{{ 'As high as its widget' | text }}</option>
       <option value="most">{{ 'Most of the screen' | text }}</option>
       <option value="full">{{ 'The full screen' | text }}</option>
-    </select>
-  </label>
-  <label class="check">
-    <input
-      #guide
-      type="checkbox"
-      [checked]="settings().guide"
-      (change)="change('guide', guide.checked)"
-    />
-    {{ 'Show where you are' | text }}
-  </label>
+    </select></label
+  >
+  <ds-checkbox
+    [checked]="settings().guide"
+    (checkedChange)="change('guide', $event)"
+    >{{ 'Show where you are' | text }}</ds-checkbox
+  >
 </fieldset>

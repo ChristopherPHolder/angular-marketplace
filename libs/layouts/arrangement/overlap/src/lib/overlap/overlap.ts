@@ -1,15 +1,26 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
-import { Options } from '@marketplace/core/configuration/util';
 import { LayoutItem } from '@marketplace/core/layout/util';
-import { OVERLAP_ON_DESKTOP, readOverlapOptions } from '../overlap-options';
+import {
+  OVERLAPS,
+  OVERLAP_DEFAULTS,
+  readOverlapOptions,
+} from '../overlap-options';
 
-/** The first widget is large, and the others lie over its side. */
+/**
+ * The first widget is large, and the others lie over its side.
+ * Without room for that they are pulled up over its lower edge.
+ */
 @Component({
-  selector: 'layout-overlap-desktop',
+  selector: 'layout-overlap',
   imports: [NgTemplateOutlet],
   template: `
-    <div class="layers" [class]="[settings().side, 'at-' + settings().align]">
+    <div
+      [class]="['layers', options().side, 'at-' + options().align]"
+      [class.framed]="options().framed"
+      [style.--columns]="overlap().columns"
+      [style.--pixels.px]="overlap().pixels"
+    >
       @if (items()[0]; as below) {
         <div class="below">
           <ng-container [ngTemplateOutlet]="below.content" />
@@ -26,21 +37,12 @@ import { OVERLAP_ON_DESKTOP, readOverlapOptions } from '../overlap-options';
       }
     </div>
   `,
-  styleUrl: './overlap-desktop.scss',
-  host: {
-    '[style.--overlap]': 'overlap()',
-    '[class.framed]': 'settings().framed',
-  },
+  styleUrl: './overlap.scss',
 })
-export class OverlapDesktop {
+export class Overlap {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input<Options>({});
+  readonly options = input(OVERLAP_DEFAULTS, { transform: readOverlapOptions });
 
-  protected readonly settings = computed(() =>
-    readOverlapOptions(this.options()),
-  );
-  protected readonly overlap = computed(
-    () => OVERLAP_ON_DESKTOP[this.settings().overlap],
-  );
+  protected readonly overlap = computed(() => OVERLAPS[this.options().overlap]);
   protected readonly onTop = computed(() => this.items().slice(1));
 }

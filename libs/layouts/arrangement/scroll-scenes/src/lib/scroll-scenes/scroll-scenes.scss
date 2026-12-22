@@ -1,0 +1,139 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+section {
+  display: grid;
+  align-content: center;
+  gap: calc(var(--space) * 4);
+  min-block-size: var(--height);
+  padding-block: calc(var(--space) * 8);
+  outline: none;
+}
+
+button {
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.next {
+  justify-self: center;
+  min-block-size: 44px;
+  padding-inline: calc(var(--space) * 5);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+}
+
+@container (width < 40rem) {
+  nav {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: 0;
+    display: flex;
+    gap: 2px;
+    background: var(--color-background);
+  }
+
+  // A line, in a button that is large enough to touch.
+  nav button {
+    flex: 1;
+    min-inline-size: 0;
+    padding: calc(var(--space) * 3) 0;
+
+    &::before {
+      content: '';
+      display: block;
+      block-size: 3px;
+      border-radius: 2px;
+      background: var(--color-border);
+      transition: background var(--motion);
+    }
+
+    &.seen::before {
+      background: var(--color-primary);
+    }
+
+    span {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+  }
+
+  section {
+    scroll-margin-block-start: calc(var(--space) * 7);
+  }
+}
+
+@container (width >= 40rem) {
+  .story {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--space) * 10);
+  }
+
+  nav {
+    position: sticky;
+    flex: 0 0 min(200px, 30%);
+    inset-block-start: 20vh;
+  }
+
+  .scenes {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .next {
+    display: none;
+  }
+
+  nav button {
+    display: block;
+    inline-size: 100%;
+    min-block-size: 40px;
+    padding: 0 calc(var(--space) * 4);
+    border-inline-start: 3px solid var(--color-border);
+    color: var(--color-text-muted);
+    text-align: start;
+
+    &:hover {
+      color: var(--color-text);
+    }
+
+    &[aria-current] {
+      border-color: var(--color-primary);
+      color: var(--color-text);
+      font-weight: 600;
+    }
+  }
+}
+
+// The scrolling itself drives the movement, so it stops when you stop.
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .content:not(.none) {
+      animation: appear linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    .slide {
+      --from: 0 80px;
+    }
+
+    .scale {
+      --scale: 0.85;
+    }
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: var(--from, none);
+    scale: var(--scale, none);
+  }
+}

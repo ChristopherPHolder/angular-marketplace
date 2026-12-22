@@ -1,8 +1,6 @@
-import { NgComponentOutlet } from '@angular/common';
 import {
   Component,
   TemplateRef,
-  Type,
   computed,
   input,
   inputBinding,
@@ -14,14 +12,13 @@ import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
 import { LayoutItem } from '@marketplace/core/layout/util';
-import { ScrollScenesDesktop } from './scroll-scenes-desktop/scroll-scenes-desktop';
-import { readScrollScenesOptions } from './scroll-scenes-options';
-import { ScrollScenesPhone } from './scroll-scenes-phone/scroll-scenes-phone';
-import { ScrollScenesSettings } from './scroll-scenes-settings/scroll-scenes-settings';
+import { ScrollScenes } from './scroll-scenes';
+import { readScrollScenesOptions } from '../scroll-scenes-options';
+import { ScrollScenesSettings } from '../scroll-scenes-settings/scroll-scenes-settings';
 
-describe('Scroll scenes', () => {
-  it('takes people to any chapter on a desktop', async () => {
-    mountScrollScenes(ScrollScenesDesktop, ['origin', 'craft', 'owners']);
+describe(ScrollScenes, () => {
+  it('takes people to any chapter', async () => {
+    mountScrollScenes(['origin', 'craft', 'owners']);
 
     await userEvent.click(
       await screen.findByRole('button', { name: 'owners' }),
@@ -35,7 +32,7 @@ describe('Scroll scenes', () => {
 
   it('follows the scene that scrolls into view', async () => {
     const { scrollTo } = setUpIntersections();
-    mountScrollScenes(ScrollScenesDesktop, ['origin', 'craft', 'owners']);
+    mountScrollScenes(['origin', 'craft', 'owners']);
     await expect.poll(getCurrentChapter).toBe('origin');
 
     scrollTo(screen.getByRole('region', { name: 'craft' }));
@@ -43,8 +40,8 @@ describe('Scroll scenes', () => {
     await expect.poll(getCurrentChapter).toBe('craft');
   });
 
-  it('leads from one scene to the next on a phone', async () => {
-    mountScrollScenes(ScrollScenesPhone, ['origin', 'craft']);
+  it('leads from one scene to the next', async () => {
+    mountScrollScenes(['origin', 'craft']);
 
     await userEvent.click(
       await screen.findByRole('button', { name: 'Next: craft' }),
@@ -53,13 +50,13 @@ describe('Scroll scenes', () => {
     expect(document.activeElement).toBe(
       screen.getByRole('region', { name: 'craft' }),
     );
-    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.queryByRole('button', { name: /^Next: origin/ })).toBeNull();
   });
 
   it('shows only the scenes when the market wants no guide', async () => {
-    mountScrollScenes(ScrollScenesPhone, ['origin', 'craft'], { guide: false });
+    mountScrollScenes(['origin', 'craft'], { guide: false });
 
-    await expect.poll(getVisibleTexts).toEqual(['About origin', 'About craft']);
+    expect(await screen.findAllByText(/^About/)).toHaveLength(2);
     expect(screen.queryByRole('button')).toBeNull();
   });
 
@@ -109,21 +106,9 @@ describe('Scroll scenes', () => {
     };
   }
 
-  function getVisibleTexts() {
-    return screen
-      .queryAllByText(/^About/)
-      .filter((text) => !text.closest('[hidden]'))
-      .map((text) => text.textContent);
-  }
-
-  function mountScrollScenes(
-    layout: Type<unknown>,
-    labels: readonly string[],
-    options: Options = {},
-  ) {
+  function mountScrollScenes(labels: readonly string[], options: Options = {}) {
     TestBed.createComponent(Page, {
       bindings: [
-        inputBinding('layout', () => layout),
         inputBinding('labels', () => labels),
         inputBinding('options', () => options),
       ],
@@ -144,30 +129,24 @@ describe('Scroll scenes', () => {
 
 @Component({
   selector: 'layout-page',
-  imports: [NgComponentOutlet],
+  imports: [ScrollScenes],
   template: `
     @for (label of labels(); track label) {
       <ng-template #content
         ><p>About {{ label }}</p></ng-template
       >
     }
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: { items: items(), options: options() }
-      "
-    />
+    <layout-scroll-scenes [items]="items()" [options]="options()" />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly labels = input.required<readonly string[]>();
   readonly options = input<Options>({});
 
   private readonly contents = viewChildren('content', { read: TemplateRef });
   protected readonly items = computed((): readonly LayoutItem[] =>
     this.contents().map((content, index) => ({
-      id: `${index}`,
+      id: `item-${index}`,
       label: this.labels()[index],
       content,
     })),

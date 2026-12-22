@@ -1,8 +1,6 @@
-import { NgComponentOutlet } from '@angular/common';
 import {
   Component,
   TemplateRef,
-  Type,
   computed,
   input,
   inputBinding,
@@ -14,15 +12,13 @@ import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
 import { LayoutItem } from '@marketplace/core/layout/util';
-import { OverlapDesktop } from './overlap-desktop/overlap-desktop';
-import { readOverlapOptions } from './overlap-options';
-import { OverlapPhone } from './overlap-phone/overlap-phone';
-import { OverlapSettings } from './overlap-settings/overlap-settings';
-import { OverlapSkeleton } from './overlap-skeleton/overlap-skeleton';
+import { Overlap } from './overlap';
+import { readOverlapOptions } from '../overlap-options';
+import { OverlapSettings } from '../overlap-settings/overlap-settings';
 
-describe('Overlap', () => {
-  it('lays all other widgets over the first on a desktop', async () => {
-    mountOverlap(OverlapDesktop, ['picture', 'offer', 'terms']);
+describe(Overlap, () => {
+  it('lays all other widgets over the first', async () => {
+    mountOverlap(['picture', 'offer', 'terms']);
 
     await expect
       .poll(getVisibleTexts)
@@ -32,19 +28,19 @@ describe('Overlap', () => {
   });
 
   it('shows a single widget without an empty card over it', async () => {
-    mountOverlap(OverlapDesktop, ['picture']);
+    mountOverlap(['picture']);
 
     await expect.poll(getVisibleTexts).toEqual(['About picture']);
     expect(document.querySelector('.on-top')).toBeNull();
   });
 
-  it('pulls the next widget further up on a phone when they overlap more', async () => {
-    mountOverlap(OverlapPhone, ['picture', 'offer'], { overlap: 'large' });
+  it('overlaps as far as the market wants, sideways and upwards', async () => {
+    mountOverlap(['picture', 'offer'], { overlap: 'large' });
 
-    await expect.poll(getPull).toBe('112px');
+    await expect.poll(getOverlap).toEqual({ columns: '4', pixels: '112px' });
   });
 
-  it('replaces settings it cannot use', () => {
+  it('replaces options it cannot use', () => {
     expect(
       readOverlapOptions({ side: 'top', align: 'end', framed: 0 }),
     ).toEqual({ side: 'end', align: 'end', overlap: 'medium', framed: true });
@@ -64,14 +60,6 @@ describe('Overlap', () => {
     });
   });
 
-  it('says that it is loading', async () => {
-    TestBed.createComponent(OverlapSkeleton);
-
-    const region = await screen.findByRole('group', { name: 'Loading' });
-
-    expect(region.getAttribute('aria-busy')).toBe('true');
-  });
-
   function getLayer(label: string) {
     const layer = screen.getByText(`About ${label}`).closest('.below, .on-top');
     return [...(layer?.querySelectorAll('p') ?? [])].map(
@@ -79,9 +67,14 @@ describe('Overlap', () => {
     );
   }
 
-  function getPull() {
-    const layout = screen.getByText('About offer').closest('[style]');
-    return (layout as HTMLElement | null)?.style.getPropertyValue('--overlap');
+  function getOverlap() {
+    const style = screen
+      .getByText('About offer')
+      .closest<HTMLElement>('.layers')?.style;
+    return {
+      columns: style?.getPropertyValue('--columns'),
+      pixels: style?.getPropertyValue('--pixels'),
+    };
   }
 
   function getVisibleTexts() {
@@ -91,14 +84,9 @@ describe('Overlap', () => {
       .map((text) => text.textContent);
   }
 
-  function mountOverlap(
-    layout: Type<unknown>,
-    labels: readonly string[],
-    options: Options = {},
-  ) {
+  function mountOverlap(labels: readonly string[], options: Options = {}) {
     TestBed.createComponent(Page, {
       bindings: [
-        inputBinding('layout', () => layout),
         inputBinding('labels', () => labels),
         inputBinding('options', () => options),
       ],
@@ -119,30 +107,24 @@ describe('Overlap', () => {
 
 @Component({
   selector: 'layout-page',
-  imports: [NgComponentOutlet],
+  imports: [Overlap],
   template: `
     @for (label of labels(); track label) {
       <ng-template #content
         ><p>About {{ label }}</p></ng-template
       >
     }
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: { items: items(), options: options() }
-      "
-    />
+    <layout-overlap [items]="items()" [options]="options()" />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly labels = input.required<readonly string[]>();
   readonly options = input<Options>({});
 
   private readonly contents = viewChildren('content', { read: TemplateRef });
   protected readonly items = computed((): readonly LayoutItem[] =>
     this.contents().map((content, index) => ({
-      id: `${index}`,
+      id: `item-${index}`,
       label: this.labels()[index],
       content,
     })),

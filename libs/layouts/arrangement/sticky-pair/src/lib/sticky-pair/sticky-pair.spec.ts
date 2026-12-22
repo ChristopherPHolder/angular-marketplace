@@ -1,8 +1,6 @@
-import { NgComponentOutlet } from '@angular/common';
 import {
   Component,
   TemplateRef,
-  Type,
   computed,
   input,
   inputBinding,
@@ -14,15 +12,13 @@ import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
 import { LayoutItem } from '@marketplace/core/layout/util';
-import { StickyPairDesktop } from './sticky-pair-desktop/sticky-pair-desktop';
-import { readStickyPairOptions } from './sticky-pair-options';
-import { StickyPairPhone } from './sticky-pair-phone/sticky-pair-phone';
-import { StickyPairSettings } from './sticky-pair-settings/sticky-pair-settings';
-import { StickyPairSkeleton } from './sticky-pair-skeleton/sticky-pair-skeleton';
+import { StickyPair } from './sticky-pair';
+import { readStickyPairOptions } from '../sticky-pair-options';
+import { StickyPairSettings } from '../sticky-pair-settings/sticky-pair-settings';
 
-describe('Sticky pair', () => {
-  it('lets people unpin what is in the way on a phone', async () => {
-    mountStickyPair(StickyPairPhone, ['photo', 'story']);
+describe(StickyPair, () => {
+  it('lets people unpin what is in the way', async () => {
+    mountStickyPair(['photo', 'story']);
     const pin = await screen.findByRole('button', {
       name: 'Keep photo in view',
     });
@@ -33,36 +29,22 @@ describe('Sticky pair', () => {
     await expect.poll(() => pin.getAttribute('aria-pressed')).toBe('false');
   });
 
-  it('puts the pinned widget at the top of a phone, even if it is the last', async () => {
-    mountStickyPair(StickyPairPhone, ['story', 'facts', 'photo'], {
-      sticky: 'last',
-      pinOnPhone: false,
-    });
-
-    await expect
-      .poll(getVisibleTexts)
-      .toEqual(['About photo', 'About story', 'About facts']);
-    expect(screen.getByRole('button').getAttribute('aria-pressed')).toBe(
-      'false',
-    );
-  });
-
-  it('keeps the last widget last on a desktop, with its share of the width', async () => {
-    mountStickyPair(StickyPairDesktop, ['story', 'facts', 'photo'], {
-      sticky: 'last',
-      share: 35,
-    });
+  it('keeps the last widget last, with its share of the width', async () => {
+    mountStickyPair(['story', 'facts', 'photo'], { sticky: 'last', share: 35 });
 
     await expect
       .poll(getVisibleTexts)
       .toEqual(['About story', 'About facts', 'About photo']);
-    const layout = screen.getByText('About photo').closest('[style]');
-    expect((layout as HTMLElement).style.getPropertyValue('--tracks')).toBe(
+    expect(
+      screen.getByRole('button', { name: 'Keep photo in view' }),
+    ).toBeTruthy();
+    const pair = screen.getByText('About photo').closest('.pair');
+    expect((pair as HTMLElement).style.getPropertyValue('--tracks')).toBe(
       'minmax(0, 65fr) minmax(0, 35fr)',
     );
   });
 
-  it('replaces settings it cannot use', () => {
+  it('replaces options it cannot use', () => {
     expect(
       readStickyPairOptions({ sticky: 'both', share: 90, offset: '10px' }),
     ).toEqual({
@@ -87,14 +69,6 @@ describe('Sticky pair', () => {
     });
   });
 
-  it('says that it is loading', async () => {
-    TestBed.createComponent(StickyPairSkeleton);
-
-    const region = await screen.findByRole('group', { name: 'Loading' });
-
-    expect(region.getAttribute('aria-busy')).toBe('true');
-  });
-
   function getVisibleTexts() {
     return screen
       .queryAllByText(/^About/)
@@ -102,14 +76,9 @@ describe('Sticky pair', () => {
       .map((text) => text.textContent);
   }
 
-  function mountStickyPair(
-    layout: Type<unknown>,
-    labels: readonly string[],
-    options: Options = {},
-  ) {
+  function mountStickyPair(labels: readonly string[], options: Options = {}) {
     TestBed.createComponent(Page, {
       bindings: [
-        inputBinding('layout', () => layout),
         inputBinding('labels', () => labels),
         inputBinding('options', () => options),
       ],
@@ -130,30 +99,24 @@ describe('Sticky pair', () => {
 
 @Component({
   selector: 'layout-page',
-  imports: [NgComponentOutlet],
+  imports: [StickyPair],
   template: `
     @for (label of labels(); track label) {
       <ng-template #content
         ><p>About {{ label }}</p></ng-template
       >
     }
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: { items: items(), options: options() }
-      "
-    />
+    <layout-sticky-pair [items]="items()" [options]="options()" />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly labels = input.required<readonly string[]>();
   readonly options = input<Options>({});
 
   private readonly contents = viewChildren('content', { read: TemplateRef });
   protected readonly items = computed((): readonly LayoutItem[] =>
     this.contents().map((content, index) => ({
-      id: `${index}`,
+      id: `item-${index}`,
       label: this.labels()[index],
       content,
     })),
