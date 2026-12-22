@@ -165,7 +165,8 @@ ask an expert | +question | Ask | An expert answers within two days. | Somebody 
 expert | What they were asked, and what they said.
 # studio/markets | market | live,maintenance,closed | The markets of a client.
 markets | Everything you run, and which version is live.
-market settings | =market | Save the settings | Saved as a change. Publish it when you are ready. | Name, language, currency and address.
+market settings | settings | Save the settings | Saved as a change. | Its name, its language and its money.
+  Market: Name!; Language!; Money!
 create a market | +market | Create the market | It is there. Only you can see it so far. | Start from a blueprint, and change what you like.
 # studio/themes | market | | Colours, corners and letters.
 theme editor | settings | Save the theme | Saved as a change. | Change a colour, and see it on a real page.
