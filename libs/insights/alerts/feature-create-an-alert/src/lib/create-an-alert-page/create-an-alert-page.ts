@@ -6,7 +6,7 @@ import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { AlertsStore } from '@marketplace/insights/alerts/data-access';
 import { STEPS } from '../create-an-alert-steps';
 
@@ -17,16 +17,15 @@ import { STEPS } from '../create-an-alert-steps';
     Alert,
     FormFlowView,
     LoadFailure,
+    LoadingState,
     PageHeading,
     PageLayout,
-    Skeleton,
-    SkeletonGroup,
     Slot,
     TextPipe,
   ],
   templateUrl: './create-an-alert-page.html',
   styles: `
-    ds-skeleton-group {
+    ds-loading-state {
       display: block;
       max-inline-size: 42rem;
     }

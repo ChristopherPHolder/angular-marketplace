@@ -1,17 +1,20 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectListAddress } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
 import {
   ListEmpty,
+  ListFilters,
   ListOrder,
   ListPages,
   ListToolbar,
 } from '@marketplace/core/tables/ui';
-import { UserSkeleton } from '@marketplace/entities/user/ui';
+import { ListFilter } from '@marketplace/core/tables/util';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import { USER_STATUSES } from '@marketplace/entities/user/model';
 import { CustomersStore } from '@marketplace/insights/customers/data-access';
-import { CustomersPageFilterBar } from '../customers-page-filter-bar/customers-page-filter-bar';
 import { CustomersPageTable } from '../customers-page-table/customers-page-table';
 
 const ORDERS: readonly ListOrder[] = [
@@ -19,21 +22,25 @@ const ORDERS: readonly ListOrder[] = [
   { value: '-purchases', label: 'Purchases: highest first' },
   { value: '-joinedAt', label: 'Newest first' },
 ];
+const FILTERS: readonly ListFilter[] = [
+  { name: 'status', label: 'Status', options: USER_STATUSES, isMain: true },
+];
 
 /** Who bought from you. */
 @Component({
   selector: 'insights-customers-page',
   imports: [
-    CustomersPageFilterBar,
     CustomersPageTable,
     ErrorMessage,
     ListEmpty,
+    ListFilters,
     ListPages,
     ListToolbar,
+    LoadingState,
     PageHeading,
     PageLayout,
     Slot,
-    UserSkeleton,
+    TextPipe,
   ],
   templateUrl: './customers-page.html',
 })
@@ -47,6 +54,7 @@ export class CustomersPage {
   });
   protected readonly users = this.store.users(this.address.request);
   protected readonly orders = ORDERS;
+  protected readonly fields = FILTERS;
 
   constructor() {
     describePage(() => ({

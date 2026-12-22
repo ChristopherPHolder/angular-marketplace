@@ -6,6 +6,7 @@
     "@marketplace/core/api/util": "0.0.1",
     "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/notifications/util": "0.0.1",
+    "@marketplace/core/processes/util": "0.0.1",
     "@marketplace/core/reporting/data-access": "0.0.1",
     "@marketplace/core/reporting/util": "0.0.1",
     "@marketplace/entities/metric/data-access": "0.0.1",

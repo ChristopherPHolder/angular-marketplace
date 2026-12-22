@@ -1,15 +1,24 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 import { metricTitle } from '@marketplace/entities/metric/model';
+import {
+  MetricHighlight,
+  MetricTitlePipe,
+} from '@marketplace/entities/metric/ui';
 import { SearchTermsStore } from '@marketplace/insights/search-terms/data-access';
 import { SearchTermPageFacts } from '../search-term-page-facts/search-term-page-facts';
-import { SearchTermPageHeading } from '../search-term-page-heading/search-term-page-heading';
-import { SearchTermPageRelated } from '../search-term-page-related/search-term-page-related';
-import { SearchTermPageSkeleton } from '../search-term-page-skeleton/search-term-page-skeleton';
 import { SearchTermPageStory } from '../search-term-page-story/search-term-page-story';
 
 /** How you do for this one. */
@@ -17,16 +26,26 @@ import { SearchTermPageStory } from '../search-term-page-story/search-term-page-
   selector: 'insights-search-term-page',
   imports: [
     ActionsMenu,
+    CardGrid,
+    ListingMinimalCard,
     LoadFailure,
+    LoadingState,
+    MetricHighlight,
+    MetricTitlePipe,
     PageLayout,
+    RecordHeading,
     SearchTermPageFacts,
-    SearchTermPageHeading,
-    SearchTermPageRelated,
-    SearchTermPageSkeleton,
     SearchTermPageStory,
     Slot,
+    TextPipe,
   ],
   templateUrl: './search-term-page.html',
+  styles: `
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.25rem / 1.3 var(--font-heading);
+    }
+  `,
 })
 export class SearchTermPage {
   private readonly store = inject(SearchTermsStore);
