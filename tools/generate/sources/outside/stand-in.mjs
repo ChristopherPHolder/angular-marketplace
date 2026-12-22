@@ -43,7 +43,7 @@ function usualAnswer({ dialect, canWrite, canRemove }) {
  * `dialect.answer` replaces the usual answers altogether.
  */
 export function standInFile({ name, what, dialect, resources }, records, importsOf) {
-  const { address, allowed, refusal, page, beforeSignIn = '', routes = '', helpers = '', standInImports = '', standInFields = '', status = 'status' } = dialect;
+  const { address, allowed, refusal, page, beforeSignIn = '', routes = '', helpers = '', standInImports = '', standInFields = '', status = 'status', parts } = dialect;
   const Name = pascal(name);
   const base = new URL(address).pathname.replace(/\/$/, '');
   const canWrite = records.some(({ cannotMake }) => !cannotMake);
@@ -102,7 +102,7 @@ export class ${Name}InMemory {
   readonly fetch: typeof globalThis.fetch = async (input, init) => {
     const request = new Request(input, init);
     const url = new URL(request.url);
-    const [market = '', resource = ''${/\bid\b/.test(answer + routes) ? ', id' : ''}] = url.pathname
+    const [${parts ?? `market = '', resource = ''${/\bid\b/.test(answer + routes) ? ', id' : ''}`}] = url.pathname
       .slice(${base.length + 1})
       .split('/')
       .map(decodeURIComponent);

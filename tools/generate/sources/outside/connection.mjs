@@ -51,7 +51,13 @@ ${writable.map(({ resource: { path, record } }) => `  readonly ${/^\w+$/.test(pa
 export { ${Name}Account } from './lib/${name}-account';
 export * from './lib/${name}-records';
 export * from './lib/formats';
-${resources.map(({ path, record }) => `export type { ${record}${writable.some((one) => one.resource.path === path) ? `, ${record}Input` : ''} } from './lib/${path}';`).join('\n')}
+${records
+  .map(({ resource: { path, record }, fields, cannotMake }) => {
+    // Somebody has to read what is packed into one cell.
+    const packed = fields.filter(({ innerType, type }) => innerType && type === 'string').map(({ innerType }) => innerType);
+    return `export type { ${[record, ...(cannotMake ? [] : [`${record}Input`]), ...packed].join(', ')} } from './lib/${path}';`;
+  })
+  .join('\n')}
 ${extra.index ?? ''}`;
   return { ...files, ...extra.files };
 }
@@ -65,7 +71,7 @@ const refused = (code) =>
     .replace(/([{,]\s*)status(?=\s*[,}])/, '$1status: 400');
 
 function accountFile({ name, what, dialect, resources = [] }, Name, canWrite) {
-  const { address, headers, all, oneType = 'T', onePath = '', wrap = 'input', change = 'PUT', waitFor, problemType, problem, members = '', top = '', fields = '', path = '`/${this.market}/${resource}${id ? `/${encodeURIComponent(id)}` : \'\'}`', beforeAsk = '', body = 'JSON.stringify(body)', contentType = 'application/json', retry = '', checkOk = 'response.ok', imports = '', once = false, one, pathMethod = true, writes, send } = dialect;
+  const { address, headers, all, oneType = 'T', onePath = '', wrap = 'input', change = 'PUT', waitFor, problemType, problem, members = '', top = '', fields = '', path = '`/${this.market}/${resource}${id ? `/${encodeURIComponent(id)}` : \'\'}`', beforeAsk = '', body = 'JSON.stringify(body)', contentType = 'application/json', retry = '', checkOk = 'response.ok', imports = '', once = false, one, pathMethod = true, writes, send, askMethod = true } = dialect;
   const canRemove = resources.some(({ cannot = [] }) => !cannot.includes('remove'));
   const typeOne = (type) => oneType.replace(/\bT\b/, type);
   return `import { ApiError } from '@marketplace/core/api/util';
@@ -169,7 +175,9 @@ ${
 `
   }
 
-  private async ask(method: string, path: string, body${once ? ': unknown, once: string' : '?: unknown'}): Promise<Response> {
+${
+    askMethod
+      ? `  private async ask(method: string, path: string, body${once ? ': unknown, once: string' : '?: unknown'}): Promise<Response> {
     ${beforeAsk}
     return this.reachOut(path, {
       method,
@@ -177,7 +185,9 @@ ${
       ...(body !== undefined && { body: ${body} }),
     });
   }
-
+`
+      : ''
+  }
   private async reachOut(path: string, init: RequestInit): Promise<Response> {
     try {
       return await this.reach.fetch(ADDRESS + path, init);
