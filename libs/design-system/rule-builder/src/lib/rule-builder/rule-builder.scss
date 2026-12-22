@@ -1,0 +1,96 @@
+:host {
+  container-type: inline-size;
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+ds-segmented-control {
+  justify-self: start;
+}
+
+ol {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  gap: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  align-items: center;
+  grid-template:
+    'between between' auto
+    'field remove' auto
+    'comparison remove' auto
+    'value remove' auto / minmax(0, 1fr) auto;
+  padding: calc(var(--space) * 2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.between {
+  grid-area: between;
+  color: var(--color-text-muted);
+  font-size: 0.875em;
+  font-weight: 600;
+}
+
+.field {
+  grid-area: field;
+}
+
+.comparison {
+  grid-area: comparison;
+}
+
+.value {
+  grid-area: value;
+  min-inline-size: 0;
+}
+
+.remove {
+  grid-area: remove;
+  align-self: start;
+}
+
+.inner {
+  grid-template:
+    'between remove' auto
+    'group group' auto / minmax(0, 1fr) auto;
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+}
+
+ds-rule-builder {
+  grid-area: group;
+}
+
+.none {
+  display: block;
+  border-style: dashed;
+  color: var(--color-text-muted);
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+
+/* Room for a whole sentence in one line. */
+@container (width >= 34rem) {
+  li:not(.inner, .none) {
+    grid-template:
+      'between field comparison value remove' auto /
+      minmax(2.5em, auto) minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr) auto;
+    padding: 0;
+    border: 0;
+  }
+
+  li:first-child:not(.inner, .none) {
+    grid-template:
+      'field field comparison value remove' auto /
+      minmax(2.5em, auto) minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr) auto;
+  }
+}
