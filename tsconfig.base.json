@@ -1325,6 +1325,9 @@
       "@marketplace/sources/demo/booking": [
         "./libs/sources/demo/booking/src/index.ts"
       ],
+      "@marketplace/sources/demo/campaign": [
+        "./libs/sources/demo/campaign/src/index.ts"
+      ],
       "@marketplace/sources/demo/category": [
         "./libs/sources/demo/category/src/index.ts"
       ],
@@ -1343,6 +1346,9 @@
       "@marketplace/sources/demo/guide": [
         "./libs/sources/demo/guide/src/index.ts"
       ],
+      "@marketplace/sources/demo/invoice": [
+        "./libs/sources/demo/invoice/src/index.ts"
+      ],
       "@marketplace/sources/demo/listing": [
         "./libs/sources/demo/listing/src/index.ts"
       ],
@@ -1360,6 +1366,15 @@
       ],
       "@marketplace/sources/demo/order": [
         "./libs/sources/demo/order/src/index.ts"
+      ],
+      "@marketplace/sources/demo/payment": [
+        "./libs/sources/demo/payment/src/index.ts"
+      ],
+      "@marketplace/sources/demo/payout": [
+        "./libs/sources/demo/payout/src/index.ts"
+      ],
+      "@marketplace/sources/demo/promotion": [
+        "./libs/sources/demo/promotion/src/index.ts"
       ],
       "@marketplace/sources/demo/question": [
         "./libs/sources/demo/question/src/index.ts"
