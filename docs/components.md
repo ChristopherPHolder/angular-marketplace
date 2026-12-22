@@ -4,18 +4,17 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 <!-- map -->
 
-| Where                              | Components | How it is counted                                                                                |
-| ---------------------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
-| Pages                              |      6,626 | 876 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs                     |        651 | 96 of the 540 widgets have several designs to choose from, the others have one                   |
-| Widget loading states and settings |      1,080 | One of each per widget                                                                           |
-| Shared parts of domains            |      1,300 | 3 per domain                                                                                     |
-| Fields                             |        238 | 34 types, shown in 7 places                                                                      |
-| Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                            |
-| Entities                           |        306 | 3 views each, and more where a page shows them                                                   |
-| Design system                      |        246 | 82 components with 2 inner parts each                                                            |
-| Core                               |        108 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**                          | **10,693** |                                                                                                  |
+| Where                   | Components | How it is counted                                                                                |
+| ----------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
+| Pages                   |      6,626 | 876 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
+| Widget designs          |        651 | 96 of the 540 widgets have several designs to choose from, the others have one                   |
+| Shared parts of domains |      1,300 | 3 per domain                                                                                     |
+| Fields                  |        238 | 34 types, shown in 7 places                                                                      |
+| Layouts                 |        120 | 60 frames, page templates and arrangements, each with a loading state                            |
+| Entities                |        306 | 3 views each, and more where a page shows them                                                   |
+| Design system           |        246 | 82 components with 2 inner parts each                                                            |
+| Core                    |        108 | 32 chart parts, 16 printed documents and others                                                  |
+| **Total**               |  **9,613** |                                                                                                  |
 
 <!-- /map -->
 
