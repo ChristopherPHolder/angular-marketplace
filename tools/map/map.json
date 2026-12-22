@@ -5693,7 +5693,7 @@
       "via": "widget",
       "name": "fits mine",
       "from": "product/compatibility",
-      "to": "search/results"
+      "to": "listing/details"
     },
     {
       "via": "action",
@@ -6070,9 +6070,15 @@
       "core": ["configuration", "localization"]
     },
     {
+      "name": "kinds",
+      "purpose": "Kinds of product: what a listing of each one says, and what its page shows",
+      "uses": [],
+      "core": ["configuration"]
+    },
+    {
       "name": "markets",
       "purpose": "The demo markets, the presets they start from, and what both are made of",
-      "uses": [],
+      "uses": ["kinds"],
       "core": ["configuration", "sources"]
     },
     {
