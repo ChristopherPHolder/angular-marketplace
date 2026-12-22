@@ -16,15 +16,12 @@ const PHONE =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) Mobile/15E148';
 const DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/150.0.0.0';
 
-let server;
-
-before(async () => {
-  server = spawn(process.execPath, [SERVER], {
-    env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1' },
-    stdio: ['ignore', 'pipe', 'inherit'],
-  });
-  await once(server.stdout, 'data');
+const server = spawn(process.execPath, [SERVER], {
+  env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1' },
+  stdio: ['ignore', 'pipe', 'inherit'],
 });
+
+before(() => once(server.stdout, 'data'));
 
 after(async () => {
   server.kill('SIGTERM');
@@ -65,6 +62,12 @@ test('a page has its content, language and colors before any script runs', async
   assert.match(html, /<html[^>]* lang="de"/);
   assert.match(html, /Wohnhafen/);
   assert.match(html, /--color-primary:\s*#0c5a69/);
+});
+
+test('the title of a page is in the language of the market', async () => {
+  const { html } = await get('/wohnhafen/listing/sellers/seller-directory');
+
+  assert.match(html, /<title>Alle Anbieter · Wohnhafen<\/title>/);
 });
 
 for (const [what, path] of [

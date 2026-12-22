@@ -24,6 +24,7 @@ import { provideLocalization } from '@marketplace/core/localization/data-access'
 import { provideNotifications } from '@marketplace/core/notifications/data-access';
 import { provideOffline } from '@marketplace/core/offline/data-access';
 import { provideRealtime } from '@marketplace/core/realtime/data-access';
+import { provideMarketTitles } from '@marketplace/core/seo/data-access';
 import { provideSession } from '@marketplace/core/session/data-access';
 import { provideBrowserStorage } from '@marketplace/core/storage/data-access';
 import { provideTheming } from '@marketplace/core/theming/data-access';
@@ -53,6 +54,7 @@ export const appConfig: ApplicationConfig = {
       }),
       withPageTransitions(),
     ),
+    provideMarketTitles(),
 
     // Before `provideApi()`, which adds its own to these and has the last word.
     provideHttpClient(
