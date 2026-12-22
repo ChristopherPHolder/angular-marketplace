@@ -24,10 +24,7 @@ describe(CollectionIndexPage, () => {
     await openPage({ collections });
 
     expect(
-      await screen.findByRole('heading', {
-        level: 1,
-        name: 'Collection index',
-      }),
+      await screen.findByRole('heading', { level: 1, name: 'Collections' }),
     ).toBeInstanceOf(HTMLElement);
     expect(
       (await screen.findAllByText(collectionTitle(collections[0]))).length,
