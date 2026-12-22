@@ -6,6 +6,7 @@
     "@angular/router": "^22.3.0",
     "@marketplace/core/configuration/testing": "0.0.1",
     "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/storage/testing": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/entities/listing/model": "0.0.1",
     "@marketplace/entities/listing/testing": "0.0.1"

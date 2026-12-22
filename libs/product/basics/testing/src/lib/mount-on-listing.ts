@@ -7,6 +7,10 @@ import {
   ConfigurationLayer,
   Options,
 } from '@marketplace/core/configuration/util';
+import {
+  BrowserStorageFake,
+  provideBrowserStorageFake,
+} from '@marketplace/core/storage/testing';
 import { provideWidget } from '@marketplace/core/widgets/util';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
@@ -15,6 +19,8 @@ import {
   provideListingRepositoryFake,
 } from '@marketplace/entities/listing/testing';
 import { wordsOf } from './words-of';
+
+const MARKET = 'things';
 
 /** A widget on the page of one listing. Say only what the test is about. */
 export interface OnListingSetup {
@@ -32,6 +38,8 @@ export interface OnListingSetup {
   readonly nowhere?: boolean;
   /** The status the listing is refused with. */
   readonly refusal?: number;
+  /** What this browser knows already, such as `{ avoids: ['Nuts'] }`. */
+  readonly remembers?: Readonly<Record<string, unknown>>;
   readonly providers?: readonly (Provider | EnvironmentProviders)[];
 }
 
@@ -48,6 +56,7 @@ export function mountOnListing(
     market = {},
     nowhere = false,
     refusal,
+    remembers = {},
     providers = [],
   }: OnListingSetup = {},
 ) {
@@ -62,10 +71,11 @@ export function mountOnListing(
   TestBed.configureTestingModule({
     providers: [
       provideMarket(
-        { catalog: { thing: { label: 'Thing', attributes } } },
+        { market: MARKET, catalog: { thing: { label: 'Thing', attributes } } },
         market,
       ),
       provideListingRepositoryFake(),
+      provideBrowserStorageFake(),
       provideRouter([{ path: '**', children: [] }]),
       provideWidget({
         design,
@@ -86,11 +96,17 @@ export function mountOnListing(
     }),
   ]);
   repository.refuse(refusal);
+  const storage = TestBed.inject(BrowserStorageFake);
+  for (const [name, value] of Object.entries(remembers)) {
+    storage.set(`${name}:${MARKET}`, value);
+  }
   const fixture = TestBed.createComponent(widget);
   const host = fixture.nativeElement as HTMLElement;
   return {
     host,
     repository,
+    /** What this browser keeps from now on. */
+    recall: (name: string) => storage.get(`${name}:${MARKET}`),
     /** Everything it says. */
     read: () => wordsOf(host),
   };
