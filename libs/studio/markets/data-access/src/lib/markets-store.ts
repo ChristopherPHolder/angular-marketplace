@@ -28,6 +28,8 @@ export interface MarketSummary {
 /** A whole look to start from. */
 export interface Preset {
   readonly name: string;
+  /** What it is good for, in a few words. */
+  readonly about: string;
   /** Its frame, some of its pages, and what it does when people click and swipe. */
   readonly configuration: ConfigurationLayer;
 }
