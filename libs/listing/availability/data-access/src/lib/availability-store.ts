@@ -23,13 +23,14 @@ export class AvailabilityStore {
   private readonly repository = inject(BookingRepository);
   private readonly version = signal(0);
 
-  /** Bookings, a page at a time. Loads again when something changed here. */
+  /** Bookings, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Booking> | undefined> {
     return this.bookingsLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -68,7 +69,7 @@ export class AvailabilityStore {
   }
 
   listings(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
     return this.listingsLoader.list(request);
   }
