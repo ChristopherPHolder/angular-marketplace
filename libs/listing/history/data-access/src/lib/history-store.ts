@@ -42,16 +42,16 @@ export class HistoryStore {
     return computed(() => (page.hasValue() ? page.value()?.total : undefined));
   }
 
-  async create(draft: ListingDraft): Promise<Listing> {
-    const created = await this.repository.create(draft);
+  async publish(draft: ListingDraft): Promise<Listing> {
+    const listing = await this.repository.create(draft);
     this.refresh();
-    return created;
+    return listing;
   }
 
   async change(id: string, changes: Partial<ListingDraft>): Promise<Listing> {
-    const changed = await this.repository.change(id, changes);
+    const listing = await this.repository.change(id, changes);
     this.refresh();
-    return changed;
+    return listing;
   }
 
   async remove(ids: Iterable<string>): Promise<void> {
