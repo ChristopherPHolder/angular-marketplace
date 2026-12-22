@@ -261,6 +261,19 @@ export const widgetSettings: Readonly<
 > = {${settings.join(',\n')}};
 `;
 
+  const plugins = map.areas.flatMap(({ name, server }) =>
+    server && has(`${name}/server`, `${camel(name)}Server`)
+      ? [{ area: name, plugin: `${camel(name)}Server` }]
+      : [],
+  );
+  files[`${SERVER}/area-plugins.ts`] =
+    `${HEADER}import { RegisteredAreaPlugin } from '@marketplace/server/plugins';
+${plugins.map(({ area, plugin }) => `import { ${plugin} } from '${importPathOf(`${area}/server`)}';`).join('\n')}
+
+/** The areas with routes of their own on the server. */
+export const areaPlugins: readonly RegisteredAreaPlugin[] = [${plugins.map(({ area, plugin }) => `{ area: '${area}', plugin: ${plugin} }`).join(',\n')}];
+`;
+
   const facts = domains.map(({ area, domain, path }) => {
     const uses = domain.uses.map((used) => `'${area.name}/${used}'`);
     const pages = domain.pages.map((page) => `'${slug(page)}'`);

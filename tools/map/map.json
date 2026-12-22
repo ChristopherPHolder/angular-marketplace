@@ -679,6 +679,7 @@
     {
       "name": "insights",
       "purpose": "Understand how visible you are and what sells",
+      "server": {},
       "core": ["reporting"],
       "domains": [
         {
@@ -5790,6 +5791,32 @@
       "name": "papers to sign",
       "from": "documents/home",
       "to": "account/profile"
+    }
+  ],
+  "server": [
+    {
+      "name": "http",
+      "purpose": "Refusals, limits and shapes that every route shares",
+      "uses": [],
+      "core": ["api"]
+    },
+    {
+      "name": "session",
+      "purpose": "Who sent a request, and what they may do",
+      "uses": ["http"],
+      "core": ["authentication", "session"]
+    },
+    {
+      "name": "plugins",
+      "purpose": "What the server gives to an area that has routes of its own",
+      "uses": ["http", "session"],
+      "core": ["api", "configuration"]
+    },
+    {
+      "name": "testing",
+      "purpose": "A small server for one plugin, people to sign in as, and a browser to ask with",
+      "uses": ["http", "session", "plugins"],
+      "core": ["authentication", "configuration"]
     }
   ],
   "toolkit": [

@@ -229,7 +229,8 @@ const ALLOWED_TYPES = {
   ui: ['ui', 'util'],
   'data-access': ['data-access', 'contract', 'util'],
   source: ['source', 'contract', 'util'],
-  testing: ['data-access', 'contract', 'util'],
+  server: ['server', 'source', 'contract', 'util'],
+  testing: ['data-access', 'server', 'contract', 'util'],
   contract: ['util'],
   util: ['util'],
 };
@@ -238,6 +239,7 @@ const ACCESS = ['anyone', 'signed-in', 'permission'];
 const MADE_UP_WORLD = 'sources/made-up/world';
 const LAYERS = [
   'area',
+  'server',
   'sources',
   'entities',
   'core',
@@ -465,6 +467,46 @@ export function planLibraries() {
         ...translating,
       ]);
     }
+  }
+
+  const coreForServer = (names) =>
+    names.flatMap((name) =>
+      find(map.core, name)
+        .libraries.filter((one) => ['contract', 'util'].includes(one))
+        .map((one) => core(name, one)),
+    );
+  for (const { name, uses, core: needed } of map.server) {
+    add(`server/${name}`, 'server', name === 'testing' ? 'testing' : 'server', [
+      ...uses.map((used) => `server/${used}`),
+      ...coreForServer(needed),
+    ]);
+  }
+  for (const { name, domains, server } of map.areas) {
+    // Only where an area does more than read and write its entities.
+    if (!server) continue;
+    const entities = new Set([
+      ...domains.flatMap((domain) => domain.entities),
+      ...(server.entities ?? []),
+    ]);
+    add(`${name}/server`, 'server', 'server', [
+      ...map.server
+        .filter((one) => one.name !== 'testing')
+        .map((one) => `server/${one.name}`),
+      ...domains
+        .filter(({ util }) => util)
+        .map((domain) => `${name}/${domain.name}/util`),
+      ...[...entities].flatMap((entity) =>
+        ['model', 'contract']
+          .filter((library) => entityHas(entity, library))
+          .map((library) => `entities/${entity}/${library}`),
+      ),
+      ...coreForServer([
+        'api',
+        'configuration',
+        'session',
+        ...(server.core ?? []),
+      ]),
+    ]);
   }
 
   for (const area of map.areas) {
@@ -813,11 +855,16 @@ export function findProblems(libraries) {
         problems.push(`${path} imports ${target}, which doesn't exist`);
         continue;
       }
-      if (LAYERS.indexOf(other.layer) < LAYERS.indexOf(layer)) {
+      const isOwnRule =
+        layer === 'server' &&
+        other.type === 'util' &&
+        path.split('/')[0] === target.split('/')[0];
+      if (LAYERS.indexOf(other.layer) < LAYERS.indexOf(layer) && !isOwnRule) {
         problems.push(`${path} imports ${target} from a layer above`);
       }
       if (
         other.layer === 'sources' &&
+        layer !== 'server' &&
         target !== MADE_UP_WORLD &&
         path.split('/').slice(0, 2).join() !==
           target.split('/').slice(0, 2).join()
@@ -830,8 +877,11 @@ export function findProblems(libraries) {
       if (
         onlyUsedBy &&
         other.type !== 'contract' &&
-        // Sources sign people in, so they speak its language.
-        !(layer === 'sources' && other.type === 'util') &&
+        // Sources and our server sign people in, so they speak its language.
+        !(
+          (layer === 'sources' || path.startsWith('server/')) &&
+          other.type === 'util'
+        ) &&
         ![...onlyUsedBy, `core/${mechanism}`].some((allowed) =>
           path.startsWith(`${allowed}/`),
         )

@@ -30,6 +30,8 @@ export function purposeOf(path) {
       return `${find(map.core, name).purpose}. ${LIBRARY[library]}`;
     case 'entities':
       return `${words(name)[0].toUpperCase()}${words(name).slice(1)}. ${LIBRARY[library]}`;
+    case 'server':
+      return `${find(map.server, name).purpose}. Runs on the server only.`;
     case 'sources':
       if (name === 'made-up') {
         return 'The made-up people, listings and orders that every source answers with until a client connects the real system.';
@@ -39,6 +41,9 @@ export function purposeOf(path) {
         : `Provides ${words(library)} from ${words(name)}. Runs on the server only.`;
     default: {
       const area = `${find(map.areas, folder).purpose} (${words(name)}).`;
+      if (name === 'server') {
+        return `${find(map.areas, folder).purpose}. What only the server may know or decide.`;
+      }
       if (library === 'feature-shell') return `${area} The routes.`;
       if (library.startsWith('feature-'))
         return `${area} The "${words(library.slice(8))}" page.`;

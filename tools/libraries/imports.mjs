@@ -12,7 +12,8 @@ export function findImports(src) {
       readFileSync(join(src, file), 'utf8'),
     );
     for (const { fileName } of importedFiles) {
-      if (!fileName.startsWith('.')) published.add(packageOf(fileName));
+      // Node brings its own modules along.
+      if (!/^(\.|node:)/.test(fileName)) published.add(packageOf(fileName));
     }
   }
   return {

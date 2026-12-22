@@ -26,7 +26,8 @@ export const prefixOf = (path) => {
 export function tagsOf({ path, layer, type }, generated) {
   const [folder, mechanism] = path.split('/');
   const tags = [`layer:${layer}`, `type:${type}`];
-  if (layer === 'area') tags.push(`scope:${folder}`);
+  // The server's own parts are in the folder `server`.
+  if (layer === 'area' || layer === 'server') tags.push(`scope:${folder}`);
   if (folder === 'core') tags.push(`mechanism:${mechanism}`);
   if (generated) tags.push('origin:generated');
   return tags;
@@ -41,7 +42,8 @@ export function configFiles(
   library,
   { dependencies, generated, purpose, tested },
 ) {
-  const { path } = library;
+  const { path, layer } = library;
+  const runsOn = layer === 'server' ? ['node'] : [];
   const root = `libs/${path}`;
   const up = '../'.repeat(root.split('/').length);
 
@@ -119,7 +121,7 @@ export default await libraryConfig('${prefixOf(path)}');
         declaration: true,
         declarationMap: true,
         inlineSources: true,
-        types: [],
+        types: runsOn,
       },
       include: ['src/**/*.ts'],
       exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts'],
@@ -135,7 +137,7 @@ export default await libraryConfig('${prefixOf(path)}');
       extends: './tsconfig.json',
       compilerOptions: {
         outDir: `${up}dist/out-tsc`,
-        types: ['vitest/globals'],
+        types: ['vitest/globals', ...runsOn],
       },
       include: ['src/**/*.ts', 'src/**/*.d.ts'],
     }),

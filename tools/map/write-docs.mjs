@@ -127,6 +127,7 @@ ${map.areas
 | [Interactions](layouts.md#interactions) | | | | | ${under('interactions')} | |
 | Design system | | | | | ${under('design-system')} | ${componentsUnder('design-system')} |
 | Toolkit | | | | | ${under('toolkit')} | |
+| Server | | | | | ${count(({ layer }) => layer === 'server')} | |
 | **Total** | | **${domains + map.entities.length + map.sources.length + map.core.length + map.fields.types.length + map.layouts.length}** | **${pages}** | **${widgets}** | **${number(libraries.size)}** | **${number(componentsIn(all))}** |
 
 These libraries import each other ${number(imports)} times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
@@ -141,6 +142,7 @@ ${[
   ['testing', 'Fakes and sample data for the tests of other libraries'],
   ['shell', "A domain's routes"],
   ['util', 'Types and plain functions'],
+  ['server', "The server's own parts, and what an area does there"],
   ['source', 'Fulfils one contract for one outside system, on the server'],
   ['contract', 'What the app needs from a source, as an interface'],
 ]
