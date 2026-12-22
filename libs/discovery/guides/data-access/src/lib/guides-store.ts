@@ -20,13 +20,14 @@ export class GuidesStore {
   private readonly repository = inject(GuideRepository);
   private readonly version = signal(0);
 
-  /** Guides, a page at a time. Loads again when something changed here. */
+  /** Guides, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Guide> | undefined> {
     return this.guidesLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 

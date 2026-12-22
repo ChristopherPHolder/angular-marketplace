@@ -1,4 +1,8 @@
 import { TestBed } from '@angular/core/testing';
+import {
+  ApiClientFake,
+  provideApiClientFake,
+} from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { provideCollectionRepositoryFake } from '@marketplace/entities/collection/testing';
 import {
@@ -31,16 +35,39 @@ describe(LandingStore, () => {
     await expect.poll(count).toBe(4);
   });
 
+  it('sends what somebody filled in', async () => {
+    const { store, api } = createStore();
+
+    await store.send(
+      'newsletter-signup',
+      { note: 'Tuesday, please' },
+      'demo:7',
+    );
+
+    expect(api.writes).toMatchObject([
+      {
+        path: 'markets/wheels/requests',
+        body: {
+          kind: 'discovery/landing/newsletter-signup',
+          about: 'demo:7',
+          answers: { note: 'Tuesday, please' },
+        },
+      },
+    ]);
+  });
+
   function createStore() {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),
+        provideApiClientFake(),
         provideListingRepositoryFake(),
         provideCollectionRepositoryFake(),
       ],
     });
     return {
       store: TestBed.inject(LandingStore),
+      api: TestBed.inject(ApiClientFake),
       listingFake: TestBed.inject(ListingRepositoryFake),
     };
   }
