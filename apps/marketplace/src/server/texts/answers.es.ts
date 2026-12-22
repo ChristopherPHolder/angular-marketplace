@@ -17,6 +17,12 @@ export const answers: Readonly<Record<string, string>> = {
   'Choose {max} or earlier': 'Elige {max} o antes',
   'Choose {min} or more': 'Elige {min} o más',
   'Choose {max} or fewer': 'Elige {max} o menos',
+  'Something is missing in line {line}': 'Falta algo en la línea {line}',
+  'Choose one of the options in line {line}':
+    'Elige una de las opciones en la línea {line}',
+  'Enter a number in line {line}': 'Escribe un número en la línea {line}',
+  'Choose a date in line {line}': 'Elige una fecha en la línea {line}',
+  'Keep to {max} lines or fewer': 'Como mucho {max} líneas',
   'Write at least {min} characters': 'Escribe al menos {min} caracteres',
   'Write at most {max} characters': 'Escribe como máximo {max} caracteres',
   'That didn’t work. Your answers are still here, so try it again.':

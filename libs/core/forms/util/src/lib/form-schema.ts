@@ -1,3 +1,5 @@
+import type { RowColumn } from './rows';
+
 /** How a field is filled in. `custom` is drawn by whoever shows the form. */
 export type FieldType =
   | 'text'
@@ -12,6 +14,7 @@ export type FieldType =
   | 'yes-no'
   | 'choice'
   | 'choices'
+  | 'rows'
   | 'custom';
 
 export interface FieldOption {
@@ -30,6 +33,10 @@ export interface FieldSchema {
   readonly min?: number | string;
   readonly max?: number | string;
   readonly options?: readonly FieldOption[];
+  /** What every line of `rows` asks. The answer has one text per line, see `rowOf()`. */
+  readonly columns?: readonly RowColumn[];
+  /** How many lines `rows` may have. */
+  readonly most?: number;
   readonly help?: string;
   /** Shown after the input, such as `m²`. */
   readonly unit?: string;
@@ -67,6 +74,7 @@ function emptyValue({ type }: FieldSchema): unknown {
     case 'yes-no':
       return false;
     case 'choices':
+    case 'rows':
       return [];
     case 'number':
     case 'custom':
