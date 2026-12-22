@@ -1,0 +1,35 @@
+@if (slots()['progress']; as progress) {
+  <section class="progress" [attr.aria-label]="'Progress' | text">
+    <ng-container [ngTemplateOutlet]="progress" />
+  </section>
+}
+<div class="middle">
+  @if (slots()['main']; as main) {
+    <section class="step"><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+  @if (slots()['trust']; as trust) {
+    <section class="trust"><ng-container [ngTemplateOutlet]="trust" /></section>
+  }
+</div>
+@if (slots()['summary']; as summary) {
+  <div class="bar core-around-slot">
+    <button
+      dsButton
+      wide
+      class="opener"
+      type="button"
+      variant="ghost"
+      [attr.popovertarget]="orderId"
+    >
+      {{ 'Show my order' | text }} <ds-icon name="chevron-up" [size]="20" />
+    </button>
+    <aside
+      dsPhoneSheet="bottom"
+      [id]="orderId"
+      [closeLabel]="'Close' | text"
+      [attr.aria-label]="'Your order' | text"
+    >
+      <div class="core-slot"><ng-container [ngTemplateOutlet]="summary" /></div>
+    </aside>
+  </div>
+}

@@ -4,27 +4,16 @@ const PROGRESS_CHOICES = ['beside', 'top'] as const;
 
 export interface StepsOptions {
   readonly progress: (typeof PROGRESS_CHOICES)[number];
-  /** Otherwise it stands below the current step. */
-  readonly orderButton: boolean;
+  readonly card: boolean;
 }
 
-export const STEPS_DEFAULTS: StepsOptions = {
-  progress: 'beside',
-  orderButton: true,
-};
+export const DEFAULTS: StepsOptions = { progress: 'beside', card: true };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readStepsOptions({
-  progress,
-  orderButton,
-}: Options): StepsOptions {
+export function readOptions({ progress, card }: Options): StepsOptions {
   return {
     progress:
-      PROGRESS_CHOICES.find((known) => known === progress) ??
-      STEPS_DEFAULTS.progress,
-    orderButton:
-      typeof orderButton === 'boolean'
-        ? orderButton
-        : STEPS_DEFAULTS.orderButton,
+      PROGRESS_CHOICES.find((known) => known === progress) ?? DEFAULTS.progress,
+    card: typeof card === 'boolean' ? card : DEFAULTS.card,
   };
 }
