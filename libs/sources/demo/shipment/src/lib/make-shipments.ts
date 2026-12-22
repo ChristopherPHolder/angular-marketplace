@@ -1,5 +1,5 @@
-import type { Chance, DemoMarket } from '@marketplace/sources/demo/connection';
-import { CITIES } from '@marketplace/sources/demo/connection';
+import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import { type Chance, CITIES } from '@marketplace/sources/made-up/world';
 import type { Shipment } from '@marketplace/entities/shipment/model';
 
 /** Without what is worked out each time: names that follow from the rest. */

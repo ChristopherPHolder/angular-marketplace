@@ -59,6 +59,7 @@ details[open] {
 main {
   min-inline-size: 0;
   outline: none;
+  --frame-edge: calc(var(--space) * 3);
 }
 
 aside {

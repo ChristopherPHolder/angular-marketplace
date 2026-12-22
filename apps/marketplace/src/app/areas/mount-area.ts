@@ -1,39 +1,42 @@
-import { inject } from '@angular/core';
-import { CanMatchFn, Route, Routes } from '@angular/router';
-import { Permissions } from '@marketplace/core/permissions/util';
-import { Session } from '@marketplace/core/session/util';
+import { Route, Routes } from '@angular/router';
 import { NotFoundPage } from '../not-found/not-found-page/not-found-page';
+import { mountDomain } from './mount-domain';
 
-/**
- * Gives a domain an end of its own. Once its routes are loaded, the router
- * doesn't look any further than them: without this, an address they don't know
- * or refuse shows an empty page.
- */
-export function mountArea({ loadChildren, ...area }: Route): Route {
+/** A part of the business, such as `listing`, and the parts of that. */
+export interface Area {
+  readonly path: string;
+  /** Those that have pages, such as `details`. */
+  readonly domains: readonly string[];
+  readonly load: () => Promise<Routes>;
+}
+
+/** Where the domains of an area are is only downloaded for somebody who goes there. */
+export function mountArea({ path, load }: Area): Route {
   return {
-    ...area,
-    loadChildren: async () => {
-      const routes = (await loadChildren?.()) as Routes;
-      return [
-        ...routes,
-        {
-          path: '**',
-          canMatch: [mayNotEnter(area.data?.['domainPermission'])],
-          loadComponent: () =>
-            import('../no-access/no-access-page/no-access-page').then(
-              (m) => m.NoAccessPage,
-            ),
-        },
-        { path: '**', component: NotFoundPage },
-      ];
-    },
+    path,
+    loadChildren: async () => [
+      ...(await load()).map(mountDomain),
+      { path: '**', component: NotFoundPage },
+    ],
   };
 }
 
-/** Visitors never get here: a domain that needs a permission makes them sign in. */
-const mayNotEnter =
-  (permission: string | undefined): CanMatchFn =>
-  () =>
-    permission !== undefined &&
-    inject(Session).isSignedIn() &&
-    !inject(Permissions).can(permission);
+/** Puts one domain at another address, or nothing while it isn't built. */
+export function mountAt(
+  path: string,
+  [name, domain]: readonly [area: string, domain: string],
+  areas: readonly Area[],
+): Routes {
+  const area = areas.find((one) => one.path === name);
+  if (!area?.domains.includes(domain)) return [];
+  return [
+    {
+      path,
+      pathMatch: 'full',
+      loadChildren: async () =>
+        (await area.load())
+          .filter((one) => one.path === domain)
+          .map((one) => ({ ...mountDomain(one), path: '' })),
+    },
+  ];
+}

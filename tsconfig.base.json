@@ -107,6 +107,9 @@
       "@marketplace/core/layout/data-access": [
         "./libs/core/layout/data-access/src/index.ts"
       ],
+      "@marketplace/core/layout/testing": [
+        "./libs/core/layout/testing/src/index.ts"
+      ],
       "@marketplace/core/layout/ui": ["./libs/core/layout/ui/src/index.ts"],
       "@marketplace/core/layout/util": ["./libs/core/layout/util/src/index.ts"],
       "@marketplace/core/localization/contract": [
@@ -1496,6 +1499,60 @@
       "@marketplace/listing/viewings/ui": [
         "./libs/listing/viewings/ui/src/index.ts"
       ],
+      "@marketplace/sources/commerce-platform/category": [
+        "./libs/sources/commerce-platform/category/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/collection": [
+        "./libs/sources/commerce-platform/collection/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/connection": [
+        "./libs/sources/commerce-platform/connection/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/listing": [
+        "./libs/sources/commerce-platform/listing/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/media-asset": [
+        "./libs/sources/commerce-platform/media-asset/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/order": [
+        "./libs/sources/commerce-platform/order/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/promotion": [
+        "./libs/sources/commerce-platform/promotion/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/user": [
+        "./libs/sources/commerce-platform/user/src/index.ts"
+      ],
+      "@marketplace/sources/content-system/collection": [
+        "./libs/sources/content-system/collection/src/index.ts"
+      ],
+      "@marketplace/sources/content-system/connection": [
+        "./libs/sources/content-system/connection/src/index.ts"
+      ],
+      "@marketplace/sources/content-system/guide": [
+        "./libs/sources/content-system/guide/src/index.ts"
+      ],
+      "@marketplace/sources/content-system/localization": [
+        "./libs/sources/content-system/localization/src/index.ts"
+      ],
+      "@marketplace/sources/data-warehouse/connection": [
+        "./libs/sources/data-warehouse/connection/src/index.ts"
+      ],
+      "@marketplace/sources/data-warehouse/metric": [
+        "./libs/sources/data-warehouse/metric/src/index.ts"
+      ],
+      "@marketplace/sources/dealer-feed/connection": [
+        "./libs/sources/dealer-feed/connection/src/index.ts"
+      ],
+      "@marketplace/sources/dealer-feed/listing": [
+        "./libs/sources/dealer-feed/listing/src/index.ts"
+      ],
+      "@marketplace/sources/dealer-feed/media-asset": [
+        "./libs/sources/dealer-feed/media-asset/src/index.ts"
+      ],
+      "@marketplace/sources/dealer-feed/seller": [
+        "./libs/sources/dealer-feed/seller/src/index.ts"
+      ],
       "@marketplace/sources/demo/abuse-report": [
         "./libs/sources/demo/abuse-report/src/index.ts"
       ],
@@ -1604,6 +1661,78 @@
       ],
       "@marketplace/sources/demo/user": [
         "./libs/sources/demo/user/src/index.ts"
+      ],
+      "@marketplace/sources/finance-provider/connection": [
+        "./libs/sources/finance-provider/connection/src/index.ts"
+      ],
+      "@marketplace/sources/finance-provider/payout": [
+        "./libs/sources/finance-provider/payout/src/index.ts"
+      ],
+      "@marketplace/sources/finance-provider/quote": [
+        "./libs/sources/finance-provider/quote/src/index.ts"
+      ],
+      "@marketplace/sources/made-up/world": [
+        "./libs/sources/made-up/world/src/index.ts"
+      ],
+      "@marketplace/sources/partner-marketplace/category": [
+        "./libs/sources/partner-marketplace/category/src/index.ts"
+      ],
+      "@marketplace/sources/partner-marketplace/connection": [
+        "./libs/sources/partner-marketplace/connection/src/index.ts"
+      ],
+      "@marketplace/sources/partner-marketplace/conversation": [
+        "./libs/sources/partner-marketplace/conversation/src/index.ts"
+      ],
+      "@marketplace/sources/partner-marketplace/listing": [
+        "./libs/sources/partner-marketplace/listing/src/index.ts"
+      ],
+      "@marketplace/sources/partner-marketplace/offer": [
+        "./libs/sources/partner-marketplace/offer/src/index.ts"
+      ],
+      "@marketplace/sources/partner-marketplace/seller": [
+        "./libs/sources/partner-marketplace/seller/src/index.ts"
+      ],
+      "@marketplace/sources/payment-provider/claim": [
+        "./libs/sources/payment-provider/claim/src/index.ts"
+      ],
+      "@marketplace/sources/payment-provider/connection": [
+        "./libs/sources/payment-provider/connection/src/index.ts"
+      ],
+      "@marketplace/sources/payment-provider/invoice": [
+        "./libs/sources/payment-provider/invoice/src/index.ts"
+      ],
+      "@marketplace/sources/payment-provider/payment": [
+        "./libs/sources/payment-provider/payment/src/index.ts"
+      ],
+      "@marketplace/sources/payment-provider/payout": [
+        "./libs/sources/payment-provider/payout/src/index.ts"
+      ],
+      "@marketplace/sources/review-provider/connection": [
+        "./libs/sources/review-provider/connection/src/index.ts"
+      ],
+      "@marketplace/sources/review-provider/question": [
+        "./libs/sources/review-provider/question/src/index.ts"
+      ],
+      "@marketplace/sources/review-provider/review": [
+        "./libs/sources/review-provider/review/src/index.ts"
+      ],
+      "@marketplace/sources/shipping-provider/connection": [
+        "./libs/sources/shipping-provider/connection/src/index.ts"
+      ],
+      "@marketplace/sources/shipping-provider/quote": [
+        "./libs/sources/shipping-provider/quote/src/index.ts"
+      ],
+      "@marketplace/sources/shipping-provider/shipment": [
+        "./libs/sources/shipping-provider/shipment/src/index.ts"
+      ],
+      "@marketplace/sources/support-tool/case": [
+        "./libs/sources/support-tool/case/src/index.ts"
+      ],
+      "@marketplace/sources/support-tool/connection": [
+        "./libs/sources/support-tool/connection/src/index.ts"
+      ],
+      "@marketplace/sources/support-tool/conversation": [
+        "./libs/sources/support-tool/conversation/src/index.ts"
       ],
       "@marketplace/toolkit/collections": [
         "./libs/toolkit/collections/src/index.ts"

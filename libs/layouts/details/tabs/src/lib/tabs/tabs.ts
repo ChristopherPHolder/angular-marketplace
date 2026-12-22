@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   ElementRef,
+  inject,
   input,
   linkedSignal,
   viewChildren,
@@ -10,10 +11,9 @@ import {
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { SwipeArea } from '@marketplace/core/motion/ui';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { DEFAULTS, readOptions } from '../tabs-options';
 
-/** Two of these on one page, such as in the studio, need ids of their own. */
-let count = 0;
 const TABS = [
   { slot: 'main', label: 'Details' },
   { slot: 'side', label: 'Good to know' },
@@ -36,7 +36,7 @@ export class Tabs {
   readonly slots = input.required<LayoutSlots>();
   readonly options = input(DEFAULTS, { transform: readOptions });
 
-  protected readonly id = `layout-tab-${count++}-`;
+  protected readonly id = inject(UniqueIds).next('layout-tab') + '-';
   protected readonly chosen = linkedSignal<string>(() => this.options().first);
   protected readonly tabs = computed(() =>
     TABS.filter(({ slot }) => this.slots()[slot]),

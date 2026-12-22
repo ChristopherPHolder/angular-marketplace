@@ -93,6 +93,7 @@ footer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     margin-inline: var(--edge);
+    --frame-edge: 0px;
   }
   aside {
     inline-size: 248px;

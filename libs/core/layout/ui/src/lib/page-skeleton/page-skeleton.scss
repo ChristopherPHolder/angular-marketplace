@@ -1,0 +1,50 @@
+:host {
+  display: block;
+  background: var(--color-background);
+}
+
+.page {
+  display: grid;
+  grid-template: var(--desktop);
+  gap: calc(var(--space) * var(--gap));
+  min-block-size: var(--height);
+}
+
+.flat {
+  --radius: 0;
+}
+
+.pill {
+  --radius: 999px;
+}
+
+.cards {
+  mask:
+    repeating-linear-gradient(black 0 160px, transparent 160px 176px),
+    repeating-linear-gradient(
+      90deg,
+      black 0 calc(50% - 8px),
+      transparent calc(50% - 8px) calc(50% + 8px)
+    );
+  mask-composite: intersect;
+}
+
+.rows {
+  mask: repeating-linear-gradient(black 0 44px, transparent 44px 50px);
+}
+
+@media (width >= 48rem) {
+  .core-only-phone {
+    display: none;
+  }
+}
+
+@media (width < 48rem) {
+  .page {
+    grid-template: var(--phone);
+  }
+
+  .core-only-desktop {
+    display: none;
+  }
+}

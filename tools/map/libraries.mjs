@@ -126,7 +126,8 @@ export function planLibraries() {
     add(`design-system/${name}`, 'design-system', 'ui', [], [name, 'a', 'b']);
   }
 
-  for (const { name, libraries: own, uses, components } of map.core) {
+  for (const entry of map.core) {
+    const { name, libraries: own, uses, components, interactions = [] } = entry;
     for (const library of own) {
       const imports = library === 'util' ? [] : [core(name, 'util')];
       if (library === 'testing') imports.push(core(name, 'data-access'));
@@ -137,6 +138,7 @@ export function planLibraries() {
           if (theirs.includes('ui')) imports.push(core(used, 'ui'));
           imports.push(core(used, 'util'));
         }
+        imports.push(...interactions.map((one) => `interactions/${one}`));
         if (name !== 'localization') {
           imports.push(
             core('localization', 'ui'),
@@ -189,12 +191,13 @@ export function planLibraries() {
         'core',
         'ui',
         [
+          core('layout', 'ui'),
           core('layout', 'util'),
           core('configuration', 'util'),
           core('motion', 'ui'),
           core('localization', 'ui'),
         ],
-        ['layout', 'skeleton', 'settings'],
+        ['layout', 'skeleton'],
       );
     }
   }
@@ -351,7 +354,9 @@ export function planLibraries() {
             core('layout', 'ui'),
             core('seo', 'data-access'),
             core('errors', 'ui'),
+            core('errors', 'util'),
             core('navigation', 'ui'),
+            core('navigation', 'data-access'),
             core('permissions', 'util'),
             core('api', 'util'),
             core('session', 'util'),
@@ -361,13 +366,13 @@ export function planLibraries() {
               : []),
             ...(kinds.get(page) === 'list'
               ? [
+                  core('tables', 'ui'),
                   core('tables', 'util'),
                   'interactions/applying-filters',
-                  'interactions/confirming',
                 ]
               : []),
             ...(kinds.get(page) === 'detail'
-              ? ['interactions/confirming', 'interactions/opening-menus']
+              ? [core('actions', 'ui'), core('processes', 'ui')]
               : []),
             ...area.core.map((name) => core(name, 'ui')),
             ...(area.core.includes('reporting')
@@ -377,7 +382,11 @@ export function planLibraries() {
               ? [core('processes', 'ui'), core('processes', 'util')]
               : []),
             ...(kinds.get(page) === 'form'
-              ? [core('forms', 'ui'), core('forms', 'util')]
+              ? [
+                  core('forms', 'data-access'),
+                  core('forms', 'ui'),
+                  core('forms', 'util'),
+                ]
               : []),
             ...(sends('action', 'from') ? [core('actions', 'util')] : []),
           ],
@@ -421,7 +430,7 @@ export function planLibraries() {
           ...entities('model'),
           core('localization', 'ui'),
           core('navigation', 'ui'),
-          'interactions/confirming',
+          core('processes', 'ui'),
           ...(area.shared ? [core('configuration', 'util')] : []),
         ],
         area.shared ?? partsOf(domain),

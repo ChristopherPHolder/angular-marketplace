@@ -36,7 +36,29 @@ import { createDemoMediaSource } from '@marketplace/sources/demo/media';
 import { createDemoMapsSource } from '@marketplace/sources/demo/maps';
 import { createDemoNotificationsSource } from '@marketplace/sources/demo/notifications';
 import { createDemoAuthenticationSource } from '@marketplace/sources/demo/authentication';
+import { createCommercePlatformListingSource } from '@marketplace/sources/commerce-platform/listing';
+import { createCommercePlatformCategorySource } from '@marketplace/sources/commerce-platform/category';
+import { createCommercePlatformCollectionSource } from '@marketplace/sources/commerce-platform/collection';
+import { createCommercePlatformMediaAssetSource } from '@marketplace/sources/commerce-platform/media-asset';
+import { createCommercePlatformOrderSource } from '@marketplace/sources/commerce-platform/order';
+import { createCommercePlatformPromotionSource } from '@marketplace/sources/commerce-platform/promotion';
+import { createCommercePlatformUserSource } from '@marketplace/sources/commerce-platform/user';
+import { createPaymentProviderPaymentSource } from '@marketplace/sources/payment-provider/payment';
+import { createPaymentProviderPayoutSource } from '@marketplace/sources/payment-provider/payout';
+import { createPaymentProviderInvoiceSource } from '@marketplace/sources/payment-provider/invoice';
+import { createPaymentProviderClaimSource } from '@marketplace/sources/payment-provider/claim';
+import { createShippingProviderShipmentSource } from '@marketplace/sources/shipping-provider/shipment';
+import { createShippingProviderQuoteSource } from '@marketplace/sources/shipping-provider/quote';
+import { createReviewProviderReviewSource } from '@marketplace/sources/review-provider/review';
+import { createReviewProviderQuestionSource } from '@marketplace/sources/review-provider/question';
+import { createSupportToolCaseSource } from '@marketplace/sources/support-tool/case';
+import { createSupportToolConversationSource } from '@marketplace/sources/support-tool/conversation';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
+import { createCommercePlatformConnection } from '@marketplace/sources/commerce-platform/connection';
+import { createPaymentProviderConnection } from '@marketplace/sources/payment-provider/connection';
+import { createShippingProviderConnection } from '@marketplace/sources/shipping-provider/connection';
+import { createReviewProviderConnection } from '@marketplace/sources/review-provider/connection';
+import { createSupportToolConnection } from '@marketplace/sources/support-tool/connection';
 
 export interface PlannedSource {
   readonly source: string;
@@ -107,9 +129,95 @@ export const sources: readonly PlannedSource[] = [
     kind: 'authentication',
     create: createDemoAuthenticationSource,
   },
+  {
+    source: 'commerce-platform',
+    kind: 'listing',
+    create: createCommercePlatformListingSource,
+  },
+  {
+    source: 'commerce-platform',
+    kind: 'category',
+    create: createCommercePlatformCategorySource,
+  },
+  {
+    source: 'commerce-platform',
+    kind: 'collection',
+    create: createCommercePlatformCollectionSource,
+  },
+  {
+    source: 'commerce-platform',
+    kind: 'media-asset',
+    create: createCommercePlatformMediaAssetSource,
+  },
+  {
+    source: 'commerce-platform',
+    kind: 'order',
+    create: createCommercePlatformOrderSource,
+  },
+  {
+    source: 'commerce-platform',
+    kind: 'promotion',
+    create: createCommercePlatformPromotionSource,
+  },
+  {
+    source: 'commerce-platform',
+    kind: 'user',
+    create: createCommercePlatformUserSource,
+  },
+  {
+    source: 'payment-provider',
+    kind: 'payment',
+    create: createPaymentProviderPaymentSource,
+  },
+  {
+    source: 'payment-provider',
+    kind: 'payout',
+    create: createPaymentProviderPayoutSource,
+  },
+  {
+    source: 'payment-provider',
+    kind: 'invoice',
+    create: createPaymentProviderInvoiceSource,
+  },
+  {
+    source: 'payment-provider',
+    kind: 'claim',
+    create: createPaymentProviderClaimSource,
+  },
+  {
+    source: 'shipping-provider',
+    kind: 'shipment',
+    create: createShippingProviderShipmentSource,
+  },
+  {
+    source: 'shipping-provider',
+    kind: 'quote',
+    create: createShippingProviderQuoteSource,
+  },
+  {
+    source: 'review-provider',
+    kind: 'review',
+    create: createReviewProviderReviewSource,
+  },
+  {
+    source: 'review-provider',
+    kind: 'question',
+    create: createReviewProviderQuestionSource,
+  },
+  { source: 'support-tool', kind: 'case', create: createSupportToolCaseSource },
+  {
+    source: 'support-tool',
+    kind: 'conversation',
+    create: createSupportToolConversationSource,
+  },
 ];
 
 /** How to reach each of them. Once per server is enough. */
 export const connections: Readonly<Record<string, () => unknown>> = {
   demo: createDemoConnection,
+  'commerce-platform': createCommercePlatformConnection,
+  'payment-provider': createPaymentProviderConnection,
+  'shipping-provider': createShippingProviderConnection,
+  'review-provider': createReviewProviderConnection,
+  'support-tool': createSupportToolConnection,
 };

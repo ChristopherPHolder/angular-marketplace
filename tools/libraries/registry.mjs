@@ -43,21 +43,42 @@ export function registryFiles(root) {
     })),
   );
 
-  const widgets = domains.flatMap(({ domain, path }) =>
-    domain.widgets.flatMap((widget) => {
-      const library = `${path}/widget-${slug(widget)}`;
-      const name = `${pascal(widget)}Widget`;
-      return has(library, name)
-        ? [`{ name: '${path}/${slug(widget)}', load: ${load(library, name)} }`]
-        : [];
-    }),
-  );
-  files[`${APP}/widgets.ts`] = list(
-    'widgets',
-    'WidgetDefinition',
-    '@marketplace/core/widgets/util',
-    widgets,
-  );
+  // Only the names are in the first download, see `widgetsOf()`.
+  const widgets = map.areas.flatMap((area) => {
+    const names = [];
+    const loads = [];
+    for (const domain of area.domains) {
+      const path = `${area.name}/${domain.name}`;
+      const found = domain.widgets.filter((widget) =>
+        has(`${path}/widget-${slug(widget)}`, `${pascal(widget)}Widget`),
+      );
+      if (!found.length) continue;
+      names.push(
+        `'${domain.name}': [${found.map((widget) => `'${slug(widget)}'`)}]`,
+      );
+      for (const widget of found) {
+        const from = load(
+          `${path}/widget-${slug(widget)}`,
+          `${pascal(widget)}Widget`,
+        );
+        loads.push(`'${domain.name}/${slug(widget)}': ${from}`);
+      }
+    }
+    if (!loads.length) return [];
+    files[`${APP}/widgets/${area.name}.ts`] =
+      `${HEADER}import { WidgetLoads } from '../../widgets/widgets-of';
+
+export const loads: WidgetLoads = {${loads.join(',\n')}};
+`;
+    return [
+      `...widgetsOf('${area.name}', {${names}}, () => import('./widgets/${area.name}').then((m) => m.loads))`,
+    ];
+  });
+  files[`${APP}/widgets.ts`] =
+    `${HEADER}import { WidgetDefinition } from '@marketplace/core/widgets/util';
+${widgets.length ? "import { widgetsOf } from '../widgets/widgets-of';\n" : ''}
+export const widgets: readonly WidgetDefinition[] = [${widgets.join(',\n')}];
+`;
 
   const layouts = map.layouts.flatMap(({ kind, options }) =>
     options.flatMap((option) => {
@@ -125,9 +146,13 @@ export function registryFiles(root) {
     actions,
   );
 
-  const areas = domains
-    .filter(({ path }) => has(`${path}/feature-shell`, 'routes'))
-    .map(({ area, domain, path }) => {
+  const areas = map.areas.flatMap((area) => {
+    const open = area.domains.filter((domain) =>
+      has(`${area.name}/${domain.name}/feature-shell`, 'routes'),
+    );
+    if (!open.length) return [];
+    const routes = open.map((domain) => {
+      const path = `${area.name}/${domain.name}`;
       // Nothing of a domain that is switched off is downloaded.
       const guard = isAlwaysOn(area, domain)
         ? ''
@@ -136,13 +161,24 @@ export function registryFiles(root) {
         accessTo(area, domain) === 'permission'
           ? `data: { domainPermission: '${permissionFor(area.name, domain.name)}' }, `
           : '';
-      return `{ path: '${path}', ${guard}${permission}loadChildren: ${load(`${path}/feature-shell`, 'routes')} }`;
+      return `{ path: '${domain.name}', ${guard}${permission}loadChildren: ${load(`${path}/feature-shell`, 'routes')} }`;
     });
-  const guarded = areas.some((area) => area.includes('moduleGuard('));
-  files[`${APP}/areas.ts`] = `${HEADER}import { Routes } from '@angular/router';
-${guarded ? "import { moduleGuard } from '@marketplace/core/modules/data-access';\n" : ''}
-/** Every domain with pages, at the same address in every market. */
-export const areas: Routes = [${areas.join(',\n')}];
+    const isGuarded = routes.some((route) => route.includes('moduleGuard('));
+    files[`${APP}/areas/${area.name}.ts`] =
+      `${HEADER}import { Routes } from '@angular/router';
+${isGuarded ? "import { moduleGuard } from '@marketplace/core/modules/data-access';\n" : ''}
+export const domains: Routes = [${routes.join(',\n')}];
+`;
+    const names = open.map(({ name }) => `'${name}'`);
+    return [
+      `{ path: '${area.name}', domains: [${names}], load: () => import('./areas/${area.name}').then((m) => m.domains) }`,
+    ];
+  });
+  files[`${APP}/areas.ts`] =
+    `${HEADER}import { Area } from '../areas/mount-area';
+
+/** Every area with pages, at the same address in every market. */
+export const areas: readonly Area[] = [${areas.join(',\n')}];
 `;
 
   const imports = [];

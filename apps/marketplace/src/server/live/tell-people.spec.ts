@@ -1,0 +1,116 @@
+// @vitest-environment node
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { sellerMother } from '@marketplace/entities/seller/testing';
+import { Item } from '../data/entity-access';
+import { EntityChange } from '../data/entity-routes';
+import { MarketData } from '../data/market-data';
+import { LiveHub } from './live-hub';
+import { tellPeople } from './tell-people';
+
+const ADA = 'demo:ada';
+const BEN = 'demo:ben';
+
+describe(tellPeople, () => {
+  it('tells the seller of a listing about an offer', async () => {
+    const told = await tellAbout({
+      kind: 'offer',
+      item: { id: 'demo:1', listingId: 'demo:shoe', buyerId: ADA },
+      by: ADA,
+    });
+
+    expect(told).toEqual([[BEN, 'offer.received']]);
+  });
+
+  it('tells the buyer what became of it', async () => {
+    const offer = { id: 'demo:1', listingId: 'demo:shoe', buyerId: ADA };
+
+    const told = await tellAbout({
+      kind: 'offer',
+      before: { ...offer, status: 'open' },
+      item: { ...offer, status: 'accepted' },
+      by: BEN,
+    });
+
+    expect(told).toEqual([[ADA, 'offer.accepted']]);
+  });
+
+  it('tells nobody when the status is still the same', async () => {
+    const order = { id: 'demo:1', buyerId: ADA, status: 'shipped' };
+
+    expect(
+      await tellAbout({
+        kind: 'order',
+        before: order,
+        item: { ...order, note: 'Ring twice' },
+        by: BEN,
+      }),
+    ).toEqual([]);
+  });
+
+  it.each([
+    [ADA, BEN],
+    [BEN, ADA],
+  ])(
+    'tells the other side when %s cancels an order',
+    async (whoever, other) => {
+      const order = { id: 'demo:1', buyerId: ADA, sellerId: 'demo:kicks' };
+
+      const told = await tellAbout({
+        kind: 'order',
+        before: { ...order, status: 'paid' },
+        item: { ...order, status: 'cancelled' },
+        by: whoever,
+      });
+
+      expect(told).toEqual([[other, 'order.cancelled']]);
+    },
+  );
+
+  it('tells whoever had the highest bid until now', async () => {
+    const told = await tellAbout({
+      kind: 'bid',
+      item: { id: 'demo:new', listingId: 'demo:shoe', bidderId: BEN },
+      by: BEN,
+    });
+
+    expect(told).toEqual([[ADA, 'auction.outbid']]);
+  });
+
+  /** Who hears what: `[person, topic]`. */
+  async function tellAbout(change: {
+    kind: string;
+    item: Item;
+    before?: Item;
+    by: string;
+  }): Promise<[string, string][]> {
+    const told: [string, string][] = [];
+    const hub = {
+      notify: (person: string, { topic }: { topic: string }) =>
+        told.push([person, topic]),
+    } as unknown as LiveHub;
+    const kinds: Readonly<Record<string, unknown[]>> = {
+      listing: [
+        listingMother.build({ id: 'demo:shoe', sellerId: 'demo:kicks' }),
+      ],
+      seller: [sellerMother.build({ id: 'demo:kicks', userId: BEN })],
+      // Highest first, the new one among them.
+      bid: [
+        { id: 'demo:new', bidderId: BEN },
+        { id: 'demo:old', bidderId: ADA },
+      ],
+    };
+    const data = {
+      find: async (kind: string) => kinds[kind],
+      all: async (kind: string) => kinds[kind],
+    } as unknown as MarketData;
+
+    await tellPeople(hub, {
+      market: { data },
+      kind: change.kind,
+      item: change.item,
+      before: change.before,
+      visitor: { user: { id: change.by } },
+    } as unknown as EntityChange);
+    return told;
+  }
+});

@@ -1,4 +1,4 @@
-/** Who can sign in to the demo, and what the plan lets them do. */
+/** Who can sign in to the made-up world, and what the plan lets them do. */
 import { accessTo } from '../../map/libraries.mjs';
 
 const AREAS = {
@@ -15,10 +15,10 @@ export function peopleFile(map) {
           .filter((domain) => accessTo(area, domain) === 'permission')
           .map((domain) => `'${area.name}.${domain.name}'`),
       );
-  return `import type { AuthenticatedPerson } from '@marketplace/core/authentication/contract';
-
-/** Somebody to try the demo as. */
-export interface DemoPerson extends AuthenticatedPerson {
+  return `/** Somebody to sign in as. */
+export interface WorldAccount {
+  readonly id: string;
+  readonly name: string;
   readonly email: string;
   readonly role: 'buyer' | 'seller' | 'staff';
   /** \`<area>.<domain>.view\` and \`.manage\`, as the plan names them. */
@@ -35,8 +35,8 @@ const STAFF = [${domainsOf(AREAS.STAFF).join(', ')}];
 const everything = (domains: readonly string[]) =>
   domains.flatMap((domain) => [\`\${domain}.view\`, \`\${domain}.manage\`]);
 
-/** The first three people of every market in the demo, with the same ids there. */
-export const DEMO_PEOPLE: readonly DemoPerson[] = [
+/** The first three people of every market, with the same ids there. */
+export const ACCOUNTS: readonly WorldAccount[] = [
   { id: 'demo:1', name: 'Ada Field', email: 'ada.field@mail.invalid', role: 'buyer', permissions: [] },
   {
     id: 'demo:2',
@@ -56,9 +56,5 @@ export const DEMO_PEOPLE: readonly DemoPerson[] = [
     organization: 'The marketplace',
   },
 ];
-
-export function demoPerson(id: string): DemoPerson | undefined {
-  return DEMO_PEOPLE.find((one) => one.id === id);
-}
 `;
 }

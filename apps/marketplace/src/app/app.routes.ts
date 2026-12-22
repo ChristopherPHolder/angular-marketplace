@@ -9,18 +9,18 @@ import {
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
 import { restoreLanguage } from '@marketplace/core/localization/data-access';
-import { mountArea } from './areas/mount-area';
+import { mountArea, mountAt } from './areas/mount-area';
 import { MarketFrame } from './market/market-frame/market-frame';
 import { frameLayoutWithTools } from './market/market-tools';
 import { NotFoundPage } from './not-found/not-found-page/not-found-page';
-import { areas as registered } from './registry/areas';
+import { areas } from './registry/areas';
 
 /** A market's own address shows its landing page. */
-const LANDING = 'discovery/landing';
+const landing = mountAt('', ['discovery', 'landing'], areas);
 /** Signs people in, once it exists. Until then we do it ourselves. */
-const ACCESS = 'account/access';
-
-const areas = registered.map(mountArea);
+const access = areas.some(
+  ({ path, domains }) => path === 'account' && domains.includes('access'),
+);
 
 export const appRoutes: Routes = [
   {
@@ -39,11 +39,9 @@ export const appRoutes: Routes = [
     resolve: { frame: frameLayoutWithTools },
     component: MarketFrame,
     children: [
-      ...areas
-        .filter(({ path }) => path === LANDING)
-        .map((area) => ({ ...area, path: '', pathMatch: 'full' as const })),
-      areas.some(({ path }) => path === ACCESS)
-        ? { path: 'sign-in', redirectTo: ACCESS }
+      ...landing,
+      access
+        ? { path: 'sign-in', redirectTo: 'account/access' }
         : {
             path: 'sign-in',
             loadComponent: () =>
@@ -51,7 +49,7 @@ export const appRoutes: Routes = [
                 (m) => m.SignInPage,
               ),
           },
-      ...areas,
+      ...areas.map(mountArea),
       { path: '**', component: NotFoundPage },
     ],
   },

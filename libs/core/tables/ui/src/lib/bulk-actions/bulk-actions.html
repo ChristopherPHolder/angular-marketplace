@@ -1,0 +1,47 @@
+<strong role="status">{{ '{count} chosen' | text: { count: count() } }}</strong>
+@for (step of steps(); track step.value) {
+  <button
+    type="button"
+    dsButton
+    size="small"
+    variant="secondary"
+    [disabled]="busy()"
+    (click)="moved.emit(step.value)"
+  >
+    {{ step.label | text }} ({{ step.count }})
+  </button>
+}
+@if (isAsking()) {
+  <button
+    type="button"
+    dsButton
+    size="small"
+    variant="danger"
+    [disabled]="busy()"
+    (click)="remove()"
+  >
+    {{ 'Really remove them' | text }}
+  </button>
+} @else {
+  <button
+    type="button"
+    dsButton
+    size="small"
+    variant="ghost"
+    interactionConfirming
+    [disabled]="busy()"
+    (asked)="isAsking.set(true)"
+    (confirmed)="remove()"
+  >
+    {{ 'Remove' | text }}
+  </button>
+}
+<button
+  type="button"
+  dsButton
+  size="small"
+  variant="ghost"
+  (click)="cleared.emit()"
+>
+  {{ 'Choose none' | text }}
+</button>

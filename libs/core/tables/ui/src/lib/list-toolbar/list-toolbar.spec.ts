@@ -1,0 +1,72 @@
+import { inputBinding, outputBinding } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { ListToolbar } from './list-toolbar';
+
+describe(ListToolbar, () => {
+  it('searches once somebody presses enter, not at every key', async () => {
+    const { textChange } = mountToolbar({});
+
+    await userEvent.type(await screen.findByRole('searchbox'), 'lamp');
+    expect(textChange).not.toHaveBeenCalled();
+
+    await userEvent.keyboard('{Enter}');
+    expect(textChange).toHaveBeenCalledExactlyOnceWith('lamp');
+  });
+
+  it('shows everything again when the field is emptied', async () => {
+    const { textChange } = mountToolbar({ text: 'lamp' });
+
+    await userEvent.clear(await screen.findByDisplayValue('lamp'));
+
+    expect(textChange).toHaveBeenCalledExactlyOnceWith('');
+  });
+
+  it('changes the order', async () => {
+    const { sortChange } = mountToolbar({ sort: '-askedAt' });
+
+    await userEvent.selectOptions(
+      await screen.findByRole('combobox', { name: 'Order' }),
+      'Most helpful first',
+    );
+
+    expect(sortChange).toHaveBeenCalledExactlyOnceWith('-helpful');
+  });
+
+  it('counts, also when there is nothing', async () => {
+    mountToolbar({ total: 0 });
+
+    await expect
+      .poll(() => screen.getByRole('status').textContent?.trim())
+      .toBe('0 found');
+  });
+
+  function mountToolbar({
+    text = '',
+    sort = '',
+    total,
+  }: {
+    readonly text?: string;
+    readonly sort?: string;
+    readonly total?: number;
+  }) {
+    const textChange = vi.fn<(text: string) => void>();
+    const sortChange = vi.fn<(sort: string) => void>();
+    TestBed.createComponent(ListToolbar, {
+      bindings: [
+        inputBinding('searchLabel', () => 'Search in questions'),
+        inputBinding('orders', () => [
+          { value: '-askedAt', label: 'Newest first' },
+          { value: '-helpful', label: 'Most helpful first' },
+        ]),
+        inputBinding('text', () => text),
+        inputBinding('sort', () => sort),
+        inputBinding('total', () => total),
+        outputBinding('textChange', textChange),
+        outputBinding('sortChange', sortChange),
+      ],
+    });
+    return { textChange, sortChange };
+  }
+});

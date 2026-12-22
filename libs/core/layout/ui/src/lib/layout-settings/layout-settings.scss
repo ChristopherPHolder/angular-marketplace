@@ -1,0 +1,23 @@
+:host,
+fieldset {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  min-inline-size: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset fieldset {
+  padding: calc(var(--space) * 4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0;
+  font-weight: 600;
+}

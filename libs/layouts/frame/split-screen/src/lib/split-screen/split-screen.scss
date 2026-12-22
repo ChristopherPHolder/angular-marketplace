@@ -113,6 +113,7 @@ footer {
     overflow-y: auto;
     --frame-top: 0px;
     --frame-height: calc(100dvh - 68px);
+    --frame-edge: calc(var(--space) * 8);
   }
   footer {
     padding-inline: calc(var(--space) * 8);

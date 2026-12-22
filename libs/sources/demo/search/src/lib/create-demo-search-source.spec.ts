@@ -17,13 +17,14 @@ const boat = {
 const request = { ...EMPTY_QUERY, market: 'harbour', pageSize: 10, facets: [] };
 
 describe(createDemoSearchSource, () => {
-  it('finds everything there is, one page at a time', async () => {
+  it('finds everything somebody can buy, one page at a time', async () => {
     const source = setup();
 
     const first = await source.search(request);
     const second = await source.search({ ...request, page: 2 });
 
-    expect(first.total).toBe(180);
+    // Of 180: the others are drafts, paused, sold or never got in.
+    expect(first.total).toBe(149);
     expect(new Set([...first.items, ...second.items]).size).toBe(20);
   });
 
@@ -40,9 +41,36 @@ describe(createDemoSearchSource, () => {
     ]);
   });
 
+  it('counts brands by their name, and finds one by it', async () => {
+    const source = setup();
+    const brand = { name: 'Pellworth & Sons', country: 'DE' };
+    source.feed([{ ...boat, attributes: { frame: 'Larch', brand } }]);
+
+    const { items, facets } = await source.search({
+      ...request,
+      filters: { brand: ['Pellworth & Sons'] },
+      facets: ['brand'],
+    });
+
+    expect(items).toEqual(['dealer-feed:9']);
+    expect(facets).toEqual([
+      { name: 'brand', options: [{ value: 'Pellworth & Sons', count: 1 }] },
+    ]);
+  });
+
   it('leaves out what costs more, cheapest first', async () => {
     const source = setup();
-    source.feed([{ ...boat, price: { amount: 1, currency: 'EUR' } }]);
+    const oars = {
+      ...boat,
+      id: 'dealer-feed:10',
+      price: { amount: 30, currency: 'EUR' },
+    };
+    const yacht = {
+      ...boat,
+      id: 'dealer-feed:11',
+      price: { amount: 90_000, currency: 'EUR' },
+    };
+    source.feed([boat, yacht, oars]);
 
     const { items, total } = await source.search({
       ...request,
@@ -50,8 +78,22 @@ describe(createDemoSearchSource, () => {
       filters: { price: { max: 600 } },
     });
 
-    expect(items[0]).toBe('dealer-feed:9');
-    expect(total).toBeLessThan(181);
+    expect(items).toEqual(['dealer-feed:10', 'dealer-feed:9']);
+    expect(total).toBe(2);
+  });
+
+  it('forgets the demo’s own listings once it is fed', async () => {
+    const source = setup();
+
+    source.feed([boat]);
+
+    expect(await source.search(request)).toMatchObject({
+      items: ['dealer-feed:9'],
+      total: 1,
+    });
+    expect(
+      await source.suggest({ market: 'harbour', text: 'comet', limit: 5 }),
+    ).toEqual([]);
   });
 
   it('finds what another source brought, until it is sold', async () => {

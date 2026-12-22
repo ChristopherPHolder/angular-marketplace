@@ -36,6 +36,21 @@ export function sortRows<T>(
     .map(({ row }) => row);
 }
 
+/** Rows in the order one word says, as addresses write it: `price`, or `-price` for the highest first. */
+export function sortedBy<T extends object>(
+  rows: readonly T[],
+  sort: string,
+  language = 'en',
+): readonly T[] {
+  const key = sort.replace('-', '');
+  return sortRows(
+    rows,
+    [{ key, label: key, value: (row) => row[key as keyof T] as string }],
+    { key, direction: sort.startsWith('-') ? 'descending' : 'ascending' },
+    language,
+  );
+}
+
 function compare(a: unknown, b: unknown, collator: Intl.Collator): number {
   if (isMissing(a) || isMissing(b)) return 0;
   return typeof a === 'string' && typeof b === 'string'

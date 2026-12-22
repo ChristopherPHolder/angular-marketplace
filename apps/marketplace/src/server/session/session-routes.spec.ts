@@ -48,6 +48,31 @@ describe('sessionRoutes', () => {
     expect((await client.get('/api/session')).json()).toBeNull();
   });
 
+  it('takes the first write of a visit with the token it just gave', async () => {
+    const { app } = await createTestServer();
+    const payload = { email: 'ada@example.com', password: 'demo' };
+
+    const without = await app.inject({
+      method: 'POST',
+      url: '/api/session',
+      payload,
+    });
+    const visit = await app.inject({ url: '/api/session' });
+    const token = visit.cookies.find(({ name }) => name === 'XSRF-TOKEN');
+    const withToken = await app.inject({
+      method: 'POST',
+      url: '/api/session',
+      cookies: { 'XSRF-TOKEN': token?.value ?? '' },
+      headers: { 'x-xsrf-token': token?.value },
+      payload,
+    });
+
+    expect(without.statusCode).toBe(403);
+    expect(withToken.statusCode).toBe(201);
+    // The app has to be able to read it, or it can't send it back.
+    expect(token?.httpOnly).toBeFalsy();
+  });
+
   it('refuses a write from another site', async () => {
     const { app } = await createTestServer();
 

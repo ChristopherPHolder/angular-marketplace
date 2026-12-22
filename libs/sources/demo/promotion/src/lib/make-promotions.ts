@@ -1,5 +1,5 @@
-import type { Chance, DemoMarket } from '@marketplace/sources/demo/connection';
-
+import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Promotion } from '@marketplace/entities/promotion/model';
 
 /** Promotions on the first day, the same ones every time the server starts. */

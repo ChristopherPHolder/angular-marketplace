@@ -1,74 +1,70 @@
-import { Component, REQUEST, RESPONSE_INIT } from '@angular/core';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { screen } from '@testing-library/dom';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
-import { Session } from '@marketplace/core/session/util';
-import { mountArea } from './mount-area';
+import { Area, mountArea, mountAt } from './mount-area';
 
 describe(mountArea, () => {
-  it('opens the pages of the domain', async () => {
-    await open('/sales', ['selling.sales.view']);
+  it('opens a domain of the area', async () => {
+    await open('/discovery/landing');
 
-    expect(heading()).toBe('Sales');
+    expect(heading()).toBe('Welcome');
   });
 
-  it('is not found where the domain has no page', async () => {
-    const response = await open('/sales/nothing', ['selling.sales.view']);
+  it("is not found where the area doesn't have such a domain", async () => {
+    await open('/discovery/nothing');
 
     expect(heading()).toBe("This page doesn't exist");
-    expect(response.status).toBe(404);
   });
 
-  it('says so to somebody whose account may not enter', async () => {
-    const response = await open('/sales', []);
+  it("isn't downloaded before somebody goes there", async () => {
+    const { load } = await open('/');
 
-    expect(heading()).toBe("You don't have access to this");
-    expect(response.status).toBe(403);
+    expect(load).toHaveBeenCalledTimes(1);
   });
-
-  it('makes a visitor sign in first', async () => {
-    await open('/sales', undefined);
-
-    expect(heading()).toBe('Sign in');
-  });
-
-  async function open(url: string, permissions?: readonly string[]) {
-    const response: ResponseInit = {};
-    TestBed.configureTestingModule({
-      providers: [
-        { provide: REQUEST, useValue: null },
-        { provide: RESPONSE_INIT, useValue: response },
-        provideRouter([
-          { path: 'sales/sign-in', component: SignIn },
-          mountArea({
-            path: 'sales',
-            data: { domainPermission: 'selling.sales.view' },
-            loadChildren: async () => [
-              {
-                path: '',
-                pathMatch: 'full',
-                canMatch: [permissionGuard('selling.sales.view')],
-                component: Sales,
-              },
-            ],
-          }),
-        ]),
-      ],
-    });
-    TestBed.inject(Session).use(
-      permissions && { id: 'demo:1', name: 'Ada', permissions },
-    );
-    await RouterTestingHarness.create(url);
-    return response;
-  }
-
-  const heading = () => screen.getByRole('heading').textContent;
 });
 
-@Component({ selector: 'mkt-sales', template: '<h1>Sales</h1>' })
-class Sales {}
+describe(mountAt, () => {
+  it('shows a domain at another address as well', async () => {
+    await open('/');
 
-@Component({ selector: 'mkt-sign-in', template: '<h1>Sign in</h1>' })
-class SignIn {}
+    expect(heading()).toBe('Welcome');
+  });
+
+  it("leaves an address free for a domain that isn't built", () => {
+    expect(mountAt('', ['discovery', 'trends'], [discovery()])).toEqual([]);
+    expect(mountAt('', ['account', 'access'], [discovery()])).toEqual([]);
+  });
+});
+
+async function open(url: string) {
+  const area = discovery();
+  TestBed.configureTestingModule({
+    providers: [
+      provideRouter([
+        ...mountAt('', ['discovery', 'landing'], [area]),
+        mountArea(area),
+      ]),
+    ],
+  });
+  await RouterTestingHarness.create(url);
+  return area;
+}
+
+const discovery = () =>
+  ({
+    path: 'discovery',
+    domains: ['landing'],
+    load: vi.fn(async () => [
+      {
+        path: 'landing',
+        loadChildren: async () => [{ path: '', component: Landing }],
+      },
+    ]),
+  }) satisfies Area;
+
+const heading = () => screen.getByRole('heading').textContent;
+
+@Component({ selector: 'mkt-landing', template: '<h1>Welcome</h1>' })
+class Landing {}

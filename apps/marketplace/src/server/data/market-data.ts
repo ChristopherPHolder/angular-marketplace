@@ -39,6 +39,11 @@ export class MarketData {
       : undefined;
   }
 
+  /** Who is asked about something, such as `['dealer-feed', 'demo']`. */
+  sourcesFor(kind: string): readonly string[] {
+    return this.sourcesOf(kind, {});
+  }
+
   /** From every source of this market together, and in one order. */
   async all(
     kind: string,

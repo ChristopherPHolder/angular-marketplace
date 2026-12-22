@@ -7,7 +7,14 @@
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/localization/util": "0.0.1",
     "@marketplace/core/tables/util": "0.0.1",
-    "@marketplace/design-system/table": "0.0.1"
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/empty-state": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/pagination": "0.0.1",
+    "@marketplace/design-system/search-field": "0.0.1",
+    "@marketplace/design-system/select": "0.0.1",
+    "@marketplace/design-system/table": "0.0.1",
+    "@marketplace/interactions/confirming": "0.0.1"
   },
   "sideEffects": false,
   "private": true
