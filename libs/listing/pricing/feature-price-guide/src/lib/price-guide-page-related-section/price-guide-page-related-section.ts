@@ -39,34 +39,6 @@ import { TextPipe } from '@marketplace/core/localization/ui';
       margin: 0;
       color: var(--color-text-muted);
     }
-    nav {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-      gap: calc(var(--space) * 3);
-    }
-    a {
-      display: grid;
-      align-content: start;
-      gap: var(--space);
-      padding: calc(var(--space) * 4);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius);
-      color: inherit;
-      text-decoration: none;
-    }
-    a span {
-      color: var(--color-text-muted);
-      font-size: 0.875rem;
-    }
-    a:focus-visible {
-      outline: 2px solid var(--color-focus);
-      outline-offset: 2px;
-    }
-    @media (hover: hover) {
-      a:hover {
-        border-color: var(--color-primary);
-      }
-    }
   `,
 })
 export class PriceGuidePageRelatedSection {}
