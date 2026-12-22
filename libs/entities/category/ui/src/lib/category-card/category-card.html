@@ -14,7 +14,6 @@
       } @else {
         <span>{{ category() | categoryTitle }}</span>
       }
-      <span class="subtitle">{{ category().path }}</span>
     </div>
     @if (category().status !== 'visible') {
       <entity-category-label [category]="category()" />

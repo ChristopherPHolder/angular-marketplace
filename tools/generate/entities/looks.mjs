@@ -164,8 +164,7 @@ export const LOOKS = {
   category: {
     usual: 'visible',
     image: 'picture',
-    subtitle: 'path',
-    facts: ['listings', 'position', 'featured'],
+    facts: ['listings', 'parentName'],
     text: 'description',
     highlight: {
       template: `<span class="line">
@@ -253,19 +252,10 @@ import { PriceLabel } from '@marketplace/entities/price/ui';`,
     subtitle: 'topic',
     facts: ['kind', 'minutes', 'authorName'],
     text: 'summary',
-    moment: 'publishedAt',
     highlight: {
-      template: `<ol class="parts">
-  @for (section of $.sections.slice(0, 3); track $index) {
-    <li>{{ section.heading }}</li>
-  }
-</ol>
-@if ($.startsAt; as startsAt) {
+      template: `@if ($.startsAt; as startsAt) {
   <span class="line good"><ds-icon name="calendar" [size]="18" /> {{ startsAt | date }} · {{ $.place }}</span>
-} @else {
-  <span class="line muted"><ds-icon name="clock" [size]="16" /> {{ $.minutes | ${unit('minute')} }}</span>
 }`,
-      styles: `.parts { display: grid; gap: var(--space); margin: 0; padding-inline-start: 1.25em; }`,
     },
   },
   review: {

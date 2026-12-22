@@ -11,15 +11,6 @@
   align-items: center;
   gap: calc(var(--space) * 2);
 }
-.muted {
-  color: var(--color-text-muted);
-}
 .good {
   color: var(--color-success);
-}
-.parts {
-  display: grid;
-  gap: var(--space);
-  margin: 0;
-  padding-inline-start: 1.25em;
 }

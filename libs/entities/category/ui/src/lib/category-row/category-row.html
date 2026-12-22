@@ -5,27 +5,19 @@
   } @else {
     <span>{{ category() | categoryTitle }}</span>
   }
-  <span class="subtitle">{{ category().path }}</span>
 </div>
 <dl>
   <div>
     <dt>{{ 'Listings' | text }}</dt>
     <dd>{{ category().listings | number }}</dd>
   </div>
-  <div>
-    <dt>{{ 'Position' | text }}</dt>
-    <dd>{{ category().position | number }}</dd>
-  </div>
-  <div>
-    <dt>{{ 'On the home page' | text }}</dt>
-    <dd>
-      <ds-icon
-        [name]="category().featured ? 'check' : 'minus'"
-        [size]="18"
-        [label]="(category().featured ? 'Yes' : 'No') | text"
-      />
-    </dd>
-  </div>
+  @let parentNameValue = category().parentName;
+  @if (parentNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Part of' | text }}</dt>
+      <dd>{{ parentNameValue }}</dd>
+    </div>
+  }
 </dl>
 <div class="end">
   @if (category().status !== 'visible') {

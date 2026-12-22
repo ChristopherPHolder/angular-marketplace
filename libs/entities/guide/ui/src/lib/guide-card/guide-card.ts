@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
+
 import { Card, CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
 import { Guide } from '@marketplace/entities/guide/model';
@@ -16,13 +16,11 @@ import { GuideTitlePipe } from '../guide-title-pipe';
   imports: [
     Card,
     CardLink,
-    DatePipe,
     GuideHighlight,
     GuideLabel,
     GuideTitlePipe,
     Image,
     MarketLink,
-    TextPipe,
   ],
   templateUrl: './guide-card.html',
   styleUrl: './guide-card.scss',

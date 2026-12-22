@@ -21,15 +21,6 @@
   <entity-guide-highlight [guide]="guide()" />
   <p class="text">{{ guide().summary }}</p>
   <div slot="footer" class="foot">
-    @let publishedAtValue = guide().publishedAt;
-    @if (publishedAtValue !== undefined) {
-      <span class="moment"
-        >{{ 'Published' | text }}
-        <time [attr.datetime]="publishedAtValue">{{
-          publishedAtValue | date
-        }}</time></span
-      >
-    }
     <ng-content select="[slot=actions]" />
   </div>
 </ds-card>

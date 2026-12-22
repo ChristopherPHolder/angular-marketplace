@@ -1,6 +1,5 @@
 import { Component, input } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-import { Icon } from '@marketplace/design-system/icon';
 import { Image } from '@marketplace/design-system/image';
 import { Category } from '@marketplace/entities/category/model';
 
@@ -15,7 +14,6 @@ import { CategoryTitlePipe } from '../category-title-pipe';
     CategoryHighlight,
     CategoryLabel,
     CategoryTitlePipe,
-    Icon,
     Image,
     NumberPipe,
     TextPipe,
