@@ -242,6 +242,8 @@ small { font-weight: 600; }`,
 small { ${MUTED} }`,
         },
       },
+      // A tab has the number in front.
+      proof: `${feed.proof}, { exact: false }`,
       tests: [
         `  it('goes through the steps one by one', async () => {
     mount${at.name}({ design: 'compact' });
