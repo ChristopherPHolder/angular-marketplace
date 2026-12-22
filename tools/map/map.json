@@ -494,14 +494,14 @@
         {
           "name": "history",
           "pages": ["orders", "order", "buy again"],
-          "widgets": ["latest order", "order status"],
+          "widgets": ["latest order"],
           "uses": [],
           "entities": ["order"]
         },
         {
           "name": "delivery",
           "pages": ["track delivery", "delivery preferences"],
-          "widgets": ["delivery estimate", "tracking map"],
+          "widgets": ["delivery estimate"],
           "uses": ["history"],
           "entities": ["shipment"]
         },
