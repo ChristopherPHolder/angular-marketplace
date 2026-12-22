@@ -24,6 +24,7 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [18](0018-layouts-and-interactions.md)          | Layout and behavior are configured in separate layers          | Accepted |
 | [19](0019-one-html-for-every-screen.md)         | One HTML for every screen                                      | Accepted |
 | [20](0020-fastify.md)                           | Fastify instead of Express                                     | Accepted |
+| [21](0021-rebuild-only-when-types-change.md)    | Rebuild a library only when the types it uses change           | Proposed |
 | [22](0022-by-what-it-does.md)                   | Name product widgets by what they do                           | Accepted |
 | [23](0023-nothing-twice.md)                     | Nothing twice                                                  | Accepted |
 | [25](0025-the-most-complete-platform.md)        | The most complete platform we can build                        | Accepted |

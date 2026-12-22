@@ -104,7 +104,7 @@
       "continuous": true,
       "executor": "nx:run-commands",
       "options": {
-        "command": "nx watch --projects=marketplace --includeDependencies -- nx run-many -t build --exclude=marketplace --outputStyle=static"
+        "command": "nx watch --projects=marketplace --includeDependencies -- node tools/serve/rebuild-libraries.mjs"
       }
     },
     "serve-ssr": {

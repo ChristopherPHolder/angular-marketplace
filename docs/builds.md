@@ -47,9 +47,7 @@ Two settings hold this together:
 - `apps/marketplace/tsconfig.app.incremental.json` points `@marketplace/*` at `dist/libs`.
 - Every library's `ng-package.json` sets `deleteDestPath: false`. Without it, a rebuild empties the library's output first and the server fails with "Cannot find module".
 
-**Known problem: undoing an edit in a library isn't shown.** Nx takes the earlier output from its cache, and those files keep the time they were first built. The dev server doesn't react to them. Save the file again with any other change, or restart. The branch `faster-rebuilds` fixes it.
-
-To read the libraries from source instead, which doesn't have this problem:
+To read the libraries from source instead:
 
 ```sh
 npx nx serve marketplace --configuration=source
