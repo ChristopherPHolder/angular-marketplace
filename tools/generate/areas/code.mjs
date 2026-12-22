@@ -1,6 +1,7 @@
 /** Turns parts into files: finds the imports, and splits off long templates and styles. */
 import { importPathOf } from '../../libraries/config-files.mjs';
 import { pascal, slug } from '../names.mjs';
+import { withoutUnused } from './styles.mjs';
 import { declarationsIn, symbolsOf } from './symbols.mjs';
 
 const OUTSIDE = {
@@ -46,6 +47,7 @@ const OUTSIDE = {
     'Router',
     'RouterLink',
     'Routes',
+    'convertToParamMap',
     'provideRouter',
     'withComponentInputBinding',
   ],
@@ -59,7 +61,7 @@ const OUTSIDE = {
 const isWord = (name) =>
   /^[a-z]+$/.test(name) && !/^(screen|routes)$/.test(name);
 
-/** Pipes come from one place only. */
+/** Where the pipes of templates come from, besides the titles of entities. */
 const PIPES = 'core/localization/ui';
 
 /**
@@ -157,9 +159,10 @@ export const selectorOf = ({ name, selector }, prefix) =>
   selector ?? `${prefix}-${kebab(name)}`;
 
 function writeComponent(part, file, context, files) {
-  const { name, doc, template, styles = '', before = '', members = '' } = part;
+  const { name, doc, template, before = '', members = '' } = part;
+  const styles = withoutUnused(part.styles ?? '', template);
   const base = file.slice(file.lastIndexOf('/') + 1);
-  const used = usedInTemplate(template, context);
+  const { used, homes } = usedInTemplate(template, context);
   const isShort =
     template.trim().split('\n').length <= 14 && !template.includes('`');
   const isPlain = styles.trim().split('\n').length <= 12;
@@ -182,7 +185,7 @@ ${members}
     `${before}\n\n${body}`,
     file,
     context,
-    part.from,
+    { ...homes, ...part.from },
     used,
     name,
   );
@@ -204,7 +207,7 @@ function wrap(text, width) {
   return lines;
 }
 
-/** Everything in a template that somebody has to declare. */
+/** Everything in a template that somebody has to declare, and where it lives: two libraries may use a name. */
 function usedInTemplate(template, { localSelectors, allowed }) {
   const tags = new Map();
   for (const [, tag, attributes] of template.matchAll(
@@ -217,13 +220,17 @@ function usedInTemplate(template, { localSelectors, allowed }) {
   }
   const matches = (selector) =>
     selector.split(',').some((one) => {
-      const [, tag, attribute] = /^\s*([\w-]*)(?:\[(\w+)\])?/.exec(one);
+      const [, tag] = /^\s*([\w-]*)/.exec(one);
+      const attributes = [...one.matchAll(/\[(\w+)\]/g)].map(
+        ([, name]) => name,
+      );
       const candidates = tag ? [tags.get(tag)] : [...tags.values()];
       return candidates.some(
-        (all) => all && (!attribute || all.has(attribute)),
+        (all) => all && attributes.every((name) => all.has(name)),
       );
     });
   const used = new Set();
+  const homes = {};
   for (const { name, selector } of localSelectors) {
     if (matches(selector)) used.add(name);
   }
@@ -232,18 +239,22 @@ function usedInTemplate(template, { localSelectors, allowed }) {
   );
   for (const path of libraries) {
     for (const { name, selector } of symbolsOf(path).selectors) {
-      if (matches(selector)) used.add(name);
+      if (!matches(selector) || used.has(name)) continue;
+      used.add(name);
+      homes[name] = path;
     }
   }
-  if (allowed.includes(PIPES)) {
-    const { pipes } = symbolsOf(PIPES);
-    for (const [, name] of template.matchAll(/[^|]\|\s*(\w+)/g)) {
-      if (pipes.has(name)) used.add(pipes.get(name));
-    }
+  const pipes = new Map(
+    allowed
+      .filter((path) => path === PIPES || /^entities\/.*\/ui$/.test(path))
+      .flatMap((path) => [...symbolsOf(path).pipes]),
+  );
+  for (const [, name] of template.matchAll(/[^|]\|\s*(\w+)/g)) {
+    if (pipes.has(name)) used.add(pipes.get(name));
   }
   if (/\[?routerLink\b/.test(template)) used.add('RouterLink');
   if (/ngTemplateOutlet/.test(template)) used.add('NgTemplateOutlet');
-  return [...used];
+  return { used: [...used], homes };
 }
 
 /** Writes the import statements above code. */
@@ -262,9 +273,9 @@ function withImports(code, file, context, from = {}, declared = [], own) {
     declared.includes(name) ||
     /^[A-Z]/.test(name) ||
     (!isWord(name) &&
-      !new RegExp(`\\b(?:const|let|readonly|protected|private) ${name}\\b`).test(
-        bare,
-      )) ||
+      !new RegExp(
+        `\\b(?:const|let|readonly|protected|private) ${name}\\b`,
+      ).test(bare)) ||
     new RegExp(`(?<![\\w.$])${name}(?:<[^;()]*>)?(?:\\(|\\.required)`).test(
       bare,
     );
@@ -302,7 +313,10 @@ function withImports(code, file, context, from = {}, declared = [], own) {
         `import { ${[...names].sort(byName).join(', ')} } from '${module}';`,
     );
   // A line with only spaces is where something was left out.
-  return `${statements.join('\n')}\n\n${code.trim()}\n`.replace(/^[ \t]+\n/gm, '');
+  return `${statements.join('\n')}\n\n${code.trim()}\n`.replace(
+    /^[ \t]+\n/gm,
+    '',
+  );
 }
 
 const byName = (a, b) => (a < b ? -1 : 1);
