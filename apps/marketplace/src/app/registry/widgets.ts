@@ -155,6 +155,7 @@ export const widgets: readonly WidgetDefinition[] = [
       themes: ['theme-preview'],
       layouts: ['layout-preview', 'screen-size-preview'],
       'widget-library': ['widget-picker'],
+      catalog: ['kind-preview', 'catalog-gaps'],
       texts: ['missing-translations'],
       publishing: ['unpublished-changes'],
       modules: ['module-status'],

@@ -29,6 +29,12 @@ export const domains: Routes = [
       ),
   },
   {
+    path: 'catalog',
+    data: { domainPermission: 'studio.catalog.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/catalog/feature-shell').then((m) => m.routes),
+  },
+  {
     path: 'navigation',
     data: { domainPermission: 'studio.navigation.view' },
     loadChildren: () =>

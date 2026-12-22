@@ -3606,7 +3606,7 @@ export const domains: readonly Domain[] = [
     manage: 'studio.catalog.manage',
     isAlwaysOn: true,
     uses: ['studio/markets'],
-    pages: ['listing-types', 'attributes', 'categories'],
+    pages: ['listing-types', 'listing-type', 'attributes', 'categories'],
   },
   {
     module: 'studio/navigation',

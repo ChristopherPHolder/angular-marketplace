@@ -94,6 +94,7 @@ export const areas: readonly Area[] = [
       'themes',
       'layouts',
       'widget-library',
+      'catalog',
       'navigation',
       'texts',
       'notification-rules',

@@ -73,7 +73,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`documents`](#documents)                                   | Running the company  |      10 |      24 |       3 |        67 |        218 |
 | [`live`](#live)                                             | For everyone         |      10 |      18 |       5 |        63 |        179 |
 | [`venues`](#venues)                                         | Running the company  |      14 |      32 |       4 |        92 |        293 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      47 |      16 |       147 |        471 |
+| [`studio`](#studio)                                         | Running a market     |      21 |      48 |      17 |       149 |        481 |
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        72 |        188 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        90 |        278 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        40 |        115 |
@@ -85,14 +85,14 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        82 |        246 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **613** | **873** | **538** | **3,996** | **10,651** |
+| **Total**                                                   |                      | **613** | **874** | **539** | **3,998** | **10,661** |
 
-These libraries import each other 43,218 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 43,297 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       873 | A page, opened by a route                                  |
-| `widget`      |       538 | A self-contained piece that a layout can place on any page |
+| `feature`     |       874 | A page, opened by a route                                  |
+| `widget`      |       539 | A self-contained piece that a layout can place on any page |
 | `ui`          |       724 | Presentational components                                  |
 | `data-access` |       549 | State and API calls                                        |
 | `testing`     |       541 | Fakes and sample data for the tests of other libraries     |
@@ -1644,8 +1644,8 @@ flowchart LR
   studio_widget-library --- studio_widget-library_pages["widgets<br/>widget options"]:::pages
   studio_widget-library_pages --- studio_widget-library_widgets["widget picker"]:::widgets
   studio --- studio_catalog["<b>catalog</b>"]
-  studio_catalog --- studio_catalog_pages["listing types<br/>attributes<br/>categories"]:::pages
-  studio_catalog_pages --- studio_catalog_widgets["attribute preview"]:::widgets
+  studio_catalog --- studio_catalog_pages["listing types<br/>listing type<br/>attributes<br/>categories"]:::pages
+  studio_catalog_pages --- studio_catalog_widgets["kind preview<br/>catalog gaps"]:::widgets
   studio --- studio_navigation["<b>navigation</b>"]
   studio_navigation --- studio_navigation_pages["menus<br/>menu editor"]:::pages
   studio --- studio_texts["<b>texts</b>"]

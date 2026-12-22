@@ -2990,6 +2990,33 @@
       "@marketplace/sources/support-tool/conversation": [
         "./libs/sources/support-tool/conversation/src/index.ts"
       ],
+      "@marketplace/studio/catalog/data-access": [
+        "./libs/studio/catalog/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/feature-attributes": [
+        "./libs/studio/catalog/feature-attributes/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/feature-categories": [
+        "./libs/studio/catalog/feature-categories/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/feature-listing-type": [
+        "./libs/studio/catalog/feature-listing-type/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/feature-listing-types": [
+        "./libs/studio/catalog/feature-listing-types/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/feature-shell": [
+        "./libs/studio/catalog/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/ui": [
+        "./libs/studio/catalog/ui/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/widget-catalog-gaps": [
+        "./libs/studio/catalog/widget-catalog-gaps/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/widget-kind-preview": [
+        "./libs/studio/catalog/widget-kind-preview/src/index.ts"
+      ],
       "@marketplace/studio/interactions/data-access": [
         "./libs/studio/interactions/data-access/src/index.ts"
       ],
