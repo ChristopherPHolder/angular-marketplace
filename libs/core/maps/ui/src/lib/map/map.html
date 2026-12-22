@@ -1,0 +1,93 @@
+<div
+  #surface
+  class="surface"
+  role="group"
+  tabindex="0"
+  [attr.aria-label]="label()"
+  [attr.aria-description]="
+    'Move with the arrow keys, zoom with plus and minus' | text
+  "
+  (pointerdown)="press($event)"
+  (pointermove)="drag($event)"
+  (pointerup)="release($event)"
+  (pointercancel)="release($event)"
+  (pointerleave)="release($event)"
+  (wheel)="wheel($event)"
+  (keydown)="steer($event)"
+>
+  <!-- Everything is measured from the center, so it is right in any size. -->
+  <svg class="ground" aria-hidden="true">
+    <svg x="50%" y="50%" overflow="visible">
+      @for (shape of ground(); track $index) {
+      <path
+        [class]="shape.kind"
+        [class.line]="shape.line"
+        [attr.d]="shape.path"
+      />
+      } @if (round(); as circle) {
+      <circle
+        class="circle"
+        [attr.cx]="circle.x"
+        [attr.cy]="circle.y"
+        [attr.r]="circle.radius"
+      />
+      }
+    </svg>
+  </svg>
+
+  @for (cluster of clusters(); track cluster.id) { @let first =
+  cluster.places[0]; @let isCluster = cluster.places.length > 1;
+  <button
+    type="button"
+    class="marker"
+    [class.cluster]="isCluster"
+    [class.written]="!isCluster && first.text"
+    [style.translate]="
+        'calc(-50% + ' + cluster.offset.x + 'px) calc(-50% + ' + cluster.offset.y + 'px)'
+      "
+    [attr.aria-pressed]="isSelected(cluster)"
+    [attr.aria-label]="
+        isCluster
+          ? ('{count} places close together'
+            | text: { count: cluster.places.length })
+          : first.label
+      "
+    (click)="open(cluster)"
+  >
+    <span>{{ isCluster ? cluster.places.length : first.text }}</span>
+  </button>
+  }
+</div>
+
+<div class="zoom">
+  <button type="button" [attr.aria-label]="'Zoom in' | text" (click)="zoom(1)">
+    +
+  </button>
+  <button
+    type="button"
+    [attr.aria-label]="'Zoom out' | text"
+    (click)="zoom(-1)"
+  >
+    −
+  </button>
+</div>
+
+<p class="scale" [style.inline-size.px]="scale().width">{{ scale().text }}</p>
+
+@if (stack().length) {
+<ul class="stack" [attr.aria-label]="'At this spot' | text">
+  @for (place of stack(); track place.id) {
+  <li>
+    <button
+      type="button"
+      [attr.aria-pressed]="place.id === selected()"
+      (click)="selected.set(place.id)"
+    >
+      {{ place.label }} @if (place.text) {
+      <b>{{ place.text }}</b>
+      }
+    </button>
+  </li>
+  }
+</ul>
+}

@@ -1,0 +1,203 @@
+:host {
+  /* A little of every color comes from the market, so the map fits in. */
+  --map-land: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+  --map-water: color-mix(in srgb, #4a90c2 32%, var(--color-surface));
+  --map-park: color-mix(in srgb, #5aa469 28%, var(--color-surface));
+
+  position: relative;
+  display: block;
+  overflow: hidden;
+  block-size: 400px;
+  border-radius: var(--radius);
+  background: var(--map-land);
+  color: var(--color-text);
+  font: 14px var(--font-body);
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: -3px;
+  }
+}
+
+.ground {
+  position: absolute;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.water {
+  fill: var(--map-water);
+}
+
+.park {
+  fill: var(--map-park);
+}
+
+.district {
+  fill: color-mix(in srgb, var(--color-text) 5%, transparent);
+  stroke: var(--color-border);
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-background);
+  stroke-width: 7px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &.path {
+    stroke-width: 3px;
+  }
+
+  &.route {
+    stroke: var(--color-primary);
+    stroke-width: 5px;
+  }
+}
+
+.circle {
+  fill: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  stroke: var(--color-primary);
+  stroke-width: 2px;
+}
+
+button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 0;
+  }
+}
+
+/* The button is as large as a finger, what is seen is smaller. */
+.marker {
+  position: absolute;
+  /* Offsets go from left to right in every language. */
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+
+  span {
+    box-sizing: border-box;
+    inline-size: 20px;
+    block-size: 20px;
+    border: 3px solid var(--color-surface);
+    border-radius: 99px;
+    background: var(--color-primary);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+    color: var(--color-on-primary);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  &.cluster span {
+    display: grid;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 40px;
+  }
+
+  &.written span {
+    inline-size: auto;
+    block-size: auto;
+    padding: 4px 10px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  &:hover,
+  &:focus-visible {
+    z-index: 1;
+  }
+
+  &[aria-pressed='true'] {
+    z-index: 2;
+
+    span {
+      border-color: var(--color-primary);
+      background: var(--color-text);
+      color: var(--color-surface);
+    }
+  }
+}
+
+.zoom {
+  position: absolute;
+  inset-block-start: calc(var(--space, 4px) * 3);
+  inset-inline-end: calc(var(--space, 4px) * 3);
+  z-index: 3;
+  display: grid;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+
+  button {
+    font-size: 20px;
+  }
+}
+
+.scale {
+  position: absolute;
+  inset-block-end: calc(var(--space, 4px) * 2);
+  inset-inline-start: calc(var(--space, 4px) * 3);
+  box-sizing: border-box;
+  margin: 0;
+  border: solid currentcolor;
+  border-width: 0 1px 1px;
+  font-size: 11px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.stack {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 3;
+  overflow-y: auto;
+  max-block-size: 60%;
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  list-style: none;
+
+  button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: calc(var(--space, 4px) * 3);
+    inline-size: 100%;
+    padding-inline: calc(var(--space, 4px) * 4);
+    text-align: start;
+  }
+
+  [aria-pressed='true'] {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+}

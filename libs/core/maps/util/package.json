@@ -1,6 +1,10 @@
 {
   "name": "@marketplace/core/maps/util",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/toolkit/geometry": "0.0.1",
+    "@marketplace/toolkit/units": "0.0.1"
+  },
   "sideEffects": false,
   "private": true
 }
