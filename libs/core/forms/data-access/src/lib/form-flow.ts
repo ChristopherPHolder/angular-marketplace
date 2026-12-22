@@ -23,7 +23,13 @@ export function injectFormFlow(
   drafts.autosave(form, () =>
     flow.isDone() ? {} : withoutSecrets(steps, flow.answers()),
   );
-  drafts.onOffer(form, (values) => flow.keep(values));
+  drafts.register(form, {
+    take: (values) => flow.keep(values),
+    asks: () =>
+      flow.isDone()
+        ? []
+        : (flow.current()?.schema.fields.map(({ name }) => name) ?? []),
+  });
   // Only this browser knows the draft, so it comes after what the server sent.
   if (!settings?.start) {
     afterNextRender(() => {

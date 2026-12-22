@@ -55,6 +55,20 @@ describe(injectFormFlow, () => {
     await expect.poll(() => flow.answers()).toEqual({ city: 'Port Alder' });
   });
 
+  it('says what it asks for now, so others know when to help', () => {
+    const drafts = TestBed.inject(FormDrafts);
+    const claim = TestBed.createComponent(Claim);
+
+    expect(drafts.isAsking('claim', 'password')).toBe(true);
+
+    claim.componentInstance.flow.next({});
+    expect(drafts.isAsking('claim', 'password')).toBe(false);
+
+    claim.componentInstance.flow.goTo(0);
+    claim.destroy();
+    expect(drafts.isAsking('claim', 'password')).toBe(false);
+  });
+
   @Component({ template: '' })
   class Claim {
     readonly flow = injectFormFlow('claim', [

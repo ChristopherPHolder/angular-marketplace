@@ -7,6 +7,7 @@ import {
   effect,
   inject,
   makeEnvironmentProviders,
+  signal,
 } from '@angular/core';
 import { FormValues, isEmpty } from '@marketplace/core/forms/util';
 
@@ -48,11 +49,18 @@ export function provideFormDrafts(
   ]);
 }
 
+/** A form that is on the page now. */
+interface OpenForm {
+  readonly take: (values: FormValues) => void;
+  /** The names of what it asks at this moment. */
+  readonly asks: () => readonly string[];
+}
+
 /** Keeps what somebody typed, so an accident doesn't cost them their work. */
 @Service()
 export class FormDrafts {
   private readonly storage = inject(DRAFT_STORAGE);
-  private readonly open = new Map<string, Set<(values: FormValues) => void>>();
+  private readonly open = signal<ReadonlyMap<string, OpenForm>>(new Map());
 
   /** @param form what is being written, such as `listing:demo:12` */
   keep(form: string, values: FormValues): void {
@@ -75,17 +83,24 @@ export class FormDrafts {
    */
   offer(form: string, values: FormValues): void {
     this.keep(form, { ...this.find(form)?.values, ...values });
-    this.open.get(form)?.forEach((take) => take(values));
+    this.open().get(form)?.take(values);
   }
 
-  /** What others fill in while a form is open. Call it where `inject()` works. */
-  onOffer(form: string, take: (values: FormValues) => void): void {
-    const takers = this.open.get(form) ?? new Set();
-    this.open.set(form, takers.add(take));
-    inject(DestroyRef).onDestroy(() => {
-      takers.delete(take);
-      if (!takers.size) this.open.delete(form);
-    });
+  /** Whether a form on the page asks for this now. Follows its steps. */
+  isAsking(form: string, field: string): boolean {
+    return this.open().get(form)?.asks().includes(field) ?? false;
+  }
+
+  /** Lets others on the page fill in a form while it is there. Call it where `inject()` works. */
+  register(form: string, open: OpenForm): void {
+    this.open.update((all) => new Map(all).set(form, open));
+    inject(DestroyRef).onDestroy(() =>
+      this.open.update((all) => {
+        const rest = new Map(all);
+        if (rest.get(form) === open) rest.delete(form);
+        return rest;
+      }),
+    );
   }
 
   /** Once it is sent, or when somebody starts over. */
