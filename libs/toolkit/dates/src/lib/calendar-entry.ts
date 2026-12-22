@@ -48,6 +48,18 @@ const stamp = (date: string) =>
 const escaped = (words: string) =>
   words.replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
 
+const LONGEST = 74;
+
 /** No line may be longer than 75 bytes. The next one starts with a space then. */
-const folded = (line: string) =>
-  line.replace(/[\s\S]{18}(?=[\s\S])/gu, '$&\r\n ');
+function folded(line: string): string {
+  const bytes = new TextEncoder();
+  let size = 0;
+  return [...line]
+    .map((letter) => {
+      const more = bytes.encode(letter).length;
+      const isFull = size + more > LONGEST;
+      size = isFull ? more : size + more;
+      return isFull ? `\r\n ${letter}` : letter;
+    })
+    .join('');
+}
