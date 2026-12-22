@@ -93,6 +93,8 @@ export class EntityAccess {
       return;
     }
     this.checkApproval(String(item['status']), changes);
+    // Nobody gives themselves a role, or lets their own payment through.
+    if (this.partFields.some((name) => name in changes)) refuse();
     const { sellerFields, sellerStatuses = [] } = this.rules;
     if (!sellerFields || (isMaker && isSeller)) return;
     const isAllowed = Object.keys(changes).every((name) =>

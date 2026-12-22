@@ -13,6 +13,7 @@ const payment = paymentMother.build({
   status: 'pending',
   payerId: 'demo:somebody',
 });
+const hugo = userMother.build({ id: 'demo:hugo', role: 'member' });
 const user = userMother.build({
   id: 'demo:1',
   status: 'active',
@@ -49,10 +50,20 @@ describe('what staff may see and change', () => {
     expect([blocked.statusCode, both.statusCode]).toEqual([403, 403]);
   });
 
-  it('removes nothing for whoever is only in charge of a part', async () => {
-    const hugo = await (await server()).signedIn('hugo');
+  it('lets nobody decide about themselves', async () => {
+    const client = await (await server()).signedIn('hugo');
 
-    const removed = await hugo.delete(`${MARKET}/payments/demo:1`);
+    const changed = await client.put(`${MARKET}/users/demo:hugo`, {
+      role: 'staff',
+    });
+
+    expect(changed.statusCode).toBe(403);
+  });
+
+  it('removes nothing for whoever is only in charge of a part', async () => {
+    const client = await (await server()).signedIn('hugo');
+
+    const removed = await client.delete(`${MARKET}/payments/demo:1`);
 
     expect(removed.statusCode).toBe(403);
   });
@@ -66,7 +77,12 @@ describe('what staff may see and change', () => {
 
   const server = () =>
     createTestServer({
-      items: { claim: [claim], payment: [payment], user: [user], order: [] },
+      items: {
+        claim: [claim],
+        payment: [payment],
+        user: [user, hugo],
+        order: [],
+      },
     });
   const get = async (name: Name, url: string) =>
     (await (await server()).signedIn(name)).get(url);
