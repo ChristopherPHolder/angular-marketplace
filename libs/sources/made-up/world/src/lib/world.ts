@@ -8,8 +8,10 @@ import type { Money } from '@marketplace/toolkit/money';
 import { draw } from './artwork';
 import { attributeValue } from './attribute-values';
 import { Chance } from './chance';
+import { describe } from './descriptions';
 import { Goods, Per, goodsOf, roundPrice } from './goods';
 import { KIT_ATTRIBUTES, KitAttribute } from './kit-attributes';
+import { InEveryLanguage, Language, languageOf } from './languages';
 import { exampleValue, shownValue } from './shown-attributes';
 import {
   BRANDS,
@@ -20,6 +22,8 @@ import {
   shopName,
   streetName,
 } from './made-up-names';
+import { titleOf } from './titles';
+import { WORDS } from './words';
 
 export interface WorldPerson {
   readonly id: string;
@@ -75,6 +79,7 @@ export interface WorldListing {
   readonly type: string;
   readonly status: WorldStatus;
   readonly title: string;
+  readonly description: string;
   readonly goods: Goods;
   readonly price: Money;
   readonly per: Per;
@@ -120,6 +125,8 @@ interface NamedThing {
 
 /** What other things point at, so a name is the same wherever it is written. */
 export interface World {
+  /** What people there write in. */
+  readonly language: Language;
   readonly people: readonly WorldPerson[];
   readonly addresses: readonly WorldAddress[];
   readonly sellers: readonly WorldSeller[];
@@ -148,14 +155,11 @@ export type WorldKind =
 
 const DAY = 86_400_000;
 const FALLBACK: ListingType = { label: 'Item', attributes: [] };
-const MOODS = [
-  'New in',
-  'Nearly new',
-  'Under repair',
-  'Rare finds',
-  'From professionals',
-  'Last chance',
-];
+const PICTURE: InEveryLanguage<string> = {
+  en: 'picture',
+  de: 'Bild',
+  es: 'foto',
+};
 const SUBJECTS = [
   'Is it still available?',
   'Picking it up on Friday',
@@ -200,6 +204,7 @@ const slug = (text: string) =>
 export function makeWorld(market: MarketConfiguration, now: Date): World {
   const chanceFor = (what: string) =>
     new Chance(`${market.market}/world/${what}`);
+  const language = languageOf(market.language);
   const people = makePeople();
   const sellers = makeSellers(people);
   const categories = makeCategories(market);
@@ -216,11 +221,12 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
       ? people[0]
       : people[chance.between(3, people.length - 1)];
   const world = {
+    language,
     people,
     sellers,
     categories,
     listings,
-    addresses: makeAddresses(people),
+    addresses: makeAddresses(people, language),
     orders: makeOrders(
       market,
       now,
@@ -296,6 +302,7 @@ function makePeople(): readonly WorldPerson[] {
 /** One for everybody, and a second one for the first twenty. */
 function makeAddresses(
   people: readonly WorldPerson[],
+  language: Language,
 ): readonly WorldAddress[] {
   return count(100, (number) => {
     const person = people[(number - 1) % people.length];
@@ -304,7 +311,7 @@ function makeAddresses(
       id: idOf(number),
       userId: person.id,
       label: isFirst ? 'Home' : 'Work',
-      street: streetName(number),
+      street: streetName(number, language),
       city: isFirst ? person.city : CITIES[(number * 3) % CITIES.length],
     };
   });
@@ -334,14 +341,16 @@ function makeSellers(people: readonly WorldPerson[]): readonly WorldSeller[] {
 /** One for each listing type, and a few below it: its first choice, or a mood. */
 function makeCategories({
   catalog,
+  language,
 }: MarketConfiguration): readonly WorldCategory[] {
+  const { moods } = WORDS[languageOf(language)];
   const all: WorldCategory[] = [];
   for (const [type, { label, attributes }] of typesOf(catalog)) {
     const parentId = idOf(all.length + 1);
     const goods = goodsOf(type, label);
     all.push({ id: parentId, name: label, path: slug(label), type, goods });
     const choice = attributes.find(isMainChoice)?.options ?? [];
-    for (const name of [...new Set([...choice.slice(0, 6), ...MOODS])].slice(
+    for (const name of [...new Set([...choice.slice(0, 6), ...moods])].slice(
       0,
       9,
     )) {
@@ -370,6 +379,7 @@ export function makeListings(
   length: number,
 ): readonly WorldListing[] {
   const types = typesOf(market.catalog);
+  const language = languageOf(market.language);
   return count(length, (number) => {
     const [type, definition] = types[(number - 1) % types.length];
     const goods = goodsOf(type, definition.label);
@@ -387,6 +397,7 @@ export function makeListings(
       motif: goods.motif,
       per: goods.per,
       today: now,
+      language,
     };
     const attributes: Record<string, unknown> = {};
     for (const attribute of definition.attributes) {
@@ -415,13 +426,21 @@ export function makeListings(
     const category =
       own.find(({ name }) => choice && name === attributes[choice.name]) ??
       chance.pick(own);
-    const title = titleOf(goods, definition.label, about, chance);
+    const kind = choice && String(attributes[choice.name]);
+    const title = titleOf(
+      { ...about, goods, label: definition.label, kind },
+      chance,
+    );
     const hue = chance.between(0, 359);
     return {
       id: idOf(number),
       type,
       status: statusOf(new Chance(`${market.market}/status/${number}`)),
       title,
+      description: describe(
+        { goods, city: seller.city.name, language },
+        new Chance(`${market.market}/description/${number}`),
+      ),
       goods,
       price,
       per: goods.per,
@@ -436,7 +455,7 @@ export function makeListings(
           motif: goods.motif,
           hue,
           view: view - 1,
-          alt: view === 1 ? title : `${title}, picture ${view}`,
+          alt: view === 1 ? title : `${title}, ${PICTURE[language]} ${view}`,
         }),
       ),
       city: seller.city,
@@ -476,21 +495,6 @@ function kitAttributesOf(
         )
       : kits;
   return own.flatMap((kit) => KIT_ATTRIBUTES[kit] ?? []);
-}
-
-function titleOf(
-  { nature }: Goods,
-  label: string,
-  { brand, model, city }: { brand: string; model: string; city: City },
-  chance: Chance,
-): string {
-  if (nature === 'place')
-    return `${label} on ${streetName(chance.between(1, 90)).replace(/^\d+ /, '')}, ${city.name}`;
-  if (nature === 'service')
-    return `${label} with ${personName(chance.between(4, 80))}, ${city.name}`;
-  return chance.happens(0.5)
-    ? `${brand} ${model}`
-    : `${brand} ${model} ${label.toLowerCase()}`;
 }
 
 /** Only ways of selling this market switched on. */

@@ -66,7 +66,7 @@ export function firstAds({ world, chance, at }: Book): readonly PartnerAd[] {
       status: STATUS[listing.status],
       productType: listing.type,
       headline: listing.title,
-      text: `${listing.title}, offered by ${listing.sellerName} on our partner’s marketplace.`,
+      text: listing.description,
       askingPrice: toDecimal(listing.price),
       oldPrice: null,
       priceUnit: listing.per,

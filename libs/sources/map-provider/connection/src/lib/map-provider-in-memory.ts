@@ -59,14 +59,22 @@ export class MapProviderInMemory {
     const shelf = this.shelves.get(market);
     const asked = (name: string) =>
       (url.searchParams.get(name) ?? '').split(',').map(Number);
+    // Streets are called what people there call them, whatever language somebody asks in.
+    const language = shelf?.books(resource).world.language ?? 'en';
     const collection = (features: readonly object[]) =>
       Response.json({ type: 'FeatureCollection', features });
     if (resource === 'geocode')
       return collection(
-        findFeatures(url.searchParams.get('text') ?? '', asked('near')),
+        findFeatures(
+          url.searchParams.get('text') ?? '',
+          asked('near'),
+          language,
+        ),
       );
-    if (resource === 'reverse') return collection(featureAt(asked('point')));
-    if (resource === 'ground') return collection(groundIn(asked('box')));
+    if (resource === 'reverse')
+      return collection(featureAt(asked('point'), language));
+    if (resource === 'ground')
+      return collection(groundIn(asked('box'), language));
     const kind = KINDS[resource];
     if (!shelf || !kind) return refuse(404, 'There is nothing here');
     const rows = this.rowsOf(shelf, resource, kind);

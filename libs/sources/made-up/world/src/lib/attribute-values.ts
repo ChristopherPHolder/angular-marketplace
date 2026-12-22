@@ -2,6 +2,7 @@ import type { AttributeDefinition } from '@marketplace/core/catalog/util';
 import type { Money } from '@marketplace/toolkit/money';
 import type { Chance } from './chance';
 import type { Motif, Per } from './goods';
+import type { Language } from './languages';
 import {
   BRANDS,
   CITIES,
@@ -10,6 +11,7 @@ import {
   shopName,
   streetName,
 } from './made-up-names';
+import { WORDS } from './words';
 
 /** What the other parts of a listing already say, so its details don't contradict them. */
 export interface AboutListing {
@@ -20,6 +22,7 @@ export interface AboutListing {
   readonly motif: Motif;
   readonly per: Per;
   readonly today: Date;
+  readonly language: Language;
 }
 
 /** By what a number is called: from, to, and the steps it comes in. */
@@ -65,37 +68,6 @@ const UNITS: Readonly<Record<string, readonly [number, number, number?]>> = {
   hp: [50, 420, 5],
   ha: [1, 60],
 };
-const COLORS = [
-  'Black',
-  'White',
-  'Navy',
-  'Forest green',
-  'Sand',
-  'Rust',
-  'Silver',
-];
-const GRADES = ['New', 'Like new', 'Very good', 'Good', 'Acceptable'];
-const TAGS = [
-  'Checked',
-  'Rare',
-  'From one owner',
-  'Ready today',
-  'Handmade',
-  'Vintage',
-];
-const SHORT = [
-  'As described',
-  'On request',
-  'Complete',
-  'With papers',
-  'Original',
-];
-const LONG = [
-  'Used with care and always kept dry.',
-  'Small marks of use, all of them in the pictures.',
-  'Checked last month. Everything works as it should.',
-];
-
 type Maker = (
   chance: Chance,
   attribute: AttributeDefinition,
@@ -135,16 +107,6 @@ const barcode: Maker = (chance) => {
   );
   return `${digits}${(10 - (sum % 10)) % 10}`;
 };
-const FABRICS = ['Cotton', 'Linen', 'Wool', 'Recycled polyester'];
-const MATERIALS: Partial<Record<Motif, readonly string[]>> = {
-  shoe: ['Leather', 'Suede', 'Mesh', 'Recycled rubber'],
-  bag: ['Leather', 'Canvas', 'Nylon'],
-  chair: ['Oak', 'Steel', 'Wool', 'Beech'],
-  house: ['Brick', 'Timber', 'Concrete', 'Glass'],
-  ring: ['Gold', 'Silver', 'Platinum'],
-  watch: ['Steel', 'Leather', 'Titanium'],
-  bicycle: ['Steel', 'Aluminium', 'Carbon'],
-};
 /** What comes on top of a price, unless it is about the price itself, such as a rent. */
 const monthlyShare: (...about: Parameters<Maker>) => number = (
   chance,
@@ -161,8 +123,8 @@ const OPEN_ON = [1, 2, 3, 4, 5];
 
 /** One for each library in `fields/`, in the shape it reads. Any other shape shows nothing. */
 const MAKERS: Readonly<Record<string, Maker>> = {
-  text: (chance) => chance.pick(SHORT),
-  'long-text': (chance) => chance.pick(LONG),
+  text: (chance, _, { language }) => chance.pick(WORDS[language].short),
+  'long-text': (chance, _, { language }) => chance.pick(WORDS[language].long),
   number: (chance, attribute) => numberFor(chance, attribute),
   quantity: (chance) => chance.between(1, 20),
   percentage: (chance) => chance.between(2, 95),
@@ -193,16 +155,24 @@ const MAKERS: Readonly<Record<string, Maker>> = {
     count: chance.between(3, 240),
   }),
   'yes-or-no': (chance) => chance.happens(0.6),
-  'single-choice': (chance, attribute) =>
-    chance.pick(optionsOf(attribute, SHORT)),
-  'multiple-choice': (chance, attribute) =>
-    chance.some(optionsOf(attribute, TAGS), chance.between(1, 4)),
-  tags: (chance, attribute) =>
-    chance.some(optionsOf(attribute, TAGS), chance.between(1, 3)),
-  colour: (chance, attribute) => chance.pick(optionsOf(attribute, COLORS)),
+  'single-choice': (chance, attribute, { language }) =>
+    chance.pick(optionsOf(attribute, WORDS[language].short)),
+  'multiple-choice': (chance, attribute, { language }) =>
+    chance.some(
+      optionsOf(attribute, WORDS[language].tags),
+      chance.between(1, 4),
+    ),
+  tags: (chance, attribute, { language }) =>
+    chance.some(
+      optionsOf(attribute, WORDS[language].tags),
+      chance.between(1, 3),
+    ),
+  colour: (chance, attribute, { language }) =>
+    chance.pick(optionsOf(attribute, WORDS[language].colors)),
   size: (chance, attribute) =>
     chance.pick(optionsOf(attribute, ['XS', 'S', 'M', 'L', 'XL'])),
-  grade: (chance, attribute) => chance.pick(optionsOf(attribute, GRADES)),
+  grade: (chance, attribute, { language }) =>
+    chance.pick(optionsOf(attribute, WORDS[language].grades)),
   'energy-class': (chance, attribute) =>
     chance.pick(optionsOf(attribute, ['A', 'B', 'C', 'D', 'E'])),
   brand: (_, attribute, { brand }) => ({ name: brand }),
@@ -218,8 +188,8 @@ const MAKERS: Readonly<Record<string, Maker>> = {
     name: city.name,
     country: city.country,
   }),
-  address: (chance, _, { city }) => ({
-    street: streetName(chance.between(1, 90)),
+  address: (chance, _, { city, language }) => ({
+    street: streetName(chance.between(1, 90), language),
     postcode: city.postalCode,
     town: city.name,
     country: city.country,
@@ -268,16 +238,9 @@ const MAKERS: Readonly<Record<string, Maker>> = {
   }),
   audio: (_, { label }) => ({ url: '/demo/sample.wav', title: label }),
   'model-file': () => ({ name: 'bracket.stl', url: '/demo/bracket.stl' }),
-  certificate: (chance, attribute, { today }) =>
+  certificate: (chance, attribute, { today, language }) =>
     chance
-      .some(
-        optionsOf(attribute, [
-          'Checked by hand',
-          'Safe for children',
-          'Fair work',
-        ]),
-        1,
-      )
+      .some(optionsOf(attribute, WORDS[language].certificates), 1)
       .map((name) => ({
         name,
         issuer: 'Tarnwick Institute',
@@ -294,9 +257,10 @@ const MAKERS: Readonly<Record<string, Maker>> = {
     const from = chance.between(0, 10);
     return { from, to: from + chance.between(2, 8) };
   },
-  'material-mix': (chance, attribute, { motif }) => {
+  'material-mix': (chance, attribute, { motif, language }) => {
+    const { materials, fabrics } = WORDS[language];
     const [main, other] = chance.some(
-      optionsOf(attribute, MATERIALS[motif] ?? FABRICS),
+      optionsOf(attribute, materials[motif] ?? fabrics),
       2,
     );
     if (!other) return [{ name: main, share: 100 }];

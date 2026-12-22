@@ -28,6 +28,19 @@ describe(createDemoMapsSource, () => {
     expect(found[0].label).toContain('Eastmere');
   });
 
+  it('knows streets by the name they have in the market, whoever asks', async () => {
+    const source = setup({ market: 'hafen', language: 'de' });
+
+    const [found] = await source.findPlaces({
+      ...request,
+      market: 'hafen',
+      text: 'alter markt',
+      near: eastmere,
+    });
+
+    expect(found.label).toBe('Alter Markt, 1020 Eastmere');
+  });
+
   it('has no answer for a place that does not exist', async () => {
     expect(await setup().findPlaces({ ...request, text: 'Atlantis' })).toEqual(
       [],
@@ -63,10 +76,9 @@ describe(createDemoMapsSource, () => {
   });
 });
 
-function setup() {
-  const harbour = mergeConfiguration({ market: 'harbour' });
+function setup(market = { market: 'harbour', language: 'en' }) {
   return createDemoMapsSource(
-    harbour,
+    mergeConfiguration(market),
     createDemoConnection({ now: fixedClock().now }),
   );
 }

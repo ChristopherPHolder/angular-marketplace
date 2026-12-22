@@ -81,7 +81,7 @@ export function firstProducts({
       }),
       product_type: listing.type,
       name: listing.title,
-      body: `${listing.title} from our own shop, new and in its box.`,
+      body: listing.description,
       unit_price: toCents(listing.price),
       compare_at_price: optional(
         chance.happens(0.2)

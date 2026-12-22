@@ -26,6 +26,7 @@ const CLASSES = {
 export function findFeatures(
   text: string,
   [longitude, latitude]: readonly number[],
+  language: string,
 ): readonly PlaceFeature[] {
   const words = text
     .toLowerCase()
@@ -34,7 +35,7 @@ export function findFeatures(
   if (!words.length) return [];
   const found = [
     ...CITIES.map(cityFeature),
-    ...CITIES.flatMap(streetFeatures),
+    ...CITIES.flatMap((city) => streetFeatures(city, language)),
   ].filter(({ properties }) => {
     const own = properties.label.toLowerCase().split(/[\s,]+/);
     return words.every((word) => own.some((one) => one.startsWith(word)));
@@ -44,29 +45,27 @@ export function findFeatures(
   ).slice(0, MOST_ANSWERS);
 }
 
-export function featureAt([
-  longitude,
-  latitude,
-]: readonly number[]): readonly PlaceFeature[] {
+export function featureAt(
+  [longitude, latitude]: readonly number[],
+  language: string,
+): readonly PlaceFeature[] {
   const [city] = closestFirst(CITIES.map(cityFeature), [longitude, latitude]);
   if (distanceTo(city, [longitude, latitude]) > NEARBY) return [];
-  return closestFirst(CITIES.flatMap(streetFeatures), [
-    longitude,
-    latitude,
-  ]).slice(0, 1);
+  return closestFirst(
+    CITIES.flatMap((one) => streetFeatures(one, language)),
+    [longitude, latitude],
+  ).slice(0, 1);
 }
 
-export function groundIn([
-  west,
-  south,
-  east,
-  north,
-]: readonly number[]): readonly GroundFeature[] {
+export function groundIn(
+  [west, south, east, north]: readonly number[],
+  language: string,
+): readonly GroundFeature[] {
   const isFar = north - south > STREETS_UP_TO;
   return CITIES.filter((city) =>
     overlap(boundsOfCity(city), { west, south, east, north }),
   )
-    .flatMap(shapesOf)
+    .flatMap((city) => shapesOf(city, language))
     .filter(({ kind }) => !isFar || kind === 'district' || kind === 'water')
     .map(groundFeature);
 }
@@ -82,8 +81,8 @@ function cityFeature(city: City): PlaceFeature {
   };
 }
 
-const streetFeatures = (city: City) =>
-  streetsOf(city).map(
+const streetFeatures = (city: City, language: string) =>
+  streetsOf(city, language).map(
     ({ name, points }): PlaceFeature => ({
       type: 'Feature',
       id: `street.${city.name}.${name}`,

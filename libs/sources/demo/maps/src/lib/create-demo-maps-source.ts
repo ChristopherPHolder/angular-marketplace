@@ -26,7 +26,8 @@ export function createDemoMapsSource(
   market: MarketConfiguration,
   connection: DemoConnection,
 ): MapSource {
-  const { addresses } = connection.market(market).world;
+  // Streets are called what people there call them, whatever language somebody asks in.
+  const { addresses, language } = connection.market(market).world;
 
   return {
     async findPlaces({ text, near }) {
@@ -37,11 +38,11 @@ export function createDemoMapsSource(
       if (!words.length) return [];
       const known = [
         ...CITIES.map(cityPlace),
-        ...CITIES.flatMap(streetPlaces),
+        ...CITIES.flatMap((city) => streetPlaces(city, language)),
         ...addresses.map(({ id, street, city }) => ({
           id,
           label: `${street}, ${city.postalCode} ${city.name}`,
-          coordinates: onStreet(street, city),
+          coordinates: onStreet(street, city, language),
         })),
       ];
       const found = known.filter(({ label }) => {
@@ -67,7 +68,11 @@ export function createDemoMapsSource(
       if (distanceBetween(city.coordinates, coordinates) > NEARBY)
         return undefined;
       return {
-        ...closest(streetPlaces(city), (one) => one.coordinates, coordinates),
+        ...closest(
+          streetPlaces(city, language),
+          (one) => one.coordinates,
+          coordinates,
+        ),
         coordinates,
       };
     },
@@ -75,7 +80,7 @@ export function createDemoMapsSource(
     async shapesIn({ bounds }) {
       const isFar = bounds.north - bounds.south > STREETS_UP_TO;
       return CITIES.filter((city) => overlap(boundsOfCity(city), bounds))
-        .flatMap(shapesOf)
+        .flatMap((city) => shapesOf(city, language))
         .filter(
           ({ kind }: MapShape) =>
             !isFar || kind === 'district' || kind === 'water',
@@ -91,17 +96,19 @@ const cityPlace = (city: City): FoundPlace => ({
   bounds: boundsOfCity(city),
 });
 
-const streetPlaces = (city: City): readonly FoundPlace[] =>
-  streetsOf(city).map(({ name, points }) => ({
+const streetPlaces = (city: City, language: string): readonly FoundPlace[] =>
+  streetsOf(city, language).map(({ name, points }) => ({
     id: `street:${city.name}:${name}`,
     label: `${name}, ${city.postalCode} ${city.name}`,
     coordinates: points[1],
   }));
 
 /** Low numbers are at the start of a street, high ones at the end. */
-function onStreet(address: string, city: City): Coordinates {
-  const [, number, name] = /^(\d+) (.+)$/.exec(address) ?? [];
-  const points = streetsOf(city).find((street) => street.name === name)?.points;
+function onStreet(address: string, city: City, language: string): Coordinates {
+  const [number] = /\d+/.exec(address) ?? [];
+  const points = streetsOf(city, language).find(({ name }) =>
+    address.includes(name),
+  )?.points;
   return (
     points?.[Math.min(3, Math.floor(Number(number) / 25))] ?? city.coordinates
   );
