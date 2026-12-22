@@ -1,7 +1,7 @@
 /**
  * What is special about each kind of thing in the demo.
  *
- *   make      TypeScript that returns the items of the first day. Knows `demo`, `chance` and
+ *   make      TypeScript that returns the items of the first day. Knows `demo` as it was then, `chance` and
  *             `count(length, (number) => item)`. Leaves out the names of what is referred to
  *             and everything in `settle`.
  *   begin     what a new one starts with, for the fields nobody fills in. Zero, no, now and an

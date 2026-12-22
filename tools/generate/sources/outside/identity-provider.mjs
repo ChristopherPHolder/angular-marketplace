@@ -82,7 +82,7 @@ export interface Tokens {
       sub: id,
       name,
       email,
-      ...(shelf.book.world.people.some((one) => one.id === \`demo:\${id}\`) && { external_id: \`demo:\${id}\` }),
+      ...(shelf.books('users').world.people.some((one) => one.id === \`demo:\${id}\`) && { external_id: \`demo:\${id}\` }),
       ...(known && { permissions: known.permissions, org_name: known.organization, seller_id: known.sellerId }),
     });
     if (!form.get('scope')?.includes('offline_access')) return Response.json({ id_token });

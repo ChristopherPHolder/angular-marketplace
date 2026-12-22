@@ -126,6 +126,11 @@ async function refuse(what: string): Promise<never> {
     const field = written.find((one) => one.ours === key);
     return field && ['text', 'long-text'].includes(field.kind) && typeof value === 'string';
   });
+  /** What they fill in themselves with the moment somebody makes one. */
+  const dated = fields.find(
+    ({ ours: name, kind, system: isTheirs, optional }) =>
+      kind === 'date' && isTheirs && !optional && (resource.fresh?.[name] ?? 'at(0)') === 'at(0)',
+  );
   /** What our own test data needs besides, where they don't know it. */
   const added = (all) => (all.length ? `{ ...ours, ${all.map(({ ours: key }) => `${key}: ${unknown[key]}`).join(', ')} }` : 'ours');
   const spec = `import { mergeConfiguration } from '@marketplace/core/configuration/util';
@@ -191,6 +196,20 @@ ${
 `
     : ''
 }${
+  canMake && dated
+    ? `
+  it('dates a new one today, however long the server runs already', async () => {
+    const clock = fixedClock();
+    const source = setup(clock.now);
+    clock.advance({ days: 3 });
+
+    const { ${dated.ours} } = await source.create(${literal(draftOf(ours, written, missing, unknown))});
+
+    expect(${dated.ours}).toBe('2026-03-12T${['day', 'dotted'].includes(dated.format) ? '00' : '12'}:00:00.000Z');
+  });
+`
+    : ''
+}${
   canChange && change
     ? `
   it('changes one thing and keeps the rest', async () => {
@@ -227,14 +246,14 @@ ${
     : ''
 }});
 
-function setup() {
+function setup(${canMake && dated ? 'now = fixedClock().now' : ''}) {
   const harbour = mergeConfiguration({
     market: 'harbour',
     catalog: {
       bicycle: { label: 'Bicycle', attributes: [{ name: 'gears', label: 'Gears', type: 'number', required: true }] },
     },
   });
-  return ${make}(harbour, create${pascal(source)}Connection({ now: fixedClock().now }));
+  return ${make}(harbour, create${pascal(source)}Connection({ now${canMake && dated ? '' : ': fixedClock().now'} }));
 }
 `;
   return {

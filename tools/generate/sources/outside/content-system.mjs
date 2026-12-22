@@ -97,7 +97,7 @@ const tell = (data: unknown) => Response.json({ data });`,
     if (action === 'create') {
       let number = rows.size + 1;
       while (rows.has(kind.prefix + number)) number++;
-      const made = kind.fresh(fields, kind.prefix + number, shelf.book);
+      const made = kind.fresh(fields, kind.prefix + number, shelf.books(type, this.now()));
       rows.set(made.id, made);
       return tell(made);
     }
