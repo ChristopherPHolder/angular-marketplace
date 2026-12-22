@@ -1,0 +1,35 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  min-inline-size: 0;
+}
+
+.sign {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: calc(var(--space) * 11);
+  aspect-ratio: 1;
+  border-radius: var(--sign-radius, var(--radius));
+  background: var(--sign, var(--color-primary));
+  color: var(--on-sign, var(--color-on-primary));
+  font-family: var(--sign-font, var(--font-heading));
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.words {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+  line-height: 1.35;
+
+  > span {
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,32 @@
+<p role="status">
+  @if (problem()) {
+    <strong>{{ problem() ?? '' | text }}</strong>
+  } @else if (unsaved()) {
+    {{ 'Only you see this so far' | text }}
+  } @else if (waiting()) {
+    {{ 'Saved as a draft.' | text }}
+    <a coreMarketLink="studio/publishing">{{
+      'Look at it and publish' | text
+    }}</a>
+  } @else {
+    {{ 'This is what everybody sees' | text }}
+  }
+</p>
+<button
+  dsButton
+  type="button"
+  variant="ghost"
+  [disabled]="!unsaved() || busy()"
+  (click)="undone.emit()"
+>
+  {{ 'Undo' | text }}
+</button>
+<button
+  dsButton
+  type="button"
+  [disabled]="!unsaved()"
+  [loading]="busy()"
+  (click)="saved.emit()"
+>
+  {{ 'Save the draft' | text }}
+</button>
