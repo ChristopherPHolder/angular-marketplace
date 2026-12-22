@@ -1,0 +1,96 @@
+// @vitest-environment node
+import { SearchRequest, SearchSource } from '@marketplace/core/search/contract';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { createTestServer } from '../testing/create-test-server';
+
+const SNEAKERS = '/api/markets/sneakers';
+const items = {
+  listing: [
+    listingMother.build({ id: 'demo:1', title: 'Red', status: 'live' }),
+    listingMother.build({ id: 'demo:2', title: 'Blue', status: 'live' }),
+    listingMother.build({ id: 'demo:3', title: 'Secret', status: 'draft' }),
+  ],
+};
+
+describe('searchRoutes', () => {
+  it('shows what the index found, in its order', async () => {
+    const { visitor } = await setUp(['demo:2', 'demo:1']);
+
+    const { items, total } = (await visitor.get(`${SNEAKERS}/search`)).json();
+
+    expect(items.map(({ title }: { title: string }) => title)).toEqual([
+      'Blue',
+      'Red',
+    ]);
+    expect(total).toBe(2);
+  });
+
+  it('leaves out what is gone, or was never public', async () => {
+    const { visitor } = await setUp(['demo:3', 'demo:9', 'demo:1']);
+
+    const { items } = (await visitor.get(`${SNEAKERS}/search`)).json();
+
+    expect(items.map(({ id }: { id: string }) => id)).toEqual(['demo:1']);
+  });
+
+  it('hands over the whole question', async () => {
+    const { visitor, index } = await setUp([]);
+
+    await visitor.get(
+      `${SNEAKERS}/search?q=run&f.size=2..4&sort=-price&page=999999`,
+    );
+
+    expect(index.asked).toMatchObject({
+      market: 'sneakers',
+      text: 'run',
+      filters: { size: { min: 2, max: 4 } },
+      sort: '-price',
+      page: 500,
+      pageSize: 24,
+    });
+  });
+
+  it('suggests something once there is a letter', async () => {
+    const { visitor } = await setUp([]);
+
+    const nothing = await visitor.get(`${SNEAKERS}/suggestions?text=%20`);
+    const some = await visitor.get(`${SNEAKERS}/suggestions?text=ru`);
+
+    expect(nothing.json()).toEqual([]);
+    expect(some.json()).toEqual(['ru shoes']);
+  });
+
+  it('says so when the market has no index', async () => {
+    const server = await createTestServer({ items });
+
+    const answer = await server.visitor().get(`${SNEAKERS}/search`);
+
+    expect(answer.statusCode).toBe(503);
+  });
+
+  async function setUp(found: readonly string[]) {
+    const index = new IndexFake(found);
+    const server = await createTestServer({
+      items,
+      services: { search: index },
+    });
+    return { visitor: server.visitor(), index };
+  }
+});
+
+/** Finds the same, whatever somebody looks for. */
+class IndexFake implements SearchSource {
+  asked: SearchRequest | undefined;
+
+  constructor(private readonly found: readonly string[]) {}
+
+  async search(request: SearchRequest) {
+    this.asked = request;
+    const { found } = this;
+    return { items: found, total: found.length, pageSize: 24, facets: [] };
+  }
+
+  async suggest({ text }: { text: string }) {
+    return [`${text} shoes`];
+  }
+}
