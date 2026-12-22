@@ -14,7 +14,7 @@
   pointer-events: none;
 }
 
-:host(:is(.bottom, .bottom-end)) {
+:host(:is(.bottom, .bottom-end, .corner)) {
   inset-block-end: calc(var(--_edge) + env(safe-area-inset-bottom));
 }
 
@@ -23,6 +23,14 @@
   flex-direction: column-reverse;
 }
 
-:host(:is(.top-end, .bottom-end)) {
+:host(:is(.top-end, .bottom-end, .corner)) {
   margin-inline-end: 0;
+}
+
+@media (width < 768px) {
+  :host(.corner) {
+    inset-block: calc(var(--_edge) / 2 + env(safe-area-inset-top)) auto;
+    flex-direction: column-reverse;
+    margin-inline-end: auto;
+  }
 }

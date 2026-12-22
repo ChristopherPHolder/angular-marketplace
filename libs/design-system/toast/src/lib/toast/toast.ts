@@ -39,12 +39,21 @@ export class Toast {
   protected readonly hovered = signal(false);
   protected readonly focused = signal(false);
 
+  private timeShown = 0;
+
   constructor() {
     afterRenderEffect((onCleanup) => {
       const duration = this.duration();
       if (!duration || this.hovered() || this.focused()) return;
-      const timer = setTimeout(() => this.dismissed.emit(), duration);
-      onCleanup(() => clearTimeout(timer));
+      const since = Date.now();
+      const timer = setTimeout(
+        () => this.dismissed.emit(),
+        duration - this.timeShown,
+      );
+      onCleanup(() => {
+        clearTimeout(timer);
+        this.timeShown += Date.now() - since;
+      });
     });
   }
 }
