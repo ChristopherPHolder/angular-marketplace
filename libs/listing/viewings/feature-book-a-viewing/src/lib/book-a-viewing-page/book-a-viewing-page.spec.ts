@@ -35,9 +35,9 @@ describe(BookAViewingPage, () => {
       await screen.findByRole('button', { name: 'Ask for this time' }),
     );
 
-    await expect
-      .poll(() => document.querySelectorAll('[aria-invalid="true"]').length)
-      .toBeGreaterThan(0);
+    expect((await screen.findAllByText('Fill this in')).length).toBeGreaterThan(
+      0,
+    );
     expect(TestBed.inject(BookingRepositoryFake).getBookings()).toEqual([]);
   });
 
