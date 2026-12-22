@@ -1,0 +1,34 @@
+<core-page-layout
+  page="insights/visibility/listing-visibility"
+  [context]="{ metricId: id() }"
+>
+  <ng-template coreSlot="main">
+    @if (metric.hasValue()) {
+      @let shown = metric.value();
+      <insights-listing-visibility-page-header [metric]="shown">
+        <core-actions-menu
+          [actions]="actions"
+          [params]="{ metricId: shown.id }"
+        />
+      </insights-listing-visibility-page-header>
+
+      <div class="columns">
+        <div>
+          <insights-listing-visibility-page-main-section [metric]="shown" />
+          <section>
+            <h2>{{ 'What happened when' | text }}</h2>
+            <core-moments [moments]="moments()" />
+          </section>
+        </div>
+        <aside>
+          <insights-listing-visibility-page-summary [metric]="shown" />
+        </aside>
+      </div>
+      <insights-listing-visibility-page-related-section [items]="others()" />
+    } @else if (metric.error()) {
+      <core-load-failure [error]="metric.error()" (retry)="metric.reload()" />
+    } @else {
+      <insights-listing-visibility-page-skeleton />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,31 @@
+<core-page-layout page="insights/visibility/visibility">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Visibility"
+      intro="How often your listings turn up, and where."
+    >
+      <core-date-range-picker [(range)]="range" />
+    </core-page-heading>
+    <insights-visibility-page-figures
+      [figures]="figures()"
+      [(chosen)]="chosen"
+    />
+    @if (failed()) {
+      <core-error-message message="We couldn’t count this" (retry)="reload()" />
+    } @else if (report(); as shown) {
+      <insights-visibility-page-main-section
+        [label]="chosenOne().label"
+        [report]="shown"
+        [format]="chosenOne().format"
+      />
+      <insights-visibility-page-related-section
+        [parts]="parts.hasValue() ? parts.value() : []"
+        [format]="firstFormat"
+      />
+    } @else {
+      <ds-skeleton-group [label]="'Loading' | text">
+        <ds-skeleton shape="block" height="18rem" />
+      </ds-skeleton-group>
+    }
+  </ng-template>
+</core-page-layout>
