@@ -60,6 +60,9 @@ import { createShippingProviderQuoteSource } from '@marketplace/sources/shipping
 import { createFinanceProviderQuoteSource } from '@marketplace/sources/finance-provider/quote';
 import { createFinanceProviderPayoutSource } from '@marketplace/sources/finance-provider/payout';
 import { createSearchEngineSearchSource } from '@marketplace/sources/search-engine/search';
+import { createIdentityProviderUserSource } from '@marketplace/sources/identity-provider/user';
+import { createIdentityProviderAuthenticationSource } from '@marketplace/sources/identity-provider/authentication';
+import { createMessageProviderNotificationsSource } from '@marketplace/sources/message-provider/notifications';
 import { createContentSystemGuideSource } from '@marketplace/sources/content-system/guide';
 import { createContentSystemCollectionSource } from '@marketplace/sources/content-system/collection';
 import { createContentSystemLocalizationSource } from '@marketplace/sources/content-system/localization';
@@ -76,6 +79,8 @@ import { createPaymentProviderConnection } from '@marketplace/sources/payment-pr
 import { createShippingProviderConnection } from '@marketplace/sources/shipping-provider/connection';
 import { createFinanceProviderConnection } from '@marketplace/sources/finance-provider/connection';
 import { createSearchEngineConnection } from '@marketplace/sources/search-engine/connection';
+import { createIdentityProviderConnection } from '@marketplace/sources/identity-provider/connection';
+import { createMessageProviderConnection } from '@marketplace/sources/message-provider/connection';
 import { createContentSystemConnection } from '@marketplace/sources/content-system/connection';
 import { createReviewProviderConnection } from '@marketplace/sources/review-provider/connection';
 import { createSupportToolConnection } from '@marketplace/sources/support-tool/connection';
@@ -271,6 +276,21 @@ export const sources: readonly PlannedSource[] = [
     create: createSearchEngineSearchSource,
   },
   {
+    source: 'identity-provider',
+    kind: 'user',
+    create: createIdentityProviderUserSource,
+  },
+  {
+    source: 'identity-provider',
+    kind: 'authentication',
+    create: createIdentityProviderAuthenticationSource,
+  },
+  {
+    source: 'message-provider',
+    kind: 'notifications',
+    create: createMessageProviderNotificationsSource,
+  },
+  {
     source: 'content-system',
     kind: 'guide',
     create: createContentSystemGuideSource,
@@ -318,6 +338,8 @@ export const connections: Readonly<Record<string, () => unknown>> = {
   'shipping-provider': createShippingProviderConnection,
   'finance-provider': createFinanceProviderConnection,
   'search-engine': createSearchEngineConnection,
+  'identity-provider': createIdentityProviderConnection,
+  'message-provider': createMessageProviderConnection,
   'content-system': createContentSystemConnection,
   'review-provider': createReviewProviderConnection,
   'support-tool': createSupportToolConnection,
