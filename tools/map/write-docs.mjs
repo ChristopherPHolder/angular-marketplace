@@ -1,7 +1,7 @@
 // Checks the map and writes docs/map.md and docs/connections.md from it.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { format, resolveConfig } from 'prettier';
-import { findProblems, map, planLibraries } from './libraries.mjs';
+import { accessTo, findProblems, map, planLibraries } from './libraries.mjs';
 
 const libraries = planLibraries();
 const problems = findProblems(libraries);
@@ -314,14 +314,9 @@ const GROUPS = {
   live: 'Keeps people informed',
   base: 'Everything relies on',
 };
-const corePage = readFileSync('docs/core.md', 'utf8');
-const [before, after] = [
-  corePage.split('<!-- map -->')[0],
-  corePage.split('<!-- /map -->')[1],
-];
-await write(
+await writeSection(
   'docs/core.md',
-  `${before}<!-- map -->
+  `
 
 ${chart(`
 flowchart TB
@@ -340,8 +335,30 @@ ${Object.entries(GROUPS)
 | Mechanism | What it does |
 | --- | --- |
 ${map.core.map(({ name, purpose }) => `| \`${name}\` | ${purpose} |`).join('\n')}
+`,
+);
 
-<!-- /map -->${after}`,
+const opens = (area, access) =>
+  area.domains
+    .filter((domain) => accessTo(area, domain) === access)
+    .map(({ name, signedInPages }) =>
+      signedInPages && access === 'anyone'
+        ? `${name} (except ${signedInPages.join(', ')})`
+        : name,
+    )
+    .join(', ');
+await writeSection(
+  'docs/access.md',
+  `
+| Area | Anyone | Signed in | With permission |
+| --- | --- | --- | --- |
+${map.areas
+  .map(
+    (area) =>
+      `| \`${area.name}\` | ${['anyone', 'signed-in', 'permission'].map((access) => opens(area, access)).join(' | ')} |`,
+  )
+  .join('\n')}
+`,
 );
 
 console.log(
@@ -396,4 +413,12 @@ function countDependants(path) {
 async function write(file, text) {
   const options = await resolveConfig(file, { editorconfig: true });
   writeFileSync(file, await format(text, { ...options, filepath: file }));
+}
+
+/** Replaces the part of a handwritten page between the two map comments. */
+async function writeSection(file, text) {
+  const page = readFileSync(file, 'utf8');
+  const [before] = page.split('<!-- map -->');
+  const [, after] = page.split('<!-- /map -->');
+  await write(file, `${before}<!-- map -->\n${text}\n<!-- /map -->${after}`);
 }

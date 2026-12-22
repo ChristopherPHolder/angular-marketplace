@@ -8,7 +8,7 @@ const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 /** The kinds of library each kind may import. `import()` counts too. */
 const ALLOWED_TYPES = {
-  shell: ['feature'],
+  shell: ['feature', 'data-access'],
   feature: ['ui', 'data-access', 'util'],
   widget: ['ui', 'data-access', 'util'],
   ui: ['ui', 'util'],
@@ -16,6 +16,7 @@ const ALLOWED_TYPES = {
   testing: ['data-access', 'util'],
   util: ['util'],
 };
+const ACCESS = ['anyone', 'signed-in', 'permission'];
 const LAYERS = ['area', 'entities', 'core', 'design-system', 'shared'];
 
 /** Every planned library, with the ones it imports. */
@@ -80,7 +81,14 @@ export function planLibraries() {
         );
       const pages = domain.pages.map((page) => at(`feature-${slug(page)}`));
 
-      if (pages.length) add(at('feature-shell'), 'area', 'shell', pages);
+      if (pages.length) {
+        const guarded =
+          accessTo(area, domain) !== 'anyone' || domain.signedInPages;
+        add(at('feature-shell'), 'area', 'shell', [
+          ...pages,
+          ...(guarded ? [core('permissions', 'data-access')] : []),
+        ]);
+      }
       for (const page of pages) {
         add(page, 'area', 'feature', [
           at('ui'),
@@ -105,7 +113,9 @@ export function planLibraries() {
         ...entities('data-access'),
         ...domain.uses.map((used) => `${area.name}/${used}/data-access`),
         core('api', 'data-access'),
-        ...area.core.map((name) => core(name, 'data-access')),
+        ...[...area.core, ...(domain.core ?? [])].map((name) =>
+          core(name, 'data-access'),
+        ),
         ...(sends('topic', 'from') || sends('topic', 'to')
           ? [core('notifications', 'data-access')]
           : []),
@@ -118,6 +128,11 @@ export function planLibraries() {
     }
   }
   return libraries;
+}
+
+/** Who can open a domain's pages: its own setting, or its area's. */
+export function accessTo(area, domain) {
+  return domain.access ?? area.access;
 }
 
 /** Everything wrong with the plan, as readable sentences. */
@@ -133,6 +148,17 @@ export function findProblems(libraries) {
       if (LAYERS.indexOf(other.layer) < LAYERS.indexOf(layer)) {
         problems.push(`${path} imports ${target} from a layer above`);
       }
+      const [folder, mechanism] = target.split('/');
+      const { onlyUsedBy } =
+        (folder === 'core' && find(map.core, mechanism)) || {};
+      if (
+        onlyUsedBy &&
+        ![...onlyUsedBy, `core/${mechanism}`].some((allowed) =>
+          path.startsWith(`${allowed}/`),
+        )
+      ) {
+        problems.push(`${path} may not import ${target}`);
+      }
       if (layer === 'area' && other.layer === 'area') {
         if (path.split('/')[0] !== target.split('/')[0]) {
           problems.push(`${path} imports ${target} from another area`);
@@ -143,6 +169,20 @@ export function findProblems(libraries) {
         !(type === 'testing' && other.type === 'testing')
       ) {
         problems.push(`${path} (${type}) may not import ${target}`);
+      }
+    }
+  }
+
+  for (const area of map.areas) {
+    for (const domain of area.domains) {
+      const name = `${area.name}/${domain.name}`;
+      if (!ACCESS.includes(accessTo(area, domain))) {
+        problems.push(`${name} doesn't say who can open it`);
+      }
+      for (const page of domain.signedInPages ?? []) {
+        if (!domain.pages.includes(page)) {
+          problems.push(`${name} has no page "${page}"`);
+        }
       }
     }
   }
