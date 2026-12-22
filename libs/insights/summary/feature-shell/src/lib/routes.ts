@@ -18,7 +18,7 @@ export const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        title: 'Insights home',
+        title: 'How your shop is doing',
         resolve: { page: pageLayout('insights/summary/insights-home') },
         loadComponent: async () =>
           (await import('@marketplace/insights/summary/feature-insights-home'))
