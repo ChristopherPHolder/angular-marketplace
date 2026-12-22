@@ -30,6 +30,18 @@ At today's size this is faster from cold. Nx also [says](https://nx.dev/docs/kb/
 2. The `watch-libs` target runs next to the server. When you edit a library, it rebuilds that library and the ones that depend on it.
 3. The server sees the new output and reloads the page.
 
+```mermaid
+sequenceDiagram
+  actor You
+  participant Watch as watch-libs
+  participant Dist as dist/libs
+  participant Serve as Dev server
+  You->>Watch: edit boats/ui
+  Watch->>Dist: rebuild boats/ui and what depends on it
+  Dist-->>Serve: files changed
+  Serve-->>You: page reloads
+```
+
 Two settings hold this together:
 
 - `apps/marketplace/tsconfig.app.incremental.json` points `@marketplace/*` at `dist/libs`.

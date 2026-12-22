@@ -8,7 +8,7 @@ Code follows the [Angular style guide](https://angular.dev/style-guide). The rea
 
 ## Domains
 
-These exist today. The [domain map](domains.md) has the ones we plan to add.
+These exist today. [The map](map.md) shows the plan that replaces them.
 
 | Domain        | Holds                                      | May use                      |
 | ------------- | ------------------------------------------ | ---------------------------- |
@@ -24,6 +24,15 @@ These exist today. The [domain map](domains.md) has the ones we plan to add.
 `payments` doesn't know what it sells. A marketplace passes it a `BagItem`, so adding a third marketplace changes nothing in `payments`.
 
 ## Library types
+
+```mermaid
+flowchart TB
+  app --> shell
+  shell -. "import()" .-> feature
+  feature --> ui & data-access
+  ui --> util
+  data-access --> util
+```
 
 | Type          | Holds                                                 | May use                                |
 | ------------- | ----------------------------------------------------- | -------------------------------------- |
