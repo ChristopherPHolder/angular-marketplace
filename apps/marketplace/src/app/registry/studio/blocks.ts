@@ -2132,7 +2132,6 @@ export const blocks: Blocks = {
     { value: 'barcode', label: 'Barcode' },
     { value: 'composition', label: 'Composition' },
     { value: 'table', label: 'Table' },
-    { value: 'opening-hours', label: 'Opening hours' },
     { value: 'model-file', label: 'Model file' },
     { value: 'person', label: 'Person' },
     { value: 'company', label: 'Company' },

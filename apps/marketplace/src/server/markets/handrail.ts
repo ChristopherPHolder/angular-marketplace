@@ -70,7 +70,8 @@ export const handrail: MarketDefinition = {
           attribute('response', 'Answers within', 'duration', {
             group: 'Working together',
           }),
-          attribute('hours', 'Working hours', 'opening-hours', {
+          attribute('hours', 'Working hours', 'schedule', {
+            settings: { opening: true },
             group: 'Working together',
           }),
           attribute('from', 'Free from', 'date', {

@@ -1351,9 +1351,6 @@
       "@marketplace/fields/nutrition-table": [
         "./libs/fields/nutrition-table/src/index.ts"
       ],
-      "@marketplace/fields/opening-hours": [
-        "./libs/fields/opening-hours/src/index.ts"
-      ],
       "@marketplace/fields/person": ["./libs/fields/person/src/index.ts"],
       "@marketplace/fields/phone-number": [
         "./libs/fields/phone-number/src/index.ts"

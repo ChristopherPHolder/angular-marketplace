@@ -88,9 +88,9 @@ const SHAPES: readonly (readonly [
   ['date-range', {}, { from: day, to: day }],
   ['time', {}, clock],
   [
-    'opening-hours',
-    {},
-    expect.arrayContaining([{ weekday: 1, opens: '09:00', closes: '18:00' }]),
+    'schedule',
+    { settings: { opening: true } },
+    expect.arrayContaining([{ weekday: 1, starts: '09:00', ends: '18:00' }]),
   ],
   [
     'schedule',

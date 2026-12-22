@@ -1,35 +1,21 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
+import {
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  output,
+} from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Switch } from '@marketplace/design-system/switch';
+import { showsOpening } from '../schedule';
 
 /** Schedule in the studio, where a market sets up its catalog. */
 @Component({
   selector: 'field-schedule-settings',
   imports: [Switch, TextPipe],
-  template: `
-    <ds-switch
-      labelFirst
-      [checked]="settings().required ?? false"
-      (checkedChange)="change({ required: $event })"
-    >
-      {{ 'Sellers have to fill it in' | text }}
-    </ds-switch>
-    <ds-switch
-      labelFirst
-      [checked]="settings().onCard ?? false"
-      (checkedChange)="change({ onCard: $event })"
-    >
-      {{ 'Show it on cards' | text }}
-    </ds-switch>
-    <ds-switch
-      labelFirst
-      [checked]="!!settings().filter"
-      (checkedChange)="change({ filter: $event ? 'list' : undefined })"
-    >
-      {{ 'Let people filter by it' | text }}
-    </ds-switch>
-  `,
+  templateUrl: './schedule-settings.html',
   styles: `
     :host {
       display: grid;
@@ -51,9 +37,18 @@ export class ScheduleSettings {
     ...this.value(),
   }));
 
+  protected readonly isOpening = computed(() =>
+    showsOpening(this.settings().settings),
+  );
+
   protected change(changes: Partial<AttributeDefinition>): void {
     this.settings.update((settings) => ({ ...settings, ...changes }));
     this.valueChange.emit(this.settings());
+  }
+
+  /** For what only this type of field knows. */
+  protected setOwn(changes: Options): void {
+    this.change({ settings: { ...this.settings().settings, ...changes } });
   }
 }
 

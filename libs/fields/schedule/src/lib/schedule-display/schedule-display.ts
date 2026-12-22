@@ -2,37 +2,15 @@ import { Component, computed, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { ClockPipe } from '../clock-pipe';
-import { ScheduleEntry, byDay, readSchedule } from '../schedule';
+import { OpeningWeek } from '../opening-week/opening-week';
+import { ScheduleEntry, byDay, readSchedule, showsOpening } from '../schedule';
 import { WeekdayPipe } from '../weekday-pipe';
 
-/** On the page of a listing: what takes place, day by day. */
+/** On the page of a listing: what takes place, day by day, or the whole week with its opening hours. */
 @Component({
   selector: 'field-schedule-display',
-  imports: [ClockPipe, TextPipe, WeekdayPipe],
-  template: `
-    @if (value()) {
-      <dl>
-        @for (day of days(); track day.weekday) {
-          <div>
-            <dt>{{ day.weekday | weekday }}</dt>
-            @for (entry of day.entries; track $index) {
-              <dd>
-                <span class="time">
-                  {{ entry.starts | clock }}
-                  @if (entry.ends; as ends) {
-                    – {{ ends | clock }}
-                  }
-                </span>
-                @if (entry.title; as title) {
-                  <span>{{ title | text }}</span>
-                }
-              </dd>
-            }
-          </div>
-        }
-      </dl>
-    }
-  `,
+  imports: [ClockPipe, OpeningWeek, TextPipe, WeekdayPipe],
+  templateUrl: './schedule-display.html',
   styles: `
     dl {
       display: grid;
@@ -66,5 +44,8 @@ export class ScheduleDisplay {
     { transform: readSchedule },
   );
 
+  protected readonly isOpening = computed(() =>
+    showsOpening(this.attribute().settings),
+  );
   protected readonly days = computed(() => byDay(this.value() ?? []));
 }

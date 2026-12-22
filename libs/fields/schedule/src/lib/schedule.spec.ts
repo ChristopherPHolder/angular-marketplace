@@ -1,6 +1,6 @@
 import { Type, inputBinding, outputBinding, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { screen } from '@testing-library/dom';
+import { fireEvent, screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { ScheduleDisplay } from './schedule-display/schedule-display';
@@ -18,6 +18,17 @@ const attribute: AttributeDefinition = {
 };
 
 describe('fields/schedule', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({
+      now: new Date('2026-03-10T12:00:00Z'),
+      toFake: ['Date'],
+    });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it.each([
     [
       [
@@ -26,9 +37,19 @@ describe('fields/schedule', () => {
         { weekday: 1, starts: '17:30', title: 'Beginners' },
       ],
       'Monday 5:30 PM Beginners 7:00 PM – 8:30 PM AdvancedWednesday 6:00 PM',
+      {},
     ],
-  ])('writes %j as %j', async (value, text) => {
-    const { read } = show(ScheduleDisplay, value);
+    [
+      [
+        { weekday: 1, opens: '13:00', closes: '18:00' },
+        { weekday: 1, opens: '09:00', closes: '12:00' },
+        { weekday: 6, starts: '00:00', ends: '24:00' },
+      ],
+      'Schedule Monday 9:00 AM – 12:00 PM 1:00 PM – 6:00 PM TuesdayClosedWednesdayClosedThursdayClosedFridayClosedSaturday Open all day SundayClosed',
+      { settings: { opening: true } },
+    ],
+  ])('writes %j as %j', async (value, text, changes) => {
+    const { read } = show(ScheduleDisplay, value, changes);
 
     await expect.poll(read).toBe(text);
   });
@@ -38,6 +59,7 @@ describe('fields/schedule', () => {
     ['Mondays'],
     [[{ weekday: 0, starts: '18:00' }]],
     [[{ weekday: 1 }]],
+    [[{ weekday: 1, opens: '9', closes: '12' }]],
     [null],
   ])('shows nothing instead of %j', async (wrong) => {
     const { read, value } = show(ScheduleDisplay, [
@@ -60,11 +82,19 @@ describe('fields/schedule', () => {
     [
       'card label',
       ScheduleCardLabel,
+      [1, 2, 3, 6].map((weekday) => ({ weekday, starts: '09:00' })),
+      'Mon–Wed, Sat',
+      { settings: { opening: true } },
+    ],
+    [
+      'card label',
+      ScheduleCardLabel,
       [
         { weekday: 1, starts: '18:00' },
         { weekday: 3, starts: '18:00' },
       ],
       'Mon, Wed',
+      {},
     ],
     [
       'table cell',
@@ -74,6 +104,7 @@ describe('fields/schedule', () => {
         { weekday: 1, starts: '20:00' },
       ],
       'Mon',
+      {},
     ],
     [
       'comparison cell',
@@ -83,11 +114,12 @@ describe('fields/schedule', () => {
         { weekday: 7, starts: '18:00' },
       ],
       'Sat, Sun',
+      {},
     ],
   ])(
     'fits into a %s, and leaves it empty without a value',
-    async (_, component, start, text) => {
-      const { read, value } = show(component, start);
+    async (_, component, start, text, changes) => {
+      const { read, value } = show(component, start, changes);
       await expect.poll(read).toBe(text);
 
       value.set({ unexpected: true });
@@ -95,6 +127,59 @@ describe('fields/schedule', () => {
       await expect.poll(read).toBe('');
     },
   );
+
+  it('points out the current day', async () => {
+    show(ScheduleDisplay, [{ weekday: 2, starts: '09:00', ends: '12:00' }], {
+      settings: { opening: true },
+    });
+
+    await expect
+      .poll(() => screen.queryByRole('row', { current: 'date' })?.textContent)
+      .toContain('Tuesday');
+  });
+
+  it('fills the week from what Monday looks like', async () => {
+    const changed = edit(ScheduleFormInput, undefined, {
+      settings: { opening: true },
+    });
+
+    await userEvent.click(
+      await screen.findByRole('switch', { name: 'Monday' }),
+    );
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Add a break' }),
+    );
+    expect(changed).toHaveBeenLastCalledWith([
+      { weekday: 1, starts: '09:00', ends: '12:00' },
+      { weekday: 1, starts: '13:00', ends: '18:00' },
+    ]);
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'The same until Friday' }),
+    );
+
+    expect(changed.mock.lastCall?.[0]).toHaveLength(10);
+    await expect
+      .poll(() => screen.getAllByRole('switch', { checked: true }).length)
+      .toBe(5);
+  });
+
+  it('finds times that overlap', async () => {
+    edit(
+      ScheduleFormInput,
+      [
+        { weekday: 1, starts: '09:00', ends: '12:00' },
+        { weekday: 1, starts: '13:00', ends: '18:00' },
+      ],
+      { settings: { opening: true } },
+    );
+    const monday = await screen.findByRole('group', { name: 'Monday' });
+    const [closes] = await within(monday).findAllByLabelText('Closes');
+    expect(screen.queryByRole('alert')).toBeNull();
+
+    fireEvent.input(closes, { target: { value: '14:00' } });
+
+    await screen.findByRole('alert');
+  });
 
   it('adds the next time at the same hour a day later', async () => {
     const changed = edit(ScheduleFormInput, [
@@ -138,18 +223,16 @@ describe('fields/schedule', () => {
     expect(changed).toHaveBeenLastCalledWith(undefined);
   });
 
-  it('sets up how the attribute is used', async () => {
+  it('lets the market ask for opening hours', async () => {
     const changed = edit(ScheduleSettings);
 
     await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
+      await screen.findByLabelText('These are opening hours'),
     );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
 
     expect(changed).toHaveBeenLastCalledWith({
       ...attribute,
-      filter: 'list',
-      onCard: true,
+      ...{ settings: { opening: true } },
     });
   });
 

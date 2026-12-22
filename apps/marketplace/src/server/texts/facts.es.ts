@@ -49,6 +49,7 @@ export const facts: Readonly<Record<string, string>> = {
     '{name} {own}, en una escala de {best} a {worst}',
   'No {thing}': 'Sin {thing}',
   // Days and times
+  'These are opening hours': 'Son horarios de apertura',
   Mon: 'lun',
   Tue: 'mar',
   Wed: 'mié',

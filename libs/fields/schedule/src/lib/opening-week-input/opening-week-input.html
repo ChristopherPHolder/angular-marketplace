@@ -1,50 +1,50 @@
 @for (day of week(); track day.weekday) {
   <div class="day" role="group" [attr.aria-label]="day.weekday | weekday">
     <ds-switch
-      [checked]="day.hours.length > 0"
+      [checked]="day.entries.length > 0"
       (checkedChange)="toggle(day.weekday)"
       >{{ day.weekday | weekday }}</ds-switch
     >
     <div class="times">
-      @for (time of day.hours; track $index) {
+      @for (time of day.entries; track $index) {
         <div class="time">
           <ds-time-picker
             [label]="'Opens' | text"
             [locale]="language()"
             [step]="1"
-            [value]="time.opens"
-            (valueChange)="change(time, { opens: $event })"
+            [value]="time.starts"
+            (valueChange)="change(time, { starts: $event })"
           />
           <span aria-hidden="true">–</span>
           <ds-time-picker
             [label]="'Closes' | text"
             [locale]="language()"
             [step]="1"
-            [value]="time.closes"
-            (valueChange)="change(time, { closes: $event })"
+            [value]="time.ends ?? ''"
+            (valueChange)="change(time, { ends: $event })"
           />
         </div>
       }
-      @if (day.hours.length > 1) {
+      @if (day.entries.length > 1) {
         <button
           dsButton
           type="button"
           variant="ghost"
-          (click)="closeBreak(day.hours)"
+          (click)="closeBreak(day.entries)"
         >
           {{ 'No break' | text }}
         </button>
-      } @else if (hasRoomForBreak(day.hours)) {
+      } @else if (hasRoomForBreak(day.entries)) {
         <button
           dsButton
           type="button"
           variant="ghost"
-          (click)="addBreak(day.hours[0])"
+          (click)="addBreak(day.entries[0])"
         >
           {{ 'Add a break' | text }}
         </button>
       }
-      @if (day.weekday === 1 && day.hours.length) {
+      @if (day.weekday === 1 && day.entries.length) {
         <button dsButton type="button" variant="ghost" (click)="copyMonday()">
           {{ 'The same until Friday' | text }}
         </button>

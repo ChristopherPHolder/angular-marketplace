@@ -703,39 +703,6 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'opening-hours',
-    load: {
-      display: () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursFilter,
-        ),
-      'form-input': () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursSettings,
-        ),
-    },
-  },
-  {
     type: 'model-file',
     load: {
       display: () =>

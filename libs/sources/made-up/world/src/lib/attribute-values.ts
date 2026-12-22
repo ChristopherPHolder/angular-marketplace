@@ -217,12 +217,12 @@ const MAKERS: Readonly<Record<string, Maker>> = {
     `${chance.between(10, 20)}:${chance.pick(['00', '15', '30'])}`,
   duration: (chance, { unit = 'min' }) =>
     unit === 'min' ? chance.between(2, 24) * 15 : chance.between(1, 12),
-  'opening-hours': () =>
-    OPEN_ON.map((weekday) => ({ weekday, opens: '09:00', closes: '18:00' })),
-  schedule: (chance) =>
-    chance
-      .some(OPEN_ON, 2)
-      .map((weekday) => ({ weekday, starts: '18:00', ends: '19:30' })),
+  schedule: (chance, { settings }) =>
+    settings?.['opening']
+      ? OPEN_ON.map((weekday) => ({ weekday, starts: '09:00', ends: '18:00' }))
+      : chance
+          .some(OPEN_ON, 2)
+          .map((weekday) => ({ weekday, starts: '18:00', ends: '19:30' })),
   // The same few files for everything: a demo has no others.
   image: (_, { label }) => ({
     url: '/demo/plan.svg',

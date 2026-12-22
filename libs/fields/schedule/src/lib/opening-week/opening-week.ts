@@ -5,19 +5,17 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Table } from '@marketplace/design-system/table';
-import { OpeningHours } from '@marketplace/toolkit/dates';
 import { ClockPipe } from '../clock-pipe';
-import { readOpeningHours, weekOf } from '../opening-hours';
+import { ScheduleEntry, weekOf } from '../schedule';
 import { WeekdayPipe } from '../weekday-pipe';
 
-/** On the page of a listing: the whole week, with the current day standing out. */
+/** The whole week with its opening hours, with the current day standing out. */
 @Component({
-  selector: 'field-opening-hours-display',
+  selector: 'field-opening-week',
   imports: [ClockPipe, Table, TextPipe, WeekdayPipe],
-  templateUrl: './opening-hours-display.html',
+  templateUrl: './opening-week.html',
   styles: `
     table {
       inline-size: auto;
@@ -43,14 +41,11 @@ import { WeekdayPipe } from '../weekday-pipe';
     }
   `,
 })
-export class OpeningHoursDisplay {
-  readonly attribute = input.required<AttributeDefinition>();
-  readonly value = input<readonly OpeningHours[] | undefined, unknown>(
-    undefined,
-    { transform: readOpeningHours },
-  );
+export class OpeningWeek {
+  readonly label = input.required<string>();
+  readonly hours = input.required<readonly ScheduleEntry[]>();
 
-  protected readonly week = computed(() => weekOf(this.value() ?? []));
+  protected readonly week = computed(() => weekOf(this.hours()));
   /** Only in the browser: the server doesn't know which day it is for the visitor. */
   protected readonly today = signal<number | undefined>(undefined);
 

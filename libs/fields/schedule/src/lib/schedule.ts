@@ -1,4 +1,6 @@
-/** Something that takes place every week, such as a course. */
+import { openingHoursOverlap } from '@marketplace/toolkit/dates';
+
+/** Something that takes place every week, such as a course, or when a shop is open. */
 export interface ScheduleEntry {
   /** From 1 for Monday to 7 for Sunday. */
   readonly weekday: number;
@@ -53,16 +55,29 @@ export function nameOfWeekday(
   }).format(Date.UTC(2024, 0, weekday));
 }
 
+/** Whether it says when a place is open, and not what takes place there. */
+export function showsOpening(settings: unknown): boolean {
+  return partsOf(settings)['opening'] === true;
+}
+
+/** Opening hours also come as `opens` and `closes`. A day with a break has two entries. */
 export function readSchedule(
   value: unknown,
 ): readonly ScheduleEntry[] | undefined {
   if (!Array.isArray(value)) return undefined;
   const entries = value.flatMap((one): ScheduleEntry[] => {
-    const { weekday, starts, ends, title } = partsOf(one);
+    const {
+      weekday,
+      opens,
+      closes,
+      starts = opens,
+      ends = closes,
+      title,
+    } = partsOf(one);
     const day = readWeekday(weekday);
     const start = readClock(starts);
     if (!day || !start) return [];
-    const end = readClock(ends);
+    const end = readClock(ends === '24:00' ? '00:00' : ends);
     const name = textIn(title);
     return [
       {
@@ -80,12 +95,31 @@ export function readSchedule(
 export function byDay(
   entries: readonly ScheduleEntry[],
 ): { weekday: number; entries: ScheduleEntry[] }[] {
-  return weekdaysOf(entries).map((weekday) => ({
+  return weekOf(entries).filter((day) => day.entries.length);
+}
+
+/** Every day of the week, also the ones on which there is nothing. */
+export function weekOf(
+  entries: readonly ScheduleEntry[],
+): { weekday: number; entries: ScheduleEntry[] }[] {
+  return WEEKDAYS.map((weekday) => ({
     weekday,
     entries: entries
       .filter((one) => one.weekday === weekday)
       .sort((one, other) => (one.starts < other.starts ? -1 : 1)),
   }));
+}
+
+/** Two times on one day that run into each other. */
+export function hasOverlap(entries: readonly ScheduleEntry[]): boolean {
+  const hours = entries.map(({ weekday, starts, ends = starts }) => ({
+    weekday,
+    opens: starts,
+    closes: ends,
+  }));
+  return hours.some((one, index) =>
+    hours.slice(index + 1).some((other) => openingHoursOverlap(one, other)),
+  );
 }
 
 /** Sources send whatever they like, so nothing in it is certain. */

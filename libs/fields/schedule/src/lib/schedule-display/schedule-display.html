@@ -1,0 +1,26 @@
+@if (value(); as entries) {
+  @if (isOpening()) {
+    <field-opening-week [label]="attribute().label | text" [hours]="entries" />
+  } @else {
+    <dl>
+      @for (day of days(); track day.weekday) {
+        <div>
+          <dt>{{ day.weekday | weekday }}</dt>
+          @for (entry of day.entries; track $index) {
+            <dd>
+              <span class="time">
+                {{ entry.starts | clock }}
+                @if (entry.ends; as ends) {
+                  – {{ ends | clock }}
+                }
+              </span>
+              @if (entry.title; as title) {
+                <span>{{ title | text }}</span>
+              }
+            </dd>
+          }
+        </div>
+      }
+    </dl>
+  }
+}
