@@ -1,12 +1,30 @@
 import type { Money } from '@marketplace/toolkit/money';
 import { draw } from './artwork';
 import type { Chance } from './chance';
-import type { Motif } from './goods';
+import { Goods, Motif, roundPrice } from './goods';
 import type { KitAttribute } from './kit-attributes';
 
 const DAY = 86_400_000;
 /** What "today" is in the examples. */
 const EXAMPLES_FROM = Date.parse('2026-03-09T00:00:00Z');
+
+const MACHINES: readonly Motif[] = ['car', 'truck', 'boat', 'plane', 'bicycle', 'appliance', 'tool', 'gear', 'phone', 'screen', 'camera', 'speaker', 'watch'];
+const HANDED_ON: readonly Motif[] = ['car', 'truck', 'boat', 'plane', 'bicycle', 'camera', 'watch', 'bag'];
+const EATEN: readonly Motif[] = ['plate', 'bottle'];
+/** Bread has no service history, and a house isn't delivered. Whatever isn't here fits everything. */
+const FITS: Readonly<Record<string, (goods: Goods) => boolean>> = {
+  documents: ({ motif }) => MACHINES.includes(motif),
+  'service-history': ({ motif, per }) => MACHINES.includes(motif) && per === 'once',
+  checks: ({ motif }) => MACHINES.includes(motif),
+  ownership: ({ motif, per }) => HANDED_ON.includes(motif) && per === 'once',
+  condition: ({ nature, motif }) => nature === 'thing' && !EATEN.includes(motif),
+  'viewing-times': ({ nature, motif }) => nature !== 'service' && !EATEN.includes(motif),
+  'delivers-to': ({ nature }) => nature === 'thing',
+  'around-here': ({ nature, motif }) => nature === 'place' || motif === 'ticket',
+  'taken-days': ({ per }) => per === 'night' || per === 'week' || per === 'hour',
+};
+/** Whether this can be said about such goods at all. */
+export const fits = (name: string, goods: Goods): boolean => FITS[name]?.(goods) ?? true;
 
 /** A value for something a widget shows, or nothing: not everybody fills in everything. */
 export function shownValue(
@@ -18,7 +36,19 @@ export function shownValue(
   if (options?.length) return chance.pick(options);
   // What others ask for the same thing: a little less, or a little more.
   if (name === 'market-price') return Math.round(price.amount * (0.85 + chance.next() * 0.35));
+  if (name === 'price-history') return upTo(price.amount, example);
   return aroundToday(example, today);
+}
+
+/** The same ups and downs, for something that costs this much today. */
+function upTo(amount: number, example: unknown): unknown {
+  if (!Array.isArray(example)) return example;
+  const rows = example.map((row: string) => row.split(' | '));
+  const last = Number(rows.at(-1)?.[1]);
+  return rows.map(([month, price], index) => {
+    const then = index === rows.length - 1 ? amount : roundPrice((Number(price) / last) * amount);
+    return `${month} | ${then}`;
+  });
 }
 
 /**
