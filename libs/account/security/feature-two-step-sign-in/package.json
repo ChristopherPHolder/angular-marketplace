@@ -1,0 +1,32 @@
+{
+  "name": "@marketplace/account/security/feature-two-step-sign-in",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/account/access/data-access": "0.0.1",
+    "@marketplace/account/access/ui": "0.0.1",
+    "@marketplace/account/security/data-access": "0.0.1",
+    "@marketplace/core/authentication/data-access": "0.0.1",
+    "@marketplace/core/authentication/util": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/documents/data-access": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/badge": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/checkbox": "0.0.1",
+    "@marketplace/design-system/code-input": "0.0.1",
+    "@marketplace/design-system/dialog": "0.0.1",
+    "@marketplace/design-system/form-field": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/link": "0.0.1",
+    "@marketplace/design-system/scan-code": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

@@ -1,0 +1,29 @@
+<h2>{{ 'Keep these recovery codes' | text }}</h2>
+<ds-alert tone="warning">
+  {{
+    'You need one when you lose your phone. Each works once, and we can’t show them again.'
+      | text
+  }}
+</ds-alert>
+<ul>
+  @for (code of codes(); track code) {
+    <li>
+      <code>{{ code }}</code>
+    </li>
+  }
+</ul>
+<div class="buttons">
+  <button dsButton variant="secondary" type="button" (click)="save()">
+    <ds-icon name="download" /> {{ 'Save as a file' | text }}
+  </button>
+  <button dsButton variant="secondary" type="button" (click)="copy()">
+    <ds-icon [name]="isCopied() ? 'check' : 'copy'" />
+    {{ (isCopied() ? 'Copied' : 'Copy them') | text }}
+  </button>
+</div>
+<ds-checkbox [(checked)]="areKept">{{
+  'I keep them somewhere safe' | text
+}}</ds-checkbox>
+<button dsButton type="button" [disabled]="!areKept()" (click)="kept.emit()">
+  {{ 'Done' | text }}
+</button>

@@ -1,0 +1,79 @@
+<core-page-layout page="account/security/sessions">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Where you are signed in"
+      intro="If something here isn’t yours, sign it out and choose a new password."
+    />
+    @if (signingOut.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (devices.hasValue()) {
+      <ds-list [label]="'Devices' | text">
+        @for (device of devices.value(); track device.id) {
+          <ds-list-item>
+            <ds-icon slot="start" [name]="icons[device.kind]" [size]="28" />
+            {{
+              '{browser} on {system}'
+                | text: { browser: device.browser, system: device.system }
+            }}
+            @if (device.isThisOne) {
+              <ds-badge tone="success" size="small">{{
+                'This one' | text
+              }}</ds-badge>
+            }
+            <span slot="detail">
+              {{
+                'Since {since}. Last used on {last}.'
+                  | text
+                    : {
+                        since: device.openedAt | date,
+                        last: device.lastSeenAt | date,
+                      }
+              }}
+            </span>
+            @if (!device.isThisOne) {
+              <button
+                slot="end"
+                dsButton
+                size="small"
+                variant="secondary"
+                type="button"
+                [disabled]="signingOut.isBusy()"
+                [attr.aria-label]="
+                  'Sign out {device}' | text: { device: device.system }
+                "
+                (click)="signOut(device)"
+              >
+                {{ 'Sign out' | text }}
+              </button>
+            }
+          </ds-list-item>
+        }
+      </ds-list>
+      @if (hasOthers()) {
+        <button
+          dsButton
+          class="others"
+          variant="secondary"
+          type="button"
+          [loading]="signingOut.isBusy()"
+          (click)="signOutOthers()"
+        >
+          {{ 'Sign out everywhere else' | text }}
+        </button>
+      }
+      <p>
+        <a dsLink coreMarketLink="account/security">{{
+          'Choose a new password' | text
+        }}</a>
+      </p>
+    } @else if (devices.error()) {
+      <core-error-message
+        message="We couldn’t load your devices"
+        (retry)="devices.reload()"
+      />
+    } @else {
+      <ds-loading-state like="list" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

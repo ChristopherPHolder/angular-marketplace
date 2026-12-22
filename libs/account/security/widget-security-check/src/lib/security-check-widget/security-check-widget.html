@@ -1,0 +1,36 @@
+@if (isHidden()) {
+  <!-- Nothing left to do. -->
+} @else if (points.hasValue()) {
+  <ds-checklist
+    [heading]="options.title | text"
+    [valueText]="
+      '{done} of {all} done'
+        | text: { done: done(), all: points.value().length }
+    "
+  >
+    @for (point of points.value(); track point.topic) {
+      @let about = advice[point.topic];
+      <ds-checklist-item
+        [done]="point.isFine"
+        [doneLabel]="'Done' | text"
+        [openLabel]="'Still to do' | text"
+      >
+        {{
+          (point.isFine ? about.fine : about.open).label
+            | text: { count: point.count }
+        }}
+        @if (!point.isFine) {
+          <br />
+          <a dsLink [coreMarketLink]="about.link">{{ about.text | text }}</a>
+        }
+      </ds-checklist-item>
+    }
+  </ds-checklist>
+} @else if (points.error()) {
+  <core-error-message
+    message="We couldn’t check your account"
+    (retry)="points.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [count]="2" [label]="'Loading' | text" />
+}

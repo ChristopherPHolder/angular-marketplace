@@ -1,0 +1,56 @@
+<ol>
+  <li>
+    <h2>{{ 'Get an authenticator app' | text }}</h2>
+    <p>
+      {{
+        'Your phone may have one already: look for passwords or codes in its settings.'
+          | text
+      }}
+    </p>
+  </li>
+  <li>
+    <h2>{{ 'Add your account to it' | text }}</h2>
+    <p>{{ 'Point the camera of the app at this code.' | text }}</p>
+    <ds-scan-code
+      [text]="setup().link"
+      [label]="'Code for your authenticator app' | text"
+    />
+    <p>
+      {{ 'Is the app on this device?' | text }}
+      <a dsLink [href]="setup().link">{{ 'Open it from here' | text }}</a>
+    </p>
+    <p>
+      {{ 'Or type in this key:' | text }}
+      <code>{{ key() }}</code>
+    </p>
+  </li>
+  <li>
+    <h2>{{ 'Try it' | text }}</h2>
+    <form method="post" (submit)="$event.preventDefault(); send()">
+      <ds-form-field
+        [label]="'The six digits' | text"
+        [help]="'Your authenticator app shows them.' | text"
+      >
+        <ds-code-input [(value)]="code" (completed)="send()" />
+      </ds-form-field>
+      <div class="buttons">
+        <button
+          dsButton
+          type="submit"
+          [disabled]="code().length < 6"
+          [loading]="busy()"
+        >
+          {{ 'Turn it on' | text }}
+        </button>
+        <button
+          dsButton
+          variant="ghost"
+          type="button"
+          (click)="cancelled.emit()"
+        >
+          {{ 'Not now' | text }}
+        </button>
+      </div>
+    </form>
+  </li>
+</ol>
