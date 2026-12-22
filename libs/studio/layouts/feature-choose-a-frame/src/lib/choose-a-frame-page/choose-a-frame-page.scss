@@ -1,0 +1,18 @@
+.choices {
+  display: grid;
+  gap: calc(var(--space) * 8);
+  margin-block: calc(var(--space) * 4);
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-block-end: calc(var(--space) * 3);
+  padding: 0;
+  font-weight: 600;
+}

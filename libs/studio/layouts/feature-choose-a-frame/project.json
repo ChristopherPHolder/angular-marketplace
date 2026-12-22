@@ -1,0 +1,31 @@
+{
+  "name": "studio-layouts-feature-choose-a-frame",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/studio/layouts/feature-choose-a-frame/src",
+  "prefix": "studio",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:studio"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/studio/layouts/feature-choose-a-frame/ng-package.json",
+        "tsConfig": "libs/studio/layouts/feature-choose-a-frame/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/studio/layouts/feature-choose-a-frame/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
