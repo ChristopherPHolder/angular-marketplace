@@ -22,26 +22,7 @@ const REQUEST: ListRequest = { pageSize: 6 };
     PriceGuidePageRelatedSection,
     Slot,
   ],
-  template: `<core-page-layout page="listing/pricing/price-guide">
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Price guide"
-        intro="What things like this cost right now."
-      />
-
-      @if (list.hasValue()) {
-        <listing-price-guide-page-main-section [items]="list.value().items" />
-      } @else if (list.error()) {
-        <core-error-message
-          message="We couldn’t load this page"
-          (retry)="list.reload()"
-        />
-      } @else {
-        <entity-listing-skeleton like="card" [count]="3" />
-      }
-      <listing-price-guide-page-related-section />
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './price-guide-page.html',
 })
 export class PriceGuidePage {
   private readonly store = inject(PricingStore);

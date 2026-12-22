@@ -1,7 +1,7 @@
 import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen } from '@testing-library/dom';
+import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
@@ -34,17 +34,18 @@ const listing = listingMother.build({
 
 describe(PriceHistoryWidget, () => {
   it('says which was the highest', async () => {
-    mountPriceHistory({ design: 'figures' });
+    mountPriceHistory();
     const highest = await screen.findByText('Highest');
 
-    expect(highest.parentElement?.textContent).toContain('February');
+    expect(highest.closest('div')?.textContent).toContain('February');
   });
 
-  it('lists every number in the table', async () => {
-    mountPriceHistory({ design: 'table' });
+  it('has every number in its table', async () => {
+    mountPriceHistory();
+    const table = within(await screen.findByRole('table', { name: 'Price' }));
 
     // One more for the head of the table.
-    await expect.poll(() => screen.queryAllByRole('row').length).toBe(7);
+    expect(table.getAllByRole('row')).toHaveLength(7);
   });
 
   it('disappears when there is nothing to show', async () => {
@@ -115,7 +116,7 @@ describe(PriceHistoryWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         providePricingFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
       ],
     });

@@ -18,8 +18,8 @@ import { PriceAlertSettings } from '../price-alert-settings/price-alert-settings
 import { PriceAlertWidget } from '../price-alert-widget/price-alert-widget';
 
 describe(PriceAlertWidget, () => {
-  it.each(['full', 'panel'])('sends the answers as “%s”', async (design) => {
-    mountPriceAlert({ design });
+  it('sends the answers, and thanks for them', async () => {
+    mountPriceAlert();
     await screen.findByLabelText(/^Your price/);
 
     await fillInForm({ 'Your price': 12, 'Email address': 'ada@example.com' });
@@ -32,20 +32,19 @@ describe(PriceAlertWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('asks in a dialog where there is little room', async () => {
-    mountPriceAlert({ design: 'compact' });
+  it('sends nothing before it has what it needs', async () => {
+    mountPriceAlert();
 
     await userEvent.click(
-      await screen.findByRole('button', {
-        name: 'Tell me when it gets cheaper',
-      }),
+      await screen.findByRole('button', { name: 'Watch the price' }),
     );
 
     expect(
-      await screen.findByRole('dialog', {
-        name: 'Tell me when it gets cheaper',
+      await screen.findByLabelText(/^Your price/, {
+        selector: '[aria-invalid="true"]',
       }),
     ).toBeInstanceOf(HTMLElement);
+    expect(screen.queryByText('We are watching it for you')).toBeNull();
   });
 
   it('needs a page that is about one', async () => {
@@ -77,7 +76,7 @@ describe(PriceAlertWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         providePricingFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
       ],
     });

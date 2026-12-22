@@ -1,49 +1,42 @@
-import { Component, input } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { PriceRatingLevel } from '../price-rating-options';
+import { Component, computed, inject, input } from '@angular/core';
+import { AmountPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { Texts } from '@marketplace/core/localization/util';
+import { Scale } from '@marketplace/design-system/scale';
+import { PriceRatingLevel, PriceRatingOptions } from '../price-rating-options';
 import { PriceRatingStanding } from '../price-rating-standing';
 
-/** Steps that rise, filled up to where this one is. */
+/** The whole scale, with this one marked on it. */
 @Component({
   selector: 'listing-price-rating-steps',
-  imports: [TextPipe],
-  template: `<div
-      class="stairs"
-      role="img"
-      [attr.aria-label]="standing().name | text"
-    >
-      @for (level of levels(); track level.name) {
-        <span
-          [class.reached]="$index <= standing().level"
-          [style.block-size.%]="(($index + 1) / levels().length) * 100"
-        ></span>
-      }
-    </div>
-    <p>
-      <strong>{{ standing().name | text }}</strong> {{ standing().text | text }}
-    </p>`,
+  imports: [AmountPipe, Scale, TextPipe],
+  template: `<p class="value">
+      {{ standing().value | amount: '% of the usual price' }}
+    </p>
+    <ds-scale
+      [label]="options().title | text"
+      [levels]="names()"
+      [current]="standing().level"
+    />
+    <p class="text">{{ standing().text | text }}</p>`,
   styles: `
-    .stairs {
-      display: flex;
-      align-items: end;
-      gap: calc(var(--space) * 1);
-      block-size: 5rem;
-      max-inline-size: 18rem;
+    .value {
+      margin: 0 0 calc(var(--space) * 2);
+      font: 600 1.75rem / 1.2 var(--font-heading);
     }
-    .stairs span {
-      flex: 1;
-      border-radius: calc(var(--radius) / 2) calc(var(--radius) / 2) 0 0;
-      background: var(--color-border);
-    }
-    .reached {
-      background: var(--color-primary);
-    }
-    p {
+    .text {
+      max-inline-size: 60ch;
       margin: calc(var(--space) * 3) 0 0;
+      color: var(--color-text-muted);
     }
   `,
 })
 export class PriceRatingSteps {
+  readonly options = input.required<PriceRatingOptions>();
   readonly standing = input.required<PriceRatingStanding>();
   readonly levels = input.required<readonly PriceRatingLevel[]>();
+
+  private readonly texts = inject(Texts);
+  protected readonly names = computed(() =>
+    this.levels().map(({ name }) => this.texts.text(name)),
+  );
 }
