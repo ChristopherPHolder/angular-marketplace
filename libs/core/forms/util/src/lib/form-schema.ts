@@ -14,6 +14,10 @@ export type FieldType =
   | 'yes-no'
   | 'choice'
   | 'choices'
+  /** A number on a line from `min` to `max`, such as how likely something is. */
+  | 'scale'
+  /** All options, in the order somebody puts them. */
+  | 'ranking'
   | 'rows'
   | 'group'
   | 'custom';
@@ -49,6 +53,8 @@ export interface FieldSchema {
   readonly help?: string;
   /** Shown after the input, such as `m²`. */
   readonly unit?: string;
+  /** What the two ends of a `scale` mean, such as "Not at all" and "Very". */
+  readonly ends?: readonly [low: string, high: string];
   /** What the browser may fill in, such as `street-address`. */
   readonly autocomplete?: string;
 }
@@ -95,9 +101,11 @@ function emptyValue({ type }: FieldSchema): unknown {
     case 'yes-no':
       return false;
     case 'choices':
+    case 'ranking':
     case 'rows':
       return [];
     case 'number':
+    case 'scale':
     case 'custom':
       return null;
     default:

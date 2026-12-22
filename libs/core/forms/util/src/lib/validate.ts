@@ -83,13 +83,16 @@ export function serverProblem(field: string, text: string): FieldProblem {
 
 function requiredText({ type }: FieldSchema): string {
   if (type === 'yes-no') return 'Tick this to continue';
-  return type === 'choice' || type === 'choices'
+  if (type === 'ranking') return 'Put these in order';
+  return ['choice', 'choices', 'scale'].includes(type)
     ? 'Choose an option'
     : 'Fill this in';
 }
 
 function checkOptions({ name, type, options }: FieldSchema, value: unknown) {
-  if (!options || (type !== 'choice' && type !== 'choices')) return undefined;
+  if (!options || !['choice', 'choices', 'ranking'].includes(type)) {
+    return undefined;
+  }
   const known = new Set(options.map((option) => option.value));
   const chosen = Array.isArray(value) ? value : [value];
   return chosen.every((one) => known.has(one))
@@ -152,7 +155,7 @@ function checkCell(
 
 function checkLimits(field: FieldSchema, value: unknown) {
   const { type, min, max } = field;
-  if (type === 'custom' || type === 'yes-no' || type === 'choice') return;
+  if (['custom', 'yes-no', 'choice', 'ranking'].includes(type)) return;
   const [size, tooLow, tooHigh] = measure(type, value);
   // Dates and times are compared as text: 2026-03-09 comes before 2026-04-01.
   if (min !== undefined && size < min)
@@ -168,6 +171,7 @@ function measure(
 ): [number | string, string, string] {
   switch (type) {
     case 'number':
+    case 'scale':
       return [Number(value), 'Enter {min} or more', 'Enter {max} or less'];
     case 'date':
     case 'time':
