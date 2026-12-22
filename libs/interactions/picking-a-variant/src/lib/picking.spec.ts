@@ -29,6 +29,18 @@ describe(pick, () => {
     });
   });
 
+  it('changes as little as possible', () => {
+    const variants = [
+      createVariant({ color: 'red', size: 'S', fit: 'slim' }),
+      createVariant({ color: 'red', size: 'L', fit: 'slim' }),
+      createVariant({ color: 'blue', size: 'L', fit: 'wide' }),
+    ];
+
+    expect(
+      pick(variants, { color: 'blue', size: 'L', fit: 'wide' }, 'color', 'red'),
+    ).toEqual({ color: 'red', size: 'L', fit: 'slim' });
+  });
+
   it('picks nothing behind anyones back', () => {
     expect(pick(shirts, {}, 'color', 'red')).toEqual({ color: 'red' });
     expect(pick(shirts, { color: 'red' }, 'size', 'XXL')).toEqual({
@@ -79,12 +91,11 @@ describe(choiceFor, () => {
 function createShirt(
   color: string,
   size: string,
-  { image, isAvailable = true }: { image: number; isAvailable?: boolean },
+  more: Partial<Variant>,
 ): Variant {
-  return {
-    id: `${color}-${size}`,
-    options: { color, size },
-    image,
-    isAvailable,
-  };
+  return { ...createVariant({ color, size }), ...more };
+}
+
+function createVariant(options: Variant['options']): Variant {
+  return { id: Object.values(options).join('-'), options, isAvailable: true };
 }

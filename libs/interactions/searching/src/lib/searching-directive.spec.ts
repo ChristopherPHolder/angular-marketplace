@@ -34,7 +34,7 @@ describe(SearchingDirective, () => {
   it('searches at once with enter, and not a second time', async () => {
     const { user, searched } = await mountSearch('as-you-type');
 
-    await user.type(getField(), 'oak{Enter}');
+    await user.type(getField(), 'oak{Enter}{Enter}');
     expect(searched.mock.calls).toEqual([['oak']]);
 
     await vi.advanceTimersByTimeAsync(1000);
