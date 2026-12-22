@@ -1,0 +1,10 @@
+<div class="highlight">
+  @if (task().steps.length) {
+    <ds-progress [value]="progress()" [label]="'Steps' | text" />
+  }
+  @if (task().aboutName) {
+    <span class="line muted"
+      ><ds-icon name="link" [size]="16" /> {{ task().aboutName }}</span
+    >
+  }
+</div>

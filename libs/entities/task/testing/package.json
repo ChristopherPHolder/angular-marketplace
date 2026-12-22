@@ -1,0 +1,12 @@
+{
+  "name": "@marketplace/entities/task/testing",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/entities/task/data-access": "0.0.1",
+    "@marketplace/entities/task/model": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
