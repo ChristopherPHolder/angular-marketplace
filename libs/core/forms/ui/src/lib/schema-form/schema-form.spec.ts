@@ -112,6 +112,21 @@ describe(SchemaForm, () => {
       .toEqual([[{ colour: 'teal' }]]);
   });
 
+  it('gives the next visitor the same names', async () => {
+    mountForm();
+    const { name } = await findTitle();
+    TestBed.resetTestingModule();
+
+    mountForm();
+
+    expect(name).not.toBe('');
+    expect((await findTitle()).name).toBe(name);
+  });
+
+  function findTitle() {
+    return screen.findByRole<HTMLInputElement>('textbox', { name: /Title/ });
+  }
+
   function mountForm(value: FormValues = {}) {
     const schema = signal(createFormSchema());
     const problems = signal<readonly FieldProblem[]>([]);

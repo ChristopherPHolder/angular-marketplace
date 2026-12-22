@@ -78,12 +78,13 @@ export class SchemaForm {
       ({ field }) => this.model()[field] === this.sent()[field],
     ),
   );
+  private readonly id = inject(UniqueIds).next('core-form');
+  // Without a name Angular counts the forms of all visitors on the server.
   private readonly form = form(
     this.model,
     schemaRules(this.schema, this.unsolved),
+    { name: this.id },
   );
-
-  private readonly id = inject(UniqueIds).next('core-form');
   protected readonly fields = computed(() =>
     this.schema()
       .fields.filter(({ name }) => name in this.model())
