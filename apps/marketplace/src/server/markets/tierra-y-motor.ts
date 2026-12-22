@@ -92,8 +92,8 @@ export const tierraYMotor: MarketDefinition = {
             options: ['Manual', 'Automático', 'Continuo'],
             filter: 'list',
           }),
-          attribute('fuel-tank', 'Depósito', 'volume', { unit: 'l' }),
-          attribute('weight', 'Peso', 'weight', { unit: 'kg' }),
+          attribute('fuel-tank', 'Depósito', 'measurement', { unit: 'l' }),
+          attribute('weight', 'Peso', 'measurement', { unit: 'kg' }),
           attribute('dimensions', 'Medidas', 'dimensions', { unit: 'cm' }),
           attribute('tyres', 'Estado de los neumáticos', 'percentage', {
             group: 'Estado',
@@ -140,7 +140,7 @@ export const tierraYMotor: MarketDefinition = {
             filter: 'list',
           }),
           attribute('year', 'Año', 'year', { filter: 'range' }),
-          attribute('weight', 'Peso', 'weight', { unit: 'kg' }),
+          attribute('weight', 'Peso', 'measurement', { unit: 'kg' }),
           attribute('condition', 'Estado general', 'grade', {
             options: ['Nuevo', 'Muy bueno', 'Bueno', 'Para reparar'],
             filter: 'list',

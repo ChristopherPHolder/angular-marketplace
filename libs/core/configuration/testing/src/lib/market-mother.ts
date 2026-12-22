@@ -142,7 +142,7 @@ export const marketMother = {
               {
                 name: 'mileage',
                 label: 'Kilometerstand',
-                type: 'distance',
+                type: 'measurement',
                 unit: 'km',
                 filter: 'range',
                 onCard: true,

@@ -89,7 +89,14 @@ export const secondSitting: MarketDefinition = {
             unit: 'cm',
             onCard: true,
           }),
-          attribute('weight', 'Weight', 'weight', { unit: 'kg' }),
+          attribute('weight', 'Weight', 'measurement', {
+            unit: 'kg',
+            settings: {
+              note: 'Takes two people to carry',
+              noteFrom: 25,
+              noteTo: 100,
+            },
+          }),
           attribute('material', 'Material', 'multiple-choice', {
             options: ['Oak', 'Walnut', 'Pine', 'Steel', 'Leather', 'Wool'],
             filter: 'list',

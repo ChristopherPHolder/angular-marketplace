@@ -75,8 +75,9 @@ export const wohnhafen: MarketDefinition = {
           }),
           attribute('floor', 'Etage', 'number', { filter: 'range' }),
           attribute('address', 'Adresse', 'address', { group: 'Lage' }),
-          attribute('station', 'Weg zum Bahnhof', 'distance', {
+          attribute('station', 'Weg zum Bahnhof', 'measurement', {
             unit: 'km',
+            settings: { away: true },
             group: 'Lage',
           }),
           attribute('available', 'Frei ab', 'date', { onCard: true }),

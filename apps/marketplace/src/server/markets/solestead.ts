@@ -106,7 +106,7 @@ export const solestead: MarketDefinition = {
             group: 'Made of',
             filter: 'list',
           }),
-          attribute('weight', 'Weight of one shoe', 'weight', {
+          attribute('weight', 'Weight of one shoe', 'measurement', {
             unit: 'g',
             group: 'Made of',
           }),

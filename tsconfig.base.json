@@ -1312,7 +1312,6 @@
       "@marketplace/fields/dimensions": [
         "./libs/fields/dimensions/src/index.ts"
       ],
-      "@marketplace/fields/distance": ["./libs/fields/distance/src/index.ts"],
       "@marketplace/fields/duration": ["./libs/fields/duration/src/index.ts"],
       "@marketplace/fields/email-address": [
         "./libs/fields/email-address/src/index.ts"
@@ -1377,8 +1376,6 @@
         "./libs/fields/unit-price/src/index.ts"
       ],
       "@marketplace/fields/video": ["./libs/fields/video/src/index.ts"],
-      "@marketplace/fields/volume": ["./libs/fields/volume/src/index.ts"],
-      "@marketplace/fields/weight": ["./libs/fields/weight/src/index.ts"],
       "@marketplace/fields/year": ["./libs/fields/year/src/index.ts"],
       "@marketplace/fields/yes-or-no": ["./libs/fields/yes-or-no/src/index.ts"],
       "@marketplace/insights/ad-impact/data-access": [

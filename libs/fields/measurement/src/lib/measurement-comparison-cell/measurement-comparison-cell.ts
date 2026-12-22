@@ -7,7 +7,7 @@ import { MeasurementPipe } from '../measurement-pipe';
 @Component({
   selector: 'field-measurement-comparison-cell',
   imports: [MeasurementPipe],
-  template: ` {{ value() | measurement: attribute().unit }} `,
+  template: ` {{ value() | measurement: attribute().unit : 'compared' }} `,
   styles: `
     :host {
       font-variant-numeric: tabular-nums;

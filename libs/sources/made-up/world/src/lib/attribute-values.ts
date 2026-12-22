@@ -34,6 +34,7 @@ const NUMBERS: readonly (readonly [RegExp, number, number, number?])[] = [
   [/land|plot|garden/, 120, 2_400, 20],
   [/area|size|space|m²/, 24, 240],
   [/hours?\b/, 20, 9_000, 10],
+  [/radius/, 5, 60, 5],
   [/battery/, 74, 100],
   [/storage|memory|\bgb\b/, 64, 1_024, 64],
   [/age/, 1, 12],
@@ -88,10 +89,19 @@ function numberFor(
   ) ?? [undefined, ...(UNITS[unit] ?? [1, 40])];
   return Math.round(chance.between(from, to) / step) * step;
 }
-const measured: Maker = (chance, attribute) => ({
-  value: numberFor(chance, attribute),
-  ...(attribute.unit && { unit: attribute.unit }),
-});
+/** Weighs as much as a hundred of the other things. */
+const HEAVY: readonly Motif[] = ['boat', 'car', 'plane', 'truck'];
+const measured: Maker = (chance, attribute, { motif }) => {
+  const { unit, settings } = attribute;
+  // A few kilometers to the station, not as many as a car has driven.
+  if (settings?.['away'])
+    return { value: chance.between(1, 40), unit: unit ?? 'km' };
+  const size = numberFor(chance, attribute);
+  return {
+    value: unit === 'kg' && HEAVY.includes(motif) ? size * 100 : size,
+    ...(unit && { unit }),
+  };
+};
 const barcode: Maker = (chance) => {
   const digits = `20${chance.between(1_000_000_000, 9_999_999_999)}`;
   const sum = [...digits].reduce(
@@ -124,12 +134,6 @@ const MAKERS: Readonly<Record<string, Maker>> = {
   year: (chance, _, { today }) =>
     today.getUTCFullYear() - chance.between(0, 24),
   measurement: measured,
-  weight: (chance, { unit = 'kg' }) => ({ value: chance.between(1, 60), unit }),
-  volume: (chance, { unit = 'l' }) => ({ value: chance.between(2, 480), unit }),
-  distance: (chance, { unit = 'km' }) => ({
-    value: chance.between(1, 40),
-    unit,
-  }),
   price: (_, attribute, about) => amount(about),
   'price-range': (_, attribute, about) => ({
     ...amount(about, 0.9),

@@ -730,48 +730,6 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'weight',
-    load: {
-      display: () =>
-        import('@marketplace/fields/weight').then((m) => m.WeightDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/weight').then((m) => m.WeightCardLabel),
-      filter: () =>
-        import('@marketplace/fields/weight').then((m) => m.WeightFilter),
-      'form-input': () =>
-        import('@marketplace/fields/weight').then((m) => m.WeightFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/weight').then(
-          (m) => m.WeightComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/weight').then((m) => m.WeightTableCell),
-      settings: () =>
-        import('@marketplace/fields/weight').then((m) => m.WeightSettings),
-    },
-  },
-  {
-    type: 'volume',
-    load: {
-      display: () =>
-        import('@marketplace/fields/volume').then((m) => m.VolumeDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/volume').then((m) => m.VolumeCardLabel),
-      filter: () =>
-        import('@marketplace/fields/volume').then((m) => m.VolumeFilter),
-      'form-input': () =>
-        import('@marketplace/fields/volume').then((m) => m.VolumeFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/volume').then(
-          (m) => m.VolumeComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/volume').then((m) => m.VolumeTableCell),
-      settings: () =>
-        import('@marketplace/fields/volume').then((m) => m.VolumeSettings),
-    },
-  },
-  {
     type: 'price-range',
     load: {
       display: () =>
@@ -887,27 +845,6 @@ export const fields: readonly FieldDefinition[] = [
         import('@marketplace/fields/year').then((m) => m.YearTableCell),
       settings: () =>
         import('@marketplace/fields/year').then((m) => m.YearSettings),
-    },
-  },
-  {
-    type: 'distance',
-    load: {
-      display: () =>
-        import('@marketplace/fields/distance').then((m) => m.DistanceDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/distance').then((m) => m.DistanceCardLabel),
-      filter: () =>
-        import('@marketplace/fields/distance').then((m) => m.DistanceFilter),
-      'form-input': () =>
-        import('@marketplace/fields/distance').then((m) => m.DistanceFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/distance').then(
-          (m) => m.DistanceComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/distance').then((m) => m.DistanceTableCell),
-      settings: () =>
-        import('@marketplace/fields/distance').then((m) => m.DistanceSettings),
     },
   },
   {

@@ -13,6 +13,46 @@
 </ds-form-field>
 <ds-switch
   labelFirst
+  [checked]="options().isAway"
+  (checkedChange)="setOwn({ away: $event || undefined })"
+>
+  {{ 'It says how far away something is' | text }}
+</ds-switch>
+<ds-form-field
+  [label]="'Say something from a number on' | text"
+  [help]="'Such as “Takes two people to carry” from 25 kg.' | text"
+>
+  <input
+    dsInput
+    autocomplete="off"
+    [value]="options().note?.text ?? ''"
+    (valueChange)="setOwn({ note: $event || undefined })"
+  />
+</ds-form-field>
+@if (options().note; as note) {
+  <ds-form-field [label]="'From' | text">
+    <input
+      dsInput
+      #from
+      type="number"
+      step="any"
+      value="{{ note.from === -Infinity ? '' : note.from }}"
+      (change)="setOwn({ noteFrom: numberIn(from.value()) })"
+    />
+  </ds-form-field>
+  <ds-form-field [label]="'To' | text">
+    <input
+      dsInput
+      #to
+      type="number"
+      step="any"
+      value="{{ note.to === Infinity ? '' : note.to }}"
+      (change)="setOwn({ noteTo: numberIn(to.value()) })"
+    />
+  </ds-form-field>
+}
+<ds-switch
+  labelFirst
   [checked]="settings().required ?? false"
   (checkedChange)="change({ required: $event })"
 >

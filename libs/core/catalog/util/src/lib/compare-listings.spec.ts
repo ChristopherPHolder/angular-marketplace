@@ -6,7 +6,7 @@ describe(compareListings, () => {
     attributes: [
       { name: 'gears', label: 'Gears', type: 'number' },
       { name: 'extras', label: 'Extras', type: 'multiple-choice' },
-      { name: 'weight', label: 'Weight', type: 'weight' },
+      { name: 'weight', label: 'Weight', type: 'measurement' },
     ],
   };
 

@@ -63,7 +63,7 @@ export const handrail: MarketDefinition = {
             required: true,
           }),
           attribute('town', 'Based in', 'place', { onCard: true }),
-          attribute('radius', 'Comes up to', 'distance', {
+          attribute('radius', 'Comes up to', 'measurement', {
             unit: 'km',
             filter: 'range',
           }),
