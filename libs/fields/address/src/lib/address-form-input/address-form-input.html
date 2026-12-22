@@ -1,0 +1,44 @@
+<ds-form-field [label]="'Street and number' | text">
+  <input
+    dsInput
+    autocomplete="address-line1"
+    [required]="attribute().required ?? false"
+    [value]="draft().street ?? ''"
+    (valueChange)="change({ street: $event })"
+  />
+</ds-form-field>
+<ds-form-field [label]="'Floor, door or company' | text">
+  <input
+    dsInput
+    autocomplete="address-line2"
+    [value]="draft().extra ?? ''"
+    (valueChange)="change({ extra: $event })"
+  />
+</ds-form-field>
+<ds-form-field [label]="'Postcode' | text" [error]="postcodeProblem() | text">
+  <input
+    dsInput
+    autocomplete="postal-code"
+    autocapitalize="characters"
+    [value]="draft().postcode ?? ''"
+    (valueChange)="change({ postcode: $event })"
+  />
+</ds-form-field>
+<ds-form-field [label]="'Town' | text">
+  <input
+    dsInput
+    autocomplete="address-level2"
+    [value]="draft().town ?? ''"
+    (valueChange)="change({ town: $event })"
+  />
+</ds-form-field>
+<ds-form-field [label]="'Country' | text">
+  <select
+    dsSelect
+    autocomplete="country"
+    [placeholder]="'Choose one' | text"
+    [options]="countries()"
+    [value]="draft().country ?? ''"
+    (valueChange)="change({ country: $event })"
+  ></select>
+</ds-form-field>

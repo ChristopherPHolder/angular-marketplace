@@ -1,0 +1,27 @@
+<label>
+  {{ 'From' | text }}
+  <input
+    dsInput
+    #from
+    type="number"
+    step="any"
+    inputmode="decimal"
+    value="{{ value().min }}"
+    [invalid]="isReversed()"
+    (change)="limit('min', from.value())"
+  />
+</label>
+<label>
+  {{ 'To' | text }}
+  <input
+    dsInput
+    #to
+    type="number"
+    step="any"
+    inputmode="decimal"
+    value="{{ value().max }}"
+    [invalid]="isReversed()"
+    (change)="limit('max', to.value())"
+  />
+</label>
+<span class="unit">{{ currency() }}</span>

@@ -1,0 +1,26 @@
+<div role="radiogroup" [attr.aria-label]="'The lowest class' | text">
+  @for (letter of scale(); track letter) {
+    <label>
+      <input
+        type="radio"
+        [name]="name"
+        [checked]="letter === worst()"
+        [attr.aria-label]="
+          ($first ? '{letter}' : '{letter} or better') | text: { letter }
+        "
+        (change)="choose(letter)"
+      />
+      <field-energy-letter [letter]="letter" [scale]="scale()" />
+    </label>
+  }
+</div>
+@if (worst()) {
+  <button
+    dsButton
+    type="button"
+    variant="ghost"
+    (click)="valueChange.emit(undefined)"
+  >
+    {{ 'Any class' | text }}
+  </button>
+}

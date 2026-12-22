@@ -1,0 +1,63 @@
+import {
+  Component,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+  output,
+} from '@angular/core';
+import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Texts } from '@marketplace/core/localization/util';
+import { FormField } from '@marketplace/design-system/form-field';
+import { Input } from '@marketplace/design-system/input';
+import { Select, SelectOption } from '@marketplace/design-system/select';
+import { Place, countryOptions, readPlace } from '../place';
+
+/** Place in the sell form. */
+@Component({
+  selector: 'field-place-form-input',
+  imports: [FormField, Input, Select, TextPipe],
+  templateUrl: './place-form-input.html',
+  styles: `
+    :host {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+      gap: calc(var(--space) * 3);
+    }
+  `,
+})
+export class PlaceFormInput {
+  readonly attribute = input.required<AttributeDefinition>();
+  readonly value = input<Place | undefined, unknown>(undefined, {
+    transform: readPlace,
+  });
+  readonly valueChange = output<Place | undefined>();
+
+  private readonly texts = inject(Texts);
+
+  /** Stays as it was typed for as long as it means the same. */
+  protected readonly draft = linkedSignal<Place | undefined, Draft>({
+    source: this.value,
+    computation: (value, previous) =>
+      previous && isSame(readDraftOf(previous.value), value)
+        ? previous.value
+        : { name: value?.name, region: value?.region, country: value?.country },
+  });
+
+  protected readonly countries = computed<SelectOption[]>(() =>
+    countryOptions(this.texts.language()),
+  );
+
+  protected change(changes: Draft): void {
+    this.draft.update((draft) => ({ ...draft, ...changes }));
+    this.valueChange.emit(readDraftOf(this.draft()));
+  }
+}
+
+type Draft = Partial<Record<'name' | 'region' | 'country', string>>;
+
+const readDraftOf = (draft: Draft) => readPlace(draft);
+
+const isSame = (one: unknown, other: unknown) =>
+  JSON.stringify(one) === JSON.stringify(other);

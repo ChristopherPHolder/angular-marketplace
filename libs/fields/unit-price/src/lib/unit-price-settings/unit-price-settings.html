@@ -1,0 +1,48 @@
+<ds-form-field
+  [label]="'Amounts sellers can choose' | text"
+  [help]="
+    'Such as kg, 100 g or piece. Without any, sellers get the usual ones.'
+      | text
+  "
+>
+  <ds-tag-input
+    [label]="'Amounts sellers can choose' | text"
+    [removeLabel]="'Remove' | text"
+    [value]="settings().options ?? []"
+    (valueChange)="change({ options: $event })"
+  />
+</ds-form-field>
+
+<ds-form-field
+  [label]="'Currency' | text"
+  [help]="'Leave it empty for the currency of the market' | text"
+>
+  <select
+    dsSelect
+    [placeholder]="'The one of the market' | text"
+    [options]="currencies()"
+    [value]="settings().unit ?? ''"
+    (valueChange)="change({ unit: $event || undefined })"
+  ></select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="settings().required ?? false"
+  (checkedChange)="change({ required: $event })"
+>
+  {{ 'Sellers have to fill it in' | text }}
+</ds-switch>
+<ds-switch
+  labelFirst
+  [checked]="settings().onCard ?? false"
+  (checkedChange)="change({ onCard: $event })"
+>
+  {{ 'Show it on cards' | text }}
+</ds-switch>
+<ds-switch
+  labelFirst
+  [checked]="!!settings().filter"
+  (checkedChange)="change({ filter: $event ? 'range' : undefined })"
+>
+  {{ 'Let people filter by it' | text }}
+</ds-switch>
