@@ -12,13 +12,13 @@ import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { Input } from '@marketplace/design-system/input';
 import { UniqueIds } from '@marketplace/toolkit/ids';
-import { Material, readMaterialMix, sumOf } from '../material-mix';
+import { Share, readComposition, sumOf } from '../composition';
 
-/** Material mix in the sell form. */
+/** Composition in the sell form. */
 @Component({
-  selector: 'field-material-mix-form-input',
+  selector: 'field-composition-form-input',
   imports: [Button, Icon, Input, NumberPipe, TextPipe],
-  templateUrl: './material-mix-form-input.html',
+  templateUrl: './composition-form-input.html',
   styles: `
     :host {
       display: grid;
@@ -41,17 +41,17 @@ import { Material, readMaterialMix, sumOf } from '../material-mix';
     }
   `,
 })
-export class MaterialMixFormInput {
+export class CompositionFormInput {
   readonly attribute = input.required<AttributeDefinition>();
-  readonly value = input<readonly Material[] | undefined, unknown>(undefined, {
-    transform: readMaterialMix,
+  readonly value = input<readonly Share[] | undefined, unknown>(undefined, {
+    transform: readComposition,
   });
-  readonly valueChange = output<readonly Material[] | undefined>();
+  readonly valueChange = output<readonly Share[] | undefined>();
 
-  protected readonly listId = inject(UniqueIds).next('field-material-mix');
+  protected readonly listId = inject(UniqueIds).next('field-composition');
   /** Also the ones without a name or a share yet. */
   protected readonly rows = linkedSignal<
-    readonly Material[] | undefined,
+    readonly Share[] | undefined,
     readonly Row[]
   >({
     source: this.value,
@@ -66,7 +66,7 @@ export class MaterialMixFormInput {
   });
   protected readonly sum = computed(() => sumOf(this.value() ?? []));
 
-  /** Most mixes have two materials, so the next one gets what is missing. */
+  /** Most mixes have two parts, so the next one gets what is missing. */
   protected add(): void {
     const missing = Math.round((100 - this.sum()) * 10) / 10;
     const share = missing > 0 ? String(missing) : '';
@@ -96,8 +96,8 @@ interface Row {
   readonly share: string;
 }
 
-function readRows(rows: readonly Row[]): readonly Material[] | undefined {
-  return readMaterialMix(
+function readRows(rows: readonly Row[]): readonly Share[] | undefined {
+  return readComposition(
     rows.map(({ name, share }) => ({
       name,
       share: Number(share.replace(',', '.')),

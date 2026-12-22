@@ -3,21 +3,21 @@ import { TestBed } from '@angular/core/testing';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { MaterialMixDisplay } from './material-mix-display/material-mix-display';
-import { MaterialMixCardLabel } from './material-mix-card-label/material-mix-card-label';
-import { MaterialMixFilter } from './material-mix-filter/material-mix-filter';
-import { MaterialMixFormInput } from './material-mix-form-input/material-mix-form-input';
-import { MaterialMixComparisonCell } from './material-mix-comparison-cell/material-mix-comparison-cell';
-import { MaterialMixTableCell } from './material-mix-table-cell/material-mix-table-cell';
-import { MaterialMixSettings } from './material-mix-settings/material-mix-settings';
+import { CompositionDisplay } from './composition-display/composition-display';
+import { CompositionCardLabel } from './composition-card-label/composition-card-label';
+import { CompositionFilter } from './composition-filter/composition-filter';
+import { CompositionFormInput } from './composition-form-input/composition-form-input';
+import { CompositionComparisonCell } from './composition-comparison-cell/composition-comparison-cell';
+import { CompositionTableCell } from './composition-table-cell/composition-table-cell';
+import { CompositionSettings } from './composition-settings/composition-settings';
 
 const attribute: AttributeDefinition = {
-  name: 'material-mix',
-  label: 'Material mix',
-  type: 'material-mix',
+  name: 'composition',
+  label: 'Composition',
+  type: 'composition',
 };
 
-describe('fields/material-mix', () => {
+describe('fields/composition', () => {
   it.each([
     [
       [
@@ -28,7 +28,7 @@ describe('fields/material-mix', () => {
     ],
     [[{ name: 'Wool', share: 100 }, { share: 10 }, 'Silk'], '100% Wool'],
   ])('writes %j as %j', async (value, text) => {
-    const { read } = show(MaterialMixDisplay, value);
+    const { read } = show(CompositionDisplay, value);
 
     await expect.poll(read).toBe(text);
   });
@@ -40,7 +40,7 @@ describe('fields/material-mix', () => {
     [[{ name: 'Cotton', share: 180 }]],
     [null],
   ])('shows nothing instead of %j', async (wrong) => {
-    const { read, value } = show(MaterialMixDisplay, [
+    const { read, value } = show(CompositionDisplay, [
       { name: 'Polyester', share: 20 },
       { name: 'Cotton', share: 80 },
     ]);
@@ -54,7 +54,7 @@ describe('fields/material-mix', () => {
   it.each([
     [
       'card label',
-      MaterialMixCardLabel,
+      CompositionCardLabel,
       [
         { name: 'Cotton', share: 80 },
         { name: 'Linen', share: 20 },
@@ -63,7 +63,7 @@ describe('fields/material-mix', () => {
     ],
     [
       'table cell',
-      MaterialMixTableCell,
+      CompositionTableCell,
       [
         { name: 'Cotton', share: 80 },
         { name: 'Linen', share: 20 },
@@ -72,7 +72,7 @@ describe('fields/material-mix', () => {
     ],
     [
       'comparison cell',
-      MaterialMixComparisonCell,
+      CompositionComparisonCell,
       [
         { name: 'Cotton', share: 80 },
         { name: 'Linen', share: 20 },
@@ -91,8 +91,8 @@ describe('fields/material-mix', () => {
     },
   );
 
-  it('filters by materials', async () => {
-    const changed = edit(MaterialMixFilter, undefined, {
+  it('filters by what is in it', async () => {
+    const changed = edit(CompositionFilter, undefined, {
       options: ['Cotton', 'Linen', 'Wool'],
     });
 
@@ -102,17 +102,15 @@ describe('fields/material-mix', () => {
     expect(changed).toHaveBeenLastCalledWith(['Linen', 'Wool']);
   });
 
-  it('gives the next material what is missing', async () => {
-    const changed = edit(MaterialMixFormInput, [{ name: 'Cotton', share: 80 }]);
+  it('gives the next one what is missing', async () => {
+    const changed = edit(CompositionFormInput, [{ name: 'Cotton', share: 80 }]);
     await screen.findByText('20% are missing');
 
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Add a material' }),
-    );
+    await userEvent.click(screen.getByRole('button', { name: 'Add one' }));
     const row = within(
-      await screen.findByRole('group', { name: 'New material' }),
+      await screen.findByRole('group', { name: 'Something new' }),
     );
-    await userEvent.type(row.getByLabelText('Material'), 'Linen');
+    await userEvent.type(row.getByLabelText('What it is'), 'Linen');
 
     expect(changed).toHaveBeenLastCalledWith([
       { name: 'Cotton', share: 80 },
@@ -122,7 +120,7 @@ describe('fields/material-mix', () => {
   });
 
   it('says when it adds up to too much', async () => {
-    edit(MaterialMixFormInput, [
+    edit(CompositionFormInput, [
       { name: 'Cotton', share: 80 },
       { name: 'Linen', share: 30.5 },
     ]);
@@ -130,8 +128,8 @@ describe('fields/material-mix', () => {
     await screen.findByText('This is 10.5% too much');
   });
 
-  it('lets the market name its materials', async () => {
-    const changed = edit(MaterialMixSettings);
+  it('lets the market say what things are made of', async () => {
+    const changed = edit(CompositionSettings);
 
     await userEvent.type(
       await screen.findByRole('textbox'),

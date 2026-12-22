@@ -2134,7 +2134,7 @@ export const blocks: Blocks = {
     { value: 'table', label: 'Table' },
     { value: 'person-or-company', label: 'Person or company' },
     { value: 'number-range', label: 'Number range' },
-    { value: 'material-mix', label: 'Material mix' },
+    { value: 'composition', label: 'Composition' },
     { value: 'nutrition-table', label: 'Nutrition table' },
   ],
 };

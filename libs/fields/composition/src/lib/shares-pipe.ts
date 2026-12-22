@@ -1,17 +1,17 @@
 import { Pipe, PipeTransform, inject } from '@angular/core';
 import { Texts } from '@marketplace/core/localization/util';
-import { Material } from './material-mix';
+import { Share } from './composition';
 
 /** "80% Cotton, 20% Polyester". Only the first one when it has to be short. */
-@Pipe({ name: 'materials', pure: false })
-export class MaterialsPipe implements PipeTransform {
+@Pipe({ name: 'shares', pure: false })
+export class SharesPipe implements PipeTransform {
   private readonly texts = inject(Texts);
 
-  transform(value: readonly Material[] | undefined, length?: 'short'): string {
+  transform(value: readonly Share[] | undefined, length?: 'short'): string {
     if (value === undefined) return '';
 
-    const materials = length ? value.slice(0, 1) : value;
-    return materials
+    const parts = length ? value.slice(0, 1) : value;
+    return parts
       .map(({ name, share }) => {
         const percent = this.texts.number(share / 100, {
           style: 'percent',

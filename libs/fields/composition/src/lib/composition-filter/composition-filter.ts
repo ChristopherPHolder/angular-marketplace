@@ -9,14 +9,14 @@ import { toggleItem } from '@marketplace/toolkit/collections';
 
 /** Beside the search results: what it should have in it. */
 @Component({
-  selector: 'field-material-mix-filter',
+  selector: 'field-composition-filter',
   imports: [Checkbox, TextPipe],
   template: `
-    @for (material of attribute().options; track material) {
+    @for (one of attribute().options; track one) {
       <ds-checkbox
-        [checked]="value().includes(material)"
-        (checkedChange)="toggle(material)"
-        >{{ material | text }}</ds-checkbox
+        [checked]="value().includes(one)"
+        (checkedChange)="toggle(one)"
+        >{{ one | text }}</ds-checkbox
       >
     }
   `,
@@ -28,15 +28,15 @@ import { toggleItem } from '@marketplace/toolkit/collections';
     }
   `,
 })
-export class MaterialMixFilter {
+export class CompositionFilter {
   readonly attribute = input.required<AttributeDefinition>();
   readonly value = input<readonly string[], unknown>([], {
     transform: readChosen,
   });
   readonly valueChange = output<FilterValue | undefined>();
 
-  protected toggle(material: string): void {
-    const chosen = toggleItem(this.value(), material);
+  protected toggle(one: string): void {
+    const chosen = toggleItem(this.value(), one);
     this.valueChange.emit(chosen.length ? chosen : undefined);
   }
 }

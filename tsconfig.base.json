@@ -1330,8 +1330,8 @@
       "@marketplace/fields/image": ["./libs/fields/image/src/index.ts"],
       "@marketplace/fields/language": ["./libs/fields/language/src/index.ts"],
       "@marketplace/fields/link": ["./libs/fields/link/src/index.ts"],
-      "@marketplace/fields/material-mix": [
-        "./libs/fields/material-mix/src/index.ts"
+      "@marketplace/fields/composition": [
+        "./libs/fields/composition/src/index.ts"
       ],
       "@marketplace/fields/measurement": [
         "./libs/fields/measurement/src/index.ts"

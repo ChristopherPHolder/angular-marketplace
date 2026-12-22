@@ -106,7 +106,7 @@ export const solestead: MarketDefinition = {
             filter: 'range',
           }),
           attribute('retail-price', 'Price when new', 'price'),
-          attribute('upper', 'Upper', 'material-mix', { group: 'Made of' }),
+          attribute('upper', 'Upper', 'composition', { group: 'Made of' }),
           attribute('sole', 'Sole', 'single-choice', {
             options: ['Foam', 'Air', 'Gum rubber'],
             group: 'Made of',

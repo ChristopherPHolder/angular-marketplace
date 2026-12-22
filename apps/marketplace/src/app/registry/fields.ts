@@ -769,35 +769,35 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'material-mix',
+    type: 'composition',
     load: {
       display: () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixDisplay,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionDisplay,
         ),
       'card-label': () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixCardLabel,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionCardLabel,
         ),
       filter: () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixFilter,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionFilter,
         ),
       'form-input': () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixFormInput,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionFormInput,
         ),
       'comparison-cell': () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixComparisonCell,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionComparisonCell,
         ),
       'table-cell': () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixTableCell,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionTableCell,
         ),
       settings: () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixSettings,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionSettings,
         ),
     },
   },

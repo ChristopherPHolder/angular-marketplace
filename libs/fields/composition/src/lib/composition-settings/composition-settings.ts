@@ -5,11 +5,11 @@ import { FormField } from '@marketplace/design-system/form-field';
 import { Switch } from '@marketplace/design-system/switch';
 import { TagInput } from '@marketplace/design-system/tag-input';
 
-/** Material mix in the studio, where a market sets up its catalog. */
+/** Composition in the studio, where a market sets up its catalog. */
 @Component({
-  selector: 'field-material-mix-settings',
+  selector: 'field-composition-settings',
   imports: [FormField, Switch, TagInput, TextPipe],
-  templateUrl: './material-mix-settings.html',
+  templateUrl: './composition-settings.html',
   styles: `
     :host {
       display: grid;
@@ -17,7 +17,7 @@ import { TagInput } from '@marketplace/design-system/tag-input';
     }
   `,
 })
-export class MaterialMixSettings {
+export class CompositionSettings {
   readonly attribute = input.required<AttributeDefinition>();
   readonly value = input<Partial<AttributeDefinition>, unknown>(
     {},

@@ -2,13 +2,13 @@
   <div
     class="row"
     role="group"
-    [attr.aria-label]="row.name || 'New material' | text"
+    [attr.aria-label]="row.name || 'Something new' | text"
   >
     <input
       dsInput
       autocomplete="off"
       [attr.list]="listId"
-      [attr.aria-label]="'Material' | text"
+      [attr.aria-label]="'What it is' | text"
       [placeholder]="'Such as cotton' | text"
       [value]="row.name"
       (valueChange)="change($index, { name: $event })"
@@ -36,7 +36,7 @@
   </div>
 }
 <button dsButton type="button" variant="secondary" (click)="add()">
-  {{ 'Add a material' | text }}
+  {{ 'Add one' | text }}
 </button>
 <p aria-live="polite" [class.wrong]="sum() > 100">
   @if (sum() > 100) {

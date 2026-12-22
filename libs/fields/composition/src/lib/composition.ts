@@ -1,16 +1,14 @@
-/** One of the materials something is made of. */
-export interface Material {
+/** One of the things something is made of, such as a fabric or a grape. */
+export interface Share {
   readonly name: string;
   /** In percent of the whole. */
   readonly share: number;
 }
 
 /** The largest share first, as on the label in a shirt. */
-export function readMaterialMix(
-  value: unknown,
-): readonly Material[] | undefined {
+export function readComposition(value: unknown): readonly Share[] | undefined {
   if (!Array.isArray(value)) return undefined;
-  const materials = value.flatMap((one): Material[] => {
+  const parts = value.flatMap((one): Share[] => {
     const { name, share } = partsOf(one);
     const known = textIn(name);
     const part = finite(share);
@@ -18,14 +16,14 @@ export function readMaterialMix(
       ? [{ name: known, share: part }]
       : [];
   });
-  return materials.length
-    ? materials.sort((one, other) => other.share - one.share)
+  return parts.length
+    ? parts.sort((one, other) => other.share - one.share)
     : undefined;
 }
 
 /** Without the noise of adding up 33.3 three times. */
-export function sumOf(materials: readonly Material[]): number {
-  const sum = materials.reduce((all, { share }) => all + share, 0);
+export function sumOf(parts: readonly Share[]): number {
+  const sum = parts.reduce((all, { share }) => all + share, 0);
   return Math.round(sum * 10) / 10;
 }
 

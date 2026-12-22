@@ -1,9 +1,9 @@
 <ds-form-field
-  [label]="'Materials' | text"
+  [label]="'What it can be made of' | text"
   [help]="'To filter by, and to suggest to sellers' | text"
 >
   <ds-tag-input
-    [label]="'Materials' | text"
+    [label]="'What it can be made of' | text"
     [removeLabel]="'Remove' | text"
     [value]="settings().options ?? []"
     (valueChange)="change({ options: $event.length ? $event : undefined })"

@@ -141,7 +141,7 @@ const SHAPES: readonly (readonly [
   ],
   ['number-range', {}, { from: number, to: number }],
   [
-    'material-mix',
+    'composition',
     { options: ['Oak', 'Ash'] },
     [
       { name: 'Oak', share: number },
@@ -217,7 +217,7 @@ describe(attributeValue, () => {
   });
 
   it('makes a shoe of what shoes are made of', () => {
-    const attribute = { name: 'upper', label: 'Upper', type: 'material-mix' };
+    const attribute = { name: 'upper', label: 'Upper', type: 'composition' };
     const material = expect.stringMatching(
       /^(Leather|Suede|Mesh|Recycled rubber)$/,
     );
