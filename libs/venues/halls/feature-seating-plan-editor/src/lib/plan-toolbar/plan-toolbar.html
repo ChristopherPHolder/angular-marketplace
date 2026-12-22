@@ -1,0 +1,50 @@
+<ds-toolbar [label]="'Tools' | text">
+  @for (part of parts; track part.kind) {
+    <button dsToolbarButton (click)="added.emit(part.kind)">
+      <ds-icon name="plus" [size]="16" />
+      {{ part.label | text }}
+    </button>
+  }
+</ds-toolbar>
+<ds-dropdown [label]="'Something else' | text">
+  <ds-menu-group [label]="'What helps people find their way' | text">
+    @for (landmark of landmarks; track landmark.kind) {
+      <button dsMenuItem (click)="added.emit(landmark.kind)">
+        {{ landmark.label | text }}
+      </button>
+    }
+  </ds-menu-group>
+</ds-dropdown>
+<div class="end">
+  <button
+    dsButton
+    type="button"
+    variant="ghost"
+    size="small"
+    [attr.aria-pressed]="isMarking()"
+    (click)="marking.emit(!isMarking())"
+  >
+    <ds-icon [name]="isMarking() ? 'check' : 'edit'" [size]="16" />
+    {{ (isMarking() ? 'Done marking' : 'Mark seats') | text }}
+  </button>
+  <button
+    dsButton
+    type="button"
+    variant="ghost"
+    size="small"
+    [disabled]="!draft.canUndo()"
+    (click)="draft.undo()"
+  >
+    {{ 'Undo' | text }}
+  </button>
+  <button
+    dsButton
+    type="button"
+    variant="ghost"
+    size="small"
+    [disabled]="!draft.canRedo()"
+    (click)="draft.redo()"
+  >
+    {{ 'Redo' | text }}
+  </button>
+</div>

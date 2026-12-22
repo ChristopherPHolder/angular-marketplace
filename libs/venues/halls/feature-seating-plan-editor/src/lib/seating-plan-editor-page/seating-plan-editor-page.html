@@ -1,0 +1,100 @@
+<core-page-layout page="venues/halls/seating-plan-editor">
+  <ng-template coreSlot="main">
+    @if (isReady() && hall.hasValue()) {
+      <core-page-heading
+        [heading]="hall.value().name"
+        intro="Draw rows, tables and areas the way they stand in the hall."
+      >
+        <a
+          dsButton
+          variant="ghost"
+          [coreMarketLink]="'venues/halls/hall/' + id()"
+          >{{ 'Back to the hall' | text }}</a
+        >
+      </core-page-heading>
+      @if (!canManage()) {
+        <ds-alert>{{
+          'You can look around here. Changing it takes another role.' | text
+        }}</ds-alert>
+      }
+      @if (isEmpty()) {
+        <venues-plan-starter (chosen)="begin($event)" />
+      } @else {
+        <venues-plan-toolbar
+          [isMarking]="isMarking()"
+          (marking)="isMarking.set($event)"
+          (added)="add($event)"
+        />
+        @if ((draft.plan().floors?.length ?? 0) > 1) {
+          <ds-chip-group [label]="'Floor' | text">
+            @for (floor of draft.plan().floors; track floor) {
+              <ds-chip
+                selectable
+                [selected]="draft.floor() === floor"
+                (selectedChange)="draft.floor.set(floor)"
+                >{{ floor }}</ds-chip
+              >
+            }
+          </ds-chip-group>
+        }
+        <div class="desk">
+          <div class="plan">
+            @if (isMarking()) {
+              @defer (on immediate) {
+                <venues-seat-marker />
+              }
+            } @else {
+              <venues-plan-board [label]="'Seating plan' | text" />
+            }
+            <venues-hall-numbers [plan]="draft.plan()" />
+          </div>
+          <div class="panels">
+            @if (!isMarking()) {
+              <section [attr.aria-label]="'What is chosen' | text">
+                <venues-chosen-panel />
+              </section>
+            }
+            <section>
+              <h3>{{ 'Before you save' | text }}</h3>
+              <venues-plan-problems (shown)="show($event)" />
+            </section>
+            <ds-accordion-item [heading]="'Everything on the plan' | text">
+              <venues-plan-outline (shown)="show($event)" />
+            </ds-accordion-item>
+            <ds-accordion-item [heading]="'Size and floors' | text">
+              <venues-hall-size />
+            </ds-accordion-item>
+          </div>
+        </div>
+        @if (canManage()) {
+          <div class="save">
+            @if (saving.problem(); as problem) {
+              <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+            } @else if (draft.isChanged()) {
+              <span>{{ 'Not saved yet' | text }}</span>
+            } @else if (isSaved()) {
+              <span role="status">{{ 'The plan is saved.' | text }}</span>
+            }
+            <button
+              dsButton
+              type="button"
+              [disabled]="!draft.canSave()"
+              [loading]="saving.isBusy()"
+              (click)="save()"
+            >
+              {{ 'Save' | text }}
+            </button>
+          </div>
+        }
+      }
+    } @else if (hall.error() ?? inUse.error(); as error) {
+      <core-load-failure
+        [error]="error"
+        (retry)="hall.reload(); inUse.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="2.5rem" width="50%" />
+      <ds-skeleton shape="block" height="60vh" />
+    }
+  </ng-template>
+</core-page-layout>

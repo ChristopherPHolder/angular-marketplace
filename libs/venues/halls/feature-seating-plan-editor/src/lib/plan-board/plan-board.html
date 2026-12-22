@@ -1,0 +1,46 @@
+<ds-canvas
+  [label]="label()"
+  [labels]="texts.labels()"
+  [width]="draft.plan().width"
+  [height]="draft.plan().depth"
+  [grid]="1"
+  (pressed)="press($event)"
+>
+  <svg [attr.width]="draft.plan().width" [attr.height]="draft.plan().depth">
+    <rect
+      class="walls"
+      [attr.width]="draft.plan().width"
+      [attr.height]="draft.plan().depth"
+    />
+    @for (thing of placed(); track thing.id) {
+      <g
+        [dsCanvasItem]="thing.name"
+        [step]="step"
+        [x]="thing.at.x"
+        [y]="thing.at.y"
+        [selected]="thing.isChosen"
+        (chosen)="draft.pick(thing.id, $event.isTogether)"
+        (moved)="move(thing, $event)"
+      >
+        @if (thing.part; as part) {
+          <g [dsHallPart]="part" />
+        }
+        @if (thing.landmark; as landmark) {
+          <g [dsHallLandmark]="landmark" [fallback]="thing.name" />
+        }
+      </g>
+    }
+    @if (only(); as thing) {
+      <g
+        [venuesTurnHandle]="thing"
+        (turned)="draft.change(thing.id, { angle: $event })"
+      />
+    }
+    @if (isBent(); as thing) {
+      <g
+        [venuesOutlineHandles]="thing"
+        (bent)="draft.change(thing.id, { outline: $event })"
+      />
+    }
+  </svg>
+</ds-canvas>
