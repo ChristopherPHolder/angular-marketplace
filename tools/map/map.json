@@ -1283,20 +1283,17 @@
             "image block",
             "gallery block",
             "video block",
-            "audio block",
-            "model viewer",
-            "hotspot image"
+            "audio block"
           ],
           "designs": {
-            "gallery block": ["mosaic", "strip"],
-            "video block": ["player", "background"]
+            "gallery block": ["mosaic", "strip"]
           }
         },
         {
           "name": "social-proof",
           "pages": [],
           "uses": [],
-          "entities": ["listing", "review", "seller"],
+          "entities": ["listing", "review"],
           "widgets": ["testimonials", "rating bar", "activity ticker"],
           "designs": {
             "testimonials": ["wall", "single"]
@@ -1326,7 +1323,7 @@
           "name": "calls-to-action",
           "pages": [],
           "uses": [],
-          "entities": ["listing", "category"],
+          "entities": [],
           "widgets": ["button row", "contact card", "download card"]
         },
         {
@@ -1384,6 +1381,7 @@
           "pages": [],
           "uses": [],
           "entities": ["listing"],
+          "needs": ["storage"],
           "widgets": [
             "not found",
             "maintenance",
