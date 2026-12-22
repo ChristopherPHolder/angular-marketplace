@@ -1,0 +1,140 @@
+import { randomUUID } from 'node:crypto';
+import { Item } from '../data/entity-access';
+import { Visitor } from '../session/visitor';
+
+/**
+ * Who somebody is to what they changed. `maker` is whoever it belongs to: the
+ * buyer of an order, or who reported something.
+ */
+export type HistorySide = 'staff' | 'seller' | 'maker';
+
+export interface FieldChange {
+  readonly field: string;
+  readonly from?: unknown;
+  readonly to?: unknown;
+}
+
+export interface HistoryEntry {
+  readonly id: string;
+  readonly at: string;
+  readonly kind: 'created' | 'changed' | 'removed' | 'said' | 'noted';
+  /** What it is about, with its name at the time. */
+  readonly about: { readonly kind: string; readonly id: string } & {
+    readonly name: string;
+  };
+  /** Nobody, for what happens by itself. */
+  readonly personId?: string;
+  readonly personName?: string;
+  readonly side?: HistorySide;
+  /** The company of whoever acted for a seller. */
+  readonly sellerId?: string;
+  readonly changes?: readonly FieldChange[];
+  readonly text?: string;
+}
+
+/** Something that happened to a thing, with who did it. */
+interface Happened {
+  readonly kind: string;
+  readonly item: Item;
+  readonly visitor?: Visitor;
+  readonly side?: HistorySide;
+}
+
+/** Where the name of something is. */
+const NAMES = [
+  'title',
+  'name',
+  'subject',
+  'subjectText',
+  'number',
+  'reference',
+];
+/** They change with everything else and say nothing, or are a history themselves. */
+const LEFT_OUT = ['updatedAt', 'lastSeenAt', 'messages'];
+/** Enough for a long demo, and nobody can fill it up. */
+const MOST = 5000;
+
+/** What happened to the things of one market, in memory. */
+export class History {
+  private kept: readonly HistoryEntry[] = [];
+
+  /** The latest first. */
+  get entries(): readonly HistoryEntry[] {
+    return this.kept;
+  }
+
+  of(kind: string, id: string): readonly HistoryEntry[] {
+    return this.kept.filter(
+      ({ about }) => about.kind === kind && about.id === id,
+    );
+  }
+
+  created(happened: Happened): void {
+    this.keep('created', happened, {});
+  }
+
+  removed(happened: Happened): void {
+    this.keep('removed', happened, {});
+  }
+
+  changed(happened: Happened, before: Item): void {
+    const changes = changesBetween(before, happened.item);
+    if (changes.length) this.keep('changed', happened, { changes });
+  }
+
+  wrote(
+    kind: 'said' | 'noted',
+    happened: Happened,
+    text: string,
+  ): HistoryEntry {
+    return this.keep(kind, happened, { text });
+  }
+
+  forget(id: string): void {
+    this.kept = this.kept.filter((entry) => entry.id !== id);
+  }
+
+  private keep(
+    kind: HistoryEntry['kind'],
+    { kind: entity, item, visitor, side }: Happened,
+    more: Pick<HistoryEntry, 'changes' | 'text'>,
+  ): HistoryEntry {
+    const entry: HistoryEntry = {
+      id: randomUUID(),
+      at: new Date().toISOString(),
+      kind,
+      about: { kind: entity, id: item.id, name: nameOf(item) },
+      personId: visitor?.user?.id,
+      personName: visitor?.user?.name,
+      side,
+      ...(side === 'seller' ? { sellerId: visitor?.sellerId } : {}),
+      ...more,
+    };
+    this.kept = [entry, ...this.kept].slice(0, MOST);
+    return entry;
+  }
+}
+
+function changesBetween(before: Item, after: Item): readonly FieldChange[] {
+  const fields = new Set([...Object.keys(before), ...Object.keys(after)]);
+  const changed = [...fields].filter(
+    (field) =>
+      !LEFT_OUT.includes(field) &&
+      JSON.stringify(before[field]) !== JSON.stringify(after[field]),
+  );
+  return (
+    changed
+      // `handledByName` says more than the `handledById` it belongs to.
+      .filter(
+        (field) =>
+          !changed.includes(field.replace(/Id$/, 'Name')) ||
+          !field.endsWith('Id'),
+      )
+      .map((field) => ({ field, from: before[field], to: after[field] }))
+  );
+}
+
+function nameOf(item: Item): string {
+  const field = NAMES.find((name) => typeof item[name] === 'string');
+  return field ? String(item[field]) : item.id;
+}

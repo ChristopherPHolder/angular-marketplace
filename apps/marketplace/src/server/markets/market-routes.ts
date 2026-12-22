@@ -2,6 +2,7 @@ import { FastifyPluginAsync } from 'fastify';
 import { EntityChange, entityRoutes } from '../data/entity-routes';
 import { HttpError } from '../http/http-error';
 import { anyObject } from '../http/schemas';
+import { historyRoutes } from '../history/history-routes';
 import { requestRoutes } from '../requests/request-routes';
 import { RequestStore } from '../requests/request-store';
 import { SearchIndexes } from '../search/search-indexes';
@@ -100,6 +101,7 @@ export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
 
   await app.register(requestRoutes, { prefix: '/requests', store: requests });
   await app.register(settingsRoutes, { prefix: '/settings' });
+  await app.register(historyRoutes, { prefix: '/history' });
   await app.register(versionRoutes);
   const indexes = new SearchIndexes();
   await app.register(searchRoutes, { indexes });

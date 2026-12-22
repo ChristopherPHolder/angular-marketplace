@@ -2,6 +2,7 @@ import { ListRequest, Side } from '@marketplace/core/api/util';
 import { HttpError } from '../http/http-error';
 import { Body } from '../http/schemas';
 import { Visitor, can, requireSignedIn } from '../session/visitor';
+import { HistorySide } from '../history/history';
 import { ENTITY_RULES, EntityRules } from './entity-rules';
 
 export interface Item extends Body {
@@ -154,11 +155,27 @@ export class EntityAccess {
   }
 
   async show(item: Item): Promise<Item> {
-    const { privateFields } = this.rules;
-    if (!privateFields || this.seesAll) return item;
-    return (await this.isOwner(item))
-      ? item
-      : (without(item, privateFields) as Item);
+    return without(item, await this.hiddenFields(item)) as Item;
+  }
+
+  /** What this visitor doesn't get to know about it. */
+  async hiddenFields(item: Item): Promise<readonly string[]> {
+    const { privateFields = [] } = this.rules;
+    if (!privateFields.length || this.seesAll) return [];
+    return (await this.isOwner(item)) ? [] : privateFields;
+  }
+
+  /** Everybody sees a listing. What happened to it is between its people. */
+  async canFollow(item: Item): Promise<boolean> {
+    return this.seesAll || (await this.sidesOf(item)).canRead;
+  }
+
+  /** As who somebody acts here. Nobody, for staff who only look. */
+  async sideOf(item: Item): Promise<HistorySide | undefined> {
+    const { isMaker, isSeller, canRead } = await this.sidesOf(item);
+    if (isSeller) return 'seller';
+    if (isMaker || canRead) return 'maker';
+    return this.isStaff || this.partFields.length ? 'staff' : undefined;
   }
 
   private asksForPrivate({ filters = {}, sort = '' }: ListRequest): boolean {
@@ -201,7 +218,7 @@ export class EntityAccess {
     return this.hasOneOf(this.rules.staff);
   }
 
-  private get seesAll(): boolean {
+  get seesAll(): boolean {
     const { look = [], partly = {} } = this.rules;
     return this.isStaff || this.hasOneOf([...look, ...Object.keys(partly)]);
   }

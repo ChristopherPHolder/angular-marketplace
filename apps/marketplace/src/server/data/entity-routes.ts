@@ -34,11 +34,11 @@ export interface EntityRoutesOptions {
   readonly onChange: (change: EntityChange) => void;
 }
 
-interface Address {
+export interface EntityAddress {
   readonly entities: string;
   readonly id: string;
 }
-type Asked = FastifyRequest<{ Params: Pick<Address, 'entities'> }>;
+type Asked = FastifyRequest<{ Params: Pick<EntityAddress, 'entities'> }>;
 
 const entities = { type: 'string', enum: [...KIND_BY_PLURAL.keys()] };
 const listParams = { type: 'object', properties: { entities } };
@@ -53,7 +53,7 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
   { onChange },
 ) => {
   app.get<{
-    Params: Pick<Address, 'entities'>;
+    Params: Pick<EntityAddress, 'entities'>;
     Querystring: Readonly<Record<string, string>>;
   }>(
     '/:entities',
@@ -72,7 +72,7 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
       },
     },
     async (request): Promise<Page<Item>> => {
-      const { kind, access, data, facts, show } = open(request);
+      const { kind, access, data, facts, show } = openEntity(request);
       access.checkRead();
       if (request.query['ids'] !== undefined) {
         const ids = request.query['ids'].split(',').slice(0, IDS_AT_ONCE);
@@ -105,11 +105,11 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
     },
   );
 
-  app.get<{ Params: Address }>(
+  app.get<{ Params: EntityAddress }>(
     '/:entities/:id',
     { schema: { params: itemParams, response: { 200: anyItem } } },
     async (request) => {
-      const { kind, access, data, show } = open(request);
+      const { kind, access, data, show } = openEntity(request);
       access.checkRead();
       const item = await visibleItem(data, kind, request.params.id, access);
       const [shown] = await show([item]);
@@ -117,11 +117,11 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
     },
   );
 
-  app.post<{ Params: Pick<Address, 'entities'>; Body: Body }>(
+  app.post<{ Params: Pick<EntityAddress, 'entities'>; Body: Body }>(
     '/:entities',
     {
       bodyLimit: 200 * 1024,
-      onRequest: async (request) => open(request).access.checkCreate(),
+      onRequest: async (request) => openEntity(request).access.checkCreate(),
       schema: {
         params: listParams,
         body: openObject,
@@ -129,18 +129,25 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
       },
     },
     async (request, reply) => {
-      const { kind, access, visitor, market, data, facts } = open(request);
+      const { kind, access, visitor, market, data, facts } =
+        openEntity(request);
       const seller = await sellerOf(data, listingIn(request.body));
       const draft = withOwnMessages(access.sign(request.body, seller), visitor);
       const category = await data.catalogNameOf(draft['categoryId']);
       const item = await data.create(kind, draft, { ...facts, category });
+      market.history.created({
+        kind,
+        item,
+        visitor,
+        side: await access.sideOf(item),
+      });
       onChange({ market, kind, item, visitor });
       reply.code(201);
       return access.show(item);
     },
   );
 
-  app.put<{ Params: Address; Body: Body }>(
+  app.put<{ Params: EntityAddress; Body: Body }>(
     '/:entities/:id',
     {
       bodyLimit: 200 * 1024,
@@ -151,7 +158,7 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
       },
     },
     async (request) => {
-      const { kind, access, visitor, market, data } = open(request);
+      const { kind, access, visitor, market, data } = openEntity(request);
       const before = await visibleItem(data, kind, request.params.id, access);
       await access.checkChange(before, request.body);
       const changes = withOwnMessages(
@@ -160,25 +167,36 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
         before,
       );
       const item = await data.change(kind, before.id, changes);
+      market.history.changed(
+        { kind, item, visitor, side: await access.sideOf(before) },
+        before,
+      );
       onChange({ market, kind, item, before, visitor });
       return access.show(item);
     },
   );
 
-  app.delete<{ Params: Address }>(
+  app.delete<{ Params: EntityAddress }>(
     '/:entities/:id',
     { schema: { params: itemParams, response: { 204: nothing } } },
     async (request, reply) => {
-      const { kind, access, data } = open(request);
+      const { kind, access, visitor, market, data } = openEntity(request);
       const item = await visibleItem(data, kind, request.params.id, access);
       await access.checkChange(item, {});
       await data.remove(kind, item.id);
+      market.history.removed({
+        kind,
+        item,
+        visitor,
+        side: await access.sideOf(item),
+      });
       reply.code(204);
     },
   );
 };
 
-function open({ params, visitor, market }: Asked) {
+/** What an address is about, with what this visitor may do with it. */
+export function openEntity({ params, visitor, market }: Asked) {
   const kind = KIND_BY_PLURAL.get(params.entities);
   if (!kind) throw new HttpError(404, "This doesn't exist");
   const { data, configuration } = market;
@@ -223,7 +241,7 @@ function lookUp(data: MarketData): Lookup {
 }
 
 /** Somebody who may not see it hears the same as when it doesn't exist. */
-async function visibleItem(
+export async function visibleItem(
   data: MarketData,
   kind: string,
   id: string,

@@ -123,7 +123,11 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
       app.log.error(error, 'telling people'),
     );
     followUp(change).then(
-      (changes) => changes.forEach(announce),
+      (changes) =>
+        changes.forEach((next) => {
+          keepWhatFollowed(next);
+          announce(next);
+        }),
       (error: unknown) => app.log.error(error, 'following up'),
     );
   }
@@ -134,3 +138,9 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
     onChange: announce,
   });
 };
+
+/** Nobody did it: a parcel arrived, or money went back by itself. */
+function keepWhatFollowed({ market, kind, item, before }: EntityChange): void {
+  if (before) market.history.changed({ kind, item }, before);
+  else market.history.created({ kind, item });
+}
