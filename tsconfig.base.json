@@ -70,6 +70,7 @@
       "@marketplace/blocks/heroes/widget-video-hero": [
         "./libs/blocks/heroes/widget-video-hero/src/index.ts"
       ],
+      "@marketplace/blocks/parts/ui": ["./libs/blocks/parts/ui/src/index.ts"],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"
       ],
