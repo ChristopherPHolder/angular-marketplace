@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  background: var(--color-background);
+}
+
+div {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  min-block-size: 100dvh;
+}
+
+.phone {
+  grid-template:
+    '.' 18dvh
+    'sheet' 1fr / 100%;
+}
+
+.desktop {
+  grid-template:
+    '. main' 1fr
+    '. summary' 140px / 1fr min(560px, 60%);
+}
+
+span {
+  border-radius: var(--radius);
+  background: var(--color-border);
+  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
+}
+
+.sheet {
+  background: repeating-linear-gradient(
+    var(--color-border) 0 43px,
+    var(--color-background) 43px 48px
+  );
+}
+
+.main {
+  background: repeating-linear-gradient(
+    var(--color-border) 0 43px,
+    var(--color-background) 43px 48px
+  );
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.8;
+  }
+}

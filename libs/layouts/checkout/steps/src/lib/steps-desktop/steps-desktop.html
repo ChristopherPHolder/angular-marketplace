@@ -1,0 +1,24 @@
+@if (slots()['progress']; as progress) {
+  @if (settings().progress === 'beside') {
+    <aside class="rail" [attr.aria-label]="'Progress' | text">
+      <ng-container [ngTemplateOutlet]="progress" />
+    </aside>
+  } @else {
+    <section class="top" [attr.aria-label]="'Progress' | text">
+      <ng-container [ngTemplateOutlet]="progress" />
+    </section>
+  }
+}
+<div class="middle">
+  @if (slots()['main']; as main) {
+    <section class="step"><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+  @if (slots()['trust']; as trust) {
+    <section class="trust"><ng-container [ngTemplateOutlet]="trust" /></section>
+  }
+</div>
+@if (slots()['summary']; as summary) {
+  <section class="order" [attr.aria-label]="'Your order' | text">
+    <ng-container [ngTemplateOutlet]="summary" />
+  </section>
+}

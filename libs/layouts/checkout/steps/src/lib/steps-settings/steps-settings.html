@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>{{ 'Steps' | text }}</legend>
+  <label
+    >{{ 'Steps on large screens' | text }}
+    <select #progress (change)="change({ progress: progress.value })">
+      <option value="beside" [selected]="settings().progress === 'beside'">
+        {{ 'Beside' | text }}
+      </option>
+      <option value="top" [selected]="settings().progress === 'top'">
+        {{ 'Top' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #orderButton
+      type="checkbox"
+      [checked]="settings().orderButton"
+      (change)="change({ orderButton: orderButton.checked })"
+    />
+    {{ 'Fold the order away on phones' | text }}</label
+  >
+</fieldset>

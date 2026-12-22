@@ -1,0 +1,37 @@
+<fieldset>
+  <legend>{{ 'Side sheet' | text }}</legend>
+  <label
+    >{{ 'Side of the sheet on large screens' | text }}
+    <select #side (change)="change({ side: side.value })">
+      <option value="start" [selected]="settings().side === 'start'">
+        {{ 'Start' | text }}
+      </option>
+      <option value="end" [selected]="settings().side === 'end'">
+        {{ 'End' | text }}
+      </option>
+    </select></label
+  >
+  <label
+    >{{ 'What is behind it' | text }}
+    <select #backdrop (change)="change({ backdrop: backdrop.value })">
+      <option value="dim" [selected]="settings().backdrop === 'dim'">
+        {{ 'Dim' | text }}
+      </option>
+      <option value="blur" [selected]="settings().backdrop === 'blur'">
+        {{ 'Blur' | text }}
+      </option>
+      <option value="plain" [selected]="settings().backdrop === 'plain'">
+        {{ 'Plain' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #tall
+      type="checkbox"
+      [checked]="settings().tall"
+      (change)="change({ tall: tall.checked })"
+    />
+    {{ 'Start with the full height on phones' | text }}</label
+  >
+</fieldset>

@@ -1,0 +1,44 @@
+* {
+  box-sizing: border-box;
+}
+
+.progress {
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+}
+
+details {
+  padding-inline: calc(var(--space) * 4);
+  border-block: 1px solid var(--color-border);
+  background: var(--color-surface);
+  &[open] {
+    padding-block-end: calc(var(--space) * 4);
+  }
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 56px;
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+  }
+}
+
+.main {
+  display: grid;
+  gap: calc(var(--space) * 6);
+  padding: calc(var(--space) * 6) calc(var(--space) * 4);
+}
+
+.trust {
+  padding: calc(var(--space) * 6) calc(var(--space) * 4)
+    calc(
+      (var(--space) * 8) + var(--frame-safe-bottom, env(safe-area-inset-bottom))
+    );
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
