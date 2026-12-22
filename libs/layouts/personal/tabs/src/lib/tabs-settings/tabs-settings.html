@@ -1,25 +1,20 @@
-<fieldset>
-  <legend>{{ 'Tabs' | text }}</legend>
-  <label
-    >{{ 'Where the tabs are on phones' | text }}
-    <select #tabsAt (change)="change({ tabsAt: tabsAt.value })">
-      <option value="top" [selected]="settings().tabsAt === 'top'">
-        {{ 'Top' | text }}
-      </option>
-      <option value="bottom" [selected]="settings().tabsAt === 'bottom'">
-        {{ 'Bottom' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Where the tabs are on phones' | text">
+  <select
+    dsSelect
+    [value]="options().tabsAt"
+    (valueChange)="change({ tabsAt: $event })"
   >
-  <label
-    >{{ 'Where the extra part goes on large screens' | text }}
-    <select #side (change)="change({ side: side.value })">
-      <option value="beside" [selected]="settings().side === 'beside'">
-        {{ 'Beside' | text }}
-      </option>
-      <option value="below" [selected]="settings().side === 'below'">
-        {{ 'Below' | text }}
-      </option>
-    </select></label
+    <option value="top">{{ 'Top' | text }}</option>
+    <option value="bottom">{{ 'Bottom' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-form-field [label]="'Where the extra part goes on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().side"
+    (valueChange)="change({ side: $event })"
   >
-</fieldset>
+    <option value="beside">{{ 'Beside' | text }}</option>
+    <option value="below">{{ 'Below' | text }}</option>
+  </select>
+</ds-form-field>
