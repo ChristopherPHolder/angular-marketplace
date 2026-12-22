@@ -1,0 +1,31 @@
+{
+  "name": "studio-markets-feature-create-a-market",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/studio/markets/feature-create-a-market/src",
+  "prefix": "studio",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:studio"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/studio/markets/feature-create-a-market/ng-package.json",
+        "tsConfig": "libs/studio/markets/feature-create-a-market/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/studio/markets/feature-create-a-market/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

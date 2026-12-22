@@ -1,0 +1,60 @@
+<core-page-layout page="studio/markets/market-settings"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Market settings"
+      intro="What it is called, the language it speaks first and the money it counts in."
+    /><studio-draft-editor [editing]="editing"
+      ><ng-template>
+        <ds-form-field [label]="'Name' | text">
+          <input
+            dsInput
+            maxlength="60"
+            [value]="market()?.name ?? ''"
+            [disabled]="!editing.canManage()"
+            (change)="rename($any($event.target).value)"
+          />
+        </ds-form-field>
+        <ds-form-field
+          [label]="'Language' | text"
+          [help]="'People can still choose another one.' | text"
+        >
+          <select
+            dsSelect
+            [value]="market()?.language ?? ''"
+            [disabled]="!editing.canManage()"
+            (valueChange)="draft.edit({ language: $event })"
+          >
+            @for (language of languages; track language.value) {
+              <option [value]="language.value">{{ language.label }}</option>
+            }
+          </select>
+        </ds-form-field>
+        <ds-form-field
+          [label]="'Money' | text"
+          [help]="
+            'What has a price already keeps it, in the money it was made in.'
+              | text
+          "
+        >
+          <select
+            dsSelect
+            [value]="market()?.currency ?? ''"
+            [disabled]="!editing.canManage()"
+            (valueChange)="draft.edit({ currency: $event })"
+          >
+            @for (currency of currencies; track currency.value) {
+              <option [value]="currency.value">
+                {{ currency.label | text }}
+              </option>
+            }
+          </select>
+        </ds-form-field>
+        <p>
+          <a [routerLink]="['/', draft.market()]">{{
+            'Look at the market' | text
+          }}</a>
+        </p>
+      </ng-template></studio-draft-editor
+    ></ng-template
+  ></core-page-layout
+>

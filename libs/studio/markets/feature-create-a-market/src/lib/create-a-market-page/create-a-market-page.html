@@ -1,0 +1,46 @@
+<core-page-layout page="studio/markets/create-a-market"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Create a market"
+      intro="It opens at once at an address of its own. Everything can be changed later."
+    />
+    @if (created(); as market) {
+      <ds-alert
+        tone="success"
+        [heading]="'{name} is open' | text: { name: market.name }"
+      >
+        <a [routerLink]="['/', market.market]">{{
+          'Look at the market' | text
+        }}</a>
+        <a
+          [routerLink]="[
+            '/',
+            market.market,
+            'studio',
+            'markets',
+            'market-settings',
+          ]"
+          >{{ 'Go on in its studio' | text }}</a
+        >
+      </ds-alert>
+    } @else if (schema(); as schema) {
+      <core-schema-form
+        [schema]="schema"
+        [value]="start"
+        submitLabel="Create the market"
+        [problems]="problems()"
+        [busy]="creating.isBusy()"
+        (submitted)="create($event)"
+      />
+      @if (creating.problem() && !problems().length) {
+        <ds-alert tone="danger">{{ creating.problem() ?? '' | text }}</ds-alert>
+      }
+    } @else if (markets.error() || presets.error()) {
+      <core-error-message
+        message="We couldn’t load what there is to choose from"
+        (retry)="markets.reload(); presets.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="480px" />
+    }</ng-template
+></core-page-layout>

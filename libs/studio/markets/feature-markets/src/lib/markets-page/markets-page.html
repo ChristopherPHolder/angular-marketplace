@@ -1,0 +1,52 @@
+<core-page-layout page="studio/markets/markets"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Markets"
+      intro="Every market this app runs. Open one to change it."
+    />
+    @if (markets.hasValue()) {
+      <ul>
+        @for (market of markets.value(); track market.market) {
+          <li>
+            <a
+              [routerLink]="[
+                '/',
+                market.market,
+                'studio',
+                'markets',
+                'market-settings',
+              ]"
+              [attr.aria-current]="market.market === current() || null"
+            >
+              <studio-market-tile
+                [name]="market.name"
+                [description]="market.description"
+                [theme]="market.theme"
+              >
+                @if (market.market === current()) {
+                  <ds-badge size="small" tone="primary">{{
+                    'You are here' | text
+                  }}</ds-badge>
+                }
+              </studio-market-tile>
+            </a>
+          </li>
+        }
+      </ul>
+    } @else if (markets.error()) {
+      <core-error-message
+        message="We couldn’t load the markets"
+        (retry)="markets.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="320px" />
+    }
+    @if (canManage()) {
+      <p>
+        <a dsButton coreMarketLink="studio/markets/create-a-market"
+          ><ds-icon name="plus" />{{ 'Create a market' | text }}</a
+        >
+      </p>
+    }
+  </ng-template></core-page-layout
+>

@@ -1,0 +1,37 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import {
+  StudioBackendFake,
+  provideMarketsFakes,
+} from '@marketplace/studio/markets/testing';
+import { MarketSettingsPage } from './market-settings-page';
+
+describe(MarketSettingsPage, () => {
+  it('saves a new name, language and currency', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideMarketsFakes(), provideRouter([])],
+    });
+    TestBed.createComponent(MarketSettingsPage);
+    const name = await screen.findByRole('textbox', { name: 'Name' });
+
+    await userEvent.clear(name);
+    await userEvent.type(name, 'Sole Trade Wien{Tab}');
+    await userEvent.selectOptions(
+      screen.getByRole('combobox', { name: 'Language' }),
+      'de',
+    );
+    await userEvent.selectOptions(
+      screen.getByRole('combobox', { name: 'Money' }),
+      'CHF',
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Save the draft' }),
+    );
+
+    await expect
+      .poll(() => TestBed.inject(StudioBackendFake).saved)
+      .toEqual({ name: 'Sole Trade Wien', language: 'de', currency: 'CHF' });
+  });
+});
