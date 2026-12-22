@@ -1,0 +1,126 @@
+<ol>
+  @for (line of shown(); track line.id) {
+    <li [attr.data-line]="line.id">
+      @let number = line.number;
+      <fieldset>
+        <legend>
+          @if (number) {
+            {{ 'Line {number}' | text: { number } }}
+          } @else {
+            {{ 'New line' | text }}
+          }
+        </legend>
+        @for (column of columns(); track column.name) {
+          @let index = $index;
+          @let cell = line.cells[index];
+          @if (column.type === 'yes-no') {
+            <label class="tick">
+              <input
+                type="checkbox"
+                [checked]="cell === 'yes'"
+                (change)="change(line.id, index, ticked.checked ? 'yes' : 'no')"
+                #ticked
+              />
+              {{ column.label | text }}
+            </label>
+          } @else {
+            @let id = line.id + '-' + column.name;
+            <label [attr.for]="id">
+              <span>
+                {{ column.label | text }}
+                @if (column.unit; as unit) {
+                  <span class="muted">({{ unit }})</span>
+                }
+              </span>
+              @if (column.options; as options) {
+                <select
+                  [id]="id"
+                  [attr.aria-required]="column.required || null"
+                  (change)="change(line.id, index, chosen.value)"
+                  #chosen
+                >
+                  <option value="" [selected]="!cell">
+                    {{ 'Choose…' | text }}
+                  </option>
+                  @for (option of options; track option.value) {
+                    <option
+                      [value]="option.value"
+                      [selected]="option.value === cell"
+                    >
+                      {{ option.label | text }}
+                    </option>
+                  }
+                </select>
+              } @else {
+                <input
+                  [id]="id"
+                  [type]="column.type"
+                  [attr.step]="column.type === 'number' ? 'any' : null"
+                  [attr.inputmode]="column.type === 'number' ? 'decimal' : null"
+                  [attr.aria-required]="column.required || null"
+                  [value]="cell"
+                  (input)="change(line.id, index, written.value)"
+                  #written
+                />
+              }
+            </label>
+          }
+        }
+      </fieldset>
+      <div class="buttons">
+        @if (number) {
+          <button
+            type="button"
+            dsButton
+            class="up"
+            variant="ghost"
+            size="small"
+            [disabled]="$first"
+            [attr.aria-label]="'Move line {number} up' | text: { number }"
+            (click)="move(line.id, -1)"
+          >
+            <ds-icon name="arrow-up" />
+          </button>
+          <button
+            type="button"
+            dsButton
+            class="down"
+            variant="ghost"
+            size="small"
+            [disabled]="$last"
+            [attr.aria-label]="'Move line {number} down' | text: { number }"
+            (click)="move(line.id, 1)"
+          >
+            <ds-icon name="arrow-down" />
+          </button>
+        }
+        <button
+          type="button"
+          dsButton
+          class="remove"
+          variant="ghost"
+          size="small"
+          [attr.aria-label]="
+            number
+              ? ('Remove line {number}' | text: { number })
+              : ('Remove the new line' | text)
+          "
+          (click)="remove(line.id)"
+        >
+          {{ 'Remove' | text }}
+        </button>
+      </div>
+    </li>
+  }
+</ol>
+<button
+  type="button"
+  dsButton
+  class="add"
+  variant="secondary"
+  size="small"
+  [disabled]="isFull()"
+  (click)="add()"
+>
+  {{ 'Add a line' | text }}
+</button>

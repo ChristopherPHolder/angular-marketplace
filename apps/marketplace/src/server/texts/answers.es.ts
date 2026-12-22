@@ -17,6 +17,13 @@ export const answers: Readonly<Record<string, string>> = {
   'Choose {max} or earlier': 'Elige {max} o antes',
   'Choose {min} or more': 'Elige {min} o más',
   'Choose {max} or fewer': 'Elige {max} o menos',
+  'Add a line': 'Añadir una línea',
+  'Line {number}': 'Línea {number}',
+  'New line': 'Línea nueva',
+  'Remove line {number}': 'Quitar la línea {number}',
+  'Remove the new line': 'Quitar la línea nueva',
+  'Move line {number} up': 'Subir la línea {number}',
+  'Move line {number} down': 'Bajar la línea {number}',
   'Something is missing in line {line}': 'Falta algo en la línea {line}',
   'Choose one of the options in line {line}':
     'Elige una de las opciones en la línea {line}',
