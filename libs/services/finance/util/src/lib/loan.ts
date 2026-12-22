@@ -1,3 +1,5 @@
+import { costOf, repay, worthOfPayments } from './repayment';
+
 /** What somebody borrows, and for how long. */
 export interface Loan {
   readonly amount: number;
@@ -7,7 +9,7 @@ export interface Loan {
 }
 
 export interface LoanCost {
-  /** The same every month. The last payment makes up for the rounding. */
+  /** The first one. In equal parts they are all like it, and the last one settles a few cents. */
   readonly monthly: number;
   /** What the bank gets for it. */
   readonly cost: number;
@@ -15,15 +17,9 @@ export interface LoanCost {
   readonly total: number;
 }
 
-/**
- * What a loan costs that is paid back in equal parts, one at the end of every
- * month. Each part first pays the interest of that month, and the rest makes
- * the loan smaller.
- */
-export function loanCost({ amount, months, interest }: Loan): LoanCost {
-  const exact = amount / worthOfPayments(months, interest);
-  const total = toCents(exact * months);
-  return { monthly: toCents(exact), cost: toCents(total - amount), total };
+/** What a loan costs that is paid back in equal parts, one at the end of every month. */
+export function loanCost(loan: Loan): LoanCost {
+  return costOf(repay(loan));
 }
 
 /**
@@ -50,12 +46,6 @@ export function effectiveInterest(interest: number): number {
 /** What is left to borrow. */
 export function amountToBorrow(price: number, downPayment: number): number {
   return Math.max(0, price - downPayment);
-}
-
-/** What one unit a month is worth today. Without interest, simply all of them. */
-function worthOfPayments(months: number, interest: number): number {
-  const rate = interest / 1200;
-  return rate ? (1 - (1 + rate) ** -months) / rate : months;
 }
 
 const toCents = (amount: number) => Math.round(amount * 100) / 100;

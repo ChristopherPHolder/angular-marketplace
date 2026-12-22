@@ -12,9 +12,9 @@ describe(compareLenders, () => {
         ],
       ),
     ).toEqual([
-      ['Quarrystone Bank', 367.74, 1651.73, 5.01],
-      ['Fairlane Finance', 371.37, 1825.99, 5.54],
-      ['Wrenfield Savings', 377.23, 2107.01, 6.38],
+      ['Quarrystone Bank', 367.74, 1651.74, 5.01],
+      ['Fairlane Finance', 371.37, 1826, 5.54],
+      ['Wrenfield Savings', 377.23, 2107.06, 6.38],
     ]);
   });
 
