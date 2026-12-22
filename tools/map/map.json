@@ -1006,9 +1006,10 @@
         {
           "name": "addresses",
           "pages": ["addresses"],
-          "widgets": ["address picker", "address form"],
+          "widgets": ["address picker"],
           "uses": [],
-          "entities": ["address"]
+          "entities": ["address"],
+          "core": ["forms", "session"]
         },
         {
           "name": "security",

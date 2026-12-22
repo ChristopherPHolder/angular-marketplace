@@ -134,7 +134,7 @@ services/paperwork: paperwork checklist = checklist
 services/rentals: rental offer = calculator
 account/access: sign in prompt = notice
 account/profile: profile completeness = goal
-account/addresses: address picker = picker, address form = form
+account/addresses: address picker = picker
 account/security: security check = checklist
 account/privacy: consent banner = notice
 account/loyalty: points balance = goal, reward offer = spotlight

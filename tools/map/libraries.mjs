@@ -636,6 +636,10 @@ export function planLibraries() {
             core('configuration', 'util'),
             core('errors', 'util'),
             core('session', 'util'),
+            // They fill in a form that is elsewhere on the page.
+            ...((domain.core ?? []).includes('forms')
+              ? [core('forms', 'data-access')]
+              : []),
             // They ask the search engine, or read what is asked from the address.
             ...((domain.core ?? []).includes('search')
               ? [
@@ -687,6 +691,10 @@ export function planLibraries() {
                   core(name, 'util'),
                 ])
               : []),
+            // Forms that more than one page or widget of a domain shows.
+            ...((domain.core ?? []).includes('forms')
+              ? [core('forms', 'ui'), core('forms', 'util')]
+              : []),
             // Some blocks write a day their own way.
             ...(isBlocks ? [core('localization', 'util')] : []),
             ...needs('ui', 'util'),
@@ -705,6 +713,9 @@ export function planLibraries() {
         ...[...area.core, ...(domain.core ?? [])].map((name) =>
           core(name, 'data-access'),
         ),
+        ...((domain.core ?? []).includes('session')
+          ? [core('session', 'util')]
+          : []),
         ...(area.core.includes('reporting') ? [core('reporting', 'util')] : []),
         ...(sends('topic', 'from') || sends('topic', 'to')
           ? [core('notifications', 'util')]
