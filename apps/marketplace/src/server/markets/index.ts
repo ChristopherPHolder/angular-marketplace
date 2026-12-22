@@ -1,4 +1,5 @@
 import { encoreRow } from './encore-row';
+import { learnwright } from './learnwright';
 import { lotAndLinden } from './lot-and-linden';
 import { MarketDefinition } from './market-definition';
 import { meridianVale } from './meridian-vale';
@@ -16,4 +17,5 @@ export const markets: readonly MarketDefinition[] = [
   meridianVale,
   lotAndLinden,
   tierraYMotor,
+  learnwright,
 ];
