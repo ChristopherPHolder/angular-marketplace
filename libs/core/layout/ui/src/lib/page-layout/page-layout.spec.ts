@@ -1,6 +1,19 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, Type, input, signal } from '@angular/core';
+import {
+  ApplicationConfig,
+  Component,
+  EnvironmentProviders,
+  Type,
+  inject,
+  input,
+  provideEnvironmentInitializer,
+  signal,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import {
+  bootstrapApplication,
+  provideClientHydration,
+} from '@angular/platform-browser';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import {
@@ -21,6 +34,7 @@ import {
   provideWidgetRegistryFake,
 } from '@marketplace/core/widgets/testing';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { FrameLayout } from '../frame-layout/frame-layout';
 import { Slot } from '../slot/slot';
 import { PageLayout } from './page-layout';
 
@@ -109,6 +123,60 @@ describe(PageLayout, () => {
       .toBe('Phone: Comet [What it costs: demo:1 price]');
   });
 
+  it('takes over what the server drew, without drawing it again', async () => {
+    const warnings = vi.spyOn(console, 'warn');
+    const page: PageConfiguration = {
+      template: 'two-columns',
+      slots: {
+        main: [
+          { arrange: 'tabs', widgets: [GALLERY] },
+          { arrange: 'missing', widgets: [PRICE] },
+        ],
+      },
+    };
+    // The server platform switches this on, for everything.
+    onTestFinished(() => void vi.stubGlobal('ngServerMode', false));
+    const { renderApplication, provideServerRendering } = await import(
+      '@angular/platform-server'
+    );
+    const html = await renderApplication(
+      (context) =>
+        bootstrapApplication(
+          ListingPage,
+          configure(page, provideServerRendering()),
+          context,
+        ),
+      { document: '<core-listing-page></core-listing-page>', url: '/' },
+    );
+    vi.stubGlobal('ngServerMode', false);
+    const drawn = new DOMParser().parseFromString(html, 'text/html');
+    document.body.replaceChildren(...drawn.body.childNodes);
+    const price = screen.getByText('demo:1 price');
+
+    const app = await bootstrapApplication(ListingPage, configure(page));
+    onTestFinished(() => app.destroy());
+    await app.whenStable();
+
+    expect(screen.getByText('demo:1 price')).toBe(price);
+    expect(read('frame')).toBe('Phone: Comet [Gallery: demo:1] demo:1 price');
+    expect(warnings.mock.calls).toEqual([]);
+  });
+
+  /** An app with the page in it, for the server or the browser. */
+  function configure(
+    page: PageConfiguration,
+    ...providers: EnvironmentProviders[]
+  ): ApplicationConfig {
+    return {
+      providers: [
+        ...providers,
+        provideClientHydration(),
+        ...pageProviders(),
+        provideEnvironmentInitializer(() => arrange(page)),
+      ],
+    };
+  }
+
   function read(name: string) {
     return screen
       .queryByTestId(name)
@@ -121,38 +189,52 @@ describe(PageLayout, () => {
     const reported: string[] = [];
     TestBed.configureTestingModule({
       rethrowApplicationErrors: false,
-      providers: [
-        provideWidgetRegistryFake(),
-        provideTrackerFake(),
-        { provide: LayoutRegistry, useClass: LoadedLayouts },
-        {
-          provide: ErrorReporter,
-          useValue: {
-            report: (_: unknown, where: string) => reported.push(where),
-          },
-        },
-      ],
+      providers: pageProviders(reported),
     });
-    const registry = TestBed.inject(WidgetRegistryFake);
-    registry.setWidgets({ [GALLERY.widget]: Gallery, [PRICE.widget]: Price });
-    TestBed.inject(MarketStore).use(
+    TestBed.runInInjectionContext(() => arrange(page));
+    TestBed.createComponent(ListingPage);
+    return { registry: TestBed.inject(WidgetRegistryFake), reported };
+  }
+
+  function pageProviders(reported: string[] = []) {
+    return [
+      provideWidgetRegistryFake(),
+      provideTrackerFake(),
+      { provide: LayoutRegistry, useClass: LoadedLayouts },
+      {
+        provide: ErrorReporter,
+        useValue: {
+          report: (_: unknown, where: string) => reported.push(where),
+        },
+      },
+    ];
+  }
+
+  function arrange(page: PageConfiguration) {
+    inject(WidgetRegistryFake).setWidgets({
+      [GALLERY.widget]: Gallery,
+      [PRICE.widget]: Price,
+    });
+    inject(MarketStore).use(
       mergeConfiguration({ pages: { 'listing-details': page } }),
     );
-    TestBed.createComponent(ListingPage);
-    return { registry, reported };
   }
 });
 
 @Component({
   selector: 'core-listing-page',
-  imports: [PageLayout, Slot],
-  template: `<core-page-layout
-    data-testid="page"
-    page="listing-details"
-    [context]="{ listingId: 'demo:1' }"
-  >
-    <ng-template coreSlot="main">Comet </ng-template>
-  </core-page-layout>`,
+  imports: [FrameLayout, PageLayout, Slot],
+  template: `<core-frame-layout data-testid="frame">
+    <ng-template coreSlot="main">
+      <core-page-layout
+        data-testid="page"
+        page="listing-details"
+        [context]="{ listingId: 'demo:1' }"
+      >
+        <ng-template coreSlot="main">Comet </ng-template>
+      </core-page-layout>
+    </ng-template>
+  </core-frame-layout>`,
 })
 class ListingPage {}
 
@@ -231,6 +313,7 @@ class LoadedLayouts extends LayoutRegistry {
   }
   find(kind: string, name: string) {
     const layouts: Readonly<Record<string, Type<unknown>>> = {
+      'frame/header-and-footer': Compact,
       'details/two-columns': TwoColumns,
       'details/compact': Compact,
       'arrangement/tabs': Tabs,
