@@ -41,6 +41,15 @@ describe(readLayer, () => {
     ).toEqual({ catalog: { boat: { ...boat, slots }, canoe: boat } });
   });
 
+  it('is as careful with what people own', () => {
+    const bike = { label: 'Bike', attributes: [] };
+
+    expect(readLayer({ things: { bike, boat: 'a boat' } })).toEqual({
+      things: { bike },
+    });
+    expect(readLayer({ things: ['bike'] })).toEqual({});
+  });
+
   it('leaves out settings it has never heard of', () => {
     expect(readLayer({ script: 'alert(1)' })).toEqual({});
   });
