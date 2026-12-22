@@ -988,7 +988,7 @@
             "confirm it's you",
             "choose a company"
           ],
-          "widgets": ["account menu", "sign in prompt"],
+          "widgets": ["sign in prompt"],
           "uses": [],
           "entities": ["user"],
           "access": "anyone",
@@ -997,7 +997,7 @@
         },
         {
           "name": "profile",
-          "pages": ["profile", "public profile"],
+          "pages": ["profile"],
           "widgets": ["profile completeness"],
           "uses": [],
           "entities": ["user", "media-asset"],
@@ -1012,13 +1012,7 @@
         },
         {
           "name": "security",
-          "pages": [
-            "password",
-            "two-step sign-in",
-            "sessions",
-            "passkeys",
-            "connected apps"
-          ],
+          "pages": ["password", "two-step sign-in", "sessions"],
           "widgets": ["security check"],
           "uses": [],
           "entities": ["user"],
@@ -1036,44 +1030,33 @@
         },
         {
           "name": "preferences",
-          "pages": [
-            "notification settings",
-            "language and currency",
-            "accessibility"
-          ],
-          "widgets": ["language picker", "currency picker"],
+          "pages": ["notification settings", "reading and display"],
+          "widgets": [],
           "uses": [],
-          "entities": ["user", "notification"],
+          "entities": ["notification"],
           "access": "anyone",
           "alwaysOn": true
         },
         {
           "name": "loyalty",
-          "pages": ["membership", "rewards", "points history"],
+          "pages": ["membership", "rewards"],
           "widgets": ["points balance", "reward offer"],
           "uses": [],
-          "entities": ["promotion", "user"]
+          "entities": ["promotion", "order"]
         },
         {
           "name": "verification",
           "pages": ["identity check", "business check"],
-          "widgets": ["verified badge"],
+          "widgets": [],
           "uses": ["profile"],
-          "entities": ["user"]
-        },
-        {
-          "name": "activity",
-          "pages": ["my activity"],
-          "widgets": ["recent activity"],
-          "uses": [],
           "entities": ["user"]
         },
         {
           "name": "organizations",
           "pages": ["company account", "company members", "approvals"],
           "widgets": ["company switcher"],
-          "uses": ["profile"],
-          "entities": ["user", "order"],
+          "uses": ["access"],
+          "entities": ["order"],
           "core": ["session"]
         },
         {
@@ -5140,12 +5123,6 @@
       "name": "valuation teaser",
       "from": "services/valuation",
       "to": "selling/editor"
-    },
-    {
-      "via": "widget",
-      "name": "verified badge",
-      "from": "account/verification",
-      "to": "listing/sellers"
     },
     {
       "via": "widget",
