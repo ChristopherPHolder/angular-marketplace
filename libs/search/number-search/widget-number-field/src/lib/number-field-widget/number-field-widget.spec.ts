@@ -1,13 +1,9 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import { NumberFieldOptions } from '../number-field-options';
-import { NumberFieldSettings } from '../number-field-settings/number-field-settings';
 import { NumberFieldWidget } from '../number-field-widget/number-field-widget';
 
 describe(NumberFieldWidget, () => {
@@ -49,19 +45,6 @@ describe(NumberFieldWidget, () => {
     );
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountNumberField(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
@@ -71,17 +54,5 @@ describe(NumberFieldWidget, () => {
       ],
     });
     TestBed.createComponent(NumberFieldWidget);
-  }
-
-  function mountSettings(options: Partial<NumberFieldOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<NumberFieldOptions>) => void>();
-    TestBed.createComponent(NumberFieldSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

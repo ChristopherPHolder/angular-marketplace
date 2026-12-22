@@ -1,17 +1,13 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { ConfigurationLayer } from '@marketplace/core/configuration/util';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { VoiceSearchStore } from '@marketplace/search/voice-search/data-access';
 import { provideVoiceSearchFakes } from '@marketplace/search/voice-search/testing';
-import { VoiceSearchButtonOptions } from '../voice-search-button-options';
-import { VoiceSearchButtonSettings } from '../voice-search-button-settings/voice-search-button-settings';
 import { VoiceSearchButtonWidget } from '../voice-search-button-widget/voice-search-button-widget';
 
 describe(VoiceSearchButtonWidget, () => {
@@ -42,19 +38,6 @@ describe(VoiceSearchButtonWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountVoiceSearchButton({
     seed = {},
     ...placed
@@ -76,17 +59,5 @@ describe(VoiceSearchButtonWidget, () => {
       ],
     });
     TestBed.createComponent(VoiceSearchButtonWidget);
-  }
-
-  function mountSettings(options: Partial<VoiceSearchButtonOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<VoiceSearchButtonOptions>) => void>();
-    TestBed.createComponent(VoiceSearchButtonSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

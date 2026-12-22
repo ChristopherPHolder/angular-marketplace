@@ -9,13 +9,13 @@ import { ListPages } from '@marketplace/core/tables/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Listing } from '@marketplace/entities/listing/model';
 import { LoadingMore } from '@marketplace/interactions/loading-more';
 import {
   ResultGalleryOptions,
   readResultGalleryOptions,
 } from '../result-gallery-options';
-import { ResultGallerySkeleton } from '../result-gallery-skeleton/result-gallery-skeleton';
 import { ResultGallerySwipeDeck } from '../result-gallery-swipe-deck/result-gallery-swipe-deck';
 import { ResultGalleryWall } from '../result-gallery-wall/result-gallery-wall';
 
@@ -28,7 +28,7 @@ import { ResultGalleryWall } from '../result-gallery-wall/result-gallery-wall';
     ErrorMessage,
     ListPages,
     LoadingMore,
-    ResultGallerySkeleton,
+    LoadingState,
     ResultGallerySwipeDeck,
     ResultGalleryWall,
     TextPipe,

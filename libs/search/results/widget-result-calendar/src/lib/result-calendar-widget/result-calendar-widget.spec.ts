@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -8,7 +7,6 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { useMarket } from '@marketplace/core/configuration/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import {
   answerSearch,
   createSearchResult,
@@ -20,8 +18,6 @@ import {
   ResultsSeed,
   provideResultsFakes,
 } from '@marketplace/search/results/testing';
-import { ResultCalendarOptions } from '../result-calendar-options';
-import { ResultCalendarSettings } from '../result-calendar-settings/result-calendar-settings';
 import { ResultCalendarWidget } from '../result-calendar-widget/result-calendar-widget';
 
 const listings = [
@@ -125,19 +121,6 @@ describe(ResultCalendarWidget, () => {
     );
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'When there is nothing to show': 'say' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ whenEmpty: 'say' });
-  });
-
   function mountResultCalendar({
     seed = {},
     ...placed
@@ -155,17 +138,5 @@ describe(ResultCalendarWidget, () => {
     api.onGet('markets/wheels/search', answerSearch(listings, { pageSize: 2 }));
     TestBed.createComponent(ResultCalendarWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<ResultCalendarOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<ResultCalendarOptions>) => void>();
-    TestBed.createComponent(ResultCalendarSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

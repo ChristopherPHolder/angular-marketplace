@@ -4,24 +4,18 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { PlaceMap } from '@marketplace/core/maps/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { MapSearchStore } from '@marketplace/search/map-search/data-access';
 import {
   NearbyListingsOptions,
   readNearbyListingsOptions,
 } from '../nearby-listings-options';
 import { NearbyListingsPoint } from '../nearby-listings-point';
-import { NearbyListingsSkeleton } from '../nearby-listings-skeleton/nearby-listings-skeleton';
 
 /** What is offered around, the most wanted first. */
 @Component({
   selector: 'search-nearby-listings-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    NearbyListingsSkeleton,
-    PlaceMap,
-    TextPipe,
-  ],
+  imports: [EmptyState, ErrorMessage, LoadingState, PlaceMap, TextPipe],
   templateUrl: './nearby-listings-widget.html',
   styles: `
     :host {

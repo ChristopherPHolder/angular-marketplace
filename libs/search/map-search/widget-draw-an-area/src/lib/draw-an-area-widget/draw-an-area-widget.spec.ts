@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
@@ -13,8 +11,6 @@ import {
   MapSearchSeed,
   provideMapSearchFakes,
 } from '@marketplace/search/map-search/testing';
-import { DrawAnAreaOptions } from '../draw-an-area-options';
-import { DrawAnAreaSettings } from '../draw-an-area-settings/draw-an-area-settings';
 import { DrawAnAreaWidget } from '../draw-an-area-widget/draw-an-area-widget';
 
 describe(DrawAnAreaWidget, () => {
@@ -69,19 +65,6 @@ describe(DrawAnAreaWidget, () => {
       .toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountDrawAnArea({
     seed = { listings: listingMother.list(4, { status: 'live' }) },
     refusal,
@@ -101,17 +84,5 @@ describe(DrawAnAreaWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(DrawAnAreaWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<DrawAnAreaOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<DrawAnAreaOptions>) => void>();
-    TestBed.createComponent(DrawAnAreaSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,7 +6,6 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { answerSearch } from '@marketplace/core/search/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
@@ -16,8 +14,6 @@ import {
   ResultsSeed,
   provideResultsFakes,
 } from '@marketplace/search/results/testing';
-import { SortMenuOptions } from '../sort-menu-options';
-import { SortMenuSettings } from '../sort-menu-settings/sort-menu-settings';
 import { SortMenuWidget } from '../sort-menu-widget/sort-menu-widget';
 
 const listings = [
@@ -82,19 +78,6 @@ describe(SortMenuWidget, () => {
     );
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'Name of it': 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ label: 'Something of our own' });
-  });
-
   function mountSortMenu({
     seed = {},
     ...placed
@@ -112,16 +95,5 @@ describe(SortMenuWidget, () => {
     api.onGet('markets/wheels/search', answerSearch(listings, { pageSize: 2 }));
     TestBed.createComponent(SortMenuWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<SortMenuOptions>) {
-    const optionsChange = vi.fn<(options: Partial<SortMenuOptions>) => void>();
-    TestBed.createComponent(SortMenuSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

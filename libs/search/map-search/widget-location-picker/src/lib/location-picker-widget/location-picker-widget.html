@@ -36,5 +36,5 @@
     (retry)="addresses.reload()"
   />
 } @else {
-  <search-location-picker-skeleton />
+  <ds-loading-state like="picture" [label]="'Loading' | text" />
 }

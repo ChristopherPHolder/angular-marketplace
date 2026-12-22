@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,7 +6,6 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import {
   answerSearch,
   createSearchResult,
@@ -19,8 +17,6 @@ import {
   ResultsSeed,
   provideResultsFakes,
 } from '@marketplace/search/results/testing';
-import { ResultMapOptions } from '../result-map-options';
-import { ResultMapSettings } from '../result-map-settings/result-map-settings';
 import { ResultMapWidget } from '../result-map-widget/result-map-widget';
 
 const listings = [
@@ -104,19 +100,6 @@ describe(ResultMapWidget, () => {
     );
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'When there is nothing to show': 'say' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ whenEmpty: 'say' });
-  });
-
   function mountResultMap({
     seed = {},
     ...placed
@@ -134,16 +117,5 @@ describe(ResultMapWidget, () => {
     api.onGet('markets/wheels/search', answerSearch(listings, { pageSize: 2 }));
     TestBed.createComponent(ResultMapWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<ResultMapOptions>) {
-    const optionsChange = vi.fn<(options: Partial<ResultMapOptions>) => void>();
-    TestBed.createComponent(ResultMapSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

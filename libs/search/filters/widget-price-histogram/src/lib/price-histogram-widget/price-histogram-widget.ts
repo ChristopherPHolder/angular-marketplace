@@ -14,12 +14,12 @@ import {
   NumberRange,
   RangeSlider,
 } from '@marketplace/design-system/range-slider';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Money, formatMoney } from '@marketplace/toolkit/money';
 import {
   PriceHistogramOptions,
   readPriceHistogramOptions,
 } from '../price-histogram-options';
-import { PriceHistogramSkeleton } from '../price-histogram-skeleton/price-histogram-skeleton';
 
 /**
  * How the prices of what was found are spread, and which of them somebody
@@ -31,7 +31,7 @@ import { PriceHistogramSkeleton } from '../price-histogram-skeleton/price-histog
     EmptyState,
     ErrorMessage,
     Histogram,
-    PriceHistogramSkeleton,
+    LoadingState,
     RangeSlider,
     TextPipe,
   ],
@@ -68,7 +68,7 @@ import { PriceHistogramSkeleton } from '../price-histogram-skeleton/price-histog
         (retry)="search.reload()"
       />
     } @else {
-      <search-price-histogram-skeleton />
+      <ds-loading-state like="chart" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

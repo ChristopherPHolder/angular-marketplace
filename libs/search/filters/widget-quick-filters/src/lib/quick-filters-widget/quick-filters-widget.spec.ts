@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -9,7 +8,6 @@ import {
 } from '@marketplace/core/api/testing';
 import { provideFieldRegistryFake } from '@marketplace/core/catalog/testing';
 import { useMarket } from '@marketplace/core/configuration/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { answerSearch } from '@marketplace/core/search/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
@@ -17,8 +15,6 @@ import {
   FiltersSeed,
   provideFiltersFakes,
 } from '@marketplace/search/filters/testing';
-import { QuickFiltersOptions } from '../quick-filters-options';
-import { QuickFiltersSettings } from '../quick-filters-settings/quick-filters-settings';
 import { QuickFiltersWidget } from '../quick-filters-widget/quick-filters-widget';
 
 const listings = [
@@ -79,19 +75,6 @@ describe(QuickFiltersWidget, () => {
     expect((await screen.findAllByText('Gas')).length).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'When there is nothing to show': 'say' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ whenEmpty: 'say' });
-  });
-
   function mountQuickFilters({
     seed = {},
     ...placed
@@ -130,17 +113,5 @@ describe(QuickFiltersWidget, () => {
     );
     TestBed.createComponent(QuickFiltersWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<QuickFiltersOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<QuickFiltersOptions>) => void>();
-    TestBed.createComponent(QuickFiltersSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

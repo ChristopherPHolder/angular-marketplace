@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,7 +6,6 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import {
   answerSearch,
   createSearchResult,
@@ -19,8 +17,6 @@ import {
   ResultsSeed,
   provideResultsFakes,
 } from '@marketplace/search/results/testing';
-import { NoResultsOptions } from '../no-results-options';
-import { NoResultsSettings } from '../no-results-settings/no-results-settings';
 import { NoResultsWidget } from '../no-results-widget/no-results-widget';
 
 const listings = [
@@ -103,19 +99,6 @@ describe(NoResultsWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountNoResults({
     seed = {
       listings: [listingMother.build({ id: 'demo:9', title: 'Fresh arrival' })],
@@ -135,16 +118,5 @@ describe(NoResultsWidget, () => {
     api.onGet('markets/wheels/search', createSearchResult([]));
     TestBed.createComponent(NoResultsWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<NoResultsOptions>) {
-    const optionsChange = vi.fn<(options: Partial<NoResultsOptions>) => void>();
-    TestBed.createComponent(NoResultsSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

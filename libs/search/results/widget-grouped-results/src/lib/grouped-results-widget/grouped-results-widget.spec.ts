@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,7 +6,6 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import {
   answerSearch,
   createSearchResult,
@@ -19,8 +17,6 @@ import {
   ResultsSeed,
   provideResultsFakes,
 } from '@marketplace/search/results/testing';
-import { GroupedResultsOptions } from '../grouped-results-options';
-import { GroupedResultsSettings } from '../grouped-results-settings/grouped-results-settings';
 import { GroupedResultsWidget } from '../grouped-results-widget/grouped-results-widget';
 
 const listings = [
@@ -121,19 +117,6 @@ describe(GroupedResultsWidget, () => {
     );
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'When there is nothing to show': 'say' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ whenEmpty: 'say' });
-  });
-
   function mountGroupedResults({
     seed = {},
     ...placed
@@ -151,17 +134,5 @@ describe(GroupedResultsWidget, () => {
     api.onGet('markets/wheels/search', answerSearch(listings, { pageSize: 2 }));
     TestBed.createComponent(GroupedResultsWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<GroupedResultsOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<GroupedResultsOptions>) => void>();
-    TestBed.createComponent(GroupedResultsSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

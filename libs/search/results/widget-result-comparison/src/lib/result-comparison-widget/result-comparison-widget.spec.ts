@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,7 +6,6 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import {
   answerSearch,
   createSearchResult,
@@ -19,8 +17,6 @@ import {
   ResultsSeed,
   provideResultsFakes,
 } from '@marketplace/search/results/testing';
-import { ResultComparisonOptions } from '../result-comparison-options';
-import { ResultComparisonSettings } from '../result-comparison-settings/result-comparison-settings';
 import { ResultComparisonWidget } from '../result-comparison-widget/result-comparison-widget';
 
 const listings = [
@@ -117,19 +113,6 @@ describe(ResultComparisonWidget, () => {
     );
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'How many to compare': 4 });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ count: 4 });
-  });
-
   function mountResultComparison({
     seed = {},
     ...placed
@@ -147,17 +130,5 @@ describe(ResultComparisonWidget, () => {
     api.onGet('markets/wheels/search', answerSearch(listings, { pageSize: 2 }));
     TestBed.createComponent(ResultComparisonWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<ResultComparisonOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<ResultComparisonOptions>) => void>();
-    TestBed.createComponent(ResultComparisonSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

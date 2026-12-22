@@ -9,7 +9,6 @@
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/design-system/alert": "0.0.1",
-    "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/search/chat-search/data-access": "0.0.1"
   },
   "sideEffects": false,

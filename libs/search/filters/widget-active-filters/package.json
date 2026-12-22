@@ -6,15 +6,13 @@
     "@marketplace/core/catalog/ui": "0.0.1",
     "@marketplace/core/catalog/util": "0.0.1",
     "@marketplace/core/configuration/util": "0.0.1",
-    "@marketplace/core/forms/ui": "0.0.1",
     "@marketplace/core/forms/util": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/search/data-access": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/chip": "0.0.1",
-    "@marketplace/design-system/empty-state": "0.0.1",
-    "@marketplace/design-system/skeleton": "0.0.1"
+    "@marketplace/design-system/empty-state": "0.0.1"
   },
   "sideEffects": false,
   "private": true

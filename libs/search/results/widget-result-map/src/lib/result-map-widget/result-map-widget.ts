@@ -10,11 +10,11 @@ import {
 import { ListPages } from '@marketplace/core/tables/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Listing } from '@marketplace/entities/listing/model';
 import { formatMoney } from '@marketplace/toolkit/money';
 import { ResultMapFullScreen } from '../result-map-full-screen/result-map-full-screen';
 import { ResultMapOptions, readResultMapOptions } from '../result-map-options';
-import { ResultMapSkeleton } from '../result-map-skeleton/result-map-skeleton';
 import { ResultMapSplit } from '../result-map-split/result-map-split';
 
 /** What a search found, where it is, with the price on every pin. */
@@ -24,8 +24,8 @@ import { ResultMapSplit } from '../result-map-split/result-map-split';
     EmptyState,
     ErrorMessage,
     ListPages,
+    LoadingState,
     ResultMapFullScreen,
-    ResultMapSkeleton,
     ResultMapSplit,
     TextPipe,
   ],

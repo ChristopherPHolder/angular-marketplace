@@ -5,6 +5,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SavedSearchesStore } from '@marketplace/search/saved-searches/data-access';
 import { NewMatchesCarousel } from '../new-matches-carousel/new-matches-carousel';
 import {
@@ -12,7 +13,6 @@ import {
   readNewMatchesOptions,
 } from '../new-matches-options';
 import { NewMatchesRows } from '../new-matches-rows/new-matches-rows';
-import { NewMatchesSkeleton } from '../new-matches-skeleton/new-matches-skeleton';
 
 /** The newest things that fit what somebody saved. */
 @Component({
@@ -21,10 +21,10 @@ import { NewMatchesSkeleton } from '../new-matches-skeleton/new-matches-skeleton
     EmptyState,
     ErrorMessage,
     Link,
+    LoadingState,
     MarketLink,
     NewMatchesCarousel,
     NewMatchesRows,
-    NewMatchesSkeleton,
     TextPipe,
   ],
   templateUrl: './new-matches-widget.html',

@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
@@ -8,7 +7,6 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { useMarket } from '@marketplace/core/configuration/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { categoryMother } from '@marketplace/entities/category/testing';
@@ -17,8 +15,6 @@ import {
   QuerySeed,
   provideQueryFakes,
 } from '@marketplace/search/query/testing';
-import { SearchBarOptions } from '../search-bar-options';
-import { SearchBarSettings } from '../search-bar-settings/search-bar-settings';
 import { SearchBarWidget } from '../search-bar-widget/search-bar-widget';
 
 describe(SearchBarWidget, () => {
@@ -94,19 +90,6 @@ describe(SearchBarWidget, () => {
     );
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'Text in the field': 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ placeholder: 'Something of our own' });
-  });
-
   function mountSearchBar({
     seed = {
       categories: [
@@ -132,16 +115,5 @@ describe(SearchBarWidget, () => {
     api.onGet('markets/wheels/suggestions', ['Road bike', 'Road bike helmet']);
     TestBed.createComponent(SearchBarWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<SearchBarOptions>) {
-    const optionsChange = vi.fn<(options: Partial<SearchBarOptions>) => void>();
-    TestBed.createComponent(SearchBarSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

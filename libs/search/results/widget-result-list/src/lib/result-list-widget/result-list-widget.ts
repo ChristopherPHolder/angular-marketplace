@@ -9,6 +9,7 @@ import { ListPages } from '@marketplace/core/tables/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Listing } from '@marketplace/entities/listing/model';
 import { LoadingMore } from '@marketplace/interactions/loading-more';
 import { ResultListDetailedRows } from '../result-list-detailed-rows/result-list-detailed-rows';
@@ -17,7 +18,6 @@ import {
   readResultListOptions,
 } from '../result-list-options';
 import { ResultListRows } from '../result-list-rows/result-list-rows';
-import { ResultListSkeleton } from '../result-list-skeleton/result-list-skeleton';
 import { ResultListTable } from '../result-list-table/result-list-table';
 
 /** What a search found, line by line, to read and compare. */
@@ -29,9 +29,9 @@ import { ResultListTable } from '../result-list-table/result-list-table';
     ErrorMessage,
     ListPages,
     LoadingMore,
+    LoadingState,
     ResultListDetailedRows,
     ResultListRows,
-    ResultListSkeleton,
     ResultListTable,
     TextPipe,
   ],

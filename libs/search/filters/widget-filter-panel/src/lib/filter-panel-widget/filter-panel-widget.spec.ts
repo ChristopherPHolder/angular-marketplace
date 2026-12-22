@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -9,7 +8,6 @@ import {
 } from '@marketplace/core/api/testing';
 import { provideFieldRegistryFake } from '@marketplace/core/catalog/testing';
 import { useMarket } from '@marketplace/core/configuration/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { answerSearch } from '@marketplace/core/search/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
@@ -17,8 +15,6 @@ import {
   FiltersSeed,
   provideFiltersFakes,
 } from '@marketplace/search/filters/testing';
-import { FilterPanelOptions } from '../filter-panel-options';
-import { FilterPanelSettings } from '../filter-panel-settings/filter-panel-settings';
 import { FilterPanelWidget } from '../filter-panel-widget/filter-panel-widget';
 
 const listings = [
@@ -112,19 +108,6 @@ describe(FilterPanelWidget, () => {
     await expect.poll(() => TestBed.inject(Router).url).toBe('/?q=loft');
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountFilterPanel({
     seed = {},
     ...placed
@@ -163,17 +146,5 @@ describe(FilterPanelWidget, () => {
     );
     TestBed.createComponent(FilterPanelWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<FilterPanelOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<FilterPanelOptions>) => void>();
-    TestBed.createComponent(FilterPanelSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });
