@@ -83,12 +83,12 @@ export const calculator = family((at, say) => {
     : alone(at, say);
   const amount = (value, unit) => `{{ ${shown(value, unit)} }}`;
   const FIELDS = `${constant(at.name)}_FIELDS`;
-  const slider = `<ds-slider [label]="field.label | text" [min]="field.min" [max]="field.max" [step]="field.step" [value]="numbers()[field.name]" (valueChange)="changed.emit({ [field.name]: $event })" />`;
+  const slider = `<ds-slider [label]="field.label | text" [min]="field.min" [max]="field.max" [step]="field.step" [value]="numbers()[field.name]" (valueChange)="changed.emit({ name: field.name, value: $event })" />`;
   const said = `@switch (field.unit) {
         @case ('money') { {{ { amount: numbers()[field.name], currency: currency() } | money }} }
         @default { {{ numbers()[field.name] | number }} {{ field.unit | text }} }
       }`;
-  const input = `<ds-number-input [label]="field.label | text" [min]="field.min" [max]="field.max" [step]="field.step" [value]="numbers()[field.name]" [decreaseLabel]="'Less' | text" [increaseLabel]="'More' | text" (valueChange)="changed.emit({ [field.name]: $event ?? field.min })" />`;
+  const input = `<ds-number-input [label]="field.label | text" [min]="field.min" [max]="field.max" [step]="field.step" [value]="numbers()[field.name]" [decreaseLabel]="'Less' | text" [increaseLabel]="'More' | text" (valueChange)="changed.emit({ name: field.name, value: $event ?? field.min })" />`;
   const controls = `@for (field of fields; track field.name) {
     <div class="field">
       <span class="name">{{ field.label | text }}</span>
@@ -141,6 +141,12 @@ dd { margin: 0; font-weight: 600; }`;
 ${fields.map(({ name }) => `  readonly ${name}: number;`).join('\n')}
 }
 
+/** One number somebody changed. */
+export interface ${at.name}Change {
+  readonly name: keyof ${at.name}Numbers;
+  readonly value: number;
+}
+
 export interface ${at.name}Result {
 ${results.map(({ name, label }) => `  /** ${label}. */\n  readonly ${name}: number;`).join('\n')}
 }
@@ -179,7 +185,7 @@ export function ${workOut}({ ${fieldNames.join(', ')} }: ${at.name}Numbers): ${a
       outputs: [
         {
           name: 'changed',
-          type: `Partial<${at.name}Numbers>`,
+          type: `${at.name}Change`,
           call: 'change($event)',
         },
       ],
@@ -196,8 +202,8 @@ export function ${workOut}({ ${fieldNames.join(', ')} }: ${at.name}Numbers): ${a
   });
   protected readonly result = computed(() => ${workOut}(this.numbers()));
 
-  protected change(numbers: Partial<${at.name}Numbers>): void {
-    this.typed.update((typed) => ({ ...typed, ...numbers }));
+  protected change({ name, value }: ${at.name}Change): void {
+    this.typed.update((typed) => ({ ...typed, [name]: value }));
   }`,
       designs: {
         full: {
@@ -882,7 +888,7 @@ ${PRICE}`,
       <tr>
         <th scope="col">{{ 'What is in it' | text }}</th>
         @for (plan of plans(); track plan.name) {
-          <th scope="col">{{ plan.name${translate} }}<br />${price} ${per}</th>
+          <th scope="col"><span>{{ plan.name${translate} }}</span><br />${price} ${per}</th>
         }
       </tr>
     </thead>
