@@ -1,20 +1,16 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-workspace-table-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="toolbar" shape="block" />
-        <ds-skeleton class="table" shape="block" />
-        <ds-skeleton class="detail" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="'toolbar' 52px 'table' 1fr 'detail' 28dvh / 100%"
+      phone="'toolbar' 96px 'table' 1fr 'detail' 28dvh / 100%"
+      [gap]="1"
+      [looks]="{ toolbar: 'flat', table: 'rows', detail: 'flat' }"
+    />
   `,
-  styleUrl: './table-skeleton.scss',
 })
 export class TableSkeleton {}

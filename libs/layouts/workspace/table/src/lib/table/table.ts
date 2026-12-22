@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { DEFAULTS, readOptions } from '../table-options';
+import { TABLE_OPTIONS } from '../table-options';
 
 /**
  * Rows as far as the window goes, moving in both directions inside their frame.
@@ -17,5 +17,7 @@ import { DEFAULTS, readOptions } from '../table-options';
 })
 export class Table {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(TABLE_OPTIONS.standard, {
+    transform: TABLE_OPTIONS.read,
+  });
 }
