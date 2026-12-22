@@ -9,13 +9,13 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Pages                              |      1,567 | 395 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
 | Widget designs                     |        515 | 100 of the 400 widgets have several designs to choose from, the others have one          |
 | Widget loading states and settings |        800 | One of each per widget                                                                   |
-| Shared parts of domains            |        678 | 3 per domain                                                                             |
+| Shared parts of domains            |        639 | 3 per domain                                                                             |
 | Fields                             |        392 | 56 types, shown in 7 places                                                              |
 | Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                    |
 | Entities                           |        110 | 3 views each, and more where a page shows them                                           |
-| Design system                      |        243 | 81 components with 2 inner parts each                                                    |
-| Core                               |        107 | 32 chart parts, 16 printed documents and others                                          |
-| **Total**                          |  **4,550** |                                                                                          |
+| Design system                      |        246 | 82 components with 2 inner parts each                                                    |
+| Core                               |        108 | 32 chart parts, 16 printed documents and others                                          |
+| **Total**                          |  **4,515** |                                                                                          |
 
 <!-- /map -->
 
