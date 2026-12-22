@@ -1523,6 +1523,12 @@
       "@marketplace/sources/commerce-platform/user": [
         "./libs/sources/commerce-platform/user/src/index.ts"
       ],
+      "@marketplace/sources/data-warehouse/connection": [
+        "./libs/sources/data-warehouse/connection/src/index.ts"
+      ],
+      "@marketplace/sources/data-warehouse/metric": [
+        "./libs/sources/data-warehouse/metric/src/index.ts"
+      ],
       "@marketplace/sources/demo/abuse-report": [
         "./libs/sources/demo/abuse-report/src/index.ts"
       ],

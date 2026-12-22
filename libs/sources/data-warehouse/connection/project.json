@@ -1,0 +1,31 @@
+{
+  "name": "sources-data-warehouse-connection",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/sources/data-warehouse/connection/src",
+  "prefix": "source",
+  "projectType": "library",
+  "tags": ["layer:sources", "type:source", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/sources/data-warehouse/connection/ng-package.json",
+        "tsConfig": "libs/sources/data-warehouse/connection/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/sources/data-warehouse/connection/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
