@@ -1,0 +1,31 @@
+<label>
+  {{ 'Period' | text }}
+  <select (change)="usePreset($event)">
+    @for (one of presets; track one) {
+    <option [value]="one" [selected]="one === preset()">
+      {{ names[one] | text }}
+    </option>
+    }
+    <option value="" [selected]="!preset()">{{ 'Other dates' | text }}</option>
+  </select>
+</label>
+<label>
+  {{ 'From' | text }}
+  <input
+    #from
+    type="date"
+    [max]="today()"
+    [value]="range().from"
+    (change)="useDates(from.value, range().to)"
+  />
+</label>
+<label>
+  {{ 'To' | text }}
+  <input
+    #to
+    type="date"
+    [max]="today()"
+    [value]="range().to"
+    (change)="useDates(range().from, to.value)"
+  />
+</label>

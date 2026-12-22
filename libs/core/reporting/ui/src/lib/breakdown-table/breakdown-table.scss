@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  overflow-x: auto;
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding-block-end: calc(var(--space, 4px) * 2);
+  font-weight: 600;
+  text-align: start;
+}
+
+th,
+td {
+  padding: calc(var(--space, 4px) * 2);
+  border-block-end: 1px solid var(--color-border);
+  font-weight: 400;
+  text-align: start;
+}
+
+thead th {
+  color: var(--color-text-muted);
+}
+
+.end {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+i {
+  display: block;
+  min-inline-size: 2px;
+  block-size: 4px;
+  margin-block-start: var(--space, 4px);
+  border-radius: 2px;
+  background: var(--color-primary);
+}
