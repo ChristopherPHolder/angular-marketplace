@@ -3525,12 +3525,24 @@
         },
         {
           "name": "catalog",
-          "pages": ["listing types", "attributes", "categories"],
-          "widgets": ["attribute preview"],
+          "pages": [
+            "listing types",
+            "listing type",
+            "attributes",
+            "categories"
+          ],
+          "widgets": ["kind preview", "catalog gaps"],
           "uses": ["markets"],
-          "needs": ["configuration", "catalog", "layout", "localization"],
+          "needs": [
+            "catalog",
+            "configuration",
+            "errors",
+            "forms",
+            "layout",
+            "localization"
+          ],
           "shows": ["markets"],
-          "entities": ["category"]
+          "entities": ["category", "listing"]
         },
         {
           "name": "navigation",
