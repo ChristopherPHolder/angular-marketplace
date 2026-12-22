@@ -2777,6 +2777,7 @@
           "uses": [],
           "entities": ["media-asset"],
           "util": true,
+          "core": ["session"],
           "needs": ["media", "editor", "localization"]
         },
         {
