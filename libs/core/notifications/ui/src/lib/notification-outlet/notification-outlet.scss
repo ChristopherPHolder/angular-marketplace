@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+.toasts {
+  position: fixed;
+  z-index: 1000;
+  inset-inline-end: calc(var(--space, 4px) * 4);
+  bottom: calc(var(--space, 4px) * 4);
+  display: grid;
+  gap: calc(var(--space, 4px) * 2);
+  width: min(24rem, 100vw - var(--space, 4px) * 8);
+}
+
+/* On a phone the bottom belongs to tabs, sticky bars and the thumb. */
+@media (max-width: 767px) {
+  .toasts {
+    top: calc(var(--space, 4px) * 2 + env(safe-area-inset-top));
+    bottom: auto;
+  }
+}
+
+.toast {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: appear var(--motion, 200ms) ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

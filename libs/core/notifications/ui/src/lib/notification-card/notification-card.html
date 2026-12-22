@@ -1,0 +1,14 @@
+<p>{{ notification().text | text: notification().values }}</p>
+@if (notification().action; as action) {
+<button type="button" class="action" (click)="choose(action)">
+  {{ action.label | text }}
+</button>
+}
+<button
+  type="button"
+  class="close"
+  [attr.aria-label]="'Close' | text"
+  (click)="closed.emit()"
+>
+  <span aria-hidden="true">×</span>
+</button>
