@@ -1,11 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { LayoutItem } from '@marketplace/core/layout/util';
-import {
-  OVERLAPS,
-  OVERLAP_DEFAULTS,
-  readOverlapOptions,
-} from '../overlap-options';
+import { OVERLAPS, OVERLAP_OPTIONS } from '../overlap-options';
 
 /**
  * The first widget is large, and the others lie over its side.
@@ -41,7 +37,9 @@ import {
 })
 export class Overlap {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(OVERLAP_DEFAULTS, { transform: readOverlapOptions });
+  readonly options = input(OVERLAP_OPTIONS.standard, {
+    transform: OVERLAP_OPTIONS.read,
+  });
 
   protected readonly overlap = computed(() => OVERLAPS[this.options().overlap]);
   protected readonly onTop = computed(() => this.items().slice(1));

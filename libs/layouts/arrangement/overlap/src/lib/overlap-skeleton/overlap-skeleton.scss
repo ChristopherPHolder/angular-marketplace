@@ -3,34 +3,30 @@
   container-type: inline-size;
 }
 
-.shape {
+ds-skeleton {
   --height: 240px;
 }
 
-.shape + .shape {
+.on-top {
   margin: -48px calc(var(--space) * 4) 0;
   --height: 140px;
 }
 
-.shape:nth-child(n + 3) {
-  display: none;
-}
-
 @container (width >= 40rem) {
-  .shapes {
+  div {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     align-items: center;
   }
 
-  .shape {
+  ds-skeleton {
     grid-area: 1 / 1 / 2 / 9;
     --height: 320px;
+  }
 
-    & + .shape {
-      grid-column: 7 / 13;
-      margin: 0;
-      --height: 180px;
-    }
+  .on-top {
+    grid-column: 7 / 13;
+    margin: 0;
+    --height: 180px;
   }
 }
