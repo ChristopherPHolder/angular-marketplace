@@ -69,8 +69,11 @@
 }
 
 .ds-table tfoot :is(th, td) {
-  border-block-end: 0;
   font-weight: 600;
+}
+
+.ds-table > :last-child > tr:last-child > :is(th, td) {
+  border-block-end: 0;
 }
 
 .ds-table-sticky thead th {

@@ -1,0 +1,51 @@
+<div
+  class="box"
+  role="group"
+  [class.disabled]="disabled()"
+  [class.invalid]="invalid()"
+  [attr.aria-label]="label()"
+>
+  @if (value().length) {
+  <ul role="list">
+    @for (tag of value(); track tag) {
+    <li>
+      <span>{{ tag }}</span>
+      @if (!fixed()) {
+      <button
+        type="button"
+        [attr.aria-label]="removeLabel() + ' ' + tag"
+        (click)="remove(tag)"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m5 5 6 6m0-6-6 6" />
+        </svg>
+      </button>
+      }
+    </li>
+    }
+  </ul>
+  }
+  <input
+    #field
+    autocomplete="off"
+    enterkeyhint="done"
+    [attr.aria-label]="label()"
+    [attr.aria-invalid]="invalid() || null"
+    [attr.aria-required]="required() || null"
+    [attr.list]="suggestions().length ? listId : null"
+    [placeholder]="value().length ? '' : placeholder()"
+    [disabled]="disabled()"
+    [readOnly]="readonly() || full()"
+    (keydown)="onKey($event)"
+    (input)="onInput($event)"
+    (paste)="onPaste($event)"
+    (blur)="onBlur()"
+  />
+  @if (suggestions().length) {
+  <datalist [id]="listId">
+    @for (suggestion of unusedSuggestions(); track suggestion) {
+    <option [value]="suggestion"></option>
+    }
+  </datalist>
+  }
+</div>

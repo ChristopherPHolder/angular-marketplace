@@ -1,1 +1,1 @@
-export {};
+export * from './lib/switch/switch';

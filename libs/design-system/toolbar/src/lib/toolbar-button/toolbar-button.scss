@@ -1,0 +1,40 @@
+:host {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space) * 1.5);
+  min-width: 36px;
+  min-height: 36px;
+  padding: var(--space) calc(var(--space) * 2);
+  border: 0;
+  border-radius: calc(var(--radius) * 0.75);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background-color var(--motion);
+}
+
+:host(:hover) {
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+:host([aria-pressed='true']) {
+  background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+
+:host(:disabled) {
+  background: transparent;
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (pointer: coarse) {
+  :host {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
