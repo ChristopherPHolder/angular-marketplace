@@ -9,6 +9,7 @@ It is a placeholder for now. Every library exists and is wired up, but holds onl
 ```sh
 npm install
 npx nx serve marketplace              # dev server on http://localhost:4200
+npx nx serve-ssr marketplace          # production server on http://localhost:4000
 npx nx build marketplace              # production build, reusing libraries that didn't change
 npx nx run-many -t lint test build    # everything
 npx nx affected -t lint test build    # only what your changes affect

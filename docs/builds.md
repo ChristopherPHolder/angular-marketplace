@@ -24,6 +24,31 @@ At today's size this is faster from cold. Nx also [says](https://nx.dev/docs/kb/
 
 ## Dev server
 
-`nx serve marketplace` uses Angular's own `@angular/build:dev-server` and always reads libraries from source, so editing any library hot-reloads the page.
+`nx serve marketplace` is incremental too. It uses Angular's own `@angular/build:dev-server`, which is esbuild and Vite with no webpack, and reads the libraries from `dist/libs`:
 
-Don't switch it to `@nx/angular:dev-server`. That one needs `@angular-devkit/build-angular`, which brings in webpack.
+1. `^build` builds the libraries, or restores them from the cache.
+2. The `watch-libs` target runs next to the server. When you edit a library, it rebuilds that library and the ones that depend on it.
+3. The server sees the new output and reloads the page.
+
+Two settings hold this together:
+
+- `apps/marketplace/tsconfig.app.incremental.json` points `@marketplace/*` at `dist/libs`.
+- Every library's `ng-package.json` sets `deleteDestPath: false`. Without it, a rebuild empties the library's output first and the server fails with "Cannot find module".
+
+To read the libraries from source instead:
+
+```sh
+npx nx serve marketplace --configuration=source
+```
+
+Don't switch to `@nx/angular:dev-server`. It needs `@angular-devkit/build-angular`, which brings in webpack.
+
+## Server rendering
+
+Every route is rendered on the server for each request. The dev server does this as well. To run the production server:
+
+```sh
+npx nx serve-ssr marketplace    # http://localhost:4000
+```
+
+The server answers only the hosts listed in `security.allowedHosts` in `apps/marketplace/project.json`, and returns 400 for any other. Add your domain there before deploying.
