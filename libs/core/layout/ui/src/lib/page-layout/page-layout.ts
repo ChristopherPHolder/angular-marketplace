@@ -28,6 +28,7 @@ import {
   planPage,
   readTemplate,
 } from '@marketplace/core/layout/util';
+import { PageState } from '@marketplace/core/page-state/util';
 import { PageContext, WidgetRegistry } from '@marketplace/core/widgets/util';
 import { LayoutOutlet } from '../layout-outlet/layout-outlet';
 import { LayoutPart } from '../layout-outlet/layout-part';
@@ -56,6 +57,8 @@ type FilledSlot = Pick<LayoutSlot, 'only' | 'isSingle'> & {
  *
  * With `listingType`, what the catalog says about that kind of listing joins the
  * market's own sections.
+ *
+ * What its widgets share is theirs alone: every page has a `PageState` of its own.
  */
 @Component({
   selector: 'core-page-layout',
@@ -64,6 +67,7 @@ type FilledSlot = Pick<LayoutSlot, 'only' | 'isSingle'> & {
   styleUrl: './page-layout.css',
   // Its CSS also hides what a template or an arrangement put around a widget.
   encapsulation: ViewEncapsulation.None,
+  providers: [PageState],
 })
 export class PageLayout {
   private readonly market = inject(MarketStore);
@@ -77,6 +81,9 @@ export class PageLayout {
   readonly context = input<PageContext>({});
   /** The kind of listing it is about, once that is known. */
   readonly listingType = input<string>();
+
+  /** For the page itself. What it brings gets it with `readFromPage()`. */
+  readonly state = inject(PageState);
 
   private readonly fixed = contentChildren(Slot);
   private readonly parts = viewChildren<LayoutPart<FilledSlot>>(LayoutPart);
@@ -199,6 +206,11 @@ export class PageLayout {
   );
 
   constructor() {
+    this.state.isAbout(() => {
+      const { market } = this.market.configuration();
+      const context = Object.entries(this.context()).sort();
+      return `${market}/${this.page()}?${new URLSearchParams(context)}`;
+    });
     // The server waits for it. The browser starts with what the server drew.
     resource({
       params: () => {
