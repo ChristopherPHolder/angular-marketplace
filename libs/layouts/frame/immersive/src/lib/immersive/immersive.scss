@@ -18,7 +18,7 @@ header {
   align-items: center;
   min-block-size: var(--bar);
   padding: calc((var(--space) * 2) + env(safe-area-inset-top))
-    calc(var(--space) * 16) calc(var(--space) * 2) calc(var(--space) * 4);
+    calc(var(--space) * 4) calc(var(--space) * 2);
   transition: background var(--motion);
 }
 
@@ -109,9 +109,6 @@ footer {
   aside {
     inset-inline: calc(var(--space) * 3) calc((var(--space) * 6) + 60px);
   }
-  header {
-    padding-inline-end: calc(var(--space) * 4);
-  }
 }
 
 @media (width >= 48rem) {
@@ -119,7 +116,10 @@ footer {
     --bar: 80px;
   }
   header {
-    padding-inline-start: calc(var(--space) * 10);
+    padding-inline: calc(var(--space) * 10);
+  }
+  header:has(+ .opener) {
+    padding-inline-end: calc((var(--space) * 12) + 56px);
   }
   main {
     --frame-edge: calc(var(--space) * 10);
