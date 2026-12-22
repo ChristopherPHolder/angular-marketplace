@@ -1,0 +1,88 @@
+@let file = editing.picture();
+@if (file) {
+  <ds-canvas
+    [label]="'The picture' | text"
+    [help]="
+      'Plus and minus look closer, the arrow keys move what is chosen.' | text
+    "
+    [width]="frame().width"
+    [height]="frame().height"
+    [labels]="labels()"
+    [guides]="guides()"
+    (pressed)="pressed($event)"
+  >
+    <svg
+      role="img"
+      [contentPictureArtwork]="file.src"
+      [size]="file"
+      [edit]="editing.edit()"
+      [part]="shown()"
+      [attr.width]="frame().width"
+      [attr.height]="frame().height"
+      [attr.aria-label]="file.alt || ('The picture' | text)"
+    ></svg>
+    @switch (editing.tool()) {
+      @case ('crop') {
+        <svg
+          class="outside"
+          aria-hidden="true"
+          [attr.width]="frame().width"
+          [attr.height]="frame().height"
+        >
+          <path fill-rule="evenodd" [attr.d]="outside()" />
+        </svg>
+        <div
+          class="crop"
+          selected
+          resizable
+          [dsCanvasItem]="'What stays' | text"
+          [x]="crop().x"
+          [y]="crop().y"
+          [width]="crop().width"
+          [height]="crop().height"
+          [ratio]="editing.ratio()"
+          [minSize]="16"
+          (xChange)="pullCrop('x', $event)"
+          (yChange)="pullCrop('y', $event)"
+          (widthChange)="pullCrop('width', $event ?? 0)"
+          (heightChange)="pullCrop('height', $event ?? 0)"
+        ></div>
+      }
+      @case ('mark') {
+        @for (mark of marks(); track mark.id) {
+          <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- dsCanvasItem can have the focus -->
+          <div
+            resizable
+            [dsCanvasItem]="mark.label"
+            [x]="mark.x"
+            [y]="mark.y"
+            [width]="mark.width"
+            [height]="mark.height"
+            [ratio]="mark.kind === 'number' ? 1 : undefined"
+            [minSize]="8"
+            [selected]="mark.id === editing.chosenMarkId()"
+            (chosen)="editing.chosenMarkId.set(mark.id)"
+            (xChange)="pullMark(mark, 'x', $event)"
+            (yChange)="pullMark(mark, 'y', $event)"
+            (widthChange)="pullMark(mark, 'width', $event ?? 0)"
+            (heightChange)="pullMark(mark, 'height', $event ?? 0)"
+            (keydown.delete)="removeMark($event, mark)"
+            (keydown.backspace)="removeMark($event, mark)"
+          ></div>
+        }
+      }
+      @case ('focus') {
+        <div
+          class="focus"
+          [dsCanvasItem]="'What matters' | text"
+          [x]="focus().x"
+          [y]="focus().y"
+          (xChange)="look($event, focus().y)"
+          (yChange)="look(focus().x, $event)"
+        >
+          <span></span>
+        </div>
+      }
+    }
+  </ds-canvas>
+}

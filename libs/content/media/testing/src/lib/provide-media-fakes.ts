@@ -63,7 +63,13 @@ export function provideMediaFakes(seed: MediaSeed = {}): EnvironmentProviders {
     provideUploadsFake(),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
-    { provide: LayoutRegistry, useValue: { load: async () => undefined } },
+    {
+      provide: LayoutRegistry,
+      useValue: {
+        find: () => undefined,
+        load: () => Promise.reject(new Error('No layouts here')),
+      } satisfies LayoutRegistry,
+    },
     provideMediaAssetRepositoryFake(),
     provideEnvironmentInitializer(() =>
       inject(MediaAssetRepositoryFake).setMediaAssets(

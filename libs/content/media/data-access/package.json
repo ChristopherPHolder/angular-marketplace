@@ -8,7 +8,8 @@
     "@marketplace/core/media/util": "0.0.1",
     "@marketplace/core/session/util": "0.0.1",
     "@marketplace/entities/media-asset/data-access": "0.0.1",
-    "@marketplace/entities/media-asset/model": "0.0.1"
+    "@marketplace/entities/media-asset/model": "0.0.1",
+    "@marketplace/toolkit/geometry": "0.0.1"
   },
   "sideEffects": false,
   "private": true

@@ -5,7 +5,7 @@ import {
   inject,
   resource,
 } from '@angular/core';
-import { Page } from '@marketplace/core/api/util';
+import { ListRequest, Page } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Picture } from '@marketplace/core/media/util';
 import { Session } from '@marketplace/core/session/util';
@@ -16,24 +16,11 @@ import {
 import {
   MediaAsset,
   MediaAssetDraft,
-  MediaAssetKind,
 } from '@marketplace/entities/media-asset/model';
 
 export const FILES_ON_A_PAGE = 24;
 /** To count folders. A library with more than this shows the most used ones. */
 const MOST = 200;
-
-/** What somebody is looking for. */
-export interface MediaRequest {
-  readonly text?: string;
-  readonly folder?: string;
-  readonly kind?: MediaAssetKind;
-  readonly sort?: string;
-  /** From 1. */
-  readonly page?: number;
-  /** Also what was put away. Only files that can be used otherwise. */
-  readonly withArchived?: boolean;
-}
 
 export interface MediaFolder {
   readonly name: string;
@@ -56,22 +43,17 @@ export class MediaStore {
   private readonly session = inject(Session);
   private readonly shown = new Set<ResourceRef<unknown>>();
 
+  /** What was put away or refused only shows up when somebody asks for it. */
   files(
-    request: () => MediaRequest,
+    request: () => ListRequest = () => ({}),
   ): ResourceRef<Page<MediaAsset> | undefined> {
     return this.follow(
       this.loader.list(() => {
-        const { text, folder, kind, sort, page, withArchived } = request();
+        const { filters, ...others } = request();
         return {
           pageSize: FILES_ON_A_PAGE,
-          ...(text && { text }),
-          ...(sort && { sort }),
-          ...(page && page > 1 && { page }),
-          filters: {
-            ...(folder && { folder }),
-            ...(kind && { kind }),
-            ...(!withArchived && { status: 'ready' }),
-          },
+          ...others,
+          filters: { status: 'ready,processing', ...filters },
         };
       }),
     );

@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { ListRequest } from '@marketplace/core/api/util';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { Picture } from '@marketplace/core/media/util';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
@@ -7,7 +8,7 @@ import {
   mediaAssetMother,
   provideMediaAssetRepositoryFake,
 } from '@marketplace/entities/media-asset/testing';
-import { MediaRequest, MediaStore, hasOriginal } from './media-store';
+import { MediaStore, hasOriginal } from './media-store';
 
 const before = picture('/before.svg');
 const after = picture('/after.webp');
@@ -18,9 +19,11 @@ describe(MediaStore, () => {
 
     await expect.poll(names({})).toEqual(['pier.svg', 'boat.svg']);
     await expect
-      .poll(names({ withArchived: true }))
+      .poll(names({ filters: { status: 'ready,archived' } }))
       .toEqual(['pier.svg', 'boat.svg', 'old.svg']);
-    await expect.poll(names({ folder: 'Banners' })).toEqual(['boat.svg']);
+    await expect
+      .poll(names({ filters: { folder: 'Banners' } }))
+      .toEqual(['boat.svg']);
     await expect.poll(names({ text: 'pier' })).toEqual(['pier.svg']);
   });
 
@@ -76,7 +79,7 @@ describe(MediaStore, () => {
 
   it('changes several at once and shows it', async () => {
     const { store, names } = setup();
-    const banners = names({ folder: 'Banners' });
+    const banners = names({ filters: { folder: 'Banners' } });
     await expect.poll(banners).toHaveLength(1);
 
     await store.changeAll(['demo:1'], { folder: 'Banners' });
@@ -115,7 +118,7 @@ describe(MediaStore, () => {
     return {
       fake,
       store,
-      names: (request: MediaRequest) => {
+      names: (request: ListRequest) => {
         const page = TestBed.runInInjectionContext(() =>
           store.files(() => request),
         );

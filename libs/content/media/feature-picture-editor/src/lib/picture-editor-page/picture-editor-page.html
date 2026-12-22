@@ -1,0 +1,114 @@
+<core-page-layout page="content/media/picture-editor">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Picture editor"
+      intro="Nothing changes for anybody until you save."
+    >
+      <a
+        dsButton
+        variant="ghost"
+        [coreMarketLink]="'content/media/media-details/' + id()"
+      >
+        <ds-icon name="arrow-left" /> {{ 'Back to the file' | text }}
+      </a>
+    </core-page-heading>
+    @if (file.hasValue()) {
+      @let asset = file.value();
+      @if (asset.kind === 'image' && editing.picture()) {
+        <div class="editor">
+          <div class="picture">
+            <content-edit-stage />
+            <div class="steps">
+              <button
+                type="button"
+                dsButton
+                variant="ghost"
+                [disabled]="!editing.canUndo()"
+                (click)="editing.undo()"
+              >
+                <ds-icon name="returns" /> {{ 'Undo' | text }}
+              </button>
+              <button
+                type="button"
+                dsButton
+                variant="ghost"
+                [disabled]="!editing.canRedo()"
+                (click)="editing.redo()"
+              >
+                <ds-icon class="mirrored" name="returns" />
+                {{ 'Redo' | text }}
+              </button>
+              <span>{{ asset.name }}</span>
+            </div>
+          </div>
+          <ds-tabs
+            [label]="'Tools' | text"
+            [selected]="editing.tool()"
+            (selectedChange)="choose($event)"
+          >
+            <ds-tab value="crop" [label]="'Cut' | text"
+              ><ng-template> <content-crop-tools /> </ng-template
+            ></ds-tab>
+            <ds-tab value="look" [label]="'Colors' | text"
+              ><ng-template> <content-look-tools /> </ng-template
+            ></ds-tab>
+            <ds-tab value="mark" [label]="'Draw' | text"
+              ><ng-template> <content-mark-tools /> </ng-template
+            ></ds-tab>
+            <ds-tab value="focus" [label]="'Focus' | text"
+              ><ng-template> <content-focus-tools /> </ng-template
+            ></ds-tab>
+            <ds-tab value="save" [label]="'Save' | text"
+              ><ng-template>
+                @if (canSave()) {
+                  <content-save-tools
+                    [asset]="asset"
+                    [busy]="saving.isBusy()"
+                    (saved)="save(asset, $event)"
+                  />
+                } @else {
+                  <p>
+                    {{ 'You can try things here, but not save them.' | text }}
+                  </p>
+                }
+                @if (saving.problem(); as problem) {
+                  <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+                }
+                @if (done(); as saved) {
+                  <ds-alert tone="success">
+                    {{ '{name} is saved.' | text: { name: saved.name } }}
+                    <a
+                      [coreMarketLink]="
+                        'content/media/media-details/' + saved.id
+                      "
+                      >{{ 'Look at it' | text }}</a
+                    >
+                  </ds-alert>
+                }
+              </ng-template></ds-tab
+            >
+          </ds-tabs>
+        </div>
+      } @else if (asset.kind !== 'image') {
+        <ds-empty-state
+          icon="image"
+          [heading]="'Only pictures can be edited here' | text"
+        >
+          <a
+            dsButton
+            [coreMarketLink]="'content/media/media-details/' + asset.id"
+            >{{ 'Back to the file' | text }}</a
+          >
+        </ds-empty-state>
+      }
+    } @else if (file.error()) {
+      <core-error-message
+        message="We couldn’t load the picture"
+        (retry)="file.reload()"
+      />
+    } @else {
+      <ds-skeleton height="28rem" />
+    }
+    <core-leave-question />
+  </ng-template>
+</core-page-layout>
