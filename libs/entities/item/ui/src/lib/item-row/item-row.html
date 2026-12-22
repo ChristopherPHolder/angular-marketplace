@@ -1,0 +1,36 @@
+<ds-image class="mark" ratio="1" alt="" [src]="item().pictures[0]?.src" />
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ item() | itemTitle }}</a>
+  } @else {
+    <span>{{ item() | itemTitle }}</span>
+  }
+  <span class="subtitle">{{ item().number }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Category' | text }}</dt>
+    <dd>{{ item().categoryName }}</dd>
+  </div>
+  @let brandValue = item().brand;
+  @if (brandValue !== undefined) {
+    <div>
+      <dt>{{ 'Brand' | text }}</dt>
+      <dd>{{ brandValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Complete' | text }}</dt>
+    <dd>
+      {{
+        item().completeness / 100
+          | number: { style: 'percent', maximumFractionDigits: 1 }
+      }}
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <strong>{{ item().price | money }}</strong>
+  <entity-item-label [item]="item()" />
+</div>
+<ng-content select="[slot=actions]" />
