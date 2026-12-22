@@ -749,7 +749,7 @@ ul { display: grid; gap: var(--space); margin: 0; padding: 0; list-style: none; 
     { name: 'label', label: 'Name', type: 'text', required: true },
     {
       name: 'type',
-      label: 'What is in it',
+      label: 'What goes in it',
       type: 'text',
       options: [
         { value: 'text', label: 'A few words' },
@@ -810,7 +810,7 @@ const isSame = (one: unknown, other: unknown) =>
   const line = within(await screen.findByRole('group', { name: 'New line' }));
   await userEvent.type(line.getByLabelText('Name'), 'Read off');
   const second = within(await screen.findByRole('group', { name: 'Line 2' }));
-  await userEvent.selectOptions(second.getByLabelText('What is in it'), 'number');
+  await userEvent.selectOptions(second.getByLabelText('What goes in it'), 'number');
   await userEvent.type(second.getByLabelText('Unit'), 'km');
 
   expect(changed).toHaveBeenLastCalledWith({
