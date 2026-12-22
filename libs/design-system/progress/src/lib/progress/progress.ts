@@ -21,7 +21,7 @@ import { Component, computed, input } from '@angular/core';
         <span class="done" [style.inline-size.%]="percent()"></span>
       </span>
     }
-    <ng-content />
+    <span class="content"><ng-content /></span>
   `,
   styleUrl: './progress.scss',
   host: {

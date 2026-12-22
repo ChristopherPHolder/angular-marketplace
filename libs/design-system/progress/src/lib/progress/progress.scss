@@ -17,6 +17,10 @@
   --tone: var(--color-danger);
 }
 
+.content:empty {
+  display: none;
+}
+
 :host(.bar) {
   display: block;
 
@@ -49,12 +53,12 @@
   aspect-ratio: 1;
   font-variant-numeric: tabular-nums;
 
-  > * {
+  .content,
+  svg {
     grid-area: 1 / 1;
   }
 
   svg {
-    grid-area: 1 / 1;
     inline-size: 100%;
     block-size: 100%;
     fill: none;

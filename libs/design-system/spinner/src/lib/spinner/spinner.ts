@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, booleanAttribute, computed, input } from '@angular/core';
 
 export type SpinnerSize = 'small' | 'medium' | 'large';
 
@@ -29,7 +29,7 @@ export class Spinner {
   /** What is going on, for screen readers. */
   readonly label = input<string>();
   /** Shows the label to everyone. */
-  readonly showLabel = input(false);
+  readonly showLabel = input(false, { transform: booleanAttribute });
   readonly size = input<SpinnerSize>('medium');
   /** Milliseconds to stay invisible, so that quick work doesn't flash. */
   readonly delay = input(0);
