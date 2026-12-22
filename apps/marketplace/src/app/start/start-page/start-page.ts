@@ -7,11 +7,20 @@ import { readTheme } from '@marketplace/core/theming/util';
 import { Icon } from '@marketplace/design-system/icon';
 import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
 import { Markets } from '../../backend/markets';
+import { DemoPeople } from '../demo-people/demo-people';
 
 /** Everything this one app can be. Each card wears the look of its market. */
 @Component({
   selector: 'mkt-start-page',
-  imports: [ErrorMessage, Icon, RouterLink, Skeleton, SkeletonGroup, TextPipe],
+  imports: [
+    DemoPeople,
+    ErrorMessage,
+    Icon,
+    RouterLink,
+    Skeleton,
+    SkeletonGroup,
+    TextPipe,
+  ],
   templateUrl: './start-page.html',
   styleUrl: './start-page.scss',
 })
