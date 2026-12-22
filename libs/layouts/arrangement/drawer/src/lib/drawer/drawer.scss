@@ -15,13 +15,14 @@
 }
 
 dialog {
-  --outside: 100%;
+  --outside: 100% 0;
 
-  inline-size: 420px;
-  max-inline-size: 90vw;
+  inline-size: min(var(--width), 90vw);
+  max-inline-size: none;
   block-size: 100dvh;
   max-block-size: none;
-  margin: 0 0 0 auto;
+  margin: 0;
+  margin-inline-start: auto;
   padding: 0;
   border: 0;
   background: var(--color-background);
@@ -34,42 +35,29 @@ dialog {
     display var(--motion) allow-discrete;
 
   &.start {
-    --outside: -100%;
-
-    margin: 0 auto 0 0;
+    margin-inline: 0 auto;
   }
 
-  &.narrow {
-    inline-size: 320px;
+  &.start:dir(ltr),
+  &.end:dir(rtl) {
+    --outside: -100% 0;
   }
 
-  &.wide {
-    inline-size: 640px;
+  &::backdrop {
+    background: rgb(from var(--color-text) r g b / 50%);
   }
 
   &[open] {
-    translate: 0;
+    translate: 0 max(0px, var(--pulled));
 
     @starting-style {
       translate: var(--outside);
     }
   }
-}
 
-dialog::backdrop {
-  background: rgb(from var(--color-text) r g b / 50%);
-  opacity: 0;
-  transition:
-    opacity var(--motion),
-    overlay var(--motion) allow-discrete,
-    display var(--motion) allow-discrete;
-}
-
-dialog[open]::backdrop {
-  opacity: 1;
-
-  @starting-style {
-    opacity: 0;
+  // Follows the finger at once.
+  &.pulled {
+    transition: none;
   }
 }
 
@@ -82,8 +70,8 @@ dialog[open]::backdrop {
 .top {
   display: flex;
   align-items: center;
-  padding: calc(var(--space) * 4) calc(var(--space) * 6);
-  border-block-end: 1px solid var(--color-border);
+  justify-content: space-between;
+  padding: calc(var(--space) * 3) calc(var(--space) * 5);
 }
 
 .title {
@@ -91,10 +79,8 @@ dialog[open]::backdrop {
 }
 
 .close {
-  flex: none;
   inline-size: 44px;
   block-size: 44px;
-  margin-inline-start: auto;
   border: 0;
   border-radius: 50%;
   background: var(--color-surface);
@@ -106,9 +92,41 @@ dialog[open]::backdrop {
 .content {
   flex: 1;
   display: grid;
-  align-content: start;
+  grid-auto-rows: max-content;
   gap: calc(var(--space) * 4);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: calc(var(--space) * 6);
+  padding: calc(var(--space) * 5);
+  padding-block-end: max(calc(var(--space) * 5), env(safe-area-inset-bottom));
+}
+
+@media (width < 48rem) {
+  .trigger {
+    inline-size: 100%;
+  }
+
+  dialog.start,
+  dialog.end {
+    --outside: 0 100%;
+
+    inline-size: 100%;
+    block-size: 55dvh;
+    margin: auto 0 0;
+    border-radius: calc(var(--radius) * 2) calc(var(--radius) * 2) 0 0;
+
+    &.most {
+      block-size: 92dvh;
+    }
+  }
+
+  // The handle.
+  .top::before {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(var(--space) * 2);
+    inset-inline: calc(50% - 20px);
+    block-size: 4px;
+    border-radius: 2px;
+    background: var(--color-border);
+  }
 }

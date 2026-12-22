@@ -1,8 +1,6 @@
-import { NgComponentOutlet } from '@angular/common';
 import {
   Component,
   TemplateRef,
-  Type,
   computed,
   input,
   inputBinding,
@@ -14,52 +12,40 @@ import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
 import { LayoutItem } from '@marketplace/core/layout/util';
-import { StickyBarDesktop } from './sticky-bar-desktop/sticky-bar-desktop';
-import { readStickyBarOptions } from './sticky-bar-options';
-import { StickyBarPhone } from './sticky-bar-phone/sticky-bar-phone';
-import { StickyBarSettings } from './sticky-bar-settings/sticky-bar-settings';
+import { StickyBar } from './sticky-bar';
+import { readStickyBarOptions } from '../sticky-bar-options';
+import { StickyBarSettings } from '../sticky-bar-settings/sticky-bar-settings';
 
-describe('Sticky bar', () => {
-  it('opens what does not fit on a phone above the bar', async () => {
-    mountStickyBar(StickyBarPhone, ['price', 'buy', 'seller'], {
-      shownOnPhone: 2,
-    });
+describe(StickyBar, () => {
+  it('keeps what a phone has no room for behind a button', async () => {
+    mountStickyBar(['price', 'buy', 'seller'], { shownOnPhone: 2 });
     const more = await screen.findByRole('button', { name: 'More' });
-    expect(getVisibleTexts()).toEqual(['About price', 'About buy']);
+    expect(getVisibleTexts()).toEqual([
+      'About price',
+      'About buy',
+      'About seller',
+    ]);
+    expect(isExtra('buy')).toBe(false);
+    expect(isExtra('seller')).toBe(true);
 
     await userEvent.click(more);
 
     expect(
       await screen.findByRole('button', { name: 'Less', expanded: true }),
     ).toBeTruthy();
-    expect(getVisibleTexts()).toContain('About seller');
   });
 
-  it('shows everything in one row on a desktop', async () => {
-    mountStickyBar(StickyBarDesktop, ['price', 'buy', 'seller']);
+  it('goes away when someone closes it', async () => {
+    mountStickyBar(['price'], { closable: true });
 
-    await expect
-      .poll(getVisibleTexts)
-      .toEqual(['About price', 'About buy', 'About seller']);
-    expect(screen.queryByRole('button')).toBeNull();
+    await userEvent.click(await screen.findByRole('button', { name: 'Close' }));
+
+    await expect.poll(getVisibleTexts).toEqual([]);
   });
-
-  it.each([StickyBarPhone, StickyBarDesktop])(
-    'goes away when someone closes it',
-    async (layout) => {
-      mountStickyBar(layout, ['price'], { closable: true });
-
-      await userEvent.click(
-        await screen.findByRole('button', { name: 'Close' }),
-      );
-
-      await expect.poll(getVisibleTexts).toEqual([]);
-    },
-  );
 
   it('sticks to the bottom until its own place is in view', async () => {
     const { scrollToPlace } = setUpIntersections();
-    mountStickyBar(StickyBarDesktop, ['price']);
+    mountStickyBar(['price']);
     await expect.poll(isStuck).toBe(true);
 
     scrollToPlace({ intersectionRatio: 1, top: 500 });
@@ -69,7 +55,7 @@ describe('Sticky bar', () => {
 
   it('sticks to the top only after its place has scrolled away', async () => {
     const { scrollToPlace } = setUpIntersections();
-    mountStickyBar(StickyBarDesktop, ['price'], { edge: 'top' });
+    mountStickyBar(['price'], { edge: 'top' });
     await expect.poll(isStuck).toBe(false);
 
     scrollToPlace({ intersectionRatio: 0, top: -300 });
@@ -96,6 +82,10 @@ describe('Sticky bar', () => {
 
   function isStuck() {
     return screen.getByText('About price').closest('.stuck') !== null;
+  }
+
+  function isExtra(label: string) {
+    return screen.getByText(`About ${label}`).closest('.extra') !== null;
   }
 
   /** jsdom has no layout, so the test says where the bar's place is. */
@@ -133,14 +123,9 @@ describe('Sticky bar', () => {
       .map((text) => text.textContent);
   }
 
-  function mountStickyBar(
-    layout: Type<unknown>,
-    labels: readonly string[],
-    options: Options = {},
-  ) {
+  function mountStickyBar(labels: readonly string[], options: Options = {}) {
     TestBed.createComponent(Page, {
       bindings: [
-        inputBinding('layout', () => layout),
         inputBinding('labels', () => labels),
         inputBinding('options', () => options),
       ],
@@ -161,30 +146,24 @@ describe('Sticky bar', () => {
 
 @Component({
   selector: 'layout-page',
-  imports: [NgComponentOutlet],
+  imports: [StickyBar],
   template: `
     @for (label of labels(); track label) {
       <ng-template #content
         ><p>About {{ label }}</p></ng-template
       >
     }
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: { items: items(), options: options() }
-      "
-    />
+    <layout-sticky-bar [items]="items()" [options]="options()" />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly labels = input.required<readonly string[]>();
   readonly options = input<Options>({});
 
   private readonly contents = viewChildren('content', { read: TemplateRef });
   protected readonly items = computed((): readonly LayoutItem[] =>
     this.contents().map((content, index) => ({
-      id: `${index}`,
+      id: `item-${index}`,
       label: this.labels()[index],
       content,
     })),

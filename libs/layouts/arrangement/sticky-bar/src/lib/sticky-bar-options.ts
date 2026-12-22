@@ -25,7 +25,7 @@ export function readStickyBarOptions(options: Options): StickyBarOptions {
   return {
     edge: oneOf(options['edge'], ['top', 'bottom'], defaults.edge),
     closable: yesOrNo(options['closable'], defaults.closable),
-    shownOnPhone: whole(options['shownOnPhone'], 1, 3, defaults.shownOnPhone),
+    shownOnPhone: between(1, options['shownOnPhone'], 3, defaults.shownOnPhone),
     hideOnScrollDown: yesOrNo(
       options['hideOnScrollDown'],
       defaults.hideOnScrollDown,
@@ -33,25 +33,13 @@ export function readStickyBarOptions(options: Options): StickyBarOptions {
   };
 }
 
-function oneOf<T extends string>(
-  value: unknown,
-  choices: readonly T[],
-  otherwise: T,
-): T {
-  return choices.find((choice) => choice === value) ?? otherwise;
-}
+const oneOf = <T>(value: unknown, choices: readonly T[], otherwise: T) =>
+  choices.find((choice) => choice === value) ?? otherwise;
 
-function yesOrNo(value: unknown, otherwise: boolean): boolean {
-  return typeof value === 'boolean' ? value : otherwise;
-}
+const yesOrNo = (value: unknown, otherwise: boolean) =>
+  typeof value === 'boolean' ? value : otherwise;
 
-function whole(
-  value: unknown,
-  least: number,
-  most: number,
-  otherwise: number,
-): number {
-  return typeof value === 'number' && Number.isFinite(value)
-    ? Math.min(most, Math.max(least, Math.round(value)))
-    : otherwise;
-}
+const between = (least: number, value: unknown, most: number, other: number) =>
+  Number.isFinite(value)
+    ? Math.min(most, Math.max(least, value as number))
+    : other;

@@ -17,7 +17,7 @@ import { StickyBarOptions } from './sticky-bar-options';
 @Directive({
   selector: '[layoutPlaceOnPage]',
   exportAs: 'layoutPlaceOnPage',
-  host: { '[style.min-block-size.px]': 'height()' },
+  host: { '[style.min-block-size.px]': 'isStuck() ? height() : null' },
 })
 export class PlaceOnPage {
   readonly edge = input.required<StickyBarOptions['edge']>({

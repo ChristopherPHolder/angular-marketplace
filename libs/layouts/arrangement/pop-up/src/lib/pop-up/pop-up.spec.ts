@@ -1,8 +1,6 @@
-import { NgComponentOutlet } from '@angular/common';
 import {
   Component,
   TemplateRef,
-  Type,
   computed,
   input,
   inputBinding,
@@ -14,36 +12,25 @@ import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
 import { LayoutItem } from '@marketplace/core/layout/util';
-import { PopUpDesktop } from './pop-up-desktop/pop-up-desktop';
-import { readPopUpOptions } from './pop-up-options';
-import { PopUpPhone } from './pop-up-phone/pop-up-phone';
-import { PopUpSettings } from './pop-up-settings/pop-up-settings';
+import { PopUp } from './pop-up';
+import { readPopUpOptions } from '../pop-up-options';
+import { PopUpSettings } from '../pop-up-settings/pop-up-settings';
 
-describe('Pop-up', () => {
-  it('fills the screen of a phone until someone goes back', async () => {
-    mountPopUp(PopUpPhone, ['newsletter']);
-    const trigger = await screen.findByRole('button', { name: 'newsletter' });
-
-    await userEvent.click(trigger);
-    await screen.findByRole('dialog', { name: 'newsletter' });
-    await expect.poll(getVisibleTexts).toEqual(['About newsletter']);
-    await userEvent.click(screen.getByRole('button', { name: 'Back' }));
-
-    await expect.poll(() => screen.queryByRole('dialog')).toBeNull();
-    expect(document.activeElement).toBe(trigger);
-  });
-
-  it('closes on Escape and on a click beside it', async () => {
-    mountPopUp(PopUpDesktop, ['newsletter'], { label: 'Stay in touch' });
+describe(PopUp, () => {
+  it('opens with its widgets, and closes on Escape or with its button', async () => {
+    mountPopUp(['newsletter'], { label: 'Stay in touch' });
     const trigger = await screen.findByRole('button', {
       name: 'Stay in touch',
     });
+    expect(screen.queryByRole('dialog')).toBeNull();
 
     await userEvent.click(trigger);
+    const dialog = await screen.findByRole('dialog', { name: 'Stay in touch' });
+    expect(dialog.contains(screen.getByText('About newsletter'))).toBe(true);
     await userEvent.keyboard('{Escape}');
     await expect.poll(() => screen.queryByRole('dialog')).toBeNull();
     await userEvent.click(trigger);
-    await userEvent.click(await screen.findByRole('dialog'));
+    await userEvent.click(await screen.findByRole('button', { name: 'Close' }));
 
     await expect.poll(() => screen.queryByRole('dialog')).toBeNull();
     expect(document.activeElement).toBe(trigger);
@@ -51,7 +38,7 @@ describe('Pop-up', () => {
 
   it('opens by itself after a while, and only once', async () => {
     const { wait } = setUpClock();
-    mountPopUp(PopUpDesktop, ['newsletter'], { opens: 'by-itself', delay: 5 });
+    mountPopUp(['newsletter'], { opens: 'by-itself', delay: 5 });
     await wait(4900);
     expect(screen.queryByRole('dialog')).toBeNull();
 
@@ -60,7 +47,6 @@ describe('Pop-up', () => {
     await wait(60_000);
 
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(screen.getByText('About newsletter')).toBeTruthy();
   });
 
   it('never opens by itself over another dialog', async () => {
@@ -69,7 +55,7 @@ describe('Pop-up', () => {
     other.setAttribute('open', '');
     document.body.append(other);
     onTestFinished(() => other.remove());
-    mountPopUp(PopUpPhone, ['newsletter'], { opens: 'by-itself', delay: 1 });
+    mountPopUp(['newsletter'], { opens: 'by-itself', delay: 1 });
 
     await wait(3000);
 
@@ -105,21 +91,9 @@ describe('Pop-up', () => {
     };
   }
 
-  function getVisibleTexts() {
-    return screen
-      .queryAllByText(/^About/)
-      .filter((text) => !text.closest('[hidden]'))
-      .map((text) => text.textContent);
-  }
-
-  function mountPopUp(
-    layout: Type<unknown>,
-    labels: readonly string[],
-    options: Options = {},
-  ) {
+  function mountPopUp(labels: readonly string[], options: Options = {}) {
     TestBed.createComponent(Page, {
       bindings: [
-        inputBinding('layout', () => layout),
         inputBinding('labels', () => labels),
         inputBinding('options', () => options),
       ],
@@ -140,30 +114,24 @@ describe('Pop-up', () => {
 
 @Component({
   selector: 'layout-page',
-  imports: [NgComponentOutlet],
+  imports: [PopUp],
   template: `
     @for (label of labels(); track label) {
       <ng-template #content
         ><p>About {{ label }}</p></ng-template
       >
     }
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: { items: items(), options: options() }
-      "
-    />
+    <layout-pop-up [items]="items()" [options]="options()" />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly labels = input.required<readonly string[]>();
   readonly options = input<Options>({});
 
   private readonly contents = viewChildren('content', { read: TemplateRef });
   protected readonly items = computed((): readonly LayoutItem[] =>
     this.contents().map((content, index) => ({
-      id: `${index}`,
+      id: `item-${index}`,
       label: this.labels()[index],
       content,
     })),

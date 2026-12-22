@@ -3,29 +3,29 @@
   <label>
     {{ 'Text on the button (empty takes the name of the first widget)' | text }}
     <input
+      dsInput
       #label
-      type="text"
       [value]="settings().label"
-      (change)="change('label', label.value)"
+      (change)="change('label', label.value())"
     />
   </label>
   <label>
-    {{ 'Side on a desktop' | text }}
+    {{ 'Side it comes from' | text }}
     <select
-      #side
+      dsSelect
       [value]="settings().side"
-      (change)="change('side', side.value)"
+      (valueChange)="change('side', $event)"
     >
       <option value="start">{{ 'Start' | text }}</option>
       <option value="end">{{ 'End' | text }}</option>
     </select>
   </label>
   <label>
-    {{ 'Width on a desktop' | text }}
+    {{ 'Width' | text }}
     <select
-      #width
+      dsSelect
       [value]="settings().width"
-      (change)="change('width', width.value)"
+      (valueChange)="change('width', $event)"
     >
       <option value="narrow">{{ 'Narrow' | text }}</option>
       <option value="medium">{{ 'Medium' | text }}</option>
@@ -35,9 +35,9 @@
   <label>
     {{ 'Height on a phone' | text }}
     <select
-      #phoneHeight
+      dsSelect
       [value]="settings().phoneHeight"
-      (change)="change('phoneHeight', phoneHeight.value)"
+      (valueChange)="change('phoneHeight', $event)"
     >
       <option value="half">{{ 'Half of the screen' | text }}</option>
       <option value="most">{{ 'Most of the screen' | text }}</option>

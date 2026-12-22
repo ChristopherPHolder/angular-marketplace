@@ -8,7 +8,7 @@ export interface PopUpOptions {
   readonly opens: 'by-button' | 'by-itself';
   /** How many seconds it waits before it opens by itself. */
   readonly delay: number;
-  /** How wide it is on a desktop. */
+  /** How wide it is. On a phone it always fills the screen. */
   readonly size: 'small' | 'medium' | 'large';
 }
 
@@ -23,32 +23,27 @@ export const POP_UP_DEFAULTS: PopUpOptions = {
 export function readPopUpOptions(options: Options): PopUpOptions {
   const defaults = POP_UP_DEFAULTS;
   return {
-    label: words(options['label'], defaults.label),
+    label:
+      typeof options['label'] === 'string'
+        ? options['label'].trim()
+        : defaults.label,
     opens: oneOf(options['opens'], ['by-button', 'by-itself'], defaults.opens),
-    delay: whole(options['delay'], 0, 60, defaults.delay),
+    delay: between(0, options['delay'], 60, defaults.delay),
     size: oneOf(options['size'], ['small', 'medium', 'large'], defaults.size),
   };
 }
 
-function words(value: unknown, otherwise: string): string {
-  return typeof value === 'string' ? value.trim() : otherwise;
-}
+/** In pixels. */
+export const POP_UP_WIDTHS: Readonly<Record<PopUpOptions['size'], number>> = {
+  small: 400,
+  medium: 560,
+  large: 860,
+};
 
-function oneOf<T extends string>(
-  value: unknown,
-  choices: readonly T[],
-  otherwise: T,
-): T {
-  return choices.find((choice) => choice === value) ?? otherwise;
-}
+const oneOf = <T>(value: unknown, choices: readonly T[], otherwise: T) =>
+  choices.find((choice) => choice === value) ?? otherwise;
 
-function whole(
-  value: unknown,
-  least: number,
-  most: number,
-  otherwise: number,
-): number {
-  return typeof value === 'number' && Number.isFinite(value)
-    ? Math.min(most, Math.max(least, Math.round(value)))
-    : otherwise;
-}
+const between = (least: number, value: unknown, most: number, other: number) =>
+  Number.isFinite(value)
+    ? Math.min(most, Math.max(least, value as number))
+    : other;
