@@ -1,6 +1,7 @@
 import type { AttributeDefinition } from '@marketplace/core/catalog/util';
 import type { Money } from '@marketplace/toolkit/money';
 import type { Chance } from './chance';
+import type { Motif, Per } from './goods';
 import { BRANDS, CITIES, City, personName, shopName, streetName } from './made-up-names';
 
 /** What the other parts of a listing already say, so its details don't contradict them. */
@@ -9,6 +10,8 @@ export interface AboutListing {
   readonly city: City;
   readonly brand: string;
   readonly model: string;
+  readonly motif: Motif;
+  readonly per: Per;
   readonly today: Date;
 }
 
@@ -79,6 +82,21 @@ const barcode: Maker = (chance) => {
   const sum = [...digits].reduce((all, digit, at) => all + Number(digit) * (at % 2 ? 3 : 1), 0);
   return `${digits}${(10 - (sum % 10)) % 10}`;
 };
+const FABRICS = ['Cotton', 'Linen', 'Wool', 'Recycled polyester'];
+const MATERIALS: Partial<Record<Motif, readonly string[]>> = {
+  shoe: ['Leather', 'Suede', 'Mesh', 'Recycled rubber'],
+  bag: ['Leather', 'Canvas', 'Nylon'],
+  chair: ['Oak', 'Steel', 'Wool', 'Beech'],
+  house: ['Brick', 'Timber', 'Concrete', 'Glass'],
+  ring: ['Gold', 'Silver', 'Platinum'],
+  watch: ['Steel', 'Leather', 'Titanium'],
+  bicycle: ['Steel', 'Aluminium', 'Carbon'],
+};
+/** What comes on top of a price, unless it is about the price itself, such as a rent. */
+const monthlyShare: (...about: Parameters<Maker>) => number = (chance, { name, label }, { per }) => {
+  if (/rent|miete|salary|gehalt|subscription/i.test(`${name} ${label}`)) return 1;
+  return per === 'once' ? chance.between(2, 4) / 1_000 : chance.between(10, 20) / 100;
+};
 const OPEN_ON = [1, 2, 3, 4, 5];
 
 /** One for each library in `fields/`, in the shape it reads. Any other shape shows nothing. */
@@ -96,7 +114,10 @@ const MAKERS: Readonly<Record<string, Maker>> = {
   price: (_, attribute, about) => amount(about),
   'price-range': (_, attribute, about) => ({ ...amount(about, 0.9), to: amount(about, 1.2).amount }),
   'unit-price': (_, { unit = 'piece' }, about) => ({ ...amount(about), per: unit }),
-  'recurring-price': (_, attribute, about) => ({ ...amount(about), every: 'month' }),
+  'recurring-price': (chance, attribute, about) => ({
+    ...amount(about, monthlyShare(chance, attribute, about)),
+    every: 'month',
+  }),
   rating: (chance) => ({ value: chance.between(32, 50) / 10, count: chance.between(3, 240) }),
   'yes-or-no': (chance) => chance.happens(0.6),
   'single-choice': (chance, attribute) => chance.pick(optionsOf(attribute, SHORT)),
@@ -158,9 +179,11 @@ const MAKERS: Readonly<Record<string, Maker>> = {
     const from = chance.between(0, 10);
     return { from, to: from + chance.between(2, 8) };
   },
-  'material-mix': (chance) => {
+  'material-mix': (chance, attribute, { motif }) => {
+    const [main, other] = chance.some(optionsOf(attribute, MATERIALS[motif] ?? FABRICS), 2);
+    if (!other) return [{ name: main, share: 100 }];
     const most = chance.between(11, 19) * 5;
-    return [{ name: 'Cotton', share: most }, { name: 'Linen', share: 100 - most }];
+    return [{ name: main, share: most }, { name: other, share: 100 - most }];
   },
   'nutrition-table': (chance) => {
     const [fat, carbohydrates, protein] = [chance.between(1, 30), chance.between(5, 60), chance.between(1, 25)];

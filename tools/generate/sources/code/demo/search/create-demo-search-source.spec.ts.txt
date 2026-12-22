@@ -17,13 +17,14 @@ const boat = {
 const request = { ...EMPTY_QUERY, market: 'harbour', pageSize: 10, facets: [] };
 
 describe(createDemoSearchSource, () => {
-  it('finds everything there is, one page at a time', async () => {
+  it('finds everything somebody can buy, one page at a time', async () => {
     const source = setup();
 
     const first = await source.search(request);
     const second = await source.search({ ...request, page: 2 });
 
-    expect(first.total).toBe(180);
+    // Of 180: the others are drafts, paused, sold or never got in.
+    expect(first.total).toBe(149);
     expect(new Set([...first.items, ...second.items]).size).toBe(20);
   });
 
@@ -32,6 +33,21 @@ describe(createDemoSearchSource, () => {
 
     expect(total).toBeGreaterThan(0);
     expect(facets).toEqual([{ name: 'frame', options: [{ value: 'Steel', count: total }] }]);
+  });
+
+  it('counts brands by their name, and finds one by it', async () => {
+    const source = setup();
+    const brand = { name: 'Pellworth & Sons', country: 'DE' };
+    source.feed([{ ...boat, attributes: { frame: 'Larch', brand } }]);
+
+    const { items, facets } = await source.search({
+      ...request,
+      filters: { brand: ['Pellworth & Sons'] },
+      facets: ['brand'],
+    });
+
+    expect(items).toEqual(['dealer-feed:9']);
+    expect(facets).toEqual([{ name: 'brand', options: [{ value: 'Pellworth & Sons', count: 1 }] }]);
   });
 
   it('leaves out what costs more, cheapest first', async () => {

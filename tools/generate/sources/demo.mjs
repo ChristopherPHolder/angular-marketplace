@@ -67,8 +67,9 @@ export function demoEntityFiles(name) {
   const modelTypes = record === typeName ? [] : [];
   const canBecome = `can${typeName}Become`;
 
-  const makeFile = `import type { ${[usesChance || own.before?.includes('Chance') ? 'Chance' : '', 'DemoMarket', ...from.filter((one) => one.startsWith('type ')).map((one) => one.slice(5))].filter(Boolean).join(', ')} } from '${connection}';
-${from.some((one) => !one.startsWith('type ')) ? `import { ${from.filter((one) => !one.startsWith('type ')).join(', ')} } from '${connection}';` : ''}
+  const world = [...(usesChance || own.before?.includes('Chance') ? ['type Chance'] : []), ...from];
+  const makeFile = `import type { DemoMarket } from '${connection}';
+${world.length ? `import { ${world.join(', ')} } from '@marketplace/sources/made-up/world';` : ''}
 import type { ${typeName} } from '${model}';
 ${types.join('\n')}
 

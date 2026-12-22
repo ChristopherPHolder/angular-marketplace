@@ -13,8 +13,10 @@ const about = {
   city: CITIES[0],
   brand: 'Velmora',
   model: 'Comet 3',
+  motif: 'shirt',
+  per: 'once',
   today: now(),
-};
+} as const;
 const word = expect.any(String);
 const number = expect.any(Number);
 const clock = expect.stringMatching(/^\d\d:\d\d$/);
@@ -37,7 +39,7 @@ const SHAPES: readonly (readonly [string, Partial<AttributeDefinition>, unknown]
   ['price', {}, { amount: 480, currency: 'EUR' }],
   ['price-range', {}, { amount: 432, to: 576, currency: 'EUR' }],
   ['unit-price', { unit: 'kg' }, { amount: 480, currency: 'EUR', per: 'kg' }],
-  ['recurring-price', {}, { amount: 480, currency: 'EUR', every: 'month' }],
+  ['recurring-price', { label: 'Rent' }, { amount: 480, currency: 'EUR', every: 'month' }],
   ['rating', {}, { value: number, count: number }],
   ['yes-or-no', {}, expect.any(Boolean)],
   ['single-choice', { options: ['Gas', 'Wood'] }, from('Gas', 'Wood')],
@@ -73,7 +75,7 @@ const SHAPES: readonly (readonly [string, Partial<AttributeDefinition>, unknown]
   ['certificate', {}, [{ name: word, issuer: word, number: word, validUntil: day }]],
   ['dimensions', {}, { width: number, height: number, depth: number, unit: 'cm' }],
   ['age-range', {}, { from: number, to: number }],
-  ['material-mix', {}, [{ name: 'Cotton', share: number }, { name: 'Linen', share: number }]],
+  ['material-mix', { options: ['Oak', 'Ash'] }, [{ name: 'Oak', share: number }, { name: 'Ash', share: number }]],
   ['nutrition-table', {}, expect.objectContaining({ per: '100 g', energy: number, salt: number })],
 ];
 
@@ -92,6 +94,26 @@ describe(attributeValue, () => {
     // Every second digit counts three times, and the sum has to end in zero.
     const sum = [...code].reduce((all, digit, at) => all + Number(digit) * (at % 2 ? 3 : 1), 0);
     expect(sum % 10).toBe(0);
+  });
+
+  it('asks a small part of the price every month', () => {
+    const attribute = { name: 'fee', label: 'Service charge', type: 'recurring-price' };
+    const flat = { ...about, price: { amount: 200_000, currency: 'EUR' } };
+
+    const fee = attributeValue(new Chance('test'), attribute, flat) as { amount: number };
+
+    expect(fee.amount).toBeGreaterThanOrEqual(400);
+    expect(fee.amount).toBeLessThanOrEqual(800);
+  });
+
+  it('makes a shoe of what shoes are made of', () => {
+    const attribute = { name: 'upper', label: 'Upper', type: 'material-mix' };
+    const material = expect.stringMatching(/^(Leather|Suede|Mesh|Recycled rubber)$/);
+
+    expect(attributeValue(new Chance('test'), attribute, { ...about, motif: 'shoe' })).toEqual([
+      { name: material, share: number },
+      { name: material, share: number },
+    ]);
   });
 
   it.each([
