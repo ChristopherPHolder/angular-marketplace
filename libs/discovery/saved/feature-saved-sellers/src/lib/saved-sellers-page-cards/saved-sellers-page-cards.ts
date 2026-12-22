@@ -15,19 +15,17 @@ import { SellerCard } from '@marketplace/entities/seller/ui';
         <entity-seller-card
           [seller]="seller"
           [link]="'listing/sellers/' + seller.id"
+        />
+        <button
+          type="button"
+          dsButton
+          size="small"
+          variant="ghost"
+          (click)="letGo.emit(seller.id)"
         >
-          <button
-            slot="actions"
-            type="button"
-            dsButton
-            size="small"
-            variant="ghost"
-            (click)="letGo.emit(seller.id)"
-          >
-            <ds-icon name="heart" [filled]="true" [size]="16" />
-            {{ 'Let go' | text }}
-          </button>
-        </entity-seller-card>
+          <ds-icon name="heart" [filled]="true" [size]="16" />
+          {{ 'Let go' | text }}
+        </button>
       </li>
     }
   </ul>`,
@@ -39,6 +37,15 @@ import { SellerCard } from '@marketplace/entities/seller/ui';
       margin: 0;
       padding: 0;
       list-style: none;
+    }
+    li {
+      display: grid;
+      align-content: space-between;
+      justify-items: start;
+      gap: calc(var(--space) * 2);
+    }
+    li > :first-child {
+      inline-size: 100%;
     }
   `,
 })

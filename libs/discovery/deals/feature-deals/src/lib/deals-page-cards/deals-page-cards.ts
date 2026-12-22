@@ -1,15 +1,15 @@
 import { Component, input } from '@angular/core';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingCard } from '@marketplace/entities/listing/ui';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 
 /** The listings beside each other, as many as fit. */
 @Component({
   selector: 'discovery-deals-page-cards',
-  imports: [ListingCard],
+  imports: [ListingMinimalCard],
   template: `<ul>
     @for (listing of items(); track listing.id) {
       <li>
-        <entity-listing-card
+        <entity-listing-minimal-card
           [listing]="listing"
           [link]="'listing/details/' + listing.id"
         />
@@ -17,11 +17,18 @@ import { ListingCard } from '@marketplace/entities/listing/ui';
     }
   </ul>`,
   styles: `
+    :host {
+      display: block;
+      margin-block-end: calc(var(--space) * 6);
+    }
     ul {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-      gap: calc(var(--space) * 5);
-      margin: 0 0 calc(var(--space) * 6);
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(calc(50% - var(--space) * 1.5), 13rem), 1fr)
+      );
+      gap: calc(var(--space) * 6) calc(var(--space) * 3);
+      margin: 0;
       padding: 0;
       list-style: none;
     }
