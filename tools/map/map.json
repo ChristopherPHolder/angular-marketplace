@@ -3608,7 +3608,6 @@
       "composition",
       "table",
       "long text",
-      "price range",
       "opening hours",
       "model file",
       "person",
@@ -3620,8 +3619,6 @@
       "material mix",
       "nutrition table",
       "tags",
-      "unit price",
-      "recurring price",
       "coordinates"
     ]
   },

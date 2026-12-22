@@ -20,6 +20,9 @@ const MEASURED = {
 };
 /** Types that have become a setting of another one. */
 const MEANT = {
+  'price-range': { type: 'price', settings: { range: true } },
+  'unit-price': { type: 'price', settings: { per: ['kg'] } },
+  'recurring-price': { type: 'price', settings: { per: ['month'] } },
   percentage: { type: 'number', settings: { format: 'percent' } },
   year: { type: 'number', settings: { format: 'year' } },
   quantity: { type: 'number', settings: { format: 'count' } },
