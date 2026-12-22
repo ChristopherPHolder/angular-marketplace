@@ -24,6 +24,8 @@ import {
 /** What a page is made for, and what it is drawn at before it is made to fit. */
 const PHONE = 390;
 const DESKTOP = 1280;
+/** A frame narrower than this is there to show a phone. */
+const NARROW = 440;
 
 /**
  * The real market in a frame, with the changes nobody else sees yet. It is made
@@ -69,7 +71,7 @@ export class LivePreview {
   });
   protected readonly scale = computed(() => {
     const width = this.width();
-    const drawnAt = width < 600 ? PHONE : Math.max(DESKTOP, width);
+    const drawnAt = width < NARROW ? PHONE : Math.max(DESKTOP, width);
     return Math.min(1, width / drawnAt);
   });
 
