@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { DEFAULTS, readOptions } from '../accordion-options';
 
@@ -13,7 +13,7 @@ let count = 0;
  */
 @Component({
   selector: 'layout-checkout-accordion',
-  imports: [NgTemplateOutlet, TextPipe],
+  imports: [NgTemplateOutlet, Only, TextPipe],
   templateUrl: './accordion.html',
   styleUrl: './accordion.scss',
   host: { '[class.numbered]': 'options().numbered' },

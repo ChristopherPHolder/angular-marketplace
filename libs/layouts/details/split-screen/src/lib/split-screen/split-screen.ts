@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input, signal } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
@@ -12,7 +12,7 @@ import { DEFAULTS, readOptions } from '../split-screen-options';
  */
 @Component({
   selector: 'layout-details-split-screen',
-  imports: [Button, Icon, NgTemplateOutlet, TextPipe],
+  imports: [Button, Icon, NgTemplateOutlet, Only, TextPipe],
   templateUrl: './split-screen.html',
   styleUrl: './split-screen.scss',
   host: {

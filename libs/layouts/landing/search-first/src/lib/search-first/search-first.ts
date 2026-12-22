@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, ElementRef, input, viewChild } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { DEFAULTS, readOptions } from '../search-first-options';
 
@@ -10,7 +10,7 @@ import { DEFAULTS, readOptions } from '../search-first-options';
  */
 @Component({
   selector: 'layout-landing-search-first',
-  imports: [NgTemplateOutlet, TextPipe],
+  imports: [NgTemplateOutlet, Only, TextPipe],
   templateUrl: './search-first.html',
   styleUrl: './search-first.scss',
   host: {
@@ -22,7 +22,7 @@ export class SearchFirst {
   readonly slots = input.required<LayoutSlots>();
   readonly options = input(DEFAULTS, { transform: readOptions });
 
-  private readonly hero = viewChild<ElementRef<HTMLElement>>('hero');
+  private readonly hero = viewChild<ElementRef<HTMLElement>>('question');
 
   protected search(event: Event): void {
     if (!this.options().shortcut) return;

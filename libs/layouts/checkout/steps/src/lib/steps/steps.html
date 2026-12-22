@@ -1,18 +1,22 @@
 @if (slots()['progress']; as progress) {
   <section class="progress" [attr.aria-label]="'Progress' | text">
-    <ng-container [ngTemplateOutlet]="progress" />
+    <ng-container [ngTemplateOutlet]="progress.content" />
   </section>
 }
 <div class="middle">
   @if (slots()['main']; as main) {
-    <section class="step"><ng-container [ngTemplateOutlet]="main" /></section>
+    <section class="step">
+      <ng-container [ngTemplateOutlet]="main.content" />
+    </section>
   }
   @if (slots()['trust']; as trust) {
-    <section class="trust"><ng-container [ngTemplateOutlet]="trust" /></section>
+    <section class="trust">
+      <ng-container [ngTemplateOutlet]="trust.content" />
+    </section>
   }
 </div>
 @if (slots()['summary']; as summary) {
-  <div class="bar core-around-slot">
+  <div class="bar" [coreOnly]="summary.only">
     <button
       dsButton
       wide
@@ -29,7 +33,7 @@
       [closeLabel]="'Close' | text"
       [attr.aria-label]="'Your order' | text"
     >
-      <div class="core-slot"><ng-container [ngTemplateOutlet]="summary" /></div>
+      <ng-container [ngTemplateOutlet]="summary.content" />
     </aside>
   </div>
 }

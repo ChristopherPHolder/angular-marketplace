@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input, linkedSignal } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PhoneSheet } from '@marketplace/design-system/bottom-sheet';
 import { Button } from '@marketplace/design-system/button';
@@ -16,7 +16,7 @@ let count = 0;
  */
 @Component({
   selector: 'layout-results-filters-beside',
-  imports: [Button, Icon, NgTemplateOutlet, PhoneSheet, TextPipe],
+  imports: [Button, Icon, NgTemplateOutlet, Only, PhoneSheet, TextPipe],
   templateUrl: './filters-beside.html',
   styleUrl: './filters-beside.scss',
   host: {

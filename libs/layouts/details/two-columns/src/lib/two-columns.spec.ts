@@ -79,7 +79,16 @@ describe(TwoColumnsSkeleton, () => {
     <layout-details-two-columns
       [options]="options()"
       [slots]="
-        full() ? { media, summary, main, side, related, actions } : { main }
+        full()
+          ? {
+              media: { content: media },
+              summary: { content: summary },
+              main: { content: main },
+              side: { content: side },
+              related: { content: related },
+              actions: { content: actions },
+            }
+          : { main: { content: main } }
       "
     />
   `,

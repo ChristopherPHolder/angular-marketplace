@@ -2,24 +2,24 @@
   <button [dsSkipLink]="content">{{ 'Skip to content' | text }}</button>
 }
 @if (slots()['header']; as header) {
-  <header><ng-container [ngTemplateOutlet]="header" /></header>
+  <header><ng-container [ngTemplateOutlet]="header.content" /></header>
 }
 @if (slots()['navigation']; as navigation) {
   <nav [attr.aria-label]="'Sections' | text">
-    <ng-container [ngTemplateOutlet]="navigation" />
+    <ng-container [ngTemplateOutlet]="navigation.content" />
   </nav>
 }
 <div class="spread">
   <main #content id="content" tabindex="-1">
-    <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
+    <ng-container [ngTemplateOutlet]="slots()['main']?.content" />
   </main>
   @if (slots()['aside']; as aside) {
     <aside>
       <h2>{{ options().asideTitle | text }}</h2>
-      <ng-container [ngTemplateOutlet]="aside" />
+      <ng-container [ngTemplateOutlet]="aside.content" />
     </aside>
   }
 </div>
 @if (slots()['footer']; as footer) {
-  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  <footer><ng-container [ngTemplateOutlet]="footer.content" /></footer>
 }

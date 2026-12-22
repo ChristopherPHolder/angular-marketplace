@@ -41,7 +41,7 @@ export class FrameLayout {
   );
   private readonly slots = computed<LayoutSlots>(() =>
     Object.fromEntries(
-      this.fixed().map((slot) => [slot.coreSlot(), slot.template]),
+      this.fixed().map((slot) => [slot.coreSlot(), { content: slot.template }]),
     ),
   );
   protected readonly inputs = computed(() => ({
@@ -49,6 +49,6 @@ export class FrameLayout {
     options: {},
   }));
   protected readonly contents = computed(() =>
-    SLOTS.flatMap((name) => this.slots()[name] ?? []),
+    SLOTS.flatMap((name) => this.slots()[name]?.content ?? []),
   );
 }

@@ -93,7 +93,16 @@ describe(FormWithPreviewSkeleton, () => {
     <ng-template #detail><p>the detail</p></ng-template>
     <layout-workspace-form-with-preview
       [options]="options()"
-      [slots]="full() ? { toolbar, navigation, main, detail } : { main }"
+      [slots]="
+        full()
+          ? {
+              toolbar: { content: toolbar },
+              navigation: { content: navigation },
+              main: { content: main },
+              detail: { content: detail },
+            }
+          : { main: { content: main } }
+      "
     />
   `,
 })

@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input, linkedSignal } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { SwipeArea } from '@marketplace/core/motion/ui';
 import { PhoneSheet } from '@marketplace/design-system/bottom-sheet';
@@ -23,7 +23,15 @@ const NEXT = {
  */
 @Component({
   selector: 'layout-results-split-map',
-  imports: [Button, Icon, NgTemplateOutlet, PhoneSheet, SwipeArea, TextPipe],
+  imports: [
+    Button,
+    Icon,
+    NgTemplateOutlet,
+    Only,
+    PhoneSheet,
+    SwipeArea,
+    TextPipe,
+  ],
   templateUrl: './split-map.html',
   styleUrl: './split-map.scss',
   host: {

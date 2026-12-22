@@ -1,9 +1,11 @@
 @if (slots()['toolbar']; as toolbar) {
-  <section class="top"><ng-container [ngTemplateOutlet]="toolbar" /></section>
+  <section class="top">
+    <ng-container [ngTemplateOutlet]="toolbar.content" />
+  </section>
 }
 <div class="panes">
   @if (slots()['navigation']; as navigation) {
-    <div class="menu core-around-slot">
+    <div class="menu" [coreOnly]="navigation.only">
       <button
         dsButton
         iconOnly
@@ -16,17 +18,20 @@
       >
         <ds-icon name="menu" [size]="20" />
       </button>
-      <nav class="core-slot" [attr.aria-label]="'Workspace' | text">
-        <ng-container [ngTemplateOutlet]="navigation" />
+      <nav [attr.aria-label]="'Workspace' | text">
+        <ng-container [ngTemplateOutlet]="navigation.content" />
       </nav>
     </div>
   }
   @if (slots()['main']; as main) {
-    <section class="list"><ng-container [ngTemplateOutlet]="main" /></section>
+    <section class="list">
+      <ng-container [ngTemplateOutlet]="main.content" />
+    </section>
   }
   @if (slots()['detail']; as detail) {
     <section
-      class="detail core-around-slot"
+      class="detail"
+      [coreOnly]="detail.only"
       [attr.aria-label]="'Details' | text"
     >
       <button
@@ -40,9 +45,7 @@
         <ds-icon name="chevron-left" [size]="20" />
         {{ 'Back to the list' | text }}
       </button>
-      <div #detail class="core-slot">
-        <ng-container [ngTemplateOutlet]="detail" />
-      </div>
+      <div #detail><ng-container [ngTemplateOutlet]="detail.content" /></div>
     </section>
   }
 </div>

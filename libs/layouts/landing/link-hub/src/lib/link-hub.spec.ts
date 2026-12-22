@@ -75,7 +75,16 @@ describe(LinkHubSkeleton, () => {
     <ng-template #footer><p>the footer</p></ng-template>
     <layout-landing-link-hub
       [options]="options()"
-      [slots]="full() ? { hero, main, extra, footer } : { main }"
+      [slots]="
+        full()
+          ? {
+              hero: { content: hero },
+              main: { content: main },
+              extra: { content: extra },
+              footer: { content: footer },
+            }
+          : { main: { content: main } }
+      "
     />
   `,
 })

@@ -1,19 +1,21 @@
 <div class="halves">
   @if (slots()['hero']; as hero) {
     <section class="product">
-      <ng-container [ngTemplateOutlet]="hero" />
+      <ng-container [ngTemplateOutlet]="hero.content" />
     </section>
   }
   @if (slots()['main']; as main) {
-    <section class="story"><ng-container [ngTemplateOutlet]="main" /></section>
+    <section class="story">
+      <ng-container [ngTemplateOutlet]="main.content" />
+    </section>
   }
 </div>
 @if (slots()['extra']; as extra) {
-  <details class="core-around-slot" [open]="options().details === 'open'">
+  <details [coreOnly]="extra.only" [open]="options().details === 'open'">
     <summary>{{ 'All the details' | text }}</summary>
-    <div class="core-slot"><ng-container [ngTemplateOutlet]="extra" /></div>
+    <ng-container [ngTemplateOutlet]="extra.content" />
   </details>
 }
 @if (slots()['footer']; as footer) {
-  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  <footer><ng-container [ngTemplateOutlet]="footer.content" /></footer>
 }

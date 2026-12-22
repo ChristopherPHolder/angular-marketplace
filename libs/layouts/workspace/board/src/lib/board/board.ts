@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input, linkedSignal } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { SwipeArea } from '@marketplace/core/motion/ui';
 import { Button } from '@marketplace/design-system/button';
@@ -14,7 +14,7 @@ import { DEFAULTS, readOptions } from '../board-options';
  */
 @Component({
   selector: 'layout-workspace-board',
-  imports: [Button, Icon, NgTemplateOutlet, SwipeArea, TextPipe],
+  imports: [Button, Icon, NgTemplateOutlet, Only, SwipeArea, TextPipe],
   templateUrl: './board.html',
   styleUrl: './board.scss',
   host: { '[class.detail-open]': 'detailOpen()' },

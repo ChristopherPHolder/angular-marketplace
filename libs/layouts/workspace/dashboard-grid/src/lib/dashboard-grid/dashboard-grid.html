@@ -1,20 +1,22 @@
 @if (slots()['toolbar']; as toolbar) {
   <section class="toolbar">
-    <ng-container [ngTemplateOutlet]="toolbar" />
+    <ng-container [ngTemplateOutlet]="toolbar.content" />
   </section>
 }
 @if (slots()['navigation']; as navigation) {
   <nav [attr.aria-label]="'Workspace' | text">
-    <ng-container [ngTemplateOutlet]="navigation" />
+    <ng-container [ngTemplateOutlet]="navigation.content" />
   </nav>
 }
 <div class="body">
   @if (slots()['main']; as main) {
-    <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+    <section class="main">
+      <ng-container [ngTemplateOutlet]="main.content" />
+    </section>
   }
   @if (slots()['detail']; as detail) {
     <aside [attr.aria-label]="'Details' | text">
-      <ng-container [ngTemplateOutlet]="detail" />
+      <ng-container [ngTemplateOutlet]="detail.content" />
     </aside>
   }
 </div>

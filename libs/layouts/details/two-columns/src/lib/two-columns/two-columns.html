@@ -1,28 +1,32 @@
 <div class="columns">
   @if (slots()['media']; as media) {
-    <section class="media"><ng-container [ngTemplateOutlet]="media" /></section>
+    <section class="media">
+      <ng-container [ngTemplateOutlet]="media.content" />
+    </section>
   }
   <div class="text">
     @if (slots()['summary']; as summary) {
       <section class="summary">
-        <ng-container [ngTemplateOutlet]="summary" />
+        <ng-container [ngTemplateOutlet]="summary.content" />
       </section>
     }
     @if (slots()['actions']; as actions) {
       <div class="actions" role="group" [attr.aria-label]="'Actions' | text">
-        <ng-container [ngTemplateOutlet]="actions" />
+        <ng-container [ngTemplateOutlet]="actions.content" />
       </div>
     }
     @if (slots()['main']; as main) {
-      <section><ng-container [ngTemplateOutlet]="main" /></section>
+      <section><ng-container [ngTemplateOutlet]="main.content" /></section>
     }
     @if (slots()['side']; as side) {
-      <section class="side"><ng-container [ngTemplateOutlet]="side" /></section>
+      <section class="side">
+        <ng-container [ngTemplateOutlet]="side.content" />
+      </section>
     }
   </div>
 </div>
 @if (slots()['related']; as related) {
   <section class="related">
-    <ng-container [ngTemplateOutlet]="related" />
+    <ng-container [ngTemplateOutlet]="related.content" />
   </section>
 }

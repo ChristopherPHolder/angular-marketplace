@@ -1,11 +1,11 @@
 @if (slots()['summary']; as summary) {
   <section class="summary">
-    <ng-container [ngTemplateOutlet]="summary" />
+    <ng-container [ngTemplateOutlet]="summary.content" />
   </section>
 }
 <div class="body">
   @if (slots()['filters']; as filters) {
-    <div class="side core-around-slot">
+    <div class="side" [coreOnly]="filters.only">
       <button
         dsButton
         class="opener"
@@ -33,15 +33,15 @@
         [closeLabel]="'Show results' | text"
         [attr.aria-label]="'Filters' | text"
       >
-        <div class="core-slot">
-          <ng-container [ngTemplateOutlet]="filters" />
+        <div class="content">
+          <ng-container [ngTemplateOutlet]="filters.content" />
         </div>
       </aside>
     </div>
   }
   <div class="results">
     @if (slots()['map']; as map) {
-      <div class="group core-around-slot">
+      <div class="group" [coreOnly]="map.only">
         <button
           dsButton
           class="opener"
@@ -58,15 +58,17 @@
           [closeLabel]="'Close' | text"
           [attr.aria-label]="'Map' | text"
         >
-          <div class="core-slot"><ng-container [ngTemplateOutlet]="map" /></div>
+          <div class="content">
+            <ng-container [ngTemplateOutlet]="map.content" />
+          </div>
         </section>
       </div>
     }
     @if (slots()['main']; as main) {
-      <section><ng-container [ngTemplateOutlet]="main" /></section>
+      <section><ng-container [ngTemplateOutlet]="main.content" /></section>
     }
   </div>
 </div>
 @if (slots()['footer']; as footer) {
-  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  <footer><ng-container [ngTemplateOutlet]="footer.content" /></footer>
 }

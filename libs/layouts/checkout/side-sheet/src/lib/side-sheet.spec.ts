@@ -77,7 +77,16 @@ describe(SideSheetSkeleton, () => {
     <ng-template #trust><p>the trust</p></ng-template>
     <layout-checkout-side-sheet
       [options]="options()"
-      [slots]="full() ? { progress, main, summary, trust } : { main }"
+      [slots]="
+        full()
+          ? {
+              progress: { content: progress },
+              main: { content: main },
+              summary: { content: summary },
+              trust: { content: trust },
+            }
+          : { main: { content: main } }
+      "
     />
   `,
 })

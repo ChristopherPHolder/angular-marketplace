@@ -1,5 +1,5 @@
 @if (slots()['summary']; as summary) {
-  <div class="group core-around-slot">
+  <div class="group" [coreOnly]="summary.only">
     <button
       dsButton
       wide
@@ -16,8 +16,8 @@
       [closeLabel]="'Close' | text"
       [attr.aria-label]="'Your order' | text"
     >
-      <div class="order core-slot">
-        <ng-container [ngTemplateOutlet]="summary" />
+      <div class="order">
+        <ng-container [ngTemplateOutlet]="summary.content" />
       </div>
     </aside>
   </div>
@@ -25,13 +25,15 @@
 <div class="fill">
   @if (slots()['progress']; as progress) {
     <section [attr.aria-label]="'Progress' | text">
-      <ng-container [ngTemplateOutlet]="progress" />
+      <ng-container [ngTemplateOutlet]="progress.content" />
     </section>
   }
   @if (slots()['main']; as main) {
-    <section><ng-container [ngTemplateOutlet]="main" /></section>
+    <section><ng-container [ngTemplateOutlet]="main.content" /></section>
   }
   @if (slots()['trust']; as trust) {
-    <section class="trust"><ng-container [ngTemplateOutlet]="trust" /></section>
+    <section class="trust">
+      <ng-container [ngTemplateOutlet]="trust.content" />
+    </section>
   }
 </div>

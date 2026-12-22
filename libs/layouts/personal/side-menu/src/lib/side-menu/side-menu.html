@@ -1,10 +1,12 @@
 @if (slots()['header']; as header) {
-  <section class="header"><ng-container [ngTemplateOutlet]="header" /></section>
+  <section class="header">
+    <ng-container [ngTemplateOutlet]="header.content" />
+  </section>
 }
 <div class="columns">
   <div class="column">
     @if (slots()['navigation']; as navigation) {
-      <div class="menu core-around-slot">
+      <div class="menu" [coreOnly]="navigation.only">
         <button
           dsButton
           wide
@@ -22,17 +24,17 @@
           [closeLabel]="'Close' | text"
           [attr.aria-label]="'Your account' | text"
         >
-          <div class="core-slot">
-            <ng-container [ngTemplateOutlet]="navigation" />
-          </div>
+          <ng-container [ngTemplateOutlet]="navigation.content" />
         </nav>
       </div>
     }
     @if (slots()['side']; as side) {
-      <aside><ng-container [ngTemplateOutlet]="side" /></aside>
+      <aside><ng-container [ngTemplateOutlet]="side.content" /></aside>
     }
   </div>
   @if (slots()['main']; as main) {
-    <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+    <section class="main">
+      <ng-container [ngTemplateOutlet]="main.content" />
+    </section>
   }
 </div>

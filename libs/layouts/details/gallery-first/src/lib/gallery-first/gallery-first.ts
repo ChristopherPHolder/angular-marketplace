@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { DEFAULTS, readOptions } from '../gallery-first-options';
 
@@ -11,7 +11,7 @@ import { DEFAULTS, readOptions } from '../gallery-first-options';
  */
 @Component({
   selector: 'layout-details-gallery-first',
-  imports: [NgTemplateOutlet, TextPipe],
+  imports: [NgTemplateOutlet, Only, TextPipe],
   templateUrl: './gallery-first.html',
   styleUrl: './gallery-first.scss',
   host: {

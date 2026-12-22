@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Reveal } from '@marketplace/core/motion/ui';
 import { DEFAULTS, readOptions } from '../magazine-options';
@@ -11,7 +11,7 @@ import { DEFAULTS, readOptions } from '../magazine-options';
  */
 @Component({
   selector: 'layout-landing-magazine',
-  imports: [NgTemplateOutlet, Reveal, TextPipe],
+  imports: [NgTemplateOutlet, Only, Reveal, TextPipe],
   templateUrl: './magazine.html',
   styleUrl: './magazine.scss',
   host: { '[attr.data-lead]': 'options().lead' },

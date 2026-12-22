@@ -1,5 +1,5 @@
 @for (slot of filled(); track slot.name) {
-  <ng-template [coreLayoutPart]="slot.name">
+  <ng-template [coreLayoutPart]="slot">
     @for (fixed of slot.fixed; track fixed) {
       <ng-container [ngTemplateOutlet]="fixed.template" />
     }

@@ -52,7 +52,7 @@ summary {
   color: var(--color-on-primary);
 }
 
-.core-slot,
+.content,
 .only {
   padding: calc(var(--space) * 2) calc(var(--space) * 5) calc(var(--space) * 6);
 }
@@ -110,7 +110,7 @@ summary {
     font-family: var(--font-heading);
     font-size: 1.125rem;
   }
-  .core-slot,
+  .content,
   .only {
     padding-inline: calc(var(--space) * 7);
   }

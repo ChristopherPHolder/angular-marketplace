@@ -1,37 +1,45 @@
 @if (slots()['progress']; as progress) {
   <section class="progress" [attr.aria-label]="'Progress' | text">
-    <ng-container [ngTemplateOutlet]="progress" />
+    <ng-container [ngTemplateOutlet]="progress.content" />
   </section>
 }
 <div class="cards">
   @if (slots()['summary']; as summary) {
     <details
-      class="core-around-slot"
+      [coreOnly]="summary.only"
       [attr.name]="name"
       [open]="options().first === 'summary'"
     >
       <summary>{{ 'Your order' | text }}</summary>
-      <div class="core-slot"><ng-container [ngTemplateOutlet]="summary" /></div>
+      <div class="content">
+        <ng-container [ngTemplateOutlet]="summary.content" />
+      </div>
     </details>
   }
   @if (slots()['main']; as main) {
     @if (slots()['summary'] || slots()['trust']) {
       <details
-        class="core-around-slot"
+        [coreOnly]="main.only"
         [attr.name]="name"
         [open]="options().first === 'main'"
       >
         <summary>{{ 'Your details' | text }}</summary>
-        <div class="core-slot"><ng-container [ngTemplateOutlet]="main" /></div>
+        <div class="content">
+          <ng-container [ngTemplateOutlet]="main.content" />
+        </div>
       </details>
     } @else {
-      <section class="only"><ng-container [ngTemplateOutlet]="main" /></section>
+      <section class="only">
+        <ng-container [ngTemplateOutlet]="main.content" />
+      </section>
     }
   }
   @if (slots()['trust']; as trust) {
-    <details class="core-around-slot" [attr.name]="name">
+    <details [coreOnly]="trust.only" [attr.name]="name">
       <summary>{{ 'Safety and help' | text }}</summary>
-      <div class="core-slot"><ng-container [ngTemplateOutlet]="trust" /></div>
+      <div class="content">
+        <ng-container [ngTemplateOutlet]="trust.content" />
+      </div>
     </details>
   }
 </div>
