@@ -1,0 +1,38 @@
+<core-page-layout page="listing/location/listing-map" [context]="context()">
+  <ng-template coreSlot="main">
+    <header class="intro">
+      <h1>{{ 'Listing map' | text }}</h1>
+      <p>
+        {{
+          'Where it is, and what is around it. The exact address comes after you agree.'
+            | text
+        }}
+      </p>
+    </header>
+    @if (listing.hasValue()) {
+      @if (listing.value(); as shown) {
+        <listing-listing-map-page-main-section [listing]="shown" />
+        <listing-listing-map-page-figures [listing]="shown" />
+      }
+    } @else if (listing.error()) {
+      <core-error-message
+        message="We couldn’t load the map"
+        (retry)="listing.reload()"
+      />
+    } @else if (listingId()) {
+      <listing-listing-map-page-skeleton />
+    } @else {
+      <ds-empty-state icon="map" [heading]="'Choose something first' | text">
+        <p>
+          {{
+            'The map belongs to a listing. Open one, and follow the link to its map.'
+              | text
+          }}
+        </p>
+        <a dsButton coreMarketLink="search/results">{{
+          'Have a look around' | text
+        }}</a>
+      </ds-empty-state>
+    }
+  </ng-template>
+</core-page-layout>
