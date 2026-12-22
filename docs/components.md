@@ -6,16 +6,16 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 | Where                              | Components | How it is counted                                                                                |
 | ---------------------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
-| Pages                              |      4,889 | 645 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs                     |        596 | 96 of the 485 widgets have several designs to choose from, the others have one                   |
-| Widget loading states and settings |        970 | One of each per widget                                                                           |
-| Shared parts of domains            |        990 | 3 per domain                                                                                     |
+| Pages                              |      4,742 | 626 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
+| Widget designs                     |        593 | 96 of the 482 widgets have several designs to choose from, the others have one                   |
+| Widget loading states and settings |        964 | One of each per widget                                                                           |
+| Shared parts of domains            |        978 | 3 per domain                                                                                     |
 | Fields                             |        238 | 34 types, shown in 7 places                                                                      |
 | Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                            |
 | Entities                           |        236 | 3 views each, and more where a page shows them                                                   |
 | Design system                      |        246 | 82 components with 2 inner parts each                                                            |
 | Core                               |        107 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**                          |  **8,410** |                                                                                                  |
+| **Total**                          |  **8,242** |                                                                                                  |
 
 <!-- /map -->
 
@@ -113,13 +113,13 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | Family     | What it is for                                | Designs to choose from | Widgets |
 | ---------- | --------------------------------------------- | ---------------------- | ------: |
 | collection | several things of one kind                    | rows, carousel         |      28 |
-| spotlight  | one thing worth a closer look                 | one                    |      10 |
+| spotlight  | one thing worth a closer look                 | one                    |       9 |
 | progress   | something of your own, and how far it is      | one                    |      18 |
 | stat       | a number, and how it moves                    | one                    |      12 |
 | chart      | numbers over time                             | one                    |      16 |
-| ranking    | who or what comes first                       | one                    |      13 |
+| ranking    | who or what comes first                       | one                    |      12 |
 | counter    | how much waits for somebody                   | one                    |       4 |
-| goal       | how far it is to the end                      | one                    |       7 |
+| goal       | how far it is to the end                      | one                    |       6 |
 | match      | a score, and what it is made of               | one                    |       5 |
 | scale      | where something stands on a scale             | steps, dial            |      11 |
 | form       | a question to somebody, or a wish             | one                    |      13 |

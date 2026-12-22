@@ -132,7 +132,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `user`              | search, selling, insights, account, communication, community, fleet, customers, compliance, staff, saleroom, studio, analytics, operations               |
 | `address`           | search, listing, purchase, orders, account                                                                                                               |
 | `price`             | discovery, search, listing, purchase, selling, insights, earnings, business, studio                                                                      |
-| `metric`            | insights, fleet, stores, purchasing, finance, business, analytics, platform                                                                              |
+| `metric`            | insights, fleet, stores, purchasing, finance, business, analytics                                                                                        |
 | `media-asset`       | search, listing, selling, advertising, account, community, product-data, studio                                                                          |
 | `client`            | platform                                                                                                                                                 |
 | `market`            | studio, analytics, operations, platform                                                                                                                  |
@@ -194,15 +194,15 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 3,221 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 3,183 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,484 |
-| `core/session/data-access`              |          1,360 |
-| `entities/listing/ui`                   |            871 |
-| `core/reporting/ui`                     |            114 |
-| `entities/order/data-access`            |            275 |
+| `core/api/data-access`                  |          1,454 |
+| `core/session/data-access`              |          1,333 |
+| `entities/listing/ui`                   |            869 |
+| `core/reporting/ui`                     |            101 |
+| `entities/order/data-access`            |            272 |
 | `purchase/bag/data-access`              |              7 |
 | `listing/reviews/ui`                    |              6 |
 | `listing/reviews/widget-rating-summary` |              0 |

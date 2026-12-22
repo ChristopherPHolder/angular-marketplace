@@ -65,9 +65,9 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`repairs`](#repairs)                                       | Running the company  |      10 |      20 |       8 |        68 |        204 |
 | [`saleroom`](#saleroom)                                     | Running the company  |      10 |      23 |       8 |        71 |        227 |
 | [`studio`](#studio)                                         | Running a market     |      23 |      52 |      17 |       161 |        519 |
-| [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |        275 |
-| [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |        92 |        293 |
-| [`platform`](#platform)                                     | Running the platform |       8 |      17 |       8 |        57 |        181 |
+| [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        72 |        188 |
+| [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        90 |        278 |
+| [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        40 |        115 |
 | [Entities](connections.md#entities)                         |                      |      62 |         |         |       308 |        236 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       123 |            |
 | [Core](core.md)                                             |                      |      34 |         |         |       113 |        107 |
@@ -76,18 +76,18 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        82 |        246 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **497** | **645** | **485** | **3,221** |  **8,410** |
+| **Total**                                                   |                      | **493** | **626** | **482** | **3,183** |  **8,242** |
 
-These libraries import each other 35,009 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 34,452 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       645 | A page, opened by a route                                  |
-| `widget`      |       485 | A self-contained piece that a layout can place on any page |
-| `ui`          |       608 | Presentational components                                  |
-| `data-access` |       433 | State and API calls                                        |
-| `testing`     |       425 | Fakes and sample data for the tests of other libraries     |
-| `shell`       |       319 | A domain's routes                                          |
+| `feature`     |       626 | A page, opened by a route                                  |
+| `widget`      |       482 | A self-contained piece that a layout can place on any page |
+| `ui`          |       604 | Presentational components                                  |
+| `data-access` |       429 | State and API calls                                        |
+| `testing`     |       421 | Fakes and sample data for the tests of other libraries     |
+| `shell`       |       315 | A domain's routes                                          |
 | `util`        |       116 | Types and plain functions                                  |
 | `source`      |       123 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        67 | What the app needs from a source, as an interface          |
@@ -1316,7 +1316,7 @@ flowchart LR
   analytics_health --- analytics_health_pages["market health"]:::pages
   analytics_health_pages --- analytics_health_widgets["metric tile<br/>live activity"]:::widgets
   analytics --- analytics_sales["<b>sales</b>"]
-  analytics_sales --- analytics_sales_pages["market sales<br/>sales by category"]:::pages
+  analytics_sales --- analytics_sales_pages["market sales"]:::pages
   analytics_sales_pages --- analytics_sales_widgets["market sales chart"]:::widgets
   analytics --- analytics_acquisition["<b>acquisition</b>"]
   analytics_acquisition --- analytics_acquisition_pages["acquisition<br/>acquisition channel"]:::pages
@@ -1324,23 +1324,20 @@ flowchart LR
   analytics --- analytics_funnels["<b>funnels</b>"]
   analytics_funnels --- analytics_funnels_pages["funnels<br/>funnel"]:::pages
   analytics_funnels_pages --- analytics_funnels_widgets["funnel chart"]:::widgets
-  analytics --- analytics_journeys["<b>journeys</b>"]
-  analytics_journeys --- analytics_journeys_pages["buyer journeys<br/>journey"]:::pages
-  analytics_journeys_pages --- analytics_journeys_widgets["journey map"]:::widgets
   analytics --- analytics_search-quality["<b>search-quality</b>"]
   analytics_search-quality --- analytics_search-quality_pages["search quality<br/>searches without results"]:::pages
   analytics_search-quality_pages --- analytics_search-quality_widgets["zero-result rate"]:::widgets
   analytics --- analytics_supply["<b>supply</b>"]
-  analytics_supply --- analytics_supply_pages["supply and demand<br/>category gaps"]:::pages
+  analytics_supply --- analytics_supply_pages["supply and demand"]:::pages
   analytics_supply_pages --- analytics_supply_widgets["supply gauge"]:::widgets
   analytics --- analytics_cohorts["<b>cohorts</b>"]
-  analytics_cohorts --- analytics_cohorts_pages["cohorts<br/>segment"]:::pages
+  analytics_cohorts --- analytics_cohorts_pages["cohorts"]:::pages
   analytics_cohorts_pages --- analytics_cohorts_widgets["retention grid"]:::widgets
   analytics --- analytics_seller-performance["<b>seller-performance</b>"]
-  analytics_seller-performance --- analytics_seller-performance_pages["seller performance<br/>compare sellers"]:::pages
+  analytics_seller-performance --- analytics_seller-performance_pages["seller performance"]:::pages
   analytics_seller-performance_pages --- analytics_seller-performance_widgets["top sellers"]:::widgets
   analytics --- analytics_widget-performance["<b>widget-performance</b>"]
-  analytics_widget-performance --- analytics_widget-performance_pages["widget performance<br/>compare layouts"]:::pages
+  analytics_widget-performance --- analytics_widget-performance_pages["widget performance"]:::pages
   analytics_widget-performance_pages --- analytics_widget-performance_widgets["widget score"]:::widgets
   analytics --- analytics_service-quality["<b>service-quality</b>"]
   analytics_service-quality --- analytics_service-quality_pages["quality of service"]:::pages
@@ -1348,8 +1345,6 @@ flowchart LR
   analytics --- analytics_dashboards["<b>dashboards</b>"]
   analytics_dashboards --- analytics_dashboards_pages["dashboards<br/>dashboard<br/>dashboard editor"]:::pages
   analytics_dashboards_pages --- analytics_dashboards_widgets["dashboard card"]:::widgets
-  analytics --- analytics_reports["<b>reports</b>"]
-  analytics_reports --- analytics_reports_pages["reports<br/>report builder<br/>scheduled reports"]:::pages
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
@@ -1375,13 +1370,13 @@ flowchart LR
   operations_fraud --- operations_fraud_pages["fraud alerts<br/>fraud case"]:::pages
   operations_fraud_pages --- operations_fraud_widgets["risk score"]:::widgets
   operations --- operations_support-desk["<b>support-desk</b>"]
-  operations_support-desk --- operations_support-desk_pages["case queue<br/>answer a case<br/>reply templates"]:::pages
+  operations_support-desk --- operations_support-desk_pages["case queue<br/>case<br/>reply templates"]:::pages
   operations_support-desk_pages --- operations_support-desk_widgets["open cases"]:::widgets
   operations --- operations_people["<b>people</b>"]
   operations_people --- operations_people_pages["people<br/>person"]:::pages
   operations_people_pages --- operations_people_widgets["person summary"]:::widgets
   operations --- operations_roles["<b>roles</b>"]
-  operations_roles --- operations_roles_pages["roles<br/>role<br/>access review"]:::pages
+  operations_roles --- operations_roles_pages["roles<br/>role"]:::pages
   operations --- operations_support-access["<b>support-access</b>"]
   operations_support-access --- operations_support-access_pages["request access to an account<br/>access log"]:::pages
   operations_support-access_pages --- operations_support-access_widgets["support access banner"]:::widgets
@@ -1390,7 +1385,7 @@ flowchart LR
   operations --- operations_order-admin["<b>order-admin</b>"]
   operations_order-admin --- operations_order-admin_pages["order lookup<br/>order record"]:::pages
   operations --- operations_payment-admin["<b>payment-admin</b>"]
-  operations_payment-admin --- operations_payment-admin_pages["payment lookup<br/>refunds to approve"]:::pages
+  operations_payment-admin --- operations_payment-admin_pages["payment lookup"]:::pages
   operations --- operations_verification-queue["<b>verification-queue</b>"]
   operations_verification-queue --- operations_verification-queue_pages["identity queue<br/>identity review"]:::pages
   operations --- operations_audit["<b>audit</b>"]
@@ -1417,23 +1412,17 @@ flowchart LR
   platform --- platform_packages["<b>packages</b>"]
   platform_packages --- platform_packages_pages["packages<br/>package"]:::pages
   platform_packages_pages --- platform_packages_widgets["package usage"]:::widgets
-  platform --- platform_blueprints["<b>blueprints</b>"]
-  platform_blueprints --- platform_blueprints_pages["blueprints<br/>blueprint editor"]:::pages
-  platform_blueprints_pages --- platform_blueprints_widgets["blueprint card"]:::widgets
   platform --- platform_source-catalog["<b>source-catalog</b>"]
-  platform_source-catalog --- platform_source-catalog_pages["available sources<br/>source details"]:::pages
+  platform_source-catalog --- platform_source-catalog_pages["available sources"]:::pages
   platform_source-catalog_pages --- platform_source-catalog_widgets["source popularity"]:::widgets
   platform --- platform_releases["<b>releases</b>"]
-  platform_releases --- platform_releases_pages["releases<br/>upgrade check"]:::pages
+  platform_releases --- platform_releases_pages["releases"]:::pages
   platform_releases_pages --- platform_releases_widgets["release notice"]:::widgets
-  platform --- platform_usage["<b>usage</b>"]
-  platform_usage --- platform_usage_pages["usage by client<br/>limits"]:::pages
-  platform_usage_pages --- platform_usage_widgets["usage meter"]:::widgets
   platform --- platform_billing["<b>billing</b>"]
   platform_billing --- platform_billing_pages["client bills<br/>client bill"]:::pages
   platform_billing_pages --- platform_billing_widgets["open bills"]:::widgets
   platform --- platform_incidents["<b>incidents</b>"]
-  platform_incidents --- platform_incidents_pages["incidents<br/>incident"]:::pages
+  platform_incidents --- platform_incidents_pages["incidents"]:::pages
   platform_incidents_pages --- platform_incidents_widgets["incident notice"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3

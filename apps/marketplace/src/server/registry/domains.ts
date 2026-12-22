@@ -2828,7 +2828,7 @@ export const domains: readonly Domain[] = [
     manage: 'analytics.sales.manage',
     isAlwaysOn: true,
     uses: [],
-    pages: ['market-sales', 'sales-by-category'],
+    pages: ['market-sales'],
   },
   {
     module: 'analytics/acquisition',
@@ -2849,15 +2849,6 @@ export const domains: readonly Domain[] = [
     pages: ['funnels', 'funnel'],
   },
   {
-    module: 'analytics/journeys',
-    access: 'permission',
-    view: 'analytics.journeys.view',
-    manage: 'analytics.journeys.manage',
-    isAlwaysOn: true,
-    uses: ['analytics/funnels'],
-    pages: ['buyer-journeys', 'journey'],
-  },
-  {
     module: 'analytics/search-quality',
     access: 'permission',
     view: 'analytics.search-quality.view',
@@ -2873,7 +2864,7 @@ export const domains: readonly Domain[] = [
     manage: 'analytics.supply.manage',
     isAlwaysOn: true,
     uses: [],
-    pages: ['supply-and-demand', 'category-gaps'],
+    pages: ['supply-and-demand'],
   },
   {
     module: 'analytics/cohorts',
@@ -2882,7 +2873,7 @@ export const domains: readonly Domain[] = [
     manage: 'analytics.cohorts.manage',
     isAlwaysOn: true,
     uses: [],
-    pages: ['cohorts', 'segment'],
+    pages: ['cohorts'],
   },
   {
     module: 'analytics/seller-performance',
@@ -2891,7 +2882,7 @@ export const domains: readonly Domain[] = [
     manage: 'analytics.seller-performance.manage',
     isAlwaysOn: true,
     uses: ['analytics/sales'],
-    pages: ['seller-performance', 'compare-sellers'],
+    pages: ['seller-performance'],
   },
   {
     module: 'analytics/widget-performance',
@@ -2900,7 +2891,7 @@ export const domains: readonly Domain[] = [
     manage: 'analytics.widget-performance.manage',
     isAlwaysOn: true,
     uses: ['analytics/funnels'],
-    pages: ['widget-performance', 'compare-layouts'],
+    pages: ['widget-performance'],
   },
   {
     module: 'analytics/service-quality',
@@ -2919,15 +2910,6 @@ export const domains: readonly Domain[] = [
     isAlwaysOn: true,
     uses: [],
     pages: ['dashboards', 'dashboard', 'dashboard-editor'],
-  },
-  {
-    module: 'analytics/reports',
-    access: 'permission',
-    view: 'analytics.reports.view',
-    manage: 'analytics.reports.manage',
-    isAlwaysOn: true,
-    uses: [],
-    pages: ['reports', 'report-builder', 'scheduled-reports'],
   },
   {
     module: 'operations/moderation',
@@ -2972,7 +2954,7 @@ export const domains: readonly Domain[] = [
     manage: 'operations.support-desk.manage',
     isAlwaysOn: true,
     uses: ['operations/people'],
-    pages: ['case-queue', 'answer-a-case', 'reply-templates'],
+    pages: ['case-queue', 'case', 'reply-templates'],
   },
   {
     module: 'operations/people',
@@ -2990,7 +2972,7 @@ export const domains: readonly Domain[] = [
     manage: 'operations.roles.manage',
     isAlwaysOn: true,
     uses: ['operations/people'],
-    pages: ['roles', 'role', 'access-review'],
+    pages: ['roles', 'role'],
   },
   {
     module: 'operations/support-access',
@@ -3026,7 +3008,7 @@ export const domains: readonly Domain[] = [
     manage: 'operations.payment-admin.manage',
     isAlwaysOn: true,
     uses: ['operations/order-admin'],
-    pages: ['payment-lookup', 'refunds-to-approve'],
+    pages: ['payment-lookup'],
   },
   {
     module: 'operations/verification-queue',
@@ -3061,7 +3043,7 @@ export const domains: readonly Domain[] = [
     view: 'platform.clients.view',
     manage: 'platform.clients.manage',
     isAlwaysOn: true,
-    uses: ['platform/blueprints', 'platform/packages'],
+    uses: ['platform/packages'],
     pages: ['clients', 'client', 'set-up-a-client'],
   },
   {
@@ -3074,22 +3056,13 @@ export const domains: readonly Domain[] = [
     pages: ['packages', 'package'],
   },
   {
-    module: 'platform/blueprints',
-    access: 'permission',
-    view: 'platform.blueprints.view',
-    manage: 'platform.blueprints.manage',
-    isAlwaysOn: true,
-    uses: [],
-    pages: ['blueprints', 'blueprint-editor'],
-  },
-  {
     module: 'platform/source-catalog',
     access: 'permission',
     view: 'platform.source-catalog.view',
     manage: 'platform.source-catalog.manage',
     isAlwaysOn: true,
     uses: [],
-    pages: ['available-sources', 'source-details'],
+    pages: ['available-sources'],
   },
   {
     module: 'platform/releases',
@@ -3098,16 +3071,7 @@ export const domains: readonly Domain[] = [
     manage: 'platform.releases.manage',
     isAlwaysOn: true,
     uses: [],
-    pages: ['releases', 'upgrade-check'],
-  },
-  {
-    module: 'platform/usage',
-    access: 'permission',
-    view: 'platform.usage.view',
-    manage: 'platform.usage.manage',
-    isAlwaysOn: true,
-    uses: [],
-    pages: ['usage-by-client', 'limits'],
+    pages: ['releases'],
   },
   {
     module: 'platform/billing',
@@ -3115,7 +3079,7 @@ export const domains: readonly Domain[] = [
     view: 'platform.billing.view',
     manage: 'platform.billing.manage',
     isAlwaysOn: true,
-    uses: ['platform/usage', 'platform/packages'],
+    uses: ['platform/packages'],
     pages: ['client-bills', 'client-bill'],
   },
   {
@@ -3125,6 +3089,6 @@ export const domains: readonly Domain[] = [
     manage: 'platform.incidents.manage',
     isAlwaysOn: true,
     uses: [],
-    pages: ['incidents', 'incident'],
+    pages: ['incidents'],
   },
 ];
