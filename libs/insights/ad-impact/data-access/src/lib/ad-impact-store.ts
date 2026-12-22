@@ -86,7 +86,10 @@ export class AdImpactStore {
   campaigns(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Campaign> | undefined> {
-    return this.campaignsLoader.list(request);
+    return this.campaignsLoader.list(() => {
+      const asked = request();
+      return asked && { side: 'selling', ...asked };
+    });
   }
 
   campaign(id: () => string | undefined): ResourceRef<Campaign | undefined> {

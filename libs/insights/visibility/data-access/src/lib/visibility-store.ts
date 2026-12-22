@@ -85,7 +85,10 @@ export class VisibilityStore {
   listings(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
-    return this.listingsLoader.list(request);
+    return this.listingsLoader.list(() => {
+      const asked = request();
+      return asked && { side: 'selling', ...asked };
+    });
   }
 
   listing(id: () => string | undefined): ResourceRef<Listing | undefined> {

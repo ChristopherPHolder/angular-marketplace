@@ -85,7 +85,10 @@ export class RevenueStore {
   orders(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Order> | undefined> {
-    return this.ordersLoader.list(request);
+    return this.ordersLoader.list(() => {
+      const asked = request();
+      return asked && { side: 'selling', ...asked };
+    });
   }
 
   order(id: () => string | undefined): ResourceRef<Order | undefined> {
