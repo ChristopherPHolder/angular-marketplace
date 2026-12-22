@@ -69,6 +69,8 @@ export const widgets: readonly WidgetDefinition[] = [
       themes: ['theme-preview'],
       layouts: ['layout-preview', 'screen-size-preview'],
       'widget-library': ['widget-picker'],
+      texts: ['missing-translations'],
+      publishing: ['unpublished-changes'],
       modules: ['module-status'],
     },
     () => import('./widgets/studio').then((m) => m.loads),

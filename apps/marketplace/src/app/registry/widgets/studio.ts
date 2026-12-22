@@ -18,6 +18,14 @@ export const loads: WidgetLoads = {
     import('@marketplace/studio/widget-library/widget-widget-picker').then(
       (m) => m.WidgetPickerWidget,
     ),
+  'texts/missing-translations': () =>
+    import('@marketplace/studio/texts/widget-missing-translations').then(
+      (m) => m.MissingTranslationsWidget,
+    ),
+  'publishing/unpublished-changes': () =>
+    import('@marketplace/studio/publishing/widget-unpublished-changes').then(
+      (m) => m.UnpublishedChangesWidget,
+    ),
   'modules/module-status': () =>
     import('@marketplace/studio/modules/widget-module-status').then(
       (m) => m.ModuleStatusWidget,
