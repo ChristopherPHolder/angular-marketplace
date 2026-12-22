@@ -171,8 +171,10 @@ export const solestead: MarketDefinition = {
       { topic: 'review.posted', show: 'inbox' },
     ],
   },
-  // Its shoes come from the demo; paying, sending and reviews from those who do that.
+  // Its shoes come from the demo; finding, paying, sending and reviews from
+  // those who do that.
   sources: {
+    search: [{ use: 'search-engine' }],
     payment: [{ use: 'payment-provider' }],
     payout: [{ use: 'payment-provider' }],
     invoice: [{ use: 'payment-provider' }],
