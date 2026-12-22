@@ -436,6 +436,14 @@ export const blocks: Blocks = {
       uses: [],
       isAlwaysOn: false,
     },
+    {
+      name: 'account/addresses',
+      label: 'Addresses',
+      area: 'account',
+      about: 'Where things go.',
+      uses: [],
+      isAlwaysOn: false,
+    },
   ],
   pages: [
     {
@@ -1142,6 +1150,14 @@ export const blocks: Blocks = {
       module: 'insights/exports',
       path: 'insights/exports/scheduled-exports',
       kind: 'workspace',
+      isForStaff: false,
+    },
+    {
+      name: 'account/addresses/addresses',
+      label: 'Addresses',
+      module: 'account/addresses',
+      path: 'account/addresses',
+      kind: 'personal',
       isForStaff: false,
     },
     {
@@ -2244,6 +2260,13 @@ export const blocks: Blocks = {
       name: 'insights/alerts/latest-insight-alerts',
       label: 'Latest insight alerts',
       module: 'insights/alerts',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'account/addresses/address-picker',
+      label: 'Address picker',
+      module: 'account/addresses',
       designs: [],
       isForStaff: false,
     },

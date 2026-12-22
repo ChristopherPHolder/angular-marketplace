@@ -957,7 +957,7 @@ export const domains: readonly Domain[] = [
     manage: 'account.profile.manage',
     isAlwaysOn: true,
     uses: [],
-    pages: ['profile', 'public-profile'],
+    pages: ['profile'],
   },
   {
     module: 'account/addresses',
@@ -975,13 +975,7 @@ export const domains: readonly Domain[] = [
     manage: 'account.security.manage',
     isAlwaysOn: true,
     uses: [],
-    pages: [
-      'password',
-      'two-step-sign-in',
-      'sessions',
-      'passkeys',
-      'connected-apps',
-    ],
+    pages: ['password', 'two-step-sign-in', 'sessions'],
   },
   {
     module: 'account/privacy',
@@ -999,7 +993,7 @@ export const domains: readonly Domain[] = [
     manage: 'account.preferences.manage',
     isAlwaysOn: true,
     uses: [],
-    pages: ['notification-settings', 'language-and-currency', 'accessibility'],
+    pages: ['notification-settings', 'reading-and-display'],
   },
   {
     module: 'account/loyalty',
@@ -1008,7 +1002,7 @@ export const domains: readonly Domain[] = [
     manage: 'account.loyalty.manage',
     isAlwaysOn: false,
     uses: [],
-    pages: ['membership', 'rewards', 'points-history'],
+    pages: ['membership', 'rewards'],
   },
   {
     module: 'account/verification',
@@ -1020,21 +1014,12 @@ export const domains: readonly Domain[] = [
     pages: ['identity-check', 'business-check'],
   },
   {
-    module: 'account/activity',
-    access: 'signed-in',
-    view: 'account.activity.view',
-    manage: 'account.activity.manage',
-    isAlwaysOn: false,
-    uses: [],
-    pages: ['my-activity'],
-  },
-  {
     module: 'account/organizations',
     access: 'signed-in',
     view: 'account.organizations.view',
     manage: 'account.organizations.manage',
     isAlwaysOn: false,
-    uses: ['account/profile'],
+    uses: ['account/access'],
     pages: ['company-account', 'company-members', 'approvals'],
   },
   {

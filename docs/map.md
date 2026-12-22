@@ -47,7 +47,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |        120 |
 | [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        34 |         74 |
 | [`services`](#services)                                     | For everyone         |       8 |      19 |       9 |        67 |        180 |
-| [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |        268 |
+| [`account`](#account)                                       | For everyone         |      10 |      24 |       9 |        73 |        212 |
 | [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        152 |
 | [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |        114 |
 | [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      55 |        85 |         84 |
@@ -85,18 +85,18 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        82 |        246 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **614** | **876** | **540** | **4,005** |  **9,613** |
+| **Total**                                                   |                      | **613** | **870** | **534** | **3,989** |  **9,557** |
 
-These libraries import each other 43,442 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 43,178 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       876 | A page, opened by a route                                  |
-| `widget`      |       540 | A self-contained piece that a layout can place on any page |
-| `ui`          |       725 | Presentational components                                  |
-| `data-access` |       550 | State and API calls                                        |
-| `testing`     |       542 | Fakes and sample data for the tests of other libraries     |
-| `shell`       |       421 | A domain's routes                                          |
+| `feature`     |       870 | A page, opened by a route                                  |
+| `widget`      |       534 | A self-contained piece that a layout can place on any page |
+| `ui`          |       724 | Presentational components                                  |
+| `data-access` |       549 | State and API calls                                        |
+| `testing`     |       541 | Fakes and sample data for the tests of other libraries     |
+| `shell`       |       420 | A domain's routes                                          |
 | `util`        |       131 | Types and plain functions                                  |
 | `source`      |       138 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        82 | What the app needs from a source, as an interface          |
@@ -558,31 +558,26 @@ flowchart LR
   account(["<b>account</b>"])
   account --- account_access["<b>access</b>"]
   account_access --- account_access_pages["sign in<br/>register<br/>reset password<br/>sign in with a code<br/>confirm it's you<br/>choose a company"]:::pages
-  account_access_pages --- account_access_widgets["account menu<br/>sign in prompt"]:::widgets
+  account_access_pages --- account_access_widgets["sign in prompt"]:::widgets
   account --- account_profile["<b>profile</b>"]
-  account_profile --- account_profile_pages["profile<br/>public profile"]:::pages
+  account_profile --- account_profile_pages["profile"]:::pages
   account_profile_pages --- account_profile_widgets["profile completeness"]:::widgets
   account --- account_addresses["<b>addresses</b>"]
   account_addresses --- account_addresses_pages["addresses"]:::pages
-  account_addresses_pages --- account_addresses_widgets["address picker<br/>address form"]:::widgets
+  account_addresses_pages --- account_addresses_widgets["address picker"]:::widgets
   account --- account_security["<b>security</b>"]
-  account_security --- account_security_pages["password<br/>two-step sign-in<br/>sessions<br/>passkeys<br/>connected apps"]:::pages
+  account_security --- account_security_pages["password<br/>two-step sign-in<br/>sessions"]:::pages
   account_security_pages --- account_security_widgets["security check"]:::widgets
   account --- account_privacy["<b>privacy</b>"]
   account_privacy --- account_privacy_pages["data and consent<br/>download my data<br/>delete account"]:::pages
   account_privacy_pages --- account_privacy_widgets["consent banner"]:::widgets
   account --- account_preferences["<b>preferences</b>"]
-  account_preferences --- account_preferences_pages["notification settings<br/>language and currency<br/>accessibility"]:::pages
-  account_preferences_pages --- account_preferences_widgets["language picker<br/>currency picker"]:::widgets
+  account_preferences --- account_preferences_pages["notification settings<br/>reading and display"]:::pages
   account --- account_loyalty["<b>loyalty</b>"]
-  account_loyalty --- account_loyalty_pages["membership<br/>rewards<br/>points history"]:::pages
+  account_loyalty --- account_loyalty_pages["membership<br/>rewards"]:::pages
   account_loyalty_pages --- account_loyalty_widgets["points balance<br/>reward offer"]:::widgets
   account --- account_verification["<b>verification</b>"]
   account_verification --- account_verification_pages["identity check<br/>business check"]:::pages
-  account_verification_pages --- account_verification_widgets["verified badge"]:::widgets
-  account --- account_activity["<b>activity</b>"]
-  account_activity --- account_activity_pages["my activity"]:::pages
-  account_activity_pages --- account_activity_widgets["recent activity"]:::widgets
   account --- account_organizations["<b>organizations</b>"]
   account_organizations --- account_organizations_pages["company account<br/>company members<br/>approvals"]:::pages
   account_organizations_pages --- account_organizations_widgets["company switcher"]:::widgets

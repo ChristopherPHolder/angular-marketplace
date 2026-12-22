@@ -15,6 +15,24 @@
     "skipDefaultLibCheck": true,
     "strict": true,
     "paths": {
+      "@marketplace/account/addresses/data-access": [
+        "./libs/account/addresses/data-access/src/index.ts"
+      ],
+      "@marketplace/account/addresses/feature-addresses": [
+        "./libs/account/addresses/feature-addresses/src/index.ts"
+      ],
+      "@marketplace/account/addresses/feature-shell": [
+        "./libs/account/addresses/feature-shell/src/index.ts"
+      ],
+      "@marketplace/account/addresses/testing": [
+        "./libs/account/addresses/testing/src/index.ts"
+      ],
+      "@marketplace/account/addresses/ui": [
+        "./libs/account/addresses/ui/src/index.ts"
+      ],
+      "@marketplace/account/addresses/widget-address-picker": [
+        "./libs/account/addresses/widget-address-picker/src/index.ts"
+      ],
       "@marketplace/blocks/banners/data-access": [
         "./libs/blocks/banners/data-access/src/index.ts"
       ],

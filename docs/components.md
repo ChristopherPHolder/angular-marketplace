@@ -6,15 +6,15 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 | Where                   | Components | How it is counted                                                                                |
 | ----------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
-| Pages                   |      6,626 | 876 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs          |        651 | 96 of the 540 widgets have several designs to choose from, the others have one                   |
-| Shared parts of domains |      1,300 | 3 per domain                                                                                     |
+| Pages                   |      6,579 | 870 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
+| Widget designs          |        645 | 96 of the 534 widgets have several designs to choose from, the others have one                   |
+| Shared parts of domains |      1,297 | 3 per domain                                                                                     |
 | Fields                  |        238 | 34 types, shown in 7 places                                                                      |
 | Layouts                 |        120 | 60 frames, page templates and arrangements, each with a loading state                            |
 | Entities                |        306 | 3 views each, and more where a page shows them                                                   |
 | Design system           |        246 | 82 components with 2 inner parts each                                                            |
 | Core                    |        108 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**               |  **9,613** |                                                                                                  |
+| **Total**               |  **9,557** |                                                                                                  |
 
 <!-- /map -->
 
@@ -121,7 +121,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | goal       | how far it is to the end                      | one                    |       6 |
 | match      | a score, and what it is made of               | one                    |       5 |
 | scale      | where something stands on a scale             | steps, dial            |      11 |
-| form       | a question to somebody, or a wish             | one                    |      13 |
+| form       | a question to somebody, or a wish             | one                    |      12 |
 | check      | type something in, and get an answer          | one                    |      11 |
 | calculator | numbers to play with, and what they come to   | one                    |      12 |
 | finder     | a few questions that end in advice            | one                    |       3 |
@@ -129,7 +129,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | plans      | a few offers beside each other                | columns, table         |       7 |
 | slots      | moments to choose from                        | one                    |       3 |
 | days       | free and taken days                           | one                    |       2 |
-| records    | what the seller wrote down, row by row        | table, timeline        |       8 |
+| records    | what the seller wrote down, row by row        | table, timeline        |       7 |
 | facts      | a few things to know                          | table, tiles           |       2 |
 | checklist  | what is there, and what is missing            | one                    |       9 |
 | sizes      | one size in several systems                   | one                    |       2 |
@@ -143,10 +143,10 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | turn       | something seen from all sides                 | one                    |       3 |
 | player     | something to hear or to watch                 | one                    |       2 |
 | map        | places, and what is there                     | one                    |       9 |
-| picker     | one of several to choose                      | list, tiles            |      11 |
+| picker     | one of several to choose                      | list, tiles            |       8 |
 | action     | one thing to do                               | one                    |      11 |
 | notice     | something to know right now                   | one                    |       9 |
-| badge      | a promise somebody checked                    | one                    |       7 |
+| badge      | a promise somebody checked                    | one                    |       6 |
 | trail      | the way back up                               | one                    |       1 |
 
 ## Blocks
