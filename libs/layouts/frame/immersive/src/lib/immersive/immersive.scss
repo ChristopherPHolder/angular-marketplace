@@ -3,6 +3,8 @@
 }
 
 :host {
+  --ink: var(--color-text);
+  --paper: var(--color-background);
   display: block;
   --bar: 60px;
   background: var(--color-background);
@@ -93,8 +95,16 @@ details[open] {
 footer {
   padding: calc(var(--space) * 12) calc(var(--space) * 4)
     calc((var(--space) * 24) + env(safe-area-inset-bottom));
-  background: var(--color-text);
-  color: var(--color-background);
+  // Dark and light change places, also for everything somebody puts in here.
+  --color-text: var(--paper);
+  --color-text-muted: color-mix(in srgb, var(--paper) 78%, var(--ink));
+  --color-background: var(--ink);
+  --color-surface: var(--ink);
+  --color-border: color-mix(in srgb, var(--paper) 30%, var(--ink));
+  --color-focus: var(--paper);
+
+  background: var(--ink);
+  color: var(--paper);
 }
 
 @media (width < 48rem) {
