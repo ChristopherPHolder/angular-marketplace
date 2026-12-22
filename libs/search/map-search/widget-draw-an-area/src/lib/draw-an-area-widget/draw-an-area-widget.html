@@ -1,0 +1,40 @@
+@if (listings.hasValue()) {
+  @if (!listings.value().items.length) {
+    <ds-empty-state
+      [heading]="'There is nothing on the map right now' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <div class="beside">
+      <ul>
+        @for (place of places(); track place.id) {
+          <li>
+            <button
+              type="button"
+              [attr.aria-pressed]="selected() === place.id"
+              (click)="selected.set(place.id)"
+            >
+              <strong>{{ place.label }}</strong>
+              <span>{{ place.note }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+      <core-map
+        [label]="options.title | text"
+        [places]="places()"
+        [(selected)]="selected"
+      />
+    </div>
+  }
+} @else if (listings.error()) {
+  <core-error-message
+    message="We couldn’t load the listings"
+    (retry)="listings.reload()"
+  />
+} @else {
+  <search-draw-an-area-skeleton />
+}
