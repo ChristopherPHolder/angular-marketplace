@@ -2,6 +2,7 @@
   "name": "@marketplace/services/transport/util",
   "version": "0.0.1",
   "peerDependencies": {
+    "@marketplace/toolkit/dates": "0.0.1",
     "@marketplace/toolkit/geometry": "0.0.1"
   },
   "sideEffects": false,
