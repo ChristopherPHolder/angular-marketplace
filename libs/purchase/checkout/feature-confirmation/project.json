@@ -1,0 +1,31 @@
+{
+  "name": "purchase-checkout-feature-confirmation",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/purchase/checkout/feature-confirmation/src",
+  "prefix": "purchase",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:purchase", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/purchase/checkout/feature-confirmation/ng-package.json",
+        "tsConfig": "libs/purchase/checkout/feature-confirmation/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/purchase/checkout/feature-confirmation/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
