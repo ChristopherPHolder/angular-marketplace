@@ -105,6 +105,25 @@ describe(createPartnerMarketplaceOfferSource, () => {
     expect(await source.find([made.id])).toEqual([made]);
   });
 
+  it('dates a new one today, however long the server runs already', async () => {
+    const clock = fixedClock();
+    const source = setup(clock.now);
+    clock.advance({ days: 3 });
+
+    const { madeAt } = await source.create({
+      status: 'countered',
+      listingId: 'partner-marketplace:7',
+      buyerId: 'demo:7',
+      sellerId: 'partner-marketplace:7',
+      amount: { amount: 129.5, currency: 'EUR' },
+      counterAmount: { amount: 129.5, currency: 'EUR' },
+      message: 'I can pick it up tomorrow.',
+      expiresAt: '2026-03-09T00:00:00.000Z',
+    });
+
+    expect(madeAt).toBe('2026-03-12T12:00:00.000Z');
+  });
+
   it('changes one thing and keeps the rest', async () => {
     const source = setup();
     const {
@@ -146,7 +165,7 @@ describe(createPartnerMarketplaceOfferSource, () => {
   });
 });
 
-function setup() {
+function setup(now = fixedClock().now) {
   const harbour = mergeConfiguration({
     market: 'harbour',
     catalog: {
@@ -160,6 +179,6 @@ function setup() {
   });
   return createPartnerMarketplaceOfferSource(
     harbour,
-    createPartnerMarketplaceConnection({ now: fixedClock().now }),
+    createPartnerMarketplaceConnection({ now }),
   );
 }
