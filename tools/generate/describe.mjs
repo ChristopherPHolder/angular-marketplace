@@ -12,6 +12,8 @@ export const list = field('list');
 export const picture = field('picture');
 export const pictures = field('pictures');
 export const attributes = field('attributes');
+/** Something only whoever wrote it understands. `example` is a whole one. */
+export const record = field('record');
 export const coordinates = field('coordinates');
 /**
  * Something with a type and a reader of its own, written by hand in a library:

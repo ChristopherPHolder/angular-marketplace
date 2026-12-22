@@ -9,6 +9,7 @@ const NOTHING = {
   rating: '0',
   flag: 'false',
   list: '[]',
+  record: '{}',
   items: '[]',
   pictures: '[]',
   money: 'demo.money(0)',

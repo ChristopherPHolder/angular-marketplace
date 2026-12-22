@@ -215,6 +215,7 @@ const READER = {
   flag: 'flag',
   picture: 'picture',
   attributes: 'record',
+  record: 'record',
   coordinates: 'coordinates',
 };
 
@@ -490,6 +491,8 @@ export function sampleJson(entity, changes = {}) {
         return [];
       case 'attributes':
         return { color: 'Red' };
+      case 'record':
+        return field.example;
       case 'coordinates':
         return { latitude: 40, longitude: -30 };
       case 'object':

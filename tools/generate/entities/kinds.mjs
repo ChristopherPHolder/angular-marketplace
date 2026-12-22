@@ -44,6 +44,8 @@ export function typeOf(field, owner) {
       return 'readonly Picture[]';
     case 'attributes':
       return 'AttributeValues';
+    case 'record':
+      return 'Readonly<Record<string, unknown>>';
     case 'coordinates':
       return 'Coordinates';
     case 'object':
