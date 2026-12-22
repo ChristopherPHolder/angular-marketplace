@@ -134,7 +134,7 @@ export const learnwright: MarketDefinition = {
           hero: [
             section('stack', [
               widget('blocks/heroes/editorial-hero', {
-                masthead: 'From the workshops',
+                masthead: 'Workshop',
               }),
             ]),
           ],
