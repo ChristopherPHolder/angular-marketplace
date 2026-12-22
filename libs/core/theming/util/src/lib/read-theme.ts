@@ -1,0 +1,92 @@
+import { parseHex, readableTextOn } from '@marketplace/toolkit/colors';
+
+/** Gives back what is safe to write into a stylesheet, or nothing. */
+type Reader = (value: string) => string | undefined;
+
+const matching =
+  (pattern: RegExp): Reader =>
+  (value) =>
+    pattern.test(value) ? value : undefined;
+
+/** Only hex, because the contrast of anything else can't be checked. */
+const color: Reader = (value) =>
+  value.startsWith('#') && parseHex(value) ? value : undefined;
+
+/** Always with a unit: components calculate with it, and `calc()` can't add 0 to 4px. */
+const length: Reader = (value) =>
+  value === '0' ? '0px' : matching(/^\d*\.?\d+(px|rem|em)$/)(value);
+
+const time = matching(/^\d*\.?\d+m?s$/);
+
+/** Names only. A font has to be on the page already; a theme can't load one. */
+const fonts = matching(
+  /^("[\w -]+"|'[\w -]+'|[\w-][\w -]*)(\s*,\s*("[\w -]+"|'[\w -]+'|[\w-][\w -]*))*$/,
+);
+
+/** Distances and a color, such as `0 2px 12px rgb(0 0 0 / 12%)`. */
+const shadow = matching(
+  /^(none|(inset|-?[\d.]+(px|rem|em)?|#[\da-f]{3,8}|rgba?\([\d\s.,%/]+\)|,|\s)+)$/i,
+);
+
+/** Everything a market can choose, as listed in `docs/building.md`. */
+const READERS = {
+  'color-primary': color,
+  'color-on-primary': color,
+  'color-background': color,
+  'color-surface': color,
+  'color-text': color,
+  'color-text-muted': color,
+  'color-border': color,
+  'color-success': color,
+  'color-warning': color,
+  'color-danger': color,
+  'color-focus': color,
+  radius: length,
+  shadow,
+  space: length,
+  'font-body': fonts,
+  'font-heading': fonts,
+  motion: time,
+} as const satisfies Record<string, Reader>;
+
+export type ThemeName = keyof typeof READERS;
+export type Theme = Readonly<Partial<Record<ThemeName, string>>>;
+
+export const THEME_NAMES = Object.keys(READERS) as readonly ThemeName[];
+
+export interface ReadTheme {
+  readonly theme: Theme;
+  /** The names that were left out, for whoever wrote the theme. */
+  readonly rejected: readonly string[];
+}
+
+/**
+ * Keeps what the app knows and what is safe. Theme values come from outside and
+ * end up in a stylesheet, so each has to look exactly like what it is for.
+ */
+export function readTheme(
+  values: Readonly<Record<string, unknown>>,
+): ReadTheme {
+  const theme: Partial<Record<ThemeName, string>> = {};
+  const rejected: string[] = [];
+  for (const [name, value] of Object.entries(values)) {
+    const safe =
+      isThemeName(name) && typeof value === 'string'
+        ? READERS[name](value.trim())
+        : undefined;
+    if (safe === undefined) rejected.push(name);
+    else theme[name as ThemeName] = safe;
+  }
+  return { theme: withReadableButtons(theme), rejected };
+}
+
+/** A market that only picks its brand color still gets buttons people can read. */
+function withReadableButtons(theme: Theme): Theme {
+  const primary = theme['color-primary'];
+  if (!primary || theme['color-on-primary']) return theme;
+  return { ...theme, 'color-on-primary': readableTextOn(primary) };
+}
+
+function isThemeName(name: string): name is ThemeName {
+  return Object.hasOwn(READERS, name);
+}

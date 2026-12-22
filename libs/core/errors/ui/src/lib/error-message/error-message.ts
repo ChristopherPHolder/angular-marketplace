@@ -1,16 +1,11 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Button } from '@marketplace/design-system/button';
 
 /** Takes the place of something that failed, and leaves the rest of the page alone. */
 @Component({
   selector: 'core-error-message',
-  imports: [TextPipe],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Button, TextPipe],
   templateUrl: './error-message.html',
   styleUrl: './error-message.scss',
 })

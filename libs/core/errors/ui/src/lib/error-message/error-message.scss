@@ -12,22 +12,6 @@
   font-family: var(--font-body);
 }
 
-.message {
+p {
   margin: 0;
-}
-
-.retry {
-  min-height: 44px;
-  padding: 0 calc(var(--space) * 4);
-  border: 1px solid currentColor;
-  border-radius: var(--radius);
-  background: none;
-  color: var(--color-primary);
-  font: inherit;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
 }
