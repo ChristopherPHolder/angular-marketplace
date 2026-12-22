@@ -6,7 +6,8 @@
     "@marketplace/core/layout/data-access": "0.0.1",
     "@marketplace/core/modules/data-access": "0.0.1",
     "@marketplace/core/permissions/data-access": "0.0.1",
-    "@marketplace/insights/forecasts/feature-demand-forecast": "0.0.1"
+    "@marketplace/core/reporting/feature": "0.0.1",
+    "@marketplace/core/reporting/util": "0.0.1"
   },
   "sideEffects": false,
   "private": true

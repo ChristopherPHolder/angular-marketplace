@@ -10,7 +10,7 @@ import { routes } from './routes';
 describe('routes of insights/engagement', () => {
   it('has a page behind every address', async () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
-      '': 'insights-engagement-page',
+      '': 'core-report-page',
     });
   });
 
