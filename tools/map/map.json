@@ -593,6 +593,8 @@
       "name": "selling",
       "purpose": "Run a business on the marketplace",
       "core": [],
+      "parts": ["due", "device preview", "listing choice"],
+      "partsAbout": ["listing"],
       "domains": [
         {
           "name": "overview",

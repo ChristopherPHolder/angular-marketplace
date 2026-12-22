@@ -539,6 +539,7 @@ export function planLibraries() {
   for (const area of map.areas) {
     /** Blocks share their parts across the whole area. */
     const isBlocks = area.name === 'blocks';
+    /** `"parts": ["due"]`: what several domains show, `"partsAbout": ["listing"]` the entities in it. */
     const shared = area.parts ? [`${area.name}/parts/ui`] : [];
     /** `"lean": true`: only what it says, so no store where nothing is loaded. */
     const isLean = isBlocks || area.lean || area.basics;
@@ -564,6 +565,10 @@ export function planLibraries() {
           core('localization', 'ui'),
           core('navigation', 'util'),
           ...drawnWith(area.needs ?? [], ['ui', 'util']),
+          ...(area.partsAbout ?? []).flatMap((entity) => [
+            `entities/${entity}/model`,
+            `entities/${entity}/ui`,
+          ]),
         ],
         area.parts,
       );
