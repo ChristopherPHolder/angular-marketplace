@@ -8,6 +8,12 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { LayoutRegistry } from '@marketplace/core/layout/util';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
+import { Listing } from '@marketplace/entities/listing/model';
+import {
+  ListingRepositoryFake,
+  listingMother,
+  provideListingRepositoryFake,
+} from '@marketplace/entities/listing/testing';
 import { MediaAsset } from '@marketplace/entities/media-asset/model';
 import {
   MediaAssetRepositoryFake,
@@ -18,6 +24,7 @@ import {
 /** What there is. A few believable ones of each, unless a test says otherwise. */
 export interface MediaSeed {
   readonly mediaAssets?: readonly MediaAsset[];
+  readonly listings?: readonly Listing[];
 }
 
 /**
@@ -39,9 +46,13 @@ export function provideMediaFakes(seed: MediaSeed = {}): EnvironmentProviders {
       } satisfies LayoutRegistry,
     },
     provideMediaAssetRepositoryFake(),
+    provideListingRepositoryFake(),
     provideEnvironmentInitializer(() => {
       inject(MediaAssetRepositoryFake).setMediaAssets(
         seed.mediaAssets ?? mediaAssetMother.list(5),
+      );
+      inject(ListingRepositoryFake).setListings(
+        seed.listings ?? listingMother.list(5),
       );
     }),
   ]);

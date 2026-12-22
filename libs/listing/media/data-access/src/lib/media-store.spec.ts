@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
+import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
 import {
   MediaAssetRepositoryFake,
   mediaAssetMother,
@@ -35,6 +36,7 @@ describe(MediaStore, () => {
       providers: [
         provideMarket({ market: 'wheels' }),
         provideMediaAssetRepositoryFake(),
+        provideListingRepositoryFake(),
       ],
     });
     return {
