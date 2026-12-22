@@ -7,14 +7,14 @@
   </nav>
 }
 <div class="line">
-  @if (settings().now && (slots()['header'] || slots()['side'])) {
+  @if (options().now && (slots()['header'] || slots()['side'])) {
     <p>{{ 'Today' | text }}</p>
   }
   @if (slots()['side']; as side) {
     <aside class="point"><ng-container [ngTemplateOutlet]="side" /></aside>
   }
   @if (slots()['main']; as main) {
-    <section class="point" coreReveal="slide">
+    <section class="point main" coreReveal="slide">
       <ng-container [ngTemplateOutlet]="main" />
     </section>
   }

@@ -7,12 +7,12 @@ export interface TimelineOptions {
   readonly now: boolean;
 }
 
-export const TIMELINE_DEFAULTS: TimelineOptions = { line: 'middle', now: true };
+export const DEFAULTS: TimelineOptions = { line: 'middle', now: true };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readTimelineOptions({ line, now }: Options): TimelineOptions {
+export function readOptions({ line, now }: Options): TimelineOptions {
   return {
-    line: LINES.find((known) => known === line) ?? TIMELINE_DEFAULTS.line,
-    now: typeof now === 'boolean' ? now : TIMELINE_DEFAULTS.now,
+    line: LINES.find((known) => known === line) ?? DEFAULTS.line,
+    now: typeof now === 'boolean' ? now : DEFAULTS.now,
   };
 }
