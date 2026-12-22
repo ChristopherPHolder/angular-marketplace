@@ -70,11 +70,11 @@ flowchart LR
 
 ## The busiest page
 
-`listing/details` shows widgets from 7 other areas and can start actions in more, without importing any of them.
+`listing/details` shows widgets from 6 other areas and can start actions in more, without importing any of them.
 
 ```mermaid
 flowchart LR
-  shown["<b>Widgets it shows</b><br/>similar listings, from discovery/recommendations<br/>offer button, from purchase/offers<br/>buy box, from purchase/bag<br/>bid box, from purchase/auctions<br/>deposit, from purchase/payments<br/>contact seller, from communication/messages<br/>monthly cost, from services/finance<br/>transport estimate, from services/transport<br/>variant picker, from listing/variants<br/>bundle offer, from blocks/offers<br/>size table, from product/sizes<br/>floor plan, from product/drawings<br/>seat map, from product/seating<br/>share of a day, from product/facts"]
+  shown["<b>Widgets it shows</b><br/>similar listings, from discovery/recommendations<br/>offer button, from purchase/offers<br/>buy box, from purchase/bag<br/>bid box, from purchase/auctions<br/>deposit, from purchase/payments<br/>contact seller, from communication/messages<br/>monthly cost, from services/finance<br/>transport estimate, from services/transport<br/>variant picker, from listing/variants<br/>size table, from product/sizes<br/>floor plan, from product/drawings<br/>seat map, from product/seating<br/>share of a day, from product/facts"]
   started["<b>Actions it starts</b><br/>bag.add, in purchase/bag<br/>saved.toggle, in discovery/saved<br/>compare.add, in discovery/compare<br/>offer.start, in purchase/offers<br/>report.start, in communication/abuse-reports"]
   shown --> page["<b>listing/details</b>"] --> started
 ```
@@ -144,13 +144,13 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 2,348 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 2,238 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,016 |
-| `core/session/data-access`              |            886 |
-| `entities/listing/ui`                   |            784 |
+| `core/api/data-access`                  |          1,005 |
+| `core/session/data-access`              |            881 |
+| `entities/listing/ui`                   |            716 |
 | `core/reporting/ui`                     |            106 |
 | `entities/order/data-access`            |            199 |
 | `purchase/bag/data-access`              |              7 |
@@ -164,7 +164,6 @@ How many of the 2,348 libraries depend on these, directly or through others. The
 | Widget              | Owned by                       | Shown in                 |
 | ------------------- | ------------------------------ | ------------------------ |
 | sponsored listings  | `advertising/boosts`           | `search/results`         |
-| display banner      | `advertising/display`          | `discovery/landing`      |
 | similar listings    | `discovery/recommendations`    | `listing/details`        |
 | offer button        | `purchase/offers`              | `listing/details`        |
 | buy box             | `purchase/bag`                 | `listing/details`        |
@@ -201,12 +200,9 @@ How many of the 2,348 libraries depend on these, directly or through others. The
 | voucher field       | `purchase/vouchers`            | `purchase/checkout`      |
 | delivery estimate   | `orders/delivery`              | `orders/overview`        |
 | source health       | `studio/sources`               | `studio/publishing`      |
-| leaderboard         | `blocks/ads`                   | `discovery/landing`      |
-| native card         | `blocks/ads`                   | `search/results`         |
-| search ad           | `blocks/ads`                   | `search/results`         |
-| reminder ad         | `blocks/ads`                   | `purchase/bag`           |
-| listing carousel    | `blocks/carousels`             | `discovery/landing`      |
-| bundle offer        | `blocks/offers`                | `listing/details`        |
+| display ad          | `blocks/ads`                   | `discovery/landing`      |
+| native ad           | `blocks/ads`                   | `search/results`         |
+| listing carousel    | `blocks/listings`              | `discovery/landing`      |
 | size table          | `product/sizes`                | `listing/details`        |
 | floor plan          | `product/drawings`             | `listing/details`        |
 | seat map            | `product/seating`              | `listing/details`        |

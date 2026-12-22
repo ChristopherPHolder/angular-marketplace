@@ -1,46 +1,46 @@
-# Widgets whose designs have no name of their own in map.json belong to a family,
-# by what they show. Every widget of a family has the same five designs.
+# What kind of widget each one is. A widget has one design, unless a market would
+# really choose between several. Those are in map.json, or here behind the family,
+# which count for the pages visitors see and not for those of sellers and staff.
 #
-# = family: what it is for: its designs, besides "full" and "compact"
-= collection: several things of one kind: rows, carousel, table
-= spotlight: one thing worth a closer look: card, banner, one line
-= progress: something of your own, and how far it is: card, way, one line
-= stat: a number, and how it moves: tile, chart, comparison
-= chart: numbers over time: bars, table, figures
-= ranking: who or what comes first: bars, table, podium
-= counter: how much waits for somebody: icon, bar, list
-= goal: how far it is to the end: ring, thermometer, steps
-= match: a score, and what it is made of: ring, bars, verdict
-= scale: where something stands on a scale: steps, dial, badge
-= form: a question to somebody, or a wish: panel, steps, one line
-= check: type something in, and get an answer: panel, one line, examples
-= calculator: numbers to play with, and what they come to: sliders, breakdown, one line
-= finder: a few questions that end in advice: one at a time, cards, short
-= builder: parts to choose, and their price together: steps, tiles, receipt
-= plans: a few offers beside each other: columns, table, picker
-= slots: moments to choose from: week, list, next free
-= days: free and taken days: two months, field, list
-= records: what the seller wrote down, row by row: timeline, table, cards
-= facts: a few things to know: table, tiles, sentence
-= checklist: what is there, and what is missing: columns, progress, one by one
-= sizes: one size in several systems: lookup, chips, cards
-= season: what happens in which month: strip, list, now
-= steps: what happens after what: numbered, timeline, tabs
-= explainer: something to read, in short pieces: accordion, boxes, tabs
-= tags: words that say enough: chips, columns, sentence
-= drawing: a picture with numbers on it: legend beside, one by one, table
-= scene: how large it is, or how it looks in its place: slider, side by side, figures
-= pictures: pictures on a subject: strip, mosaic, one by one
-= turn: something seen from all sides: drag, slider, all sides
-= player: something to hear or to watch: large, playlist, bar
-= map: places, and what is there: map only, list first, cards
-= picker: one of several to choose: menu, list, tiles
-= action: one thing to do: icon, bar, card
-= notice: something to know right now: bar, card, corner
-= badge: a promise somebody checked: seal, line, card
-= trail: the way back up: chips, back link, menu
+= collection: several things of one kind: rows, carousel
+= spotlight: one thing worth a closer look
+= progress: something of your own, and how far it is
+= stat: a number, and how it moves
+= chart: numbers over time
+= ranking: who or what comes first
+= counter: how much waits for somebody
+= goal: how far it is to the end
+= match: a score, and what it is made of
+= scale: where something stands on a scale: steps, dial
+= form: a question to somebody, or a wish
+= check: type something in, and get an answer
+= calculator: numbers to play with, and what they come to
+= finder: a few questions that end in advice
+= builder: parts to choose, and their price together
+= plans: a few offers beside each other: columns, table
+= slots: moments to choose from
+= days: free and taken days
+= records: what the seller wrote down, row by row: table, timeline
+= facts: a few things to know: table, tiles
+= checklist: what is there, and what is missing
+= sizes: one size in several systems
+= season: what happens in which month
+= steps: what happens after what
+= explainer: something to read, in short pieces: accordion, boxes
+= tags: words that say enough: chips, columns
+= drawing: a picture with numbers on it
+= scene: how large it is, or how it looks in its place
+= pictures: pictures on a subject: strip, mosaic
+= turn: something seen from all sides
+= player: something to hear or to watch
+= map: places, and what is there
+= picker: one of several to choose: list, tiles
+= action: one thing to do
+= notice: something to know right now
+= badge: a promise somebody checked
+= trail: the way back up
 
-discovery/landing: banner = notice, trust strip = explainer, market highlights = stat, newsletter signup = form
+discovery/landing: trust strip = explainer, market highlights = stat, newsletter signup = form
 discovery/categories: breadcrumbs = trail
 discovery/recommendations: recently viewed = collection
 discovery/guides: guide teaser = spotlight, related guides = collection
@@ -125,7 +125,6 @@ advertising/boosts: sponsored sellers = collection
 advertising/creatives: ad preview = spotlight
 advertising/budgets: budget left = goal
 advertising/reports: ad performance = chart
-advertising/display: display banner = spotlight
 services/finance: monthly cost = calculator, prequalify = form
 services/insurance: insurance offer = plans
 services/inspections: inspection offer = plans

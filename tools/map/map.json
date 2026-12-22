@@ -8,19 +8,10 @@
         {
           "name": "landing",
           "pages": ["landing"],
-          "widgets": [
-            "hero",
-            "banner",
-            "trust strip",
-            "market highlights",
-            "newsletter signup"
-          ],
+          "widgets": ["trust strip", "market highlights", "newsletter signup"],
           "uses": [],
           "entities": ["listing", "collection"],
-          "alwaysOn": true,
-          "designs": {
-            "hero": ["search first", "image", "video", "product", "personal"]
-          }
+          "alwaysOn": true
         },
         {
           "name": "categories",
@@ -29,8 +20,8 @@
           "uses": [],
           "entities": ["category"],
           "designs": {
-            "category menu": ["tree", "tiles", "columns", "icons"],
-            "category grid": ["equal", "bento", "circles"]
+            "category menu": ["tree", "tiles"],
+            "category grid": ["equal", "circles"]
           }
         },
         {
@@ -40,8 +31,8 @@
           "uses": [],
           "entities": ["collection", "listing"],
           "designs": {
-            "collection carousel": ["cards", "covers", "stacked"],
-            "collection grid": ["covers", "mosaic", "rows"]
+            "collection carousel": ["cards", "covers"],
+            "collection grid": ["covers", "rows"]
           }
         },
         {
@@ -52,8 +43,8 @@
           "entities": ["listing"],
           "signedInPages": ["picked for you"],
           "designs": {
-            "similar listings": ["carousel", "grid", "list", "comparison"],
-            "bought together": ["equation", "list", "bundle"]
+            "similar listings": ["carousel", "grid"],
+            "bought together": ["equation", "list"]
           }
         },
         {
@@ -85,8 +76,7 @@
           "uses": [],
           "entities": ["listing", "promotion"],
           "designs": {
-            "deal of the day": ["hero", "tile", "strip"],
-            "deal countdown": ["numbers", "bar", "flip clock"]
+            "deal of the day": ["hero", "tile"]
           }
         },
         {
@@ -131,32 +121,11 @@
           "alwaysOn": true,
           "core": ["search"],
           "designs": {
-            "result list": ["rows", "compact rows", "detailed rows", "table"],
-            "result grid": [
-              "small tiles",
-              "large tiles",
-              "masonry",
-              "mosaic",
-              "featured first",
-              "images only"
-            ],
-            "result map": ["split", "full screen", "clusters", "list on top"],
-            "result gallery": [
-              "swipe deck",
-              "full-screen feed",
-              "wall",
-              "video reel"
-            ],
-            "result calendar": ["month", "week", "agenda"],
-            "result comparison": ["side by side", "matrix"],
-            "grouped results": [
-              "by category",
-              "by price",
-              "by distance",
-              "by seller"
-            ],
-            "no results": ["change the search", "similar", "set an alert"],
-            "sort menu": ["list", "chips", "sheet"]
+            "result list": ["rows", "detailed rows", "table"],
+            "result grid": ["small tiles", "large tiles", "masonry"],
+            "result map": ["split", "full screen"],
+            "result gallery": ["swipe deck", "wall"],
+            "result calendar": ["month", "agenda"]
           }
         },
         {
@@ -173,17 +142,8 @@
           "alwaysOn": true,
           "core": ["search"],
           "designs": {
-            "search bar": [
-              "simple",
-              "with category",
-              "with place and dates",
-              "segmented",
-              "overlay",
-              "conversational"
-            ],
-            "suggestions": ["text", "with images", "grouped", "trending"],
-            "recent searches": ["full", "chips", "sentence"],
-            "spelling correction": ["full", "bar", "card"]
+            "search bar": ["simple", "with category", "with place and dates"],
+            "suggestions": ["text", "with images"]
           }
         },
         {
@@ -200,15 +160,7 @@
           "alwaysOn": true,
           "core": ["search"],
           "designs": {
-            "filter panel": [
-              "sidebar",
-              "drawer",
-              "top bar",
-              "full screen",
-              "step by step"
-            ],
-            "active filters": ["chips", "summary"],
-            "price histogram": ["bars", "simple range"]
+            "filter panel": ["sidebar", "top bar"]
           }
         },
         {
@@ -300,25 +252,9 @@
           "entities": ["listing", "seller"],
           "alwaysOn": true,
           "designs": {
-            "gallery": [
-              "thumbnails beside",
-              "thumbnails below",
-              "grid",
-              "scroller",
-              "zoom",
-              "full bleed",
-              "video first"
-            ],
-            "key facts": ["icons", "table", "chips", "cards"],
-            "specifications": [
-              "table",
-              "grouped",
-              "tabs",
-              "accordion",
-              "highlights"
-            ],
-            "description": ["plain", "expandable", "tabs"],
-            "share menu": ["menu", "sheet", "with a code to scan"]
+            "gallery": ["thumbnails beside", "grid", "full bleed", "scroller"],
+            "key facts": ["icons", "table"],
+            "specifications": ["table", "accordion"]
           }
         },
         {
@@ -343,8 +279,8 @@
           "entities": ["review"],
           "signedInPages": ["write a review"],
           "designs": {
-            "rating summary": ["stars", "breakdown", "by topic"],
-            "review list": ["cards", "compact", "with photos"]
+            "rating summary": ["stars", "breakdown"],
+            "review list": ["cards", "with photos"]
           }
         },
         {
@@ -355,7 +291,7 @@
           "entities": ["seller", "listing"],
           "alwaysOn": true,
           "designs": {
-            "seller card": ["compact", "detailed", "banner", "with map"]
+            "seller card": ["detailed", "banner"]
           }
         },
         {
@@ -403,13 +339,7 @@
           "uses": ["availability"],
           "entities": ["listing"],
           "designs": {
-            "variant picker": [
-              "swatches",
-              "dropdown",
-              "images",
-              "matrix",
-              "buttons"
-            ]
+            "variant picker": ["buttons", "swatches", "images", "matrix"]
           }
         },
         {
@@ -440,14 +370,8 @@
           "uses": [],
           "entities": ["listing", "price"],
           "designs": {
-            "buy box": [
-              "stacked",
-              "sticky bar",
-              "inline",
-              "sheet",
-              "with plans"
-            ],
-            "bag summary": ["drawer", "panel", "mini"]
+            "buy box": ["stacked", "sticky bar"],
+            "bag summary": ["drawer", "panel"]
           }
         },
         {
@@ -468,8 +392,7 @@
           "signedInPages": ["my bids"],
           "core": ["processes"],
           "designs": {
-            "bid box": ["simple", "live", "sealed", "with proxy bids"],
-            "countdown": ["numbers", "ring", "bar"]
+            "bid box": ["simple", "live", "sealed"]
           }
         },
         {
@@ -484,10 +407,7 @@
           ],
           "uses": ["payments", "taxes"],
           "entities": ["order", "address"],
-          "core": ["processes"],
-          "designs": {
-            "order summary": ["side", "collapsed", "receipt"]
-          }
+          "core": ["processes"]
         },
         {
           "name": "payments",
@@ -946,12 +866,7 @@
           "uses": ["campaigns"],
           "entities": ["campaign", "listing"],
           "designs": {
-            "sponsored listings": [
-              "in a grid",
-              "in a list",
-              "carousel",
-              "top spot"
-            ]
+            "sponsored listings": ["in a grid", "carousel"]
           }
         },
         {
@@ -980,13 +895,6 @@
           "pages": ["ad report", "report builder"],
           "widgets": ["ad performance"],
           "uses": ["campaigns"],
-          "entities": ["campaign"]
-        },
-        {
-          "name": "display",
-          "pages": [],
-          "widgets": ["display banner"],
-          "uses": [],
           "entities": ["campaign"]
         }
       ],
@@ -1191,7 +1099,7 @@
           "uses": [],
           "entities": ["conversation"],
           "designs": {
-            "contact seller": ["form", "chat", "phone number", "call me back"]
+            "contact seller": ["form", "chat", "phone number"]
           }
         },
         {
@@ -1200,10 +1108,7 @@
           "widgets": ["notification bell", "latest notifications"],
           "uses": [],
           "entities": ["notification"],
-          "alwaysOn": true,
-          "designs": {
-            "notification bell": ["menu", "side panel", "full screen"]
-          }
+          "alwaysOn": true
         },
         {
           "name": "announcements",
@@ -1284,7 +1189,7 @@
           "entities": ["guide", "media-asset"],
           "signedInPages": ["write a story"],
           "designs": {
-            "story strip": ["circles", "cards", "full screen"]
+            "story strip": ["circles", "cards"]
           }
         },
         {
@@ -1314,45 +1219,18 @@
         {
           "name": "banners",
           "pages": [],
-          "widgets": [
-            "announcement strip",
-            "image banner",
-            "promo tile",
-            "sticky banner",
-            "category banner",
-            "app download",
-            "sign-in nudge"
-          ],
           "uses": [],
           "entities": ["promotion", "listing", "category"],
+          "widgets": ["image banner", "promo tile", "app download"],
           "designs": {
-            "announcement strip": [
-              "single line",
-              "rotating",
-              "with countdown",
-              "with buttons"
-            ],
-            "image banner": [
-              "full width",
-              "split",
-              "overlay",
-              "framed",
-              "two images"
-            ],
-            "promo tile": ["square", "wide", "tall", "stacked"],
-            "sticky banner": ["bottom bar", "corner card", "side tab"],
-            "category banner": [
-              "with chips",
-              "with image map",
-              "with top sellers"
-            ],
-            "app download": ["store buttons", "scan a code", "phone preview"],
-            "sign-in nudge": ["inline", "card", "bar"]
+            "image banner": ["full width", "split", "overlay"]
           }
         },
         {
           "name": "heroes",
           "pages": [],
+          "uses": [],
+          "entities": ["listing", "category", "guide"],
           "widgets": [
             "search hero",
             "video hero",
@@ -1361,470 +1239,163 @@
             "editorial hero",
             "event hero"
           ],
-          "uses": [],
-          "entities": ["listing", "category", "guide"],
           "designs": {
-            "search hero": [
-              "centred",
-              "split",
-              "with categories",
-              "with map",
-              "conversational"
-            ],
-            "video hero": ["background", "framed", "loop with text"],
-            "slider hero": [
-              "fade",
-              "slide",
-              "stacked cards",
-              "with thumbnails",
-              "with progress"
-            ],
-            "product hero": ["single", "trio", "hotspots", "exploded view"],
-            "editorial hero": ["magazine", "quote", "portrait", "index"],
-            "event hero": ["countdown", "line-up", "poster"]
+            "search hero": ["centred", "split", "with map"],
+            "product hero": ["single", "trio"],
+            "editorial hero": ["magazine", "portrait"]
           }
         },
         {
-          "name": "carousels",
-          "pages": [],
-          "widgets": [
-            "listing carousel",
-            "category rail",
-            "logo carousel",
-            "story rail",
-            "video reel",
-            "before and after",
-            "card stack",
-            "thumbnail swiper",
-            "review carousel",
-            "tabbed carousel"
-          ],
+          "name": "listings",
           "uses": [],
-          "entities": ["listing", "category", "review"],
+          "pages": [],
+          "entities": ["listing"],
+          "widgets": ["listing carousel", "listing grid"],
           "designs": {
-            "listing carousel": [
-              "peek",
-              "centred",
-              "stepped",
-              "two rows",
-              "auto-scroll",
-              "coverflow",
-              "full bleed"
-            ],
-            "category rail": ["icons", "images", "pills", "tiles"],
-            "logo carousel": ["marquee", "paged"],
-            "story rail": ["circles", "portrait cards", "bubbles"],
-            "video reel": ["vertical", "horizontal", "with products"],
-            "before and after": ["horizontal", "vertical", "fade"],
-            "card stack": ["swipe to decide", "fan", "pile"],
-            "thumbnail swiper": ["side", "bottom", "dots", "filmstrip"],
-            "review carousel": ["cards", "quotes", "with photos"],
-            "tabbed carousel": ["tabs above", "tabs beside", "pills"]
+            "listing carousel": ["peek", "coverflow", "full bleed"],
+            "listing grid": ["even", "masonry", "featured first"]
           }
         },
         {
-          "name": "grids",
-          "pages": [],
-          "widgets": [
-            "listing grid",
-            "category tiles",
-            "brand wall",
-            "lookbook",
-            "bento",
-            "seller grid"
-          ],
+          "name": "showcases",
           "uses": [],
+          "pages": [],
           "entities": ["listing", "category", "seller"],
+          "widgets": ["brand wall", "lookbook", "seller grid", "video reel"],
           "designs": {
-            "listing grid": [
-              "even",
-              "masonry",
-              "featured first",
-              "mosaic",
-              "alternating",
-              "infinite"
-            ],
-            "category tiles": ["equal", "bento", "circles", "text over image"],
-            "brand wall": ["logos", "cards", "alphabetical"],
-            "lookbook": ["hotspots", "spread", "collage", "scroll story"],
-            "bento": ["four", "six", "eight"],
-            "seller grid": ["cards", "faces", "shopfronts"]
+            "brand wall": ["logos", "cards"],
+            "lookbook": ["hotspots", "collage"],
+            "video reel": ["vertical", "horizontal"]
           }
         },
         {
           "name": "ads",
           "pages": [],
-          "widgets": [
-            "leaderboard",
-            "skyscraper",
-            "rectangle",
-            "billboard",
-            "native card",
-            "search ad",
-            "interstitial",
-            "video ad",
-            "shoppable ad",
-            "page takeover",
-            "reminder ad",
-            "playable ad",
-            "map pin ad",
-            "house ad",
-            "ad label"
-          ],
           "uses": [],
           "entities": ["campaign", "listing"],
-          "designs": {
-            "leaderboard": ["static", "animated", "expandable"],
-            "skyscraper": ["static", "sticky", "double"],
-            "rectangle": ["static", "carousel", "video"],
-            "billboard": ["static", "video", "interactive"],
-            "native card": [
-              "in a grid",
-              "in a list",
-              "in an article",
-              "in a feed"
-            ],
-            "search ad": ["top result", "side", "bottom"],
-            "interstitial": ["full screen", "sheet", "between pages"],
-            "video ad": ["in player", "in page", "vertical"],
-            "shoppable ad": ["collection", "hotspots", "countdown"],
-            "page takeover": ["background", "header", "side rails"],
-            "reminder ad": ["last viewed", "bag", "price drop"],
-            "playable ad": ["scratch", "spin", "memory"],
-            "map pin ad": ["pin", "card"],
-            "house ad": ["tile", "bar"],
-            "ad label": ["badge", "line", "info sheet"]
-          }
+          "widgets": [
+            "display ad",
+            "native ad",
+            "interstitial",
+            "video ad",
+            "shoppable ad"
+          ]
         },
         {
           "name": "media",
           "pages": [],
+          "uses": [],
+          "entities": ["listing"],
           "widgets": [
             "image block",
             "gallery block",
             "video block",
             "audio block",
             "model viewer",
-            "panorama",
-            "image map"
+            "hotspot image"
           ],
-          "uses": [],
-          "entities": ["listing"],
           "designs": {
-            "image block": ["plain", "caption", "duo", "trio"],
-            "gallery block": ["lightbox", "mosaic", "strip", "zoom"],
-            "video block": ["player", "playlist", "chapters", "background"],
-            "audio block": ["player", "playlist", "waveform"],
-            "model viewer": ["spin", "full screen", "in your room"],
-            "panorama": ["drag", "tour", "hotspots"],
-            "image map": ["pins", "areas", "steps"]
+            "gallery block": ["mosaic", "strip"],
+            "video block": ["player", "background"]
           }
         },
         {
           "name": "social-proof",
           "pages": [],
-          "widgets": [
-            "testimonials",
-            "rating bar",
-            "press logos",
-            "trust badges",
-            "activity ticker",
-            "customer photos",
-            "counters",
-            "awards"
-          ],
           "uses": [],
           "entities": ["listing", "review", "seller"],
+          "widgets": ["testimonials", "rating bar", "activity ticker"],
           "designs": {
-            "testimonials": ["wall", "single", "video", "quote pairs"],
-            "rating bar": ["stars", "score", "breakdown"],
-            "press logos": ["row", "quotes"],
-            "trust badges": ["row", "cards", "icons"],
-            "activity ticker": ["toast", "line", "list"],
-            "customer photos": ["grid", "wall", "carousel"],
-            "counters": ["row", "cards", "rings"],
-            "awards": ["row", "shelf"]
+            "testimonials": ["wall", "single"]
           }
         },
         {
           "name": "text",
           "pages": [],
+          "uses": [],
+          "entities": [],
           "widgets": [
             "rich text",
             "quote",
             "questions and answers block",
             "steps",
             "text table",
-            "timeline",
-            "contents list",
-            "glossary"
+            "contents list"
           ],
-          "uses": [],
-          "entities": [],
           "designs": {
-            "rich text": ["single column", "two columns", "with side note"],
-            "quote": ["large", "with portrait", "pull quote"],
-            "questions and answers block": [
-              "accordion",
-              "two columns",
-              "with search",
-              "by topic"
-            ],
-            "steps": ["numbered", "path", "tabs", "with images"],
-            "text table": ["plain", "striped", "comparison"],
-            "timeline": ["vertical", "horizontal", "alternating"],
-            "contents list": ["side", "top", "floating"],
-            "glossary": ["list", "cards"]
+            "quote": ["large", "with portrait"],
+            "questions and answers block": ["accordion", "two columns"],
+            "steps": ["numbered", "with images"]
           }
         },
         {
           "name": "calls-to-action",
           "pages": [],
-          "widgets": [
-            "button row",
-            "newsletter",
-            "contact card",
-            "sell your item",
-            "call me back",
-            "download card",
-            "join block"
-          ],
           "uses": [],
           "entities": ["listing", "category"],
-          "designs": {
-            "button row": ["centred", "split", "with note"],
-            "newsletter": ["inline", "pop-up", "side", "with incentive"],
-            "contact card": ["person", "shop", "department"],
-            "sell your item": ["price estimate", "photo first", "simple"],
-            "call me back": ["form", "time picker"],
-            "download card": ["file", "app", "guide"],
-            "join block": ["community", "membership", "waiting list"]
-          }
-        },
-        {
-          "name": "offers",
-          "pages": [],
-          "widgets": [
-            "sale countdown",
-            "coupon card",
-            "flash sale",
-            "bundle offer",
-            "prize wheel",
-            "price drops",
-            "reward progress",
-            "gift finder"
-          ],
-          "uses": [],
-          "entities": ["promotion", "listing"],
-          "designs": {
-            "sale countdown": ["numbers", "flip clock", "bar"],
-            "coupon card": ["code", "tear-off", "scratch"],
-            "flash sale": ["strip", "carousel", "progress"],
-            "bundle offer": ["list", "equation", "builder"],
-            "prize wheel": ["wheel", "slots", "cards"],
-            "price drops": ["list", "grid", "chart"],
-            "reward progress": ["bar", "steps", "ring"],
-            "gift finder": ["quiz", "sliders", "people"]
-          }
-        },
-        {
-          "name": "navigation",
-          "pages": [],
-          "widgets": [
-            "page header",
-            "mega menu",
-            "mobile menu",
-            "tab bar",
-            "footer",
-            "side navigation",
-            "quick links",
-            "page anchors"
-          ],
-          "uses": [],
-          "entities": ["category"],
-          "designs": {
-            "page header": [
-              "centred",
-              "split",
-              "compact",
-              "transparent",
-              "two rows"
-            ],
-            "mega menu": ["columns", "images", "tabs", "promoted"],
-            "mobile menu": ["drill-down", "accordion", "full screen"],
-            "tab bar": ["icons", "labels", "with action"],
-            "footer": ["columns", "minimal", "with newsletter", "with map"],
-            "side navigation": ["tree", "sections", "icons"],
-            "quick links": ["chips", "cards", "icons"],
-            "page anchors": ["bar", "dots"]
-          }
+          "widgets": ["button row", "contact card", "download card"]
         },
         {
           "name": "questionnaires",
           "pages": [],
-          "widgets": [
-            "survey",
-            "quiz",
-            "poll",
-            "enquiry",
-            "request a booking",
-            "rating request"
-          ],
           "uses": [],
           "entities": [],
-          "designs": {
-            "survey": ["one at a time", "grid", "chat"],
-            "quiz": ["images", "sliders", "true or false"],
-            "poll": ["bars", "images", "live"],
-            "enquiry": ["short", "guided", "with files"],
-            "request a booking": ["calendar", "slots", "range"],
-            "rating request": ["stars", "faces", "scale"]
-          }
-        },
-        {
-          "name": "comparisons",
-          "pages": [],
-          "widgets": [
-            "comparison table",
-            "plan table",
-            "versus",
-            "buying guide"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "designs": {
-            "comparison table": [
-              "sticky header",
-              "cards",
-              "differences only",
-              "scorecard"
-            ],
-            "plan table": ["columns", "toggle", "feature list"],
-            "versus": ["split", "radar", "verdict"],
-            "buying guide": ["decision tree", "checklist", "ranges"]
-          }
+          "widgets": ["survey", "poll", "enquiry"]
         },
         {
           "name": "places",
           "pages": [],
-          "widgets": [
-            "store locator",
-            "area map",
-            "route",
-            "delivery area",
-            "branch card"
-          ],
           "uses": [],
           "entities": ["listing"],
-          "designs": {
-            "store locator": ["map and list", "list", "full map"],
-            "area map": ["outline", "heat", "pins"],
-            "route": ["map", "steps"],
-            "delivery area": ["checker", "map"],
-            "branch card": ["hours", "directions", "team"]
-          }
+          "widgets": ["store locator", "branch card"]
         },
         {
           "name": "feeds",
           "pages": [],
-          "widgets": [
-            "activity feed",
-            "article list",
-            "social feed",
-            "mixed feed",
-            "live stream"
-          ],
           "uses": [],
           "entities": ["listing", "guide", "review"],
+          "widgets": ["activity feed", "social feed", "live stream"],
           "designs": {
-            "activity feed": ["list", "grouped", "compact"],
-            "article list": ["cards", "rows", "magazine", "headlines"],
-            "social feed": ["grid", "masonry", "slider"],
-            "mixed feed": ["endless", "sections"],
-            "live stream": ["player and chat", "schedule", "replays"]
+            "social feed": ["grid", "slider"]
           }
         },
         {
           "name": "numbers",
           "pages": [],
-          "widgets": [
-            "figure row",
-            "chart block",
-            "ranking",
-            "progress block",
-            "price ticker"
-          ],
           "uses": [],
           "entities": ["listing", "category"],
+          "widgets": ["figure row", "chart block"],
           "designs": {
-            "figure row": ["plain", "with trend", "with icon"],
-            "chart block": ["line", "bars", "donut", "area"],
-            "ranking": ["table", "podium", "bars"],
-            "progress block": ["bar", "ring", "thermometer"],
-            "price ticker": ["line", "cards", "board"]
-          }
-        },
-        {
-          "name": "tools",
-          "pages": [],
-          "widgets": [
-            "calculator",
-            "product builder",
-            "hotspot image",
-            "room planner",
-            "colour picker block",
-            "reveal game"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "designs": {
-            "calculator": ["sliders", "form", "steps"],
-            "product builder": ["steps", "drag and drop", "live preview"],
-            "hotspot image": ["tooltips", "side panel", "zoom"],
-            "room planner": ["floor", "wall"],
-            "colour picker block": ["swatches", "from a photo", "palette"],
-            "reveal game": ["scratch", "flip", "advent calendar"]
+            "chart block": ["line", "bars", "donut"]
           }
         },
         {
           "name": "shopfronts",
           "pages": [],
+          "uses": [],
+          "entities": ["seller", "listing", "collection"],
           "widgets": [
             "shop header",
             "about the shop",
-            "shop collections",
             "shop policies",
             "shop hours"
           ],
-          "uses": [],
-          "entities": ["seller", "listing", "collection"],
           "designs": {
-            "shop header": ["cover photo", "video", "logo only"],
-            "about the shop": ["story", "facts", "team"],
-            "shop collections": ["tabs", "tiles", "shelves"],
-            "shop policies": ["list", "accordion", "cards"],
-            "shop hours": ["table", "open now", "calendar"]
+            "shop header": ["cover photo", "video", "logo only"]
           }
         },
         {
           "name": "notices",
           "pages": [],
+          "uses": [],
+          "entities": ["listing"],
           "widgets": [
             "not found",
             "maintenance",
             "coming soon",
             "age check",
             "country choice"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "designs": {
-            "not found": ["with search", "with picks", "plain"],
-            "maintenance": ["countdown", "message", "status list"],
-            "coming soon": ["sign-up", "countdown", "teaser"],
-            "age check": ["date", "yes or no", "document"],
-            "country choice": ["list", "map", "suggestion"]
-          }
+          ]
         }
       ],
       "access": "anyone",
@@ -2093,9 +1664,6 @@
           "name": "markets",
           "pages": ["markets", "market settings", "create a market"],
           "widgets": ["market switcher"],
-          "designs": {
-            "market switcher": ["menu", "tiles"]
-          },
           "uses": [],
           "needs": ["configuration", "api", "layout", "widgets"],
           "entities": ["market"]
@@ -2104,9 +1672,6 @@
           "name": "themes",
           "pages": ["theme editor", "theme gallery"],
           "widgets": ["theme preview"],
-          "designs": {
-            "theme preview": ["live page", "palette"]
-          },
           "uses": ["markets"],
           "needs": ["configuration", "theming"],
           "shows": ["markets"],
@@ -2122,10 +1687,6 @@
             "choose a page template"
           ],
           "widgets": ["layout preview", "screen size preview"],
-          "designs": {
-            "layout preview": ["live page", "outline"],
-            "screen size preview": ["beside each other", "one at a time"]
-          },
           "uses": ["markets", "widget-library"],
           "needs": ["configuration", "layout", "widgets", "localization"],
           "shows": ["markets", "widget-library"],
@@ -2135,9 +1696,6 @@
           "name": "widget-library",
           "pages": ["widgets", "widget options"],
           "widgets": ["widget picker"],
-          "designs": {
-            "widget picker": ["list", "tiles"]
-          },
           "uses": ["markets"],
           "needs": ["configuration", "layout", "widgets"],
           "shows": ["markets"],
@@ -2147,9 +1705,6 @@
           "name": "catalog",
           "pages": ["listing types", "attributes", "categories"],
           "widgets": ["attribute preview"],
-          "designs": {
-            "attribute preview": ["everywhere", "form only"]
-          },
           "uses": ["markets"],
           "needs": ["configuration", "catalog"],
           "shows": ["markets"],
@@ -2175,9 +1730,6 @@
           "name": "texts",
           "pages": ["texts", "translations"],
           "widgets": ["missing translations"],
-          "designs": {
-            "missing translations": ["list", "count"]
-          },
           "uses": ["markets"],
           "needs": ["configuration"],
           "shows": ["markets"],
@@ -2243,9 +1795,6 @@
           "name": "publishing",
           "pages": ["changes", "publish"],
           "widgets": ["unpublished changes"],
-          "designs": {
-            "unpublished changes": ["list", "count"]
-          },
           "uses": ["markets"],
           "needs": ["configuration"],
           "shows": ["markets"],
@@ -2274,9 +1823,6 @@
           "name": "modules",
           "pages": ["modules", "module settings"],
           "widgets": ["module status"],
-          "designs": {
-            "module status": ["list", "count"]
-          },
           "uses": ["markets"],
           "needs": ["configuration"],
           "shows": ["markets"],
@@ -2304,9 +1850,6 @@
           "name": "presets",
           "pages": ["presets", "preset editor"],
           "widgets": ["preset preview"],
-          "designs": {
-            "preset preview": ["live page", "summary"]
-          },
           "uses": ["themes", "layouts", "interactions"],
           "needs": ["configuration", "theming"],
           "shows": ["markets"],
@@ -2316,9 +1859,6 @@
           "name": "interactions",
           "pages": ["interaction settings"],
           "widgets": ["interaction preview"],
-          "designs": {
-            "interaction preview": ["live page", "summary"]
-          },
           "uses": ["markets"],
           "needs": ["configuration"],
           "shows": ["markets"],
@@ -2613,16 +2153,19 @@
     },
     {
       "name": "address",
-      "uses": []
+      "uses": [],
+      "labelOnly": true
     },
     {
       "name": "price",
       "uses": [],
-      "libraries": ["model", "ui", "testing"]
+      "libraries": ["model", "ui", "testing"],
+      "labelOnly": true
     },
     {
       "name": "metric",
-      "uses": []
+      "uses": [],
+      "views": ["row", "tile"]
     },
     {
       "name": "media-asset",
@@ -2634,11 +2177,13 @@
     },
     {
       "name": "market",
-      "uses": ["client"]
+      "uses": ["client"],
+      "views": ["header", "summary", "tile"]
     },
     {
       "name": "category",
-      "uses": ["market"]
+      "uses": ["market"],
+      "views": ["row", "tile"]
     },
     {
       "name": "seller",
@@ -2648,45 +2193,33 @@
       "name": "listing",
       "uses": ["category", "price", "seller", "media-asset"],
       "views": [
-        "overlay card",
-        "horizontal card",
+        "row",
+        "tile",
         "minimal card",
-        "detailed card",
-        "price-first card",
-        "seller-first card",
-        "video card",
-        "swipeable card",
-        "auction card",
-        "rental card",
-        "job card",
-        "ticket card",
-        "service card",
-        "property card",
-        "vehicle card",
-        "grocery card",
-        "deal card",
-        "sold card",
-        "sponsored card",
-        "digital card",
+        "overlay card",
         "comparison card",
-        "map pin"
+        "sponsored card"
       ]
     },
     {
       "name": "collection",
-      "uses": ["listing"]
+      "uses": ["listing"],
+      "views": ["row", "tile"]
     },
     {
       "name": "guide",
-      "uses": ["media-asset"]
+      "uses": ["media-asset"],
+      "views": ["row", "tile"]
     },
     {
       "name": "review",
-      "uses": ["user", "media-asset"]
+      "uses": ["user", "media-asset"],
+      "views": ["row"]
     },
     {
       "name": "question",
-      "uses": ["user"]
+      "uses": ["user"],
+      "views": ["row"]
     },
     {
       "name": "booking",
@@ -2694,7 +2227,8 @@
     },
     {
       "name": "offer",
-      "uses": ["listing", "user", "price"]
+      "uses": ["listing", "user", "price"],
+      "views": ["tile"]
     },
     {
       "name": "bid",
@@ -2702,7 +2236,8 @@
     },
     {
       "name": "order",
-      "uses": ["listing", "user", "address", "price"]
+      "uses": ["listing", "user", "address", "price"],
+      "views": ["tile"]
     },
     {
       "name": "shipment",
@@ -3454,12 +2989,6 @@
     },
     {
       "via": "widget",
-      "name": "display banner",
-      "from": "advertising/display",
-      "to": "discovery/landing"
-    },
-    {
-      "via": "widget",
       "name": "similar listings",
       "from": "discovery/recommendations",
       "to": "listing/details"
@@ -3802,39 +3331,21 @@
     },
     {
       "via": "widget",
-      "name": "leaderboard",
+      "name": "display ad",
       "from": "blocks/ads",
       "to": "discovery/landing"
     },
     {
       "via": "widget",
-      "name": "native card",
+      "name": "native ad",
       "from": "blocks/ads",
       "to": "search/results"
-    },
-    {
-      "via": "widget",
-      "name": "search ad",
-      "from": "blocks/ads",
-      "to": "search/results"
-    },
-    {
-      "via": "widget",
-      "name": "reminder ad",
-      "from": "blocks/ads",
-      "to": "purchase/bag"
     },
     {
       "via": "widget",
       "name": "listing carousel",
-      "from": "blocks/carousels",
+      "from": "blocks/listings",
       "to": "discovery/landing"
-    },
-    {
-      "via": "widget",
-      "name": "bundle offer",
-      "from": "blocks/offers",
-      "to": "listing/details"
     },
     {
       "via": "widget",
@@ -4030,7 +3541,6 @@
     }
   ],
   "designs": {
-    "default": ["full", "compact"],
     "extras": ["skeleton", "settings"]
   },
   "fields": {
@@ -4045,15 +3555,10 @@
     ],
     "types": [
       "text",
-      "long text",
       "number",
       "measurement",
       "dimensions",
-      "weight",
-      "volume",
       "price",
-      "price range",
-      "percentage",
       "yes or no",
       "single choice",
       "multiple choice",
@@ -4063,14 +3568,14 @@
       "date range",
       "time",
       "duration",
-      "opening hours",
-      "year",
+      "schedule",
+      "number range",
       "rating",
       "grade",
       "country",
+      "language",
       "place",
       "address",
-      "distance",
       "phone number",
       "email address",
       "link",
@@ -4078,37 +3583,14 @@
       "image",
       "video",
       "audio",
-      "model file",
       "certificate",
-      "person",
-      "company",
-      "brand",
-      "serial number",
+      "person or company",
       "barcode",
-      "language",
-      "age range",
-      "energy class",
-      "material mix",
-      "nutrition table",
-      "tags",
-      "quantity",
-      "unit price",
-      "schedule",
-      "recurring price",
-      "coordinates"
+      "composition",
+      "table"
     ]
   },
-  "entityViews": [
-    "card",
-    "row",
-    "tile",
-    "label",
-    "hover card",
-    "picker",
-    "header",
-    "summary",
-    "skeleton"
-  ],
+  "entityViews": ["card", "label", "skeleton"],
   "pageParts": {
     "list": ["page", "filter bar", "row", "card", "bulk actions"],
     "form": ["page"],

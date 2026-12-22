@@ -36,44 +36,44 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 | Piece                                                       | Part of              | Domains |   Pages | Widgets | Libraries | Components |
 | ----------------------------------------------------------- | -------------------- | ------: | ------: | ------: | --------: | ---------: |
-| [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      22 |        78 |        254 |
-| [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        245 |
-| [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        303 |
-| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      27 |        95 |        292 |
-| [`orders`](#orders)                                         | Buying               |      12 |      23 |      14 |        85 |        214 |
-| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        276 |
-| [`insights`](#insights)                                     | Selling              |      13 |      22 |      19 |        93 |        290 |
-| [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |         97 |
-| [`advertising`](#advertising)                               | Selling              |       7 |      11 |       7 |        45 |        109 |
-| [`services`](#services)                                     | For everyone         |       8 |      18 |       9 |        59 |        150 |
-| [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |        213 |
-| [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        166 |
-| [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |         96 |
-| [`blocks`](#blocks)                                         | For everyone         |      19 |       0 |     131 |       188 |        736 |
-| [`product`](#product)                                       | For everyone         |      25 |      31 |      91 |       217 |        839 |
-| [`studio`](#studio)                                         | Running a market     |      23 |      54 |      17 |       163 |        349 |
-| [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |        261 |
-| [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |        92 |        228 |
-| [`platform`](#platform)                                     | Running the platform |       8 |      17 |       8 |        57 |        153 |
-| [Entities](connections.md#entities)                         |                      |      31 |         |         |       153 |        301 |
+| [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      20 |        76 |        187 |
+| [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        168 |
+| [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        212 |
+| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      27 |        95 |        202 |
+| [`orders`](#orders)                                         | Buying               |      12 |      23 |      14 |        85 |        158 |
+| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        204 |
+| [`insights`](#insights)                                     | Selling              |      13 |      22 |      19 |        93 |        214 |
+| [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |         81 |
+| [`advertising`](#advertising)                               | Selling              |       6 |      11 |       6 |        41 |         77 |
+| [`services`](#services)                                     | For everyone         |       8 |      18 |       9 |        59 |        114 |
+| [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |        153 |
+| [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        123 |
+| [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |         79 |
+| [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      57 |       102 |        240 |
+| [`product`](#product)                                       | For everyone         |      25 |      31 |      91 |       217 |        504 |
+| [`studio`](#studio)                                         | Running a market     |      23 |      54 |      17 |       163 |        314 |
+| [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |        209 |
+| [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |        92 |        200 |
+| [`platform`](#platform)                                     | Running the platform |       8 |      17 |       8 |        57 |        121 |
+| [Entities](connections.md#entities)                         |                      |      31 |         |         |       153 |        110 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        92 |            |
 | [Core](core.md)                                             |                      |      34 |         |         |       113 |        107 |
-| [Fields](components.md#fields)                              |                      |      52 |         |         |        52 |        364 |
+| [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        81 |        243 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **372** | **395** | **477** | **2,348** |  **6,424** |
+| **Total**                                                   |                      | **349** | **395** | **400** | **2,238** |  **4,396** |
 
-These libraries import each other 26,363 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 24,193 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
 | `feature`     |       395 | A page, opened by a route                                  |
-| `widget`      |       477 | A self-contained piece that a layout can place on any page |
-| `ui`          |       493 | Presentational components                                  |
-| `data-access` |       292 | State and API calls                                        |
-| `testing`     |       284 | Fakes and sample data for the tests of other libraries     |
+| `widget`      |       400 | A self-contained piece that a layout can place on any page |
+| `ui`          |       470 | Presentational components                                  |
+| `data-access` |       287 | State and API calls                                        |
+| `testing`     |       279 | Fakes and sample data for the tests of other libraries     |
 | `shell`       |       202 | A domain's routes                                          |
 | `util`        |        77 | Types and plain functions                                  |
 | `source`      |        92 | Fulfils one contract for one outside system, on the server |
@@ -109,7 +109,7 @@ flowchart LR
   discovery(["<b>discovery</b>"])
   discovery --- discovery_landing["<b>landing</b>"]
   discovery_landing --- discovery_landing_pages["landing"]:::pages
-  discovery_landing_pages --- discovery_landing_widgets["hero<br/>banner<br/>trust strip<br/>market highlights<br/>newsletter signup"]:::widgets
+  discovery_landing_pages --- discovery_landing_widgets["trust strip<br/>market highlights<br/>newsletter signup"]:::widgets
   discovery --- discovery_categories["<b>categories</b>"]
   discovery_categories --- discovery_categories_pages["category index<br/>category"]:::pages
   discovery_categories_pages --- discovery_categories_widgets["category menu<br/>category grid<br/>breadcrumbs"]:::widgets
@@ -489,8 +489,6 @@ flowchart LR
   advertising --- advertising_reports["<b>reports</b>"]
   advertising_reports --- advertising_reports_pages["ad report<br/>report builder"]:::pages
   advertising_reports_pages --- advertising_reports_widgets["ad performance"]:::widgets
-  advertising --- advertising_display["<b>display</b>"]
-  advertising_display --- advertising_display_widgets["display banner"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
@@ -647,7 +645,7 @@ Solid boxes are pages, dashed ones are widgets.
 
 ## Blocks
 
-Fill any page with ready-made sections. 19 domains and 131 widgets, listed in [Components](components.md#blocks).
+Fill any page with ready-made sections. 15 domains and 57 widgets, listed in [Components](components.md#blocks).
 
 ## Product
 
