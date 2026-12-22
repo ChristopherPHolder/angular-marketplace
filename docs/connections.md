@@ -123,84 +123,104 @@ flowchart LR
   lot --> auction-sale
   lot --> listing
   bidder --> auction-sale
+  marketing-campaign --> segment
+  workflow-run --> workflow
+  course-progress --> course
+  venue-event --> venue
+  ticket --> venue-event
 ```
 
 The chart leaves out `user`, `price`, `address`, `media-asset`, which many others use, and entities with no other links.
 
-| Entity              | Used by                                                                                                                                                  |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `user`              | search, selling, insights, account, communication, community, fleet, customers, compliance, staff, saleroom, studio, analytics, operations               |
-| `address`           | search, listing, purchase, orders, account                                                                                                               |
-| `price`             | discovery, search, listing, purchase, selling, insights, earnings, business, studio                                                                      |
-| `metric`            | insights, fleet, stores, purchasing, finance, business, analytics                                                                                        |
-| `media-asset`       | search, listing, selling, advertising, account, community, product-data, studio                                                                          |
-| `client`            | platform                                                                                                                                                 |
-| `market`            | studio, analytics, operations, platform                                                                                                                  |
-| `category`          | discovery, search, selling, insights, blocks, studio, analytics                                                                                          |
-| `seller`            | discovery, listing, selling, blocks, analytics, operations                                                                                               |
-| `listing`           | discovery, search, listing, purchase, selling, insights, advertising, services, blocks, product, stores, business, repairs, saleroom, studio, operations |
-| `collection`        | discovery, selling, blocks, business                                                                                                                     |
-| `guide`             | discovery, communication, community, blocks, studio                                                                                                      |
-| `review`            | listing, selling, blocks                                                                                                                                 |
-| `question`          | listing, community                                                                                                                                       |
-| `booking`           | listing, purchase, services, product, stores                                                                                                             |
-| `offer`             | purchase, selling, saleroom                                                                                                                              |
-| `bid`               | purchase, saleroom                                                                                                                                       |
-| `order`             | purchase, orders, selling, insights, account, warehouse, stores, customers, business, analytics, operations                                              |
-| `shipment`          | orders, selling, warehouse, fleet, operations                                                                                                            |
-| `payment`           | purchase, orders, earnings, stores, operations                                                                                                           |
-| `payout`            | earnings, operations                                                                                                                                     |
-| `invoice`           | orders, earnings, purchasing, finance, saleroom, platform                                                                                                |
-| `claim`             | orders, selling, warehouse, stores, analytics, operations                                                                                                |
-| `promotion`         | discovery, purchase, selling, account, blocks, customers                                                                                                 |
-| `campaign`          | insights, advertising, blocks                                                                                                                            |
-| `conversation`      | search, communication, community, customers, operations                                                                                                  |
-| `notification`      | search, insights, account, communication, studio                                                                                                         |
-| `abuse-report`      | communication, operations                                                                                                                                |
-| `case`              | communication, purchasing, compliance, operations                                                                                                        |
-| `source-connection` | product-data, studio, platform                                                                                                                           |
-| `quote`             | services, product, repairs                                                                                                                               |
-| `task`              | warehouse, fleet, purchasing, product-data, customers, finance, compliance, staff, repairs                                                               |
-| `document`          | purchasing, customers, finance, compliance, staff                                                                                                        |
-| `company`           | customers, business                                                                                                                                      |
-| `budget`            | finance, business                                                                                                                                        |
-| `item`              | product-data, compliance                                                                                                                                 |
-| `segment`           | customers                                                                                                                                                |
-| `supplier`          | purchasing, finance                                                                                                                                      |
-| `supplier-price`    | purchasing                                                                                                                                               |
-| `purchase-order`    | warehouse, purchasing                                                                                                                                    |
-| `storage-place`     | warehouse                                                                                                                                                |
-| `stock-item`        | warehouse, stores, purchasing, repairs                                                                                                                   |
-| `stock-movement`    | warehouse                                                                                                                                                |
-| `vehicle`           | fleet                                                                                                                                                    |
-| `route`             | fleet                                                                                                                                                    |
-| `delivery-area`     | fleet                                                                                                                                                    |
-| `store`             | stores                                                                                                                                                   |
-| `till`              | stores                                                                                                                                                   |
-| `shift`             | fleet, staff                                                                                                                                             |
-| `time-entry`        | staff                                                                                                                                                    |
-| `absence`           | staff                                                                                                                                                    |
-| `training`          | staff                                                                                                                                                    |
-| `ledger-account`    | finance                                                                                                                                                  |
-| `ledger-entry`      | finance                                                                                                                                                  |
-| `bank-transaction`  | finance                                                                                                                                                  |
-| `requisition`       | business                                                                                                                                                 |
-| `recall`            | compliance                                                                                                                                               |
-| `repair`            | repairs                                                                                                                                                  |
-| `auction-sale`      | saleroom                                                                                                                                                 |
-| `consignment`       | saleroom                                                                                                                                                 |
-| `lot`               | saleroom                                                                                                                                                 |
-| `bidder`            | saleroom                                                                                                                                                 |
+| Entity               | Used by                                                                                                                                                                                                |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `user`               | search, selling, insights, account, communication, community, fleet, customers, compliance, staff, saleroom, marketing, company-site, learning, documents, live, venues, studio, analytics, operations |
+| `address`            | search, listing, purchase, orders, account                                                                                                                                                             |
+| `price`              | discovery, search, listing, purchase, selling, insights, earnings, business, company-site, venues, studio                                                                                              |
+| `metric`             | insights, fleet, stores, purchasing, finance, business, company-site, live, analytics                                                                                                                  |
+| `media-asset`        | search, listing, selling, advertising, account, community, product-data, content, marketing, company-site, learning                                                                                    |
+| `client`             | platform                                                                                                                                                                                               |
+| `market`             | studio, analytics, operations, platform                                                                                                                                                                |
+| `category`           | discovery, search, selling, insights, blocks, studio, analytics                                                                                                                                        |
+| `seller`             | discovery, listing, selling, blocks, analytics, operations                                                                                                                                             |
+| `listing`            | discovery, search, listing, purchase, selling, insights, advertising, services, blocks, product, stores, business, repairs, saleroom, marketing, developers, live, studio, operations                  |
+| `collection`         | discovery, selling, blocks, business                                                                                                                                                                   |
+| `guide`              | discovery, communication, community, blocks                                                                                                                                                            |
+| `review`             | listing, selling, blocks                                                                                                                                                                               |
+| `question`           | listing, community, live                                                                                                                                                                               |
+| `booking`            | listing, purchase, services, product, stores, company-site, learning                                                                                                                                   |
+| `offer`              | purchase, selling, saleroom                                                                                                                                                                            |
+| `bid`                | purchase, saleroom                                                                                                                                                                                     |
+| `order`              | purchase, orders, selling, insights, account, warehouse, stores, customers, business, analytics, operations                                                                                            |
+| `shipment`           | orders, selling, warehouse, fleet, operations                                                                                                                                                          |
+| `payment`            | purchase, orders, earnings, stores, venues, operations                                                                                                                                                 |
+| `payout`             | earnings, operations                                                                                                                                                                                   |
+| `invoice`            | orders, earnings, purchasing, finance, saleroom, platform                                                                                                                                              |
+| `claim`              | orders, selling, warehouse, stores, analytics, operations                                                                                                                                              |
+| `promotion`          | discovery, purchase, selling, account, blocks, customers, marketing                                                                                                                                    |
+| `campaign`           | insights, advertising, blocks                                                                                                                                                                          |
+| `conversation`       | search, communication, community, customers, documents, operations                                                                                                                                     |
+| `notification`       | search, insights, account, communication, studio                                                                                                                                                       |
+| `abuse-report`       | communication, live, operations                                                                                                                                                                        |
+| `case`               | communication, purchasing, compliance, operations                                                                                                                                                      |
+| `source-connection`  | product-data, marketing, automation, studio, platform                                                                                                                                                  |
+| `quote`              | services, product, repairs                                                                                                                                                                             |
+| `task`               | warehouse, fleet, purchasing, product-data, customers, finance, compliance, staff, repairs, content, automation, venues                                                                                |
+| `document`           | purchasing, customers, finance, compliance, staff, content, company-site, documents                                                                                                                    |
+| `company`            | customers, business, documents, venues                                                                                                                                                                 |
+| `budget`             | finance, business                                                                                                                                                                                      |
+| `item`               | product-data, compliance, marketing                                                                                                                                                                    |
+| `segment`            | customers, marketing                                                                                                                                                                                   |
+| `supplier`           | purchasing, finance                                                                                                                                                                                    |
+| `supplier-price`     | purchasing                                                                                                                                                                                             |
+| `purchase-order`     | warehouse, purchasing                                                                                                                                                                                  |
+| `storage-place`      | warehouse                                                                                                                                                                                              |
+| `stock-item`         | warehouse, stores, purchasing, repairs                                                                                                                                                                 |
+| `stock-movement`     | warehouse                                                                                                                                                                                              |
+| `vehicle`            | fleet                                                                                                                                                                                                  |
+| `route`              | fleet                                                                                                                                                                                                  |
+| `delivery-area`      | fleet                                                                                                                                                                                                  |
+| `store`              | stores, company-site                                                                                                                                                                                   |
+| `till`               | stores                                                                                                                                                                                                 |
+| `shift`              | fleet, staff, venues                                                                                                                                                                                   |
+| `time-entry`         | staff                                                                                                                                                                                                  |
+| `absence`            | staff                                                                                                                                                                                                  |
+| `training`           | staff                                                                                                                                                                                                  |
+| `ledger-account`     | finance                                                                                                                                                                                                |
+| `ledger-entry`       | finance                                                                                                                                                                                                |
+| `bank-transaction`   | finance                                                                                                                                                                                                |
+| `requisition`        | business                                                                                                                                                                                               |
+| `recall`             | compliance                                                                                                                                                                                             |
+| `repair`             | repairs                                                                                                                                                                                                |
+| `auction-sale`       | saleroom                                                                                                                                                                                               |
+| `consignment`        | saleroom                                                                                                                                                                                               |
+| `lot`                | saleroom                                                                                                                                                                                               |
+| `bidder`             | saleroom                                                                                                                                                                                               |
+| `article`            | content, marketing, company-site, developers                                                                                                                                                           |
+| `message-template`   | content, marketing                                                                                                                                                                                     |
+| `form`               | content                                                                                                                                                                                                |
+| `marketing-campaign` | marketing                                                                                                                                                                                              |
+| `partner`            | marketing, company-site                                                                                                                                                                                |
+| `job`                | company-site                                                                                                                                                                                           |
+| `app`                | developers                                                                                                                                                                                             |
+| `workflow`           | automation                                                                                                                                                                                             |
+| `workflow-run`       | automation                                                                                                                                                                                             |
+| `course`             | learning                                                                                                                                                                                               |
+| `course-progress`    | learning                                                                                                                                                                                               |
+| `live-show`          | live                                                                                                                                                                                                   |
+| `venue`              | venues                                                                                                                                                                                                 |
+| `venue-event`        | venues                                                                                                                                                                                                 |
+| `ticket`             | venues                                                                                                                                                                                                 |
 
 ## What a change reaches
 
-How many of the 3,183 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 4,003 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,454 |
-| `core/session/data-access`              |          1,333 |
-| `entities/listing/ui`                   |            869 |
+| `core/api/data-access`                  |          1,916 |
+| `core/session/data-access`              |          1,795 |
+| `entities/listing/ui`                   |            913 |
 | `core/reporting/ui`                     |            101 |
 | `entities/order/data-access`            |            272 |
 | `purchase/bag/data-access`              |              7 |
@@ -264,6 +284,10 @@ How many of the 3,183 libraries depend on these, directly or through others. The
 | live sale           | `saleroom/live`                | `purchase/auctions`      |
 | next stop           | `fleet/my-tour`                | `orders/delivery`        |
 | my next shift       | `staff/today`                  | `account/profile`        |
+| live now            | `live/home`                    | `discovery/landing`      |
+| running contest     | `marketing/contests`           | `discovery/landing`      |
+| continue learning   | `learning/home`                | `selling/overview`       |
+| papers to sign      | `documents/home`               | `account/profile`        |
 
 ### Actions
 
@@ -312,6 +336,9 @@ How many of the 3,183 libraries depend on these, directly or through others. The
 | task.start         | `compliance/audits`       | `staff/tasks`                 |
 | quote.start        | `listing/details`         | `product/requests`            |
 | requisition.start  | `product/requests`        | `business/requisitions`       |
+| bag.add            | `live/room`               | `purchase/bag`                |
+| media.pick         | `marketing/campaigns`     | `content/media`               |
+| sign.start         | `purchase/contracts`      | `documents/signing`           |
 
 ### Topics
 
@@ -376,5 +403,18 @@ How many of the 3,183 libraries depend on these, directly or through others. The
 | lot.sold                 | `saleroom/live`                 | `saleroom/settlement`           |
 | sale.settled             | `saleroom/settlement`           | `finance/receivables`           |
 | goodwill.offered         | `customers/goodwill`            | `communication/inbox`           |
+| article.published        | `content/articles`              | `communication/inbox`           |
+| content.approved         | `content/approvals`             | `content/articles`              |
+| form.answered            | `content/forms`                 | `automation/workflows`          |
+| campaign.started         | `marketing/campaigns`           | `discovery/deals`               |
+| contest.won              | `marketing/contests`            | `communication/inbox`           |
+| application.received     | `company-site/careers`          | `company-site/applications`     |
+| webhook.failed           | `developers/webhooks`           | `communication/inbox`           |
+| approval.requested       | `automation/approvals`          | `communication/inbox`           |
+| order.placed             | `purchase/checkout`             | `automation/workflows`          |
+| course.finished          | `learning/exams`                | `learning/certificates`         |
+| document.signed          | `documents/signing`             | `documents/contracts`           |
+| show.started             | `live/control-room`             | `communication/inbox`           |
+| order.placed             | `purchase/checkout`             | `venues/entry`                  |
 
 These are examples to build against, not a limit. Layouts can place any widget anywhere.
