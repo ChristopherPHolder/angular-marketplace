@@ -1157,7 +1157,6 @@ export const blocks: Blocks = {
       label: 'Market settings',
       module: 'studio/markets',
       path: 'studio/markets/market-settings',
-      about: 'markets',
       kind: 'workspace',
       isForStaff: true,
     },
