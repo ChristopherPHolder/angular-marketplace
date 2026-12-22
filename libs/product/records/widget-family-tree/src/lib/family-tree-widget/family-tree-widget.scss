@@ -1,0 +1,139 @@
+/* Narrow: a list that moves in with every generation. */
+.tree {
+  overflow-x: auto;
+}
+
+ul {
+  margin: 0;
+  padding: 0 0 0 calc(var(--space) * 5);
+  list-style: none;
+}
+
+li {
+  position: relative;
+  padding-block-start: calc(var(--space) * 2);
+}
+
+li::before {
+  content: '';
+  position: absolute;
+  inset-block: 0 auto;
+  inset-inline-start: calc(var(--space) * -3);
+  inline-size: calc(var(--space) * 3);
+  block-size: calc(var(--space) * 2 + 1.25rem);
+  border: 1px solid var(--color-border);
+  border-block-start: 0;
+  border-inline-end: 0;
+}
+
+.root,
+li > button {
+  display: inline-grid;
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.root {
+  border-color: var(--color-primary);
+  font-weight: 600;
+}
+
+li > button {
+  cursor: pointer;
+}
+
+li > button[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.repeated {
+  border-inline-start: 4px solid var(--color-warning);
+}
+
+small,
+dt,
+.about p {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.about {
+  margin-block: calc(var(--space) * 3);
+}
+
+h3 {
+  margin: 0;
+  font: 600 1.125rem var(--font-heading);
+}
+
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2) calc(var(--space) * 6);
+  margin-block-start: var(--space);
+}
+
+/* Wide: from left to right, with everybody's parents beside them. */
+@container (width > 44rem) {
+  .tree,
+  li {
+    display: flex;
+    align-items: center;
+  }
+
+  .tree ul {
+    padding-inline-start: calc(var(--space) * 8);
+  }
+
+  li {
+    padding-block: var(--space);
+  }
+
+  li::before {
+    inset-block: 50% auto;
+    inset-inline-start: calc(var(--space) * -4);
+    inline-size: calc(var(--space) * 4);
+    block-size: 0;
+    border-block-start: 0;
+    border-inline-start: 0;
+  }
+
+  /* The line that brings the parents of somebody together. */
+  li:not(:only-child)::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--space) * -4);
+    border-inline-start: 1px solid var(--color-border);
+  }
+
+  li:first-child::after {
+    inset-block-start: 50%;
+  }
+
+  li:last-child::after {
+    inset-block-end: 50%;
+  }
+
+  ul::before {
+    content: '';
+  }
+
+  .root,
+  li > button {
+    flex: none;
+    max-inline-size: 14rem;
+  }
+}
