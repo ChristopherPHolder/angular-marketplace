@@ -73,6 +73,24 @@ describe(BreakdownTable, () => {
   });
 });
 
+describe('a ranking', () => {
+  it('leaves out shares of numbers that don’t add up', async () => {
+    TestBed.createComponent(BreakdownTable, {
+      bindings: [
+        inputBinding('label', () => 'Best rated'),
+        inputBinding('partLabel', () => 'Seller'),
+        inputBinding('valueLabel', () => 'Rating'),
+        inputBinding('parts', () => [{ label: 'Harbour Lights', value: 4.8 }]),
+        inputBinding('hideShares', () => true),
+      ],
+    });
+
+    await screen.findByRole('columnheader', { name: 'Rating' });
+    expect(screen.getAllByRole('columnheader')).toHaveLength(2);
+    expect(screen.getAllByRole('cell')).toHaveLength(1);
+  });
+});
+
 describe(DateRangePicker, () => {
   it('fills in the dates of a preset', async () => {
     const { range } = mountPicker();
