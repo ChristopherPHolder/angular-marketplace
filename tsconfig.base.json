@@ -15,6 +15,36 @@
     "skipDefaultLibCheck": true,
     "strict": true,
     "paths": {
+      "@marketplace/blocks/banners/data-access": [
+        "./libs/blocks/banners/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/testing": [
+        "./libs/blocks/banners/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/ui": [
+        "./libs/blocks/banners/ui/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-announcement-strip": [
+        "./libs/blocks/banners/widget-announcement-strip/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-app-download": [
+        "./libs/blocks/banners/widget-app-download/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-category-banner": [
+        "./libs/blocks/banners/widget-category-banner/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-image-banner": [
+        "./libs/blocks/banners/widget-image-banner/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-promo-tile": [
+        "./libs/blocks/banners/widget-promo-tile/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-sign-in-nudge": [
+        "./libs/blocks/banners/widget-sign-in-nudge/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-sticky-banner": [
+        "./libs/blocks/banners/widget-sticky-banner/src/index.ts"
+      ],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"
       ],

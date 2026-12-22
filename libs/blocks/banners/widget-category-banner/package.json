@@ -1,0 +1,24 @@
+{
+  "name": "@marketplace/blocks/banners/widget-category-banner",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/blocks/banners/data-access": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/forms/ui": "0.0.1",
+    "@marketplace/core/forms/util": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/media/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/empty-state": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/entities/category/model": "0.0.1",
+    "@marketplace/entities/category/ui": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1",
+    "@marketplace/entities/listing/ui": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

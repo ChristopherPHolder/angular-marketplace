@@ -1,0 +1,84 @@
+.block {
+  display: grid;
+  gap: calc(var(--space) * 8);
+  overflow: hidden;
+  padding: calc(var(--space) * 8) calc(var(--space) * 6) 0;
+  border-radius: calc(var(--radius) * 2);
+  background: linear-gradient(
+    160deg,
+    var(--color-primary),
+    color-mix(in oklab, var(--color-primary), var(--color-text) 45%)
+  );
+  color: var(--color-on-primary);
+  --heading-size: clamp(1.75rem, 1rem + 3cqi, 2.75rem);
+}
+.words {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: calc(var(--space) * 6);
+}
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+}
+.stores a:first-child {
+  background: var(--color-text);
+  color: var(--color-background);
+}
+.phone {
+  justify-self: center;
+  box-sizing: border-box;
+  inline-size: 15rem;
+  block-size: 19rem;
+  padding: calc(var(--space) * 2.5) calc(var(--space) * 2.5) 0;
+  border-radius: 2rem 2rem 0 0;
+  background: var(--color-text);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--color-on-primary) 45%, transparent),
+    var(--shadow);
+}
+.screen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: calc(var(--space) * 2.5);
+  block-size: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: calc(var(--space) * 3);
+  border-radius: 1.4rem 1.4rem 0 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 600 0.75rem / 1.6 var(--font-body);
+}
+.bar {
+  grid-column: 1 / -1;
+  justify-self: center;
+  inline-size: 4rem;
+  block-size: calc(var(--space) * 3);
+  margin-block-end: calc(var(--space) * 2);
+  border-radius: 99px;
+  background: var(--color-text);
+}
+.card {
+  display: grid;
+}
+.card core-media-image {
+  border-radius: var(--radius);
+}
+@container (width >= 40rem) {
+  .block {
+    grid-template-columns: 1fr auto;
+    padding: calc(var(--space) * 10) calc(var(--space) * 16) 0
+      calc(var(--space) * 12);
+  }
+  .words {
+    padding-block-end: calc(var(--space) * 10);
+  }
+  .phone {
+    rotate: 5deg;
+    translate: 0 calc(var(--space) * 4);
+  }
+}

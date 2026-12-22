@@ -28,4 +28,19 @@ export const widgets: readonly WidgetDefinition[] = [
     },
     () => import('./widgets/listing').then((m) => m.loads),
   ),
+  ...widgetsOf(
+    'blocks',
+    {
+      banners: [
+        'announcement-strip',
+        'image-banner',
+        'promo-tile',
+        'sticky-banner',
+        'category-banner',
+        'app-download',
+        'sign-in-nudge',
+      ],
+    },
+    () => import('./widgets/blocks').then((m) => m.loads),
+  ),
 ];

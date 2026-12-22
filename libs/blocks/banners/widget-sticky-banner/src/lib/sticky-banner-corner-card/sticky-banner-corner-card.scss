@@ -1,0 +1,97 @@
+.card {
+  position: fixed;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  inset: auto calc(var(--space) * 4)
+    calc(
+      calc(
+          var(--frame-bottom, 0px) +
+            var(--frame-safe-bottom, env(safe-area-inset-bottom))
+        ) +
+        calc(var(--space) * 4)
+    )
+    auto;
+  inline-size: min(19rem, calc(100vw - calc(var(--space) * 8)));
+  overflow: hidden;
+  padding: 0;
+  border-radius: calc(var(--radius) * 2);
+  background: var(--color-surface);
+  box-shadow:
+    var(--shadow),
+    0 12px 32px color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: calc(var(--space) * 6) calc(var(--space) * 2) calc(var(--space) * 5)
+    calc(var(--space) * 5);
+  background:
+    radial-gradient(
+      circle at 85% 120%,
+      color-mix(in srgb, var(--color-on-primary) 28%, transparent) 0 30%,
+      transparent 31%
+    ),
+    var(--color-primary);
+  color: var(--color-on-primary);
+}
+strong {
+  font: 800 1.75rem / 1.05 var(--font-heading);
+}
+.top .close {
+  margin-block-start: calc(var(--space) * -3);
+}
+.rest {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 4) calc(var(--space) * 5) calc(var(--space) * 5);
+}
+p {
+  margin: 0;
+  font-weight: 600;
+}
+.close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.close:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .close:hover {
+    background: color-mix(in srgb, currentcolor 15%, transparent);
+  }
+}
+@media (pointer: coarse) {
+  .close {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [blocksFloating] {
+    transition:
+      translate calc(var(--motion) * 2),
+      opacity calc(var(--motion) * 2);
+  }
+  @starting-style {
+    [blocksFloating]:popover-open {
+      translate: 0 calc(var(--space) * 8);
+      opacity: 0;
+    }
+  }
+}
