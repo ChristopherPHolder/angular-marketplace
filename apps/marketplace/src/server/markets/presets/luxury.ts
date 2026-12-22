@@ -1,9 +1,9 @@
 import { Preset } from '../market-definition';
 import { DETAILS, LANDING, RESULTS, section } from '../page-parts';
 
-/** Full-screen pictures, slow movement. */
 export const luxury: Preset = {
   name: 'luxury',
+  about: 'Full-screen pictures, slow movement.',
   configuration: {
     frame: 'immersive',
     theme: { motion: '600ms' },

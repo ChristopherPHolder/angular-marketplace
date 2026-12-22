@@ -1,9 +1,9 @@
 import { Preset } from '../market-definition';
 import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
 
-/** Many listings, tables, quick filters. */
 export const denseMarketplace: Preset = {
   name: 'dense marketplace',
+  about: 'Many listings, tables, quick filters.',
   configuration: {
     frame: 'header-and-footer',
     pages: {

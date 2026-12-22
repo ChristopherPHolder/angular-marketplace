@@ -37,7 +37,7 @@ export async function createTestServer(options: TestServerOptions = {}) {
   const app = createServer({
     markets: ['sneakers', 'homes'].map((market) => ({
       description: `Made up ${market}`,
-      preset: { name: 'clean shop', configuration: {} },
+      preset: { name: 'clean shop', about: '', configuration: {} },
       configuration: {
         market,
         name: market,

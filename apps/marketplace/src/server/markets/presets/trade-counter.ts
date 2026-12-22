@@ -1,9 +1,9 @@
 import { Preset } from '../market-definition';
 import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
 
-/** Tables, bulk orders, keyboard use. */
 export const tradeCounter: Preset = {
   name: 'trade counter',
+  about: 'Tables, bulk orders, keyboard use.',
   configuration: {
     frame: 'dashboard',
     theme: { motion: '0s' },

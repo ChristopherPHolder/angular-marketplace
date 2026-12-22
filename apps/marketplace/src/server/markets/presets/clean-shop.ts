@@ -1,9 +1,9 @@
 import { Preset } from '../market-definition';
 import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
 
-/** Lots of white space, few choices per screen. */
 export const cleanShop: Preset = {
   name: 'clean shop',
+  about: 'Lots of white space, few choices per screen.',
   configuration: {
     frame: 'header-and-footer',
     pages: {

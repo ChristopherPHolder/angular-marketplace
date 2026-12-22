@@ -1,9 +1,9 @@
 import { Preset } from '../market-definition';
 import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
 
-/** Bottom tabs, sheets and swiping. */
 export const appLike: Preset = {
   name: 'app-like',
+  about: 'Bottom tabs, sheets and swiping.',
   configuration: {
     frame: 'bottom-tabs',
     pages: {

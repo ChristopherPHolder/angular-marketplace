@@ -1,9 +1,9 @@
 import { Preset } from '../market-definition';
 import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
 
-/** Live updates and countdowns. */
 export const auctionHouse: Preset = {
   name: 'auction house',
+  about: 'Live updates and countdowns.',
   configuration: {
     frame: 'side-menu',
     pages: {
