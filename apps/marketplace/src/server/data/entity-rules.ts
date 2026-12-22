@@ -27,6 +27,12 @@ export interface EntityRules {
   readonly unlistedStatuses?: readonly string[];
   /** Fields with the id of a person it belongs to. The first one made it. */
   readonly people?: readonly string[];
+  /** Somebody it was given to, without having made it: whose id is in which field, and what they may change. */
+  readonly givenTo?: {
+    readonly field: string;
+    /** Only these values, or any. */
+    readonly changes: Readonly<Record<string, readonly string[] | 'any'>>;
+  };
   /** The field with the seller it belongs to. */
   readonly seller?: string;
   /** Both sides of the order it is about can see it, and the seller changes it. */
@@ -468,6 +474,47 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
       inside: ['outside'],
       outside: ['inside'],
     },
+  },
+  task: {
+    plural: 'tasks',
+    read: 'theirs',
+    create: ['content.approvals.manage', 'automation.approvals.manage'],
+    staff: ['content.approvals.manage', 'automation.approvals.manage'],
+    look: ['content.approvals.view', 'automation.approvals.view'],
+    people: ['createdById'],
+    // Whoever does it says how far they are. What it is, others decide.
+    givenTo: {
+      field: 'assigneeId',
+      changes: {
+        status: ['open', 'doing', 'waiting', 'done'],
+        steps: 'any',
+        note: 'any',
+      },
+    },
+  },
+  item: {
+    plural: 'items',
+    read: ['marketing.launches.view'],
+    create: ['marketing.launches.manage'],
+    staff: ['marketing.launches.manage'],
+  },
+  segment: {
+    plural: 'segments',
+    read: [
+      'marketing.campaigns.view',
+      'marketing.newsletters.view',
+      'marketing.customer-journeys.view',
+      'marketing.recommendations.view',
+    ],
+    create: ['marketing.campaigns.manage'],
+    staff: ['marketing.campaigns.manage'],
+  },
+  store: {
+    plural: 'stores',
+    read: 'anyone',
+    create: ['content.page-builder.manage'],
+    staff: ['content.page-builder.manage'],
+    publicStatuses: ['open', 'on-a-break'],
   },
 };
 

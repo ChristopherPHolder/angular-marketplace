@@ -5,8 +5,8 @@ import { Person } from '@marketplace/server/session';
 /**
  * Ada buys, Ben and Cleo sell. Gus sells and pays for ads. Hana may sell, but
  * has no shop yet. The others work for the market: Dora with people, Elif and
- * Finn in the studio, Gita only looks, Hugo has two small desks, and Iris the
- * help desk with its logs.
+ * Finn in the studio, Gita only looks, Hugo has two small desks, Iris the help
+ * desk with its logs, and Jonas hands out what has to be approved.
  */
 export const people = {
   ada: { id: 'demo:ada', name: 'Ada', secret: 'refresh-token' },
@@ -84,6 +84,16 @@ export const people = {
     permissions: ['support-desk', 'support-access', 'audit'].flatMap(
       (domain) => [`operations.${domain}.view`, `operations.${domain}.manage`],
     ),
+  },
+  jonas: {
+    id: 'demo:jonas',
+    name: 'Jonas',
+    permissions: [
+      'content.approvals.view',
+      'content.approvals.manage',
+      'marketing.launches.view',
+      'marketing.newsletters.view',
+    ],
   },
 } satisfies Record<string, Person>;
 
