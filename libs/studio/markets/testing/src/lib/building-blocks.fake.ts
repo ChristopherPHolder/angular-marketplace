@@ -109,6 +109,11 @@ const COLUMNS = defineOptions({
 /** An app made of very little. Only `arrangement/columns` has options. */
 @Service({ autoProvided: false })
 export class BuildingBlocksFake extends BuildingBlocks {
+  readonly languages = [
+    { value: 'en', label: 'English' },
+    { value: 'de', label: 'Deutsch' },
+    { value: 'es', label: 'Español' },
+  ];
   private blocks = BLOCKS;
   private readonly settings = new Map<string, Type<unknown>>();
 
