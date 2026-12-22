@@ -37,7 +37,7 @@ const NOTES = {
   search:
     'Every way of searching ends in the same results. `wanted` turns search around: buyers post what they want and sellers answer.',
   listing:
-    "`pedigree` shows how a market gets something special. It is an ordinary widget that the horse market's layout uses and the boat market's doesn't.",
+    'The frame around whatever is sold. What only one kind of product needs, such as a floor plan or a size guide, comes from `kits`.',
   purchase:
     'A market chooses how things are sold: at a fixed price, by offer, at auction or with a deposit. Its layout then places the matching widget.',
   insights:
@@ -54,6 +54,11 @@ const NOTES = {
     'A client uses this to make a new market, change its layouts and theme, and define what it sells. It is lazy-loaded, so buyers never download it.',
 };
 
+// Too long for a chart; docs/components.md lists them.
+const isLarge = ({ name }) => name === 'blocks' || name === 'kits';
+const componentsIn = (list) => sum(list, ({ components }) => components.length);
+const componentsUnder = (folder) =>
+  componentsIn(all.filter(({ path }) => path.startsWith(`${folder}/`)));
 const domains = sum(map.areas, (area) => area.domains.length);
 const pages = count(({ type }) => type === 'feature');
 const widgets = count(({ type }) => type === 'widget');
@@ -66,7 +71,7 @@ await write(
 
 **Status: proposed.** Today only a few placeholder libraries exist. This is the target.
 
-One app that can become any marketplace. The backend sends a configuration that says what is sold, how it looks which features exist and where the data comes from. Boats and horses are two such configurations, called **markets**. There is no boat or horse code.
+One app that can become any marketplace and sell anything: sneakers, homes, concert tickets, groceries, tractors, or all of them at once. The backend sends a configuration that says what is sold, how it looks, which features exist and where the data comes from. Such a configuration is called a **market**.
 
 This page is written by \`npm run map\` from [\`tools/map/map.json\`](../tools/map/map.json). Change the data, not the page.
 
@@ -102,22 +107,23 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 ## How big it is
 
-| Piece | Part of | Domains | Pages | Widgets | Libraries |
-| --- | --- | --: | --: | --: | --: |
+| Piece | Part of | Domains | Pages | Widgets | Libraries | Components |
+| --- | --- | --: | --: | --: | --: | --: |
 ${map.areas
   .map(
     ({ name, group, domains: own }) =>
-      `| [\`${name}\`](#${name}) | ${ACTIVITIES[group]} | ${own.length} | ${sum(own, (d) => d.pages.length)} | ${sum(own, (d) => d.widgets.length)} | ${under(name)} |`,
+      `| [\`${name}\`](#${name}) | ${ACTIVITIES[group]} | ${own.length} | ${sum(own, (d) => d.pages.length)} | ${sum(own, (d) => d.widgets.length)} | ${under(name)} | ${number(componentsUnder(name))} |`,
   )
   .join('\n')}
-| [Entities](connections.md#entities) | | ${map.entities.length} | | | ${under('entities')} |
-| [Sources](white-label.md#sources-where-the-data-comes-from) | | ${map.sources.length} | | | ${under('sources')} |
-| [Core](core.md) | | ${map.core.length} | | | ${under('core')} |
-| Design system | | | | | ${under('design-system')} |
-| Toolkit | | | | | ${under('toolkit')} |
-| **Total** | | **${domains + map.entities.length + map.sources.length + map.core.length}** | **${pages}** | **${widgets}** | **${number(libraries.size)}** |
+| [Entities](connections.md#entities) | | ${map.entities.length} | | | ${under('entities')} | ${componentsUnder('entities')} |
+| [Sources](white-label.md#sources-where-the-data-comes-from) | | ${map.sources.length} | | | ${under('sources')} | |
+| [Core](core.md) | | ${map.core.length} | | | ${under('core')} | ${componentsUnder('core')} |
+| [Fields](components.md#fields) | | ${map.fields.types.length} | | | ${under('fields')} | ${componentsUnder('fields')} |
+| Design system | | | | | ${under('design-system')} | ${componentsUnder('design-system')} |
+| Toolkit | | | | | ${under('toolkit')} | |
+| **Total** | | **${domains + map.entities.length + map.sources.length + map.core.length + map.fields.types.length}** | **${pages}** | **${widgets}** | **${number(libraries.size)}** | **${number(componentsIn(all))}** |
 
-These libraries import each other ${number(imports)} times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target.
+These libraries import each other ${number(imports)} times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type | Libraries | Holds |
 | --- | --: | --- |
@@ -354,8 +360,14 @@ ${map.core.map(({ name, purpose }) => `| \`${name}\` | ${purpose} |`).join('\n')
 `,
 );
 
-const opens = (area, access) =>
-  area.domains
+const opens = (area, access) => {
+  if (isLarge(area)) {
+    if (access !== 'anyone') return '';
+    return area.name === 'kits'
+      ? 'all, except personal pages such as "my tickets"'
+      : 'all';
+  }
+  return area.domains
     .filter((domain) => accessTo(area, domain) === access)
     .map(({ name, signedInPages }) =>
       signedInPages && access === 'anyone'
@@ -363,6 +375,7 @@ const opens = (area, access) =>
         : name,
     )
     .join(', ');
+};
 await writeSection(
   'docs/access.md',
   `
@@ -395,7 +408,7 @@ ${map.areas
         : name,
     );
     const fixed = area.domains.filter((domain) => isAlwaysOn(area, domain));
-    return `| \`${area.name}\` | ${optional.length ? fixed.map(({ name }) => name).join(', ') : 'all'} | ${names.join(', ')} |`;
+    return `| \`${area.name}\` | ${optional.length ? fixed.map(({ name }) => name).join(', ') : 'all'} | ${isLarge(area) ? `each of the ${names.length}` : names.join(', ')} |`;
   })
   .join('\n')}
 `,
@@ -415,11 +428,101 @@ ${map.sources
   'sources',
 );
 
-console.log(
-  `${number(libraries.size)} libraries, ${number(imports)} imports, no problems.`,
+const blocks = map.areas.find(({ name }) => name === 'blocks');
+const kits = map.areas.find(({ name }) => name === 'kits');
+const ofType = (type) => all.filter((library) => library.type === type);
+const designed = map.areas.flatMap((area) =>
+  area.domains.flatMap(({ name, designs = {} }) =>
+    Object.entries(designs).map(([widget, list]) => ({
+      area: area.name,
+      domain: name,
+      widget,
+      list,
+    })),
+  ),
+);
+const namedDesigns = sum(designed, ({ list }) => list.length);
+const otherDesigns = (widgets - designed.length) * map.designs.default.length;
+const kitWidgets = sum(kits.domains, (kit) => kit.widgets.length);
+const uiIn = (folder) =>
+  componentsIn(
+    all.filter(
+      ({ path, type }) => type === 'ui' && path.startsWith(`${folder}/`),
+    ),
+  );
+const areaUi = sum(map.areas, ({ name }) => uiIn(name));
+const designTable = (list) => `| Widget | From | Designs |
+| --- | --- | --- |
+${list
+  .map(
+    ({ area, domain, widget, list: names }) =>
+      `| ${widget} | \`${area}/${domain}\` | ${names.join(', ')} |`,
+  )
+  .join('\n')}`;
+await writeSection(
+  'docs/components.md',
+  `
+| Where | Components | How it is counted |
+| --- | --: | --- |
+| Pages | ${number(componentsIn(ofType('feature')))} | ${pages} pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
+| Widget designs | ${number(namedDesigns + otherDesigns)} | ${namedDesigns} named below, and a full and a compact one for each of the other ${widgets - designed.length} widgets |
+| Widget loading states and settings | ${number(widgets * map.designs.extras.length)} | One of each per widget |
+| Seller forms | ${kitWidgets} | One per kit widget, to enter what it shows |
+| Shared parts of domains | ${number(areaUi)} | 3 per domain, ${kits.shared.length} per kit |
+| Fields | ${uiIn('fields')} | ${map.fields.types.length} types, shown in ${map.fields.surfaces.length} places |
+| Entities | ${uiIn('entities')} | ${map.entityViews.length} views each, and ${map.entities.find(({ name }) => name === 'listing').views.length} more listing cards |
+| Design system | ${uiIn('design-system')} | ${map.designSystem.length} components with 2 inner parts each |
+| Core | ${uiIn('core')} | ${map.core.find(({ name }) => name === 'charts').components.length} chart parts, ${map.core.find(({ name }) => name === 'documents').components.length} printed documents and others |
+| **Total** | **${number(componentsIn(all))}** | |
+`,
+);
+await writeSection(
+  'docs/components.md',
+  `
+${designTable(designed.filter(({ area }) => area !== 'blocks'))}
+
+## Blocks
+
+Sections that fit on any page: ${blocks.domains.length} groups, ${sum(blocks.domains, (d) => d.widgets.length)} blocks and ${sum(
+    designed.filter(({ area }) => area === 'blocks'),
+    ({ list }) => list.length,
+  )} designs.
+
+${designTable(designed.filter(({ area }) => area === 'blocks'))}
+
+## Kits
+
+A kit is what one kind of product needs on top of the rest. There are ${kits.domains.length}. Each also has a ${kits.shared.join(', a ').replace(/, a ([^,]*)$/, ' and a $1')}.
+
+| Kit | Widgets | Pages |
+| --- | --- | --- |
+${kits.domains
+  .map(
+    (kit) =>
+      `| \`${kit.name}\` | ${kit.widgets.join(', ')} | ${kit.pages.join(', ')} |`,
+  )
+  .join('\n')}
+
+## Fields
+
+The catalog describes a product with fields. Each of the ${map.fields.types.length} types has a component for each of ${map.fields.surfaces.length} places: ${map.fields.surfaces.join(', ')}.
+
+${map.fields.types.join(', ')}.
+`,
+  'lists',
 );
 
-function describeArea({ name, purpose, domains: own }) {
+console.log(
+  `${number(libraries.size)} libraries, ${number(componentsIn(all))} components, ${number(imports)} imports, no problems.`,
+);
+
+function describeArea(area) {
+  const { name, purpose, domains: own } = area;
+  if (isLarge(area)) {
+    return `## ${title(name)}
+
+${purpose}. ${own.length} domains and ${sum(own, (d) => d.widgets.length)} widgets, listed in [Components](components.md#${name}).`;
+  }
   const lines = own.flatMap((domain) => {
     const id = `${name}_${domain.name}`;
     let last = id;

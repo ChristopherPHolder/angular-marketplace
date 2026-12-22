@@ -4,6 +4,9 @@ export const map = JSON.parse(
   readFileSync(new URL('./map.json', import.meta.url), 'utf8'),
 );
 
+/** Stands for small components that aren't planned by name. */
+const ESTIMATED_PARTS = ['part 1', 'part 2', 'part 3'];
+
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 /** The kinds of library each kind may import. `import()` counts too. */
@@ -32,18 +35,25 @@ const ENTITY_LIBRARIES = ['model', 'contract', 'data-access', 'ui', 'testing'];
 /** Every planned library, with the ones it imports. */
 export function planLibraries() {
   const libraries = new Map();
-  const add = (path, layer, type, imports = []) => {
+  const add = (path, layer, type, imports = [], components = []) => {
     if (libraries.has(path)) throw new Error(`Listed twice: ${path}`);
-    libraries.set(path, { path, layer, type, imports: [...new Set(imports)] });
+    libraries.set(path, {
+      path,
+      layer,
+      type,
+      imports: [...new Set(imports)],
+      components,
+    });
   };
   const core = (name, library) => `core/${name}/${library}`;
 
   for (const name of map.toolkit) add(`toolkit/${name}`, 'toolkit', 'util');
   for (const name of map.designSystem) {
-    add(`design-system/${name}`, 'design-system', 'ui');
+    // The component, and on average two smaller ones it is made of.
+    add(`design-system/${name}`, 'design-system', 'ui', [], [name, 'a', 'b']);
   }
 
-  for (const { name, libraries: own, uses } of map.core) {
+  for (const { name, libraries: own, uses, components } of map.core) {
     for (const library of own) {
       const imports = library === 'util' ? [] : [core(name, 'util')];
       if (library === 'testing') imports.push(core(name, 'data-access'));
@@ -56,13 +66,29 @@ export function planLibraries() {
           );
         }
       }
-      add(core(name, library), 'core', library, imports);
+      add(
+        core(name, library),
+        'core',
+        library,
+        imports,
+        library === 'ui' ? (components ?? ESTIMATED_PARTS) : [],
+      );
     }
+  }
+
+  for (const type of map.fields.types) {
+    add(
+      `fields/${slug(type)}`,
+      'core',
+      'ui',
+      [core('catalog', 'util'), core('localization', 'util')],
+      map.fields.surfaces,
+    );
   }
 
   const entityHas = (name, library) =>
     (find(map.entities, name)?.libraries ?? ENTITY_LIBRARIES).includes(library);
-  for (const { name, uses } of map.entities) {
+  for (const { name, uses, views = [] } of map.entities) {
     const at = (entity, library) => `entities/${entity}/${library}`;
     const imports = {
       model: uses.map((used) => at(used, 'model')),
@@ -86,7 +112,13 @@ export function planLibraries() {
     for (const library of ENTITY_LIBRARIES) {
       if (!entityHas(name, library)) continue;
       const type = types[library] ?? library;
-      add(at(name, library), 'entities', type, imports[library]);
+      add(
+        at(name, library),
+        'entities',
+        type,
+        imports[library],
+        library === 'ui' ? [...map.entityViews, ...views] : [],
+      );
     }
   }
 
@@ -115,6 +147,12 @@ export function planLibraries() {
             link.via === via && link[side] === `${area.name}/${domain.name}`,
         );
       const pages = domain.pages.map((page) => at(`feature-${slug(page)}`));
+      const parts = new Map(
+        domain.pages.map((page) => [
+          at(`feature-${slug(page)}`),
+          map.pageParts[kindOfPage(page)],
+        ]),
+      );
 
       if (pages.length) {
         const guarded =
@@ -126,25 +164,47 @@ export function planLibraries() {
         ]);
       }
       for (const page of pages) {
-        add(page, 'area', 'feature', [
-          at('ui'),
-          at('data-access'),
-          ...entities('ui'),
-          core('layout', 'ui'),
-          core('seo', 'data-access'),
-          ...area.core.map((name) => core(name, 'ui')),
-        ]);
+        add(
+          page,
+          'area',
+          'feature',
+          [
+            at('ui'),
+            at('data-access'),
+            ...entities('ui'),
+            core('layout', 'ui'),
+            core('seo', 'data-access'),
+            ...area.core.map((name) => core(name, 'ui')),
+          ],
+          parts.get(page),
+        );
       }
       for (const widget of domain.widgets) {
-        add(at(`widget-${slug(widget)}`), 'area', 'widget', [
-          at('ui'),
-          at('data-access'),
-          ...entities('ui'),
-          core('actions', 'data-access'),
-          ...area.core.map((name) => core(name, 'ui')),
-        ]);
+        add(
+          at(`widget-${slug(widget)}`),
+          'area',
+          'widget',
+          [
+            at('ui'),
+            at('data-access'),
+            ...entities('ui'),
+            core('actions', 'data-access'),
+            ...area.core.map((name) => core(name, 'ui')),
+          ],
+          [
+            ...(domain.designs?.[widget] ?? map.designs.default),
+            ...map.designs.extras,
+            ...(area.extras ?? []),
+          ],
+        );
       }
-      add(at('ui'), 'area', 'ui', entities('ui'));
+      add(
+        at('ui'),
+        'area',
+        'ui',
+        entities('ui'),
+        area.shared ?? ESTIMATED_PARTS,
+      );
       add(at('data-access'), 'area', 'data-access', [
         ...entities('data-access'),
         ...domain.uses.map((used) => `${area.name}/${used}/data-access`),
@@ -164,6 +224,20 @@ export function planLibraries() {
     }
   }
   return libraries;
+}
+
+/** A rough guess from a page's name, used only to count its components. */
+function kindOfPage(page) {
+  if (
+    /^(create|edit|start|book|write|open|request|connect|add|post|answer|set up|make|buy|redeem|sign|register|reset|ask|contact|report a|confirm|choose|give|import|change|cancel|arrange|upload)\b|settings|editor|builder|application|checkout|calculator|preferences|onboarding/.test(
+      page,
+    )
+  ) {
+    return 'form';
+  }
+  return /s$|queue|index|directory|history|lookup|log$/.test(page)
+    ? 'list'
+    : 'detail';
 }
 
 /** Who can open a domain's pages: its own setting, or its area's. */
@@ -224,6 +298,11 @@ export function findProblems(libraries) {
 
   for (const area of map.areas) {
     for (const domain of area.domains) {
+      for (const widget of Object.keys(domain.designs ?? {})) {
+        if (!domain.widgets.includes(widget)) {
+          problems.push(`${area.name}/${domain.name} has no "${widget}"`);
+        }
+      }
       const name = `${area.name}/${domain.name}`;
       if (!ACCESS.includes(accessTo(area, domain))) {
         problems.push(`${name} doesn't say who can open it`);
