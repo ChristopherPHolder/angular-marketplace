@@ -16,6 +16,7 @@ const about = {
   motif: 'shirt',
   per: 'once',
   today: now(),
+  language: 'en',
 } as const;
 const word = expect.any(String);
 const number = expect.any(Number);

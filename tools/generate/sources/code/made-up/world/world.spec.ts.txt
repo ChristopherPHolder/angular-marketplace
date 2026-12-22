@@ -78,3 +78,52 @@ describe(goodsOf, () => {
     expect(goodsOf(type, label)).toMatchObject({ motif, per });
   });
 });
+
+describe('what sellers write', () => {
+  const home = { apartment: { label: 'Whatever', attributes: [] } };
+  const tractor = { tractor: { label: 'Tractores', attributes: [] } };
+  const course = { course: { label: 'Courses', attributes: [] } };
+
+  it.each([
+    ['en', home, /^Apartment on (Old Market|Mill Lane|[A-Z][a-z]+ [A-Z][a-z]+), /],
+    ['de', home, /^Wohnung (in der|im|am) \S.*, /],
+    ['es', home, /^Piso en (la|el) (calle|callejón|camino|plaza|paseo|muelle|cuesta|avenida) .+, /],
+    ['es-ES', tractor, /^(Tractor )?[A-Z]\S+.* \d$/],
+    ['en', tractor, /^[A-Z]\S+.* \d( tractor)?$/],
+    ['de', course, /^Kurs bei \S+ \S+, /],
+  ])('is a title in the language of the market: %s', (language, catalog, form) => {
+    const { listings } = makeWorld(mergeConfiguration({ market: 'one', language, catalog }), fixedClock().now());
+
+    expect(listings.map(({ title }) => title).filter((title) => !form.test(title))).toEqual([]);
+  });
+
+  it('names one of what the category holds', () => {
+    const attribute = { name: 'kind', label: 'Kind', type: 'single-choice', options: ['Rugs', 'Mirrors', 'Table lamps'] };
+    const market = mergeConfiguration({
+      market: 'attic',
+      catalog: { decor: { label: 'Lamps and decor', attributes: [{ ...attribute, required: true }] } },
+    });
+
+    const titles = makeWorld(market, fixedClock().now())
+      .listings.filter(({ attributes }) => attributes['kind'] === 'Rugs')
+      .map(({ title }) => title);
+
+    expect(titles.filter((title) => !/ \d( rug)?$/.test(title))).toEqual([]);
+    expect(titles.some((title) => title.endsWith(' rug'))).toBe(true);
+  });
+
+  it('is a description in the language of the market, without the title above it', () => {
+    const { listings } = makeWorld(mergeConfiguration({ market: 'hafen', language: 'de', catalog: home }), fixedClock().now());
+
+    const [{ title, description }] = listings;
+    expect(description).toMatch(/Bahnhof|Dächer|Nachbarschaft/);
+    expect(description).not.toContain(title);
+  });
+
+  it('has addresses the way people there write them', () => {
+    const addressIn = (language: string) =>
+      makeWorld(mergeConfiguration({ market: 'one', language }), fixedClock().now()).addresses[0].street;
+
+    expect(['en', 'de', 'es'].map(addressIn)).toEqual(['8 Mill Lane', 'Mühlengasse 8', 'Callejón del Molino, 8']);
+  });
+});

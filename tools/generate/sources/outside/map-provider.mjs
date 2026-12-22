@@ -57,10 +57,12 @@ export default {
     refusal: '{ error_message: message }',
     standInImports: "import { featureAt, findFeatures, groundIn } from './atlas';",
     routes: `const asked = (name: string) => (url.searchParams.get(name) ?? '').split(',').map(Number);
+    // Streets are called what people there call them, whatever language somebody asks in.
+    const language = shelf?.books(resource).world.language ?? 'en';
     const collection = (features: readonly object[]) => Response.json({ type: 'FeatureCollection', features });
-    if (resource === 'geocode') return collection(findFeatures(url.searchParams.get('text') ?? '', asked('near')));
-    if (resource === 'reverse') return collection(featureAt(asked('point')));
-    if (resource === 'ground') return collection(groundIn(asked('box')));`,
+    if (resource === 'geocode') return collection(findFeatures(url.searchParams.get('text') ?? '', asked('near'), language));
+    if (resource === 'reverse') return collection(featureAt(asked('point'), language));
+    if (resource === 'ground') return collection(groundIn(asked('box'), language));`,
     page: `const from = Number(url.searchParams.get('from') ?? 0);
   const end = from + Number(url.searchParams.get('limit') ?? 50);
   const next = new URL(url);
@@ -122,26 +124,26 @@ const STREETS_UP_TO = 0.6;
 const CLASSES = { district: 'boundary', water: 'water', park: 'green', road: 'highway' } as const;
 
 /** The made-up cities and their streets, for the stand-in. */
-export function findFeatures(text: string, [longitude, latitude]: readonly number[]): readonly PlaceFeature[] {
+export function findFeatures(text: string, [longitude, latitude]: readonly number[], language: string): readonly PlaceFeature[] {
   const words = text.toLowerCase().split(/[\\s,]+/).filter(Boolean);
   if (!words.length) return [];
-  const found = [...CITIES.map(cityFeature), ...CITIES.flatMap(streetFeatures)].filter(({ properties }) => {
+  const found = [...CITIES.map(cityFeature), ...CITIES.flatMap((city) => streetFeatures(city, language))].filter(({ properties }) => {
     const own = properties.label.toLowerCase().split(/[\\s,]+/);
     return words.every((word) => own.some((one) => one.startsWith(word)));
   });
   return (latitude === undefined ? found : closestFirst(found, [longitude, latitude])).slice(0, MOST_ANSWERS);
 }
 
-export function featureAt([longitude, latitude]: readonly number[]): readonly PlaceFeature[] {
+export function featureAt([longitude, latitude]: readonly number[], language: string): readonly PlaceFeature[] {
   const [city] = closestFirst(CITIES.map(cityFeature), [longitude, latitude]);
   if (distanceTo(city, [longitude, latitude]) > NEARBY) return [];
-  return closestFirst(CITIES.flatMap(streetFeatures), [longitude, latitude]).slice(0, 1);
+  return closestFirst(CITIES.flatMap((one) => streetFeatures(one, language)), [longitude, latitude]).slice(0, 1);
 }
 
-export function groundIn([west, south, east, north]: readonly number[]): readonly GroundFeature[] {
+export function groundIn([west, south, east, north]: readonly number[], language: string): readonly GroundFeature[] {
   const isFar = north - south > STREETS_UP_TO;
   return CITIES.filter((city) => overlap(boundsOfCity(city), { west, south, east, north }))
-    .flatMap(shapesOf)
+    .flatMap((city) => shapesOf(city, language))
     .filter(({ kind }) => !isFar || kind === 'district' || kind === 'water')
     .map(groundFeature);
 }
@@ -157,8 +159,8 @@ function cityFeature(city: City): PlaceFeature {
   };
 }
 
-const streetFeatures = (city: City) =>
-  streetsOf(city).map(
+const streetFeatures = (city: City, language: string) =>
+  streetsOf(city, language).map(
     ({ name, points }): PlaceFeature => ({
       type: 'Feature',
       id: \`street.\${city.name}.\${name}\`,
