@@ -1,0 +1,29 @@
+.editor {
+  display: grid;
+  gap: calc(var(--space) * 8);
+  margin-block-start: calc(var(--space) * 4);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.template p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 4);
+  margin-block: calc(var(--space) * 2) calc(var(--space) * 4);
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.places {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}

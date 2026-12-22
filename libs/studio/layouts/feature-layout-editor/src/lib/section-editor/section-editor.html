@@ -1,0 +1,84 @@
+<div class="arrangement">
+  <ds-form-field [label]="'Arranged as' | text">
+    <select
+      dsSelect
+      [value]="section().arrange"
+      [disabled]="locked()"
+      (valueChange)="arrange($event)"
+    >
+      @if (!isKnown()) {
+        <option [value]="section().arrange">
+          {{ toWords(section().arrange) | text }}
+        </option>
+      }
+      @for (arrangement of store.arrangements(); track arrangement.name) {
+        <option [value]="arrangement.name">
+          {{ arrangement.label | text }}
+        </option>
+      }
+    </select>
+  </ds-form-field>
+  @if (!locked()) {
+    <button dsButton type="button" variant="ghost" (click)="removed.emit()">
+      {{ 'Remove the group' | text }}
+    </button>
+  }
+</div>
+@if (options(); as declaration) {
+  <details>
+    <summary>{{ 'Fine-tune the arrangement' | text }}</summary>
+    <core-layout-settings
+      [declaration]="declaration"
+      [options]="section().options ?? {}"
+      (optionsChange)="change({ options: $event })"
+    />
+  </details>
+}
+@if (section().widgets.length) {
+  <ds-drag-list
+    [label]="'Widgets of this group' | text"
+    [items]="section().widgets"
+    [handleLabel]="nameHandle"
+    [placeText]="namePlace"
+    [disabled]="locked()"
+    [help]="
+      'Press Space, move it with the arrow keys, and press Space again.' | text
+    "
+    (itemsChange)="change({ widgets: $event })"
+  >
+    <ng-template let-placement let-index="index">
+      <button
+        class="widget"
+        type="button"
+        [disabled]="locked()"
+        (click)="opened.emit(index)"
+      >
+        <span>{{ nameOf(placement) | text }}</span>
+        @if (placement.design; as design) {
+          <small>{{ toWords(design) | text }}</small>
+        }
+        @if (placement.only; as only) {
+          <ds-badge size="small">{{
+            (only === 'phone' ? 'Phones only' : 'Large screens only') | text
+          }}</ds-badge>
+        }
+        @if (isHidden(placement)) {
+          <ds-badge size="small" tone="warning">{{
+            'Its module is off' | text
+          }}</ds-badge>
+        }
+      </button>
+    </ng-template>
+  </ds-drag-list>
+}
+@if (!locked()) {
+  <button
+    dsButton
+    type="button"
+    variant="secondary"
+    size="small"
+    (click)="added.emit()"
+  >
+    {{ 'Add a widget' | text }}
+  </button>
+}
