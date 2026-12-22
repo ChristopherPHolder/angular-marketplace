@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { ConfigurationLayer } from '@marketplace/core/configuration/util';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
@@ -64,6 +65,7 @@ describe(VoiceSearchButtonWidget, () => {
         provideVoiceSearchFakes(seed),
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
+        provideApiClientFake(),
         {
           provide: VoiceSearchStore,
           useValue: {

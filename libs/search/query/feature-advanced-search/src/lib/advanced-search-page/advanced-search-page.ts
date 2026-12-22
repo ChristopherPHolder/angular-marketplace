@@ -44,7 +44,7 @@ export class AdvancedSearchPage {
     describePage(() => ({
       title: 'Advanced search',
       description:
-        "Say exactly what you want, and leave out what doesn't matter.",
+        'Say exactly what you want, and leave out what doesn’t matter.',
     }));
   }
 
