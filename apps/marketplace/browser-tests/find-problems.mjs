@@ -63,12 +63,18 @@ export function findProblems() {
   }
 
   function coveredBy(element) {
-    const [box] = element.getClientRects();
-    // The middle is not enough: half of a button may be under something.
-    for (const share of [0.5, 0.2, 0.8]) {
+    // The middle is not enough: half of a button may be under something. Each
+    // point is looked at in the middle of the window, away from its bars.
+    for (const share of [0.5, 0.1, 0.9]) {
+      const yOf = ({ top, height }) => top + height * share;
+      scrollBy({
+        top: yOf(element.getClientRects()[0]) - innerHeight / 2,
+        behavior: 'instant',
+      });
+      const [box] = element.getClientRects();
       const found = document.elementFromPoint(
         box.left + box.width / 2,
-        box.top + box.height * share,
+        yOf(box),
       );
       if (!found) return document.body;
       if (!isPartOf(element, found)) return found;
