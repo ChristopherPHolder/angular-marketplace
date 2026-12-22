@@ -559,9 +559,14 @@ export function planLibraries() {
         area.parts,
       );
     }
+    const basics = area.basics ? addBasics(area, add) : [];
+    shared.push(...basics);
     for (const domain of area.domains) {
-      const hasUi = !isBlocks || Boolean(domain.parts);
-      const hasStore = !isBlocks || domain.entities.length > 0 || domain.asks;
+      const hasUi = !(isBlocks || area.basics) || Boolean(domain.parts);
+      // What everybody shares there loads the listing already.
+      const hasStore = area.basics
+        ? domain.asks || domain.entities.some((one) => one !== 'listing')
+        : !isBlocks || domain.entities.length > 0 || domain.asks;
       const at = (library) => `${area.name}/${domain.name}/${library}`;
       /** Calculations and rules of its own, written by hand: `"util": true`. */
       const rules = domain.util ? [at('util')] : [];
@@ -632,8 +637,9 @@ export function planLibraries() {
           'area',
           'feature',
           [
-            at('ui'),
-            at('data-access'),
+            ...basics,
+            ...(hasUi ? [at('ui')] : []),
+            ...(hasStore ? [at('data-access')] : []),
             ...rules,
             ...entities('ui'),
             ...entities('model'),
@@ -853,6 +859,45 @@ export function planLibraries() {
     }
   }
   return libraries;
+}
+
+/**
+ * What all of an area that is about one listing at a time shares: which one it
+ * is, what its seller said, and how a widget shows that. `"basics": true`.
+ *
+ * @returns what its pages and widgets may import of it
+ */
+function addBasics({ name }, add) {
+  const at = (library) => `${name}/basics/${library}`;
+  const listing = (library) => `entities/listing/${library}`;
+  const core = (...paths) => paths.map((path) => `core/${path}`);
+  add(at('util'), 'area', 'util', [
+    listing('model'),
+    ...core('catalog/util', 'configuration/util', 'forms/util'),
+  ]);
+  add(
+    at('ui'),
+    'area',
+    'ui',
+    [
+      at('util'),
+      ...core('catalog/ui', 'catalog/util', 'errors/ui', 'localization/ui'),
+    ],
+    ['frame', 'amount'],
+  );
+  add(at('data-access'), 'area', 'data-access', [
+    at('util'),
+    listing('data-access'),
+    listing('model'),
+    ...core('catalog/util', 'configuration/util', 'localization/util'),
+    ...core('widgets/util'),
+  ]);
+  add(at('testing'), 'area', 'testing', [
+    at('data-access'),
+    listing('testing'),
+    ...core('configuration/testing', 'configuration/util', 'widgets/util'),
+  ]);
+  return ['util', 'ui', 'data-access'].map(at);
 }
 
 /** Pages whose name says something else than what they are. */

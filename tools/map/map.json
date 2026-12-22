@@ -1422,6 +1422,7 @@
     {
       "name": "product",
       "purpose": "Show, check and choose what a kind of product needs",
+      "basics": true,
       "core": [],
       "access": "anyone",
       "group": "everyone",
