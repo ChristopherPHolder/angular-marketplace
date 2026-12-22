@@ -1,0 +1,38 @@
+:host {
+  position: relative;
+  display: block;
+  min-block-size: calc(var(--space) * 2);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+:host(:not(:empty)) {
+  padding: calc(var(--space) * 3);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+:host(:empty)::after {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(50% - 1.5px);
+  block-size: 3px;
+  border-radius: 3px;
+  background: var(--color-primary);
+  content: '';
+  opacity: 0;
+}
+
+:host(.open:empty)::after {
+  opacity: 0.15;
+}
+
+:host(.over:empty)::after {
+  opacity: 1;
+}
+
+:host(.over:not(:empty)) {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
