@@ -869,7 +869,7 @@ export function planLibraries() {
         domain.asks === 'browser'
           ? [core('storage', 'util')]
           : []),
-        ...needs('util'),
+        ...needs('data-access', 'util'),
         ...basics.filter((path) => !path.endsWith('/ui')),
       ]);
       // What only this browser keeps needs no fake of its own: "asks": "browser".
@@ -881,9 +881,13 @@ export function planLibraries() {
         core('configuration', 'testing'),
         core('configuration', 'util'),
         core('session', 'testing'),
+        ...rules,
+        // For what isn't about one of its entities, such as settings.
+        core('api', 'testing'),
         ...(domain.pages.length
           ? [
               core('layout', 'util'),
+              core('layout', 'testing'),
               core('tracking', 'testing'),
               core('widgets', 'testing'),
             ]
