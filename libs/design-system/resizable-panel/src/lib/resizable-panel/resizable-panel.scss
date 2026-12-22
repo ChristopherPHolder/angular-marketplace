@@ -1,0 +1,96 @@
+:host {
+  position: relative;
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+}
+
+.content {
+  block-size: 100%;
+  overflow: auto;
+}
+
+:host(.dragging) .content {
+  // Dragging across the text shouldn't select it.
+  user-select: none;
+  pointer-events: none;
+}
+
+.handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(var(--space) * -1.5);
+  z-index: 1;
+  inline-size: calc(var(--space) * 3);
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+
+  // The line, thin until it matters.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(50% - 0.5px);
+    background: var(--color-border);
+    transition:
+      inset var(--motion),
+      background-color var(--motion);
+  }
+
+  // The grip, for those who have to see that it moves.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(50% - var(--space) * 4);
+    inset-inline: calc(50% - 3px);
+    block-size: calc(var(--space) * 8);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-surface);
+  }
+
+  &:hover::before {
+    inset-inline: calc(50% - 1px);
+    background: var(--color-text-muted);
+  }
+
+  &:focus-visible::before {
+    inset-inline: calc(50% - 1px);
+    background: var(--color-focus);
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 1px;
+  }
+}
+
+:host(.dragging) .handle::before {
+  inset-inline: calc(50% - 1px);
+  background: var(--color-primary);
+}
+
+:host(.at-start) .handle {
+  inset-inline: calc(var(--space) * -1.5) auto;
+}
+
+:host(.disabled) .handle {
+  cursor: auto;
+
+  &::after {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .handle {
+    inset-inline-end: -22px;
+    inline-size: 44px;
+  }
+
+  :host(.at-start) .handle {
+    inset-inline: -22px auto;
+  }
+}

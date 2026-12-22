@@ -1,0 +1,132 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  container-type: inline-size;
+  color: var(--color-text);
+}
+
+:host(.disabled) {
+  opacity: 0.55;
+}
+
+.paper {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+
+  // The line to sign on.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 8%;
+    inset-block-end: 22%;
+    border-block-end: 1px dashed var(--color-border);
+    pointer-events: none;
+  }
+}
+
+:host(.wrong) .paper,
+:host(.wrong) input {
+  border-color: var(--color-danger);
+}
+
+svg {
+  display: block;
+  inline-size: 100%;
+  cursor: crosshair;
+  // Signing shouldn't scroll the page.
+  touch-action: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:host(.disabled) svg {
+  cursor: default;
+}
+
+// A mask, so that a picture in black shows in the theme's color.
+.picture {
+  position: absolute;
+  inset: 0;
+  background: currentcolor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  pointer-events: none;
+}
+
+.hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+button {
+  position: absolute;
+  inset-block-start: calc(var(--space) * 2);
+  inset-inline-end: calc(var(--space) * 2);
+  min-block-size: calc(var(--space) * 8);
+  padding-inline: calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875em;
+  cursor: pointer;
+}
+
+label {
+  display: grid;
+  gap: var(--space);
+}
+
+label span {
+  color: var(--color-text-muted);
+  font-size: 0.875em;
+}
+
+input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: calc(var(--space) * 10);
+  padding-inline: calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-focus);
+}
+
+@container (min-width: 32rem) {
+  label {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: calc(var(--space) * 3);
+  }
+}
+
+@media (pointer: coarse) {
+  button {
+    min-block-size: 44px;
+  }
+
+  input {
+    min-block-size: 48px;
+    // Smaller text makes iOS zoom in on the field.
+    font-size: max(1em, 16px);
+  }
+}
