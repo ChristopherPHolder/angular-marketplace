@@ -13,10 +13,18 @@ export const pairs = (least) =>
 const singles = (least) =>
   `repeat(auto-fill, minmax(min(100%, ${least}), 1fr))`;
 
-/** Styles of a `<ul>` with these. */
-export const gridOf = (entity) =>
+/**
+ * Styles of a `<ul>` with these.
+ *
+ * @param row how many there are at most, when a wide page should have all of them in one row
+ */
+export const gridOf = (entity, row) =>
   `ul { display: grid; ${
     entity.name === 'listing'
       ? `grid-template-columns: ${pairs('13rem')}; gap: calc(var(--space) * 6) calc(var(--space) * 3);`
       : `grid-template-columns: ${singles('16rem')}; gap: calc(var(--space) * 5);`
-  } margin: 0; padding: 0; list-style: none; }`;
+  } margin: 0; padding: 0; list-style: none; }${
+    row
+      ? `\n@container (width >= 48rem) { ul { grid-template-columns: repeat(${row}, minmax(0, 1fr)); } }`
+      : ''
+  }`;
