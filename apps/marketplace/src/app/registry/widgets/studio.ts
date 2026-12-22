@@ -30,4 +30,8 @@ export const loads: WidgetLoads = {
     import('@marketplace/studio/modules/widget-module-status').then(
       (m) => m.ModuleStatusWidget,
     ),
+  'interactions/interaction-preview': () =>
+    import('@marketplace/studio/interactions/widget-interaction-preview').then(
+      (m) => m.InteractionPreviewWidget,
+    ),
 };

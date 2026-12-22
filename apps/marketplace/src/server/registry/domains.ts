@@ -1644,7 +1644,7 @@ export const domains: readonly Domain[] = [
     manage: 'studio.notification-rules.manage',
     isAlwaysOn: true,
     uses: ['studio/markets'],
-    pages: ['notification-rules', 'rule-editor'],
+    pages: ['notification-rules'],
   },
   {
     module: 'studio/audience-rules',
@@ -1748,7 +1748,7 @@ export const domains: readonly Domain[] = [
     manage: 'studio.presets.manage',
     isAlwaysOn: true,
     uses: ['studio/themes', 'studio/layouts', 'studio/interactions'],
-    pages: ['presets', 'preset-editor'],
+    pages: ['presets'],
   },
   {
     module: 'studio/interactions',

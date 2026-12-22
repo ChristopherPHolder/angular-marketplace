@@ -37,6 +37,14 @@ export const domains: Routes = [
       import('@marketplace/studio/texts/feature-shell').then((m) => m.routes),
   },
   {
+    path: 'notification-rules',
+    data: { domainPermission: 'studio.notification-rules.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/notification-rules/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
     path: 'publishing',
     data: { domainPermission: 'studio.publishing.view' },
     loadChildren: () =>
@@ -49,5 +57,13 @@ export const domains: Routes = [
     data: { domainPermission: 'studio.modules.view' },
     loadChildren: () =>
       import('@marketplace/studio/modules/feature-shell').then((m) => m.routes),
+  },
+  {
+    path: 'interactions',
+    data: { domainPermission: 'studio.interactions.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/interactions/feature-shell').then(
+        (m) => m.routes,
+      ),
   },
 ];

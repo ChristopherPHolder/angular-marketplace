@@ -366,6 +366,39 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
+    type: 'number-range',
+    load: {
+      display: () =>
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeDisplay,
+        ),
+      'card-label': () =>
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeCardLabel,
+        ),
+      filter: () =>
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeFilter,
+        ),
+      'form-input': () =>
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeFormInput,
+        ),
+      'comparison-cell': () =>
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeTableCell,
+        ),
+      settings: () =>
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeSettings,
+        ),
+    },
+  },
+  {
     type: 'rating',
     load: {
       display: () =>
@@ -682,27 +715,6 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'barcode',
-    load: {
-      display: () =>
-        import('@marketplace/fields/barcode').then((m) => m.BarcodeDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/barcode').then((m) => m.BarcodeCardLabel),
-      filter: () =>
-        import('@marketplace/fields/barcode').then((m) => m.BarcodeFilter),
-      'form-input': () =>
-        import('@marketplace/fields/barcode').then((m) => m.BarcodeFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/barcode').then(
-          (m) => m.BarcodeComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/barcode').then((m) => m.BarcodeTableCell),
-      settings: () =>
-        import('@marketplace/fields/barcode').then((m) => m.BarcodeSettings),
-    },
-  },
-  {
     type: 'person-or-company',
     load: {
       display: () =>
@@ -736,36 +748,24 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'number-range',
+    type: 'barcode',
     load: {
       display: () =>
-        import('@marketplace/fields/number-range').then(
-          (m) => m.NumberRangeDisplay,
-        ),
+        import('@marketplace/fields/barcode').then((m) => m.BarcodeDisplay),
       'card-label': () =>
-        import('@marketplace/fields/number-range').then(
-          (m) => m.NumberRangeCardLabel,
-        ),
+        import('@marketplace/fields/barcode').then((m) => m.BarcodeCardLabel),
       filter: () =>
-        import('@marketplace/fields/number-range').then(
-          (m) => m.NumberRangeFilter,
-        ),
+        import('@marketplace/fields/barcode').then((m) => m.BarcodeFilter),
       'form-input': () =>
-        import('@marketplace/fields/number-range').then(
-          (m) => m.NumberRangeFormInput,
-        ),
+        import('@marketplace/fields/barcode').then((m) => m.BarcodeFormInput),
       'comparison-cell': () =>
-        import('@marketplace/fields/number-range').then(
-          (m) => m.NumberRangeComparisonCell,
+        import('@marketplace/fields/barcode').then(
+          (m) => m.BarcodeComparisonCell,
         ),
       'table-cell': () =>
-        import('@marketplace/fields/number-range').then(
-          (m) => m.NumberRangeTableCell,
-        ),
+        import('@marketplace/fields/barcode').then((m) => m.BarcodeTableCell),
       settings: () =>
-        import('@marketplace/fields/number-range').then(
-          (m) => m.NumberRangeSettings,
-        ),
+        import('@marketplace/fields/barcode').then((m) => m.BarcodeSettings),
     },
   },
   {
