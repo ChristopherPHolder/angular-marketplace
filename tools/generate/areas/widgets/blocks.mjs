@@ -5,6 +5,7 @@ import { HEROES } from './blocks-heroes.mjs';
 import { LISTINGS } from './blocks-listings.mjs';
 import { MEDIA } from './blocks-media.mjs';
 import { SHOWCASES } from './blocks-showcases.mjs';
+import { SOCIAL_PROOF } from './blocks-social-proof.mjs';
 import { TEXT } from './blocks-text.mjs';
 
 const DOMAINS = {
@@ -14,6 +15,7 @@ const DOMAINS = {
   listings: LISTINGS,
   media: MEDIA,
   showcases: SHOWCASES,
+  'social-proof': SOCIAL_PROOF,
   text: TEXT,
 };
 
