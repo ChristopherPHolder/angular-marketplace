@@ -3657,6 +3657,8 @@
       "group": "market",
       "purpose": "Runs the steps of a sale, booking or claim, in the order the market chose",
       "libraries": ["ui", "data-access", "util", "testing"],
+      "components": ["process progress", "next steps", "status way", "moments"],
+      "interactions": ["confirming"],
       "uses": ["configuration", "permissions", "api"]
     },
     {
@@ -3670,8 +3672,17 @@
       "name": "layout",
       "group": "page",
       "purpose": "Picks the frame, page template and arrangements, and fills their slots",
-      "libraries": ["ui", "data-access", "util"],
-      "uses": ["configuration", "widgets", "errors"]
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": ["configuration", "widgets", "errors"],
+      "components": [
+        "page layout",
+        "frame layout",
+        "section",
+        "layout settings",
+        "page skeleton",
+        "items skeleton",
+        "open item"
+      ]
     },
     {
       "name": "interactions",
@@ -3699,7 +3710,9 @@
       "name": "actions",
       "group": "page",
       "purpose": "Runs what a widget asks for by name, such as \"add to bag\"",
-      "libraries": ["data-access", "util", "testing"],
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "components": ["actions menu"],
+      "interactions": ["opening-menus"],
       "uses": [
         "permissions",
         "tracking",
