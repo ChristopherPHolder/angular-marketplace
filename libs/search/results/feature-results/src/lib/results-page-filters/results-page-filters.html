@@ -18,45 +18,10 @@
   #draft="interactionApplyingFilters"
   (applied)="filtersChange.emit($event)"
 >
-  @if (types().length > 1) {
-    <ds-form-field [label]="'What' | text">
-      <select
-        dsSelect
-        [options]="types()"
-        [placeholder]="'Everything' | text"
-        [value]="typeOf(draft.draft())"
-        (valueChange)="draft.change(ofType($event, draft.draft()))"
-      ></select>
-    </ds-form-field>
-  }
-  <fieldset>
-    <legend>{{ 'Price' | text }}</legend>
-    <input
-      dsInput
-      type="number"
-      inputmode="decimal"
-      [attr.aria-label]="'Lowest price' | text"
-      [placeholder]="'From' | text"
-      [value]="'' + (priceOf(draft.draft()).min ?? '')"
-      (valueChange)="draft.change(withPrice(draft.draft(), { min: $event }))"
-    />
-    <input
-      dsInput
-      type="number"
-      inputmode="decimal"
-      [attr.aria-label]="'Highest price' | text"
-      [placeholder]="'To' | text"
-      [value]="'' + (priceOf(draft.draft()).max ?? '')"
-      (valueChange)="draft.change(withPrice(draft.draft(), { max: $event }))"
-    />
-  </fieldset>
-  @if (catalog()[typeOf(draft.draft())]; as type) {
-    <core-attribute-filters
-      [type]="type"
-      [values]="draft.draft()"
-      (valuesChange)="draft.change(withCleared(draft.draft(), $event))"
-    />
-  }
+  <search-results-page-filter-fields
+    [draft]="draft.draft()"
+    (changed)="draft.change($event)"
+  />
   <div class="buttons">
     @if (draft.needsButton() && draft.hasChanges()) {
       <button type="submit" dsButton>{{ 'Show these' | text }}</button>

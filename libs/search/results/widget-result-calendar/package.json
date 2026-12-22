@@ -1,0 +1,24 @@
+{
+  "name": "@marketplace/search/results/widget-result-calendar",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/forms/ui": "0.0.1",
+    "@marketplace/core/forms/util": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/search/data-access": "0.0.1",
+    "@marketplace/core/tables/ui": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/calendar": "0.0.1",
+    "@marketplace/design-system/empty-state": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1",
+    "@marketplace/entities/listing/ui": "0.0.1",
+    "@marketplace/toolkit/collections": "0.0.1",
+    "@marketplace/toolkit/dates": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

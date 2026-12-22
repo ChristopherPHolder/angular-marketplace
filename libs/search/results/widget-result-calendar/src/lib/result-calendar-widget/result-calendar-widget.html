@@ -1,0 +1,32 @@
+@if (!search.error() && search.result()) {
+  @if (!search.result()?.items?.length) {
+    <ds-empty-state
+      [heading]="'Nothing fits what you are looking for' | text"
+      [level]="3"
+    />
+  } @else {
+    <p class="found" role="status">
+      {{ '{count} found' | text: { count: search.result()?.total ?? 0 } }}
+    </p>
+    @switch (design) {
+      @case ('agenda') {
+        <search-result-calendar-agenda [days]="days()" />
+      }
+      @default {
+        <search-result-calendar-month [days]="days()" [language]="language()" />
+      }
+    }
+    <core-list-pages
+      [count]="search.pages()"
+      [page]="search.query().page"
+      (pageChange)="search.goToPage($event)"
+    />
+  }
+} @else if (search.error()) {
+  <core-error-message
+    message="We couldn’t search just now"
+    (retry)="search.reload()"
+  />
+} @else {
+  <search-result-calendar-skeleton />
+}

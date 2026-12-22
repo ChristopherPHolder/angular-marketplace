@@ -7,7 +7,6 @@ import {
 } from '@marketplace/core/configuration/util';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Facet } from '@marketplace/core/search/util';
-import { toggle } from '@marketplace/core/tables/util';
 import { Chip, ChipGroup } from '@marketplace/design-system/chip';
 
 const MOST = 8;

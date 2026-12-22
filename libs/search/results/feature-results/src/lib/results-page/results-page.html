@@ -1,5 +1,5 @@
 <core-page-layout page="search/results/results">
-  <ng-template coreSlot="main">
+  <ng-template coreSlot="summary">
     <core-page-heading
       [heading]="
         search.query().text
@@ -7,54 +7,54 @@
           : 'Everything there is'
       "
     />
-    <div class="search">
-      <search-results-page-filters
-        [filters]="filters()"
-        (filtersChange)="show($event)"
+  </ng-template>
+  <ng-template coreSlot="filters" use="default">
+    <search-results-page-filters
+      [filters]="filters()"
+      (filtersChange)="show($event)"
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="default">
+    <core-list-toolbar
+      searchLabel="Search in listings"
+      [orders]="orders"
+      [text]="search.query().text"
+      [sort]="search.query().sort"
+      [total]="search.result()?.total"
+      (textChange)="search.search($event)"
+      (sortChange)="search.sortBy($event)"
+    />
+    @if (search.error()) {
+      <core-error-message
+        message="We couldn’t search just now"
+        (retry)="search.reload()"
       />
-      <div class="found">
-        <core-list-toolbar
-          searchLabel="Search in listings"
-          [orders]="orders"
-          [text]="search.query().text"
-          [sort]="search.query().sort"
-          [total]="search.result()?.total"
-          (textChange)="search.search($event)"
-          (sortChange)="search.sortBy($event)"
+    } @else if (search.result(); as result) {
+      @if (result.items.length) {
+        <search-results-page-counts
+          [facets]="result.facets"
+          [filters]="filters()"
+          (filtersChange)="show($event)"
         />
-        @if (search.error()) {
-          <core-error-message
-            message="We couldn’t search just now"
-            (retry)="search.reload()"
-          />
-        } @else if (search.result(); as result) {
-          @if (result.items.length) {
-            <search-results-page-counts
-              [facets]="result.facets"
-              [filters]="filters()"
-              (filtersChange)="show($event)"
-            />
-            <search-results-page-cards
-              [items]="result.items"
-              [attr.aria-busy]="search.isLoading()"
-            />
-            <core-list-pages
-              [count]="search.pages()"
-              [page]="search.query().page"
-              (pageChange)="search.goToPage($event)"
-            />
-          } @else {
-            <core-list-empty
-              icon="search"
-              heading="Nothing here yet"
-              [isNarrowed]="isNarrowed()"
-              (cleared)="clear()"
-            />
-          }
-        } @else {
-          <entity-listing-skeleton like="card" [count]="8" />
-        }
-      </div>
-    </div>
+        <search-results-page-cards
+          [items]="result.items"
+          [attr.aria-busy]="search.isLoading()"
+        />
+        <core-list-pages
+          [count]="search.pages()"
+          [page]="search.query().page"
+          (pageChange)="search.goToPage($event)"
+        />
+      } @else {
+        <core-list-empty
+          icon="search"
+          heading="Nothing here yet"
+          [isNarrowed]="isNarrowed()"
+          (cleared)="clear()"
+        />
+      }
+    } @else {
+      <entity-listing-skeleton like="card" [count]="8" />
+    }
   </ng-template>
 </core-page-layout>

@@ -1,0 +1,32 @@
+<div class="frame" role="group" [attr.aria-label]="'What we found' | text">
+  <div class="stage">
+    @for (item of [current()]; track item) {
+      <div class="shown" aria-live="polite">
+        <entity-listing-overlay-card
+          [listing]="item"
+          [link]="'listing/details/' + item.id"
+        />
+      </div>
+    }
+  </div>
+  <div class="steps">
+    <button
+      type="button"
+      dsButton
+      variant="secondary"
+      [disabled]="index() === 0"
+      (click)="show(index() - 1)"
+    >
+      {{ 'Previous' | text }}
+    </button>
+    <button
+      type="button"
+      dsButton
+      variant="secondary"
+      [disabled]="index() === listings().length - 1"
+      (click)="show(index() + 1)"
+    >
+      {{ 'Next' | text }}
+    </button>
+  </div>
+</div>
