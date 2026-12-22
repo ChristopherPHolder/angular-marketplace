@@ -1,0 +1,46 @@
+:host {
+  color: var(--color-primary);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  border-radius: 2px;
+  transition: color var(--motion);
+}
+
+:host(:hover) {
+  text-decoration-thickness: 2px;
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+:host(.standalone) {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  font-weight: 600;
+  text-decoration-line: none;
+}
+
+:host(.quiet) {
+  color: inherit;
+  text-decoration-line: none;
+}
+
+:host(.standalone:hover),
+:host(.quiet:hover) {
+  text-decoration-line: underline;
+}
+
+ds-icon {
+  font-size: 0.8em;
+  margin-inline-start: 0.25em;
+}
+
+@media (pointer: coarse) {
+  :host(.standalone) {
+    min-block-size: 44px;
+  }
+}

@@ -1,0 +1,49 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+  min-inline-size: 0;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--space) * 2);
+  justify-content: space-between;
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.note {
+  flex: 1;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.help {
+  color: var(--color-text-muted);
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+/* Stays in the page, so screen readers notice when it gets a text. */
+.error:empty {
+  margin-block-start: calc(var(--space) * -1.5);
+}
