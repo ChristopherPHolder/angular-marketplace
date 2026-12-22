@@ -154,8 +154,6 @@ community/members: member card = spotlight
 community/experts: expert answer = spotlight
 
 product/facts: fact table = facts
-product/labels: feature tags = tags, ingredient list = tags, suited for = tags
-product/records: dated log = records, entry table = records, family tree = records, programme = records
 product/scales: level = scale
 product/checklists: what is included = checklist, requirements = checklist, completeness = checklist
 product/compatibility: fits mine = check, space check = check, combination check = check, code lookup = check, coverage check = check
