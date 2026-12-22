@@ -1,0 +1,66 @@
+<section class="order">
+  <h2>{{ names() }}</h2>
+  <p>
+    {{
+      'Order {number} from {seller}'
+        | text: { number: order().number, seller: order().sellerName }
+    }}
+  </p>
+</section>
+<dl>
+  @if (wasPaid()) {
+    <div>
+      <dt>{{ 'You get back' | text }}</dt>
+      <dd>{{ order().total | money }}</dd>
+    </div>
+    <p>
+      {{
+        'All of it, delivery included, the way you paid. Banks take up to three days to show it.'
+          | text
+      }}
+    </p>
+  } @else {
+    <p>
+      {{ 'You haven’t paid yet, so there is nothing to give back.' | text }}
+    </p>
+  }
+</dl>
+@if (isPacked()) {
+  <ds-alert tone="warning">{{
+    'The seller is getting it ready. Only cancel if you are sure.' | text
+  }}</ds-alert>
+}
+<ds-radio
+  appearance="card"
+  [label]="'Why? You don’t have to say.' | text"
+  [(value)]="reason"
+>
+  @for (one of reasons; track one.text) {
+    <ds-radio-option [value]="one.text">{{ one.text | text }}</ds-radio-option>
+  }
+</ds-radio>
+@if (answer(); as words) {
+  <ds-alert tone="info">{{
+    words | text: { day: (order().expectedAt | date) }
+  }}</ds-alert>
+}
+@if (stopping.problem(); as problem) {
+  <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+}
+<div class="buttons">
+  <button
+    dsButton
+    variant="danger"
+    type="button"
+    [loading]="stopping.isBusy()"
+    (click)="stop()"
+  >
+    {{ 'Cancel the order' | text }}
+  </button>
+  <a
+    dsButton
+    variant="secondary"
+    [coreMarketLink]="'orders/history/order/' + order().id"
+    >{{ 'Keep it' | text }}</a
+  >
+</div>
