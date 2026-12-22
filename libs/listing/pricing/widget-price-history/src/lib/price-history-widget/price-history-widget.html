@@ -1,0 +1,72 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!rows().length) {
+    <ds-empty-state
+      [heading]="'The price hasn’t changed since it is here' | text"
+      [level]="3"
+    />
+  } @else {
+    <h2>{{ options.title | text }}</h2>
+    @switch (design) {
+      @case ('compact') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-price-history-compact
+            [points]="points()"
+            [currency]="currency()"
+          />
+        } @placeholder {
+          <listing-price-history-skeleton />
+        }
+      }
+      @case ('bars') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-price-history-bars
+            [points]="points()"
+            [currency]="currency()"
+          />
+        } @placeholder {
+          <listing-price-history-skeleton />
+        }
+      }
+      @case ('table') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-price-history-table
+            [options]="options"
+            [points]="points()"
+            [currency]="currency()"
+          />
+        } @placeholder {
+          <listing-price-history-skeleton />
+        }
+      }
+      @case ('figures') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-price-history-figures
+            [points]="points()"
+            [currency]="currency()"
+          />
+        } @placeholder {
+          <listing-price-history-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-price-history-full
+            [points]="points()"
+            [currency]="currency()"
+          />
+        } @placeholder {
+          <listing-price-history-skeleton />
+        }
+      }
+    }
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <listing-price-history-skeleton />
+}

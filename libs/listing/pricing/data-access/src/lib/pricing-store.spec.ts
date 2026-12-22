@@ -1,4 +1,8 @@
 import { TestBed } from '@angular/core/testing';
+import {
+  ApiClientFake,
+  provideApiClientFake,
+} from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { Notifications } from '@marketplace/core/notifications/util';
 import {
@@ -46,15 +50,34 @@ describe(PricingStore, () => {
     await expect.poll(() => page.value()?.total).toBe(2);
   });
 
+  it('sends what somebody filled in', async () => {
+    const { store, api } = createStore();
+
+    await store.send('price-alert', { note: 'Tuesday, please' }, 'demo:7');
+
+    expect(api.writes).toMatchObject([
+      {
+        path: 'markets/wheels/requests',
+        body: {
+          kind: 'listing/pricing/price-alert',
+          about: 'demo:7',
+          answers: { note: 'Tuesday, please' },
+        },
+      },
+    ]);
+  });
+
   function createStore() {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),
+        provideApiClientFake(),
         provideListingRepositoryFake(),
       ],
     });
     return {
       store: TestBed.inject(PricingStore),
+      api: TestBed.inject(ApiClientFake),
       listingFake: TestBed.inject(ListingRepositoryFake),
     };
   }
