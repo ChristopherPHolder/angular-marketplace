@@ -1,32 +1,18 @@
-import { Options } from '@marketplace/core/configuration/util';
+import {
+  defineOptions,
+  oneOf,
+  wholeNumber,
+} from '@marketplace/core/layout/util';
 
-const MAP_SIDES = ['start', 'end'] as const;
-const SHEETS = ['peek', 'half', 'full'] as const;
-
-export interface SplitMapOptions {
-  readonly mapSide: (typeof MAP_SIDES)[number];
-  readonly mapShare: number;
-  readonly sheet: (typeof SHEETS)[number];
-}
-
-export const DEFAULTS: SplitMapOptions = {
-  mapSide: 'end',
-  mapShare: 50,
-  sheet: 'half',
-};
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({
-  mapSide,
-  mapShare,
-  sheet,
-}: Options): SplitMapOptions {
-  return {
-    mapSide: MAP_SIDES.find((known) => known === mapSide) ?? DEFAULTS.mapSide,
-    mapShare:
-      typeof mapShare === 'number' && mapShare >= 30 && mapShare <= 70
-        ? mapShare
-        : DEFAULTS.mapShare,
-    sheet: SHEETS.find((known) => known === sheet) ?? DEFAULTS.sheet,
-  };
-}
+export const SPLIT_MAP_OPTIONS = defineOptions({
+  mapSide: oneOf(['start', 'end'], 'Side of the map on large screens', 'end'),
+  mapShare: wholeNumber(
+    { standard: 50, min: 30, max: 70, step: 5 },
+    'Share of the map on large screens, in percent',
+  ),
+  sheet: oneOf(
+    ['peek', 'half', 'full'],
+    'How far the list is pulled up on phones',
+    'half',
+  ),
+});

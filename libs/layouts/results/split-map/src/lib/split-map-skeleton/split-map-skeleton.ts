@@ -1,20 +1,15 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-results-split-map-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="summary" shape="block" />
-        <ds-skeleton class="map" shape="block" />
-        <ds-skeleton class="list" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="'summary map' 64px 'list map' 1fr / 1fr 1fr"
+      phone="'map' 1fr 'list' 50dvh / 100%"
+      [looks]="{ map: 'flat', list: 'cards' }"
+    />
   `,
-  styleUrl: './split-map-skeleton.scss',
 })
 export class SplitMapSkeleton {}

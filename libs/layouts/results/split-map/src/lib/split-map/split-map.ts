@@ -1,13 +1,12 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, inject, input, linkedSignal } from '@angular/core';
+import { Component, input, linkedSignal } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { SwipeArea } from '@marketplace/core/motion/ui';
 import { PhoneSheet } from '@marketplace/design-system/bottom-sheet';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
-import { UniqueIds } from '@marketplace/toolkit/ids';
-import { DEFAULTS, readOptions } from '../split-map-options';
+import { SPLIT_MAP_OPTIONS } from '../split-map-options';
 
 /** Where the sheet goes from where it is: down, up. */
 const NEXT = {
@@ -41,9 +40,10 @@ const NEXT = {
 })
 export class SplitMap {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(SPLIT_MAP_OPTIONS.standard, {
+    transform: SPLIT_MAP_OPTIONS.read,
+  });
 
-  protected readonly filtersId = inject(UniqueIds).next('layout-filters');
   protected readonly sheet = linkedSignal(() => this.options().sheet);
 
   protected pull(up: boolean): void {
