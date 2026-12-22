@@ -12,12 +12,22 @@ const ALLOWED_TYPES = {
   feature: ['ui', 'data-access', 'util'],
   widget: ['ui', 'data-access', 'util'],
   ui: ['ui', 'util'],
-  'data-access': ['data-access', 'util'],
-  testing: ['data-access', 'util'],
+  'data-access': ['data-access', 'contract', 'util'],
+  source: ['source', 'contract', 'util'],
+  testing: ['data-access', 'contract', 'util'],
+  contract: ['util'],
   util: ['util'],
 };
 const ACCESS = ['anyone', 'signed-in', 'permission'];
-const LAYERS = ['area', 'entities', 'core', 'design-system', 'shared'];
+const LAYERS = [
+  'area',
+  'sources',
+  'entities',
+  'core',
+  'design-system',
+  'toolkit',
+];
+const ENTITY_LIBRARIES = ['model', 'contract', 'data-access', 'ui', 'testing'];
 
 /** Every planned library, with the ones it imports. */
 export function planLibraries() {
@@ -28,7 +38,7 @@ export function planLibraries() {
   };
   const core = (name, library) => `core/${name}/${library}`;
 
-  for (const name of map.shared) add(`shared/${name}`, 'shared', 'util');
+  for (const name of map.toolkit) add(`toolkit/${name}`, 'toolkit', 'util');
   for (const name of map.designSystem) {
     add(`design-system/${name}`, 'design-system', 'ui');
   }
@@ -38,6 +48,7 @@ export function planLibraries() {
       const imports = library === 'util' ? [] : [core(name, 'util')];
       if (library === 'testing') imports.push(core(name, 'data-access'));
       if (library === 'data-access') {
+        if (own.includes('contract')) imports.push(core(name, 'contract'));
         for (const used of uses) {
           const { libraries: theirs } = find(map.core, used);
           imports.push(
@@ -49,31 +60,55 @@ export function planLibraries() {
     }
   }
 
+  const entityHas = (name, library) =>
+    (find(map.entities, name)?.libraries ?? ENTITY_LIBRARIES).includes(library);
   for (const { name, uses } of map.entities) {
     const at = (entity, library) => `entities/${entity}/${library}`;
-    add(at(name, 'model'), 'entities', 'util', [
-      ...uses.map((used) => at(used, 'model')),
-    ]);
-    add(at(name, 'data-access'), 'entities', 'data-access', [
-      at(name, 'model'),
-      core('api', 'data-access'),
-    ]);
-    add(at(name, 'ui'), 'entities', 'ui', [
-      at(name, 'model'),
-      ...uses.map((used) => at(used, 'ui')),
-      ...(name === 'listing' ? [core('catalog', 'ui')] : []),
-    ]);
-    add(at(name, 'testing'), 'entities', 'testing', [
-      at(name, 'model'),
-      at(name, 'data-access'),
-    ]);
+    const imports = {
+      model: uses.map((used) => at(used, 'model')),
+      contract: [at(name, 'model')],
+      'data-access': [
+        at(name, 'model'),
+        at(name, 'contract'),
+        core('api', 'data-access'),
+      ],
+      ui: [
+        at(name, 'model'),
+        ...uses.map((used) => at(used, 'ui')),
+        ...(name === 'listing' ? [core('catalog', 'ui')] : []),
+      ],
+      testing: [
+        at(name, 'model'),
+        ...(entityHas(name, 'contract') ? [at(name, 'contract')] : []),
+      ],
+    };
+    const types = { model: 'util' };
+    for (const library of ENTITY_LIBRARIES) {
+      if (!entityHas(name, library)) continue;
+      const type = types[library] ?? library;
+      add(at(name, library), 'entities', type, imports[library]);
+    }
+  }
+
+  for (const { name, provides } of map.sources) {
+    const connection = `sources/${name}/connection`;
+    add(connection, 'sources', 'source', [core('sources', 'util')]);
+    for (const provided of provides) {
+      const thing = provided.split('/')[1];
+      add(`sources/${name}/${thing}`, 'sources', 'source', [
+        connection,
+        `${provided}/contract`,
+      ]);
+    }
   }
 
   for (const area of map.areas) {
     for (const domain of area.domains) {
       const at = (library) => `${area.name}/${domain.name}/${library}`;
       const entities = (library) =>
-        domain.entities.map((entity) => `entities/${entity}/${library}`);
+        domain.entities
+          .filter((entity) => entityHas(entity, library))
+          .map((entity) => `entities/${entity}/${library}`);
       const sends = (via, side) =>
         map.links.some(
           (link) =>
@@ -86,6 +121,7 @@ export function planLibraries() {
           accessTo(area, domain) !== 'anyone' || domain.signedInPages;
         add(at('feature-shell'), 'area', 'shell', [
           ...pages,
+          ...(isAlwaysOn(area, domain) ? [] : [core('modules', 'data-access')]),
           ...(guarded ? [core('permissions', 'data-access')] : []),
         ]);
       }
@@ -135,6 +171,11 @@ export function accessTo(area, domain) {
   return domain.access ?? area.access;
 }
 
+/** Whether a market can't switch this domain off. */
+export function isAlwaysOn(area, domain) {
+  return Boolean(domain.alwaysOn ?? area.alwaysOn);
+}
+
 /** Everything wrong with the plan, as readable sentences. */
 export function findProblems(libraries) {
   const problems = [];
@@ -148,11 +189,19 @@ export function findProblems(libraries) {
       if (LAYERS.indexOf(other.layer) < LAYERS.indexOf(layer)) {
         problems.push(`${path} imports ${target} from a layer above`);
       }
+      if (
+        other.layer === 'sources' &&
+        path.split('/').slice(0, 2).join() !==
+          target.split('/').slice(0, 2).join()
+      ) {
+        problems.push(`${path} imports ${target}, but only the server may`);
+      }
       const [folder, mechanism] = target.split('/');
       const { onlyUsedBy } =
         (folder === 'core' && find(map.core, mechanism)) || {};
       if (
         onlyUsedBy &&
+        other.type !== 'contract' &&
         ![...onlyUsedBy, `core/${mechanism}`].some((allowed) =>
           path.startsWith(`${allowed}/`),
         )
@@ -179,11 +228,27 @@ export function findProblems(libraries) {
       if (!ACCESS.includes(accessTo(area, domain))) {
         problems.push(`${name} doesn't say who can open it`);
       }
+      for (const used of domain.uses) {
+        const other = find(area.domains, used);
+        if (other && isAlwaysOn(area, domain) && !isAlwaysOn(area, other)) {
+          problems.push(`${name} is always on, but ${used} can be off`);
+        }
+      }
       for (const page of domain.signedInPages ?? []) {
         if (!domain.pages.includes(page)) {
           problems.push(`${name} has no page "${page}"`);
         }
       }
+    }
+  }
+
+  for (const { path, type } of libraries.values()) {
+    const thing = path.slice(0, path.lastIndexOf('/'));
+    if (
+      type === 'contract' &&
+      !map.sources.some(({ provides }) => provides.includes(thing))
+    ) {
+      problems.push(`No source provides ${thing}`);
     }
   }
 

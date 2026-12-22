@@ -1,7 +1,13 @@
 // Checks the map and writes docs/map.md and docs/connections.md from it.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { format, resolveConfig } from 'prettier';
-import { accessTo, findProblems, map, planLibraries } from './libraries.mjs';
+import {
+  accessTo,
+  findProblems,
+  isAlwaysOn,
+  map,
+  planLibraries,
+} from './libraries.mjs';
 
 const libraries = planLibraries();
 const problems = findProblems(libraries);
@@ -17,11 +23,12 @@ const number = (value) => value.toLocaleString('en');
 const sum = (list, value) => list.reduce((total, x) => total + value(x), 0);
 const title = (name) => name[0].toUpperCase() + name.slice(1);
 const chart = (code) => `\`\`\`mermaid\n${code.trim()}\n\`\`\``;
-const AUDIENCES = {
-  buyer: 'Buyers',
-  seller: 'Sellers',
-  everyone: 'Everyone',
-  staff: 'Staff',
+const ACTIVITIES = {
+  buying: 'Buying',
+  selling: 'Selling',
+  everyone: 'For everyone',
+  market: 'Running a market',
+  platform: 'Running the platform',
 };
 const EVERYWHERE = ['user', 'price', 'address', 'media-asset'];
 const NOTES = {
@@ -41,8 +48,10 @@ const NOTES = {
     '`access` is the sign-in page. The signed-in user is held by `core/session`, so that every area can read it.',
   communication:
     '`inbox` is the page that lists past notifications. Delivering them is the job of `core/notifications`.',
+  platform:
+    'For the company that runs the white label, above its clients. Everything else in the app belongs to one client.',
   studio:
-    'Staff use this to make a new market, change its layouts and theme, and define what it sells. It is lazy-loaded, so buyers never download it.',
+    'A client uses this to make a new market, change its layouts and theme, and define what it sells. It is lazy-loaded, so buyers never download it.',
 };
 
 const domains = sum(map.areas, (area) => area.domains.length);
@@ -57,7 +66,7 @@ await write(
 
 **Status: proposed.** Today only a few placeholder libraries exist. This is the target.
 
-One app that can become any marketplace. The backend sends a configuration that says what is sold, how it looks and which widgets go where. Boats and horses are two such configurations, called **markets**. There is no boat or horse code.
+One app that can become any marketplace. The backend sends a configuration that says what is sold, how it looks which features exist and where the data comes from. Boats and horses are two such configurations, called **markets**. There is no boat or horse code.
 
 This page is written by \`npm run map\` from [\`tools/map/map.json\`](../tools/map/map.json). Change the data, not the page.
 
@@ -68,42 +77,47 @@ flowchart TB
   app["<b>App</b><br/>loads the market, knows every area"]
   subgraph areas["${map.areas.length} areas"]
     direction LR
-${Object.entries(AUDIENCES)
+${Object.entries(ACTIVITIES)
   .map(
     ([key, label]) =>
       `    ${key}["<b>${label}</b><br/>${map.areas
-        .filter(({ audience }) => audience === key)
+        .filter(({ group }) => group === key)
         .map(({ name }) => name)
         .join('<br/>')}"]`,
   )
   .join('\n')}
-    ${Object.keys(AUDIENCES).join(' ~~~ ')}
+    ${Object.keys(ACTIVITIES).join(' ~~~ ')}
   end
   entities["<b>Entities</b><br/>listing, order, user, seller and ${map.entities.length - 4} more"]
   core["<b>Core</b><br/>configuration, widgets, notifications and ${map.core.length - 3} more"]
-  base["<b>Design system</b> and <b>shared</b><br/>buttons, dialogs, money, dates"]
+  base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
+  sources["<b>Sources</b>, on the server<br/>${map.sources.length} outside systems"]
   app --> areas --> entities --> core --> base
+  app --> sources --> entities
 `)}
 
 Arrows are imports. A layer may import any layer below it, never one above. **Areas never import each other**: they meet through entities, and through the widgets, actions and notifications in [the core](core.md). [Connections](connections.md) lists where they meet.
 
+The groups only sort the areas by activity. They aren't kinds of user: the same person can buy and sell.
+
 ## How big it is
 
-| Piece | For | Domains | Pages | Widgets | Libraries |
+| Piece | Part of | Domains | Pages | Widgets | Libraries |
 | --- | --- | --: | --: | --: | --: |
 ${map.areas
   .map(
-    ({ name, audience, domains: own }) =>
-      `| [\`${name}\`](#${name}) | ${AUDIENCES[audience]} | ${own.length} | ${sum(own, (d) => d.pages.length)} | ${sum(own, (d) => d.widgets.length)} | ${under(name)} |`,
+    ({ name, group, domains: own }) =>
+      `| [\`${name}\`](#${name}) | ${ACTIVITIES[group]} | ${own.length} | ${sum(own, (d) => d.pages.length)} | ${sum(own, (d) => d.widgets.length)} | ${under(name)} |`,
   )
   .join('\n')}
 | [Entities](connections.md#entities) | | ${map.entities.length} | | | ${under('entities')} |
+| [Sources](white-label.md#sources-where-the-data-comes-from) | | ${map.sources.length} | | | ${under('sources')} |
 | [Core](core.md) | | ${map.core.length} | | | ${under('core')} |
 | Design system | | | | | ${under('design-system')} |
-| Shared | | | | | ${under('shared')} |
-| **Total** | | **${domains + map.entities.length + map.core.length}** | **${pages}** | **${widgets}** | **${number(libraries.size)}** |
+| Toolkit | | | | | ${under('toolkit')} |
+| **Total** | | **${domains + map.entities.length + map.sources.length + map.core.length}** | **${pages}** | **${widgets}** | **${number(libraries.size)}** |
 
-These libraries import each other ${number(imports)} times, before counting the design system and shared code. [Decision 13](decisions/0013-size.md) explains the target.
+These libraries import each other ${number(imports)} times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target.
 
 | Type | Libraries | Holds |
 | --- | --: | --- |
@@ -115,6 +129,8 @@ ${[
   ['testing', 'Fakes and sample data for the tests of other libraries'],
   ['shell', "A domain's routes"],
   ['util', 'Types and plain functions'],
+  ['source', 'Fulfils one contract for one outside system, on the server'],
+  ['contract', 'What the app needs from a source, as an interface'],
 ]
   .map(
     ([type, holds]) =>
@@ -240,7 +256,7 @@ flowchart LR
 
 ## Entities
 
-An entity is a thing that several areas talk about. It holds the type, the API calls, a card or label to show it, and sample data for tests.
+An entity is a thing that several areas talk about. It holds the type, the contract for whoever supplies it, the API calls, a card or label to show it, and sample data for tests.
 
 ${chart(`
 flowchart LR
@@ -308,7 +324,7 @@ These are examples to build against, not a limit. Layouts can place any widget a
 `,
 );
 
-const GROUPS = {
+const CORE_GROUPS = {
   market: 'Decides what this market is',
   page: 'Builds the page',
   live: 'Keeps people informed',
@@ -320,7 +336,7 @@ await writeSection(
 
 ${chart(`
 flowchart TB
-${Object.entries(GROUPS)
+${Object.entries(CORE_GROUPS)
   .map(
     ([group, label]) =>
       `  ${group}["<b>${label}</b><br/>${map.core
@@ -359,6 +375,44 @@ ${map.areas
   )
   .join('\n')}
 `,
+);
+
+const switchable = (area) =>
+  area.domains.filter((domain) => !isAlwaysOn(area, domain));
+await writeSection(
+  'docs/white-label.md',
+  `
+${sum(map.areas, (area) => switchable(area).length)} of the ${domains} domains can be switched off:
+
+| Area | Always on | Can be switched off |
+| --- | --- | --- |
+${map.areas
+  .map((area) => {
+    const optional = switchable(area);
+    const names = optional.map(({ name, uses }) =>
+      uses.some((used) => optional.some((other) => other.name === used))
+        ? `${name} (needs ${uses.filter((used) => optional.some((other) => other.name === used)).join(', ')})`
+        : name,
+    );
+    const fixed = area.domains.filter((domain) => isAlwaysOn(area, domain));
+    return `| \`${area.name}\` | ${optional.length ? fixed.map(({ name }) => name).join(', ') : 'all'} | ${names.join(', ')} |`;
+  })
+  .join('\n')}
+`,
+);
+await writeSection(
+  'docs/white-label.md',
+  `
+| Source | Stands for | Provides |
+| --- | --- | --- |
+${map.sources
+  .map(
+    ({ name, like, provides }) =>
+      `| \`${name}\` | ${like} | ${name === 'demo' ? 'everything' : provides.map((path) => path.split('/')[1]).join(', ')} |`,
+  )
+  .join('\n')}
+`,
+  'sources',
 );
 
 console.log(
@@ -415,10 +469,11 @@ async function write(file, text) {
   writeFileSync(file, await format(text, { ...options, filepath: file }));
 }
 
-/** Replaces the part of a handwritten page between the two map comments. */
-async function writeSection(file, text) {
+/** Replaces the part of a handwritten page between two comments. */
+async function writeSection(file, text, name = 'map') {
   const page = readFileSync(file, 'utf8');
-  const [before] = page.split('<!-- map -->');
-  const [, after] = page.split('<!-- /map -->');
-  await write(file, `${before}<!-- map -->\n${text}\n<!-- /map -->${after}`);
+  const [start, end] = [`<!-- ${name} -->`, `<!-- /${name} -->`];
+  const [before] = page.split(start);
+  const [, after] = page.split(end);
+  await write(file, `${before}${start}\n${text}\n${end}${after}`);
 }
