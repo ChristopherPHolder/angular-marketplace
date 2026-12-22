@@ -11,14 +11,9 @@
     "@marketplace/core/seo/data-access": "0.0.1",
     "@marketplace/core/tables/ui": "0.0.1",
     "@marketplace/design-system/button": "0.0.1",
-    "@marketplace/design-system/image": "0.0.1",
-    "@marketplace/design-system/select": "0.0.1",
-    "@marketplace/design-system/table": "0.0.1",
     "@marketplace/entities/claim/model": "0.0.1",
     "@marketplace/entities/claim/ui": "0.0.1",
-    "@marketplace/interactions/applying-filters": "0.0.1",
-    "@marketplace/orders/claims/data-access": "0.0.1",
-    "@marketplace/orders/claims/ui": "0.0.1"
+    "@marketplace/orders/claims/data-access": "0.0.1"
   },
   "sideEffects": false,
   "private": true
