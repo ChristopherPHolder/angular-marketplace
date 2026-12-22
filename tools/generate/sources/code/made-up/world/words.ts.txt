@@ -114,3 +114,19 @@ export const ONE_OF: Readonly<Record<string, string>> = {
   Remolques: 'Remolque',
   Empacadoras: 'Empacadora',
 };
+
+/** Who does it, by the name of the category. */
+export const WHO_DOES: Readonly<Record<string, string>> = {
+  Painting: 'Painter',
+  Plumbing: 'Plumber',
+  Electrics: 'Electrician',
+  Garden: 'Gardener',
+  Moving: 'Mover',
+  Cleaning: 'Cleaner',
+};
+
+/** What somebody learns in a course, by the name of the category. */
+export const LEARNING: Readonly<Record<string, string>> = {
+  Repair: 'Repairing things',
+  Garden: 'Gardening',
+};

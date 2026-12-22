@@ -301,8 +301,14 @@ export function makeListings(
     const own = categories.filter((category) => category.type === type);
     const category =
       own.find(({ name }) => choice && name === attributes[choice.name]) ?? chance.pick(own);
-    const kind = choice && String(attributes[choice.name]);
-    const title = titleOf({ ...about, goods, label: definition.label, kind }, chance);
+    const kind = choice && attributes[choice.name];
+    const title = titleOf(
+      {
+        ...about,
+        goods,
+        label: definition.label,
+        kind: typeof kind === 'string' ? kind : undefined,
+      }, chance);
     const hue = chance.between(0, 359);
     return {
       id: idOf(number),
