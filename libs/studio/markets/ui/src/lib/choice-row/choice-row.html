@@ -1,0 +1,18 @@
+<label>
+  <span>{{ label() | text }}</span>
+  @if (isChanged()) {
+    <ds-badge size="small" tone="warning">{{
+      'Not published yet' | text
+    }}</ds-badge>
+  }
+  <select
+    dsSelect
+    [value]="value()"
+    [disabled]="locked()"
+    (valueChange)="chosen.emit($event)"
+  >
+    @for (choice of choices(); track choice.value) {
+      <option [value]="choice.value">{{ choice.label | text }}</option>
+    }
+  </select>
+</label>
