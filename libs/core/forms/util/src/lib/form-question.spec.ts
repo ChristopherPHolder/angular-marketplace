@@ -100,3 +100,14 @@ describe(cleanQuestions, () => {
     expect(others).toEqual([]);
   });
 });
+
+describe(cleanAnswers, () => {
+  it('keeps what somebody can have answered', () => {
+    const given = { how: 4, name: 'Ada', call: false, likes: ['a', 'b'] };
+
+    expect(cleanAnswers({ ...given, odd: { a: 1 }, lost: null })).toEqual(
+      given,
+    );
+    expect(cleanAnswers('nothing')).toEqual({});
+  });
+});

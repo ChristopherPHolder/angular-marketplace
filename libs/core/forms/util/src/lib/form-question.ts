@@ -125,6 +125,18 @@ export const schemaOf = (questions: readonly FormQuestion[]): FormSchema => ({
   fields: questions,
 });
 
+/** Answers from outside: words, numbers, yes or no, and several words. */
+export function cleanAnswers(value: unknown): FormValues {
+  if (!isRecord(value)) return {};
+  const isPlain = (one: unknown) =>
+    ['string', 'number', 'boolean'].includes(typeof one);
+  return Object.fromEntries(
+    Object.entries(value).filter(
+      ([, one]) => isPlain(one) || (Array.isArray(one) && one.every(isPlain)),
+    ),
+  );
+}
+
 type Raw = Readonly<Record<string, unknown>>;
 const MOST_QUESTIONS = 100;
 
