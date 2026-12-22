@@ -27,7 +27,13 @@ Names come from `names.mjs`: `pascal('360 view')` is `View360`.
 - **Page names** in the configuration are full paths: `listing/details/listing-details`. So are widget names: `listing/details/gallery`.
 - **Context:** a page about one thing passes `{ <entity>Id: id }`, such as `{ listingId: 'demo:12' }`.
 - **The app** mounts a domain at `/:market/<area>/<domain>`.
+- **Permissions:** a domain whose access is `permission` asks for `<area>.<domain>.view` to open its pages, and `<area>.<domain>.manage` to change things: `permissionFor()` in `names.mjs`.
 - **Requests** go to `/api/markets/:market/<entities>`: `GET` with the parameters of `toQueryParams()` or `?ids=a,b`, `GET /:id`, `POST`, `PUT /:id`, `DELETE /:id`.
+
+- **Forms that aren't about an entity** use two more addresses, whose answers are plain objects with the names of the form's fields:
+  - `POST /api/markets/:market/requests` with `{ kind, about?, answers }` answers `{ id, kind, about?, answers, status: 'sent', sentAt }`. `kind` is where it was asked, such as `kits/cars/test-drive`, and `about` the id of a listing. `GET` on the same address with `?kind=` answers the ones of the current person as a page: `{ items, total, page, pageSize }`.
+  - `GET` and `PUT /api/markets/:market/settings/<area>/<domain>/<page>` read and replace settings. `GET` answers `{}` when nothing was saved.
+- **What kits read:** `areas/kits.mjs` exports `kitAttributes(domain)`: the attributes the widgets of a kit look for in `listing.attributes`, as `[{ name, label, type, unit?, options?, example }]`. A table such as a service history is a list of texts with ` | ` between the cells. A widget says so when a listing doesn't have what it shows.
 
 ## Making a generated library yours
 

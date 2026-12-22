@@ -25,3 +25,10 @@ export const sentence = (text) => {
   const words = text.replaceAll('-', ' ');
   return words[0].toUpperCase() + words.slice(1);
 };
+
+/**
+ * What somebody needs to open the pages of a domain whose access is
+ * `permission`, such as `selling.sales.view`. Changing things takes `.manage`.
+ */
+export const permissionFor = (area, domain, may = 'view') =>
+  `${area}.${domain}.${may}`;
