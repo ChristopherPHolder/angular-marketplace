@@ -92,7 +92,7 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
       const visible = await filterAsync(
         all,
         async (item) =>
-          (await access.canFind(item)) &&
+          (await access.canFind(item, wanted)) &&
           (!side || (await access.isOn(side, item))),
       );
       const start = (page - 1) * pageSize;

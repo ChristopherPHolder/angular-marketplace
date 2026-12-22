@@ -28,7 +28,7 @@ export interface EntityRules {
   readonly throughListing?: boolean;
   /** Off the market while its seller is, such as one who was blocked. */
   readonly hiddenWithSeller?: boolean;
-  /** Fields nobody sees or sets who isn't staff or the owner. */
+  /** Fields nobody sees or filters by who isn't staff or the owner. */
   readonly privateFields?: readonly string[];
   /** Fields only staff can set. */
   readonly staffFields?: readonly string[];
@@ -41,6 +41,11 @@ export interface EntityRules {
   readonly fixedFields?: readonly string[];
   /** Steps only the seller can take. */
   readonly sellerStatuses?: readonly string[];
+  /**
+   * Steps only staff can take, by the status they start from:
+   * `{ review: ['running'] }`. Nobody else begins with one of them either.
+   */
+  readonly approvals?: Readonly<Record<string, readonly string[]>>;
 }
 
 const STUDIO = ['studio.content.manage'];
@@ -245,10 +250,16 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
   },
   campaign: {
     plural: 'campaigns',
-    read: 'theirs',
+    // An ad is there to be seen. Whom it is for is no secret, what it costs is.
+    read: 'anyone',
     create: ['advertising.campaigns.manage'],
     staff: ['operations.moderation.manage'],
+    publicStatuses: ['running'],
     seller: 'advertiserId',
+    hiddenWithSeller: true,
+    privateFields: ['budget', 'spent', 'impressions', 'clicks', 'sales'],
+    staffFields: ['spent', 'impressions', 'clicks', 'sales'],
+    approvals: { review: ['running', 'rejected'] },
   },
   conversation: {
     plural: 'conversations',
