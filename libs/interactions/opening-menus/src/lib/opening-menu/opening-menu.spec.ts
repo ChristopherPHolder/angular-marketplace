@@ -8,18 +8,10 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { OpeningMenusChoice, choiceFor } from './opening-menus';
-import { OpeningMenuDirective } from './opening-menu-directive';
+import { OpeningMenusChoice } from '../opening-menus';
+import { OpeningMenu } from './opening-menu';
 
-describe(choiceFor, () => {
-  it('clicks on a phone instead of hovering', () => {
-    expect(choiceFor('phone', 'hover')).toBe('click');
-    expect(choiceFor('phone', 'press-and-hold')).toBe('press-and-hold');
-    expect(choiceFor('desktop', 'hover')).toBe('hover');
-  });
-});
-
-describe(OpeningMenuDirective, () => {
+describe(OpeningMenu, () => {
   it('opens and closes with a click', async () => {
     const { user } = await mountMenu('click');
 
@@ -53,6 +45,16 @@ describe(OpeningMenuDirective, () => {
     await user.click(getButton());
 
     expect(isOpen()).toBe(true);
+  });
+
+  it('opens and closes with a finger, which can not hover', async () => {
+    const { user } = await mountMenu('hover');
+
+    await user.pointer({ keys: '[TouchA]', target: getButton() });
+    expect(isOpen()).toBe(true);
+
+    await user.pointer({ keys: '[TouchA]', target: getButton() });
+    expect(isOpen()).toBe(false);
   });
 
   it('opens when held, without doing what a click does', async () => {
@@ -105,7 +107,7 @@ describe(OpeningMenuDirective, () => {
 
 @Component({
   selector: 'interaction-menu',
-  imports: [OpeningMenuDirective],
+  imports: [OpeningMenu],
   template: `<button
       type="button"
       [interactionOpeningMenu]="choice()"
