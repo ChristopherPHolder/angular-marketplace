@@ -1,0 +1,71 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+td:not(.tool) {
+  min-inline-size: 7rem;
+  border: 1px solid var(--color-border);
+}
+
+.tool {
+  text-align: center;
+}
+
+input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: calc(var(--space, 4px) * 2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+
+  &.name {
+    background: var(--color-surface);
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space, 4px) * 2);
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  padding-inline: calc(var(--space, 4px) * 2);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.3;
+  }
+}
+
+@media (pointer: coarse) {
+  button {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}

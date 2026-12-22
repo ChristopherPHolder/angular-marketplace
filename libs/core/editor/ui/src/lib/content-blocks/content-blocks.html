@@ -1,0 +1,106 @@
+@for (block of blocks(); track block.id) {
+  @switch (block.kind) {
+    @case ('text') {
+      <core-rich-text [value]="block.text" />
+    }
+    @case ('heading') {
+      @if (!block.title) {
+        <!-- Somebody is still thinking about it. -->
+      } @else if (block.level === 2) {
+        <h2>{{ block.title }}</h2>
+      } @else {
+        <h3>{{ block.title }}</h3>
+      }
+    }
+    @case ('picture') {
+      @if (block.picture; as picture) {
+        <figure [class]="block.width">
+          <core-media-image [picture]="picture" />
+          @if (block.caption) {
+            <figcaption>{{ block.caption }}</figcaption>
+          }
+        </figure>
+      }
+    }
+    @case ('gallery') {
+      @if (block.pictures.length) {
+        <core-block-gallery
+          class="wide"
+          [pictures]="block.pictures"
+          [columns]="block.columns"
+        />
+      }
+    }
+    @case ('quote') {
+      @if (block.quote) {
+        <figure class="quote">
+          <blockquote>{{ block.quote }}</blockquote>
+          @if (block.by) {
+            <figcaption>{{ block.by }}</figcaption>
+          }
+        </figure>
+      }
+    }
+    @case ('steps') {
+      <ol class="steps">
+        @for (step of block.items; track $index) {
+          <li>
+            <strong>{{ step.title }}</strong>
+            <p>{{ step.text }}</p>
+          </li>
+        }
+      </ol>
+    }
+    @case ('questions') {
+      <div class="questions">
+        @for (one of block.items; track $index) {
+          <details>
+            <summary>{{ one.title }}</summary>
+            <p>{{ one.text }}</p>
+          </details>
+        }
+      </div>
+    }
+    @case ('table') {
+      <core-block-table [rows]="block.rows" [caption]="block.caption" />
+    }
+    @case ('notice') {
+      <aside [class]="'notice ' + block.tone">
+        @if (block.title) {
+          <strong>{{ block.title }}</strong>
+        }
+        <p>{{ block.text }}</p>
+      </aside>
+    }
+    @case ('button') {
+      @if (block.label && block.link) {
+        <p>
+          @if (block.link | coreInMarket; as path) {
+            <a class="button" [coreMarketLink]="path">{{ block.label }}</a>
+          } @else {
+            <a class="button" rel="noopener" [href]="block.link">{{
+              block.label
+            }}</a>
+          }
+        </p>
+      }
+    }
+    @case ('video') {
+      @if (block.address) {
+        <ds-video
+          class="wide"
+          [src]="block.address"
+          [label]="block.title"
+          [poster]="block.poster?.src"
+          [playLabel]="'Play {title}' | text: { title: block.title }"
+        />
+      }
+    }
+    @case ('divider') {
+      <hr />
+    }
+    @case ('widget') {
+      <core-block-widget class="wide" [placement]="block.placement" />
+    }
+  }
+}
