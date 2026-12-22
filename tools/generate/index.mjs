@@ -18,6 +18,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { format, resolveConfig } from 'prettier';
 import { map, planLibraries } from '../map/libraries.mjs';
+import { writeFirstRows } from './first-rows.mjs';
 import { writeTexts } from './texts.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -74,6 +75,7 @@ if (skipped.length) console.log(`No generator yet for ${skipped.join(', ')}`);
 console.log(`${written} libraries generated`);
 // What a source says is data, not something to translate.
 writeTexts([...touched].filter((folder) => folder !== 'sources'));
+await writeFirstRows(root);
 await import('../libraries/sync.mjs');
 
 /** An empty `index.ts` from `npm run libraries` counts as new. */
