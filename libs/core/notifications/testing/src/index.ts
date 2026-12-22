@@ -1,1 +1,1 @@
-export * from './lib/notification-source.fake';
+export * from './lib/notification-message.mother';

@@ -1,1 +1,1 @@
-export * from './lib/notification-message';
+export * from './lib/notification-source';
