@@ -1,21 +1,20 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-frame-header-and-footer-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="header" shape="block" />
-        <ds-skeleton class="main" shape="block" />
-        <ds-skeleton class="aside" shape="block" />
-        <ds-skeleton class="footer" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="
+        'header header header header' 72px
+        '. main aside .' 1fr
+        'footer footer footer footer' 160px
+        / 1fr minmax(0, 960px) 240px 1fr
+      "
+      phone="'header' 56px 'main' 1fr 'footer' 120px / 100%"
+      [looks]="{ header: 'flat', main: 'cards', footer: 'flat' }"
+    />
   `,
-  styleUrl: './header-and-footer-skeleton.scss',
 })
 export class HeaderAndFooterSkeleton {}

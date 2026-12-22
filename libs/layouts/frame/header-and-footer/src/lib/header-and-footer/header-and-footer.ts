@@ -7,7 +7,7 @@ import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { SkipLink } from '@marketplace/design-system/link';
 import { UniqueIds } from '@marketplace/toolkit/ids';
-import { DEFAULTS, readOptions } from '../header-and-footer-options';
+import { HEADER_AND_FOOTER_OPTIONS } from '../header-and-footer-options';
 
 /**
  * The classic shop: everything in one centered measure, with the menu in the
@@ -25,7 +25,9 @@ import { DEFAULTS, readOptions } from '../header-and-footer-options';
 })
 export class HeaderAndFooter {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(HEADER_AND_FOOTER_OPTIONS.standard, {
+    transform: HEADER_AND_FOOTER_OPTIONS.read,
+  });
 
   protected readonly menuId = inject(UniqueIds).next('layout-menu');
 }
