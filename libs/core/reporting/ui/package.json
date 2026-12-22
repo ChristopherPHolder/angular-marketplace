@@ -5,6 +5,7 @@
     "@angular/core": "^22.3.0",
     "@marketplace/core/charts/ui": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
     "@marketplace/core/reporting/util": "0.0.1"
   },
   "sideEffects": false,

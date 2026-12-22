@@ -1,7 +1,10 @@
-import { inputBinding, signal, twoWayBinding } from '@angular/core';
+import { Binding, inputBinding, signal, twoWayBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { fireEvent, screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { marketMother } from '@marketplace/core/configuration/testing';
+import { MarketStore } from '@marketplace/core/configuration/util';
 import { createMetricReport } from '@marketplace/core/reporting/testing';
 import { DateRange, MetricReport } from '@marketplace/core/reporting/util';
 import { BreakdownTable } from './breakdown-table/breakdown-table';
@@ -28,12 +31,32 @@ describe(MetricTile, () => {
     await expect.poll(read).toContain('New');
   });
 
-  function mountTile(start: MetricReport | undefined) {
+  it('says that it couldn’t count, instead of loading forever', async () => {
+    const { read } = mountTile(
+      undefined,
+      inputBinding('hasFailed', () => true),
+    );
+
+    await expect.poll(read).toContain('We couldn’t count this');
+    expect(read()).not.toContain('Loading');
+  });
+
+  it('says what it is compared with', async () => {
+    const { read } = mountTile(
+      createMetricReport({ value: 1500, before: 1200 }),
+      inputBinding('comparedWith', () => 'last-year'),
+    );
+
+    await expect.poll(read).toContain('vs. last year');
+  });
+
+  function mountTile(start: MetricReport | undefined, ...more: Binding[]) {
     const report = signal(start);
     const { nativeElement } = TestBed.createComponent(MetricTile, {
       bindings: [
         inputBinding('label', () => 'Views'),
         inputBinding('report', report),
+        ...more,
       ],
     });
     return {
@@ -70,6 +93,31 @@ describe(BreakdownTable, () => {
         ['Italy', '30', '75%'],
         ['Spain', '10', '25%'],
       ]);
+  });
+});
+
+describe('parts with pages of their own', () => {
+  it('lead there', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    TestBed.inject(MarketStore).use(marketMother.sneakers());
+    TestBed.createComponent(BreakdownTable, {
+      bindings: [
+        inputBinding('label', () => 'Views by listing'),
+        inputBinding('partLabel', () => 'Listing'),
+        inputBinding('valueLabel', () => 'Views'),
+        inputBinding('link', () => 'insights/visibility/listing-visibility'),
+        inputBinding('parts', () => [
+          { id: 'demo:4', label: 'Trail Pro', value: 10 },
+          { label: 'All others', value: 3 },
+        ]),
+      ],
+    });
+
+    const links = await screen.findAllByRole('link');
+
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/sneakers/insights/visibility/listing-visibility/demo:4',
+    ]);
   });
 });
 

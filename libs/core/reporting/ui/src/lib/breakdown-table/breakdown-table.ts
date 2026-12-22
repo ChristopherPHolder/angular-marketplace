@@ -1,5 +1,6 @@
 import { Component, booleanAttribute, computed, input } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { BreakdownPart, breakDown } from '@marketplace/core/reporting/util';
 import { Change } from '../change/change';
 
@@ -11,7 +12,7 @@ const PERCENT: Intl.NumberFormatOptions = {
 /** What a number is made of, the largest part first. */
 @Component({
   selector: 'core-breakdown-table',
-  imports: [Change, NumberPipe, TextPipe],
+  imports: [Change, MarketLink, NumberPipe, TextPipe],
   template: `
     <table>
       <caption [class.hidden]="hideLabel()">
@@ -35,7 +36,13 @@ const PERCENT: Intl.NumberFormatOptions = {
         @for (row of rows(); track row.label) {
           <tr>
             <th scope="row">
-              {{ row.label | text }}
+              @if (link() && row.id) {
+                <a [coreMarketLink]="link() + '/' + row.id">{{
+                  row.label | text
+                }}</a>
+              } @else {
+                {{ row.label | text }}
+              }
               <i [style.inline-size.%]="(row.value / most()) * 100"></i>
             </th>
             <td class="end">{{ row.value | number: format() }}</td>
@@ -45,7 +52,11 @@ const PERCENT: Intl.NumberFormatOptions = {
             @if (hasBefore()) {
               <td class="end">
                 @if (row.before !== undefined) {
-                  <core-change [value]="row.value" [before]="row.before" />
+                  <core-change
+                    [value]="row.value"
+                    [before]="row.before"
+                    [lessIsBetter]="lessIsBetter()"
+                  />
                 }
               </td>
             }
@@ -69,6 +80,10 @@ export class BreakdownTable {
   readonly format = input<Intl.NumberFormatOptions>({});
   /** Keeps the label for screen readers only, below a heading that says it. */
   readonly hideLabel = input(false, { transform: booleanAttribute });
+  /** For numbers that should be low, such as returns. */
+  readonly lessIsBetter = input(false, { transform: booleanAttribute });
+  /** The page of a part, without its id at the end. */
+  readonly link = input<string>();
   /** For numbers that don't add up to anything, such as ratings. */
   readonly hideShares = input(false, { transform: booleanAttribute });
 

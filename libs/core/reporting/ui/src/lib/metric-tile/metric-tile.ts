@@ -1,7 +1,7 @@
 import { Component, booleanAttribute, input } from '@angular/core';
 import { Sparkline } from '@marketplace/core/charts/ui';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-import { MetricReport } from '@marketplace/core/reporting/util';
+import { ComparedWith, MetricReport } from '@marketplace/core/reporting/util';
 import { Change } from '../change/change';
 
 /** One number, how it changed and the shape of its trend. */
@@ -18,7 +18,12 @@ import { Change } from '../change/change';
           [before]="report.before"
           [lessIsBetter]="lessIsBetter()"
         />
-        <span class="muted">{{ 'vs. the period before' | text }}</span>
+        <span class="muted">{{
+          (comparedWith() === 'last-year'
+            ? 'vs. last year'
+            : 'vs. the period before'
+          ) | text
+        }}</span>
       </p>
       <core-sparkline
         [label]="label() | text"
@@ -27,17 +32,21 @@ import { Change } from '../change/change';
       />
     } @else {
       <p class="value" aria-hidden="true">–</p>
-      <p class="muted">{{ 'Loading…' | text }}</p>
+      <p class="muted">
+        {{ (hasFailed() ? 'We couldn’t count this' : 'Loading…') | text }}
+      </p>
       <div class="room"></div>
     }
   `,
   styleUrl: './metric-tile.scss',
-  host: { '[attr.aria-busy]': '!report()' },
+  host: { '[attr.aria-busy]': '!report() && !hasFailed()' },
 })
 export class MetricTile {
   readonly label = input.required<string>();
-  /** Nothing yet means it is loading. */
+  /** Nothing yet means it is loading, unless it failed. */
   readonly report = input.required<MetricReport | undefined>();
   readonly format = input<Intl.NumberFormatOptions>({});
   readonly lessIsBetter = input(false, { transform: booleanAttribute });
+  readonly hasFailed = input(false, { transform: booleanAttribute });
+  readonly comparedWith = input<ComparedWith>('before');
 }
