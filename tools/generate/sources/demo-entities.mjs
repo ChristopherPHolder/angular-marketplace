@@ -244,7 +244,7 @@ export const DEMO_ENTITIES = {
   },
   listing: {
     make: `return demo.world.listings.map((listing, index) => {
-      const { id, status, type, title, description, price, per, saleMode, sellerId, categoryId, attributes, pictures, city, publishedAt } = listing;
+      const { id, status, type, title, description, price, per, saleMode, sellerId, categoryId, attributes, pictures, city, publishedAt, goods } = listing;
       const isAuction = saleMode === 'auction';
       const isReduced = !isAuction && chance.happens(0.2);
       return {
@@ -271,12 +271,16 @@ export const DEMO_ENTITIES = {
         bids: isAuction ? chance.between(0, 24) : 0,
         endsAt: isAuction ? demo.at(0.1 + chance.mostlyLow(0, 12)) : undefined,
         sponsored: index % 11 === 4,
+        videoAddress: index % 4 === 1 && !NOT_FILMED.has(goods.motif) ? '/demo/tour.mp4' : undefined,
       };
     });`,
     before: `const near = ({ latitude, longitude }: Coordinates, chance: Chance): Coordinates => ({
       latitude: latitude + chance.between(-90, 90) / 1_500,
       longitude: longitude + chance.between(-90, 90) / 1_500,
-    });`,
+    });
+
+    /** Markets with these show what a page looks like without a video. */
+    const NOT_FILMED: ReadonlySet<string> = new Set(['chair', 'frame', 'lamp', 'ticket']);`,
     types: [`import type { Coordinates } from '@marketplace/toolkit/geometry';`],
     draft: { type: 'item', title: 'Pellworth rowing boat', price: { amount: 480, currency: 'EUR' }, per: 'once', saleMode: 'offers', sellerId: 'demo:1', categoryId: 'demo:1', attributes: { oars: 2 }, pictures: [], location: { city: 'Port Alder', country: 'ES', coordinates: { latitude: 43.8, longitude: -30.3 } }, quantity: 1 },
   },
