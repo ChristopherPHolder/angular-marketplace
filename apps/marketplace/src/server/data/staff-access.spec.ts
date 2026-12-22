@@ -3,7 +3,7 @@ import { claimMother } from '@marketplace/entities/claim/testing';
 import { paymentMother } from '@marketplace/entities/payment/testing';
 import { userMother } from '@marketplace/entities/user/testing';
 import { createTestServer } from '../testing/create-test-server';
-import { Name } from '../testing/people';
+import { Name } from '@marketplace/server/testing';
 
 const MARKET = '/api/markets/sneakers';
 

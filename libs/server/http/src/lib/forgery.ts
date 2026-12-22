@@ -1,4 +1,6 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto';
+// Teaches Fastify's types about cookies.
+import '@fastify/cookie';
 import { FastifyReply, FastifyRequest } from 'fastify';
 import { HttpError } from './http-error';
 

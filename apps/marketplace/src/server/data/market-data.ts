@@ -11,8 +11,7 @@ import {
   SourceRoutes,
   chooseSource,
 } from '@marketplace/core/sources/util';
-import { HttpError } from '../http/http-error';
-import { Body } from '../http/schemas';
+import { Body, HttpError } from '@marketplace/server/http';
 import { familyOf } from './category-tree';
 import { Item } from './entity-access';
 

@@ -1,7 +1,6 @@
 import { FastifyPluginAsync } from 'fastify';
 import { EntityChange, entityRoutes } from '../data/entity-routes';
-import { HttpError } from '../http/http-error';
-import { anyObject } from '../http/schemas';
+import { HttpError, anyObject } from '@marketplace/server/http';
 import { historyRoutes } from '../history/history-routes';
 import { requestRoutes } from '../requests/request-routes';
 import { RequestStore } from '../requests/request-store';

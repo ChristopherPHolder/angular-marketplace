@@ -1,7 +1,7 @@
 import { SearchSource } from '@marketplace/core/search/contract';
 import { Item } from '../data/entity-access';
 import { publicListings } from '../data/entity-routes';
-import { HttpError } from '../http/http-error';
+import { HttpError } from '@marketplace/server/http';
 import { OpenMarket } from '../markets/open-market';
 
 /** What other systems change by themselves is found this many milliseconds later. */

@@ -1,6 +1,6 @@
 import { FastifyPluginAsync } from 'fastify';
 import { TrackedEvent } from '@marketplace/core/tracking/util';
-import { nothing } from '../http/schemas';
+import { nothing } from '@marketplace/server/http';
 import { TrackedEvents } from './tracked-events';
 
 const name = { type: 'string', maxLength: 200 } as const;

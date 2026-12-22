@@ -1,6 +1,6 @@
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
 import { NewAccount } from '@marketplace/core/authentication/util';
-import { Person } from '../session/person';
+import { Person } from '@marketplace/server/session';
 
 /**
  * Ada buys, Ben and Cleo sell. Gus sells and pays for ads. Hana may sell, but

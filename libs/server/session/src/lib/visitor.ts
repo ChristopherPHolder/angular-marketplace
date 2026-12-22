@@ -1,6 +1,7 @@
+import '@fastify/cookie';
 import { FastifyRequest, onRequestAsyncHookHandler } from 'fastify';
 import { SessionUser } from '@marketplace/core/session/util';
-import { HttpError } from '../http/http-error';
+import { HttpError } from '@marketplace/server/http';
 import { toSessionUser } from './person';
 import { OpenSession, SessionStore } from './session-store';
 

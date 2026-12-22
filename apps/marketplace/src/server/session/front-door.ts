@@ -2,12 +2,9 @@ import { randomBytes } from 'node:crypto';
 import { CookieSerializeOptions } from '@fastify/cookie';
 import { FastifyReply, FastifyRequest } from 'fastify';
 import { SessionUser } from '@marketplace/core/session/util';
-import { HttpError } from '../http/http-error';
-import { RateLimiter } from '../http/rate-limiter';
-import { Person } from './person';
+import { HttpError, RateLimiter } from '@marketplace/server/http';
+import { SESSION_COOKIE, SESSION_LENGTH, OpenSession, Person, SessionStore, visitorOf } from '@marketplace/server/session';
 import { SecondSteps } from './second-steps';
-import { OpenSession, SESSION_LENGTH, SessionStore } from './session-store';
-import { SESSION_COOKIE, visitorOf } from './visitor';
 
 const MINUTE = 60 * 1000;
 const CONFIRMED_FOR = 10 * MINUTE;

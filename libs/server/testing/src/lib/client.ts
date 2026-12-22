@@ -13,6 +13,8 @@ export class Client {
   constructor(
     private readonly app: FastifyInstance,
     private readonly headers: Readonly<Record<string, string>> = {},
+    /** What every address starts with. */
+    private readonly base = '',
   ) {}
 
   get(url: string): Answer {
@@ -40,6 +42,7 @@ export class Client {
   async ask(options: InjectOptions): Answer {
     const response = await this.app.inject({
       ...options,
+      url: `${this.base}${options.url}`,
       cookies: this.cookies,
       headers: { ...this.headers, ...options.headers },
     });

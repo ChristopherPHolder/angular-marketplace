@@ -12,7 +12,7 @@ import {
   TestServerOptions,
   createTestServer,
 } from '../testing/create-test-server';
-import { Client } from '../testing/client';
+import { Client } from '@marketplace/server/testing';
 import { Item } from './entity-access';
 
 const MARKET = '/api/markets/sneakers';

@@ -1,7 +1,6 @@
 import { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { NewAccount } from '@marketplace/core/authentication/util';
-import { HttpError } from '../http/http-error';
-import { nothing } from '../http/schemas';
+import { HttpError, nothing } from '@marketplace/server/http';
 import { confirmedFromNow, tooMany } from './front-door';
 import type { DoorOptions } from './session-routes';
 import {
@@ -13,7 +12,7 @@ import {
   newPassword,
   sentCode,
 } from './session-schemas';
-import { requireConfirmed, signedInOnly } from './visitor';
+import { requireConfirmed, signedInOnly } from '@marketplace/server/session';
 
 /**
  * Opening an account and getting back into one. None of the answers says

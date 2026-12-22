@@ -1,9 +1,9 @@
 import { FastifyPluginAsync } from 'fastify';
 import { Company } from '@marketplace/core/authentication/util';
-import { HttpError } from '../http/http-error';
+import { HttpError } from '@marketplace/server/http';
 import type { DoorOptions } from './session-routes';
 import { SMALL, bodyOf, user } from './session-schemas';
-import { requireSignedIn, signedInOnly } from './visitor';
+import { requireSignedIn, signedInOnly } from '@marketplace/server/session';
 
 const company = {
   type: 'object',

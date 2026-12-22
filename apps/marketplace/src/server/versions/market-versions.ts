@@ -2,7 +2,7 @@ import {
   MarketConfiguration,
   Options,
 } from '@marketplace/core/configuration/util';
-import { HttpError } from '../http/http-error';
+import { HttpError } from '@marketplace/server/http';
 import { expandModules } from '../markets/expand-modules';
 import { Problem, problemsIn } from './problems';
 import { Changes, SECTIONS, SectionName, isSame } from './sections';

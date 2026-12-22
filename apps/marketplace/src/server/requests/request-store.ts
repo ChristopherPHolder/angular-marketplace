@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { Body } from '../http/schemas';
+import { Body } from '@marketplace/server/http';
 
 /** What somebody asked for with a form that isn't about an entity. */
 export interface SentRequest {

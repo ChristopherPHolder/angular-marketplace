@@ -19,7 +19,8 @@ const used = new Map([
   ...usedTexts([
     // Not `start/`: choosing a market is English, before any market is open.
     'apps/marketplace/src/app/{market,no-access,not-found,sign-in}/**/*.{ts,html}',
-    `libs/!(${[...IN_ENGLISH, 'sources'].join('|')})/**/src/lib/**/*.{ts,html}`,
+    // Neither `libs/server` nor `libs/<area>/server`: what they refuse is for the page to say.
+    `libs/!(${[...IN_ENGLISH, 'sources', 'server'].join('|')})/!(server)/**/src/lib/**/*.{ts,html}`,
   ]),
 ]);
 

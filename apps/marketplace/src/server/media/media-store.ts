@@ -5,7 +5,7 @@ import {
   UploadTicket,
   checkFile,
 } from '@marketplace/core/media/util';
-import { HttpError } from '../http/http-error';
+import { HttpError } from '@marketplace/server/http';
 import { ImageFacts, readImage } from './read-image';
 
 const TICKET_LENGTH = 10 * 60 * 1000;

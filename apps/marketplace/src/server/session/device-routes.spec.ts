@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { createTestServer } from '../testing/create-test-server';
-import { readDevice } from './device';
+import { readDevice } from '@marketplace/server/session';
 
 const DEVICES = '/api/session/devices';
 
