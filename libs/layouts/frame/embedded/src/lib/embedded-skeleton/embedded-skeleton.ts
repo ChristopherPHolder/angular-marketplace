@@ -1,20 +1,17 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-frame-embedded-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="header" shape="block" />
-        <ds-skeleton class="main" shape="block" />
-        <ds-skeleton class="aside" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="'header header' 48px 'main aside' 360px / 1fr 220px"
+      phone="'header' 48px 'main' 320px / 100%"
+      height="0"
+      [gap]="2"
+      [looks]="{ header: 'flat', main: 'cards' }"
+    />
   `,
-  styleUrl: './embedded-skeleton.scss',
 })
 export class EmbeddedSkeleton {}

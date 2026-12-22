@@ -1,20 +1,7 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, oneOf } from '@marketplace/core/layout/util';
 
-const MENUS = ['row', 'button'] as const;
-const EDGES = ['card', 'plain'] as const;
-
-export interface EmbeddedOptions {
-  readonly menu: (typeof MENUS)[number];
-  /** Plain leaves the edge to the page it is embedded in. */
-  readonly edge: (typeof EDGES)[number];
-}
-
-export const DEFAULTS: EmbeddedOptions = { menu: 'button', edge: 'card' };
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({ menu, edge }: Options): EmbeddedOptions {
-  return {
-    menu: MENUS.find((known) => known === menu) ?? DEFAULTS.menu,
-    edge: EDGES.find((known) => known === edge) ?? DEFAULTS.edge,
-  };
-}
+export const EMBEDDED_OPTIONS = defineOptions({
+  menu: oneOf(['row', 'button'], 'Menu', 'button'),
+  // Plain leaves the edge to the page it is embedded in.
+  edge: oneOf(['card', 'plain'], 'Edge around it'),
+});
