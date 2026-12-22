@@ -50,6 +50,15 @@ export function previousRange(range: DateRange): DateRange {
   return { from: addDays(to, 1 - countDays(range)), to };
 }
 
+/** What numbers are compared with. */
+export type ComparedWith = 'before' | 'last-year';
+
+export function comparedRange(range: DateRange, by: ComparedWith): DateRange {
+  if (by === 'before') return previousRange(range);
+  // 52 weeks, so a Saturday is compared with a Saturday.
+  return { from: addDays(range.from, -364), to: addDays(range.to, -364) };
+}
+
 export function countDays({ from, to }: DateRange): number {
   return Math.round((Date.parse(to) - Date.parse(from)) / DAY) + 1;
 }
