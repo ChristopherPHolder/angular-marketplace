@@ -46,12 +46,14 @@ export class Texts {
 
   /** From one day to another, without saying anything twice: `23 – 29 Nov 2026`. */
   days(from: Date | string, to: Date | string): string {
-    return new Intl.DateTimeFormat(this.language(), {
+    const written = new Intl.DateTimeFormat(this.language(), {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
       timeZone: 'UTC',
     }).formatRange(new Date(from), new Date(to));
+    // Browsers and servers put different spaces around it.
+    return written.replace(/\s*–\s*/, ' – ');
   }
 
   number(value: number, options?: Intl.NumberFormatOptions): string {

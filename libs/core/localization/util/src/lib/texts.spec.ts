@@ -37,7 +37,7 @@ describe(Texts, () => {
     const texts = createTexts({ language: 'de' });
 
     expect(texts.day('2026-11-23')).toBe('23. Nov.');
-    expect(texts.days('2026-11-23', '2026-11-29')).toBe('23.–29. Nov. 2026');
+    expect(texts.days('2026-11-23', '2026-11-29')).toBe('23. – 29. Nov. 2026');
   });
 
   it.each([
