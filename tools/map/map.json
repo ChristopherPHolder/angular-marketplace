@@ -931,7 +931,7 @@
           "util": true,
           "pages": ["finance calculator", "finance application", "my loan"],
           "widgets": ["monthly cost", "affordable price"],
-          "uses": [],
+          "uses": ["overview"],
           "entities": ["listing", "quote"],
           "signedInPages": ["finance application", "my loan"],
           "needs": ["charts", "configuration", "forms", "localization"],

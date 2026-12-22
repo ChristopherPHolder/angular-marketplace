@@ -3,18 +3,20 @@ import { ApiClient } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
-import {
-  QuoteLoader,
-  QuoteRepository,
-} from '@marketplace/entities/quote/data-access';
-import { Quote, QuoteDraft } from '@marketplace/entities/quote/model';
+import { QuoteLoader } from '@marketplace/entities/quote/data-access';
+import { Quote } from '@marketplace/entities/quote/model';
+import { Household, LoanChoice } from '@marketplace/services/finance/util';
+import { ServiceDesk } from '@marketplace/services/overview/data-access';
+
+/** The loan somebody put together, and what is left of their month without it. */
+export interface LoanApplication extends LoanChoice, Household {}
 
 /** Loans people ask for, and what they are for. */
 @Service()
 export class FinanceStore {
   private readonly loans = inject(QuoteLoader);
   private readonly listings = inject(ListingLoader);
-  private readonly quotes = inject(QuoteRepository);
+  private readonly desk = inject(ServiceDesk);
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
 
@@ -27,14 +29,15 @@ export class FinanceStore {
   }
 
   /**
-   * Asks a bank. The loan becomes a quote, which its customer follows. What
-   * they said about themselves goes to the bank and stands nowhere else.
+   * Asks a bank, which answers with an offer or a no. What people said about
+   * themselves goes to the bank and stands nowhere else.
    */
   async apply(
-    draft: QuoteDraft,
+    wish: LoanApplication,
     aboutThem: Readonly<Record<string, unknown>>,
+    listingId?: string,
   ): Promise<Quote> {
-    const quote = await this.quotes.create(draft);
+    const quote = await this.desk.ask('loan', { ...wish }, listingId);
     await this.ask('finance-application', quote.id, aboutThem);
     return quote;
   }

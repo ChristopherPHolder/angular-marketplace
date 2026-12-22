@@ -2,17 +2,17 @@
   <ng-template coreSlot="main">
     <core-page-heading
       heading="Apply for the loan"
-      intro="Three short steps, and the bank answers within two days."
+      intro="Three short steps, and the bank answers at once."
     />
     @if (flow.isDone()) {
       <core-form-success
-        heading="The bank has it. You hear from them within two days."
+        heading="The bank has an answer for you."
         (again)="flow.startAgain()"
       >
         <a
           dsButton
           [coreMarketLink]="'services/overview/service-offer/' + asked()"
-          >{{ 'See what you asked for' | text }}</a
+          >{{ 'See the answer' | text }}</a
         >
       </core-form-success>
     } @else if (plan().chosen; as chosen) {
