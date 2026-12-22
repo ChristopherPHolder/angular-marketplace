@@ -1,0 +1,26 @@
+<fieldset>
+  <legend>{{ 'Gallery first' | text }}</legend>
+  <label
+    >{{ 'Height of the pictures' | text }}
+    <select #height (change)="change({ height: height.value })">
+      <option value="half" [selected]="settings().height === 'half'">
+        {{ 'Half' | text }}
+      </option>
+      <option value="tall" [selected]="settings().height === 'tall'">
+        {{ 'Tall' | text }}
+      </option>
+      <option value="full" [selected]="settings().height === 'full'">
+        {{ 'Full' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #actionsInBar
+      type="checkbox"
+      [checked]="settings().actionsInBar"
+      (change)="change({ actionsInBar: actionsInBar.checked })"
+    />
+    {{ 'Keep the buttons in view on large screens' | text }}</label
+  >
+</fieldset>

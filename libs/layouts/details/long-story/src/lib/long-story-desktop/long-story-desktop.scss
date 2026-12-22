@@ -1,0 +1,111 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  --measure: 640px;
+}
+
+:host([data-measure='medium']) {
+  --measure: 780px;
+}
+
+.media {
+  block-size: calc(var(--frame-height, 100dvh) * 0.8);
+  overflow: hidden;
+}
+
+.opening {
+  max-inline-size: 960px;
+  margin: calc(var(--space) * 16) auto calc(var(--space) * 12);
+  padding-inline: calc(var(--space) * 8);
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1.12;
+  text-align: center;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, var(--measure)) minmax(
+      180px,
+      1fr
+    );
+  gap: calc(var(--space) * 10);
+  padding-inline: calc(var(--space) * 8);
+}
+
+nav {
+  position: sticky;
+  inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 10));
+  display: grid;
+  justify-items: end;
+  align-self: start;
+}
+
+button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0 calc(var(--space) * 3);
+  font: inherit;
+  cursor: pointer;
+  padding-inline: calc(var(--space) * 4);
+  border: 0;
+  border-inline-end: 2px solid var(--color-border);
+  border-radius: 0;
+  background: none;
+  color: var(--color-text-muted);
+  &:hover {
+    border-color: var(--color-primary);
+    color: var(--color-text);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+  }
+  svg {
+    inline-size: 20px;
+    block-size: 20px;
+    vertical-align: middle;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+}
+
+.story {
+  grid-column: 2;
+  font-size: 1.1875rem;
+  line-height: 1.75;
+}
+
+aside {
+  grid-column: 3;
+  align-self: start;
+  max-inline-size: 260px;
+  margin-block-start: calc(var(--space) * 12);
+  padding-block-start: calc(var(--space) * 4);
+  border-block-start: 2px solid var(--color-primary);
+  font-size: 0.9375rem;
+}
+
+.story,
+.actions,
+.next {
+  scroll-margin-block-start: calc(var(--frame-top, 0px) + (var(--space) * 8));
+  outline: none;
+}
+
+.actions {
+  max-inline-size: var(--measure);
+  margin: calc(var(--space) * 16) auto;
+  padding: calc(var(--space) * 8);
+  border-radius: calc(var(--radius) * 2);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.next {
+  padding: calc(var(--space) * 16) calc(var(--space) * 8);
+  background: color-mix(in srgb, var(--color-text) 5%, var(--color-background));
+}

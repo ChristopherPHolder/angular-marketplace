@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  background: var(--color-background);
+}
+
+div {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  min-block-size: 100dvh;
+}
+
+.phone {
+  grid-template:
+    'media summary' 104px
+    'actions actions' 52px
+    'main main' 1fr / 104px 1fr;
+}
+
+.desktop {
+  grid-template:
+    'row row row' 120px
+    'main side related' 1fr / 2fr 1fr 1fr;
+}
+
+span {
+  border-radius: var(--radius);
+  background: var(--color-border);
+  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
+}
+
+.actions {
+  border-radius: 0;
+}
+
+.main {
+  background: repeating-linear-gradient(
+    var(--color-border) 0 43px,
+    var(--color-background) 43px 48px
+  );
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.8;
+  }
+}

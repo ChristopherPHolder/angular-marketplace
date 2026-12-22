@@ -1,0 +1,58 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  max-inline-size: 1280px;
+  margin-inline: auto;
+  padding: calc(var(--space) * 8);
+}
+
+.columns {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--space) * 10);
+}
+
+:host([data-side='start']) .columns {
+  flex-direction: row-reverse;
+}
+
+.long {
+  display: grid;
+  flex: 1;
+  gap: calc(var(--space) * 12);
+  min-inline-size: 0;
+}
+
+aside {
+  position: sticky;
+  inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 6));
+  flex: 0 0 384px;
+  max-block-size: calc(var(--frame-height, 100dvh) - (var(--space) * 12));
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.card {
+  display: grid;
+  gap: calc(var(--space) * 6);
+  padding: calc(var(--space) * 7);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) * 2);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.side {
+  padding: calc(var(--space) * 6) calc(var(--space) * 7);
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.related {
+  margin-block-start: calc(var(--space) * 16);
+  padding-block-start: calc(var(--space) * 10);
+  border-block-start: 1px solid var(--color-border);
+}

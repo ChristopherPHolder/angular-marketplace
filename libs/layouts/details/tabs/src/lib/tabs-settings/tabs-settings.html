@@ -1,0 +1,28 @@
+<fieldset>
+  <legend>{{ 'Tabs' | text }}</legend>
+  <label
+    >{{ 'Open first' | text }}
+    <select #first (change)="change({ first: first.value })">
+      <option value="main" [selected]="settings().first === 'main'">
+        {{ 'Main' | text }}
+      </option>
+      <option value="side" [selected]="settings().first === 'side'">
+        {{ 'Side' | text }}
+      </option>
+      <option value="related" [selected]="settings().first === 'related'">
+        {{ 'Related' | text }}
+      </option>
+    </select></label
+  >
+  <label
+    >{{ 'Tabs on large screens' | text }}
+    <select #list (change)="change({ list: list.value })">
+      <option value="top" [selected]="settings().list === 'top'">
+        {{ 'Top' | text }}
+      </option>
+      <option value="beside" [selected]="settings().list === 'beside'">
+        {{ 'Beside' | text }}
+      </option>
+    </select></label
+  >
+</fieldset>

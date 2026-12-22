@@ -1,0 +1,29 @@
+<fieldset>
+  <legend>{{ 'Split screen' | text }}</legend>
+  <label
+    >{{ 'Side of the pictures' | text }}
+    <select #mediaSide (change)="change({ mediaSide: mediaSide.value })">
+      <option value="start" [selected]="settings().mediaSide === 'start'">
+        {{ 'Start' | text }}
+      </option>
+      <option value="end" [selected]="settings().mediaSide === 'end'">
+        {{ 'End' | text }}
+      </option>
+    </select></label
+  >
+  <label
+    >{{ 'Share of the pictures, in percent' | text }}
+    <span class="range"
+      ><input
+        #mediaShare
+        type="range"
+        min="35"
+        max="65"
+        step="5"
+        [value]="settings().mediaShare"
+        (change)="change({ mediaShare: mediaShare.valueAsNumber })"
+      />
+      <output>{{ settings().mediaShare }}</output></span
+    ></label
+  >
+</fieldset>

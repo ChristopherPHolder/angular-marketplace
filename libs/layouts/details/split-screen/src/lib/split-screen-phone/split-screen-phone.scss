@@ -1,0 +1,72 @@
+* {
+  box-sizing: border-box;
+}
+
+.media {
+  position: sticky;
+  inset-block-start: var(--frame-top, 0px);
+  z-index: 1;
+  block-size: calc(var(--frame-height, 100dvh) * 0.46);
+  overflow: hidden;
+  background: var(--color-surface);
+  transition: block-size var(--motion) ease;
+}
+
+.large {
+  block-size: var(--frame-height, 100dvh);
+}
+
+button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0 calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+  position: absolute;
+  inset: auto calc(var(--space) * 3) calc(var(--space) * 3) auto;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  &[aria-pressed='true'] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+  }
+  svg {
+    inline-size: 20px;
+    block-size: 20px;
+    vertical-align: middle;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+}
+
+.text {
+  display: grid;
+  padding-inline: calc(var(--space) * 4);
+}
+
+.text > section {
+  padding-block: calc(var(--space) * 6);
+}
+
+.text > section + section {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.actions {
+  position: sticky;
+  inset-block-end: var(--frame-bottom, 0px);
+  z-index: 1;
+  display: grid;
+  padding: calc(var(--space) * 3) calc(var(--space) * 4)
+    calc(
+      (var(--space) * 3) + var(--frame-safe-bottom, env(safe-area-inset-bottom))
+    );
+  background: linear-gradient(transparent, var(--color-background) 30%);
+}

@@ -1,0 +1,39 @@
+* {
+  box-sizing: border-box;
+}
+
+.summary {
+  position: sticky;
+  inset-block-start: var(--frame-top, 0px);
+  z-index: 2;
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.body {
+  display: grid;
+  gap: calc(var(--space) * 8);
+  padding: calc(var(--space) * 6) calc(var(--space) * 4);
+}
+
+.side {
+  padding-inline-start: calc(var(--space) * 4);
+  border-inline-start: 3px solid var(--color-primary);
+}
+
+.related {
+  padding: calc(var(--space) * 6) calc(var(--space) * 4) calc(var(--space) * 8);
+}
+
+.actions {
+  position: sticky;
+  inset-block-end: var(--frame-bottom, 0px);
+  z-index: 2;
+  padding: calc(var(--space) * 3) calc(var(--space) * 4)
+    calc(
+      (var(--space) * 3) + var(--frame-safe-bottom, env(safe-area-inset-bottom))
+    );
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}

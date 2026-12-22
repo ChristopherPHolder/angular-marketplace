@@ -1,0 +1,25 @@
+<fieldset>
+  <legend>{{ 'Sticky summary' | text }}</legend>
+  <label
+    >{{ 'Side of the summary' | text }}
+    <select #side (change)="change({ side: side.value })">
+      <option value="start" [selected]="settings().side === 'start'">
+        {{ 'Start' | text }}
+      </option>
+      <option value="end" [selected]="settings().side === 'end'">
+        {{ 'End' | text }}
+      </option>
+    </select></label
+  >
+  <label
+    >{{ 'Where similar things go on large screens' | text }}
+    <select #related (change)="change({ related: related.value })">
+      <option value="beside" [selected]="settings().related === 'beside'">
+        {{ 'Beside' | text }}
+      </option>
+      <option value="below" [selected]="settings().related === 'below'">
+        {{ 'Below' | text }}
+      </option>
+    </select></label
+  >
+</fieldset>
