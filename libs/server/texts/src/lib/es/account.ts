@@ -6,7 +6,6 @@ export const account: Words = {
   'A password can be stolen. A password and your phone together are much harder to get.':
     'Una contraseña se puede robar. Tu contraseña y tu móvil a la vez, mucho menos.',
   'A picture of you': 'Una foto tuya',
-  'About you': 'Sobre ti',
   'Add a picture of you': 'Añadir una foto tuya',
   'Add an address': 'Añadir una dirección',
   'Add one, and you never have to type it again.':

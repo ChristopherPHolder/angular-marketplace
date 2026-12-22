@@ -29,7 +29,6 @@ export const services: Words = {
   'A video call from there': 'Una videollamada desde allí',
   'A visit or a video call': 'Una visita o una videollamada',
   'About what does it cost?': '¿Cuánto cuesta más o menos?',
-  'About you': 'Sobre usted',
   'Accidents that were your own fault': 'Accidentes por culpa propia',
   'After tax, all of it together.': 'Después de impuestos, todo junto.',
   'After this payment, almost nothing would be left of your month.':

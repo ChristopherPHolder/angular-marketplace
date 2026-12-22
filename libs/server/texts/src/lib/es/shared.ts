@@ -24,6 +24,7 @@ export const shared: Words = {
   'A town or a region': 'Una localidad o una región',
   About: 'Acerca de',
   'About this': 'Sobre esto',
+  'About you': 'Sobre ti',
   Accepted: 'Aceptada',
   Account: 'Cuenta',
   'Acted on': 'Atendido',
