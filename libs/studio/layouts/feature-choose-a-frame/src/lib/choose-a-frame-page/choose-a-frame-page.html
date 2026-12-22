@@ -1,0 +1,57 @@
+<core-page-layout page="studio/layouts/choose-a-frame">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Choose a frame"
+      intro="It stays while people move from page to page: the menu, the header and the footer."
+    />
+    @if (store.isLoaded()) {
+      @if (!canManage()) {
+        <ds-alert>{{
+          'You can look around here. Changing it takes another permission.'
+            | text
+        }}</ds-alert>
+      }
+      <div class="choices">
+        <studio-layout-choice
+          label="Frame"
+          [layouts]="frames()"
+          [value]="store.frame()"
+          [disabled]="!canManage()"
+          (valueChange)="$event && store.chooseFrame($event)"
+        />
+        @if (options(); as declaration) {
+          <fieldset [disabled]="!canManage()">
+            <legend>{{ 'Fine-tune the frame' | text }}</legend>
+            <core-layout-settings
+              [declaration]="declaration"
+              [options]="store.frameOptions()"
+              (optionsChange)="store.changeFrame($event)"
+            />
+          </fieldset>
+        }
+      </div>
+      <p>
+        <a coreMarketLink="studio/navigation">{{
+          'What the menu says' | text
+        }}</a>
+      </p>
+      @if (canManage()) {
+        <studio-save-bar
+          [unsaved]="store.isFrameEdited()"
+          [waiting]="store.isFrameWaiting()"
+          [busy]="saving.isBusy()"
+          [problem]="saving.problem()"
+          (saved)="save()"
+          (undone)="store.undoFrame()"
+        />
+      }
+    } @else if (store.error()) {
+      <core-error-message
+        message="We couldn’t load the frames"
+        (retry)="store.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="420px" />
+    }
+  </ng-template>
+</core-page-layout>

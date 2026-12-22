@@ -51,7 +51,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |         96 |
 | [`blocks`](#blocks)                                         | For everyone         |      19 |       0 |     131 |       188 |        736 |
 | [`kits`](#kits)                                             | For everyone         |      83 |     132 |     455 |       919 |      4,461 |
-| [`studio`](#studio)                                         | Running a market     |      23 |      54 |      17 |       163 |        382 |
+| [`studio`](#studio)                                         | Running a market     |      23 |      54 |      17 |       163 |        349 |
 | [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |        261 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |        92 |        228 |
 | [`platform`](#platform)                                     | Running the platform |       8 |      17 |       8 |        57 |        153 |
@@ -63,9 +63,9 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        81 |        243 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **430** | **496** | **841** | **3,050** | **10,085** |
+| **Total**                                                   |                      | **430** | **496** | **841** | **3,050** | **10,052** |
 
-These libraries import each other 34,880 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 36,034 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |

@@ -1,0 +1,40 @@
+<ds-drawer
+  [open]="spot() !== undefined"
+  [heading]="heading() | text"
+  [closeLabel]="'Close' | text"
+  (openChange)="spot.set(undefined)"
+>
+  @if (placement(); as chosen) {
+    <div class="widget">
+      <studio-placement-form
+        [placement]="chosen"
+        [designs]="block()?.designs ?? []"
+        [settings]="settings()"
+        (changed)="change($event)"
+      />
+      <ds-form-field [label]="'Stands in' | text">
+        <select
+          dsSelect
+          [value]="spot()?.slot ?? ''"
+          (valueChange)="moveTo($event)"
+        >
+          @for (place of places(); track place) {
+            <option [value]="place">{{ toWords(place) | text }}</option>
+          }
+        </select>
+      </ds-form-field>
+    </div>
+  } @else if (spot()) {
+    <studio-widget-choice [widgets]="choices()" (chosen)="add($event)" />
+  }
+  @if (placement()) {
+    <ng-container ngProjectAs="[slot=actions]">
+      <button dsButton type="button" variant="danger" (click)="remove()">
+        {{ 'Take it off the page' | text }}
+      </button>
+      <button dsButton type="button" (click)="spot.set(undefined)">
+        {{ 'Done' | text }}
+      </button>
+    </ng-container>
+  }
+</ds-drawer>

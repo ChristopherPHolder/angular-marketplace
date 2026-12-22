@@ -56,6 +56,7 @@
       @let shown = open.shows(tab);
       <div
         role="tabpanel"
+        [class.core-titled]="several && tab.isSingle"
         [coreOnly]="shown?.only"
         [hidden]="!shown"
         [id]="id + tab.id + '-panel'"

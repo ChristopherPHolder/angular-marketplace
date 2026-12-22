@@ -1,0 +1,42 @@
+@let one = chosen()[0];
+<div class="banner">
+  <a
+    class="picture"
+    [coreMarketLink]="'discovery/categories/category/' + one.id"
+  >
+    @if (one.picture; as picture) {
+      <core-media-image
+        ratio="auto"
+        [picture]="picture"
+        [sizes]="{ phone: '100vw', desktop: '40vw' }"
+      />
+    }
+    <h2>{{ one | categoryTitle }} <ds-icon name="arrow-right" /></h2>
+  </a>
+  @if (!wanted() || wanted()?.length) {
+    <div class="chart">
+      <h3>{{ 'What people save most' | text }}</h3>
+      <ol>
+        @for (listing of wanted(); track listing.id) {
+          <li>
+            <a [coreMarketLink]="'listing/details/' + listing.id">
+              @if (listing.pictures[0]; as picture) {
+                <core-media-image
+                  ratio="1"
+                  [picture]="picture"
+                  [sizes]="{ phone: '20vw', desktop: '5rem' }"
+                />
+              }
+              <span class="name">{{ listing | listingTitle }}</span>
+              <span class="price">{{ listing.price | money }}</span>
+            </a>
+          </li>
+        } @empty {
+          @for (row of [1, 2, 3, 4]; track row) {
+            <li><ds-skeleton shape="block" height="3.5rem" /></li>
+          }
+        }
+      </ol>
+    </div>
+  }
+</div>

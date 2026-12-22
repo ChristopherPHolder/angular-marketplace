@@ -1,0 +1,25 @@
+@let one = promotion();
+@switch (one.kind) {
+  @case ('percentage') {
+    @if (one.percentage; as percentage) {
+      {{
+        '{share} off'
+          | text: { share: (percentage / 100 | number: { style: 'percent' }) }
+      }}
+    }
+  }
+  @case ('amount') {
+    @if (one.amount; as amount) {
+      {{ '{amount} off' | text: { amount: (amount | money) } }}
+    }
+  }
+  @case ('free-delivery') {
+    {{ 'Free delivery' | text }}
+  }
+  @case ('bundle') {
+    {{ 'Cheaper together' | text }}
+  }
+  @case ('reward') {
+    {{ 'A reward with your order' | text }}
+  }
+}

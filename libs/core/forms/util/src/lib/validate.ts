@@ -1,4 +1,5 @@
 import { FieldSchema, FormSchema, FormValues } from './form-schema';
+import { RowColumn, cellsOf } from './rows';
 
 /** Something the person has to correct. Fits where signal forms expect a `ValidationError`. */
 export interface FieldProblem {
@@ -45,6 +46,7 @@ export function validateField(
       ? problem(field, 'required', requiredText(field))
       : undefined;
   }
+  if (field.type === 'rows') return checkRows(field, value as string[]);
   const [format, text] = FORMATS[field.type] ?? [];
   if (format && text && !format.test(String(value))) {
     return problem(field, 'format', text);
@@ -78,6 +80,47 @@ function checkOptions({ name, type, options }: FieldSchema, value: unknown) {
   return chosen.every((one) => known.has(one))
     ? undefined
     : problem({ name }, 'option', 'Choose one of the options');
+}
+
+/** The first thing wrong in any line. People read which line it is. */
+function checkRows(
+  field: FieldSchema,
+  rows: readonly string[],
+): FieldProblem | undefined {
+  const { columns = [], most } = field;
+  if (most !== undefined && rows.length > most) {
+    return problem(field, 'max', 'Keep to {max} lines or fewer', { max: most });
+  }
+  for (const [index, row] of rows.entries()) {
+    const cells = cellsOf(row, columns);
+    for (const [position, column] of columns.entries()) {
+      const found = checkCell(column, cells[position]);
+      if (found) return problem(field, ...found, { line: index + 1 });
+    }
+  }
+  return undefined;
+}
+
+function checkCell(
+  { type, required, options }: RowColumn,
+  cell: string,
+): [FieldProblem['kind'], string] | undefined {
+  if (!cell) {
+    // Not ticked is an answer too.
+    return required && type !== 'yes-no'
+      ? ['required', 'Something is missing in line {line}']
+      : undefined;
+  }
+  if (options && !options.some(({ value }) => value === cell)) {
+    return ['option', 'Choose one of the options in line {line}'];
+  }
+  if (type === 'number' && !Number.isFinite(Number(cell))) {
+    return ['format', 'Enter a number in line {line}'];
+  }
+  if (type === 'date' && !FORMATS.date?.[0].test(cell)) {
+    return ['format', 'Choose a date in line {line}'];
+  }
+  return undefined;
 }
 
 function checkLimits(field: FieldSchema, value: unknown) {

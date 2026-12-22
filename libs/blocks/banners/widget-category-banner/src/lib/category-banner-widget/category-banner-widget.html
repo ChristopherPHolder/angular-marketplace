@@ -1,0 +1,37 @@
+@if (chosen.hasValue()) {
+  @if (!chosen.value().items.length) {
+    <ds-empty-state
+      [heading]="'There is no such category yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @switch (design) {
+      @case ('with-image-map') {
+        <blocks-category-banner-with-image-map
+          [options]="options"
+          [chosen]="chosen.value().items"
+          [inside]="inside()"
+        />
+      }
+      @case ('with-top-sellers') {
+        <blocks-category-banner-with-top-sellers
+          [chosen]="chosen.value().items"
+          [wanted]="wanted()"
+        />
+      }
+      @default {
+        <blocks-category-banner-with-chips
+          [chosen]="chosen.value().items"
+          [inside]="inside()"
+        />
+      }
+    }
+  }
+} @else if (chosen.error()) {
+  <core-error-message
+    message="We couldn’t load the categories"
+    (retry)="chosen.reload()"
+  />
+} @else {
+  <blocks-category-banner-skeleton />
+}

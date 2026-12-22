@@ -1,0 +1,208 @@
+import {
+  ResourceRef,
+  Service,
+  computed,
+  inject,
+  linkedSignal,
+  resource,
+  signal,
+  untracked,
+} from '@angular/core';
+import { ApiClient } from '@marketplace/core/api/util';
+import {
+  MarketConfiguration,
+  MarketStore,
+} from '@marketplace/core/configuration/util';
+
+/** Whole sections of a configuration, such as the theme. The address of a market never changes. */
+export type Changes = Partial<Omit<MarketConfiguration, 'market'>>;
+export type SectionName = keyof Changes;
+
+/** Why something can't be published yet. */
+export interface DraftProblem {
+  readonly section: SectionName;
+  readonly text: string;
+}
+
+export interface Version {
+  readonly number: number;
+  readonly publishedAt: string;
+  /** Nobody, for what the market started with. */
+  readonly by?: string;
+  readonly note?: string;
+  readonly sections: readonly SectionName[];
+}
+
+interface SavedDraft {
+  readonly revision: number;
+  readonly published: MarketConfiguration;
+  readonly changes: Changes;
+  readonly changedAt?: string;
+  readonly by?: string;
+  readonly problems: readonly DraftProblem[];
+}
+
+/**
+ * What a market is about to become. Three layers, and a later one wins: what
+ * people see now, what was saved since, and what is being edited in this
+ * window. Every page of the studio works on this one draft.
+ */
+@Service()
+export class StudioDraft {
+  private readonly api = inject(ApiClient);
+  private readonly store = inject(MarketStore);
+
+  /** The one whose studio is open. */
+  readonly market = computed(() => this.store.configuration().market);
+
+  private readonly loading = resource({
+    id: `draft:${untracked(this.market)}`,
+    params: () => this.market() || undefined,
+    loader: ({ params }) => this.api.get<SavedDraft>(`markets/${params}/draft`),
+  });
+  private readonly draft = computed(() =>
+    this.loading.hasValue() ? this.loading.value() : undefined,
+  );
+  private readonly edits = linkedSignal<string, Changes>({
+    source: this.market,
+    computation: () => ({}),
+  });
+  private readonly versionsRead = signal(0);
+
+  readonly error = this.loading.error;
+  /** What people see now. */
+  readonly published = computed(() => this.draft()?.published);
+  /** With everything that is saved or being edited. Missing while it loads. */
+  readonly configuration = computed((): MarketConfiguration | undefined => {
+    const draft = this.draft();
+    return draft && { ...draft.published, ...draft.changes, ...this.edits() };
+  });
+  /** What is different from what people see now, also when it isn't saved. */
+  readonly changes = computed(
+    (): Changes => ({ ...this.draft()?.changes, ...this.edits() }),
+  );
+  /** Saved, and waiting to be published. */
+  readonly waiting = computed(() => namesIn(this.draft()?.changes));
+  /** Changed in this window, and not saved yet. */
+  readonly unsaved = computed(() => namesIn(this.edits()));
+  readonly problems = computed(() => this.draft()?.problems ?? []);
+  readonly changedAt = computed(() => this.draft()?.changedAt);
+  readonly changedBy = computed(() => this.draft()?.by);
+
+  reload(): void {
+    this.loading.reload();
+  }
+
+  /** Shows in the preview at once. Nobody else sees it before it is saved. */
+  edit(changes: Changes): void {
+    const draft = this.draft();
+    if (!draft) return;
+    const saved: MarketConfiguration = { ...draft.published, ...draft.changes };
+    this.edits.update((edits) =>
+      only(
+        { ...edits, ...changes },
+        (name, value) => !isSame(value, saved[name]),
+      ),
+    );
+  }
+
+  isEdited(...sections: readonly SectionName[]): boolean {
+    return this.unsaved().some((name) => sections.includes(name));
+  }
+
+  /** Back to what was saved last. */
+  undo(...sections: readonly SectionName[]): void {
+    this.edits.update((edits) =>
+      only(edits, (name) => !sections.includes(name)),
+    );
+  }
+
+  /** Rejects with an `ApiError`, which is a conflict when somebody else was faster. */
+  async save(...sections: readonly SectionName[]): Promise<void> {
+    const changes = only(this.edits(), (name) => sections.includes(name));
+    if (!namesIn(changes).length) return;
+    await this.send(changes);
+    this.undo(...sections);
+  }
+
+  /** Gives sections back to what people see now. */
+  async discard(...sections: readonly SectionName[]): Promise<void> {
+    await this.send(Object.fromEntries(sections.map((name) => [name, null])));
+    this.undo(...sections);
+  }
+
+  /** From now on everybody sees it. */
+  async publish(note?: string): Promise<Version> {
+    const version = await this.api.post<Version>(this.path('versions'), {
+      revision: this.draft()?.revision,
+      note: note || undefined,
+    });
+    this.versionsRead.update((times) => times + 1);
+    await this.startAfresh();
+    return version;
+  }
+
+  /** Makes a draft of an earlier version, to look at before it is published. */
+  async restore(number: number): Promise<void> {
+    const draft = await this.api.post<SavedDraft>(
+      this.path(`versions/${number}/restore`),
+      { revision: this.draft()?.revision },
+    );
+    this.edits.set({});
+    this.loading.set(draft);
+  }
+
+  /** Everything that was ever published, the latest first. Call it where `inject()` works. */
+  versions(): ResourceRef<readonly Version[] | undefined> {
+    return resource({
+      id: this.path('versions'),
+      params: () => ({
+        path: this.path('versions'),
+        read: this.versionsRead(),
+      }),
+      loader: ({ params }) => this.api.get<readonly Version[]>(params.path),
+    });
+  }
+
+  /** The next change builds on what was just published. */
+  private async startAfresh(): Promise<void> {
+    try {
+      this.loading.set(await this.api.get<SavedDraft>(this.path('draft')));
+    } catch {
+      // It is published. Only the draft has to be asked for again.
+      this.loading.reload();
+    }
+  }
+
+  private async send(
+    changes: Readonly<Partial<Record<SectionName, unknown>>>,
+  ): Promise<void> {
+    const draft = await this.api.post<SavedDraft>(this.path('draft'), {
+      revision: this.draft()?.revision,
+      changes,
+    });
+    this.loading.set(draft);
+  }
+
+  private path(of: string): string {
+    return `markets/${this.market()}/${of}`;
+  }
+}
+
+const namesIn = (changes: Changes = {}) =>
+  Object.keys(changes) as readonly SectionName[];
+
+function only(
+  changes: Changes,
+  keep: (name: SectionName, value: unknown) => boolean,
+): Changes {
+  return Object.fromEntries(
+    Object.entries(changes).filter(([name, value]) =>
+      keep(name as SectionName, value),
+    ),
+  );
+}
+
+/** Configuration is plain data. */
+const isSame = (one: unknown, other: unknown) =>
+  JSON.stringify(one) === JSON.stringify(other);

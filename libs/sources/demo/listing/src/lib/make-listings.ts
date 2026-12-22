@@ -1,8 +1,5 @@
 import type { DemoStart } from '@marketplace/sources/demo/connection';
-import {
-  type Chance,
-  type WorldListing,
-} from '@marketplace/sources/made-up/world';
+import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Listing } from '@marketplace/entities/listing/model';
 import type { Coordinates } from '@marketplace/toolkit/geometry';
 
@@ -17,44 +14,6 @@ const near = (
   longitude: longitude + chance.between(-90, 90) / 1_500,
 });
 
-const OPENINGS = {
-  thing: [
-    'Bought new and looked after ever since.',
-    'Moving to a smaller place, so this has to go.',
-    'Checked and cleaned last week.',
-    'One of the last ones of its kind.',
-  ],
-  place: [
-    'Quiet, bright and five minutes from the station.',
-    'Newly painted, with a view over the rooftops.',
-    'In a small building with friendly neighbours.',
-  ],
-  service: [
-    'Small groups and plenty of time for questions.',
-    'More than ten years of practice, and still curious.',
-    'Tell us what you need and we find a date.',
-  ],
-};
-const ENDINGS = [
-  'Questions are welcome, we usually answer the same day.',
-  'Have a look at the pictures, they show everything.',
-  'Come and see it before you decide.',
-];
-
-/** Two or three sentences that fit what is sold. */
-function describe(
-  { title, goods, city }: WorldListing,
-  chance: Chance,
-): string {
-  return [
-    `${title}. ${chance.pick(OPENINGS[goods.nature])}`,
-    chance.happens(0.6) ? `You find it in ${city.name}.` : '',
-    chance.pick(ENDINGS),
-  ]
-    .filter(Boolean)
-    .join(' ');
-}
-
 /** Listings on the first day, the same ones every time the server starts. */
 export function makeListings(
   demo: DemoStart,
@@ -66,6 +25,7 @@ export function makeListings(
       status,
       type,
       title,
+      description,
       price,
       per,
       saleMode,
@@ -91,7 +51,7 @@ export function makeListings(
       attributes,
       pictures,
       publishedAt,
-      description: describe(listing, chance),
+      description,
       previousPrice: isReduced
         ? demo.money(Math.ceil(price.amount * (1.08 + chance.next() * 0.2)))
         : undefined,

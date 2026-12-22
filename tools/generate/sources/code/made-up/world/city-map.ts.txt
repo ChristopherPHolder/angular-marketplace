@@ -1,6 +1,7 @@
 import type { Bounds, Coordinates } from '@marketplace/toolkit/geometry';
 import { Chance } from './chance';
-import { City, STREET_NAMES } from './made-up-names';
+import { languageOf } from './languages';
+import { City, streetNames } from './made-up-names';
 
 /** A piece of the ground to draw. */
 export interface WorldShape {
@@ -27,10 +28,10 @@ export interface Street {
 }
 
 /** Twelve streets: six from west to east, six from north to south, none quite straight. */
-export function streetsOf(city: City): readonly Street[] {
+export function streetsOf(city: City, language: string): readonly Street[] {
   const chance = new Chance(`streets of ${city.name}`);
   const { latitude, longitude } = city.coordinates;
-  return STREET_NAMES.map((name, index) => {
+  return streetNames(languageOf(language)).map((name, index) => {
     const isAcross = index % 2 === 0;
     const offset = (Math.floor(index / 2) - 2.5) * 0.35 * SIZE;
     const points = [-1, -0.4, 0.2, 1].map((along) => {
@@ -44,7 +45,7 @@ export function streetsOf(city: City): readonly Street[] {
 }
 
 /** Water, parks and roads, drawn the same way every time. */
-export function shapesOf(city: City): readonly WorldShape[] {
+export function shapesOf(city: City, language: string): readonly WorldShape[] {
   const chance = new Chance(`ground of ${city.name}`);
   const { north, south, east, west } = boundsOfCity(city);
   const across = (share: number) => west + (east - west) * share;
@@ -66,6 +67,6 @@ export function shapesOf(city: City): readonly WorldShape[] {
     },
     { kind: 'park', name: 'Lantern Park', points: patch(0.3, 0.3, 0.1) },
     { kind: 'park', name: 'Mill Garden', points: patch(0.75, 0.82, 0.07) },
-    ...streetsOf(city).map(({ name, points }): WorldShape => ({ kind: 'road', name, points })),
+    ...streetsOf(city, language).map(({ name, points }): WorldShape => ({ kind: 'road', name, points })),
   ];
 }

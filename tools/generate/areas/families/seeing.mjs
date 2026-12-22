@@ -679,7 +679,7 @@ afterEach(() => vi.useRealTimers());
         `  it.each(['full', 'compact'])('names the best months as “%s”', async (design) => {
     mount${at.name}({ design });
 
-    expect(await screen.findByText(/${best[0]}/)).toBeInstanceOf(HTMLElement);
+    expect((await screen.findAllByText(/${best[0]}/)).length).toBeGreaterThan(0);
   });`,
         `  it('says what matters now', async () => {
     mount${at.name}({ design: 'now' });

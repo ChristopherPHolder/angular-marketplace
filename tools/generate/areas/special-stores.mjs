@@ -658,3 +658,217 @@ const euros = (amount: number): Money => ({ amount, currency: 'EUR' });
     ),
   ],
 };
+
+/** What a domain keeps besides its lists. */
+export const MORE_STORES = {
+  'discovery/recommendations': () => [
+    plain(
+      'SeenListings',
+      `/** Enough to find something again, and few enough to load at once. */
+const MOST = 24;
+
+/** What somebody looked at lately. It stays in this browser, nobody else learns about it. */
+@Service()
+export class SeenListings {
+  private readonly loader = inject(ListingLoader);
+  ${remembering('readonly string[]', 'seen', '[]')}
+
+  /** The last one first. */
+  readonly ids = this.kept.asReadonly();
+
+  ${readKept('readonly string[]')}
+
+  list(): ResourceRef<readonly Listing[] | undefined> {
+    return this.loader.many(this.ids);
+  }
+
+  /** Call it in the browser, once somebody has a page open. */
+  remember(listingId: string): void {
+    const before = this.storage.get<readonly string[]>(this.key) ?? this.ids();
+    const ids = [listingId, ...before.filter((id) => id !== listingId)].slice(0, MOST);
+    this.kept.set(ids);
+    this.storage.set(this.key, ids);
+  }
+
+  clear(): void {
+    this.kept.set([]);
+    this.storage.set(this.key, []);
+  }
+}
+`,
+    ),
+    spec(
+      'SeenListings',
+      `describe(SeenListings, () => {
+  it('puts what somebody opens again in front', () => {
+    const seen = createStore();
+
+    seen.remember('demo:1');
+    seen.remember('demo:2');
+    seen.remember('demo:1');
+
+    expect(seen.ids()).toEqual(['demo:1', 'demo:2']);
+  });
+
+  it('adds to what was there from the last visit', () => {
+    const seen = createStore();
+    TestBed.inject(BrowserStorageFake).set('seen:wheels', ['demo:4']);
+
+    seen.remember('demo:2');
+
+    expect(TestBed.inject(BrowserStorageFake).get('seen:wheels')).toEqual(['demo:2', 'demo:4']);
+  });
+
+  it('loads them, the last one first', async () => {
+    const seen = createStore();
+    seen.remember('demo:3');
+    seen.remember('demo:1');
+
+    const listings = TestBed.runInInjectionContext(() => seen.list());
+
+    await expect.poll(() => listings.value()?.map(({ id }) => id)).toEqual(['demo:1', 'demo:3']);
+  });
+
+  it('forgets everything when asked to', () => {
+    const seen = createStore();
+    seen.remember('demo:1');
+
+    seen.clear();
+
+    expect(seen.ids()).toEqual([]);
+  });
+
+  ${create('SeenListings')}
+});
+`,
+    ),
+  ],
+  'search/query': () => [
+    plain(
+      'RecentSearches',
+      `/** As many as fit below a search field. */
+const MOST = 8;
+
+/** What somebody looked for lately. It stays in this browser, nobody else learns about it. */
+@Service()
+export class RecentSearches {
+  ${remembering('readonly string[]', 'searches', '[]')}
+
+  /** The last one first. */
+  readonly texts = this.kept.asReadonly();
+
+  ${readKept('readonly string[]')}
+
+  /** The same words again only move to the front. */
+  remember(text: string): void {
+    const words = text.trim();
+    if (!words) return;
+    const before = this.storage.get<readonly string[]>(this.key) ?? this.texts();
+    const others = before.filter((one) => one.toLowerCase() !== words.toLowerCase());
+    this.keep([words, ...others].slice(0, MOST));
+  }
+
+  forget(text: string): void {
+    this.keep(this.texts().filter((one) => one !== text));
+  }
+
+  clear(): void {
+    this.keep([]);
+  }
+
+  private keep(texts: readonly string[]): void {
+    this.kept.set(texts);
+    this.storage.set(this.key, texts);
+  }
+}
+`,
+    ),
+    spec(
+      'RecentSearches',
+      `describe(RecentSearches, () => {
+  it('has the last search first, and none twice', () => {
+    const searches = createStore();
+
+    searches.remember('road bike');
+    searches.remember('oak table');
+    searches.remember(' Road bike ');
+
+    expect(searches.texts()).toEqual(['Road bike', 'oak table']);
+  });
+
+  it('ignores a search for nothing', () => {
+    const searches = createStore();
+
+    searches.remember('  ');
+
+    expect(searches.texts()).toEqual([]);
+  });
+
+  it('forgets one, or all of them', () => {
+    const searches = createStore();
+    searches.remember('lamp');
+    searches.remember('chair');
+
+    searches.forget('lamp');
+    expect(searches.texts()).toEqual(['chair']);
+
+    searches.clear();
+    expect(TestBed.inject(BrowserStorageFake).get('searches:wheels')).toEqual([]);
+  });
+
+  function createStore() {
+    TestBed.configureTestingModule({
+      providers: [provideMarket({ market: 'wheels' }), provideBrowserStorageFake()],
+    });
+    return TestBed.inject(RecentSearches);
+  }
+});
+`,
+    ),
+    plain(
+      'suggestions',
+      `/**
+ * What others look for that starts with a text, from the search engine. Loads
+ * nothing while the text is empty. Call it where \`inject()\` works.
+ */
+export function suggestionsFor(text: () => string): ResourceRef<readonly string[] | undefined> {
+  const api = inject(ApiClient);
+  const { market } = inject(MarketStore).configuration();
+  return resource({
+    params: () => text().trim() || undefined,
+    loader: ({ params }) =>
+      api.get<readonly string[]>(\`markets/\${market}/suggestions\`, { text: params }),
+  });
+}
+`,
+    ),
+    spec(
+      'suggestions',
+      `describe(suggestionsFor, () => {
+  it('asks for what starts with the text, and not for nothing', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideMarket({ market: 'wheels' }), provideApiClientFake()],
+    });
+    const api = TestBed.inject(ApiClientFake);
+    api.onGet('markets/wheels/suggestions', ['Road bikes', 'Road helmets']);
+    const text = signal('');
+
+    const suggestions = TestBed.runInInjectionContext(() => suggestionsFor(text));
+    text.set(' road ');
+
+    await expect.poll(() => suggestions.value()).toEqual(['Road bikes', 'Road helmets']);
+    expect(api.reads).toMatchObject([{ params: { text: 'road' } }]);
+  });
+});
+`,
+    ),
+  ],
+};
+
+/** Whether something of a domain, or of the ones it uses, stays in the browser. */
+export const usesBrowserStorage = ({ path, areaName, uses }) =>
+  [path, ...uses.map((used) => `${areaName}/${used}`)].some((one) =>
+    [SPECIAL_STORES, MORE_STORES].some((stores) =>
+      stores[one]?.().some(({ code = '' }) => /\bBrowserStorage\b/.test(code)),
+    ),
+  );

@@ -98,6 +98,45 @@ describe(SchemaForm, () => {
     await expect.poll(() => submitted.mock.calls.length).toBe(2);
   });
 
+  it('asks for a table, and says in which line something is missing', async () => {
+    const { schema, submitted, send } = mountForm();
+    schema.set({
+      fields: [
+        {
+          name: 'services',
+          label: 'Services',
+          type: 'rows',
+          columns: [
+            { name: 'work', label: 'Work', type: 'text', required: true },
+            { name: 'distance', label: 'Distance', type: 'number' },
+          ],
+        },
+      ],
+    });
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Add a line' }),
+    );
+    await fillInForm({ Distance: 84000 });
+    await send();
+    await userEvent.click(
+      await screen.findByRole('button', {
+        name: 'Services: Something is missing in line 1',
+      }),
+    );
+    expect(document.activeElement).toBe(
+      screen.getByRole('group', { name: /^Services/ }),
+    );
+    expect(submitted).not.toHaveBeenCalled();
+
+    await fillInForm({ Work: 'New brakes' });
+    await send();
+
+    await expect
+      .poll(() => submitted.mock.calls)
+      .toEqual([[{ services: ['New brakes | 84000'] }]]);
+  });
+
   it('lets others draw the fields it does not know', async () => {
     const submitted = vi.fn();
     TestBed.createComponent(FormWithSwatches, {

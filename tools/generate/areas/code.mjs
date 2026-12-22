@@ -44,6 +44,7 @@ const OUTSIDE = {
   '@angular/core/testing': ['TestBed'],
   '@angular/router': [
     'ActivatedRoute',
+    'Params',
     'Router',
     'RouterLink',
     'Routes',
@@ -250,7 +251,9 @@ function usedInTemplate(template, { localSelectors, allowed }) {
   }
   const pipes = new Map(
     allowed
-      .filter((path) => path === PIPES || /^entities\/.*\/ui$/.test(path))
+      .filter(
+        (path) => path === PIPES || /^(?!core|design-system).*\/ui$/.test(path),
+      )
       .flatMap((path) => [...symbolsOf(path).pipes]),
   );
   for (const [, name] of template.matchAll(/[^|]\|\s*(\w+)/g)) {

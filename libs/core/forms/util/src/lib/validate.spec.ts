@@ -1,5 +1,5 @@
 import { FieldSchema } from './form-schema';
-import { validate } from './validate';
+import { validate, validateField } from './validate';
 
 describe(validate, () => {
   it('asks for what is missing', () => {
@@ -46,6 +46,59 @@ describe(validate, () => {
     expect(problems({ type: 'choices', options }, ['gas', 'coal'])).toEqual([
       'Choose one of the options',
     ]);
+  });
+
+  describe('of lines', () => {
+    const services: FieldSchema = {
+      name: 'services',
+      label: 'Services',
+      type: 'rows',
+      most: 2,
+      columns: [
+        { name: 'day', label: 'Day', type: 'date', required: true },
+        { name: 'work', label: 'Work', type: 'text' },
+        { name: 'distance', label: 'Distance', type: 'number' },
+        {
+          name: 'place',
+          label: 'Place',
+          type: 'text',
+          options: [{ value: 'garage', label: 'Garage' }],
+        },
+        { name: 'paid', label: 'Paid', type: 'yes-no', required: true },
+      ],
+    };
+
+    it.each([
+      ['| Oil | 12', 'Something is missing in line 2'],
+      ['Monday | Oil | 12', 'Choose a date in line 2'],
+      ['2024-03-01 | Oil | far', 'Enter a number in line 2'],
+      ['2024-03-01 | Oil | 12 | home', 'Choose one of the options in line 2'],
+    ])('says in which line something is wrong: %s', (row, message) => {
+      const rows = ['2024-01-15 | |', row];
+
+      expect(validateField(services, rows)?.message).toBe(message);
+    });
+
+    it('takes lines that are filled in, ticked or not', () => {
+      const rows = ['2024-01-15 | Oil | 12 | garage | yes', '2024-03-01'];
+
+      expect(validateField(services, rows)).toBeUndefined();
+    });
+
+    it('refuses more lines than there is room for', () => {
+      const rows = ['2024-01-15', '2024-02-15', '2024-03-15'];
+
+      expect(validateField(services, rows)?.message).toBe(
+        'Keep to 2 lines or fewer',
+      );
+    });
+
+    it('takes no lines as no answer', () => {
+      expect(validateField(services, [])).toBeUndefined();
+      expect(validateField({ ...services, required: true }, [])?.kind).toBe(
+        'required',
+      );
+    });
   });
 
   it('keeps the text to translate next to the message', () => {

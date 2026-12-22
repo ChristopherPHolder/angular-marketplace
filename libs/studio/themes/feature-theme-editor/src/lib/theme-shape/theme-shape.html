@@ -1,0 +1,40 @@
+<h2>{{ 'Shape and letters' | text }}</h2>
+<div class="shape">
+  <ds-form-field [label]="'Round corners' | text">
+    <ds-slider
+      showValue
+      [min]="0"
+      [max]="28"
+      [value]="radius()"
+      [format]="pixels"
+      [disabled]="locked()"
+      (valueChange)="changed.emit({ name: 'radius', value: $event + 'px' })"
+    />
+  </ds-form-field>
+  <ds-form-field [label]="'Space between things' | text">
+    <ds-slider
+      showValue
+      [min]="3"
+      [max]="6"
+      [step]="0.5"
+      [value]="space()"
+      [format]="pixels"
+      [disabled]="locked()"
+      (valueChange)="changed.emit({ name: 'space', value: $event + 'px' })"
+    />
+  </ds-form-field>
+  @for (choice of choices(); track choice.name) {
+    <ds-form-field [label]="choice.label | text">
+      <select
+        dsSelect
+        [value]="choice.value"
+        [disabled]="locked()"
+        (valueChange)="changed.emit({ name: choice.name, value: $event })"
+      >
+        @for (option of choice.options; track option.value) {
+          <option [value]="option.value">{{ option.label | text }}</option>
+        }
+      </select>
+    </ds-form-field>
+  }
+</div>

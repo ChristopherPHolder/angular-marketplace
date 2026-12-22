@@ -15,6 +15,36 @@
     "skipDefaultLibCheck": true,
     "strict": true,
     "paths": {
+      "@marketplace/blocks/banners/data-access": [
+        "./libs/blocks/banners/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/testing": [
+        "./libs/blocks/banners/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/ui": [
+        "./libs/blocks/banners/ui/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-announcement-strip": [
+        "./libs/blocks/banners/widget-announcement-strip/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-app-download": [
+        "./libs/blocks/banners/widget-app-download/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-category-banner": [
+        "./libs/blocks/banners/widget-category-banner/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-image-banner": [
+        "./libs/blocks/banners/widget-image-banner/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-promo-tile": [
+        "./libs/blocks/banners/widget-promo-tile/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-sign-in-nudge": [
+        "./libs/blocks/banners/widget-sign-in-nudge/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-sticky-banner": [
+        "./libs/blocks/banners/widget-sticky-banner/src/index.ts"
+      ],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"
       ],
@@ -2619,6 +2649,34 @@
       ],
       "@marketplace/sources/support-tool/conversation": [
         "./libs/sources/support-tool/conversation/src/index.ts"
+      ],
+      "@marketplace/studio/markets/data-access": [
+        "./libs/studio/markets/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/markets/testing": [
+        "./libs/studio/markets/testing/src/index.ts"
+      ],
+      "@marketplace/studio/markets/ui": [
+        "./libs/studio/markets/ui/src/index.ts"
+      ],
+      "@marketplace/studio/themes/data-access": [
+        "./libs/studio/themes/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/themes/feature-shell": [
+        "./libs/studio/themes/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/themes/feature-theme-editor": [
+        "./libs/studio/themes/feature-theme-editor/src/index.ts"
+      ],
+      "@marketplace/studio/themes/feature-theme-gallery": [
+        "./libs/studio/themes/feature-theme-gallery/src/index.ts"
+      ],
+      "@marketplace/studio/themes/testing": [
+        "./libs/studio/themes/testing/src/index.ts"
+      ],
+      "@marketplace/studio/themes/ui": ["./libs/studio/themes/ui/src/index.ts"],
+      "@marketplace/studio/themes/widget-theme-preview": [
+        "./libs/studio/themes/widget-theme-preview/src/index.ts"
       ],
       "@marketplace/toolkit/collections": [
         "./libs/toolkit/collections/src/index.ts"

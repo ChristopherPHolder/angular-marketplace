@@ -46,7 +46,7 @@ export interface StockRow {
 }
 
 /** What is there on the first day. */
-export function firstStock({ world, chance, at }: Book): readonly StockRow[] {
+export function firstStock({ world, chance }: Book): readonly StockRow[] {
   return world.listings.map((listing, index) => {
     const sellerId = listing.sellerId;
     const categoryId = chance.pick(world.categories).id;
@@ -58,7 +58,7 @@ export function firstStock({ world, chance, at }: Book): readonly StockRow[] {
           : 'AVAILABLE',
       KIND: listing.type,
       NAME: listing.title,
-      TEXT: `${listing.title}. In stock at ${listing.sellerName}, ready to look at.`,
+      TEXT: listing.description,
       PRICE: toComma(listing.price),
       LIST_PRICE: null,
       PRICE_UNIT: listing.per.toUpperCase(),

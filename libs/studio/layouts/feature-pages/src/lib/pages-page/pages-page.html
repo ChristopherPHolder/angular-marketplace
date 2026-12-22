@@ -1,0 +1,78 @@
+<core-page-layout page="studio/layouts/pages">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Pages"
+      intro="Every page of the market. Open one to say what goes where."
+    />
+    @if (store.isLoaded()) {
+      <nav [attr.aria-label]="'More about layouts' | text">
+        <a coreMarketLink="studio/layouts/choose-a-frame">{{
+          'The frame around every page' | text
+        }}</a>
+        <a coreMarketLink="studio/layouts/layout-history">{{
+          'Earlier versions' | text
+        }}</a>
+      </nav>
+      <div class="filters">
+        <ds-search-field
+          [label]="'Search for a page' | text"
+          [clearLabel]="'Clear' | text"
+          [placeholder]="'Bag, listing, orders…' | text"
+          [(value)]="wanted"
+        />
+        <ds-segmented-control
+          [label]="'Pages to show' | text"
+          [(value)]="shown"
+        >
+          <ds-segmented-option value="arranged">{{
+            'Arranged by you' | text
+          }}</ds-segmented-option>
+          <ds-segmented-option value="all">{{
+            'Every page' | text
+          }}</ds-segmented-option>
+        </ds-segmented-control>
+      </div>
+      @for (group of groups(); track group.area) {
+        <section>
+          <h2>{{ group.label | text }}</h2>
+          <ul>
+            @for (page of group.pages; track page.block.name) {
+              <li>
+                <a
+                  coreMarketLink="studio/layouts/layout-editor"
+                  [marketLinkParams]="{ page: page.block.name }"
+                >
+                  <strong>{{ page.block.label | text }}</strong>
+                  @if (page.configuration) {
+                    <span
+                      >{{ page.template?.label ?? 'No template' | text }} ·
+                      {{
+                        '{count} widgets' | text: { count: page.widgets }
+                      }}</span
+                    >
+                  } @else {
+                    <span>{{ 'As it comes' | text }}</span>
+                  }
+                  @if (!page.isOn) {
+                    <ds-badge size="small">{{
+                      'Switched off' | text
+                    }}</ds-badge>
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      } @empty {
+        <p>{{ 'There is no page like that.' | text }}</p>
+      }
+    } @else if (store.error()) {
+      <core-error-message
+        message="We couldn’t load the pages"
+        (retry)="store.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="420px" />
+    }
+  </ng-template>
+</core-page-layout>

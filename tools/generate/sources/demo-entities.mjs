@@ -244,7 +244,7 @@ export const DEMO_ENTITIES = {
   },
   listing: {
     make: `return demo.world.listings.map((listing, index) => {
-      const { id, status, type, title, price, per, saleMode, sellerId, categoryId, attributes, pictures, city, publishedAt } = listing;
+      const { id, status, type, title, description, price, per, saleMode, sellerId, categoryId, attributes, pictures, city, publishedAt } = listing;
       const isAuction = saleMode === 'auction';
       const isReduced = !isAuction && chance.happens(0.2);
       return {
@@ -260,7 +260,7 @@ export const DEMO_ENTITIES = {
         attributes,
         pictures,
         publishedAt,
-        description: describe(listing, chance),
+        description,
         previousPrice: isReduced ? demo.money(Math.ceil(price.amount * (1.08 + chance.next() * 0.2))) : undefined,
         location: { city: city.name, country: city.country, coordinates: near(city.coordinates, chance) },
         quantity: status === 'sold' ? 0 : price.amount < 200 && per === 'once' ? chance.between(1, 12) : 1,
@@ -276,21 +276,8 @@ export const DEMO_ENTITIES = {
     before: `const near = ({ latitude, longitude }: Coordinates, chance: Chance): Coordinates => ({
       latitude: latitude + chance.between(-90, 90) / 1_500,
       longitude: longitude + chance.between(-90, 90) / 1_500,
-    });
-
-    const OPENINGS = {
-      thing: ['Bought new and looked after ever since.', 'Moving to a smaller place, so this has to go.', 'Checked and cleaned last week.', 'One of the last ones of its kind.'],
-      place: ['Quiet, bright and five minutes from the station.', 'Newly painted, with a view over the rooftops.', 'In a small building with friendly neighbours.'],
-      service: ['Small groups and plenty of time for questions.', 'More than ten years of practice, and still curious.', 'Tell us what you need and we find a date.'],
-    };
-    const ENDINGS = ['Questions are welcome, we usually answer the same day.', 'Have a look at the pictures, they show everything.', 'Come and see it before you decide.'];
-
-    /** Two or three sentences that fit what is sold. */
-    function describe({ title, goods, city }: WorldListing, chance: Chance): string {
-      return [\`\${title}. \${chance.pick(OPENINGS[goods.nature])}\`, chance.happens(0.6) ? \`You find it in \${city.name}.\` : '', chance.pick(ENDINGS)].filter(Boolean).join(' ');
-    }`,
+    });`,
     types: [`import type { Coordinates } from '@marketplace/toolkit/geometry';`],
-    from: ['type WorldListing'],
     draft: { type: 'item', title: 'Pellworth rowing boat', price: { amount: 480, currency: 'EUR' }, per: 'once', saleMode: 'offers', sellerId: 'demo:1', categoryId: 'demo:1', attributes: { oars: 2 }, pictures: [], location: { city: 'Port Alder', country: 'ES', coordinates: { latitude: 43.8, longitude: -30.3 } }, quantity: 1 },
   },
   collection: {
@@ -448,12 +435,12 @@ export const DEMO_ENTITIES = {
         people: chance.between(1, kind === 'stay' ? 6 : 2),
         total: total ? demo.money(total) : undefined,
         deposit: total ? demo.money(total * 0.2) : undefined,
-        place: \`\${chance.pick(STREET_NAMES)}, \${city.name}\`,
+        place: \`\${chance.pick(streetNames(demo.world.language))}, \${city.name}\`,
         note: chance.happens(0.3) ? chance.pick(['We arrive by train.', 'Can we bring a dog?', 'I have been there before.']) : undefined,
         bookedAt: demo.at(Math.min(starts, 0) - chance.mostlyLow(1, 20)),
       };
     });`,
-    from: ['STREET_NAMES'],
+    from: ['streetNames'],
     draft: { listingId: 'demo:4', guestId: 'demo:1', kind: 'viewing', startsAt: '2026-04-01T10:00:00Z', endsAt: '2026-04-01T11:00:00Z', people: 2, place: 'Ferry Quay, Port Alder' },
   },
   offer: {

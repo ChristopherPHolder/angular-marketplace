@@ -71,6 +71,8 @@ export function tableLook(at, entity, items) {
  * @param say.sort, say.filters which ones, as code
  * @param say.of the entity they belong to, when the page is about one
  * @param say.bySeller true for what the seller behind a listing has besides it
+ * @param say.kept `{ call, arrange, clear }` for what somebody keeps themselves, such as
+ *   favourites: code that loads them all at once, and that keeps four of them in a test
  * @param say.all { path, label } where all of them are
  * @param say.views by design: a view of the entity instead of the usual one
  * @param say.arrangements by design: the look to use instead of the one with its name
@@ -85,7 +87,7 @@ export const collection = family((at, say) => {
   ]
     .filter(Boolean)
     .join(', ');
-  const { bySeller } = say;
+  const { bySeller, kept } = say;
   const request = [
     say.sort && `sort: '${say.sort}'`,
     (filters || bySeller) &&
@@ -113,6 +115,16 @@ export const collection = family((at, say) => {
     base.inputs = [{ ...base.inputs[0], value: 'others()' }];
     base.mount.context = "{ listingId: 'demo:4' }";
     base.mount.emptySeed = `{ ${plural}: ${variable}Mother.list(4).slice(3) }`;
+  }
+  if (kept) {
+    const [one] = base.resources;
+    one.call = kept.call;
+    one.isEmpty = '!shown().length';
+    base.injects = [base.injects, kept.injects].filter(Boolean).join('\n');
+    base.inputs = [{ ...base.inputs[0], value: 'shown()' }];
+    base.mount.arrange = kept.arrange;
+    base.mount.providers = kept.providers;
+    base.testing = [...base.testing, ...(kept.testing ?? [])];
   }
   const designs = Object.fromEntries(
     at.designs.map((design) => {
@@ -165,7 +177,11 @@ export const collection = family((at, say) => {
       .filter(({ id }) => id !== this.widget.context['listingId'])
       .slice(0, this.options.count),
   );`
-        : ''),
+        : kept
+          ? `  protected readonly shown = computed(() =>
+    (this.${plural}.hasValue() ? (this.${plural}.value() ?? []) : [])${kept.without ? `.filter(({ id }) => id !== ${kept.without})` : ''}.slice(0, this.options.count),
+  );`
+          : ''),
     parts: say.parts ?? [],
     styles: `${WITH_HEADING}${say.all ? '\na[dsLink] { display: inline-block; margin-block-start: calc(var(--space) * 4); }' : ''}`,
     designs,

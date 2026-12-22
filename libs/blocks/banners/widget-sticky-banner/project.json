@@ -1,0 +1,31 @@
+{
+  "name": "blocks-banners-widget-sticky-banner",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/blocks/banners/widget-sticky-banner/src",
+  "prefix": "blocks",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:blocks", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/blocks/banners/widget-sticky-banner/ng-package.json",
+        "tsConfig": "libs/blocks/banners/widget-sticky-banner/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/blocks/banners/widget-sticky-banner/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

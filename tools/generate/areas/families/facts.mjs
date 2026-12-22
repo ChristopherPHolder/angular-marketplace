@@ -7,7 +7,7 @@ const field = (fact) =>
 
 /** Only the value, in few words: a grade says its name, not the whole scale. */
 const value = (fact) =>
-  field(fact).replace('<core-field', '<core-field surface="card-label"');
+  field(fact).replace('<core-field', '<core-field surface="table-cell"');
 
 const FACTS = {
   icons: {

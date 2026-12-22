@@ -1,0 +1,38 @@
+<core-page-layout page="studio/themes/theme-gallery">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Theme gallery"
+      intro="Ready to use, and easy to change. Nothing is saved before you say so."
+    />
+    @for (group of groups(); track group.heading) {
+      <section>
+        <h2>{{ group.heading | text }}</h2>
+        <ul>
+          @for (one of group.themes; track one.name) {
+            <li>
+              <ds-card flush>
+                <studio-theme-sample [theme]="one.theme" />
+                <div class="about">
+                  <h3>{{ one.name }}</h3>
+                  <p>{{ one.about | text }}</p>
+                  @if (canManage()) {
+                    <button
+                      dsButton
+                      type="button"
+                      variant="secondary"
+                      size="small"
+                      [disabled]="!store.isLoaded()"
+                      (click)="use(one.theme)"
+                    >
+                      {{ 'Try {name}' | text: { name: one.name } }}
+                    </button>
+                  }
+                </div>
+              </ds-card>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </ng-template>
+</core-page-layout>

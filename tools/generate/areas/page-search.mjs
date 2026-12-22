@@ -167,7 +167,12 @@ legend { padding: 0; margin-block-end: calc(var(--space) * 2); font-weight: 600;
       template: `<ds-chip-group scrolling [label]="'Narrow it down' | text">
   @for (option of options(); track option.name + option.value) {
     <ds-chip selectable [selected]="option.isChosen" (selectedChange)="toggle(option)">
-      {{ option.value | text }} <small>{{ option.count | number }}</small>
+      @if (option.attribute; as attribute) {
+        <core-field surface="table-cell" [attribute]="attribute" [value]="option.value" />
+      } @else {
+        {{ option.label | text }}
+      }
+      <small>{{ option.count | number }}</small>
     </ds-chip>
   }
 </ds-chip-group>`,
@@ -180,15 +185,27 @@ interface CountedOption {
   readonly value: string;
   readonly count: number;
   readonly isChosen: boolean;
+  readonly label: string;
+  /** What the catalog says about it. Countries and languages are codes, and only their field knows the name. */
+  readonly attribute?: AttributeDefinition;
 }`,
       members: `  readonly facets = input.required<readonly Facet[]>();
   readonly filters = input.required<FilterValues>();
   readonly filtersChange = output<FilterValues>();
 
+  private readonly catalog = inject(MarketStore).configuration().catalog;
+
   protected readonly options = computed(() =>
     this.facets()
       .flatMap(({ name, options }) =>
-        options.map(({ value, count }): CountedOption => ({ name, value, count, isChosen: this.chosenIn(name).includes(value) })),
+        options.map(({ value, count }): CountedOption => ({
+          name,
+          value,
+          count,
+          isChosen: this.chosenIn(name).includes(value),
+          label: name === 'type' ? (this.catalog[value]?.label ?? value) : value,
+          attribute: this.attributeOf(name),
+        })),
       )
       .filter(({ count, isChosen }) => count > 0 || isChosen)
       .sort((one, other) => other.count - one.count)
@@ -201,6 +218,12 @@ interface CountedOption {
       ...this.filters(),
       [name]: isChosen ? chosen.filter((one) => one !== value) : [...chosen, value],
     });
+  }
+
+  private attributeOf(name: string): AttributeDefinition | undefined {
+    return Object.values(this.catalog)
+      .flatMap(({ attributes }) => attributes)
+      .find((attribute) => attribute.name === name);
   }
 
   private chosenIn(name: string): readonly string[] {
@@ -254,10 +277,11 @@ describe(${name}, () => {
     expect(TestBed.inject(Router).url).toContain('f.heating');
   });
 
-  it('counts what most of them are', async () => {
+  it('counts what most of them are, by name', async () => {
     const api = await openPage();
 
     expect((await screen.findByRole('group', { name: 'Narrow it down' })).textContent).toContain('Gas');
+    expect(screen.getByRole('button', { name: 'Apartment 2' })).toBeInstanceOf(HTMLElement);
     expect(api.reads.at(-1)?.path).toBe('markets/wheels/search');
   });
 
@@ -299,7 +323,7 @@ describe(${name}, () => {
   function answer(api: ApiClientFake): void {
     const search = answerSearch(
       listings.map((listing) => ({ ...listing, heating: listing.attributes['heating'] })),
-      { facets: ['heating'] },
+      { facets: ['heating', 'type'] },
     );
     api.onGet('markets/wheels/search', search);
   }

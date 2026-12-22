@@ -1,0 +1,26 @@
+import {
+  MarketConfiguration,
+  PageConfiguration,
+  WidgetPlacement,
+} from '@marketplace/core/configuration/util';
+
+const beside = (...widgets: readonly (string | WidgetPlacement)[]) => [
+  {
+    arrange: 'stack',
+    widgets: widgets.map((one) =>
+      typeof one === 'string' ? { widget: one } : one,
+    ),
+  },
+];
+
+/** An editor, with what it changes next to it. */
+const editor = (widget: string | WidgetPlacement): PageConfiguration => ({
+  template: 'workspace/form-with-preview',
+  options: { previewAs: 'desktop' },
+  slots: { detail: beside(widget) },
+});
+
+/** How the pages for staff are arranged: with the same layouts and widgets as a market. */
+export const STAFF_PAGES: MarketConfiguration['pages'] = {
+  'studio/themes/theme-editor': editor('studio/themes/theme-preview'),
+};

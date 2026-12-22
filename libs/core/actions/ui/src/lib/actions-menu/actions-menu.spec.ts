@@ -35,6 +35,16 @@ describe(ActionsMenu, () => {
     expect(screen.queryByText('Make an offer')).toBeNull();
   });
 
+  it('makes only what the page is there for stand out', async () => {
+    mountMenu();
+    const offer = await screen.findByRole('button', { name: 'Make an offer' });
+
+    expect(offer.dataset['variant']).toBe('primary');
+    expect(
+      screen.getByRole('button', { name: 'More' }).dataset['variant'],
+    ).not.toBe('primary');
+  });
+
   it('copies the link', async () => {
     const user = userEvent.setup();
     mountMenu();
@@ -58,7 +68,12 @@ describe(ActionsMenu, () => {
       bindings: [
         inputBinding('params', () => ({ listingId: 'demo:4' })),
         inputBinding('actions', () => [
-          { name: 'offer.start', label: 'Make an offer', icon: 'tag' },
+          {
+            name: 'offer.start',
+            label: 'Make an offer',
+            icon: 'tag',
+            isMain: true,
+          },
           { name: 'report.start', label: 'Report it', icon: 'flag' },
         ]),
       ],

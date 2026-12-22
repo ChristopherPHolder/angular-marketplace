@@ -9,6 +9,7 @@ import {
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { ChoiceList } from '../choice-list/choice-list';
 import { CustomFieldContext } from '../custom-field/custom-field';
+import { RowsControl } from '../rows-control/rows-control';
 
 const INPUT_TYPES: Partial<Record<FieldType, string>> = {
   date: 'date',
@@ -24,7 +25,7 @@ const MOST_RADIOS = 5;
 /** One question: its label, the control that fits, help and what is wrong. */
 @Component({
   selector: 'core-schema-form-field',
-  imports: [ChoiceList, FormField, NgTemplateOutlet, TextPipe],
+  imports: [ChoiceList, FormField, NgTemplateOutlet, RowsControl, TextPipe],
   templateUrl: './schema-form-field.html',
   styleUrls: ['./schema-form-field.scss', '../options.scss'],
 })
@@ -46,7 +47,7 @@ export class SchemaFormField {
   });
   /** Several controls share one question, so they need a group with a name. */
   protected readonly isGroup = computed(() =>
-    ['radios', 'choices', 'custom'].includes(this.control()),
+    ['radios', 'choices', 'rows', 'custom'].includes(this.control()),
   );
   protected readonly problem = computed(() => {
     const { touched, errors } = this.state();

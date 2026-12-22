@@ -1,3 +1,5 @@
+import type { InEveryLanguage } from './languages';
+
 /** What the picture shows. */
 export type Motif =
   | 'appliance' | 'bag' | 'bicycle' | 'boat' | 'book' | 'bottle' | 'box'
@@ -11,6 +13,8 @@ export type Per = 'once' | 'hour' | 'night' | 'week' | 'month' | 'kilogram';
 /** What we can guess about a kind of listing from what a market calls it. */
 export interface Goods {
   readonly motif: Motif;
+  /** One of them. A service comes with the word before who offers it. Without, the market's own word has to do. */
+  readonly noun?: InEveryLanguage<string>;
   /** What most of them cost, in whole euros or whatever the market uses. */
   readonly from: number;
   readonly to: number;
@@ -19,71 +23,78 @@ export interface Goods {
   readonly nature: 'thing' | 'place' | 'service';
 }
 
-const thing = (words: RegExp, motif: Motif, from: number, to: number, per: Per = 'once') =>
-  ({ words, goods: { motif, from, to, per, nature: 'thing' } }) as const;
-const place = (words: RegExp, motif: Motif, from: number, to: number, per: Per = 'once') =>
-  ({ words, goods: { motif, from, to, per, nature: 'place' } }) as const;
-const service = (words: RegExp, motif: Motif, from: number, to: number, per: Per = 'once') =>
-  ({ words, goods: { motif, from, to, per, nature: 'service' } }) as const;
+/** What one of them is called in English, German and Spanish. */
+type Nouns = readonly [en: string, de: string, es: string];
+
+const known =
+  (nature: Goods['nature']) =>
+  (words: RegExp, [en, de, es]: Nouns, motif: Motif, from: number, to: number, per: Per = 'once') =>
+    ({ words, goods: { motif, noun: { en, de, es }, from, to, per, nature } }) as const;
+const thing = known('thing');
+const place = known('place');
+const service = known('service');
 
 /** The first that fits wins, so the narrow ones come first. */
 const KNOWN: readonly { readonly words: RegExp; readonly goods: Goods }[] = [
-  thing(/\b(part|tyre|spare)s?\b/, 'gear', 8, 640),
-  thing(/campers?|motorhome/, 'truck', 14_000, 96_000),
-  thing(/truck|lorr|trailer/, 'truck', 12_000, 140_000),
-  thing(/tractor|farm|harvester|excavator/, 'truck', 9_000, 190_000),
-  thing(/motor-?(bike|cycle)|scooter|moped/, 'bicycle', 900, 19_000),
-  thing(/bike|bicycle/, 'bicycle', 120, 5_200),
-  thing(/\b(car|van|suv|vehicle)s?\b/, 'car', 4_800, 68_000),
-  thing(/boat|yacht|sail/, 'boat', 3_000, 320_000),
-  thing(/aircraft|plane|helicopter|glider/, 'plane', 45_000, 900_000),
-  place(/parking|storage|garage/, 'box', 40, 260, 'month'),
-  place(/holiday|cabin|hotel|\bstay|guest ?house/, 'house', 60, 420, 'night'),
-  place(/office|commercial|warehouse|shop space|retail space/, 'house', 900, 12_000, 'month'),
-  place(/(home|house|flat|apartment|property|room)s?[ -](rental|to rent|for rent|to let)|\brent(al)?s?[ -](home|house|flat|apartment)|flat ?share|\brooms?\b/, 'house', 480, 3_400, 'month'),
-  thing(/equipment|\bhire\b|\brental/, 'tool', 25, 900, 'week'),
-  place(/apartment|\bflats?\b|house(?!hold)|\bhomes?\b(?!.*(decor|goods|service))|villa|property|real estate/, 'house', 145_000, 1_200_000),
-  place(/\bland\b|\bplots?\b|field|forest/, 'landscape', 30_000, 600_000),
-  service(/business|franchise/, 'house', 40_000, 900_000),
-  thing(/shoe|sneaker|boot|trainer/, 'shoe', 35, 340),
-  thing(/watch/, 'watch', 90, 12_000),
-  thing(/jewel|\brings?\b|necklace|bracelet/, 'ring', 60, 6_500),
-  thing(/\bbags?\b|backpack|purse/, 'bag', 45, 3_400),
-  thing(/cloth|fashion|dress|shirt|jacket|wear|costume/, 'shirt', 12, 260),
-  thing(/beauty|cosmetic|cream|perfume|skincare/, 'bottle', 6, 95),
-  thing(/phone|mobile(?! plan)/, 'phone', 90, 1_200),
-  service(/mobile plan|tariff|sim\b/, 'phone', 6, 60, 'month'),
-  thing(/camera|lens/, 'camera', 120, 3_800),
-  thing(/audio|speaker|headphone|turntable|hi-?fi/, 'speaker', 35, 1_900),
-  thing(/website|domain|software|app\b|licen[cs]e|template|font|digital/, 'screen', 9, 490),
-  thing(/computer|laptop|tablet|monitor|electronic/, 'screen', 180, 2_900),
-  thing(/game|console/, 'screen', 9, 520),
-  thing(/record|vinyl|\bcds?\b/, 'record', 6, 120),
-  service(/course|class|lesson|workshop|tutor/, 'book', 25, 590),
-  thing(/book|comic|magazine/, 'book', 3, 60),
-  thing(/appliance|fridge|oven|washing/, 'appliance', 90, 1_700),
-  thing(/lamp|decor|\brugs?\b|vase|light/, 'lamp', 14, 420),
-  thing(/furniture|sofa|chair|table|desk|shelf|bed\b/, 'chair', 45, 2_400),
-  thing(/plant|flower|garden|seed/, 'plant', 4, 120),
-  thing(/material|timber|tile|brick/, 'box', 3, 240),
-  thing(/tool|drill|saw|craft/, 'tool', 9, 690),
-  thing(/wine|spirit|beer|drink/, 'bottle', 6, 190),
-  service(/restaurant|menu|dish|meal|catering/, 'plate', 8, 38),
-  thing(/pharma|medicine|vitamin|health product/, 'bottle', 4, 48),
-  thing(/grocer|food|cheese|bread|vegetable|fruit/, 'plate', 2, 24, 'kilogram'),
-  thing(/livestock|cattle|horse|sheep|poultry/, 'paw', 90, 9_500),
-  thing(/\bpets?\b|dog|cat\b|cats|pupp|kitten|animal/, 'paw', 40, 1_800),
-  thing(/instrument|guitar|piano|violin/, 'instrument', 80, 6_500),
-  thing(/\bart\b|painting|print|sculpture/, 'frame', 60, 14_000),
-  thing(/antique|collect|coin|stamp|trading card/, 'coin', 8, 4_200),
-  service(/ticket|event|concert|festival/, 'ticket', 14, 210),
-  service(/travel|trip|tour|experience/, 'landscape', 35, 2_400),
-  service(/\bjobs?\b|vacanc|position/, 'person', 2_300, 7_600, 'month'),
-  service(/wedding|venue|performer/, 'ticket', 240, 6_000),
-  service(/fitness|gym|membership/, 'person', 19, 95, 'month'),
-  service(/service|freelanc|consult|clean|repair|care|translat|writing|doctor|therap/, 'person', 22, 110, 'hour'),
-  thing(/machine|industrial|wholesale|energy|solar|medical/, 'gear', 250, 38_000),
-  thing(/toy|baby|sport|outdoor|gift|party/, 'box', 6, 480),
+  thing(/\b(part|tyre|spare)s?\b/, ['Spare part', 'Ersatzteil', 'Recambio'], 'gear', 8, 640),
+  thing(/campers?|motorhome/, ['Camper', 'Wohnmobil', 'Autocaravana'], 'truck', 14_000, 96_000),
+  thing(/truck|lorr|trailer/, ['Truck', 'Lkw', 'Camión'], 'truck', 12_000, 140_000),
+  thing(/tractor|harvester|excavator/, ['Tractor', 'Traktor', 'Tractor'], 'truck', 9_000, 190_000),
+  thing(/farm|implement|plough/, ['Implement', 'Anbaugerät', 'Apero'], 'truck', 900, 28_000),
+  thing(/motor-?(bike|cycle)|scooter|moped/, ['Motorbike', 'Motorrad', 'Moto'], 'bicycle', 900, 19_000),
+  thing(/bike|bicycle/, ['Bike', 'Fahrrad', 'Bicicleta'], 'bicycle', 120, 5_200),
+  thing(/\b(car|van|suv|vehicle)s?\b/, ['Car', 'Auto', 'Coche'], 'car', 4_800, 68_000),
+  thing(/boat|yacht|sail/, ['Boat', 'Boot', 'Barco'], 'boat', 3_000, 320_000),
+  thing(/aircraft|plane|helicopter|glider/, ['Aircraft', 'Flugzeug', 'Avioneta'], 'plane', 45_000, 900_000),
+  place(/parking|storage|garage/, ['Garage', 'Garage', 'Garaje'], 'box', 40, 260, 'month'),
+  place(/holiday|cabin|hotel|\bstay|guest ?house/, ['Cabin', 'Ferienhaus', 'Casa rural'], 'house', 60, 420, 'night'),
+  place(/office|commercial|warehouse|shop space|retail space/, ['Office', 'Büro', 'Oficina'], 'house', 900, 12_000, 'month'),
+  place(/\brooms?\b|flat ?share/, ['Room', 'Zimmer', 'Habitación'], 'house', 280, 900, 'month'),
+  place(/(home|house|flat|apartment|property)s?[ -](rental|to rent|for rent|to let)|\brent(al)?s?[ -](home|house|flat|apartment)/, ['Flat', 'Wohnung', 'Piso'], 'house', 480, 3_400, 'month'),
+  thing(/equipment|\bhire\b|\brental/, ['Cement mixer', 'Betonmischer', 'Hormigonera'], 'tool', 25, 900, 'week'),
+  place(/apartment|\bflats?\b/, ['Apartment', 'Wohnung', 'Piso'], 'house', 145_000, 1_200_000),
+  place(/house(?!hold)|\bhomes?\b(?!.*(decor|goods|service))|villa|property|real estate/, ['House', 'Haus', 'Casa'], 'house', 145_000, 1_200_000),
+  place(/\bland\b|\bplots?\b|field|forest/, ['Plot', 'Grundstück', 'Terreno'], 'landscape', 30_000, 600_000),
+  service(/business|franchise/, ['The business of', 'Betrieb von', 'Negocio de'], 'house', 40_000, 900_000),
+  thing(/shoe|sneaker|boot|trainer/, ['Sneaker', 'Sneaker', 'Zapatilla'], 'shoe', 35, 340),
+  thing(/watch/, ['Watch', 'Armbanduhr', 'Reloj'], 'watch', 90, 12_000),
+  thing(/jewel|\brings?\b|necklace|bracelet/, ['Ring', 'Ring', 'Anillo'], 'ring', 60, 6_500),
+  thing(/bags?\b|backpack|purse/, ['Bag', 'Tasche', 'Bolso'], 'bag', 45, 3_400),
+  thing(/cloth|fashion|dress|shirt|jacket|wear|costume/, ['Shirt', 'Hemd', 'Camisa'], 'shirt', 12, 260),
+  thing(/beauty|cosmetic|cream|perfume|skincare/, ['Cream', 'Creme', 'Crema'], 'bottle', 6, 95),
+  thing(/phone|mobile(?! plan)/, ['Phone', 'Handy', 'Móvil'], 'phone', 90, 1_200),
+  service(/mobile plan|tariff|sim\b/, ['Mobile plan from', 'Handytarif von', 'Tarifa móvil de'], 'phone', 6, 60, 'month'),
+  thing(/camera|lens/, ['Camera', 'Kamera', 'Cámara'], 'camera', 120, 3_800),
+  thing(/audio|speaker|headphone|turntable|hi-?fi/, ['Speaker', 'Lautsprecher', 'Altavoz'], 'speaker', 35, 1_900),
+  thing(/website|domain|software|app\b|licen[cs]e|template|font|digital/, ['App', 'App', 'Aplicación'], 'screen', 9, 490),
+  thing(/computer|laptop|tablet|monitor|electronic/, ['Laptop', 'Laptop', 'Portátil'], 'screen', 180, 2_900),
+  thing(/game|console/, ['Game', 'Spiel', 'Juego'], 'screen', 9, 520),
+  thing(/record|vinyl|\bcds?\b/, ['Record', 'Schallplatte', 'Vinilo'], 'record', 6, 120),
+  service(/course|class|lesson|workshop|tutor/, ['Course with', 'Kurs bei', 'Curso con'], 'book', 25, 590),
+  thing(/book|comic|magazine/, ['Book', 'Buch', 'Libro'], 'book', 3, 60),
+  thing(/appliance|fridge|oven|washing/, ['Oven', 'Backofen', 'Horno'], 'appliance', 90, 1_700),
+  thing(/lamp|decor|\brugs?\b|vase|light/, ['Lamp', 'Lampe', 'Lámpara'], 'lamp', 14, 420),
+  thing(/furniture|sofa|chair|table|desk|shelf|bed\b/, ['Chair', 'Stuhl', 'Silla'], 'chair', 45, 2_400),
+  thing(/plant|flower|garden|seed/, ['Plant', 'Pflanze', 'Planta'], 'plant', 4, 120),
+  thing(/material|timber|tile|brick/, ['Box of tiles', 'Karton Fliesen', 'Caja de azulejos'], 'box', 3, 240),
+  thing(/tool|drill|saw|craft/, ['Drill', 'Bohrmaschine', 'Taladro'], 'tool', 9, 690),
+  thing(/wine|spirit|beer|drink/, ['Wine', 'Wein', 'Vino'], 'bottle', 6, 190),
+  service(/restaurant|menu|dish|meal|catering/, ['Dinner by', 'Abendessen von', 'Cena de'], 'plate', 8, 38),
+  thing(/pharma|medicine|vitamin|health product/, ['Vitamins', 'Vitamine', 'Vitaminas'], 'bottle', 4, 48),
+  thing(/grocer|food|cheese|bread|vegetable|fruit/, ['Cheese', 'Käse', 'Queso'], 'plate', 2, 24, 'kilogram'),
+  thing(/livestock|cattle|horse|sheep|poultry/, ['Horse', 'Pferd', 'Caballo'], 'paw', 90, 9_500),
+  thing(/\bpets?\b|dog|cat\b|cats|pupp|kitten|animal/, ['Pet', 'Haustier', 'Mascota'], 'paw', 40, 1_800),
+  thing(/instrument|guitar|piano|violin/, ['Guitar', 'Gitarre', 'Guitarra'], 'instrument', 80, 6_500),
+  thing(/\bart\b|painting|print|sculpture/, ['Painting', 'Gemälde', 'Cuadro'], 'frame', 60, 14_000),
+  thing(/antique|collect|coin|stamp|trading card/, ['Coin', 'Münze', 'Moneda'], 'coin', 8, 4_200),
+  service(/ticket|event|concert|festival/, ['Ticket for', 'Ticket für', 'Entrada para'], 'ticket', 14, 210),
+  service(/travel|trip|tour|experience/, ['Tour with', 'Reise mit', 'Viaje con'], 'landscape', 35, 2_400),
+  service(/\bjobs?\b|vacanc|position/, ['Job with', 'Stelle bei', 'Empleo con'], 'person', 2_300, 7_600, 'month'),
+  service(/wedding|venue|performer/, ['Wedding with', 'Hochzeit mit', 'Boda con'], 'ticket', 240, 6_000),
+  service(/fitness|gym|membership/, ['Training with', 'Training mit', 'Entrenamiento con'], 'person', 19, 95, 'month'),
+  service(/service|freelanc|consult|clean|repair|care|translat|writing|doctor|therap/, ['Help from', 'Hilfe von', 'Ayuda de'], 'person', 22, 110, 'hour'),
+  thing(/machine|industrial|wholesale|energy|solar|medical/, ['Machine', 'Maschine', 'Máquina'], 'gear', 250, 38_000),
+  thing(/toy|baby|sport|outdoor|gift|party/, ['Toy', 'Spielzeug', 'Juguete'], 'box', 6, 480),
 ];
 
 const ANYTHING: Goods = { motif: 'box', from: 15, to: 900, per: 'once', nature: 'thing' };

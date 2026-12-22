@@ -7,7 +7,7 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Where                              | Components | How it is counted                                                                                  |
 | ---------------------------------- | ---------: | -------------------------------------------------------------------------------------------------- |
 | Pages                              |      1,763 | 496 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page           |
-| Widget designs                     |      3,916 | 571 named below, and five for each of the other 669 widgets: full, compact and three of its family |
+| Widget designs                     |      3,883 | 593 named below, and five for each of the other 658 widgets: full, compact and three of its family |
 | Widget loading states and settings |      1,682 | One of each per widget                                                                             |
 | Seller forms                       |        455 | One per kit widget, to enter what it shows                                                         |
 | Shared parts of domains            |      1,116 | 3 per domain, 6 per kit                                                                            |
@@ -16,7 +16,7 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Entities                           |        301 | 9 views each, and 22 more listing cards                                                            |
 | Design system                      |        243 | 81 components with 2 inner parts each                                                              |
 | Core                               |        107 | 32 chart parts, 16 printed documents and others                                                    |
-| **Total**                          | **10,085** |                                                                                                    |
+| **Total**                          | **10,052** |                                                                                                    |
 
 <!-- /map -->
 
@@ -76,53 +76,64 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 
 <!-- lists -->
 
-| Widget              | From                        | Designs                                                                            |
-| ------------------- | --------------------------- | ---------------------------------------------------------------------------------- |
-| hero                | `discovery/landing`         | search first, image, video, product, personal                                      |
-| category menu       | `discovery/categories`      | tree, tiles, columns, icons                                                        |
-| category grid       | `discovery/categories`      | equal, bento, circles                                                              |
-| collection carousel | `discovery/collections`     | cards, covers, stacked                                                             |
-| collection grid     | `discovery/collections`     | covers, mosaic, rows                                                               |
-| similar listings    | `discovery/recommendations` | carousel, grid, list, comparison                                                   |
-| bought together     | `discovery/recommendations` | equation, list, bundle                                                             |
-| deal of the day     | `discovery/deals`           | hero, tile, strip                                                                  |
-| deal countdown      | `discovery/deals`           | numbers, bar, flip clock                                                           |
-| result list         | `search/results`            | rows, compact rows, detailed rows, table, grouped by seller                        |
-| result grid         | `search/results`            | small tiles, large tiles, masonry, mosaic, featured first, images only             |
-| result map          | `search/results`            | split, full screen, clusters, list on top                                          |
-| result gallery      | `search/results`            | swipe deck, full-screen feed, wall, video reel                                     |
-| result calendar     | `search/results`            | month, week, agenda                                                                |
-| result comparison   | `search/results`            | side by side, matrix                                                               |
-| grouped results     | `search/results`            | by category, by price, by distance, by seller                                      |
-| no results          | `search/results`            | change the search, similar, set an alert                                           |
-| sort menu           | `search/results`            | list, chips, sheet                                                                 |
-| search bar          | `search/query`              | simple, with category, with place and dates, segmented, overlay, conversational    |
-| suggestions         | `search/query`              | text, with images, grouped, trending                                               |
-| filter panel        | `search/filters`            | sidebar, drawer, top bar, full screen, step by step                                |
-| active filters      | `search/filters`            | chips, summary                                                                     |
-| price histogram     | `search/filters`            | bars, curve, simple range                                                          |
-| gallery             | `listing/details`           | thumbnails beside, thumbnails below, grid, scroller, zoom, full bleed, video first |
-| key facts           | `listing/details`           | icons, table, chips, cards                                                         |
-| specifications      | `listing/details`           | table, grouped, tabs, accordion, highlights                                        |
-| description         | `listing/details`           | plain, expandable, tabs                                                            |
-| share menu          | `listing/details`           | menu, sheet, with a code to scan                                                   |
-| rating summary      | `listing/reviews`           | stars, breakdown, by topic                                                         |
-| review list         | `listing/reviews`           | cards, compact, with photos                                                        |
-| seller card         | `listing/sellers`           | compact, detailed, banner, with map                                                |
-| variant picker      | `listing/variants`          | swatches, dropdown, images, matrix, buttons                                        |
-| buy box             | `purchase/bag`              | stacked, sticky bar, inline, sheet, with plans                                     |
-| bag summary         | `purchase/bag`              | drawer, panel, mini                                                                |
-| bid box             | `purchase/auctions`         | simple, live, sealed, with proxy bids                                              |
-| countdown           | `purchase/auctions`         | numbers, ring, bar                                                                 |
-| order summary       | `purchase/checkout`         | side, collapsed, receipt                                                           |
-| sponsored listings  | `advertising/boosts`        | in a grid, in a list, carousel, top spot                                           |
-| contact seller      | `communication/messages`    | form, chat, phone number, call me back                                             |
-| notification bell   | `communication/inbox`       | menu, side panel, full screen                                                      |
-| story strip         | `community/stories`         | circles, cards, full screen                                                        |
+| Widget               | From                        | Designs                                                                            |
+| -------------------- | --------------------------- | ---------------------------------------------------------------------------------- |
+| hero                 | `discovery/landing`         | search first, image, video, product, personal                                      |
+| category menu        | `discovery/categories`      | tree, tiles, columns, icons                                                        |
+| category grid        | `discovery/categories`      | equal, bento, circles                                                              |
+| collection carousel  | `discovery/collections`     | cards, covers, stacked                                                             |
+| collection grid      | `discovery/collections`     | covers, mosaic, rows                                                               |
+| similar listings     | `discovery/recommendations` | carousel, grid, list, comparison                                                   |
+| bought together      | `discovery/recommendations` | equation, list, bundle                                                             |
+| deal of the day      | `discovery/deals`           | hero, tile, strip                                                                  |
+| deal countdown       | `discovery/deals`           | numbers, bar, flip clock                                                           |
+| result list          | `search/results`            | rows, compact rows, detailed rows, table, grouped by seller                        |
+| result grid          | `search/results`            | small tiles, large tiles, masonry, mosaic, featured first, images only             |
+| result map           | `search/results`            | split, full screen, clusters, list on top                                          |
+| result gallery       | `search/results`            | swipe deck, full-screen feed, wall, video reel                                     |
+| result calendar      | `search/results`            | month, week, agenda                                                                |
+| result comparison    | `search/results`            | side by side, matrix                                                               |
+| grouped results      | `search/results`            | by category, by price, by distance, by seller                                      |
+| no results           | `search/results`            | change the search, similar, set an alert                                           |
+| sort menu            | `search/results`            | list, chips, sheet                                                                 |
+| search bar           | `search/query`              | simple, with category, with place and dates, segmented, overlay, conversational    |
+| suggestions          | `search/query`              | text, with images, grouped, trending                                               |
+| filter panel         | `search/filters`            | sidebar, drawer, top bar, full screen, step by step                                |
+| active filters       | `search/filters`            | chips, summary                                                                     |
+| price histogram      | `search/filters`            | bars, curve, simple range                                                          |
+| gallery              | `listing/details`           | thumbnails beside, thumbnails below, grid, scroller, zoom, full bleed, video first |
+| key facts            | `listing/details`           | icons, table, chips, cards                                                         |
+| specifications       | `listing/details`           | table, grouped, tabs, accordion, highlights                                        |
+| description          | `listing/details`           | plain, expandable, tabs                                                            |
+| share menu           | `listing/details`           | menu, sheet, with a code to scan                                                   |
+| rating summary       | `listing/reviews`           | stars, breakdown, by topic                                                         |
+| review list          | `listing/reviews`           | cards, compact, with photos                                                        |
+| seller card          | `listing/sellers`           | compact, detailed, banner, with map                                                |
+| variant picker       | `listing/variants`          | swatches, dropdown, images, matrix, buttons                                        |
+| buy box              | `purchase/bag`              | stacked, sticky bar, inline, sheet, with plans                                     |
+| bag summary          | `purchase/bag`              | drawer, panel, mini                                                                |
+| bid box              | `purchase/auctions`         | simple, live, sealed, with proxy bids                                              |
+| countdown            | `purchase/auctions`         | numbers, ring, bar                                                                 |
+| order summary        | `purchase/checkout`         | side, collapsed, receipt                                                           |
+| sponsored listings   | `advertising/boosts`        | in a grid, in a list, carousel, top spot                                           |
+| contact seller       | `communication/messages`    | form, chat, phone number, call me back                                             |
+| notification bell    | `communication/inbox`       | menu, side panel, full screen                                                      |
+| story strip          | `community/stories`         | circles, cards, full screen                                                        |
+| market switcher      | `studio/markets`            | menu, tiles                                                                        |
+| theme preview        | `studio/themes`             | live page, palette                                                                 |
+| layout preview       | `studio/layouts`            | live page, outline                                                                 |
+| screen size preview  | `studio/layouts`            | beside each other, one at a time                                                   |
+| widget picker        | `studio/widget-library`     | list, tiles                                                                        |
+| attribute preview    | `studio/catalog`            | everywhere, form only                                                              |
+| missing translations | `studio/texts`              | list, count                                                                        |
+| unpublished changes  | `studio/publishing`         | list, count                                                                        |
+| module status        | `studio/modules`            | list, count                                                                        |
+| preset preview       | `studio/presets`            | live page, summary                                                                 |
+| interaction preview  | `studio/interactions`       | live page, summary                                                                 |
 
 ## Families of designs
 
-The other 669 widgets belong to one of 37 families, by what they show. A market can put a family's designs in each other's place: all of them say the same. `tools/map/widget-families.txt` says which widget belongs where.
+The other 658 widgets belong to one of 37 families, by what they show. A market can put a family's designs in each other's place: all of them say the same. `tools/map/widget-families.txt` says which widget belongs where.
 
 | Family     | What it is for                                | Designs besides full and compact | Widgets |
 | ---------- | --------------------------------------------- | -------------------------------- | ------: |
@@ -132,8 +143,8 @@ The other 669 widgets belong to one of 37 families, by what they show. A market 
 | stat       | a number, and how it moves                    | tile, chart, comparison          |      19 |
 | chart      | numbers over time                             | bars, table, figures             |      28 |
 | ranking    | who or what comes first                       | bars, table, podium              |      19 |
-| counter    | how much waits for somebody                   | icon, bar, list                  |       5 |
-| goal       | how far it is to the end                      | ring, thermometer, steps         |      12 |
+| counter    | how much waits for somebody                   | icon, bar, list                  |       4 |
+| goal       | how far it is to the end                      | ring, thermometer, steps         |      11 |
 | match      | a score, and what it is made of               | ring, bars, verdict              |      14 |
 | scale      | where something stands on a scale             | steps, dial, badge               |      33 |
 | form       | a question to somebody, or a wish             | panel, steps, one line           |      30 |
@@ -145,20 +156,20 @@ The other 669 widgets belong to one of 37 families, by what they show. A market 
 | slots      | moments to choose from                        | week, list, next free            |      14 |
 | days       | free and taken days                           | two months, field, list          |       8 |
 | records    | what the seller wrote down, row by row        | timeline, table, cards           |      36 |
-| facts      | a few things to know                          | table, tiles, sentence           |      21 |
-| checklist  | what is there, and what is missing            | columns, progress, one by one    |      22 |
+| facts      | a few things to know                          | table, tiles, sentence           |      20 |
+| checklist  | what is there, and what is missing            | columns, progress, one by one    |      21 |
 | sizes      | one size in several systems                   | lookup, chips, cards             |       7 |
 | season     | what happens in which month                   | strip, list, now                 |       8 |
 | steps      | what happens after what                       | numbered, timeline, tabs         |      23 |
 | explainer  | something to read, in short pieces            | accordion, boxes, tabs           |      15 |
 | tags       | words that say enough                         | chips, columns, sentence         |      26 |
 | drawing    | a picture with numbers on it                  | legend beside, one by one, table |      13 |
-| scene      | how large it is, or how it looks in its place | slider, side by side, figures    |      16 |
+| scene      | how large it is, or how it looks in its place | slider, side by side, figures    |      11 |
 | pictures   | pictures on a subject                         | strip, mosaic, one by one        |      13 |
 | turn       | something seen from all sides                 | drag, slider, all sides          |       5 |
 | player     | something to hear or to watch                 | large, playlist, bar             |      12 |
 | map        | places, and what is there                     | map only, list first, cards      |      20 |
-| picker     | one of several to choose                      | menu, list, tiles                |      25 |
+| picker     | one of several to choose                      | menu, list, tiles                |      23 |
 | action     | one thing to do                               | icon, bar, card                  |      16 |
 | notice     | something to know right now                   | bar, card, corner                |      10 |
 | badge      | a promise somebody checked                    | seal, line, card                 |      16 |

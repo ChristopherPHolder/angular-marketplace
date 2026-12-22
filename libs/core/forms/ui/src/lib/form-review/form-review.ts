@@ -3,6 +3,8 @@ import {
   FieldSchema,
   FormStep,
   FormValues,
+  RowColumn,
+  cellsOf,
 } from '@marketplace/core/forms/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
@@ -38,6 +40,7 @@ export class FormReview {
     if (field.type === 'password') return '••••••';
     if (typeof value === 'boolean')
       return this.texts.text(value ? 'Yes' : 'No');
+    if (field.type === 'rows') return this.saidInRows(value, field);
     if (Array.isArray(value)) {
       return value.map((one) => this.said(one, field)).join(', ');
     }
@@ -47,5 +50,25 @@ export class FormReview {
     }
     const option = field.options?.find((one) => one.value === value);
     return option ? this.texts.text(option.label) : String(value);
+  }
+
+  /** `March 1, 2024, New brakes; April 2, 2024, Tyres` */
+  private saidInRows(rows: unknown, { columns = [] }: FieldSchema): string {
+    return (rows as readonly string[])
+      .map((row) =>
+        cellsOf(row, columns)
+          .map((cell, index) => this.saidInCell(cell, columns[index]))
+          .filter(Boolean)
+          .join(', '),
+      )
+      .join('; ');
+  }
+
+  private saidInCell(cell: string, { type, label, ...column }: RowColumn) {
+    // "Yes" alone says nothing about what is meant.
+    if (type === 'yes-no') return cell === 'yes' ? this.texts.text(label) : '';
+    const isNumber = type === 'number' && cell && !column.options;
+    const value = isNumber ? Number(cell) : cell;
+    return this.said(value, { ...column, label, type });
   }
 }

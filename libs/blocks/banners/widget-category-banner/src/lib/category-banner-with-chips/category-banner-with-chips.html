@@ -1,0 +1,27 @@
+@let one = chosen()[0];
+<div class="banner">
+  <a
+    class="picture"
+    [coreMarketLink]="'discovery/categories/category/' + one.id"
+  >
+    @if (one.picture; as picture) {
+      <core-media-image
+        ratio="auto"
+        [picture]="picture"
+        [sizes]="{ phone: '100vw', desktop: '70vw' }"
+      />
+    }
+    <h2>{{ one | categoryTitle }}</h2>
+  </a>
+  @if (inside().length) {
+    <ul>
+      @for (part of inside(); track part.id) {
+        <li>
+          <a [coreMarketLink]="'discovery/categories/category/' + part.id">{{
+            part | categoryTitle
+          }}</a>
+        </li>
+      }
+    </ul>
+  }
+</div>

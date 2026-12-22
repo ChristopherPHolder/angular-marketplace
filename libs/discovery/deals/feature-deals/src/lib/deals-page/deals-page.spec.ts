@@ -68,13 +68,16 @@ describe(DealsPage, () => {
     expect(TestBed.inject(Router).url).toContain('f.heating');
   });
 
-  it('counts what most of them are', async () => {
+  it('counts what most of them are, by name', async () => {
     const api = await openPage();
 
     expect(
       (await screen.findByRole('group', { name: 'Narrow it down' }))
         .textContent,
     ).toContain('Gas');
+    expect(screen.getByRole('button', { name: 'Apartment 2' })).toBeInstanceOf(
+      HTMLElement,
+    );
     expect(api.reads.at(-1)?.path).toBe('markets/wheels/search');
   });
 
@@ -124,7 +127,7 @@ describe(DealsPage, () => {
         ...listing,
         heating: listing.attributes['heating'],
       })),
-      { facets: ['heating'] },
+      { facets: ['heating', 'type'] },
     );
     api.onGet('markets/wheels/search', search);
   }

@@ -27,7 +27,9 @@ import { LayoutPart } from '../layout-outlet/layout-part';
 import { Section } from '../section/section';
 import { Slot } from '../slot/slot';
 
-type FilledSlot = Pick<LayoutSlot, 'only'> & { readonly name: string };
+type FilledSlot = Pick<LayoutSlot, 'only' | 'isSingle'> & {
+  readonly name: string;
+};
 
 /**
  * A page the way the market arranged it, around what the code itself brings:
@@ -121,14 +123,18 @@ export class PageLayout {
         ...slot,
         // What the code itself brings is there on every screen.
         only: slot.fixed.length ? undefined : onlyOf(slot.sections),
+        isSingle:
+          slot.fixed.length +
+            slot.sections.flatMap(({ widgets }) => widgets).length ===
+          1,
       }));
   });
 
   protected readonly inputs = computed(() => ({
     slots: Object.fromEntries(
       this.parts().map(({ coreLayoutPart, template }) => {
-        const { name, only } = coreLayoutPart();
-        return [name, { content: template, only }];
+        const { name, only, isSingle } = coreLayoutPart();
+        return [name, { content: template, only, isSingle }];
       }),
     ) satisfies LayoutSlots,
     options: this.plan().options,

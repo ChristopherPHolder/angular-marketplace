@@ -1,0 +1,42 @@
+<div class="block">
+  <div class="words">
+    <blocks-banners-heading
+      [heading]="options().title"
+      [text]="options().text"
+    />
+    <div class="stores">
+      @if (options().apple; as address) {
+        <a dsButton [href]="address" target="_blank" rel="noopener"
+          ><ds-icon name="download" /> {{ 'For iPhone and iPad' | text }}</a
+        >
+      }
+      @if (options().android; as address) {
+        <a
+          dsButton
+          variant="secondary"
+          [href]="address"
+          target="_blank"
+          rel="noopener"
+          ><ds-icon name="download" /> {{ 'For Android' | text }}</a
+        >
+      }
+    </div>
+  </div>
+  <div class="phone" aria-hidden="true">
+    <div class="screen">
+      <span class="bar"></span>
+      @for (listing of listings(); track listing.id) {
+        <span class="card">
+          @if (listing.pictures[0]; as picture) {
+            <core-media-image
+              ratio="1"
+              [picture]="picture"
+              [sizes]="{ phone: '30vw', desktop: '9rem' }"
+            />
+          }
+          {{ listing.price | money }}
+        </span>
+      }
+    </div>
+  </div>
+</div>

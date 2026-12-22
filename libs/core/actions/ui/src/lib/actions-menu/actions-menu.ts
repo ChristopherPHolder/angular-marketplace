@@ -18,6 +18,8 @@ export interface MenuAction {
   readonly name: string;
   readonly label: string;
   readonly icon: IconName;
+  /** What the page is there for, such as buying. It stands out while it is in sight. */
+  readonly isMain?: boolean;
 }
 
 /**

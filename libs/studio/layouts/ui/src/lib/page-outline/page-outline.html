@@ -1,0 +1,16 @@
+@for (place of filled(); track place.name) {
+  <section
+    [class.empty]="!place.sections.length"
+    [attr.data-place]="place.name"
+  >
+    <h3>{{ place.label | text }}</h3>
+    @for (section of place.sections; track $index) {
+      <p>{{ section.arrange | text }}</p>
+      <ul>
+        @for (widget of section.widgets; track $index) {
+          <li>{{ widget | text }}</li>
+        }
+      </ul>
+    }
+  </section>
+}

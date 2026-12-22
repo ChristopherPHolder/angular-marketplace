@@ -2,6 +2,7 @@
 import { pascal, sentence, slug } from '../names.mjs';
 import { component, kebab, library, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
+import { usesBrowserStorage } from './special-stores.mjs';
 import {
   choice,
   literal,
@@ -23,19 +24,23 @@ const TOGETHER = 3;
  *   doc         what the widget is for, in one sentence
  *   options     what a market can choose, from `options.mjs`
  *   about       what the page has to be about: { id, member, hint }, from `families/about.mjs`
- *   resources   what it loads: [{ name, call, isEmpty, empty, failed, failing, again }]
+ *   resources   what it loads: [{ name, call, isEmpty, empty, failed, failing, again }], and
+ *               `has` as an expression for what isn't a `resource()`. Without `failed`,
+ *               nobody hears about a failure and nothing keeps its place
  *   inputs      what each design gets besides `options`: [{ name, type, value }]
  *   outputs     what a design can ask for: [{ name, type, call }]
  *   members     more of the widget's class
  *   designs     { [design]: { doc, template, styles, members, before } }
  *   skeleton    the template of the placeholder, or its shape
  *   parts       more parts, such as calculations and the tests of them
- *   proof       a text every design shows, or `{ by: 'AltText', text }`
+ *   proof       a text every design shows, or `{ by: 'AltText', text, designs }`, where only
+ *               some of them do without a click
  *   tests       more tests of the widget
  *   below       what stands under every design, such as a dialog
  *   wrapDesigns puts something around the design that is drawn, such as `@if`
  *   above       what stands over every design, such as a heading
- *   mount       { context, seed, repository, emptySeed, fixtures, providers, arrange, returns, isAsync, after }
+ *   mount       { context, seed, repository, emptySeed, fixtures, providers, arrange, returns, isAsync, after },
+ *               and `parameters: [["url = '/'", 'readonly url?: string']]` for what a test says itself
  *   whenEmpty   'say' when having nothing is worth saying: an invitation, or the point of the page.
  *               Otherwise a widget hides on pages for everybody, and says so on the others
  *   sellerForm  a part with the seller's questions, or a list with its spec
@@ -151,7 +156,14 @@ export function widgetLibrary(at, make) {
     .join('\n');
   const loaded = resources.reduceRight((inside, one) => {
     const { name: resource, isEmpty, empty, failed } = one;
-    return `@if (${resource}.hasValue()) {
+    const failure = failed
+      ? `} @else if (${one.failing ?? `${resource}.error()`}) {
+  <core-error-message message="${failed}" (retry)="${one.again ?? `${resource}.reload()`}" />
+} @else {
+  ${skeletonTag}
+}`
+      : '}';
+    return `@if (${hasValue(one)}) {
   ${
     isEmpty
       ? `@if (${isEmpty}) {
@@ -161,11 +173,7 @@ export function widgetLibrary(at, make) {
   }`
       : inside
   }
-} @else if (${one.failing ?? `${resource}.error()`}) {
-  <core-error-message message="${failed}" (retry)="${one.again ?? `${resource}.reload()`}" />
-} @else {
-  ${skeletonTag}
-}`;
+${failure}`;
   }, all);
   const template = make.about
     ? `@if (!${make.about.member}) {
@@ -226,14 +234,17 @@ export function widgetLibrary(at, make) {
   });
   const settings = settingsPart(name, heading, options);
 
-  const { asks: sends, keeps } = domainOf(at.domain);
+  const domain = domainOf(at.domain);
+  const { asks: sends, keeps } = domain;
   const { context, seed, fixtures, repository, emptySeed } = mount;
   const providers = [
     context
       ? `provideWidget({ context: ${context}, ...placed })`
       : 'provideWidget(placed)',
     ...(seed ? [`${seed.provide}(seed)`] : []),
-    'provideRouter([])',
+    // Every page exists, so a test sees where people go.
+    "provideRouter([{ path: '**', children: [] }])",
+    ...(usesBrowserStorage(domain) ? ['provideBrowserStorageFake()'] : []),
     ...new Set([
       // The store of these sends or keeps something itself.
       ...(sends || keeps ? ['provideApiClientFake()'] : []),
@@ -281,19 +292,21 @@ export function widgetLibrary(at, make) {
       .toBeNull();
   });`,
     needsProof &&
-      `  it.each(${literal(designs.map(slug))})('says what matters as “%s”', async (design) => {
+      `  it.each(${literal((proof.designs ?? designs).map(slug))})('says what matters as “%s”', async (design) => {
     ${mount.isAsync ? 'await ' : ''}mount${name}({ design });
 
     expect((await screen.findAllBy${proof.by ?? 'Text'}(${proof.text ?? proof})).length).toBeGreaterThan(0);
   });`,
     settingsCheck,
   ].filter(Boolean);
+  const { parameters = [] } = mount;
   const more = [
+    ...parameters.map(([, type]) => type),
     seed && `readonly seed?: ${seed.type}`,
     repository && 'readonly refusal?: number',
   ].filter(Boolean);
   const parameter = more.length
-    ? `{ ${[seed && `seed = ${seed.value}`, repository && 'refusal'].filter(Boolean).join(', ')}, ...placed }: Partial<PlacedWidget> & { ${more.join('; ')} } = {}`
+    ? `{ ${[...parameters.map(([name]) => name), seed && `seed = ${seed.value}`, repository && 'refusal'].filter(Boolean).join(', ')}, ...placed }: Partial<PlacedWidget> & { ${more.join('; ')} } = {}`
     : 'placed: Partial<PlacedWidget> = {}';
   const returns = mount.returns ?? (repository && 'repository');
   const mountCode = `  ${mount.isAsync ? 'async ' : ''}function mount${name}(${parameter}) {
@@ -338,17 +351,20 @@ ${mount.after ?? ''}`,
       'core/configuration/testing',
       'core/api/testing',
       'core/notifications/util',
+      'core/storage/testing',
       ...testing,
     ],
   });
 }
+
+const hasValue = ({ name, has }) => has ?? `${name}.hasValue()`;
 
 /** When a widget has nothing to show, as an expression for its template. */
 function nothingToShow({ about, resources = [] }) {
   const isEmpty = resources.reduceRight((inside, one) => {
     const cases = [one.isEmpty, inside].filter(Boolean);
     return cases.length
-      ? `${one.name}.hasValue() && ${cases.length > 1 ? `(${cases.join(' || ')})` : cases[0]}`
+      ? `${hasValue(one)} && ${cases.length > 1 ? `(${cases.join(' || ')})` : cases[0]}`
       : '';
   }, '');
   return [about && `!${about.member}`, isEmpty && `(${isEmpty})`]

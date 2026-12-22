@@ -3007,14 +3007,19 @@
           "name": "markets",
           "pages": ["markets", "market settings", "create a market"],
           "widgets": ["market switcher"],
+          "designs": { "market switcher": ["menu", "tiles"] },
           "uses": [],
+          "needs": ["configuration", "api", "layout", "widgets"],
           "entities": ["market"]
         },
         {
           "name": "themes",
           "pages": ["theme editor", "theme gallery"],
           "widgets": ["theme preview"],
+          "designs": { "theme preview": ["live page", "palette"] },
           "uses": ["markets"],
+          "needs": ["configuration", "theming"],
+          "shows": ["markets"],
           "entities": ["market"]
         },
         {
@@ -3027,21 +3032,33 @@
             "choose a page template"
           ],
           "widgets": ["layout preview", "screen size preview"],
+          "designs": {
+            "layout preview": ["live page", "outline"],
+            "screen size preview": ["beside each other", "one at a time"]
+          },
           "uses": ["markets", "widget-library"],
+          "needs": ["configuration", "layout", "widgets", "localization"],
+          "shows": ["markets", "widget-library"],
           "entities": ["market"]
         },
         {
           "name": "widget-library",
           "pages": ["widgets", "widget options"],
           "widgets": ["widget picker"],
-          "uses": [],
+          "designs": { "widget picker": ["list", "tiles"] },
+          "uses": ["markets"],
+          "needs": ["configuration", "layout", "widgets"],
+          "shows": ["markets"],
           "entities": ["market"]
         },
         {
           "name": "catalog",
           "pages": ["listing types", "attributes", "categories"],
           "widgets": ["attribute preview"],
+          "designs": { "attribute preview": ["everywhere", "form only"] },
           "uses": ["markets"],
+          "needs": ["configuration", "catalog"],
+          "shows": ["markets"],
           "entities": ["category"]
         },
         {
@@ -3049,6 +3066,8 @@
           "pages": ["menus", "menu editor"],
           "widgets": [],
           "uses": ["markets"],
+          "needs": ["configuration"],
+          "shows": ["markets"],
           "entities": ["market", "category"]
         },
         {
@@ -3062,7 +3081,10 @@
           "name": "texts",
           "pages": ["texts", "translations"],
           "widgets": ["missing translations"],
+          "designs": { "missing translations": ["list", "count"] },
           "uses": ["markets"],
+          "needs": ["configuration"],
+          "shows": ["markets"],
           "entities": ["market"]
         },
         {
@@ -3084,6 +3106,8 @@
           "pages": ["notification rules", "rule editor"],
           "widgets": [],
           "uses": ["markets"],
+          "needs": ["configuration"],
+          "shows": ["markets"],
           "entities": ["notification"]
         },
         {
@@ -3097,7 +3121,9 @@
           "name": "experiments",
           "pages": ["experiments", "experiment", "feature flags"],
           "widgets": ["experiment result"],
-          "uses": ["audience-rules"],
+          "uses": ["audience-rules", "markets"],
+          "needs": ["configuration"],
+          "shows": ["markets"],
           "entities": ["market"]
         },
         {
@@ -3105,6 +3131,8 @@
           "pages": ["ways to sell", "fees and limits", "sale steps"],
           "widgets": [],
           "uses": ["markets"],
+          "needs": ["configuration"],
+          "shows": ["markets"],
           "entities": ["market", "price"],
           "core": ["processes"]
         },
@@ -3119,7 +3147,10 @@
           "name": "publishing",
           "pages": ["changes", "publish"],
           "widgets": ["unpublished changes"],
+          "designs": { "unpublished changes": ["list", "count"] },
           "uses": ["markets"],
+          "needs": ["configuration"],
+          "shows": ["markets"],
           "entities": ["market"]
         },
         {
@@ -3145,7 +3176,10 @@
           "name": "modules",
           "pages": ["modules", "module settings"],
           "widgets": ["module status"],
+          "designs": { "module status": ["list", "count"] },
           "uses": ["markets"],
+          "needs": ["configuration"],
+          "shows": ["markets"],
           "entities": ["market"]
         },
         {
@@ -3153,6 +3187,8 @@
           "pages": ["terms by country", "required notices"],
           "widgets": [],
           "uses": ["markets"],
+          "needs": ["configuration"],
+          "shows": ["markets"],
           "entities": ["market"]
         },
         {
@@ -3160,20 +3196,28 @@
           "pages": ["web addresses"],
           "widgets": [],
           "uses": ["markets"],
+          "needs": ["configuration"],
+          "shows": ["markets"],
           "entities": ["market"]
         },
         {
           "name": "presets",
           "pages": ["presets", "preset editor"],
           "widgets": ["preset preview"],
+          "designs": { "preset preview": ["live page", "summary"] },
           "uses": ["themes", "layouts", "interactions"],
+          "needs": ["configuration", "theming"],
+          "shows": ["markets"],
           "entities": ["market"]
         },
         {
           "name": "interactions",
           "pages": ["interaction settings"],
           "widgets": ["interaction preview"],
+          "designs": { "interaction preview": ["live page", "summary"] },
           "uses": ["markets"],
+          "needs": ["configuration"],
+          "shows": ["markets"],
           "entities": ["market"]
         }
       ],

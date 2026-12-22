@@ -1,0 +1,33 @@
+<ds-search-field
+  [label]="'Search for a widget' | text"
+  [clearLabel]="'Clear' | text"
+  [placeholder]="'Gallery, bag, reviews…' | text"
+  [(value)]="wanted"
+/>
+@for (group of groups(); track group.module) {
+  <section>
+    <h3>{{ group.name }}</h3>
+    <ul>
+      @for (widget of group.widgets; track widget.name) {
+        <li>
+          <button
+            type="button"
+            [attr.aria-current]="widget.name === current() || null"
+            (click)="chosen.emit(widget.name)"
+          >
+            <span>{{ widget.label | text }}</span>
+            @if (widget.isOff) {
+              <ds-badge size="small">{{ 'Switched off' | text }}</ds-badge>
+            } @else if (widget.uses) {
+              <ds-badge size="small" tone="primary">{{
+                'Used {times}×' | text: { times: widget.uses }
+              }}</ds-badge>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+} @empty {
+  <p>{{ 'There is no widget like that.' | text }}</p>
+}

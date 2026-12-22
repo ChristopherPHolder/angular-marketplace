@@ -3,8 +3,8 @@ core-page-layout {
   min-width: 0;
 }
 
-/* Below what the page brings, and below other sections. */
-core-page-layout * + core-section {
+/* Below what the page brings, and below other sections, but close to a title. */
+core-page-layout :not(summary, h2) + core-section {
   margin-top: calc(var(--space, 4px) * 8);
 }
 
@@ -61,6 +61,12 @@ core-page-layout
   display: none !important;
 }
 
+/* The template says what this is, so the only thing in it doesn't say it again. */
+core-page-layout .core-titled > * > h2,
+core-page-layout .core-titled core-widget-host > * > h2 {
+  display: none;
+}
+
 /*
  * Templates bring their own space. Without one the parts are simply below each
  * other, and a frame says with `--frame-edge` how much room lines them up with
@@ -74,7 +80,8 @@ core-page-layout:has(> core-layout-outlet > .part) {
 /* Even so, what goes together stands beside each other where there is room. */
 @media (width >= 60rem) {
   core-page-layout:has(
-    > core-layout-outlet > :is([data-slot='media'], [data-slot='side'])
+    > core-layout-outlet
+      > :is([data-slot='media'], [data-slot='side'], [data-slot='filters'])
   ) {
     --part-gap: 0;
 
@@ -84,6 +91,10 @@ core-page-layout:has(> core-layout-outlet > .part) {
     gap: calc(var(--space, 4px) * 8) calc(var(--space, 4px) * 10);
   }
 
+  core-page-layout:has(> core-layout-outlet > [data-slot='filters']) {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+
   core-page-layout > core-layout-outlet > .part {
     grid-column: 1 / -1;
     min-width: 0;
@@ -91,8 +102,15 @@ core-page-layout:has(> core-layout-outlet > .part) {
 
   core-page-layout
     > core-layout-outlet
-    > :is([data-slot='media'], [data-slot='main']) {
+    > :is([data-slot='media'], [data-slot='main'], [data-slot='filters']) {
     grid-column: 1;
+  }
+
+  core-page-layout
+    > core-layout-outlet
+    > [data-slot='filters']
+    ~ [data-slot='main'] {
+    grid-column: 2;
   }
 
   core-page-layout > core-layout-outlet > [data-slot='side'],

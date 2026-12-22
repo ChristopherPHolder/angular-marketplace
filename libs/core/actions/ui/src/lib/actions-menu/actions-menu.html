@@ -1,5 +1,10 @@
 @if (available()[0]; as first) {
-  <button type="button" dsButton variant="secondary" (click)="run(first)">
+  <button
+    type="button"
+    dsButton
+    [variant]="first.isMain ? 'primary' : 'secondary'"
+    (click)="run(first)"
+  >
     <ds-icon [name]="first.icon" />
     {{ first.label | text }}
   </button>

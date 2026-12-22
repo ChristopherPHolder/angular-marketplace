@@ -18,7 +18,13 @@ const OVERVIEW_PARTS = [
 ];
 
 /** Domains that keep something in this browser. */
-const REMEMBERS = ['purchase/bag', 'discovery/saved', 'discovery/compare'];
+const REMEMBERS = [
+  'purchase/bag',
+  'discovery/saved',
+  'discovery/compare',
+  'discovery/recommendations',
+  'search/query',
+];
 
 /** Pages that ask the search engine, with the filters of the market's catalog. */
 const ON_SEARCH = [
@@ -96,7 +102,7 @@ const FAMILY_REACTS = {
 const DRAWS = [
   [
     'charts',
-    /chart|curve|histogram|trend|price (history|index|drops)|payback|figure row|progress block|price ticker|ranking|performance|sources|score|gauge|rate$|views|visitors|benchmark|frequency|torque|vintage|traffic proof|income proof|impressions|metric|what changed|retention|journey|ad contribution|searches|search position|best sellers|top sellers|live activity|tips|buyer map/,
+    /chart|curve|^versus$|histogram|trend|price (history|index|drops)|payback|figure row|progress block|price ticker|ranking|performance|sources|score|gauge|rate$|views|visitors|benchmark|frequency|torque|vintage|traffic proof|income proof|impressions|metric|what changed|retention|journey|ad contribution|searches|search position|best sellers|top sellers|live activity|tips|buyer map/,
   ],
   [
     'media',
@@ -104,11 +110,11 @@ const DRAWS = [
   ],
   [
     'catalog',
-    /^specifications$|^key facts$|equipment list|component list|technical sheet|data sheet|comparison/,
+    /^(product hero|versus)$|^specifications$|^key facts$|equipment list|component list|technical sheet|data sheet|comparison/,
   ],
   [
     'maps',
-    /\bmaps?\b(?! pin)|locator|route|nearby|neighbourhood|distance|draw an area|points|area|berth|pitch finder|directions|meeting point|location|local tips|commute|delivery area|branch|open house|footer|courier|^seller card$/,
+    /^search hero$|\bmaps?\b(?! pin)|map pin ad|locator|route|nearby|neighbourhood|distance|draw an area|points|area|berth|pitch finder|directions|meeting point|location|local tips|commute|delivery area|branch|open house|footer|courier|^seller card$/,
   ],
 ];
 const drawsWith = (widget, area, family) => [
@@ -129,7 +135,10 @@ const REACTS = [
     /buy box|shoppable|bought together|complete the look|bundle offer/,
   ],
   ['applying-filters', /filter panel|quick filters/],
-  ['loading-more', /result list|result grid|result gallery|mixed feed/],
+  [
+    'loading-more',
+    /result list|result grid|result gallery|mixed feed|^listing grid$/,
+  ],
   ['opening-menus', /category menu|account menu|notification bell|mega menu/],
   ['picking-a-variant', /variant picker/],
   ['searching', /^search bar|search hero/],
@@ -139,12 +148,6 @@ const REACTS = [
   ['viewing-images', /^gallery|gallery block|photos|close-up viewer/],
   ['waiting', /search chat|result list/],
 ];
-const reactsWith = (widget, family) =>
-  [
-    ...new Set([
-      ...REACTS.filter(([, pattern]) => pattern.test(widget)).map(
-        ([name]) => name,
-      ),
 /** Blocks are what people see first: nearly every one has pictures, moves or both. */
 const BLOCKS_NEED = [
   'core/media/ui',
@@ -155,6 +158,12 @@ const BLOCKS_NEED = [
   'interactions/opening-a-listing',
   'interactions/pointing-at-a-card',
 ];
+const reactsWith = (widget, family) =>
+  [
+    ...new Set([
+      ...REACTS.filter(([, pattern]) => pattern.test(widget)).map(
+        ([name]) => name,
+      ),
       ...(FAMILY_REACTS[family] ?? []),
     ]),
   ].map((name) => `interactions/${name}`);
@@ -411,6 +420,18 @@ export function planLibraries() {
           (link) =>
             link.via === via && link[side] === `${area.name}/${domain.name}`,
         );
+      /** What a tool for running a market works with, such as the layouts there are. */
+      const needs = (...libraries) =>
+        (domain.needs ?? []).flatMap((name) =>
+          find(map.core, name)
+            .libraries.filter((library) => libraries.includes(library))
+            .map((library) => core(name, library)),
+        );
+      /** Domains whose pages this one's build on: they share a draft and a preview. */
+      const shows = (...libraries) =>
+        (domain.shows ?? []).flatMap((name) =>
+          libraries.map((library) => `${area.name}/${name}/${library}`),
+        );
       const pages = domain.pages.map((page) => at(`feature-${slug(page)}`));
       const kinds = new Map(
         domain.pages.map((page) => [
@@ -501,6 +522,8 @@ export function planLibraries() {
                 ]
               : []),
             ...(sends('action', 'from') ? [core('actions', 'util')] : []),
+            ...needs('ui', 'util'),
+            ...shows('ui', 'data-access'),
           ],
           map.pageParts[kinds.get(page)] ?? OVERVIEW_PARTS,
         );
@@ -524,6 +547,7 @@ export function planLibraries() {
             core('actions', 'util'),
             core('errors', 'ui'),
             core('navigation', 'ui'),
+            core('navigation', 'util'),
             core('forms', 'ui'),
             core('forms', 'util'),
             ...area.core.map((name) => core(name, 'ui')),
@@ -541,14 +565,20 @@ export function planLibraries() {
             ...(area.core.includes('reporting')
               ? [core('reporting', 'util')]
               : []),
-            ...(family === 'trail' ? [core('navigation', 'util')] : []),
+            ...(area.name === 'blocks' ? BLOCKS_NEED : []),
+            // The ground to draw places on.
+            ...(area.name === 'blocks' &&
+            drawsWith(widget, area, family).includes('maps')
+              ? [core('maps', 'data-access')]
+              : []),
             ...reactsWith(widget, family),
+            ...needs('ui', 'util'),
+            ...shows('ui', 'data-access'),
           ],
           [
             ...designsOf(area, domain, widget),
             ...map.designs.extras,
             ...(area.extras ?? []),
-            ...(area.name === 'blocks' ? BLOCKS_NEED : []),
           ],
         );
       }
@@ -570,6 +600,15 @@ export function planLibraries() {
               ])
             : []),
           ...(area.shared ? [core('configuration', 'util')] : []),
+          // Some blocks have a field to search from, or write a day their own way.
+          ...(area.name === 'blocks'
+            ? [
+                core('configuration', 'util'),
+                core('localization', 'util'),
+                core('navigation', 'util'),
+              ]
+            : []),
+          ...needs('ui', 'util'),
         ],
         area.shared ?? partsOf(domain),
       );
@@ -592,6 +631,7 @@ export function planLibraries() {
         ...(REMEMBERS.includes(`${area.name}/${domain.name}`)
           ? [core('storage', 'util')]
           : []),
+        ...needs('util'),
       ]);
       add(at('testing'), 'area', 'testing', [
         at('data-access'),
@@ -610,6 +650,8 @@ export function planLibraries() {
         ...usedEntities(area, domain)
           .filter((entity) => entityHas(entity, 'contract'))
           .map((entity) => `entities/${entity}/testing`),
+        ...needs('util', 'testing'),
+        ...shows('testing'),
       ]);
     }
   }

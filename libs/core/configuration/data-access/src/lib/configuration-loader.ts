@@ -34,8 +34,14 @@ export class ConfigurationLoader {
     return loading;
   }
 
+  /** Loads it again next time, because somebody published something new. */
+  forget(market: string): void {
+    this.loaded.delete(market);
+    this.transferState.remove(stateOf(market));
+  }
+
   private async fetch(market: string): Promise<MarketConfiguration> {
-    const sentByServer = makeStateKey<ConfigurationLayer>(`market:${market}`);
+    const sentByServer = stateOf(market);
     let layer = this.transferState.get(sentByServer, undefined);
     if (!layer) {
       const path = `markets/${encodeURIComponent(market)}/configuration`;
@@ -46,3 +52,6 @@ export class ConfigurationLoader {
     return mergeConfiguration(layer, { market });
   }
 }
+
+const stateOf = (market: string) =>
+  makeStateKey<ConfigurationLayer>(`market:${market}`);

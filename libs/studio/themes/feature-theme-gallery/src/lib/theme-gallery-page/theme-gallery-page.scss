@@ -1,0 +1,50 @@
+section {
+  margin-block-start: calc(var(--space) * 6);
+}
+
+h2 {
+  margin: 0 0 calc(var(--space) * 4);
+  font-size: 1.125rem;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: calc(var(--space) * 5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ds-card {
+  block-size: 100%;
+  overflow: hidden;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: calc(var(--space)) calc(var(--space) * 3);
+  padding: calc(var(--space) * 4);
+  border-block-start: 1px solid var(--color-border);
+}
+
+h3,
+p {
+  margin: 0;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+p {
+  grid-column: 1;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+button {
+  grid-area: 1 / 2 / span 2;
+}

@@ -3,7 +3,6 @@ import { createMapProviderConnection } from '@marketplace/sources/map-provider/c
 import { createMapProviderMapsSource } from './create-map-provider-maps-source';
 import { toMapShape } from './to-map-shape';
 
-const harbour = mergeConfiguration({ market: 'harbour' });
 const request = { market: 'harbour', language: 'en' };
 const eastmere = { latitude: 44.12, longitude: -30.21 };
 
@@ -29,6 +28,19 @@ describe(createMapProviderMapsSource, () => {
 
     expect(found).toHaveLength(8);
     expect(found[0].label).toBe('Mill Lane, 1020 Eastmere');
+  });
+
+  it('knows streets by the name they have in the market, whoever asks', async () => {
+    const source = setup({ market: 'hafen', language: 'de' });
+
+    const [found] = await source.findPlaces({
+      ...request,
+      market: 'hafen',
+      text: 'alter markt',
+      near: eastmere,
+    });
+
+    expect(found.label).toBe('Alter Markt, 1020 Eastmere');
   });
 
   it('has no answer for a place that does not exist', async () => {
@@ -97,6 +109,9 @@ describe(toMapShape, () => {
   });
 });
 
-function setup() {
-  return createMapProviderMapsSource(harbour, createMapProviderConnection());
+function setup(market = { market: 'harbour', language: 'en' }) {
+  return createMapProviderMapsSource(
+    mergeConfiguration(market),
+    createMapProviderConnection(),
+  );
 }

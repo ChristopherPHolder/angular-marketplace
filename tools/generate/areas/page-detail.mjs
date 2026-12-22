@@ -108,6 +108,9 @@ export function detailParts({ domain, page }) {
 const pictureField = (entity) =>
   entity.fields.find(({ kind }) => kind === 'picture' || kind === 'pictures');
 
+/** What a page about a listing is there for. The first one a market has stands out. */
+const BUYING = ['bag.add', 'offer.start', 'checkout.start'];
+
 function pagePart({
   domain,
   page,
@@ -144,7 +147,7 @@ function pagePart({
     doc: page.intro,
     before: actions.length
       ? `const ACTIONS: readonly MenuAction[] = [
-  ${actions.map(({ name: action, label, icon }) => `{ name: '${action}', label: '${label}', icon: '${icon}' }`).join(',\n  ')},
+  ${actions.map(({ name: action, label, icon }) => `{ name: '${action}', label: '${label}', icon: '${icon}'${BUYING.includes(action) ? ', isMain: true' : ''} }`).join(',\n  ')},
 ];`
       : '',
     template: `<core-page-layout page="${page.configName}" [context]="{ ${contextKey}: id() }">
@@ -379,7 +382,7 @@ const factsPart = ({ name, domain, entity, facts, isListing, isStaff }) => {
       ? `@for (fact of details(); track fact.attribute.name) {
     <div>
       <dt>{{ fact.attribute.label | text }}</dt>
-      <dd><core-field surface="card-label" [attribute]="fact.attribute" [value]="fact.value" /></dd>
+      <dd><core-field surface="table-cell" [attribute]="fact.attribute" [value]="fact.value" /></dd>
     </div>
   }`
       : ''
@@ -533,8 +536,9 @@ const relatedPart = ({ name, related, entity, relatedLink }) =>
     }
   </ul>
 }`,
-    styles: `h2 { margin: 0 0 calc(var(--space) * 4); font-family: var(--font-heading); font-size: 1.25rem; }
-${gridOf(related)}`,
+    styles: `:host { display: block; container-type: inline-size; }
+h2 { margin: 0 0 calc(var(--space) * 4); font-family: var(--font-heading); font-size: 1.25rem; }
+${gridOf(related, 4)}`,
     members: `  readonly items = input.required<readonly ${related.typeName}[]>();`,
   });
 

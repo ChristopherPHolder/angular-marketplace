@@ -12,10 +12,11 @@ const testingOf = (at) => `${at.domain}/testing`;
 
 /** What a domain's fakes are called, and what they are filled with. */
 export function seedOf(at, value) {
-  const { typeName } = domainOf(at.domain);
+  const { typeName, entities } = domainOf(at.domain);
   return {
     provide: `provide${typeName}Fakes`,
-    type: `${typeName}Seed`,
+    // A domain without things of its own only needs a market.
+    type: entities.length ? `${typeName}Seed` : 'ConfigurationLayer',
     value,
   };
 }

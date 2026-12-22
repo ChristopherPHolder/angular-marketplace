@@ -13,7 +13,8 @@
 
 .reading {
   inline-size: min(100%, 72ch);
-  margin-inline: auto;
+  /* In a column next to others, the template keeps one left edge. */
+  margin-inline: var(--reading-margin, auto);
 }
 
 .item {

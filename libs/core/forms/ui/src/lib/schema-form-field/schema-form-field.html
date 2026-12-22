@@ -86,6 +86,13 @@
           [formField]="list()"
         />
       }
+      @case ('rows') {
+        <core-rows-control
+          [columns]="field().columns ?? []"
+          [most]="field().most"
+          [formField]="list()"
+        />
+      }
       @case ('custom') {
         <ng-container
           [ngTemplateOutlet]="custom() ?? null"

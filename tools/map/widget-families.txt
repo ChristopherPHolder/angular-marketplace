@@ -243,22 +243,12 @@ kits/care-services: carer profile = spotlight, visit schedule = slots, qualifica
 kits/tutoring: subjects and levels = records, tutor profile = spotlight, lesson calendar = slots, exam results = ranking, teaching material = pictures
 kits/translation-and-writing: language pairs = tags, word count price = calculator, sample text = explainer, turnaround time = steps, specialist fields = tags
 
-studio/markets: market switcher = picker
-studio/themes: theme preview = scene
-studio/layouts: layout preview = scene, screen size preview = scene
-studio/widget-library: widget picker = picker
-studio/catalog: attribute preview = facts
-studio/texts: missing translations = goal
 studio/media-library: media picker = picker
 studio/broadcasts: broadcast status = progress
 studio/experiments: experiment result = ranking
 studio/search-tuning: ranking preview = ranking
-studio/publishing: unpublished changes = counter
 studio/sources: source health = progress
 studio/imports: import status = progress
-studio/modules: module status = checklist
-studio/presets: preset preview = scene
-studio/interactions: interaction preview = scene
 analytics/health: metric tile = stat, live activity = chart
 analytics/sales: market sales chart = chart
 analytics/acquisition: channel chart = ranking

@@ -1,0 +1,25 @@
+{
+  "name": "studio-widget-library-widget-widget-picker",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/studio/widget-library/widget-widget-picker/src",
+  "prefix": "studio",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:studio"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/studio/widget-library/widget-widget-picker/ng-package.json",
+        "tsConfig": "libs/studio/widget-library/widget-widget-picker/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/studio/widget-library/widget-widget-picker/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

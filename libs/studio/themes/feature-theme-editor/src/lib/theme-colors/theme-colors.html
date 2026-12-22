@@ -1,0 +1,20 @@
+<h2>{{ 'Colors' | text }}</h2>
+<div class="colors">
+  @for (color of colors(); track color.name) {
+    <ds-form-field
+      [class.main]="color.swatches.length"
+      [label]="color.label | text"
+      [error]="color.isHard ? ('Hard to read' | text) : undefined"
+    >
+      <ds-color-picker
+        [value]="color.value"
+        [swatches]="color.swatches"
+        [customLabel]="'Another color' | text"
+        [codeLabel]="'Code of the color' | text"
+        [disabled]="locked()"
+        [invalid]="color.isHard"
+        (valueChange)="changed.emit({ name: color.name, value: $event })"
+      />
+    </ds-form-field>
+  }
+</div>

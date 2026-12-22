@@ -1,0 +1,62 @@
+@if (promotions.hasValue()) {
+  @if (!promotions.value().items.length) {
+    <ds-empty-state
+      [heading]="'There are no promotions right now' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!isClosed()) {
+      @switch (design) {
+        @case ('rotating') {
+          @defer (on immediate; hydrate on viewport) {
+            <blocks-announcement-strip-rotating
+              [options]="options"
+              [promotions]="promotions.value().items"
+            />
+          } @placeholder {
+            <blocks-announcement-strip-skeleton />
+          }
+        }
+        @case ('with-countdown') {
+          @defer (on immediate; hydrate on viewport) {
+            <blocks-announcement-strip-with-countdown
+              [options]="options"
+              [promotions]="promotions.value().items"
+            />
+          } @placeholder {
+            <blocks-announcement-strip-skeleton />
+          }
+        }
+        @case ('with-buttons') {
+          @defer (on immediate; hydrate on viewport) {
+            <blocks-announcement-strip-with-buttons
+              [options]="options"
+              [promotions]="promotions.value().items"
+              (closed)="isClosed.set(true)"
+            />
+          } @placeholder {
+            <blocks-announcement-strip-skeleton />
+          }
+        }
+        @default {
+          @defer (on immediate; hydrate on viewport) {
+            <blocks-announcement-strip-single-line
+              [options]="options"
+              [promotions]="promotions.value().items"
+              (closed)="isClosed.set(true)"
+            />
+          } @placeholder {
+            <blocks-announcement-strip-skeleton />
+          }
+        }
+      }
+    }
+  }
+} @else if (promotions.error()) {
+  <core-error-message
+    message="We couldn’t load the promotions"
+    (retry)="promotions.reload()"
+  />
+} @else {
+  <blocks-announcement-strip-skeleton />
+}
