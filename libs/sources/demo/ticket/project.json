@@ -4,7 +4,7 @@
   "sourceRoot": "libs/sources/demo/ticket/src",
   "prefix": "source",
   "projectType": "library",
-  "tags": ["layer:sources", "type:source"],
+  "tags": ["layer:sources", "type:server"],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",
