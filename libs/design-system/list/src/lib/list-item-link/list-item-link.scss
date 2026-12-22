@@ -1,0 +1,28 @@
+:host {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Covers the row. Whatever else can be pressed there lies above, see `end`. */
+:host::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--radius) / 2);
+}
+
+:host(:focus-visible) {
+  outline: none;
+
+  &::after {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+}

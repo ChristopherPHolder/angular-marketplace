@@ -1,0 +1,14 @@
+<div class="window">
+  <div class="track">
+    <div class="copy"><ng-container [ngTemplateOutlet]="content()" /></div>
+    <div class="copy" aria-hidden="true" inert>
+      <ng-container [ngTemplateOutlet]="content()" />
+    </div>
+  </div>
+</div>
+<button type="button" (click)="paused.set(!paused())">
+  <ds-icon
+    [name]="paused() ? 'play' : 'pause'"
+    [label]="paused() ? playLabel() : pauseLabel()"
+  />
+</button>

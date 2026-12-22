@@ -1,0 +1,106 @@
+:host {
+  --gap: calc(var(--space) * 8);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+.window {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 5%,
+    #000 95%,
+    transparent
+  );
+}
+
+.track {
+  display: flex;
+  inline-size: max-content;
+  min-inline-size: 200%;
+  animation: pass var(--duration) linear infinite var(--direction, normal);
+}
+
+.copy {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--gap);
+  padding-inline-end: var(--gap);
+}
+
+/* Half the track is one copy, so the end looks like the start. */
+@keyframes pass {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pass-to-the-right {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+:host(:dir(rtl)) .track {
+  animation-name: pass-to-the-right;
+}
+
+:host(.paused) .track,
+.window:is(:hover, :focus-within) .track {
+  animation-play-state: paused;
+}
+
+button {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--motion);
+
+  &:hover {
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@media (pointer: coarse) {
+  button {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+}
+
+/* A row to scroll by hand instead. */
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .track {
+    min-inline-size: 100%;
+    animation: none;
+  }
+
+  .copy[aria-hidden],
+  button {
+    display: none;
+  }
+}

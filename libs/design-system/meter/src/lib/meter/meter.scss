@@ -1,0 +1,73 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+}
+
+.text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 calc(var(--space) * 3);
+  font-size: 0.875rem;
+}
+
+.value {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.bar {
+  --level: var(--color-primary);
+  display: flex;
+  gap: var(--space);
+}
+
+.good {
+  --level: var(--color-success);
+}
+
+.fair {
+  --level: var(--color-warning);
+}
+
+.poor {
+  --level: var(--color-danger);
+}
+
+.part {
+  flex: 1;
+  block-size: calc(var(--space) * 2);
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--color-border);
+
+  span {
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--level);
+    transition:
+      inline-size var(--motion),
+      background-color var(--motion);
+  }
+}
+
+/* Colors are gone in this mode, so the fill has to be one the system keeps. */
+@media (forced-colors: active) {
+  .part {
+    border: 1px solid CanvasText;
+
+    span {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+}

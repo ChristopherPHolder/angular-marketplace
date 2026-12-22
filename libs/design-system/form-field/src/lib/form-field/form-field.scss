@@ -1,5 +1,6 @@
 :host {
   display: grid;
+  align-content: start;
   gap: calc(var(--space) * 1.5);
   min-inline-size: 0;
 }
