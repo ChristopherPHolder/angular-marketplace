@@ -67,7 +67,7 @@ const SHAPES: readonly (readonly [string, Partial<AttributeDefinition>, unknown]
   ['file', {}, { name: 'Something.pdf', url: '/demo/manual.pdf', type: 'application/pdf' }],
   ['video', {}, { url: '/demo/tour.mp4', title: 'Something', poster: '/demo/plan.svg' }],
   ['audio', {}, { url: '/demo/sample.wav', title: 'Something' }],
-  ['model-file', {}, { name: 'bracket.stl', url: '/demo/bracket.stl' }],
+  ['file', { settings: { models: true } }, { name: 'bracket.stl', url: '/demo/bracket.stl' }],
   ['certificate', {}, [{ name: word, issuer: word, number: word, validUntil: day }]],
   ['dimensions', {}, { width: number, height: number, depth: number, unit: 'cm' }],
   ['number-range', {}, { from: number, to: number }],

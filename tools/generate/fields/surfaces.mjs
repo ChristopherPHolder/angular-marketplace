@@ -99,12 +99,20 @@ ${members}`,
   ],
 });
 
-/** Only listings that say something about it. */
-export const presenceFilter = (label) => ({
+/**
+ * Only listings that say something about it.
+ *
+ * @param labelIs an expression for the label, when the settings decide what it says
+ */
+export const presenceFilter = (
+  label,
+  { labelIs = `'${label}'`, ...more } = {},
+) => ({
+  ...more,
   reads: 'flag',
   template: `
 <ds-switch [checked]="value()" (checkedChange)="valueChange.emit($event || undefined)">
-  {{ '${label}' | text }}
+  {{ ${labelIs} | text }}
 </ds-switch>`,
   tests: [
     [
