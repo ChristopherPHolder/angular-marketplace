@@ -102,7 +102,7 @@ export class WorkflowRunner {
     for (const { id, resumeAt } of await this.items.waiting()) {
       if (!resumeAt || Date.parse(resumeAt) > now.getTime()) continue;
       await this.goOnIf(id, ({ settings }) =>
-        settings['for'] === 'topic' ? 'late' : 'next',
+        settings['for'] === 'topic' ? 'too-late' : 'next',
       );
     }
   }
