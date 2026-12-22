@@ -1,0 +1,47 @@
+<ds-table-container [label]="'What you compare' | text">
+  <table dsTable>
+    <thead>
+      <tr>
+        <th scope="col">
+          <span class="hidden">{{ 'What differs' | text }}</span>
+        </th>
+        @for (listing of listings(); track listing.id) {
+          <th scope="col">
+            <entity-listing-tile
+              [listing]="listing"
+              [link]="'listing/details/' + listing.id"
+            />
+            <button
+              type="button"
+              dsButton
+              variant="ghost"
+              size="small"
+              [attr.aria-label]="
+                'Stop comparing {title}' | text: { title: listing.title }
+              "
+              (click)="letGo.emit(listing.id)"
+            >
+              {{ 'Let go' | text }}
+            </button>
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Price' | text }}</th>
+        @for (listing of listings(); track listing.id) {
+          <td>{{ listing.price | money }}</td>
+        }
+      </tr>
+      @for (line of lines(); track line.label) {
+        <tr>
+          <th scope="row">{{ line.label | text }}</th>
+          @for (value of line.values; track $index) {
+            <td>{{ value | text }}</td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>
