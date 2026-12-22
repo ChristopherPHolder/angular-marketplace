@@ -1380,7 +1380,6 @@ export const shared: Words = {
     'Wählen Sie mindestens eine Sache, die er darf',
   Content: 'Inhalte',
   Design: 'Gestaltung',
-  Done: 'Fertig',
   'Last run {day}': 'Zuletzt gelaufen {day}',
   'Loading messages': 'Nachrichten werden geladen',
   Marketing: 'Marketing',

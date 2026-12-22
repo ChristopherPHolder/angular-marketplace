@@ -1368,7 +1368,6 @@ export const shared: Words = {
     'Elija al menos una cosa que pueda hacer',
   Content: 'Contenido',
   Design: 'Diseño',
-  Done: 'Terminado',
   'Last run {day}': 'Última ejecución: {day}',
   'Loading messages': 'Cargando mensajes',
   Marketing: 'Marketing',
