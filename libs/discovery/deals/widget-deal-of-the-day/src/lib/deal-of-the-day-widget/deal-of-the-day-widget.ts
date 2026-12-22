@@ -10,7 +10,6 @@ import {
   readDealOfTheDayOptions,
 } from '../deal-of-the-day-options';
 import { DealOfTheDaySkeleton } from '../deal-of-the-day-skeleton/deal-of-the-day-skeleton';
-import { DealOfTheDayStrip } from '../deal-of-the-day-strip/deal-of-the-day-strip';
 import { DealOfTheDayTile } from '../deal-of-the-day-tile/deal-of-the-day-tile';
 import { savedOn } from '../saved-on';
 
@@ -20,7 +19,6 @@ import { savedOn } from '../saved-on';
   imports: [
     DealOfTheDayHero,
     DealOfTheDaySkeleton,
-    DealOfTheDayStrip,
     DealOfTheDayTile,
     EmptyState,
     ErrorMessage,
