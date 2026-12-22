@@ -410,6 +410,34 @@ describe('entityRoutes', () => {
     expect(sent.json()).toMatchObject({ status: 'review' });
   });
 
+  it('looks at a listing before others can see it', async () => {
+    const waiting = listingMother.build({
+      id: 'demo:1',
+      status: 'review',
+      sellerId: 'demo:kicks',
+    });
+    const server = await setup({ listing: [waiting] });
+    const url = `${MARKET}/listings`;
+    const [ben, dora] = [
+      await server.signedIn('ben'),
+      await server.signedIn('dora'),
+    ];
+
+    const paths = await Promise.all(
+      ['live', 'paused', 'sold', 'review'].map(
+        async (status) =>
+          (await ben.post(url, { title: 'Shoes', status })).json()['status'],
+      ),
+    );
+    const approve = (client: Client) =>
+      client.put(`${url}/demo:1`, { status: 'live' });
+
+    // Without a status it begins as whatever its source thinks is right.
+    expect(paths).toEqual([undefined, undefined, undefined, 'review']);
+    expect((await approve(ben)).statusCode).toBe(403);
+    expect((await approve(dora)).statusCode).toBe(200);
+  });
+
   it("doesn't let anybody put words in somebody else's mouth", async () => {
     const conversation = conversationMother.build({
       id: 'demo:1',

@@ -117,15 +117,17 @@ export class EntityAccess {
       seller,
       create,
       sellerFields = [],
-      approvals = {},
+      approvals,
     } = this.rules;
     const [maker, other] = people;
     const { user, sellerId } = this.visitor;
     const isSeller = Array.isArray(create);
     const owner = isSeller ? sellerId : listingSellerId;
+    // Nothing begins as if it had been approved, or paused after that.
     const skipsApproval =
+      approvals &&
       !this.isStaff &&
-      Object.values(approvals).flat().includes(String(draft['status']));
+      !['draft', ...Object.keys(approvals)].includes(String(draft['status']));
     return {
       // A new offer isn't accepted yet, and a new review has no answer.
       ...without(

@@ -121,6 +121,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     publicStatuses: ['live', 'reserved', 'sold'],
     seller: 'sellerId',
     hiddenWithSeller: true,
+    approvals: { review: ['live', 'rejected'] },
   },
   collection: {
     plural: 'collections',
