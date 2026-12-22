@@ -1,4 +1,4 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, Service, signal } from '@angular/core';
 
 export interface BagItem {
   readonly id: string;
@@ -7,7 +7,7 @@ export interface BagItem {
 }
 
 /** What the visitor is buying, whichever marketplace it came from. */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class BagStore {
   private readonly state = signal<readonly BagItem[]>([]);
 

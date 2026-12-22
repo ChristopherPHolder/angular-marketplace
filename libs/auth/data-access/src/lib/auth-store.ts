@@ -1,11 +1,11 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, Service, signal } from '@angular/core';
 
 export interface User {
   readonly name: string;
 }
 
 /** The signed-in user. Placeholder: kept in memory, no API behind it. */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class AuthStore {
   private readonly state = signal<User | null>(null);
 

@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Service, signal } from '@angular/core';
 
 export interface Horse {
   readonly id: string;
@@ -8,7 +8,7 @@ export interface Horse {
 }
 
 /** Horses for sale. Placeholder data until there is a backend. */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class HorsesStore {
   readonly listings = signal<readonly Horse[]>([
     { id: 'horse-1', name: 'Comet', heightCm: 168, price: 18000 },
