@@ -205,5 +205,7 @@ export const tierraYMotor: MarketDefinition = {
       { for: { category: 'tractor' }, use: 'dealer-feed' },
       { use: 'demo' },
     ],
+    // The dealers themselves come with what they upload.
+    seller: [{ use: 'demo' }, { use: 'dealer-feed' }],
   },
 };
