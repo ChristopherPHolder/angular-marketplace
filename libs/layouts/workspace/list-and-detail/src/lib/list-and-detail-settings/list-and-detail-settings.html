@@ -1,26 +1,18 @@
-<fieldset>
-  <legend>{{ 'List and detail' | text }}</legend>
-  <label
-    >{{ 'Width of the list' | text }}
-    <select #listWidth (change)="change({ listWidth: listWidth.value })">
-      <option value="narrow" [selected]="settings().listWidth === 'narrow'">
-        {{ 'Narrow' | text }}
-      </option>
-      <option value="medium" [selected]="settings().listWidth === 'medium'">
-        {{ 'Medium' | text }}
-      </option>
-      <option value="wide" [selected]="settings().listWidth === 'wide'">
-        {{ 'Wide' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Width of the list on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().listWidth"
+    (valueChange)="change({ listWidth: $event })"
   >
-  <label class="switch"
-    ><input
-      #showMenu
-      type="checkbox"
-      [checked]="settings().showMenu"
-      (change)="change({ showMenu: showMenu.checked })"
-    />
-    {{ 'Start with the menu open on large screens' | text }}</label
-  >
-</fieldset>
+    <option value="narrow">{{ 'Narrow' | text }}</option>
+    <option value="medium">{{ 'Medium' | text }}</option>
+    <option value="wide">{{ 'Wide' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().showMenu"
+  (checkedChange)="change({ showMenu: $event })"
+>
+  {{ 'Start with the menu open on large screens' | text }}
+</ds-switch>

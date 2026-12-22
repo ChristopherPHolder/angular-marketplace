@@ -1,93 +1,72 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { ListAndDetailDesktop } from './list-and-detail-desktop/list-and-detail-desktop';
-import { readListAndDetailOptions } from './list-and-detail-options';
-import { ListAndDetailPhone } from './list-and-detail-phone/list-and-detail-phone';
 import { ListAndDetailSettings } from './list-and-detail-settings/list-and-detail-settings';
 import { ListAndDetailSkeleton } from './list-and-detail-skeleton/list-and-detail-skeleton';
+import { ListAndDetail } from './list-and-detail/list-and-detail';
 
-describe.each([
-  ['phone', ListAndDetailPhone],
-  ['desktop', ListAndDetailDesktop],
-])('list-and-detail on a %s', (_, layout) => {
+describe(ListAndDetail, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual(['the detail', 'the main', 'the navigation', 'the toolbar']);
+    await expect.poll(readSlots).toBe('toolbar navigation main detail');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('list-and-detail options', () => {
   it('folds the menu', async () => {
-    mountLayout(ListAndDetailDesktop);
+    mountPage();
     const button = await screen.findByRole('button', { name: 'Menu' });
-    expect(screen.getByRole('navigation').textContent).toBe('the navigation');
+    await expect.poll(() => button.getAttribute('aria-expanded')).toBe('true');
 
     await userEvent.click(button);
 
-    await expect.poll(() => screen.queryByRole('navigation')).toBeNull();
+    await expect.poll(() => button.getAttribute('aria-expanded')).toBe('false');
   });
 
-  it('opens the detail of what was chosen and goes back to the list', async () => {
-    mountLayout(ListAndDetailPhone);
+  it('moves on to the detail of what was chosen, and back to the list', async () => {
+    mountPage();
+    const list = await screen.findByRole('button', { name: 'the main' });
+    const host = list.closest('layout-workspace-list-and-detail');
 
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'the main' }),
-    );
-    const back = await screen.findByRole('button', {
-      name: 'Back to the list',
-    });
-    expect(screen.queryByRole('button', { name: 'the main' })).toBeNull();
+    await userEvent.click(list);
+    const back = screen.getByRole('button', { name: 'Back to the list' });
     await expect.poll(() => document.activeElement).toBe(back);
+    expect(host?.className).toBe('reading');
 
     await userEvent.click(back);
 
-    expect(
-      await screen.findByRole('button', { name: 'the main' }),
-    ).toBeTruthy();
-  });
-
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readListAndDetailOptions({ listWidth: 'nonsense', showMenu: 'nonsense' }),
-    ).toEqual({ listWidth: 'medium', showMenu: true });
+    await expect.poll(() => host?.className).toBe('');
   });
 });
 
 describe(ListAndDetailSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(ListAndDetailSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          listWidth: 'nonsense',
+          showMenu: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
     await userEvent.click(
-      await screen.findByLabelText('Start with the menu open on large screens'),
+      await screen.findByRole('switch', {
+        name: 'Start with the menu open on large screens',
+      }),
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
+      listWidth: 'medium',
       showMenu: false,
     });
   });
@@ -95,57 +74,45 @@ describe(ListAndDetailSettings, () => {
 
 describe(ListAndDetailSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(ListAndDetailSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(ListAndDetailSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [ListAndDetail],
   template: `
     <ng-template #toolbar><p>the toolbar</p></ng-template>
     <ng-template #navigation><p>the navigation</p></ng-template>
-    <ng-template #main><button type="button">the main</button></ng-template>
+    <ng-template #main><button>the main</button></ng-template>
     <ng-template #detail><p>the detail</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full() ? { toolbar, navigation, main, detail } : { main },
-        }
-      "
+    <layout-workspace-list-and-detail
+      [options]="options()"
+      [slots]="full() ? { toolbar, navigation, main, detail } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

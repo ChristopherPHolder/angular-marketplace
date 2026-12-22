@@ -5,51 +5,36 @@
 
 div {
   display: grid;
+  grid-template:
+    'toolbar toolbar toolbar' 56px
+    'menu list detail' 1fr / 200px 380px 1fr;
   gap: calc(var(--space) * 2);
   min-block-size: 100dvh;
 }
 
-.phone {
-  grid-template:
-    'toolbar' 56px
-    'list' 1fr / 100%;
+@each $part in (toolbar, menu, list, detail) {
+  .#{$part} {
+    grid-area: $part;
+  }
 }
 
-.desktop {
-  grid-template:
-    'toolbar toolbar toolbar' 56px
-    'menu list detail' 1fr / 200px 380px 1fr;
-}
-
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
-}
-
-.toolbar {
-  border-radius: 0;
+.toolbar,
+.detail {
+  --radius: 0;
 }
 
 .list {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 43px,
-    var(--color-background) 43px 48px
-  );
+  mask: repeating-linear-gradient(black 0 44px, transparent 44px 50px);
 }
 
-.menu {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 12px,
-    transparent 12px 28px
-  );
-}
-
-@keyframes breathe {
-  from {
-    opacity: 0.35;
+@media (width < 48rem) {
+  div {
+    grid-template:
+      'toolbar' 56px
+      'list' 1fr / 100%;
   }
-  to {
-    opacity: 0.8;
+  .menu,
+  .detail {
+    display: none;
   }
 }

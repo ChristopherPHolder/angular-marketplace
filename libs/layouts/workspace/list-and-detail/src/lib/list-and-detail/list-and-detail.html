@@ -1,0 +1,48 @@
+@if (slots()['toolbar']; as toolbar) {
+  <section class="top"><ng-container [ngTemplateOutlet]="toolbar" /></section>
+}
+<div class="panes">
+  @if (slots()['navigation']; as navigation) {
+    <div class="menu core-around-slot">
+      <button
+        dsButton
+        iconOnly
+        class="fold"
+        type="button"
+        variant="ghost"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="'Menu' | text"
+        (click)="menuOpen.set(!menuOpen())"
+      >
+        <ds-icon name="menu" [size]="20" />
+      </button>
+      <nav class="core-slot" [attr.aria-label]="'Workspace' | text">
+        <ng-container [ngTemplateOutlet]="navigation" />
+      </nav>
+    </div>
+  }
+  @if (slots()['main']; as main) {
+    <section class="list"><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+  @if (slots()['detail']; as detail) {
+    <section
+      class="detail core-around-slot"
+      [attr.aria-label]="'Details' | text"
+    >
+      <button
+        #back
+        dsButton
+        class="back"
+        type="button"
+        variant="ghost"
+        (click)="reading.set(false)"
+      >
+        <ds-icon name="chevron-left" [size]="20" />
+        {{ 'Back to the list' | text }}
+      </button>
+      <div #detail class="core-slot">
+        <ng-container [ngTemplateOutlet]="detail" />
+      </div>
+    </section>
+  }
+</div>
