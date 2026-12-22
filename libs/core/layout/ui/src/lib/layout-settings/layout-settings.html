@@ -1,0 +1,85 @@
+@for (entry of fields(); track entry.name) {
+  @let name = entry.name;
+  @let field = entry.field;
+  @let value = entry.value;
+  @switch (field.kind) {
+    @case ('choice') {
+      <ds-form-field [label]="field.label | text">
+        <select
+          dsSelect
+          [value]="asText(value)"
+          (valueChange)="change(name, $event)"
+        >
+          @for (choice of field.choices; track choice.value) {
+            <option [value]="choice.value">{{ choice.label | text }}</option>
+          }
+        </select>
+      </ds-form-field>
+    }
+    @case ('number') {
+      <ds-form-field [label]="field.label | text">
+        <ds-slider
+          showValue
+          [min]="field.min"
+          [max]="field.max"
+          [step]="field.step"
+          [value]="asNumber(value)"
+          (committed)="change(name, $event)"
+        />
+      </ds-form-field>
+    }
+    @case ('yes-no') {
+      <ds-switch
+        labelFirst
+        [checked]="asFlag(value)"
+        (checkedChange)="change(name, $event)"
+        >{{ field.label | text }}</ds-switch
+      >
+    }
+    @case ('text') {
+      <ds-form-field [label]="field.label | text">
+        <input
+          #control
+          dsInput
+          [value]="asText(value)"
+          (change)="change(name, control.value)"
+        />
+      </ds-form-field>
+    }
+    @case ('list') {
+      <fieldset>
+        <legend>{{ field.label | text }}</legend>
+        @for (item of asList(value); track $index) {
+          <fieldset>
+            <legend>
+              {{ field.texts.item | text: { number: $index + 1 } }}
+            </legend>
+            <core-layout-settings
+              [declaration]="field.item"
+              [options]="item"
+              (optionsChange)="replace(name, value, $index, $event)"
+            />
+          </fieldset>
+        }
+        <button
+          dsButton
+          type="button"
+          variant="secondary"
+          (click)="add(name, value, field)"
+        >
+          {{ field.texts.add | text }}
+        </button>
+        @if (asList(value).length) {
+          <button
+            dsButton
+            type="button"
+            variant="ghost"
+            (click)="removeLast(name, value)"
+          >
+            {{ field.texts.remove | text }}
+          </button>
+        }
+      </fieldset>
+    }
+  }
+}
