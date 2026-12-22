@@ -5,8 +5,11 @@
       intro="What it costs a month, who lends the money, and every payment until it is yours."
     />
     <core-with-summary>
-      @if (listing.hasValue()) {
-        <entity-listing-summary [listing]="listing.value()!" />
+      @if (item(); as item) {
+        <entity-listing-row
+          [listing]="item"
+          [link]="'listing/details/listing-details/' + item.id"
+        />
       } @else if (listing.isLoading()) {
         <ds-skeleton shape="block" height="5rem" />
       }
