@@ -1,21 +1,20 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-workspace-list-and-detail-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="toolbar" shape="block" />
-        <ds-skeleton class="menu" [lines]="8" />
-        <ds-skeleton class="list" shape="block" />
-        <ds-skeleton class="detail" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="
+        'toolbar toolbar toolbar' 56px
+        'menu list detail' 1fr
+        / 200px 380px 1fr
+      "
+      phone="'toolbar' 56px 'list' 1fr / 100%"
+      [gap]="2"
+      [looks]="{ toolbar: 'flat', menu: 'lines', list: 'rows', detail: 'flat' }"
+    />
   `,
-  styleUrl: './list-and-detail-skeleton.scss',
 })
 export class ListAndDetailSkeleton {}

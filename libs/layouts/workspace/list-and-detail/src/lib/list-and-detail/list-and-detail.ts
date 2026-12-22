@@ -14,7 +14,7 @@ import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
-import { DEFAULTS, readOptions } from '../list-and-detail-options';
+import { LIST_AND_DETAIL_OPTIONS } from '../list-and-detail-options';
 
 /**
  * Three panes next to each other, each scrolling by itself. On a phone first the
@@ -34,7 +34,9 @@ import { DEFAULTS, readOptions } from '../list-and-detail-options';
 })
 export class ListAndDetail {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(LIST_AND_DETAIL_OPTIONS.standard, {
+    transform: LIST_AND_DETAIL_OPTIONS.read,
+  });
 
   protected readonly reading = signal(false);
   protected readonly menuOpen = linkedSignal(() => this.options().showMenu);
