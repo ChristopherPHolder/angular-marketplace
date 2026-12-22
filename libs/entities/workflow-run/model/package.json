@@ -1,0 +1,10 @@
+{
+  "name": "@marketplace/entities/workflow-run/model",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/core/search/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
