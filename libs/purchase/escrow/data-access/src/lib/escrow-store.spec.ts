@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
+import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
 import { provideOrderRepositoryFake } from '@marketplace/entities/order/testing';
 import {
   PaymentRepositoryFake,
@@ -51,6 +52,7 @@ describe(EscrowStore, () => {
         provideApiClientFake(),
         providePaymentRepositoryFake(),
         provideOrderRepositoryFake(),
+        provideListingRepositoryFake(),
       ],
     });
     return {
