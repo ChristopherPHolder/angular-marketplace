@@ -447,7 +447,10 @@ ${countryList}`,
   }),
   shows: [
     ['Graz', 'Graz'],
-    [{ name: 'Graz', region: 'Styria', country: 'AT' }, 'Graz, Styria, Austria'],
+    [
+      { name: 'Graz', region: 'Styria', country: 'AT' },
+      'Graz, Styria, Austria',
+    ],
     [{ name: 'Graz', country: 'Austria' }, 'Graz'],
   ],
   hides: ['', { region: 'Styria' }, 8010, null, []],
@@ -640,15 +643,38 @@ address { margin-block-end: var(--space); font-style: normal; }`,
       'Ringstraße 18010 GrazAustriaShow on a map',
     ],
     [
-      { street: '1 Main St', extra: 'Floor 2', postcode: '10001', town: 'New York', country: 'us' },
+      {
+        street: '1 Main St',
+        extra: 'Floor 2',
+        postcode: '10001',
+        town: 'New York',
+        country: 'us',
+      },
       '1 Main StFloor 2New York 10001United StatesShow on a map',
     ],
   ],
-  hides: ['Ringstraße 1, Graz', { street: 'Ringstraße 1', town: 'Graz' }, { town: 'Graz', country: 'AT' }, null],
+  hides: [
+    'Ringstraße 1, Graz',
+    { street: 'Ringstraße 1', town: 'Graz' },
+    { town: 'Graz', country: 'AT' },
+    null,
+  ],
   short: [
-    ['CardLabel', { street: 'Ringstraße 1', town: 'Graz', country: 'AT' }, 'Graz'],
-    ['TableCell', { street: 'Ringstraße 1', postcode: '8010', town: 'Graz', country: 'AT' }, '8010 Graz'],
-    ['ComparisonCell', { street: 'Ringstraße 1', town: 'Graz', country: 'AT' }, 'Graz, Austria'],
+    [
+      'CardLabel',
+      { street: 'Ringstraße 1', town: 'Graz', country: 'AT' },
+      'Graz',
+    ],
+    [
+      'TableCell',
+      { street: 'Ringstraße 1', postcode: '8010', town: 'Graz', country: 'AT' },
+      '8010 Graz',
+    ],
+    [
+      'ComparisonCell',
+      { street: 'Ringstraße 1', town: 'Graz', country: 'AT' },
+      'Graz, Austria',
+    ],
   ],
   tests: [
     [
@@ -917,7 +943,14 @@ a { overflow-wrap: anywhere; }
     ['shop@example.com', 'shop@example.com'],
     [' shop@Example.COM ', 'shop@example.com'],
   ],
-  hides: ['shop', 'shop@example', 'a b@example.com', '', null, ['shop@example.com']],
+  hides: [
+    'shop',
+    'shop@example',
+    'a b@example.com',
+    '',
+    null,
+    ['shop@example.com'],
+  ],
   short: [
     ['CardLabel', 'shop@example.com', 'shop@example.com'],
     ['TableCell', 'shop@example.com', 'shop@example.com'],
@@ -1163,7 +1196,11 @@ export function readPerson(value: unknown): Person | undefined {
   short: [
     ['CardLabel', { name: 'Ada Winter', role: 'Author' }, 'Ada Winter'],
     ['TableCell', 'Ada Winter', 'Ada Winter'],
-    ['ComparisonCell', { name: 'Ada Winter', role: 'Author' }, 'Ada Winter (Author)'],
+    [
+      'ComparisonCell',
+      { name: 'Ada Winter', role: 'Author' },
+      'Ada Winter (Author)',
+    ],
   ],
 };
 
@@ -1273,11 +1310,18 @@ export function readCompany(value: unknown): Company | undefined {
   }),
   shows: [
     ['Nordlicht', 'Nordlicht'],
-    [{ name: 'Nordlicht', registration: 'FN 1234 x' }, 'Nordlicht Registered as FN 1234 x'],
+    [
+      { name: 'Nordlicht', registration: 'FN 1234 x' },
+      'Nordlicht Registered as FN 1234 x',
+    ],
   ],
   hides: ['', { registration: 'FN 1234 x' }, 12, null, []],
   short: [
-    ['CardLabel', { name: 'Nordlicht', registration: 'FN 1234 x' }, 'Nordlicht'],
+    [
+      'CardLabel',
+      { name: 'Nordlicht', registration: 'FN 1234 x' },
+      'Nordlicht',
+    ],
     ['TableCell', 'Nordlicht', 'Nordlicht'],
     ['ComparisonCell', { name: 'Nordlicht' }, 'Nordlicht'],
   ],
@@ -1395,7 +1439,7 @@ ds-image { display: block; inline-size: 120px; block-size: 48px; }`,
   </datalist>
 }`,
     members: `
-  protected readonly listId = \`field-brand-\${nextId++}\`;
+  protected readonly listId = inject(UniqueIds).next('field-brand');
   protected readonly read = readBrand;
   protected readonly name = signal('');
 
@@ -1406,8 +1450,6 @@ ds-image { display: block; inline-size: 120px; block-size: 48px; }`,
     );
     if (known && known !== this.name()) this.valueChange.emit({ name: known });
   }`,
-    helpers: `
-let nextId = 0;`,
   },
   comparisonCell: 'value()?.name',
   tableCell: 'value()?.name',

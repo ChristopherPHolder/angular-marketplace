@@ -19,6 +19,7 @@ const MODULES = {
   '@marketplace/toolkit/files':
     'extensionOf formatFileSize isAccepted kindOf typeOf',
   '@marketplace/toolkit/geometry': 'Coordinates',
+  '@marketplace/toolkit/ids': 'UniqueIds',
   '@marketplace/toolkit/money': 'Money formatMoney percentageOf',
   '@marketplace/toolkit/text':
     'initialsOf joinWords maskAllButLast matchesSearch shorten',

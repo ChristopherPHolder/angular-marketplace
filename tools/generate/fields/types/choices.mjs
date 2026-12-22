@@ -38,7 +38,7 @@ ds-icon { color: var(--color-text-muted); }
 ds-icon { margin-inline-end: var(--space); color: var(--color-success); }`,
   },
   filter: {
-    doc: 'Beside the search results. Most people want it or don\'t care, but some want none.',
+    doc: "Beside the search results. Most people want it or don't care, but some want none.",
     reads: 'answer',
     template: `
 <ds-segmented-control stretched [label]="attribute().label | text" [value]="answer()" (valueChange)="choose($event)">
@@ -363,7 +363,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   hides: [[], '', [null], { lift: true }],
   short: [
     ['CardLabel', ['Lift', 'Garden', 'Sauna', 'Pool'], 'Lift, Garden +2'],
-    ['TableCell', ['Lift', 'Garden', 'Sauna', 'Pool'], 'Lift, Garden, Sauna +1'],
+    [
+      'TableCell',
+      ['Lift', 'Garden', 'Sauna', 'Pool'],
+      'Lift, Garden, Sauna +1',
+    ],
     ['ComparisonCell', ['Lift'], 'Lift'],
   ],
   tests: [
@@ -1078,10 +1082,7 @@ export class EnergyLetter {
 }`,
   },
   parts: {
-    'field-energy-letter': [
-      'EnergyLetter',
-      '../energy-letter/energy-letter',
-    ],
+    'field-energy-letter': ['EnergyLetter', '../energy-letter/energy-letter'],
   },
   display: {
     doc: 'On the page of a listing, as on the label: the whole scale, and where this one is.',
@@ -1140,14 +1141,12 @@ label:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offse
   protected readonly worst = computed(() =>
     this.scale().findLast((letter) => this.value().includes(letter)),
   );
-  protected readonly name = \`field-energy-class-\${nextId++}\`;
+  protected readonly name = inject(UniqueIds).next('field-energy-class');
 
   protected choose(letter: string): void {
     const scale = this.scale();
     this.valueChange.emit(scale.slice(0, scale.indexOf(letter) + 1));
   }`,
-    helpers: `
-let nextId = 0;`,
     tests: [
       [
         'filters by a class and everything better',
@@ -1268,7 +1267,12 @@ export function readTags(value: unknown): readonly string[] | undefined {
   );
   return tags.length ? tags : undefined;
 }`,
-  pipes: { few: { ...fewPipe, doc: 'The first two, and how many more there are: "vintage, handmade +3".' } },
+  pipes: {
+    few: {
+      ...fewPipe,
+      doc: 'The first two, and how many more there are: "vintage, handmade +3".',
+    },
+  },
   display: {
     template: `
 @if (value(); as tags) {

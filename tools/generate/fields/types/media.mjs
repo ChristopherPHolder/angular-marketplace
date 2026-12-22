@@ -264,14 +264,28 @@ ${readFileParts}`,
   },
   settings: settings({ filter: 'yes-no' }),
   shows: [
-    [{ name: 'Manual.pdf', url: '/files/1', size: 2400000 }, 'Manual.pdfPDF 2.4 MB'],
+    [
+      { name: 'Manual.pdf', url: '/files/1', size: 2400000 },
+      'Manual.pdfPDF 2.4 MB',
+    ],
     ['https://example.com/files/size%20chart.xlsx?v=2', 'size chart.xlsxXLSX'],
   ],
-  hides: ['javascript:alert(1)', { name: 'Manual.pdf' }, 'manual', 12, null, []],
+  hides: [
+    'javascript:alert(1)',
+    { name: 'Manual.pdf' },
+    'manual',
+    12,
+    null,
+    [],
+  ],
   short: [
     ['CardLabel', { name: 'Manual.pdf', url: '/files/1' }, 'PDF'],
     ['TableCell', { name: 'Manual.pdf', url: '/files/1' }, 'Manual.pdf'],
-    ['ComparisonCell', { name: 'Manual.pdf', url: '/files/1', size: 5000 }, 'PDF 5 kB'],
+    [
+      'ComparisonCell',
+      { name: 'Manual.pdf', url: '/files/1', size: 5000 },
+      'PDF 5 kB',
+    ],
   ],
   tests: [],
 };
@@ -553,9 +567,18 @@ ds-video { flex: 1 1 14em; max-inline-size: 24em; }`,
   },
   settings: settings({ filter: 'yes-no' }),
   shows: [
-    [{ url: '/videos/1.mp4', title: 'First ride', seconds: 185 }, 'First ride 3:05'],
+    [
+      { url: '/videos/1.mp4', title: 'First ride', seconds: 185 },
+      'First ride 3:05',
+    ],
   ],
-  hides: ['javascript:alert(1)', { title: 'First ride' }, 12, null, ['/videos/1.mp4']],
+  hides: [
+    'javascript:alert(1)',
+    { title: 'First ride' },
+    12,
+    null,
+    ['/videos/1.mp4'],
+  ],
   short: [
     ['CardLabel', { url: '/videos/1.mp4', seconds: 65 }, '1:05'],
     ['TableCell', { url: '/videos/1.mp4', title: 'First ride' }, 'First ride'],
@@ -677,12 +700,25 @@ audio { flex: 1 1 14em; min-inline-size: 0; }`,
   },
   settings: settings({ filter: 'yes-no' }),
   shows: [
-    [{ url: '/songs/1.mp3', title: 'Night train', seconds: 185 }, 'Night train 3:05'],
+    [
+      { url: '/songs/1.mp3', title: 'Night train', seconds: 185 },
+      'Night train 3:05',
+    ],
   ],
-  hides: ['javascript:alert(1)', { title: 'Night train' }, 12, null, ['/songs/1.mp3']],
+  hides: [
+    'javascript:alert(1)',
+    { title: 'Night train' },
+    12,
+    null,
+    ['/songs/1.mp3'],
+  ],
   short: [
     ['CardLabel', { url: '/songs/1.mp3' }, 'Listen'],
-    ['TableCell', { url: '/songs/1.mp3', title: 'Night train', seconds: 59.6 }, 'Night train 1:00'],
+    [
+      'TableCell',
+      { url: '/songs/1.mp3', title: 'Night train', seconds: 59.6 },
+      'Night train 1:00',
+    ],
     ['ComparisonCell', { url: '/songs/1.mp3', seconds: 65 }, '1:05'],
   ],
   tests: [
@@ -817,18 +853,32 @@ ${readFileParts}`,
 }`,
   },
   tableCell: {
-    template: '<span [title]="value()?.name ?? \'\'">{{ value() | modelFormat }}</span>',
+    template:
+      '<span [title]="value()?.name ?? \'\'">{{ value() | modelFormat }}</span>',
   },
   settings: settings({ filter: 'yes-no' }),
   shows: [
-    [{ name: 'hook.stl', url: '/files/1', size: 2400000 }, 'STLhook.stl2.4 MBFor 3D printers'],
+    [
+      { name: 'hook.stl', url: '/files/1', size: 2400000 },
+      'STLhook.stl2.4 MBFor 3D printers',
+    ],
     ['/models/chair.GLB?v=2', 'GLBchair.GLBFor websites and phones'],
   ],
-  hides: [{ name: 'photo.jpg', url: '/files/1' }, { name: 'hook.stl' }, 'javascript:alert(1)//hook.stl', 12, null],
+  hides: [
+    { name: 'photo.jpg', url: '/files/1' },
+    { name: 'hook.stl' },
+    'javascript:alert(1)//hook.stl',
+    12,
+    null,
+  ],
   short: [
     ['CardLabel', { name: 'hook.stl', url: '/files/1' }, 'STL'],
     ['TableCell', { name: 'hook.stl', url: '/files/1' }, 'STL'],
-    ['ComparisonCell', { name: 'hook.stl', url: '/files/1', size: 5000 }, 'STL 5 kB'],
+    [
+      'ComparisonCell',
+      { name: 'hook.stl', url: '/files/1', size: 5000 },
+      'STL 5 kB',
+    ],
   ],
   tests: [
     [
@@ -1016,7 +1066,7 @@ ds-badge { margin-inline-start: calc(var(--space) * 2); }
 fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); align-items: end; gap: calc(var(--space) * 3); inline-size: 100%; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; font-weight: 600; }`,
     members: `
-  protected readonly listId = \`field-certificate-\${nextId++}\`;
+  protected readonly listId = inject(UniqueIds).next('field-certificate');
   /** Also the ones that have no name yet, which don't count until then. */
   protected readonly drafts = linkedSignal<
     readonly Certificate[] | undefined,
@@ -1050,8 +1100,6 @@ legend { padding: 0; font-weight: 600; }`,
     this.drafts.set(drafts);
     this.valueChange.emit(readCertificate(drafts));
   }`,
-    helpers: `
-let nextId = 0;`,
     tests: [
       [
         'counts a certificate as soon as it has a name',
@@ -1093,7 +1141,17 @@ let nextId = 0;`,
     ],
   }),
   shows: [
-    [[{ name: 'Organic', issuer: 'Green Label', number: 'AT-1', validUntil: '2027-01-31' }], 'Organic Green Label AT-1 until Jan 31, 2027'],
+    [
+      [
+        {
+          name: 'Organic',
+          issuer: 'Green Label',
+          number: 'AT-1',
+          validUntil: '2027-01-31',
+        },
+      ],
+      'Organic Green Label AT-1 until Jan 31, 2027',
+    ],
     [{ name: 'Organic', validUntil: 'soon' }, 'Organic'],
     ['Organic', 'Organic'],
   ],

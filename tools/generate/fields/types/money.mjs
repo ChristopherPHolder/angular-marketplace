@@ -437,7 +437,7 @@ ${readMoney}`,
     },
     byTheUnit: {
       doc: 'The price of a kilogram or a liter, whatever amount the listing has a price for.',
-      takes: 'mode?: \'only-if-different\'',
+      takes: "mode?: 'only-if-different'",
       code: `
     const { amount, currency, per } = comparable(value);
     if (mode && per === value.per) return '';
@@ -516,13 +516,29 @@ ${separator}
   }),
   shows: [
     [{ amount: 3.5, currency: 'EUR', per: 'kg' }, '€3.50 / kg'],
-    [{ amount: 0.45, currency: 'EUR', per: '100 g' }, '€0.45 / 100 g (€4.50 / kg)'],
+    [
+      { amount: 0.45, currency: 'EUR', per: '100 g' },
+      '€0.45 / 100 g (€4.50 / kg)',
+    ],
   ],
-  hides: [3.5, { amount: 3.5, currency: 'EUR' }, { amount: 3.5, currency: '€', per: 'kg' }, null],
+  hides: [
+    3.5,
+    { amount: 3.5, currency: 'EUR' },
+    { amount: 3.5, currency: '€', per: 'kg' },
+    null,
+  ],
   short: [
     ['CardLabel', { amount: 2, currency: 'EUR', per: 'piece' }, '€2 / piece'],
-    ['TableCell', { amount: 0.45, currency: 'EUR', per: '100 g' }, '€0.45 / 100 g'],
-    ['ComparisonCell', { amount: 0.45, currency: 'EUR', per: '100 g' }, '€4.50 / kg'],
+    [
+      'TableCell',
+      { amount: 0.45, currency: 'EUR', per: '100 g' },
+      '€0.45 / 100 g',
+    ],
+    [
+      'ComparisonCell',
+      { amount: 0.45, currency: 'EUR', per: '100 g' },
+      '€4.50 / kg',
+    ],
   ],
   tests: [
     [
@@ -583,7 +599,7 @@ ${readMoney}`,
   pipes: {
     recurringPrice: {
       doc: 'Such as "€12 per month", also for a price by the week when told to.',
-      takes: 'every: Period = value?.every ?? \'month\'',
+      takes: "every: Period = value?.every ?? 'month'",
       code: `
     const price = this.texts.money(priceEvery(value, every));
     return \`\${price} \${this.texts.text(\`per \${every}\`)}\`;`,
@@ -703,14 +719,34 @@ ${currencyMembers}
     ],
   }),
   shows: [
-    [{ amount: 12, currency: 'EUR', every: 'month' }, '€12 per month That is €144 a year'],
+    [
+      { amount: 12, currency: 'EUR', every: 'month' },
+      '€12 per month That is €144 a year',
+    ],
     [{ amount: 99, currency: 'EUR', every: 'year' }, '€99 per year'],
   ],
-  hides: [12, { amount: 12, currency: 'EUR' }, { amount: 12, currency: 'EUR', every: 'moon' }, null],
+  hides: [
+    12,
+    { amount: 12, currency: 'EUR' },
+    { amount: 12, currency: 'EUR', every: 'moon' },
+    null,
+  ],
   short: [
-    ['CardLabel', { amount: 950, currency: 'EUR', every: 'month' }, '€950 per month'],
-    ['TableCell', { amount: 30, currency: 'EUR', every: 'week' }, '€30 per week'],
-    ['ComparisonCell', { amount: 30, currency: 'EUR', every: 'week' }, '€130 per month'],
+    [
+      'CardLabel',
+      { amount: 950, currency: 'EUR', every: 'month' },
+      '€950 per month',
+    ],
+    [
+      'TableCell',
+      { amount: 30, currency: 'EUR', every: 'week' },
+      '€30 per week',
+    ],
+    [
+      'ComparisonCell',
+      { amount: 30, currency: 'EUR', every: 'week' },
+      '€130 per month',
+    ],
   ],
   tests: [
     [

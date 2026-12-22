@@ -1,4 +1,9 @@
-import { limitFilter, partsInput, settings, unitSettings } from '../surfaces.mjs';
+import {
+  limitFilter,
+  partsInput,
+  settings,
+  unitSettings,
+} from '../surfaces.mjs';
 
 const CLOCK = `/^([01]\\d|2[0-3]):[0-5]\\d$/`;
 
@@ -212,8 +217,16 @@ export function lengthOf({ from, to }: DayRange): number {
   ],
   short: [
     ['CardLabel', { from: '2026-03-09', to: '2026-03-12' }, 'Mar 9 – 12, 2026'],
-    ['TableCell', { from: '2026-03-09', to: '2026-04-02' }, 'Mar 9 – Apr 2, 2026'],
-    ['ComparisonCell', { from: '2026-03-09', to: '2026-03-12' }, 'Mar 9 – 12, 2026 (4 days)'],
+    [
+      'TableCell',
+      { from: '2026-03-09', to: '2026-04-02' },
+      'Mar 9 – Apr 2, 2026',
+    ],
+    [
+      'ComparisonCell',
+      { from: '2026-03-09', to: '2026-03-12' },
+      'Mar 9 – 12, 2026 (4 days)',
+    ],
   ],
   tests: [
     [
@@ -665,15 +678,18 @@ input { inline-size: 6em; }`,
       {
         name: 'from',
         label: 'From this age',
-        attributes: 'type="text" inputmode="numeric" autocomplete="off" maxlength="3" [required]="attribute().required ?? false"',
+        attributes:
+          'type="text" inputmode="numeric" autocomplete="off" maxlength="3" [required]="attribute().required ?? false"',
         help: 'In years',
       },
       {
         name: 'to',
         label: 'Up to this age',
-        attributes: 'type="text" inputmode="numeric" autocomplete="off" maxlength="3"',
+        attributes:
+          'type="text" inputmode="numeric" autocomplete="off" maxlength="3"',
         help: 'Leave it empty when there is no limit',
-        error: "(isReversed() ? 'This is younger than the first age' : '') | text",
+        error:
+          "(isReversed() ? 'This is younger than the first age' : '') | text",
       },
     ],
     read: 'readAgeRange({ from: ageIn(draft.from), to: ageIn(draft.to) })',
@@ -1033,7 +1049,13 @@ const BREAK = { closes: '12:00', opens: '13:00' };`,
       'Opening hours Monday 9:00 AM – 12:00 PM 1:00 PM – 6:00 PM TuesdayClosedWednesdayClosedThursdayClosedFridayClosedSaturday Open all day SundayClosed',
     ],
   ],
-  hides: [[], 'Mon-Fri', [{ weekday: 8, opens: '09:00', closes: '12:00' }], [{ weekday: 1, opens: '9', closes: '12' }], null],
+  hides: [
+    [],
+    'Mon-Fri',
+    [{ weekday: 8, opens: '09:00', closes: '12:00' }],
+    [{ weekday: 1, opens: '9', closes: '12' }],
+    null,
+  ],
   short: [
     [
       'CardLabel',
@@ -1041,7 +1063,11 @@ const BREAK = { closes: '12:00', opens: '13:00' };`,
       'Mon–Wed, Sat',
     ],
     ['TableCell', [{ weekday: 7, opens: '09:00', closes: '12:00' }], 'Sun'],
-    ['ComparisonCell', [{ weekday: 7, opens: '09:00', closes: '12:00' }], 'Sun'],
+    [
+      'ComparisonCell',
+      [{ weekday: 7, opens: '09:00', closes: '12:00' }],
+      'Sun',
+    ],
   ],
   now: '2026-03-10T12:00:00Z',
   tests: [
@@ -1254,11 +1280,38 @@ ds-time-picker { flex: 1; }
       'Monday 5:30 PM Beginners 7:00 PM – 8:30 PM AdvancedWednesday 6:00 PM',
     ],
   ],
-  hides: [[], 'Mondays', [{ weekday: 0, starts: '18:00' }], [{ weekday: 1 }], null],
+  hides: [
+    [],
+    'Mondays',
+    [{ weekday: 0, starts: '18:00' }],
+    [{ weekday: 1 }],
+    null,
+  ],
   short: [
-    ['CardLabel', [{ weekday: 1, starts: '18:00' }, { weekday: 3, starts: '18:00' }], 'Mon, Wed'],
-    ['TableCell', [{ weekday: 1, starts: '18:00' }, { weekday: 1, starts: '20:00' }], 'Mon'],
-    ['ComparisonCell', [{ weekday: 6, starts: '18:00' }, { weekday: 7, starts: '18:00' }], 'Sat, Sun'],
+    [
+      'CardLabel',
+      [
+        { weekday: 1, starts: '18:00' },
+        { weekday: 3, starts: '18:00' },
+      ],
+      'Mon, Wed',
+    ],
+    [
+      'TableCell',
+      [
+        { weekday: 1, starts: '18:00' },
+        { weekday: 1, starts: '20:00' },
+      ],
+      'Mon',
+    ],
+    [
+      'ComparisonCell',
+      [
+        { weekday: 6, starts: '18:00' },
+        { weekday: 7, starts: '18:00' },
+      ],
+      'Sat, Sun',
+    ],
   ],
   tests: [
     [

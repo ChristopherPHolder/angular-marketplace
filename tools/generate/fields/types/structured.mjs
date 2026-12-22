@@ -1,4 +1,9 @@
-import { presenceFilter, rangeFilter, settings, typedInput } from '../surfaces.mjs';
+import {
+  presenceFilter,
+  rangeFilter,
+  settings,
+  typedInput,
+} from '../surfaces.mjs';
 
 const separator = `
   protected readonly separator = computed(() =>
@@ -228,12 +233,25 @@ ${separator}
     ],
   }),
   shows: [
-    [{ width: 60, height: 180.5, depth: 40, unit: 'cm' }, 'Width60 cmHeight180.5 cmDepth40 cm'],
+    [
+      { width: 60, height: 180.5, depth: 40, unit: 'cm' },
+      'Width60 cmHeight180.5 cmDepth40 cm',
+    ],
     [{ width: 30, height: 20 }, 'Width30 cmHeight20 cm'],
   ],
-  hides: [{ width: 60 }, { width: 0, height: 180 }, { width: '60', height: '180' }, '60 × 180 cm', null],
+  hides: [
+    { width: 60 },
+    { width: 0, height: 180 },
+    { width: '60', height: '180' },
+    '60 × 180 cm',
+    null,
+  ],
   short: [
-    ['CardLabel', { width: 60, height: 180, depth: 40, unit: 'cm' }, '60 × 180 × 40 cm'],
+    [
+      'CardLabel',
+      { width: 60, height: 180, depth: 40, unit: 'cm' },
+      '60 × 180 × 40 cm',
+    ],
     ['TableCell', { width: 8, height: 10, unit: 'in' }, '8 × 10 in'],
     ['ComparisonCell', { width: 0.6, height: 1.8, unit: 'm' }, '60 × 180 cm'],
   ],
@@ -371,7 +389,7 @@ ul { display: flex; flex-wrap: wrap; gap: var(--space) calc(var(--space) * 4); m
 p { margin: 0; color: var(--color-text-muted); }
 p.wrong { color: var(--color-danger); }`,
     members: `
-  protected readonly listId = \`field-material-mix-\${nextId++}\`;
+  protected readonly listId = inject(UniqueIds).next('field-material-mix');
   /** Also the ones without a name or a share yet. */
   protected readonly rows = linkedSignal<
     readonly Material[] | undefined,
@@ -417,8 +435,6 @@ interface Row {
   readonly name: string;
   readonly share: string;
 }
-
-let nextId = 0;
 
 function readRows(rows: readonly Row[]): readonly Material[] | undefined {
   return readMaterialMix(
@@ -485,14 +501,47 @@ function readRows(rows: readonly Row[]): readonly Material[] | undefined {
     ],
   }),
   shows: [
-    [[{ name: 'Polyester', share: 20 }, { name: 'Cotton', share: 80 }], '80% Cotton 20% Polyester'],
+    [
+      [
+        { name: 'Polyester', share: 20 },
+        { name: 'Cotton', share: 80 },
+      ],
+      '80% Cotton 20% Polyester',
+    ],
     [[{ name: 'Wool', share: 100 }, { share: 10 }, 'Silk'], '100% Wool'],
   ],
-  hides: ['Cotton', [], [{ name: 'Cotton', share: '80' }], [{ name: 'Cotton', share: 180 }], null],
+  hides: [
+    'Cotton',
+    [],
+    [{ name: 'Cotton', share: '80' }],
+    [{ name: 'Cotton', share: 180 }],
+    null,
+  ],
   short: [
-    ['CardLabel', [{ name: 'Cotton', share: 80 }, { name: 'Linen', share: 20 }], '80% Cotton'],
-    ['TableCell', [{ name: 'Cotton', share: 80 }, { name: 'Linen', share: 20 }], '80% Cotton'],
-    ['ComparisonCell', [{ name: 'Cotton', share: 80 }, { name: 'Linen', share: 20 }], '80% Cotton, 20% Linen'],
+    [
+      'CardLabel',
+      [
+        { name: 'Cotton', share: 80 },
+        { name: 'Linen', share: 20 },
+      ],
+      '80% Cotton',
+    ],
+    [
+      'TableCell',
+      [
+        { name: 'Cotton', share: 80 },
+        { name: 'Linen', share: 20 },
+      ],
+      '80% Cotton',
+    ],
+    [
+      'ComparisonCell',
+      [
+        { name: 'Cotton', share: 80 },
+        { name: 'Linen', share: 20 },
+      ],
+      '80% Cotton, 20% Linen',
+    ],
   ],
   tests: [],
 };
@@ -746,7 +795,11 @@ function readDraftOf({ per, ...amounts }: Draft): NutritionTable | undefined {
   short: [
     ['CardLabel', { energy: 250 }, '250 kcal'],
     ['TableCell', { energy: 1250 }, '1,250 kcal'],
-    ['ComparisonCell', { energy: 250, protein: 8 }, '250 kcalProtein 8 gper 100 g'],
+    [
+      'ComparisonCell',
+      { energy: 250, protein: 8 },
+      '250 kcalProtein 8 gper 100 g',
+    ],
   ],
   tests: [
     [
@@ -931,14 +984,27 @@ export function mapLinkOf({ latitude, longitude }: Coordinates): string {
   },
   settings: settings({ filter: 'yes-no' }),
   shows: [
-    [{ latitude: 48.20821, longitude: 16.3738 }, '48.2082° N, 16.3738° EShow on a map'],
+    [
+      { latitude: 48.20821, longitude: 16.3738 },
+      '48.2082° N, 16.3738° EShow on a map',
+    ],
     [{ latitude: -33.8568, longitude: -70 }, '33.8568° S, 70° WShow on a map'],
   ],
-  hides: [{ latitude: 91, longitude: 0 }, { latitude: '48', longitude: '16' }, { latitude: 48 }, [48, 16], null],
+  hides: [
+    { latitude: 91, longitude: 0 },
+    { latitude: '48', longitude: '16' },
+    { latitude: 48 },
+    [48, 16],
+    null,
+  ],
   short: [
     ['CardLabel', { latitude: 48.2082, longitude: 16.3738 }, 'On the map'],
     ['TableCell', { latitude: 0, longitude: 0 }, '0° N, 0° E'],
-    ['ComparisonCell', { latitude: 48.2082, longitude: 16.3738 }, '48.2082° N, 16.3738° E'],
+    [
+      'ComparisonCell',
+      { latitude: 48.2082, longitude: 16.3738 },
+      '48.2082° N, 16.3738° E',
+    ],
   ],
   tests: [
     [

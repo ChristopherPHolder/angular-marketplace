@@ -81,7 +81,8 @@ ${helpers}`);
   if (/\bFilterValue\b/.test(code)) {
     neighbors['@marketplace/core/catalog/util'] = ['FilterValue'];
   }
-  files[`${folder}/${file}.ts`] = `${importsFor(code, neighbors, partsIn(template))}\n\n${code}`;
+  files[`${folder}/${file}.ts`] =
+    `${importsFor(code, neighbors, partsIn(template))}\n\n${code}`;
   return files;
 }
 
@@ -101,9 +102,14 @@ function pipesIn({ pipes }, template) {
 
 /** Writes a value as text. Like the pipes in `core/localization`, it follows the market. */
 export function pipeOf(field, name) {
-  const { takes = '', code, doc, from = `${field.type} | undefined` } =
-    field.pipes[name];
-  const body = withHelpers(`/** ${doc ?? `\`{{ value() | ${name} }}\`, and nothing without a value.`} */
+  const {
+    takes = '',
+    code,
+    doc,
+    from = `${field.type} | undefined`,
+  } = field.pipes[name];
+  const body =
+    withHelpers(`/** ${doc ?? `\`{{ value() | ${name} }}\`, and nothing without a value.`} */
 @Pipe({ name: '${name}', pure: false })
 export class ${pipeClass(name)} implements PipeTransform {
   private readonly texts = inject(Texts);
