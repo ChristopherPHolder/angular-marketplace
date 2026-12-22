@@ -81,7 +81,7 @@ export const product: Words = {
   'The list': 'La lista',
   'The list for {name} is gone': 'La lista de {name} se ha quitado',
   'The seller names nothing you avoid': 'No se indica nada de lo que evitas',
-  'This one': 'Este',
+  'This listing': 'Este anuncio',
   'Tick what you have on the page of a listing, and find it all here':
     'Marca lo que tienes en la página de un anuncio y encuéntralo todo aquí',
   'Up to {to}': 'Hasta {to}',

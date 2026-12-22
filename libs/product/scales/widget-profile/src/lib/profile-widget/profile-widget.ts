@@ -59,7 +59,7 @@ export class ProfileWidget {
   );
   protected readonly series = computed(() => [
     {
-      name: this.texts.text('This one'),
+      name: this.texts.text('This listing'),
       values: this.points().map(({ value }) => value),
     },
     ...(this.hasUsual()
