@@ -1,20 +1,16 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-checkout-steps-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="progress" shape="block" />
-        <ds-skeleton class="step" shape="block" />
-        <ds-skeleton class="order" [lines]="8" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="'progress step order' 480px '. . .' 1fr / 200px 1fr 300px"
+      phone="'progress' 48px 'step' 1fr 'order' 60px / 100%"
+      [gap]="8"
+      [looks]="{ progress: 'rows', order: 'lines' }"
+    />
   `,
-  styleUrl: './steps-skeleton.scss',
 })
 export class StepsSkeleton {}
