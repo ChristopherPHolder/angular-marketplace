@@ -1,0 +1,25 @@
+<fieldset>
+  <legend>{{ 'Form with preview' | text }}</legend>
+  <label
+    >{{ 'Show the preview as' | text }}
+    <select #previewAs (change)="change({ previewAs: previewAs.value })">
+      <option value="phone" [selected]="settings().previewAs === 'phone'">
+        {{ 'Phone' | text }}
+      </option>
+      <option value="desktop" [selected]="settings().previewAs === 'desktop'">
+        {{ 'Desktop' | text }}
+      </option>
+    </select></label
+  >
+  <label
+    >{{ 'Side of the preview on large screens' | text }}
+    <select #previewSide (change)="change({ previewSide: previewSide.value })">
+      <option value="start" [selected]="settings().previewSide === 'start'">
+        {{ 'Start' | text }}
+      </option>
+      <option value="end" [selected]="settings().previewSide === 'end'">
+        {{ 'End' | text }}
+      </option>
+    </select></label
+  >
+</fieldset>

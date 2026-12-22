@@ -1,0 +1,42 @@
+@if (slots()['navigation']; as navigation) {
+  <nav [attr.aria-label]="'Workspace' | text">
+    <ng-container [ngTemplateOutlet]="navigation" />
+  </nav>
+}
+@if (slots()['main'] && slots()['detail']) {
+  <div class="switch" role="group" [attr.aria-label]="'Show' | text">
+    <button
+      type="button"
+      [attr.aria-pressed]="view() === 'edit'"
+      (click)="view.set('edit')"
+    >
+      {{ 'Edit' | text }}
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="view() === 'preview'"
+      (click)="view.set('preview')"
+    >
+      {{ 'Preview' | text }}
+    </button>
+  </div>
+}
+@if (slots()['main']; as main) {
+  <section class="form" [hidden]="slots()['detail'] && view() === 'preview'">
+    <ng-container [ngTemplateOutlet]="main" />
+  </section>
+}
+@if (slots()['detail']; as detail) {
+  <section
+    class="preview"
+    [hidden]="slots()['main'] && view() === 'edit'"
+    [attr.aria-label]="'Preview' | text"
+  >
+    <ng-container [ngTemplateOutlet]="detail" />
+  </section>
+}
+@if (slots()['toolbar']; as toolbar) {
+  <section class="toolbar">
+    <ng-container [ngTemplateOutlet]="toolbar" />
+  </section>
+}

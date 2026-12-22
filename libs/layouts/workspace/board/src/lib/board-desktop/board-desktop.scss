@@ -1,0 +1,78 @@
+@use '../shared';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  block-size: var(--frame-height, 100dvh);
+  overflow: hidden;
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 9%,
+    var(--color-background)
+  );
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 6);
+  padding: calc(var(--space) * 3) calc(var(--space) * 6);
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+}
+
+.toolbar {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+button {
+  margin-inline-start: auto;
+  transition: background var(--motion);
+  &:hover {
+    background: var(--color-background);
+  }
+}
+
+.body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+}
+
+.board {
+  flex: 1;
+  min-inline-size: 0;
+  padding: calc(var(--space) * 6);
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  outline-offset: -4px;
+}
+
+.arrows {
+  position: absolute;
+  inset: auto auto calc(var(--space) * 6) 50%;
+  display: flex;
+  gap: calc(var(--space) * 2);
+  padding: var(--space);
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  translate: -50% 0;
+  button {
+    border-color: transparent;
+    border-radius: 50%;
+  }
+}
+
+aside {
+  flex: 0 0 380px;
+  padding: calc(var(--space) * 6);
+  overflow-y: auto;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+aside[hidden] {
+  display: none;
+}

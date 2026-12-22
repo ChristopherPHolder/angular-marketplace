@@ -1,0 +1,21 @@
+@if (slots()['navigation']; as navigation) {
+  <nav [attr.aria-label]="'Workspace' | text">
+    <ng-container [ngTemplateOutlet]="navigation" />
+  </nav>
+}
+@if (slots()['toolbar']; as toolbar) {
+  <section class="toolbar">
+    <ng-container [ngTemplateOutlet]="toolbar" />
+  </section>
+}
+@if (slots()['main']; as main) {
+  <section class="table" tabindex="0" [attr.aria-label]="'Table' | text">
+    <ng-container [ngTemplateOutlet]="main" />
+  </section>
+}
+@if (slots()['detail']; as detail) {
+  <details [open]="settings().detailOpen">
+    <summary>{{ 'Details' | text }}</summary>
+    <ng-container [ngTemplateOutlet]="detail" />
+  </details>
+}

@@ -1,0 +1,21 @@
+<fieldset>
+  <legend>{{ 'Board' | text }}</legend>
+  <label class="switch"
+    ><input
+      #detailOpen
+      type="checkbox"
+      [checked]="settings().detailOpen"
+      (change)="change({ detailOpen: detailOpen.checked })"
+    />
+    {{ 'Start with the details open' | text }}</label
+  >
+  <label class="switch"
+    ><input
+      #arrows
+      type="checkbox"
+      [checked]="settings().arrows"
+      (change)="change({ arrows: arrows.checked })"
+    />
+    {{ 'Buttons to move the board sideways' | text }}</label
+  >
+</fieldset>

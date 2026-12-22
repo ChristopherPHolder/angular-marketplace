@@ -1,0 +1,39 @@
+@if (slots()['navigation'] || slots()['toolbar']) {
+  <div class="top">
+    @if (slots()['navigation']; as navigation) {
+      <nav [attr.aria-label]="'Workspace' | text">
+        <ng-container [ngTemplateOutlet]="navigation" />
+      </nav>
+    }
+    @if (slots()['toolbar']; as toolbar) {
+      <section class="toolbar">
+        <ng-container [ngTemplateOutlet]="toolbar" />
+      </section>
+    }
+  </div>
+}
+@if (slots()['main']; as main) {
+  <section class="table" tabindex="0" [attr.aria-label]="'Table' | text">
+    <ng-container [ngTemplateOutlet]="main" />
+  </section>
+}
+@if (slots()['detail']; as detail) {
+  <section class="detail" [attr.aria-label]="'Details' | text">
+    <button
+      type="button"
+      aria-controls="table-detail"
+      [attr.aria-expanded]="detailOpen()"
+      [attr.aria-label]="
+        (detailOpen() ? 'Close the details' : 'Open the details') | text
+      "
+      (click)="detailOpen.set(!detailOpen())"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" />
+      </svg>
+    </button>
+    <div id="table-detail" [hidden]="!detailOpen()">
+      <ng-container [ngTemplateOutlet]="detail" />
+    </div>
+  </section>
+}

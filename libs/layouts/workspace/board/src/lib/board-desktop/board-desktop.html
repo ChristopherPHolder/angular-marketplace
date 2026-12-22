@@ -1,0 +1,72 @@
+@if (slots()['toolbar'] || slots()['navigation'] || slots()['detail']) {
+  <div class="top">
+    @if (slots()['navigation']; as navigation) {
+      <nav [attr.aria-label]="'Workspace' | text">
+        <ng-container [ngTemplateOutlet]="navigation" />
+      </nav>
+    }
+    @if (slots()['toolbar']; as toolbar) {
+      <section class="toolbar">
+        <ng-container [ngTemplateOutlet]="toolbar" />
+      </section>
+    }
+    @if (slots()['detail']) {
+      <button
+        type="button"
+        aria-controls="board-detail"
+        [attr.aria-expanded]="detailOpen()"
+        [attr.aria-label]="
+          (detailOpen() ? 'Close the details' : 'Open the details') | text
+        "
+        (click)="detailOpen.set(!detailOpen())"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 5h16v14H4zM14 5v14" />
+        </svg>
+      </button>
+    }
+  </div>
+}
+<div class="body">
+  @if (slots()['main']; as main) {
+    <section
+      #board
+      class="board"
+      tabindex="0"
+      [attr.aria-label]="'Board' | text"
+    >
+      <ng-container [ngTemplateOutlet]="main" />
+    </section>
+    @if (settings().arrows) {
+      <div class="arrows">
+        <button
+          type="button"
+          [attr.aria-label]="'Move left' | text"
+          (click)="move(board, -1)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          [attr.aria-label]="'Move right' | text"
+          (click)="move(board, 1)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    }
+  }
+  @if (slots()['detail']; as detail) {
+    <aside
+      id="board-detail"
+      [hidden]="!detailOpen()"
+      [attr.aria-label]="'Details' | text"
+    >
+      <ng-container [ngTemplateOutlet]="detail" />
+    </aside>
+  }
+</div>
