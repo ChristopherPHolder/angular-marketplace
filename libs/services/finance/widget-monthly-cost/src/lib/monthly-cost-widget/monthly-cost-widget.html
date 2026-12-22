@@ -1,0 +1,27 @@
+@if (plan(); as plan) {
+  @if (!label) {
+    <h2>{{ options.title | text }}</h2>
+  }
+  <p class="monthly" aria-live="polite">
+    <strong>{{ plan.monthly | amount: 'money' }}</strong>
+    {{ 'a month at {bank}' | text: { bank: plan.bank } }}
+  </p>
+  @if (wish(); as wish) {
+    <services-loan-questions
+      fixedPrice
+      [wish]="wish"
+      (changed)="change($event)"
+    />
+  }
+  <a
+    dsButton
+    variant="secondary"
+    wide
+    coreMarketLink="services/finance"
+    [marketLinkParams]="calculator()"
+    >{{ 'Compare banks' | text }}</a
+  >
+  <p class="hint">
+    {{ 'An example with made-up banks, not an offer.' | text }}
+  </p>
+}
