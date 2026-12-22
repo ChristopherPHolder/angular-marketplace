@@ -897,6 +897,7 @@
       "domains": [
         {
           "name": "finance",
+          "util": true,
           "pages": ["finance calculator", "finance application", "my finance"],
           "widgets": ["monthly cost", "affordable price"],
           "uses": [],
@@ -905,6 +906,7 @@
         },
         {
           "name": "insurance",
+          "util": true,
           "pages": ["insurance quote", "my policies"],
           "widgets": ["insurance offer"],
           "uses": [],
@@ -913,6 +915,7 @@
         },
         {
           "name": "inspections",
+          "util": true,
           "pages": ["book an inspection", "my inspections", "inspection"],
           "widgets": ["inspection offer"],
           "uses": [],
@@ -925,6 +928,7 @@
         },
         {
           "name": "transport",
+          "util": true,
           "pages": ["transport quote", "book transport", "my transports"],
           "widgets": ["transport estimate"],
           "uses": [],
@@ -935,6 +939,7 @@
         },
         {
           "name": "valuation",
+          "util": true,
           "pages": ["value my item"],
           "widgets": ["valuation teaser"],
           "uses": [],
@@ -942,6 +947,7 @@
         },
         {
           "name": "paperwork",
+          "util": true,
           "pages": ["paperwork help", "order paperwork", "my paperwork"],
           "widgets": ["paperwork checklist"],
           "uses": [],
@@ -950,6 +956,7 @@
         },
         {
           "name": "rentals",
+          "util": true,
           "pages": ["rentals", "rental booking"],
           "widgets": ["rental offer"],
           "uses": [],
