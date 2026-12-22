@@ -1,32 +1,49 @@
 import { Component, computed, inject } from '@angular/core';
+import { LineChart } from '@marketplace/core/charts/ui';
 import { ChartSlice } from '@marketplace/core/charts/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { PriceIndexBars } from '../price-index-bars/price-index-bars';
-import { PriceIndexCompact } from '../price-index-compact/price-index-compact';
-import { PriceIndexFigures } from '../price-index-figures/price-index-figures';
-import { PriceIndexFull } from '../price-index-full/price-index-full';
+import { Stat, StatGroup } from '@marketplace/design-system/stat';
 import {
   PriceIndexOptions,
   readPriceIndexOptions,
 } from '../price-index-options';
-import { PriceIndexSkeleton } from '../price-index-skeleton/price-index-skeleton';
-import { PriceIndexTable } from '../price-index-table/price-index-table';
 
 /** How prices in this market moved, for people who can wait. */
 @Component({
   selector: 'discovery-price-index-widget',
-  imports: [
-    PriceIndexBars,
-    PriceIndexCompact,
-    PriceIndexFigures,
-    PriceIndexFull,
-    PriceIndexSkeleton,
-    PriceIndexTable,
-    TextPipe,
-  ],
-  templateUrl: './price-index-widget.html',
+  imports: [LineChart, NumberPipe, Stat, StatGroup, TextPipe],
+  template: `@if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-line-chart
+      [label]="'Usual price' | text"
+      [categories]="labels()"
+      [series]="series()"
+      [format]="{
+        style: 'currency',
+        currency: currency(),
+        maximumFractionDigits: 0,
+      }"
+    />
+    <ds-stat-group>
+      @for (figure of figures(); track figure.name) {
+        <ds-stat
+          [label]="figure.name | text"
+          [value]="
+            figure.value
+              | number
+                : {
+                    style: 'currency',
+                    currency: currency(),
+                    maximumFractionDigits: 0,
+                  }
+          "
+          [changeNote]="figure.label"
+        />
+      }
+    </ds-stat-group>`,
   styles: `
     :host {
       display: block;
@@ -37,12 +54,14 @@ import { PriceIndexTable } from '../price-index-table/price-index-table';
       font: 600 1.375rem / 1.3 var(--font-heading);
       text-wrap: balance;
     }
+    ds-stat-group {
+      margin-block-start: calc(var(--space) * 4);
+    }
   `,
 })
 export class PriceIndexWidget {
   private readonly widget = injectWidget<PriceIndexOptions>();
   protected readonly label = this.widget.label;
-  protected readonly design = this.widget.design ?? 'full';
   protected readonly options = readPriceIndexOptions(this.widget.options);
   private readonly market = inject(MarketStore);
   protected readonly currency = computed(
@@ -51,4 +70,23 @@ export class PriceIndexWidget {
   protected readonly points = computed((): readonly ChartSlice[] =>
     this.options.rows.map((row) => ({ label: row.label, value: row.value })),
   );
+  protected readonly labels = computed(() =>
+    this.points().map(({ label }) => label),
+  );
+  protected readonly series = computed(() => [
+    { name: 'Usual price', values: this.points().map(({ value }) => value) },
+  ]);
+  protected readonly figures = computed(() => {
+    const points = this.points().toSorted(
+      (one, other) => one.value - other.value,
+    );
+    const [lowest] = points;
+    const highest = points.at(-1);
+    return lowest && highest && lowest.value !== highest.value
+      ? [
+          { name: 'Lowest', ...lowest },
+          { name: 'Highest', ...highest },
+        ]
+      : [];
+  });
 }

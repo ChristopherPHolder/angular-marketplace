@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -7,15 +7,12 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { TrendsStore } from '@marketplace/discovery/trends/data-access';
 import { TrendingNowCarousel } from '../trending-now-carousel/trending-now-carousel';
-import { TrendingNowCompact } from '../trending-now-compact/trending-now-compact';
-import { TrendingNowFull } from '../trending-now-full/trending-now-full';
 import {
   TrendingNowOptions,
   readTrendingNowOptions,
 } from '../trending-now-options';
 import { TrendingNowRows } from '../trending-now-rows/trending-now-rows';
 import { TrendingNowSkeleton } from '../trending-now-skeleton/trending-now-skeleton';
-import { TrendingNowTable } from '../trending-now-table/trending-now-table';
 
 /** Where the most is happening. */
 @Component({
@@ -27,11 +24,8 @@ import { TrendingNowTable } from '../trending-now-table/trending-now-table';
     MarketLink,
     TextPipe,
     TrendingNowCarousel,
-    TrendingNowCompact,
-    TrendingNowFull,
     TrendingNowRows,
     TrendingNowSkeleton,
-    TrendingNowTable,
   ],
   templateUrl: './trending-now-widget.html',
   styles: `
@@ -57,11 +51,18 @@ export class TrendingNowWidget {
   private readonly widget = injectWidget<TrendingNowOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(TrendsStore);
-  protected readonly design = this.widget.design ?? 'full';
+  protected readonly design = this.widget.design ?? 'rows';
   protected readonly options = readTrendingNowOptions(this.widget.options);
   protected readonly categories = this.store.list(() => ({
     sort: '-listings',
     filters: { status: 'visible' },
-    pageSize: this.options.count,
+    pageSize: 60,
   }));
+  protected readonly shown = computed(() => {
+    const all = this.categories.hasValue()
+      ? (this.categories.value()?.items ?? [])
+      : [];
+    const fitting = all.filter(({ listings }) => listings > 0);
+    return (fitting.length ? fitting : all).slice(0, this.options.count);
+  });
 }
