@@ -703,64 +703,36 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'person',
+    type: 'person-or-company',
     load: {
       display: () =>
-        import('@marketplace/fields/person').then((m) => m.PersonDisplay),
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanyDisplay,
+        ),
       'card-label': () =>
-        import('@marketplace/fields/person').then((m) => m.PersonCardLabel),
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanyCardLabel,
+        ),
       filter: () =>
-        import('@marketplace/fields/person').then((m) => m.PersonFilter),
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanyFilter,
+        ),
       'form-input': () =>
-        import('@marketplace/fields/person').then((m) => m.PersonFormInput),
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanyFormInput,
+        ),
       'comparison-cell': () =>
-        import('@marketplace/fields/person').then(
-          (m) => m.PersonComparisonCell,
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanyComparisonCell,
         ),
       'table-cell': () =>
-        import('@marketplace/fields/person').then((m) => m.PersonTableCell),
-      settings: () =>
-        import('@marketplace/fields/person').then((m) => m.PersonSettings),
-    },
-  },
-  {
-    type: 'company',
-    load: {
-      display: () =>
-        import('@marketplace/fields/company').then((m) => m.CompanyDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/company').then((m) => m.CompanyCardLabel),
-      filter: () =>
-        import('@marketplace/fields/company').then((m) => m.CompanyFilter),
-      'form-input': () =>
-        import('@marketplace/fields/company').then((m) => m.CompanyFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/company').then(
-          (m) => m.CompanyComparisonCell,
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanyTableCell,
         ),
-      'table-cell': () =>
-        import('@marketplace/fields/company').then((m) => m.CompanyTableCell),
       settings: () =>
-        import('@marketplace/fields/company').then((m) => m.CompanySettings),
-    },
-  },
-  {
-    type: 'brand',
-    load: {
-      display: () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandCardLabel),
-      filter: () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandFilter),
-      'form-input': () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandComparisonCell),
-      'table-cell': () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandTableCell),
-      settings: () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandSettings),
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanySettings,
+        ),
     },
   },
   {

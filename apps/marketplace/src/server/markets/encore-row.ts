@@ -72,7 +72,10 @@ export const encoreRow: MarketDefinition = {
           }),
           attribute('doors', 'Doors open', 'time', { group: 'The evening' }),
           attribute('length', 'How long', 'duration', { group: 'The evening' }),
-          attribute('venue', 'Venue', 'company', { group: 'The evening' }),
+          attribute('venue', 'Venue', 'person-or-company', {
+            settings: { who: 'company' },
+            group: 'The evening',
+          }),
           attribute('city', 'City', 'place', { onCard: true }),
           attribute('sample', 'What it sounds like', 'audio', {
             group: 'The evening',

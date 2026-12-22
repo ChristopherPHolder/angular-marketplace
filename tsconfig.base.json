@@ -1309,12 +1309,10 @@
       ],
       "@marketplace/fields/audio": ["./libs/fields/audio/src/index.ts"],
       "@marketplace/fields/barcode": ["./libs/fields/barcode/src/index.ts"],
-      "@marketplace/fields/brand": ["./libs/fields/brand/src/index.ts"],
       "@marketplace/fields/certificate": [
         "./libs/fields/certificate/src/index.ts"
       ],
       "@marketplace/fields/colour": ["./libs/fields/colour/src/index.ts"],
-      "@marketplace/fields/company": ["./libs/fields/company/src/index.ts"],
       "@marketplace/fields/country": ["./libs/fields/country/src/index.ts"],
       "@marketplace/fields/date-range": [
         "./libs/fields/date-range/src/index.ts"
@@ -1345,7 +1343,9 @@
       "@marketplace/fields/nutrition-table": [
         "./libs/fields/nutrition-table/src/index.ts"
       ],
-      "@marketplace/fields/person": ["./libs/fields/person/src/index.ts"],
+      "@marketplace/fields/person-or-company": [
+        "./libs/fields/person-or-company/src/index.ts"
+      ],
       "@marketplace/fields/phone-number": [
         "./libs/fields/phone-number/src/index.ts"
       ],

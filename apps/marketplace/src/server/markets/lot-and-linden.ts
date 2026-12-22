@@ -72,7 +72,8 @@ export const lotAndLinden: MarketDefinition = {
             onCard: true,
             required: true,
           }),
-          attribute('artist', 'Artist', 'person', {
+          attribute('artist', 'Artist', 'person-or-company', {
+            settings: { who: 'person' },
             onCard: true,
             required: true,
           }),

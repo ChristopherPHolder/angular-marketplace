@@ -101,9 +101,13 @@ const SHAPES: readonly (readonly [
     {},
     expect.arrayContaining([{ weekday: number, starts: clock, ends: clock }]),
   ],
-  ['person', {}, { name: word, role: 'Something' }],
-  ['company', {}, { name: word }],
-  ['brand', {}, { name: 'Velmora' }],
+  [
+    'person-or-company',
+    { settings: { who: 'person' } },
+    { name: word, role: 'Something' },
+  ],
+  ['person-or-company', { settings: { who: 'company' } }, { name: word }],
+  ['person-or-company', { settings: { who: 'brand' } }, { name: 'Velmora' }],
   [
     'image',
     {},

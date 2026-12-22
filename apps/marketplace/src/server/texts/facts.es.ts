@@ -50,6 +50,14 @@ export const facts: Readonly<Record<string, string>> = {
   'No {thing}': 'Sin {thing}',
   'These are 3D models': 'Son modelos 3D',
   'Ask for a spot on the map': 'Pedir un punto en el mapa',
+  'Find a name': 'Buscar un nombre',
+  'Who it is': 'De quién se trata',
+  'A person': 'Una persona',
+  'A company': 'Una empresa',
+  'A brand': 'Una marca',
+  'Names to choose from': 'Nombres para elegir',
+  'Paste a list to add many at once. Without any, people type a name.':
+    'Pega una lista para añadir muchos a la vez. Sin lista, cada cual escribe el nombre.',
   // Days and times
   'These are opening hours': 'Son horarios de apertura',
   Mon: 'lun',

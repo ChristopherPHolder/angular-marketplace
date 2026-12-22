@@ -181,12 +181,12 @@ const MAKERS: Readonly<Record<string, Maker>> = {
           : WORDS[language].grades,
       ),
     ),
-  brand: (_, attribute, { brand }) => ({ name: brand }),
-  company: (chance) => ({ name: shopName(chance.between(1, 20)) }),
-  person: (chance, { label }) => ({
-    name: personName(chance.between(4, 80)),
-    role: label,
-  }),
+  'person-or-company': (chance, { label, settings }, { brand }) => {
+    if (settings?.['who'] === 'brand') return { name: brand };
+    return settings?.['who'] === 'company'
+      ? { name: shopName(chance.between(1, 20)) }
+      : { name: personName(chance.between(4, 80)), role: label };
+  },
   country: (_, attribute, { city }) => city.country,
   language: (chance) =>
     chance.some(['en', 'de', 'es', 'it'], chance.between(1, 2)),

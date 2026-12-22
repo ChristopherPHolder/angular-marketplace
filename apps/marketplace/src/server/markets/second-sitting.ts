@@ -106,7 +106,10 @@ export const secondSitting: MarketDefinition = {
             settings: { format: 'year' },
             filter: 'range',
           }),
-          attribute('maker', 'Maker', 'brand', { filter: 'list' }),
+          attribute('maker', 'Maker', 'person-or-company', {
+            settings: { who: 'brand' },
+            filter: 'list',
+          }),
           attribute('apart', 'Comes apart', 'yes-or-no', {
             filter: 'yes-no',
             group: 'Moving it',

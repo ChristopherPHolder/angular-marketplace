@@ -76,7 +76,10 @@ export const learnwright: MarketDefinition = {
             filter: 'list',
             onCard: true,
           }),
-          attribute('instructor', 'Taught by', 'person', { required: true }),
+          attribute('instructor', 'Taught by', 'person-or-company', {
+            settings: { who: 'person' },
+            required: true,
+          }),
           attribute('length', 'Length', 'duration', {
             filter: 'range',
             onCard: true,

@@ -70,7 +70,10 @@ export const solestead: MarketDefinition = {
             onCard: true,
             required: true,
           }),
-          attribute('brand', 'Brand', 'brand', { filter: 'list' }),
+          attribute('brand', 'Brand', 'person-or-company', {
+            settings: { who: 'brand' },
+            filter: 'list',
+          }),
           attribute('size', 'Size', 'size', {
             options: [
               '36',

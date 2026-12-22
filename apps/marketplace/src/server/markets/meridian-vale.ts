@@ -64,7 +64,8 @@ export const meridianVale: MarketDefinition = {
             filter: 'list',
             required: true,
           }),
-          attribute('maker', 'Maker', 'brand', {
+          attribute('maker', 'Maker', 'person-or-company', {
+            settings: { who: 'brand' },
             filter: 'list',
             onCard: true,
           }),
