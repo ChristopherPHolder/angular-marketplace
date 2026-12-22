@@ -1333,6 +1333,9 @@
       "@marketplace/sources/demo/connection": [
         "./libs/sources/demo/connection/src/index.ts"
       ],
+      "@marketplace/sources/demo/conversation": [
+        "./libs/sources/demo/conversation/src/index.ts"
+      ],
       "@marketplace/sources/demo/guide": [
         "./libs/sources/demo/guide/src/index.ts"
       ],
@@ -1344,6 +1347,15 @@
       ],
       "@marketplace/sources/demo/media-asset": [
         "./libs/sources/demo/media-asset/src/index.ts"
+      ],
+      "@marketplace/sources/demo/notification": [
+        "./libs/sources/demo/notification/src/index.ts"
+      ],
+      "@marketplace/sources/demo/question": [
+        "./libs/sources/demo/question/src/index.ts"
+      ],
+      "@marketplace/sources/demo/review": [
+        "./libs/sources/demo/review/src/index.ts"
       ],
       "@marketplace/sources/demo/seller": [
         "./libs/sources/demo/seller/src/index.ts"
