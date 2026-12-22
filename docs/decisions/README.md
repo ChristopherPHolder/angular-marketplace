@@ -20,8 +20,9 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [14](0014-sign-in-and-permissions.md)           | The backend decides access, the core asks                      | Accepted |
 | [15](0015-pluggable-sources.md)                 | Every kind of data has a contract, and sources plug into it    | Accepted |
 | [16](0016-modules-and-limits.md)                | Features are modules, and not everything is configurable       | Accepted |
-| [17](0017-designs-kits-and-fields.md)           | Grow through designs, kits and fields                          | Accepted |
+| [17](0017-designs-kits-and-fields.md)           | Grow through designs, kits and fields                          | Replaced |
 | [18](0018-layouts-and-interactions.md)          | Layout and behavior are configured in separate layers          | Accepted |
 | [19](0019-one-html-for-every-screen.md)         | One HTML for every screen                                      | Accepted |
 | [20](0020-fastify.md)                           | Fastify instead of Express                                     | Accepted |
 | [22](0022-by-what-it-does.md)                   | Name product widgets by what they do                           | Accepted |
+| [23](0023-nothing-twice.md)                     | Nothing twice                                                  | Accepted |
