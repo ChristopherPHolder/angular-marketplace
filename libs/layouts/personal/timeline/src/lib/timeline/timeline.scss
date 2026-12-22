@@ -97,7 +97,8 @@ p {
     &::before {
       content: '';
       position: absolute;
-      inset: 0 auto 0 var(--at);
+      inset-block: 0;
+      inset-inline-start: var(--at);
       inline-size: 2px;
       background: linear-gradient(
         var(--color-primary),
@@ -117,9 +118,12 @@ p {
     color: var(--color-on-primary);
     font-size: 0.875rem;
     translate: -50% 0;
+    &:dir(rtl) {
+      translate: 50% 0;
+    }
   }
   :host([data-line='side']) p {
-    translate: 0 0;
+    translate: none;
   }
   .point {
     padding-inline: calc(var(--space) * 8);
