@@ -157,5 +157,8 @@ export const stockroom: MarketDefinition = {
     category: [{ use: 'commerce-platform' }],
     collection: [{ use: 'commerce-platform' }],
     promotion: [{ use: 'commerce-platform' }],
+    // Shops sign in with the account their company gave them.
+    authentication: [{ use: 'identity-provider' }],
+    metric: [{ use: 'data-warehouse' }],
   },
 };
