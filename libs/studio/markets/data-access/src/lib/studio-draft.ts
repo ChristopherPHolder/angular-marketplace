@@ -138,7 +138,7 @@ export class StudioDraft {
       note: note || undefined,
     });
     this.versionsRead.update((times) => times + 1);
-    this.loading.reload();
+    await this.startAfresh();
     return version;
   }
 
@@ -162,6 +162,16 @@ export class StudioDraft {
       }),
       loader: ({ params }) => this.api.get<readonly Version[]>(params.path),
     });
+  }
+
+  /** The next change builds on what was just published. */
+  private async startAfresh(): Promise<void> {
+    try {
+      this.loading.set(await this.api.get<SavedDraft>(this.path('draft')));
+    } catch {
+      // It is published. Only the draft has to be asked for again.
+      this.loading.reload();
+    }
   }
 
   private async send(
