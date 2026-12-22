@@ -25,6 +25,7 @@
 
 .row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: calc(var(--space) * 6);
   max-inline-size: 1200px;
