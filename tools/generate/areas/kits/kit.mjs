@@ -20,6 +20,7 @@ const MEASURED = {
 };
 /** Types that have become a setting of another one. */
 const MEANT = {
+  'material-mix': { type: 'composition' },
   person: { type: 'person-or-company', settings: { who: 'person' } },
   company: { type: 'person-or-company', settings: { who: 'company' } },
   brand: { type: 'person-or-company', settings: { who: 'brand' } },

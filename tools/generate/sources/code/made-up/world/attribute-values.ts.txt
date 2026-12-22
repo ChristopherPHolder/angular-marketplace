@@ -183,7 +183,7 @@ const MAKERS: Readonly<Record<string, Maker>> = {
     const from = chance.between(1, 10);
     return { from, to: from + chance.between(2, 8) };
   },
-  'material-mix': (chance, attribute, { motif, language }) => {
+  composition: (chance, attribute, { motif, language }) => {
     const { materials, fabrics } = WORDS[language];
     const [main, other] = chance.some(optionsOf(attribute, materials[motif] ?? fabrics), 2);
     if (!other) return [{ name: main, share: 100 }];

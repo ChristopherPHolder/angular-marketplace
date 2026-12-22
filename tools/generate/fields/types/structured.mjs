@@ -258,22 +258,22 @@ ${separator}
   tests: [],
 };
 
-const materialMix = {
-  type: 'readonly Material[]',
+const composition = {
+  type: 'readonly Share[]',
   model: `
-/** One of the materials something is made of. */
-export interface Material {
+/** One of the things something is made of, such as a fabric or a grape. */
+export interface Share {
   readonly name: string;
   /** In percent of the whole. */
   readonly share: number;
 }
 
 /** The largest share first, as on the label in a shirt. */
-export function readMaterialMix(
+export function readComposition(
   value: unknown,
-): readonly Material[] | undefined {
+): readonly Share[] | undefined {
   if (!Array.isArray(value)) return undefined;
-  const materials = value.flatMap((one): Material[] => {
+  const parts = value.flatMap((one): Share[] => {
     const { name, share } = partsOf(one);
     const known = textIn(name);
     const part = finite(share);
@@ -281,23 +281,23 @@ export function readMaterialMix(
       ? [{ name: known, share: part }]
       : [];
   });
-  return materials.length
-    ? materials.sort((one, other) => other.share - one.share)
+  return parts.length
+    ? parts.sort((one, other) => other.share - one.share)
     : undefined;
 }
 
 /** Without the noise of adding up 33.3 three times. */
-export function sumOf(materials: readonly Material[]): number {
-  const sum = materials.reduce((all, { share }) => all + share, 0);
+export function sumOf(parts: readonly Share[]): number {
+  const sum = parts.reduce((all, { share }) => all + share, 0);
   return Math.round(sum * 10) / 10;
 }`,
   pipes: {
-    materials: {
+    shares: {
       doc: '"80% Cotton, 20% Polyester". Only the first one when it has to be short.',
       takes: "length?: 'short'",
       code: `
-    const materials = length ? value.slice(0, 1) : value;
-    return materials
+    const parts = length ? value.slice(0, 1) : value;
+    return parts
       .map(({ name, share }) => {
         const percent = this.texts.number(share / 100, {
           style: 'percent',
@@ -310,17 +310,17 @@ export function sumOf(materials: readonly Material[]): number {
   },
   display: {
     template: `
-@if (value(); as materials) {
+@if (value(); as parts) {
   <div class="bar" aria-hidden="true">
-    @for (material of materials; track $index) {
-      <span [style.flex-grow]="material.share" [style.opacity]="1 - $index * 0.6 / materials.length"></span>
+    @for (one of parts; track $index) {
+      <span [style.flex-grow]="one.share" [style.opacity]="1 - $index * 0.6 / parts.length"></span>
     }
   </div>
   <ul>
-    @for (material of materials; track $index) {
+    @for (one of parts; track $index) {
       <li>
-        <span class="key" aria-hidden="true" [style.opacity]="1 - $index * 0.6 / materials.length"></span>
-        {{ [material] | materials }}
+        <span class="key" aria-hidden="true" [style.opacity]="1 - $index * 0.6 / parts.length"></span>
+        {{ [one] | shares }}
       </li>
     }
   </ul>
@@ -332,24 +332,24 @@ export function sumOf(materials: readonly Material[]): number {
 ul { display: flex; flex-wrap: wrap; gap: var(--space) calc(var(--space) * 4); margin: 0; padding: 0; list-style: none; }
 .key { display: inline-block; inline-size: 0.75em; block-size: 0.75em; border-radius: 2px; }`,
   },
-  cardLabel: "value() | materials: 'short'",
+  cardLabel: "value() | shares: 'short'",
   filter: {
     doc: 'Beside the search results: what it should have in it.',
     reads: 'chosen',
     template: `
-@for (material of attribute().options; track material) {
-  <ds-checkbox [checked]="value().includes(material)" (checkedChange)="toggle(material)">{{ material | text }}</ds-checkbox>
+@for (one of attribute().options; track one) {
+  <ds-checkbox [checked]="value().includes(one)" (checkedChange)="toggle(one)">{{ one | text }}</ds-checkbox>
 }`,
     styles: `
 :host { display: grid; justify-items: start; gap: var(--space); }`,
     members: `
-  protected toggle(material: string): void {
-    const chosen = toggleItem(this.value(), material);
+  protected toggle(one: string): void {
+    const chosen = toggleItem(this.value(), one);
     this.valueChange.emit(chosen.length ? chosen : undefined);
   }`,
     tests: [
       [
-        'filters by materials',
+        'filters by what is in it',
         `
   const changed = edit($Filter, undefined, { options: ['Cotton', 'Linen', 'Wool'] });
 
@@ -363,14 +363,14 @@ ul { display: flex; flex-wrap: wrap; gap: var(--space) calc(var(--space) * 4); m
   formInput: {
     template: `
 @for (row of rows(); track $index) {
-  <div class="row" role="group" [attr.aria-label]="(row.name || 'New material') | text">
-    <input dsInput autocomplete="off" [attr.list]="listId" [attr.aria-label]="'Material' | text" [placeholder]="'Such as cotton' | text" [value]="row.name" (valueChange)="change($index, { name: $event })" />
+  <div class="row" role="group" [attr.aria-label]="(row.name || 'Something new') | text">
+    <input dsInput autocomplete="off" [attr.list]="listId" [attr.aria-label]="'What it is' | text" [placeholder]="'Such as cotton' | text" [value]="row.name" (valueChange)="change($index, { name: $event })" />
     <input dsInput type="text" inputmode="decimal" autocomplete="off" maxlength="5" [attr.aria-label]="'Percent' | text" [value]="row.share" (valueChange)="change($index, { share: $event })" />
     <span aria-hidden="true">%</span>
     <button dsButton type="button" variant="ghost" [attr.aria-label]="'Remove {name}' | text: { name: row.name }" (click)="remove($index)"><ds-icon name="trash" /></button>
   </div>
 }
-<button dsButton type="button" variant="secondary" (click)="add()">{{ 'Add a material' | text }}</button>
+<button dsButton type="button" variant="secondary" (click)="add()">{{ 'Add one' | text }}</button>
 <p aria-live="polite" [class.wrong]="sum() > 100">
   @if (sum() > 100) {
     {{ 'This is {percent}% too much' | text: { percent: (sum() - 100 | number) } }}
@@ -389,10 +389,10 @@ ul { display: flex; flex-wrap: wrap; gap: var(--space) calc(var(--space) * 4); m
 p { margin: 0; color: var(--color-text-muted); }
 p.wrong { color: var(--color-danger); }`,
     members: `
-  protected readonly listId = inject(UniqueIds).next('field-material-mix');
+  protected readonly listId = inject(UniqueIds).next('field-composition');
   /** Also the ones without a name or a share yet. */
   protected readonly rows = linkedSignal<
-    readonly Material[] | undefined,
+    readonly Share[] | undefined,
     readonly Row[]
   >({
     source: this.value,
@@ -407,7 +407,7 @@ p.wrong { color: var(--color-danger); }`,
   });
   protected readonly sum = computed(() => sumOf(this.value() ?? []));
 
-  /** Most mixes have two materials, so the next one gets what is missing. */
+  /** Most mixes have two parts, so the next one gets what is missing. */
   protected add(): void {
     const missing = Math.round((100 - this.sum()) * 10) / 10;
     const share = missing > 0 ? String(missing) : '';
@@ -436,8 +436,8 @@ interface Row {
   readonly share: string;
 }
 
-function readRows(rows: readonly Row[]): readonly Material[] | undefined {
-  return readMaterialMix(
+function readRows(rows: readonly Row[]): readonly Share[] | undefined {
+  return readComposition(
     rows.map(({ name, share }) => ({
       name,
       share: Number(share.replace(',', '.')),
@@ -446,14 +446,14 @@ function readRows(rows: readonly Row[]): readonly Material[] | undefined {
 }`,
     tests: [
       [
-        'gives the next material what is missing',
+        'gives the next one what is missing',
         `
   const changed = edit($FormInput, [{ name: 'Cotton', share: 80 }]);
   await screen.findByText('20% are missing');
 
-  await userEvent.click(screen.getByRole('button', { name: 'Add a material' }));
-  const row = within(await screen.findByRole('group', { name: 'New material' }));
-  await userEvent.type(row.getByLabelText('Material'), 'Linen');
+  await userEvent.click(screen.getByRole('button', { name: 'Add one' }));
+  const row = within(await screen.findByRole('group', { name: 'Something new' }));
+  await userEvent.type(row.getByLabelText('What it is'), 'Linen');
 
   expect(changed).toHaveBeenLastCalledWith([
     { name: 'Cotton', share: 80 },
@@ -473,21 +473,21 @@ function readRows(rows: readonly Row[]): readonly Material[] | undefined {
       ],
     ],
   },
-  comparisonCell: 'value() | materials',
+  comparisonCell: 'value() | shares',
   tableCell: {
-    template: `<span [title]="value() | materials">{{ value() | materials: 'short' }}</span>`,
+    template: `<span [title]="value() | shares">{{ value() | shares: 'short' }}</span>`,
     styles: `
 :host { white-space: nowrap; }`,
   },
   settings: settings({
     filter: 'list',
     template: `
-<ds-form-field [label]="'Materials' | text" [help]="'To filter by, and to suggest to sellers' | text">
-  <ds-tag-input [label]="'Materials' | text" [removeLabel]="'Remove' | text" [value]="settings().options ?? []" (valueChange)="change({ options: $event.length ? $event : undefined })" />
+<ds-form-field [label]="'What it can be made of' | text" [help]="'To filter by, and to suggest to sellers' | text">
+  <ds-tag-input [label]="'What it can be made of' | text" [removeLabel]="'Remove' | text" [value]="settings().options ?? []" (valueChange)="change({ options: $event.length ? $event : undefined })" />
 </ds-form-field>`,
     tests: [
       [
-        'lets the market name its materials',
+        'lets the market say what things are made of',
         `
   const changed = edit($Settings);
 
@@ -819,6 +819,6 @@ function readDraftOf({ per, ...amounts }: Draft): NutritionTable | undefined {
 
 export const structured = {
   dimensions,
-  'material mix': materialMix,
+  composition,
   'nutrition table': nutritionTable,
 };

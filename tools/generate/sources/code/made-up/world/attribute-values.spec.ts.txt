@@ -71,7 +71,7 @@ const SHAPES: readonly (readonly [string, Partial<AttributeDefinition>, unknown]
   ['certificate', {}, [{ name: word, issuer: word, number: word, validUntil: day }]],
   ['dimensions', {}, { width: number, height: number, depth: number, unit: 'cm' }],
   ['number-range', {}, { from: number, to: number }],
-  ['material-mix', { options: ['Oak', 'Ash'] }, [{ name: 'Oak', share: number }, { name: 'Ash', share: number }]],
+  ['composition', { options: ['Oak', 'Ash'] }, [{ name: 'Oak', share: number }, { name: 'Ash', share: number }]],
   ['nutrition-table', {}, expect.objectContaining({ per: '100 g', energy: number, salt: number })],
 ];
 
@@ -112,7 +112,7 @@ describe(attributeValue, () => {
   });
 
   it('makes a shoe of what shoes are made of', () => {
-    const attribute = { name: 'upper', label: 'Upper', type: 'material-mix' };
+    const attribute = { name: 'upper', label: 'Upper', type: 'composition' };
     const material = expect.stringMatching(/^(Leather|Suede|Mesh|Recycled rubber)$/);
 
     expect(attributeValue(new Chance('test'), attribute, { ...about, motif: 'shoe' })).toEqual([
