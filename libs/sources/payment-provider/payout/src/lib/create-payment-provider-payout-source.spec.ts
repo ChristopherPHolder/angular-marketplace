@@ -109,6 +109,25 @@ describe(createPaymentProviderPayoutSource, () => {
     expect(await source.find([made.id])).toEqual([made]);
   });
 
+  it('dates a new one today, however long the server runs already', async () => {
+    const clock = fixedClock();
+    const source = setup(clock.now);
+    clock.advance({ days: 3 });
+
+    const { createdAt } = await source.create({
+      status: 'held',
+      sellerId: 'demo:7',
+      gross: { amount: 129.5, currency: 'EUR' },
+      accountText: 'Account ending in 204',
+      speed: 'instant',
+      from: '2026-03-09T00:00:00.000Z',
+      to: '2026-03-09T00:00:00.000Z',
+      arrivesAt: '2026-03-09T00:00:00.000Z',
+    });
+
+    expect(createdAt).toBe('2026-03-12T12:00:00.000Z');
+  });
+
   it('says what it can’t do, and refuses it', async () => {
     const source = setup();
 
@@ -119,7 +138,7 @@ describe(createPaymentProviderPayoutSource, () => {
   });
 });
 
-function setup() {
+function setup(now = fixedClock().now) {
   const harbour = mergeConfiguration({
     market: 'harbour',
     catalog: {
@@ -133,6 +152,6 @@ function setup() {
   });
   return createPaymentProviderPayoutSource(
     harbour,
-    createPaymentProviderConnection({ now: fixedClock().now }),
+    createPaymentProviderConnection({ now }),
   );
 }
