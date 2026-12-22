@@ -10,8 +10,11 @@ export class FileSaver {
     this.save(`${name}.csv`, '\uFEFF' + csv, 'text/csv');
   }
 
-  /** @param type such as `text/calendar` */
-  save(name: string, content: string, type: string): void {
+  /**
+   * @param name with its ending, such as `my-data.json`
+   * @param type such as `text/calendar`
+   */
+  save(name: string, content: string, type = 'text/plain'): void {
     const file = new Blob([content], { type: `${type};charset=utf-8` });
     const link = this.document.createElement('a');
     link.href = URL.createObjectURL(file);
