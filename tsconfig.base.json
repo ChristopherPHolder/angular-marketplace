@@ -1324,6 +1324,9 @@
       "@marketplace/sources/demo/address": [
         "./libs/sources/demo/address/src/index.ts"
       ],
+      "@marketplace/sources/demo/authentication": [
+        "./libs/sources/demo/authentication/src/index.ts"
+      ],
       "@marketplace/sources/demo/bid": ["./libs/sources/demo/bid/src/index.ts"],
       "@marketplace/sources/demo/booking": [
         "./libs/sources/demo/booking/src/index.ts"
