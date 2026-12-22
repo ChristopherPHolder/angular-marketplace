@@ -1,0 +1,25 @@
+{
+  "name": "layouts-landing-shop-window",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/landing/shop-window/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/landing/shop-window/ng-package.json",
+        "tsConfig": "libs/layouts/landing/shop-window/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/landing/shop-window/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

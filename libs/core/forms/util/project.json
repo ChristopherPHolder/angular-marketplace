@@ -1,0 +1,25 @@
+{
+  "name": "core-forms-util",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/forms/util/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:util", "mechanism:forms"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/forms/util/ng-package.json",
+        "tsConfig": "libs/core/forms/util/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/forms/util/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

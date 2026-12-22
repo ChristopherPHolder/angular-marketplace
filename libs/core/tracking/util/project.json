@@ -1,0 +1,25 @@
+{
+  "name": "core-tracking-util",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/tracking/util/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:util", "mechanism:tracking"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/tracking/util/ng-package.json",
+        "tsConfig": "libs/core/tracking/util/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/tracking/util/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

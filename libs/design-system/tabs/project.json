@@ -1,0 +1,25 @@
+{
+  "name": "design-system-tabs",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/design-system/tabs/src",
+  "prefix": "ds",
+  "projectType": "library",
+  "tags": ["layer:design-system", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/design-system/tabs/ng-package.json",
+        "tsConfig": "libs/design-system/tabs/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/design-system/tabs/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

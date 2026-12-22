@@ -1,0 +1,25 @@
+{
+  "name": "layouts-workspace-dashboard-grid",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/workspace/dashboard-grid/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/workspace/dashboard-grid/ng-package.json",
+        "tsConfig": "libs/layouts/workspace/dashboard-grid/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/workspace/dashboard-grid/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

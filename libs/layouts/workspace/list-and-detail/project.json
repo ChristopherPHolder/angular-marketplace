@@ -1,0 +1,25 @@
+{
+  "name": "layouts-workspace-list-and-detail",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/workspace/list-and-detail/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/workspace/list-and-detail/ng-package.json",
+        "tsConfig": "libs/layouts/workspace/list-and-detail/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/workspace/list-and-detail/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

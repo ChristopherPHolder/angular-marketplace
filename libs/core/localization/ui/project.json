@@ -1,0 +1,25 @@
+{
+  "name": "core-localization-ui",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/localization/ui/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui", "mechanism:localization"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/localization/ui/ng-package.json",
+        "tsConfig": "libs/core/localization/ui/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/localization/ui/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

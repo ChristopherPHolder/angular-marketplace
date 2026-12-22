@@ -1,0 +1,6 @@
+{
+  "name": "@marketplace/core/errors/ui",
+  "version": "0.0.1",
+  "sideEffects": false,
+  "private": true
+}

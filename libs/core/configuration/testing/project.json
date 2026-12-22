@@ -1,0 +1,25 @@
+{
+  "name": "core-configuration-testing",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/configuration/testing/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:testing", "mechanism:configuration"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/configuration/testing/ng-package.json",
+        "tsConfig": "libs/core/configuration/testing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/configuration/testing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

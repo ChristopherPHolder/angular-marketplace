@@ -1,0 +1,25 @@
+{
+  "name": "core-permissions-testing",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/permissions/testing/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:testing", "mechanism:permissions"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/permissions/testing/ng-package.json",
+        "tsConfig": "libs/core/permissions/testing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/permissions/testing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

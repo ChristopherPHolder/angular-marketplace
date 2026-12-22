@@ -1,0 +1,25 @@
+{
+  "name": "layouts-checkout-one-page",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/checkout/one-page/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/checkout/one-page/ng-package.json",
+        "tsConfig": "libs/layouts/checkout/one-page/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/checkout/one-page/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "core-authentication-testing",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/authentication/testing/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:testing", "mechanism:authentication"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/authentication/testing/ng-package.json",
+        "tsConfig": "libs/core/authentication/testing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/authentication/testing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

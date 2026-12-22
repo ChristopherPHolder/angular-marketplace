@@ -1,0 +1,25 @@
+{
+  "name": "core-navigation-data-access",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/navigation/data-access/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:data-access", "mechanism:navigation"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/navigation/data-access/ng-package.json",
+        "tsConfig": "libs/core/navigation/data-access/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/navigation/data-access/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

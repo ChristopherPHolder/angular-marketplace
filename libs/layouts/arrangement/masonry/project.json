@@ -1,0 +1,25 @@
+{
+  "name": "layouts-arrangement-masonry",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/arrangement/masonry/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/arrangement/masonry/ng-package.json",
+        "tsConfig": "libs/layouts/arrangement/masonry/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/arrangement/masonry/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

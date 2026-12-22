@@ -1,0 +1,25 @@
+{
+  "name": "core-tables-ui",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/tables/ui/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui", "mechanism:tables"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/tables/ui/ng-package.json",
+        "tsConfig": "libs/core/tables/ui/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/tables/ui/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

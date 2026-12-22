@@ -1,0 +1,25 @@
+{
+  "name": "core-tracking-testing",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/tracking/testing/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:testing", "mechanism:tracking"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/tracking/testing/ng-package.json",
+        "tsConfig": "libs/core/tracking/testing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/tracking/testing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

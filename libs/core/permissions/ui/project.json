@@ -1,0 +1,25 @@
+{
+  "name": "core-permissions-ui",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/permissions/ui/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui", "mechanism:permissions"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/permissions/ui/ng-package.json",
+        "tsConfig": "libs/core/permissions/ui/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/permissions/ui/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

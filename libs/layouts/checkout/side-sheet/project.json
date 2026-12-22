@@ -1,0 +1,25 @@
+{
+  "name": "layouts-checkout-side-sheet",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/checkout/side-sheet/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/checkout/side-sheet/ng-package.json",
+        "tsConfig": "libs/layouts/checkout/side-sheet/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/checkout/side-sheet/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

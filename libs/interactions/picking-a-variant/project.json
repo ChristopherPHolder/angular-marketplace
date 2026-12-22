@@ -1,0 +1,25 @@
+{
+  "name": "interactions-picking-a-variant",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/interactions/picking-a-variant/src",
+  "prefix": "interaction",
+  "projectType": "library",
+  "tags": ["layer:core", "type:util"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/interactions/picking-a-variant/ng-package.json",
+        "tsConfig": "libs/interactions/picking-a-variant/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/interactions/picking-a-variant/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

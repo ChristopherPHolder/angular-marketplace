@@ -1,0 +1,25 @@
+{
+  "name": "core-forms-testing",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/forms/testing/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:testing", "mechanism:forms"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/forms/testing/ng-package.json",
+        "tsConfig": "libs/core/forms/testing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/forms/testing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

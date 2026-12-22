@@ -1,0 +1,25 @@
+{
+  "name": "core-charts-util",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/charts/util/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:util", "mechanism:charts"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/charts/util/ng-package.json",
+        "tsConfig": "libs/core/charts/util/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/charts/util/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

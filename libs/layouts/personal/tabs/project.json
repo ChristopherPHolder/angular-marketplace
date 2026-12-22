@@ -1,0 +1,25 @@
+{
+  "name": "layouts-personal-tabs",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/personal/tabs/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/personal/tabs/ng-package.json",
+        "tsConfig": "libs/layouts/personal/tabs/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/personal/tabs/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

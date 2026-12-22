@@ -1,0 +1,25 @@
+{
+  "name": "design-system-switch",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/design-system/switch/src",
+  "prefix": "ds",
+  "projectType": "library",
+  "tags": ["layer:design-system", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/design-system/switch/ng-package.json",
+        "tsConfig": "libs/design-system/switch/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/design-system/switch/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

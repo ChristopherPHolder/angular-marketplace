@@ -1,0 +1,25 @@
+{
+  "name": "layouts-arrangement-columns",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/arrangement/columns/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/arrangement/columns/ng-package.json",
+        "tsConfig": "libs/layouts/arrangement/columns/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/arrangement/columns/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

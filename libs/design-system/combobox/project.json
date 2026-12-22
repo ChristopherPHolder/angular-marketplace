@@ -1,0 +1,25 @@
+{
+  "name": "design-system-combobox",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/design-system/combobox/src",
+  "prefix": "ds",
+  "projectType": "library",
+  "tags": ["layer:design-system", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/design-system/combobox/ng-package.json",
+        "tsConfig": "libs/design-system/combobox/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/design-system/combobox/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

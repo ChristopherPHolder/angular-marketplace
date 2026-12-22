@@ -1,0 +1,25 @@
+{
+  "name": "core-catalog-util",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/catalog/util/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:util", "mechanism:catalog"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/catalog/util/ng-package.json",
+        "tsConfig": "libs/core/catalog/util/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/catalog/util/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

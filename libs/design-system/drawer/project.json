@@ -1,0 +1,25 @@
+{
+  "name": "design-system-drawer",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/design-system/drawer/src",
+  "prefix": "ds",
+  "projectType": "library",
+  "tags": ["layer:design-system", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/design-system/drawer/ng-package.json",
+        "tsConfig": "libs/design-system/drawer/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/design-system/drawer/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

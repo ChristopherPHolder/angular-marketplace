@@ -1,0 +1,25 @@
+{
+  "name": "interactions-viewing-images",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/interactions/viewing-images/src",
+  "prefix": "interaction",
+  "projectType": "library",
+  "tags": ["layer:core", "type:util"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/interactions/viewing-images/ng-package.json",
+        "tsConfig": "libs/interactions/viewing-images/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/interactions/viewing-images/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

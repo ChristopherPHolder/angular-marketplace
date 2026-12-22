@@ -1,0 +1,6 @@
+{
+  "name": "@marketplace/layouts/personal/timeline",
+  "version": "0.0.1",
+  "sideEffects": false,
+  "private": true
+}

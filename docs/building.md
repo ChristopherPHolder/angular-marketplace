@@ -90,3 +90,10 @@ Follow the [`angular-testing` skill](../.claude/skills/angular-testing/SKILL.md)
 npx nx run-many -t lint test build -p design-system-button,design-system-card
 npx prettier --write libs/design-system/button
 ```
+
+## Several people or agents at once
+
+- Stay in the folders you own. Don't edit `tools/`, the root files or another library to make yours work: say what is missing instead.
+- Commit often, only your own folders, one commit per small group of libraries: `git add libs/x && git commit -m "feat: …" -- libs/x`. If git says the index is locked, wait a second and try again.
+- Run `npm run libraries` before committing, so `package.json` and `project.json` match the code.
+- Never use `git stash`, `git reset`, `git checkout <file>` or `git add -A`: they touch other people's work.

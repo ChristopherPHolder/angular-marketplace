@@ -1,0 +1,25 @@
+{
+  "name": "core-motion-ui",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/motion/ui/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui", "mechanism:motion"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/motion/ui/ng-package.json",
+        "tsConfig": "libs/core/motion/ui/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/motion/ui/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

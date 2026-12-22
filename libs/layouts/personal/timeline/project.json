@@ -1,0 +1,25 @@
+{
+  "name": "layouts-personal-timeline",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/personal/timeline/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/personal/timeline/ng-package.json",
+        "tsConfig": "libs/layouts/personal/timeline/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/personal/timeline/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

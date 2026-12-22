@@ -1,0 +1,25 @@
+{
+  "name": "layouts-arrangement-stack",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/layouts/arrangement/stack/src",
+  "prefix": "layout",
+  "projectType": "library",
+  "tags": ["layer:core", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/layouts/arrangement/stack/ng-package.json",
+        "tsConfig": "libs/layouts/arrangement/stack/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/layouts/arrangement/stack/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

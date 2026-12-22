@@ -1,0 +1,25 @@
+{
+  "name": "core-documents-data-access",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/documents/data-access/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:data-access", "mechanism:documents"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/documents/data-access/ng-package.json",
+        "tsConfig": "libs/core/documents/data-access/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/documents/data-access/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

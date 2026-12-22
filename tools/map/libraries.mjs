@@ -64,6 +64,12 @@ export function planLibraries() {
           if (theirs.includes('ui')) imports.push(core(used, 'ui'));
           imports.push(core(used, 'util'));
         }
+        if (name !== 'localization') {
+          imports.push(
+            core('localization', 'ui'),
+            core('localization', 'util'),
+          );
+        }
       }
       if (library === 'util') {
         imports.push(...uses.map((used) => core(used, 'util')));
@@ -93,7 +99,11 @@ export function planLibraries() {
       `fields/${slug(type)}`,
       'core',
       'ui',
-      [core('catalog', 'util'), core('localization', 'util')],
+      [
+        core('catalog', 'util'),
+        core('localization', 'util'),
+        core('localization', 'ui'),
+      ],
       map.fields.surfaces,
     );
   }
@@ -104,7 +114,12 @@ export function planLibraries() {
         `layouts/${kind}/${slug(option)}`,
         'core',
         'ui',
-        [core('layout', 'util'), core('motion', 'ui')],
+        [
+          core('layout', 'util'),
+          core('configuration', 'util'),
+          core('motion', 'ui'),
+          core('localization', 'ui'),
+        ],
         ['phone', 'desktop', 'skeleton', 'settings'],
       );
     }

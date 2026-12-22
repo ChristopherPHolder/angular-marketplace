@@ -1,0 +1,25 @@
+{
+  "name": "interactions-opening-a-listing",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/interactions/opening-a-listing/src",
+  "prefix": "interaction",
+  "projectType": "library",
+  "tags": ["layer:core", "type:util"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/interactions/opening-a-listing/ng-package.json",
+        "tsConfig": "libs/interactions/opening-a-listing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/interactions/opening-a-listing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

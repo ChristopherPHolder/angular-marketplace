@@ -1,0 +1,25 @@
+{
+  "name": "toolkit-text",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/toolkit/text/src",
+  "prefix": "toolkit",
+  "projectType": "library",
+  "tags": ["layer:toolkit", "type:util"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/toolkit/text/ng-package.json",
+        "tsConfig": "libs/toolkit/text/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/toolkit/text/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

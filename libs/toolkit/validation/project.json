@@ -1,0 +1,25 @@
+{
+  "name": "toolkit-validation",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/toolkit/validation/src",
+  "prefix": "toolkit",
+  "projectType": "library",
+  "tags": ["layer:toolkit", "type:util"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/toolkit/validation/ng-package.json",
+        "tsConfig": "libs/toolkit/validation/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/toolkit/validation/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

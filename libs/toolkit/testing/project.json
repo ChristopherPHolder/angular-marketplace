@@ -1,0 +1,25 @@
+{
+  "name": "toolkit-testing",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/toolkit/testing/src",
+  "prefix": "toolkit",
+  "projectType": "library",
+  "tags": ["layer:toolkit", "type:util"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/toolkit/testing/ng-package.json",
+        "tsConfig": "libs/toolkit/testing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/toolkit/testing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}
