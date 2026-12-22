@@ -78,8 +78,10 @@ describe(NotificationOutlet, () => {
       notifications: TestBed.inject(Notifications),
       user: userEvent.setup({ advanceTimers: vi.advanceTimersByTimeAsync }),
       read: () =>
-        screen
-          .getAllByRole('status')
+        [
+          screen.getByRole('status'),
+          screen.getByRole('region', { name: 'Messages' }),
+        ]
           .map((region) => region.textContent)
           .join(' ')
           .replace(/\s+/g, ' ')

@@ -1,22 +1,45 @@
 <!-- Always there, because screen readers only follow what they already know. -->
-<div class="banners" role="status">
-  @for (banner of banners(); track banner.id) {
-    <core-notification-card
-      class="banner"
-      [notification]="banner"
-      (action)="action.emit($event)"
-      (closed)="close(banner)"
-    />
+<div role="status">
+  @for (one of banners(); track one.id) {
+    <ds-banner
+      [label]="'News' | text"
+      [tone]="bannerTones[one.tone ?? 'neutral']"
+      [closeLabel]="'Close' | text"
+      (openChange)="close(one)"
+    >
+      {{ one.text | text: one.values }}
+      @if (one.action; as action) {
+        <button
+          slot="actions"
+          type="button"
+          class="action"
+          (click)="choose(one, action)"
+        >
+          {{ action.label | text }}
+        </button>
+      }
+    </ds-banner>
   }
 </div>
-<div class="toasts" role="status">
-  @for (toast of toasts(); track toast.id) {
-    <core-notification-card
-      class="toast"
-      [notification]="toast"
-      [closesAfter]="toast.tone === 'danger' ? undefined : toastDuration()"
-      (action)="action.emit($event)"
-      (closed)="close(toast)"
-    />
+<ds-toast-region position="corner" [label]="'Messages' | text">
+  @for (one of toasts(); track one.id) {
+    <ds-toast
+      [tone]="one.tone ?? 'neutral'"
+      [duration]="one.tone === 'danger' ? 0 : toastDuration()"
+      [dismissLabel]="'Close' | text"
+      (dismissed)="close(one)"
+    >
+      {{ one.text | text: one.values }}
+      @if (one.action; as action) {
+        <button
+          slot="action"
+          type="button"
+          class="action"
+          (click)="choose(one, action)"
+        >
+          {{ action.label | text }}
+        </button>
+      }
+    </ds-toast>
   }
-</div>
+</ds-toast-region>

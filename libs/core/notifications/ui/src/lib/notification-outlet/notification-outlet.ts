@@ -1,12 +1,14 @@
 import { Component, computed, inject, input, output } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import {
+  NewNotification,
   Notification,
   Notifications,
 } from '@marketplace/core/notifications/util';
-import {
-  NotificationAction,
-  NotificationCard,
-} from '../notification-card/notification-card';
+import { Banner } from '@marketplace/design-system/banner';
+import { Toast, ToastRegion } from '@marketplace/design-system/toast';
+
+export type NotificationAction = NonNullable<NewNotification['action']>;
 
 /** More at once is a pile nobody reads. The others wait for their turn. */
 const TOASTS_AT_ONCE = 3;
@@ -17,7 +19,7 @@ const TOASTS_AT_ONCE = 3;
  */
 @Component({
   selector: 'core-notification-outlet',
-  imports: [NotificationCard],
+  imports: [Banner, TextPipe, Toast, ToastRegion],
   templateUrl: './notification-outlet.html',
   styleUrl: './notification-outlet.scss',
 })
@@ -38,6 +40,19 @@ export class NotificationOutlet {
       .filter(({ show }) => show === 'toast')
       .slice(0, TOASTS_AT_ONCE),
   );
+
+  /** A strip across the page doesn't have to celebrate. */
+  protected readonly bannerTones = {
+    neutral: 'neutral',
+    success: 'primary',
+    warning: 'warning',
+    danger: 'danger',
+  } as const;
+
+  protected choose(one: Notification, action: NotificationAction): void {
+    this.action.emit(action);
+    this.close(one);
+  }
 
   protected close({ id }: Notification): void {
     this.notifications.dismiss(id);
