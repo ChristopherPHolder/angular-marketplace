@@ -1,40 +1,43 @@
 <div class="list">
   @if (slots()['summary'] || slots()['filters']) {
-  <div class="top">
-    @if (slots()['summary']; as summary) {
-    <section class="summary">
-      <ng-container [ngTemplateOutlet]="summary" />
-    </section>
-    } @if (slots()['filters']; as filters) {
-    <button type="button" [attr.popovertarget]="filtersId">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 7h16M7 12h10M10 17h4" />
-      </svg>
-      {{ 'Filters' | text }}
-    </button>
-    <div
-      popover
-      role="dialog"
-      class="filters"
-      [id]="filtersId"
-      [attr.aria-label]="'Filters' | text"
-    >
-      <ng-container [ngTemplateOutlet]="filters" />
+    <div class="top">
+      @if (slots()['summary']; as summary) {
+        <section class="summary">
+          <ng-container [ngTemplateOutlet]="summary" />
+        </section>
+      }
+      @if (slots()['filters']; as filters) {
+        <button type="button" [attr.popovertarget]="filtersId">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M7 12h10M10 17h4" />
+          </svg>
+          {{ 'Filters' | text }}
+        </button>
+        <div
+          popover
+          role="dialog"
+          class="filters"
+          [id]="filtersId"
+          [attr.aria-label]="'Filters' | text"
+        >
+          <ng-container [ngTemplateOutlet]="filters" />
+        </div>
+      }
     </div>
-    }
-  </div>
-  } @if (slots()['main']; as main) {
-  <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
-  } @if (slots()['footer']; as footer) {
-  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  }
+  @if (slots()['main']; as main) {
+    <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+  @if (slots()['footer']; as footer) {
+    <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
   }
 </div>
 @if (slots()['map']; as map) {
-<section
-  class="map"
-  [style.flex-basis.%]="settings().mapShare"
-  [attr.aria-label]="'Map' | text"
->
-  <ng-container [ngTemplateOutlet]="map" />
-</section>
+  <section
+    class="map"
+    [style.flex-basis.%]="settings().mapShare"
+    [attr.aria-label]="'Map' | text"
+  >
+    <ng-container [ngTemplateOutlet]="map" />
+  </section>
 }

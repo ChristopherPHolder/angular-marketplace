@@ -1,31 +1,28 @@
 <ol [attr.aria-label]="'Progress' | text">
   @for (step of steps(); track $index) {
-  <li
-    [attr.data-status]="step.status"
-    [attr.aria-current]="step.status === 'current' ? 'step' : null"
-  >
-    <span class="label">{{ step.label | text }}</span>
-    @if (step.at) { &ngsp;<time [attr.datetime]="step.at"
-      >{{ step.at | date }}</time
+    <li
+      [attr.data-status]="step.status"
+      [attr.aria-current]="step.status === 'current' ? 'step' : null"
     >
-    }
-  </li>
+      <span class="label">{{ step.label | text }}</span>
+      @if (step.at) {
+        &ngsp;<time [attr.datetime]="step.at">{{ step.at | date }}</time>
+      }
+    </li>
   }
 </ol>
 @if (moves().length) {
-<div class="moves">
-  @for (move of moves(); track move.name) {
-  <button
-    type="button"
-    dsButton
-    [variant]="
-          move.isFinal ? 'danger' : $first ? 'primary' : 'secondary'
-        "
-    [loading]="busyWith() === move.name"
-    (click)="choose(move)"
-  >
-    {{ move.label | text }}
-  </button>
-  }
-</div>
+  <div class="moves">
+    @for (move of moves(); track move.name) {
+      <button
+        type="button"
+        dsButton
+        [variant]="move.isFinal ? 'danger' : $first ? 'primary' : 'secondary'"
+        [loading]="busyWith() === move.name"
+        (click)="choose(move)"
+      >
+        {{ move.label | text }}
+      </button>
+    }
+  </div>
 }

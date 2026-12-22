@@ -16,13 +16,13 @@
   </button>
 </div>
 @if (open()) {
-<div
-  #panel
-  class="panel"
-  role="dialog"
-  tabindex="-1"
-  [attr.aria-label]="openLabel()"
->
-  <ng-content />
-</div>
+  <div
+    #panel
+    class="panel"
+    role="dialog"
+    tabindex="-1"
+    [attr.aria-label]="openLabel()"
+  >
+    <ng-content />
+  </div>
 }

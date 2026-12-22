@@ -1,28 +1,28 @@
 @if (editing()) {
-<input
-  #field
-  dsInput
-  [attr.aria-label]="label()"
-  [invalid]="missing() || invalid()"
-  [(value)]="draft"
-  (keydown.enter)="$event.preventDefault(); save()"
-  (keydown.escape)="cancel($event)"
-/>
-<button type="button" class="action" (click)="save()">
-  <ds-icon name="check" [label]="saveLabel()" />
-</button>
-<button type="button" class="action" (click)="cancel($event)">
-  <ds-icon name="close" [label]="cancelLabel()" />
-</button>
+  <input
+    #field
+    dsInput
+    [attr.aria-label]="label()"
+    [invalid]="missing() || invalid()"
+    [(value)]="draft"
+    (keydown.enter)="$event.preventDefault(); save()"
+    (keydown.escape)="cancel($event)"
+  />
+  <button type="button" class="action" (click)="save()">
+    <ds-icon name="check" [label]="saveLabel()" />
+  </button>
+  <button type="button" class="action" (click)="cancel($event)">
+    <ds-icon name="close" [label]="cancelLabel()" />
+  </button>
 } @else {
-<button
-  #text
-  type="button"
-  class="text"
-  [disabled]="disabled()"
-  (click)="edit()"
->
-  <span [class.placeholder]="!value()">{{ value() || placeholder() }}</span>
-  <ds-icon name="edit" [size]="18" [label]="editLabel()" />
-</button>
+  <button
+    #text
+    type="button"
+    class="text"
+    [disabled]="disabled()"
+    (click)="edit()"
+  >
+    <span [class.placeholder]="!value()">{{ value() || placeholder() }}</span>
+    <ds-icon name="edit" [size]="18" [label]="editLabel()" />
+  </button>
 }

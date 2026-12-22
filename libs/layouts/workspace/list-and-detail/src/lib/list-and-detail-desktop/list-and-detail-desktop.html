@@ -1,38 +1,41 @@
 @if (slots()['toolbar'] || slots()['navigation']) {
-<div class="toolbar">
-  @if (slots()['navigation']) {
-  <button
-    type="button"
-    aria-controls="workspace-menu"
-    [attr.aria-expanded]="menuOpen()"
-    [attr.aria-label]="'Menu' | text"
-    (click)="menuOpen.set(!menuOpen())"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 5h16v14H4zM14 5v14" />
-    </svg>
-  </button>
-  } @if (slots()['toolbar']; as toolbar) {
-  <section class="tools">
-    <ng-container [ngTemplateOutlet]="toolbar" />
-  </section>
-  }
-</div>
+  <div class="toolbar">
+    @if (slots()['navigation']) {
+      <button
+        type="button"
+        aria-controls="workspace-menu"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="'Menu' | text"
+        (click)="menuOpen.set(!menuOpen())"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 5h16v14H4zM14 5v14" />
+        </svg>
+      </button>
+    }
+    @if (slots()['toolbar']; as toolbar) {
+      <section class="tools">
+        <ng-container [ngTemplateOutlet]="toolbar" />
+      </section>
+    }
+  </div>
 }
 <div class="panes">
   @if (slots()['navigation']; as navigation) {
-  <nav
-    id="workspace-menu"
-    [hidden]="!menuOpen()"
-    [attr.aria-label]="'Workspace' | text"
-  >
-    <ng-container [ngTemplateOutlet]="navigation" />
-  </nav>
-  } @if (slots()['main']; as main) {
-  <section class="list"><ng-container [ngTemplateOutlet]="main" /></section>
-  } @if (slots()['detail']; as detail) {
-  <section class="detail" [attr.aria-label]="'Details' | text">
-    <ng-container [ngTemplateOutlet]="detail" />
-  </section>
+    <nav
+      id="workspace-menu"
+      [hidden]="!menuOpen()"
+      [attr.aria-label]="'Workspace' | text"
+    >
+      <ng-container [ngTemplateOutlet]="navigation" />
+    </nav>
+  }
+  @if (slots()['main']; as main) {
+    <section class="list"><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+  @if (slots()['detail']; as detail) {
+    <section class="detail" [attr.aria-label]="'Details' | text">
+      <ng-container [ngTemplateOutlet]="detail" />
+    </section>
   }
 </div>

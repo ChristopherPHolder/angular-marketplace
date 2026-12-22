@@ -1,30 +1,30 @@
 <ul [attr.aria-label]="label()">
   @for (item of items(); track item; let index = $index) {
-  <li [class.lifted]="lifted()?.item === item">
-    <button
-      type="button"
-      [attr.aria-label]="handleLabel()(item)"
-      [attr.aria-pressed]="lifted()?.item === item"
-      [attr.aria-describedby]="help() ? helpId : null"
-      [disabled]="disabled()"
-      (pointerdown)="grab($event, item)"
-      (click)="toggle($event, item)"
-      (keydown.arrowUp)="step($event, -1)"
-      (keydown.arrowDown)="step($event, 1)"
-      (blur)="leave()"
-    >
-      <ds-icon name="drag" />
-    </button>
-    <div class="content">
-      <ng-container
-        [ngTemplateOutlet]="content()"
-        [ngTemplateOutletContext]="{ $implicit: item, index }"
-      />
-    </div>
-  </li>
+    <li [class.lifted]="lifted()?.item === item">
+      <button
+        type="button"
+        [attr.aria-label]="handleLabel()(item)"
+        [attr.aria-pressed]="lifted()?.item === item"
+        [attr.aria-describedby]="help() ? helpId : null"
+        [disabled]="disabled()"
+        (pointerdown)="grab($event, item)"
+        (click)="toggle($event, item)"
+        (keydown.arrowUp)="step($event, -1)"
+        (keydown.arrowDown)="step($event, 1)"
+        (blur)="leave()"
+      >
+        <ds-icon name="drag" />
+      </button>
+      <div class="content">
+        <ng-container
+          [ngTemplateOutlet]="content()"
+          [ngTemplateOutletContext]="{ $implicit: item, index }"
+        />
+      </div>
+    </li>
   }
 </ul>
 <p class="hidden" aria-live="assertive">{{ announcement() }}</p>
 @if (help()) {
-<p class="hidden" [id]="helpId">{{ help() }}</p>
+  <p class="hidden" [id]="helpId">{{ help() }}</p>
 }

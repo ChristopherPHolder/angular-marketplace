@@ -1,36 +1,41 @@
 @if (slots()['summary']; as summary) {
-<section class="summary">
-  <ng-container [ngTemplateOutlet]="summary" />
-</section>
-} @if (slots()['filters']; as filters) {
-<section class="filters" [attr.aria-label]="'Filters' | text">
-  <ng-container [ngTemplateOutlet]="filters" />
-</section>
-} @if (slots()['map'] && slots()['main']) {
-<div class="switch" role="group" [attr.aria-label]="'Show as' | text">
-  <button
-    type="button"
-    [attr.aria-pressed]="view() === 'list'"
-    (click)="view.set('list')"
-  >
-    {{ 'List' | text }}
-  </button>
-  <button
-    type="button"
-    [attr.aria-pressed]="view() === 'map'"
-    (click)="view.set('map')"
-  >
-    {{ 'Map' | text }}
-  </button>
-</div>
-} @if (slots()['main']; as main) {
-<section class="main" [hidden]="slots()['map'] && view() === 'map'">
-  <ng-container [ngTemplateOutlet]="main" />
-</section>
-} @if (slots()['map']; as map) {
-<section class="map" [hidden]="slots()['main'] && view() === 'list'">
-  <ng-container [ngTemplateOutlet]="map" />
-</section>
-} @if (slots()['footer']; as footer) {
-<footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  <section class="summary">
+    <ng-container [ngTemplateOutlet]="summary" />
+  </section>
+}
+@if (slots()['filters']; as filters) {
+  <section class="filters" [attr.aria-label]="'Filters' | text">
+    <ng-container [ngTemplateOutlet]="filters" />
+  </section>
+}
+@if (slots()['map'] && slots()['main']) {
+  <div class="switch" role="group" [attr.aria-label]="'Show as' | text">
+    <button
+      type="button"
+      [attr.aria-pressed]="view() === 'list'"
+      (click)="view.set('list')"
+    >
+      {{ 'List' | text }}
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="view() === 'map'"
+      (click)="view.set('map')"
+    >
+      {{ 'Map' | text }}
+    </button>
+  </div>
+}
+@if (slots()['main']; as main) {
+  <section class="main" [hidden]="slots()['map'] && view() === 'map'">
+    <ng-container [ngTemplateOutlet]="main" />
+  </section>
+}
+@if (slots()['map']; as map) {
+  <section class="map" [hidden]="slots()['main'] && view() === 'list'">
+    <ng-container [ngTemplateOutlet]="map" />
+  </section>
+}
+@if (slots()['footer']; as footer) {
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
 }

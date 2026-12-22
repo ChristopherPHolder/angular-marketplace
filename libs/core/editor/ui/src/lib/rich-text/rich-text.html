@@ -1,62 +1,91 @@
-@for (group of groups(); track $index) { @let line = group.lines[0]; @switch
-(group.kind) { @case ('bullet') {
-<ul>
-  @for (point of group.lines; track $index) {
-  <li>
-    <ng-container
-      *ngTemplateOutlet="words; context: { $implicit: point.text }"
-    />
-  </li>
+@for (group of groups(); track $index) {
+  @let line = group.lines[0];
+  @switch (group.kind) {
+    @case ('bullet') {
+      <ul>
+        @for (point of group.lines; track $index) {
+          <li>
+            <ng-container
+              *ngTemplateOutlet="words; context: { $implicit: point.text }"
+            />
+          </li>
+        }
+      </ul>
+    }
+    @case ('number') {
+      <ol>
+        @for (point of group.lines; track $index) {
+          <li>
+            <ng-container
+              *ngTemplateOutlet="words; context: { $implicit: point.text }"
+            />
+          </li>
+        }
+      </ol>
+    }
+    @case ('quote') {
+      <blockquote>
+        <ng-container
+          *ngTemplateOutlet="words; context: { $implicit: line.text }"
+        />
+      </blockquote>
+    }
+    @case ('picture') {
+      @if (line.picture; as picture) {
+        <core-media-image [picture]="picture" />
+      }
+    }
+    @case ('paragraph') {
+      <p>
+        <ng-container
+          *ngTemplateOutlet="words; context: { $implicit: line.text }"
+        />
+      </p>
+    }
+    @default {
+      @switch (group.level) {
+        @case (2) {
+          <h2>
+            <ng-container
+              *ngTemplateOutlet="words; context: { $implicit: line.text }"
+            />
+          </h2>
+        }
+        @case (3) {
+          <h3>
+            <ng-container
+              *ngTemplateOutlet="words; context: { $implicit: line.text }"
+            />
+          </h3>
+        }
+        @default {
+          <h4>
+            <ng-container
+              *ngTemplateOutlet="words; context: { $implicit: line.text }"
+            />
+          </h4>
+        }
+      }
+    }
   }
-</ul>
-} @case ('number') {
-<ol>
-  @for (point of group.lines; track $index) {
-  <li>
-    <ng-container
-      *ngTemplateOutlet="words; context: { $implicit: point.text }"
-    />
-  </li>
-  }
-</ol>
-} @case ('quote') {
-<blockquote>
-  <ng-container *ngTemplateOutlet="words; context: { $implicit: line.text }" />
-</blockquote>
-} @case ('picture') { @if (line.picture; as picture) {
-<core-media-image [picture]="picture" />
-} } @case ('paragraph') {
-<p>
-  <ng-container *ngTemplateOutlet="words; context: { $implicit: line.text }" />
-</p>
-} @default { @switch (group.level) { @case (2) {
-<h2>
-  <ng-container *ngTemplateOutlet="words; context: { $implicit: line.text }" />
-</h2>
-} @case (3) {
-<h3>
-  <ng-container *ngTemplateOutlet="words; context: { $implicit: line.text }" />
-</h3>
-} @default {
-<h4>
-  <ng-container *ngTemplateOutlet="words; context: { $implicit: line.text }" />
-</h4>
-} } } } }
+}
 
 <ng-template #words let-spans>
-  @for (span of spans; track $index) { @if (span.link) {
-  <a
-    rel="noopener nofollow ugc"
-    [href]="span.link"
-    [class.bold]="span.bold"
-    [class.italic]="span.italic"
-    >{{ span.text }}</a
-  >
-  } @else if (span.bold) {
-  <strong [class.italic]="span.italic">{{ span.text }}</strong>
-  } @else if (span.italic) {
-  <em>{{ span.text }}</em>
-  } @else {
-  <span>{{ span.text }}</span>
-  } }
+  @for (span of spans; track $index) {
+    @if (span.link) {
+      <a
+        rel="noopener nofollow ugc"
+        [href]="span.link"
+        [class.bold]="span.bold"
+        [class.italic]="span.italic"
+        >{{ span.text }}</a
+      >
+    } @else if (span.bold) {
+      <strong [class.italic]="span.italic">{{ span.text }}</strong>
+    } @else if (span.italic) {
+      <em>{{ span.text }}</em>
+    } @else {
+      <span>{{ span.text }}</span>
+    }
+  }
 </ng-template>

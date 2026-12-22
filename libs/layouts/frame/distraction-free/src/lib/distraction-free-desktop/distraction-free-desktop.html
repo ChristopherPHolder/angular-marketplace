@@ -1,44 +1,50 @@
 @if (slots()['header'] || slots()['navigation']) {
-<a
-  class="skip"
-  href="#content"
-  (click)="$event.preventDefault(); content.focus()"
-  >{{ 'Skip to content' | text }}</a
->
-} @if (slots()['header']; as header) {
-<header class="quiet"><ng-container [ngTemplateOutlet]="header" /></header>
-} @if (settings().menu === 'corner') { @if (slots()['navigation']; as
-navigation) {
-<button type="button" [attr.popovertarget]="menuId">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M4 7h16M4 12h16M4 17h10" />
-  </svg>
-  <span>{{ 'Menu' | text }}</span>
-</button>
-<nav
-  #menu
-  popover
-  class="menu"
-  [id]="menuId"
-  [attr.aria-label]="'Main menu' | text"
->
-  <ng-container [ngTemplateOutlet]="navigation" />
-</nav>
-} }
+  <a
+    class="skip"
+    href="#content"
+    (click)="$event.preventDefault(); content.focus()"
+    >{{ 'Skip to content' | text }}</a
+  >
+}
+@if (slots()['header']; as header) {
+  <header class="quiet"><ng-container [ngTemplateOutlet]="header" /></header>
+}
+@if (settings().menu === 'corner') {
+  @if (slots()['navigation']; as navigation) {
+    <button type="button" [attr.popovertarget]="menuId">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h10" />
+      </svg>
+      <span>{{ 'Menu' | text }}</span>
+    </button>
+    <nav
+      #menu
+      popover
+      class="menu"
+      [id]="menuId"
+      [attr.aria-label]="'Main menu' | text"
+    >
+      <ng-container [ngTemplateOutlet]="navigation" />
+    </nav>
+  }
+}
 <main #content id="content" tabindex="-1">
   <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
 </main>
 @if (slots()['aside']; as aside) {
-<aside class="quiet"><ng-container [ngTemplateOutlet]="aside" /></aside>
-} @if ( slots()['footer'] || (slots()['navigation'] && settings().menu ===
-'footer') ) {
-<footer class="quiet">
-  <ng-container [ngTemplateOutlet]="slots()['footer'] ?? null" />
-  @if (settings().menu === 'footer') { @if (slots()['navigation']; as
-  navigation) {
-  <nav [attr.aria-label]="'Main menu' | text">
-    <ng-container [ngTemplateOutlet]="navigation" />
-  </nav>
-  } }
-</footer>
+  <aside class="quiet"><ng-container [ngTemplateOutlet]="aside" /></aside>
+}
+@if (
+  slots()['footer'] || (slots()['navigation'] && settings().menu === 'footer')
+) {
+  <footer class="quiet">
+    <ng-container [ngTemplateOutlet]="slots()['footer'] ?? null" />
+    @if (settings().menu === 'footer') {
+      @if (slots()['navigation']; as navigation) {
+        <nav [attr.aria-label]="'Main menu' | text">
+          <ng-container [ngTemplateOutlet]="navigation" />
+        </nav>
+      }
+    }
+  </footer>
 }

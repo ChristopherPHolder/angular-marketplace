@@ -21,29 +21,29 @@
     />
   </label>
   @for (place of settings().places; track $index; let index = $index) {
-  <fieldset class="place">
-    <legend>{{ 'Widget {number}' | text: { number: index + 1 } }}</legend>
-    @for (part of parts; track part.name) {
-    <label
-      >{{ part.label | text }}
-      <input
-        #field
-        type="number"
-        min="1"
-        [max]="part.most"
-        [value]="place[part.name]"
-        (change)="move(index, part.name, field.valueAsNumber)"
-      />
-    </label>
-    }
-  </fieldset>
+    <fieldset class="place">
+      <legend>{{ 'Widget {number}' | text: { number: index + 1 } }}</legend>
+      @for (part of parts; track part.name) {
+        <label
+          >{{ part.label | text }}
+          <input
+            #field
+            type="number"
+            min="1"
+            [max]="part.most"
+            [value]="place[part.name]"
+            (change)="move(index, part.name, field.valueAsNumber)"
+          />
+        </label>
+      }
+    </fieldset>
   }
   <button type="button" (click)="addPlace()">
     {{ 'Place another widget' | text }}
   </button>
   @if (settings().places.length) {
-  <button type="button" (click)="removePlace()">
-    {{ 'Remove the last place' | text }}
-  </button>
+    <button type="button" (click)="removePlace()">
+      {{ 'Remove the last place' | text }}
+    </button>
   }
 </fieldset>

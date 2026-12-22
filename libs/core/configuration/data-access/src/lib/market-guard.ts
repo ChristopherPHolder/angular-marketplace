@@ -32,7 +32,9 @@ export const marketGuard: CanMatchFn = async (_route, [first]) => {
     const configuration = await loader.load(market);
     // Somebody may have gone to another market while this one was loading.
     if (router.currentNavigation()?.id !== navigation) return false;
-    store.use(configuration);
+    // This runs on every navigation. Using the market again would undo what the
+    // visitor changed since, such as the language.
+    if (store.configuration().market !== market) store.use(configuration);
     return true;
   } catch (error) {
     if (error instanceof ApiError && error.isMissing) return toNotFound(router);

@@ -14,15 +14,15 @@
     [attr.aria-label]="detailLabel()"
   >
     @if (detailOpen()) {
-    <button type="button" class="back" (click)="detailOpen.set(false)">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="m15 5-7 7 7 7" />
-      </svg>
-      {{ backLabel() }}
-    </button>
-    <ng-content />
+      <button type="button" class="back" (click)="detailOpen.set(false)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m15 5-7 7 7 7" />
+        </svg>
+        {{ backLabel() }}
+      </button>
+      <ng-content />
     } @else {
-    <div class="empty"><ng-content select="[slot=empty]" /></div>
+      <div class="empty"><ng-content select="[slot=empty]" /></div>
     }
   </section>
 </div>

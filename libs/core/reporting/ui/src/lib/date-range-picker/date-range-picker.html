@@ -2,9 +2,9 @@
   {{ 'Period' | text }}
   <select (change)="usePreset($event)">
     @for (one of presets; track one) {
-    <option [value]="one" [selected]="one === preset()">
-      {{ names[one] | text }}
-    </option>
+      <option [value]="one" [selected]="one === preset()">
+        {{ names[one] | text }}
+      </option>
     }
     <option value="" [selected]="!preset()">{{ 'Other dates' | text }}</option>
   </select>

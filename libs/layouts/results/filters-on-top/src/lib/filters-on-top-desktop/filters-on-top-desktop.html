@@ -1,33 +1,38 @@
 @if (slots()['summary']; as summary) {
-<section class="summary">
-  <ng-container [ngTemplateOutlet]="summary" />
-</section>
-} @if (slots()['filters'] || slots()['map']) {
-<div class="row">
-  @if (slots()['filters']; as filters) {
-  <section class="filters" [attr.aria-label]="'Filters' | text">
-    <ng-container [ngTemplateOutlet]="filters" />
+  <section class="summary">
+    <ng-container [ngTemplateOutlet]="summary" />
   </section>
-  } @if (slots()['map']) {
-  <button
-    type="button"
-    aria-controls="map"
-    [attr.aria-expanded]="mapOpen()"
-    (click)="mapOpen.set(!mapOpen())"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
-    </svg>
-    {{ (mapOpen() ? 'Hide the map' : 'Show the map') | text }}
-  </button>
-  }
-</div>
-} @if (slots()['map']; as map) {
-<section id="map" class="map" [hidden]="!mapOpen()">
-  <ng-container [ngTemplateOutlet]="map" />
-</section>
-} @if (slots()['main']; as main) {
-<section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
-} @if (slots()['footer']; as footer) {
-<footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+}
+@if (slots()['filters'] || slots()['map']) {
+  <div class="row">
+    @if (slots()['filters']; as filters) {
+      <section class="filters" [attr.aria-label]="'Filters' | text">
+        <ng-container [ngTemplateOutlet]="filters" />
+      </section>
+    }
+    @if (slots()['map']) {
+      <button
+        type="button"
+        aria-controls="map"
+        [attr.aria-expanded]="mapOpen()"
+        (click)="mapOpen.set(!mapOpen())"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
+        </svg>
+        {{ (mapOpen() ? 'Hide the map' : 'Show the map') | text }}
+      </button>
+    }
+  </div>
+}
+@if (slots()['map']; as map) {
+  <section id="map" class="map" [hidden]="!mapOpen()">
+    <ng-container [ngTemplateOutlet]="map" />
+  </section>
+}
+@if (slots()['main']; as main) {
+  <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+}
+@if (slots()['footer']; as footer) {
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
 }

@@ -11,9 +11,9 @@
     <div class="actions"><ng-content select="[slot=actions]" /></div>
     <!-- Last, so the content gets the focus when it opens. -->
     @if (dismissible()) {
-    <button type="button" class="close" (click)="open.set(false)">
-      <ds-icon name="close" [label]="closeLabel()" />
-    </button>
+      <button type="button" class="close" (click)="open.set(false)">
+        <ds-icon name="close" [label]="closeLabel()" />
+      </button>
     }
   </div>
 </dialog>

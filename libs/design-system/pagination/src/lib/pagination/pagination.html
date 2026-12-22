@@ -10,20 +10,20 @@
 
   <ol>
     @for (item of pages(); track $index) {
-    <li>
-      @if (item === 'gap') {
-      <span class="gap" aria-hidden="true">…</span>
-      } @else {
-      <ng-container
-        [ngTemplateOutlet]="step"
-        [ngTemplateOutletContext]="{
+      <li>
+        @if (item === 'gap') {
+          <span class="gap" aria-hidden="true">…</span>
+        } @else {
+          <ng-container
+            [ngTemplateOutlet]="step"
+            [ngTemplateOutletContext]="{
               page: item,
               name: nameOf(item),
               content: number,
             }"
-      />
-      }
-    </li>
+          />
+        }
+      </li>
     }
   </ol>
   <span class="summary">{{ page() }} / {{ pageCount() }}</span>
@@ -40,35 +40,35 @@
 
 <ng-template #step let-target="page" let-name="name" let-content="content">
   @if (href(); as href) {
-  <a
-    class="step"
-    [attr.href]="exists(target) ? href(target) : null"
-    [attr.role]="exists(target) ? null : 'link'"
-    [attr.aria-disabled]="exists(target) ? null : true"
-    [attr.aria-label]="name"
-    [attr.aria-current]="target === page() ? 'page' : null"
-    (click)="go(target, $event)"
-  >
-    <ng-container
-      [ngTemplateOutlet]="content"
-      [ngTemplateOutletContext]="{ $implicit: target }"
-    />
-  </a>
+    <a
+      class="step"
+      [attr.href]="exists(target) ? href(target) : null"
+      [attr.role]="exists(target) ? null : 'link'"
+      [attr.aria-disabled]="exists(target) ? null : true"
+      [attr.aria-label]="name"
+      [attr.aria-current]="target === page() ? 'page' : null"
+      (click)="go(target, $event)"
+    >
+      <ng-container
+        [ngTemplateOutlet]="content"
+        [ngTemplateOutletContext]="{ $implicit: target }"
+      />
+    </a>
   } @else {
-  <!-- Not `disabled`: that would take the focus away on the last page. -->
-  <button
-    type="button"
-    class="step"
-    [attr.aria-disabled]="exists(target) ? null : true"
-    [attr.aria-label]="name"
-    [attr.aria-current]="target === page() ? 'page' : null"
-    (click)="go(target, $event)"
-  >
-    <ng-container
-      [ngTemplateOutlet]="content"
-      [ngTemplateOutletContext]="{ $implicit: target }"
-    />
-  </button>
+    <!-- Not `disabled`: that would take the focus away on the last page. -->
+    <button
+      type="button"
+      class="step"
+      [attr.aria-disabled]="exists(target) ? null : true"
+      [attr.aria-label]="name"
+      [attr.aria-current]="target === page() ? 'page' : null"
+      (click)="go(target, $event)"
+    >
+      <ng-container
+        [ngTemplateOutlet]="content"
+        [ngTemplateOutletContext]="{ $implicit: target }"
+      />
+    </button>
   }
 </ng-template>
 

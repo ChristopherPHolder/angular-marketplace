@@ -1,44 +1,47 @@
 @if (slots()['summary'] || slots()['filters']) {
-<div class="tools">
-  @if (slots()['summary']; as summary) {
-  <section class="summary">
-    <ng-container [ngTemplateOutlet]="summary" />
-  </section>
-  } @if (slots()['filters']; as filters) { @if (settings().filters === 'drawer')
-  {
-  <button type="button" [attr.popovertarget]="filtersId">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 7h16M7 12h10M10 17h4" />
-    </svg>
-    {{ 'Filters' | text }}
-  </button>
-  <div
-    popover
-    role="dialog"
-    class="drawer"
-    [id]="filtersId"
-    [attr.aria-label]="'Filters' | text"
-  >
-    <ng-container [ngTemplateOutlet]="filters" />
+  <div class="tools">
+    @if (slots()['summary']; as summary) {
+      <section class="summary">
+        <ng-container [ngTemplateOutlet]="summary" />
+      </section>
+    }
+    @if (slots()['filters']; as filters) {
+      @if (settings().filters === 'drawer') {
+        <button type="button" [attr.popovertarget]="filtersId">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M7 12h10M10 17h4" />
+          </svg>
+          {{ 'Filters' | text }}
+        </button>
+        <div
+          popover
+          role="dialog"
+          class="drawer"
+          [id]="filtersId"
+          [attr.aria-label]="'Filters' | text"
+        >
+          <ng-container [ngTemplateOutlet]="filters" />
+        </div>
+      } @else {
+        <section class="row" [attr.aria-label]="'Filters' | text">
+          <ng-container [ngTemplateOutlet]="filters" />
+        </section>
+      }
+    }
   </div>
-  } @else {
-  <section class="row" [attr.aria-label]="'Filters' | text">
-    <ng-container [ngTemplateOutlet]="filters" />
-  </section>
-  } }
-</div>
 }
 <div class="body">
   @if (slots()['main']; as main) {
-  <section class="table" tabindex="0" [attr.aria-label]="'Results' | text">
-    <ng-container [ngTemplateOutlet]="main" />
-  </section>
-  } @if (slots()['map']; as map) {
-  <aside [attr.aria-label]="'Map' | text">
-    <ng-container [ngTemplateOutlet]="map" />
-  </aside>
+    <section class="table" tabindex="0" [attr.aria-label]="'Results' | text">
+      <ng-container [ngTemplateOutlet]="main" />
+    </section>
+  }
+  @if (slots()['map']; as map) {
+    <aside [attr.aria-label]="'Map' | text">
+      <ng-container [ngTemplateOutlet]="map" />
+    </aside>
   }
 </div>
 @if (slots()['footer']; as footer) {
-<footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
 }

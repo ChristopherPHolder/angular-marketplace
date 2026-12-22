@@ -1,20 +1,26 @@
 @if (slots()['hero']; as hero) {
-<section class="hero"><ng-container [ngTemplateOutlet]="hero" /></section>
+  <section class="hero"><ng-container [ngTemplateOutlet]="hero" /></section>
 }
 <div
   class="counter"
   [class.with-aside]="slots()['extra'] && settings().extra === 'beside'"
 >
   @if (slots()['main']; as main) {
-  <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
-  } @if (settings().extra === 'beside') { @if (slots()['extra']; as extra) {
-  <aside><ng-container [ngTemplateOutlet]="extra" /></aside>
-  } }
+    <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+  @if (settings().extra === 'beside') {
+    @if (slots()['extra']; as extra) {
+      <aside><ng-container [ngTemplateOutlet]="extra" /></aside>
+    }
+  }
 </div>
-@if (settings().extra === 'below') { @if (slots()['extra']; as extra) {
-<section class="extra" coreReveal="fade">
-  <ng-container [ngTemplateOutlet]="extra" />
-</section>
-} } @if (slots()['footer']; as footer) {
-<footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+@if (settings().extra === 'below') {
+  @if (slots()['extra']; as extra) {
+    <section class="extra" coreReveal="fade">
+      <ng-container [ngTemplateOutlet]="extra" />
+    </section>
+  }
+}
+@if (slots()['footer']; as footer) {
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
 }

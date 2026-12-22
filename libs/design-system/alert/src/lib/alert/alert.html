@@ -5,20 +5,20 @@
   </svg>
   <div class="body">
     @if (heading()) {
-    <strong>{{ heading() }}</strong>
+      <strong>{{ heading() }}</strong>
     }
     <div class="message"><ng-content /></div>
   </div>
   <div class="actions"><ng-content select="[slot=actions]" /></div>
   @if (closeLabel()) {
-  <button
-    type="button"
-    [attr.aria-label]="closeLabel()"
-    (click)="closed.emit()"
-  >
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <path d="m5.5 5.5 9 9m0-9-9 9" />
-    </svg>
-  </button>
+    <button
+      type="button"
+      [attr.aria-label]="closeLabel()"
+      (click)="closed.emit()"
+    >
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="m5.5 5.5 9 9m0-9-9 9" />
+      </svg>
+    </button>
   }
 </div>

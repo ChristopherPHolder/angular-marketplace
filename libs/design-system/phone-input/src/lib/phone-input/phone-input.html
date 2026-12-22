@@ -18,12 +18,12 @@
       (change)="pickCountry(country.value)"
     >
       @for (option of countries(); track option.code) {
-      <option
-        [value]="option.code"
-        [selected]="option.code === selected()?.code"
-      >
-        {{ option.name }} +{{ option.dialCode }}
-      </option>
+        <option
+          [value]="option.code"
+          [selected]="option.code === selected()?.code"
+        >
+          {{ option.name }} +{{ option.dialCode }}
+        </option>
       }
     </select>
   </span>

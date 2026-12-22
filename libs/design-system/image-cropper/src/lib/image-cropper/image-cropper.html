@@ -23,12 +23,12 @@
   ></button>
   <!-- The keyboard needs only one corner, together with moving. -->
   @for (corner of corners; track $index) {
-  <span
-    class="corner"
-    [class.right]="corner.right"
-    [class.bottom]="corner.bottom"
-    (pointerdown)="grab($event, corner)"
-  ></span>
+    <span
+      class="corner"
+      [class.right]="corner.right"
+      [class.bottom]="corner.bottom"
+      (pointerdown)="grab($event, corner)"
+    ></span>
   }
   <button
     type="button"

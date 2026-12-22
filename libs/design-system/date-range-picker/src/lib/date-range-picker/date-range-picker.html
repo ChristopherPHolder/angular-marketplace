@@ -33,24 +33,25 @@
     />
   </div>
   @if (open()) {
-  <ds-calendar
-    [range]="draft()"
-    [min]="earliest()"
-    [max]="latest()"
-    [unavailable]="unavailable()"
-    [language]="language()"
-    [weekStart]="weekStart()"
-    [previousLabel]="previousLabel()"
-    [nextLabel]="nextLabel()"
-    (picked)="pick($event, popup)"
-  />
-  @if (presets().length) {
-  <div class="presets">
-    @for (preset of presets(); track preset.label) {
-    <button type="button" (click)="usePreset(preset, popup)">
-      {{ preset.label }}
-    </button>
+    <ds-calendar
+      [range]="draft()"
+      [min]="earliest()"
+      [max]="latest()"
+      [unavailable]="unavailable()"
+      [language]="language()"
+      [weekStart]="weekStart()"
+      [previousLabel]="previousLabel()"
+      [nextLabel]="nextLabel()"
+      (picked)="pick($event, popup)"
+    />
+    @if (presets().length) {
+      <div class="presets">
+        @for (preset of presets(); track preset.label) {
+          <button type="button" (click)="usePreset(preset, popup)">
+            {{ preset.label }}
+          </button>
+        }
+      </div>
     }
-  </div>
-  } }
+  }
 </ds-picker-popup>

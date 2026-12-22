@@ -1,54 +1,56 @@
 @for (choice of choices(); track choice.hex) {
-<label
-  class="swatch"
-  [style.background]="choice.hex"
-  [style.color]="choice.mark"
-  [title]="choice.label"
->
+  <label
+    class="swatch"
+    [style.background]="choice.hex"
+    [style.color]="choice.mark"
+    [title]="choice.label"
+  >
+    <input
+      type="radio"
+      [name]="groupName"
+      [value]="choice.hex"
+      [checked]="choice.hex === value()"
+      [disabled]="disabled()"
+      [attr.aria-label]="choice.label"
+      (change)="use(choice.hex)"
+    />
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="m5 10.5 3.5 3.5L15 6.5" />
+    </svg>
+  </label>
+}
+@if (customLabel()) {
+  <label
+    class="swatch custom"
+    [class.chosen]="isCustom()"
+    [style.background]="isCustom() ? value() : null"
+    [title]="customLabel()"
+  >
+    <input
+      type="color"
+      [value]="value() || '#000000'"
+      [disabled]="disabled()"
+      [attr.aria-label]="customLabel()"
+      (input)="useFrom($event)"
+    />
+    @if (!isCustom()) {
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M10 5v10M5 10h10" />
+      </svg>
+    }
+  </label>
+}
+@if (codeLabel()) {
   <input
-    type="radio"
-    [name]="groupName"
-    [value]="choice.hex"
-    [checked]="choice.hex === value()"
+    type="text"
+    maxlength="9"
+    spellcheck="false"
+    autocomplete="off"
+    placeholder="#"
+    [value]="code()"
     [disabled]="disabled()"
-    [attr.aria-label]="choice.label"
-    (change)="use(choice.hex)"
+    [attr.aria-label]="codeLabel()"
+    [attr.aria-invalid]="wrong() || null"
+    (change)="useFrom($event)"
   />
-  <svg viewBox="0 0 20 20" aria-hidden="true">
-    <path d="m5 10.5 3.5 3.5L15 6.5" />
-  </svg>
-</label>
-} @if (customLabel()) {
-<label
-  class="swatch custom"
-  [class.chosen]="isCustom()"
-  [style.background]="isCustom() ? value() : null"
-  [title]="customLabel()"
->
-  <input
-    type="color"
-    [value]="value() || '#000000'"
-    [disabled]="disabled()"
-    [attr.aria-label]="customLabel()"
-    (input)="useFrom($event)"
-  />
-  @if (!isCustom()) {
-  <svg viewBox="0 0 20 20" aria-hidden="true">
-    <path d="M10 5v10M5 10h10" />
-  </svg>
-  }
-</label>
-} @if (codeLabel()) {
-<input
-  type="text"
-  maxlength="9"
-  spellcheck="false"
-  autocomplete="off"
-  placeholder="#"
-  [value]="code()"
-  [disabled]="disabled()"
-  [attr.aria-label]="codeLabel()"
-  [attr.aria-invalid]="wrong() || null"
-  (change)="useFrom($event)"
-/>
 }

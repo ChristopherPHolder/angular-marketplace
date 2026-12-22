@@ -1,32 +1,36 @@
 <ol [attr.aria-label]="label()">
   @for (item of items(); track item.step; let index = $index) {
-  <li [class.completed]="item.completed" [class.invalid]="item.step.invalid()">
-    <button
-      type="button"
-      [disabled]="!item.reachable"
-      [attr.aria-current]="item.current ? 'step' : null"
-      [attr.aria-controls]="item.step.id"
-      (click)="goTo(index)"
+    <li
+      [class.completed]="item.completed"
+      [class.invalid]="item.step.invalid()"
     >
-      <span class="marker" aria-hidden="true">
-        @if (item.step.invalid()) {
-        <svg viewBox="0 0 16 16"><path d="M8 4v5M8 12v.01" /></svg>
-        } @else if (item.completed && !item.current) {
-        <svg viewBox="0 0 16 16"><path d="m4 8.5 3 3 5-6" /></svg>
-        } @else { {{ item.number }} }
-      </span>
-      <span class="text">
-        <span class="label">{{ item.step.label() }}</span>
-        @if (item.step.description()) { &ngsp;<span class="description"
-          >{{ item.step.description() }}</span
-        >
-        } @if (item.state) { &ngsp;<span class="visually-hidden"
-          >{{ item.state }}</span
-        >
-        }
-      </span>
-    </button>
-  </li>
+      <button
+        type="button"
+        [disabled]="!item.reachable"
+        [attr.aria-current]="item.current ? 'step' : null"
+        [attr.aria-controls]="item.step.id"
+        (click)="goTo(index)"
+      >
+        <span class="marker" aria-hidden="true">
+          @if (item.step.invalid()) {
+            <svg viewBox="0 0 16 16"><path d="M8 4v5M8 12v.01" /></svg>
+          } @else if (item.completed && !item.current) {
+            <svg viewBox="0 0 16 16"><path d="m4 8.5 3 3 5-6" /></svg>
+          } @else {
+            {{ item.number }}
+          }
+        </span>
+        <span class="text">
+          <span class="label">{{ item.step.label() }}</span>
+          @if (item.step.description()) {
+            &ngsp;<span class="description">{{ item.step.description() }}</span>
+          }
+          @if (item.state) {
+            &ngsp;<span class="visually-hidden">{{ item.state }}</span>
+          }
+        </span>
+      </button>
+    </li>
   }
 </ol>
 <ng-content select="ds-step" />

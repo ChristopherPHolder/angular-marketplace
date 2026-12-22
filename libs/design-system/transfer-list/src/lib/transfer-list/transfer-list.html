@@ -1,51 +1,51 @@
 @if (searchLabel()) {
-<input
-  #field
-  type="search"
-  class="search"
-  [placeholder]="searchLabel()"
-  [attr.aria-label]="searchLabel()"
-  [disabled]="disabled()"
-  (input)="search.set(field.value)"
-/>
+  <input
+    #field
+    type="search"
+    class="search"
+    [placeholder]="searchLabel()"
+    [attr.aria-label]="searchLabel()"
+    [disabled]="disabled()"
+    (input)="search.set(field.value)"
+  />
 }
 <div class="lists" [class.invalid]="invalid()">
   @for (list of lists(); track list.name) {
-  <div
-    class="list"
-    role="group"
-    [class]="list.name"
-    [attr.aria-label]="list.label"
-  >
-    <label class="head">
-      <input
-        type="checkbox"
-        [checked]="list.all"
-        [indeterminate]="list.some"
-        [disabled]="disabled() || !list.usable.length"
-        (change)="toggleAll(list.usable, !list.all)"
-      />
-      <span>{{ list.label }}</span>
-      <span class="count">{{ list.total }}</span>
-    </label>
-    <ul>
-      @for (option of list.shown; track option.value) {
-      <li>
-        <label>
-          <input
-            type="checkbox"
-            [checked]="option.ticked"
-            [disabled]="disabled() || option.disabled"
-            (change)="toggle(option.value)"
-          />
-          <span>{{ option.label }}</span>
-        </label>
-      </li>
-      } @empty {
-      <li class="empty">{{ emptyLabel() }}</li>
-      }
-    </ul>
-  </div>
+    <div
+      class="list"
+      role="group"
+      [class]="list.name"
+      [attr.aria-label]="list.label"
+    >
+      <label class="head">
+        <input
+          type="checkbox"
+          [checked]="list.all"
+          [indeterminate]="list.some"
+          [disabled]="disabled() || !list.usable.length"
+          (change)="toggleAll(list.usable, !list.all)"
+        />
+        <span>{{ list.label }}</span>
+        <span class="count">{{ list.total }}</span>
+      </label>
+      <ul>
+        @for (option of list.shown; track option.value) {
+          <li>
+            <label>
+              <input
+                type="checkbox"
+                [checked]="option.ticked"
+                [disabled]="disabled() || option.disabled"
+                (change)="toggle(option.value)"
+              />
+              <span>{{ option.label }}</span>
+            </label>
+          </li>
+        } @empty {
+          <li class="empty">{{ emptyLabel() }}</li>
+        }
+      </ul>
+    </div>
   }
   <!-- Not really disabled, so the focus stays when a press leaves nothing to move. -->
   <div class="actions">

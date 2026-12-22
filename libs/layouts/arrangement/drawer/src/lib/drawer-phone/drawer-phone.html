@@ -32,9 +32,11 @@
       </button>
     </div>
     <div class="content">
-      @if (dialog.wasOpened()) { @for (item of items(); track item.id) {
-      <ng-container [ngTemplateOutlet]="item.content" />
-      } }
+      @if (dialog.wasOpened()) {
+        @for (item of items(); track item.id) {
+          <ng-container [ngTemplateOutlet]="item.content" />
+        }
+      }
     </div>
   </div>
 </dialog>

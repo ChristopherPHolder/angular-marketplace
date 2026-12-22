@@ -1,39 +1,41 @@
 @for (row of rows(); track row.node.value) {
-<div
-  #row
-  class="row"
-  role="treeitem"
-  [style.--_level]="row.level - 1"
-  [tabindex]="row.node.value === tabStop() ? 0 : -1"
-  [attr.aria-level]="row.level"
-  [attr.aria-posinset]="row.position"
-  [attr.aria-setsize]="row.siblings"
-  [attr.aria-expanded]="row.expanded"
-  [attr.aria-selected]="row.node.value === selected()"
-  (click)="pick(row)"
-  (keydown)="onKey($event, row)"
->
-  @if (row.expanded === undefined) {
-  <span class="toggle"></span>
-  } @else {
-  <!-- The keyboard has the arrow keys, and screen readers `aria-expanded`. -->
-  <button
-    type="button"
-    class="toggle"
-    tabindex="-1"
-    aria-hidden="true"
-    (click)="toggle(row); $event.stopPropagation()"
+  <div
+    #row
+    class="row"
+    role="treeitem"
+    [style.--_level]="row.level - 1"
+    [tabindex]="row.node.value === tabStop() ? 0 : -1"
+    [attr.aria-level]="row.level"
+    [attr.aria-posinset]="row.position"
+    [attr.aria-setsize]="row.siblings"
+    [attr.aria-expanded]="row.expanded"
+    [attr.aria-selected]="row.node.value === selected()"
+    (click)="pick(row)"
+    (keydown)="onKey($event, row)"
   >
-    <svg viewBox="0 0 16 16"><path d="m6 4 4 4-4 4" /></svg>
-  </button>
-  }
-  <span class="label">
-    @if (template(); as template) {
-    <ng-container
-      [ngTemplateOutlet]="template"
-      [ngTemplateOutletContext]="{ $implicit: row.node }"
-    />
-    } @else { {{ row.node.label }} }
-  </span>
-</div>
+    @if (row.expanded === undefined) {
+      <span class="toggle"></span>
+    } @else {
+      <!-- The keyboard has the arrow keys, and screen readers `aria-expanded`. -->
+      <button
+        type="button"
+        class="toggle"
+        tabindex="-1"
+        aria-hidden="true"
+        (click)="toggle(row); $event.stopPropagation()"
+      >
+        <svg viewBox="0 0 16 16"><path d="m6 4 4 4-4 4" /></svg>
+      </button>
+    }
+    <span class="label">
+      @if (template(); as template) {
+        <ng-container
+          [ngTemplateOutlet]="template"
+          [ngTemplateOutletContext]="{ $implicit: row.node }"
+        />
+      } @else {
+        {{ row.node.label }}
+      }
+    </span>
+  </div>
 }

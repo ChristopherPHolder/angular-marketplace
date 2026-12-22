@@ -16,7 +16,7 @@
       (pointercancel)="stop()"
     >
       @if (dismissible()) {
-      <span class="handle"></span>
+        <span class="handle"></span>
       }
       <h2 [id]="headingId">{{ heading() }}</h2>
     </div>
@@ -24,15 +24,15 @@
     <div class="actions"><ng-content select="[slot=actions]" /></div>
     <!-- Last, so the content gets the focus when it opens. -->
     @if (dismissible()) {
-    <button
-      type="button"
-      [attr.aria-label]="closeLabel()"
-      (click)="open.set(false)"
-    >
-      <svg viewBox="0 0 20 20" aria-hidden="true">
-        <path d="m5.5 5.5 9 9m0-9-9 9" />
-      </svg>
-    </button>
+      <button
+        type="button"
+        [attr.aria-label]="closeLabel()"
+        (click)="open.set(false)"
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="m5.5 5.5 9 9m0-9-9 9" />
+        </svg>
+      </button>
     }
   </div>
 </dialog>

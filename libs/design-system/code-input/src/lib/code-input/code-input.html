@@ -1,8 +1,8 @@
 <div class="boxes" aria-hidden="true" [class.disabled]="disabled()">
   @for (box of boxes(); track $index) {
-  <span [class.active]="box.active" [class.invalid]="invalid()"
-    >{{ box.character }}</span
-  >
+    <span [class.active]="box.active" [class.invalid]="invalid()">{{
+      box.character
+    }}</span>
   }
 </div>
 <input

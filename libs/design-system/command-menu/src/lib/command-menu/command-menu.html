@@ -4,65 +4,77 @@
   (dismissed)="open.set(false)"
 >
   @if (open()) {
-  <div class="menu">
-    <div class="search">
-      <svg viewBox="0 0 20 20" aria-hidden="true">
-        <circle cx="9" cy="9" r="5.5" />
-        <path d="m13 13 4 4" />
-      </svg>
-      <input
-        #field
-        type="text"
-        role="combobox"
-        autocomplete="off"
-        spellcheck="false"
-        enterkeyhint="go"
-        aria-expanded="true"
-        aria-autocomplete="list"
-        [value]="search()"
-        [placeholder]="placeholder()"
-        [attr.aria-label]="label()"
-        [attr.aria-controls]="listId"
-        [attr.aria-activedescendant]="active() ? listId + '-' + active() : null"
-        (input)="search.set(field.value)"
-        (keydown)="press($event)"
-      />
-      <button
-        type="button"
-        [attr.aria-label]="closeLabel()"
-        (click)="open.set(false)"
-      >
+    <div class="menu">
+      <div class="search">
         <svg viewBox="0 0 20 20" aria-hidden="true">
-          <path d="m5.5 5.5 9 9m0-9-9 9" />
+          <circle cx="9" cy="9" r="5.5" />
+          <path d="m13 13 4 4" />
         </svg>
-      </button>
-    </div>
-    <div class="list" role="listbox" [id]="listId" [attr.aria-label]="label()">
-      @for (group of groups(); track group.name) {
-      <div role="group" [attr.aria-label]="group.name || null">
-        @if (group.name) {
-        <div class="name" aria-hidden="true">{{ group.name }}</div>
-        } @for (command of group.commands; track command.id) {
-        <!-- The keyboard is dealt with in the field. -->
-        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
-        <div
-          role="option"
-          class="command"
-          [id]="listId + '-' + command.id"
-          [attr.aria-selected]="command.id === active()"
-          (pointermove)="active.set(command.id)"
-          (click)="run(command)"
+        <input
+          #field
+          type="text"
+          role="combobox"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="go"
+          aria-expanded="true"
+          aria-autocomplete="list"
+          [value]="search()"
+          [placeholder]="placeholder()"
+          [attr.aria-label]="label()"
+          [attr.aria-controls]="listId"
+          [attr.aria-activedescendant]="
+            active() ? listId + '-' + active() : null
+          "
+          (input)="search.set(field.value)"
+          (keydown)="press($event)"
+        />
+        <button
+          type="button"
+          [attr.aria-label]="closeLabel()"
+          (click)="open.set(false)"
         >
-          <span>{{ command.label }}</span>
-          @if (command.shortcut) {
-          <kbd>{{ command.shortcut }}</kbd>
-          }
-        </div>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m5.5 5.5 9 9m0-9-9 9" />
+          </svg>
+        </button>
+      </div>
+      <div
+        class="list"
+        role="listbox"
+        [id]="listId"
+        [attr.aria-label]="label()"
+      >
+        @for (group of groups(); track group.name) {
+          <div role="group" [attr.aria-label]="group.name || null">
+            @if (group.name) {
+              <div class="name" aria-hidden="true">{{ group.name }}</div>
+            }
+            @for (command of group.commands; track command.id) {
+              <!-- The keyboard is dealt with in the field. -->
+              <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+              <div
+                role="option"
+                class="command"
+                [id]="listId + '-' + command.id"
+                [attr.aria-selected]="command.id === active()"
+                (pointermove)="active.set(command.id)"
+                (click)="run(command)"
+              >
+                <span>{{ command.label }}</span>
+                @if (command.shortcut) {
+                  <kbd>{{ command.shortcut }}</kbd>
+                }
+              </div>
+            }
+          </div>
         }
       </div>
-      }
+      <p role="status">
+        @if (!groups().length) {
+          {{ emptyLabel() }}
+        }
+      </p>
     </div>
-    <p role="status">@if (!groups().length) { {{ emptyLabel() }} }</p>
-  </div>
   }
 </dialog>

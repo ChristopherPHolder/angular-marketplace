@@ -1,9 +1,9 @@
 <span class="picture">
   @if (preview(); as url) {
-  <!-- Browsers can't draw every kind of picture, such as HEIC. -->
-  <img [src]="url" alt="" (error)="preview.set(null)" />
+    <!-- Browsers can't draw every kind of picture, such as HEIC. -->
+    <img [src]="url" alt="" (error)="preview.set(null)" />
   } @else {
-  <ds-icon [name]="icon()" />
+    <ds-icon [name]="icon()" />
   }
 </span>
 <span class="name">{{ file().name }}</span>

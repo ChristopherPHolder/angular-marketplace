@@ -20,17 +20,17 @@
   />
 </label>
 @if (value().length) {
-<ul>
-  @for (file of value(); track file) {
-  <li>
-    <ds-picked-file
-      [file]="file"
-      [language]="language()"
-      [removeLabel]="removeLabel()(file)"
-      [disabled]="disabled()"
-      (removed)="remove(file)"
-    />
-  </li>
-  }
-</ul>
+  <ul>
+    @for (file of value(); track file) {
+      <li>
+        <ds-picked-file
+          [file]="file"
+          [language]="language()"
+          [removeLabel]="removeLabel()(file)"
+          [disabled]="disabled()"
+          (removed)="remove(file)"
+        />
+      </li>
+    }
+  </ul>
 }

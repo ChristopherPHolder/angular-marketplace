@@ -1,24 +1,31 @@
 @if (slots()['media']; as media) {
-<section class="media"><ng-container [ngTemplateOutlet]="media" /></section>
+  <section class="media"><ng-container [ngTemplateOutlet]="media" /></section>
 }
 <div class="text">
   @if (slots()['summary']; as summary) {
-  <section><ng-container [ngTemplateOutlet]="summary" /></section>
-  } @if (settings().actions === 'inline') { @if (slots()['actions']; as actions)
-  {
-  <section><ng-container [ngTemplateOutlet]="actions" /></section>
-  } } @if (slots()['main']; as main) {
-  <section><ng-container [ngTemplateOutlet]="main" /></section>
-  } @if (slots()['side']; as side) {
-  <section class="side"><ng-container [ngTemplateOutlet]="side" /></section>
+    <section><ng-container [ngTemplateOutlet]="summary" /></section>
+  }
+  @if (settings().actions === 'inline') {
+    @if (slots()['actions']; as actions) {
+      <section><ng-container [ngTemplateOutlet]="actions" /></section>
+    }
+  }
+  @if (slots()['main']; as main) {
+    <section><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+  @if (slots()['side']; as side) {
+    <section class="side"><ng-container [ngTemplateOutlet]="side" /></section>
   }
 </div>
 @if (slots()['related']; as related) {
-<section class="related">
-  <ng-container [ngTemplateOutlet]="related" />
-</section>
-} @if (settings().actions === 'bar') { @if (slots()['actions']; as actions) {
-<div class="bar" role="group" [attr.aria-label]="'Actions' | text">
-  <ng-container [ngTemplateOutlet]="actions" />
-</div>
-} }
+  <section class="related">
+    <ng-container [ngTemplateOutlet]="related" />
+  </section>
+}
+@if (settings().actions === 'bar') {
+  @if (slots()['actions']; as actions) {
+    <div class="bar" role="group" [attr.aria-label]="'Actions' | text">
+      <ng-container [ngTemplateOutlet]="actions" />
+    </div>
+  }
+}

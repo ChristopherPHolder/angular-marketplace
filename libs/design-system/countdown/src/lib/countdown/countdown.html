@@ -1,12 +1,12 @@
 @if (over()) {
-<ng-content />
+  <ng-content />
 } @else {
-<div class="parts" role="timer" [attr.aria-label]="label() || null">
-  @for (part of parts(); track part.name) {
-  <span class="part">
-    <span class="amount">{{ part.amount }}</span>
-    <span class="label">{{ part.label }}</span>
-  </span>
-  }
-</div>
+  <div class="parts" role="timer" [attr.aria-label]="label() || null">
+    @for (part of parts(); track part.name) {
+      <span class="part">
+        <span class="amount">{{ part.amount }}</span>
+        <span class="label">{{ part.label }}</span>
+      </span>
+    }
+  </div>
 }

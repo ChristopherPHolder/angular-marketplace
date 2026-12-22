@@ -1,21 +1,25 @@
 @if (slots()['header']; as header) {
-<section class="header"><ng-container [ngTemplateOutlet]="header" /></section>
-} @if (settings().tabsAt === 'top') { @if (slots()['navigation']; as navigation)
-{
-<nav [attr.aria-label]="'Your account' | text">
-  <ng-container [ngTemplateOutlet]="navigation" />
-</nav>
-} }
+  <section class="header"><ng-container [ngTemplateOutlet]="header" /></section>
+}
+@if (settings().tabsAt === 'top') {
+  @if (slots()['navigation']; as navigation) {
+    <nav [attr.aria-label]="'Your account' | text">
+      <ng-container [ngTemplateOutlet]="navigation" />
+    </nav>
+  }
+}
 <div class="page">
   @if (slots()['main']; as main) {
-  <section><ng-container [ngTemplateOutlet]="main" /></section>
-  } @if (slots()['side']; as side) {
-  <aside><ng-container [ngTemplateOutlet]="side" /></aside>
+    <section><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+  @if (slots()['side']; as side) {
+    <aside><ng-container [ngTemplateOutlet]="side" /></aside>
   }
 </div>
-@if (settings().tabsAt === 'bottom') { @if (slots()['navigation']; as
-navigation) {
-<nav [attr.aria-label]="'Your account' | text">
-  <ng-container [ngTemplateOutlet]="navigation" />
-</nav>
-} }
+@if (settings().tabsAt === 'bottom') {
+  @if (slots()['navigation']; as navigation) {
+    <nav [attr.aria-label]="'Your account' | text">
+      <ng-container [ngTemplateOutlet]="navigation" />
+    </nav>
+  }
+}

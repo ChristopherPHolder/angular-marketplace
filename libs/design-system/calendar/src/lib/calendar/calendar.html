@@ -21,38 +21,39 @@
   <thead>
     <tr>
       @for (weekday of weekdays(); track $index) {
-      <th scope="col" [abbr]="weekday.long">{{ weekday.short }}</th>
+        <th scope="col" [abbr]="weekday.long">{{ weekday.short }}</th>
       }
     </tr>
   </thead>
   <tbody>
     @for (week of weeks(); track week[0].day) {
-    <tr>
-      @for (cell of week; track cell.day) {
-      <td
-        role="gridcell"
-        [attr.aria-selected]="cell.selected"
-        [class.between]="cell.between"
-        [class.from]="cell.from"
-        [class.to]="cell.to"
-      >
-        <button
-          type="button"
-          [class.outside]="cell.outside"
-          [tabindex]="cell.day === current() ? 0 : -1"
-          [attr.aria-label]="cell.name"
-          [attr.aria-current]="cell.day === today() ? 'date' : null"
-          [attr.aria-disabled]="cell.available ? null : true"
-          (click)="pick(cell.day)"
-          (keydown)="move($event)"
-        >
-          {{ cell.number }} @if (cell.note) {
-          <small>{{ cell.note }}</small>
-          }
-        </button>
-      </td>
-      }
-    </tr>
+      <tr>
+        @for (cell of week; track cell.day) {
+          <td
+            role="gridcell"
+            [attr.aria-selected]="cell.selected"
+            [class.between]="cell.between"
+            [class.from]="cell.from"
+            [class.to]="cell.to"
+          >
+            <button
+              type="button"
+              [class.outside]="cell.outside"
+              [tabindex]="cell.day === current() ? 0 : -1"
+              [attr.aria-label]="cell.name"
+              [attr.aria-current]="cell.day === today() ? 'date' : null"
+              [attr.aria-disabled]="cell.available ? null : true"
+              (click)="pick(cell.day)"
+              (keydown)="move($event)"
+            >
+              {{ cell.number }}
+              @if (cell.note) {
+                <small>{{ cell.note }}</small>
+              }
+            </button>
+          </td>
+        }
+      </tr>
     }
   </tbody>
 </table>

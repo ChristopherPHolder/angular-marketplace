@@ -1,14 +1,17 @@
 @if (slots()['header']; as header) {
-<section class="header"><ng-container [ngTemplateOutlet]="header" /></section>
-} @if (slots()['navigation']; as navigation) {
-<details [open]="settings().menuOpen">
-  <summary>{{ 'Your account' | text }}</summary>
-  <nav [attr.aria-label]="'Your account' | text">
-    <ng-container [ngTemplateOutlet]="navigation" />
-  </nav>
-</details>
-} @if (slots()['main']; as main) {
-<section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
-} @if (slots()['side']; as side) {
-<aside><ng-container [ngTemplateOutlet]="side" /></aside>
+  <section class="header"><ng-container [ngTemplateOutlet]="header" /></section>
+}
+@if (slots()['navigation']; as navigation) {
+  <details [open]="settings().menuOpen">
+    <summary>{{ 'Your account' | text }}</summary>
+    <nav [attr.aria-label]="'Your account' | text">
+      <ng-container [ngTemplateOutlet]="navigation" />
+    </nav>
+  </details>
+}
+@if (slots()['main']; as main) {
+  <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+}
+@if (slots()['side']; as side) {
+  <aside><ng-container [ngTemplateOutlet]="side" /></aside>
 }

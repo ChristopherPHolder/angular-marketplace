@@ -15,39 +15,40 @@
   (ended)="finished.emit()"
 >
   @for (track of captions(); track track.src) {
-  <track
-    kind="captions"
-    [src]="track.src"
-    [srclang]="track.language"
-    [label]="track.label"
-    [default]="$first"
-  />
+    <track
+      kind="captions"
+      [src]="track.src"
+      [srclang]="track.language"
+      [label]="track.label"
+      [default]="$first"
+    />
   }
 </video>
 @if (!started()) {
-<button
-  type="button"
-  class="start"
-  [attr.aria-label]="playLabel() + ': ' + label()"
-  (click)="play()"
->
-  <span>
+  <button
+    type="button"
+    class="start"
+    [attr.aria-label]="playLabel() + ': ' + label()"
+    (click)="play()"
+  >
+    <span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m8 5 11 7-11 7z" />
+      </svg>
+    </span>
+  </button>
+}
+@if (started() && ambient()) {
+  <button
+    type="button"
+    class="toggle"
+    [attr.aria-label]="playing() ? pauseLabel() : playLabel()"
+    (click)="toggle()"
+  >
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="m8 5 11 7-11 7z" />
+      <path
+        [attr.d]="playing() ? 'M8 6h2v12H8zM14 6h2v12h-2z' : 'm8 5 11 7-11 7z'"
+      />
     </svg>
-  </span>
-</button>
-} @if (started() && ambient()) {
-<button
-  type="button"
-  class="toggle"
-  [attr.aria-label]="playing() ? pauseLabel() : playLabel()"
-  (click)="toggle()"
->
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path
-      [attr.d]="playing() ? 'M8 6h2v12H8zM14 6h2v12h-2z' : 'm8 5 11 7-11 7z'"
-    />
-  </svg>
-</button>
+  </button>
 }

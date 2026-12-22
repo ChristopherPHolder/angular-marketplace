@@ -1,43 +1,43 @@
 @for (column of columns(); track column.id) {
-<section [attr.aria-labelledby]="id + column.id">
-  <h3 [id]="id + column.id">
-    {{ column.label }} <span class="count">{{ column.cards.length }}</span>
-  </h3>
-  <ul>
-    @for (card of column.cards; track card) {
-    <li [class.lifted]="lifted()?.card === card">
-      <div class="content">
-        <ng-container
-          [ngTemplateOutlet]="content()"
-          [ngTemplateOutletContext]="{ $implicit: card }"
-        />
-      </div>
-      <button
-        type="button"
-        class="handle"
-        [attr.aria-label]="handleLabel()(card)"
-        [attr.aria-pressed]="lifted()?.card === card"
-        [attr.aria-describedby]="help() ? id : null"
-        [disabled]="disabled()"
-        (pointerdown)="grab($event, card)"
-        (click)="toggle($event, card)"
-        (keydown.arrowLeft)="step($event, -1, 0)"
-        (keydown.arrowRight)="step($event, 1, 0)"
-        (keydown.arrowUp)="step($event, 0, -1)"
-        (keydown.arrowDown)="step($event, 0, 1)"
-        (blur)="leave()"
-      >
-        <ds-icon name="drag" />
-      </button>
-    </li>
+  <section [attr.aria-labelledby]="id + column.id">
+    <h3 [id]="id + column.id">
+      {{ column.label }} <span class="count">{{ column.cards.length }}</span>
+    </h3>
+    <ul>
+      @for (card of column.cards; track card) {
+        <li [class.lifted]="lifted()?.card === card">
+          <div class="content">
+            <ng-container
+              [ngTemplateOutlet]="content()"
+              [ngTemplateOutletContext]="{ $implicit: card }"
+            />
+          </div>
+          <button
+            type="button"
+            class="handle"
+            [attr.aria-label]="handleLabel()(card)"
+            [attr.aria-pressed]="lifted()?.card === card"
+            [attr.aria-describedby]="help() ? id : null"
+            [disabled]="disabled()"
+            (pointerdown)="grab($event, card)"
+            (click)="toggle($event, card)"
+            (keydown.arrowLeft)="step($event, -1, 0)"
+            (keydown.arrowRight)="step($event, 1, 0)"
+            (keydown.arrowUp)="step($event, 0, -1)"
+            (keydown.arrowDown)="step($event, 0, 1)"
+            (blur)="leave()"
+          >
+            <ds-icon name="drag" />
+          </button>
+        </li>
+      }
+    </ul>
+    @if (!column.cards.length) {
+      <p class="empty">{{ emptyText() }}</p>
     }
-  </ul>
-  @if (!column.cards.length) {
-  <p class="empty">{{ emptyText() }}</p>
-  }
-</section>
+  </section>
 }
 <p class="hidden" aria-live="assertive">{{ announcement() }}</p>
 @if (help()) {
-<p class="hidden" [id]="id">{{ help() }}</p>
+  <p class="hidden" [id]="id">{{ help() }}</p>
 }

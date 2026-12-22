@@ -18,12 +18,12 @@
         <td class="number">{{ one.opening | money }}</td>
       </tr>
       @for (entry of entries(); track $index) {
-      <tr>
-        <td>{{ entry.date | date }}</td>
-        <td>{{ entry.label }}</td>
-        <td class="number">{{ entry.amount | money }}</td>
-        <td class="number">{{ entry.balance | money }}</td>
-      </tr>
+        <tr>
+          <td>{{ entry.date | date }}</td>
+          <td>{{ entry.label }}</td>
+          <td class="number">{{ entry.amount | money }}</td>
+          <td class="number">{{ entry.balance | money }}</td>
+        </tr>
       }
     </tbody>
     <tfoot>
@@ -37,6 +37,6 @@
     </tfoot>
   </table>
   @if (one.note) {
-  <p>{{ one.note }}</p>
+    <p>{{ one.note }}</p>
   }
 </core-document-page>

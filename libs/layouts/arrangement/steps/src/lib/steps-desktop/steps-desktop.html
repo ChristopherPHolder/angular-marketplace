@@ -2,46 +2,48 @@
   <nav [attr.aria-label]="'Steps' | text">
     <ol [class.plain]="!settings().numbered">
       @for (item of items(); track item.id; let index = $index) {
-      <li [class.done]="progress.isDone(index)">
-        <button
-          type="button"
-          [attr.aria-current]="index === progress.current() ? 'step' : null"
-          [disabled]="!progress.canOpen(index)"
-          (click)="go(index)"
-        >
-          <span class="number" aria-hidden="true"></span>
-          {{ item.label }} @if (progress.isDone(index)) {
-          <span class="unseen">{{ 'Done' | text }}</span>
-          }
-        </button>
-      </li>
+        <li [class.done]="progress.isDone(index)">
+          <button
+            type="button"
+            [attr.aria-current]="index === progress.current() ? 'step' : null"
+            [disabled]="!progress.canOpen(index)"
+            (click)="go(index)"
+          >
+            <span class="number" aria-hidden="true"></span>
+            {{ item.label }}
+            @if (progress.isDone(index)) {
+              <span class="unseen">{{ 'Done' | text }}</span>
+            }
+          </button>
+        </li>
       }
     </ol>
   </nav>
   <div class="step">
     @for (item of items(); track item.id; let index = $index) {
-    <section [hidden]="index !== progress.current()">
-      <div
-        #heading
-        class="heading"
-        role="heading"
-        tabindex="-1"
-        [attr.aria-level]="settings().headingLevel"
-      >
-        {{ item.label }}
-      </div>
-      <ng-container [ngTemplateOutlet]="item.content" />
-    </section>
+      <section [hidden]="index !== progress.current()">
+        <div
+          #heading
+          class="heading"
+          role="heading"
+          tabindex="-1"
+          [attr.aria-level]="settings().headingLevel"
+        >
+          {{ item.label }}
+        </div>
+        <ng-container [ngTemplateOutlet]="item.content" />
+      </section>
     }
     <div class="buttons">
       @if (!progress.isFirst()) {
-      <button type="button" (click)="go(progress.current() - 1)">
-        {{ 'Back' | text }}
-      </button>
-      } @if (!progress.isLast()) {
-      <button type="button" class="next" (click)="go(progress.current() + 1)">
-        {{ 'Next' | text }}
-      </button>
+        <button type="button" (click)="go(progress.current() - 1)">
+          {{ 'Back' | text }}
+        </button>
+      }
+      @if (!progress.isLast()) {
+        <button type="button" class="next" (click)="go(progress.current() + 1)">
+          {{ 'Next' | text }}
+        </button>
       }
     </div>
   </div>

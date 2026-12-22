@@ -1,42 +1,46 @@
 @if (slots()['header'] || slots()['navigation']) {
-<a
-  class="skip"
-  href="#content"
-  (click)="$event.preventDefault(); content.focus()"
-  >{{ 'Skip to content' | text }}</a
->
-} @if (slots()['header'] || slots()['navigation']) {
-<header class="bar" [class.sticky]="settings().stickyHeader">
-  @if (slots()['navigation']) {
-  <button
-    type="button"
-    [attr.popovertarget]="menuId"
-    [attr.aria-label]="'Menu' | text"
+  <a
+    class="skip"
+    href="#content"
+    (click)="$event.preventDefault(); content.focus()"
+    >{{ 'Skip to content' | text }}</a
   >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 7h16M4 12h16M4 17h10" />
-    </svg>
-  </button>
-  } @if (slots()['header']; as header) {
-  <div class="brand"><ng-container [ngTemplateOutlet]="header" /></div>
-  }
-</header>
-} @if (slots()['navigation']; as navigation) {
-<nav
-  #menu
-  popover
-  class="menu"
-  [id]="menuId"
-  [attr.aria-label]="'Main menu' | text"
->
-  <ng-container [ngTemplateOutlet]="navigation" />
-</nav>
+}
+@if (slots()['header'] || slots()['navigation']) {
+  <header class="bar" [class.sticky]="settings().stickyHeader">
+    @if (slots()['navigation']) {
+      <button
+        type="button"
+        [attr.popovertarget]="menuId"
+        [attr.aria-label]="'Menu' | text"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h10" />
+        </svg>
+      </button>
+    }
+    @if (slots()['header']; as header) {
+      <div class="brand"><ng-container [ngTemplateOutlet]="header" /></div>
+    }
+  </header>
+}
+@if (slots()['navigation']; as navigation) {
+  <nav
+    #menu
+    popover
+    class="menu"
+    [id]="menuId"
+    [attr.aria-label]="'Main menu' | text"
+  >
+    <ng-container [ngTemplateOutlet]="navigation" />
+  </nav>
 }
 <main #content id="content" tabindex="-1">
   <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
 </main>
 @if (slots()['aside']; as aside) {
-<aside><ng-container [ngTemplateOutlet]="aside" /></aside>
-} @if (slots()['footer']; as footer) {
-<footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  <aside><ng-container [ngTemplateOutlet]="aside" /></aside>
+}
+@if (slots()['footer']; as footer) {
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
 }

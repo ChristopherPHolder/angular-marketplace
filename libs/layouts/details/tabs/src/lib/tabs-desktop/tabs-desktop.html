@@ -1,58 +1,61 @@
 @if (slots()['media'] || slots()['summary'] || slots()['actions']) {
-<div class="top">
-  @if (slots()['media']; as media) {
-  <section class="media">
-    <ng-container [ngTemplateOutlet]="media" />
-  </section>
-  } @if (slots()['summary'] || slots()['actions']) {
-  <div class="buy">
-    @if (slots()['summary']; as summary) {
-    <section><ng-container [ngTemplateOutlet]="summary" /></section>
-    } @if (slots()['actions']; as actions) {
-    <div role="group" [attr.aria-label]="'Actions' | text">
-      <ng-container [ngTemplateOutlet]="actions" />
-    </div>
+  <div class="top">
+    @if (slots()['media']; as media) {
+      <section class="media">
+        <ng-container [ngTemplateOutlet]="media" />
+      </section>
+    }
+    @if (slots()['summary'] || slots()['actions']) {
+      <div class="buy">
+        @if (slots()['summary']; as summary) {
+          <section><ng-container [ngTemplateOutlet]="summary" /></section>
+        }
+        @if (slots()['actions']; as actions) {
+          <div role="group" [attr.aria-label]="'Actions' | text">
+            <ng-container [ngTemplateOutlet]="actions" />
+          </div>
+        }
+      </div>
     }
   </div>
-  }
-</div>
 }
 <div class="tabs">
   @if (tabs().length > 1) {
-  <div
-    role="tablist"
-    [attr.aria-label]="'About this' | text"
-    [attr.aria-orientation]="
+    <div
+      role="tablist"
+      [attr.aria-label]="'About this' | text"
+      [attr.aria-orientation]="
         settings().list === 'beside' ? 'vertical' : 'horizontal'
       "
-  >
-    @for (tab of tabs(); track tab.slot) {
-    <button
-      #tabButton
-      type="button"
-      role="tab"
-      [id]="id + tab.slot"
-      [attr.aria-controls]="id + tab.slot + '-panel'"
-      [attr.aria-selected]="tab.slot === open()"
-      [tabindex]="tab.slot === open() ? 0 : -1"
-      (click)="chosen.set(tab.slot)"
-      (keydown.arrowright)="move(1)"
-      (keydown.arrowleft)="move(-1)"
-      (keydown.arrowdown)="move(1)"
-      (keydown.arrowup)="move(-1)"
     >
-      {{ tab.label | text }}
-    </button>
-    }
-  </div>
-  } @for (tab of tabs(); track tab.slot) {
-  <div
-    role="tabpanel"
-    [id]="id + tab.slot + '-panel'"
-    [attr.aria-labelledby]="tabs().length > 1 ? id + tab.slot : null"
-    [hidden]="tab.slot !== open()"
-  >
-    <ng-container [ngTemplateOutlet]="slots()[tab.slot] ?? null" />
-  </div>
+      @for (tab of tabs(); track tab.slot) {
+        <button
+          #tabButton
+          type="button"
+          role="tab"
+          [id]="id + tab.slot"
+          [attr.aria-controls]="id + tab.slot + '-panel'"
+          [attr.aria-selected]="tab.slot === open()"
+          [tabindex]="tab.slot === open() ? 0 : -1"
+          (click)="chosen.set(tab.slot)"
+          (keydown.arrowright)="move(1)"
+          (keydown.arrowleft)="move(-1)"
+          (keydown.arrowdown)="move(1)"
+          (keydown.arrowup)="move(-1)"
+        >
+          {{ tab.label | text }}
+        </button>
+      }
+    </div>
+  }
+  @for (tab of tabs(); track tab.slot) {
+    <div
+      role="tabpanel"
+      [id]="id + tab.slot + '-panel'"
+      [attr.aria-labelledby]="tabs().length > 1 ? id + tab.slot : null"
+      [hidden]="tab.slot !== open()"
+    >
+      <ng-container [ngTemplateOutlet]="slots()[tab.slot] ?? null" />
+    </div>
   }
 </div>

@@ -1,102 +1,108 @@
 @if (selected().size) {
-<div class="bulk" role="status">
-  {{ '{count} selected' | text: { count: selected().size } }}
-  <ng-content select="[coreBulkActions]" />
-</div>
-} @if (sortable().length) {
-<label class="card-sort">
-  {{ 'Sort by' | text }}
-  <select (change)="choose($event)">
-    <option value="">{{ 'Usual order' | text }}</option>
-    @for (column of sortable(); track column.key) { @let direction =
-    directionOf(column.key);
-    <option
-      [value]="column.key + ' ascending'"
-      [selected]="direction === 'ascending'"
-    >
-      {{ column.label | text }} ↑
-    </option>
-    <option
-      [value]="column.key + ' descending'"
-      [selected]="direction === 'descending'"
-    >
-      {{ column.label | text }} ↓
-    </option>
-    }
-  </select>
-</label>
+  <div class="bulk" role="status">
+    {{ '{count} selected' | text: { count: selected().size } }}
+    <ng-content select="[coreBulkActions]" />
+  </div>
+}
+@if (sortable().length) {
+  <label class="card-sort">
+    {{ 'Sort by' | text }}
+    <select (change)="choose($event)">
+      <option value="">{{ 'Usual order' | text }}</option>
+      @for (column of sortable(); track column.key) {
+        @let direction = directionOf(column.key);
+        <option
+          [value]="column.key + ' ascending'"
+          [selected]="direction === 'ascending'"
+        >
+          {{ column.label | text }} ↑
+        </option>
+        <option
+          [value]="column.key + ' descending'"
+          [selected]="direction === 'descending'"
+        >
+          {{ column.label | text }} ↓
+        </option>
+      }
+    </select>
+  </label>
 }
 <!-- The roles are written out, because cards change how the table is laid out. -->
 <table role="table" [attr.aria-label]="label()" [attr.aria-busy]="busy()">
   <thead role="rowgroup">
     <tr role="row">
       @if (selectable()) {
-      <th role="columnheader" scope="col" class="check">
-        <label>
-          <input
-            type="checkbox"
-            [attr.aria-label]="'Select all' | text"
-            [checked]="state() === 'all'"
-            [indeterminate]="state() === 'some'"
-            (change)="toggleAll()"
-          />
-        </label>
-      </th>
-      } @for (column of columns(); track column.key) { @let direction =
-      directionOf(column.key);
-      <th
-        role="columnheader"
-        scope="col"
-        [class.end]="column.align === 'end'"
-        [attr.aria-sort]="direction"
-      >
-        @if (column.isSortable) {
-        <button type="button" (click)="press(column.key)">
-          {{ column.label | text }}
-          <span aria-hidden="true"
-            >{{ direction ? (direction === 'ascending' ? '↑' : '↓') : '↕'
-            }}</span
-          >
-        </button>
-        } @else { {{ column.label | text }} }
-      </th>
+        <th role="columnheader" scope="col" class="check">
+          <label>
+            <input
+              type="checkbox"
+              [attr.aria-label]="'Select all' | text"
+              [checked]="state() === 'all'"
+              [indeterminate]="state() === 'some'"
+              (change)="toggleAll()"
+            />
+          </label>
+        </th>
+      }
+      @for (column of columns(); track column.key) {
+        @let direction = directionOf(column.key);
+        <th
+          role="columnheader"
+          scope="col"
+          [class.end]="column.align === 'end'"
+          [attr.aria-sort]="direction"
+        >
+          @if (column.isSortable) {
+            <button type="button" (click)="press(column.key)">
+              {{ column.label | text }}
+              <span aria-hidden="true">{{
+                direction ? (direction === 'ascending' ? '↑' : '↓') : '↕'
+              }}</span>
+            </button>
+          } @else {
+            {{ column.label | text }}
+          }
+        </th>
       }
     </tr>
   </thead>
   <tbody role="rowgroup">
     @for (entry of entries(); track entry.id) {
-    <tr role="row" [class.selected]="entry.isSelected">
-      @if (selectable()) {
-      <td role="cell" class="check">
-        <label>
-          <input
-            type="checkbox"
-            [attr.aria-label]="'Select {name}' | text: { name: entry.name }"
-            [checked]="entry.isSelected"
-            (click)="toggle(entry.id, $event)"
-          />
-        </label>
-      </td>
-      } @for (column of columns(); track column.key) {
-      <td role="cell" [class.end]="column.align === 'end'">
-        <span class="card-label" aria-hidden="true"
-          >{{ column.label | text }}</span
-        >
-        @if (templates().get(column.key); as template) {
-        <ng-container
-          [ngTemplateOutlet]="template"
-          [ngTemplateOutletContext]="{ $implicit: entry.row }"
-        />
-        } @else { {{ write(column, entry.row) }} }
-      </td>
-      }
-    </tr>
+      <tr role="row" [class.selected]="entry.isSelected">
+        @if (selectable()) {
+          <td role="cell" class="check">
+            <label>
+              <input
+                type="checkbox"
+                [attr.aria-label]="'Select {name}' | text: { name: entry.name }"
+                [checked]="entry.isSelected"
+                (click)="toggle(entry.id, $event)"
+              />
+            </label>
+          </td>
+        }
+        @for (column of columns(); track column.key) {
+          <td role="cell" [class.end]="column.align === 'end'">
+            <span class="card-label" aria-hidden="true">{{
+              column.label | text
+            }}</span>
+            @if (templates().get(column.key); as template) {
+              <ng-container
+                [ngTemplateOutlet]="template"
+                [ngTemplateOutletContext]="{ $implicit: entry.row }"
+              />
+            } @else {
+              {{ write(column, entry.row) }}
+            }
+          </td>
+        }
+      </tr>
     } @empty {
-    <tr role="row" class="empty">
-      <td role="cell" [attr.colspan]="width()">
-        {{ (busy() ? 'Loading…' : emptyText()) | text }}
-      </td>
-    </tr>
+      <tr role="row" class="empty">
+        <td role="cell" [attr.colspan]="width()">
+          {{ (busy() ? 'Loading…' : emptyText()) | text }}
+        </td>
+      </tr>
     }
   </tbody>
 </table>

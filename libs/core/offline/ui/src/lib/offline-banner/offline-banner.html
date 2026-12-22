@@ -1,27 +1,28 @@
 <!-- Always there: screen readers only announce what changes inside a status. -->
 <div role="status">
   @if (!queue.isOnline()) {
-  <ds-banner tone="warning" [label]="'Connection' | text">
-    <strong>{{ 'You are offline.' | text }}</strong>
-    {{ explanation() | text: { count: queue.waiting().length } }}
-  </ds-banner>
+    <ds-banner tone="warning" [label]="'Connection' | text">
+      <strong>{{ 'You are offline.' | text }}</strong>
+      {{ explanation() | text: { count: queue.waiting().length } }}
+    </ds-banner>
   } @else if (queue.waiting().length) {
-  <ds-banner tone="neutral" [label]="'Connection' | text">
-    {{ 'Sending your changes…' | text }}
-  </ds-banner>
-  } @if (queue.refused().length) {
-  <ds-banner tone="danger" [label]="'Changes' | text">
-    {{ "Some changes from when you were offline couldn't be saved." | text }}
-    <button
-      slot="actions"
-      dsButton
-      variant="secondary"
-      size="small"
-      type="button"
-      (click)="queue.dismissRefused()"
-    >
-      {{ 'Got it' | text }}
-    </button>
-  </ds-banner>
+    <ds-banner tone="neutral" [label]="'Connection' | text">
+      {{ 'Sending your changes…' | text }}
+    </ds-banner>
+  }
+  @if (queue.refused().length) {
+    <ds-banner tone="danger" [label]="'Changes' | text">
+      {{ "Some changes from when you were offline couldn't be saved." | text }}
+      <button
+        slot="actions"
+        dsButton
+        variant="secondary"
+        size="small"
+        type="button"
+        (click)="queue.dismissRefused()"
+      >
+        {{ 'Got it' | text }}
+      </button>
+    </ds-banner>
   }
 </div>

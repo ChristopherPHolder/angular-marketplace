@@ -1,21 +1,25 @@
 @if (slots()['summary']; as summary) {
-<section class="summary">
-  <ng-container [ngTemplateOutlet]="summary" />
-</section>
-} @if (slots()['filters']; as filters) {
-<details>
-  <summary>{{ 'Filters' | text }}</summary>
-  <ng-container [ngTemplateOutlet]="filters" />
-</details>
-} @if (slots()['map']; as map) {
-<details>
-  <summary>{{ 'Map' | text }}</summary>
-  <div class="map"><ng-container [ngTemplateOutlet]="map" /></div>
-</details>
-} @if (slots()['main']; as main) {
-<section class="table" tabindex="0" [attr.aria-label]="'Results' | text">
-  <ng-container [ngTemplateOutlet]="main" />
-</section>
-} @if (slots()['footer']; as footer) {
-<footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  <section class="summary">
+    <ng-container [ngTemplateOutlet]="summary" />
+  </section>
+}
+@if (slots()['filters']; as filters) {
+  <details>
+    <summary>{{ 'Filters' | text }}</summary>
+    <ng-container [ngTemplateOutlet]="filters" />
+  </details>
+}
+@if (slots()['map']; as map) {
+  <details>
+    <summary>{{ 'Map' | text }}</summary>
+    <div class="map"><ng-container [ngTemplateOutlet]="map" /></div>
+  </details>
+}
+@if (slots()['main']; as main) {
+  <section class="table" tabindex="0" [attr.aria-label]="'Results' | text">
+    <ng-container [ngTemplateOutlet]="main" />
+  </section>
+}
+@if (slots()['footer']; as footer) {
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
 }
