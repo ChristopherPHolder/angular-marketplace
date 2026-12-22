@@ -1496,6 +1496,30 @@
       "@marketplace/listing/viewings/ui": [
         "./libs/listing/viewings/ui/src/index.ts"
       ],
+      "@marketplace/sources/commerce-platform/category": [
+        "./libs/sources/commerce-platform/category/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/collection": [
+        "./libs/sources/commerce-platform/collection/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/connection": [
+        "./libs/sources/commerce-platform/connection/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/listing": [
+        "./libs/sources/commerce-platform/listing/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/media-asset": [
+        "./libs/sources/commerce-platform/media-asset/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/order": [
+        "./libs/sources/commerce-platform/order/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/promotion": [
+        "./libs/sources/commerce-platform/promotion/src/index.ts"
+      ],
+      "@marketplace/sources/commerce-platform/user": [
+        "./libs/sources/commerce-platform/user/src/index.ts"
+      ],
       "@marketplace/sources/demo/abuse-report": [
         "./libs/sources/demo/abuse-report/src/index.ts"
       ],
