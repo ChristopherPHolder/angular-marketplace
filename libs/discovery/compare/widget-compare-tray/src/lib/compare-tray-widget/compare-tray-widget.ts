@@ -1,52 +1,39 @@
 import { Component, computed, inject } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { Button } from '@marketplace/design-system/button';
+import { Icon } from '@marketplace/design-system/icon';
+import { NotificationDot } from '@marketplace/design-system/notification-dot';
 import { CompareStore } from '@marketplace/discovery/compare/data-access';
-import { CompareTrayBar } from '../compare-tray-bar/compare-tray-bar';
-import { CompareTrayCompact } from '../compare-tray-compact/compare-tray-compact';
 import { CompareTrayCount } from '../compare-tray-count';
-import { CompareTrayFull } from '../compare-tray-full/compare-tray-full';
-import { CompareTrayIcon } from '../compare-tray-icon/compare-tray-icon';
-import { CompareTrayList } from '../compare-tray-list/compare-tray-list';
-import {
-  CompareTrayOptions,
-  readCompareTrayOptions,
-} from '../compare-tray-options';
-import { CompareTraySkeleton } from '../compare-tray-skeleton/compare-tray-skeleton';
+import { CompareTrayOptions } from '../compare-tray-options';
 
 /**
  * How many somebody has put aside to compare, wherever they are in the market.
  */
 @Component({
   selector: 'discovery-compare-tray-widget',
-  imports: [
-    CompareTrayBar,
-    CompareTrayCompact,
-    CompareTrayFull,
-    CompareTrayIcon,
-    CompareTrayList,
-    CompareTraySkeleton,
-    TextPipe,
-  ],
-  templateUrl: './compare-tray-widget.html',
+  imports: [Button, Icon, MarketLink, NotificationDot, TextPipe],
+  template: `@let one = counts()[0];
+    <a dsButton variant="secondary" size="small" [coreMarketLink]="one.path">
+      <ds-icon [name]="one.icon" /> {{ one.name | text }}
+      <ds-notification-dot
+        [count]="total()"
+        [label]="'{count} waiting' | text: { count: total() }"
+        [visible]="total() > 0"
+      />
+    </a>`,
   styles: `
     :host {
       display: block;
       container-type: inline-size;
     }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
-    }
   `,
 })
 export class CompareTrayWidget {
   private readonly widget = injectWidget<CompareTrayOptions>();
-  protected readonly label = this.widget.label;
   private readonly store = inject(CompareStore);
-  protected readonly design = this.widget.design ?? 'full';
-  protected readonly options = readCompareTrayOptions(this.widget.options);
 
   protected readonly counts = computed((): readonly CompareTrayCount[] => [
     {
@@ -56,4 +43,7 @@ export class CompareTrayWidget {
       count: this.store.ids().length,
     },
   ]);
+  protected readonly total = computed(() =>
+    this.counts().reduce((sum, { count }) => sum + count, 0),
+  );
 }
