@@ -142,6 +142,8 @@ function pagePart({
   const relatedCall = related === domain.main ? 'list' : many(related);
   const picture = pictureField(entity);
   const isPublic = !isPrivate(domain);
+  // Where the catalog may add what belongs to that kind of listing.
+  const showsItsKind = domain.path === 'listing/details';
   return component({
     name,
     doc: page.intro,
@@ -150,7 +152,7 @@ function pagePart({
   ${actions.map(({ name: action, label, icon }) => `{ name: '${action}', label: '${label}', icon: '${icon}'${BUYING.includes(action) ? ', isMain: true' : ''} }`).join(',\n  ')},
 ];`
       : '',
-    template: `<core-page-layout page="${page.configName}" [context]="{ ${contextKey}: id() }">
+    template: `<core-page-layout page="${page.configName}" [context]="{ ${contextKey}: id() }"${showsItsKind ? ` [listingType]="${variable}.hasValue() ? ${variable}.value().type : undefined"` : ''}>
   @if (${variable}.hasValue()) {
     @let shown = ${variable}.value();
     ${
