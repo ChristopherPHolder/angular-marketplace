@@ -1,12 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, inject, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PhoneSheet } from '@marketplace/design-system/bottom-sheet';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
-import { UniqueIds } from '@marketplace/toolkit/ids';
-import { DEFAULTS, readOptions } from '../side-menu-options';
+import { SIDE_MENU_OPTIONS } from '../side-menu-options';
 
 /**
  * The menu stays at the side with room to breathe, and what else is worth knowing
@@ -24,7 +23,7 @@ import { DEFAULTS, readOptions } from '../side-menu-options';
 })
 export class SideMenu {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
-
-  protected readonly menuId = inject(UniqueIds).next('layout-menu');
+  readonly options = input(SIDE_MENU_OPTIONS.standard, {
+    transform: SIDE_MENU_OPTIONS.read,
+  });
 }

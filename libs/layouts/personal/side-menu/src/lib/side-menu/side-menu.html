@@ -13,14 +13,14 @@
           class="opener"
           type="button"
           variant="secondary"
-          [attr.popovertarget]="menuId"
+          [attr.popovertarget]="menuSheet.id()"
         >
           {{ 'Your account' | text }}
           <ds-icon name="chevron-down" [size]="20" />
         </button>
         <nav
+          #menuSheet="dsPhoneSheet"
           dsPhoneSheet="bottom"
-          [id]="menuId"
           [closeLabel]="'Close' | text"
           [attr.aria-label]="'Your account' | text"
         >
