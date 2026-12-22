@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { DEFAULTS, readOptions } from '../conversation-options';
+import { CONVERSATION_OPTIONS } from '../conversation-options';
 
 /**
  * Paying as a chat: the shop says something, you answer. The order is pinned
@@ -18,5 +18,7 @@ import { DEFAULTS, readOptions } from '../conversation-options';
 })
 export class Conversation {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(CONVERSATION_OPTIONS.standard, {
+    transform: CONVERSATION_OPTIONS.read,
+  });
 }
