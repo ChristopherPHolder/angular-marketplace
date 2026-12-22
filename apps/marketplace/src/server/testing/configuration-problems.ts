@@ -52,7 +52,7 @@ export function problemsOf(configuration: MarketConfiguration) {
 }
 
 /** Which page templates fit a page. */
-function kindOf(page: string): string {
+export function kindOf(page: string): string {
   if (page.startsWith('discovery/landing/')) return 'landing';
   return page.startsWith('search/results/') ? 'results' : 'details';
 }
