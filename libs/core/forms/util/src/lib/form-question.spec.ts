@@ -1,6 +1,7 @@
 import {
   FormQuestion,
   askedQuestions,
+  cleanAnswers,
   cleanQuestions,
   givenAnswers,
   isConditionMet,

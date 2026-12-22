@@ -27,7 +27,7 @@
 </div>
 <div role="listbox" [id]="listId" [attr.aria-label]="'Blocks' | text">
   @for (info of found(); track info.kind) {
-    <!-- The focus stays in the field, which has the keys. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- the focus stays in the field, which has the keys -->
     <div
       role="option"
       [id]="listId + $index"
