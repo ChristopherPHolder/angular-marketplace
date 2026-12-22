@@ -20,6 +20,7 @@ const VIEWS = {
 };
 const LISTING_VIEWS = {
   ...VIEWS,
+  small: 'minimal-card',
   overlay: 'overlay-card',
   mini: 'minimal-card',
 };
@@ -124,6 +125,7 @@ export const collection = family((at, say) => {
             : arrange(look, {
                 items: plural,
                 ownCells: true,
+                pairs: say.entity === 'listing',
                 track: 'item.id',
                 type: entity.typeName,
                 label: 'options().title',

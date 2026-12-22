@@ -1,4 +1,5 @@
 /** Pages with many of the same: to browse as cards, to work through as a table, or to keep in order. */
+import { gridOf, gridView } from './grids.mjs';
 import { pascal } from '../names.mjs';
 import { detailPathFor } from './domain.mjs';
 import {
@@ -419,11 +420,11 @@ function cardsPart({ name, entity, link }) {
     template: `<ul>
   @for (${variable} of items(); track ${variable}.id) {
     <li>
-      <entity-${entity.name}-card [${propertyName}]="${variable}"${link ? ` [link]="'${link}/' + ${variable}.id"` : ''} />
+      <entity-${entity.name}-${gridView(entity)} [${propertyName}]="${variable}"${link ? ` [link]="'${link}/' + ${variable}.id"` : ''} />
     </li>
   }
 </ul>`,
-    styles: `ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: calc(var(--space) * 5); margin: 0; padding: 0; list-style: none; }`,
+    styles: gridOf(entity),
     members: `  readonly items = input.required<readonly ${Type}[]>();`,
   });
 }
@@ -659,16 +660,17 @@ p { margin: 0; color: var(--color-text-muted); }`,
       template: `<ul>
   @for (${variable} of items(); track ${variable}.id) {
     <li>
-      <entity-${entity.name}-card [${propertyName}]="${variable}"${link ? ` [link]="'${link}/' + ${variable}.id"` : ''}>
-        <button slot="actions" type="button" dsButton size="small" variant="ghost" (click)="letGo.emit(${variable}.id)">
-          <ds-icon name="heart" [filled]="true" [size]="16" />
-          {{ 'Let go' | text }}
-        </button>
-      </entity-${entity.name}-card>
+      <entity-${entity.name}-${gridView(entity)} [${propertyName}]="${variable}"${link ? ` [link]="'${link}/' + ${variable}.id"` : ''} />
+      <button type="button" dsButton size="small" variant="ghost" (click)="letGo.emit(${variable}.id)">
+        <ds-icon name="heart" [filled]="true" [size]="16" />
+        {{ 'Let go' | text }}
+      </button>
     </li>
   }
 </ul>`,
-      styles: `ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: calc(var(--space) * 5); margin: 0; padding: 0; list-style: none; }`,
+      styles: `${gridOf(entity)}
+li { display: grid; align-content: space-between; justify-items: start; gap: calc(var(--space) * 2); }
+li > :first-child { inline-size: 100%; }`,
       members: `  readonly items = input.required<readonly ${Type}[]>();
   readonly letGo = output<string>();`,
     }),
