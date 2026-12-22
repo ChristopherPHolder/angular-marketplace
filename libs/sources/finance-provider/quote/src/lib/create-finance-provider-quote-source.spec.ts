@@ -123,6 +123,30 @@ describe(createFinanceProviderQuoteSource, () => {
     expect(await source.find([made.id])).toEqual([made]);
   });
 
+  it('dates a new one today, however long the server runs already', async () => {
+    const clock = fixedClock();
+    const source = setup(clock.now);
+    clock.advance({ days: 3 });
+
+    const { createdAt } = await source.create({
+      status: 'offered',
+      title: 'Loan over 36 months',
+      provider: 'Fairlane Finance',
+      kind: 'insurance',
+      customerId: 'demo:7',
+      listingId: 'demo:7',
+      total: { amount: 129.5, currency: 'EUR' },
+      monthly: { amount: 129.5, currency: 'EUR' },
+      interest: 20,
+      months: 7,
+      includes: ['Pickup', 'Insurance'],
+      conditions: 'Subject to a short check.',
+      validUntil: '2026-03-09T00:00:00.000Z',
+    });
+
+    expect(createdAt).toBe('2026-03-12T00:00:00.000Z');
+  });
+
   it('changes one thing and keeps the rest', async () => {
     const source = setup();
     const {
@@ -169,7 +193,7 @@ describe(createFinanceProviderQuoteSource, () => {
   });
 });
 
-function setup() {
+function setup(now = fixedClock().now) {
   const harbour = mergeConfiguration({
     market: 'harbour',
     catalog: {
@@ -183,6 +207,6 @@ function setup() {
   });
   return createFinanceProviderQuoteSource(
     harbour,
-    createFinanceProviderConnection({ now: fixedClock().now }),
+    createFinanceProviderConnection({ now }),
   );
 }
