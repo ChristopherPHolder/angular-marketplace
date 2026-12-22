@@ -11,7 +11,6 @@ import {
   readCollectionCarouselOptions,
 } from '../collection-carousel-options';
 import { CollectionCarouselSkeleton } from '../collection-carousel-skeleton/collection-carousel-skeleton';
-import { CollectionCarouselStacked } from '../collection-carousel-stacked/collection-carousel-stacked';
 
 /** Things that go together, put together by people. */
 @Component({
@@ -20,7 +19,6 @@ import { CollectionCarouselStacked } from '../collection-carousel-stacked/collec
     CollectionCarouselCards,
     CollectionCarouselCovers,
     CollectionCarouselSkeleton,
-    CollectionCarouselStacked,
     EmptyState,
     ErrorMessage,
     TextPipe,

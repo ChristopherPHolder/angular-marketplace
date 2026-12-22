@@ -9,12 +9,6 @@
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
-      @case ('mosaic') {
-        <discovery-collection-grid-mosaic
-          [options]="options"
-          [collections]="collections.value().items"
-        />
-      }
       @case ('rows') {
         <discovery-collection-grid-rows
           [options]="options"

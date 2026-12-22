@@ -7,7 +7,6 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { CollectionsStore } from '@marketplace/discovery/collections/data-access';
 import { CollectionGridCovers } from '../collection-grid-covers/collection-grid-covers';
-import { CollectionGridMosaic } from '../collection-grid-mosaic/collection-grid-mosaic';
 import {
   CollectionGridOptions,
   readCollectionGridOptions,
@@ -20,7 +19,6 @@ import { CollectionGridSkeleton } from '../collection-grid-skeleton/collection-g
   selector: 'discovery-collection-grid-widget',
   imports: [
     CollectionGridCovers,
-    CollectionGridMosaic,
     CollectionGridRows,
     CollectionGridSkeleton,
     EmptyState,
