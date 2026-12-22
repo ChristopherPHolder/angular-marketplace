@@ -32,6 +32,7 @@ import { provideWidgets } from '@marketplace/core/widgets/data-access';
 import { withPageTransitions } from '@marketplace/interactions/changing-page';
 import { appRoutes } from './app.routes';
 import { ApiTextSource } from './backend/api-text-source';
+import { fetchTokenBeforeWriting } from './backend/first-write';
 import { sendMarket } from './backend/market-header';
 import { answerRefusals } from './backend/refusals';
 import { actions } from './registry/actions';
@@ -54,7 +55,9 @@ export const appConfig: ApplicationConfig = {
     ),
 
     // Before `provideApi()`, which adds its own to these and has the last word.
-    provideHttpClient(withInterceptors([sendMarket, answerRefusals])),
+    provideHttpClient(
+      withInterceptors([sendMarket, answerRefusals, fetchTokenBeforeWriting]),
+    ),
     provideApi(),
     provideErrorReporting(),
     provideBrowserStorage(),
