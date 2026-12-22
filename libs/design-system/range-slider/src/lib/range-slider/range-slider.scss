@@ -1,0 +1,125 @@
+:host {
+  --thumb: calc(var(--space) * 5);
+  --height: calc(var(--space) * 8);
+
+  display: block;
+  color: var(--color-text);
+}
+
+.values {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  block-size: var(--height);
+  cursor: pointer;
+
+  // The whole track, and the picked part on it.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(50% - var(--space) * 0.75);
+    block-size: calc(var(--space) * 1.5);
+    border-radius: calc(var(--space) * 1.5);
+    background: color-mix(in srgb, var(--color-text) 14%, transparent);
+  }
+
+  // The thumbs' centers stay inside the track, so the picked part does too.
+  &::after {
+    inset-inline: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--start))
+      calc(var(--thumb) / 2 + (100% - var(--thumb)) * (1 - var(--end)));
+    background: var(--color-primary);
+  }
+
+  &.invalid {
+    --color-primary: var(--color-danger);
+  }
+
+  &.disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+@mixin thumb {
+  box-sizing: border-box;
+  inline-size: var(--thumb);
+  block-size: var(--thumb);
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: scale var(--motion);
+}
+
+// Two sliders on top of each other: only their thumbs react.
+input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  touch-action: pan-y;
+  appearance: none;
+
+  &.on-top {
+    z-index: 2;
+  }
+
+  &::-webkit-slider-runnable-track {
+    background: none;
+  }
+
+  &::-moz-range-track {
+    background: none;
+  }
+
+  &::-webkit-slider-thumb {
+    @include thumb;
+
+    appearance: none;
+  }
+
+  &::-moz-range-thumb {
+    @include thumb;
+  }
+
+  &:active::-webkit-slider-thumb {
+    scale: 1.15;
+  }
+
+  &:active::-moz-range-thumb {
+    scale: 1.15;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::-webkit-slider-thumb {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+
+    &::-moz-range-thumb {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  :host {
+    --thumb: 28px;
+    --height: 44px;
+  }
+}

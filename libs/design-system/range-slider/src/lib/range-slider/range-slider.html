@@ -1,0 +1,45 @@
+@if (showValues()) {
+<div class="values" aria-hidden="true">
+  <span>{{ fromText() }}</span>
+  <span>{{ toText() }}</span>
+</div>
+}
+<!-- The keyboard moves the ends themselves. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<div
+  class="track"
+  [class.disabled]="disabled()"
+  [class.invalid]="invalid() && touched()"
+  [style.--start]="start()"
+  [style.--end]="end()"
+  (click)="jump($event)"
+>
+  <!-- On top once both ends meet on the far side, or it couldn't get back. -->
+  <input
+    #startField
+    type="range"
+    [class.on-top]="start() > 0.5"
+    [min]="lowest()"
+    [max]="highest()"
+    [step]="step()"
+    [value]="value().from"
+    [disabled]="disabled()"
+    [attr.aria-label]="fromLabel()"
+    [attr.aria-valuetext]="fromText()"
+    (input)="slideFrom(startField.valueAsNumber)"
+    (change)="committed.emit(value())"
+  />
+  <input
+    #endField
+    type="range"
+    [min]="lowest()"
+    [max]="highest()"
+    [step]="step()"
+    [value]="value().to"
+    [disabled]="disabled()"
+    [attr.aria-label]="toLabel()"
+    [attr.aria-valuetext]="toText()"
+    (input)="slideTo(endField.valueAsNumber)"
+    (change)="committed.emit(value())"
+  />
+</div>

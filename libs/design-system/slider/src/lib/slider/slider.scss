@@ -1,0 +1,114 @@
+:host {
+  --thumb: calc(var(--space) * 5);
+  --height: calc(var(--space) * 8);
+
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 4);
+  color: var(--color-text);
+}
+
+@mixin track {
+  // The thumb's center stays inside the track, so the filled part ends there too.
+  $end: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--filled));
+
+  block-size: calc(var(--space) * 1.5);
+  border-radius: calc(var(--space) * 1.5);
+  background: linear-gradient(
+    var(--towards),
+    var(--color-primary) $end,
+    color-mix(in srgb, var(--color-text) 14%, transparent) $end
+  );
+}
+
+@mixin thumb {
+  box-sizing: border-box;
+  inline-size: var(--thumb);
+  block-size: var(--thumb);
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  transition: scale var(--motion);
+}
+
+input {
+  --towards: to right;
+
+  flex: 1;
+  min-inline-size: 0;
+  block-size: var(--height);
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  appearance: none;
+  // Sliding sideways shouldn't scroll the page, up and down should.
+  touch-action: pan-y;
+
+  &:dir(rtl) {
+    --towards: to left;
+  }
+
+  &::-webkit-slider-runnable-track {
+    @include track;
+  }
+
+  &::-moz-range-track {
+    @include track;
+  }
+
+  &::-webkit-slider-thumb {
+    @include thumb;
+
+    margin-block-start: calc((var(--space) * 1.5 - var(--thumb)) / 2);
+    appearance: none;
+  }
+
+  &::-moz-range-thumb {
+    @include thumb;
+  }
+
+  &:active::-webkit-slider-thumb {
+    scale: 1.15;
+  }
+
+  &:active::-moz-range-thumb {
+    scale: 1.15;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::-webkit-slider-thumb {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+
+    &::-moz-range-thumb {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  &[aria-invalid] {
+    --color-primary: var(--color-danger);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+output {
+  min-inline-size: 4ch;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+@media (pointer: coarse) {
+  :host {
+    --thumb: 28px;
+    --height: 44px;
+  }
+}

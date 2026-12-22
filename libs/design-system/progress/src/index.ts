@@ -1,1 +1,1 @@
-export {};
+export { Progress } from './lib/progress/progress';

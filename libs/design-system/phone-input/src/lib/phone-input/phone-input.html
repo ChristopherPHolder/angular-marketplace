@@ -1,0 +1,44 @@
+<div
+  class="box"
+  [class.wrong]="invalid() && touched()"
+  [class.disabled]="disabled()"
+>
+  <!-- The native list lies invisibly on top of the short version of its choice. -->
+  <span class="country">
+    <span aria-hidden="true">
+      {{ selected()?.code }}
+      <span class="dial-code">+{{ selected()?.dialCode }}</span>
+    </span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+    <select
+      #country
+      autocomplete="tel-country-code"
+      [disabled]="disabled() || readonly()"
+      [attr.aria-label]="countryLabel()"
+      (change)="pickCountry(country.value)"
+    >
+      @for (option of countries(); track option.code) {
+      <option
+        [value]="option.code"
+        [selected]="option.code === selected()?.code"
+      >
+        {{ option.name }} +{{ option.dialCode }}
+      </option>
+      }
+    </select>
+  </span>
+  <input
+    #field
+    type="tel"
+    autocomplete="tel"
+    [name]="name()"
+    [value]="text()"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
+    [readOnly]="readonly()"
+    [required]="required()"
+    [attr.aria-label]="numberLabel()"
+    [attr.aria-invalid]="invalid() && touched() ? true : null"
+    (input)="type(field.value)"
+  />
+</div>
