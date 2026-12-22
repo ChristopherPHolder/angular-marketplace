@@ -5,10 +5,10 @@
  * `sync.mjs` writes these files into `apps/marketplace`. Nothing in the app
  * lists a library by hand.
  */
-import { existsSync, globSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { camel, pascal, slug } from '../generate/names.mjs';
-import { accessTo, map } from '../map/libraries.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { camel, pascal, permissionFor, slug } from '../generate/names.mjs';
+import { accessTo, isAlwaysOn, map } from '../map/libraries.mjs';
 import { importPathOf } from './config-files.mjs';
 
 export const REGISTRY_FOLDERS = [
@@ -28,13 +28,10 @@ export function registryFiles(root) {
 
   /** Whether the library is there with this name. An empty one is just early. */
   const has = (path, name) => {
-    const code = libraries.codeOf(path);
-    if (!code) return false;
-    const isExported = new RegExp(
-      `export (abstract |async )?(class|const|function) ${name}\\b`,
-    ).test(code);
-    if (!isExported) problems.push(`${path} doesn't export ${name}`);
-    return isExported;
+    const names = libraries.exportsOf(path);
+    if (!names.size) return false;
+    if (!names.has(name)) problems.push(`${path} doesn't export ${name}`);
+    return names.has(name);
   };
   const load = (path, name) =>
     `() => import('${importPathOf(path)}').then((m) => m.${name})`;
@@ -65,21 +62,17 @@ export function registryFiles(root) {
   const layouts = map.layouts.flatMap(({ kind, options }) =>
     options.flatMap((option) => {
       const library = `layouts/${kind}/${slug(option)}`;
-      const screens = ['phone', 'desktop'].map((screen) => ({
-        screen,
-        name: pascal(option) + pascal(screen),
-      }));
-      if (!screens.every(({ name }) => has(library, name))) return [];
-      const loads = screens.map(({ screen, name }) => {
-        // One export per file: a lazy chunk holds whatever its file exports,
-        // and a phone shouldn't download the desktop version.
-        const file = `layouts/${kind}/${slug(option)}.${screen}`;
-        files[`${APP}/${file}.ts`] =
-          `${HEADER}export { ${name} } from '${importPathOf(library)}';`;
-        return `${screen}: () => import('./${file}').then((m) => m.${name})`;
-      });
+      const name = pascal(option);
+      // Until every layout is one component for all screens.
+      if (libraries.exportsOf(library).has(`${name}Phone`)) return [];
+      if (!has(library, name)) return [];
+      // One export per file: a lazy chunk holds whatever its file exports, and
+      // the library's own index also has the editor for the studio.
+      const file = `layouts/${kind}/${slug(option)}`;
+      files[`${APP}/${file}.ts`] =
+        `${HEADER}export { ${name} } from '${importPathOf(library)}';`;
       return [
-        `{ kind: '${kind}', name: '${slug(option)}', load: { ${loads} } }`,
+        `{ kind: '${kind}', name: '${slug(option)}', load: () => import('./${file}').then((m) => m.${name}) }`,
       ];
     }),
   );
@@ -121,7 +114,7 @@ export function registryFiles(root) {
     const needs = {
       anyone: '',
       'signed-in': 'signedIn: true,',
-      permission: `permission: '${area.name}.${domain.name}.manage',`,
+      permission: `permission: '${permissionFor(area.name, domain.name, 'manage')}',`,
     }[access];
     return [
       `{ name: '${action}', module: '${to}', ${needs} load: ${load(`${to}/data-access`, camel(action))} }`,
@@ -163,6 +156,32 @@ export const areas: Routes = [${areas.join(',\n')}];
 export const sources = [${sources.join(',\n')}] as const;
 `;
 
+  const facts = domains.map(({ area, domain, path }) => {
+    const uses = domain.uses.map((used) => `'${area.name}/${used}'`);
+    const pages = domain.pages.map((page) => `'${slug(page)}'`);
+    const permission = (may) =>
+      `'${permissionFor(area.name, domain.name, may)}'`;
+    return `{ module: '${path}', access: '${accessTo(area, domain)}', view: ${permission('view')}, manage: ${permission('manage')}, isAlwaysOn: ${isAlwaysOn(area, domain)}, uses: [${uses}], pages: [${pages}] }`;
+  });
+  files[`${SERVER}/domains.ts`] = `${HEADER}
+export interface Domain {
+  readonly module: string;
+  /** Who can open it. With \`permission\`, whoever has the one in \`view\`. */
+  readonly access: 'anyone' | 'signed-in' | 'permission';
+  readonly view: string;
+  /** The permission to change things. */
+  readonly manage: string;
+  readonly isAlwaysOn: boolean;
+  /** Has to be on as well when this one is. */
+  readonly uses: readonly string[];
+  /** By their address, such as \`price-history\`. */
+  readonly pages: readonly string[];
+}
+
+/** Every part of the business in the plan. */
+export const domains: readonly Domain[] = [${facts.join(',\n')}];
+`;
+
   return { files, problems };
 }
 
@@ -176,19 +195,39 @@ export const ${name}: readonly ${type}[] = [${entries.join(',\n')}];
 function createReader(root) {
   const known = new Map();
   return {
-    /** Everything in the library apart from its tests, or nothing while it is empty. */
-    codeOf(path) {
-      if (!known.has(path)) known.set(path, read(join(root, 'libs', path)));
+    /** The names somebody can import from the library: none while it is empty. */
+    exportsOf(path) {
+      if (!known.has(path)) {
+        known.set(path, exportsOf(join(root, 'libs', path, 'src/index.ts')));
+      }
       return known.get(path);
     },
   };
 }
 
-function read(folder) {
-  const src = join(folder, 'src');
-  if (!existsSync(join(src, 'index.ts'))) return '';
-  return globSync('lib/**/*.ts', { cwd: src })
-    .filter((file) => !file.endsWith('.spec.ts'))
-    .map((file) => readFileSync(join(src, file), 'utf8'))
-    .join('\n');
+/** Follows `export * from './lib/…'`, so a file the index forgot doesn't count. */
+function exportsOf(file) {
+  if (!existsSync(file)) return new Set();
+  const code = readFileSync(file, 'utf8');
+  const declared = code.matchAll(
+    /^export (?:abstract |async )?(?:class|const|function) (\w+)/gm,
+  );
+  const listed = code.matchAll(/^export \{([^}]*)\}/gm);
+  const passedOn = code.matchAll(/^export \* from '(\.[^']*)'/gm);
+  return new Set([
+    ...[...declared].map(([, name]) => name),
+    ...[...listed].flatMap(([, names]) => namesIn(names)),
+    ...[...passedOn].flatMap(([, from]) => [
+      ...exportsOf(join(dirname(file), `${from}.ts`)),
+    ]),
+  ]);
+}
+
+/** `type A, b as c` → `c`: types are gone once the app runs. */
+function namesIn(list) {
+  return list
+    .split(',')
+    .map((one) => one.trim())
+    .filter((one) => one && !one.startsWith('type '))
+    .map((one) => one.split(' as ').at(-1));
 }

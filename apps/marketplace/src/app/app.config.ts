@@ -19,12 +19,8 @@ import { provideApi } from '@marketplace/core/api/data-access';
 import { provideFields } from '@marketplace/core/catalog/data-access';
 import { provideConfiguration } from '@marketplace/core/configuration/data-access';
 import { provideErrorReporting } from '@marketplace/core/errors/data-access';
-import { provideExperiments } from '@marketplace/core/experiments/data-access';
 import { provideInteractions } from '@marketplace/core/interactions/data-access';
-import {
-  provideLayouts,
-  provideScreenSize,
-} from '@marketplace/core/layout/data-access';
+import { provideLayouts } from '@marketplace/core/layout/data-access';
 import { provideLocalization } from '@marketplace/core/localization/data-access';
 import { provideNotifications } from '@marketplace/core/notifications/data-access';
 import { provideOffline } from '@marketplace/core/offline/data-access';
@@ -75,9 +71,7 @@ export const appConfig: ApplicationConfig = {
     provideConfiguration(),
     provideTheming(),
     provideLocalization(() => inject(ApiTextSource)),
-    provideExperiments(),
     provideInteractions(),
-    provideScreenSize(),
 
     // Everything a market can name in its configuration.
     provideLayouts(layouts),

@@ -1,6 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { ScreenSize } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Navigation } from '@marketplace/core/navigation/data-access';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -24,7 +23,6 @@ export class MarketHeader {
   private readonly widgets = inject(WidgetRegistry);
   private readonly navigation = inject(Navigation);
   protected readonly market = inject(MarketStore).configuration;
-  protected readonly screen = inject(ScreenSize).screen;
 
   protected readonly tools = computed(() =>
     HEADER_TOOLS.filter(({ widget }) => this.widgets.find(widget)),

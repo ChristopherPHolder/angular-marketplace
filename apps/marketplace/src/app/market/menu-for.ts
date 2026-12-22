@@ -1,19 +1,19 @@
-import { Screen } from '@marketplace/core/configuration/util';
+/** How a menu fits into a frame. The form on a large screen is up to `styles.scss`. */
+export interface MenuForm {
+  readonly arrange: 'row' | 'column' | 'tabs';
+  /** What it turns into from 48rem on. `rail` is a column of tabs. */
+  readonly whenWide?: 'row' | 'rail';
+}
 
-/** `rail` is `tabs` on their side: a column of icons with a word below each. */
-export type MenuArrangement = 'row' | 'column' | 'tabs' | 'rail';
-
-/** Frames that keep the menu in sight, and how it fits there. In others it opens as a list. */
-const IN_SIGHT: Readonly<
-  Record<string, Partial<Record<Screen, MenuArrangement>>>
-> = {
-  'header-and-footer': { desktop: 'row' },
-  'bottom-tabs': { phone: 'tabs', desktop: 'rail' },
-  'split-screen': { desktop: 'row' },
-  magazine: { phone: 'row', desktop: 'row' },
-  kiosk: { phone: 'row', desktop: 'row' },
+/** Frames that keep the menu in sight. In others it opens as a list. */
+const IN_SIGHT: Readonly<Record<string, MenuForm>> = {
+  'header-and-footer': { arrange: 'column', whenWide: 'row' },
+  'split-screen': { arrange: 'column', whenWide: 'row' },
+  'bottom-tabs': { arrange: 'tabs', whenWide: 'rail' },
+  magazine: { arrange: 'row' },
+  kiosk: { arrange: 'row' },
 };
 
-export function menuFor(frame: string, screen: Screen): MenuArrangement {
-  return IN_SIGHT[frame]?.[screen] ?? 'column';
+export function menuFor(frame: string): MenuForm {
+  return IN_SIGHT[frame] ?? { arrange: 'column' };
 }

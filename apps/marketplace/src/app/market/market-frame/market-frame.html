@@ -5,8 +5,9 @@
   <ng-template coreSlot="navigation">
     <core-menu-list
       label="Sections"
-      [class]="'mkt-menu-' + menu()"
-      [arrange]="arrange()"
+      class="mkt-menu"
+      [attr.data-when-wide]="menu().whenWide"
+      [arrange]="menu().arrange"
       [items]="navigation.items()"
     />
   </ng-template>
