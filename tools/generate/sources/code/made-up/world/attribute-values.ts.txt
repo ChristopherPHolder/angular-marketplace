@@ -173,8 +173,8 @@ const MAKERS: Readonly<Record<string, Maker>> = {
     depth: chance.between(10, 110),
     unit,
   }),
-  'age-range': (chance) => {
-    const from = chance.between(0, 10);
+  'number-range': (chance) => {
+    const from = chance.between(1, 10);
     return { from, to: from + chance.between(2, 8) };
   },
   'material-mix': (chance, attribute, { motif, language }) => {

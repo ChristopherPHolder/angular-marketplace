@@ -449,7 +449,7 @@ ${problems ? `  protected readonly problem = computed(() => ${problems});\n` : '
  * Several short texts that make one value, such as an address. The value is
  * there as soon as what has to be filled in is.
  *
- * @param parts `{ name, label, attributes?, help?, error?, options? }`; `options` is an expression and makes a list
+ * @param parts `{ name, label, attributes?, help?, helpIs?, error?, options? }`; `helpIs` is an expression, and `options` is one that makes a list
  * @param read an expression that reads `draft`
  * @param draftOf an expression that turns `value` into the texts
  */
@@ -467,8 +467,16 @@ export const partsInput = ({
   template: `
 ${parts
   .map(
-    ({ name, label, attributes = '', help, error, options }) => `
-<ds-form-field [label]="'${label}' | text" ${help ? `[help]="'${help}' | text"` : ''} ${error ? `[error]="${error}"` : ''}>
+    ({
+      name,
+      label,
+      attributes = '',
+      help,
+      helpIs = help && `'${help}'`,
+      error,
+      options,
+    }) => `
+<ds-form-field [label]="'${label}' | text" ${helpIs ? `[help]="${helpIs} | text"` : ''} ${error ? `[error]="${error}"` : ''}>
   ${
     options
       ? `<select dsSelect ${attributes} [placeholder]="'Choose one' | text" [options]="${options}" [value]="draft().${name} ?? ''" (valueChange)="change({ ${name}: $event })"></select>`
