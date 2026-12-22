@@ -87,7 +87,7 @@ function readDetail(page, line) {
 }
 
 function cells(line) {
-  return line.split(' | ').map((cell) => cell.trim());
+  return line.split(/\s\|(?=\s)/).map((cell) => cell.trim());
 }
 
 /** `Day!~date; How many~number 1-8` */

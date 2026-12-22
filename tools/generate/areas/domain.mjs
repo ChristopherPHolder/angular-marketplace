@@ -1,10 +1,11 @@
 /** What the generators of an area ask about a domain, in one place. */
 import { isAlwaysOn, accessTo, kindOfPage, map } from '../../map/libraries.mjs';
-import { entityOf } from '../entities.mjs';
+import { entityOf } from './about.mjs';
 import { pascal, slug } from '../names.mjs';
 import { DOMAINS } from './content.mjs';
 
 const known = new Map();
+const ON_SHOW = ['listing', 'seller', 'guide', 'review', 'question', 'collection', 'category', 'promotion', 'media-asset'];
 
 export function domainOf(path) {
   if (!known.has(path)) known.set(path, readDomain(path));
@@ -22,6 +23,9 @@ function readDomain(path) {
   const links = (via, side) =>
     map.links.filter((link) => link.via === via && link[side] === path);
   const pages = planned.pages.map((page) => pageOf(path, page, content));
+  const access = accessTo(area, planned);
+  /** Everybody looks at these here. Whoever owns them works on them elsewhere. */
+  const isOnShow = access === 'anyone' && ON_SHOW.includes(content.entity);
   return {
     path,
     area,
@@ -33,12 +37,13 @@ function readDomain(path) {
     main: main && entities.includes(main) ? main : undefined,
     others: entities.filter((one) => one !== main),
     purpose: content.purpose,
-    verbs: content.verbs,
+    isOnShow,
+    verbs: isOnShow ? [] : content.verbs,
     pages,
     uses: planned.uses,
     typeName: pascal(name),
     storeName: `${pascal(name)}Store`,
-    access: accessTo(area, planned),
+    access,
     isAlwaysOn: isAlwaysOn(area, planned),
     signedInPages: planned.signedInPages ?? [],
     sends: links('topic', 'from').map((link) => link.name),

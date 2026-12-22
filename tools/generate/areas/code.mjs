@@ -49,13 +49,15 @@ const OUTSIDE = {
     'provideRouter',
     'withComponentInputBinding',
   ],
+  '@angular/core/rxjs-interop': ['toSignal'],
   '@angular/router/testing': ['RouterTestingHarness'],
+  rxjs: ['of'],
   '@testing-library/dom': ['screen', 'within'],
   '@testing-library/user-event': ['userEvent'],
 };
 /** Names that also are ordinary words, so they only count when they are called. */
 const isWord = (name) =>
-  /^[a-z]/.test(name) && !/^(screen|userEvent)$/.test(name);
+  /^[a-z]+$/.test(name) && !/^(screen|routes)$/.test(name);
 
 /** Pipes come from one place only. */
 const PIPES = 'core/localization/ui';
@@ -226,7 +228,7 @@ function usedInTemplate(template, { localSelectors, allowed }) {
     if (matches(selector)) used.add(name);
   }
   const libraries = allowed.filter((path) =>
-    /\/ui$|^design-system\//.test(path),
+    /\/ui$|^(design-system|interactions)\//.test(path),
   );
   for (const path of libraries) {
     for (const { name, selector } of symbolsOf(path).selectors) {
@@ -256,15 +258,20 @@ function withImports(code, file, context, from = {}, declared = [], own) {
   const names = new Set(declared);
   for (const [name] of bare.matchAll(/(?<![\w.$])[A-Za-z_]\w*/g))
     names.add(name);
-  const isCalled = (name) =>
+  const isMeant = (name) =>
     declared.includes(name) ||
+    /^[A-Z]/.test(name) ||
+    (!isWord(name) &&
+      !new RegExp(`\\b(?:const|let|readonly|protected|private) ${name}\\b`).test(
+        bare,
+      )) ||
     new RegExp(`(?<![\\w.$])${name}(?:<[^;()]*>)?(?:\\(|\\.required)`).test(
       bare,
     );
 
   for (const name of names) {
     if (mine.has(name) && !declared.includes(name)) continue;
-    if (from[name]) {
+    if (Object.hasOwn(from, name)) {
       add(
         from[name].startsWith('@') ? from[name] : importPathOf(from[name]),
         name,
@@ -280,12 +287,11 @@ function withImports(code, file, context, from = {}, declared = [], own) {
       OUTSIDE[one].includes(name),
     );
     if (outside) {
-      if (!isWord(name) || isCalled(name)) add(outside, name);
+      if (isMeant(name)) add(outside, name);
       continue;
     }
     const at = context.allowed.find((path) => symbolsOf(path).names.has(name));
-    if (at && (/^[A-Z]/.test(name) || isCalled(name)))
-      add(importPathOf(at), name);
+    if (at && isMeant(name)) add(importPathOf(at), name);
   }
   const order = (module) =>
     module.startsWith('.') ? 2 : module.startsWith('@marketplace') ? 1 : 0;
@@ -295,7 +301,8 @@ function withImports(code, file, context, from = {}, declared = [], own) {
       ([module, names]) =>
         `import { ${[...names].sort(byName).join(', ')} } from '${module}';`,
     );
-  return `${statements.join('\n')}\n\n${code.trim()}\n`;
+  // A line with only spaces is where something was left out.
+  return `${statements.join('\n')}\n\n${code.trim()}\n`.replace(/^[ \t]+\n/gm, '');
 }
 
 const byName = (a, b) => (a < b ? -1 : 1);
