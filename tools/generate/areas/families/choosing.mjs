@@ -964,6 +964,7 @@ ul { margin-block: calc(var(--space) * 3); }`,
  *   for things of the store, as code about `one`
  * @param say.choose code that does something with the chosen `one`, if anything
  * @param say.testChosen how a test sees that it did
+ * @param say.path where to go on with the choice, if anywhere, and say.next what the link says
  */
 const CHOICES = 'name:Name|text:What about it';
 export const picker = family(
@@ -989,6 +990,14 @@ export const picker = family(
       { ...feed, inputs: [] },
       {
         skeleton: 'list',
+        ...(say.path && {
+          wrapDesigns: (inside) => `${inside}
+<p class="next">
+  <a dsButton coreMarketLink="${say.path}" [marketLinkParams]="{ ${say.attribute ? "listingId: listingId ?? '', " : ''}choice: chosen() }">{{ ${quote(say.next)} | text }}</a>
+</p>`,
+          styles: `${WITH_HEADING}
+.next { margin: calc(var(--space) * 4) 0 0; }`,
+        }),
         injects: [feed.base.injects, say.injects].filter(Boolean).join('\n'),
         parts: [
           plain(
@@ -1122,6 +1131,18 @@ small { ${MUTED} }`,
     await expect.poll(() => button.getAttribute('aria-expanded')).toBe('false');
     expect(button.textContent).toContain(${quote(second)});
   });`,
+          ...(say.path
+            ? [
+                `  it('goes on with the choice', async () => {
+    mount${at.name}({ design: 'tiles' });
+
+    await userEvent.click(await screen.findByRole('button', { name: /^${second.replace(/[()+.?/]/g, '\\$&')}/ }));
+
+    const next = screen.getByRole('link', { name: ${quote(say.next)} });
+    await expect.poll(() => new URL(next.getAttribute('href') ?? '', 'https://market.example').searchParams.get('choice')).toBe(${say.of ? 'expect.any(String)' : quote(second)});
+  });`,
+              ]
+            : []),
         ],
       },
     );
