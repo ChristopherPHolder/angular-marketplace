@@ -906,6 +906,7 @@
     {
       "name": "services",
       "purpose": "Finance, insure, inspect and move it",
+      "server": {},
       "core": [],
       "domains": [
         {
@@ -947,62 +948,102 @@
         {
           "name": "insurance",
           "util": true,
-          "pages": ["insurance quote", "my policies"],
+          "pages": ["insurance quote", "my policy"],
           "widgets": ["insurance offer"],
-          "uses": [],
+          "uses": ["overview"],
           "entities": ["listing", "quote"],
-          "signedInPages": ["my policies"]
+          "signedInPages": ["my policy"],
+          "shows": ["overview"],
+          "core": ["session"],
+          "needs": ["api", "configuration", "forms", "localization"],
+          "parts": [
+            "insurance questions",
+            "cover choice",
+            "cover comparison",
+            "payout example",
+            "damage form"
+          ]
         },
         {
           "name": "inspections",
           "util": true,
-          "pages": ["book an inspection", "my inspections", "inspection"],
+          "pages": ["book an inspection", "inspection"],
           "widgets": ["inspection offer"],
-          "uses": [],
+          "uses": ["overview"],
           "entities": ["booking", "listing"],
-          "signedInPages": [
-            "book an inspection",
-            "my inspections",
-            "inspection"
+          "signedInPages": ["book an inspection", "inspection"],
+          "shows": ["overview"],
+          "core": ["session"],
+          "needs": ["api", "configuration", "localization"],
+          "parts": [
+            "plan choice",
+            "visit time",
+            "inspection drawing",
+            "finding list",
+            "checked parts"
           ]
         },
         {
           "name": "transport",
           "util": true,
-          "pages": ["transport quote", "book transport", "my transports"],
+          "pages": ["transport quote", "my transport"],
           "widgets": ["transport estimate"],
-          "uses": [],
+          "uses": ["overview"],
           "entities": ["quote", "listing"],
-          "signedInPages": ["book transport", "my transports"],
-          "core": ["maps"],
-          "needs": ["maps"]
+          "signedInPages": ["my transport"],
+          "core": ["maps", "session"],
+          "needs": ["api", "configuration", "forms", "localization", "maps"],
+          "shows": ["overview"],
+          "parts": [
+            "place search",
+            "load questions",
+            "route map",
+            "carriage choice"
+          ]
         },
         {
           "name": "valuation",
           "util": true,
           "pages": ["value my item"],
           "widgets": ["valuation teaser"],
-          "uses": [],
-          "entities": ["listing", "quote"]
+          "uses": ["overview"],
+          "entities": ["listing", "quote"],
+          "shows": ["overview"],
+          "core": ["session"],
+          "needs": [
+            "api",
+            "catalog",
+            "charts",
+            "configuration",
+            "forms",
+            "localization"
+          ],
+          "parts": ["price spread", "condition choice"]
         },
         {
           "name": "paperwork",
           "util": true,
-          "pages": ["paperwork help", "order paperwork", "my paperwork"],
+          "pages": ["paperwork help", "my paperwork"],
           "widgets": ["paperwork checklist"],
-          "uses": [],
+          "uses": ["overview"],
           "entities": ["quote"],
-          "signedInPages": ["order paperwork", "my paperwork"]
+          "signedInPages": ["my paperwork"],
+          "shows": ["overview"],
+          "core": ["session"],
+          "needs": ["api", "configuration", "localization"],
+          "parts": ["job choice", "needed papers"]
         },
         {
           "name": "rentals",
           "util": true,
-          "pages": ["rentals", "rental booking"],
-          "widgets": ["rental offer"],
+          "pages": ["rental handover"],
+          "widgets": ["rental price"],
           "uses": [],
           "entities": ["booking", "listing"],
-          "signedInPages": ["rentals", "rental booking"],
-          "core": ["processes"]
+          "signedInPages": ["rental handover"],
+          "core": ["session"],
+          "needs": ["api", "configuration", "localization"],
+          "parts": ["handover check"]
         }
       ],
       "access": "anyone",

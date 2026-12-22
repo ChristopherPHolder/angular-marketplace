@@ -10,34 +10,25 @@ finance application | ask | Send the application | We ask three banks and answer
   Loan: Amount!~number 500-1000000; Months!~number 6-420; You may ask the credit office!~yes
 my loan | What is paid, what is left, and what paying more would change.
 # services/insurance | quote | accepted,declined | Covering what somebody buys.
-insurance quote | ask | Show the price | Here is your price. It holds for thirty days. | Four questions, no phone call.
-  Cover: What do you want to cover?!~choice A vehicle/A home/A device/A trip; What is it worth?!~number 50-5000000; Claims in the last three years~number 0-20; What you pay yourself each time~number 0-5000
-my policies kind=insurance | What you are covered for, and what we offered you.
+insurance quote | ask | Ask for this cover | Here is your price. It holds for two weeks. | What it costs, what is covered, and who pays when something happens.
+  Cover: What is it?!~choice A vehicle/A home/A device/Something precious; What is it worth?!~number 100-2000000
+my policy | What is covered, what it costs, and what to do when something happened.
 # services/inspections | booking | cancelled | Having somebody look at it first.
-book an inspection | +booking | Book the inspector | Booked. You get the report the same day. | Somebody who knows goes and looks, so you don't have to.
-my inspections kind=appointment | Who looks at what, and when.
-inspection | When the inspector goes, where, and what they look at.
+book an inspection | +booking | Book the inspector | Booked. You get the report the same day. | Somebody who knows goes and looks, so you don’t have to.
+inspection | When the inspector goes, and what they found.
 # services/transport | quote | accepted,declined | Getting something large home.
-transport quote | ask | Show the price | Here are three prices. | For everything that doesn't fit in a parcel.
+transport quote | ask | Ask for this transport | Here is your price. It holds for two weeks. | For everything that doesn’t fit in a parcel.
   Way: From!; To!; Day~date
-  Load: Weight in kilograms!~number 1-40000; It can be driven or rolled~yes; Stairs at either end~yes
-book transport | ask | Book it | Booked. The driver calls you the evening before. | The driver calls the evening before.
-  When: Day!~date; Time~choice Morning/Afternoon/Evening
-  Who: Person at the start!; Their phone!~phone; Person at the end!; Phone there!~phone
-my transports kind=transport | What is on its way, and what you asked about.
+my transport | When somebody comes, which way it goes, and what to get ready.
 # services/valuation | quote | | What something is worth.
 value my item | ask | Show me the value | This is what similar ones cost here. | An honest range, from what similar ones cost here.
   What: What is it?!; Condition!~choice Like new/Good/Used/Needs work; I want to sell it soon~yes
 # services/paperwork | quote | accepted,declined | Forms, offices and stamps.
-paperwork help | We fill in the forms, and stand in the line.
-  * What we need: A copy of your identity card and the sales contract. Photos are fine.
-  * How long it takes: Three working days for vehicles, two weeks for homes.
-order paperwork | ask | Order it | We have it. You hear from us within a day. | Say what it is about, and we do the rest.
-  What: What do you need?!~choice Register it/Change the owner/Take it off the register/Papers for abroad; Number or address on the papers!; Full name!; By when~date
-my paperwork kind=paperwork | How far the office is.
+paperwork help | ask | Order it | We have it. You see here what we still need. | We fill in the forms, and stand in the line.
+  What: What do you need?!~choice Register it/Change the owner/Take it off the register/Papers for abroad
+my paperwork | What we still need from you, and when it is done.
 # services/rentals | booking | cancelled | Borrowing for money.
-rentals kind=reservation | What you rent, and when it goes back.
-rental booking | When to pick it up, and when to bring it back.
+rental handover | What it looks like when it changes hands, so nobody argues later.
 # account/access | user | | Getting in.
 sign in | ask | Sign in | Welcome back. | Good to see you again.
   Account: E-mail!~email; Password!~password; Keep me signed in~yes
