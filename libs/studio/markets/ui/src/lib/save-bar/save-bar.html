@@ -1,58 +1,62 @@
-<p role="status">
-  @if (problem()) {
-    <strong>{{ problem() ?? '' | text }}</strong>
-  } @else if (unsaved()) {
-    {{ 'Only you see this so far' | text }}
-  } @else if (waiting()) {
-    {{ 'Saved as a draft.' | text }}
-    <a coreMarketLink="studio/publishing">{{
-      'Look at it and publish' | text
-    }}</a>
-  } @else {
-    {{ 'This is what everybody sees' | text }}
+<div class="state">
+  <p role="status">
+    @if (problem()) {
+      <strong>{{ problem() ?? '' | text }}</strong>
+    } @else if (unsaved()) {
+      {{ 'Only you see this so far' | text }}
+    } @else if (waiting()) {
+      {{ 'Saved as a draft.' | text }}
+      <a coreMarketLink="studio/publishing">{{
+        'Look at it and publish' | text
+      }}</a>
+    } @else {
+      {{ 'This is what everybody sees' | text }}
+    }
+  </p>
+  @if (unsaved()) {
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      [disabled]="busy()"
+      (click)="discarded.emit()"
+    >
+      {{ 'Discard' | text }}
+    </button>
   }
-</p>
-<button
-  dsButton
-  type="button"
-  variant="ghost"
-  iconOnly
-  [attr.aria-label]="'Undo' | text"
-  [dsTooltip]="'Undo' | text"
-  [disabled]="!canStepBack() || busy()"
-  (click)="steppedBack.emit()"
->
-  <ds-icon name="returns" />
-</button>
-<button
-  dsButton
-  type="button"
-  variant="ghost"
-  iconOnly
-  [attr.aria-label]="'Redo' | text"
-  [dsTooltip]="'Redo' | text"
-  [disabled]="!canStepForward() || busy()"
-  (click)="steppedForward.emit()"
->
-  <ds-icon class="mirrored" name="returns" />
-</button>
-@if (unsaved()) {
+</div>
+<div class="actions">
   <button
     dsButton
     type="button"
     variant="ghost"
-    [disabled]="busy()"
-    (click)="discarded.emit()"
+    iconOnly
+    [attr.aria-label]="'Undo' | text"
+    [dsTooltip]="'Undo' | text"
+    [disabled]="!canStepBack() || busy()"
+    (click)="steppedBack.emit()"
   >
-    {{ 'Discard' | text }}
+    <ds-icon name="returns" />
   </button>
-}
-<button
-  dsButton
-  type="button"
-  [disabled]="!unsaved()"
-  [loading]="busy()"
-  (click)="saved.emit()"
->
-  {{ 'Save the draft' | text }}
-</button>
+  <button
+    dsButton
+    type="button"
+    variant="ghost"
+    iconOnly
+    [attr.aria-label]="'Redo' | text"
+    [dsTooltip]="'Redo' | text"
+    [disabled]="!canStepForward() || busy()"
+    (click)="steppedForward.emit()"
+  >
+    <ds-icon class="mirrored" name="returns" />
+  </button>
+  <button
+    dsButton
+    type="button"
+    [disabled]="!unsaved()"
+    [loading]="busy()"
+    (click)="saved.emit()"
+  >
+    {{ 'Save the draft' | text }}
+  </button>
+</div>
