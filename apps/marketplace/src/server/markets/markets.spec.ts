@@ -34,11 +34,11 @@ describe('demo markets', () => {
   );
 
   it.each(named)('$name switched on what its pages show', ({ market }) => {
-    const { modules, pages, navigation } = merge(market);
+    const { modules, pages, navigation, catalog } = merge(market);
     const on = expandModules(modules);
 
-    const shown = Object.values(pages)
-      .flatMap(({ slots }) => Object.values(slots).flat())
+    const shown = [...Object.values(pages), ...Object.values(catalog)]
+      .flatMap(({ slots = {} }) => Object.values(slots).flat())
       .flatMap(({ widgets }) => widgets.map(({ widget }) => widget));
     const linked = navigation.flatMap(({ module }) => module ?? []);
     const needed = [...shown.map((widget) => domainOf(widget)), ...linked];

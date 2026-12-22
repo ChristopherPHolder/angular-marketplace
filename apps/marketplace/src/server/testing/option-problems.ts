@@ -1,6 +1,7 @@
 import {
   MarketConfiguration,
   Options,
+  Slots,
 } from '@marketplace/core/configuration/util';
 import { OptionsDeclaration } from '@marketplace/core/layout/util';
 import { layoutOptions } from '../../app/registry/layout-options';
@@ -11,23 +12,24 @@ export async function optionProblemsOf({
   frame,
   frameOptions,
   pages,
-}: Pick<MarketConfiguration, 'frame' | 'frameOptions' | 'pages'>): Promise<
-  readonly string[]
-> {
+  catalog,
+}: Pick<
+  MarketConfiguration,
+  'frame' | 'frameOptions' | 'pages' | 'catalog'
+>): Promise<readonly string[]> {
   const inPages = Object.entries(pages).flatMap(
     ([page, { template, options, slots }]) => [
       { layout: `${kindOf(page)}/${template}`, options },
-      ...Object.values(slots)
-        .flat()
-        .map(({ arrange, options }) => ({
-          layout: `arrangement/${arrange}`,
-          options,
-        })),
+      ...arrangementsIn(slots),
     ],
+  );
+  const inCatalog = Object.values(catalog).flatMap(({ slots = {} }) =>
+    arrangementsIn(slots),
   );
   const used = [
     { layout: `frame/${frame}`, options: frameOptions },
     ...inPages,
+    ...inCatalog,
   ];
   const problems = used.map(async ({ layout, options = {} }) => {
     // The plan has layouts that aren't built yet.
@@ -38,6 +40,14 @@ export async function optionProblemsOf({
   });
   return (await Promise.all(problems)).flat();
 }
+
+const arrangementsIn = (slots: Slots) =>
+  Object.values(slots)
+    .flat()
+    .map(({ arrange, options }) => ({
+      layout: `arrangement/${arrange}`,
+      options,
+    }));
 
 /** Whatever isn't the same anymore once the layout has read it. */
 export function unread(

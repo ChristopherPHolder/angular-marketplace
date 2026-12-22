@@ -1,4 +1,8 @@
-import { MarketConfiguration } from '@marketplace/core/configuration/util';
+import {
+  MarketConfiguration,
+  OF_THE_LISTING,
+  Slots,
+} from '@marketplace/core/configuration/util';
 import {
   findContrastProblems,
   readTheme,
@@ -13,12 +17,9 @@ export function problemsOf(configuration: MarketConfiguration) {
   const check = (what: string, name: string, known: readonly string[]) => {
     if (!known.includes(name)) problems.push(`${what} "${name}" doesn't exist`);
   };
-
-  check('Frame', configuration.frame, plan.layouts('frame'));
-  for (const [name, page] of Object.entries(configuration.pages)) {
-    check('Page', name, plan.pages);
-    check(`Template of ${name}`, page.template, plan.layouts(kindOf(name)));
-    for (const { arrange, widgets } of Object.values(page.slots).flat()) {
+  const checkSlots = (slots: Slots) => {
+    for (const { arrange, widgets } of Object.values(slots).flat()) {
+      if (arrange === OF_THE_LISTING) continue;
       check('Arrangement', arrange, plan.layouts('arrangement'));
       for (const { widget, design } of widgets) {
         check('Widget', widget, plan.widgets);
@@ -28,6 +29,13 @@ export function problemsOf(configuration: MarketConfiguration) {
           check(`Design of ${widget}`, design, built.designs);
       }
     }
+  };
+
+  check('Frame', configuration.frame, plan.layouts('frame'));
+  for (const [name, page] of Object.entries(configuration.pages)) {
+    check('Page', name, plan.pages);
+    check(`Template of ${name}`, page.template, plan.layouts(kindOf(name)));
+    checkSlots(page.slots);
   }
   for (const [name, choice] of Object.entries(configuration.interactions)) {
     check(`Choice for ${name}`, choice, plan.choices(name));
@@ -35,7 +43,9 @@ export function problemsOf(configuration: MarketConfiguration) {
   for (const { topic } of configuration.notifications) {
     check('Topic', topic, plan.topics);
   }
-  for (const { label, attributes } of Object.values(configuration.catalog)) {
+  const types = Object.values(configuration.catalog);
+  for (const { label, attributes, slots = {} } of types) {
+    checkSlots(slots);
     for (const { type } of attributes) check('Field', type, plan.fields);
     const names = attributes.map(({ name }) => name);
     if (new Set(names).size < names.length) {
