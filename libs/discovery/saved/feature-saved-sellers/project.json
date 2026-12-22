@@ -1,0 +1,31 @@
+{
+  "name": "discovery-saved-feature-saved-sellers",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/discovery/saved/feature-saved-sellers/src",
+  "prefix": "discovery",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:discovery", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/discovery/saved/feature-saved-sellers/ng-package.json",
+        "tsConfig": "libs/discovery/saved/feature-saved-sellers/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/discovery/saved/feature-saved-sellers/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
