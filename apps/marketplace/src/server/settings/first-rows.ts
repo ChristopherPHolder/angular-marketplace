@@ -220,59 +220,6 @@ export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
       thisOne: false,
     },
   ],
-  'account/security/passkeys': [
-    {
-      id: 'row-1',
-      name: 'Work laptop',
-      added: '2025-11-02',
-      lastUsed: '2026-03-09',
-    },
-    { id: 'row-2', name: 'Phone', added: '2026-01-15', lastUsed: '2026-03-08' },
-  ],
-  'account/security/connected-apps': [
-    {
-      id: 'row-1',
-      app: 'Ledgerly',
-      canSee: 'Your invoices',
-      since: '2025-09-01',
-    },
-    {
-      id: 'row-2',
-      app: 'Parcelbird',
-      canSee: 'Your deliveries',
-      since: '2026-01-20',
-    },
-  ],
-  'account/loyalty/points-history': [
-    { id: 'row-1', whatFor: 'Order A-10234', day: '2026-03-07', points: 129 },
-    { id: 'row-2', whatFor: 'Review written', day: '2026-03-02', points: 20 },
-    {
-      id: 'row-3',
-      whatFor: 'Free delivery used',
-      day: '2026-02-21',
-      points: -150,
-    },
-  ],
-  'account/activity/my-activity': [
-    {
-      id: 'row-1',
-      what: 'Saved “Orrin workbench”',
-      where: 'Search',
-      when: '2026-03-09',
-    },
-    {
-      id: 'row-2',
-      what: 'Asked a question',
-      where: 'Harbour loft',
-      when: '2026-03-08',
-    },
-    {
-      id: 'row-3',
-      what: 'Paid order A-10234',
-      where: 'Checkout',
-      when: '2026-03-07',
-    },
-  ],
   'community/groups/groups': [
     {
       id: 'row-1',
@@ -340,22 +287,6 @@ export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
       template: 'Two columns',
       widgets: 14,
       changed: '2026-03-09',
-    },
-  ],
-  'studio/layouts/layout-history': [
-    {
-      id: 'row-1',
-      page: 'Home',
-      changedBy: 'Ada Field',
-      when: '2026-03-08',
-      what: 'Banner above the search',
-    },
-    {
-      id: 'row-2',
-      page: 'Listing',
-      changedBy: 'Milo Brandt',
-      when: '2026-03-05',
-      what: 'Buy box moved to the side',
     },
   ],
   'studio/widget-library/widgets': [
