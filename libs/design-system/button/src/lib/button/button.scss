@@ -11,7 +11,7 @@
   margin: 0;
   padding: calc(var(--space) * 1.5) calc(var(--space) * 4);
   border: var(--ds-button-border-width, 1px) solid var(--edge);
-  border-radius: var(--ds-button-radius, var(--radius));
+  border-radius: var(--ds-button-radius, var(--radius-button, var(--radius)));
   background: var(--background);
   color: var(--foreground);
   font: 600 0.9375rem / 1.25 var(--font-body);
