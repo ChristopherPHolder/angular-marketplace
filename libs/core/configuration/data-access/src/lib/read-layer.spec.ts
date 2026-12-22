@@ -20,7 +20,7 @@ describe(readLayer, () => {
       modules: 'purchase/bag',
       theme: ['#000'],
       pages: null,
-      frame: { phone: 'bottom-tabs' },
+      frame: ['bottom-tabs'],
     };
 
     expect(readLayer(layer)).toEqual({ name: 'Sole Trade' });

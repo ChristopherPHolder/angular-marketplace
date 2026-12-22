@@ -26,7 +26,7 @@ export interface Combined<T> {
   readonly missing: readonly string[];
 }
 
-export const STANDARD_TIMEOUT = 2000;
+const STANDARD_TIMEOUT = 2000;
 
 /**
  * Asks several sources at once. One that is slow or broken doesn't take the

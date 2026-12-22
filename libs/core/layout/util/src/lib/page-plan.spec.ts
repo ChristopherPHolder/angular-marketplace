@@ -1,4 +1,4 @@
-import { labelOf, planPage, readTemplate } from './page-plan';
+import { labelOf, planPage } from './page-plan';
 
 describe(planPage, () => {
   it('leaves out sections and slots with nothing in them', () => {
@@ -20,14 +20,11 @@ describe(planPage, () => {
       slots: { main: [{ arrangement: 'swiper', options: {}, widgets: [map] }] },
     });
   });
-});
 
-describe(readTemplate, () => {
   it('lets a page say which kind of template it means', () => {
-    expect(readTemplate('personal/tabs')).toEqual({
-      kinds: ['personal'],
-      name: 'tabs',
-    });
+    const { template } = planPage({ template: 'personal/tabs', slots: {} });
+
+    expect(template).toEqual({ kinds: ['personal'], name: 'tabs' });
   });
 });
 

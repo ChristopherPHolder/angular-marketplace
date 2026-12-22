@@ -41,6 +41,7 @@ function resumeAfterReturning(): void {
       if (event instanceof NavigationEnd) url.set(event.urlAfterRedirects);
     });
   // Whichever comes last: being back on the page, or knowing who is signed in.
+  // So it also works for signing in without leaving the page.
   effect(() => {
     const current = url();
     if (!current || !session.isSignedIn()) return;

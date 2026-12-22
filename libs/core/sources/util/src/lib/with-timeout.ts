@@ -1,4 +1,4 @@
-export class SourceTimeoutError extends Error {
+class SourceTimeoutError extends Error {
   override readonly name = 'SourceTimeoutError';
 }
 

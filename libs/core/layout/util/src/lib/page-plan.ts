@@ -63,7 +63,7 @@ export function planPage({
  * Most names exist once: `sticky-summary`. A few exist for several kinds of
  * page, and then the configuration says which one it means: `personal/tabs`.
  */
-export function readTemplate(template: string): TemplateName {
+function readTemplate(template: string): TemplateName {
   const [kind, name] = template.split('/');
   return name
     ? { kinds: PAGE_KINDS.filter((known) => known === kind), name }

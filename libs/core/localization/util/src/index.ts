@@ -1,2 +1,2 @@
 export * from './lib/texts';
-export * from './lib/fill-in';
+export type { TextValues } from './lib/fill-in';
