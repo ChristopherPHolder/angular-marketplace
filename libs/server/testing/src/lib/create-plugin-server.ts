@@ -79,35 +79,45 @@ export async function createPluginServer(
     },
     /** What staff did, as the audit log has it. */
     audited,
+    /** What the market has now. */
+    data: market.data,
   };
 }
 
+/** In memory. What a plugin writes is there afterwards. */
 function itemsOf(
-  items: NonNullable<PluginServerOptions['items']>,
+  start: NonNullable<PluginServerOptions['items']>,
   services: NonNullable<PluginServerOptions['services']>,
 ): AreaMarket['data'] {
-  const made = new Map<string, MarketItem[]>();
-  const all = (kind: string) => [
-    ...((items[kind] ?? []) as readonly MarketItem[]),
-    ...(made.get(kind) ?? []),
-  ];
+  const items = new Map<string, readonly MarketItem[]>(
+    Object.entries(start) as [string, readonly MarketItem[]][],
+  );
+  const all = (kind: string) => items.get(kind) ?? [];
   const find = (kind: string, ids: readonly string[]) =>
     ids.flatMap((id) => all(kind).find((item) => item.id === id) ?? []);
+  const findOne = (kind: string, id: string) => {
+    const [found] = find(kind, [id]);
+    if (!found) throw new HttpError(404, "This doesn't exist");
+    return found;
+  };
   return {
     all: async (kind, { filters = {} } = {}) =>
       all(kind).filter((item) =>
         Object.entries(filters).every(([name, value]) => item[name] === value),
       ),
     find: async (kind, ids) => find(kind, ids),
-    findOne: async (kind, id) => {
-      const [found] = find(kind, [id]);
-      if (!found) throw new HttpError(404, "This doesn't exist");
-      return found;
-    },
+    findOne: async (kind, id) => findOne(kind, id),
     create: async (kind, draft) => {
-      const before = made.get(kind) ?? [];
-      const item = { ...draft, id: `demo:new-${before.length + 1}` };
-      made.set(kind, [...before, item]);
+      const item = { ...draft, id: `demo:new-${all(kind).length + 1}` };
+      items.set(kind, [...all(kind), item]);
+      return item;
+    },
+    change: async (kind, id, changes) => {
+      const item = { ...findOne(kind, id), ...changes, id };
+      items.set(
+        kind,
+        all(kind).map((one) => (one.id === id ? item : one)),
+      );
       return item;
     },
     service: <Contract>(kind: string) => services[kind] as Contract | undefined,

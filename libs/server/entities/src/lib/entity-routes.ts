@@ -232,7 +232,7 @@ async function visibleListings(data: MarketData, visitor: Visitor) {
 }
 
 /** Remembers during one request: a list often asks for the same listing. */
-function lookUp(data: MarketData): Lookup {
+export function lookUp(data: MarketData): Lookup {
   const known = new Map<string, Promise<Item | undefined>>();
   return (kind, id) => {
     // An order and a listing can both be `demo:1`.

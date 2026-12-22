@@ -20,10 +20,18 @@ export interface MarketItems {
   /** Fails with a 404 if it doesn't exist. */
   findOne(kind: string, id: string): Promise<MarketItem>;
   /**
-   * For what a browser can't make itself, such as an offer with a price we
-   * worked out. Whoever is asking has to stand in it.
+   * Makes something, as if this person had done it on a page: it is in the
+   * history, and whoever it concerns hears about it. Whether they may is up to
+   * the caller.
    */
-  create(kind: string, draft: Body): Promise<MarketItem>;
+  create(kind: string, draft: Body, by: Visitor): Promise<MarketItem>;
+  /** The same for a change. Fails with a 404 if it doesn't exist. */
+  change(
+    kind: string,
+    id: string,
+    changes: Body,
+    by: Visitor,
+  ): Promise<MarketItem>;
   /**
    * Whoever keeps this kind of thing, for what only they can do in one step, such
    * as holding seats: `service<PlaceDesk>('ticket')`. Missing when nobody does.
