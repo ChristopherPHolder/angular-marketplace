@@ -7,6 +7,7 @@ import type { Picture } from '@marketplace/core/media/util';
 import type { Money } from '@marketplace/toolkit/money';
 import { draw } from './artwork';
 import { attributeValue } from './attribute-values';
+import { WORLD_WORKFLOWS } from './automation';
 import { Chance } from './chance';
 import {
   CompanyKind,
@@ -170,6 +171,7 @@ export type WorldKind =
   | 'conversation'
   | 'form'
   | CompanyKind
+  | 'workflow'
   | VenueKind;
 
 const DAY = 86_400_000;
@@ -295,6 +297,7 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
     promotion: named(world.promotions),
     conversation: named(world.conversations),
     form: named(world.forms),
+    workflow: named(WORLD_WORKFLOWS),
   };
   let company: CompanyWorld | undefined;
   const behindTheShop = () => (company ??= makeCompany(world, market.market));

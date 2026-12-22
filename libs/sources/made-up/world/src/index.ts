@@ -6,6 +6,7 @@ export {
 } from './lib/article-about';
 export type { MadeUpArticle } from './lib/article-about';
 export { draw, drawLogo } from './lib/artwork';
+export * from './lib/automation';
 export { attributeValue } from './lib/attribute-values';
 export { Chance } from './lib/chance';
 export * from './lib/city-map';
