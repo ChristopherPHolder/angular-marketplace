@@ -483,7 +483,9 @@
           "pages": ["my purchases"],
           "widgets": ["waiting for you", "spending summary"],
           "uses": [],
-          "entities": ["order"]
+          "entities": ["order", "claim", "shipment"],
+          "util": true,
+          "needs": ["modules", "actions"]
         },
         {
           "name": "protection",
@@ -507,43 +509,51 @@
           "pages": ["track delivery", "delivery preferences"],
           "widgets": ["delivery estimate", "pickup points"],
           "uses": [],
-          "entities": ["shipment"]
+          "entities": ["shipment", "order"],
+          "util": true,
+          "needs": ["modules"]
         },
         {
           "name": "returns",
           "pages": ["start a return", "return label"],
           "widgets": ["return eligibility"],
           "uses": [],
-          "entities": ["claim", "order"],
-          "core": ["documents"]
+          "entities": ["claim", "order", "shipment"],
+          "core": ["documents"],
+          "util": true,
+          "needs": ["media", "modules"]
         },
         {
           "name": "refunds",
           "pages": ["refunds", "refund"],
           "widgets": ["refund status"],
           "uses": [],
-          "entities": ["payment", "order"]
+          "entities": ["payment", "order"],
+          "needs": ["modules"]
         },
         {
           "name": "claims",
           "pages": ["claims", "open a claim", "claim"],
           "widgets": ["claim status"],
           "uses": [],
-          "entities": ["claim", "order"]
+          "entities": ["claim", "order"],
+          "util": true,
+          "needs": ["media"]
         },
         {
           "name": "cancellations",
           "pages": ["cancel an order"],
           "widgets": ["cancel button"],
           "uses": ["history"],
-          "entities": ["order"]
+          "entities": ["order"],
+          "needs": ["modules"]
         },
         {
           "name": "invoices",
           "pages": ["invoices", "invoice"],
           "widgets": [],
           "uses": [],
-          "entities": ["invoice"],
+          "entities": ["invoice", "order"],
           "core": ["documents"]
         },
         {
@@ -551,14 +561,19 @@
           "pages": ["handover checklist", "transfer of ownership"],
           "widgets": ["handover status"],
           "uses": ["history"],
-          "entities": ["order"]
+          "entities": ["order"],
+          "core": ["documents"],
+          "needs": ["actions"],
+          "util": true
         },
         {
           "name": "warranties",
           "pages": ["warranties"],
           "widgets": ["warranty status"],
           "uses": [],
-          "entities": ["order"]
+          "entities": ["order", "listing"],
+          "util": true,
+          "needs": ["modules", "actions"]
         }
       ],
       "access": "signed-in",

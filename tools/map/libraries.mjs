@@ -674,7 +674,7 @@ export function planLibraries() {
                 ]
               : []),
             ...(sends('action', 'from') ? [core('actions', 'util')] : []),
-            ...needs('ui', 'util'),
+            ...needs('ui', 'data-access', 'util'),
             ...shows('ui', 'data-access'),
           ],
           map.pageParts[kinds.get(page)] ?? OVERVIEW_PARTS,
