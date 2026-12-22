@@ -1,0 +1,57 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 2);
+  block-size: 100%;
+  container-type: inline-size;
+}
+
+ds-segmented-control {
+  align-self: center;
+}
+
+.screens {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  flex: 1;
+}
+
+figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+studio-live-preview {
+  flex: 1;
+}
+
+figcaption {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.phone {
+  inline-size: min(100%, 320px);
+  min-block-size: 560px;
+  margin-inline: auto;
+}
+
+/* A large screen in little space is wide and low, not tall. */
+.desktop {
+  aspect-ratio: 16 / 11;
+
+  studio-live-preview {
+    min-block-size: 0;
+  }
+}
+
+@container (width >= 44rem) {
+  :host([data-shown='both']) .screens {
+    grid-template-columns: minmax(200px, 1fr) 3fr;
+    align-items: end;
+  }
+}
