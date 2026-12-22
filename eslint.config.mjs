@@ -145,6 +145,11 @@ const eslintConfig = [
           message:
             'Never guess the device. One HTML for every screen, and CSS switches.',
         },
+        {
+          selector: "Program > VariableDeclaration[kind='let']",
+          message:
+            'On the server a module is shared by all visitors. Keep what changes in a service.',
+        },
       ],
     },
   },
