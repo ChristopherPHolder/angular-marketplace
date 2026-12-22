@@ -38,6 +38,7 @@ import {
     } @else if (addresses.hasValue()) {
       @if (addresses.value().items; as places) {
         @if (places.length) {
+          <h2>{{ options.title | text }}</h2>
           <ds-radio
             appearance="card"
             [label]="options.title | text"
@@ -74,8 +75,12 @@ import {
     :host {
       display: block;
     }
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.375rem / 1.3 var(--font-heading);
+    }
     p {
-      margin: calc(var(--space) * 3) 0 0;
+      margin-block: calc(var(--space) * 3) calc(var(--space) * 8);
       color: var(--color-text-muted);
     }
   `,
