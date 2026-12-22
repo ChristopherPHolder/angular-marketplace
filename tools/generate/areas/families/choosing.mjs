@@ -3,7 +3,15 @@ import { plain, spec } from '../code.mjs';
 import { items, literal, number, quote, text } from '../options.mjs';
 import { entityOf } from '../about.mjs';
 import { about, injectStore, namesOf, seedOf, several } from './about.mjs';
-import { BOX, MUTED, PLAIN_LIST, boxes, dress, family } from './dress.mjs';
+import {
+  BOX,
+  MUTED,
+  PLAIN_LIST,
+  WITH_HEADING,
+  boxes,
+  dress,
+  family,
+} from './dress.mjs';
 import { attributesOf, rowsFrom } from './rows.mjs';
 import { shown } from './values.mjs';
 
@@ -1139,6 +1147,10 @@ function choicesOf(at, { of, empty }) {
   };
 }
 
+/** What somebody chose, and the way to go on with it. */
+const CHOSEN = `${WITH_HEADING}
+.chosen { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: calc(var(--space) * 3); margin: calc(var(--space) * 4) 0 0; padding: calc(var(--space) * 3) calc(var(--space) * 4); border-radius: var(--radius); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); }`;
+
 /**
  * Moments to choose from.
  *
@@ -1169,6 +1181,7 @@ export const slots = family(
   }`;
     return dress(at, say, feed, {
       skeleton: 'grid',
+      styles: CHOSEN,
       parts: [
         ...feed.parts,
         plain(
@@ -1365,6 +1378,7 @@ export const days = family(
       },
       {
         skeleton: 'picture',
+        styles: CHOSEN,
         parts: [
           plain(
             type,
