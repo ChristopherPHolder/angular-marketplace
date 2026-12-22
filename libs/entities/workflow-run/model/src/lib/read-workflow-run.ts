@@ -45,6 +45,8 @@ const read = object<WorkflowRun>(
     startedAt: moment,
   },
   {
+    startedById: text,
+    startedByName: text,
     aboutKind: text,
     aboutId: text,
     aboutName: text,

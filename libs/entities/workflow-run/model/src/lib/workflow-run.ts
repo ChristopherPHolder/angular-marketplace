@@ -25,6 +25,8 @@ export interface WorkflowRun {
   readonly workflowName: string;
   readonly version: number;
   readonly startedBy: string;
+  readonly startedById?: string;
+  readonly startedByName?: string;
   readonly aboutKind?: string;
   readonly aboutId?: string;
   readonly aboutName?: string;
@@ -45,6 +47,8 @@ export type WorkflowRunDraft = Omit<
   | 'number'
   | 'workflowName'
   | 'version'
+  | 'startedById'
+  | 'startedByName'
   | 'aboutName'
   | 'steps'
   | 'values'

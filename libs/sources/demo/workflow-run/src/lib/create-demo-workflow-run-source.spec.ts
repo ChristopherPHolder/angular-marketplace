@@ -41,7 +41,10 @@ describe(createDemoWorkflowRunSource, () => {
     const { items } = await setup().list({ pageSize: 200 });
 
     // Something unknown would be shown by its id.
-    const names = items.flatMap((item) => [item.workflowName]);
+    const names = items.flatMap((item) => [
+      item.workflowName,
+      item.startedByName,
+    ]);
     expect(names.filter((name) => name?.startsWith('demo:'))).toEqual([]);
   });
 

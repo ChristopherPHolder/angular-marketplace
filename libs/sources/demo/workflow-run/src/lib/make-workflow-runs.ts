@@ -9,7 +9,10 @@ import { walk } from './walk';
 import { whatHappened } from './what-happened';
 
 /** Without what is worked out each time: names that follow from the rest. */
-export type WorkflowRunRecord = Omit<WorkflowRun, 'workflowName'>;
+export type WorkflowRunRecord = Omit<
+  WorkflowRun,
+  'workflowName' | 'startedByName'
+>;
 
 /** Runs on the first day, the same ones every time the server starts. */
 export function makeWorkflowRuns(

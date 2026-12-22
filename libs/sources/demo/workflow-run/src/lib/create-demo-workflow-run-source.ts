@@ -25,6 +25,9 @@ export function createDemoWorkflowRunSource(
   const settle = (item: WorkflowRunRecord): WorkflowRun => ({
     ...item,
     workflowName: demo.nameOf('workflow', item.workflowId),
+    startedByName: item.startedById
+      ? demo.nameOf('user', item.startedById)
+      : undefined,
   });
   const table = demo.table<WorkflowRun>(
     'workflow-run',

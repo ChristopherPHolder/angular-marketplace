@@ -51,6 +51,11 @@ function create(n: number): WorkflowRun {
       ['order.placed', 'stock.low', 'claim.opened', 'schedule', 'by-hand'],
       n,
     ),
+    startedById: n % 4 === 3 ? undefined : `demo:${(n % 7) + 1}`,
+    startedByName:
+      n % 4 === 3
+        ? undefined
+        : pick(['Ada Field', 'Milo Brandt', 'Noor Vale'], n),
     aboutKind: n % 4 === 3 ? undefined : pick(['order', 'listing'], n),
     aboutId: n % 4 === 3 ? undefined : pick(['demo:1', 'demo:2'], n),
     aboutName: n % 4 === 3 ? undefined : pick(['A-10401', 'A-10402'], n),
