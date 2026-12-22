@@ -19,6 +19,8 @@ import { STEPS } from '../checkout-steps';
         heading="Checkout"
         intro="Three short steps, and it is yours."
       />
+    </ng-template>
+    <ng-template coreSlot="main" use="last">
       @if (flow.isDone()) {
         <core-form-success
           heading="Thank you. Your order is in, and the seller knows."
