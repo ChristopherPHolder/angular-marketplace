@@ -6,7 +6,7 @@ import { Texts } from '@marketplace/core/localization/util';
 import { StructuredData, toScriptText } from '@marketplace/core/seo/util';
 
 export interface PageDescription {
-  /** In English: it goes through the market's texts. Its name is added. */
+  /** In English: it goes through the market's texts. Its name is added, unless this is it. */
   readonly title: string;
   readonly description?: string;
   /** For when somebody shares the page. */
@@ -36,7 +36,7 @@ export class Seo {
     const title = this.texts.text(page.title);
     const description = page.description && this.texts.text(page.description);
 
-    this.title.setTitle(name ? `${title} · ${name}` : title);
+    this.title.setTitle(name && name !== title ? `${title} · ${name}` : title);
     this.setMeta('name', 'description', description);
     this.setMeta('name', 'robots', page.isPrivate ? 'noindex' : undefined);
     this.setMeta('property', 'og:title', title);
