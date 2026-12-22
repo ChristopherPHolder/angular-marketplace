@@ -1,0 +1,43 @@
+@if (asks().includes('type') && types().length > 1) {
+  <ds-form-field [label]="'What' | text">
+    <select
+      dsSelect
+      [options]="types()"
+      [placeholder]="'Everything' | text"
+      [value]="type()"
+      (valueChange)="changed.emit(ofType($event))"
+    ></select>
+  </ds-form-field>
+}
+@if (asks().includes('price')) {
+  <fieldset>
+    <legend>{{ 'Price' | text }}</legend>
+    <input
+      dsInput
+      type="number"
+      inputmode="decimal"
+      [attr.aria-label]="'Lowest price' | text"
+      [placeholder]="'From' | text"
+      [value]="'' + (price().min ?? '')"
+      (valueChange)="changed.emit(withPrice({ min: $event }))"
+    />
+    <input
+      dsInput
+      type="number"
+      inputmode="decimal"
+      [attr.aria-label]="'Highest price' | text"
+      [placeholder]="'To' | text"
+      [value]="'' + (price().max ?? '')"
+      (valueChange)="changed.emit(withPrice({ max: $event }))"
+    />
+  </fieldset>
+}
+@if (asks().includes('attributes')) {
+  @if (catalog()[type()]; as chosen) {
+    <core-attribute-filters
+      [type]="chosen"
+      [values]="draft()"
+      (valuesChange)="changed.emit(withCleared($event))"
+    />
+  }
+}
