@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/boats/feature-listings",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/boats/data-access": "0.0.1",
+    "@marketplace/boats/ui": "0.0.1",
+    "@marketplace/payments/data-access": "0.0.1",
+    "@marketplace/shared/ui": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

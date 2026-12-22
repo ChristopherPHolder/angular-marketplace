@@ -1,0 +1,11 @@
+<shared-page-header heading="Boats" />
+<div class="grid">
+  @for (boat of listings(); track boat.id) {
+  <boats-boat-card
+    [name]="boat.name"
+    [lengthFt]="boat.lengthFt"
+    [price]="boat.price"
+    (buy)="bag.add(boat)"
+  />
+  }
+</div>

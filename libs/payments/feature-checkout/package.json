@@ -1,0 +1,12 @@
+{
+  "name": "@marketplace/payments/feature-checkout",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/payments/data-access": "0.0.1",
+    "@marketplace/shared/ui": "0.0.1",
+    "@marketplace/shared/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

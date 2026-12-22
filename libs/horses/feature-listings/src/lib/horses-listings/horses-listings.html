@@ -1,0 +1,11 @@
+<shared-page-header heading="Horses" />
+<div class="grid">
+  @for (horse of listings(); track horse.id) {
+  <horses-horse-card
+    [name]="horse.name"
+    [heightCm]="horse.heightCm"
+    [price]="horse.price"
+    (buy)="bag.add(horse)"
+  />
+  }
+</div>
