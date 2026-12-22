@@ -1,6 +1,7 @@
 /**
  * Runs in the page. Says which headings and controls somebody can't see whole:
- * cut off at a side, or under something else once they are scrolled to.
+ * cut off at a side, or under something else once they are scrolled to. And which
+ * widgets have no width, because they are a size container in a row.
  */
 export function findProblems() {
   const problems = [];
@@ -15,6 +16,12 @@ export function findProblems() {
     if (cut) problems.push(`${nameOf(element)} is cut off by ${placeOf(cut)}`);
     const cover = coveredBy(element);
     if (cover) problems.push(`${nameOf(element)} is under ${placeOf(cover)}`);
+  }
+  for (const widget of document.querySelectorAll('core-widget-host > *')) {
+    const isEmpty = !widget.textContent.trim() && !widget.querySelector('img');
+    if (isEmpty || widget.hidden || !widget.checkVisibility()) continue;
+    if (widget.getBoundingClientRect().width < 1)
+      problems.push(`${widget.localName} has no width`);
   }
   return [...new Set(problems)];
 

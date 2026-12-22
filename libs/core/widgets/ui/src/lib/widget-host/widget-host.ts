@@ -4,6 +4,7 @@ import {
   ElementRef,
   Injector,
   Type,
+  ViewEncapsulation,
   afterRenderEffect,
   computed,
   inject,
@@ -50,21 +51,37 @@ interface Placed {
     }
   `,
   styles: `
-    :host {
+    core-widget-host {
       display: block;
       min-width: 0;
     }
+    /*
+     * A size container has no width of its own. Where a template is only as wide
+     * as what is in it, this is how wide that is.
+     */
+    core-widget-host > * {
+      contain-intrinsic-inline-size: 12rem;
+    }
+    /*
+     * Outside of a section a widget stands in a row, such as in a header, and
+     * takes the room it needs there.
+     */
+    core-widget-host:not(core-section core-widget-host) > * {
+      container-type: normal !important;
+    }
     @media (width < 48rem) {
-      :host(.core-only-desktop) {
+      core-widget-host.core-only-desktop {
         display: none;
       }
     }
     @media (width >= 48rem) {
-      :host(.core-only-phone) {
+      core-widget-host.core-only-phone {
         display: none;
       }
     }
   `,
+  // For the element of the widget, which is somebody else's.
+  encapsulation: ViewEncapsulation.None,
   host: {
     '[class.core-only-desktop]': "placement().only === 'desktop'",
     '[class.core-only-phone]': "placement().only === 'phone'",

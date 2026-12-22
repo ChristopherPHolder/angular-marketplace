@@ -3,6 +3,11 @@ core-page-layout {
   min-width: 0;
 }
 
+/* The same as for widgets: an arrangement is a size container, which has no width. */
+core-section > core-layout-outlet > * {
+  contain-intrinsic-inline-size: 12rem;
+}
+
 /* Below what the page brings, and below other sections, but close to a title. */
 core-page-layout :not(summary, h2) + core-section {
   margin-top: calc(var(--space, 4px) * 8);
