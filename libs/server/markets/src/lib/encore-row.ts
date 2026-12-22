@@ -56,6 +56,7 @@ export const encoreRow: MarketDefinition = {
       'search/map-search',
       'listing/location',
       'purchase/reservations',
+      'venues/*',
     ],
     catalog: {
       ticket: {
