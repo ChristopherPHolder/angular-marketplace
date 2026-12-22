@@ -20,6 +20,8 @@ const MEASURED = {
 };
 /** Types that have become a setting of another one. */
 const MEANT = {
+  'long-text': { type: 'text', settings: { format: 'long' } },
+  'serial-number': { type: 'text', settings: { format: 'code' } },
   'price-range': { type: 'price', settings: { range: true } },
   'unit-price': { type: 'price', settings: { per: ['kg'] } },
   'recurring-price': { type: 'price', settings: { per: ['month'] } },

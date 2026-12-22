@@ -80,6 +80,10 @@ function readRange(value: unknown): RangeFilter {
     max: typeof max === 'number' ? max : undefined,
   };
 }`,
+  readChosenOrFlag: `
+function readChosenOrFlag(value: unknown): readonly string[] | true {
+  return value === true || readChosen(value);
+}`,
   readChosen: `
 /** Filters come from an address, where anybody can write anything. */
 function readChosen(value: unknown): readonly string[] {
@@ -127,12 +131,15 @@ export function partsIn(template) {
 
 /** Adds the small functions that the code calls but doesn't have. */
 export function withHelpers(code) {
-  const missing = Object.entries(HELPERS).filter(
-    ([name]) =>
-      new RegExp(`\\b${name}\\b`).test(code) &&
-      !code.includes(`function ${name}(`),
+  // One can call another that stands below it in the list.
+  return Object.entries(HELPERS).reduce(
+    (all, [name, helper]) =>
+      new RegExp(`\\b${name}\\b`).test(all) &&
+      !all.includes(`function ${name}(`)
+        ? `${all}\n${helper}`
+        : all,
+    code.trim(),
   );
-  return [code.trim(), ...missing.map(([, helper]) => helper)].join('\n');
 }
 
 export function exportsOf(code) {

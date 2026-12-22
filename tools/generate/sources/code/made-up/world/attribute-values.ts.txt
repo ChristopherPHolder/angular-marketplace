@@ -93,8 +93,12 @@ const OPEN_ON = [1, 2, 3, 4, 5];
 
 /** One for each library in `fields/`, in the shape it reads. Any other shape shows nothing. */
 const MAKERS: Readonly<Record<string, Maker>> = {
-  text: (chance, _, { language }) => chance.pick(WORDS[language].short),
-  'long-text': (chance, _, { language }) => chance.pick(WORDS[language].long),
+  text: (chance, { settings }, { language }) => {
+    if (settings?.['format'] === 'code')
+      return `${chance.pick(['KX', 'VR', 'TM'])}-${chance.between(100_000, 999_999)}`;
+    const { short, long } = WORDS[language];
+    return chance.pick(settings?.['format'] === 'long' ? long : short);
+  },
   number: (chance, attribute, { today }) => {
     const format = attribute.settings?.['format'];
     if (format === 'percent') return chance.between(2, 95);
@@ -137,7 +141,6 @@ const MAKERS: Readonly<Record<string, Maker>> = {
   'phone-number': (chance) => `+447700900${chance.between(100, 999)}`,
   'email-address': (chance) => `hello${chance.between(1, 80)}@mail.invalid`,
   link: (_, { label }) => ({ url: 'https://more.invalid/', label }),
-  'serial-number': (chance) => `${chance.pick(['KX', 'VR', 'TM'])}-${chance.between(100_000, 999_999)}`,
   barcode,
   date: (chance, _, { today }) => isoDate(today, chance.between(5, 90)),
   'date-range': (chance, _, { today }) => {

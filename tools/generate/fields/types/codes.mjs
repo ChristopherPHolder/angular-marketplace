@@ -1,97 +1,5 @@
 import { exactFilter, settings, typedInput } from '../surfaces.mjs';
 
-const serialNumber = {
-  type: 'string',
-  model: `
-/** In capitals and without the spaces people add to read it: \`ab 12-34\` is \`AB12-34\`. */
-export function readSerialNumber(value: unknown): string | undefined {
-  const written = typeof value === 'number' ? String(value) : textIn(value);
-  const number = written?.replace(/\\s/g, '').toUpperCase();
-  return number && /^[A-Z\\d][A-Z\\d./-]*$/.test(number) ? number : undefined;
-}`,
-  pipes: {
-    masked: {
-      doc: 'Only the end, so nobody can copy it for a fake: "•••• 1234".',
-      code: 'return maskAllButLast(value);',
-    },
-  },
-  display: {
-    doc: 'On the page of a listing. Shown only when asked for, as fakes copy real numbers.',
-    template: `
-@if (value(); as number) {
-  <code>{{ isShown() ? number : (number | masked) }}</code>
-  <button dsButton type="button" variant="ghost" size="small" [attr.aria-pressed]="isShown()" (click)="isShown.set(!isShown())">
-    {{ (isShown() ? 'Hide' : 'Show') | text }}
-  </button>
-}`,
-    styles: `
-code { font-size: 1em; overflow-wrap: anywhere; }`,
-    members: `
-  protected readonly isShown = signal(false);`,
-  },
-  cardLabel: 'value() | masked',
-  filter: exactFilter({
-    inputmode: 'text',
-    clean: 'readSerialNumber(typed)',
-    typed: 'ab 12-34',
-    found: 'AB12-34',
-    hint: 'The whole number',
-  }),
-  formInput: typedInput({
-    attributes:
-      'autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"',
-    read: 'readSerialNumber(text)',
-    problem: 'Only letters, numbers, dots, slashes and dashes',
-    after: `
-<p class="help">{{ 'Buyers only see the last characters until they ask' | text }}</p>`,
-    styles: `
-input { font-family: monospace; }
-.help { color: var(--color-text-muted); font-size: 0.875em; }`,
-  }),
-  comparisonCell: 'value() | masked',
-  tableCell: {
-    template: '<code>{{ value() | masked }}</code>',
-    styles: `
-:host { white-space: nowrap; }`,
-  },
-  settings: settings({ filter: 'list' }),
-  shows: [
-    ['ab 12-3456', '•••• 3456 Show'],
-    [20260412, '•••• 0412 Show'],
-  ],
-  hides: ['', '???', null, ['A1']],
-  short: [
-    ['CardLabel', 'AB12-3456', '•••• 3456'],
-    ['TableCell', 'AB12-3456', '•••• 3456'],
-    ['ComparisonCell', 'AB12-3456', '•••• 3456'],
-  ],
-  tests: [
-    [
-      'shows the whole number when somebody asks',
-      `
-  const { read } = show($Display, 'AB12-3456');
-
-  await userEvent.click(await screen.findByRole('button', { name: 'Show' }));
-
-  await expect.poll(read).toBe('AB12-3456 Hide');`,
-    ],
-    [
-      'cleans up while people type, and says what cannot be in it',
-      `
-  const changed = edit($FormInput);
-  const field = await screen.findByRole('textbox');
-
-  await userEvent.type(field, 'ab 12');
-  expect(changed).toHaveBeenLastCalledWith('AB12');
-
-  await userEvent.type(field, '#');
-  await userEvent.tab();
-  await screen.findByRole('alert');
-  expect(changed).toHaveBeenLastCalledWith(undefined);`,
-    ],
-  ],
-};
-
 const barcode = {
   type: 'string',
   model: `
@@ -308,4 +216,4 @@ export function readChecked(value: unknown): string | undefined {
   return digits && hasRightCheckDigit(digits) ? digits : undefined;
 }`;
 
-export const codes = { 'serial number': serialNumber, barcode };
+export const codes = { barcode };
