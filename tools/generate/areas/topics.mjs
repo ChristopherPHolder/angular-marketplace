@@ -13,7 +13,7 @@
 export const TOPICS = {
   'offer.received': {
     on: 'create',
-    text: 'New offer for {what}',
+    text: 'The seller has your offer for {what}',
     value: 'listingName',
   },
   'offer.accepted': {
@@ -599,3 +599,7 @@ export const OPERATIONS = {
     ],
   },
 };
+
+/** A step for the buttons of a page. What people may regret asks twice. */
+export const stepOf = (status) =>
+  `{ value: '${status}', label: '${VERBS[status]}'${FINAL.includes(status) ? ', isFinal: true' : ''} }`;

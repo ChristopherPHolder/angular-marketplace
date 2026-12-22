@@ -1,6 +1,6 @@
 /** Pages about one thing, whose id is in the address. */
 import { entityOf } from './about.mjs';
-import { gridOf, gridView } from './grids.mjs';
+import { cardGrid } from './grids.mjs';
 import { permissionFor, pascal } from '../names.mjs';
 import { detailPathFor } from './domain.mjs';
 import { needsApi, tag } from './page-list.mjs';
@@ -11,12 +11,11 @@ import {
   isStaffPage,
   lookOf,
 } from './facts-view.mjs';
-import { optionConstants } from './fields-view.mjs';
+import { optionConstants, optionsConstant } from './fields-view.mjs';
 import { component, isPrivate, spec, titleOf } from './pages.mjs';
 import { many, nameMany, nameOne } from './stores.mjs';
 import { VERBS } from './topics.mjs';
-import { kebabOf } from './page-list.mjs';
-import { partsOf } from './ui.mjs';
+import { happyPath, hasWay } from './usual-way.mjs';
 
 /** What each action is called on a button, and what it needs to know. */
 const ACTIONS = {
@@ -65,7 +64,7 @@ export function detailParts({ domain, page }) {
     dates.filter(({ optional }) => domain.access !== 'anyone' || !optional)
       .length > 1;
   const long = entity.fields.filter(({ kind }) => kind === 'long-text');
-  const progress = isMain ? partsOf(domain).progress : undefined;
+  const progress = isMain && hasWay(domain);
   const hasHighlight = !isListing && !INSIDES[entity.name];
   const at = {
     domain,
@@ -77,7 +76,7 @@ export function detailParts({ domain, page }) {
     actions,
     related,
     name: page.className,
-    steps: isMain && domain.verbs.length ? partsOf(domain).steps : undefined,
+    steps: isMain && domain.verbs.length > 0,
     progress,
     hasHighlight,
     // The heading says it already.
@@ -102,11 +101,8 @@ export function detailParts({ domain, page }) {
   return [
     pagePart(at),
     ...(at.media ? [mediaPart(at)] : []),
-    headingPart(at),
     ...(at.hasFacts ? [factsPart(at)] : []),
     ...(at.hasStory ? [storyPart(at)] : []),
-    relatedPart(at),
-    skeletonPart(at),
     specPart(at),
   ];
 }
@@ -156,6 +152,9 @@ function pagePart({
   isListing,
   hasStory,
   hasFacts,
+  isStaff,
+  hasHighlight,
+  relatedLink,
 }) {
   const { typeName: Type, variable, propertyName, contextKey } = entity;
   const story = HAS_WIDGETS.includes(entity.name) ? ' use="default"' : '';
@@ -194,10 +193,11 @@ function pagePart({
         : ''
     }
     <ng-template coreSlot="summary">
-      <${prefix}-heading [${variable}]="shown">
-        ${steps ? `<${domain.areaName}-${kebabOf(steps)} [statuses]="steps()" [busy]="moving.isBusy()" (chosen)="move($event)" />` : ''}
+      <core-record-heading ${headingInputs({ domain, entity, media })}>
+        ${headingContent({ entity, isStaff, isListing, hasHighlight })}
+        ${steps ? `<core-next-steps [steps]="steps()" [busy]="moving.isBusy()" (chosen)="move($event)" />` : ''}
         <core-actions-menu ${actions.length ? `[actions]="actions${isSold ? '()' : ''}" ` : ''}[params]="{ ${contextKey}: shown.id }" />
-      </${prefix}-heading>
+      </core-record-heading>
       ${
         steps
           ? `@if (moving.problem(); as problem) {
@@ -229,7 +229,10 @@ function pagePart({
         : ''
     }
     <ng-template coreSlot="related" use="default">
-      <${prefix}-related [items]="others()" />
+      @if (others().length) {
+        <h2>{{ '${related === entity ? `More ${nameMany(related)}` : `${related.labelMany}`}' | text }}</h2>
+        ${cardGrid(related, 'others()', { link: relatedLink, row: 4, view: related.name === 'listing' ? undefined : 'tile' })}
+      }
     </ng-template>
   } @else if (${variable}.error()) {
     <ng-template coreSlot="main" use="alone">
@@ -237,15 +240,18 @@ function pagePart({
     </ng-template>
   } @else {
     <ng-template coreSlot="summary">
-      <${prefix}-skeleton />
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
     </ng-template>
   }
 </core-page-layout>`,
-    styles: dates.length
-      ? `section { margin-block-start: calc(var(--space) * 8); }
+    styles: `${
+      dates.length
+        ? `section { margin-block-start: calc(var(--space) * 8); }
 section:first-child { margin-block-start: 0; }
-h2 { margin: 0 0 calc(var(--space) * 4); font: 600 1.25rem / 1.3 var(--font-heading); }`
-      : '',
+`
+        : ''
+    }h2 { margin: 0 0 calc(var(--space) * 4); font: 600 1.25rem / 1.3 var(--font-heading); }
+.amount { margin: 0; font: 600 1.5rem / 1.3 var(--font-heading); }`,
     members: `  private readonly store = inject(${domain.storeName});
 ${permission && steps ? '  private readonly permissions = inject(Permissions);' : ''}
 ${isSold ? '  private readonly market = inject(MarketStore);' : ''}
@@ -256,6 +262,7 @@ ${isSold ? '  private readonly market = inject(MarketStore);' : ''}
   protected readonly others = computed(() =>
     this.around.hasValue() ? this.around.value().items${related === entity ? '.filter(({ id }) => id !== this.id())' : ''} : [],
   );
+${isListing ? '  protected readonly price = computed(() => {\n    return this.listing.hasValue() ? listingPrice(this.listing.value()) : undefined;\n  });' : ''}
 ${isSold ? fittingActions(page.configName) : actions.length ? '  protected readonly actions = ACTIONS;' : ''}
 ${
   dates.length
@@ -324,81 +331,48 @@ ds-image { display: block; overflow: clip; border-radius: var(--radius); }`
   });
 };
 
-const headingPart = ({
-  domain,
-  name,
-  entity,
-  page,
-  media,
-  isStaff,
-  isListing,
-  hasHighlight,
-}) => {
-  const { typeName: Type, variable, propertyName } = entity;
-  const { avatar, image, usual, amount } = lookOf(entity);
+/** Which one it is: its name, its picture and the page it came from. */
+function headingInputs({ domain, entity, media }) {
+  const { propertyName } = entity;
+  const { avatar, image } = lookOf(entity);
   const back =
     domain.pages.find((one) => one.kind === 'list') ??
     domain.pages.find((one) => one.kind === 'overview');
-  const cover =
-    !media && image && entity.fields.find((one) => one.name === image);
-  const state =
-    entity.statuses.length === 0
-      ? ''
-      : usual && !isStaff
-        ? `@if (${variable}().status !== '${usual}') {
-      <entity-${entity.name}-label [${propertyName}]="${variable}()" />
-    }`
-        : `<entity-${entity.name}-label [${propertyName}]="${variable}()" />`;
+  return [
+    `[heading]="shown | ${propertyName}Title"`,
+    back &&
+      `back="${back.path}" backLabel="${titleOf(back).replaceAll("'", '’')}"`,
+    !media && image && `[cover]="shown.${image}"`,
+    avatar && `[mark]="shown.${avatar}"`,
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
+/** What matters most about it, next to its name and below it. */
+function headingContent({ entity, isStaff, isListing, hasHighlight }) {
+  const { name, propertyName } = entity;
+  const { usual, amount } = lookOf(entity);
+  const label = `<entity-${name}-label state [${propertyName}]="shown" />`;
+  const state = !entity.statuses.length
+    ? ''
+    : usual && !isStaff
+      ? `@if (shown.status !== '${usual}') {
+          ${label}
+        }`
+      : label;
   const amountField = entity.fields.find((one) => one.name === amount);
   const says = isListing
-    ? `<entity-price-label class="amount" [price]="price()" />`
+    ? `@if (price(); as price) {
+          <entity-price-label summary class="amount" [price]="price" />
+        }`
     : hasHighlight
-      ? `<entity-${entity.name}-highlight [${propertyName}]="${variable}()" />`
+      ? `<entity-${name}-highlight summary [${propertyName}]="shown" />`
       : amountField
-        ? `<p class="amount">{{ ${variable}().${amount} | money }}</p>`
+        ? `<p summary class="amount">{{ shown.${amount} | money }}</p>`
         : '';
-  return component({
-    name: `${name}Heading`,
-    doc: 'What it is, and what can be done about it.',
-    template: `${
-      back
-        ? `<a class="back" coreMarketLink="${back.path}">
-  <ds-icon name="arrow-left" [size]="16" />
-  {{ '${titleOf(back).replaceAll("'", '’')}' | text }}
-</a>
-`
-        : ''
-    }${
-      cover
-        ? `@if (${variable}().${cover.name}; as picture) {
-  <ds-image class="cover" ratio="3 / 1" [priority]="true" [src]="picture.src" [alt]="picture.alt" />
+  return [state, says].filter(Boolean).join('\n        ');
 }
-`
-        : ''
-    }<div class="names">
-  ${
-    avatar
-      ? `@if (${variable}().${avatar}; as picture) {
-    <ds-image class="mark" ratio="1" [src]="picture.src" alt="" />
-  }`
-      : ''
-  }
-  <h1>{{ ${variable}() | ${propertyName}Title }}</h1>
-  ${state}
-</div>
-${says}
-<div class="actions"><ng-content /></div>`,
-    styles: `:host { display: grid; justify-items: start; gap: calc(var(--space) * 3); container-type: inline-size; }
-.back { display: inline-flex; align-items: center; gap: calc(var(--space) * 2); min-block-size: 24px; color: var(--color-text-muted); font-size: 0.875rem; }
-.cover { display: block; inline-size: 100%; overflow: clip; border-radius: var(--radius); }
-.names, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 3); }
-.mark { flex: none; inline-size: 3.5rem; overflow: clip; border-radius: var(--radius); }
-h1 { margin: 0; font: 700 clamp(1.5rem, 6cqi, 2.25rem) / 1.2 var(--font-heading); overflow-wrap: anywhere; text-wrap: balance; }
-.amount { margin: 0; font: 600 1.5rem / 1.3 var(--font-heading); }
-.actions { margin-block-start: calc(var(--space) * 2); }`,
-    members: `  readonly ${variable} = input.required<${Type}>();${isListing ? `\n\n  protected readonly price = computed(() => listingPrice(this.${variable}()));` : ''}`,
-  });
-};
 
 const factsPart = ({ name, domain, entity, facts, isListing, isStaff }) => {
   const { variable, typeName } = entity;
@@ -522,7 +496,12 @@ function storyPart({ domain, name, entity, long, progress }) {
   return component({
     name: `${name}Story`,
     doc: `What there is to know about this ${nameOne(entity)}.`,
-    template: `${progress ? `<${domain.areaName}-${kebabOf(progress)} [status]="${variable}().status" />\n` : ''}${long
+    before: progress
+      ? `const WAY: readonly ${Type}Status[] = [${happyPath(entity)
+          .map(({ value }) => `'${value}'`)
+          .join(', ')}];`
+      : '',
+    template: `${progress ? `<core-status-way [status]="${variable}().status" [statuses]="statuses" [way]="way" />\n` : ''}${long
       .map((field) =>
         field.optional
           ? `@if (${variable}().${field.name}; as ${field.name}) {
@@ -549,45 +528,16 @@ ol li { justify-self: start; max-inline-size: min(100%, 34rem); padding: calc(va
 time { color: var(--color-text-muted); font-size: 0.75rem; }
 h2 { margin: 0 0 calc(var(--space) * 2); font-family: var(--font-heading); font-size: 1.25rem; }
 p { max-inline-size: 68ch; margin: 0; line-height: 1.6; white-space: pre-line; }`,
-    members: `  readonly ${variable} = input.required<${Type}>();`,
+    members: `  readonly ${variable} = input.required<${Type}>();${
+      progress
+        ? `
+
+  protected readonly statuses = ${optionsConstant(entity)};
+  protected readonly way = WAY;`
+        : ''
+    }`,
   });
 }
-
-const relatedPart = ({ name, related, entity, relatedLink }) =>
-  component({
-    name: `${name}Related`,
-    doc:
-      related === entity
-        ? `A few other ${nameMany(related)}. Not there when this is the only one.`
-        : `A few ${nameMany(related)} that belong here.`,
-    template: `@if (items().length) {
-  <h2>{{ '${related === entity ? `More ${nameMany(related)}` : `${related.labelMany}`}' | text }}</h2>
-  <ul>
-    @for (${related.variable} of items(); track ${related.variable}.id) {
-      <li>
-        <entity-${related.name}-${related.name === 'listing' ? gridView(related) : 'tile'} [${related.propertyName}]="${related.variable}"${relatedLink ? ` [link]="'${relatedLink}/' + ${related.variable}.id"` : ''} />
-      </li>
-    }
-  </ul>
-}`,
-    styles: `:host { display: block; container-type: inline-size; }
-h2 { margin: 0 0 calc(var(--space) * 4); font-family: var(--font-heading); font-size: 1.25rem; }
-${gridOf(related, 4)}`,
-    members: `  readonly items = input.required<readonly ${related.typeName}[]>();`,
-  });
-
-const skeletonPart = ({ name }) =>
-  component({
-    name: `${name}Skeleton`,
-    doc: 'The shape of the page while it loads.',
-    template: `<ds-skeleton-group [label]="'Loading' | text">
-  <ds-skeleton shape="block" width="60%" height="2.25rem" />
-  <ds-skeleton shape="block" width="30%" height="1.5rem" />
-  <ds-skeleton [lines]="4" />
-</ds-skeleton-group>`,
-    styles: ':host { display: block; min-block-size: 24rem; }',
-    members: '',
-  });
 
 function specPart(at) {
   const { domain, page, entity, name, steps, actions, dates } = at;

@@ -1,11 +1,5 @@
 /** `blocks/media`: pictures, videos and sound of a market's own. */
-import {
-  block,
-  linked,
-  pictured,
-  swiper,
-  words,
-} from '../families/block.mjs';
+import { block, linked, pictured, swiper, words } from '../families/block.mjs';
 import { choice, text } from '../options.mjs';
 
 const OWN = `{ pictures: [{ address: 'data:,', shows: 'Our street' }] }`;
@@ -63,7 +57,9 @@ ${linked()}`,
 
 const galleryBlock = block((at, { heading }) => {
   const feed = pictured(at, 6);
-  const picture = (sizes) => `<button type="button" [attr.aria-label]="'Show picture {number} in full screen' | text: { number: $index + 1 }" (click)="opened.emit($index)">
+  const picture = (
+    sizes,
+  ) => `<button type="button" [attr.aria-label]="'Show picture {number} in full screen' | text: { number: $index + 1 }" (click)="opened.emit($index)">
       <core-media-image ratio="auto" [picture]="picture" [sizes]="{ ${sizes} }" />
     </button>`;
   return {

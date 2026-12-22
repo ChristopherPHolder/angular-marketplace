@@ -26,6 +26,7 @@ const ON_SHOW = [
 
 /** On which side of a sale the people of an area stand. The others see both. */
 const SIDES = {
+  purchase: 'buying',
   orders: 'buying',
   selling: 'selling',
   insights: 'selling',
@@ -49,8 +50,12 @@ const TRADED = [
 const RECORDS = ['order', 'shipment', 'payment', 'payout', 'invoice', 'claim'];
 
 /** `buying` or `selling`, for lists of what belongs to whoever is asking. */
-export const sideOf = (areaName, entity) =>
-  TRADED.includes(entity.name) ? SIDES[areaName] : undefined;
+export const sideOf = (areaName, { name }) =>
+  TRADED.includes(name) &&
+  // What somebody may buy belongs to others.
+  !(areaName === 'purchase' && ['listing', 'seller', 'review'].includes(name))
+    ? SIDES[areaName]
+    : undefined;
 
 export function domainOf(path) {
   if (!known.has(path)) known.set(path, readDomain(path));
@@ -115,18 +120,19 @@ function readDomain(path) {
   };
 }
 
+const BY_HAND = { intro: '', notes: [], base: {} };
+
 function pageOf(path, page, content) {
-  const told = content.pages.get(slug(page));
-  if (!told)
-    throw new Error(
-      `content/domains-*.txt says nothing about ${path}: ${page}`,
-    );
+  /** Nothing is told about a page that is written by hand. */
+  const isByHand = !content.pages.has(slug(page));
+  const told = content.pages.get(slug(page)) ?? { ...BY_HAND, name: page };
   const kind = kindOfPage(page, path);
   const isFirst = content.pages.keys().next().value === slug(page);
   const needsId = needsAnId(kind) || told.does === 'change';
   const at = isFirst ? path : `${path}/${slug(page)}`;
   return {
     ...told,
+    isByHand,
     slug: slug(page),
     kind,
     isFirst,

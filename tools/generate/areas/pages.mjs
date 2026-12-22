@@ -18,6 +18,7 @@ const KINDS = {
 export function pageFiles(at) {
   const domain = domainOf(at.domain);
   const page = domain.pages.find(({ slug }) => slug === at.name);
+  if (page.isByHand) return undefined;
   const all = KINDS[page.kind]({
     // Lists offer their steps for several at once, which not everybody needs.
     domain:
@@ -70,6 +71,16 @@ export const framed = (page, content, context = '') => {
   </ng-template>
 </core-page-layout>`;
 };
+
+/** A form comes last, so what a market places on the page is above it. */
+export const framedForm = (page, content, context = '') =>
+  framed(page, headingOf(page), context).replace(
+    '</core-page-layout>',
+    `  <ng-template coreSlot="main" use="last">
+    ${content}
+  </ng-template>
+</core-page-layout>`,
+  );
 
 export const headingOf = (page) =>
   page.configName === LANDING

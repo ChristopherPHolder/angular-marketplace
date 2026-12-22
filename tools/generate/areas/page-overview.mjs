@@ -1,5 +1,5 @@
 /** Pages that need no id: a home, a report, a bag. Figures on top, then what matters, then where to go on. */
-import { gridOf, gridView } from './grids.mjs';
+import { cardGrid } from './grids.mjs';
 import { entityOf } from './about.mjs';
 import { detailPathFor } from './domain.mjs';
 import { needsApi, tag } from './page-list.mjs';
@@ -35,38 +35,87 @@ export function overviewParts({ domain, page }) {
         ? entity.statuses.slice(0, 4)
         : [],
   });
-  return [
-    homePart(at),
-    ...(domain.isOnShow ? [] : [homeFigures(at)]),
-    homeMain(at),
-    ...[homeRelated(at)].flat(),
-    homeSpec(at),
-  ];
+  return [homePart(at), homeSpec(at)];
 }
 
-function homePart({ domain, page, name, prefix, call, counts, entity, links }) {
-  const notes = page.notes.length > 0;
+function homePart({ domain, page, name, call, counts, entity, link, links }) {
+  const isCards = domain.access === 'anyone';
   return component({
     name,
     doc: page.intro,
-    before: Object.keys(page.base).length
-      ? `const REQUEST: ListRequest = { filters: { ${Object.entries(page.base)
-          .map(([key, value]) => `${key}: '${value}'`)
-          .join(', ')} }, pageSize: 6 };`
-      : 'const REQUEST: ListRequest = { pageSize: 6 };',
+    before: `${
+      Object.keys(page.base).length
+        ? `const REQUEST: ListRequest = { filters: { ${Object.entries(page.base)
+            .map(([key, value]) => `${key}: '${value}'`)
+            .join(', ')} }, pageSize: 6 };`
+        : 'const REQUEST: ListRequest = { pageSize: 6 };'
+    }${
+      counts.length
+        ? `
+const STATES = [
+  ${counts.map(({ value, label }) => `{ status: '${value}', label: '${label}' }`).join(',\n  ')},
+] as const;`
+        : ''
+    }${
+      links.length
+        ? `
+const LINKS: readonly PageLink[] = [
+  ${links.map((one) => `{ path: '${one.path}', label: ${JSON.stringify(titleOf(one))}, hint: ${JSON.stringify(one.intro)} }`).join(',\n  ')},
+];`
+        : ''
+    }`,
     template: framed(
       page,
       `${headingOf(page)}
-${domain.isOnShow ? '' : counts.length ? `<${prefix}-figures [counts]="counts" />` : `<${prefix}-figures [total]="total()" />`}
+${
+  domain.isOnShow
+    ? ''
+    : `<ds-stat-group divided>
+  ${
+    counts.length
+      ? `@for (state of states; track state.status) {
+    <ds-stat [label]="state.label | text" [value]="(counts[state.status]() ?? 0) | number" />
+  }`
+      : `<ds-stat [label]="'${entity.labelMany}' | text" [value]="(total() ?? 0) | number" />`
+  }
+</ds-stat-group>`
+}
 @if (${call}.hasValue()) {
-  <${prefix}-main-section [items]="${call}.value().items" />
+  <h2>{{ 'The newest' | text }}</h2>
+  @if (${call}.value().items.length) {
+    ${
+      isCards
+        ? cardGrid(entity, `${call}.value().items`, { link })
+        : `<ul>
+      @for (${entity.variable} of ${call}.value().items; track ${entity.variable}.id) {
+        <li><entity-${entity.name}-row [${entity.propertyName}]="${entity.variable}"${link ? ` [link]="'${link}/' + ${entity.variable}.id"` : ''} /></li>
+      }
+    </ul>`
+    }
+  } @else {
+    <ds-empty-state icon="${entity.icon}" [level]="3" [heading]="'Nothing here yet' | text">
+      <p>{{ 'What is new shows up here first.' | text }}</p>
+    </ds-empty-state>
+  }
 } @else if (${call}.error()) {
   <core-error-message message="We couldn’t load this page" (retry)="${call}.reload()" />
 } @else {
-  <entity-${entity.name}-skeleton like="${domain.access === 'anyone' ? 'card' : 'row'}" [count]="3" />
+  <ds-loading-state like="${isCards ? 'card' : 'row'}" [count]="3" [label]="'Loading' | text" />
 }
-${links.length || notes ? `<${prefix}-related-section />` : ''}`,
+${page.notes
+  .map(
+    ({ heading, text }) =>
+      `<section>\n  <h2>${said(heading)}</h2>\n  <p>${said(text)}</p>\n</section>`,
+  )
+  .join('\n')}
+${links.length ? '<core-page-links [links]="links" />' : ''}`,
     ),
+    styles: `h2 { margin: 0 0 calc(var(--space) * 4); font: 600 1.375rem / 1.3 var(--font-heading); }
+ds-stat-group { display: block; margin-block-end: calc(var(--space) * 8); }
+ul { display: grid; gap: calc(var(--space) * 3); margin: 0; padding: 0; list-style: none; }
+section, core-page-links { display: block; margin-block-start: calc(var(--space) * 8); }
+section h2 { margin-block-end: var(--space); font-size: 1.125rem; }
+section p { max-inline-size: 65ch; margin: 0; color: var(--color-text-muted); }`,
     members: `  private readonly store = inject(${domain.storeName});
 ${page.configName === LANDING ? '  protected readonly market = inject(MarketStore).configuration;' : ''}
   protected readonly ${call} = this.store.${call}(() => REQUEST);
@@ -75,103 +124,16 @@ ${
   counts.length
     ? `  protected readonly counts = {
     ${counts.map(({ value }) => `'${value}': this.store.count({ status: '${value}' })`).join(',\n    ')},
-  };`
+  };
+  protected readonly states = STATES;`
     : ''
 }
+${links.length ? '  protected readonly links = LINKS;' : ''}
 
   constructor() {
     ${describePage(domain, page)}
   }`,
     entity,
-  });
-}
-
-const homeFigures = ({ name, counts, entity }) =>
-  component({
-    name: `${name}Figures`,
-    doc: counts.length
-      ? `How many ${nameMany(entity)} there are in each state.`
-      : `How many ${nameMany(entity)} there are.`,
-    template: `<ds-stat-group divided>
-  ${
-    counts.length
-      ? `@for (figure of figures; track figure.status) {
-    <ds-stat [label]="figure.label | text" [value]="(counts()[figure.status]() ?? 0) | number" />
-  }`
-      : `<ds-stat [label]="'${entity.labelMany}' | text" [value]="(total() ?? 0) | number" />`
-  }
-</ds-stat-group>`,
-    styles:
-      ':host { display: block; margin-block-end: calc(var(--space) * 8); }',
-    members: counts.length
-      ? `  readonly counts = input.required<Readonly<Record<(typeof FIGURES)[number]['status'], Signal<number | undefined>>>>();
-
-  protected readonly figures = FIGURES;`
-      : '  readonly total = input<number>();',
-    before: counts.length
-      ? `const FIGURES = [
-  ${counts.map(({ value, label }) => `{ status: '${value}', label: '${label}' }`).join(',\n  ')},
-] as const;`
-      : '',
-  });
-
-const homeMain = ({ name, entity, link, domain }) => {
-  const view = domain.access === 'anyone' ? 'card' : 'row';
-  return component({
-    name: `${name}MainSection`,
-    doc: `The newest ${nameMany(entity)}.`,
-    template: `<h2>{{ 'The newest' | text }}</h2>
-@if (items().length) {
-  <ul>
-    @for (${entity.variable} of items(); track ${entity.variable}.id) {
-      <li><entity-${entity.name}-${view === 'card' ? gridView(entity) : view} [${entity.propertyName}]="${entity.variable}"${link ? ` [link]="'${link}/' + ${entity.variable}.id"` : ''} /></li>
-    }
-  </ul>
-} @else {
-  <ds-empty-state icon="${entity.icon}" [level]="3" [heading]="'Nothing here yet' | text">
-    <p>{{ 'What is new shows up here first.' | text }}</p>
-  </ds-empty-state>
-}`,
-    styles: `h2 { margin: 0 0 calc(var(--space) * 4); font-family: var(--font-heading); font-size: 1.375rem; }
-${view === 'card' ? gridOf(entity) : 'ul { display: grid; gap: calc(var(--space) * 3); margin: 0; padding: 0; list-style: none; }'}`,
-    members: `  readonly items = input.required<readonly ${entity.typeName}[]>();`,
-  });
-};
-
-function homeRelated({ name, links, page }) {
-  if (!links.length && !page.notes.length) return [];
-  return component({
-    name: `${name}RelatedSection`,
-    doc: 'Good to know, and where to go from here.',
-    template: `${page.notes
-      .map(
-        ({ heading, text }) =>
-          `<section>\n  <h2>${said(heading)}</h2>\n  <p>${said(text)}</p>\n</section>`,
-      )
-      .join('\n')}
-${
-  links.length
-    ? `<nav [attr.aria-label]="'More about this' | text">
-  ${links
-    .map(
-      (link) => `<a coreMarketLink="${link.path}">
-    <strong>${said(titleOf(link))}</strong>
-    <span>${said(link.intro)}</span>
-  </a>`,
-    )
-    .join('\n  ')}
-</nav>`
-    : ''
-}`,
-    styles: `:host { display: grid; gap: calc(var(--space) * 5); margin-block-start: calc(var(--space) * 10); }
-h2 { margin: 0 0 calc(var(--space) * 1); font-family: var(--font-heading); font-size: 1.125rem; }
-p { max-inline-size: 65ch; margin: 0; color: var(--color-text-muted); }
-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: calc(var(--space) * 3); }
-a { display: grid; align-content: start; gap: var(--space); padding: calc(var(--space) * 4); border: 1px solid var(--color-border); border-radius: var(--radius); color: inherit; text-decoration: none; }
-a span { color: var(--color-text-muted); font-size: 0.875rem; }
-a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-@media (hover: hover) { a:hover { border-color: var(--color-primary); } }`,
-    members: '',
   });
 }
 

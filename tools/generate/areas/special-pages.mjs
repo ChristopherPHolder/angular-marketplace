@@ -35,7 +35,7 @@ function bagParts({ domain, page }) {
 } @else if (listings.error()) {
   <core-error-message message="We couldn’t load your bag" (retry)="listings.reload()" />
 } @else {
-  <entity-listing-skeleton like="row" [count]="2" />
+  <ds-loading-state like="row" [count]="2" [label]="'Loading' | text" />
 }
 @if (later.hasValue()) {
   <purchase-bag-page-related-section [listings]="later.value()" (back)="store.add($event)" />
@@ -213,7 +213,7 @@ function compareParts({ domain, page }) {
 } @else if (listings.error()) {
   <core-error-message message="We couldn’t load what you compare" (retry)="listings.reload()" />
 } @else {
-  <entity-listing-skeleton like="card" [count]="3" />
+  <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
 }`,
       ),
 
@@ -383,7 +383,7 @@ function mapSearchParts({ domain, page }) {
 } @else if (listings.error()) {
   <core-error-message message="We couldn’t load the map" (retry)="listings.reload()" />
 } @else {
-  <ds-skeleton-group [label]="'Loading' | text"><ds-skeleton shape="block" height="30rem" /></ds-skeleton-group>
+  <ds-loading-state like="bar" size="30rem" [label]="'Loading' | text" />
 }`,
       ),
       styles: `.columns { display: grid; gap: calc(var(--space) * 5); }
@@ -508,7 +508,7 @@ function placeParts({ domain, page }) {
 } @else if (listing.error()) {
   <core-load-failure [error]="listing.error()" message="We couldn’t load the map" (retry)="listing.reload()" />
 } @else if (listingId()) {
-  <ds-skeleton-group [label]="'Loading' | text"><ds-skeleton shape="block" height="28rem" /></ds-skeleton-group>
+  <ds-loading-state like="bar" size="28rem" [label]="'Loading' | text" />
 } @else {
   <ds-empty-state icon="map" [heading]="'Choose something first' | text">
     <p>{{ 'The map belongs to a listing. Open one, and follow the link to its map.' | text }}</p>

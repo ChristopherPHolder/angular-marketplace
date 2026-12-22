@@ -1,5 +1,5 @@
 /** Pages with many of the same: to browse as cards, to work through as a table, or to keep in order. */
-import { gridOf, gridView } from './grids.mjs';
+import { cardGrid } from './grids.mjs';
 import { pascal } from '../names.mjs';
 import { detailPathFor } from './domain.mjs';
 import {
@@ -24,7 +24,6 @@ import {
 } from './pages.mjs';
 import { many, nameMany } from './stores.mjs';
 import { VERBS } from './topics.mjs';
-import { partsOf } from './ui.mjs';
 import { rowsParts } from './page-rows.mjs';
 import { SEARCHED, searchedParts } from './page-search.mjs';
 import { entityOf } from './about.mjs';
@@ -70,15 +69,16 @@ export function listParts({ domain, page }) {
   };
   at.selects =
     at.verbs.length > 0 ||
-    (isMain && !isBrowsing && domain.access === 'permission');
+    (isMain &&
+      !isBrowsing &&
+      domain.canRemove &&
+      domain.access === 'permission');
   at.filters = filtersOf(at);
   at.sorts = sortsOf(entity);
   return [
     pagePart(at),
-    ...(at.filters.length ? [filterBarPart(at)] : []),
     ...(isBrowsing ? [] : [itemPart(at)]),
-    isBrowsing ? cardsPart(at) : tablePart(at),
-    ...(at.verbs.length ? [bulkPart(at)] : []),
+    ...(isBrowsing ? [] : [tablePart(at)]),
     specPart(at),
   ];
 }
@@ -153,10 +153,10 @@ function pagePart(at) {
     isBrowsing,
     verbs,
     sorts,
+    link,
   } = at;
   const { typeName: Type } = entity;
   const base = Object.entries(page.base);
-  const listTag = isBrowsing ? 'cards' : 'table';
   const prefix = tag(at);
   // On a list of orders, the word is taken.
   const ways = call === 'orders' ? 'waysToSort' : 'orders';
@@ -173,7 +173,14 @@ function pagePart(at) {
     doc: page.intro,
     before: `const ORDERS: readonly ListOrder[] = [
   ${sorts.map(([value, label]) => `{ value: '${value}', label: '${label}' }`).join(',\n  ')},
-];`,
+];${
+      filters.length
+        ? `
+const FILTERS: readonly ListFilter[] = [
+  ${filters.map((field) => `{ name: '${field.name}', label: '${field.label}', options: ${field.constant}${field.kind === 'status' ? ', isMain: true' : ''} }`).join(',\n  ')},
+];`
+        : ''
+    }`,
     template: framed(
       page,
       `${headingOf(page)}
@@ -186,7 +193,7 @@ function pagePart(at) {
   (textChange)="address.show({ text: $event })"
   (sortChange)="address.show({ sort: $event })"
 />
-${filters.length ? `<${prefix}-filter-bar [filters]="address.filters()" (filtersChange)="address.show($event)" />` : ''}
+${filters.length ? `<core-list-filters [fields]="fields" [filters]="address.filters()" (filtersChange)="address.show($event)" />` : ''}
 @if (${call}.hasValue()) {
   @let found = ${call}.value();
   @if (found.items.length) {
@@ -195,7 +202,7 @@ ${filters.length ? `<${prefix}-filter-bar [filters]="address.filters()" (filters
         ? `@if (chosen().size) {
       ${
         verbs.length
-          ? `<${prefix}-bulk-actions [chosen]="chosenOnes()" [busy]="work.isBusy()" (moved)="moveAll($event)" (removed)="removeAll()" (cleared)="chosen.set(nothing)" />`
+          ? `<core-bulk-actions [count]="chosen().size" [steps]="steps()" [canRemove]="${domain.canRemove}" [busy]="work.isBusy()" (moved)="moveAll($event)"${domain.canRemove ? ' (removed)="removeAll()"' : ''} (cleared)="chosen.set(nothing)" />`
           : `<core-bulk-actions [count]="chosen().size" [busy]="work.isBusy()" (removed)="removeAll()" (cleared)="chosen.set(nothing)" />`
       }
     }
@@ -204,7 +211,7 @@ ${filters.length ? `<${prefix}-filter-bar [filters]="address.filters()" (filters
     }`
         : ''
     }
-    <${prefix}-${listTag} [items]="found.items"${selects ? ' [(chosen)]="chosen"' : ''}${isBrowsing ? '' : ' [sort]="address.sort()" (sortChange)="address.show({ sort: $event })"'} />
+    ${isBrowsing ? cardGrid(entity, 'found.items', { link }) : `<${prefix}-table [items]="found.items"${selects ? ' [(chosen)]="chosen"' : ''} [sort]="address.sort()" (sortChange)="address.show({ sort: $event })" />`}
     <core-list-pages [count]="address.pageCount(found.total)" [page]="address.page()" (pageChange)="address.show({ page: $event })" />
   } @else {
     <core-list-empty icon="${entity.icon}" heading="No ${typographic(nameMany(entity))} yet" hint="${typographic(EMPTY_HINTS[entity.name] ?? `New ${nameMany(entity)} show up here by themselves.`)}" [isNarrowed]="address.isNarrowed()" (cleared)="address.clear()" />
@@ -212,7 +219,7 @@ ${filters.length ? `<${prefix}-filter-bar [filters]="address.filters()" (filters
 } @else if (${call}.error()) {
   <core-error-message message="We couldn’t load the ${typographic(nameMany(entity))}" (retry)="${call}.reload()" />
 } @else {
-  <entity-${entity.name}-skeleton like="${isBrowsing ? 'card' : 'row'}" [count]="${isBrowsing ? 8 : 6}" />
+  <ds-loading-state like="${isBrowsing ? 'card' : 'row'}" [count]="${isBrowsing ? 8 : 6}" [label]="'Loading' | text" />
 }`,
     ),
 
@@ -221,6 +228,7 @@ ${mayManage(domain) && selects ? mayManage(domain) : ''}
   protected readonly address = injectListAddress({ ${settings.join(', ')} });
   protected readonly ${call} = this.store.${call}(this.address.request);
   protected readonly ${ways} = ORDERS;
+${filters.length ? '  protected readonly fields = FILTERS;' : ''}
 ${
   selects
     ? `
@@ -230,7 +238,8 @@ ${
   verbs.length
     ? `  protected readonly chosenOnes = computed(() =>
     this.${call}.hasValue() ? this.${call}.value().items.filter(({ id }) => this.chosen().has(id)) : [],
-  );`
+  );
+  protected readonly steps = computed(() => sharedSteps(this.chosenOnes(), (one) => this.store.steps(one)));`
     : ''
 }
   protected readonly work = new Attempt('That didn’t work for all of them. Try again in a moment.');`
@@ -246,16 +255,20 @@ ${
         verbs.length
           ? `
   protected async moveAll(status: ${Type}Status): Promise<void> {
-    const possible = this.chosenOnes().filter((one) => this.store.steps(one).includes(status));
+    const possible = this.chosenOnes().filter((one) => this.store.steps(one).some(({ value }) => value === status));
     const isDone = await this.work.run(() => Promise.all(possible.map((one) => this.store.move(one, status))));
     if (isDone) this.chosen.set(NOTHING_SELECTED);
   }
 `
           : ''
-      }
+      }${
+        domain.canRemove
+          ? `
   protected async removeAll(): Promise<void> {
     if (await this.work.run(() => this.store.remove(this.chosen()))) this.chosen.set(NOTHING_SELECTED);
   }`
+          : ''
+      }`
     : ''
 }`,
   });
@@ -266,45 +279,6 @@ export const tag = ({ domain, name }) =>
     .replace(/([a-z\d])([A-Z])/g, '$1-$2')
     .replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')
     .toLowerCase()}`;
-
-function filterBarPart({ name, filters, domain, isMain }) {
-  const parts = partsOf(domain);
-  const usesOwn = isMain && filters[0].kind === 'status' && parts.filter;
-  const selects = usesOwn ? filters.slice(1) : filters;
-  const prefix = domain.areaName;
-  const own = usesOwn
-    ? `<${prefix}-${kebabOf(parts.filter)} [value]="draft.draft().status" (valueChange)="draft.change({ status: $event })" />`
-    : '';
-  return component({
-    name: `${name}FilterBar`,
-    doc: 'Narrows the list down. When it applies is up to the market.',
-    template: `<form [interactionApplyingFilters]="filters()" #draft="interactionApplyingFilters" (applied)="filtersChange.emit({ ...$event })">
-  ${own}
-  ${selects
-    .map(
-      (
-        field,
-      ) => `<select dsSelect [attr.aria-label]="${`'${field.label}'`} | text" [value]="draft.draft().${field.name}" (valueChange)="draft.change({ ${field.name}: $event })">
-    <option value="">{{ '${field.label}: any' | text }}</option>
-    @for (option of ${field.name}Options; track option.value) {
-      <option [value]="option.value">{{ option.label | text }}</option>
-    }
-  </select>`,
-    )
-    .join('\n  ')}
-  @if (draft.needsButton() && draft.hasChanges()) {
-    <button type="submit" dsButton size="small">{{ 'Show these' | text }}</button>
-  }
-</form>`,
-    styles: `form { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 3); margin-block-end: calc(var(--space) * 5); }
-select { flex: 0 1 12rem; }`,
-    members: `  /** What was chosen, by the name it has in the address. Empty means anything. */
-  readonly filters = input.required<Readonly<Record<${filters.map(({ name: one }) => `'${one}'`).join(' | ')}, string>>>();
-  readonly filtersChange = output<Readonly<Record<string, string>>>();
-${selects.map((field) => `\n  protected readonly ${field.name}Options = ${field.constant};`).join('')}
-`,
-  });
-}
 
 export const kebabOf = (name) =>
   name
@@ -411,48 +385,6 @@ ${
   }`
     : ''
 }`,
-  });
-}
-
-function cardsPart({ name, entity, link }) {
-  const { typeName: Type, variable, propertyName } = entity;
-  return component({
-    name: `${name}Cards`,
-    doc: `The ${nameMany(entity)} beside each other, as many as fit.`,
-    template: `<ul>
-  @for (${variable} of items(); track ${variable}.id) {
-    <li>
-      <entity-${entity.name}-${gridView(entity)} [${propertyName}]="${variable}"${link ? ` [link]="'${link}/' + ${variable}.id"` : ''} />
-    </li>
-  }
-</ul>`,
-    styles: gridOf(entity),
-    members: `  readonly items = input.required<readonly ${Type}[]>();`,
-  });
-}
-
-function bulkPart({ name, entity, verbs }) {
-  const { typeName: Type } = entity;
-  return component({
-    name: `${name}BulkActions`,
-    doc: 'Offers only the steps at least one of the chosen ones can take, with how many that are.',
-    before: `const STEPS: readonly { readonly value: ${Type}Status; readonly label: string }[] = [
-  ${verbs.map((status) => `{ value: '${status}', label: '${VERBS[status]}' }`).join(',\n  ')},
-];`,
-    template: `<core-bulk-actions [count]="chosen().length" [steps]="steps()" [busy]="busy()" (moved)="moved.emit($event)" (removed)="removed.emit()" (cleared)="cleared.emit()" />`,
-    styles: ':host { display: contents; }',
-    members: `  readonly chosen = input.required<readonly ${Type}[]>();
-  readonly busy = input(false, { transform: booleanAttribute });
-  readonly moved = output<${Type}Status>();
-  readonly removed = output();
-  readonly cleared = output();
-
-  protected readonly steps = computed(() =>
-    STEPS.map((step) => ({
-      ...step,
-      count: this.chosen().filter((one) => one.status !== step.value && can${Type}Become(one, step.value)).length,
-    })).filter(({ count }) => count > 0),
-  );`,
   });
 }
 
@@ -606,7 +538,6 @@ function rememberedParts({ domain, page, entity }) {
   const { typeName: Type, variable, propertyName } = entity;
   const name = page.className;
   const link = detailPathFor(domain, entity);
-  const prefix = tag({ domain, name });
   return [
     component({
       name,
@@ -617,8 +548,14 @@ function rememberedParts({ domain, page, entity }) {
 @if (items.hasValue()) {
   @if (shown(); as all) {
     @if (items.value()?.length) {
-      <${prefix}-toolbar [count]="all.length" [(words)]="words" />
-      <${prefix}-cards [items]="all" (letGo)="store.${toggle}($event)" />
+      <core-list-toolbar searchLabel="Search in what you saved" [total]="all.length" live [text]="words()" (textChange)="words.set($event)" />
+      ${cardGrid(entity, 'all', {
+        link,
+        below: `<button type="button" dsButton size="small" variant="ghost" (click)="store.${toggle}(${variable}.id)">
+        <ds-icon name="heart" [filled]="true" [size]="16" />
+        {{ 'Let go' | text }}
+      </button>`,
+      })}
     } @else {
       <ds-empty-state icon="heart" [heading]="'Nothing saved yet' | text">
         <p>{{ 'Press the heart on anything you like, and it waits for you here.' | text }}</p>
@@ -629,10 +566,11 @@ function rememberedParts({ domain, page, entity }) {
 } @else if (items.error()) {
   <core-error-message message="We couldn’t load what you saved" (retry)="items.reload()" />
 } @else {
-  <entity-${entity.name}-skeleton like="card" [count]="8" />
+  <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
 }`,
       ),
-
+      styles: `li { display: grid; align-content: space-between; justify-items: start; gap: calc(var(--space) * 2); }
+li > :first-child { inline-size: 100%; }`,
       members: `  protected readonly store = inject(${domain.storeName});
   protected readonly items = this.store.${list}();
   protected readonly words = signal('');
@@ -644,37 +582,6 @@ function rememberedParts({ domain, page, entity }) {
   constructor() {
     ${describePage(domain, page)}
   }`,
-    }),
-    component({
-      name: `${name}Toolbar`,
-      doc: 'Finds something again in a long list.',
-      template: `<ds-search-field [(value)]="words" [label]="'Search in what you saved' | text" [placeholder]="'Search in what you saved' | text" [clearLabel]="'Clear' | text" />
-<p role="status">{{ '{count} saved' | text: { count: count() } }}</p>`,
-      styles: `:host { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 4); margin-block-end: calc(var(--space) * 5); }
-ds-search-field { flex: 0 1 24rem; }
-p { margin: 0; color: var(--color-text-muted); }`,
-      members: `  readonly count = input.required<number>();
-  readonly words = model('');`,
-    }),
-    component({
-      name: `${name}Cards`,
-      doc: 'Everything that was saved, with the newest first.',
-      template: `<ul>
-  @for (${variable} of items(); track ${variable}.id) {
-    <li>
-      <entity-${entity.name}-${gridView(entity)} [${propertyName}]="${variable}"${link ? ` [link]="'${link}/' + ${variable}.id"` : ''} />
-      <button type="button" dsButton size="small" variant="ghost" (click)="letGo.emit(${variable}.id)">
-        <ds-icon name="heart" [filled]="true" [size]="16" />
-        {{ 'Let go' | text }}
-      </button>
-    </li>
-  }
-</ul>`,
-      styles: `${gridOf(entity)}
-li { display: grid; align-content: space-between; justify-items: start; gap: calc(var(--space) * 2); }
-li > :first-child { inline-size: 100%; }`,
-      members: `  readonly items = input.required<readonly ${Type}[]>();
-  readonly letGo = output<string>();`,
     }),
     spec(
       name,
