@@ -1,10 +1,18 @@
 /** Pages about one thing, whose id is in the address. */
 import { entityOf } from './about.mjs';
+import { gridOf, gridView } from './grids.mjs';
 import { permissionFor, pascal } from '../names.mjs';
 import { detailPathFor } from './domain.mjs';
 import { needsApi, tag } from './page-list.mjs';
-import { REFERENCE_HOMES, aroundCell } from './fields-view.mjs';
-import { component, framed, isPrivate, spec, titleOf } from './pages.mjs';
+import {
+  factRow,
+  factsOf,
+  isForEverybody,
+  isStaffPage,
+  lookOf,
+} from './facts-view.mjs';
+import { optionConstants } from './fields-view.mjs';
+import { component, isPrivate, spec, titleOf } from './pages.mjs';
 import { many, nameMany, nameOne } from './stores.mjs';
 import { VERBS } from './topics.mjs';
 import { kebabOf } from './page-list.mjs';
@@ -27,6 +35,11 @@ const ACTIONS = {
   'valuation.start': ['See what it is worth', 'chart', 'listing'],
 };
 
+/** What people come to such a page for: the picture is half of it. */
+const IS_SHOWN_LARGE = ['listing', 'media-asset'];
+/** What markets have widgets for, which then say it instead of the page. */
+const HAS_WIDGETS = ['listing', 'seller', 'category', 'collection'];
+
 export function detailParts({ domain, page }) {
   const entity = page.entity ? entityOf(page.entity) : domain.main;
   const isMain = entity === domain.main;
@@ -36,31 +49,64 @@ export function detailParts({ domain, page }) {
   const related = isMain
     ? (domain.others.find(({ name }) => name === 'listing') ?? entity)
     : entity;
+  const isStaff = isStaffPage(domain);
+  const dates = entity.fields.filter(
+    (field) =>
+      field.kind === 'date' && (isStaff || isForEverybody(entity, field)),
+  );
+  const isListing = entity.name === 'listing';
+  const hasHistory =
+    dates.filter(({ optional }) => domain.access !== 'anyone' || !optional)
+      .length > 1;
+  const long = entity.fields.filter(({ kind }) => kind === 'long-text');
+  const progress = isMain ? partsOf(domain).progress : undefined;
+  const hasHighlight = !isListing && !INSIDES[entity.name];
   const at = {
     domain,
     page,
     entity,
     isMain,
+    isListing,
+    isStaff,
     actions,
     related,
     name: page.className,
     steps: isMain && domain.verbs.length ? partsOf(domain).steps : undefined,
-    progress: isMain ? partsOf(domain).progress : undefined,
-    long: entity.fields.filter(({ kind }) => kind === 'long-text'),
-    dates: entity.fields.filter(({ kind }) => kind === 'date'),
+    progress,
+    hasHighlight,
+    // The heading says it already.
+    long: hasHighlight
+      ? long.filter(
+          ({ name }) =>
+            !lookOf(entity).highlight.template.includes(`$.${name}`),
+        )
+      : long,
+    dates: hasHistory ? dates : [],
+    media: IS_SHOWN_LARGE.includes(entity.name)
+      ? pictureField(entity)
+      : undefined,
+    facts: factsOf(entity, domain, { hasHighlight, hasDates: hasHistory }),
     relatedLink: detailPathFor(domain, related),
   };
+  at.hasStory = Boolean(
+    progress || at.long.length || INSIDES[entity.name] || picturesOf(entity),
+  );
+  at.hasFacts = isListing || at.facts.length > 0;
   at.prefix = tag(at);
   return [
     pagePart(at),
-    headerPart(at),
-    summaryPart(at),
-    storyPart(at),
+    ...(at.media ? [mediaPart(at)] : []),
+    headingPart(at),
+    ...(at.hasFacts ? [factsPart(at)] : []),
+    ...(at.hasStory ? [storyPart(at)] : []),
     relatedPart(at),
     skeletonPart(at),
     specPart(at),
   ];
 }
+
+const pictureField = (entity) =>
+  entity.fields.find(({ kind }) => kind === 'picture' || kind === 'pictures');
 
 function pagePart({
   domain,
@@ -73,8 +119,15 @@ function pagePart({
   related,
   actions,
   dates,
+  media,
+  isListing,
+  hasStory,
+  hasFacts,
 }) {
   const { typeName: Type, variable, propertyName, contextKey } = entity;
+  const story = HAS_WIDGETS.includes(entity.name) ? ' use="default"' : '';
+  // Next to large pictures there is room for one column, which has both.
+  const factsSlot = isListing ? 'summary' : 'side';
   const permission =
     domain.access === 'permission'
       ? permissionFor(domain.areaName, domain.name, 'manage')
@@ -84,9 +137,7 @@ function pagePart({
     : `this.store.${variable}(this.id)`;
   const field = entity.fields.find(({ kind }) => kind === 'long-text');
   const relatedCall = related === domain.main ? 'list' : many(related);
-  const picture = entity.fields.find(
-    ({ kind }) => kind === 'picture' || kind === 'pictures',
-  );
+  const picture = pictureField(entity);
   const isPublic = !isPrivate(domain);
   return component({
     name,
@@ -96,24 +147,33 @@ function pagePart({
   ${actions.map(({ name: action, label, icon }) => `{ name: '${action}', label: '${label}', icon: '${icon}' }`).join(',\n  ')},
 ];`
       : '',
-    template: framed(
-      page,
-      `@if (${variable}.hasValue()) {
-  @let shown = ${variable}.value();
-  <${prefix}-header [${variable}]="shown">
-    ${steps ? `<${domain.areaName}-${kebabOf(steps)} [statuses]="steps()" [busy]="moving.isBusy()" (chosen)="move($event)" />` : ''}
-    <core-actions-menu ${actions.length ? '[actions]="actions" ' : ''}[params]="{ ${contextKey}: shown.id }" />
-  </${prefix}-header>
-  ${
-    steps
-      ? `@if (moving.problem(); as problem) {
-    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
-  }`
-      : ''
-  }
-  <div class="columns">
-    <div>
-      <${prefix}-main-section [${variable}]="shown" />
+    template: `<core-page-layout page="${page.configName}" [context]="{ ${contextKey}: id() }">
+  @if (${variable}.hasValue()) {
+    @let shown = ${variable}.value();
+    ${
+      media
+        ? `<ng-template coreSlot="media" use="default">
+      <${prefix}-media [${variable}]="shown" />
+    </ng-template>`
+        : ''
+    }
+    <ng-template coreSlot="summary">
+      <${prefix}-heading [${variable}]="shown">
+        ${steps ? `<${domain.areaName}-${kebabOf(steps)} [statuses]="steps()" [busy]="moving.isBusy()" (chosen)="move($event)" />` : ''}
+        <core-actions-menu ${actions.length ? '[actions]="actions" ' : ''}[params]="{ ${contextKey}: shown.id }" />
+      </${prefix}-heading>
+      ${
+        steps
+          ? `@if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }`
+          : ''
+      }
+    </ng-template>
+    ${
+      hasStory || dates.length
+        ? `<ng-template coreSlot="main"${story}>
+      ${hasStory ? `<${prefix}-story [${variable}]="shown" />` : ''}
       ${
         dates.length
           ? `<section>
@@ -122,23 +182,34 @@ function pagePart({
       </section>`
           : ''
       }
-    </div>
-    <aside>
-      <${prefix}-summary [${variable}]="shown" />
-    </aside>
-  </div>
-  <${prefix}-related-section [items]="others()" />
-} @else if (${variable}.error()) {
-  <core-load-failure [error]="${variable}.error()" (retry)="${variable}.reload()" />
-} @else {
-  <${prefix}-skeleton />
-}`,
-      `{ ${contextKey}: id() }`,
-    ),
-    styles: `.columns { display: grid; gap: calc(var(--space) * 8); margin-block: calc(var(--space) * 6); }
-.columns > div { display: grid; align-content: start; gap: calc(var(--space) * 8); min-inline-size: 0; }
-h2 { margin: 0 0 calc(var(--space) * 4); font-family: var(--font-heading); font-size: 1.25rem; }
-@media (width >= 60rem) { .columns { grid-template-columns: minmax(0, 1fr) 22rem; } aside { position: sticky; inset-block-start: calc(var(--space) * 4); align-self: start; } }`,
+    </ng-template>`
+        : ''
+    }
+    ${
+      hasFacts
+        ? `<ng-template coreSlot="${factsSlot}" use="default">
+      <${prefix}-facts [${variable}]="shown" />
+    </ng-template>`
+        : ''
+    }
+    <ng-template coreSlot="related" use="default">
+      <${prefix}-related [items]="others()" />
+    </ng-template>
+  } @else if (${variable}.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="${variable}.error()" (retry)="${variable}.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <${prefix}-skeleton />
+    </ng-template>
+  }
+</core-page-layout>`,
+    styles: dates.length
+      ? `section { margin-block-start: calc(var(--space) * 8); }
+section:first-child { margin-block-start: 0; }
+h2 { margin: 0 0 calc(var(--space) * 4); font: 600 1.25rem / 1.3 var(--font-heading); }`
+      : '',
     members: `  private readonly store = inject(${domain.storeName});
 ${permission && steps ? '  private readonly permissions = inject(Permissions);' : ''}
 
@@ -190,14 +261,68 @@ ${
   });
 }
 
-const headerPart = ({ domain, name, entity, page }) => {
+const mediaPart = ({ name, entity, media }) => {
+  const { variable } = entity;
+  const isMany = media.kind === 'pictures';
+  return component({
+    name: `${name}Media`,
+    doc: isMany
+      ? 'The pictures: the first one large, the others below it.'
+      : 'The picture itself, as large as there is room.',
+    template: isMany
+      ? `<ul>
+  @for (picture of ${variable}().${media.name}; track $index) {
+    <li><ds-image ratio="4 / 3" [priority]="$first" [src]="picture.src" [alt]="picture.alt" /></li>
+  }
+</ul>`
+      : `@if (${variable}().${media.name}; as picture) {
+  <ds-image ratio="16 / 9" [priority]="true" [src]="picture.src" [alt]="picture.alt" />
+}`,
+    styles: isMany
+      ? `ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--space) * 2); margin: 0; padding: 0; list-style: none; }
+li:first-child { grid-column: 1 / -1; }
+ds-image { display: block; overflow: clip; border-radius: var(--radius); }`
+      : 'ds-image { display: block; overflow: clip; border-radius: var(--radius); }',
+    members: `  readonly ${variable} = input.required<${entity.typeName}>();`,
+  });
+};
+
+const headingPart = ({
+  domain,
+  name,
+  entity,
+  page,
+  media,
+  isStaff,
+  isListing,
+  hasHighlight,
+}) => {
   const { typeName: Type, variable, propertyName } = entity;
+  const { avatar, image, usual, amount } = lookOf(entity);
   const back =
     domain.pages.find((one) => one.kind === 'list') ??
     domain.pages.find((one) => one.kind === 'overview');
+  const cover =
+    !media && image && entity.fields.find((one) => one.name === image);
+  const state =
+    entity.statuses.length === 0
+      ? ''
+      : usual && !isStaff
+        ? `@if (${variable}().status !== '${usual}') {
+      <entity-${entity.name}-label [${propertyName}]="${variable}()" />
+    }`
+        : `<entity-${entity.name}-label [${propertyName}]="${variable}()" />`;
+  const amountField = entity.fields.find((one) => one.name === amount);
+  const says = isListing
+    ? `<entity-price-label class="amount" [price]="price()" />`
+    : hasHighlight
+      ? `<entity-${entity.name}-highlight [${propertyName}]="${variable}()" />`
+      : amountField
+        ? `<p class="amount">{{ ${variable}().${amount} | money }}</p>`
+        : '';
   return component({
-    name: `${name}Header`,
-    doc: 'What it is, with what can be done about it beside it.',
+    name: `${name}Heading`,
+    doc: 'What it is, and what can be done about it.',
     template: `${
       back
         ? `<a class="back" coreMarketLink="${back.path}">
@@ -206,34 +331,80 @@ const headerPart = ({ domain, name, entity, page }) => {
 </a>
 `
         : ''
-    }<div class="top">
-  <entity-${entity.name}-header [${propertyName}]="${variable}()" />
-  <div class="actions"><ng-content /></div>
-</div>`,
-    styles: `.back { display: inline-flex; align-items: center; gap: calc(var(--space) * 2); margin: 0 0 calc(var(--space) * 4); color: var(--color-text-muted); font-size: 0.875rem; }
-.top, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 3); }
-.top { justify-content: space-between; }
-/* It measures itself, so it has no width of its own to give. */
-entity-${entity.name}-header { flex: 1 1 100%; min-inline-size: 0; }`,
-    members: `  readonly ${variable} = input.required<${Type}>();`,
+    }${
+      cover
+        ? `@if (${variable}().${cover.name}; as picture) {
+  <ds-image class="cover" ratio="3 / 1" [priority]="true" [src]="picture.src" [alt]="picture.alt" />
+}
+`
+        : ''
+    }<div class="names">
+  ${
+    avatar
+      ? `@if (${variable}().${avatar}; as picture) {
+    <ds-image class="mark" ratio="1" [src]="picture.src" alt="" />
+  }`
+      : ''
+  }
+  <h1>{{ ${variable}() | ${propertyName}Title }}</h1>
+  ${state}
+</div>
+${says}
+<div class="actions"><ng-content /></div>`,
+    styles: `:host { display: grid; justify-items: start; gap: calc(var(--space) * 3); container-type: inline-size; }
+.back { display: inline-flex; align-items: center; gap: calc(var(--space) * 2); min-block-size: 24px; color: var(--color-text-muted); font-size: 0.875rem; }
+.cover { display: block; inline-size: 100%; overflow: clip; border-radius: var(--radius); }
+.names, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 3); }
+.mark { flex: none; inline-size: 3.5rem; overflow: clip; border-radius: var(--radius); }
+h1 { margin: 0; font: 700 clamp(1.5rem, 6cqi, 2.25rem) / 1.2 var(--font-heading); overflow-wrap: anywhere; text-wrap: balance; }
+.amount { margin: 0; font: 600 1.5rem / 1.3 var(--font-heading); }
+.actions { margin-block-start: calc(var(--space) * 2); }`,
+    members: `  readonly ${variable} = input.required<${Type}>();${isListing ? `\n\n  protected readonly price = computed(() => listingPrice(this.${variable}()));` : ''}`,
   });
 };
 
-const summaryPart = ({ name, entity }) => {
-  const homes = entity.fields.filter(
-    (field) => field.nameField && REFERENCE_HOMES[field.entity],
-  );
+const factsPart = ({ name, domain, entity, facts, isListing, isStaff }) => {
+  const { variable, typeName } = entity;
+  const rows = facts.map((field) => factRow(entity, field, domain, 'shown'));
   return component({
-    name: `${name}Summary`,
-    doc: 'The facts, beside the page or below it where there is little room.',
-    template: `<ds-card>
-  <h2>{{ 'At a glance' | text }}</h2>
-  <entity-${entity.name}-summary [${entity.propertyName}]="${entity.variable}()" />
-  ${homes.length ? `<ul>\n    ${homes.map((field) => `<li>${aroundCell(field, `${entity.variable}()`)}</li>`).join('\n    ')}\n  </ul>` : ''}
-</ds-card>`,
-    styles: `h2 { margin: 0 0 calc(var(--space) * 3); font-family: var(--font-heading); font-size: 1.125rem; }
-ul { display: grid; gap: calc(var(--space) * 2); margin: calc(var(--space) * 4) 0 0; padding: 0; list-style: none; }`,
-    members: `  readonly ${entity.variable} = input.required<${entity.typeName}>();`,
+    name: `${name}Facts`,
+    doc: isStaff
+      ? 'Everything on record about it.'
+      : 'What helps to decide, without what the page says anyway.',
+    template: `<h2>{{ 'At a glance' | text }}</h2>
+@let shown = ${variable}();
+<dl>
+  ${
+    isListing
+      ? `@for (fact of details(); track fact.attribute.name) {
+    <div>
+      <dt>{{ fact.attribute.label | text }}</dt>
+      <dd><core-field surface="card-label" [attribute]="fact.attribute" [value]="fact.value" /></dd>
+    </div>
+  }`
+      : ''
+  }
+  ${rows.join('\n')}
+</dl>`,
+    styles: `:host { display: block; }
+:host(:not(:first-child)) { margin-block-start: calc(var(--space) * 6); }
+h2 { margin: 0 0 calc(var(--space) * 2); font: 600 1.125rem / 1.3 var(--font-heading); }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); column-gap: calc(var(--space) * 8); margin: 0; }
+div { display: flex; justify-content: space-between; gap: calc(var(--space) * 4); padding-block: calc(var(--space) * 2); border-block-end: 1px solid var(--color-border); }
+dt { color: var(--color-text-muted); }
+dd { min-inline-size: 0; margin: 0; overflow-wrap: anywhere; text-align: end; }`,
+    members: `${isListing ? '  private readonly market = inject(MarketStore);\n' : ''}  readonly ${variable} = input.required<${typeName}>();
+${optionConstants(entity, facts)}${
+      isListing
+        ? `
+  /** What the catalog of the market knows about this type of listing. */
+  protected readonly details = computed(() => {
+    const { type, attributes } = this.${variable}();
+    const known = this.market.configuration().catalog[type];
+    return known ? groupAttributes(known, attributes).flatMap((group) => group.attributes) : [];
+  });`
+        : ''
+    }`,
   });
 };
 
@@ -251,7 +422,7 @@ const INSIDES = {
     @for (line of order().lines; track $index) {
       <li>
         <ds-image ratio="1" [src]="line.picture?.src" alt="" />
-        <a [coreMarketLink]="'listing/details/' + line.listingId">{{ line.listingName }}</a>
+        <a dsLink [coreMarketLink]="'listing/details/' + line.listingId">{{ line.listingName }}</a>
         <span>{{ line.quantity | number }} × {{ line.price | money }}</span>
       </li>
     }
@@ -311,26 +482,24 @@ const picturesOf = (entity) =>
 
 function storyPart({ domain, name, entity, long, progress }) {
   const { typeName: Type, variable, propertyName } = entity;
-  const hasHighlight = entity.name !== 'price';
   return component({
-    name: `${name}MainSection`,
+    name: `${name}Story`,
     doc: `What there is to know about this ${nameOne(entity)}.`,
-    template: `${progress ? `<${domain.areaName}-${kebabOf(progress)} [status]="${variable}().status" />\n` : ''}${hasHighlight ? `<entity-${entity.name}-highlight [${propertyName}]="${variable}()" />` : ''}
-${long
-  .map((field) =>
-    field.optional
-      ? `@if (${variable}().${field.name}; as ${field.name}) {
+    template: `${progress ? `<${domain.areaName}-${kebabOf(progress)} [status]="${variable}().status" />\n` : ''}${long
+      .map((field) =>
+        field.optional
+          ? `@if (${variable}().${field.name}; as ${field.name}) {
   <section>
     <h2>{{ '${field.label}' | text }}</h2>
     <p>{{ ${field.name} }}</p>
   </section>
 }`
-      : `<section>
+          : `<section>
   <h2>{{ '${field.label}' | text }}</h2>
   <p>{{ ${variable}().${field.name} }}</p>
 </section>`,
-  )
-  .join('\n')}
+      )
+      .join('\n')}
 ${(INSIDES[entity.name] ?? '').replaceAll(`${propertyName}()`, `${variable}()`)}
 ${picturesOf(entity)}`,
     styles: `:host { display: grid; gap: calc(var(--space) * 6); }
@@ -349,7 +518,7 @@ p { max-inline-size: 68ch; margin: 0; line-height: 1.6; white-space: pre-line; }
 
 const relatedPart = ({ name, related, entity, relatedLink }) =>
   component({
-    name: `${name}RelatedSection`,
+    name: `${name}Related`,
     doc:
       related === entity
         ? `A few other ${nameMany(related)}. Not there when this is the only one.`
@@ -359,26 +528,26 @@ const relatedPart = ({ name, related, entity, relatedLink }) =>
   <ul>
     @for (${related.variable} of items(); track ${related.variable}.id) {
       <li>
-        <entity-${related.name}-tile [${related.propertyName}]="${related.variable}"${relatedLink ? ` [link]="'${relatedLink}/' + ${related.variable}.id"` : ''} />
+        <entity-${related.name}-${related.name === 'listing' ? gridView(related) : 'tile'} [${related.propertyName}]="${related.variable}"${relatedLink ? ` [link]="'${relatedLink}/' + ${related.variable}.id"` : ''} />
       </li>
     }
   </ul>
 }`,
     styles: `h2 { margin: 0 0 calc(var(--space) * 4); font-family: var(--font-heading); font-size: 1.25rem; }
-ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: calc(var(--space) * 4); margin: 0; padding: 0; list-style: none; }`,
+${gridOf(related)}`,
     members: `  readonly items = input.required<readonly ${related.typeName}[]>();`,
   });
 
-const skeletonPart = ({ name, entity }) =>
+const skeletonPart = ({ name }) =>
   component({
     name: `${name}Skeleton`,
     doc: 'The shape of the page while it loads.',
-    template: `<entity-${entity.name}-skeleton like="row" [count]="1" />
-<ds-skeleton-group [label]="'Loading' | text">
-  <ds-skeleton shape="block" ratio="16 / 7" />
+    template: `<ds-skeleton-group [label]="'Loading' | text">
+  <ds-skeleton shape="block" width="60%" height="2.25rem" />
+  <ds-skeleton shape="block" width="30%" height="1.5rem" />
   <ds-skeleton [lines]="4" />
 </ds-skeleton-group>`,
-    styles: ':host { display: grid; gap: calc(var(--space) * 6); }',
+    styles: ':host { display: block; min-block-size: 24rem; }',
     members: '',
   });
 
@@ -411,6 +580,21 @@ function specPart(at) {
     expect(${heading}).toBeGreaterThan(0);
   });`,
   ];
+  const { access } = domain;
+  const kept = entity.fields.find(
+    (field) =>
+      ['number', 'text'].includes(field.kind) &&
+      !isForEverybody(entity, field) &&
+      !field.optional,
+  );
+  if (kept && access !== 'permission') {
+    tests.push(`it('leaves the record of it to those who work with it', async () => {
+    openPage();
+
+    await screen.findAllByText(${title});
+    expect(screen.queryByText('${kept.label}')).toBeNull();
+  });`);
+  }
   const start =
     steps &&
     entity.statuses.find(({ next = [] }) =>

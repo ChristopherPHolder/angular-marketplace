@@ -79,8 +79,8 @@ export function cellFor(entity, field, item) {
       choice: `{{ ${value} | choice: ${field.name}Options }}`,
       money: `{{ ${value} | money }}`,
       date: `<time [attr.datetime]="${value}">{{ ${value} | date }}</time>`,
-      number: `{{ ${value} | number }}${field.unit ? ` ${field.unit}` : ''}`,
-      percentage: `{{ ${value} | number }} %`,
+      number: `{{ ${value} | number${field.unit ? `: { style: 'unit', unit: '${field.unit}', unitDisplay: 'long' }` : ''} }}`,
+      percentage: `{{ ${value} / 100 | number: { style: 'percent', maximumFractionDigits: 1 } }}`,
       rating: `{{ ${value} | number }} / 5`,
       flag: `{{ (${value} ? 'Yes' : 'No') | text }}`,
     }[field.kind] ?? `{{ ${value} }}`;
@@ -151,7 +151,7 @@ export function aroundCell(field, item) {
   const home = REFERENCE_HOMES[field.entity];
   const said = `{{ ${item}.${field.nameField} }}`;
   const cell = home
-    ? `<a [coreMarketLink]="'${home}/' + ${item}.${field.name}">${said}</a>`
+    ? `<a dsLink [coreMarketLink]="'${home}/' + ${item}.${field.name}">${said}</a>`
     : `<span>${said}</span>`;
   return field.optional ? `@if (${item}.${field.name}) { ${cell} }` : cell;
 }
