@@ -1,5 +1,11 @@
 /** What the generators of an area ask about a domain, in one place. */
-import { isAlwaysOn, accessTo, kindOfPage, map } from '../../map/libraries.mjs';
+import {
+  accessTo,
+  familyOf,
+  isAlwaysOn,
+  kindOfPage,
+  map,
+} from '../../map/libraries.mjs';
 import { entityOf } from './about.mjs';
 import { pascal, slug } from '../names.mjs';
 import { DOMAINS } from './content.mjs';
@@ -62,9 +68,15 @@ function readDomain(path) {
     hears: [...new Set(links('topic', 'to').map((link) => link.name))],
     handles: [...new Set(links('action', 'to').map((link) => link.name))],
     runs: [...new Set(links('action', 'from').map((link) => link.name))],
+    /** What people send here: a form on a page or in a widget. */
     asks:
-      pages.some(({ does }) => does === 'ask') ||
-      ['kits', 'blocks'].includes(areaName),
+      pages.find(({ does }) => does === 'ask')?.slug ??
+      planned.widgets
+        .filter((widget) =>
+          ['form', 'builder'].includes(familyOf(`${path}/${widget}`)?.name),
+        )
+        .map(slug)[0] ??
+      (['kits', 'blocks'].includes(areaName) ? 'call-back' : undefined),
     keeps: pages.some(({ does, columns }) => does === 'settings' || columns),
   };
 }
