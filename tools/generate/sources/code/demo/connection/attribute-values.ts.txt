@@ -1,6 +1,5 @@
 import type { AttributeDefinition } from '@marketplace/core/catalog/util';
 import type { Money } from '@marketplace/toolkit/money';
-import { draw } from './artwork';
 import type { Chance } from './chance';
 import { BRANDS, CITIES, City, personName, shopName, streetName } from './made-up-names';
 
@@ -82,10 +81,7 @@ const barcode: Maker = (chance) => {
 };
 const OPEN_ON = [1, 2, 3, 4, 5];
 
-/**
- * One for each library in `fields/`, in the shape it reads. Files, films and
- * sounds are missing: a demo has none, and a link to nothing helps nobody.
- */
+/** One for each library in `fields/`, in the shape it reads. Any other shape shows nothing. */
 const MAKERS: Readonly<Record<string, Maker>> = {
   text: (chance) => chance.pick(SHORT),
   'long-text': (chance) => chance.pick(LONG),
@@ -123,7 +119,7 @@ const MAKERS: Readonly<Record<string, Maker>> = {
     country: city.country,
   }),
   coordinates: (_, attribute, { city }) => city.coordinates,
-  'phone-number': (chance) => `+00 555 0${chance.between(100, 199)}`,
+  'phone-number': (chance) => `+447700900${chance.between(100, 999)}`,
   'email-address': (chance) => `hello${chance.between(1, 80)}@mail.invalid`,
   link: (_, { label }) => ({ url: 'https://more.invalid/', label }),
   'serial-number': (chance) => `${chance.pick(['KX', 'VR', 'TM'])}-${chance.between(100_000, 999_999)}`,
@@ -134,14 +130,17 @@ const MAKERS: Readonly<Record<string, Maker>> = {
     return { from: isoDate(today, start), to: isoDate(today, start + chance.between(2, 14)) };
   },
   time: (chance) => `${chance.between(10, 20)}:${chance.pick(['00', '15', '30'])}`,
-  duration: (chance, { unit }) => (unit && unit !== 'min' ? chance.between(1, 12) : chance.between(2, 24) * 15),
+  duration: (chance, { unit = 'min' }) =>
+    unit === 'min' ? chance.between(2, 24) * 15 : chance.between(1, 12),
   'opening-hours': () => OPEN_ON.map((weekday) => ({ weekday, opens: '09:00', closes: '18:00' })),
   schedule: (chance) =>
     chance.some(OPEN_ON, 2).map((weekday) => ({ weekday, starts: '18:00', ends: '19:30' })),
-  image: (chance, { label }) => {
-    const { src: url, alt, width, height } = draw({ motif: 'frame', hue: chance.between(0, 359), alt: label });
-    return { url, alt, width, height };
-  },
+  // The same few files for everything: a demo has no others.
+  image: (_, { label }) => ({ url: '/demo/plan.svg', alt: label, width: 960, height: 720 }),
+  file: (_, { label }) => ({ name: `${label}.pdf`, url: '/demo/manual.pdf', type: 'application/pdf' }),
+  video: (_, { label }) => ({ url: '/demo/tour.mp4', title: label, poster: '/demo/plan.svg' }),
+  audio: (_, { label }) => ({ url: '/demo/sample.wav', title: label }),
+  'model-file': () => ({ name: 'bracket.stl', url: '/demo/bracket.stl' }),
   certificate: (chance, attribute, { today }) =>
     chance.some(optionsOf(attribute, ['Checked by hand', 'Safe for children', 'Fair work']), 1).map((name) => ({
       name,
@@ -150,9 +149,9 @@ const MAKERS: Readonly<Record<string, Maker>> = {
       validUntil: isoDate(today, chance.between(200, 900)),
     })),
   dimensions: (chance, { unit = 'cm' }) => ({
-    length: chance.between(20, 240),
-    width: chance.between(20, 120),
-    height: chance.between(10, 110),
+    width: chance.between(20, 240),
+    height: chance.between(20, 120),
+    depth: chance.between(10, 110),
     unit,
   }),
   'age-range': (chance) => {
@@ -161,15 +160,22 @@ const MAKERS: Readonly<Record<string, Maker>> = {
   },
   'material-mix': (chance) => {
     const most = chance.between(11, 19) * 5;
-    return [{ material: 'Cotton', percentage: most }, { material: 'Linen', percentage: 100 - most }];
+    return [{ name: 'Cotton', share: most }, { name: 'Linen', share: 100 - most }];
   },
-  'nutrition-table': (chance) => ({
-    energy: chance.between(180, 2_200),
-    fat: chance.between(0, 30),
-    carbohydrates: chance.between(1, 60),
-    protein: chance.between(1, 25),
-    salt: chance.between(0, 20) / 10,
-  }),
+  'nutrition-table': (chance) => {
+    const [fat, carbohydrates, protein] = [chance.between(1, 30), chance.between(5, 60), chance.between(1, 25)];
+    return {
+      per: '100 g',
+      energy: 9 * fat + 4 * (carbohydrates + protein),
+      fat,
+      saturates: Math.round(fat / 3),
+      carbohydrates,
+      sugars: Math.round(carbohydrates / 4),
+      fibre: chance.between(1, 9),
+      protein,
+      salt: chance.between(1, 20) / 10,
+    };
+  },
 };
 
 /** Something that fits this attribute, or nothing when nobody knows how to say it. */
