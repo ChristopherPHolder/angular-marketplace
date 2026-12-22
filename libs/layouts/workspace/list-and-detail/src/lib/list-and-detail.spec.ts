@@ -46,6 +46,25 @@ describe('list-and-detail options', () => {
     await expect.poll(() => screen.queryByRole('navigation')).toBeNull();
   });
 
+  it('opens the detail of what was chosen and goes back to the list', async () => {
+    mountLayout(ListAndDetailPhone);
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'the main' }),
+    );
+    const back = await screen.findByRole('button', {
+      name: 'Back to the list',
+    });
+    expect(screen.queryByRole('button', { name: 'the main' })).toBeNull();
+    await expect.poll(() => document.activeElement).toBe(back);
+
+    await userEvent.click(back);
+
+    expect(
+      await screen.findByRole('button', { name: 'the main' }),
+    ).toBeTruthy();
+  });
+
   it('falls back when the configuration makes no sense', () => {
     expect(
       readListAndDetailOptions({ listWidth: 'nonsense', showMenu: 'nonsense' }),
@@ -90,7 +109,7 @@ describe(ListAndDetailSkeleton, () => {
   template: `
     <ng-template #toolbar><p>the toolbar</p></ng-template>
     <ng-template #navigation><p>the navigation</p></ng-template>
-    <ng-template #main><p>the main</p></ng-template>
+    <ng-template #main><button type="button">the main</button></ng-template>
     <ng-template #detail><p>the detail</p></ng-template>
     <ng-container
       *ngComponentOutlet="

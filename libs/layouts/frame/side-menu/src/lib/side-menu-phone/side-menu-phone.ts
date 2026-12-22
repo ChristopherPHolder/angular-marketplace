@@ -2,13 +2,14 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, signal } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { LayoutSlots } from '@marketplace/core/layout/util';
+import { SwipeArea } from '@marketplace/core/motion/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { readSideMenuOptions } from '../side-menu-options';
 
 /** The page itself moves aside and shows the menu that was underneath it all along. */
 @Component({
   selector: 'layout-frame-side-menu-phone',
-  imports: [NgTemplateOutlet, TextPipe],
+  imports: [NgTemplateOutlet, SwipeArea, TextPipe],
   templateUrl: './side-menu-phone.html',
   styleUrl: './side-menu-phone.scss',
   host: {

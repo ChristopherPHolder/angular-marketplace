@@ -23,6 +23,16 @@ header {
   backdrop-filter: blur(20px);
 }
 
+header ~ main {
+  padding-block-start: 60px;
+}
+
+/* Page templates that begin with a picture pull it up under a clear header. */
+
+:host([data-header='clear']) header ~ main {
+  --frame-over: 60px;
+}
+
 main {
   min-block-size: 100dvh;
   outline: none;

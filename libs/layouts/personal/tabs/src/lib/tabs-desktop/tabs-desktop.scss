@@ -30,7 +30,7 @@ nav {
   inline-size: fit-content;
   max-inline-size: 100%;
   margin-inline-start: calc(var(--space) * 6);
-  padding: calc(var(--space) * 2) calc(var(--space) * 4) 0;
+  padding: calc(var(--space) * 2) calc(var(--space) * 4);
   border-radius: calc(var(--radius) * 2) calc(var(--radius) * 2) 0 0;
   background: var(--color-surface);
 }

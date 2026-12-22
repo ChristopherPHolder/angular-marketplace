@@ -18,6 +18,7 @@
 
 .hero {
   display: grid;
+  margin-block-start: calc(var(--frame-over, 0px) * -1);
   block-size: calc(var(--frame-height, 100dvh) * var(--hero) / 100);
   overflow: hidden;
 }

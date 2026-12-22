@@ -5,6 +5,7 @@
 .product {
   display: grid;
   align-items: end;
+  margin-block-start: calc(var(--frame-over, 0px) * -1);
   min-block-size: calc(var(--frame-height, 100dvh) - (var(--space) * 6));
   padding: calc(var(--space) * 4);
   background: radial-gradient(

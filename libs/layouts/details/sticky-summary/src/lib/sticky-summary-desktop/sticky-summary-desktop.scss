@@ -28,9 +28,11 @@
 
 aside {
   position: sticky;
-  inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 6));
-  flex: 0 0 384px;
-  max-block-size: calc(var(--frame-height, 100dvh) - (var(--space) * 12));
+  inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 2));
+  flex: 0 0 416px;
+  max-block-size: calc(var(--frame-height, 100dvh) - (var(--space) * 4));
+  margin: calc(var(--space) * -4);
+  padding: calc(var(--space) * 4);
   overflow-y: auto;
   scrollbar-width: thin;
 }

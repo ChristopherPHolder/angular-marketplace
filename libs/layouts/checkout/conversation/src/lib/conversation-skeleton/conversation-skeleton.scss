@@ -19,7 +19,10 @@ div {
 .desktop {
   grid-template:
     '. says says order .' 88px
-    '. . answer . .' 320px / 1fr 260px 420px 280px 1fr;
+    '. . answer . .' 320px / 1fr minmax(0, 260px) minmax(0, 420px) minmax(
+      0,
+      280px
+    ) 1fr;
   align-content: start;
   padding-block-start: calc(var(--space) * 12);
 }

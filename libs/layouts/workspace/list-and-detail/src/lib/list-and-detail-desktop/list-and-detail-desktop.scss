@@ -60,6 +60,7 @@ nav[hidden] {
 
 .list {
   flex: 0 1 var(--list);
+  padding: calc(var(--space) * 2);
   border-inline-end: 1px solid var(--color-border);
 }
 

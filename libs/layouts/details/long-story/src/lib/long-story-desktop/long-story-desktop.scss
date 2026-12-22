@@ -12,6 +12,7 @@
 }
 
 .media {
+  margin-block-start: calc(var(--frame-over, 0px) * -1);
   block-size: calc(var(--frame-height, 100dvh) * 0.8);
   overflow: hidden;
 }

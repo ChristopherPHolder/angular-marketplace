@@ -39,12 +39,13 @@
 }
 
 .actions {
-  flex: 0 0 auto;
-  max-inline-size: 40%;
+  flex: 0 1 auto;
+  min-inline-size: 180px;
 }
 
 .body {
   display: grid;
+  align-items: start;
   grid-template-columns: minmax(0, 2fr) repeat(auto-fit, minmax(220px, 1fr));
   gap: calc(var(--space) * 5);
   padding-block-start: calc(var(--space) * 5);

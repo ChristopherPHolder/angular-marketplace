@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { LayoutSlots } from '@marketplace/core/layout/util';
+
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { readEmbeddedOptions } from '../embedded-options';
 

@@ -9,11 +9,15 @@
 
 .product {
   position: sticky;
-  inset-block-start: var(--frame-top, 0px);
+  inset-block-start: max(
+    0px,
+    var(--frame-top, 0px) + calc(var(--frame-over, 0px) * -1)
+  );
   display: grid;
-  place-items: center;
+  align-items: center;
   align-self: start;
   block-size: var(--frame-height, 100dvh);
+  margin-block-start: calc(var(--frame-over, 0px) * -1);
   padding: calc(var(--space) * 10);
   background: radial-gradient(
     circle at 50% 45%,

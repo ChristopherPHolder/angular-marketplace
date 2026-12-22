@@ -4,6 +4,7 @@
 
 .cover {
   display: grid;
+  margin-block-start: calc(var(--frame-over, 0px) * -1);
   min-block-size: 125vw;
   border-block-end: calc(var(--space) * 2) solid var(--color-text);
 }

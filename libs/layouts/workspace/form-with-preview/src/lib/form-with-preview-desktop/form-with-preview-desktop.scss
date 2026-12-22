@@ -40,7 +40,7 @@
   position: sticky;
   inset-block-start: calc(var(--frame-top, 0px) + 60px);
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
   flex: 1;
   justify-items: center;
   gap: calc(var(--space) * 4);
@@ -83,6 +83,7 @@ button {
 .phone {
   inline-size: 390px;
   max-inline-size: 100%;
+  padding: calc(var(--space) * 9) calc(var(--space) * 3);
   border: calc(var(--space) * 2.5) solid var(--color-text);
   border-radius: 44px;
 }

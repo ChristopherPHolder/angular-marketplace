@@ -19,7 +19,7 @@ div {
   grid-template:
     'toolbar toolbar toolbar toolbar' 60px
     'one two three four' 70dvh
-    '. . . .' 1fr / repeat(4, 1fr);
+    '. . . .' 1fr / 1fr 1fr 1fr 1fr;
 }
 
 span {

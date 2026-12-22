@@ -25,7 +25,7 @@ div {
   grid-template:
     '. . . .' 1fr
     '. who links .' 520px
-    '. . . .' 1fr / 1fr 360px 560px 1fr;
+    '. . . .' 1fr / 1fr minmax(0, 360px) minmax(0, 560px) 1fr;
 }
 
 span {

@@ -27,6 +27,7 @@
 
 .media {
   min-block-size: 80vw;
+  margin-block-start: calc(var(--frame-over, 0px) * -1);
 }
 
 .opening {
