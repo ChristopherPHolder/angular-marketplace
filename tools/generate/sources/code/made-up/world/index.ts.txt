@@ -1,11 +1,17 @@
 export * from './lib/accounts';
+export { MADE_UP_ARTICLES, articleAbout, guideBlocks } from './lib/article-about';
+export type { MadeUpArticle } from './lib/article-about';
 export { draw, drawLogo } from './lib/artwork';
 export { attributeValue } from './lib/attribute-values';
 export { Chance } from './lib/chance';
 export * from './lib/city-map';
+export { MADE_UP_FORMS, answersTo, formAbout } from './lib/form-about';
+export type { MadeUpForm } from './lib/form-about';
 export { guideAbout } from './lib/guide-about';
 export type { MadeUpGuide } from './lib/guide-about';
 export { CITIES, personName, streetNames } from './lib/made-up-names';
 export type { City } from './lib/made-up-names';
 export * from './lib/venues';
+export { MADE_UP_MESSAGES, messageAbout } from './lib/message-about';
+export type { MadeUpMessage } from './lib/message-about';
 export * from './lib/world';
