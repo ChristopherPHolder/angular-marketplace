@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { globSync, readdirSync, readFileSync } from 'node:fs';
 
 /** In our style, texts in definitions are always under one of these names. */
