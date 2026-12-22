@@ -1,0 +1,25 @@
+{
+  "name": "studio-widget-library-feature-widget-options",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/studio/widget-library/feature-widget-options/src",
+  "prefix": "studio",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:studio"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/studio/widget-library/feature-widget-options/ng-package.json",
+        "tsConfig": "libs/studio/widget-library/feature-widget-options/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/studio/widget-library/feature-widget-options/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+<div class="look">
+  @if (looks().length > 1) {
+    <ds-form-field [label]="'Design' | text">
+      <select
+        dsSelect
+        [value]="placement().design ?? looks()[0].value"
+        (valueChange)="choose({ design: $event })"
+      >
+        @for (look of looks(); track look.value) {
+          <option [value]="look.value">{{ look.label | text }}</option>
+        }
+      </select>
+    </ds-form-field>
+  }
+  <ds-form-field [label]="'Show on' | text">
+    <select
+      dsSelect
+      [value]="placement().only ?? ''"
+      (valueChange)="onlyOn($event)"
+    >
+      @for (screen of screens; track screen.value) {
+        <option [value]="screen.value">{{ screen.label | text }}</option>
+      }
+    </select>
+  </ds-form-field>
+  <ds-form-field
+    [label]="'Name on a tab or a title' | text"
+    [help]="'Only where there are tabs, steps or folds' | text"
+  >
+    <input
+      #label
+      dsInput
+      [value]="placement().label ?? ''"
+      (change)="choose({ label: label.value().trim() })"
+    />
+  </ds-form-field>
+</div>
+@if (settings(); as form) {
+  <section>
+    <h3>{{ 'What it shows' | text }}</h3>
+    <ng-container
+      [studioSettings]="form"
+      [options]="placement().options ?? {}"
+      (optionsChange)="choose({ options: $event })"
+    />
+  </section>
+} @else if (settings() === null) {
+  <p>{{ 'This widget has no other options.' | text }}</p>
+}
