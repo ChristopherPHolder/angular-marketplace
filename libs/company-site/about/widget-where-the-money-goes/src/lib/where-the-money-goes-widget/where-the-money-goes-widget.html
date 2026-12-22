@@ -1,0 +1,23 @@
+<company-site-part [heading]="heading" [text]="options.text">
+  <div class="price">
+    <output>{{ amount() | amount: 'money' }}</output>
+    <ds-slider
+      [(value)]="amount"
+      [min]="options.lowest"
+      [max]="options.highest"
+      [step]="options.highest > 500 ? 5 : 1"
+      [label]="'Price' | text"
+      [format]="inMoney"
+    />
+  </div>
+  <company-site-share-bar [parts]="price()" />
+  @if (options.uses.length) {
+    <h3>
+      {{
+        'And what {company} does with {amount}'
+          | companyText: { amount: (own() | amount: 'money') }
+      }}
+    </h3>
+    <company-site-share-bar [parts]="ours()" />
+  }
+</company-site-part>

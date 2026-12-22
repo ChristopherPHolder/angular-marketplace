@@ -1,0 +1,70 @@
+<company-site-part [heading]="heading" [text]="options.text">
+  @if (groups.length > 1) {
+    <ds-segmented-control
+      beside
+      class="groups"
+      [label]="'Group' | text"
+      [(value)]="group"
+    >
+      <ds-segmented-option value="">{{
+        'Everybody' | text
+      }}</ds-segmented-option>
+      @for (one of groups; track one) {
+        <ds-segmented-option [value]="one">{{
+          one | companyText
+        }}</ds-segmented-option>
+      }
+    </ds-segmented-control>
+  }
+  <ul>
+    @for (one of shown(); track one.name) {
+      <li>
+        <button type="button" aria-haspopup="dialog" (click)="open($index)">
+          <company-site-leader-portrait [leader]="one" />
+          <strong>{{ one.name }}</strong>
+          <span>{{ one.role | companyText }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+</company-site-part>
+@if (leader(); as one) {
+  <ds-dialog
+    size="large"
+    [heading]="one.name"
+    [closeLabel]="'Close' | text"
+    [(open)]="isOpen"
+  >
+    <div class="person">
+      <company-site-leader-portrait [leader]="one" />
+      <div>
+        <p class="role">
+          {{ one.role | companyText }}
+          @if (one.since) {
+            <span>{{ 'since {year}' | text: { year: one.since } }}</span>
+          }
+        </p>
+        <p>{{ one.about | companyText }}</p>
+        @if (one.topics?.length) {
+          <h3>{{ 'Ask about' | text }}</h3>
+          <div class="topics">
+            @for (topic of one.topics; track topic) {
+              <ds-chip>{{ topic | companyText }}</ds-chip>
+            }
+          </div>
+        }
+      </div>
+    </div>
+    @if (shown().length > 1) {
+      <button
+        slot="actions"
+        type="button"
+        dsButton
+        variant="secondary"
+        (click)="goOn()"
+      >
+        {{ 'Next: {name}' | text: { name: next().name } }}
+      </button>
+    }
+  </ds-dialog>
+}

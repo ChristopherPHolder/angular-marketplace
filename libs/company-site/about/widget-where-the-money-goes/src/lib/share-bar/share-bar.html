@@ -1,0 +1,20 @@
+<div class="bar" aria-hidden="true">
+  @for (part of parts(); track part.label) {
+    <span
+      [class.stands]="part.stands"
+      [style.flex-grow]="part.amount"
+      [style.--tone.%]="tones()[$index]"
+    ></span>
+  }
+</div>
+<ul>
+  @for (part of parts(); track part.label) {
+    <li [class.stands]="part.stands" [style.--tone.%]="tones()[$index]">
+      <strong>{{ part.amount | amount: 'money' }}</strong>
+      <span>{{ part.label | companyText }}</span>
+      @if (part.note) {
+        <small>{{ part.note | companyText }}</small>
+      }
+    </li>
+  }
+</ul>

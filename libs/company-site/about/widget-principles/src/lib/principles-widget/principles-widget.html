@@ -1,0 +1,21 @@
+<company-site-part [heading]="heading" [text]="options.text">
+  @for (principle of options.principles; track $index) {
+    <details [attr.name]="group" [open]="$first">
+      <summary>
+        <span>{{ principle.title | companyText }}</span>
+        <ds-icon name="plus" />
+      </summary>
+      <div class="meaning">
+        <p class="why">{{ principle.text | companyText }}</p>
+        <div>
+          <h3>{{ 'So we do this' | text }}</h3>
+          <p>{{ principle.does | companyText }}</p>
+        </div>
+        <div>
+          <h3>{{ 'And never this' | text }}</h3>
+          <p>{{ principle.never | companyText }}</p>
+        </div>
+      </div>
+    </details>
+  }
+</company-site-part>
