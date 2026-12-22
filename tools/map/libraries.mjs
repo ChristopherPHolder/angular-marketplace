@@ -770,6 +770,16 @@ export function isAlwaysOn(area, domain) {
 /** Everything wrong with the plan, as readable sentences. */
 export function findProblems(libraries) {
   const problems = [];
+  // Without its name there, an area could import any other one.
+  const [, linted] = readFileSync(
+    new URL('../../eslint.config.mjs', import.meta.url),
+    'utf8',
+  ).match(/AREAS = \[([^\]]*)\]/);
+  for (const { name } of map.areas) {
+    if (!linted.includes(`'${name}'`)) {
+      problems.push(`eslint.config.mjs doesn't know the area ${name}`);
+    }
+  }
   for (const { path, layer, type, imports } of libraries.values()) {
     for (const target of imports) {
       const other = libraries.get(target);
