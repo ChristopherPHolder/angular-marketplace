@@ -1,0 +1,24 @@
+<ds-search-field
+  role="search"
+  [value]="typed()"
+  (valueChange)="type($event)"
+  (searched)="textChange.emit(typed())"
+  [label]="searchLabel() | text"
+  [placeholder]="searchLabel() | text"
+  [clearLabel]="'Clear' | text"
+/>
+<p role="status">
+  @if (total() !== undefined) {
+    {{ '{count} found' | text: { count: total() ?? 0 } }}
+  }
+</p>
+<select
+  dsSelect
+  [attr.aria-label]="'Order' | text"
+  [value]="sort()"
+  (valueChange)="sortChange.emit($event)"
+>
+  @for (order of orders(); track order.value) {
+    <option [value]="order.value">{{ order.label | text }}</option>
+  }
+</select>
