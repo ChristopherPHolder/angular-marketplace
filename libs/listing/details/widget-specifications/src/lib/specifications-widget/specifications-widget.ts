@@ -42,9 +42,13 @@ import { SpecificationsTabs } from '../specifications-tabs/specifications-tabs';
       font: 600 1.375rem var(--font-heading);
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !groups().length))`,
+  },
 })
 export class SpecificationsWidget {
   private readonly widget = injectWidget<SpecificationsOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(DetailsStore);
   private readonly market = inject(MarketStore);
   protected readonly listingId = this.widget.context['listingId'];

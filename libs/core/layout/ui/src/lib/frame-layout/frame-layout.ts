@@ -9,7 +9,7 @@ import { LayoutOutlet } from '../layout-outlet/layout-outlet';
 import { Slot } from '../slot/slot';
 
 /**
- * The market's frame around every page, one `coreSlot` for each of `header`,
+ * The market's frame around every page, with its options, one `coreSlot` for each of `header`,
  * `navigation`, `main`, `aside` and `footer`:
  *
  * ```html
@@ -47,7 +47,7 @@ export class FrameLayout {
   );
   protected readonly inputs = computed(() => ({
     slots: this.slots(),
-    options: {},
+    options: this.market.configuration().frameOptions,
   }));
   protected readonly contents = computed(() =>
     SLOT_NAMES.frame.flatMap((name) => this.slots()[name]?.content ?? []),

@@ -145,6 +145,16 @@ const reactsWith = (widget, family) =>
       ...REACTS.filter(([, pattern]) => pattern.test(widget)).map(
         ([name]) => name,
       ),
+/** Blocks are what people see first: nearly every one has pictures, moves or both. */
+const BLOCKS_NEED = [
+  'core/media/ui',
+  'core/media/util',
+  'core/motion/ui',
+  'interactions/appearing-on-screen',
+  'interactions/moving-a-carousel',
+  'interactions/opening-a-listing',
+  'interactions/pointing-at-a-card',
+];
       ...(FAMILY_REACTS[family] ?? []),
     ]),
   ].map((name) => `interactions/${name}`);
@@ -464,7 +474,17 @@ export function planLibraries() {
                 ]
               : []),
             ...(kinds.get(page) === 'detail'
-              ? [core('actions', 'ui'), core('processes', 'ui')]
+              ? [
+                  core('actions', 'ui'),
+                  core('processes', 'ui'),
+                  ...(domain.entities.includes('listing')
+                    ? [
+                        core('catalog', 'ui'),
+                        core('catalog', 'util'),
+                        'entities/price/ui',
+                      ]
+                    : []),
+                ]
               : []),
             ...area.core.map((name) => core(name, 'ui')),
             ...(area.core.includes('reporting')
@@ -528,6 +548,7 @@ export function planLibraries() {
             ...designsOf(area, domain, widget),
             ...map.designs.extras,
             ...(area.extras ?? []),
+            ...(area.name === 'blocks' ? BLOCKS_NEED : []),
           ],
         );
       }

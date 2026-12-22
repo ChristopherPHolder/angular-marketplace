@@ -40,9 +40,11 @@ import { MapSkeleton } from '../map-skeleton/map-skeleton';
       text-wrap: balance;
     }
   `,
+  host: { '[hidden]': `options.whenEmpty === 'hide' && (!listingId)` },
 })
 export class MapWidget {
   private readonly widget = injectWidget<MapOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(LocationStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

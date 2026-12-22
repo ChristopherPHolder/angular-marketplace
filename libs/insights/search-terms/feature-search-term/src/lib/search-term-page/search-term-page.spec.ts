@@ -47,15 +47,6 @@ describe(SearchTermPage, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('says what happened when', async () => {
-    openPage();
-
-    expect(
-      await screen.findByRole('heading', { name: 'What happened when' }),
-    ).toBeInstanceOf(HTMLElement);
-    expect((await screen.findAllByText('Measured')).length).toBeGreaterThan(0);
-  });
-
   const ONE = metricMother.build({ id: 'demo:4' });
 
   function openPage({

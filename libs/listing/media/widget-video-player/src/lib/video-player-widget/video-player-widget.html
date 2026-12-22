@@ -5,7 +5,9 @@
     <ds-empty-state [heading]="'There is no video yet' | text" [level]="3" />
   } @else {
     @if (design !== 'large') {
-      <h2>{{ options.title | text }}</h2>
+      @if (!label) {
+        <h2>{{ options.title | text }}</h2>
+      }
     }
     @switch (design) {
       @case ('compact') {

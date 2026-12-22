@@ -1,6 +1,10 @@
 import { Component, computed, input, output } from '@angular/core';
 import { SchemaForm } from '@marketplace/core/forms/ui';
-import { FormSchema, FormValues } from '@marketplace/core/forms/util';
+import {
+  FormSchema,
+  FormValues,
+  toOptions,
+} from '@marketplace/core/forms/util';
 import {
   ConditionSummaryLevel,
   ConditionSummaryOptions,
@@ -20,6 +24,12 @@ const SCHEMA: FormSchema = {
       label: 'Levels, the lowest first',
       type: 'long-text',
       help: 'One per line: name | text',
+    },
+    {
+      name: 'whenEmpty',
+      label: 'When there is nothing to show',
+      type: 'choice',
+      options: toOptions(['hide', 'say']),
     },
   ],
 };

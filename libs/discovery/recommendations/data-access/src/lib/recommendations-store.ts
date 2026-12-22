@@ -22,14 +22,15 @@ export class RecommendationsStore {
   private readonly notifications = inject(Notifications);
   private readonly version = signal(0);
 
-  /** Listings, a page at a time. Loads again when something changed here, or when others say so. */
+  /** Listings, a page at a time. Loads again when something changed here, or when others say so, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
     return this.listingsLoader.list(() => {
       this.version();
       this.notifications.about('bag.item-added')();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 

@@ -37,9 +37,13 @@ import { DescriptionTabs } from '../description-tabs/description-tabs';
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !listing.value().description))`,
+  },
 })
 export class DescriptionWidget {
   private readonly widget = injectWidget<DescriptionOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(DetailsStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'plain';

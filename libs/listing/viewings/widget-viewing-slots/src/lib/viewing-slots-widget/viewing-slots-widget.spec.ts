@@ -66,14 +66,27 @@ describe(ViewingSlotsWidget, () => {
       .toContain('day=2026-03-14');
   });
 
-  it('says so when there is nothing to show', async () => {
+  it('disappears when there is nothing to show', async () => {
     mountViewingSlots({ seed: { listings: [{ ...listing, attributes: {} }] } });
 
-    expect(
-      await screen.findByText(
-        'There are no viewings at the moment. Write to the seller for one',
-      ),
-    ).toBeInstanceOf(HTMLElement);
+    const words = await screen.findByText(
+      'There are no viewings at the moment. Write to the seller for one',
+    );
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountViewingSlots({
+      seed: { listings: [{ ...listing, attributes: {} }] },
+      options: { whenEmpty: 'say' },
+    });
+
+    const words = await screen.findByText(
+      'There are no viewings at the moment. Write to the seller for one',
+    );
+    expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('needs a page that is about one', async () => {

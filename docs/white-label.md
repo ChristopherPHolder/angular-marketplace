@@ -29,6 +29,8 @@ Clients never see each other's data. The backend adds the client and market to e
 | **Business**  | What is sold, how it is sold, fees, roles         | catalog, selling-rules, notification-rules |
 | **Data**      | Where each kind of data comes from                | sources, imports                           |
 
+The English text in the code is the key of its translation. German and Spanish are in `apps/marketplace/src/server/texts`, and a test there names every text that buyers or sellers can read and that has no translation yet. The tools for running a market (`studio`, `operations`, `analytics` and `platform`), the settings of widgets and fields, and the list of demo markets stay English in this demo.
+
 Settings are applied in layers, and a later one wins:
 
 ```mermaid

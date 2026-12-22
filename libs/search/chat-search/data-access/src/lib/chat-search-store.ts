@@ -43,13 +43,14 @@ export class ChatSearchStore {
   private readonly filters = inject(FiltersStore);
   private readonly version = signal(0);
 
-  /** Conversations, a page at a time. Loads again when something changed here. */
+  /** Conversations, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Conversation> | undefined> {
     return this.conversationsLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -93,7 +94,7 @@ export class ChatSearchStore {
   }
 
   listings(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
     return this.listingsLoader.list(request);
   }

@@ -44,9 +44,13 @@ const TONES = ['danger', 'warning', 'success'] as const;
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !standing()))`,
+  },
 })
 export class StockLevelWidget {
   private readonly widget = injectWidget<StockLevelOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(AvailabilityStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

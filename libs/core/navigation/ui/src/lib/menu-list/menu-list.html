@@ -1,19 +1,17 @@
-<nav [attr.aria-label]="label() | text">
-  <ul>
-    @for (item of links(); track item.path) {
-      <li>
-        <a
-          [coreMarketLink]="item.path"
-          routerLinkActive="active"
-          [routerLinkActiveOptions]="{ exact: !item.path }"
-          ariaCurrentWhenActive="page"
-        >
-          @if (item.icon; as icon) {
-            <ds-icon [name]="icon" />
-          }
-          <span>{{ item.label | text }}</span>
-        </a>
-      </li>
-    }
-  </ul>
-</nav>
+<ul>
+  @for (item of links(); track item.path) {
+    <li>
+      <a
+        [coreMarketLink]="item.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: !item.path }"
+        ariaCurrentWhenActive="page"
+      >
+        @if (item.icon; as icon) {
+          <ds-icon [name]="icon" />
+        }
+        <span>{{ item.label | text }}</span>
+      </a>
+    </li>
+  }
+</ul>

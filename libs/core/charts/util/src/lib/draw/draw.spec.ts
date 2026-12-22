@@ -38,6 +38,23 @@ describe(drawLines, () => {
     });
   });
 
+  it('gives a line of its own the color of the market', () => {
+    const { marks } = drawLines(
+      { ...sales, series: sales.series.slice(0, 1) },
+      canvas,
+    );
+
+    expect(marks[0].color).toContain('--color-primary');
+  });
+
+  it('tells several lines apart by color, in the chart and beside it', () => {
+    const { marks, spots } = drawLines(sales, canvas);
+
+    const inChart = new Set(marks.map(({ color }) => color));
+    expect(inChart.size).toBe(2);
+    expect(spots[0].entries.map(({ color }) => color)).toEqual([...inChart]);
+  });
+
   it('has the same numbers in its table', () => {
     expect(drawLines(sales, canvas).table).toEqual({
       columns: ['', 'Lamps', 'Chairs'],

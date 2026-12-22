@@ -1,6 +1,10 @@
 import { Component, computed, input, output } from '@angular/core';
 import { SchemaForm } from '@marketplace/core/forms/ui';
-import { FormSchema, FormValues } from '@marketplace/core/forms/util';
+import {
+  FormSchema,
+  FormValues,
+  toOptions,
+} from '@marketplace/core/forms/util';
 import {
   MoreFromThisSellerOptions,
   readMoreFromThisSellerOptions,
@@ -15,6 +19,12 @@ const SCHEMA: FormSchema = {
       type: 'number',
       min: 1,
       max: 24,
+    },
+    {
+      name: 'whenEmpty',
+      label: 'When there is nothing to show',
+      type: 'choice',
+      options: toOptions(['hide', 'say']),
     },
   ],
 };

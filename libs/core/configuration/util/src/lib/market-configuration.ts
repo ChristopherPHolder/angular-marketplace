@@ -16,6 +16,8 @@ export interface MarketConfiguration {
   readonly catalog: Readonly<Record<string, ListingType>>;
   readonly navigation: readonly NavigationItem[];
   readonly frame: string;
+  /** Those of the frame above. What it doesn't know is left out. */
+  readonly frameOptions: Options;
   /** By page, such as `listing-details`. */
   readonly pages: Readonly<Record<string, PageConfiguration>>;
   /** What happens when, such as `opening-a-listing: side-panel`. */

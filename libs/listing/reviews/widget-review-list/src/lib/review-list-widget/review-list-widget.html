@@ -5,7 +5,9 @@
       [level]="3"
     />
   } @else {
-    <h2>{{ options.title | text }}</h2>
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
     @switch (design) {
       @case ('compact') {
         <listing-review-list-compact

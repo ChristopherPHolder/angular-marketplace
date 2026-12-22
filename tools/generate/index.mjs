@@ -5,7 +5,7 @@
  *   npm run generate                                 again for all that were generated before
  *
  * It only touches libraries that don't exist yet or are tagged `origin:generated`.
- * The same plan always gives the same code.
+ * The same plan always gives the same code. The texts in it are listed in `texts/`.
  */
 import {
   existsSync,
@@ -18,6 +18,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { format, resolveConfig } from 'prettier';
 import { map, planLibraries } from '../map/libraries.mjs';
+import { writeTexts } from './texts.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const wanted = process.argv.slice(2);
@@ -35,6 +36,7 @@ const KINDS = [
 ];
 
 let written = 0;
+const touched = new Set();
 const skipped = [];
 for (const library of plan.values()) {
   const folder = join(root, 'libs', library.path);
@@ -64,10 +66,13 @@ for (const library of plan.values()) {
     );
   }
   written++;
+  touched.add(library.path.split('/')[0]);
 }
 
 if (skipped.length) console.log(`No generator yet for ${skipped.join(', ')}`);
 console.log(`${written} libraries generated`);
+// What a source says is data, not something to translate.
+writeTexts([...touched].filter((folder) => folder !== 'sources'));
 await import('../libraries/sync.mjs');
 
 /** An empty `index.ts` from `npm run libraries` counts as new. */

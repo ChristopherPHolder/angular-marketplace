@@ -18,7 +18,7 @@ export function drawBars(
   const most = Math.max(...slices.map(({ value }) => value), 1);
   const x = linearScale([0, most], [names, canvas.width - numbers]);
   const bands = bandScale(slices.length, [0, canvas.height], 0.35, 24);
-  const color = chartColor(0);
+  const color = chartColor(0, 1);
   return {
     marks: slices.map(({ value }, index) => ({
       path: rowPath(
@@ -88,7 +88,7 @@ export function drawBullet(
       })),
       {
         path: rowPath(middle - thick / 6, thick / 3, 0, x(value)),
-        color: chartColor(0),
+        color: chartColor(0, 1),
       },
       {
         path: linePath([

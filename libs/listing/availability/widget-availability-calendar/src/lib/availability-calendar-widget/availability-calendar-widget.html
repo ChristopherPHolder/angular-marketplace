@@ -1,7 +1,9 @@
 @if (!listingId) {
   <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
 } @else if (listing.hasValue()) {
-  <h2>{{ options.title | text }}</h2>
+  @if (!label) {
+    <h2>{{ options.title | text }}</h2>
+  }
   @switch (design) {
     @case ('compact') {
       @defer (on immediate; hydrate on viewport) {

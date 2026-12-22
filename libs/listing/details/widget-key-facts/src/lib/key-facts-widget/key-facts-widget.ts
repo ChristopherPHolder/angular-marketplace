@@ -33,6 +33,9 @@ import { KeyFactsTable } from '../key-facts-table/key-facts-table';
       container-type: inline-size;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !facts().length))`,
+  },
 })
 export class KeyFactsWidget {
   private readonly widget = injectWidget<KeyFactsOptions>();

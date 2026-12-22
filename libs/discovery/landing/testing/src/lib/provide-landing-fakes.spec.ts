@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { LandingStore } from '@marketplace/discovery/landing/data-access';
 import { ListingRepository } from '@marketplace/entities/listing/data-access';
 import {
@@ -9,7 +10,9 @@ import { provideLandingFakes } from './provide-landing-fakes';
 
 describe(provideLandingFakes, () => {
   it('starts with a few listings', async () => {
-    TestBed.configureTestingModule({ providers: [provideLandingFakes()] });
+    TestBed.configureTestingModule({
+      providers: [provideLandingFakes(), provideApiClientFake()],
+    });
 
     const page = TestBed.runInInjectionContext(() =>
       TestBed.inject(LandingStore).list(),

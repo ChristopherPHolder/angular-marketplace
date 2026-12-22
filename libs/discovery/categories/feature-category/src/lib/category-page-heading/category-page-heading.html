@@ -1,0 +1,21 @@
+<a class="back" coreMarketLink="discovery/categories">
+  <ds-icon name="arrow-left" [size]="16" />
+  {{ 'All categories' | text }}
+</a>
+@if (category().picture; as picture) {
+  <ds-image
+    class="cover"
+    ratio="3 / 1"
+    [priority]="true"
+    [src]="picture.src"
+    [alt]="picture.alt"
+  />
+}
+<div class="names">
+  <h1>{{ category() | categoryTitle }}</h1>
+  @if (category().status !== 'visible') {
+    <entity-category-label [category]="category()" />
+  }
+</div>
+<entity-category-highlight [category]="category()" />
+<div class="actions"><ng-content /></div>

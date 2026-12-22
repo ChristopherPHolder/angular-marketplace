@@ -2,33 +2,35 @@
   page="listing/details/listing-details"
   [context]="{ listingId: id() }"
 >
-  <ng-template coreSlot="main">
-    @if (listing.hasValue()) {
-      @let shown = listing.value();
-      <listing-listing-details-page-header [listing]="shown">
+  @if (listing.hasValue()) {
+    @let shown = listing.value();
+    <ng-template coreSlot="media" use="default">
+      <listing-listing-details-page-media [listing]="shown" />
+    </ng-template>
+    <ng-template coreSlot="summary">
+      <listing-listing-details-page-heading [listing]="shown">
         <core-actions-menu
           [actions]="actions"
           [params]="{ listingId: shown.id }"
         />
-      </listing-listing-details-page-header>
-
-      <div class="columns">
-        <div>
-          <listing-listing-details-page-main-section [listing]="shown" />
-          <section>
-            <h2>{{ 'What happened when' | text }}</h2>
-            <core-moments [moments]="moments()" />
-          </section>
-        </div>
-        <aside>
-          <listing-listing-details-page-summary [listing]="shown" />
-        </aside>
-      </div>
-      <listing-listing-details-page-related-section [items]="others()" />
-    } @else if (listing.error()) {
+      </listing-listing-details-page-heading>
+    </ng-template>
+    <ng-template coreSlot="main" use="default">
+      <listing-listing-details-page-story [listing]="shown" />
+    </ng-template>
+    <ng-template coreSlot="summary" use="default">
+      <listing-listing-details-page-facts [listing]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      <listing-listing-details-page-related [items]="others()" />
+    </ng-template>
+  } @else if (listing.error()) {
+    <ng-template coreSlot="main" use="alone">
       <core-load-failure [error]="listing.error()" (retry)="listing.reload()" />
-    } @else {
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
       <listing-listing-details-page-skeleton />
-    }
-  </ng-template>
+    </ng-template>
+  }
 </core-page-layout>

@@ -44,9 +44,13 @@ import { ServiceRecordsTimeline } from '../service-records-timeline/service-reco
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !rows().length))`,
+  },
 })
 export class ServiceRecordsWidget {
   private readonly widget = injectWidget<ServiceRecordsOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(HistoryStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

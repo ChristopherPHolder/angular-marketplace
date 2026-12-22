@@ -21,6 +21,7 @@ import {
   ConsoleErrorReporter,
   provideErrorReporting,
 } from '@marketplace/core/errors/data-access';
+import { provideExperiments } from '@marketplace/core/experiments/data-access';
 import { provideInteractions } from '@marketplace/core/interactions/data-access';
 import { provideLayouts } from '@marketplace/core/layout/data-access';
 import { provideLocalization } from '@marketplace/core/localization/data-access';
@@ -75,6 +76,7 @@ export const appConfig: ApplicationConfig = {
     provideOffline(),
 
     provideConfiguration(),
+    provideExperiments(),
     provideTheming(),
     provideLocalization(() => inject(ApiTextSource)),
     provideInteractions(),

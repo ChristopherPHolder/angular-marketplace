@@ -41,7 +41,7 @@ export function drawRadar(data: SeriesData, canvas: Canvas): Drawing {
       })),
       ...series.flatMap(({ values }, index) => {
         const path = polygonPath(values.map((value, at) => place(at, value)));
-        const color = chartColor(index);
+        const color = chartColor(index, series.length);
         return [
           { path, color, look: 'wash' as const },
           { path, color, look: 'line' as const },
@@ -59,7 +59,7 @@ export function drawRadar(data: SeriesData, canvas: Canvas): Drawing {
         entries: series.map(({ name }, order) => ({
           name,
           value: write(values[order] ?? 0),
-          color: chartColor(order),
+          color: chartColor(order, series.length),
         })),
       };
     }),

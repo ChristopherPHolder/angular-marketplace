@@ -15,6 +15,16 @@ import {
 } from '@marketplace/entities/payment/data-access';
 import { Payment, PaymentDraft } from '@marketplace/entities/payment/model';
 
+/** What became of a form somebody sent. */
+export interface SentForm {
+  readonly id: string;
+  readonly kind: string;
+  readonly about?: string;
+  readonly answers: Readonly<Record<string, unknown>>;
+  readonly status: string;
+  readonly sentAt: string;
+}
+
 /** How somebody pays. */
 @Service()
 export class PaymentsStore {
@@ -24,13 +34,14 @@ export class PaymentsStore {
   private readonly market = inject(MarketStore);
   private readonly version = signal(0);
 
-  /** Payments, a page at a time. Loads again when something changed here. */
+  /** Payments, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Payment> | undefined> {
     return this.paymentsLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -66,6 +77,29 @@ export class PaymentsStore {
   /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
+  }
+
+  /**
+   * Sends what somebody filled in.
+   *
+   * @param what the form, such as `payment-form`
+   * @param about the id of what it is about, if anything
+   */
+  async send(
+    what: string,
+    answers: Readonly<Record<string, unknown>>,
+    about?: string,
+  ): Promise<SentForm> {
+    const sent = await this.api.post<SentForm>(
+      `markets/${this.market.configuration().market}/requests`,
+      {
+        kind: `purchase/payments/${what}`,
+        about,
+        answers,
+      },
+    );
+    this.refresh();
+    return sent;
   }
 
   /** What was kept for a page. An empty object when nobody changed anything. */

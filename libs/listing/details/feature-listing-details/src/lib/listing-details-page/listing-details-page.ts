@@ -2,17 +2,16 @@ import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
-import { Moment, Moments } from '@marketplace/core/processes/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { listingTitle } from '@marketplace/entities/listing/model';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
-import { ListingDetailsPageHeader } from '../listing-details-page-header/listing-details-page-header';
-import { ListingDetailsPageMainSection } from '../listing-details-page-main-section/listing-details-page-main-section';
-import { ListingDetailsPageRelatedSection } from '../listing-details-page-related-section/listing-details-page-related-section';
+import { ListingDetailsPageFacts } from '../listing-details-page-facts/listing-details-page-facts';
+import { ListingDetailsPageHeading } from '../listing-details-page-heading/listing-details-page-heading';
+import { ListingDetailsPageMedia } from '../listing-details-page-media/listing-details-page-media';
+import { ListingDetailsPageRelated } from '../listing-details-page-related/listing-details-page-related';
 import { ListingDetailsPageSkeleton } from '../listing-details-page-skeleton/listing-details-page-skeleton';
-import { ListingDetailsPageSummary } from '../listing-details-page-summary/listing-details-page-summary';
+import { ListingDetailsPageStory } from '../listing-details-page-story/listing-details-page-story';
 
 const ACTIONS: readonly MenuAction[] = [
   { name: 'bag.add', label: 'Add to bag', icon: 'bag' },
@@ -27,46 +26,17 @@ const ACTIONS: readonly MenuAction[] = [
   selector: 'listing-listing-details-page',
   imports: [
     ActionsMenu,
-    ListingDetailsPageHeader,
-    ListingDetailsPageMainSection,
-    ListingDetailsPageRelatedSection,
+    ListingDetailsPageFacts,
+    ListingDetailsPageHeading,
+    ListingDetailsPageMedia,
+    ListingDetailsPageRelated,
     ListingDetailsPageSkeleton,
-    ListingDetailsPageSummary,
+    ListingDetailsPageStory,
     LoadFailure,
-    Moments,
     PageLayout,
     Slot,
-    TextPipe,
   ],
   templateUrl: './listing-details-page.html',
-  styles: `
-    .columns {
-      display: grid;
-      gap: calc(var(--space) * 8);
-      margin-block: calc(var(--space) * 6);
-    }
-    .columns > div {
-      display: grid;
-      align-content: start;
-      gap: calc(var(--space) * 8);
-      min-inline-size: 0;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-    }
-    @media (width >= 60rem) {
-      .columns {
-        grid-template-columns: minmax(0, 1fr) 22rem;
-      }
-      aside {
-        position: sticky;
-        inset-block-start: calc(var(--space) * 4);
-        align-self: start;
-      }
-    }
-  `,
 })
 export class ListingDetailsPage {
   private readonly store = inject(DetailsStore);
@@ -80,13 +50,6 @@ export class ListingDetailsPage {
       : [],
   );
   protected readonly actions = ACTIONS;
-  protected readonly moments = computed((): readonly Moment[] => {
-    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
-    return [
-      { label: 'Ends', at: listing?.endsAt },
-      { label: 'Published', at: listing?.publishedAt },
-    ];
-  });
 
   constructor() {
     describePage(() => {

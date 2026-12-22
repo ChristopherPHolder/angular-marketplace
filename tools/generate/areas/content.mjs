@@ -8,6 +8,10 @@ const lines = ['domains-1', 'domains-2', 'domains-3'].flatMap((name) =>
   ),
 );
 
+/** Words that can't be the name of a variable: "For" and "With" are columns people write. */
+const RESERVED =
+  /^(await|break|case|catch|class|const|continue|debugger|default|delete|do|else|enum|export|extends|false|finally|for|function|if|import|in|instanceof|let|new|null|package|private|protected|public|return|static|super|switch|this|throw|true|try|typeof|var|void|while|with|yield)$/;
+
 const SMALL =
   /^(a|an|the|of|to|in|on|at|it|is|and|or|my|your|you|with|for|do|does|what|how)$/;
 
@@ -126,8 +130,7 @@ export function nameOf(label) {
   const name =
     first +
     others.map((word) => word[0].toUpperCase() + word.slice(1)).join('');
-  return /^\d/.test(name) ||
-    /^(new|delete|class|default|this|return)$/.test(name)
+  return /^\d/.test(name) || RESERVED.test(name)
     ? `answer${name[0].toUpperCase()}${name.slice(1)}`
     : name;
 }

@@ -45,9 +45,13 @@ import { PriceHistoryTable } from '../price-history-table/price-history-table';
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !rows().length))`,
+  },
 })
 export class PriceHistoryWidget {
   private readonly widget = injectWidget<PriceHistoryOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(PricingStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

@@ -20,6 +20,7 @@ const VIEWS = {
 };
 const LISTING_VIEWS = {
   ...VIEWS,
+  small: 'minimal-card',
   overlay: 'overlay-card',
   mini: 'minimal-card',
 };
@@ -124,6 +125,7 @@ export const collection = family((at, say) => {
             : arrange(look, {
                 items: plural,
                 ownCells: true,
+                pairs: say.entity === 'listing',
                 track: 'item.id',
                 type: entity.typeName,
                 label: 'options().title',
@@ -177,6 +179,12 @@ export const collection = family((at, say) => {
 
     await screen.findAllByText(${variable}Mother.list(1)[0].${title});
     expect(screen.queryByText(${variable}Mother.list(3)[2].${title})).toBeNull();
+  });`,
+      `  it('leaves the heading to a tab around it', async () => {
+    mount${at.name}({ label: 'In a tab' });
+
+    await screen.findAllByText(${variable}Mother.list(1)[0].${title});
+    expect(screen.queryByRole('heading', { name: ${quote(say.title)} })).toBeNull();
   });`,
     ],
   };

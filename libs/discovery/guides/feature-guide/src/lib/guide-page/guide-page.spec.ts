@@ -46,13 +46,11 @@ describe(GuidePage, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('says what happened when', async () => {
+  it('leaves the record of it to those who work with it', async () => {
     openPage();
 
-    expect(
-      await screen.findByRole('heading', { name: 'What happened when' }),
-    ).toBeInstanceOf(HTMLElement);
-    expect((await screen.findAllByText('Starts')).length).toBeGreaterThan(0);
+    await screen.findAllByText(guideTitle(ONE));
+    expect(screen.queryByText('Views')).toBeNull();
   });
 
   const ONE = guideMother.build({ id: 'demo:4' });

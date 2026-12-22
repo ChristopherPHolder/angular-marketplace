@@ -190,7 +190,7 @@ function pagePart(at) {
     name,
     doc: page.intro,
     template: framed(page, `${headingOf(page)}\n${content}`, context),
-    styles: `core-form-flow, ds-skeleton-group { display: block; max-inline-size: 42rem; }
+    styles: `ds-skeleton-group { display: block; max-inline-size: 42rem; }
 ds-alert { margin-block-end: calc(var(--space) * 4); }`,
     members: `  private readonly store = inject(${domain.storeName});
 ${isEntity && !isChange ? '  private readonly session = inject(Session);' : ''}

@@ -9,6 +9,7 @@ export interface ConditionSummaryOptions {
   readonly title: string;
   readonly attribute: string;
   readonly levels: readonly ConditionSummaryLevel[];
+  readonly whenEmpty: 'hide' | 'say';
 }
 
 export const CONDITION_SUMMARY_DEFAULTS: ConditionSummaryOptions = {
@@ -36,6 +37,7 @@ export const CONDITION_SUMMARY_DEFAULTS: ConditionSummaryOptions = {
       text: 'Never used, in its packaging',
     },
   ],
+  whenEmpty: 'hide',
 };
 
 /** Fills the gaps. */

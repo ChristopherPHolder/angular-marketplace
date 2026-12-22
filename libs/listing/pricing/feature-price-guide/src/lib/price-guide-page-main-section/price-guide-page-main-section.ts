@@ -2,18 +2,18 @@ import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingCard } from '@marketplace/entities/listing/ui';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 
 /** The newest listings. */
 @Component({
   selector: 'listing-price-guide-page-main-section',
-  imports: [EmptyState, ListingCard, TextPipe],
+  imports: [EmptyState, ListingMinimalCard, TextPipe],
   template: `<h2>{{ 'The newest' | text }}</h2>
     @if (items().length) {
       <ul>
         @for (listing of items(); track listing.id) {
           <li>
-            <entity-listing-card
+            <entity-listing-minimal-card
               [listing]="listing"
               [link]="'listing/details/' + listing.id"
             />
@@ -37,8 +37,11 @@ import { ListingCard } from '@marketplace/entities/listing/ui';
     }
     ul {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-      gap: calc(var(--space) * 5);
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(calc(50% - var(--space) * 1.5), 13rem), 1fr)
+      );
+      gap: calc(var(--space) * 6) calc(var(--space) * 3);
       margin: 0;
       padding: 0;
       list-style: none;

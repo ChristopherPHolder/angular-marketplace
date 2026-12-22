@@ -32,14 +32,27 @@ describe(PriceRatingWidget, () => {
     expect(here.getAttribute('aria-current')).toBe('true');
   });
 
-  it('says so when there is nothing to show', async () => {
+  it('disappears when there is nothing to show', async () => {
     mountPriceRating({ seed: { listings: [{ ...listing, attributes: {} }] } });
 
-    expect(
-      await screen.findByText(
-        'There are too few others to compare the price with',
-      ),
-    ).toBeInstanceOf(HTMLElement);
+    const words = await screen.findByText(
+      'There are too few others to compare the price with',
+    );
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountPriceRating({
+      seed: { listings: [{ ...listing, attributes: {} }] },
+      options: { whenEmpty: 'say' },
+    });
+
+    const words = await screen.findByText(
+      'There are too few others to compare the price with',
+    );
+    expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('needs a page that is about one', async () => {

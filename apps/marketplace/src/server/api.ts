@@ -108,13 +108,12 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
   await app.register(mapRoutes, { prefix: '/maps' });
   await app.register(reportRoutes, { prefix: '/reports' });
 
-  const summaries = [...open.values()].map(summarize);
   app.get(
     '/markets',
     { schema: { response: { 200: { type: 'array', items: summary } } } },
     async (_request, reply) => {
       reply.header('Cache-Control', 'public, max-age=60');
-      return summaries;
+      return [...open.values()].map(summarize);
     },
   );
   app.get(

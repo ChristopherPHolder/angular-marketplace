@@ -39,6 +39,9 @@ import { GalleryZoom } from '../gallery-zoom/gallery-zoom';
       container-type: inline-size;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !listing.value().pictures.length))`,
+  },
 })
 export class GalleryWidget {
   private readonly widget = injectWidget<GalleryOptions>();

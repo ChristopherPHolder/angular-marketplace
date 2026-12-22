@@ -26,13 +26,14 @@ export class CollectionsStore {
   private readonly repository = inject(CollectionRepository);
   private readonly version = signal(0);
 
-  /** Collections, a page at a time. Loads again when something changed here. */
+  /** Collections, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Collection> | undefined> {
     return this.collectionsLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -74,7 +75,7 @@ export class CollectionsStore {
   }
 
   listings(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
     return this.listingsLoader.list(request);
   }

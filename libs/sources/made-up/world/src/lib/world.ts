@@ -10,7 +10,7 @@ import { attributeValue } from './attribute-values';
 import { Chance } from './chance';
 import { Goods, Per, goodsOf, roundPrice } from './goods';
 import { KIT_ATTRIBUTES, KitAttribute } from './kit-attributes';
-import { aroundToday, shownValue } from './shown-attributes';
+import { exampleValue, shownValue } from './shown-attributes';
 import {
   BRANDS,
   CITIES,
@@ -398,9 +398,13 @@ export function makeListings(
     }
     // What widgets show besides. Drawn apart, so a new one leaves everything else as it was.
     const apart = new Chance(`${market.market}/shown/${number}`);
+    const which = apart.between(0, 5);
     for (const attribute of kitAttributesOf(market, type)) {
       if (!apart.happens(0.08))
-        attributes[attribute.name] ??= aroundToday(attribute.example, now);
+        attributes[attribute.name] ??= exampleValue(attribute, which, {
+          currency: market.currency,
+          today: now,
+        });
     }
     for (const attribute of KIT_ATTRIBUTES['listing'] ?? []) {
       const value = shownValue(attribute, about, apart);

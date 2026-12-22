@@ -83,6 +83,7 @@ export function uiFiles(at) {
     prefix: at.prefix,
     parts,
     testing: [
+      'core/catalog/testing',
       'core/configuration/testing',
       ...domain.entities.map(({ name }) => `entities/${name}/testing`),
     ],

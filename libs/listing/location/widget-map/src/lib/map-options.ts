@@ -2,11 +2,13 @@
 export interface MapOptions {
   readonly title: string;
   readonly radius: number;
+  readonly whenEmpty: 'hide' | 'say';
 }
 
 export const MAP_DEFAULTS: MapOptions = {
   title: 'Where it is',
   radius: 500,
+  whenEmpty: 'hide',
 };
 
 /** Fills the gaps, and keeps numbers within what makes sense. */

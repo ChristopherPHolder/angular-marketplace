@@ -41,9 +41,13 @@ import { DistanceSkeleton } from '../distance-skeleton/distance-skeleton';
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !known().length))`,
+  },
 })
 export class DistanceWidget {
   private readonly widget = injectWidget<DistanceOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(LocationStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

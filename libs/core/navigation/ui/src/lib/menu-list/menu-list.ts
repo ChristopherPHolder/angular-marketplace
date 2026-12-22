@@ -5,7 +5,10 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { Icon, IconName, isIconName } from '@marketplace/design-system/icon';
 import { MarketLink } from '../market-link/market-link';
 
-/** A market's menu, in a header, a side menu or a bar at the bottom. */
+/**
+ * A market's menu, in a header, a side menu or a bar at the bottom. A plain
+ * list: the frame puts it in a `<nav>` with a name.
+ */
 @Component({
   selector: 'core-menu-list',
   imports: [Icon, MarketLink, RouterLinkActive, TextPipe],
@@ -16,8 +19,6 @@ import { MarketLink } from '../market-link/market-link';
 export class MenuList {
   /** What to show: `Navigation` in `core/navigation/data-access` has them. */
   readonly items = input.required<readonly NavigationItem[]>();
-  /** In English. Tells this menu from the others on the page. */
-  readonly label = input.required<string>();
   /** `tabs` spreads the items over the full width, with the icon on top. */
   readonly arrange = input<'row' | 'column' | 'tabs'>('row');
 

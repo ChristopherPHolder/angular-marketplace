@@ -64,7 +64,9 @@ npm run measure                       # lint, test, build and serve: cold, cache
 npm run measure -- build --parallel=8
 ```
 
-It empties the Nx cache and edits files, so use a clone of its own and close everything else.
+It edits files and deletes `dist`, so use a clone of its own and close everything else. It measures with an Nx cache of its own: Nx shares one between all clones of a repository.
+
+"Nothing cached" also means without the caches of the Angular CLI (`.angular`) and ng-packagr (`node_modules/.cache`), which `nx reset` leaves alone.
 
 ## Server rendering
 

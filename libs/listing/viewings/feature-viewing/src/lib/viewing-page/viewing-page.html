@@ -2,37 +2,42 @@
   page="listing/viewings/viewing"
   [context]="{ bookingId: id() }"
 >
-  <ng-template coreSlot="main">
-    @if (booking.hasValue()) {
-      @let shown = booking.value();
-      <listing-viewing-page-header [booking]="shown">
+  @if (booking.hasValue()) {
+    @let shown = booking.value();
+
+    <ng-template coreSlot="summary">
+      <listing-viewing-page-heading [booking]="shown">
         <listing-viewings-next-steps
           [statuses]="steps()"
           [busy]="moving.isBusy()"
           (chosen)="move($event)"
         />
         <core-actions-menu [params]="{ bookingId: shown.id }" />
-      </listing-viewing-page-header>
+      </listing-viewing-page-heading>
       @if (moving.problem(); as problem) {
         <ds-alert tone="danger">{{ problem | text }}</ds-alert>
       }
-      <div class="columns">
-        <div>
-          <listing-viewing-page-main-section [booking]="shown" />
-          <section>
-            <h2>{{ 'What happened when' | text }}</h2>
-            <core-moments [moments]="moments()" />
-          </section>
-        </div>
-        <aside>
-          <listing-viewing-page-summary [booking]="shown" />
-        </aside>
-      </div>
-      <listing-viewing-page-related-section [items]="others()" />
-    } @else if (booking.error()) {
+    </ng-template>
+    <ng-template coreSlot="main">
+      <listing-viewing-page-story [booking]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <listing-viewing-page-facts [booking]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      <listing-viewing-page-related [items]="others()" />
+    </ng-template>
+  } @else if (booking.error()) {
+    <ng-template coreSlot="main" use="alone">
       <core-load-failure [error]="booking.error()" (retry)="booking.reload()" />
-    } @else {
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
       <listing-viewing-page-skeleton />
-    }
-  </ng-template>
+    </ng-template>
+  }
 </core-page-layout>

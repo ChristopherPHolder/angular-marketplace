@@ -74,7 +74,7 @@ for (const address of [
     const onDesktop = await get(path, { 'user-agent': DESKTOP });
 
     assert.equal(onPhone.status, 200);
-    assert.equal(onPhone.html, onDesktop.html);
+    assert.equal(inOneOrder(onPhone.html), inOneOrder(onDesktop.html));
     assert.match(onPhone.headers.get('cache-control'), /public.*s-maxage/);
     assert.equal(onPhone.headers.get('vary'), 'Cookie');
     assert.equal(onPhone.headers.get('set-cookie'), null);
@@ -135,6 +135,24 @@ for (const [role, expected] of [
     assert.equal(status, expected);
     assert.match(headers.get('cache-control'), /no-store/);
   });
+}
+
+/**
+ * Components add their styles, and answers are kept for the browser, in the
+ * order in which data came. That says nothing about who asked, and differs
+ * between two requests of the same phone.
+ */
+function inOneOrder(html) {
+  const styles = /<style[^>]*>.*?<\/style>/gs;
+  const state = /(?<=<script id="ng-state"[^>]*>).*?(?=<\/script>)/s;
+  const [answers] = html.match(state);
+  return [
+    html.replace(styles, '').replace(state, ''),
+    ...html.match(styles).sort(),
+    ...Object.entries(JSON.parse(answers))
+      .map((answer) => JSON.stringify(answer))
+      .sort(),
+  ].join('\n');
 }
 
 async function withId(address) {

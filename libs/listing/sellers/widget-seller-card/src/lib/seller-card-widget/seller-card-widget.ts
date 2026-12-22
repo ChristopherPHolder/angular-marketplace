@@ -36,6 +36,7 @@ import { SellerCardWithMap } from '../seller-card-with-map/seller-card-with-map'
       container-type: inline-size;
     }
   `,
+  host: { '[hidden]': `options.whenEmpty === 'hide' && (!subject)` },
 })
 export class SellerCardWidget {
   private readonly widget = injectWidget<SellerCardOptions>();

@@ -1,10 +1,22 @@
 import { Component, computed, input, output } from '@angular/core';
 import { SchemaForm } from '@marketplace/core/forms/ui';
-import { FormSchema, FormValues } from '@marketplace/core/forms/util';
+import {
+  FormSchema,
+  FormValues,
+  toOptions,
+} from '@marketplace/core/forms/util';
 import { ShareMenuOptions, readShareMenuOptions } from '../share-menu-options';
 
 const SCHEMA: FormSchema = {
-  fields: [{ name: 'text', label: 'What goes with the link', type: 'text' }],
+  fields: [
+    { name: 'text', label: 'What goes with the link', type: 'text' },
+    {
+      name: 'whenEmpty',
+      label: 'When there is nothing to show',
+      type: 'choice',
+      options: toOptions(['hide', 'say']),
+    },
+  ],
 };
 
 /** The studio's form for “Share menu”. */

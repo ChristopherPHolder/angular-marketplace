@@ -1,6 +1,10 @@
 import { Component, computed, input, output } from '@angular/core';
 import { SchemaForm } from '@marketplace/core/forms/ui';
-import { FormSchema, FormValues } from '@marketplace/core/forms/util';
+import {
+  FormSchema,
+  FormValues,
+  toOptions,
+} from '@marketplace/core/forms/util';
 import {
   RatingSummaryOptions,
   RatingSummaryTopic,
@@ -15,6 +19,12 @@ const SCHEMA: FormSchema = {
       label: 'Topics, with the words that belong to them',
       type: 'long-text',
       help: 'One per line: name | words',
+    },
+    {
+      name: 'whenEmpty',
+      label: 'When there is nothing to show',
+      type: 'choice',
+      options: toOptions(['hide', 'say']),
     },
   ],
 };

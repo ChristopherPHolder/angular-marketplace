@@ -52,12 +52,23 @@ describe(ViewingReminderWidget, () => {
     },
   );
 
-  it('says so when there is nothing to show', async () => {
+  it('disappears when there is nothing to show', async () => {
     mountViewingReminder({ seed: { bookings: [] } });
 
-    expect(
-      await screen.findByText('You have no viewings coming up'),
-    ).toBeInstanceOf(HTMLElement);
+    const words = await screen.findByText('You have no viewings coming up');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountViewingReminder({
+      seed: { bookings: [] },
+      options: { whenEmpty: 'say' },
+    });
+
+    const words = await screen.findByText('You have no viewings coming up');
+    expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('can be tried again when loading failed', async () => {

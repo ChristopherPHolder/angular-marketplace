@@ -49,13 +49,14 @@ export class AlertsStore {
   private readonly traffic = inject(TrafficStore);
   private readonly version = signal(0);
 
-  /** Notifications, a page at a time. Loads again when something changed here. */
+  /** Notifications, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Notification> | undefined> {
     return this.notificationsLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -121,7 +122,7 @@ export class AlertsStore {
   }
 
   metrics(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Metric> | undefined> {
     return this.metricsLoader.list(request);
   }

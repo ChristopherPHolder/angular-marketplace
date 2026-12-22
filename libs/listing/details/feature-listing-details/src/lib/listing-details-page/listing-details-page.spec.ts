@@ -49,6 +49,13 @@ describe(ListingDetailsPage, () => {
     ).toBeGreaterThan(0);
   });
 
+  it('leaves the record of it to those who work with it', async () => {
+    openPage();
+
+    await screen.findAllByText(listingTitle(ONE));
+    expect(screen.queryByText('Type')).toBeNull();
+  });
+
   it('offers only what this market can do', async () => {
     openPage({
       unavailable: [

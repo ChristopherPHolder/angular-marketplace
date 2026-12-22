@@ -15,8 +15,15 @@ const DEFAULTS: readonly string[] = [
 
 export const MOST_COLORS = DEFAULTS.length;
 
-/** The color that belongs to a series. It never repeats: a ninth is gray. */
-export function chartColor(index: number): string {
+/** What stands alone has the color of the market, unless its theme says otherwise. */
+const ALONE = 'var(--chart-1, var(--color-primary))';
+
+/**
+ * The color that belongs to one of `count` series. It never repeats: a ninth is gray.
+ * Only next to others does it have to be told apart from them.
+ */
+export function chartColor(index: number, count = MOST_COLORS): string {
+  if (count === 1) return ALONE;
   const pair = DEFAULTS[index];
   return pair
     ? `var(--chart-${index + 1}, light-dark(${pair}))`
@@ -24,7 +31,7 @@ export function chartColor(index: number): string {
 }
 
 /** From nearly nothing to the full color, for how much of something there is. */
-export function shade(share: number, color = chartColor(0)): string {
+export function shade(share: number, color = ALONE): string {
   const part = Math.round(8 + Math.min(1, Math.max(0, share)) * 92);
   return `color-mix(in oklab, ${color} ${part}%, var(--color-surface))`;
 }

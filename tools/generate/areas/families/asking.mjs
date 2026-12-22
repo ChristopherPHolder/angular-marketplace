@@ -234,24 +234,23 @@ function formBase(at) {
  * @param say.fits, say.fails what the answer says, with `{answer}`
  * @param say.attribute with what fits, as texts: `Orrin 450 2018 | since March`.
  *   An answer fits when one of them has all its words.
- * @param say.answer code of its own instead: `(asked: string) => …Answer | undefined`
+ * @param say.answer code of its own instead: `(asked) => ({ isGood, note } | undefined)`,
+ *   where the first example fits and `say.bad` doesn't
  */
 export const check = family(
   (at, given) => {
     const say = { columns: 'name:What fits|note:Note', ...given };
-    const feed = rowsFrom(
-      at,
-      { rowsLabel: 'What fits', ...say },
-      'known',
-      'Known',
-    );
+    const feed = say.answer
+      ? { base: { mount: {}, testing: [], resources: [], inputs: [] } }
+      : rowsFrom(at, { rowsLabel: 'What fits', ...say }, 'known', 'Known');
+    const { bad = 'zzz' } = say;
     const { submit = 'Check' } = say;
     const type = `${at.name}Answer`;
     const [example] = say.examples;
     const result = `@if (answer(); as found) {
   <p class="answer" role="status" [class.good]="found.isGood">
     <ds-icon [name]="found.isGood ? 'success' : 'warning'" />
-    <span><strong>{{ found.text | text: { answer: found.asked } }}</strong> {{ found.note }}</span>
+    <span><strong>{{ found.text | text: { answer: found.asked } }}</strong> {{ found.note${say.answer ? ' | text' : ''} }}</span>
   </p>
 }`;
     const ANSWER = `.answer { display: flex; gap: calc(var(--space) * 2); margin: calc(var(--space) * 3) 0 0; }
@@ -278,8 +277,11 @@ export const check = family(
           },
         ),
       ],
+      before: say.answer
+        ? `const answerTo: (asked: string) => Pick<${type}, 'isGood' | 'note'> | undefined = ${say.answer};`
+        : undefined,
       parts: [
-        ...feed.parts,
+        ...(feed.parts ?? []),
         plain(
           type,
           `/** What we say to what somebody typed in. */
@@ -298,7 +300,14 @@ export interface ${type} {
       outputs: [{ name: 'asked', type: 'string', call: 'check($event)' }],
       members: `  protected readonly answer = signal<${type} | undefined>(undefined);
 
-  /** Fits when something we know has every word of it. */
+${
+  say.answer
+    ? `  protected check(asked: string): void {
+    if (!asked.trim()) return this.answer.set(undefined);
+    const { isGood, note } = answerTo(asked.trim()) ?? { isGood: false, note: '' };
+    this.answer.set({ asked, isGood, text: isGood ? ${quote(say.fits)} : ${quote(say.fails)}, note });
+  }`
+    : `  /** Fits when something we know has every word of it. */
   protected check(asked: string): void {
     const words = asked.toLowerCase().split(/\\s+/).filter(Boolean);
     if (!words.length) return this.answer.set(undefined);
@@ -311,7 +320,8 @@ export interface ${type} {
       text: known ? ${quote(say.fits)} : ${quote(say.fails)},
       note: known?.note ?? '',
     });
-  }`,
+  }`
+}`,
       designs: {
         full: {
           doc: 'A question with a wide field, and the answer below it.',
@@ -405,12 +415,15 @@ ${ANSWER}`,
         `  it('also says when it knows nothing like it', async () => {
     mount${at.name}();
 
-    await userEvent.type(await screen.findByRole('textbox'), 'zzz{Enter}');
+    await userEvent.type(await screen.findByRole('textbox'), ${quote(`${bad}{Enter}`)});
 
-    expect((await screen.findByRole('status')).textContent).toContain(${quote(say.fails.replace('{answer}', 'zzz'))});
+    expect((await screen.findByRole('status')).textContent).toContain(${quote(say.fails.replace('{answer}', bad))});
   });`,
       ],
     });
   },
-  (say) => attributesOf({ columns: 'name:What fits|note:Note', ...say }),
+  (say) =>
+    say.answer
+      ? []
+      : attributesOf({ columns: 'name:What fits|note:Note', ...say }),
 );

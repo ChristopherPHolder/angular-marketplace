@@ -1,0 +1,26 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = offer();
+<dl>
+  <div>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>
+      <a dsLink [coreMarketLink]="'listing/details/' + shown.listingId">{{
+        shown.listingName
+      }}</a>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Seller' | text }}</dt>
+    <dd>
+      <a dsLink [coreMarketLink]="'listing/sellers/' + shown.sellerId">{{
+        shown.sellerName
+      }}</a>
+    </dd>
+  </div>
+  @if (shown.counterAmount?.amount) {
+    <div>
+      <dt>{{ 'Counter-offer' | text }}</dt>
+      <dd>{{ shown.counterAmount | money }}</dd>
+    </div>
+  }
+</dl>

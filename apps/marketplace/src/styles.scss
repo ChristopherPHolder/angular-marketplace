@@ -48,6 +48,11 @@ h3 {
   line-height: 1.2;
 }
 
+/* The blue of the browser can't be read on a dark market. */
+:where(a) {
+  color: var(--color-primary);
+}
+
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;

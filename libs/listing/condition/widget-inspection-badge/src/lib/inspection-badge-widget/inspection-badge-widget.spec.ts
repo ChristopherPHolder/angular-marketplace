@@ -37,14 +37,25 @@ describe(InspectionBadgeWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('says so when there is nothing to show', async () => {
+  it('disappears when there is nothing to show', async () => {
     mountInspectionBadge({
       seed: { listings: [{ ...listing, attributes: {} }] },
     });
 
-    expect(
-      await screen.findByText('Nobody has inspected this one yet'),
-    ).toBeInstanceOf(HTMLElement);
+    const words = await screen.findByText('Nobody has inspected this one yet');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountInspectionBadge({
+      seed: { listings: [{ ...listing, attributes: {} }] },
+      options: { whenEmpty: 'say' },
+    });
+
+    const words = await screen.findByText('Nobody has inspected this one yet');
+    expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('needs a page that is about one', async () => {

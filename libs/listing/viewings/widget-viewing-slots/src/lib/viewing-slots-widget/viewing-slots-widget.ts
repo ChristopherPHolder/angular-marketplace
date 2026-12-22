@@ -64,9 +64,13 @@ import { ViewingSlotsWeek } from '../viewing-slots-week/viewing-slots-week';
       );
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !rows().length))`,
+  },
 })
 export class ViewingSlotsWidget {
   private readonly widget = injectWidget<ViewingSlotsOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(ViewingsStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

@@ -35,14 +35,15 @@ export class OffersStore {
   private readonly notifications = inject(Notifications);
   private readonly version = signal(0);
 
-  /** Offers, a page at a time. Loads again when something changed here, or when others say so. */
+  /** Offers, a page at a time. Loads again when something changed here, or when others say so, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Offer> | undefined> {
     return this.offersLoader.list(() => {
       this.version();
       this.notifications.about('offer.accepted')();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 

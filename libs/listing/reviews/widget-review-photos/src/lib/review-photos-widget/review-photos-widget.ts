@@ -44,9 +44,13 @@ import { ReviewPhotosStrip } from '../review-photos-strip/review-photos-strip';
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && ((reviews.hasValue() && !pictures().length))`,
+  },
 })
 export class ReviewPhotosWidget {
   private readonly widget = injectWidget<ReviewPhotosOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(ReviewsStore);
   private readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

@@ -39,12 +39,20 @@ describe(ReviewPhotosWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('says so when there is nothing to show', async () => {
+  it('disappears when there is nothing to show', async () => {
     mountReviewPhotos({ seed: { reviews: [] } });
 
-    expect(
-      await screen.findByText('Nobody has added photos yet'),
-    ).toBeInstanceOf(HTMLElement);
+    const words = await screen.findByText('Nobody has added photos yet');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountReviewPhotos({ seed: { reviews: [] }, options: { whenEmpty: 'say' } });
+
+    const words = await screen.findByText('Nobody has added photos yet');
+    expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('can be tried again when loading failed', async () => {

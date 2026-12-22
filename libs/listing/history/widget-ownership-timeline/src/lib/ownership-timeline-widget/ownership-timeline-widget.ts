@@ -43,9 +43,13 @@ import { OwnershipTimelineTimeline } from '../ownership-timeline-timeline/owners
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !rows().length))`,
+  },
 })
 export class OwnershipTimelineWidget {
   private readonly widget = injectWidget<OwnershipTimelineOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(HistoryStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

@@ -12,7 +12,10 @@ import { KeyFactsOptions } from '../key-facts-options';
   template: `<ds-chip-group [label]="options().title | text">
     @for (fact of facts(); track fact.attribute.name) {
       <ds-chip [attr.title]="fact.attribute.label | text"
-        ><core-field [attribute]="fact.attribute" [value]="fact.value"
+        ><core-field
+          surface="card-label"
+          [attribute]="fact.attribute"
+          [value]="fact.value"
       /></ds-chip>
     }
   </ds-chip-group>`,

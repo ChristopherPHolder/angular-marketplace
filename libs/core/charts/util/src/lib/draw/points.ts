@@ -34,7 +34,7 @@ export function drawPoints(
     size === undefined ? 5 : 4 + Math.sqrt(size / largest) * 20;
   const groups = [...new Set(points.map(({ group }) => group ?? ''))];
   const colorOf = ({ group = '' }: ChartPoint) =>
-    chartColor(groups.indexOf(group));
+    chartColor(groups.indexOf(group), groups.length);
   // The small ones on top, or nobody could point at them.
   const placed = points
     .map((point) => ({

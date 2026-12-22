@@ -36,13 +36,14 @@ export class CustomersStore {
   private readonly reports = inject(Reports);
   private readonly version = signal(0);
 
-  /** Numbers, a page at a time. Loads again when something changed here. */
+  /** Numbers, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Metric> | undefined> {
     return this.metricsLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -81,7 +82,7 @@ export class CustomersStore {
   }
 
   users(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<User> | undefined> {
     return this.usersLoader.list(request);
   }

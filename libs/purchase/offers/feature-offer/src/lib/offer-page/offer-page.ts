@@ -11,11 +11,11 @@ import { Alert } from '@marketplace/design-system/alert';
 import { OfferStatus, offerTitle } from '@marketplace/entities/offer/model';
 import { OffersStore } from '@marketplace/purchase/offers/data-access';
 import { OffersNextSteps } from '@marketplace/purchase/offers/ui';
-import { OfferPageHeader } from '../offer-page-header/offer-page-header';
-import { OfferPageMainSection } from '../offer-page-main-section/offer-page-main-section';
-import { OfferPageRelatedSection } from '../offer-page-related-section/offer-page-related-section';
+import { OfferPageFacts } from '../offer-page-facts/offer-page-facts';
+import { OfferPageHeading } from '../offer-page-heading/offer-page-heading';
+import { OfferPageRelated } from '../offer-page-related/offer-page-related';
 import { OfferPageSkeleton } from '../offer-page-skeleton/offer-page-skeleton';
-import { OfferPageSummary } from '../offer-page-summary/offer-page-summary';
+import { OfferPageStory } from '../offer-page-story/offer-page-story';
 
 const ACTIONS: readonly MenuAction[] = [
   { name: 'checkout.start', label: 'Go to checkout', icon: 'credit-card' },
@@ -29,11 +29,11 @@ const ACTIONS: readonly MenuAction[] = [
     Alert,
     LoadFailure,
     Moments,
-    OfferPageHeader,
-    OfferPageMainSection,
-    OfferPageRelatedSection,
+    OfferPageFacts,
+    OfferPageHeading,
+    OfferPageRelated,
     OfferPageSkeleton,
-    OfferPageSummary,
+    OfferPageStory,
     OffersNextSteps,
     PageLayout,
     Slot,
@@ -41,31 +41,15 @@ const ACTIONS: readonly MenuAction[] = [
   ],
   templateUrl: './offer-page.html',
   styles: `
-    .columns {
-      display: grid;
-      gap: calc(var(--space) * 8);
-      margin-block: calc(var(--space) * 6);
+    section {
+      margin-block-start: calc(var(--space) * 8);
     }
-    .columns > div {
-      display: grid;
-      align-content: start;
-      gap: calc(var(--space) * 8);
-      min-inline-size: 0;
+    section:first-child {
+      margin-block-start: 0;
     }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-    }
-    @media (width >= 60rem) {
-      .columns {
-        grid-template-columns: minmax(0, 1fr) 22rem;
-      }
-      aside {
-        position: sticky;
-        inset-block-start: calc(var(--space) * 4);
-        align-self: start;
-      }
+      font: 600 1.25rem / 1.3 var(--font-heading);
     }
   `,
 })

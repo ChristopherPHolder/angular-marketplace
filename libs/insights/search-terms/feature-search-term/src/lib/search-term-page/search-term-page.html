@@ -2,30 +2,30 @@
   page="insights/search-terms/search-term"
   [context]="{ metricId: id() }"
 >
-  <ng-template coreSlot="main">
-    @if (metric.hasValue()) {
-      @let shown = metric.value();
-      <insights-search-term-page-header [metric]="shown">
-        <core-actions-menu [params]="{ metricId: shown.id }" />
-      </insights-search-term-page-header>
+  @if (metric.hasValue()) {
+    @let shown = metric.value();
 
-      <div class="columns">
-        <div>
-          <insights-search-term-page-main-section [metric]="shown" />
-          <section>
-            <h2>{{ 'What happened when' | text }}</h2>
-            <core-moments [moments]="moments()" />
-          </section>
-        </div>
-        <aside>
-          <insights-search-term-page-summary [metric]="shown" />
-        </aside>
-      </div>
-      <insights-search-term-page-related-section [items]="others()" />
-    } @else if (metric.error()) {
+    <ng-template coreSlot="summary">
+      <insights-search-term-page-heading [metric]="shown">
+        <core-actions-menu [params]="{ metricId: shown.id }" />
+      </insights-search-term-page-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <insights-search-term-page-story [metric]="shown" />
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <insights-search-term-page-facts [metric]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      <insights-search-term-page-related [items]="others()" />
+    </ng-template>
+  } @else if (metric.error()) {
+    <ng-template coreSlot="main" use="alone">
       <core-load-failure [error]="metric.error()" (retry)="metric.reload()" />
-    } @else {
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
       <insights-search-term-page-skeleton />
-    }
-  </ng-template>
+    </ng-template>
+  }
 </core-page-layout>

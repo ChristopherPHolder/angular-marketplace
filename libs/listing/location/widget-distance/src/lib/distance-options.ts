@@ -9,6 +9,7 @@ export interface DistanceOptions {
   readonly attribute: string;
   readonly question: string;
   readonly examples: readonly DistanceExample[];
+  readonly whenEmpty: 'hide' | 'say';
 }
 
 export const DISTANCE_DEFAULTS: DistanceOptions = {
@@ -26,6 +27,7 @@ export const DISTANCE_DEFAULTS: DistanceOptions = {
       text: 'Lower Quay',
     },
   ],
+  whenEmpty: 'hide',
 };
 
 /** Fills the gaps. */

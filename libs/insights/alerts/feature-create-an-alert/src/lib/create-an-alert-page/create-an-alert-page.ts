@@ -26,7 +26,6 @@ import { STEPS } from '../create-an-alert-steps';
   ],
   templateUrl: './create-an-alert-page.html',
   styles: `
-    core-form-flow,
     ds-skeleton-group {
       display: block;
       max-inline-size: 42rem;

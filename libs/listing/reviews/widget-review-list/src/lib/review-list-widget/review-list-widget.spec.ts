@@ -25,12 +25,27 @@ describe(ReviewListWidget, () => {
     expect(screen.queryByText(reviewMother.list(3)[2].title)).toBeNull();
   });
 
-  it('says so when there is nothing to show', async () => {
+  it('leaves the heading to a tab around it', async () => {
+    mountReviewList({ label: 'In a tab' });
+
+    await screen.findAllByText(reviewMother.list(1)[0].title);
+    expect(screen.queryByRole('heading', { name: 'Reviews' })).toBeNull();
+  });
+
+  it('disappears when there is nothing to show', async () => {
     mountReviewList({ seed: { reviews: [] } });
 
-    expect(
-      await screen.findByText('Nobody has reviewed this yet'),
-    ).toBeInstanceOf(HTMLElement);
+    const words = await screen.findByText('Nobody has reviewed this yet');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountReviewList({ seed: { reviews: [] }, options: { whenEmpty: 'say' } });
+
+    const words = await screen.findByText('Nobody has reviewed this yet');
+    expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('can be tried again when loading failed', async () => {

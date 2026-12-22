@@ -21,7 +21,7 @@ export function drawBoxes(
     extentOf(groups.flatMap(({ values }) => values)),
   );
   const bands = bandScale(groups.length, [plot.left, plot.right], 0.5, 48);
-  const color = chartColor(0);
+  const color = chartColor(0, 1);
   const spreads = groups.map(({ values }) => spreadOf(values));
   const describe = (spread: (typeof spreads)[number]) =>
     [spread?.low, spread?.median, spread?.high].map((value) =>

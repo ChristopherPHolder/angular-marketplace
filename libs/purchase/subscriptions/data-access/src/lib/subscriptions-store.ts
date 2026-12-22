@@ -30,13 +30,14 @@ export class SubscriptionsStore {
   private readonly payments = inject(PaymentsStore);
   private readonly version = signal(0);
 
-  /** Orders, a page at a time. Loads again when something changed here. */
+  /** Orders, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Order> | undefined> {
     return this.ordersLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 

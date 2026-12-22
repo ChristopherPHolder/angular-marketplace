@@ -52,14 +52,25 @@ describe(VariantPickerWidget, () => {
     expect(await screen.findByText('Sold out')).toBeInstanceOf(HTMLElement);
   });
 
-  it('says so when there is nothing to show', async () => {
+  it('disappears when there is nothing to show', async () => {
     mountVariantPicker({
       seed: { listings: [{ ...listing, attributes: {} }] },
     });
 
-    expect(
-      await screen.findByText('There is only one version of this'),
-    ).toBeInstanceOf(HTMLElement);
+    const words = await screen.findByText('There is only one version of this');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountVariantPicker({
+      seed: { listings: [{ ...listing, attributes: {} }] },
+      options: { whenEmpty: 'say' },
+    });
+
+    const words = await screen.findByText('There is only one version of this');
+    expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('needs a page that is about one', async () => {

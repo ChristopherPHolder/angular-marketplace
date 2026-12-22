@@ -7,6 +7,8 @@ export interface PlacedWidget<O extends object = Options> {
   readonly design: string | undefined;
   readonly options: Partial<O>;
   readonly context: PageContext;
+  /** What a tab or a title around it says already, so it leaves out its own heading. */
+  readonly label?: string;
 }
 
 const PLACED_WIDGET = new InjectionToken<PlacedWidget>('PlacedWidget');

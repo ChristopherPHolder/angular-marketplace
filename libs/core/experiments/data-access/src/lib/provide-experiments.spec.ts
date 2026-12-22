@@ -4,17 +4,33 @@ import { Experiments } from '@marketplace/core/experiments/util';
 import { provideExperiments } from './provide-experiments';
 
 describe(provideExperiments, () => {
-  it('shows the browser what the server showed, on a first visit too', () => {
+  it('shows the normal version on the first page, which proxies share', () => {
     const { variants, sentAlong } = renderOnServer();
 
-    expect(openInBrowser({ sentAlong }).variants).toEqual(variants);
+    expect(variants).toEqual(NORMAL);
+    expect(openInBrowser({ sentAlong }).variants).toEqual(NORMAL);
   });
 
-  it('shows the same on the next visit', () => {
-    const { variants, cookie } = openInBrowser();
+  it('shows the same on every page after that', () => {
+    const { cookie } = openInBrowser();
+    const { variants, sentAlong } = renderOnServer(cookie);
 
-    expect(openInBrowser({ cookie }).variants).toEqual(variants);
+    expect(variants).not.toEqual(NORMAL);
+    expect(openInBrowser({ cookie, sentAlong }).variants).toEqual(variants);
     expect(renderOnServer(cookie).variants).toEqual(variants);
+  });
+
+  it('keeps what the server drew when another tab was faster', () => {
+    const { sentAlong } = renderOnServer();
+    const { cookie } = openInBrowser();
+
+    expect(openInBrowser({ cookie, sentAlong }).variants).toEqual(NORMAL);
+  });
+
+  it('leaves the number of the visitor out of the page', () => {
+    const { sentAlong } = renderOnServer('visitor=ada-1815');
+
+    expect(sentAlong.toJson()).not.toContain('ada-1815');
   });
 
   it('starts over when the cookie holds something strange', () => {
@@ -25,6 +41,7 @@ describe(provideExperiments, () => {
 
   /** Enough of them that two visitors never see all the same by chance. */
   const EXPERIMENTS = Array.from({ length: 64 }, (_, index) => `test-${index}`);
+  const NORMAL = EXPERIMENTS.map(() => 'a');
 
   function openInBrowser({
     sentAlong = new TransferState(),

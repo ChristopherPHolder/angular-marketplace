@@ -14,11 +14,16 @@ export const boxes = (least = '15rem') =>
 export const MUTED = 'color: var(--color-text-muted);';
 export const SMALL_HEADING = `h3 { margin: 0 0 calc(var(--space) * 2); font: 600 1.0625rem / 1.3 var(--font-heading); }`;
 
-/** A family: how it is written, and what the catalog has to ask about for it. */
+/**
+ * A family: how it is written, and what the catalog has to ask about for it.
+ * Every content may say `whenEmpty`, see `widgetLibrary()`.
+ */
 export const family =
   (write, attributesOf = () => []) =>
   (say) =>
-    Object.assign((at) => write(at, say), { attributes: attributesOf(say) });
+    Object.assign((at) => ({ whenEmpty: say.whenEmpty, ...write(at, say) }), {
+      attributes: attributesOf(say),
+    });
 
 /**
  * @param say what the content says: { title, intro, doc }

@@ -20,6 +20,7 @@ const EMPTY: MarketConfiguration = {
   catalog: {},
   navigation: [],
   frame: 'header-and-footer',
+  frameOptions: {},
   pages: {},
   interactions: {},
   notifications: [],

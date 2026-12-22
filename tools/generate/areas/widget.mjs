@@ -3,6 +3,7 @@ import { pascal, sentence, slug } from '../names.mjs';
 import { component, kebab, library, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
 import {
+  choice,
   literal,
   optionsPart,
   quote,
@@ -10,6 +11,8 @@ import {
   settingsPart,
   settingsTest,
 } from './options.mjs';
+
+export const HEADING = '<h2>{{ options.title | text }}</h2>';
 
 /** More designs than this load one by one, when they are drawn. */
 const TOGETHER = 3;
@@ -33,13 +36,29 @@ const TOGETHER = 3;
  *   wrapDesigns puts something around the design that is drawn, such as `@if`
  *   above       what stands over every design, such as a heading
  *   mount       { context, seed, repository, emptySeed, fixtures, providers, arrange, returns, isAsync, after }
+ *   whenEmpty   'say' when having nothing is worth saying: an invitation, or the point of the page.
+ *               Otherwise a widget hides on pages for everybody, and says so on the others
  *   sellerForm  a part with the seller's questions, or a list with its spec
  */
 export function widgetLibrary(at, make) {
   const { name, designs } = at;
+  const nothing = nothingToShow(make);
+  const options = [
+    ...make.options,
+    ...(nothing
+      ? [
+          choice(
+            'whenEmpty',
+            'When there is nothing to show',
+            make.whenEmpty ??
+              (domainOf(at.domain).access === 'anyone' ? 'hide' : 'say'),
+            ['hide', 'say'],
+          ),
+        ]
+      : []),
+  ];
   const {
     doc,
-    options,
     resources = [],
     outputs = [],
     parts = [],
@@ -125,7 +144,9 @@ export function widgetLibrary(at, make) {
     @default { ${draw(first)} }
   }`
     : tagOf(first);
-  const all = [make.above, make.wrapDesigns?.(drawn) ?? drawn, make.below]
+  // A tab or a title around the widget says it already.
+  const above = make.above?.replace(HEADING, `@if (!label) {\n  ${HEADING}\n}`);
+  const all = [above, make.wrapDesigns?.(drawn) ?? drawn, make.below]
     .filter(Boolean)
     .join('\n');
   const loaded = resources.reduceRight((inside, one) => {
@@ -159,6 +180,7 @@ export function widgetLibrary(at, make) {
     : loaded;
 
   const usesOptions =
+    nothing ||
     /\boptions\b/.test(members) ||
     designParts.some((one) => one.usesOptions) ||
     /\boptions\b/.test(template) ||
@@ -169,12 +191,14 @@ export function widgetLibrary(at, make) {
     from: make.from,
     before: make.before,
     template,
-    host: make.host,
+    host: hostOf(make.host, nothing),
     providers: make.providers,
     styles:
       make.styles ?? ':host { display: block; container-type: inline-size; }',
     members: [
       `  private readonly widget = injectWidget<${optionsName}>();`,
+      above?.includes('!label') &&
+        `  protected readonly label = this.widget.label;`,
       make.injects,
       make.about &&
         `  protected readonly ${make.about.member} = ${make.about.value ?? `this.widget.context['${make.about.id}']`};`,
@@ -218,18 +242,26 @@ export function widgetLibrary(at, make) {
   ];
   const needsProof = proof && designs.length > 1;
   const settingsCheck = settingsTest(name, options);
-  const nothing = resources.find(
-    ({ empty }) => empty && !empty.startsWith('<'),
-  );
+  const isSaid = resources.find(({ empty }) => empty && !empty.startsWith('<'));
+  const isHidden = options.at(-1)?.value === 'hide';
   const body = [
     ...tests,
-    emptySeed &&
-      nothing &&
-      `  it('says so when there is nothing to show', async () => {
-    mount${name}({ seed: ${emptySeed} });
+    ...(emptySeed && isSaid
+      ? [
+          `  it('disappears when there is nothing to show', async () => {
+    mount${name}({ seed: ${emptySeed}${isHidden ? '' : ", options: { whenEmpty: 'hide' }"} });
 
-    expect(await screen.findByText(${quote(nothing.empty)})).toBeInstanceOf(HTMLElement);
+    const words = await screen.findByText(${quote(isSaid.empty)});
+    await expect.poll(() => words.closest('[hidden]')).toBeInstanceOf(HTMLElement);
   });`,
+          `  it('says so instead where that helps', async () => {
+    mount${name}({ seed: ${emptySeed}${isHidden ? ", options: { whenEmpty: 'say' }" : ''} });
+
+    const words = await screen.findByText(${quote(isSaid.empty)});
+    expect(words.closest('[hidden]')).toBeNull();
+  });`,
+        ]
+      : []),
     make.about &&
       `  it('needs a page that is about one', async () => {
     mount${name}({ context: {} });
@@ -310,6 +342,25 @@ ${mount.after ?? ''}`,
     ],
   });
 }
+
+/** When a widget has nothing to show, as an expression for its template. */
+function nothingToShow({ about, resources = [] }) {
+  const isEmpty = resources.reduceRight((inside, one) => {
+    const cases = [one.isEmpty, inside].filter(Boolean);
+    return cases.length
+      ? `${one.name}.hasValue() && ${cases.length > 1 ? `(${cases.join(' || ')})` : cases[0]}`
+      : '';
+  }, '');
+  return [about && `!${about.member}`, isEmpty && `(${isEmpty})`]
+    .filter(Boolean)
+    .join(' || ');
+}
+
+/** Hidden as a whole, so the page leaves no gap for it either. */
+const hostOf = (host, nothing) =>
+  nothing
+    ? `{ ${host ? `${host.trim().slice(1, -1).trim().replace(/,$/, '')}, ` : ''}'[hidden]': \`options.whenEmpty === 'hide' && (${nothing})\` }`
+    : host;
 
 /** Amounts are written in the currency of the market. */
 function withCurrency({ injects = '', members = '' }, usesCurrency) {

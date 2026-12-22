@@ -6,50 +6,25 @@ import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
 import { categoryTitle } from '@marketplace/entities/category/model';
-import { CategoryPageHeader } from '../category-page-header/category-page-header';
-import { CategoryPageMainSection } from '../category-page-main-section/category-page-main-section';
-import { CategoryPageRelatedSection } from '../category-page-related-section/category-page-related-section';
+import { CategoryPageHeading } from '../category-page-heading/category-page-heading';
+import { CategoryPageRelated } from '../category-page-related/category-page-related';
 import { CategoryPageSkeleton } from '../category-page-skeleton/category-page-skeleton';
-import { CategoryPageSummary } from '../category-page-summary/category-page-summary';
+import { CategoryPageStory } from '../category-page-story/category-page-story';
 
 /** What belongs here, and what is close to it. */
 @Component({
   selector: 'discovery-category-page',
   imports: [
     ActionsMenu,
-    CategoryPageHeader,
-    CategoryPageMainSection,
-    CategoryPageRelatedSection,
+    CategoryPageHeading,
+    CategoryPageRelated,
     CategoryPageSkeleton,
-    CategoryPageSummary,
+    CategoryPageStory,
     LoadFailure,
     PageLayout,
     Slot,
   ],
   templateUrl: './category-page.html',
-  styles: `
-    .columns {
-      display: grid;
-      gap: calc(var(--space) * 8);
-      margin-block: calc(var(--space) * 6);
-    }
-    .columns > div {
-      display: grid;
-      align-content: start;
-      gap: calc(var(--space) * 8);
-      min-inline-size: 0;
-    }
-    @media (width >= 60rem) {
-      .columns {
-        grid-template-columns: minmax(0, 1fr) 22rem;
-      }
-      aside {
-        position: sticky;
-        inset-block-start: calc(var(--space) * 4);
-        align-self: start;
-      }
-    }
-  `,
 })
 export class CategoryPage {
   private readonly store = inject(CategoriesStore);

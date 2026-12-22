@@ -10,6 +10,8 @@ const LIST = `.items { display: grid; gap: calc(var(--space) * 4); margin: 0; pa
 const columns = (least) =>
   `.items { grid-template-columns: repeat(auto-fill, minmax(min(100%, ${least}), 1fr)); }`;
 
+/** With `of.pairs`, two of these fit beside each other on every phone. */
+const paired = (look) => ({ ...look, isPaired: true });
 const grid = (doc, cell, styles) => ({
   wrap: 'grid',
   doc,
@@ -33,31 +35,39 @@ const stage = (doc, cell, styles, picker = 'thumbnails') => ({
 
 export const LOOKS = {
   // Grids
-  grid: grid(
-    'Everything the same size, as many beside each other as fit.',
-    'card',
-    columns('14rem'),
+  grid: paired(
+    grid(
+      'Everything the same size, as many beside each other as fit.',
+      'card',
+      columns('14rem'),
+    ),
   ),
-  even: grid(
-    'Everything the same size, for a quiet page.',
-    'card',
-    `${columns('15rem')}\nli { display: grid; }`,
+  even: paired(
+    grid(
+      'Everything the same size, for a quiet page.',
+      'card',
+      `${columns('15rem')}\nli { display: grid; }`,
+    ),
   ),
-  equal: grid('Tiles of the same size.', 'overlay', columns('12rem')),
+  equal: paired(grid('Tiles of the same size.', 'overlay', columns('12rem'))),
   cards: grid(
     'One card for each.',
     'card',
     `${columns('17rem')}\nli { padding: calc(var(--space) * 4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }`,
   ),
-  tiles: grid(
-    'Large pictures with their name on top.',
-    'overlay',
-    `${columns('13rem')}\n.items { gap: calc(var(--space) * 2); }`,
+  tiles: paired(
+    grid(
+      'Large pictures with their name on top.',
+      'overlay',
+      `${columns('13rem')}\n.items { gap: calc(var(--space) * 2); }`,
+    ),
   ),
-  'small tiles': grid(
-    'Many at once, for people who look at pictures first.',
-    'card',
-    `${columns('9rem')}\n.items { gap: calc(var(--space) * 2); font-size: 0.875rem; }`,
+  'small tiles': paired(
+    grid(
+      'Many at once, for people who look at pictures first.',
+      'card',
+      `${columns('9rem')}\n.items { gap: calc(var(--space) * 2); font-size: 0.875rem; }`,
+    ),
   ),
   'large tiles': grid(
     'Few at once, with room for their pictures.',
@@ -84,10 +94,12 @@ export const LOOKS = {
     'mini',
     '.items { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); text-align: center; }\n.picture { inline-size: 6rem; margin-inline: auto; border-radius: 50%; overflow: hidden; }',
   ),
-  covers: grid(
-    'Tall covers, like books on a shelf.',
-    'overlay',
-    `${columns('11rem')}\n.picture { aspect-ratio: 3 / 4; box-shadow: var(--shadow); }`,
+  covers: paired(
+    grid(
+      'Tall covers, like books on a shelf.',
+      'overlay',
+      `${columns('11rem')}\n.picture { aspect-ratio: 3 / 4; box-shadow: var(--shadow); }`,
+    ),
   ),
   bento: grid(
     'One large, one wide and small ones around them.',
@@ -104,10 +116,12 @@ export const LOOKS = {
     'card',
     '.items { display: block; columns: 14rem; column-gap: calc(var(--space) * 4); }\nli { break-inside: avoid; margin-block-end: calc(var(--space) * 4); }\nli:nth-child(3n + 1) .picture { aspect-ratio: 3 / 4; }\nli:nth-child(3n + 2) .picture { aspect-ratio: 1; }',
   ),
-  'featured first': grid(
-    'The first one large, the others below it.',
-    'card',
-    `${columns('12rem')}\nli:first-child { grid-column: 1 / -1; padding-block-end: calc(var(--space) * 4); border-block-end: 1px solid var(--color-border); font-size: 1.25rem; }\nli:first-child .picture { aspect-ratio: 21 / 9; }`,
+  'featured first': paired(
+    grid(
+      'The first one large, the others below it.',
+      'card',
+      `${columns('12rem')}\nli:first-child { grid-column: 1 / -1; padding-block-end: calc(var(--space) * 4); border-block-end: 1px solid var(--color-border); font-size: 1.25rem; }\nli:first-child .picture { aspect-ratio: 21 / 9; }`,
+    ),
   ),
   alternating: grid(
     'The picture on the left, then on the right.',
@@ -115,6 +129,7 @@ export const LOOKS = {
     '.items { gap: calc(var(--space) * 8); }\n@container (width >= 40rem) { li .item { grid-template-columns: 1fr 1fr; align-items: center; } li:nth-child(even) .picture { order: 1; } }',
   ),
   infinite: {
+    isPaired: true,
     ...grid(
       'Goes on for as long as somebody scrolls.',
       'card',
@@ -132,10 +147,12 @@ export const LOOKS = {
     'overlay',
     '@container (width >= 40rem) { .items { grid-template-columns: 3fr 2fr; } li:first-child { grid-row: span 3; } }',
   ),
-  wall: grid(
-    'Close together, wall to wall.',
-    'card',
-    '.items { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); }\nli { padding: calc(var(--space) * 4); background: var(--color-background); }',
+  wall: paired(
+    grid(
+      'Close together, wall to wall.',
+      'card',
+      '.items { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); }\nli { padding: calc(var(--space) * 4); background: var(--color-background); }',
+    ),
   ),
   'text over image': grid(
     'The name across the middle of the picture.',
@@ -182,8 +199,10 @@ export const LOOKS = {
     'mini',
     '.items { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--space) * 6); }',
   ),
-  'in a grid': grid('One of the cards in a grid.', 'card', columns('14rem')),
-  images: grid('Pictures with their name.', 'card', columns('10rem')),
+  'in a grid': paired(
+    grid('One of the cards in a grid.', 'card', columns('14rem')),
+  ),
+  images: paired(grid('Pictures with their name.', 'card', columns('10rem'))),
   magazine: grid(
     'One large story, then smaller ones beside it.',
     'card',
@@ -499,11 +518,23 @@ a { color: inherit; text-decoration-thickness: 1px; }`;
  * @param of.track what tells them apart
  * @param of.label what they are together, in quotes for the template
  * @param of.group the property to group by, and `type` of a thing
+ * @param of.pairs whether a small one of them fits twice on a phone
  * @param of.pick what a thing is called, for the buttons that choose it
  */
 export function arrange(design, of) {
-  const look = LOOKS[design];
-  if (!look) throw new Error(`There is no look "${design}"`);
+  const planned = LOOKS[design];
+  if (!planned) throw new Error(`There is no look "${design}"`);
+  const look =
+    of.pairs && planned.isPaired
+      ? {
+          ...planned,
+          cell: planned.cell === 'card' ? 'small' : planned.cell,
+          styles: planned.styles.replace(
+            'min(100%,',
+            'min(calc(50% - var(--space) * 2),',
+          ),
+        }
+      : planned;
   const { items, cell, track = 'item', label, type, group, pick } = of;
   const inside = cell(look.cell);
   const each = `@for (item of ${items}(); track ${track})`;

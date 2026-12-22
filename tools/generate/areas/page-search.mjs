@@ -1,4 +1,5 @@
 /** Lists that come from the search engine: what somebody looked for, narrowed down by what the market's catalog asks. */
+import { gridOf } from './grids.mjs';
 import { component, describePage, framed, headingOf, spec } from './pages.mjs';
 
 /** Which pages these are, and what they always ask for. */
@@ -212,10 +213,11 @@ interface CountedOption {
       doc: 'The listings beside each other, as many as fit.',
       template: `<ul>
   @for (listing of items(); track listing.id) {
-    <li><entity-listing-card [listing]="listing" [link]="'listing/details/' + listing.id" /></li>
+    <li><entity-listing-minimal-card [listing]="listing" [link]="'listing/details/' + listing.id" /></li>
   }
 </ul>`,
-      styles: `ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: calc(var(--space) * 5); margin: 0 0 calc(var(--space) * 6); padding: 0; list-style: none; }`,
+      styles: `:host { display: block; margin-block-end: calc(var(--space) * 6); }
+${gridOf({ name: 'listing' })}`,
       members: '  readonly items = input.required<readonly Listing[]>();',
     }),
     spec(

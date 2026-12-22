@@ -1,4 +1,5 @@
 /** Pages that need no id: a home, a report, a bag. Figures on top, then what matters, then where to go on. */
+import { gridOf, gridView } from './grids.mjs';
 import { entityOf } from './about.mjs';
 import { detailPathFor } from './domain.mjs';
 import { needsApi, tag } from './page-list.mjs';
@@ -375,7 +376,7 @@ const homeMain = ({ name, entity, link, domain }) => {
 @if (items().length) {
   <ul>
     @for (${entity.variable} of items(); track ${entity.variable}.id) {
-      <li><entity-${entity.name}-${view} [${entity.propertyName}]="${entity.variable}"${link ? ` [link]="'${link}/' + ${entity.variable}.id"` : ''} /></li>
+      <li><entity-${entity.name}-${view === 'card' ? gridView(entity) : view} [${entity.propertyName}]="${entity.variable}"${link ? ` [link]="'${link}/' + ${entity.variable}.id"` : ''} /></li>
     }
   </ul>
 } @else {
@@ -384,7 +385,7 @@ const homeMain = ({ name, entity, link, domain }) => {
   </ds-empty-state>
 }`,
     styles: `h2 { margin: 0 0 calc(var(--space) * 4); font-family: var(--font-heading); font-size: 1.375rem; }
-ul { display: grid; ${view === 'card' ? 'grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); ' : ''}gap: calc(var(--space) * ${view === 'card' ? 5 : 3}); margin: 0; padding: 0; list-style: none; }`,
+${view === 'card' ? gridOf(entity) : 'ul { display: grid; gap: calc(var(--space) * 3); margin: 0; padding: 0; list-style: none; }'}`,
     members: `  readonly items = input.required<readonly ${entity.typeName}[]>();`,
   });
 };

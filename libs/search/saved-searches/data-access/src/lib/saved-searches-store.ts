@@ -41,14 +41,15 @@ export class SavedSearchesStore {
   private readonly filters = inject(FiltersStore);
   private readonly version = signal(0);
 
-  /** Notifications, a page at a time. Loads again when something changed here, or when others say so. */
+  /** Notifications, a page at a time. Loads again when something changed here, or when others say so, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Notification> | undefined> {
     return this.notificationsLoader.list(() => {
       this.version();
       this.notifications.about('listing.published')();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -113,7 +114,7 @@ export class SavedSearchesStore {
   }
 
   listings(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
     return this.listingsLoader.list(request);
   }

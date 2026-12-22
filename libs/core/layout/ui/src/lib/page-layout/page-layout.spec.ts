@@ -41,6 +41,7 @@ import { PageLayout } from './page-layout';
 
 const GALLERY = { widget: 'listing/details/gallery' };
 const PRICE = { widget: 'listing/pricing/price', label: 'What it costs' };
+const NOTHING = { widget: 'listing/details/documents' };
 const GONE = { widget: 'kits/gone/gone' };
 
 const GONE_ALONE = { arrange: 'tabs', widgets: [GONE] };
@@ -133,6 +134,18 @@ describe(PageLayout, () => {
     expect(namesOf('side')).toEqual(['core-only-phone', 'core-only-phone']);
     expect(screen.getByTestId('main').dataset['only']).toBeUndefined();
     expect(screen.getByTestId('side').dataset['only']).toBe('phone');
+  });
+
+  it('leaves no gap for widgets with nothing to show', async () => {
+    mountPage({
+      main: [{ arrange: 'boxes', widgets: [NOTHING, PRICE] }],
+      side: [{ arrange: 'boxes', widgets: [NOTHING] }],
+    });
+
+    await expect.poll(() => read('main')).toBe('Comet demo:1 price');
+    expect(displayOfBoxes('main')).toEqual(['none', 'block']);
+    expect(getComputedStyle(screen.getByTestId('side')).display).toBe('none');
+    expect(getComputedStyle(screen.getByTestId('main')).display).toBe('block');
   });
 
   it('is the same page on every device, from the server to a resized window', async () => {
@@ -254,6 +267,12 @@ describe(PageLayout, () => {
     return text?.replace(/\s+/g, ' ').replaceAll(' ]', ']').trim();
   }
 
+  /** Whether the boxes around the widgets of a slot take any room. */
+  function displayOfBoxes(slot: string) {
+    const boxes = screen.getByTestId(slot).querySelectorAll('.box');
+    return [...boxes].map((box) => getComputedStyle(box).display);
+  }
+
   /** Of the sections in a slot, each followed by its widgets. */
   function namesOf(slot: string) {
     const parts = screen
@@ -343,6 +362,17 @@ class Tabs {
   readonly options = input({});
 }
 
+@Component({
+  selector: 'core-boxes',
+  imports: [NgTemplateOutlet],
+  template: `@for (item of items(); track item.id) {
+    <div class="box">
+      <ng-container [ngTemplateOutlet]="item.content" />
+    </div>
+  }`,
+})
+class Boxes extends Tabs {}
+
 @Component({ selector: 'core-broken', template: '' })
 class Broken extends Tabs {
   constructor() {
@@ -369,12 +399,25 @@ class Price {
   protected readonly widget = injectWidget();
 }
 
-const WIDGETS = { [GALLERY.widget]: Gallery, [PRICE.widget]: Price };
+/** It hides itself, because there is nothing to show. */
+@Component({
+  selector: 'core-nothing',
+  template: '',
+  host: { hidden: '' },
+})
+class Nothing {}
+
+const WIDGETS = {
+  [GALLERY.widget]: Gallery,
+  [PRICE.widget]: Price,
+  [NOTHING.widget]: Nothing,
+};
 const LAYOUTS: Readonly<Record<string, Type<unknown>>> = {
   'frame/header-and-footer': Frame,
   'details/two-columns': TwoColumns,
   'workspace/two-columns': TwoColumns,
   'arrangement/tabs': Tabs,
+  'arrangement/boxes': Boxes,
   'arrangement/broken': Broken,
 };
 

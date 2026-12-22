@@ -1,10 +1,22 @@
 import { Component, computed, input, output } from '@angular/core';
 import { SchemaForm } from '@marketplace/core/forms/ui';
-import { FormSchema, FormValues } from '@marketplace/core/forms/util';
+import {
+  FormSchema,
+  FormValues,
+  toOptions,
+} from '@marketplace/core/forms/util';
 import { View360Options, readView360Options } from '../view360-options';
 
 const SCHEMA: FormSchema = {
-  fields: [{ name: 'title', label: 'Heading', type: 'text' }],
+  fields: [
+    { name: 'title', label: 'Heading', type: 'text' },
+    {
+      name: 'whenEmpty',
+      label: 'When there is nothing to show',
+      type: 'choice',
+      options: toOptions(['hide', 'say']),
+    },
+  ],
 };
 
 /** The studio's form for “360 view”. */

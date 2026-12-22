@@ -3,6 +3,11 @@ core-page-layout {
   min-width: 0;
 }
 
+/* Below what the page brings, and below other sections. */
+core-page-layout * + core-section {
+  margin-top: calc(var(--space, 4px) * 8);
+}
+
 /*
  * What a market wants on one kind of screen only. On the other one this
  * disappears: whatever says so itself, whatever an arrangement put around such
@@ -36,6 +41,24 @@ core-page-layout {
     ) {
     display: none !important;
   }
+}
+
+/*
+ * A widget with nothing to show hides itself. Whatever is only there for such
+ * widgets goes with it, so nobody sees a gap: what an arrangement put around
+ * them, and what a template put around such sections.
+ */
+core-widget-host > [hidden],
+core-widget-host:has(> [hidden]),
+core-section
+  :has(core-widget-host > [hidden]):not(
+    :has(core-widget-host > :not([hidden]))
+  ),
+core-page-layout
+  :has(> core-section core-widget-host > [hidden]):not(
+    :has(core-widget-host > :not([hidden]))
+  ):not(:has(> :not(core-section))) {
+  display: none !important;
 }
 
 /*

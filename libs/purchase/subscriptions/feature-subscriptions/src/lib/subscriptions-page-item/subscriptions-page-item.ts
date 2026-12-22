@@ -1,13 +1,14 @@
 import { Component, input } from '@angular/core';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Icon } from '@marketplace/design-system/icon';
+import { Link } from '@marketplace/design-system/link';
 import { Order } from '@marketplace/entities/order/model';
 import { OrderTitlePipe } from '@marketplace/entities/order/ui';
 
 /** Tells one of the orders from the others. */
 @Component({
   selector: 'purchase-subscriptions-page-item',
-  imports: [Icon, MarketLink, OrderTitlePipe],
+  imports: [Icon, Link, MarketLink, OrderTitlePipe],
   template: `<span class="mark"><ds-icon name="package" [size]="20" /></span>
     <div>
       <a
@@ -16,7 +17,7 @@ import { OrderTitlePipe } from '@marketplace/entities/order/ui';
         >{{ order() | orderTitle }}</a
       >
       <small>
-        <a [coreMarketLink]="'listing/sellers/' + order().sellerId">{{
+        <a dsLink [coreMarketLink]="'listing/sellers/' + order().sellerId">{{
           order().sellerName
         }}</a>
         <span>{{ order().addressName }}</span>

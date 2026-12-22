@@ -55,6 +55,7 @@ import { ShareMenuWithACodeToScan } from '../share-menu-with-a-code-to-scan/shar
       container-type: inline-size;
     }
   `,
+  host: { '[hidden]': `options.whenEmpty === 'hide' && (!listingId)` },
 })
 export class ShareMenuWidget {
   private readonly widget = injectWidget<ShareMenuOptions>();

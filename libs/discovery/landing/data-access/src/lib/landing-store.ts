@@ -6,7 +6,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
 import { CollectionLoader } from '@marketplace/entities/collection/data-access';
 import { Collection } from '@marketplace/entities/collection/model';
 import {
@@ -15,21 +16,34 @@ import {
 } from '@marketplace/entities/listing/data-access';
 import { Listing, ListingDraft } from '@marketplace/entities/listing/model';
 
+/** What became of a form somebody sent. */
+export interface SentForm {
+  readonly id: string;
+  readonly kind: string;
+  readonly about?: string;
+  readonly answers: Readonly<Record<string, unknown>>;
+  readonly status: string;
+  readonly sentAt: string;
+}
+
 /** What people see first in a market. */
 @Service()
 export class LandingStore {
   private readonly listingsLoader = inject(ListingLoader);
   private readonly collectionsLoader = inject(CollectionLoader);
   private readonly repository = inject(ListingRepository);
+  private readonly api = inject(ApiClient);
+  private readonly market = inject(MarketStore);
   private readonly version = signal(0);
 
-  /** Listings, a page at a time. Loads again when something changed here. */
+  /** Listings, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
     return this.listingsLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -68,7 +82,7 @@ export class LandingStore {
   }
 
   collections(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Collection> | undefined> {
     return this.collectionsLoader.list(request);
   }
@@ -77,5 +91,28 @@ export class LandingStore {
     id: () => string | undefined,
   ): ResourceRef<Collection | undefined> {
     return this.collectionsLoader.one(id);
+  }
+
+  /**
+   * Sends what somebody filled in.
+   *
+   * @param what the form, such as `newsletter-signup`
+   * @param about the id of what it is about, if anything
+   */
+  async send(
+    what: string,
+    answers: Readonly<Record<string, unknown>>,
+    about?: string,
+  ): Promise<SentForm> {
+    const sent = await this.api.post<SentForm>(
+      `markets/${this.market.configuration().market}/requests`,
+      {
+        kind: `discovery/landing/${what}`,
+        about,
+        answers,
+      },
+    );
+    this.refresh();
+    return sent;
   }
 }

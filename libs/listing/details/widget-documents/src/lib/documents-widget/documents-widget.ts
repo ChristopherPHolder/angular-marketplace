@@ -40,9 +40,13 @@ import { DocumentsTimeline } from '../documents-timeline/documents-timeline';
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !rows().length))`,
+  },
 })
 export class DocumentsWidget {
   private readonly widget = injectWidget<DocumentsOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(DetailsStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';
