@@ -110,7 +110,7 @@ const DRAWS = [
   ],
   [
     'catalog',
-    /^specifications$|^key facts$|equipment list|component list|technical sheet|data sheet|comparison/,
+    /^(product hero|versus)$|^specifications$|^key facts$|equipment list|component list|technical sheet|data sheet|comparison/,
   ],
   [
     'maps',
@@ -600,6 +600,14 @@ export function planLibraries() {
               ])
             : []),
           ...(area.shared ? [core('configuration', 'util')] : []),
+          // Some blocks have a field to search from, or write a day their own way.
+          ...(area.name === 'blocks'
+            ? [
+                core('configuration', 'util'),
+                core('localization', 'util'),
+                core('navigation', 'util'),
+              ]
+            : []),
           ...needs('ui', 'util'),
         ],
         area.shared ?? partsOf(domain),
