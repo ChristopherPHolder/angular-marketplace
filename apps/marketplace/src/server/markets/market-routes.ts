@@ -18,8 +18,11 @@ declare module 'fastify' {
   }
 }
 
-/** The same for everybody, so a browser or a proxy may keep it for a moment. */
-const PUBLIC = 'public, max-age=60, stale-while-revalidate=600';
+/**
+ * The same for everybody, so a proxy may keep it for a moment. A browser asks
+ * again: whoever just published something wants to see it.
+ */
+const PUBLIC = 'public, max-age=0, s-maxage=60, stale-while-revalidate=600';
 
 const text = { type: 'string' } as const;
 const list = { type: 'array', items: anyObject } as const;
