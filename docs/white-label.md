@@ -92,6 +92,16 @@ flowchart LR
   contract["<b>entities/listing/contract</b>"] -. "both sides follow it" .- data & router
 ```
 
+Our server is a **backend for frontend**: the one backend the app knows. It is the same server that renders the pages.
+
+| It does                                               | It doesn't                                                        |
+| ----------------------------------------------------- | ----------------------------------------------------------------- |
+| Keep the session and the secret keys                  | Hold business rules, such as who may refund an order              |
+| Pick the source, translate and combine answers        | Own data. Listings, bags and orders live in the systems behind it |
+| Cache, set time limits and cope when a source is down | Trust anything the browser says about who it is                   |
+
+The systems behind it make the decisions. For whatever a client has no system for, such as offers or messages, that is a backend of our own. It plugs in as a source like any other, and in the demo the `demo` source plays that part.
+
 Sources run **on our server only**. They need secret keys, and a browser can't keep a secret. The browser always talks to one API: ours.
 
 A market says who answers for what. The first match wins:
