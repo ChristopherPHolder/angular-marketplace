@@ -1,29 +1,22 @@
-<fieldset>
-  <legend>{{ 'Split screen' | text }}</legend>
-  <label
-    >{{ 'Side of the pictures' | text }}
-    <select #mediaSide (change)="change({ mediaSide: mediaSide.value })">
-      <option value="start" [selected]="settings().mediaSide === 'start'">
-        {{ 'Start' | text }}
-      </option>
-      <option value="end" [selected]="settings().mediaSide === 'end'">
-        {{ 'End' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Side of the pictures on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().mediaSide"
+    (valueChange)="change({ mediaSide: $event })"
   >
-  <label
-    >{{ 'Share of the pictures, in percent' | text }}
-    <span class="range"
-      ><input
-        #mediaShare
-        type="range"
-        min="35"
-        max="65"
-        step="5"
-        [value]="settings().mediaShare"
-        (change)="change({ mediaShare: mediaShare.valueAsNumber })"
-      />
-      <output>{{ settings().mediaShare }}</output></span
-    ></label
-  >
-</fieldset>
+    <option value="start">{{ 'Start' | text }}</option>
+    <option value="end">{{ 'End' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-form-field
+  [label]="'Share of the pictures on large screens, in percent' | text"
+>
+  <ds-slider
+    showValue
+    [min]="35"
+    [max]="65"
+    [step]="5"
+    [value]="options().mediaShare"
+    (committed)="change({ mediaShare: $event })"
+  />
+</ds-form-field>
