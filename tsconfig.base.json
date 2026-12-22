@@ -1529,6 +1529,18 @@
       "@marketplace/sources/data-warehouse/metric": [
         "./libs/sources/data-warehouse/metric/src/index.ts"
       ],
+      "@marketplace/sources/dealer-feed/connection": [
+        "./libs/sources/dealer-feed/connection/src/index.ts"
+      ],
+      "@marketplace/sources/dealer-feed/listing": [
+        "./libs/sources/dealer-feed/listing/src/index.ts"
+      ],
+      "@marketplace/sources/dealer-feed/media-asset": [
+        "./libs/sources/dealer-feed/media-asset/src/index.ts"
+      ],
+      "@marketplace/sources/dealer-feed/seller": [
+        "./libs/sources/dealer-feed/seller/src/index.ts"
+      ],
       "@marketplace/sources/demo/abuse-report": [
         "./libs/sources/demo/abuse-report/src/index.ts"
       ],

@@ -1,0 +1,31 @@
+{
+  "name": "sources-dealer-feed-seller",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/sources/dealer-feed/seller/src",
+  "prefix": "source",
+  "projectType": "library",
+  "tags": ["layer:sources", "type:source", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/sources/dealer-feed/seller/ng-package.json",
+        "tsConfig": "libs/sources/dealer-feed/seller/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/sources/dealer-feed/seller/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
