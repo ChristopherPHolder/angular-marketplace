@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { PageStart, SLOT_NAMES } from '@marketplace/core/layout/util';
 import { AppBuildingBlocks } from './app-building-blocks';
 
 describe(AppBuildingBlocks, () => {
@@ -31,7 +32,49 @@ describe(AppBuildingBlocks, () => {
     }
   });
 
+  it('knows how a page starts that is made of widgets', async () => {
+    const start = await blocks().pageStart('company-site/home/company-home');
+
+    expect(start?.template).toBe('story');
+    await expect(
+      blocks().pageStart('listing/details/listing-details'),
+    ).resolves.toBe(undefined);
+  });
+
+  it('starts every page with layouts and widgets that exist', async () => {
+    const all = blocks();
+    const { pages, widgets, layouts } = await all.all();
+    const known = new Set([
+      ...widgets.map(({ name }) => name),
+      ...layouts.map(({ kind, name }) => `${kind}/${name}`),
+      ...layouts.map(({ name }) => name),
+      ...Object.values(SLOT_NAMES).flat(),
+    ]);
+
+    const missing: string[] = [];
+    for (const { name } of pages) {
+      const start = await all.pageStart(name);
+      const unknown = start
+        ? namesIn(start).filter((one) => !known.has(one))
+        : [];
+      missing.push(...unknown.map((one) => `${name}: ${one}`));
+    }
+
+    expect(missing).toEqual([]);
+  });
+
+  function namesIn({ template, slots }: PageStart): readonly string[] {
+    const sections = Object.values(slots).flat();
+    return [
+      template,
+      ...Object.keys(slots),
+      ...sections.map(({ arrange }) => `arrangement/${arrange}`),
+      ...sections.flatMap(({ widgets }) => widgets.map(({ widget }) => widget)),
+    ];
+  }
+
   function blocks() {
+    TestBed.resetTestingModule();
     TestBed.configureTestingModule({ providers: [AppBuildingBlocks] });
     return TestBed.inject(AppBuildingBlocks);
   }
