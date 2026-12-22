@@ -41,7 +41,6 @@ export const account: Words = {
   Devices: 'Dispositivos',
   'Devices nobody used for a month: {count}':
     'Dispositivos sin usar desde hace un mes: {count}',
-  Done: 'Listo',
   'E-mail address': 'Correo electrónico',
   'Enter your code': 'Escribe tu código',
   'Floor, company or c/o': 'Piso, empresa o a la atención de',
@@ -149,7 +148,7 @@ export const account: Words = {
     'Esto es una demo y no envía correos. Tu código es {code}.',
   'This market keeps its accounts somewhere else. Ask us for one.':
     'Este mercado gestiona sus cuentas en otro sitio. Pídenos una.',
-  'This one': 'Este',
+  'This device': 'Este dispositivo',
   'Too many attempts. Wait a few minutes and try again.':
     'Demasiados intentos. Espera unos minutos y vuelve a probar.',
   'Try it': 'Pruébala',

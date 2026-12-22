@@ -11,7 +11,7 @@ describe(SessionsPage, () => {
 
     expect(await devices()).toHaveLength(2);
     expect(screen.getByText('Firefox on Linux').textContent).toContain(
-      'This one',
+      'This device',
     );
     expect(screen.getAllByRole('button', { name: /^Sign out / })).toHaveLength(
       2,
