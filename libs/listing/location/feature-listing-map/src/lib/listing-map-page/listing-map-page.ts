@@ -8,7 +8,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { LocationStore } from '@marketplace/listing/location/data-access';
 import { ListingMapPageFigures } from '../listing-map-page-figures/listing-map-page-figures';
 import { ListingMapPageMainSection } from '../listing-map-page-main-section/listing-map-page-main-section';
@@ -24,11 +24,10 @@ import { ListingMapPageMainSection } from '../listing-map-page-main-section/list
     ListingMapPageFigures,
     ListingMapPageMainSection,
     LoadFailure,
+    LoadingState,
     MarketLink,
     PageHeading,
     PageLayout,
-    Skeleton,
-    SkeletonGroup,
     Slot,
     TextPipe,
   ],

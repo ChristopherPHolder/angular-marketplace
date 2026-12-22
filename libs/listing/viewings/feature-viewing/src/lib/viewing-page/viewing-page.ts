@@ -2,22 +2,30 @@ import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
-import { Moment, Moments } from '@marketplace/core/processes/ui';
+import { Moment, Moments, NextSteps } from '@marketplace/core/processes/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   BookingStatus,
   bookingTitle,
 } from '@marketplace/entities/booking/model';
+import {
+  BookingHighlight,
+  BookingLabel,
+  BookingTitlePipe,
+} from '@marketplace/entities/booking/ui';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 import { ViewingsStore } from '@marketplace/listing/viewings/data-access';
-import { ViewingsNextSteps } from '@marketplace/listing/viewings/ui';
 import { ViewingPageFacts } from '../viewing-page-facts/viewing-page-facts';
-import { ViewingPageHeading } from '../viewing-page-heading/viewing-page-heading';
-import { ViewingPageRelated } from '../viewing-page-related/viewing-page-related';
-import { ViewingPageSkeleton } from '../viewing-page-skeleton/viewing-page-skeleton';
 import { ViewingPageStory } from '../viewing-page-story/viewing-page-story';
 
 /** When, where, and who you will meet. */
@@ -26,17 +34,21 @@ import { ViewingPageStory } from '../viewing-page-story/viewing-page-story';
   imports: [
     ActionsMenu,
     Alert,
+    BookingHighlight,
+    BookingLabel,
+    BookingTitlePipe,
+    CardGrid,
+    ListingMinimalCard,
     LoadFailure,
+    LoadingState,
     Moments,
+    NextSteps,
     PageLayout,
+    RecordHeading,
     Slot,
     TextPipe,
     ViewingPageFacts,
-    ViewingPageHeading,
-    ViewingPageRelated,
-    ViewingPageSkeleton,
     ViewingPageStory,
-    ViewingsNextSteps,
   ],
   templateUrl: './viewing-page.html',
   styles: `

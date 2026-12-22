@@ -1,13 +1,23 @@
 import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { Booking } from '@marketplace/entities/booking/model';
-import { ViewingsProgress } from '@marketplace/listing/viewings/ui';
+import { StatusWay } from '@marketplace/core/processes/ui';
+import {
+  BOOKING_STATUSES,
+  Booking,
+  BookingStatus,
+} from '@marketplace/entities/booking/model';
+
+const WAY: readonly BookingStatus[] = ['requested', 'confirmed', 'completed'];
 
 /** What there is to know about this booking. */
 @Component({
   selector: 'listing-viewing-page-story',
-  imports: [TextPipe, ViewingsProgress],
-  template: `<listing-viewings-progress [status]="booking().status" />
+  imports: [StatusWay, TextPipe],
+  template: `<core-status-way
+      [status]="booking().status"
+      [statuses]="statuses"
+      [way]="way"
+    />
     @if (booking().note; as note) {
       <section>
         <h2>{{ 'Note' | text }}</h2>
@@ -34,4 +44,7 @@ import { ViewingsProgress } from '@marketplace/listing/viewings/ui';
 })
 export class ViewingPageStory {
   readonly booking = input.required<Booking>();
+
+  protected readonly statuses = BOOKING_STATUSES;
+  protected readonly way = WAY;
 }

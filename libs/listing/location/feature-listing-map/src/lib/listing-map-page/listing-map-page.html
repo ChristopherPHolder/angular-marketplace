@@ -16,9 +16,7 @@
         (retry)="listing.reload()"
       />
     } @else if (listingId()) {
-      <ds-skeleton-group [label]="'Loading' | text"
-        ><ds-skeleton shape="block" height="28rem"
-      /></ds-skeleton-group>
+      <ds-loading-state like="bar" size="28rem" [label]="'Loading' | text" />
     } @else {
       <ds-empty-state icon="map" [heading]="'Choose something first' | text">
         <p>

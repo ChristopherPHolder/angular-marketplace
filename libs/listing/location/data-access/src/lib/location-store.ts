@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import {
   AddressLoader,
   AddressRepository,
@@ -27,11 +27,8 @@ export class LocationStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Address> | undefined> {
-    return this.addressesLoader.list(() => {
-      this.version();
-      const asked = request();
-      return asked && { ...asked };
-    });
+    const found = this.addressesLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Address | undefined> {

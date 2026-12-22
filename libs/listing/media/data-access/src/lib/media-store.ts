@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
@@ -30,11 +30,8 @@ export class MediaStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<MediaAsset> | undefined> {
-    return this.mediaAssetsLoader.list(() => {
-      this.version();
-      const asked = request();
-      return asked && { ...asked };
-    });
+    const found = this.mediaAssetsLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<MediaAsset | undefined> {

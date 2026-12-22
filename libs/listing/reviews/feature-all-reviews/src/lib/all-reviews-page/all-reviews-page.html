@@ -42,7 +42,7 @@
         (retry)="list.reload()"
       />
     } @else {
-      <entity-review-skeleton like="row" [count]="6" />
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>

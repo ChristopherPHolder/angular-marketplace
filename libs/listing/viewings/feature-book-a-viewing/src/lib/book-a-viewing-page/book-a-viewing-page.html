@@ -1,0 +1,31 @@
+<core-page-layout
+  page="listing/viewings/book-a-viewing"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Book a viewing"
+      intro="Pick a time that suits you both."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The seller has your request. We tell you once it is confirmed."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'listing/viewings/viewing/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Ask for this time"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,16 +1,29 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
-import { listingTitle } from '@marketplace/entities/listing/model';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import {
+  listingPrice,
+  listingTitle,
+} from '@marketplace/entities/listing/model';
+import {
+  ListingLabel,
+  ListingMinimalCard,
+  ListingTitlePipe,
+} from '@marketplace/entities/listing/ui';
+import { PriceLabel } from '@marketplace/entities/price/ui';
 import { ConditionStore } from '@marketplace/listing/condition/data-access';
 import { ConditionReportPageFacts } from '../condition-report-page-facts/condition-report-page-facts';
-import { ConditionReportPageHeading } from '../condition-report-page-heading/condition-report-page-heading';
 import { ConditionReportPageMedia } from '../condition-report-page-media/condition-report-page-media';
-import { ConditionReportPageRelated } from '../condition-report-page-related/condition-report-page-related';
-import { ConditionReportPageSkeleton } from '../condition-report-page-skeleton/condition-report-page-skeleton';
 import { ConditionReportPageStory } from '../condition-report-page-story/condition-report-page-story';
 
 /** What our inspector saw, tested and measured. */
@@ -18,17 +31,32 @@ import { ConditionReportPageStory } from '../condition-report-page-story/conditi
   selector: 'listing-condition-report-page',
   imports: [
     ActionsMenu,
+    CardGrid,
     ConditionReportPageFacts,
-    ConditionReportPageHeading,
     ConditionReportPageMedia,
-    ConditionReportPageRelated,
-    ConditionReportPageSkeleton,
     ConditionReportPageStory,
+    ListingLabel,
+    ListingMinimalCard,
+    ListingTitlePipe,
     LoadFailure,
+    LoadingState,
     PageLayout,
+    PriceLabel,
+    RecordHeading,
     Slot,
+    TextPipe,
   ],
   templateUrl: './condition-report-page.html',
+  styles: `
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.25rem / 1.3 var(--font-heading);
+    }
+    .amount {
+      margin: 0;
+      font: 600 1.5rem / 1.3 var(--font-heading);
+    }
+  `,
 })
 export class ConditionReportPage {
   private readonly store = inject(ConditionStore);
@@ -41,6 +69,11 @@ export class ConditionReportPage {
       ? this.around.value().items.filter(({ id }) => id !== this.id())
       : [],
   );
+  protected readonly price = computed(() => {
+    return this.listing.hasValue()
+      ? listingPrice(this.listing.value())
+      : undefined;
+  });
 
   constructor() {
     describePage(() => {

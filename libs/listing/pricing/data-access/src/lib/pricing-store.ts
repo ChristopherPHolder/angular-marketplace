@@ -6,7 +6,12 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Notifications } from '@marketplace/core/notifications/util';
 import {
@@ -39,11 +44,10 @@ export class PricingStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
-    return this.listingsLoader.list(() => {
+    const found = this.listingsLoader.list(request);
+    return reloadOn(found, () => {
       this.version();
       this.notifications.about('listing.price-dropped')();
-      const asked = request();
-      return asked && { ...asked };
     });
   }
 

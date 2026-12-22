@@ -6,16 +6,31 @@
     />
 
     @if (list.hasValue()) {
-      <listing-full-screen-gallery-page-main-section
-        [items]="list.value().items"
-      />
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <core-card-grid>
+          @for (mediaAsset of list.value().items; track mediaAsset.id) {
+            <li>
+              <entity-media-asset-card [mediaAsset]="mediaAsset" />
+            </li>
+          }
+        </core-card-grid>
+      } @else {
+        <ds-empty-state
+          icon="image"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
     } @else if (list.error()) {
       <core-error-message
         message="We couldn’t load this page"
         (retry)="list.reload()"
       />
     } @else {
-      <entity-media-asset-skeleton like="card" [count]="3" />
+      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>
