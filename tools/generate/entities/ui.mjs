@@ -654,7 +654,8 @@ function specFile(entity, look, planned) {
   const status = statuses?.find(({ value }) => value !== look.usual);
   const usual = statuses?.find(({ value }) => value === look.usual);
   const label = (n) => (title.includes('{') ? title.replace(/\{(\w+)\}/g, (_, one) => (one === main ? n : 'Eastmere')) : n);
-  const changes = (n, id) => `{ id: 'demo:${id}', ${main}: '${n}'${title.includes('{city}') ? ", city: 'Eastmere'" : ''}${status ? `, status: '${status.value}'` : ''} }`;
+  const rest = [...title.matchAll(/\{(\w+)\}/g)].map(([, one]) => one).filter((one) => one !== main);
+  const changes = (n, id) => `{ id: 'demo:${id}', ${main}: '${n}'${rest.map((one) => `, ${one}: 'Eastmere'`).join('')}${status ? `, status: '${status.value}'` : ''} }`;
   const shown = look.amount && !look.amount.optional ? look.amount : undefined;
   const has = (view) => planned.includes(view);
   const cards = isListing ? LISTING_CARDS.filter(([view]) => has(view)) : [];
