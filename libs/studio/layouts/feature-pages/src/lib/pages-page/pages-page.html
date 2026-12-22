@@ -9,9 +9,11 @@
         <a coreMarketLink="studio/layouts/choose-a-frame">{{
           'The frame around every page' | text
         }}</a>
-        <a coreMarketLink="studio/layouts/layout-history">{{
-          'Earlier versions' | text
-        }}</a>
+        <a
+          coreMarketLink="studio/publishing/versions"
+          [marketLinkParams]="{ part: 'studio/layouts' }"
+          >{{ 'Earlier versions' | text }}</a
+        >
       </nav>
       <div class="filters">
         <ds-search-field

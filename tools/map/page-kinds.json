@@ -238,7 +238,6 @@
   "studio/themes/theme-gallery": "list",
   "studio/layouts/pages": "list",
   "studio/layouts/layout-editor": "form",
-  "studio/layouts/layout-history": "list",
   "studio/layouts/choose-a-frame": "form",
   "studio/layouts/choose-a-page-template": "form",
   "studio/widget-library/widgets": "list",
