@@ -39,7 +39,7 @@ import { provideWidgets } from '@marketplace/core/widgets/data-access';
 import { withPageTransitions } from '@marketplace/interactions/changing-page';
 import { BuildingBlocks } from '@marketplace/studio/markets/data-access';
 import { appRoutes } from './app.routes';
-import { ApiTextSource } from './backend/api-text-source';
+import { ApiTextSource, LANGUAGES } from './backend/api-text-source';
 import { fetchTokenBeforeWriting } from './backend/first-write';
 import { sendMarket } from './backend/market-header';
 import { answerRefusals } from './backend/refusals';
@@ -85,7 +85,7 @@ export const appConfig: ApplicationConfig = {
     provideConfiguration(),
     provideExperiments(),
     provideTheming(),
-    provideLocalization(() => inject(ApiTextSource)),
+    provideLocalization(() => inject(ApiTextSource), LANGUAGES),
     provideInteractions(),
     providePreview(),
 
