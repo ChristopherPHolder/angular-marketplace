@@ -1,5 +1,11 @@
 import { Chance } from './chance';
-import { aroundToday, exampleValue, shownValue } from './shown-attributes';
+import { goodsOf } from './goods';
+import {
+  aroundToday,
+  exampleValue,
+  fits,
+  shownValue,
+} from './shown-attributes';
 
 const today = new Date('2026-03-19T18:00:00Z');
 const price = { amount: 1_000, currency: 'EUR' };
@@ -15,6 +21,21 @@ describe(shownValue, () => {
     expect(Math.max(...prices)).toBeLessThanOrEqual(1_200);
   });
 
+  it('ends with the price of today, and was as much higher before', () => {
+    const attribute = {
+      name: 'price-history',
+      example: ['May | 1500', 'June | 1000'],
+    };
+
+    const values = drawMany(attribute).filter(Boolean);
+
+    expect(values[0]).toEqual(['May | 1500', 'June | 1000']);
+    expect(shown({ ...attribute, price: 60 })).toEqual([
+      'May | 90',
+      'June | 60',
+    ]);
+  });
+
   it('takes any of the levels, and sometimes says nothing', () => {
     const attribute = {
       name: 'condition',
@@ -27,11 +48,42 @@ describe(shownValue, () => {
     );
   });
 
+  function shown({
+    price: amount,
+    ...attribute
+  }: {
+    price: number;
+    name: string;
+    example: unknown;
+  }) {
+    const always = { happens: () => false } as unknown as Chance;
+    return shownValue(
+      attribute,
+      { price: { amount, currency: 'EUR' }, today },
+      always,
+    );
+  }
+
   function drawMany(attribute: Parameters<typeof shownValue>[0]) {
     return Array.from({ length: 100 }, (_, index) =>
       shownValue(attribute, { price, today }, new Chance(`shown ${index}`)),
     );
   }
+});
+
+describe(fits, () => {
+  it.each([
+    ['service-history', 'Tractor', true],
+    ['service-history', 'Bread', false],
+    ['service-history', 'Sneakers', false],
+    ['delivers-to', 'House', false],
+    ['around-here', 'House', true],
+    ['taken-days', 'Holiday cabin', true],
+    ['taken-days', 'Watch', false],
+    ['market-price', 'Bread', true],
+  ])('says whether %s belongs to %s: %s', (name, what, expected) => {
+    expect(fits(name, goodsOf(what))).toBe(expected);
+  });
 });
 
 describe(exampleValue, () => {

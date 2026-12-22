@@ -12,7 +12,7 @@ import { describe } from './descriptions';
 import { Goods, Per, goodsOf, roundPrice } from './goods';
 import { KIT_ATTRIBUTES, KitAttribute } from './kit-attributes';
 import { InEveryLanguage, Language, languageOf } from './languages';
-import { exampleValue, shownValue } from './shown-attributes';
+import { exampleValue, fits, shownValue } from './shown-attributes';
 import {
   BRANDS,
   CITIES,
@@ -23,6 +23,7 @@ import {
   streetName,
 } from './made-up-names';
 import { titleOf } from './titles';
+import { versionsOf } from './versions';
 import { WORDS } from './words';
 
 export interface WorldPerson {
@@ -417,7 +418,14 @@ export function makeListings(
           today: now,
         });
     }
+    const versions = versionsOf(
+      { goods, definitions: definition.attributes, attributes, language },
+      apart,
+    );
+    if (versions) attributes['variants'] ??= versions;
     for (const attribute of KIT_ATTRIBUTES['listing'] ?? []) {
+      if (attribute.name === 'variants' || !fits(attribute.name, goods))
+        continue;
       const value = shownValue(attribute, about, apart);
       if (value !== undefined) attributes[attribute.name] ??= value;
     }
