@@ -18,7 +18,7 @@ Without boats and horses as the main split, we need another one. The biggest mar
 
 ## Decision
 
-- Seventeen **areas** by what people do. For buying: `discovery`, `search`, `listing`, `purchase` and `orders`. For selling: `selling`, `insights`, `earnings` and `advertising`. For everyone: `services`, `account`, `communication` and `community`. For running a market: `studio`, `analytics` and `operations`. For running the platform: `platform`.
+- Nineteen **areas** by what people do. For buying: `discovery`, `search`, `listing`, `purchase` and `orders`. For selling: `selling`, `insights`, `earnings` and `advertising`. For everyone: `services`, `account`, `communication`, `community`, `blocks` and `kits`. For running a market: `studio`, `analytics` and `operations`. For running the platform: `platform`.
 - These groups only sort the areas. They aren't kinds of user, since one person can buy and sell.
 - Each area holds several **domains**, and each domain is cut into the usual library types plus `widget` and `testing`.
 - **Entities**, such as `listing` and `order`, sit below the areas. Buyers, sellers and staff all look at the same order, so no single area can own it.

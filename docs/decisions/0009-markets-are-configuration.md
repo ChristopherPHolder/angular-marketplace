@@ -9,8 +9,9 @@ Decision 8 gave boats and horses their own folders of code. Every new market wou
 ## Decision
 
 - A **market** is a configuration sent by the backend: theme, catalog, layouts, ways of selling and rules.
-- Boats and horses become two sample markets. No library is named after what it sells.
-- If a market needs something special, it is a widget any market may use, such as `pedigree`.
+- A market can sell anything, or everything. Boats and horses are no longer special.
+- No area is named after what it sells.
+- If a kind of product needs something special, it is a widget any market may use, such as a floor plan. [Decision 17](0017-designs-kits-and-fields.md) groups these in kits.
 - Configuration is data only. It is validated, and gaps are filled with defaults.
 
 [The core](../core.md#configuration-what-a-market-is) shows how it works.
@@ -18,8 +19,8 @@ Decision 8 gave boats and horses their own folders of code. Every new market wou
 ## Consequences
 
 - A new market needs no release.
-- Listing data is typed by the catalog at run time, so TypeScript can't check that a boat has a length. The catalog has to validate it.
-- Horse visitors shouldn't download what only boats need. That now depends on loading each widget separately.
+- Listing data is typed by the catalog at run time, so TypeScript can't check that a shoe has a size. The catalog has to validate it.
+- People looking at shoes shouldn't download what only apartments need. That now depends on loading each widget separately.
 
 ## Sources
 

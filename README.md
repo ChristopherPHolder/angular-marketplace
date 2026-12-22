@@ -1,6 +1,6 @@
 # Angular marketplace
 
-A demo of what a large enterprise Angular codebase feels like to work in: one app in an [Nx](https://nx.dev) workspace, selling boats and horses, with sign-in and payments shared between them.
+A demo of what a large enterprise Angular codebase feels like to work in: one app in an [Nx](https://nx.dev) workspace that can become any marketplace and sell anything.
 
 It is a placeholder for now. Every library exists and is wired up, but holds only enough code to prove the structure. Data is hard-coded and nothing is stored.
 
@@ -19,6 +19,8 @@ npx nx graph                          # see the projects and how they depend on 
 
 ## Layout
 
+The boats and horses here are placeholders. [The map](docs/map.md) shows what replaces them.
+
 ```
 apps/marketplace/   The app: header, top-level routes and providers
 libs/boats/         Boats for sale
@@ -34,6 +36,7 @@ docs/               How it is structured, and why
 - [Architecture](docs/architecture.md): library types, domains, the lint rules that enforce them, and how to add a library
 - [The map](docs/map.md): the planned areas, domains, pages and widgets
 - [Connections](docs/connections.md): how the areas work together, and what a change reaches
+- [Components](docs/components.md): every widget design, block and product kit
 - [The core](docs/core.md): how configuration, widgets, the catalog and notifications work
 - [White label](docs/white-label.md): what a client can change, switchable features and pluggable data sources
 - [Sign-in and permissions](docs/access.md): who can see and do what, and where it is checked

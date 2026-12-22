@@ -2,7 +2,7 @@
 
 **Status: proposed.** Nothing here is built yet.
 
-The core is what makes one codebase able to be any marketplace. It has no idea what a bag, a review or a boat is. Areas and entities build on it; it never imports them.
+The core is what makes one codebase able to be any marketplace. It has no idea what a bag, a review or a sneaker is. Areas and entities build on it; it never imports them.
 
 It isn't one thing but a set of mechanisms:
 
@@ -11,7 +11,7 @@ It isn't one thing but a set of mechanisms:
 ```mermaid
 flowchart TB
   market["<b>Decides what this market is</b><br/>configuration, modules, theming, localization, experiments, catalog, processes"]
-  page["<b>Builds the page</b><br/>navigation, layout, widgets, actions, forms, search, media, charts, maps, reporting, tables, editor, seo"]
+  page["<b>Builds the page</b><br/>navigation, layout, widgets, actions, forms, search, media, charts, maps, reporting, tables, editor, documents, seo"]
   live["<b>Keeps people informed</b><br/>notifications, realtime, offline"]
   base["<b>Everything relies on</b><br/>authentication, session, permissions, tracking, errors, storage, api, sources"]
   market --> page & live --> base
@@ -38,6 +38,7 @@ flowchart TB
 | `reporting`      | Metrics, date ranges, breakdowns and exports                                                |
 | `tables`         | Sorting, paging and bulk selection                                                          |
 | `editor`         | Rich text editing                                                                           |
+| `documents`      | Printable pages, such as invoices, tickets and labels                                       |
 | `seo`            | Titles, descriptions and structured data                                                    |
 | `notifications`  | Takes messages from anywhere and delivers them where they belong                            |
 | `realtime`       | One live connection to the backend                                                          |
@@ -57,7 +58,7 @@ The rest of this page explains the ones that carry the design. [Sign-in and perm
 
 ## Configuration: what a market is
 
-The market is part of the address: `/boats/search`, `/horses/search`. The app loads its configuration on the server before rendering anything.
+The market is part of the address: `/sneakers/search`, `/homes/search`. The app loads its configuration on the server before rendering anything.
 
 ```mermaid
 sequenceDiagram
@@ -66,14 +67,14 @@ sequenceDiagram
   participant Config as core/configuration
   participant API as Backend
   participant Page as core/layout
-  Visitor->>Server: GET /horses
-  Server->>Config: load "horses"
+  Visitor->>Server: GET /homes
+  Server->>Config: load "homes"
   Config->>API: fetch the market
   API-->>Config: theme, catalog, layouts, rules
   Config->>Config: validate, fill gaps with defaults
   Config-->>Server: market is ready
   Server->>Page: render the "landing" page
-  Page-->>Visitor: HTML with the horse theme and widgets
+  Page-->>Visitor: HTML with the homes theme and widgets
   Note over Visitor,Page: The browser reuses the same configuration and doesn't fetch it again
 ```
 
@@ -81,26 +82,26 @@ A shortened example:
 
 ```json
 {
-  "market": "horses",
+  "market": "homes",
   "theme": {
     "color-primary": "#6b4226",
     "radius": "12px",
     "font-heading": "Fraunces"
   },
   "catalog": {
-    "horse": {
+    "apartment": {
       "attributes": [
         {
-          "name": "height",
+          "name": "floor-area",
           "type": "number",
-          "unit": "cm",
+          "unit": "m²",
           "filter": "range",
           "onCard": true
         },
         {
-          "name": "breed",
+          "name": "heating",
           "type": "choice",
-          "options": ["Hanoverian", "Arabian"],
+          "options": ["gas", "heat pump"],
           "filter": "list"
         }
       ]
@@ -109,7 +110,7 @@ A shortened example:
   "selling": { "modes": ["offer", "deposit"] },
   "layouts": {
     "listing-details": {
-      "main": [{ "widget": "listing.gallery" }, { "widget": "listing.key-facts", "options": { "columns": 3 } }, { "widget": "listing.pedigree" }],
+      "main": [{ "widget": "listing.gallery" }, { "widget": "listing.key-facts", "options": { "columns": 3 } }, { "widget": "kits.floor-plan" }],
       "side": [{ "widget": "listing.seller-card" }, { "widget": "purchase.offer-button" }]
     }
   }
@@ -149,8 +150,8 @@ The same page in two markets:
 ```mermaid
 flowchart LR
   code["One page<br/><b>listing/details</b>"]
-  code --> boats["<b>/boats/listing/42</b><br/>listing.gallery<br/>listing.specifications<br/>listing.documents<br/>purchase.deposit<br/>purchase.monthly-cost"]
-  code --> horses["<b>/horses/listing/42</b><br/>listing.gallery<br/>listing.key-facts<br/>listing.pedigree<br/>purchase.offer-button<br/>listing.viewing-slots"]
+  code --> sneakers["<b>/sneakers/listing/42</b><br/>listing.gallery<br/>listing.variant-picker<br/>kits.size-converter<br/>purchase.buy-box<br/>discovery.bought-together"]
+  code --> homes["<b>/homes/listing/42</b><br/>listing.gallery<br/>listing.key-facts<br/>kits.floor-plan<br/>purchase.offer-button<br/>listing.viewing-slots"]
 ```
 
 ### Not every page is free-form
@@ -179,7 +180,7 @@ A listing type is a list of attributes. Each one says how it behaves, and the re
 
 ```mermaid
 flowchart LR
-  type["Listing type <b>horse</b><br/>height, breed, age"] --> card["Listing card"]
+  type["Listing type <b>apartment</b><br/>size, rooms, heating"] --> card["Listing card"]
   type --> spec["Specifications"]
   type --> filters["Search filters"]
   type --> compare["Compare table"]
@@ -187,7 +188,7 @@ flowchart LR
   type --> validation["Validation"]
 ```
 
-Adding "hull material" to boats is a configuration change, and it appears in all six places.
+Adding "balcony" to apartments is a configuration change, and it appears in all six places.
 
 ## Notifications: one place to push, many places to show
 

@@ -2,7 +2,7 @@
 
 **Status: proposed.** Today only a few placeholder libraries exist. This is the target.
 
-One app that can become any marketplace. The backend sends a configuration that says what is sold, how it looks which features exist and where the data comes from. Boats and horses are two such configurations, called **markets**. There is no boat or horse code.
+One app that can become any marketplace and sell anything: sneakers, homes, concert tickets, groceries, tractors, or all of them at once. The backend sends a configuration that says what is sold, how it looks, which features exist and where the data comes from. Such a configuration is called a **market**.
 
 This page is written by `npm run map` from [`tools/map/map.json`](../tools/map/map.json). Change the data, not the page.
 
@@ -11,17 +11,17 @@ This page is written by `npm run map` from [`tools/map/map.json`](../tools/map/m
 ```mermaid
 flowchart TB
   app["<b>App</b><br/>loads the market, knows every area"]
-  subgraph areas["17 areas"]
+  subgraph areas["19 areas"]
     direction LR
     buying["<b>Buying</b><br/>discovery<br/>search<br/>listing<br/>purchase<br/>orders"]
     selling["<b>Selling</b><br/>selling<br/>insights<br/>earnings<br/>advertising"]
-    everyone["<b>For everyone</b><br/>services<br/>account<br/>communication<br/>community"]
+    everyone["<b>For everyone</b><br/>services<br/>account<br/>communication<br/>community<br/>blocks<br/>kits"]
     market["<b>Running a market</b><br/>studio<br/>analytics<br/>operations"]
     platform["<b>Running the platform</b><br/>platform"]
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ platform
   end
   entities["<b>Entities</b><br/>listing, order, user, seller and 27 more"]
-  core["<b>Core</b><br/>configuration, widgets, notifications and 28 more"]
+  core["<b>Core</b><br/>configuration, widgets, notifications and 29 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
   app --> areas --> entities --> core --> base
@@ -34,43 +34,46 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 ## How big it is
 
-| Piece                                                       | Part of              | Domains |   Pages | Widgets | Libraries |
-| ----------------------------------------------------------- | -------------------- | ------: | ------: | ------: | --------: |
-| [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      22 |        78 |
-| [`search`](#search)                                         | Buying               |      11 |      13 |      23 |        79 |
-| [`listing`](#listing)                                       | Buying               |      13 |      15 |      31 |        96 |
-| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      27 |        95 |
-| [`orders`](#orders)                                         | Buying               |      12 |      23 |      14 |        85 |
-| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |
-| [`insights`](#insights)                                     | Selling              |      13 |      22 |      19 |        93 |
-| [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |
-| [`advertising`](#advertising)                               | Selling              |       7 |      11 |       7 |        45 |
-| [`services`](#services)                                     | For everyone         |       8 |      18 |       9 |        59 |
-| [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |
-| [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |
-| [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      49 |      14 |       147 |
-| [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |
-| [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |        92 |
-| [`platform`](#platform)                                     | Running the platform |       8 |      17 |       8 |        57 |
-| [Entities](connections.md#entities)                         |                      |      31 |         |         |       153 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        91 |
-| [Core](core.md)                                             |                      |      31 |         |         |       103 |
-| Design system                                               |                      |         |         |         |        59 |
-| Toolkit                                                     |                      |         |         |         |        12 |
-| **Total**                                                   |                      | **264** | **360** | **248** | **1,765** |
+| Piece                                                       | Part of              | Domains |   Pages | Widgets | Libraries | Components |
+| ----------------------------------------------------------- | -------------------- | ------: | ------: | ------: | --------: | ---------: |
+| [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      22 |        78 |        259 |
+| [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        274 |
+| [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        285 |
+| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      27 |        95 |        313 |
+| [`orders`](#orders)                                         | Buying               |      12 |      23 |      14 |        85 |        270 |
+| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        346 |
+| [`insights`](#insights)                                     | Selling              |      13 |      22 |      19 |        93 |        290 |
+| [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |        136 |
+| [`advertising`](#advertising)                               | Selling              |       7 |      11 |       7 |        45 |        136 |
+| [`services`](#services)                                     | For everyone         |       8 |      18 |       9 |        59 |        200 |
+| [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |        326 |
+| [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        191 |
+| [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |        129 |
+| [`blocks`](#blocks)                                         | For everyone         |      20 |       0 |     138 |       198 |        775 |
+| [`kits`](#kits)                                             | For everyone         |      83 |     132 |     455 |       919 |      3,783 |
+| [`studio`](#studio)                                         | Running a market     |      21 |      49 |      14 |       147 |        499 |
+| [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |        297 |
+| [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |        92 |        300 |
+| [`platform`](#platform)                                     | Running the platform |       8 |      17 |       8 |        57 |        190 |
+| [Entities](connections.md#entities)                         |                      |      31 |         |         |       153 |        301 |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        91 |            |
+| [Core](core.md)                                             |                      |      32 |         |         |       106 |         96 |
+| [Fields](components.md#fields)                              |                      |      52 |         |         |        52 |        364 |
+| Design system                                               |                      |         |         |         |        81 |        243 |
+| Toolkit                                                     |                      |         |         |         |        12 |            |
+| **Total**                                                   |                      | **419** | **491** | **845** | **2,958** | **10,003** |
 
-These libraries import each other 5,768 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target.
+These libraries import each other 9,589 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       360 | A page, opened by a route                                  |
-| `widget`      |       248 | A self-contained piece that a layout can place on any page |
-| `ui`          |       293 | Presentational components                                  |
-| `data-access` |       245 | State and API calls                                        |
-| `testing`     |       237 | Fakes and sample data for the tests of other libraries     |
-| `shell`       |       181 | A domain's routes                                          |
-| `util`        |        74 | Types and plain functions                                  |
+| `feature`     |       491 | A page, opened by a route                                  |
+| `widget`      |       845 | A self-contained piece that a layout can place on any page |
+| `ui`          |       470 | Presentational components                                  |
+| `data-access` |       348 | State and API calls                                        |
+| `testing`     |       339 | Fakes and sample data for the tests of other libraries     |
+| `shell`       |       263 | A domain's routes                                          |
+| `util`        |        75 | Types and plain functions                                  |
 | `source`      |        91 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        36 | What the app needs from a source, as an interface          |
 
@@ -147,7 +150,7 @@ flowchart LR
   search(["<b>search</b>"])
   search --- search_results["<b>results</b>"]
   search_results --- search_results_pages["results"]:::pages
-  search_results_pages --- search_results_widgets["result list<br/>result map<br/>result gallery<br/>sort menu"]:::widgets
+  search_results_pages --- search_results_widgets["result list<br/>result map<br/>result gallery<br/>sort menu<br/>result grid<br/>result calendar<br/>result comparison<br/>grouped results<br/>no results"]:::widgets
   search --- search_query["<b>query</b>"]
   search_query --- search_query_pages["advanced search"]:::pages
   search_query_pages --- search_query_widgets["search bar<br/>suggestions<br/>recent searches<br/>spelling correction"]:::widgets
@@ -185,7 +188,7 @@ Solid boxes are pages, dashed ones are widgets.
 
 ## Listing
 
-Decide whether this is the one. `pedigree` shows how a market gets something special. It is an ordinary widget that the horse market's layout uses and the boat market's doesn't.
+Decide whether this is the one. The frame around whatever is sold. What only one kind of product needs, such as a floor plan or a size guide, comes from `kits`.
 
 ```mermaid
 flowchart LR
@@ -196,9 +199,6 @@ flowchart LR
   listing --- listing_history["<b>history</b>"]
   listing_history --- listing_history_pages["listing history"]:::pages
   listing_history_pages --- listing_history_widgets["ownership timeline<br/>service records"]:::widgets
-  listing --- listing_lineage["<b>lineage</b>"]
-  listing_lineage --- listing_lineage_pages["full lineage"]:::pages
-  listing_lineage_pages --- listing_lineage_widgets["pedigree"]:::widgets
   listing --- listing_questions["<b>questions</b>"]
   listing_questions --- listing_questions_pages["all questions"]:::pages
   listing_questions_pages --- listing_questions_widgets["questions and answers<br/>ask a question"]:::widgets
@@ -642,6 +642,14 @@ flowchart LR
 ```
 
 Solid boxes are pages, dashed ones are widgets.
+
+## Blocks
+
+Fill any page with ready-made sections. 20 domains and 138 widgets, listed in [Components](components.md#blocks).
+
+## Kits
+
+Add what one kind of product needs. 83 domains and 455 widgets, listed in [Components](components.md#kits).
 
 ## Studio
 

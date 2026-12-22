@@ -4,7 +4,7 @@ Status: proposed
 
 ## Context
 
-The plan assumed one backend. A white-label client brings their own shop system, payment provider or dealer files, and may use several at once: new boats from one place, used boats from another.
+The plan assumed one backend. A white-label client brings their own shop system, payment provider or dealer files, and may use several at once: new cars from one place, used cars from another.
 
 ## Decision
 

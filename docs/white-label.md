@@ -8,9 +8,9 @@ This app is meant to be sold to many clients, each running their own marketplace
 
 ```mermaid
 flowchart LR
-  platform["<b>Platform</b><br/>us: runs the software"] --> c1["<b>Client</b><br/>a boat dealer group"] & c2["<b>Client</b><br/>a horse magazine"]
-  c1 --> m1["<b>Market</b><br/>used boats, Spain"] & m2["<b>Market</b><br/>charter, Italy"]
-  c2 --> m3["<b>Market</b><br/>horses, Germany"]
+  platform["<b>Platform</b><br/>us: runs the software"] --> c1["<b>Client</b><br/>a car dealer group"] & c2["<b>Client</b><br/>a publisher"]
+  c1 --> m1["<b>Market</b><br/>cars, Spain"] & m2["<b>Market</b><br/>motorbikes, Italy"]
+  c2 --> m3["<b>Market</b><br/>everything, Germany"]
   m3 --> s1["Sellers"] & b1["Buyers"]
 ```
 
@@ -49,13 +49,13 @@ Switching one off removes its routes, menu links, widgets and actions together. 
 
 <!-- map -->
 
-117 of the 186 domains can be switched off:
+219 of the 288 domains can be switched off:
 
 | Area            | Always on                                       | Can be switched off                                                                                                                                                                                                                                                                                                      |
 | --------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `discovery`     | landing                                         | categories, collections, recommendations, guides, saved, compare, deals, trends (needs categories), events                                                                                                                                                                                                               |
 | `search`        | results, query, filters                         | map-search, photo-search, voice-search, chat-search, guided-search, number-search, saved-searches, wanted                                                                                                                                                                                                                |
-| `listing`       | details, sellers, media                         | history, lineage, questions, reviews, pricing, viewings (needs availability), condition, availability, variants (needs availability), location                                                                                                                                                                           |
+| `listing`       | details, sellers, media                         | history, questions, reviews, pricing, viewings (needs availability), condition, availability, variants (needs availability), location                                                                                                                                                                                    |
 | `purchase`      |                                                 | bag, offers, auctions, checkout (needs payments, taxes), payments, vouchers, gift-cards (needs payments), reservations (needs payments), subscriptions (needs payments), escrow (needs payments), contracts, taxes                                                                                                       |
 | `orders`        |                                                 | overview (needs history), protection, history, delivery (needs history), pickup (needs history), returns (needs history, refunds), refunds, claims (needs history, refunds), cancellations (needs history, refunds), invoices (needs history), handover (needs history), warranties (needs history)                      |
 | `selling`       |                                                 | overview (needs sales, inventory), onboarding, editor (needs inventory), inventory, sales, repricing (needs inventory), promotions (needs inventory), shopfront, reputation, shipping (needs sales), returns-received (needs sales), offers-received (needs inventory), team, plans                                      |
@@ -66,6 +66,8 @@ Switching one off removes its routes, menu links, widgets and actions together. 
 | `account`       | access, profile, security, privacy, preferences | addresses, loyalty, verification, activity, organizations, referrals (needs loyalty)                                                                                                                                                                                                                                     |
 | `communication` | inbox                                           | messages, announcements, help, cases (needs help), assistant (needs help, cases), abuse-reports, feedback                                                                                                                                                                                                                |
 | `community`     |                                                 | forums (needs members), groups (needs members), stories (needs members), members, experts (needs members)                                                                                                                                                                                                                |
+| `blocks`        |                                                 | each of the 20                                                                                                                                                                                                                                                                                                           |
+| `kits`          |                                                 | each of the 83                                                                                                                                                                                                                                                                                                           |
 | `studio`        | all                                             |                                                                                                                                                                                                                                                                                                                          |
 | `analytics`     | all                                             |                                                                                                                                                                                                                                                                                                                          |
 | `operations`    | all                                             |                                                                                                                                                                                                                                                                                                                          |
@@ -109,7 +111,7 @@ A market says who answers for what. The first match wins:
 ```json
 {
   "sources": {
-    "listing": [{ "for": { "category": "new-boats" }, "use": "commerce-platform" }, { "for": { "category": "used-boats" }, "use": "dealer-feed" }, { "use": "demo" }],
+    "listing": [{ "for": { "category": "new-cars" }, "use": "commerce-platform" }, { "for": { "category": "used-cars" }, "use": "dealer-feed" }, { "use": "demo" }],
     "payment": [{ "for": { "country": "ES" }, "use": "payment-provider" }]
   }
 }
@@ -127,7 +129,7 @@ sequenceDiagram
   participant Feed as dealer-feed
   participant Shop as commerce-platform
   Note over Index: Filled in advance from every source
-  Page->>Sources: used and new boats under 50,000
+  Page->>Sources: used and new cars under 50,000
   Sources->>Index: search
   Index-->>Sources: 24 ids, ranked together
   Sources->>Feed: details of 15
