@@ -12,9 +12,9 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Fields                  |        238 | 34 types, shown in 7 places                                                                      |
 | Layouts                 |        120 | 60 frames, page templates and arrangements, each with a loading state                            |
 | Entities                |        217 | 3 views each, and more where a page shows them                                                   |
-| Design system           |        258 | 86 components with 2 inner parts each                                                            |
+| Design system           |        261 | 87 components with 2 inner parts each                                                            |
 | Core                    |        110 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**               |  **7,081** |                                                                                                  |
+| **Total**               |  **7,084** |                                                                                                  |
 
 <!-- /map -->
 

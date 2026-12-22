@@ -509,6 +509,9 @@
       "@marketplace/design-system/countdown": [
         "./libs/design-system/countdown/src/index.ts"
       ],
+      "@marketplace/design-system/data-grid": [
+        "./libs/design-system/data-grid/src/index.ts"
+      ],
       "@marketplace/design-system/date-picker": [
         "./libs/design-system/date-picker/src/index.ts"
       ],
