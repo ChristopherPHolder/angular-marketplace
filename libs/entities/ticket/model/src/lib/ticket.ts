@@ -7,7 +7,7 @@ export interface Ticket {
   readonly id: string;
   readonly status: TicketStatus;
   readonly number: string;
-  readonly code: string;
+  readonly code?: string;
   readonly eventId: string;
   readonly eventName: string;
   readonly placeId: string;

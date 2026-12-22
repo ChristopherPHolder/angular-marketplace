@@ -7,7 +7,6 @@ const read = object<Ticket>(
     id: text,
     status: oneOf(TICKET_STATUSES),
     number: text,
-    code: text,
     eventId: text,
     eventName: text,
     placeId: text,
@@ -19,6 +18,7 @@ const read = object<Ticket>(
     needsProof: flag,
   },
   {
+    code: text,
     buyerId: text,
     buyerName: text,
     holderName: text,

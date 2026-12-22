@@ -10,7 +10,6 @@ const ticket: Ticket = {
   id: 'demo:1',
   status: 'reserved',
   number: 'T-20001',
-  code: '7KQ2M9XW',
   eventId: 'demo:1',
   eventName: 'Somebody',
   placeId: 'A/1/1',
