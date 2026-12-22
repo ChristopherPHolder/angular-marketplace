@@ -153,4 +153,9 @@ export const learnwright: MarketDefinition = {
       { topic: 'question.asked', show: 'inbox' },
     ],
   },
+  // What learners said about a course, wherever they said it.
+  sources: {
+    review: [{ use: 'review-provider' }],
+    question: [{ use: 'review-provider' }],
+  },
 };
