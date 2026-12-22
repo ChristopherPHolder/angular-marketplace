@@ -1,0 +1,41 @@
+<div
+  class="bar"
+  role="progressbar"
+  aria-valuemin="1"
+  [attr.aria-label]="'Progress' | text"
+  [attr.aria-valuemax]="items().length"
+  [attr.aria-valuenow]="progress.current() + 1"
+>
+  @for (item of items(); track item.id) {
+  <span [class.reached]="$index <= progress.current()"></span>
+  }
+</div>
+@for (item of items(); track item.id; let index = $index) {
+<section [hidden]="index !== progress.current()">
+  @if (settings().numbered) {
+  <p class="count">
+    {{ 'Step {number} of {count}' | text: { number: index + 1, count:
+    items().length } }}
+  </p>
+  }
+  <div
+    #heading
+    class="heading"
+    role="heading"
+    tabindex="-1"
+    [attr.aria-level]="settings().headingLevel"
+  >
+    {{ item.label }}
+  </div>
+  <ng-container [ngTemplateOutlet]="item.content" />
+</section>
+}
+<div class="buttons">
+  @if (!progress.isFirst()) {
+  <button type="button" (click)="go(-1)">{{ 'Back' | text }}</button>
+  } @if (!progress.isLast()) {
+  <button type="button" class="next" (click)="go(1)">
+    {{ 'Next' | text }}
+  </button>
+  }
+</div>

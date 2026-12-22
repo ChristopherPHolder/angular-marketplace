@@ -1,0 +1,34 @@
+:host {
+  display: block;
+}
+
+.shape {
+  min-block-size: 240px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-text) 9%, var(--color-background));
+  animation: pulse calc(var(--motion) * 5) ease-in-out infinite alternate;
+}
+
+.shapes {
+  display: flex;
+  gap: calc(var(--space) * 4);
+  overflow: hidden;
+}
+
+.shape {
+  flex: 0 0 calc((100% - var(--space) * 12) / 4);
+}
+
+.phone {
+  gap: calc(var(--space) * 3);
+
+  .shape {
+    flex-basis: 80%;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}

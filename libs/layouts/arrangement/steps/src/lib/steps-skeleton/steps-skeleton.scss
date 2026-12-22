@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.shape {
+  min-block-size: 8px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-text) 9%, var(--color-background));
+  animation: pulse calc(var(--motion) * 5) ease-in-out infinite alternate;
+}
+
+.steps {
+  display: grid;
+  grid-auto-flow: column;
+  gap: calc(var(--space) * 4);
+  margin-block-end: calc(var(--space) * 6);
+}
+
+.step {
+  min-block-size: 280px;
+}
+
+.phone .steps {
+  gap: var(--space);
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}

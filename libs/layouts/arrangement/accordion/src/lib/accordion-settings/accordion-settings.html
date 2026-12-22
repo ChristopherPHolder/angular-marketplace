@@ -1,0 +1,54 @@
+<fieldset>
+  <legend>{{ 'Accordion' | text }}</legend>
+  <label class="check">
+    <input
+      #openFirst
+      type="checkbox"
+      [checked]="settings().openFirst"
+      (change)="change('openFirst', openFirst.checked)"
+    />
+    {{ 'Start with the first part open' | text }}
+  </label>
+  <label class="check">
+    <input
+      #several
+      type="checkbox"
+      [checked]="settings().several"
+      (change)="change('several', several.checked)"
+    />
+    {{ 'Keep other parts open when one opens' | text }}
+  </label>
+  <label>
+    {{ 'Look' | text }}
+    <select
+      #look
+      [value]="settings().look"
+      (change)="change('look', look.value)"
+    >
+      <option value="lines">{{ 'Lines' | text }}</option>
+      <option value="cards">{{ 'Cards' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Columns on a desktop' | text }}
+    <input
+      #columns
+      type="number"
+      min="1"
+      max="2"
+      [value]="settings().columns"
+      (change)="change('columns', columns.valueAsNumber)"
+    />
+  </label>
+  <label>
+    {{ 'Level of the headings' | text }}
+    <input
+      #headingLevel
+      type="number"
+      min="2"
+      max="6"
+      [value]="settings().headingLevel"
+      (change)="change('headingLevel', headingLevel.valueAsNumber)"
+    />
+  </label>
+</fieldset>
