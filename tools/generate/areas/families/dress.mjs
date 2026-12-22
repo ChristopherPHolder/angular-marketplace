@@ -29,6 +29,7 @@ export const family =
  * @param feed from `rowsFrom()`, or the part of it a family has
  * @param more.isEmpty when there is nothing to show, instead of what the feed says
  * @param more.headless designs without room for a heading
+ * @param more.usual the design this content looks best in, unless it says so itself with `as`
  */
 export function dress(at, say, feed, more) {
   const {
@@ -37,6 +38,7 @@ export function dress(at, say, feed, more) {
     inputs = [],
     members,
     isEmpty,
+    usual,
     ...rest
   } = more;
   const heading = `<h2>{{ options.title | text }}</h2>${
@@ -57,6 +59,7 @@ export function dress(at, say, feed, more) {
     parts: feed.parts ?? [],
     above: heading,
     headless,
+    usual: say.as ?? usual,
     styles: WITH_HEADING,
     inputs: [...(base.inputs ?? []), ...(feed.inputs ?? []), ...inputs],
     members: [feed.members, members].filter(Boolean).join('\n'),
