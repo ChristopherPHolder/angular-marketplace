@@ -35,8 +35,8 @@ describe(LayoutPreviewWidget, () => {
     expect(post.mock.calls.at(-1)?.[0]).not.toHaveProperty('changes.name');
   });
 
-  it('can say what stands where without showing any of it', async () => {
-    const { store } = await placeWidget({ design: 'outline' });
+  it('says what stands where as long as there is nothing to show', async () => {
+    const { store } = await placeWidget({}, []);
 
     store.open('listing-details');
 
@@ -47,13 +47,16 @@ describe(LayoutPreviewWidget, () => {
   const address = () =>
     screen.queryByTitle<HTMLIFrameElement>(PREVIEW)?.getAttribute('src');
 
-  async function placeWidget(placed: object) {
+  async function placeWidget(
+    placed: object,
+    listings: readonly object[] = [{ id: 'L-1' }],
+  ) {
     TestBed.configureTestingModule({
       providers: [provideLayoutsFakes(), provideWidget(placed)],
     });
     TestBed.inject(ApiClientFake).onGet('markets/sneakers/listings', {
-      items: [{ id: 'L-1' }],
-      total: 1,
+      items: listings,
+      total: listings.length,
     });
     TestBed.createComponent(LayoutPreviewWidget);
     const store = TestBed.inject(LayoutsStore);
