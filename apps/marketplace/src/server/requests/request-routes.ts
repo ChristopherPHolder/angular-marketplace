@@ -2,14 +2,18 @@ import { FastifyPluginAsync } from 'fastify';
 import { HttpError } from '../http/http-error';
 import { RateLimiter } from '../http/rate-limiter';
 import { anyObject, openObject, pageOf, sourceId } from '../http/schemas';
-import { domains } from '../registry/domains';
-import { requireSignedIn, signedInOnly } from '../session/visitor';
+import { Domain, domains } from '../registry/domains';
+import {
+  requirePermission,
+  requireSignedIn,
+  signedInOnly,
+} from '../session/visitor';
 import { NewRequest, RequestStore } from './request-store';
 
 const PAGE_SIZE = 24;
 const TEN_MINUTES = 10 * 60 * 1000;
-const MODULES: ReadonlySet<string> = new Set(
-  domains.map(({ module }) => module),
+const DOMAINS: ReadonlyMap<string, Domain> = new Map(
+  domains.map((domain) => [domain.module, domain]),
 );
 
 /** `<area>/<domain>/<form>` */
@@ -95,9 +99,10 @@ export const requestRoutes: FastifyPluginAsync<{
       if (perSender.isBlocked(sender)) {
         throw new HttpError(429, 'Too many attempts. Try again later');
       }
-      const module = body.kind.split('/').slice(0, 2).join('/');
-      if (!MODULES.has(module)) {
-        throw new HttpError(422, 'Nobody answers this here');
+      const domain = DOMAINS.get(body.kind.split('/').slice(0, 2).join('/'));
+      if (!domain) throw new HttpError(422, 'Nobody answers this here');
+      if (domain.access === 'permission') {
+        requirePermission(visitor, domain.manage);
       }
       perSender.count(sender);
       reply.code(201);
