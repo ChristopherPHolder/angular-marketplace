@@ -1,6 +1,9 @@
 {
   "name": "@marketplace/core/seo/util",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/toolkit/money": "0.0.1"
+  },
   "sideEffects": false,
   "private": true
 }
