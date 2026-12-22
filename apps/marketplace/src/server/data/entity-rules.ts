@@ -57,7 +57,7 @@ export interface EntityRules {
   readonly makerAnswers?: Readonly<Record<string, readonly string[]>>;
 }
 
-const STUDIO = ['studio.content.manage'];
+const CONTENT = ['content.articles.manage'];
 
 export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
   user: {
@@ -97,7 +97,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     plural: 'media-assets',
     read: 'anyone',
     create: 'signed-in',
-    staff: ['studio.media-library.manage'],
+    staff: ['content.media.manage'],
     publicStatuses: ['ready'],
     people: ['ownerId'],
   },
@@ -147,15 +147,15 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
   collection: {
     plural: 'collections',
     read: 'anyone',
-    create: STUDIO,
-    staff: STUDIO,
+    create: CONTENT,
+    staff: CONTENT,
     publicStatuses: ['published'],
   },
   guide: {
     plural: 'guides',
     read: 'anyone',
-    create: STUDIO,
-    staff: STUDIO,
+    create: CONTENT,
+    staff: CONTENT,
     publicStatuses: ['published'],
   },
   review: {

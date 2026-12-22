@@ -449,22 +449,6 @@ export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
       changed: '2026-02-14',
     },
   ],
-  'studio/content/banners': [
-    {
-      id: 'row-1',
-      banner: 'Spring sale',
-      where: 'Home',
-      from: '2026-03-20',
-      until: '2026-04-05',
-    },
-    {
-      id: 'row-2',
-      banner: 'New: pickup points',
-      where: 'Checkout',
-      from: '2026-03-01',
-      until: '2026-03-31',
-    },
-  ],
   'studio/texts/texts': [
     {
       id: 'row-1',

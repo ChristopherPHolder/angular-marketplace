@@ -213,12 +213,6 @@ menus | rows Menu; Where; Links~number; Changed~date | The menus of this market.
 menu editor | settings | Save the menu | Saved as a change. | One line for each link. Put the most important ones first.
   Menu: Name!; Where~choice Top/Bottom/Side; Links~long
   Look: Look~choice Words/Words and icons/With pictures; Open on hover~yes
-# studio/content | guide | published,archived | Words and pictures that aren't listings.
-guides | What is written, and what is waiting.
-guide editor | +guide | Save the guide | Saved. Publish it when it is ready. | Short sentences, one idea in each.
-banners | rows Banner; Where; From~date; Until~date | What is announced, where and until when.
-  Spring sale | Home | 2026-03-20 | 2026-04-05
-  New: pickup points | Checkout | 2026-03-01 | 2026-03-31
 # studio/texts | market | | Every word of the interface.
 texts | rows English; Instead; Changed~date | Say it in your own words.
   Add to bag | Take it home | 2026-02-11
@@ -227,9 +221,6 @@ translations | rows Language; Done; Missing~number | How far each language is.
   German | 100% | 0
   French | 96% | 71
   Dutch | 61% | 702
-# studio/media-library | media-asset | archived,ready | Pictures and files for pages.
-media | Every picture, video and file of this market.
-media details | What it shows, and where it is used.
 # studio/broadcasts | notification | archived | Messages to many.
 broadcasts | What you sent, and who read it.
 create a broadcast | +notification | Send it | It goes out in ten minutes. Until then you can stop it. | Say one thing, and say why it matters today.
