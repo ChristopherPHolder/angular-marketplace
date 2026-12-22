@@ -71,6 +71,7 @@ describe('marketGuard', () => {
     api.onGet('markets/homes/configuration', firstValueFrom(slow));
     api.onGet('markets/cars/configuration', {});
     const first = navigate('/homes');
+    await expect.poll(() => api.reads).toHaveLength(1);
 
     await navigate('/cars');
     slow.next({});
