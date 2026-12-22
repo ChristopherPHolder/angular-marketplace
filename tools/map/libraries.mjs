@@ -464,7 +464,17 @@ export function planLibraries() {
                 ]
               : []),
             ...(kinds.get(page) === 'detail'
-              ? [core('actions', 'ui'), core('processes', 'ui')]
+              ? [
+                  core('actions', 'ui'),
+                  core('processes', 'ui'),
+                  ...(domain.entities.includes('listing')
+                    ? [
+                        core('catalog', 'ui'),
+                        core('catalog', 'util'),
+                        'entities/price/ui',
+                      ]
+                    : []),
+                ]
               : []),
             ...area.core.map((name) => core(name, 'ui')),
             ...(area.core.includes('reporting')
