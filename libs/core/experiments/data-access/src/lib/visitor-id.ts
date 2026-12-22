@@ -11,28 +11,31 @@ import { randomId } from '@marketplace/toolkit/ids';
 
 const COOKIE = 'visitor';
 const YEAR = 60 * 60 * 24 * 365;
-const SENT_BY_SERVER = makeStateKey<string>('visitor');
+const IS_FOR_ANYBODY = makeStateKey<boolean>('visitor-unknown');
 
 /**
  * A random number for this browser that says nothing about the person. In a cookie,
  * because the server has to pick the same variants before the page is sent.
+ *
+ * Nothing on the first page: proxies give the same one to every new visitor, so
+ * it can't hold a number and shows the normal version of everything.
  */
-export function findVisitorId(): string {
+export function findVisitorId(): string | undefined {
   const transferState = inject(TransferState);
   const document = inject(DOCUMENT);
   if (!isPlatformBrowser(inject(PLATFORM_ID))) {
-    const cookies = inject(REQUEST, { optional: true })?.headers.get('cookie');
-    const id = readId(cookies) ?? randomId();
-    transferState.set(SENT_BY_SERVER, id);
+    const id = readId(
+      inject(REQUEST, { optional: true })?.headers.get('cookie'),
+    );
+    transferState.set(IS_FOR_ANYBODY, id === undefined);
     return id;
   }
-  // First what the server used, or the page would change while it starts.
-  const id =
-    transferState.get(SENT_BY_SERVER, undefined) ??
-    readId(document.cookie) ??
-    randomId();
+  const known = readId(document.cookie);
+  const id = known ?? randomId();
+  // Again on every visit, so that it lasts a year from the latest one.
   document.cookie = `${COOKIE}=${id}; path=/; max-age=${YEAR}; samesite=lax`;
-  return id;
+  // Another tab may have written the cookie since the server drew this page.
+  return transferState.get(IS_FOR_ANYBODY, false) ? undefined : known;
 }
 
 function readId(cookies: string | null | undefined): string | undefined {
