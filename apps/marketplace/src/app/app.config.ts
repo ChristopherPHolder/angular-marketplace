@@ -40,6 +40,7 @@ import { ApiTextSource } from './backend/api-text-source';
 import { fetchTokenBeforeWriting } from './backend/first-write';
 import { sendMarket } from './backend/market-header';
 import { answerRefusals } from './backend/refusals';
+import { providePreview } from './preview/provide-preview';
 import { actions } from './registry/actions';
 import { fields } from './registry/fields';
 import { layouts } from './registry/layouts';
@@ -80,6 +81,7 @@ export const appConfig: ApplicationConfig = {
     provideTheming(),
     provideLocalization(() => inject(ApiTextSource)),
     provideInteractions(),
+    providePreview(),
 
     // Everything a market can name in its configuration.
     provideLayouts(layouts),
