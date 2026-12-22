@@ -5955,6 +5955,12 @@
       "core": ["api", "configuration"]
     },
     {
+      "name": "texts",
+      "purpose": "German and Spanish, by area, and what a market says its own way",
+      "uses": ["http"],
+      "core": ["configuration", "localization"]
+    },
+    {
       "name": "testing",
       "purpose": "A small server for one plugin, people to sign in as, and a browser to ask with",
       "uses": ["http", "session", "plugins"],

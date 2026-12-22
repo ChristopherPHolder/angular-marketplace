@@ -2,8 +2,8 @@ import {
   TextSource,
   Translation,
 } from '@marketplace/core/localization/contract';
+import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { HttpError } from '@marketplace/server/http';
-import { OpenMarket } from '../markets/open-market';
 import { de } from './de';
 import { es } from './es';
 import { Words, allWords } from './words';
@@ -14,9 +14,15 @@ const OURS: Readonly<Record<string, Words>> = {
   es: allWords(es),
 };
 
+/** What a market says about its texts, and who else may know some. */
+export interface SpeakingMarket {
+  readonly configuration: MarketConfiguration;
+  readonly data: { service<Contract>(kind: string): Contract | undefined };
+}
+
 /** The source's words, then the app's own, then what the market says its own way. */
 export async function translate(
-  { configuration, data }: OpenMarket,
+  { configuration, data }: SpeakingMarket,
   wanted: string,
 ): Promise<Translation> {
   const language = wanted.split('-')[0]?.toLowerCase() ?? '';
