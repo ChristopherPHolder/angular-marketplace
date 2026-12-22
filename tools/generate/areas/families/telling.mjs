@@ -35,6 +35,7 @@ const aboutId = (id) => ({
  * @param say.when code: whether it can be done at all
  * @param say.quiet true for a small button among others, without the word about it
  * @param say.about the id it needs, `listingId` unless said otherwise. Or `null`.
+ * @param say.seed, say.fixtures, say.testing, say.tests what tests need when `when` asks for more
  */
 export const action = family((at, say) => {
   const { icon, about = 'listingId', done } = say;
@@ -52,8 +53,7 @@ export const action = family((at, say) => {
     { title: say.label, ...say },
     {
       base: {
-        mount: { seed: seedOf(at, '{}') },
-        testing: [`${at.domain}/testing`],
+        testing: [`${at.domain}/testing`, ...(say.testing ?? [])],
       },
     },
     {
@@ -114,7 +114,8 @@ p { margin: calc(var(--space) * 2) 0 0; ${MUTED} font-size: 0.875rem; text-align
       },
       mount: {
         context: about ? `{ ${about}: 'demo:1' }` : undefined,
-        seed: seedOf(at, '{}'),
+        seed: seedOf(at, say.seed ?? '{}'),
+        fixtures: say.fixtures,
         providers: [
           ...(kind === 'action' ? ['provideActionsFake()'] : []),
           ...(say.providers ?? []),
@@ -126,9 +127,10 @@ p { margin: calc(var(--space) * 2) 0 0; ${MUTED} font-size: 0.875rem; text-align
         kind === 'path'
           ? { by: 'Role', text: `'link', { name: ${quote(say.label)} }` }
           : { by: 'Role', text: `'button', { name: ${quote(say.label)} }` },
-      tests: {
-        action: () => [
-          `  it('hands over what the page is about', async () => {
+      tests: [
+        ...{
+          action: () => [
+            `  it('hands over what the page is about', async () => {
     mount${at.name}();
 
     await userEvent.click(await screen.findByRole('button', { name: ${quote(say.label)} }));
@@ -137,7 +139,7 @@ p { margin: calc(var(--space) * 2) 0 0; ${MUTED} font-size: 0.875rem; text-align
       .poll(() => TestBed.inject(ActionsFake).ran())
       .toEqual([{ name: '${say.action}', params: { ${about ? `${about}: 'demo:1'` : ''} } }]);
   });`,
-          `  it('isn’t there when nobody can do it', async () => {
+            `  it('isn’t there when nobody can do it', async () => {
     mount${at.name}();
     await screen.findByRole('button', { name: ${quote(say.label)} });
 
@@ -145,25 +147,27 @@ p { margin: calc(var(--space) * 2) 0 0; ${MUTED} font-size: 0.875rem; text-align
 
     await expect.poll(() => screen.queryByRole('button')).toBeNull();
   });`,
-        ],
-        path: () => [
-          `  it('leads to the page where it happens', async () => {
+          ],
+          path: () => [
+            `  it('leads to the page where it happens', async () => {
     mount${at.name}();
 
     const link = await screen.findByRole('link', { name: ${quote(say.label)} });
     await expect.poll(() => link.getAttribute('href')).toBe('/wheels/${say.path}${about ? `?${about}=demo:1` : ''}');
   });`,
-        ],
-        run: () => [
-          `  it('does it, and says so', async () => {
+          ],
+          run: () => [
+            `  it('does it, and says so', async () => {
     mount${at.name}();
 
     await userEvent.click(await screen.findByRole('button', { name: ${quote(say.label)} }));
 
     expect(await screen.findByRole('button', { name: ${quote(done ?? say.label)} })).toBeInstanceOf(HTMLElement);${say.testDone ? `\n    ${say.testDone}` : ''}
   });`,
-        ],
-      }[kind](),
+          ],
+        }[kind](),
+        ...(say.tests ?? []),
+      ],
     },
   );
 });
@@ -545,16 +549,27 @@ export function wayOf(entity) {
  * @param say.moments `[['Sent', 'sentAt'], …]`, @param say.note a template about `one`
  * @param say.next what to say about each state: `{ paid: 'The seller packs it now.' }`
  * @param say.path where all about it is, when it isn't the page of the entity
+ * @param say.of the entity it belongs to. On a page about one, only what is about that counts.
  */
 export const progress = family((at, say) => {
   const entity = entityOf(say.entity);
   const { variable, plural, typeName, propertyName } = namesOf(entity);
+  const id = say.of && `${entityOf(say.of).variable}Id`;
+  const filters = [
+    say.filters,
+    id && `...(this.${id} && { ${id}: this.${id} })`,
+  ]
+    .filter(Boolean)
+    .join(', ');
   const base = several(at, say.entity, {
-    request: `{ ${[`sort: '${say.sort ?? entity.sort}'`, say.filters && `filters: { ${say.filters} }`, 'pageSize: 1'].filter(Boolean).join(', ')} }`,
+    request: `{ ${[`sort: '${say.sort ?? entity.sort}'`, filters && `filters: { ${filters} }`, 'pageSize: 1'].filter(Boolean).join(', ')} }`,
     empty: say.empty,
     seed: `{ ${plural}: [${variable}] }`,
     fixtures: `const ${variable} = ${variable}Mother.build({ id: 'demo:1', status: '${say.status}'${say.with ? `, ${say.with}` : ''} });`,
   });
+  if (id) {
+    base.injects += `\n  private readonly ${id} = this.widget.context['${id}'];`;
+  }
   const constant = optionsConstant(entity);
   const path =
     say.path ??
