@@ -1,4 +1,4 @@
-import { FormValues } from '@marketplace/core/forms/util';
+import { Answers, FormValues } from '@marketplace/core/forms/util';
 import { ReviewDraft } from '@marketplace/entities/review/model';
 
 /** What the page knows without asking. */
@@ -10,20 +10,17 @@ export interface ReviewStart {
 
 /** Turns the answers into something the backend takes. */
 export function reviewDraftFrom(
-  answers: FormValues,
+  values: FormValues,
   from: ReviewStart,
 ): ReviewDraft {
+  const answers = new Answers(values);
   return {
-    rating: numberIn(answers['rating']),
-    title: textIn(answers['title']),
-    text: textIn(answers['text']),
+    rating: answers.number('rating'),
+    title: answers.text('title'),
+    text: answers.text('text'),
     authorId: from.personId,
     listingId: from.listingId,
     sellerId: from.personId,
     pictures: [],
   };
 }
-
-const textIn = (value: unknown) =>
-  typeof value === 'string' ? value.trim() : '';
-const numberIn = (value: unknown) => Number(value) || 0;
