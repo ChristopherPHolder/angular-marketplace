@@ -16,9 +16,33 @@ import { attributesOf, rowsFrom } from './rows.mjs';
 
 const cells = (row) => row.split('|').map((cell) => cell.trim());
 
-/** The pictures of the listing a page is about, or of several things such as reviews. */
+const PICTURE_ROWS = 'src:Address|alt:What one sees';
+
+/**
+ * The pictures of the listing a page is about, of several things such as
+ * reviews, or those in an attribute of its own: `<address> | <what one sees>`.
+ */
 function picturesFrom(at, say) {
   const { of } = say;
+  if (say.attribute) {
+    const feed = rowsFrom(
+      at,
+      { columns: PICTURE_ROWS, ...say },
+      'shots',
+      'Shot',
+    );
+    return {
+      ...feed,
+      inputs: [],
+      base: { ...feed.base, inputs: [] },
+      members: `${feed.members}
+  protected readonly pictures = computed((): readonly Picture[] =>
+    this.shots().map((shot) => ({ ...shot, width: 960, height: 720 })),
+  );`,
+      first: quote(cells(say.rows[0])[1]),
+      count: say.rows.length,
+    };
+  }
   if (!of) {
     return {
       base: {
@@ -58,6 +82,8 @@ function picturesFrom(at, say) {
   };
 }
 
+const picturesAsked = (say) => attributesOf({ columns: PICTURE_ROWS, ...say });
+
 const SHOW = `[attr.aria-label]="'Show picture {number} in full screen' | text: { number: $index + 1 }" (click)="opened.emit($index)"`;
 const IMAGE_BUTTON = `button { display: block; inline-size: 100%; overflow: hidden; padding: 0; border: 0; border-radius: var(--radius); background: var(--color-border); cursor: zoom-in; }`;
 const image = (ratio, phone, desktop, more = '') =>
@@ -68,6 +94,7 @@ const image = (ratio, phone, desktop, more = '') =>
  *
  * @param say.of pictures of several things instead of the listing's:
  *   `{ entity, request, pictures: '({ pictures }) => pictures', first, count }`
+ * @param say.attribute `{ name, label }` for pictures of their own, with `rows`
  */
 export const pictures = family((at, say) => {
   const feed = picturesFrom(at, say);
@@ -180,7 +207,7 @@ p { margin: calc(var(--space) * 2) 0 0; text-align: center; }`,
   });`,
     ],
   });
-});
+}, picturesAsked);
 
 /** Something seen from all sides: the pictures somebody took while walking around it. */
 export const turn = family((at, say) => {
@@ -200,6 +227,7 @@ export const turn = family((at, say) => {
       { name: 'pictures', type: 'readonly Picture[]', value: 'pictures()' },
     ],
     parts: [
+      ...(feed.parts ?? []),
       plain(
         directive,
         `/** Turns what is on the pictures while somebody drags across it. */
@@ -310,22 +338,22 @@ span { display: block; padding: calc(var(--space) * 2); font-size: 0.875rem; tex
     tests: [
       `  it('turns to the next side', async () => {
     mount${at.name}();
-    await screen.findByText('Side 1 of 3');
+    await screen.findByText('Side 1 of ${feed.count}');
 
     await userEvent.click(screen.getByRole('button', { name: 'Turn right' }));
 
-    expect(await screen.findByText('Side 2 of 3')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('Side 2 of ${feed.count}')).toBeInstanceOf(HTMLElement);
   });`,
       `  it('goes all the way around', async () => {
     mount${at.name}();
 
     await userEvent.click(await screen.findByRole('button', { name: 'Turn left' }));
 
-    expect(await screen.findByText('Side 3 of 3')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('Side ${feed.count} of ${feed.count}')).toBeInstanceOf(HTMLElement);
   });`,
     ],
   });
-});
+}, picturesAsked);
 
 /**
  * Something to hear or to watch.
@@ -498,13 +526,20 @@ audio, ds-video { margin-block-start: calc(var(--space) * 3); }`,
   (say) => (say.rows ? attributesOf({ columns: TRACKS, ...say }) : []),
 );
 
-/** What happens in which month. Columns: month | how much, from 0 to 3 | what. */
+/**
+ * What happens in which month, or in which year. Columns: name | how much, from
+ * 0 to 3 | what.
+ *
+ * @param say.now which row is the one that counts: that of this `month`, that
+ *   called like this `year`, or the `best`
+ */
 const MONTHS = 'name:Month|level:How much, 0 to 3:number|text:What happens';
 export const season = family(
   (at, given) => {
     const say = {
       columns: MONTHS,
       words: ['Rest', 'A little', 'Good', 'Best'],
+      now: 'month',
       ...given,
     };
     const feed = rowsFrom(
@@ -521,7 +556,24 @@ export const season = family(
     ];
     const rows = say.rows.map(cells);
     const best = rows.find(([, level]) => level === '3') ?? rows[0];
-    const [june] = rows.filter((_, index) => index === 5);
+    const levels = rows.map(([, level]) => Number(level));
+    // The tests say that it is June 2026.
+    const current =
+      rows[
+        {
+          month: 5,
+          year: Math.max(
+            0,
+            rows.findIndex(([name]) => name === '2026'),
+          ),
+          best: levels.indexOf(Math.max(...levels)),
+        }[say.now]
+      ];
+    const NOW = {
+      month: 'new Date().getMonth()',
+      year: `Math.max(0, ${feed.value}.findIndex(({ name }) => name === String(new Date().getFullYear())))`,
+      best: `indexOfHighest(${feed.value}.map(({ level }) => level))`,
+    }[say.now];
     const WORDS = `  protected readonly words = ${JSON.stringify(say.words)} as const;`;
     const COLOURS = `[data-level='0'] { --much: 6%; }
 [data-level='1'] { --much: 25%; }
@@ -529,20 +581,28 @@ export const season = family(
 [data-level='3'] { --much: 100%; }`;
     return dress(at, say, feed, {
       skeleton: 'bar',
+      before:
+        say.now === 'best'
+          ? `const indexOfHighest = (levels: readonly number[]) =>
+  levels.indexOf(Math.max(...levels));`
+          : undefined,
+      inputs: [{ name: 'now', type: 'number', value: 'now()' }],
+      members: `  /** Which of them counts today. */
+  protected readonly now = computed(() => ${NOW});`,
       designs: {
         full: {
           doc: 'A column for each month, as high as it is good.',
           template: `<ol>
   @for (month of months(); track month.name) {
-    <li [attr.aria-current]="$index === now || null">
+    <li [attr.aria-current]="$index === now() || null">
       <span class="bar" [style.block-size.%]="10 + month.level * 30"></span>
-      <abbr [title]="month.name${translate}">{{ (month.name${translate}).slice(0, 3) }}</abbr>
+      ${say.now === 'month' ? `<abbr [title]="month.name${translate}">{{ (month.name${translate}).slice(0, 3) }}</abbr>` : `<abbr>${name}</abbr>`}
       <span class="hidden">{{ words[month.level] | text }}</span>
     </li>
   }
 </ol>
 <p>{{ '{level} in {months}' | text: { level: words[3] | text, months: best() } }}</p>`,
-          styles: `ol { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; block-size: 9rem; margin: 0; padding: 0; list-style: none; }
+          styles: `ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; block-size: 9rem; margin: 0; padding: 0; list-style: none; }
 li { display: grid; grid-template-rows: 1fr auto; align-items: end; text-align: center; }
 .bar { border-radius: calc(var(--radius) / 2) calc(var(--radius) / 2) 0 0; background: var(--color-primary); opacity: 0.75; }
 [aria-current] .bar { opacity: 1; }
@@ -551,7 +611,6 @@ abbr { overflow: hidden; font-size: clamp(0.625rem, 2.5cqi, 0.8125rem); text-dec
 .hidden { position: absolute; overflow: hidden; inline-size: 1px; block-size: 1px; clip-path: inset(50%); }
 p { margin: calc(var(--space) * 3) 0 0; ${MUTED} }`,
           members: `${WORDS}
-  protected readonly now = new Date().getMonth();
   protected readonly best = computed(() =>
     this.months().filter(({ level }) => level >= 3).map(({ name }) => name).join(', '),
   );`,
@@ -595,8 +654,8 @@ span { ${MUTED} }
         },
         now: {
           doc: 'What matters this month, and what comes next.',
-          template: `@let month = months()[now];
-@let next = months()[(now + 1) % months().length];
+          template: `@let month = months()[now()];
+@let next = months()[(now() + 1) % months().length];
 <p class="now"><strong>${name}</strong> {{ words[month.level] | text }}</p>
 <p>${text}</p>
 <p class="next">{{ 'Then in {month}: {text}' | text: { month: next.name${translate}, text: next.text${translate} } }}</p>`,
@@ -605,8 +664,7 @@ p { margin: 0; }
 .now { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--space) * 3); }
 .now strong { font: 600 1.75rem var(--font-heading); }
 .next { margin-block-start: calc(var(--space) * 3); ${MUTED} }`,
-          members: `${WORDS}
-  protected readonly now = new Date().getMonth();`,
+          members: WORDS,
         },
       },
       proof: undefined,
@@ -623,15 +681,15 @@ afterEach(() => vi.useRealTimers());
 
     expect(await screen.findByText(/${best[0]}/)).toBeInstanceOf(HTMLElement);
   });`,
-        `  it('says what matters this month', async () => {
+        `  it('says what matters now', async () => {
     mount${at.name}({ design: 'now' });
 
-    expect(await screen.findByText(${quote(june[2])})).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText(${quote(current[2])})).toBeInstanceOf(HTMLElement);
   });`,
-        `  it('has something to say about every month', async () => {
+        `  it('has something to say about every one of them', async () => {
     mount${at.name}({ design: 'list' });
 
-    expect(await screen.findAllByRole('listitem')).toHaveLength(12);
+    expect(await screen.findAllByRole('listitem')).toHaveLength(${rows.length});
   });`,
       ],
     });
