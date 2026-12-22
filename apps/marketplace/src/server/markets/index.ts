@@ -5,6 +5,7 @@ import { MarketDefinition } from './market-definition';
 import { meridianVale } from './meridian-vale';
 import { secondSitting } from './second-sitting';
 import { solestead } from './solestead';
+import { stockroom } from './stockroom';
 import { tierraYMotor } from './tierra-y-motor';
 import { wohnhafen } from './wohnhafen';
 
@@ -18,4 +19,5 @@ export const markets: readonly MarketDefinition[] = [
   lotAndLinden,
   tierraYMotor,
   learnwright,
+  stockroom,
 ];
