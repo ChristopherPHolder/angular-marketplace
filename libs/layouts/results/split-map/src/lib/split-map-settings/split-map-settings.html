@@ -1,0 +1,43 @@
+<fieldset>
+  <legend>{{ 'Split map' | text }}</legend>
+  <label
+    >{{ 'Side of the map on large screens' | text }}
+    <select #mapSide (change)="change({ mapSide: mapSide.value })">
+      <option value="start" [selected]="settings().mapSide === 'start'">
+        {{ 'Start' | text }}
+      </option>
+      <option value="end" [selected]="settings().mapSide === 'end'">
+        {{ 'End' | text }}
+      </option>
+    </select></label
+  >
+  <label
+    >{{ 'Share of the map, in percent' | text }}
+    <span class="range"
+      ><input
+        #mapShare
+        type="range"
+        min="30"
+        max="70"
+        step="5"
+        [value]="settings().mapShare"
+        (change)="change({ mapShare: mapShare.valueAsNumber })"
+      />
+      <output>{{ settings().mapShare }}</output></span
+    ></label
+  >
+  <label
+    >{{ 'How far the list is pulled up on phones' | text }}
+    <select #sheet (change)="change({ sheet: sheet.value })">
+      <option value="peek" [selected]="settings().sheet === 'peek'">
+        {{ 'Peek' | text }}
+      </option>
+      <option value="half" [selected]="settings().sheet === 'half'">
+        {{ 'Half' | text }}
+      </option>
+      <option value="full" [selected]="settings().sheet === 'full'">
+        {{ 'Full' | text }}
+      </option>
+    </select></label
+  >
+</fieldset>

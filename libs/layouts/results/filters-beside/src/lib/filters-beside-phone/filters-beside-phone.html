@@ -1,0 +1,61 @@
+@if (slots()['summary']; as summary) {
+  <section class="summary">
+    <ng-container [ngTemplateOutlet]="summary" />
+  </section>
+}
+@if (slots()['main']; as main) {
+  <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+}
+@if (slots()['filters'] || slots()['map']) {
+  <div class="bar">
+    @if (slots()['filters']) {
+      <button type="button" [attr.popovertarget]="filtersId">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M7 12h10M10 17h4" />
+        </svg>
+        {{ 'Filters' | text }}
+      </button>
+    }
+    @if (slots()['map']) {
+      <button type="button" [attr.popovertarget]="mapId">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
+        </svg>
+        {{ 'Map' | text }}
+      </button>
+    }
+  </div>
+}
+@if (slots()['filters']; as filters) {
+  <div
+    popover
+    role="dialog"
+    class="sheet"
+    [id]="filtersId"
+    [attr.aria-label]="'Filters' | text"
+  >
+    <ng-container [ngTemplateOutlet]="filters" />
+    <button
+      type="button"
+      class="done"
+      popovertargetaction="hide"
+      [attr.popovertarget]="filtersId"
+    >
+      {{ 'Show results' | text }}
+    </button>
+  </div>
+}
+@if (slots()['map']; as map) {
+  <div
+    popover
+    role="dialog"
+    class="sheet"
+    [id]="mapId"
+    [attr.aria-label]="'Map' | text"
+  >
+    <ng-container [ngTemplateOutlet]="map" />
+  </div>
+}
+@if (slots()['footer']; as footer) {
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+}

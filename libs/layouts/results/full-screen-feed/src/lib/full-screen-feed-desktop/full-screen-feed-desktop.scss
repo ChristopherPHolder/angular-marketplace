@@ -1,0 +1,74 @@
+@use '../shared';
+
+:host {
+  display: flex;
+  gap: calc(var(--space) * 8);
+  block-size: var(--frame-height, 100dvh);
+  padding: calc(var(--space) * 5) calc(var(--space) * 8);
+}
+
+.side {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: calc(var(--space) * 6);
+  max-inline-size: 340px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.stage {
+  position: relative;
+  flex: 2 1 480px;
+  min-inline-size: 0;
+  max-inline-size: 760px;
+  margin-inline: auto;
+}
+
+.dim {
+  border-radius: calc(var(--radius) * 3);
+  box-shadow: 0 0 120px color-mix(in srgb, var(--color-text) 14%, transparent);
+}
+
+.feed {
+  block-size: 100%;
+  overflow-y: auto;
+  border-radius: calc(var(--radius) * 3);
+  background: var(--color-surface);
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+  }
+}
+
+.rail {
+  position: absolute;
+  inset: 0 calc(var(--space) * 4) 0 auto;
+  display: grid;
+  align-content: center;
+  gap: calc(var(--space) * 3);
+}
+
+button {
+  border-radius: 50%;
+  inline-size: 52px;
+  block-size: 52px;
+  box-shadow: var(--shadow);
+  transition: scale var(--motion);
+  &:hover {
+    scale: 1.1;
+  }
+}
+
+.map {
+  flex: 1;
+  min-block-size: 240px;
+  overflow: hidden;
+  border-radius: calc(var(--radius) * 2);
+}
+
+footer {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}

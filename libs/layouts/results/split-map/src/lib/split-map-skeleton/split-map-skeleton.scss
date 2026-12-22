@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  background: var(--color-background);
+}
+
+div {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  min-block-size: 100dvh;
+}
+
+.phone {
+  grid-template:
+    'map' 1fr
+    'list' 50dvh / 100%;
+}
+
+.desktop {
+  grid-template:
+    'summary map' 64px
+    'list map' 1fr / 1fr 1fr;
+}
+
+span {
+  border-radius: var(--radius);
+  background: var(--color-border);
+  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
+}
+
+.map {
+  border-radius: 0;
+}
+
+.list {
+  background:
+    repeating-linear-gradient(
+      transparent 0 160px,
+      var(--color-background) 160px 176px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--color-border) 0 calc(50% - 8px),
+      var(--color-background) calc(50% - 8px) calc(50% + 8px)
+    );
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.8;
+  }
+}

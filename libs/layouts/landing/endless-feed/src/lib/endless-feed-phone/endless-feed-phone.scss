@@ -1,0 +1,70 @@
+@use '../shared';
+
+.extra {
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.feed {
+  min-block-size: var(--frame-height, 100dvh);
+}
+
+.float {
+  position: sticky;
+  inset-block-end: calc(
+    var(--frame-bottom, 0px) + (var(--space) * 3) +
+      var(--frame-safe-bottom, env(safe-area-inset-bottom))
+  );
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--space) * 2);
+  padding-inline: calc(var(--space) * 3);
+  pointer-events: none;
+}
+
+button {
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+}
+
+.up {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.about {
+  position: fixed;
+  inset: auto 0 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  max-block-size: 85dvh;
+  border-radius: calc(var(--radius) * 2) calc(var(--radius) * 2) 0 0;
+  margin: 0;
+  padding: calc(var(--space) * 5) calc(var(--space) * 4)
+    calc((var(--space) * 5) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+  translate: 0 100%;
+  transition:
+    translate var(--motion) ease,
+    display var(--motion) allow-discrete,
+    overlay var(--motion) allow-discrete;
+  pointer-events: auto;
+  &:popover-open {
+    translate: 0 0;
+    @starting-style {
+      translate: 0 100%;
+    }
+  }
+  &::backdrop {
+    background: color-mix(in srgb, var(--color-text) 45%, transparent);
+  }
+}

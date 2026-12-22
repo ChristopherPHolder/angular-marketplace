@@ -1,0 +1,28 @@
+<fieldset>
+  <legend>{{ 'Shop window' | text }}</legend>
+  <label
+    >{{ 'Height of the window' | text }}
+    <select #heroHeight (change)="change({ heroHeight: heroHeight.value })">
+      <option value="medium" [selected]="settings().heroHeight === 'medium'">
+        {{ 'Medium' | text }}
+      </option>
+      <option value="tall" [selected]="settings().heroHeight === 'tall'">
+        {{ 'Tall' | text }}
+      </option>
+      <option value="full" [selected]="settings().heroHeight === 'full'">
+        {{ 'Full' | text }}
+      </option>
+    </select></label
+  >
+  <label
+    >{{ 'Where the extra part goes on large screens' | text }}
+    <select #extra (change)="change({ extra: extra.value })">
+      <option value="beside" [selected]="settings().extra === 'beside'">
+        {{ 'Beside' | text }}
+      </option>
+      <option value="below" [selected]="settings().extra === 'below'">
+        {{ 'Below' | text }}
+      </option>
+    </select></label
+  >
+</fieldset>

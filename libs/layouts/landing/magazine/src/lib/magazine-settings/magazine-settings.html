@@ -1,0 +1,22 @@
+<fieldset>
+  <legend>{{ 'Magazine' | text }}</legend>
+  <label
+    >{{ 'Title above the smaller stories' | text }}
+    <input
+      #extraTitle
+      type="text"
+      [value]="settings().extraTitle"
+      (change)="change({ extraTitle: extraTitle.value })"
+  /></label>
+  <label
+    >{{ 'Side of the cover story' | text }}
+    <select #lead (change)="change({ lead: lead.value })">
+      <option value="start" [selected]="settings().lead === 'start'">
+        {{ 'Start' | text }}
+      </option>
+      <option value="end" [selected]="settings().lead === 'end'">
+        {{ 'End' | text }}
+      </option>
+    </select></label
+  >
+</fieldset>

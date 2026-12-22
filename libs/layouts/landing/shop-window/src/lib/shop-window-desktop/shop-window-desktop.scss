@@ -1,0 +1,71 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  --hero: 68;
+  --measure: 1240px;
+}
+
+:host([data-hero-height='medium']) {
+  --hero: 46;
+}
+
+:host([data-hero-height='full']) {
+  --hero: 100;
+}
+
+.hero {
+  display: grid;
+  block-size: calc(var(--frame-height, 100dvh) * var(--hero) / 100);
+  overflow: hidden;
+}
+
+.counter {
+  position: relative;
+  display: grid;
+  gap: calc(var(--space) * 8);
+  inline-size: calc(100% - (var(--space) * 16));
+  max-inline-size: var(--measure);
+  margin-inline: auto;
+}
+
+.with-aside {
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.main {
+  padding: calc(var(--space) * 10);
+  border-radius: calc(var(--radius) * 2);
+  background: var(--color-surface);
+}
+
+.hero + .counter .main {
+  margin-block-start: calc(var(--space) * -24);
+  box-shadow: var(--shadow);
+}
+
+aside {
+  position: sticky;
+  inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 6));
+  align-self: start;
+  padding-block-start: calc(var(--space) * 8);
+}
+
+.extra {
+  margin-block-start: calc(var(--space) * 16);
+  padding: calc(var(--space) * 16)
+    max(calc(var(--space) * 8), calc((100% - var(--measure)) / 2));
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 7%,
+    var(--color-background)
+  );
+}
+
+footer {
+  padding: calc(var(--space) * 12)
+    max(calc(var(--space) * 8), calc((100% - var(--measure)) / 2));
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>{{ 'Filters beside' | text }}</legend>
+  <label
+    >{{ 'Side of the filters' | text }}
+    <select #side (change)="change({ side: side.value })">
+      <option value="start" [selected]="settings().side === 'start'">
+        {{ 'Start' | text }}
+      </option>
+      <option value="end" [selected]="settings().side === 'end'">
+        {{ 'End' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #filtersOpen
+      type="checkbox"
+      [checked]="settings().filtersOpen"
+      (change)="change({ filtersOpen: filtersOpen.checked })"
+    />
+    {{ 'Start with the filters open' | text }}</label
+  >
+</fieldset>
