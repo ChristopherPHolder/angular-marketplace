@@ -1,4 +1,4 @@
-<div class="cover">
+<div class="cover" [class.plain]="!guides()[0].cover">
   @if (guides()[0].cover; as picture) {
     <core-media-image
       ratio="auto"
@@ -18,10 +18,10 @@
         {{ '{count} min' | text: { count: one.minutes } }}</span
       >
       @if ($first) {
-        <h2>{{ one | guideTitle }}</h2>
+        <h1>{{ one | guideTitle }}</h1>
         <span class="summary">{{ one.summary }}</span>
       } @else {
-        <h3>{{ one | guideTitle }}</h3>
+        <h2>{{ one | guideTitle }}</h2>
       }
     </a>
   }

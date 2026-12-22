@@ -1,18 +1,17 @@
 import { Component, computed, inject } from '@angular/core';
 import { HeroesStore } from '@marketplace/blocks/heroes/data-access';
+import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { MediaImage } from '@marketplace/core/media/ui';
+import { Turns } from '@marketplace/core/motion/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { Icon } from '@marketplace/design-system/icon';
 import { listingTitle } from '@marketplace/entities/listing/model';
 import { ShownSlide } from '../shown-slide';
-import { SliderHeroFade } from '../slider-hero-fade/slider-hero-fade';
 import {
   SliderHeroOptions,
   readSliderHeroOptions,
 } from '../slider-hero-options';
-import { SliderHeroSkeleton } from '../slider-hero-skeleton/slider-hero-skeleton';
-import { SliderHeroSlide } from '../slider-hero-slide/slider-hero-slide';
-import { SliderHeroStackedCards } from '../slider-hero-stacked-cards/slider-hero-stacked-cards';
-import { SliderHeroWithProgress } from '../slider-hero-with-progress/slider-hero-with-progress';
-import { SliderHeroWithThumbnails } from '../slider-hero-with-thumbnails/slider-hero-with-thumbnails';
 
 /**
  * A few things that take turns at the top of a page: what the market wrote, or
@@ -20,26 +19,13 @@ import { SliderHeroWithThumbnails } from '../slider-hero-with-thumbnails/slider-
  */
 @Component({
   selector: 'blocks-slider-hero-widget',
-  imports: [
-    SliderHeroFade,
-    SliderHeroSkeleton,
-    SliderHeroSlide,
-    SliderHeroStackedCards,
-    SliderHeroWithProgress,
-    SliderHeroWithThumbnails,
-  ],
+  imports: [Icon, MarketLink, MediaImage, MoneyPipe, TextPipe, Turns],
   templateUrl: './slider-hero-widget.html',
-  styles: `
-    :host {
-      display: block;
-      container-type: inline-size;
-    }
-  `,
+  styleUrl: './slider-hero-widget.scss',
 })
 export class SliderHeroWidget {
   private readonly widget = injectWidget<SliderHeroOptions>();
   private readonly store = inject(HeroesStore);
-  protected readonly design = this.widget.design ?? 'fade';
   protected readonly options = readSliderHeroOptions(this.widget.options);
   private readonly listingsPage = this.store.listings(() =>
     this.options.slides.length

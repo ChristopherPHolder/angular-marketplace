@@ -1,5 +1,10 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
 .poster {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   border: calc(var(--space) * 1) solid var(--color-text);
   background: var(--color-surface);
   color: var(--color-text);
@@ -43,11 +48,12 @@ core-media-image {
   gap: calc(var(--space) * 4);
   padding: calc(var(--space) * 6);
 }
-h2 {
+h1 {
   margin: 0;
   font: 800 clamp(1.75rem, 1rem + 3cqi, 3.5rem) / 1 var(--font-heading);
   letter-spacing: -0.025em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 .facts {
   display: flex;
@@ -71,13 +77,14 @@ a:focus-visible {
 }
 @container (width >= 40rem) {
   .poster {
-    grid-template: 1fr 1fr / 0.9fr 1fr;
+    min-block-size: max(var(--hero-height, 0px), 0px);
+    grid-template: 1fr auto / minmax(0, 0.9fr) minmax(0, 1fr);
   }
   time {
     grid-row: 1 / 3;
   }
   .day {
-    font-size: clamp(12rem, 32cqi, 24rem);
+    font-size: clamp(11rem, 28cqi, 22rem);
   }
   .picture {
     border: 0;

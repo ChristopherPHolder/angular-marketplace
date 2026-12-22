@@ -1,3 +1,7 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
 .hero {
   position: relative;
   overflow: hidden;
@@ -5,7 +9,7 @@
   background: var(--color-text);
   color: var(--color-background);
   display: grid;
-  min-block-size: clamp(26rem, 50cqi, 40rem);
+  min-block-size: max(var(--hero-height, 0px), clamp(26rem, 50cqi, 40rem));
 }
 a {
   grid-area: 1 / 1;
@@ -39,16 +43,19 @@ core-media-image {
   position: relative;
   display: grid;
   gap: calc(var(--space) * 2);
-  padding: calc(var(--space) * 24)
-    clamp(calc(var(--space) * 5), 5cqi, calc(var(--space) * 14))
+  padding: 0 clamp(calc(var(--space) * 5), 5cqi, calc(var(--space) * 14))
     calc(var(--space) * 20);
+  padding-block-start: calc(var(--space) * 24);
   background: linear-gradient(
     transparent,
     color-mix(in srgb, var(--color-text) 78%, transparent)
+      calc(calc(var(--space) * 24) - var(--space))
   );
   font: 400 1.125rem var(--font-body);
 }
-b {
+h1,
+h2 {
+  margin: 0;
   font: 700 clamp(2rem, 1rem + 4.5cqi, 4.5rem) / 1.05 var(--font-heading);
   letter-spacing: -0.025em;
   text-wrap: balance;

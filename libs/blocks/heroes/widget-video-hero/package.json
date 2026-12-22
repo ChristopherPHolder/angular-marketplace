@@ -4,14 +4,15 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@marketplace/blocks/heroes/data-access": "0.0.1",
-    "@marketplace/blocks/heroes/ui": "0.0.1",
+    "@marketplace/blocks/parts/ui": "0.0.1",
     "@marketplace/core/forms/ui": "0.0.1",
     "@marketplace/core/forms/util": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/media/ui": "0.0.1",
     "@marketplace/core/media/util": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
-    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/design-system/video": "0.0.1"
   },

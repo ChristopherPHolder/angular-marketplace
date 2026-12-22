@@ -15,15 +15,18 @@
         }
       </a>
       <div class="step">
-        <h2>{{ one | listingTitle }}</h2>
-        <p class="price">{{ one.price | money }}</p>
         @if ($first) {
+          <h1>{{ one | listingTitle }}</h1>
+          <p class="price">{{ one.price | money }}</p>
           <a
             dsButton
             size="large"
             [coreMarketLink]="'listing/details/' + one.id"
             >{{ options().label | text }}</a
           >
+        } @else {
+          <h2>{{ one | listingTitle }}</h2>
+          <p class="price">{{ one.price | money }}</p>
         }
       </div>
     </article>

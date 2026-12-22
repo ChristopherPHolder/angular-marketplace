@@ -1,0 +1,35 @@
+<div class="hero">
+  @if (options.video) {
+    <ds-video
+      cover
+      [src]="options.video"
+      [poster]="pictures()[0]?.src"
+      [label]="options.title | text"
+      [playLabel]="'Play' | text"
+      [pauseLabel]="'Pause' | text"
+      ambient
+      ratio="auto"
+    />
+  } @else {
+    @if (pictures()[0]; as picture) {
+      <core-media-image
+        ratio="auto"
+        [picture]="picture"
+        [sizes]="{ phone: '100vw', desktop: '100vw' }"
+        priority
+      />
+    }
+  }
+  <div class="words">
+    <blocks-block-heading
+      [heading]="options.title"
+      [text]="options.text"
+      [level]="1"
+    />
+    @if (options.label && options.link) {
+      <a dsButton variant="secondary" [coreMarketLink]="options.link">{{
+        options.label | text
+      }}</a>
+    }
+  </div>
+</div>

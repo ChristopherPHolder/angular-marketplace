@@ -7,7 +7,6 @@ import {
   HeroesSeed,
   provideHeroesFakes,
 } from '@marketplace/blocks/heroes/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
@@ -55,16 +54,13 @@ describe(ProductHeroWidget, () => {
       .toBeNull();
   });
 
-  it.each(['single', 'trio', 'hotspots', 'exploded-view'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountProductHero({ design });
+  it.each(['single', 'trio'])('says what matters as “%s”', async (design) => {
+    mountProductHero({ design });
 
-      expect(
-        (await screen.findAllByText(listingMother.list(1)[0].title)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText(listingMother.list(1)[0].title)).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -94,7 +90,6 @@ describe(ProductHeroWidget, () => {
         provideWidget(placed),
         provideHeroesFakes(seed),
         provideRouter([{ path: '**', children: [] }]),
-        provideApiClientFake(),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

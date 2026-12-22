@@ -11,13 +11,6 @@ const SCHEMA: FormSchema = {
   fields: [
     { name: 'label', label: 'Text of the button', type: 'text' },
     {
-      name: 'count',
-      label: 'How many in the line-up',
-      type: 'number',
-      min: 3,
-      max: 12,
-    },
-    {
       name: 'whenEmpty',
       label: 'When there is nothing to show',
       type: 'choice',

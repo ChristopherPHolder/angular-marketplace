@@ -1,6 +1,7 @@
 .cover {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--space) * 4);
   overflow: hidden;
   padding: calc(var(--space) * 5);
@@ -8,33 +9,39 @@
   background: var(--color-text);
   color: var(--color-background);
   isolation: isolate;
+  --name: clamp(2.75rem, 15cqi, 12rem);
+  --open: 65cqi;
 }
 .cover::before {
   position: absolute;
   z-index: -1;
   inset: 0;
+  block-size: calc(calc(var(--space) * 5) + var(--name) + var(--open));
   background: linear-gradient(
-    color-mix(in srgb, var(--color-text) 60%, transparent),
-    color-mix(in srgb, var(--color-text) 25%, transparent) 30%,
-    color-mix(in srgb, var(--color-text) 85%, transparent) 75%
+    color-mix(in srgb, var(--color-text) 78%, transparent)
+      calc(calc(var(--space) * 5) + var(--name)),
+    transparent calc(calc(var(--space) * 5) + var(--name) + 20%) 60%,
+    var(--color-text)
   );
   content: '';
 }
 core-media-image {
   position: absolute;
   z-index: -2;
-  inset: 0;
+  inset: 0 0 auto;
+  block-size: calc(calc(var(--space) * 5) + var(--name) + var(--open));
 }
 .masthead {
-  margin: 0 0 28cqi;
+  margin: 0 0 var(--open);
   border-block-end: 1px solid currentcolor;
-  font: 800 clamp(2.75rem, 15cqi, 12rem) / 1 var(--font-heading);
+  font: 800 var(--name) / 1 var(--font-heading);
   letter-spacing: -0.05em;
   text-align: center;
   white-space: nowrap;
 }
 a {
   display: grid;
+  align-content: start;
   gap: calc(var(--space) * 2);
   color: inherit;
   text-decoration: none;
@@ -44,14 +51,14 @@ a {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-h2,
-h3 {
+h1,
+h2 {
   margin: 0;
   font: 700 clamp(1.875rem, 1rem + 4cqi, 4rem) / 1.05 var(--font-heading);
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-h3 {
+h2 {
   font-size: 1.125rem;
   line-height: 1.25;
   letter-spacing: 0;
@@ -70,25 +77,59 @@ a:focus-visible {
   outline-offset: 4px;
 }
 @media (hover: hover) {
-  a:hover :is(h2, h3) {
+  a:hover :is(h1, h2) {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.15em;
   }
 }
+.plain {
+  --open: 8cqi;
+}
 @container (width >= 40rem) {
   .cover {
-    grid-template-columns: 1fr 16rem;
-    column-gap: calc(var(--space) * 16);
-    padding: calc(var(--space) * 6) calc(var(--space) * 10)
-      calc(var(--space) * 10);
+    --open: 0px;
+    min-block-size: max(var(--hero-height, 0px), 0px);
+    grid-template: auto minmax(8cqi, 1fr) / minmax(0, 1fr) 19rem;
+    gap: 0;
+    padding: 0;
+  }
+  .cover::before {
+    block-size: calc(calc(var(--space) * 6) + var(--name));
+    background: linear-gradient(
+      color-mix(in srgb, var(--color-text) 78%, transparent) 80%,
+      transparent
+    );
+  }
+  core-media-image {
+    block-size: 100%;
   }
   .masthead {
     grid-column: 1 / -1;
-    margin-block-end: 10cqi;
+    margin: calc(var(--space) * 6) calc(var(--space) * 10) 0;
+  }
+  a:not(.lead) {
+    grid-column: 2;
+    align-content: end;
+    padding: calc(var(--space) * 4) calc(var(--space) * 6);
+    background: color-mix(in srgb, var(--color-text) 78%, transparent);
+  }
+  .lead + a {
+    border: 0;
   }
   .lead {
     grid-area: 2 / 1 / 7 / 2;
     align-self: end;
+    padding: 0 calc(var(--space) * 10) calc(var(--space) * 10);
+    padding-block-start: calc(var(--space) * 20);
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--color-text) 78%, transparent)
+        calc(calc(var(--space) * 20) - var(--space))
+    );
+  }
+  .lead:focus-visible,
+  a:not(.lead):focus-visible {
+    outline-offset: -4px;
   }
 }

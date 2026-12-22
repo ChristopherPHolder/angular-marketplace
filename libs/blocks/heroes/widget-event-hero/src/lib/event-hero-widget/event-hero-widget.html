@@ -5,17 +5,45 @@
       [level]="3"
     />
   } @else {
-    @switch (design) {
-      @case ('line-up') {
-        <blocks-event-hero-line-up [options]="options" [events]="coming()" />
-      }
-      @case ('poster') {
-        <blocks-event-hero-poster [options]="options" [events]="coming()" />
-      }
-      @default {
-        <blocks-event-hero-countdown [options]="options" [events]="coming()" />
-      }
-    }
+    @let one = coming()[0];
+    <a class="poster" [coreMarketLink]="'discovery/guides/guide/' + one.id">
+      <time [attr.datetime]="one.startsAt">
+        <span class="weekday">{{
+          one.startsAt | heroesDay: { weekday: 'long' }
+        }}</span>
+        <span class="day">{{
+          one.startsAt | heroesDay: { day: 'numeric' }
+        }}</span>
+        <span class="month">{{
+          one.startsAt | heroesDay: { month: 'long', year: 'numeric' }
+        }}</span>
+      </time>
+      <span class="picture">
+        @if (one.cover; as picture) {
+          <core-media-image
+            ratio="auto"
+            [picture]="picture"
+            [sizes]="{ phone: '100vw', desktop: '45vw' }"
+          />
+        }
+      </span>
+      <div class="words">
+        <h1>{{ one | guideTitle }}</h1>
+        <span class="facts"
+          >{{
+            one.startsAt | heroesDay: { hour: 'numeric', minute: '2-digit' }
+          }}
+          @if (one.place) {
+            <span class="place"
+              ><ds-icon name="map-pin" /> {{ one.place }}</span
+            >
+          }
+        </span>
+        <span class="more"
+          >{{ options.label | text }} <ds-icon name="arrow-right"
+        /></span>
+      </div>
+    </a>
   }
 } @else if (guides.error()) {
   <core-error-message

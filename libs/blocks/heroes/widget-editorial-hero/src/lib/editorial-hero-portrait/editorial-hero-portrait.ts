@@ -30,7 +30,7 @@ import { GuideTitlePipe } from '@marketplace/entities/guide/ui';
           >{{ one.topic | text }} ·
           {{ '{count} min' | text: { count: one.minutes } }}</span
         >
-        <h2>{{ one | guideTitle }}</h2>
+        <h1>{{ one | guideTitle }}</h1>
         <p class="start">{{ one.sections[0]?.text || one.summary }}</p>
         <a
           dsLink

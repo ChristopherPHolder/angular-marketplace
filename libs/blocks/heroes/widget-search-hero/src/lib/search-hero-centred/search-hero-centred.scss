@@ -36,31 +36,35 @@ li {
 core-media-image {
   block-size: 100%;
 }
-@container (width < 40rem) {
-  ul {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: calc(var(--space) * 2);
-    margin: calc(var(--space) * -4) calc(var(--space) * -3) 0;
-  }
-  li {
-    aspect-ratio: 1;
-  }
-  li:nth-child(n + 4) {
-    display: none;
-  }
-  li:nth-child(2) {
-    margin-block-start: calc(var(--space) * 6);
-  }
+ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--space) * 2);
+  inline-size: min(100% + calc(var(--space) * 6), 34rem);
+  margin: calc(var(--space) * -4) auto 0;
+  justify-self: center;
 }
-@container (width >= 40rem) {
+li {
+  aspect-ratio: 1;
+}
+li:nth-child(n + 4) {
+  display: none;
+}
+li:nth-child(2) {
+  margin-block-start: calc(var(--space) * 6);
+}
+@container (width >= 62rem) {
   .hero {
-    min-block-size: clamp(26rem, 45cqi, 36rem);
+    min-block-size: max(var(--hero-height, 0px), clamp(26rem, 45cqi, 36rem));
   }
-  li {
+  ul {
+    display: contents;
+  }
+  li:nth-child(n) {
     position: absolute;
+    display: block;
     inline-size: 14cqi;
-    aspect-ratio: 1;
+    margin: 0;
   }
   li:nth-child(1) {
     inset: 8% auto auto 3%;
@@ -78,6 +82,8 @@ core-media-image {
     inset: 42% -3% auto auto;
     rotate: -5deg;
   }
+}
+@container (width >= 78rem) {
   li:nth-child(5) {
     inset: auto auto -9% 13%;
     rotate: -4deg;
@@ -87,9 +93,8 @@ core-media-image {
     rotate: 8deg;
   }
 }
-@container (width >= 40rem) and (width < 62rem) {
-  li:nth-child(5),
-  li:nth-child(6) {
+@container (width >= 62rem) and (width < 78rem) {
+  li:nth-child(n + 5) {
     display: none;
   }
 }

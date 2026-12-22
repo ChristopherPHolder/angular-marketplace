@@ -7,11 +7,12 @@
     (areaChange)="area.set($event)"
   />
   <div class="words">
-    <blocks-heroes-heading
+    <blocks-block-heading
       [heading]="options().title"
       [text]="options().text"
+      [level]="1"
     />
-    <blocks-heroes-search [placeholder]="options().placeholder" />
+    <blocks-block-search [placeholder]="options().placeholder" />
   </div>
   @if (chosen(); as listing) {
     <a class="chosen" [coreMarketLink]="'listing/details/' + listing.id">
