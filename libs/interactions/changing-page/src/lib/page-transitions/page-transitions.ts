@@ -29,8 +29,7 @@ export function withPageTransitions(): ViewTransitionsFeature {
   });
 }
 
-/** Use `withPageTransitions()`. This stays until the app does. */
-export function playPageTransition({ transition }: ViewTransitionInfo): void {
+function playPageTransition({ transition }: ViewTransitionInfo): void {
   const { defaultView: view, documentElement: root } = inject(DOCUMENT);
   const choice = inject(Interactions).choice(changingPage);
   const navigation = inject(Router).currentNavigation();

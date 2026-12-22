@@ -103,6 +103,39 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
+    type: 'dimensions',
+    load: {
+      display: () =>
+        import('@marketplace/fields/dimensions').then(
+          (m) => m.DimensionsDisplay,
+        ),
+      'card-label': () =>
+        import('@marketplace/fields/dimensions').then(
+          (m) => m.DimensionsCardLabel,
+        ),
+      filter: () =>
+        import('@marketplace/fields/dimensions').then(
+          (m) => m.DimensionsFilter,
+        ),
+      'form-input': () =>
+        import('@marketplace/fields/dimensions').then(
+          (m) => m.DimensionsFormInput,
+        ),
+      'comparison-cell': () =>
+        import('@marketplace/fields/dimensions').then(
+          (m) => m.DimensionsComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/dimensions').then(
+          (m) => m.DimensionsTableCell,
+        ),
+      settings: () =>
+        import('@marketplace/fields/dimensions').then(
+          (m) => m.DimensionsSettings,
+        ),
+    },
+  },
+  {
     type: 'weight',
     load: {
       display: () =>
@@ -982,6 +1015,33 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
+    type: 'age-range',
+    load: {
+      display: () =>
+        import('@marketplace/fields/age-range').then((m) => m.AgeRangeDisplay),
+      'card-label': () =>
+        import('@marketplace/fields/age-range').then(
+          (m) => m.AgeRangeCardLabel,
+        ),
+      filter: () =>
+        import('@marketplace/fields/age-range').then((m) => m.AgeRangeFilter),
+      'form-input': () =>
+        import('@marketplace/fields/age-range').then(
+          (m) => m.AgeRangeFormInput,
+        ),
+      'comparison-cell': () =>
+        import('@marketplace/fields/age-range').then(
+          (m) => m.AgeRangeComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/age-range').then(
+          (m) => m.AgeRangeTableCell,
+        ),
+      settings: () =>
+        import('@marketplace/fields/age-range').then((m) => m.AgeRangeSettings),
+    },
+  },
+  {
     type: 'energy-class',
     load: {
       display: () =>
@@ -1011,6 +1071,72 @@ export const fields: readonly FieldDefinition[] = [
       settings: () =>
         import('@marketplace/fields/energy-class').then(
           (m) => m.EnergyClassSettings,
+        ),
+    },
+  },
+  {
+    type: 'material-mix',
+    load: {
+      display: () =>
+        import('@marketplace/fields/material-mix').then(
+          (m) => m.MaterialMixDisplay,
+        ),
+      'card-label': () =>
+        import('@marketplace/fields/material-mix').then(
+          (m) => m.MaterialMixCardLabel,
+        ),
+      filter: () =>
+        import('@marketplace/fields/material-mix').then(
+          (m) => m.MaterialMixFilter,
+        ),
+      'form-input': () =>
+        import('@marketplace/fields/material-mix').then(
+          (m) => m.MaterialMixFormInput,
+        ),
+      'comparison-cell': () =>
+        import('@marketplace/fields/material-mix').then(
+          (m) => m.MaterialMixComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/material-mix').then(
+          (m) => m.MaterialMixTableCell,
+        ),
+      settings: () =>
+        import('@marketplace/fields/material-mix').then(
+          (m) => m.MaterialMixSettings,
+        ),
+    },
+  },
+  {
+    type: 'nutrition-table',
+    load: {
+      display: () =>
+        import('@marketplace/fields/nutrition-table').then(
+          (m) => m.NutritionTableDisplay,
+        ),
+      'card-label': () =>
+        import('@marketplace/fields/nutrition-table').then(
+          (m) => m.NutritionTableCardLabel,
+        ),
+      filter: () =>
+        import('@marketplace/fields/nutrition-table').then(
+          (m) => m.NutritionTableFilter,
+        ),
+      'form-input': () =>
+        import('@marketplace/fields/nutrition-table').then(
+          (m) => m.NutritionTableFormInput,
+        ),
+      'comparison-cell': () =>
+        import('@marketplace/fields/nutrition-table').then(
+          (m) => m.NutritionTableComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/nutrition-table').then(
+          (m) => m.NutritionTableTableCell,
+        ),
+      settings: () =>
+        import('@marketplace/fields/nutrition-table').then(
+          (m) => m.NutritionTableSettings,
         ),
     },
   },
@@ -1136,6 +1262,39 @@ export const fields: readonly FieldDefinition[] = [
       settings: () =>
         import('@marketplace/fields/recurring-price').then(
           (m) => m.RecurringPriceSettings,
+        ),
+    },
+  },
+  {
+    type: 'coordinates',
+    load: {
+      display: () =>
+        import('@marketplace/fields/coordinates').then(
+          (m) => m.CoordinatesDisplay,
+        ),
+      'card-label': () =>
+        import('@marketplace/fields/coordinates').then(
+          (m) => m.CoordinatesCardLabel,
+        ),
+      filter: () =>
+        import('@marketplace/fields/coordinates').then(
+          (m) => m.CoordinatesFilter,
+        ),
+      'form-input': () =>
+        import('@marketplace/fields/coordinates').then(
+          (m) => m.CoordinatesFormInput,
+        ),
+      'comparison-cell': () =>
+        import('@marketplace/fields/coordinates').then(
+          (m) => m.CoordinatesComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/coordinates').then(
+          (m) => m.CoordinatesTableCell,
+        ),
+      settings: () =>
+        import('@marketplace/fields/coordinates').then(
+          (m) => m.CoordinatesSettings,
         ),
     },
   },

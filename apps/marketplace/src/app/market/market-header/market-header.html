@@ -20,7 +20,11 @@
     <ds-icon name="search" [size]="22" />
   </a>
   @for (tool of tools(); track tool.widget) {
-    <core-widget-host [placement]="tool" />
+    @if (tool.widget === bag) {
+      <core-widget-host interactionBagTarget [placement]="tool" />
+    } @else {
+      <core-widget-host [placement]="tool" />
+    }
   }
   <mkt-account-menu />
 </div>

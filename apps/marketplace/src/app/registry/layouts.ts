@@ -122,6 +122,124 @@ export const layouts: readonly LayoutDefinition[] = [
     load: () => import('./layouts/results/table').then((m) => m.Table),
   },
   {
+    kind: 'details',
+    name: 'two-columns',
+    load: () =>
+      import('./layouts/details/two-columns').then((m) => m.TwoColumns),
+  },
+  {
+    kind: 'details',
+    name: 'gallery-first',
+    load: () =>
+      import('./layouts/details/gallery-first').then((m) => m.GalleryFirst),
+  },
+  {
+    kind: 'details',
+    name: 'sticky-summary',
+    load: () =>
+      import('./layouts/details/sticky-summary').then((m) => m.StickySummary),
+  },
+  {
+    kind: 'details',
+    name: 'long-story',
+    load: () => import('./layouts/details/long-story').then((m) => m.LongStory),
+  },
+  {
+    kind: 'details',
+    name: 'tabs',
+    load: () => import('./layouts/details/tabs').then((m) => m.Tabs),
+  },
+  {
+    kind: 'details',
+    name: 'split-screen',
+    load: () =>
+      import('./layouts/details/split-screen').then((m) => m.SplitScreen),
+  },
+  {
+    kind: 'details',
+    name: 'compact',
+    load: () => import('./layouts/details/compact').then((m) => m.Compact),
+  },
+  {
+    kind: 'checkout',
+    name: 'one-page',
+    load: () => import('./layouts/checkout/one-page').then((m) => m.OnePage),
+  },
+  {
+    kind: 'checkout',
+    name: 'steps',
+    load: () => import('./layouts/checkout/steps').then((m) => m.Steps),
+  },
+  {
+    kind: 'checkout',
+    name: 'accordion',
+    load: () => import('./layouts/checkout/accordion').then((m) => m.Accordion),
+  },
+  {
+    kind: 'checkout',
+    name: 'side-sheet',
+    load: () =>
+      import('./layouts/checkout/side-sheet').then((m) => m.SideSheet),
+  },
+  {
+    kind: 'checkout',
+    name: 'conversation',
+    load: () =>
+      import('./layouts/checkout/conversation').then((m) => m.Conversation),
+  },
+  {
+    kind: 'workspace',
+    name: 'list-and-detail',
+    load: () =>
+      import('./layouts/workspace/list-and-detail').then(
+        (m) => m.ListAndDetail,
+      ),
+  },
+  {
+    kind: 'workspace',
+    name: 'dashboard-grid',
+    load: () =>
+      import('./layouts/workspace/dashboard-grid').then((m) => m.DashboardGrid),
+  },
+  {
+    kind: 'workspace',
+    name: 'board',
+    load: () => import('./layouts/workspace/board').then((m) => m.Board),
+  },
+  {
+    kind: 'workspace',
+    name: 'table',
+    load: () => import('./layouts/workspace/table').then((m) => m.Table),
+  },
+  {
+    kind: 'workspace',
+    name: 'form-with-preview',
+    load: () =>
+      import('./layouts/workspace/form-with-preview').then(
+        (m) => m.FormWithPreview,
+      ),
+  },
+  {
+    kind: 'personal',
+    name: 'side-menu',
+    load: () => import('./layouts/personal/side-menu').then((m) => m.SideMenu),
+  },
+  {
+    kind: 'personal',
+    name: 'tiles',
+    load: () => import('./layouts/personal/tiles').then((m) => m.Tiles),
+  },
+  {
+    kind: 'personal',
+    name: 'tabs',
+    load: () => import('./layouts/personal/tabs').then((m) => m.Tabs),
+  },
+  {
+    kind: 'personal',
+    name: 'timeline',
+    load: () => import('./layouts/personal/timeline').then((m) => m.Timeline),
+  },
+  {
     kind: 'arrangement',
     name: 'stack',
     load: () => import('./layouts/arrangement/stack').then((m) => m.Stack),
@@ -203,5 +321,21 @@ export const layouts: readonly LayoutDefinition[] = [
       import('./layouts/arrangement/resizable-panes').then(
         (m) => m.ResizablePanes,
       ),
+  },
+  {
+    kind: 'arrangement',
+    name: 'drawer',
+    load: () => import('./layouts/arrangement/drawer').then((m) => m.Drawer),
+  },
+  {
+    kind: 'arrangement',
+    name: 'pop-up',
+    load: () => import('./layouts/arrangement/pop-up').then((m) => m.PopUp),
+  },
+  {
+    kind: 'arrangement',
+    name: 'sticky-bar',
+    load: () =>
+      import('./layouts/arrangement/sticky-bar').then((m) => m.StickyBar),
   },
 ];

@@ -12,7 +12,6 @@ import {
   provideRouter,
   withComponentInputBinding,
   withInMemoryScrolling,
-  withViewTransitions,
 } from '@angular/router';
 import { provideActions } from '@marketplace/core/actions/data-access';
 import { provideApi } from '@marketplace/core/api/data-access';
@@ -30,7 +29,7 @@ import { provideBrowserStorage } from '@marketplace/core/storage/data-access';
 import { provideTheming } from '@marketplace/core/theming/data-access';
 import { provideTracking } from '@marketplace/core/tracking/data-access';
 import { provideWidgets } from '@marketplace/core/widgets/data-access';
-import { playPageTransition } from '@marketplace/interactions/changing-page';
+import { withPageTransitions } from '@marketplace/interactions/changing-page';
 import { appRoutes } from './app.routes';
 import { ApiTextSource } from './backend/api-text-source';
 import { sendMarket } from './backend/market-header';
@@ -51,10 +50,7 @@ export const appConfig: ApplicationConfig = {
         scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled',
       }),
-      withViewTransitions({
-        skipInitialTransition: true,
-        onViewTransitionCreated: playPageTransition,
-      }),
+      withPageTransitions(),
     ),
 
     // Before `provideApi()`, which adds its own to these and has the last word.
