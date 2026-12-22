@@ -68,6 +68,7 @@ type Slots = PageConfiguration['slots'];
 interface BlocksOptions {
   readonly slots: Slots;
   readonly isGone?: boolean;
+  readonly hasForm?: boolean;
   readonly listingType?: string;
 }
 
@@ -114,6 +115,17 @@ describe(PageLayout, () => {
 
     await expect.poll(() => read('main')).toBe('Comet About it');
     expect(read('page')).toBe('Comet About it Facts');
+  });
+
+  it('can end with something of its own, after what the market chose', async () => {
+    mountBlocks({
+      slots: { main: [{ arrange: 'tabs', widgets: [PRICE] }] },
+      hasForm: true,
+    });
+
+    await expect
+      .poll(() => read('main'))
+      .toBe('Comet [What it costs: demo:1 price] Buy it');
   });
 
   it('shows nothing else when there is nothing to have a page about', async () => {
@@ -313,13 +325,19 @@ describe(PageLayout, () => {
     };
   }
 
-  function mountBlocks({ slots, isGone = false, listingType }: BlocksOptions) {
+  function mountBlocks({
+    slots,
+    isGone = false,
+    hasForm = false,
+    listingType,
+  }: BlocksOptions) {
     TestBed.configureTestingModule({
       providers: providePage(slots, 'workspace/two-columns'),
     });
     TestBed.createComponent(BlocksPage, {
       bindings: [
         inputBinding('isGone', () => isGone),
+        inputBinding('hasForm', () => hasForm),
         inputBinding('listingType', () => listingType),
       ],
     });
@@ -412,6 +430,9 @@ class TicketPage {}
     <ng-template coreSlot="summary">Comet </ng-template>
     <ng-template coreSlot="main" use="default">About it </ng-template>
     <ng-template coreSlot="detail" use="default">Facts</ng-template>
+    @if (hasForm()) {
+      <ng-template coreSlot="main" use="last">Buy it</ng-template>
+    }
     @if (isGone()) {
       <ng-template coreSlot="main" use="alone">Gone</ng-template>
     }
@@ -419,6 +440,7 @@ class TicketPage {}
 })
 class BlocksPage {
   readonly isGone = input(false);
+  readonly hasForm = input(false);
   readonly listingType = input<string>();
 }
 

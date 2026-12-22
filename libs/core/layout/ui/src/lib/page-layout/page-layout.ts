@@ -152,27 +152,33 @@ export class PageLayout {
           }))
           .filter(({ widgets }) => widgets.length)
           .map((section) => ({ ...section, only: onlyOf(section.widgets) }));
+        const mine = brought.filter(
+          (slot) =>
+            slot.name === name &&
+            (slot.use !== 'default' ||
+              sections.every(({ plan }) => plan.isOfTheListing)),
+        );
         return {
           name,
           sections,
-          fixed: brought.filter(
-            (slot) =>
-              slot.name === name &&
-              (slot.use !== 'default' ||
-                sections.every(({ plan }) => plan.isOfTheListing)),
-          ),
+          fixed: mine.filter(({ use }) => use !== 'last'),
+          last: mine.filter(({ use }) => use === 'last'),
         };
       })
-      .filter(({ fixed, sections }) => fixed.length || sections.length)
-      .map((slot) => ({
-        ...slot,
-        // What the code itself brings is there on every screen.
-        only: slot.fixed.length ? undefined : onlyOf(slot.sections),
-        isSingle:
-          slot.fixed.length +
-            slot.sections.flatMap(({ widgets }) => widgets).length ===
-          1,
-      }));
+      .filter(
+        ({ fixed, last, sections }) =>
+          fixed.length || last.length || sections.length,
+      )
+      .map((slot) => {
+        const own = slot.fixed.length + slot.last.length;
+        const widgets = slot.sections.flatMap((section) => section.widgets);
+        return {
+          ...slot,
+          // What the code itself brings is there on every screen.
+          only: own ? undefined : onlyOf(slot.sections),
+          isSingle: own + widgets.length === 1,
+        };
+      });
   });
 
   protected readonly inputs = computed(() => ({
