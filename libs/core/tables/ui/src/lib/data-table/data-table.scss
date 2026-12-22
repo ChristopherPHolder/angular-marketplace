@@ -74,6 +74,7 @@ button {
   label {
     display: grid;
     place-items: center;
+    min-inline-size: 44px;
     min-block-size: 44px;
   }
 
