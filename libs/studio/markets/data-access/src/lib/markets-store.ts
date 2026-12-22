@@ -6,6 +6,7 @@ import {
   inject,
   resource,
   signal,
+  untracked,
 } from '@angular/core';
 import { ApiClient, Page } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
@@ -76,7 +77,7 @@ export class MarketsStore {
    * its page can't be shown without. Call it where `inject()` works.
    */
   previewPages(): Signal<readonly PreviewPage[]> {
-    const listing = this.example('listings');
+    const listing = this.example(() => 'listings');
     return computed(() => [
       { label: 'Home', path: '' },
       { label: 'Search', path: 'search/results' },
@@ -87,14 +88,20 @@ export class MarketsStore {
   }
 
   /** The id of any one of these, such as `listings`, to have something to show. */
-  example(things: string): Signal<string | undefined> {
-    const path = `markets/${this.market.configuration().market}/${things}`;
+  example(things: () => string | undefined): Signal<string | undefined> {
+    const path = () => {
+      const asked = things();
+      const { market } = this.market.configuration();
+      return asked && `markets/${market}/${asked}`;
+    };
     const page = resource({
-      id: `studio:example:${path}`,
-      loader: () => this.api.get<Page<{ id: string }>>(path, { pageSize: 1 }),
+      id: `studio:example:${untracked(path)}`,
+      params: path,
+      loader: ({ params }) =>
+        this.api.get<Page<{ id: string }>>(params, { pageSize: 1 }),
     });
     return computed(() =>
-      page.hasValue() ? page.value().items[0]?.id : undefined,
+      page.hasValue() ? page.value()?.items[0]?.id : undefined,
     );
   }
 
