@@ -1,0 +1,79 @@
+import { Component, computed, input, model } from '@angular/core';
+import {
+  ChoicePipe,
+  DatePipe,
+  TextPipe,
+} from '@marketplace/core/localization/ui';
+import { SortedBy } from '@marketplace/core/tables/ui';
+import {
+  NOTHING_SELECTED,
+  Selection,
+  selectionState,
+  toggle,
+  toggleAll,
+} from '@marketplace/core/tables/util';
+import { Checkbox } from '@marketplace/design-system/checkbox';
+import {
+  SortHeader,
+  Table,
+  TableContainer,
+} from '@marketplace/design-system/table';
+import {
+  NOTIFICATION_TONE_OPTIONS,
+  Notification,
+} from '@marketplace/entities/notification/model';
+import {
+  NotificationLabel,
+  NotificationTitlePipe,
+} from '@marketplace/entities/notification/ui';
+import { SavedSearchesPageItem } from '../saved-searches-page-item/saved-searches-page-item';
+
+/** One row for each. Where there is little room, every row becomes a card. */
+@Component({
+  selector: 'search-saved-searches-page-table',
+  imports: [
+    Checkbox,
+    ChoicePipe,
+    DatePipe,
+    NotificationLabel,
+    NotificationTitlePipe,
+    SavedSearchesPageItem,
+    SortHeader,
+    SortedBy,
+    Table,
+    TableContainer,
+    TextPipe,
+  ],
+  templateUrl: './saved-searches-page-table.html',
+  styles: `
+    :host {
+      display: block;
+    }
+    th[scope='row'] {
+      font-weight: inherit;
+    }
+    ds-checkbox {
+      display: inline-flex;
+    }
+  `,
+})
+export class SavedSearchesPageTable {
+  readonly items = input.required<readonly Notification[]>();
+  /** Lowest first, or highest first with `-` before the name. */
+  readonly sort = model('');
+  protected readonly toneOptions = NOTIFICATION_TONE_OPTIONS;
+  readonly chosen = model<Selection>(NOTHING_SELECTED);
+
+  private readonly ids = computed(() => this.items().map(({ id }) => id));
+  protected readonly state = computed(() =>
+    selectionState(this.chosen(), this.ids()),
+  );
+
+  protected choose(id: string): void {
+    this.chosen.update((chosen) => toggle(chosen, id));
+  }
+
+  protected chooseAll(): void {
+    this.chosen.update((chosen) => toggleAll(chosen, this.ids()));
+  }
+}
