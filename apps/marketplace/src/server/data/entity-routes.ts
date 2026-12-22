@@ -12,6 +12,7 @@ import {
 import { HttpError } from '../http/http-error';
 import { OpenMarket } from '../markets/open-market';
 import { Visitor } from '../session/visitor';
+import { countListings } from './category-tree';
 import { EntityAccess, Item, Lookup } from './entity-access';
 import { ENTITY_RULES, KIND_BY_PLURAL } from './entity-rules';
 import { MarketData } from './market-data';
@@ -70,11 +71,11 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
       },
     },
     async (request): Promise<Page<Item>> => {
-      const { kind, access, data, facts } = open(request);
+      const { kind, access, data, facts, show } = open(request);
       access.checkRead();
       if (request.query['ids'] !== undefined) {
         const ids = request.query['ids'].split(',').slice(0, IDS_AT_ONCE);
-        const items = await showAll(access, await data.find(kind, ids));
+        const items = await show(await data.find(kind, ids));
         const { length } = items;
         return { items, total: length, page: 1, pageSize: length };
       }
@@ -88,7 +89,7 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
       const visible = await filterAsync(all, (item) => access.canSee(item));
       const start = (page - 1) * pageSize;
       return {
-        items: await showAll(access, visible.slice(start, start + pageSize)),
+        items: await show(visible.slice(start, start + pageSize)),
         total: visible.length,
         page,
         pageSize,
@@ -100,11 +101,11 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
     '/:entities/:id',
     { schema: { params: itemParams, response: { 200: anyItem } } },
     async (request) => {
-      const { kind, access, data } = open(request);
+      const { kind, access, data, show } = open(request);
       access.checkRead();
-      return access.show(
-        await visibleItem(data, kind, request.params.id, access),
-      );
+      const item = await visibleItem(data, kind, request.params.id, access);
+      const [shown] = await show([item]);
+      return shown;
     },
   );
 
@@ -173,9 +174,25 @@ function open({ params, visitor, market }: Asked) {
   const kind = KIND_BY_PLURAL.get(params.entities);
   if (!kind) throw new HttpError(404, "This doesn't exist");
   const { data, configuration } = market;
-  const access = new EntityAccess(ENTITY_RULES[kind], visitor, lookUp(data));
+  const accessTo = (what: string) =>
+    new EntityAccess(ENTITY_RULES[what], visitor, lookUp(data));
+  const access = accessTo(kind);
   const facts = { language: configuration.language };
-  return { kind, access, visitor, market, data, facts };
+  const show = async (items: readonly Item[]) => {
+    const shown = await showAll(access, items);
+    if (kind !== 'category') return shown;
+    const [categories, listings] = await Promise.all([
+      data.all('category'),
+      data.all('listing'),
+    ]);
+    const forSale = accessTo('listing');
+    return countListings(
+      shown,
+      categories,
+      await filterAsync(listings, (listing) => forSale.canSee(listing)),
+    );
+  };
+  return { kind, access, visitor, market, data, facts, show };
 }
 
 /** Remembers during one request: a list often asks for the same listing. */

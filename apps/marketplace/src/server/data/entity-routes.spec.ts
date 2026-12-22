@@ -246,6 +246,24 @@ describe('entityRoutes', () => {
     expect(await idsNow()).toEqual(['demo:1', 'feed:1']);
   });
 
+  it('finds in a category what is in the ones below it, and says how much', async () => {
+    const visible = { status: 'visible', marketId: 'demo:1' };
+    const shoesNow = { ...visible, id: 'demo:1', name: 'Shoes', listings: 180 };
+    const boots = { ...visible, id: 'demo:2', parentId: 'demo:1' };
+    const pair = { ...sneaker, categoryId: 'demo:2' };
+    const client = (
+      await setup({ category: [shoesNow, boots], listing: [pair] })
+    ).visitor();
+
+    const found = await client.get(
+      `${MARKET}/listings?filter.categoryId=demo:1`,
+    );
+    const shoes = await client.get(`${MARKET}/categories/demo:1`);
+
+    expect(found.json().items).toMatchObject([{ id: sneaker.id }]);
+    expect(shoes.json()).toMatchObject({ name: 'Shoes', listings: 1 });
+  });
+
   it('takes each category from the system it belongs to', async () => {
     const category = (id: string, type: string) => ({
       ...{ id, name: type, path: `all-${type}`, types: [type] },
