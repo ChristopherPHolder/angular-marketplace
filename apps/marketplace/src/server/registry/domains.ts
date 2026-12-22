@@ -2147,7 +2147,7 @@ export const domains: readonly Domain[] = [
     view: 'studio.widget-library.view',
     manage: 'studio.widget-library.manage',
     isAlwaysOn: true,
-    uses: [],
+    uses: ['studio/markets'],
     pages: ['widgets', 'widget-options'],
   },
   {
@@ -2228,7 +2228,7 @@ export const domains: readonly Domain[] = [
     view: 'studio.experiments.view',
     manage: 'studio.experiments.manage',
     isAlwaysOn: true,
-    uses: ['studio/audience-rules'],
+    uses: ['studio/audience-rules', 'studio/markets'],
     pages: ['experiments', 'experiment', 'feature-flags'],
   },
   {

@@ -2620,6 +2620,12 @@
       "@marketplace/sources/support-tool/conversation": [
         "./libs/sources/support-tool/conversation/src/index.ts"
       ],
+      "@marketplace/studio/markets/data-access": [
+        "./libs/studio/markets/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/markets/testing": [
+        "./libs/studio/markets/testing/src/index.ts"
+      ],
       "@marketplace/toolkit/collections": [
         "./libs/toolkit/collections/src/index.ts"
       ],
