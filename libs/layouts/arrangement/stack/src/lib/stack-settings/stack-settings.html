@@ -1,0 +1,43 @@
+<fieldset>
+  <legend>{{ 'Stack' | text }}</legend>
+  <label>
+    {{ 'Distance between widgets' | text }}
+    <select #gap [value]="settings().gap" (change)="change('gap', gap.value)">
+      <option value="none">{{ 'None' | text }}</option>
+      <option value="small">{{ 'Small' | text }}</option>
+      <option value="medium">{{ 'Medium' | text }}</option>
+      <option value="large">{{ 'Large' | text }}</option>
+    </select>
+  </label>
+  <label class="check">
+    <input
+      #dividers
+      type="checkbox"
+      [checked]="settings().dividers"
+      (change)="change('dividers', dividers.checked)"
+    />
+    {{ 'Lines between widgets' | text }}
+  </label>
+  <label>
+    {{ 'Width on a desktop' | text }}
+    <select
+      #width
+      [value]="settings().width"
+      (change)="change('width', width.value)"
+    >
+      <option value="full">{{ 'Full width' | text }}</option>
+      <option value="reading">{{ 'Comfortable to read' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Widgets a phone shows before "Show more" (0 shows all)' | text }}
+    <input
+      #foldAfter
+      type="number"
+      min="0"
+      max="20"
+      [value]="settings().foldAfter"
+      (change)="change('foldAfter', foldAfter.valueAsNumber)"
+    />
+  </label>
+</fieldset>

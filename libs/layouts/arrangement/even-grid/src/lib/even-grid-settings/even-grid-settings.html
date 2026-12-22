@@ -1,0 +1,54 @@
+<fieldset>
+  <legend>{{ 'Even grid' | text }}</legend>
+  <label>
+    {{ 'Distance between widgets' | text }}
+    <select #gap [value]="settings().gap" (change)="change('gap', gap.value)">
+      <option value="none">{{ 'None' | text }}</option>
+      <option value="small">{{ 'Small' | text }}</option>
+      <option value="medium">{{ 'Medium' | text }}</option>
+      <option value="large">{{ 'Large' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Smallest width of a widget on a desktop, in pixels' | text }}
+    <input
+      #minWidth
+      type="number"
+      min="120"
+      max="600"
+      [value]="settings().minWidth"
+      (change)="change('minWidth', minWidth.valueAsNumber)"
+    />
+  </label>
+  <label>
+    {{ 'Most columns on a desktop' | text }}
+    <input
+      #maxColumns
+      type="number"
+      min="1"
+      max="8"
+      [value]="settings().maxColumns"
+      (change)="change('maxColumns', maxColumns.valueAsNumber)"
+    />
+  </label>
+  <label>
+    {{ 'Columns on a phone' | text }}
+    <input
+      #phoneColumns
+      type="number"
+      min="1"
+      max="3"
+      [value]="settings().phoneColumns"
+      (change)="change('phoneColumns', phoneColumns.valueAsNumber)"
+    />
+  </label>
+  <label class="check">
+    <input
+      #sameHeight
+      type="checkbox"
+      [checked]="settings().sameHeight"
+      (change)="change('sameHeight', sameHeight.checked)"
+    />
+    {{ 'Same height for every widget in a row' | text }}
+  </label>
+</fieldset>
