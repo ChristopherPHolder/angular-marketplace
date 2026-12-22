@@ -29,6 +29,8 @@ export class BulkActions<Value extends string = string> {
   /** How many are chosen. */
   readonly count = input.required<number>();
   readonly steps = input<readonly BulkStep<Value>[]>([]);
+  /** Not for what nobody may delete, such as an order. */
+  readonly canRemove = input(true);
   readonly busy = input(false, { transform: booleanAttribute });
   readonly moved = output<Value>();
   readonly removed = output();

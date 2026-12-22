@@ -1,0 +1,54 @@
+<form
+  [interactionApplyingFilters]="filters()"
+  #draft="interactionApplyingFilters"
+  (applied)="filtersChange.emit($event)"
+>
+  @for (field of shown(); track field.name) {
+    @let chosen = draft.draft()[field.name] ?? '';
+    @switch (field.look) {
+      @case ('buttons') {
+        <ds-segmented-control
+          [label]="field.label | text"
+          [value]="chosen"
+          (valueChange)="draft.change(choice(field.name, $event))"
+        >
+          <ds-segmented-option value="">{{ 'All' | text }}</ds-segmented-option>
+          @for (option of field.options; track option.value) {
+            <ds-segmented-option [value]="option.value">{{
+              option.label | text
+            }}</ds-segmented-option>
+          }
+        </ds-segmented-control>
+      }
+      @case ('dropdown') {
+        <select
+          dsSelect
+          [attr.aria-label]="field.label | text"
+          [value]="chosen"
+          (valueChange)="draft.change(choice(field.name, $event))"
+        >
+          <option value="">
+            {{ '{name}: any' | text: { name: field.label | text } }}
+          </option>
+          @for (option of field.options; track option.value) {
+            <option [value]="option.value">{{ option.label | text }}</option>
+          }
+        </select>
+      }
+      @default {
+        <core-range-filter
+          [label]="field.label"
+          [type]="field.range ?? 'number'"
+          [unit]="field.unit"
+          [value]="chosen"
+          (valueChange)="draft.change(choice(field.name, $event))"
+        />
+      }
+    }
+  }
+  @if (draft.needsButton() && draft.hasChanges()) {
+    <button type="submit" dsButton size="small">
+      {{ 'Show these' | text }}
+    </button>
+  }
+</form>
