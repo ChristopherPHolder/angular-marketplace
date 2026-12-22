@@ -394,6 +394,6 @@ function countDependants(path) {
 }
 
 async function write(file, text) {
-  const options = await resolveConfig(file);
+  const options = await resolveConfig(file, { editorconfig: true });
   writeFileSync(file, await format(text, { ...options, filepath: file }));
 }

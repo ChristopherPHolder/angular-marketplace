@@ -104,15 +104,8 @@ A shortened example:
   "selling": { "modes": ["offer", "deposit"] },
   "layouts": {
     "listing-details": {
-      "main": [
-        { "widget": "listing.gallery" },
-        { "widget": "listing.key-facts", "options": { "columns": 3 } },
-        { "widget": "listing.pedigree" }
-      ],
-      "side": [
-        { "widget": "listing.seller-card" },
-        { "widget": "purchase.offer-button" }
-      ]
+      "main": [{ "widget": "listing.gallery" }, { "widget": "listing.key-facts", "options": { "columns": 3 } }, { "widget": "listing.pedigree" }],
+      "side": [{ "widget": "listing.seller-card" }, { "widget": "purchase.offer-button" }]
     }
   }
 }
