@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { DEFAULTS, readOptions } from '../single-product-options';
+import { SINGLE_PRODUCT_OPTIONS } from '../single-product-options';
 
 /**
  * The product stands still on one half of the screen while its story moves past
@@ -17,5 +17,7 @@ import { DEFAULTS, readOptions } from '../single-product-options';
 })
 export class SingleProduct {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(SINGLE_PRODUCT_OPTIONS.standard, {
+    transform: SINGLE_PRODUCT_OPTIONS.read,
+  });
 }
