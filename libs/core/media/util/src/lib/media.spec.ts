@@ -1,5 +1,5 @@
 import { checkFile } from './check-file';
-import { resizedTo, sizesOf, srcsetOf } from './picture';
+import { focusOf, resizedTo, sizesOf, srcsetOf, withFocus } from './picture';
 
 describe(srcsetOf, () => {
   it('offers smaller versions, and never a larger one', () => {
@@ -24,6 +24,29 @@ describe(resizedTo, () => {
     expect(resizedTo('/media/loft.jpg?v=2', 320)).toBe(
       '/media/loft.jpg?v=2&w=320',
     );
+  });
+});
+
+describe(withFocus, () => {
+  const loft = { src: '/media/loft.jpg', alt: '', width: 600, height: 400 };
+
+  it('says where to look, and keeps that at every size', () => {
+    const focused = withFocus(loft, { x: 0.2, y: 0.75 });
+
+    expect(focusOf(focused)).toEqual({ x: 0.2, y: 0.75 });
+    expect(resizedTo(focused.src, 320)).toBe(
+      '/media/loft.jpg?w=320#focus=0.2,0.75',
+    );
+  });
+
+  it('forgets the last one, and the middle needs no words', () => {
+    const focused = withFocus(loft, { x: 0.2, y: 0.75 });
+
+    expect(withFocus(focused, { x: 1.4, y: 0 }).src).toBe(
+      '/media/loft.jpg#focus=1,0',
+    );
+    expect(withFocus(focused, { x: 0.5, y: 0.5 })).toEqual(loft);
+    expect(focusOf(loft)).toEqual({ x: 0.5, y: 0.5 });
   });
 });
 

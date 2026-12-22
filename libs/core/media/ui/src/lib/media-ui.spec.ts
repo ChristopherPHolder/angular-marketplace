@@ -2,7 +2,7 @@ import { inputBinding, outputBinding, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { fireEvent, screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { Picture } from '@marketplace/core/media/util';
+import { Picture, withFocus } from '@marketplace/core/media/util';
 import { MediaGallery } from './media-gallery/media-gallery';
 import { MediaImage } from './media-image/media-image';
 
@@ -16,6 +16,16 @@ describe(MediaImage, () => {
       '/media/Loft.jpg?w=640 640w',
     );
     expect(image.getAttribute('loading')).toBe('lazy');
+  });
+
+  it('keeps in view what matters', async () => {
+    const { picture } = mountImage();
+    const image = await screen.findByRole('img', { name: 'Loft' });
+    expect(image.style.objectPosition).toBe('');
+
+    picture.set(withFocus(pictureOf('Loft'), { x: 0.2, y: 0.75 }));
+
+    await expect.poll(() => image.style.objectPosition).toBe('20% 75%');
   });
 
   it('says what should be there when it can not load', async () => {

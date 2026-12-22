@@ -8,6 +8,7 @@ import {
 import {
   Picture,
   PictureSizes,
+  focusOf,
   sizesOf,
   srcsetOf,
 } from '@marketplace/core/media/util';
@@ -31,6 +32,7 @@ import {
         [attr.sizes]="sizesText()"
         [attr.srcset]="srcset()"
         [src]="one.src"
+        [style.object-position]="position()"
         (error)="isBroken.set(true)"
       />
     }
@@ -55,6 +57,11 @@ export class MediaImage {
   protected readonly sizesText = computed(() =>
     this.srcset() ? sizesOf(this.sizes()) : undefined,
   );
+  /** What matters stays in view when a frame cuts off the rest. */
+  protected readonly position = computed(() => {
+    const { x, y } = focusOf(this.picture());
+    return x === 0.5 && y === 0.5 ? undefined : `${x * 100}% ${y * 100}%`;
+  });
   protected readonly isBroken = linkedSignal<Picture, boolean>({
     source: this.picture,
     computation: () => false,
