@@ -1,0 +1,18 @@
+{
+  "visitors": {
+    "Choose none": "parts/ui",
+    "Clear": "parts/ui",
+    "Computer": "parts/ui",
+    "Find a listing": "parts/ui",
+    "Late since {day}": "parts/ui",
+    "Look at it on": "parts/ui",
+    "Nothing found": "parts/ui",
+    "Phone": "parts/ui",
+    "Tablet": "parts/ui",
+    "Until {day}": "parts/ui",
+    "Within a day": "parts/ui",
+    "{count} chosen": "parts/ui",
+    "{count} of {most} chosen": "parts/ui"
+  },
+  "studio": {}
+}
