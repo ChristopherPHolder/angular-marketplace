@@ -21,7 +21,7 @@ import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 import {
   BuildingBlocks,
   MarketSummary,
-  PresetSummary,
+  Preset,
 } from '@marketplace/studio/markets/data-access';
 import { BuildingBlocksFake } from './building-blocks.fake';
 import { StudioBackendFake } from './studio-backend.fake';
@@ -59,13 +59,16 @@ const MARKETS: readonly MarketSummary[] = [
   },
 ];
 
-const PRESETS: readonly PresetSummary[] = [
+const PRESETS: readonly Preset[] = [
   {
     name: 'app-like',
-    label: 'App-like',
-    frame: 'bottom-tabs',
-    pages: ['discovery/landing/landing'],
-    interactions: { 'opening-a-listing': 'side-panel' },
+    configuration: {
+      frame: 'bottom-tabs',
+      pages: {
+        'discovery/landing/landing': { template: 'endless-feed', slots: {} },
+      },
+      interactions: { 'opening-a-listing': 'side-panel' },
+    },
   },
 ];
 

@@ -9,7 +9,10 @@ import {
   untracked,
 } from '@angular/core';
 import { ApiClient, Page } from '@marketplace/core/api/util';
-import { MarketStore } from '@marketplace/core/configuration/util';
+import {
+  ConfigurationLayer,
+  MarketStore,
+} from '@marketplace/core/configuration/util';
 
 /** What a list of markets shows. */
 export interface MarketSummary {
@@ -22,13 +25,11 @@ export interface MarketSummary {
   readonly theme: Readonly<Record<string, string>>;
 }
 
-/** Whole looks to start from. */
-export interface PresetSummary {
+/** A whole look to start from. */
+export interface Preset {
   readonly name: string;
-  readonly label: string;
-  readonly frame: string;
-  readonly pages: readonly string[];
-  readonly interactions: Readonly<Record<string, string>>;
+  /** Its frame, some of its pages, and what it does when people click and swipe. */
+  readonly configuration: ConfigurationLayer;
 }
 
 export interface NewMarket {
@@ -65,10 +66,10 @@ export class MarketsStore {
     });
   }
 
-  presets(): ResourceRef<readonly PresetSummary[] | undefined> {
+  presets(): ResourceRef<readonly Preset[] | undefined> {
     return resource({
       id: 'studio:presets',
-      loader: () => this.api.get<readonly PresetSummary[]>('presets'),
+      loader: () => this.api.get<readonly Preset[]>('presets'),
     });
   }
 
