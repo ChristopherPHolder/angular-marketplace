@@ -158,20 +158,22 @@ export const TRANSLATIONS: Readonly<Record<string, Readonly<Record<string, strin
       renames: { title: 'headline', summary: 'teaser', sections: 'blocks', cover: 'heroImage', topic: 'channel', kind: 'contentType', authorName: 'byline', minutes: 'readingTime', startsAt: 'eventDate', place: 'venue', views: 'pageViews', publishedAt: 'publishDate', 'sections.text': 'body' },
       values: { status: { published: 'live' } },
       over: '45', idOf: '`art-${index + 1}`', weights: { status: { published: 8, draft: 1, archived: 1 } },
-      demo: ['guideAbout'],
+      demo: ['draw', 'guideAbout'],
       before: `const types = world.categories.filter(({ parentId }) => !parentId);
     const { name: label, goods } = types[index % types.length];
     const guide = guideAbout({ goods, label, language: world.language }, Math.floor(index / types.length));
     const isEvent = guide.kind === 'event';`,
-      seed: { title: 'guide.title', summary: 'guide.summary', sections: 'guide.sections', topic: 'guide.topic', kind: 'guide.kind', startsAt: 'isEvent ? at(chance.between(2, 80)) : undefined', place: 'isEvent ? guide.place : undefined', publishedAt: 'at(-chance.between(1, 300))' },
+      seed: { title: 'guide.title', summary: 'guide.summary', sections: 'guide.sections', cover: 'draw({ motif: goods.motif, hue: (index * 41) % 360, view: index % 2, alt: guide.title })', topic: 'guide.topic', kind: 'guide.kind', startsAt: 'isEvent ? at(chance.between(2, 80)) : undefined', place: 'isEvent ? guide.place : undefined', publishedAt: 'at(-chance.between(1, 300))' },
     },
     {
       entity: 'collection', path: 'selections', record: 'Selection', prefix: 'sel-', about: 'Listings an editor picked.',
       as: { name: 'localized' },
       renames: { name: 'headline', description: 'teaser', cover: 'heroImage', curator: 'byline', kind: 'contentType', listingIds: 'references', followers: 'subscriberCount', featured: 'pinned', updatedAt: 'modifiedDate' },
       values: { status: { published: 'live' } },
+      demo: ['draw'],
+      before: `const listings = chance.some(world.listings, 6);`,
       over: '30', idOf: '`sel-${index + 1}`', weights: { status: { published: 8, draft: 1 } },
-      seed: { name: "`${chance.pick(['Picked this week', 'Under the radar', 'Made to last', 'Quiet beauties'])}, no. ${index + 1}`", listingIds: 'chance.some(world.listings, 6).map(({ id }) => id)', updatedAt: 'at(-chance.between(0, 60))', featured: 'index < 3' },
+      seed: { name: "`${chance.pick(['Picked this week', 'Under the radar', 'Made to last', 'Quiet beauties'])}, no. ${index + 1}`", cover: "draw({ motif: listings[0].goods.motif, hue: (index * 67) % 360, view: index % 3, alt: '' })", listingIds: 'listings.map(({ id }) => id)', updatedAt: 'at(-chance.between(0, 60))', featured: 'index < 3' },
     },
   ],
 };
