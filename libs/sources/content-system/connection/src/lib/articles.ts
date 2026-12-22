@@ -1,8 +1,8 @@
-import { guideAbout } from '@marketplace/sources/made-up/world';
+import { draw, guideAbout } from '@marketplace/sources/made-up/world';
 import type { Book } from './book';
 
 import { optional } from './book';
-import { Localized, toLocalized } from './formats';
+import { Localized, toLocalized, toAddress } from './formats';
 export interface ArticleSection {
   readonly heading: string;
   readonly body: string;
@@ -49,7 +49,14 @@ export function firstArticles({ world, chance, at }: Book): readonly Article[] {
         heading: one.heading,
         body: one.text,
       })),
-      heroImage: null,
+      heroImage: toAddress(
+        draw({
+          motif: goods.motif,
+          hue: (index * 41) % 360,
+          view: index % 2,
+          alt: guide.title,
+        }),
+      ),
       channel: guide.topic,
       contentType: guide.kind,
       byline: chance.pick(['Noor Vale', 'The editors']),
