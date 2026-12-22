@@ -7,6 +7,7 @@ import {
   describePage,
   framed,
   headingOf,
+  LANDING,
   said,
   spec,
   titleOf,
@@ -38,7 +39,7 @@ export function overviewParts({ domain, page }) {
   });
   return [
     homePart(at),
-    homeFigures(at),
+    ...(domain.isOnShow ? [] : [homeFigures(at)]),
     homeMain(at),
     ...[homeRelated(at)].flat(),
     homeSpec(at),
@@ -152,8 +153,8 @@ function reportParts({ domain, page, name, prefix }) {
   </button>
 }`,
       styles: `:host { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: calc(var(--space) * 3); margin-block-end: calc(var(--space) * 6); }
-button { padding: calc(var(--space) * 4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); color: inherit; font: inherit; text-align: start; cursor: pointer; }
-button[aria-pressed='true'] { border-color: var(--color-primary); box-shadow: inset 0 -3px var(--color-primary); }
+button { display: grid; padding: 0; border: 0; border-radius: var(--radius); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+button[aria-pressed='true'] { box-shadow: 0 3px var(--color-primary); }
 button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }`,
       members: `  readonly figures = input.required<readonly ${name}Figure[]>();
   readonly chosen = model.required<string>();
@@ -307,7 +308,7 @@ function homePart({ domain, page, name, prefix, call, counts, entity, links }) {
     template: framed(
       page,
       `${headingOf(page)}
-${counts.length ? `<${prefix}-figures [counts]="counts" />` : `<${prefix}-figures [total]="total()" />`}
+${domain.isOnShow ? '' : counts.length ? `<${prefix}-figures [counts]="counts" />` : `<${prefix}-figures [total]="total()" />`}
 @if (${call}.hasValue()) {
   <${prefix}-main-section [items]="${call}.value().items" />
 } @else if (${call}.error()) {
@@ -318,9 +319,9 @@ ${counts.length ? `<${prefix}-figures [counts]="counts" />` : `<${prefix}-figure
 ${links.length || notes ? `<${prefix}-related-section />` : ''}`,
     ),
     members: `  private readonly store = inject(${domain.storeName});
-
+${page.configName === LANDING ? '  protected readonly market = inject(MarketStore).configuration;' : ''}
   protected readonly ${call} = this.store.${call}(() => REQUEST);
-  ${counts.length ? '' : `protected readonly total = computed(() => (this.${call}.hasValue() ? this.${call}.value().total : undefined));`}
+  ${counts.length || domain.isOnShow ? '' : `protected readonly total = computed(() => (this.${call}.hasValue() ? this.${call}.value().total : undefined));`}
 ${
   counts.length
     ? `  protected readonly counts = {
