@@ -1,0 +1,53 @@
+@if (categories.hasValue()) {
+  @if (!categories.value().items.length) {
+    <ds-empty-state
+      [heading]="'This market doesn’t sort what it has yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('tiles') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-category-menu-tiles [groups]="groups()" />
+        } @placeholder {
+          <discovery-category-menu-skeleton />
+        }
+      }
+      @case ('columns') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-category-menu-columns [groups]="groups()" />
+        } @placeholder {
+          <discovery-category-menu-skeleton />
+        }
+      }
+      @case ('icons') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-category-menu-icons [groups]="groups()" />
+        } @placeholder {
+          <discovery-category-menu-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-category-menu-tree
+            [options]="options"
+            [groups]="groups()"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <discovery-category-menu-skeleton />
+        }
+      }
+    }
+  }
+} @else if (categories.error()) {
+  <core-error-message
+    message="We couldn’t load the categories"
+    (retry)="categories.reload()"
+  />
+} @else {
+  <discovery-category-menu-skeleton />
+}

@@ -1,0 +1,45 @@
+@if (categories.hasValue()) {
+  @if (!categories.value().items.length) {
+    <ds-empty-state
+      [heading]="'This market doesn’t sort what it has yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('bento') {
+        <discovery-category-grid-bento
+          [options]="options"
+          [categories]="categories.value().items"
+        />
+      }
+      @case ('circles') {
+        <discovery-category-grid-circles
+          [options]="options"
+          [categories]="categories.value().items"
+        />
+      }
+      @default {
+        <discovery-category-grid-equal
+          [options]="options"
+          [categories]="categories.value().items"
+        />
+      }
+    }
+    <a
+      dsLink
+      look="standalone"
+      coreMarketLink="discovery/categories/category-index"
+      >{{ 'All categories' | text }}</a
+    >
+  }
+} @else if (categories.error()) {
+  <core-error-message
+    message="We couldn’t load the categories"
+    (retry)="categories.reload()"
+  />
+} @else {
+  <discovery-category-grid-skeleton />
+}

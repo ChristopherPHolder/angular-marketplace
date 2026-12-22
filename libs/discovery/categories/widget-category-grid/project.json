@@ -1,0 +1,31 @@
+{
+  "name": "discovery-categories-widget-category-grid",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/discovery/categories/widget-category-grid/src",
+  "prefix": "discovery",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:discovery", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/discovery/categories/widget-category-grid/ng-package.json",
+        "tsConfig": "libs/discovery/categories/widget-category-grid/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/discovery/categories/widget-category-grid/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
