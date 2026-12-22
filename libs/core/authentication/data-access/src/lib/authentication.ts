@@ -5,6 +5,7 @@ import {
   NewAccount,
   SentCode,
   SignInStep,
+  TryPerson,
   toAuthenticationError,
 } from '@marketplace/core/authentication/util';
 import { SessionLoader } from '@marketplace/core/session/data-access';
@@ -51,6 +52,11 @@ export class Authentication {
 
   signInWithCode(email: string, code: string): Promise<SignInStep> {
     return this.enter('session/codes/redemption', { email, code });
+  }
+
+  /** Only in a demo. */
+  peopleToTry(): Promise<readonly TryPerson[]> {
+    return this.api.get('demo-people');
   }
 
   /** In every tab. Rejects when the backend couldn't, because then they are still signed in. */

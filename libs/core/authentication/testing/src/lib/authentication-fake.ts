@@ -16,6 +16,7 @@ import {
   NewAccount,
   SentCode,
   SignInStep,
+  TryPerson,
 } from '@marketplace/core/authentication/util';
 
 import { AccountSecurityFake } from './account-security-fake';
@@ -86,6 +87,12 @@ export class AuthenticationFake
   async signInWithCode(_email: string, code: string): Promise<SignInStep> {
     this.checkCode(code);
     return this.admit();
+  }
+
+  async peopleToTry(): Promise<readonly TryPerson[]> {
+    return [
+      { ...AuthenticationFake.ACCOUNT, name: 'Ada Buyer', role: 'buyer' },
+    ];
   }
 
   async signOut(): Promise<void> {

@@ -48,3 +48,11 @@ export interface Company {
   readonly role: string;
   readonly isCurrent: boolean;
 }
+
+/** Somebody to try a demo as. A real market has none. */
+export interface TryPerson {
+  readonly name: string;
+  readonly email: string;
+  readonly password: string;
+  readonly role: string;
+}
