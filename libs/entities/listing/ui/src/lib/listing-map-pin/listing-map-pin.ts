@@ -8,6 +8,7 @@ import {
 import { MoneyPipe } from '@marketplace/core/localization/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Listing, listingTitle } from '@marketplace/entities/listing/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
   OpenedHere,

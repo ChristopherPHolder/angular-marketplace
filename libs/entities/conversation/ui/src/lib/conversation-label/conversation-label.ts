@@ -5,6 +5,7 @@ import {
   Conversation,
   conversationTitle,
 } from '@marketplace/entities/conversation/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 /** Its name in a line of text, with a small icon. */

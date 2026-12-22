@@ -13,11 +13,10 @@ import {
   Listing,
   listingOption,
 } from '@marketplace/entities/listing/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { ListingHighlight } from '../listing-highlight/listing-highlight';
 import { ListingLabel } from '../listing-label/listing-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class ListingHoverCard {
   protected readonly status = computed(() =>
     listingOption(LISTING_STATUSES, this.listing().status),
   );
-  protected readonly panelId = `entity-listing-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-listing-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

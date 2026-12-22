@@ -10,6 +10,7 @@ import {
   categoryOption,
   categoryTitle,
 } from '@marketplace/entities/category/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 /** One line in a list. Facts leave from the right when there is less room. */

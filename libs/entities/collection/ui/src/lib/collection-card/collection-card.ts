@@ -9,6 +9,7 @@ import {
   collectionOption,
   collectionTitle,
 } from '@marketplace/entities/collection/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { CollectionHighlight } from '../collection-highlight/collection-highlight';

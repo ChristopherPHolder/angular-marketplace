@@ -14,6 +14,7 @@ import {
   conversationOption,
   conversationTitle,
 } from '@marketplace/entities/conversation/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 /** One line in a list. Facts leave from the right when there is less room. */

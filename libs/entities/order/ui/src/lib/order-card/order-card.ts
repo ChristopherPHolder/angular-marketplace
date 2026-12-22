@@ -9,6 +9,7 @@ import {
   orderOption,
   orderTitle,
 } from '@marketplace/entities/order/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { OrderHighlight } from '../order-highlight/order-highlight';

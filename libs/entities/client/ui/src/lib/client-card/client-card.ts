@@ -9,6 +9,7 @@ import {
   clientOption,
   clientTitle,
 } from '@marketplace/entities/client/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { ClientHighlight } from '../client-highlight/client-highlight';

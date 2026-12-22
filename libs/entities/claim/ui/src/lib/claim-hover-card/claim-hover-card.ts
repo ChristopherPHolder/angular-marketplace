@@ -13,11 +13,10 @@ import {
   Claim,
   claimOption,
 } from '@marketplace/entities/claim/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { ClaimHighlight } from '../claim-highlight/claim-highlight';
 import { ClaimLabel } from '../claim-label/claim-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class ClaimHoverCard {
   protected readonly status = computed(() =>
     claimOption(CLAIM_STATUSES, this.claim().status),
   );
-  protected readonly panelId = `entity-claim-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-claim-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

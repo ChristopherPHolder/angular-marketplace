@@ -9,6 +9,7 @@ import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Countdown } from '@marketplace/design-system/countdown';
 import { Listing, listingTitle } from '@marketplace/entities/listing/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
   OpenedHere,

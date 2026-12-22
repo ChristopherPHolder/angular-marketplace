@@ -9,6 +9,7 @@ import {
   caseOption,
   caseTitle,
 } from '@marketplace/entities/case/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { CaseHighlight } from '../case-highlight/case-highlight';

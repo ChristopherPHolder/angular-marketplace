@@ -10,6 +10,7 @@ import {
   reviewOption,
   reviewTitle,
 } from '@marketplace/entities/review/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 /** One line in a list. Facts leave from the right when there is less room. */

@@ -13,11 +13,10 @@ import {
   Market,
   marketOption,
 } from '@marketplace/entities/market/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { MarketHighlight } from '../market-highlight/market-highlight';
 import { MarketLabel } from '../market-label/market-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class MarketHoverCard {
   protected readonly status = computed(() =>
     marketOption(MARKET_STATUSES, this.market().status),
   );
-  protected readonly panelId = `entity-market-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-market-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

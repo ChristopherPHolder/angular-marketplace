@@ -9,6 +9,7 @@ import {
   questionOption,
   questionTitle,
 } from '@marketplace/entities/question/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { QuestionHighlight } from '../question-highlight/question-highlight';

@@ -13,11 +13,10 @@ import {
   Promotion,
   promotionOption,
 } from '@marketplace/entities/promotion/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { PromotionHighlight } from '../promotion-highlight/promotion-highlight';
 import { PromotionLabel } from '../promotion-label/promotion-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class PromotionHoverCard {
   protected readonly status = computed(() =>
     promotionOption(PROMOTION_STATUSES, this.promotion().status),
   );
-  protected readonly panelId = `entity-promotion-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-promotion-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

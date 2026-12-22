@@ -13,11 +13,10 @@ import {
   Payment,
   paymentOption,
 } from '@marketplace/entities/payment/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { PaymentHighlight } from '../payment-highlight/payment-highlight';
 import { PaymentLabel } from '../payment-label/payment-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class PaymentHoverCard {
   protected readonly status = computed(() =>
     paymentOption(PAYMENT_STATUSES, this.payment().status),
   );
-  protected readonly panelId = `entity-payment-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-payment-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

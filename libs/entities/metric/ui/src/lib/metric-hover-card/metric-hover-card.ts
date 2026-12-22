@@ -1,11 +1,10 @@
 import { Component, DestroyRef, inject, input, signal } from '@angular/core';
 
 import { Metric } from '@marketplace/entities/metric/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { MetricHighlight } from '../metric-highlight/metric-highlight';
 import { MetricLabel } from '../metric-label/metric-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -29,7 +28,9 @@ export class MetricHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly panelId = `entity-metric-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-metric-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

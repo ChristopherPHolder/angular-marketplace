@@ -13,11 +13,10 @@ import {
   Guide,
   guideOption,
 } from '@marketplace/entities/guide/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { GuideHighlight } from '../guide-highlight/guide-highlight';
 import { GuideLabel } from '../guide-label/guide-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class GuideHoverCard {
   protected readonly status = computed(() =>
     guideOption(GUIDE_STATUSES, this.guide().status),
   );
-  protected readonly panelId = `entity-guide-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-guide-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

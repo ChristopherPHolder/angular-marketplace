@@ -13,11 +13,10 @@ import {
   MediaAsset,
   mediaAssetOption,
 } from '@marketplace/entities/media-asset/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { MediaAssetHighlight } from '../media-asset-highlight/media-asset-highlight';
 import { MediaAssetLabel } from '../media-asset-label/media-asset-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class MediaAssetHoverCard {
   protected readonly status = computed(() =>
     mediaAssetOption(MEDIA_ASSET_STATUSES, this.mediaAsset().status),
   );
-  protected readonly panelId = `entity-media-asset-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-media-asset-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

@@ -6,6 +6,7 @@ import {
   Promotion,
   promotionTitle,
 } from '@marketplace/entities/promotion/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 /** A small square for a shelf or a dashboard: what it is and one number. */

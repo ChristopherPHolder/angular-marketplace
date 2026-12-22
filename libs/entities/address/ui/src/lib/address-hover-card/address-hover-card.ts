@@ -1,11 +1,10 @@
 import { Component, DestroyRef, inject, input, signal } from '@angular/core';
 
 import { Address } from '@marketplace/entities/address/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { AddressHighlight } from '../address-highlight/address-highlight';
 import { AddressLabel } from '../address-label/address-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -29,7 +28,9 @@ export class AddressHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly panelId = `entity-address-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-address-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

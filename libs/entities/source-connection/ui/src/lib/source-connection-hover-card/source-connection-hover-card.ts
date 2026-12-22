@@ -13,11 +13,10 @@ import {
   SourceConnection,
   sourceConnectionOption,
 } from '@marketplace/entities/source-connection/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { SourceConnectionHighlight } from '../source-connection-highlight/source-connection-highlight';
 import { SourceConnectionLabel } from '../source-connection-label/source-connection-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -47,7 +46,9 @@ export class SourceConnectionHoverCard {
       this.sourceConnection().status,
     ),
   );
-  protected readonly panelId = `entity-source-connection-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-source-connection-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

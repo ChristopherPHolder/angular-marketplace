@@ -9,6 +9,7 @@ import {
   marketOption,
   marketTitle,
 } from '@marketplace/entities/market/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { MarketHighlight } from '../market-highlight/market-highlight';

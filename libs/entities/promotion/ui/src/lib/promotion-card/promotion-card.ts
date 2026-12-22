@@ -9,6 +9,7 @@ import {
   promotionOption,
   promotionTitle,
 } from '@marketplace/entities/promotion/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { PromotionHighlight } from '../promotion-highlight/promotion-highlight';

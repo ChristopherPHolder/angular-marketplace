@@ -13,11 +13,10 @@ import {
   Category,
   categoryOption,
 } from '@marketplace/entities/category/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { CategoryHighlight } from '../category-highlight/category-highlight';
 import { CategoryLabel } from '../category-label/category-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class CategoryHoverCard {
   protected readonly status = computed(() =>
     categoryOption(CATEGORY_STATUSES, this.category().status),
   );
-  protected readonly panelId = `entity-category-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-category-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

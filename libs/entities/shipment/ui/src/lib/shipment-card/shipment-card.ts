@@ -9,6 +9,7 @@ import {
   shipmentOption,
   shipmentTitle,
 } from '@marketplace/entities/shipment/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { ShipmentHighlight } from '../shipment-highlight/shipment-highlight';

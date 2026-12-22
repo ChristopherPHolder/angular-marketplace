@@ -13,11 +13,10 @@ import {
   Offer,
   offerOption,
 } from '@marketplace/entities/offer/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { OfferHighlight } from '../offer-highlight/offer-highlight';
 import { OfferLabel } from '../offer-label/offer-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class OfferHoverCard {
   protected readonly status = computed(() =>
     offerOption(OFFER_STATUSES, this.offer().status),
   );
-  protected readonly panelId = `entity-offer-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-offer-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

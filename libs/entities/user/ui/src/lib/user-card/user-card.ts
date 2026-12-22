@@ -9,6 +9,7 @@ import {
   userOption,
   userTitle,
 } from '@marketplace/entities/user/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { UserHighlight } from '../user-highlight/user-highlight';

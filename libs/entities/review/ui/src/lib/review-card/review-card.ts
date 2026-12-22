@@ -9,6 +9,7 @@ import {
   reviewOption,
   reviewTitle,
 } from '@marketplace/entities/review/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { ReviewHighlight } from '../review-highlight/review-highlight';

@@ -13,11 +13,10 @@ import {
   Shipment,
   shipmentOption,
 } from '@marketplace/entities/shipment/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { ShipmentHighlight } from '../shipment-highlight/shipment-highlight';
 import { ShipmentLabel } from '../shipment-label/shipment-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class ShipmentHoverCard {
   protected readonly status = computed(() =>
     shipmentOption(SHIPMENT_STATUSES, this.shipment().status),
   );
-  protected readonly panelId = `entity-shipment-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-shipment-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

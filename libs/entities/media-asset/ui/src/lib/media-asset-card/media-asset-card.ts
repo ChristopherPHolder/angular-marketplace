@@ -9,6 +9,7 @@ import {
   mediaAssetOption,
   mediaAssetTitle,
 } from '@marketplace/entities/media-asset/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { MediaAssetHighlight } from '../media-asset-highlight/media-asset-highlight';

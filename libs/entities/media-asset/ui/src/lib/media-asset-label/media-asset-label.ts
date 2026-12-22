@@ -5,6 +5,7 @@ import {
   MediaAsset,
   mediaAssetTitle,
 } from '@marketplace/entities/media-asset/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 /** Its name in a line of text, with a small icon. */

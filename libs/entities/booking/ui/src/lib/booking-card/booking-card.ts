@@ -9,6 +9,7 @@ import {
   bookingOption,
   bookingTitle,
 } from '@marketplace/entities/booking/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { BookingHighlight } from '../booking-highlight/booking-highlight';

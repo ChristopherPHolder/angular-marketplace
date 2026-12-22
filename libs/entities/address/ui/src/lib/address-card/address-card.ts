@@ -3,6 +3,7 @@ import { Component, computed, input } from '@angular/core';
 import { Card, CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
 import { Address, addressTitle } from '@marketplace/entities/address/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { AddressHighlight } from '../address-highlight/address-highlight';

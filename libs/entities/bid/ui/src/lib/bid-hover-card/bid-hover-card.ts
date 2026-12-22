@@ -9,11 +9,10 @@ import {
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Badge } from '@marketplace/design-system/badge';
 import { BID_STATUSES, Bid, bidOption } from '@marketplace/entities/bid/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { BidHighlight } from '../bid-highlight/bid-highlight';
 import { BidLabel } from '../bid-label/bid-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -40,7 +39,7 @@ export class BidHoverCard {
   protected readonly status = computed(() =>
     bidOption(BID_STATUSES, this.bid().status),
   );
-  protected readonly panelId = `entity-bid-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next('entity-bid-hover-card');
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

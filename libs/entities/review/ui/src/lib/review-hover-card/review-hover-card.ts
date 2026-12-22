@@ -13,11 +13,10 @@ import {
   Review,
   reviewOption,
 } from '@marketplace/entities/review/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { ReviewHighlight } from '../review-highlight/review-highlight';
 import { ReviewLabel } from '../review-label/review-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class ReviewHoverCard {
   protected readonly status = computed(() =>
     reviewOption(REVIEW_STATUSES, this.review().status),
   );
-  protected readonly panelId = `entity-review-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-review-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

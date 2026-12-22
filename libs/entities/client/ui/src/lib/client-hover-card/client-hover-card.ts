@@ -13,11 +13,10 @@ import {
   Client,
   clientOption,
 } from '@marketplace/entities/client/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { ClientHighlight } from '../client-highlight/client-highlight';
 import { ClientLabel } from '../client-label/client-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class ClientHoverCard {
   protected readonly status = computed(() =>
     clientOption(CLIENT_STATUSES, this.client().status),
   );
-  protected readonly panelId = `entity-client-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-client-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

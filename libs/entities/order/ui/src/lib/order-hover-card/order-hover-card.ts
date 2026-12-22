@@ -13,11 +13,10 @@ import {
   Order,
   orderOption,
 } from '@marketplace/entities/order/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { OrderHighlight } from '../order-highlight/order-highlight';
 import { OrderLabel } from '../order-label/order-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class OrderHoverCard {
   protected readonly status = computed(() =>
     orderOption(ORDER_STATUSES, this.order().status),
   );
-  protected readonly panelId = `entity-order-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-order-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

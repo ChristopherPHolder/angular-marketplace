@@ -5,6 +5,7 @@ import {
   Notification,
   notificationTitle,
 } from '@marketplace/entities/notification/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 /** Its name in a line of text, with a small icon. */

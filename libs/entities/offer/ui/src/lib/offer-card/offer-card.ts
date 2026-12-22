@@ -9,6 +9,7 @@ import {
   offerOption,
   offerTitle,
 } from '@marketplace/entities/offer/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { OfferHighlight } from '../offer-highlight/offer-highlight';

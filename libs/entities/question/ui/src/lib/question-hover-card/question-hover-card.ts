@@ -13,11 +13,10 @@ import {
   Question,
   questionOption,
 } from '@marketplace/entities/question/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { QuestionHighlight } from '../question-highlight/question-highlight';
 import { QuestionLabel } from '../question-label/question-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class QuestionHoverCard {
   protected readonly status = computed(() =>
     questionOption(QUESTION_STATUSES, this.question().status),
   );
-  protected readonly panelId = `entity-question-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-question-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

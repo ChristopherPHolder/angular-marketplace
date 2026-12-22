@@ -9,6 +9,7 @@ import {
   paymentOption,
   paymentTitle,
 } from '@marketplace/entities/payment/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { PaymentHighlight } from '../payment-highlight/payment-highlight';

@@ -13,11 +13,10 @@ import {
   AbuseReport,
   abuseReportOption,
 } from '@marketplace/entities/abuse-report/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { AbuseReportHighlight } from '../abuse-report-highlight/abuse-report-highlight';
 import { AbuseReportLabel } from '../abuse-report-label/abuse-report-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class AbuseReportHoverCard {
   protected readonly status = computed(() =>
     abuseReportOption(ABUSE_REPORT_STATUSES, this.abuseReport().status),
   );
-  protected readonly panelId = `entity-abuse-report-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-abuse-report-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

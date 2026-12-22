@@ -9,6 +9,7 @@ import {
   guideOption,
   guideTitle,
 } from '@marketplace/entities/guide/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { GuideHighlight } from '../guide-highlight/guide-highlight';

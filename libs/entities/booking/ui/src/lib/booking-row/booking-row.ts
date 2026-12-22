@@ -15,6 +15,7 @@ import {
   bookingOption,
   bookingTitle,
 } from '@marketplace/entities/booking/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 /** One line in a list. Facts leave from the right when there is less room. */

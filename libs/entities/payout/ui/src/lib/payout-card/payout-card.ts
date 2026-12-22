@@ -9,6 +9,7 @@ import {
   payoutOption,
   payoutTitle,
 } from '@marketplace/entities/payout/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { PayoutHighlight } from '../payout-highlight/payout-highlight';

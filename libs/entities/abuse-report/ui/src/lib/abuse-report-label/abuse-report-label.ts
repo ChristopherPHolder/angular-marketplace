@@ -5,6 +5,7 @@ import {
   AbuseReport,
   abuseReportTitle,
 } from '@marketplace/entities/abuse-report/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 /** Its name in a line of text, with a small icon. */

@@ -9,6 +9,7 @@ import {
   categoryOption,
   categoryTitle,
 } from '@marketplace/entities/category/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { CategoryHighlight } from '../category-highlight/category-highlight';

@@ -13,11 +13,10 @@ import {
   Booking,
   bookingOption,
 } from '@marketplace/entities/booking/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { BookingHighlight } from '../booking-highlight/booking-highlight';
 import { BookingLabel } from '../booking-label/booking-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class BookingHoverCard {
   protected readonly status = computed(() =>
     bookingOption(BOOKING_STATUSES, this.booking().status),
   );
-  protected readonly panelId = `entity-booking-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-booking-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

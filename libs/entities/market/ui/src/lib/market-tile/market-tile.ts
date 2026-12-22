@@ -3,6 +3,7 @@ import { NumberPipe } from '@marketplace/core/localization/ui';
 import { Avatar } from '@marketplace/design-system/avatar';
 import { CardLink } from '@marketplace/design-system/card';
 import { Market, marketTitle } from '@marketplace/entities/market/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 /** A small square for a shelf or a dashboard: what it is and one number. */

@@ -13,11 +13,10 @@ import {
   Case,
   caseOption,
 } from '@marketplace/entities/case/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { CaseHighlight } from '../case-highlight/case-highlight';
 import { CaseLabel } from '../case-label/case-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,7 @@ export class CaseHoverCard {
   protected readonly status = computed(() =>
     caseOption(CASE_STATUSES, this.case().status),
   );
-  protected readonly panelId = `entity-case-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next('entity-case-hover-card');
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

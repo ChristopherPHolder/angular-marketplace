@@ -4,6 +4,7 @@ import { Avatar } from '@marketplace/design-system/avatar';
 import { CardLink } from '@marketplace/design-system/card';
 import { Rating } from '@marketplace/design-system/rating';
 import { Seller, sellerTitle } from '@marketplace/entities/seller/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 /** A small square for a shelf or a dashboard: what it is and one number. */

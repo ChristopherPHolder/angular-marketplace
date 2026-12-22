@@ -9,6 +9,7 @@ import {
   bidOption,
   bidTitle,
 } from '@marketplace/entities/bid/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { BidHighlight } from '../bid-highlight/bid-highlight';

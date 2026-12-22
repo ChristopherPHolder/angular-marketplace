@@ -9,6 +9,7 @@ import {
   sellerOption,
   sellerTitle,
 } from '@marketplace/entities/seller/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { SellerHighlight } from '../seller-highlight/seller-highlight';

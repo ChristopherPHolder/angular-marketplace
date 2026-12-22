@@ -9,6 +9,7 @@ import {
   sourceConnectionOption,
   sourceConnectionTitle,
 } from '@marketplace/entities/source-connection/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { SourceConnectionHighlight } from '../source-connection-highlight/source-connection-highlight';

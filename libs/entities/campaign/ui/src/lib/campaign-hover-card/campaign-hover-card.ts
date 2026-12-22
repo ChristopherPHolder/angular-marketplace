@@ -13,11 +13,10 @@ import {
   Campaign,
   campaignOption,
 } from '@marketplace/entities/campaign/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { CampaignHighlight } from '../campaign-highlight/campaign-highlight';
 import { CampaignLabel } from '../campaign-label/campaign-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class CampaignHoverCard {
   protected readonly status = computed(() =>
     campaignOption(CAMPAIGN_STATUSES, this.campaign().status),
   );
-  protected readonly panelId = `entity-campaign-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-campaign-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

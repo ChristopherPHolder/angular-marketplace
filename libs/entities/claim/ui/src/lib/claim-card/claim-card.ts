@@ -9,6 +9,7 @@ import {
   claimOption,
   claimTitle,
 } from '@marketplace/entities/claim/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { ClaimHighlight } from '../claim-highlight/claim-highlight';

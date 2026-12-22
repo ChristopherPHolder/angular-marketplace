@@ -13,11 +13,10 @@ import {
   User,
   userOption,
 } from '@marketplace/entities/user/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { UserHighlight } from '../user-highlight/user-highlight';
 import { UserLabel } from '../user-label/user-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,7 @@ export class UserHoverCard {
   protected readonly status = computed(() =>
     userOption(USER_STATUSES, this.user().status),
   );
-  protected readonly panelId = `entity-user-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next('entity-user-hover-card');
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

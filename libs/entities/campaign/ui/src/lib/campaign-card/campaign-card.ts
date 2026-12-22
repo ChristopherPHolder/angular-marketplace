@@ -9,6 +9,7 @@ import {
   campaignOption,
   campaignTitle,
 } from '@marketplace/entities/campaign/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { CampaignHighlight } from '../campaign-highlight/campaign-highlight';

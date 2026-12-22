@@ -13,11 +13,10 @@ import {
   Collection,
   collectionOption,
 } from '@marketplace/entities/collection/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { CollectionHighlight } from '../collection-highlight/collection-highlight';
 import { CollectionLabel } from '../collection-label/collection-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class CollectionHoverCard {
   protected readonly status = computed(() =>
     collectionOption(COLLECTION_STATUSES, this.collection().status),
   );
-  protected readonly panelId = `entity-collection-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-collection-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

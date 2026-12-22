@@ -13,6 +13,7 @@ import {
   listingPrice,
   listingTitle,
 } from '@marketplace/entities/listing/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
   OpenedHere,

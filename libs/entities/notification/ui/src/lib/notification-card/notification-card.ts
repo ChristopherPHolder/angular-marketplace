@@ -9,6 +9,7 @@ import {
   notificationOption,
   notificationTitle,
 } from '@marketplace/entities/notification/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { NotificationHighlight } from '../notification-highlight/notification-highlight';

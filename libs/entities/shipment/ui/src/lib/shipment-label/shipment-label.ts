@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 
 import { Icon } from '@marketplace/design-system/icon';
 import { Shipment, shipmentTitle } from '@marketplace/entities/shipment/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 /** Its name in a line of text, with a small icon. */

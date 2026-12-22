@@ -13,11 +13,10 @@ import {
   Quote,
   quoteOption,
 } from '@marketplace/entities/quote/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { QuoteHighlight } from '../quote-highlight/quote-highlight';
 import { QuoteLabel } from '../quote-label/quote-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -44,7 +43,9 @@ export class QuoteHoverCard {
   protected readonly status = computed(() =>
     quoteOption(QUOTE_STATUSES, this.quote().status),
   );
-  protected readonly panelId = `entity-quote-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-quote-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

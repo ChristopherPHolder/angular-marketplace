@@ -8,6 +8,7 @@ import {
   priceOption,
   priceTitle,
 } from '@marketplace/entities/price/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { PriceHighlight } from '../price-highlight/price-highlight';

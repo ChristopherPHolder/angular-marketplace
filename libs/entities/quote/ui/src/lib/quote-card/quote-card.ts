@@ -9,6 +9,7 @@ import {
   quoteOption,
   quoteTitle,
 } from '@marketplace/entities/quote/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { QuoteHighlight } from '../quote-highlight/quote-highlight';
