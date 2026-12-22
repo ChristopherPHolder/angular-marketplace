@@ -1,0 +1,31 @@
+{
+  "name": "listing-viewings-testing",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/listing/viewings/testing/src",
+  "prefix": "listing",
+  "projectType": "library",
+  "tags": ["layer:area", "type:testing", "scope:listing", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/listing/viewings/testing/ng-package.json",
+        "tsConfig": "libs/listing/viewings/testing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/listing/viewings/testing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

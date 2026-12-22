@@ -1,0 +1,52 @@
+@for (step of steps(); track step.status) {
+  @if (step.isRegretted) {
+    <button
+      type="button"
+      dsButton
+      variant="ghost"
+      interactionConfirming
+      [disabled]="busy()"
+      (asked)="asking.set(step.status)"
+      (confirmed)="chosen.emit(step.status)"
+    >
+      {{ step.label | text }}
+    </button>
+  } @else {
+    <button
+      type="button"
+      dsButton
+      [variant]="$first ? 'primary' : 'secondary'"
+      [disabled]="busy()"
+      (click)="chosen.emit(step.status)"
+    >
+      {{ step.label | text }}
+    </button>
+  }
+}
+@if (asking(); as status) {
+  <div
+    class="question"
+    role="alertdialog"
+    [attr.aria-label]="'Are you sure?' | text"
+  >
+    <span>{{ 'Are you sure?' | text }}</span>
+    <button
+      type="button"
+      dsButton
+      size="small"
+      variant="danger"
+      (click)="asking.set(undefined); chosen.emit(status)"
+    >
+      {{ 'Yes, go on' | text }}
+    </button>
+    <button
+      type="button"
+      dsButton
+      size="small"
+      variant="ghost"
+      (click)="asking.set(undefined)"
+    >
+      {{ 'No, leave it' | text }}
+    </button>
+  </div>
+}
