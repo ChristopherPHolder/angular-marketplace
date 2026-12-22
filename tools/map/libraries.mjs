@@ -654,6 +654,10 @@ export function planLibraries() {
                 core('session', 'data-access'),
               ]
             : []),
+          // Its pages are for visitors, or for whoever is signed in.
+          ...((domain.core ?? []).includes('authentication')
+            ? [core('session', 'data-access'), core('session', 'util')]
+            : []),
         ]);
       }
       for (const { library, pages } of features) {
@@ -725,6 +729,12 @@ export function planLibraries() {
               : []),
             ...((domain.core ?? []).includes('processes')
               ? [core('processes', 'ui'), core('processes', 'util')]
+              : []),
+            ...((domain.core ?? []).includes('authentication')
+              ? [
+                  core('authentication', 'data-access'),
+                  core('authentication', 'util'),
+                ]
               : []),
             ...(kinds.includes('form')
               ? [
@@ -834,6 +844,10 @@ export function planLibraries() {
                   core(name, 'util'),
                 ])
               : []),
+            // Pages with one question each share the card around it.
+            ...((domain.core ?? []).includes('authentication')
+              ? [core('layout', 'ui')]
+              : []),
             // Forms that more than one page or widget of a domain shows.
             ...((domain.core ?? []).includes('forms')
               ? [core('forms', 'ui'), core('forms', 'util')]
@@ -863,6 +877,10 @@ export function planLibraries() {
         ...((domain.core ?? []).includes('session')
           ? [core('session', 'util')]
           : []),
+        // Signing in fails in its own ways, and somebody has to explain them.
+        ...((domain.core ?? []).includes('authentication')
+          ? [core('authentication', 'util'), core('errors', 'util')]
+          : []),
         ...(area.core.includes('reporting') ? [core('reporting', 'util')] : []),
         ...(sends('topic', 'from') || sends('topic', 'to')
           ? [core('notifications', 'util')]
@@ -891,6 +909,9 @@ export function planLibraries() {
         ...rules,
         // For what isn't about one of its entities, such as settings.
         core('api', 'testing'),
+        ...((domain.core ?? []).includes('authentication')
+          ? [core('authentication', 'testing')]
+          : []),
         ...(domain.pages.length
           ? [
               core('layout', 'util'),

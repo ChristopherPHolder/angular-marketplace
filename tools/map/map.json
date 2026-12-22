@@ -1059,14 +1059,15 @@
             "register",
             "reset password",
             "sign in with a code",
-            "confirm it's you",
+            "confirm identity",
             "choose a company"
           ],
           "widgets": ["sign in prompt"],
           "uses": [],
           "entities": ["user"],
           "access": "anyone",
-          "core": ["authentication", "session"],
+          "core": ["authentication", "session", "forms"],
+          "parts": ["access card", "code step"],
           "alwaysOn": true
         },
         {

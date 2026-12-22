@@ -174,7 +174,7 @@
   "account/access/register": "form",
   "account/access/reset-password": "form",
   "account/access/sign-in-with-a-code": "form",
-  "account/access/confirm-it-s-you": "form",
+  "account/access/confirm-identity": "form",
   "account/access/choose-a-company": "form",
   "account/profile/profile": "form",
   "account/profile/public-profile": "detail",
