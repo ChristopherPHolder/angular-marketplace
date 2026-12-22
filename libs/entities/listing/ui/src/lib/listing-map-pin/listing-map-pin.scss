@@ -1,0 +1,43 @@
+:host {
+  position: relative;
+  display: inline-grid;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  color: var(--color-text);
+  font: 600 0.875rem / 1.2 var(--font-body);
+  white-space: nowrap;
+  translate: -50% calc(-100% - 8px);
+}
+:host::before {
+  position: absolute;
+  inset-block-end: -5px;
+  inset-inline-start: calc(50% - 5px);
+  inline-size: 8px;
+  block-size: 8px;
+  border: solid var(--color-border);
+  border-width: 0 1px 1px 0;
+  background: inherit;
+  content: '';
+  rotate: 45deg;
+}
+:host(.selected) {
+  z-index: 1;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.name {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  color: transparent;
+  font-size: 0;
+}
+@media (pointer: coarse) {
+  .name {
+    inset: -8px;
+  }
+}

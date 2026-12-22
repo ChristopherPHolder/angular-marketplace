@@ -1,0 +1,67 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ client().name }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Contact' | text }}</dt>
+    <dd>{{ client().contactName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Email' | text }}</dt>
+    <dd>{{ client().contactEmail }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Country' | text }}</dt>
+    <dd>{{ client().country }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Package' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="packageOption().tone">{{
+        packageOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Monthly fee' | text }}</dt>
+    <dd>{{ client().monthlyFee | money }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Markets' | text }}</dt>
+    <dd>{{ client().markets | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Of its limits used' | text }}</dt>
+    <dd>
+      {{
+        client().usage / 100
+          | number: { style: 'percent', maximumFractionDigits: 1 }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Client since' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="client().signedAt">{{
+        client().signedAt | date
+      }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Renews' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="client().renewsAt">{{
+        client().renewsAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

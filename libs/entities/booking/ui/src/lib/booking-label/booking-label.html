@@ -1,0 +1,6 @@
+<ds-icon name="calendar" [size]="16" />
+@if (link(); as path) {
+  <a [coreMarketLink]="path">{{ title() }}</a>
+} @else {
+  <span>{{ title() }}</span>
+}

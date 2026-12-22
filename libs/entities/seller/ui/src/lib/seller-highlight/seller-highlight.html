@@ -1,0 +1,19 @@
+<div class="highlight">
+  @if (isNew()) {
+    <ds-badge tone="primary">{{ 'New here' | text }}</ds-badge>
+  } @else {
+    <ds-rating
+      [value]="seller().rating"
+      [label]="'{rating} out of 5 stars' | text: { rating: seller().rating }"
+      [valueText]="seller().rating | number"
+    >
+      <span class="muted">({{ seller().reviews | number }})</span>
+    </ds-rating>
+  }
+  @if (isTop()) {
+    <span class="line good"
+      ><ds-icon name="gem" [size]="18" /> {{ 'Top seller' | text }}</span
+    >
+  }
+  <span class="line muted">{{ seller().specialties.join(' · ') }}</span>
+</div>

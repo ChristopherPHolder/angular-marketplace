@@ -1,0 +1,99 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ seller().name }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Run by' | text }}</dt>
+    <dd>{{ seller().userName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  @let aboutValue = seller().about;
+  @if (aboutValue !== undefined) {
+    <div class="wide">
+      <dt>{{ 'About' | text }}</dt>
+      <dd>{{ aboutValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Known for' | text }}</dt>
+    <dd>
+      <span class="chips">
+        @for (one of seller().specialties; track one) {
+          <ds-badge size="small" variant="outline">{{ one }}</ds-badge>
+        }
+      </span>
+    </dd>
+  </div>
+  @let addressNameValue = seller().addressName;
+  @if (addressNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Address' | text }}</dt>
+      <dd>{{ addressNameValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'City' | text }}</dt>
+    <dd>{{ seller().city }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Rating' | text }}</dt>
+    <dd>
+      <ds-rating
+        [value]="seller().rating"
+        [label]="'{rating} out of 5 stars' | text: { rating: seller().rating }"
+        [valueText]="seller().rating | number"
+      />
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Reviews' | text }}</dt>
+    <dd>{{ seller().reviews | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Sales' | text }}</dt>
+    <dd>{{ seller().sales | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Usually answers within' | text }}</dt>
+    <dd>
+      {{
+        seller().answersWithin
+          | number: { style: 'unit', unit: 'hour', unitDisplay: 'long' }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Checked by us' | text }}</dt>
+    <dd>
+      <ds-icon
+        [name]="seller().verified ? 'check' : 'minus'"
+        [size]="18"
+        [label]="(seller().verified ? 'Yes' : 'No') | text"
+      />
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Here since' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="seller().joinedAt">{{
+        seller().joinedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

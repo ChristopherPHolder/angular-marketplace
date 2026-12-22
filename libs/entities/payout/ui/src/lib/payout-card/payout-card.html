@@ -1,0 +1,28 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="wallet" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+      } @else {
+        <span>{{ title() }}</span>
+      }
+      <span class="subtitle">{{ payout().sellerName }}</span>
+    </div>
+    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+  </div>
+  <entity-payout-highlight [payout]="payout()" />
+
+  <div slot="footer" class="foot">
+    @let arrivesAtValue = payout().arrivesAt;
+    @if (arrivesAtValue !== undefined) {
+      <span class="moment"
+        >{{ 'Arrives' | text }}
+        <time [attr.datetime]="arrivesAtValue">{{
+          arrivesAtValue | date
+        }}</time></span
+      >
+    }
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

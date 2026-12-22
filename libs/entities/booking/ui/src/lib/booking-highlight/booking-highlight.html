@@ -1,0 +1,20 @@
+<div class="highlight">
+  <span class="when">
+    <span
+      ><span class="muted">{{ 'From' | text }}</span>
+      <strong>{{ booking().startsAt | date }}</strong></span
+    >
+    <ds-icon name="arrow-right" [size]="18" />
+    <span
+      ><span class="muted">{{ 'Until' | text }}</span>
+      <strong>{{ booking().endsAt | date }}</strong></span
+    >
+  </span>
+  <span class="line muted">
+    <ds-icon name="users" [size]="16" /> {{ booking().people | number }}
+    @if (nights()) {
+      · {{ '{count} nights' | text: { count: nights() } }}
+    }
+    · {{ booking().place }}
+  </span>
+</div>

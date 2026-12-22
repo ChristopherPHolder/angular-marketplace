@@ -1,0 +1,43 @@
+<header>
+  <ds-image
+    class="cover"
+    ratio="16 / 9"
+    [priority]="true"
+    [src]="category().picture?.src"
+    [alt]="category().picture?.alt ?? ''"
+  />
+  <div class="main">
+    <div class="names">
+      <h1>{{ title() }}</h1>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </div>
+    @let descriptionValue = category().description;
+    @if (descriptionValue !== undefined) {
+      <p>{{ descriptionValue }}</p>
+    }
+    <entity-category-highlight [category]="category()" />
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+  </div>
+  <dl>
+    <div>
+      <dt>{{ 'Listings' | text }}</dt>
+      <dd>{{ category().listings | number }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Position' | text }}</dt>
+      <dd>{{ category().position | number }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'On the home page' | text }}</dt>
+      <dd>
+        <ds-icon
+          [name]="category().featured ? 'check' : 'minus'"
+          [size]="18"
+          [label]="(category().featured ? 'Yes' : 'No') | text"
+        />
+      </dd>
+    </div>
+  </dl>
+</header>

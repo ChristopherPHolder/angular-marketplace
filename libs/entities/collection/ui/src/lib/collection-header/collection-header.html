@@ -1,0 +1,45 @@
+<header>
+  <ds-image
+    class="cover"
+    ratio="16 / 9"
+    [priority]="true"
+    [src]="collection().cover?.src"
+    [alt]="collection().cover?.alt ?? ''"
+  />
+  <div class="main">
+    <div class="names">
+      <h1>{{ title() }}</h1>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </div>
+    @let descriptionValue = collection().description;
+    @if (descriptionValue !== undefined) {
+      <p>{{ descriptionValue }}</p>
+    }
+    <entity-collection-highlight [collection]="collection()" />
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+  </div>
+  <dl>
+    <div>
+      <dt>{{ 'Kind' | text }}</dt>
+      <dd>
+        <ds-badge size="small" [tone]="kindOption().tone">{{
+          kindOption().label | text
+        }}</ds-badge>
+      </dd>
+    </div>
+    <div>
+      <dt>{{ 'Followers' | text }}</dt>
+      <dd>{{ collection().followers | number }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Updated' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="collection().updatedAt">{{
+          collection().updatedAt | date
+        }}</time>
+      </dd>
+    </div>
+  </dl>
+</header>

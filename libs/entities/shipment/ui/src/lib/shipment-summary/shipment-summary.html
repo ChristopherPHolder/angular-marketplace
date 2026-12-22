@@ -1,0 +1,91 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Tracking number' | text }}</dt>
+    <dd>{{ shipment().trackingNumber }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Order' | text }}</dt>
+    <dd>{{ shipment().orderName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Carrier' | text }}</dt>
+    <dd>{{ shipment().carrier }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Direction' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="directionOption().tone">{{
+        directionOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'From' | text }}</dt>
+    <dd>{{ shipment().fromAddressName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'To' | text }}</dt>
+    <dd>{{ shipment().toAddressName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Weight' | text }}</dt>
+    <dd>
+      {{
+        shipment().weight
+          | number: { style: 'unit', unit: 'kilogram', unitDisplay: 'long' }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Parcels' | text }}</dt>
+    <dd>{{ shipment().parcels | number }}</dd>
+  </div>
+  @let costValue = shipment().cost;
+  @if (costValue !== undefined) {
+    <div>
+      <dt>{{ 'Cost' | text }}</dt>
+      <dd>{{ costValue | money }}</dd>
+    </div>
+  }
+  <div class="wide">
+    <dt>{{ 'Where it was' | text }}</dt>
+    <dd>
+      <ul>
+        @for (one of shipment().events; track $index) {
+          <li>
+            <time [attr.datetime]="one.at">{{ one.at | date }}</time> ·
+            {{ one.place }} · {{ one.text }}
+          </li>
+        }
+      </ul>
+    </dd>
+  </div>
+  @let sentAtValue = shipment().sentAt;
+  @if (sentAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Sent' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="sentAtValue">{{ sentAtValue | date }}</time>
+      </dd>
+    </div>
+  }
+  @let expectedAtValue = shipment().expectedAt;
+  @if (expectedAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Arrives' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="expectedAtValue">{{
+          expectedAtValue | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>

@@ -1,0 +1,13 @@
+<div class="highlight">
+  @if (last(); as message) {
+    <p class="bubble">
+      <strong>{{ message.authorName }}</strong>
+      {{ message.text }}
+    </p>
+  }
+  @if (conversation().unread) {
+    <ds-badge tone="primary" variant="solid">{{
+      '{count} new' | text: { count: conversation().unread }
+    }}</ds-badge>
+  }
+</div>

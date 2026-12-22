@@ -1,0 +1,66 @@
+import {
+  Component,
+  DestroyRef,
+  computed,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Badge } from '@marketplace/design-system/badge';
+import {
+  MARKET_STATUSES,
+  Market,
+  marketOption,
+} from '@marketplace/entities/market/model';
+
+import { MarketHighlight } from '../market-highlight/market-highlight';
+import { MarketLabel } from '../market-label/market-label';
+
+let nextId = 0;
+
+/** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
+const DELAY = 250;
+
+/** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
+@Component({
+  selector: 'entity-market-hover-card',
+  imports: [Badge, MarketHighlight, MarketLabel, TextPipe],
+  templateUrl: './market-hover-card.html',
+  styleUrl: './market-hover-card.scss',
+  host: {
+    '(pointerenter)': 'point($event)',
+    '(pointerleave)': 'close()',
+    '(focusin)': 'isOpen.set(true)',
+    '(focusout)': 'close()',
+    '(keydown.escape)': 'close()',
+  },
+})
+export class MarketHoverCard {
+  readonly market = input.required<Market>();
+  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
+  readonly link = input<string>();
+
+  protected readonly status = computed(() =>
+    marketOption(MARKET_STATUSES, this.market().status),
+  );
+  protected readonly panelId = `entity-market-hover-card-${nextId++}`;
+  protected readonly isOpen = signal(false);
+  private timer?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+  }
+
+  /** A finger can't point: a tap moves the focus here instead. */
+  protected point({ pointerType }: PointerEvent): void {
+    if (pointerType === 'touch') return;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.isOpen.set(true), DELAY);
+  }
+
+  protected close(): void {
+    clearTimeout(this.timer);
+    this.isOpen.set(false);
+  }
+}

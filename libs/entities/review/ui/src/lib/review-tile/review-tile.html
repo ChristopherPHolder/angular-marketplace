@@ -1,0 +1,12 @@
+<span class="mark icon"><ds-icon name="star" [size]="24" /></span>
+@if (link(); as path) {
+  <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+} @else {
+  <span>{{ title() }}</span>
+}
+<span class="main"
+  ><ds-rating
+    [value]="review().rating"
+    [label]="'{rating} out of 5 stars' | text: { rating: review().rating }"
+    [valueText]="review().rating | number"
+/></span>

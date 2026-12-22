@@ -1,0 +1,59 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Question' | text }}</dt>
+    <dd>{{ question().text }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Asked by' | text }}</dt>
+    <dd>{{ question().askedByName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'About' | text }}</dt>
+    <dd>{{ question().listingName }}</dd>
+  </div>
+  @let answerValue = question().answer;
+  @if (answerValue !== undefined) {
+    <div class="wide">
+      <dt>{{ 'Answer' | text }}</dt>
+      <dd>{{ answerValue }}</dd>
+    </div>
+  }
+  @let answeredByNameValue = question().answeredByName;
+  @if (answeredByNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Answered by' | text }}</dt>
+      <dd>{{ answeredByNameValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Found helpful' | text }}</dt>
+    <dd>{{ question().helpful | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Asked' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="question().askedAt">{{
+        question().askedAt | date
+      }}</time>
+    </dd>
+  </div>
+  @let answeredAtValue = question().answeredAt;
+  @if (answeredAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Answered' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="answeredAtValue">{{
+          answeredAtValue | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>

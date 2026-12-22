@@ -1,0 +1,36 @@
+<ds-card>
+  <div slot="header" class="head">
+    <ds-avatar
+      class="mark"
+      [name]="title()"
+      [image]="user().picture?.src ?? ''"
+      size="medium"
+    />
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+      } @else {
+        <span>{{ title() }}</span>
+      }
+      @let cityValue = user().city;
+      @if (cityValue !== undefined) {
+        <span class="subtitle">{{ cityValue }}</span>
+      }
+    </div>
+    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+  </div>
+  <entity-user-highlight [user]="user()" />
+  @let aboutValue = user().about;
+  @if (aboutValue !== undefined) {
+    <p class="text">{{ aboutValue }}</p>
+  }
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Member since' | text }}
+      <time [attr.datetime]="user().joinedAt">{{
+        user().joinedAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

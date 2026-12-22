@@ -1,0 +1,11 @@
+<ds-avatar
+  class="mark"
+  [name]="title()"
+  [image]="user().picture?.src ?? ''"
+  size="small"
+/>
+@if (link(); as path) {
+  <a [coreMarketLink]="path">{{ title() }}</a>
+} @else {
+  <span>{{ title() }}</span>
+}

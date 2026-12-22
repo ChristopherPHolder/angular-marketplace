@@ -1,0 +1,36 @@
+<header>
+  <span class="mark icon"><ds-icon name="star" [size]="24" /></span>
+  <div class="main">
+    <div class="names">
+      <h1>{{ title() }}</h1>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </div>
+    <p>{{ review().text }}</p>
+    <entity-review-highlight [review]="review()" />
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+  </div>
+  <dl>
+    <div>
+      <dt>{{ 'Rating' | text }}</dt>
+      <dd>
+        <ds-rating
+          [value]="review().rating"
+          [label]="
+            '{rating} out of 5 stars' | text: { rating: review().rating }
+          "
+          [valueText]="review().rating | number"
+        />
+      </dd>
+    </div>
+    <div>
+      <dt>{{ 'About' | text }}</dt>
+      <dd>{{ review().listingName }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Found helpful' | text }}</dt>
+      <dd>{{ review().helpful | number }}</dd>
+    </div>
+  </dl>
+</header>

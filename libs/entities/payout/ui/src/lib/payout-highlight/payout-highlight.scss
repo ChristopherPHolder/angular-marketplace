@@ -1,0 +1,24 @@
+:host {
+  display: block;
+}
+.highlight {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+.sum {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space) calc(var(--space) * 4);
+  margin: 0;
+}
+.sum dd {
+  margin: 0;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.sum .total {
+  padding-block-start: var(--space);
+  border-block-start: 1px solid var(--color-border);
+  font-weight: 600;
+}

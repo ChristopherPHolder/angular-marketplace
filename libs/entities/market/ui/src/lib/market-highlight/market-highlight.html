@@ -1,0 +1,12 @@
+<div class="highlight">
+  <span class="line">
+    <strong class="figure">{{ market().listings | number }}</strong>
+    <span class="muted">{{ 'listings' | text }}</span>
+  </span>
+  <span class="line muted">
+    {{
+      '{count} modules, version {version}'
+        | text: { count: market().modules.length, version: market().version }
+    }}
+  </span>
+</div>

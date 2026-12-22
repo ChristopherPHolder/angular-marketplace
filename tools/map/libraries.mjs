@@ -223,9 +223,11 @@ export function planLibraries() {
     for (const domain of area.domains) {
       const at = (library) => `${area.name}/${domain.name}/${library}`;
       const entities = (library) =>
+        core('navigation', 'ui'),
         domain.entities
           .filter((entity) => entityHas(entity, library))
           .map((entity) => `entities/${entity}/${library}`);
+              core('catalog', 'util'),
       const sends = (via, side) =>
         map.links.some(
           (link) =>

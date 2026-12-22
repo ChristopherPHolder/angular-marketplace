@@ -1,0 +1,27 @@
+<ds-image ratio="1" fit="contain" alt="" [src]="listing().pictures[0]?.src" />
+@if (discount(); as percentage) {
+  <ds-badge class="off" tone="danger" variant="solid"
+    >−{{ percentage / 100 | number: { style: 'percent' } }}</ds-badge
+  >
+}
+<strong class="price">{{ listing().price | money }}</strong>
+@if (listing().per !== 'once') {
+  <span class="muted">/ {{ per().label | text }}</span>
+}
+<div class="title">
+  @if (link(); as path) {
+    <a
+      dsCardLink
+      [coreMarketLink]="path"
+      [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+      (opened)="opened.emit($event)"
+      >{{ title() }}</a
+    >
+  } @else {
+    <span>{{ title() }}</span>
+  }
+</div>
+@if (listing().quantity === 0) {
+  <span class="muted">{{ 'Back soon' | text }}</span>
+}
+<div class="actions"><ng-content select="[slot=actions]" /></div>

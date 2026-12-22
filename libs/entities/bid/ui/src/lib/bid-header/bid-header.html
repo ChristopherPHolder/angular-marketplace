@@ -1,0 +1,30 @@
+<header>
+  <span class="mark icon"><ds-icon name="gavel" [size]="24" /></span>
+  <div class="main">
+    <div class="names">
+      <h1>{{ title() }}</h1>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </div>
+
+    <entity-bid-highlight [bid]="bid()" />
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+  </div>
+  <dl>
+    <div>
+      <dt>{{ 'Bid' | text }}</dt>
+      <dd>{{ bid().amount | money }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Position' | text }}</dt>
+      <dd>{{ bid().position | number }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Auction ends' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="bid().endsAt">{{ bid().endsAt | date }}</time>
+      </dd>
+    </div>
+  </dl>
+</header>

@@ -1,0 +1,35 @@
+<header>
+  <span class="mark icon"><ds-icon name="package" [size]="24" /></span>
+  <div class="main">
+    <div class="names">
+      <h1>{{ title() }}</h1>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </div>
+    @let noteValue = order().note;
+    @if (noteValue !== undefined) {
+      <p>{{ noteValue }}</p>
+    }
+    <entity-order-highlight [order]="order()" />
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+  </div>
+  <dl>
+    <div>
+      <dt>{{ 'Total' | text }}</dt>
+      <dd>{{ order().total | money }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Buyer' | text }}</dt>
+      <dd>{{ order().buyerName }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Ordered' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="order().placedAt">{{
+          order().placedAt | date
+        }}</time>
+      </dd>
+    </div>
+  </dl>
+</header>

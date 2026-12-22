@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+.highlight {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+.figure {
+  font: 700 1.25rem / 1.2 var(--font-heading);
+}
+.bad {
+  color: var(--color-danger);
+}
+.bars {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  block-size: 40px;
+}
+.bars span {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--color-primary) 60%, transparent);
+}

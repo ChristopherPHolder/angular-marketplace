@@ -1,0 +1,13 @@
+<ds-avatar
+  class="mark"
+  [name]="title()"
+  [image]="client().logo?.src ?? ''"
+  size="large"
+  shape="square"
+/>
+@if (link(); as path) {
+  <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+} @else {
+  <span>{{ title() }}</span>
+}
+<span class="main">{{ client().monthlyFee | money }}</span>

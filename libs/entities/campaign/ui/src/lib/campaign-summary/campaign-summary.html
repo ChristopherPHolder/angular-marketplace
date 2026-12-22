@@ -1,0 +1,100 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ campaign().name }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Run by' | text }}</dt>
+    <dd>{{ campaign().advertiserName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Goal' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="goalOption().tone">{{
+        goalOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Shown' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="placementOption().tone">{{
+        placementOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Listings' | text }}</dt>
+    <dd>{{ campaign().listingIds.length | number }}</dd>
+  </div>
+  @let promotionNameValue = campaign().promotionName;
+  @if (promotionNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Promotion' | text }}</dt>
+      <dd>{{ promotionNameValue }}</dd>
+    </div>
+  }
+  @let pictureValue = campaign().picture;
+  @if (pictureValue !== undefined) {
+    <div>
+      <dt>{{ 'Picture' | text }}</dt>
+      <dd>
+        <ds-image
+          class="small"
+          ratio="4 / 3"
+          [src]="pictureValue.src"
+          [alt]="pictureValue.alt"
+        />
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>{{ campaign().audience }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Budget' | text }}</dt>
+    <dd>{{ campaign().budget | money }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Spent' | text }}</dt>
+    <dd>{{ campaign().spent | money }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Shown' | text }}</dt>
+    <dd>{{ campaign().impressions | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Clicks' | text }}</dt>
+    <dd>{{ campaign().clicks | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Sales' | text }}</dt>
+    <dd>{{ campaign().sales | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Starts' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="campaign().startsAt">{{
+        campaign().startsAt | date
+      }}</time>
+    </dd>
+  </div>
+  @let endsAtValue = campaign().endsAt;
+  @if (endsAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Ends' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="endsAtValue">{{ endsAtValue | date }}</time>
+      </dd>
+    </div>
+  }
+</dl>

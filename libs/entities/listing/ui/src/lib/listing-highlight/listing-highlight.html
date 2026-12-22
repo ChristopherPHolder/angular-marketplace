@@ -1,0 +1,12 @@
+<div class="highlight">
+  <entity-price-label class="figure" [price]="price()" />
+  @if (type(); as listingType) {
+    <core-card-attributes
+      [type]="listingType"
+      [values]="listing().attributes"
+    />
+  }
+  <span class="line muted"
+    ><ds-icon name="map-pin" [size]="16" /> {{ listing().location.city }}</span
+  >
+</div>

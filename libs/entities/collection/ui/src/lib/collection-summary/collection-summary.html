@@ -1,0 +1,59 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ collection().name }}</dd>
+  </div>
+  @let descriptionValue = collection().description;
+  @if (descriptionValue !== undefined) {
+    <div class="wide">
+      <dt>{{ 'Description' | text }}</dt>
+      <dd>{{ descriptionValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Picked by' | text }}</dt>
+    <dd>{{ collection().curator }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Listings' | text }}</dt>
+    <dd>{{ collection().listingIds.length | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Followers' | text }}</dt>
+    <dd>{{ collection().followers | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'On the home page' | text }}</dt>
+    <dd>
+      <ds-icon
+        [name]="collection().featured ? 'check' : 'minus'"
+        [size]="18"
+        [label]="(collection().featured ? 'Yes' : 'No') | text"
+      />
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Updated' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="collection().updatedAt">{{
+        collection().updatedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

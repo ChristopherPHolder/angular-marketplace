@@ -1,0 +1,85 @@
+<dl>
+  <div>
+    <dt>{{ 'Technical name' | text }}</dt>
+    <dd>{{ metric().name }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ metric().label }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Topic' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="groupOption().tone">{{
+        groupOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div class="wide">
+    <dt>{{ 'What it counts' | text }}</dt>
+    <dd>{{ metric().explanation }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Counted in' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="unitOption().tone">{{
+        unitOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Now' | text }}</dt>
+    <dd>{{ metric().value | number }}</dd>
+  </div>
+  @let beforeValue = metric().before;
+  @if (beforeValue !== undefined) {
+    <div>
+      <dt>{{ 'Before' | text }}</dt>
+      <dd>{{ beforeValue | number }}</dd>
+    </div>
+  }
+  @let targetValue = metric().target;
+  @if (targetValue !== undefined) {
+    <div>
+      <dt>{{ 'Goal' | text }}</dt>
+      <dd>{{ targetValue | number }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Period' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="periodOption().tone">{{
+        periodOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Better when' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="goodWhenOption().tone">{{
+        goodWhenOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div class="wide">
+    <dt>{{ 'Over time' | text }}</dt>
+    <dd>
+      <ul>
+        @for (one of metric().points; track $index) {
+          <li>
+            <time [attr.datetime]="one.at">{{ one.at | date }}</time> ·
+            {{ one.value | number }}
+          </li>
+        }
+      </ul>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Measured' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="metric().measuredAt">{{
+        metric().measuredAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

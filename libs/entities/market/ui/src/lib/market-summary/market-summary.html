@@ -1,0 +1,74 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ market().name }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Client' | text }}</dt>
+    <dd>{{ market().clientName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Web address' | text }}</dt>
+    <dd>{{ market().address }}</dd>
+  </div>
+  @let claimValue = market().claim;
+  @if (claimValue !== undefined) {
+    <div class="wide">
+      <dt>{{ 'In one sentence' | text }}</dt>
+      <dd>{{ claimValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Country' | text }}</dt>
+    <dd>{{ market().country }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Language' | text }}</dt>
+    <dd>{{ market().language }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Currency' | text }}</dt>
+    <dd>{{ market().currency }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Started from' | text }}</dt>
+    <dd>{{ market().blueprint }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Switched on' | text }}</dt>
+    <dd>
+      <span class="chips">
+        @for (one of market().modules; track one) {
+          <ds-badge size="small" variant="outline">{{ one }}</ds-badge>
+        }
+      </span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Listings' | text }}</dt>
+    <dd>{{ market().listings | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Version' | text }}</dt>
+    <dd>{{ market().version | number }}</dd>
+  </div>
+  @let publishedAtValue = market().publishedAt;
+  @if (publishedAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Last published' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="publishedAtValue">{{
+          publishedAtValue | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>

@@ -1,0 +1,24 @@
+<entity-listing-picture [listing]="listing()" ratio="1" />
+<div class="body">
+  <div class="title">
+    @if (link(); as path) {
+      <a
+        dsCardLink
+        [coreMarketLink]="path"
+        [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+        (opened)="opened.emit($event)"
+        >{{ title() }}</a
+      >
+    } @else {
+      <span>{{ title() }}</span>
+    }
+  </div>
+  <entity-price-label class="price" [price]="price()" />
+  <span class="muted"
+    >{{ listing().sellerName }} · {{ listing().location.city }}</span
+  >
+  @if (listing().description) {
+    <p class="text">{{ listing().description }}</p>
+  }
+  <div class="actions"><ng-content select="[slot=actions]" /></div>
+</div>

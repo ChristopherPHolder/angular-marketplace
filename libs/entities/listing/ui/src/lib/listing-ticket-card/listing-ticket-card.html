@@ -1,0 +1,32 @@
+<div class="stub">
+  @if (listing().endsAt; as day) {
+    <time [attr.datetime]="day">{{ day | date }}</time>
+  } @else {
+    <ds-icon name="calendar" [size]="28" />
+  }
+</div>
+<div class="body">
+  <div class="title">
+    @if (link(); as path) {
+      <a
+        dsCardLink
+        [coreMarketLink]="path"
+        [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+        (opened)="opened.emit($event)"
+        >{{ title() }}</a
+      >
+    } @else {
+      <span>{{ title() }}</span>
+    }
+  </div>
+  <span class="muted"
+    ><ds-icon name="map-pin" [size]="16" /> {{ listing().location.city }}</span
+  >
+  <div class="end">
+    <entity-price-label class="price" [price]="price()" />
+    <ds-badge [tone]="listing().quantity < 5 ? 'danger' : 'neutral'">{{
+      '{count} left' | text: { count: listing().quantity }
+    }}</ds-badge>
+  </div>
+  <div class="actions"><ng-content select="[slot=actions]" /></div>
+</div>

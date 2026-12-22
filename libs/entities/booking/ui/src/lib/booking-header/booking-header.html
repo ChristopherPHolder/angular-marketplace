@@ -1,0 +1,39 @@
+<header>
+  <span class="mark icon"><ds-icon name="calendar" [size]="24" /></span>
+  <div class="main">
+    <div class="names">
+      <h1>{{ title() }}</h1>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </div>
+    @let noteValue = booking().note;
+    @if (noteValue !== undefined) {
+      <p>{{ noteValue }}</p>
+    }
+    <entity-booking-highlight [booking]="booking()" />
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+  </div>
+  <dl>
+    <div>
+      <dt>{{ 'Kind' | text }}</dt>
+      <dd>
+        <ds-badge size="small" [tone]="kindOption().tone">{{
+          kindOption().label | text
+        }}</ds-badge>
+      </dd>
+    </div>
+    <div>
+      <dt>{{ 'Starts' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="booking().startsAt">{{
+          booking().startsAt | date
+        }}</time>
+      </dd>
+    </div>
+    <div>
+      <dt>{{ 'People' | text }}</dt>
+      <dd>{{ booking().people | number }}</dd>
+    </div>
+  </dl>
+</header>

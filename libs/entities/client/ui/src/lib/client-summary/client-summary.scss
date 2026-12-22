@@ -1,0 +1,41 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+dl {
+  margin: 0;
+}
+dt {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+dd {
+  margin: 0;
+}
+dl {
+  display: grid;
+  gap: calc(var(--space) * 4) calc(var(--space) * 6);
+}
+dl > div {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+@container (width > 32rem) {
+  dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+@container (width > 56rem) {
+  dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.small {
+  inline-size: 96px;
+  border-radius: var(--radius);
+}

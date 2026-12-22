@@ -1,0 +1,39 @@
+<span class="mark icon"><ds-icon name="flag" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  } @else {
+    <span>{{ title() }}</span>
+  }
+  <span class="subtitle">{{ abuseReport().reportedByName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Reason' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="reasonOption().tone">{{
+        reasonOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Priority' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="priorityOption().tone">{{
+        priorityOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Reported' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="abuseReport().reportedAt">{{
+        abuseReport().reportedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+</div>
+<ng-content select="[slot=actions]" />

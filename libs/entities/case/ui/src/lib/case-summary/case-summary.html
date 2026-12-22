@@ -1,0 +1,96 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Case number' | text }}</dt>
+    <dd>{{ case().number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Subject' | text }}</dt>
+    <dd>{{ case().subject }}</dd>
+  </div>
+  <div class="wide">
+    <dt>{{ 'What it is about' | text }}</dt>
+    <dd>{{ case().text }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Topic' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="topicOption().tone">{{
+        topicOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Priority' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="priorityOption().tone">{{
+        priorityOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Opened by' | text }}</dt>
+    <dd>{{ case().openedByName }}</dd>
+  </div>
+  @let assigneeNameValue = case().assigneeName;
+  @if (assigneeNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Handled by' | text }}</dt>
+      <dd>{{ assigneeNameValue }}</dd>
+    </div>
+  }
+  @let conversationNameValue = case().conversationName;
+  @if (conversationNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Conversation' | text }}</dt>
+      <dd>{{ conversationNameValue }}</dd>
+    </div>
+  }
+  @let satisfactionValue = case().satisfaction;
+  @if (satisfactionValue !== undefined) {
+    <div>
+      <dt>{{ 'How it went' | text }}</dt>
+      <dd>
+        <ds-rating
+          [value]="satisfactionValue"
+          [label]="
+            '{rating} out of 5 stars' | text: { rating: satisfactionValue }
+          "
+          [valueText]="satisfactionValue | number"
+        />
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Opened' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="case().openedAt">{{
+        case().openedAt | date
+      }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Updated' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="case().updatedAt">{{
+        case().updatedAt | date
+      }}</time>
+    </dd>
+  </div>
+  @let answerByValue = case().answerBy;
+  @if (answerByValue !== undefined) {
+    <div>
+      <dt>{{ 'Answer until' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="answerByValue">{{ answerByValue | date }}</time>
+      </dd>
+    </div>
+  }
+</dl>

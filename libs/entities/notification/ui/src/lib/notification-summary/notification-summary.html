@@ -1,0 +1,66 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Title' | text }}</dt>
+    <dd>{{ notification().title }}</dd>
+  </div>
+  <div class="wide">
+    <dt>{{ 'Text' | text }}</dt>
+    <dd>{{ notification().text }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Topic' | text }}</dt>
+    <dd>{{ notification().topic }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>{{ notification().recipientName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Tone' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="toneOption().tone">{{
+        toneOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Sent by' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="channelOption().tone">{{
+        channelOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  @let linkValue = notification().link;
+  @if (linkValue !== undefined) {
+    <div>
+      <dt>{{ 'Leads to' | text }}</dt>
+      <dd>{{ linkValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Sent' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="notification().sentAt">{{
+        notification().sentAt | date
+      }}</time>
+    </dd>
+  </div>
+  @let readAtValue = notification().readAt;
+  @if (readAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Read' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="readAtValue">{{ readAtValue | date }}</time>
+      </dd>
+    </div>
+  }
+</dl>

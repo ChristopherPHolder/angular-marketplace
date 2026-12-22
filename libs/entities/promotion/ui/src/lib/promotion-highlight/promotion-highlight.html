@@ -1,0 +1,24 @@
+<div class="highlight">
+  <span class="coupon">
+    <strong class="figure">
+      @if (promotion().percentage; as percentage) {
+        −{{
+          percentage / 100
+            | number: { style: 'percent', maximumFractionDigits: 1 }
+        }}
+      } @else if (promotion().amount) {
+        −{{ promotion().amount | money }}
+      } @else {
+        <ds-icon name="gift" [size]="28" />
+      }
+    </strong>
+    @if (promotion().code; as code) {
+      <code>{{ code }}</code>
+    }
+  </span>
+  @if (promotion().minimum; as minimum) {
+    <span class="line muted">{{
+      'from {price}' | text: { price: (minimum | money) }
+    }}</span>
+  }
+</div>

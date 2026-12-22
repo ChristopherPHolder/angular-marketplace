@@ -1,0 +1,23 @@
+<div class="highlight">
+  <span class="line">
+    <strong class="figure">{{ bid().amount | money }}</strong>
+    @if (bid().maximum; as maximum) {
+      <span class="muted">{{
+        'goes up to {price}' | text: { price: (maximum | money) }
+      }}</span>
+    }
+  </span>
+  <ds-countdown
+    hideSeconds
+    [until]="bid().endsAt"
+    [label]="'Auction ends in' | text"
+    [labels]="{
+      days: 'days' | text,
+      hours: 'hours' | text,
+      minutes: 'minutes' | text,
+      seconds: 'seconds' | text,
+    }"
+  >
+    {{ 'The auction is over' | text }}
+  </ds-countdown>
+</div>

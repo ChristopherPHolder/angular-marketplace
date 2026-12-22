@@ -1,0 +1,17 @@
+:host {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+}
+ds-image {
+  inline-size: 100%;
+  block-size: 100%;
+}
+.notes {
+  position: absolute;
+  inset-block-start: calc(var(--space) * 2);
+  inset-inline-start: calc(var(--space) * 2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+}

@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+.highlight {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+.muted {
+  color: var(--color-text-muted);
+}
+.figure {
+  font: 700 1.25rem / 1.2 var(--font-heading);
+}
+.ticks {
+  display: grid;
+  gap: var(--space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

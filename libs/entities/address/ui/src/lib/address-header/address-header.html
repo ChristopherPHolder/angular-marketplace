@@ -1,0 +1,32 @@
+<header>
+  <span class="mark icon"><ds-icon name="map-pin" [size]="24" /></span>
+  <div class="main">
+    <div class="names">
+      <h1>{{ title() }}</h1>
+    </div>
+    @let instructionsValue = address().instructions;
+    @if (instructionsValue !== undefined) {
+      <p>{{ instructionsValue }}</p>
+    }
+    <entity-address-highlight [address]="address()" />
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+  </div>
+  <dl>
+    <div>
+      <dt>{{ 'Used for' | text }}</dt>
+      <dd>
+        <ds-badge size="small" [tone]="useOption().tone">{{
+          useOption().label | text
+        }}</ds-badge>
+      </dd>
+    </div>
+    <div>
+      <dt>{{ 'Recipient' | text }}</dt>
+      <dd>{{ address().recipient }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Postal code' | text }}</dt>
+      <dd>{{ address().postalCode }}</dd>
+    </div>
+  </dl>
+</header>

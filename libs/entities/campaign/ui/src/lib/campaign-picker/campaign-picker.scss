@@ -1,0 +1,8 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+entity-campaign-label {
+  justify-self: start;
+  font-size: 0.875rem;
+}

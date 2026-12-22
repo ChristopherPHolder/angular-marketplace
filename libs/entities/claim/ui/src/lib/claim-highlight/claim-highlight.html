@@ -1,0 +1,11 @@
+<div class="highlight">
+  <span class="line">
+    <strong class="figure">{{ claim().amount | money }}</strong>
+  </span>
+  <span class="line warn"
+    ><ds-icon name="arrow-right" [size]="18" /> {{ turn() | text }}</span
+  >
+  @if (claim().decision; as decision) {
+    <p class="decision">{{ decision }}</p>
+  }
+</div>

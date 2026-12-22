@@ -1,0 +1,11 @@
+<div class="highlight">
+  @if (user().verified) {
+    <span class="line good"
+      ><ds-icon name="shield" [size]="18" />
+      {{ 'Identity checked' | text }}</span
+    >
+  }
+  <span class="line muted">{{
+    '{count} purchases' | text: { count: user().purchases }
+  }}</span>
+</div>

@@ -1,0 +1,91 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ sourceConnection().name }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Source' | text }}</dt>
+    <dd>{{ sourceConnection().source }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Market' | text }}</dt>
+    <dd>{{ sourceConnection().marketName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Answers for' | text }}</dt>
+    <dd>
+      <span class="chips">
+        @for (one of sourceConnection().provides; track one) {
+          <ds-badge size="small" variant="outline">{{ one }}</ds-badge>
+        }
+      </span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Address' | text }}</dt>
+    <dd>{{ sourceConnection().address }}</dd>
+  </div>
+  @let keyHintValue = sourceConnection().keyHint;
+  @if (keyHintValue !== undefined) {
+    <div>
+      <dt>{{ 'Key' | text }}</dt>
+      <dd>{{ keyHintValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Asked' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="scheduleOption().tone">{{
+        scheduleOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Things' | text }}</dt>
+    <dd>{{ sourceConnection().items | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Answers' | text }}</dt>
+    <dd>
+      {{
+        sourceConnection().successRate / 100
+          | number: { style: 'percent', maximumFractionDigits: 1 }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Takes' | text }}</dt>
+    <dd>
+      {{
+        sourceConnection().milliseconds
+          | number: { style: 'unit', unit: 'millisecond', unitDisplay: 'long' }
+      }}
+    </dd>
+  </div>
+  @let lastErrorValue = sourceConnection().lastError;
+  @if (lastErrorValue !== undefined) {
+    <div>
+      <dt>{{ 'Last problem' | text }}</dt>
+      <dd>{{ lastErrorValue }}</dd>
+    </div>
+  }
+  @let lastRunAtValue = sourceConnection().lastRunAt;
+  @if (lastRunAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Last asked' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="lastRunAtValue">{{
+          lastRunAtValue | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>

@@ -1,0 +1,17 @@
+<span
+  class="trigger"
+  [attr.tabindex]="link() ? null : 0"
+  [attr.aria-describedby]="isOpen() ? panelId : null"
+>
+  <entity-collection-label [collection]="collection()" [link]="link()" />
+</span>
+@if (isOpen()) {
+  <div class="panel" role="tooltip" [id]="panelId">
+    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-collection-highlight [collection]="collection()" />
+    @let descriptionValue = collection().description;
+    @if (descriptionValue !== undefined) {
+      <p>{{ descriptionValue }}</p>
+    }
+  </div>
+}

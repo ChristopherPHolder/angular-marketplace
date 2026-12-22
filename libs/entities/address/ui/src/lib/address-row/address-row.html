@@ -1,0 +1,29 @@
+<span class="mark icon"><ds-icon name="map-pin" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  } @else {
+    <span>{{ title() }}</span>
+  }
+  <span class="subtitle">{{ address().label }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Used for' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="useOption().tone">{{
+        useOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Recipient' | text }}</dt>
+    <dd>{{ address().recipient }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Postal code' | text }}</dt>
+    <dd>{{ address().postalCode }}</dd>
+  </div>
+</dl>
+<div class="end"></div>
+<ng-content select="[slot=actions]" />

@@ -1,0 +1,101 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'File name' | text }}</dt>
+    <dd>{{ mediaAsset().name }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  @let pictureValue = mediaAsset().picture;
+  @if (pictureValue !== undefined) {
+    <div>
+      <dt>{{ 'Preview' | text }}</dt>
+      <dd>
+        <ds-image
+          class="small"
+          ratio="4 / 3"
+          [src]="pictureValue.src"
+          [alt]="pictureValue.alt"
+        />
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Address' | text }}</dt>
+    <dd>{{ mediaAsset().address }}</dd>
+  </div>
+  @let altValue = mediaAsset().alt;
+  @if (altValue !== undefined) {
+    <div>
+      <dt>{{ 'Description' | text }}</dt>
+      <dd>{{ altValue }}</dd>
+    </div>
+  }
+  @let creditValue = mediaAsset().credit;
+  @if (creditValue !== undefined) {
+    <div>
+      <dt>{{ 'Made by' | text }}</dt>
+      <dd>{{ creditValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Folder' | text }}</dt>
+    <dd>{{ mediaAsset().folder }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Tags' | text }}</dt>
+    <dd>
+      <span class="chips">
+        @for (one of mediaAsset().tags; track one) {
+          <ds-badge size="small" variant="outline">{{ one }}</ds-badge>
+        }
+      </span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Size' | text }}</dt>
+    <dd>
+      {{
+        mediaAsset().bytes
+          | number: { style: 'unit', unit: 'byte', unitDisplay: 'long' }
+      }}
+    </dd>
+  </div>
+  @let secondsValue = mediaAsset().seconds;
+  @if (secondsValue !== undefined) {
+    <div>
+      <dt>{{ 'Length' | text }}</dt>
+      <dd>
+        {{
+          secondsValue
+            | number: { style: 'unit', unit: 'second', unitDisplay: 'long' }
+        }}
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Uploaded by' | text }}</dt>
+    <dd>{{ mediaAsset().ownerName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Uploaded' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="mediaAsset().uploadedAt">{{
+        mediaAsset().uploadedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

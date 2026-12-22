@@ -1,0 +1,33 @@
+<ds-avatar
+  class="mark"
+  [name]="title()"
+  [image]="market().logo?.src ?? ''"
+  size="medium"
+  shape="square"
+/>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  } @else {
+    <span>{{ title() }}</span>
+  }
+  <span class="subtitle">{{ market().address }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Client' | text }}</dt>
+    <dd>{{ market().clientName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Listings' | text }}</dt>
+    <dd>{{ market().listings | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Language' | text }}</dt>
+    <dd>{{ market().language }}</dd>
+  </div>
+</dl>
+<div class="end">
+  <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+</div>
+<ng-content select="[slot=actions]" />

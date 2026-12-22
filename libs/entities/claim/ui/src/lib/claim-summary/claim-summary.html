@@ -1,0 +1,84 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'What is wrong' | text }}</dt>
+    <dd>{{ claim().subject }}</dd>
+  </div>
+  <div class="wide">
+    <dt>{{ 'What happened' | text }}</dt>
+    <dd>{{ claim().description }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Reason' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="reasonOption().tone">{{
+        reasonOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'What they want' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="wishOption().tone">{{
+        wishOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Order' | text }}</dt>
+    <dd>{{ claim().orderName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Opened by' | text }}</dt>
+    <dd>{{ claim().openedByName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Amount' | text }}</dt>
+    <dd>{{ claim().amount | money }}</dd>
+  </div>
+  <div class="wide">
+    <dt>{{ 'Pictures' | text }}</dt>
+    <dd>
+      <span class="chips">
+        @for (one of claim().evidence; track $index) {
+          <ds-image
+            class="small"
+            ratio="4 / 3"
+            [src]="one.src"
+            [alt]="one.alt"
+          />
+        }
+      </span>
+    </dd>
+  </div>
+  @let decisionValue = claim().decision;
+  @if (decisionValue !== undefined) {
+    <div class="wide">
+      <dt>{{ 'Decision' | text }}</dt>
+      <dd>{{ decisionValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Opened' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="claim().openedAt">{{
+        claim().openedAt | date
+      }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Answer until' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="claim().answerBy">{{
+        claim().answerBy | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

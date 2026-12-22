@@ -1,0 +1,28 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="link" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+      } @else {
+        <span>{{ title() }}</span>
+      }
+      <span class="subtitle">{{ sourceConnection().source }}</span>
+    </div>
+    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+  </div>
+  <entity-source-connection-highlight [sourceConnection]="sourceConnection()" />
+
+  <div slot="footer" class="foot">
+    @let lastRunAtValue = sourceConnection().lastRunAt;
+    @if (lastRunAtValue !== undefined) {
+      <span class="moment"
+        >{{ 'Last asked' | text }}
+        <time [attr.datetime]="lastRunAtValue">{{
+          lastRunAtValue | date
+        }}</time></span
+      >
+    }
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

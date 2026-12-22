@@ -1,0 +1,17 @@
+<div class="highlight">
+  <span class="line">
+    <ds-icon name="flag" [size]="18" />
+    <strong>{{
+      abuseReport().listingName ?? abuseReport().reportedUserName
+    }}</strong>
+  </span>
+  @if (abuseReport().decision; as decision) {
+    <span class="line good"
+      ><ds-icon name="check" [size]="18" /> {{ decision }}</span
+    >
+  } @else {
+    <span class="line muted">{{
+      abuseReport().handledByName ?? ('Nobody looks at it yet' | text)
+    }}</span>
+  }
+</div>

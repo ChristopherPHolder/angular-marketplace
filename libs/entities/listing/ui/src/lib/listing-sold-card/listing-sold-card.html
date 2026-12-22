@@ -1,0 +1,26 @@
+<div class="gone">
+  <ds-image ratio="4 / 3" alt="" [src]="listing().pictures[0]?.src" />
+  <strong class="stamp">{{ 'Sold' | text }}</strong>
+</div>
+<div class="body">
+  <div class="title">
+    @if (link(); as path) {
+      <a
+        dsCardLink
+        [coreMarketLink]="path"
+        [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+        (opened)="opened.emit($event)"
+        >{{ title() }}</a
+      >
+    } @else {
+      <span>{{ title() }}</span>
+    }
+  </div>
+  <span class="muted">{{
+    'Went for {price}' | text: { price: (listing().price | money) }
+  }}</span>
+  <span class="muted">{{
+    '{count} people had saved it' | text: { count: listing().favorites }
+  }}</span>
+  <div class="actions"><ng-content select="[slot=actions]" /></div>
+</div>

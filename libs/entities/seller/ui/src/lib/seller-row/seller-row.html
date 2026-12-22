@@ -1,0 +1,44 @@
+<ds-avatar
+  class="mark"
+  [name]="title()"
+  [image]="seller().logo?.src ?? ''"
+  size="medium"
+  shape="square"
+/>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  } @else {
+    <span>{{ title() }}</span>
+  }
+  <span class="subtitle">{{ seller().city }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Rating' | text }}</dt>
+    <dd>
+      <ds-rating
+        [value]="seller().rating"
+        [label]="'{rating} out of 5 stars' | text: { rating: seller().rating }"
+        [valueText]="seller().rating | number"
+      />
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Sales' | text }}</dt>
+    <dd>{{ seller().sales | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Usually answers within' | text }}</dt>
+    <dd>
+      {{
+        seller().answersWithin
+          | number: { style: 'unit', unit: 'hour', unitDisplay: 'short' }
+      }}
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+</div>
+<ng-content select="[slot=actions]" />

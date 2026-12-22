@@ -1,0 +1,18 @@
+<ds-avatar
+  class="mark"
+  [name]="title()"
+  [image]="seller().logo?.src ?? ''"
+  size="large"
+  shape="square"
+/>
+@if (link(); as path) {
+  <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+} @else {
+  <span>{{ title() }}</span>
+}
+<span class="main"
+  ><ds-rating
+    [value]="seller().rating"
+    [label]="'{rating} out of 5 stars' | text: { rating: seller().rating }"
+    [valueText]="seller().rating | number"
+/></span>

@@ -1,0 +1,24 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="chart" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+      } @else {
+        <span>{{ title() }}</span>
+      }
+      <span class="subtitle">{{ metric().explanation }}</span>
+    </div>
+  </div>
+  <entity-metric-highlight [metric]="metric()" />
+  <p class="text">{{ metric().explanation }}</p>
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Measured' | text }}
+      <time [attr.datetime]="metric().measuredAt">{{
+        metric().measuredAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

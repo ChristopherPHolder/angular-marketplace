@@ -1,0 +1,46 @@
+:host {
+  position: relative;
+  display: grid;
+  align-content: start;
+  overflow: clip;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  container-type: inline-size;
+  color: var(--color-text);
+  font: 400 0.9375rem / 1.45 var(--font-body);
+}
+.price {
+  font: 700 1.25rem / 1.2 var(--font-heading);
+}
+.muted {
+  color: var(--color-text-muted);
+}
+.actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+.actions:empty {
+  display: none;
+}
+:host {
+  gap: var(--space);
+  padding: calc(var(--space) * 3);
+}
+.off {
+  position: absolute;
+  inset-block-start: calc(var(--space) * 2);
+  inset-inline-end: calc(var(--space) * 2);
+}
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.actions {
+  margin-block-start: calc(var(--space) * 2);
+}

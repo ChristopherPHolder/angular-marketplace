@@ -1,0 +1,17 @@
+<ds-combobox
+  [(value)]="value"
+  [options]="options()"
+  [label]="label()"
+  [emptyLabel]="'No markets found' | text"
+  [clearLabel]="required() ? '' : ('Clear' | text)"
+  [remote]="remote()"
+  [loading]="loading()"
+  [disabled]="disabled()"
+  [required]="required()"
+  [invalid]="invalid()"
+  (searched)="searched.emit($event)"
+  (touch)="touch.emit()"
+/>
+@if (chosen(); as one) {
+  <entity-market-label [market]="one" />
+}

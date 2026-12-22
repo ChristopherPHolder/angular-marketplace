@@ -1,0 +1,84 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Title' | text }}</dt>
+    <dd>{{ guide().title }}</dd>
+  </div>
+  <div class="wide">
+    <dt>{{ 'In short' | text }}</dt>
+    <dd>{{ guide().summary }}</dd>
+  </div>
+  <div class="wide">
+    <dt>{{ 'Text' | text }}</dt>
+    <dd>
+      <ul>
+        @for (one of guide().sections; track $index) {
+          <li>{{ one.heading }} · {{ one.text }}</li>
+        }
+      </ul>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Topic' | text }}</dt>
+    <dd>{{ guide().topic }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Written by' | text }}</dt>
+    <dd>{{ guide().authorName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Reading time' | text }}</dt>
+    <dd>
+      {{
+        guide().minutes
+          | number: { style: 'unit', unit: 'minute', unitDisplay: 'long' }
+      }}
+    </dd>
+  </div>
+  @let startsAtValue = guide().startsAt;
+  @if (startsAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Starts' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="startsAtValue">{{ startsAtValue | date }}</time>
+      </dd>
+    </div>
+  }
+  @let placeValue = guide().place;
+  @if (placeValue !== undefined) {
+    <div>
+      <dt>{{ 'Place' | text }}</dt>
+      <dd>{{ placeValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Views' | text }}</dt>
+    <dd>{{ guide().views | number }}</dd>
+  </div>
+  @let publishedAtValue = guide().publishedAt;
+  @if (publishedAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Published' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="publishedAtValue">{{
+          publishedAtValue | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>
