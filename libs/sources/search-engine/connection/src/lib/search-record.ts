@@ -50,7 +50,7 @@ export function toSearchRecord(
     categoryName,
   });
   const words = said
-    .map(([name, value]) => [name, wordsIn(value)] as const)
+    .map(([name, value]) => [name, [...new Set(wordsIn(value))]] as const)
     .filter(([, all]) => all.length > 0);
   const numbers = said.map(
     ([name, value]) => [name, numberIn(value) ?? momentIn(value)] as const,
