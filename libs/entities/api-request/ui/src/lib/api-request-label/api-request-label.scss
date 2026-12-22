@@ -1,0 +1,31 @@
+:host {
+  display: inline-block;
+  max-inline-size: 100%;
+  color: var(--color-text);
+  font: inherit;
+  vertical-align: middle;
+}
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  max-inline-size: 100%;
+}
+.name > a,
+.name > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+a {
+  border-radius: 2px;
+  color: var(--color-primary);
+}
+a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.name > ds-icon {
+  flex: none;
+  color: var(--color-text-muted);
+}

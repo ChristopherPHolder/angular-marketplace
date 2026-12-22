@@ -1,0 +1,36 @@
+<span class="mark icon"><ds-icon name="terminal" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      apiRequest() | apiRequestTitle
+    }}</a>
+  } @else {
+    <span>{{ apiRequest() | apiRequestTitle }}</span>
+  }
+  <span class="subtitle">{{ apiRequest().keyName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Answer' | text }}</dt>
+    <dd>{{ apiRequest().statusCode | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Took' | text }}</dt>
+    <dd>
+      {{
+        apiRequest().milliseconds
+          | number: { style: 'unit', unit: 'millisecond', unitDisplay: 'short' }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'When' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="apiRequest().at">{{
+        apiRequest().at | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end"></div>
+<ng-content select="[slot=actions]" />
