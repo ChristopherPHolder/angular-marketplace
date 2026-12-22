@@ -11,6 +11,18 @@ export const optionsName = (entity, { name }) =>
 export const choiceType = (typeName, { name }) =>
   `${typeName}${pascal(name.replace(/([A-Z])/g, '-$1'))}`;
 
+/** The options of a choice inside of something else: `Guest`, `answer` → `GUEST_ANSWER_OPTIONS`. */
+export const nestedOptionsName = (owner, field) =>
+  `${constant(choiceType(owner, field).replace(/([a-z])([A-Z])/g, '$1-$2'))}_OPTIONS`;
+
+/** Choices of the parts of a thing, each with the name of the part it is in. */
+export const nestedChoices = (fields) =>
+  everyField(fields)
+    .filter(({ fields: own }) => own)
+    .flatMap(({ type, fields: own }) =>
+      own.filter(({ kind }) => kind === 'choice').map((field) => ({ owner: type, field })),
+    );
+
 /** The type of a field of the interface called `owner`. */
 export function typeOf(field, owner) {
   switch (field.kind) {
@@ -35,6 +47,7 @@ export function typeOf(field, owner) {
     case 'coordinates':
       return 'Coordinates';
     case 'object':
+    case 'format':
       return field.type;
     case 'items':
       return `readonly ${field.type}[]`;
@@ -79,7 +92,10 @@ export function typeImports(fields) {
       typeOf(field, '').replace(/^readonly |\[\]$/g, ''),
     ),
   );
-  return Object.entries(TYPE_SOURCES)
+  const own = everyField(fields)
+    .filter(({ kind }) => kind === 'format')
+    .map(({ type, from }) => [type, from]);
+  return Object.entries({ ...TYPE_SOURCES, ...Object.fromEntries(own) })
     .filter(([type]) => used.has(type))
     .map(([type, from]) => `import type { ${type} } from '${from}';`)
     .join('\n');

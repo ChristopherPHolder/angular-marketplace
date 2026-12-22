@@ -317,6 +317,8 @@ function motherValue(field, entity) {
       return `Array.from({ length: ${field.count ?? 3} }, (_, index) => drawing(n + index))`;
     case 'attributes':
       return `{ color: pick(['Red', 'Blue', 'Green'], n), size: between(1, 60, n) }`;
+    case 'format':
+      return JSON.stringify(field.sample);
     case 'coordinates':
       return `{ latitude: 40 + n / 100, longitude: -30 - n / 100 }`;
     case 'object':

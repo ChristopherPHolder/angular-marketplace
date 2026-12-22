@@ -3460,7 +3460,7 @@
           ],
           "widgets": [],
           "uses": ["events"],
-          "entities": ["ticket"]
+          "entities": ["season", "ticket"]
         },
         {
           "name": "resale",
@@ -4313,12 +4313,17 @@
     },
     {
       "name": "venue-event",
-      "uses": ["venue", "media-asset"],
+      "uses": ["venue", "user", "media-asset"],
       "views": ["row", "tile"]
     },
     {
+      "name": "season",
+      "uses": ["venue", "venue-event"],
+      "views": ["row"]
+    },
+    {
       "name": "ticket",
-      "uses": ["venue-event", "user", "price"],
+      "uses": ["venue-event", "season", "user", "price"],
       "views": ["row"]
     }
   ],
@@ -5881,6 +5886,7 @@
         "entities/live-show",
         "entities/venue",
         "entities/venue-event",
+        "entities/season",
         "entities/ticket"
       ]
     },

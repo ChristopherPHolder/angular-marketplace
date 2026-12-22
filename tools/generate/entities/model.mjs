@@ -7,6 +7,8 @@ import {
   constant,
   everyField,
   importLine,
+  nestedChoices,
+  nestedOptionsName,
   optionsName,
   quote,
   typeImports,
@@ -40,7 +42,7 @@ export function modelFiles(entity) {
     [`lib/${entity.name}-rules.spec.ts`]: rulesSpec(entity),
     [`lib/read-${entity.name}.spec.ts`]: readSpec(entity),
   };
-  if (!choices(entity).length && !entity.statuses)
+  if (!choices(entity).length && !nestedChoices(entity.fields).length && !entity.statuses)
     delete files[`lib/${entity.name}-options.ts`];
   const index = Object.keys(files)
     .filter((name) => !/readers\.ts|spec\.ts/.test(name))
@@ -60,6 +62,7 @@ function interfaceFile({ name, typeName, label, fields, statuses }) {
   const nested = everyField(fields).filter(({ fields: own }) => own);
   const chosen = [
     ...choices({ fields }).map((one) => choiceType(typeName, one)),
+    ...nestedChoices(fields).map(({ owner, field }) => choiceType(owner, field)),
     ...(statuses ? [`${typeName}Status`] : []),
   ];
   const system = [
@@ -99,12 +102,14 @@ function optionsFile(entity) {
   const { typeName, name, statuses } = entity;
   const option = ({ value, label, tone }) =>
     `{ value: ${quote(value)}, label: ${quote(label)}, tone: ${quote(tone)} }`;
-  const blocks = choices(entity).map(
-    (
-      field,
-    ) => `export type ${choiceType(typeName, field)} = ${field.options.map(({ value }) => quote(value)).join(' | ')};
+  const all = [
+    ...choices(entity).map((field) => ({ field, type: choiceType(typeName, field), name: optionsName(entity, field) })),
+    ...nestedChoices(entity.fields).map(({ owner, field }) => ({ field, type: choiceType(owner, field), name: nestedOptionsName(owner, field) })),
+  ];
+  const blocks = all.map(
+    ({ field, type, name }) => `export type ${type} = ${field.options.map(({ value }) => quote(value)).join(' | ')};
 
-export const ${optionsName(entity, field)}: readonly ${typeName}Option<${choiceType(typeName, field)}>[] = [
+export const ${name}: readonly ${typeName}Option<${type}>[] = [
 ${field.options.map(option).join(',\n')}
 ];`,
   );
@@ -217,10 +222,11 @@ const readerName = (type) => `read${type}`;
 
 function readerOf(entity, field, owner) {
   if (field.kind === 'choice')
-    return `oneOf(${owner === entity.typeName ? optionsName(entity, field) : '[]'})`;
+    return `oneOf(${owner === entity.typeName ? optionsName(entity, field) : nestedOptionsName(owner, field)})`;
   if (field.kind === 'list') return 'listOf(text)';
   if (field.kind === 'pictures') return 'listOf(picture)';
   if (field.kind === 'object') return readerName(field.type);
+  if (field.kind === 'format') return field.read;
   if (field.kind === 'items') return `listOf(${readerName(field.type)})`;
   return READER[field.kind];
 }
@@ -278,6 +284,10 @@ export function read${typeName}(value: unknown): ${typeName} | undefined {
   return `import type { ${[typeName, ...nested.map(({ type }) => type)].sort().join(', ')} } from './${name}';
 ${importLine(constants, `./${name}-options`)}
 ${importLine(readers, './readers')}
+${everyField(fields)
+  .filter(({ kind }) => kind === 'format')
+  .map(({ read, from }) => importLine([read], from))
+  .join('\n')}
 
 ${code}`;
 }
@@ -473,6 +483,8 @@ export function sampleJson(entity, changes = {}) {
         return { latitude: 40, longitude: -30 };
       case 'object':
         return record(field.fields);
+      case 'format':
+        return field.sample;
       case 'items':
         return [record(field.fields)];
       case 'reference':

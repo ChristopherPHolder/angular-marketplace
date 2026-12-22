@@ -13,15 +13,18 @@
  *   name, label   the property, and what people read (goes through the `text` pipe)
  *   kind          text, long-text, number, percentage, rating, money, date, choice, flag,
  *                 list (of texts), reference, picture, pictures, attributes, coordinates,
- *                 object (one nested thing) or items (several)
+ *                 object (one nested thing), items (several) or
+ *                 format (a type written by hand in another library)
  *   optional      may be missing
  *   system        set by whoever answers, so it isn't part of a draft
  *   options       of a choice: [{ value, label, tone }]
  *   entity        of a reference: which one. `nameField` is the property that holds its name
+ *   type, from, read, sample   of a format: its interface, the library with it and its reader, and one
  *   type, fields  of an object or items: the name of its interface, and its own fields
  *   examples, range, days   believable values. `days` are from now, `range` includes both ends
  */
 import { COMPANY_ENTITIES } from './company/entities.mjs';
+import { EVENTS_ENTITIES } from './events/entities.mjs';
 import {
   attributes,
   choice,
@@ -1667,6 +1670,7 @@ const DESCRIPTIONS = {
   },
 
   ...COMPANY_ENTITIES,
+  ...EVENTS_ENTITIES,
 };
 
 /** By name. In the order of the plan, so each one only needs those before it. */

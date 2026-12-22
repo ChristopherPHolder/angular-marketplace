@@ -14,6 +14,7 @@
  *   uses      names from the model, `from` names from the connection
  */
 import { COMPANY_DEMO_ENTITIES } from '../company/demo.mjs';
+import { EVENTS_DEMO_ENTITIES } from '../events/demo.mjs';
 export const DEMO_ENTITIES = {
   user: {
     make: `return demo.world.people.map(({ id, name, email, role, city }, index) => ({
@@ -967,4 +968,5 @@ const FEE = 0.06;`,
   },
 
   ...COMPANY_DEMO_ENTITIES,
+  ...EVENTS_DEMO_ENTITIES,
 };
