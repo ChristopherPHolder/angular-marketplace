@@ -1,96 +1,76 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { CompactDesktop } from './compact-desktop/compact-desktop';
-import { readCompactOptions } from './compact-options';
-import { CompactPhone } from './compact-phone/compact-phone';
 import { CompactSettings } from './compact-settings/compact-settings';
 import { CompactSkeleton } from './compact-skeleton/compact-skeleton';
+import { Compact } from './compact/compact';
 
-describe.each([
-  ['phone', CompactPhone],
-  ['desktop', CompactDesktop],
-])('compact on a %s', (_, layout) => {
+describe(Compact, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
     await expect
-      .poll(() => getSlots())
-      .toEqual([
-        'the actions',
-        'the main',
-        'the media',
-        'the related',
-        'the side',
-        'the summary',
-      ]);
+      .poll(readSlots)
+      .toBe('media summary actions main side related');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('compact options', () => {
   it('unfolds everything from the start', async () => {
-    mountLayout(CompactPhone, { unfolded: true });
+    mountPage({ unfolded: true });
 
-    const folds = await screen.findAllByRole<HTMLDetailsElement>('group');
-    expect(folds.filter((fold) => fold.open)).toHaveLength(2);
-  });
+    const folds = async () =>
+      (await screen.findAllByText(/Good to know|Similar/)).map(
+        (title) => title.closest('details')?.open,
+      );
 
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readCompactOptions({ unfolded: 'nonsense', thumbnail: 'nonsense' }),
-    ).toEqual({ unfolded: false, thumbnail: 'small' });
+    await expect.poll(folds).toEqual([true, true]);
   });
 });
 
 describe(CompactSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(CompactSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          unfolded: 'nonsense',
+          thumbnail: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
     await userEvent.click(
-      await screen.findByLabelText('Start with everything unfolded on phones'),
+      await screen.findByRole('switch', {
+        name: 'Start with everything unfolded',
+      }),
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
       unfolded: true,
+      thumbnail: 'small',
     });
   });
 });
 
 describe(CompactSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(CompactSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(CompactSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [Compact],
   template: `
     <ng-template #media><p>the media</p></ng-template>
     <ng-template #summary><p>the summary</p></ng-template>
@@ -98,43 +78,33 @@ describe(CompactSkeleton, () => {
     <ng-template #side><p>the side</p></ng-template>
     <ng-template #related><p>the related</p></ng-template>
     <ng-template #actions><p>the actions</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full()
-            ? { media, summary, main, side, related, actions }
-            : { main },
-        }
+    <layout-details-compact
+      [options]="options()"
+      [slots]="
+        full() ? { media, summary, main, side, related, actions } : { main }
       "
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

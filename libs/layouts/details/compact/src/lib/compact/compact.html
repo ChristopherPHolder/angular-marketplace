@@ -22,11 +22,15 @@
     <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
   }
   @if (slots()['side']; as side) {
-    <aside><ng-container [ngTemplateOutlet]="side" /></aside>
+    <details class="core-around-slot" [open]="options().unfolded">
+      <summary>{{ 'Good to know' | text }}</summary>
+      <div class="core-slot"><ng-container [ngTemplateOutlet]="side" /></div>
+    </details>
   }
   @if (slots()['related']; as related) {
-    <section class="related">
-      <ng-container [ngTemplateOutlet]="related" />
-    </section>
+    <details class="core-around-slot" [open]="options().unfolded">
+      <summary>{{ 'Similar' | text }}</summary>
+      <div class="core-slot"><ng-container [ngTemplateOutlet]="related" /></div>
+    </details>
   }
 </div>
