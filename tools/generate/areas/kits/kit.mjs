@@ -20,6 +20,9 @@ const MEASURED = {
 };
 /** Types that have become a setting of another one. */
 const MEANT = {
+  percentage: { type: 'number', settings: { format: 'percent' } },
+  year: { type: 'number', settings: { format: 'year' } },
+  quantity: { type: 'number', settings: { format: 'count' } },
   weight: { type: 'measurement' },
   volume: { type: 'measurement' },
   distance: { type: 'measurement', settings: { away: true } },

@@ -3603,9 +3603,7 @@
       "table",
       "long text",
       "price range",
-      "percentage",
       "opening hours",
-      "year",
       "model file",
       "person",
       "company",
@@ -3616,7 +3614,6 @@
       "material mix",
       "nutrition table",
       "tags",
-      "quantity",
       "unit price",
       "recurring price",
       "coordinates"

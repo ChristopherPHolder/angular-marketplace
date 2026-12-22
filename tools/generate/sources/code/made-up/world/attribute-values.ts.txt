@@ -95,10 +95,12 @@ const OPEN_ON = [1, 2, 3, 4, 5];
 const MAKERS: Readonly<Record<string, Maker>> = {
   text: (chance, _, { language }) => chance.pick(WORDS[language].short),
   'long-text': (chance, _, { language }) => chance.pick(WORDS[language].long),
-  number: (chance, attribute) => numberFor(chance, attribute),
-  quantity: (chance) => chance.between(1, 20),
-  percentage: (chance) => chance.between(2, 95),
-  year: (chance, _, { today }) => today.getUTCFullYear() - chance.between(0, 24),
+  number: (chance, attribute, { today }) => {
+    const format = attribute.settings?.['format'];
+    if (format === 'percent') return chance.between(2, 95);
+    if (format === 'year') return today.getUTCFullYear() - chance.between(0, 24);
+    return format === 'count' ? chance.between(1, 20) : numberFor(chance, attribute);
+  },
   measurement: measured,
   price: (_, attribute, about) => amount(about),
   'price-range': (_, attribute, about) => ({ ...amount(about, 0.9), to: amount(about, 1.2).amount }),
