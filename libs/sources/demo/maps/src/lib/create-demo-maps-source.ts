@@ -2,13 +2,18 @@ import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { MapSource } from '@marketplace/core/maps/contract';
 import type { FoundPlace, MapShape } from '@marketplace/core/maps/util';
 import type { DemoConnection } from '@marketplace/sources/demo/connection';
-import { CITIES, City } from '@marketplace/sources/made-up/world';
+import {
+  CITIES,
+  City,
+  boundsOfCity,
+  shapesOf,
+  streetsOf,
+} from '@marketplace/sources/made-up/world';
 import {
   Bounds,
   Coordinates,
   distanceBetween,
 } from '@marketplace/toolkit/geometry';
-import { boundsOfCity, shapesOf, streetsOf } from './city-map';
 
 const MOST_ANSWERS = 8;
 /** In meters. Further out there is only water. */

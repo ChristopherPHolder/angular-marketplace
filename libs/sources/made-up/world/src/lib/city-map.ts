@@ -1,7 +1,13 @@
-import type { MapShape } from '@marketplace/core/maps/util';
-import { Chance, STREET_NAMES } from '@marketplace/sources/made-up/world';
-import type { City } from '@marketplace/sources/made-up/world';
 import type { Bounds, Coordinates } from '@marketplace/toolkit/geometry';
+import { Chance } from './chance';
+import { City, STREET_NAMES } from './made-up-names';
+
+/** A piece of the ground to draw. */
+export interface WorldShape {
+  readonly kind: 'district' | 'water' | 'park' | 'road';
+  readonly name: string;
+  readonly points: readonly Coordinates[];
+}
 
 /** Half the width of a city, in degrees. */
 const SIZE = 0.05;
@@ -44,7 +50,7 @@ export function streetsOf(city: City): readonly Street[] {
 }
 
 /** Water, parks and roads, drawn the same way every time. */
-export function shapesOf(city: City): readonly MapShape[] {
+export function shapesOf(city: City): readonly WorldShape[] {
   const chance = new Chance(`ground of ${city.name}`);
   const { north, south, east, west } = boundsOfCity(city);
   const across = (share: number) => west + (east - west) * share;
@@ -80,7 +86,7 @@ export function shapesOf(city: City): readonly MapShape[] {
     { kind: 'park', name: 'Lantern Park', points: patch(0.3, 0.3, 0.1) },
     { kind: 'park', name: 'Mill Garden', points: patch(0.75, 0.82, 0.07) },
     ...streetsOf(city).map(
-      ({ name, points }): MapShape => ({ kind: 'road', name, points }),
+      ({ name, points }): WorldShape => ({ kind: 'road', name, points }),
     ),
   ];
 }
