@@ -406,7 +406,8 @@ function selectFile(entity) {
     name,
   } = entity;
   const all = withNames(fields);
-  const many = camel(plural);
+  // What the search finds is called `items` already.
+  const many = plural === 'items' ? 'all' : camel(plural);
   const textOf = (one) => {
     const field = all.find((other) => other.name === one);
     if (field?.kind === 'items')
