@@ -1,0 +1,84 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Reference' | text }}</dt>
+    <dd>{{ payment().reference }}</dd>
+  </div>
+  @let orderNameValue = payment().orderName;
+  @if (orderNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Order' | text }}</dt>
+      <dd>{{ orderNameValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Paid by' | text }}</dt>
+    <dd>{{ payment().payerName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="purposeOption().tone">{{
+        purposeOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Amount' | text }}</dt>
+    <dd>{{ payment().amount | money }}</dd>
+  </div>
+  @let refundedValue = payment().refunded;
+  @if (refundedValue !== undefined) {
+    <div>
+      <dt>{{ 'Refunded' | text }}</dt>
+      <dd>{{ refundedValue | money }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Paid with' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="methodOption().tone">{{
+        methodOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Shown as' | text }}</dt>
+    <dd>{{ payment().methodText }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Risk' | text }}</dt>
+    <dd>
+      {{
+        payment().risk / 100
+          | number: { style: 'percent', maximumFractionDigits: 1 }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Started' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="payment().createdAt">{{
+        payment().createdAt | date
+      }}</time>
+    </dd>
+  </div>
+  @let settledAtValue = payment().settledAt;
+  @if (settledAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Settled' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="settledAtValue">{{
+          settledAtValue | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>

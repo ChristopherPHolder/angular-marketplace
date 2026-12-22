@@ -1,0 +1,14 @@
+<span
+  class="trigger"
+  [attr.tabindex]="link() ? null : 0"
+  [attr.aria-describedby]="isOpen() ? panelId : null"
+>
+  <entity-review-label [review]="review()" [link]="link()" />
+</span>
+@if (isOpen()) {
+  <div class="panel" role="tooltip" [id]="panelId">
+    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-review-highlight [review]="review()" />
+    <p>{{ review().text }}</p>
+  </div>
+}

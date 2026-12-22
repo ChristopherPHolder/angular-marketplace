@@ -1,0 +1,14 @@
+<strong>{{ listing().price | money }}</strong>
+<span class="name">
+  @if (link(); as path) {
+    <a
+      dsCardLink
+      [coreMarketLink]="path"
+      [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+      (opened)="opened.emit($event)"
+      >{{ title() }}</a
+    >
+  } @else {
+    <span>{{ title() }}</span>
+  }
+</span>

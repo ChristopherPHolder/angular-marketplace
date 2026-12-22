@@ -1,22 +1,21 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { readSideSheetOptions } from '../side-sheet-options';
+import { FormField } from '@marketplace/design-system/form-field';
+import { Select } from '@marketplace/design-system/select';
+import { Switch } from '@marketplace/design-system/switch';
+import { DEFAULTS, readOptions } from '../side-sheet-options';
 
 /** Edits the options of this layout in the studio. */
 @Component({
   selector: 'layout-checkout-side-sheet-settings',
-  imports: [TextPipe],
+  imports: [FormField, Select, Switch, TextPipe],
   templateUrl: './side-sheet-settings.html',
-  styleUrl: './side-sheet-settings.scss',
+  styles: ':host { display: grid; gap: calc(var(--space) * 4); }',
 })
 export class SideSheetSettings {
-  readonly options = input<Options>({});
+  readonly options = input(DEFAULTS, { transform: readOptions });
   readonly optionsChange = output<Options>();
-
-  protected readonly settings = computed(() =>
-    readSideSheetOptions(this.options()),
-  );
 
   protected change(changed: Options): void {
     this.optionsChange.emit({ ...this.options(), ...changed });

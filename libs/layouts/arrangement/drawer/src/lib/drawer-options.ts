@@ -4,11 +4,11 @@ import { Options } from '@marketplace/core/configuration/util';
 export interface DrawerOptions {
   /** On the button and above the content. Empty takes the name of the first widget. */
   readonly label: string;
-  /** Which side of a desktop it comes from. */
+  /** Which side it comes from. On a phone it always comes from below. */
   readonly side: 'start' | 'end';
-  /** How wide it is on a desktop. */
+  /** How wide it is when there is room. */
   readonly width: 'narrow' | 'medium' | 'wide';
-  /** How much of a phone it covers at first. */
+  /** How much of a phone it covers. */
   readonly phoneHeight: 'half' | 'most';
 }
 
@@ -23,7 +23,10 @@ export const DRAWER_DEFAULTS: DrawerOptions = {
 export function readDrawerOptions(options: Options): DrawerOptions {
   const defaults = DRAWER_DEFAULTS;
   return {
-    label: words(options['label'], defaults.label),
+    label:
+      typeof options['label'] === 'string'
+        ? options['label'].trim()
+        : defaults.label,
     side: oneOf(options['side'], ['start', 'end'], defaults.side),
     width: oneOf(
       options['width'],
@@ -38,14 +41,12 @@ export function readDrawerOptions(options: Options): DrawerOptions {
   };
 }
 
-function words(value: unknown, otherwise: string): string {
-  return typeof value === 'string' ? value.trim() : otherwise;
-}
+/** In pixels. */
+export const DRAWER_WIDTHS: Readonly<Record<DrawerOptions['width'], number>> = {
+  narrow: 320,
+  medium: 420,
+  wide: 640,
+};
 
-function oneOf<T extends string>(
-  value: unknown,
-  choices: readonly T[],
-  otherwise: T,
-): T {
-  return choices.find((choice) => choice === value) ?? otherwise;
-}
+const oneOf = <T>(value: unknown, choices: readonly T[], otherwise: T) =>
+  choices.find((choice) => choice === value) ?? otherwise;

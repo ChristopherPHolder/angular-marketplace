@@ -1,0 +1,43 @@
+<div class="body">
+  <ds-avatar
+    size="large"
+    [name]="listing().sellerName"
+    [image]="listing().pictures[0]?.src ?? ''"
+  />
+  <div class="who">
+    <div class="title">
+      @if (link(); as path) {
+        <a
+          dsCardLink
+          [coreMarketLink]="path"
+          [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+          (opened)="opened.emit($event)"
+          >{{ title() }}</a
+        >
+      } @else {
+        <span>{{ title() }}</span>
+      }
+    </div>
+    <span class="muted"
+      >{{ listing().sellerName }}, {{ listing().location.city }}</span
+    >
+    @if (listing().rating; as rating) {
+      <ds-rating
+        [value]="rating"
+        [label]="'{rating} out of 5 stars' | text: { rating }"
+        [valueText]="rating | number"
+      >
+        <span class="muted">({{ listing().reviews | number }})</span>
+      </ds-rating>
+    }
+  </div>
+  @if (listing().description) {
+    <p class="text">{{ listing().description }}</p>
+  }
+  <span class="from"
+    >{{ 'from' | text }}
+    <strong class="price">{{ listing().price | money }}</strong> /
+    {{ per().label | text }}</span
+  >
+  <div class="actions"><ng-content select="[slot=actions]" /></div>
+</div>

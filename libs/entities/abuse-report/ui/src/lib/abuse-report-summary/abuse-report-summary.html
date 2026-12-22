@@ -1,0 +1,82 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'What is reported' | text }}</dt>
+    <dd>{{ abuseReport().subjectText }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Reported' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="subjectOption().tone">{{
+        subjectOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  @let listingNameValue = abuseReport().listingName;
+  @if (listingNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Listing' | text }}</dt>
+      <dd>{{ listingNameValue }}</dd>
+    </div>
+  }
+  @let reportedUserNameValue = abuseReport().reportedUserName;
+  @if (reportedUserNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Person' | text }}</dt>
+      <dd>{{ reportedUserNameValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Reason' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="reasonOption().tone">{{
+        reasonOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div class="wide">
+    <dt>{{ 'What happened' | text }}</dt>
+    <dd>{{ abuseReport().description }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Reported by' | text }}</dt>
+    <dd>{{ abuseReport().reportedByName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Priority' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="priorityOption().tone">{{
+        priorityOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  @let handledByNameValue = abuseReport().handledByName;
+  @if (handledByNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Handled by' | text }}</dt>
+      <dd>{{ handledByNameValue }}</dd>
+    </div>
+  }
+  @let decisionValue = abuseReport().decision;
+  @if (decisionValue !== undefined) {
+    <div class="wide">
+      <dt>{{ 'Decision' | text }}</dt>
+      <dd>{{ decisionValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Reported' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="abuseReport().reportedAt">{{
+        abuseReport().reportedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

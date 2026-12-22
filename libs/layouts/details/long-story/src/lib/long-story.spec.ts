@@ -1,99 +1,81 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { LongStoryDesktop } from './long-story-desktop/long-story-desktop';
-import { readLongStoryOptions } from './long-story-options';
-import { LongStoryPhone } from './long-story-phone/long-story-phone';
 import { LongStorySettings } from './long-story-settings/long-story-settings';
 import { LongStorySkeleton } from './long-story-skeleton/long-story-skeleton';
+import { LongStory } from './long-story/long-story';
 
-describe.each([
-  ['phone', LongStoryPhone],
-  ['desktop', LongStoryDesktop],
-])('long-story on a %s', (_, layout) => {
+describe(LongStory, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
     await expect
-      .poll(() => getSlots())
-      .toEqual([
-        'the actions',
-        'the main',
-        'the media',
-        'the related',
-        'the side',
-        'the summary',
-      ]);
+      .poll(readSlots)
+      .toBe('media summary main side actions related');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('long-story options', () => {
   it('goes to a chapter', async () => {
-    mountLayout(LongStoryDesktop);
+    mountPage();
 
     await userEvent.click(
-      await screen.findByRole('button', { name: 'What comes next' }),
+      await screen.findByRole('button', { name: 'Make it yours' }),
     );
 
-    await expect
-      .poll(() => document.activeElement?.textContent)
-      .toBe('the related');
+    expect(document.activeElement?.textContent).toBe('the actions');
   });
 
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readLongStoryOptions({ chapters: 'nonsense', measure: 'nonsense' }),
-    ).toEqual({ chapters: true, measure: 'narrow' });
+  it('leaves out the chapters', async () => {
+    mountPage({ chapters: false });
+
+    await screen.findByText('the main');
+
+    await expect.poll(() => screen.queryByRole('navigation')).toBeNull();
   });
 });
 
 describe(LongStorySettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(LongStorySettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          chapters: 'nonsense',
+          measure: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
-    await userEvent.click(await screen.findByLabelText('Show the chapters'));
+    await userEvent.click(
+      await screen.findByRole('switch', { name: 'Show the chapters' }),
+    );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
       chapters: false,
+      measure: 'narrow',
     });
   });
 });
 
 describe(LongStorySkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(LongStorySkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(LongStorySkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [LongStory],
   template: `
     <ng-template #media><p>the media</p></ng-template>
     <ng-template #summary><p>the summary</p></ng-template>
@@ -101,43 +83,33 @@ describe(LongStorySkeleton, () => {
     <ng-template #side><p>the side</p></ng-template>
     <ng-template #related><p>the related</p></ng-template>
     <ng-template #actions><p>the actions</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full()
-            ? { media, summary, main, side, related, actions }
-            : { main },
-        }
+    <layout-details-long-story
+      [options]="options()"
+      [slots]="
+        full() ? { media, summary, main, side, related, actions } : { main }
       "
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

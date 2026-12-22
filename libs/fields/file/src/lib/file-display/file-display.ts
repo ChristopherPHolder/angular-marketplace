@@ -1,0 +1,47 @@
+import { Component, input } from '@angular/core';
+import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { Icon } from '@marketplace/design-system/icon';
+import { Link } from '@marketplace/design-system/link';
+import { FileValue, readFile } from '../file';
+import { FileFormatPipe } from '../file-format-pipe';
+import { FileSizePipe } from '../file-size-pipe';
+
+/** File on the page of a listing. */
+@Component({
+  selector: 'field-file-display',
+  imports: [FileFormatPipe, FileSizePipe, Icon, Link],
+  template: `
+    @if (value(); as file) {
+      @if (file.url) {
+        <a
+          dsLink
+          look="standalone"
+          [attr.download]="file.name"
+          [href]="file.url"
+          ><ds-icon name="download" /> {{ file.name }}</a
+        >
+      } @else {
+        {{ file.name }}
+      }
+      <span class="about"
+        >{{ file | fileFormat }} {{ file.size | fileSize }}</span
+      >
+    }
+  `,
+  styles: `
+    :host {
+      overflow-wrap: anywhere;
+    }
+    .about {
+      margin-inline-start: calc(var(--space) * 2);
+      color: var(--color-text-muted);
+      font-size: 0.875em;
+    }
+  `,
+})
+export class FileDisplay {
+  readonly attribute = input.required<AttributeDefinition>();
+  readonly value = input<FileValue | undefined, unknown>(undefined, {
+    transform: readFile,
+  });
+}

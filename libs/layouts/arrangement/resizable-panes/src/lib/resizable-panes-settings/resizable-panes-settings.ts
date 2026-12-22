@@ -1,6 +1,8 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Checkbox } from '@marketplace/design-system/checkbox';
+import { Input } from '@marketplace/design-system/input';
 import {
   ResizablePanesOptions,
   readResizablePanesOptions,
@@ -9,7 +11,7 @@ import {
 /** The studio's form for resizable panes. */
 @Component({
   selector: 'layout-resizable-panes-settings',
-  imports: [TextPipe],
+  imports: [Checkbox, Input, TextPipe],
   templateUrl: './resizable-panes-settings.html',
   styleUrl: './resizable-panes-settings.scss',
 })
@@ -21,10 +23,6 @@ export class ResizablePanesSettings {
     readResizablePanesOptions(this.options()),
   );
 
-  protected changeSizes(written: string): void {
-    this.change('sizes', written.split(/[\s,;]+/).map(Number));
-  }
-
   /** Leaves alone what wasn't changed here, so it keeps following the market. */
   protected change(name: keyof ResizablePanesOptions, value: unknown): void {
     const cleaned = readResizablePanesOptions({
@@ -32,5 +30,10 @@ export class ResizablePanesSettings {
       [name]: value,
     });
     this.optionsChange.emit({ ...this.options(), [name]: cleaned[name] });
+  }
+
+  /** Not a number while the field is empty, which brings back the default. */
+  protected numberIn(event: Event): number {
+    return (event.target as HTMLInputElement).valueAsNumber;
   }
 }

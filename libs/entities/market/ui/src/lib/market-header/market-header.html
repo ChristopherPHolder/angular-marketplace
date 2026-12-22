@@ -1,0 +1,37 @@
+<header>
+  <ds-avatar
+    class="mark"
+    [name]="title()"
+    [image]="market().logo?.src ?? ''"
+    size="huge"
+    shape="square"
+  />
+  <div class="main">
+    <div class="names">
+      <h1>{{ title() }}</h1>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </div>
+    @let claimValue = market().claim;
+    @if (claimValue !== undefined) {
+      <p>{{ claimValue }}</p>
+    }
+    <entity-market-highlight [market]="market()" />
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+  </div>
+  <dl>
+    <div>
+      <dt>{{ 'Client' | text }}</dt>
+      <dd>{{ market().clientName }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Listings' | text }}</dt>
+      <dd>{{ market().listings | number }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Language' | text }}</dt>
+      <dd>{{ market().language }}</dd>
+    </div>
+  </dl>
+</header>

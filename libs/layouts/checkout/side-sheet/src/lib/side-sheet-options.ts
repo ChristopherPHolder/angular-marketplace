@@ -9,23 +9,22 @@ export interface SideSheetOptions {
   readonly tall: boolean;
 }
 
-export const SIDE_SHEET_DEFAULTS: SideSheetOptions = {
+export const DEFAULTS: SideSheetOptions = {
   side: 'end',
   backdrop: 'blur',
   tall: false,
 };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readSideSheetOptions({
+export function readOptions({
   side,
   backdrop,
   tall,
 }: Options): SideSheetOptions {
   return {
-    side: SIDES.find((known) => known === side) ?? SIDE_SHEET_DEFAULTS.side,
+    side: SIDES.find((known) => known === side) ?? DEFAULTS.side,
     backdrop:
-      BACKDROPS.find((known) => known === backdrop) ??
-      SIDE_SHEET_DEFAULTS.backdrop,
-    tall: typeof tall === 'boolean' ? tall : SIDE_SHEET_DEFAULTS.tall,
+      BACKDROPS.find((known) => known === backdrop) ?? DEFAULTS.backdrop,
+    tall: typeof tall === 'boolean' ? tall : DEFAULTS.tall,
   };
 }

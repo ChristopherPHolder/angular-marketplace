@@ -1,0 +1,105 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+.media {
+  position: sticky;
+  inset-block-start: var(--frame-top, 0px);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.picture {
+  display: grid;
+  block-size: 100%;
+}
+
+.half {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.text {
+  flex: 1;
+  padding-inline: calc(var(--space) * 4);
+}
+
+section + section {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.text > section {
+  padding-block: calc(var(--space) * 6);
+}
+
+.actions {
+  position: sticky;
+  inset-block-end: var(--frame-bottom, 0px);
+  z-index: 1;
+  padding: calc(var(--space) * 3) calc(var(--space) * 4)
+    calc(
+      (var(--space) * 3) + var(--frame-safe-bottom, env(safe-area-inset-bottom))
+    );
+  border-block-start: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-background) 86%, transparent);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+
+@media (width < 48rem) {
+  .media {
+    z-index: 1;
+    block-size: calc(var(--frame-height, 100dvh) * 0.46);
+    transition: block-size var(--motion) ease;
+  }
+  .large {
+    block-size: var(--frame-height, 100dvh);
+  }
+  button {
+    position: absolute;
+    inset: auto calc(var(--space) * 3) calc(var(--space) * 3) auto;
+    box-shadow: var(--shadow);
+    &[aria-pressed='true'] {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+  }
+}
+
+@media (width >= 48rem) {
+  :host {
+    display: flex;
+    align-items: flex-start;
+  }
+  :host([data-media-side='end']) {
+    flex-direction: row-reverse;
+  }
+  .media {
+    flex: 0 0 calc(var(--share) * 1%);
+    min-inline-size: 0;
+    block-size: var(--frame-height, 100dvh);
+  }
+  button {
+    display: none;
+  }
+  .half {
+    flex: 1;
+    min-block-size: var(--frame-height, 100dvh);
+  }
+  .text {
+    padding: calc(var(--space) * 4)
+      clamp(calc(var(--space) * 6), 4vw, calc(var(--space) * 14));
+  }
+  .text > section {
+    max-inline-size: 620px;
+    padding-block: calc(var(--space) * 8);
+  }
+  .actions {
+    padding: calc(var(--space) * 5)
+      clamp(calc(var(--space) * 6), 4vw, calc(var(--space) * 14));
+  }
+}

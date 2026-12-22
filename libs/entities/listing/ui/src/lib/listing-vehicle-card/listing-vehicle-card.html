@@ -1,0 +1,37 @@
+<entity-listing-picture [listing]="listing()" ratio="21 / 10" />
+<div class="body">
+  <div class="top">
+    <div class="title">
+      @if (link(); as path) {
+        <a
+          dsCardLink
+          [coreMarketLink]="path"
+          [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+          (opened)="opened.emit($event)"
+          >{{ title() }}</a
+        >
+      } @else {
+        <span>{{ title() }}</span>
+      }
+    </div>
+    <entity-price-label class="price" [price]="price()" />
+  </div>
+  <dl>
+    @for (fact of facts(); track fact.attribute.name) {
+      <div>
+        <dt>{{ fact.attribute.label | text }}</dt>
+        <dd>
+          <core-field
+            surface="card-label"
+            [attribute]="fact.attribute"
+            [value]="fact.value"
+          />
+        </dd>
+      </div>
+    }
+  </dl>
+  <span class="muted"
+    ><ds-icon name="map-pin" [size]="16" /> {{ listing().location.city }}</span
+  >
+  <div class="actions"><ng-content select="[slot=actions]" /></div>
+</div>

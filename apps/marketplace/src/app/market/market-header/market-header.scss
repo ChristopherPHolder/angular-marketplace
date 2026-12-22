@@ -16,6 +16,7 @@
   text-decoration: none;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: font-size var(--motion);
 }
 
 .search {
@@ -53,4 +54,9 @@
   .search-link {
     display: none;
   }
+}
+
+/* Once people scroll, where the market wants that. */
+:host([data-header='small']) .brand {
+  font-size: 1rem;
 }

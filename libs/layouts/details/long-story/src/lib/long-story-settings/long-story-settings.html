@@ -1,23 +1,17 @@
-<fieldset>
-  <legend>{{ 'Long story' | text }}</legend>
-  <label class="switch"
-    ><input
-      #chapters
-      type="checkbox"
-      [checked]="settings().chapters"
-      (change)="change({ chapters: chapters.checked })"
-    />
-    {{ 'Show the chapters' | text }}</label
+<ds-switch
+  labelFirst
+  [checked]="options().chapters"
+  (checkedChange)="change({ chapters: $event })"
+>
+  {{ 'Show the chapters' | text }}
+</ds-switch>
+<ds-form-field [label]="'Length of a line' | text">
+  <select
+    dsSelect
+    [value]="options().measure"
+    (valueChange)="change({ measure: $event })"
   >
-  <label
-    >{{ 'Length of a line' | text }}
-    <select #measure (change)="change({ measure: measure.value })">
-      <option value="narrow" [selected]="settings().measure === 'narrow'">
-        {{ 'Narrow' | text }}
-      </option>
-      <option value="medium" [selected]="settings().measure === 'medium'">
-        {{ 'Medium' | text }}
-      </option>
-    </select></label
-  >
-</fieldset>
+    <option value="narrow">{{ 'Narrow' | text }}</option>
+    <option value="medium">{{ 'Medium' | text }}</option>
+  </select>
+</ds-form-field>

@@ -1,7 +1,8 @@
 <fieldset>
   <legend>{{ 'Bento' | text }}</legend>
-  <label
-    >{{ 'Distance between widgets' | text }}<select
+  <label>
+    {{ 'Distance between widgets' | text }}
+    <select
       dsSelect
       [value]="settings().gap"
       (valueChange)="change('gap', $event)"
@@ -10,27 +11,30 @@
       <option value="small">{{ 'Small' | text }}</option>
       <option value="medium">{{ 'Medium' | text }}</option>
       <option value="large">{{ 'Large' | text }}</option>
-    </select></label
-  >
-  <label
-    >{{ 'Side of the largest tile' | text }}<select
+    </select>
+  </label>
+  <label>
+    {{ 'Side of the largest tile' | text }}
+    <select
       dsSelect
       [value]="settings().lead"
       (valueChange)="change('lead', $event)"
     >
       <option value="start">{{ 'Start' | text }}</option>
       <option value="end">{{ 'End' | text }}</option>
-    </select></label
-  >
-  <label
-    >{{ 'Height of a row, in pixels' | text }}<input
+    </select>
+  </label>
+  <label>
+    {{ 'Height of a row, in pixels' | text }}
+    <input
       dsInput
       type="number"
       min="80"
       max="480"
       [value]="'' + settings().rowHeight"
       (change)="change('rowHeight', numberIn($event))"
-  /></label>
+    />
+  </label>
   <ds-checkbox
     [checked]="settings().framed"
     (checkedChange)="change('framed', $event)"

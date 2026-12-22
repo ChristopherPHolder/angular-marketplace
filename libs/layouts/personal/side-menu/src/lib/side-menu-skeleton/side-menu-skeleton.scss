@@ -5,50 +5,28 @@
 
 div {
   display: grid;
+  grid-template:
+    'header .' 72px
+    'menu main' 1fr / 256px 1fr;
   gap: calc(var(--space) * 4);
   min-block-size: 100dvh;
 }
 
-.phone {
-  grid-template:
-    'header' 80px
-    'menu' 52px
-    'main' 1fr / 100%;
-  padding: calc(var(--space) * 4);
-}
-
-.desktop {
-  grid-template:
-    'header .' 72px
-    'menu main' 1fr / 256px 1fr;
-  padding: calc(var(--space) * 12) calc(var(--space) * 8);
-}
-
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
+@each $part in (header, menu, main) {
+  .#{$part} {
+    grid-area: $part;
+  }
 }
 
 .main {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 43px,
-    var(--color-background) 43px 48px
-  );
+  mask: repeating-linear-gradient(black 0 44px, transparent 44px 50px);
 }
 
-.menu {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 12px,
-    transparent 12px 28px
-  );
-}
-
-@keyframes breathe {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 0.8;
+@media (width < 48rem) {
+  div {
+    grid-template:
+      'header' 80px
+      'menu' 52px
+      'main' 1fr / 100%;
   }
 }

@@ -1,0 +1,37 @@
+<entity-listing-picture [listing]="listing()" ratio="1" plain />
+<div class="body">
+  <div class="title">
+    @if (link(); as path) {
+      <a
+        dsCardLink
+        [coreMarketLink]="path"
+        [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+        (opened)="opened.emit($event)"
+        >{{ title() }}</a
+      >
+    } @else {
+      <span>{{ title() }}</span>
+    }
+  </div>
+  <entity-price-label class="price" [price]="price()" />
+  <div class="actions"><ng-content select="[slot=actions]" /></div>
+</div>
+<dl>
+  @for (attribute of type()?.attributes; track attribute.name) {
+    <div>
+      <dt>{{ attribute.label | text }}</dt>
+      <dd>
+        @let value = listing().attributes[attribute.name];
+        @if (value === undefined) {
+          <span class="muted">{{ 'Not said' | text }}</span>
+        } @else {
+          <core-field
+            surface="comparison-cell"
+            [attribute]="attribute"
+            [value]="value"
+          />
+        }
+      </dd>
+    </div>
+  }
+</dl>

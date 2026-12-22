@@ -1,0 +1,93 @@
+// @vitest-environment node
+import { createTestServer } from '../testing/create-test-server';
+
+describe('sessionRoutes', () => {
+  it('knows somebody from signing in until signing out', async () => {
+    const client = (await createTestServer()).visitor();
+    expect((await client.get('/api/session')).json()).toBeNull();
+
+    const signedIn = await client.signIn('ada@example.com');
+    expect(signedIn.statusCode).toBe(201);
+    expect((await client.get('/api/session')).json()).toMatchObject({
+      name: 'Ada',
+      permissions: [],
+    });
+
+    expect((await client.delete('/api/session')).statusCode).toBe(204);
+    expect((await client.get('/api/session')).json()).toBeNull();
+  });
+
+  it('keeps what the provider gave us to itself', async () => {
+    const client = (await createTestServer()).visitor();
+
+    const { body } = await client.signIn('ada@example.com');
+
+    expect(body).not.toContain('refresh-token');
+  });
+
+  it('gives a session that scripts and other sites get nothing out of', async () => {
+    const client = (await createTestServer()).visitor();
+
+    const { cookies } = await client.signIn('ada@example.com');
+
+    expect(cookies).toMatchObject([
+      { name: 'session', httpOnly: true, sameSite: 'Lax', path: '/' },
+    ]);
+  });
+
+  it('starts a new session, even for somebody who has one', async () => {
+    const client = (await createTestServer()).visitor();
+    await client.signIn('ada@example.com');
+    const before = client.cookies['session'];
+
+    await client.signIn('ada@example.com');
+    const after = client.cookies['session'];
+    client.cookies['session'] = before;
+
+    expect(after).not.toBe(before);
+    expect((await client.get('/api/session')).json()).toBeNull();
+  });
+
+  it('refuses a write from another site', async () => {
+    const { app } = await createTestServer();
+
+    const answer = await app.inject({
+      method: 'POST',
+      url: '/api/session',
+      cookies: { 'XSRF-TOKEN': 'ours' },
+      headers: { 'x-xsrf-token': 'guessed' },
+      payload: { email: 'ada@example.com', password: 'demo' },
+    });
+
+    expect(answer.statusCode).toBe(403);
+    expect(answer.cookies).toEqual([]);
+  });
+
+  it('stops somebody who keeps guessing', async () => {
+    const client = (await createTestServer()).visitor();
+    for (let tries = 0; tries < 5; tries++) {
+      const answer = await client.signIn('ada@example.com', 'guess');
+      expect(answer.statusCode).toBe(401);
+    }
+
+    expect((await client.signIn('ada@example.com')).statusCode).toBe(429);
+    expect((await client.signIn('ben@example.com')).statusCode).toBe(201);
+  });
+
+  it('asks for the password again before something sensitive', async () => {
+    const server = await createTestServer();
+    const ada = await server.signedIn('ada');
+    const url = '/api/session/confirmation';
+
+    const wrong = await ada.post(url, { password: 'guess' });
+    const right = await ada.post(url, { password: 'demo' });
+
+    expect(wrong.statusCode).toBe(422);
+    expect(Date.parse(right.json().until)).toBeGreaterThan(Date.now());
+    const stranger = server.visitor();
+    await stranger.get('/api/session');
+    expect((await stranger.post(url, { password: 'demo' })).statusCode).toBe(
+      401,
+    );
+  });
+});

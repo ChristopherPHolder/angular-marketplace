@@ -1,0 +1,28 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="calendar" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+      } @else {
+        <span>{{ title() }}</span>
+      }
+      <span class="subtitle">{{ booking().guestName }}</span>
+    </div>
+    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+  </div>
+  <entity-booking-highlight [booking]="booking()" />
+  @let noteValue = booking().note;
+  @if (noteValue !== undefined) {
+    <p class="text">{{ noteValue }}</p>
+  }
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Starts' | text }}
+      <time [attr.datetime]="booking().startsAt">{{
+        booking().startsAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

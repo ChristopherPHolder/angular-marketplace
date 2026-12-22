@@ -1,0 +1,36 @@
+<ds-image class="mark" ratio="1" alt="" [src]="guide().cover?.src" />
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  } @else {
+    <span>{{ title() }}</span>
+  }
+  <span class="subtitle">{{ guide().topic }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Reading time' | text }}</dt>
+    <dd>
+      {{
+        guide().minutes
+          | number: { style: 'unit', unit: 'minute', unitDisplay: 'short' }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Written by' | text }}</dt>
+    <dd>{{ guide().authorName }}</dd>
+  </div>
+</dl>
+<div class="end">
+  <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+</div>
+<ng-content select="[slot=actions]" />

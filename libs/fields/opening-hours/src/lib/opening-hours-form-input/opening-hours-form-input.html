@@ -1,0 +1,57 @@
+@for (day of week(); track day.weekday) {
+  <div class="day" role="group" [attr.aria-label]="day.weekday | weekday">
+    <ds-switch
+      [checked]="day.hours.length > 0"
+      (checkedChange)="toggle(day.weekday)"
+      >{{ day.weekday | weekday }}</ds-switch
+    >
+    <div class="times">
+      @for (time of day.hours; track $index) {
+        <div class="time">
+          <ds-time-picker
+            [label]="'Opens' | text"
+            [locale]="language()"
+            [step]="1"
+            [value]="time.opens"
+            (valueChange)="change(time, { opens: $event })"
+          />
+          <span aria-hidden="true">–</span>
+          <ds-time-picker
+            [label]="'Closes' | text"
+            [locale]="language()"
+            [step]="1"
+            [value]="time.closes"
+            (valueChange)="change(time, { closes: $event })"
+          />
+        </div>
+      }
+      @if (day.hours.length > 1) {
+        <button
+          dsButton
+          type="button"
+          variant="ghost"
+          (click)="closeBreak(day.hours)"
+        >
+          {{ 'No break' | text }}
+        </button>
+      } @else if (hasRoomForBreak(day.hours)) {
+        <button
+          dsButton
+          type="button"
+          variant="ghost"
+          (click)="addBreak(day.hours[0])"
+        >
+          {{ 'Add a break' | text }}
+        </button>
+      }
+      @if (day.weekday === 1 && day.hours.length) {
+        <button dsButton type="button" variant="ghost" (click)="copyMonday()">
+          {{ 'The same until Friday' | text }}
+        </button>
+      }
+    </div>
+  </div>
+}
+@if (isMixedUp()) {
+  <p role="alert">{{ 'Some of these times overlap' | text }}</p>
+}

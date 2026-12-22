@@ -1,23 +1,17 @@
-<fieldset>
-  <legend>{{ 'Side menu' | text }}</legend>
-  <label
-    >{{ 'Side of the menu' | text }}
-    <select #side (change)="change({ side: side.value })">
-      <option value="start" [selected]="settings().side === 'start'">
-        {{ 'Start' | text }}
-      </option>
-      <option value="end" [selected]="settings().side === 'end'">
-        {{ 'End' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Side of the menu on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().side"
+    (valueChange)="change({ side: $event })"
   >
-  <label class="switch"
-    ><input
-      #menuOpen
-      type="checkbox"
-      [checked]="settings().menuOpen"
-      (change)="change({ menuOpen: menuOpen.checked })"
-    />
-    {{ 'Start with the menu unfolded on phones' | text }}</label
-  >
-</fieldset>
+    <option value="start">{{ 'Start' | text }}</option>
+    <option value="end">{{ 'End' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().card"
+  (checkedChange)="change({ card: $event })"
+>
+  {{ 'Put the extra part on a card' | text }}
+</ds-switch>

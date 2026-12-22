@@ -4,79 +4,61 @@ import {
   isMainModule,
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
-import express from 'express';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createServer } from './server/create-server';
+import { markets } from './server/markets';
+import { plannedSources } from './server/markets/planned-sources';
 
-const serverDistFolder = dirname(fileURLToPath(import.meta.url));
-const browserDistFolder = resolve(serverDistFolder, '../browser');
-
-const app = express();
 const angularApp = new AngularNodeAppEngine();
 
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/**', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
-
-/**
- * Serve static files from /browser
- */
-app.use(
-  express.static(browserDistFolder, {
-    maxAge: '1y',
-    index: false,
-    redirect: false,
-  }),
-);
-
-/**
- * Handle all other requests by rendering the Angular application.
- */
-app.use('/**', (req, res, next) => {
-  angularApp
-    .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
-    .catch(next);
+const app = createServer({
+  markets,
+  sourcesFor: plannedSources(),
+  logger: { level: process.env['LOG_LEVEL'] ?? 'warn' },
+  pages: {
+    files: resolve(dirname(fileURLToPath(import.meta.url)), '../browser'),
+    draw: async (request, response) => {
+      const page = await angularApp.handle(request);
+      if (page) await writeResponseToNodeResponse(page, response);
+      return Boolean(page);
+    },
+  },
 });
 
-/**
- * Start the server if this module is the main entry point, or it is ran via PM2.
- * The server listens on the port defined by the `PORT` environment variable, or defaults to 4000.
- */
+/** Start the server if this module is the main entry point, or it is run by PM2. */
 if (isMainModule(import.meta.url) || process.env['pm_id']) {
-  const port = process.env['PORT'] || 4000;
-  const server = app.listen(port, async (error?: Error) => {
-    if (error) {
-      throw error;
-    }
-
-    console.log(`Node Express server listening on http://localhost:${port}`);
-    // Set when Nx waits for this server to be ready
-    if (process.env['NX_READY_SIGNAL_SOCKET']) {
-      try {
-        // Function keeps TypeScript and bundlers from rewriting or bundling the import
-        const load = new Function('s', 'return import(s)') as (
-          s: string,
-        ) => Promise<{ emitReadySignal(server: unknown): boolean }>;
-        (await load('@nx/js/ready-signal')).emitReadySignal(server);
-      } catch {
-        // @nx/js isn't installed
-      }
-    }
-  });
+  const port = Number(process.env['PORT'] || 4000);
+  // Reachable from outside a container too, unless told otherwise.
+  await app.listen({ port, host: process.env['HOST'] ?? '0.0.0.0' });
+  console.log(`Server listening on http://localhost:${port}`);
+  await tellNx();
+  for (const signal of ['SIGTERM', 'SIGINT'] as const) {
+    process.once(signal, () => {
+      // Lets requests finish, then nothing keeps the process alive.
+      void app.close().then(() => process.exit(0));
+    });
+  }
 }
 
-/**
- * Request handler used by the Angular CLI (for dev-server and during build) or Firebase Cloud Functions.
- */
-export const reqHandler = createNodeRequestHandler(app);
+/** Set when Nx waits for this server to be ready. */
+async function tellNx(): Promise<void> {
+  if (!process.env['NX_READY_SIGNAL_SOCKET']) return;
+  try {
+    // Function keeps TypeScript and bundlers from rewriting or bundling the import
+    const load = new Function('s', 'return import(s)') as (
+      s: string,
+    ) => Promise<{ emitReadySignal(server: unknown): boolean }>;
+    (await load('@nx/js/ready-signal')).emitReadySignal(app.server);
+  } catch {
+    // @nx/js isn't installed
+  }
+}
+
+/** For the Angular CLI: the dev server and the build ask the same app. */
+export const reqHandler = createNodeRequestHandler(
+  async (request, response) => {
+    await app.ready();
+    app.routing(request, response);
+  },
+);

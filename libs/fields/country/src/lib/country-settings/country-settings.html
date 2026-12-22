@@ -1,0 +1,42 @@
+<fieldset>
+  <legend>{{ 'Countries sellers can choose' | text }}</legend>
+
+  @for (one of settings().options ?? []; track one) {
+    <ds-chip
+      [removeLabel]="'Remove {name}' | text: { name: (one | country) }"
+      (removed)="toggle(one)"
+      >{{ one | country }}</ds-chip
+    >
+  }
+  <!-- It finds the next one, so it is emptied after every choice. -->
+  <ds-combobox
+    #finder
+    [label]="'Countries sellers can choose' | text"
+    [placeholder]="'Type to find one' | text"
+    [emptyLabel]="'No country has this name' | text"
+    [options]="left()"
+    (valueChange)="toggle($event); finder.value.set('')"
+  />
+  <p>{{ 'Without a choice, sellers can use every country' | text }}</p>
+</fieldset>
+<ds-switch
+  labelFirst
+  [checked]="settings().required ?? false"
+  (checkedChange)="change({ required: $event })"
+>
+  {{ 'Sellers have to fill it in' | text }}
+</ds-switch>
+<ds-switch
+  labelFirst
+  [checked]="settings().onCard ?? false"
+  (checkedChange)="change({ onCard: $event })"
+>
+  {{ 'Show it on cards' | text }}
+</ds-switch>
+<ds-switch
+  labelFirst
+  [checked]="!!settings().filter"
+  (checkedChange)="change({ filter: $event ? 'list' : undefined })"
+>
+  {{ 'Let people filter by it' | text }}
+</ds-switch>

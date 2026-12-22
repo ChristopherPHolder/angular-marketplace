@@ -1,12 +1,14 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Input } from '@marketplace/design-system/input';
+import { Select } from '@marketplace/design-system/select';
 import { DrawerOptions, readDrawerOptions } from '../drawer-options';
 
 /** The studio's form for a drawer. */
 @Component({
   selector: 'layout-drawer-settings',
-  imports: [TextPipe],
+  imports: [Input, Select, TextPipe],
   templateUrl: './drawer-settings.html',
   styleUrl: './drawer-settings.scss',
 })

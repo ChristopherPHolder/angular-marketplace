@@ -1,0 +1,16 @@
+<span
+  class="trigger"
+  [attr.tabindex]="link() ? null : 0"
+  [attr.aria-describedby]="isOpen() ? panelId : null"
+>
+  <entity-address-label [address]="address()" [link]="link()" />
+</span>
+@if (isOpen()) {
+  <div class="panel" role="tooltip" [id]="panelId">
+    <entity-address-highlight [address]="address()" />
+    @let instructionsValue = address().instructions;
+    @if (instructionsValue !== undefined) {
+      <p>{{ instructionsValue }}</p>
+    }
+  </div>
+}

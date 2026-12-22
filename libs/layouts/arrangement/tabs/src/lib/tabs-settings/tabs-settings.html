@@ -1,22 +1,22 @@
 <fieldset>
   <legend>{{ 'Tabs' | text }}</legend>
   <label>
-    {{ 'Place of the tabs on a desktop' | text }}
+    {{ 'Place of the tabs' | text }}
     <select
-      #position
+      dsSelect
       [value]="settings().position"
-      (change)="change('position', position.value)"
+      (valueChange)="change('position', $event)"
     >
       <option value="top">{{ 'Above' | text }}</option>
       <option value="side">{{ 'Beside' | text }}</option>
     </select>
   </label>
   <label>
-    {{ 'Look on a desktop' | text }}
+    {{ 'Look' | text }}
     <select
-      #look
+      dsSelect
       [value]="settings().look"
-      (change)="change('look', look.value)"
+      (valueChange)="change('look', $event)"
     >
       <option value="underline">{{ 'Underlined' | text }}</option>
       <option value="filled">{{ 'Filled' | text }}</option>
@@ -25,21 +25,12 @@
   <label>
     {{ 'Open a tab with the arrow keys' | text }}
     <select
-      #activate
+      dsSelect
       [value]="settings().activate"
-      (change)="change('activate', activate.value)"
+      (valueChange)="change('activate', $event)"
     >
       <option value="automatic">{{ 'At once' | text }}</option>
       <option value="manual">{{ 'After pressing Enter' | text }}</option>
     </select>
-  </label>
-  <label class="check">
-    <input
-      #nextOnPhone
-      type="checkbox"
-      [checked]="settings().nextOnPhone"
-      (change)="change('nextOnPhone', nextOnPhone.checked)"
-    />
-    {{ 'Button to the next tab on a phone' | text }}
   </label>
 </fieldset>

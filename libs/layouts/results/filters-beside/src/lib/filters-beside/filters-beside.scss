@@ -1,0 +1,99 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+.group {
+  display: contents;
+}
+
+footer {
+  color: var(--color-text-muted);
+}
+
+@media (width < 48rem) {
+  .fold {
+    display: none;
+  }
+  .summary {
+    padding: calc(var(--space) * 4);
+  }
+  .results {
+    min-block-size: 60dvh;
+    padding: 0 calc(var(--space) * 4) calc(var(--space) * 6);
+  }
+  .opener {
+    position: fixed;
+    inset-block-end: calc(
+      var(--frame-bottom, 0px) + (var(--space) * 3) +
+        var(--frame-safe-bottom, env(safe-area-inset-bottom))
+    );
+    inset-inline-end: calc(var(--space) * 4);
+    z-index: 2;
+    box-shadow: var(--shadow);
+  }
+  .group .opener {
+    inset-inline: calc(var(--space) * 4) auto;
+  }
+  .map .core-slot {
+    block-size: 60dvh;
+  }
+  footer {
+    padding: calc(var(--space) * 8) calc(var(--space) * 4)
+      calc(var(--space) * 20);
+  }
+}
+
+@media (width >= 48rem) {
+  :host {
+    padding: calc(var(--space) * 6) calc(var(--space) * 8);
+  }
+  .opener {
+    display: none;
+  }
+  .summary {
+    margin-block-end: calc(var(--space) * 6);
+  }
+  .body {
+    display: flex;
+    align-items: flex-start;
+  }
+  :host([data-side='end']) .body {
+    flex-direction: row-reverse;
+  }
+  .side {
+    position: sticky;
+    inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 4));
+    flex: 0 0 auto;
+    margin-inline-end: calc(var(--space) * 8);
+  }
+  :host([data-side='end']) .side {
+    margin-inline: calc(var(--space) * 8) 0;
+  }
+  .filters {
+    inline-size: clamp(200px, 24vw, 272px);
+    max-block-size: calc(var(--frame-height, 100dvh) - (var(--space) * 22));
+    margin-block-start: calc(var(--space) * 4);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  :host(.folded) .filters {
+    display: none;
+  }
+  .results {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .map .core-slot {
+    block-size: 220px;
+    margin-block-end: calc(var(--space) * 6);
+    overflow: hidden;
+    border-radius: calc(var(--radius) * 2);
+  }
+  footer {
+    margin-block-start: calc(var(--space) * 16);
+  }
+}

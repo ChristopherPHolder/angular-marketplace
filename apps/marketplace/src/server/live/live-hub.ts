@@ -43,6 +43,10 @@ export class LiveHub {
     }
   }
 
+  closeAll(): void {
+    for (const listener of this.listeners) listener.close();
+  }
+
   private of(personId: string): Listener[] {
     return [...this.listeners].filter((one) => one.personId === personId);
   }

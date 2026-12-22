@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+.line {
+  position: relative;
+}
+
+nav {
+  position: sticky;
+  z-index: 2;
+}
+
+p {
+  margin: 0;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.point {
+  position: relative;
+  min-inline-size: 0;
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: var(--space);
+    inline-size: 14px;
+    block-size: 14px;
+    border: 3px solid var(--color-background);
+    border-radius: 50%;
+    background: var(--color-primary);
+  }
+}
+
+@media (width < 48rem) {
+  .header {
+    padding: calc(var(--space) * 6) calc(var(--space) * 4)
+      calc(var(--space) * 4);
+  }
+  nav {
+    inset-block-start: var(--frame-top, 0px);
+    padding: calc(var(--space) * 2) calc(var(--space) * 4);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    background: var(--color-background);
+  }
+  .line {
+    margin-inline-start: calc(var(--space) * 5);
+    padding: calc(var(--space) * 4) calc(var(--space) * 4)
+      calc(var(--space) * 10) calc(var(--space) * 6);
+    border-inline-start: 2px solid var(--color-border);
+  }
+  .line > * {
+    margin-block-end: calc(var(--space) * 6);
+  }
+  .point::before {
+    inset-inline-start: calc((var(--space) * -6) - 8px);
+  }
+}
+
+@media (width >= 48rem) {
+  :host {
+    --at: 36%;
+    max-inline-size: 1120px;
+    margin-inline: auto;
+    padding: calc(var(--space) * 14) calc(var(--space) * 8);
+  }
+  :host([data-line='side']) {
+    --at: 0%;
+  }
+  .header {
+    max-inline-size: 640px;
+    margin-inline: auto;
+    text-align: center;
+  }
+  nav {
+    inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 4));
+    inline-size: fit-content;
+    margin: calc(var(--space) * 8) auto;
+    padding: calc(var(--space) * 2) calc(var(--space) * 4);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+  }
+  .line {
+    display: grid;
+    grid-template-columns: var(--at) minmax(0, 1fr);
+    row-gap: calc(var(--space) * 8);
+    padding-block: calc(var(--space) * 4) calc(var(--space) * 16);
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 var(--at);
+      inline-size: 2px;
+      background: linear-gradient(
+        var(--color-primary),
+        var(--color-border) 160px,
+        transparent
+      );
+    }
+  }
+  p {
+    position: relative;
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-inline-start: var(--at);
+    padding: calc(var(--space) * 1.5) calc(var(--space) * 4);
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 0.875rem;
+    translate: -50% 0;
+  }
+  :host([data-line='side']) p {
+    translate: 0 0;
+  }
+  .point {
+    padding-inline: calc(var(--space) * 8);
+  }
+  .main {
+    grid-column: 2;
+    &::before {
+      inset-inline-start: -6px;
+    }
+  }
+  aside {
+    text-align: end;
+    &::before {
+      inset-inline-end: -8px;
+    }
+  }
+  :host([data-line='side']) aside {
+    grid-column: 2;
+    text-align: start;
+    &::before {
+      inset-inline: -6px auto;
+    }
+  }
+}

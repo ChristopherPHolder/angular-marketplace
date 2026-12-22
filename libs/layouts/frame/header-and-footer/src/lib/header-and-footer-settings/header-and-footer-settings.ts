@@ -1,22 +1,21 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { readHeaderAndFooterOptions } from '../header-and-footer-options';
+import { FormField } from '@marketplace/design-system/form-field';
+import { Select } from '@marketplace/design-system/select';
+import { Switch } from '@marketplace/design-system/switch';
+import { DEFAULTS, readOptions } from '../header-and-footer-options';
 
 /** Edits the options of this layout in the studio. */
 @Component({
   selector: 'layout-frame-header-and-footer-settings',
-  imports: [TextPipe],
+  imports: [FormField, Select, Switch, TextPipe],
   templateUrl: './header-and-footer-settings.html',
-  styleUrl: './header-and-footer-settings.scss',
+  styles: ':host { display: grid; gap: calc(var(--space) * 4); }',
 })
 export class HeaderAndFooterSettings {
-  readonly options = input<Options>({});
+  readonly options = input(DEFAULTS, { transform: readOptions });
   readonly optionsChange = output<Options>();
-
-  protected readonly settings = computed(() =>
-    readHeaderAndFooterOptions(this.options()),
-  );
 
   protected change(changed: Options): void {
     this.optionsChange.emit({ ...this.options(), ...changed });

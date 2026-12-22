@@ -1,0 +1,90 @@
+:host {
+  display: block;
+}
+
+.bar {
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  background: var(--color-background);
+}
+
+.stuck {
+  position: fixed;
+  z-index: 10;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding-block-end: max(calc(var(--space) * 2), env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+
+  &.top {
+    inset-block: 0 auto;
+    border-block: 0 1px solid var(--color-border);
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  max-inline-size: 1200px;
+  margin-inline: auto;
+}
+
+.item {
+  min-inline-size: 0;
+}
+
+button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (width < 48rem) {
+  .bar {
+    max-block-size: 80svh;
+    overflow-y: auto;
+    transition: translate var(--motion);
+  }
+
+  .away {
+    translate: 0 110%;
+
+    &.top {
+      translate: 0 -110%;
+    }
+  }
+
+  .item {
+    flex: 1;
+  }
+
+  // Above the others, each over the full width.
+  .extra {
+    display: none;
+    order: -1;
+    flex-basis: 100%;
+
+    .open & {
+      display: block;
+    }
+  }
+}
+
+@media (width >= 48rem) {
+  // The last widget, often the button to buy, goes to the far side.
+  .item:last-of-type:not(:first-child) {
+    margin-inline-start: auto;
+  }
+
+  .more {
+    display: none;
+  }
+}

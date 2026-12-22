@@ -1,0 +1,43 @@
+<div class="body">
+  <div class="employer">
+    <ds-avatar shape="square" [name]="listing().sellerName" />
+    <div>
+      <div class="title">
+        @if (link(); as path) {
+          <a
+            dsCardLink
+            [coreMarketLink]="path"
+            [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+            (opened)="opened.emit($event)"
+            >{{ title() }}</a
+          >
+        } @else {
+          <span>{{ title() }}</span>
+        }
+      </div>
+      <span class="muted">{{ listing().sellerName }}</span>
+    </div>
+  </div>
+  @if (type(); as listingType) {
+    <core-card-attributes
+      [type]="listingType"
+      [values]="listing().attributes"
+      [limit]="4"
+    />
+  }
+  <div class="facts">
+    <span class="muted"
+      ><ds-icon name="map-pin" [size]="16" />
+      {{ listing().location.city }}</span
+    >
+    <span class="muted"
+      ><ds-icon name="wallet" [size]="16" /> {{ listing().price | money }} /
+      {{ per().label | text }}</span
+    >
+    <span class="muted"
+      ><ds-icon name="clock" [size]="16" />
+      {{ listing().publishedAt | date }}</span
+    >
+  </div>
+  <div class="actions"><ng-content select="[slot=actions]" /></div>
+</div>

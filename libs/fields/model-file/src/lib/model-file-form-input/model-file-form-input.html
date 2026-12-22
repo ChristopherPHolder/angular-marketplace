@@ -1,0 +1,39 @@
+@if (value(); as chosen) {
+  <div class="chosen">
+    <span
+      ><ds-badge>{{ chosen | modelFormat }}</ds-badge> {{ chosen.name }}
+      {{ chosen.size | fileSize }}</span
+    >
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      (click)="valueChange.emit(undefined)"
+    >
+      {{ 'Remove' | text }}
+    </button>
+  </div>
+  <div>{{ chosen | modelFormat: 'use' }}</div>
+} @else {
+  <ds-file-picker
+    icon="package"
+    accept=".stl,.3mf,.obj,.step,.stp,.glb,.gltf,.fbx,.blend,.dxf"
+    [maxSize]="maxSize"
+    [language]="language()"
+    [required]="attribute().required ?? false"
+    [removeLabel]="removeLabel"
+    (valueChange)="choose($event[0])"
+    (rejected)="problem.set($event[0].reason)"
+    >{{ 'Choose a 3D model or drop it here' | text }}</ds-file-picker
+  >
+}
+@if (problem(); as reason) {
+  <p role="alert">
+    {{
+      (reason === 'size'
+        ? 'This file is larger than {size}'
+        : 'This kind of file does not work here'
+      ) | text: { size: (maxSize | fileSize) }
+    }}
+  </p>
+}

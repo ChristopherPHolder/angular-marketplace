@@ -1,0 +1,32 @@
+<header>
+  <span class="mark icon"><ds-icon name="help" [size]="24" /></span>
+  <div class="main">
+    <div class="names">
+      <h1>{{ title() }}</h1>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </div>
+
+    <entity-question-highlight [question]="question()" />
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+  </div>
+  <dl>
+    <div>
+      <dt>{{ 'About' | text }}</dt>
+      <dd>{{ question().listingName }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Found helpful' | text }}</dt>
+      <dd>{{ question().helpful | number }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Asked' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="question().askedAt">{{
+          question().askedAt | date
+        }}</time>
+      </dd>
+    </div>
+  </dl>
+</header>

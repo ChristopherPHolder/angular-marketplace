@@ -2,9 +2,9 @@ import { Options } from '@marketplace/core/configuration/util';
 
 /** What a market can choose about overlapping widgets. */
 export interface OverlapOptions {
-  /** Where the widgets on top are on a desktop. */
+  /** Which side the widgets on top are on. In a narrow place they are below. */
   readonly side: 'start' | 'end';
-  /** Where they are from top to bottom on a desktop. */
+  /** Where they are from top to bottom when they are at the side. */
   readonly align: 'start' | 'center' | 'end';
   /** How far they lie over the one below. */
   readonly overlap: 'small' | 'medium' | 'large';
@@ -34,24 +34,20 @@ export function readOverlapOptions(options: Options): OverlapOptions {
   };
 }
 
-/** In columns, out of twelve. */
-export const OVERLAP_ON_DESKTOP: Readonly<
-  Record<OverlapOptions['overlap'], number>
-> = { small: 1, medium: 2, large: 4 };
+/** How far they lie over the first: sideways in columns out of twelve, and upwards in pixels. */
+export const OVERLAPS: Readonly<
+  Record<
+    OverlapOptions['overlap'],
+    { readonly columns: number; readonly pixels: number }
+  >
+> = {
+  small: { columns: 1, pixels: 24 },
+  medium: { columns: 2, pixels: 56 },
+  large: { columns: 4, pixels: 112 },
+};
 
-/** In pixels. */
-export const OVERLAP_ON_PHONE: Readonly<
-  Record<OverlapOptions['overlap'], number>
-> = { small: 24, medium: 56, large: 112 };
+const oneOf = <T>(value: unknown, choices: readonly T[], otherwise: T) =>
+  choices.find((choice) => choice === value) ?? otherwise;
 
-function oneOf<T extends string>(
-  value: unknown,
-  choices: readonly T[],
-  otherwise: T,
-): T {
-  return choices.find((choice) => choice === value) ?? otherwise;
-}
-
-function yesOrNo(value: unknown, otherwise: boolean): boolean {
-  return typeof value === 'boolean' ? value : otherwise;
-}
+const yesOrNo = (value: unknown, otherwise: boolean) =>
+  typeof value === 'boolean' ? value : otherwise;

@@ -1,24 +1,4 @@
-/** What was picked, such as `{ size: 'M', color: 'red' }`. */
-export type Picked = Readonly<Record<string, string>>;
-
-/** One thing that can be bought, such as the red shirt in M. */
-export interface Variant {
-  readonly id: string;
-  readonly options: Picked;
-  readonly isAvailable: boolean;
-  /** The first of its pictures among those of the listing, from 0. */
-  readonly image?: number;
-}
-
-export interface OptionValue {
-  readonly value: string;
-  readonly isPicked: boolean;
-  /**
-   * `available` with everything else that is picked, `sold-out` when that exists
-   * but is gone, `other` when picking it changes something else.
-   */
-  readonly state: 'available' | 'sold-out' | 'other';
-}
+import { OptionValue, Picked, Variant } from './picking-a-variant';
 
 /** The one variant that is picked, once every option is. */
 export function variantOf<V extends Variant>(
@@ -43,19 +23,16 @@ export function pick(
   const wanted = { ...picked, [name]: value };
   if (variants.some((variant) => fits(variant, wanted))) return wanted;
 
-  const closest = variants
+  const kept = ({ options }: Variant) =>
+    Object.keys(picked).filter((other) => options[other] === picked[other])
+      .length;
+  const [closest] = variants
     .filter(({ options }) => options[name] === value)
-    .map((variant) => ({
-      variant,
-      kept: Object.entries(picked).filter(
-        ([other, chosen]) => variant.options[other] === chosen,
-      ).length,
-    }))
     .sort(
       (one, other) =>
-        other.kept - one.kept ||
-        Number(other.variant.isAvailable) - Number(one.variant.isAvailable),
-    )[0]?.variant;
+        kept(other) - kept(one) ||
+        Number(other.isAvailable) - Number(one.isAvailable),
+    );
   if (!closest) return picked;
   // Only what was picked before, so nothing gets picked behind somebody's back.
   return Object.fromEntries(
@@ -76,14 +53,11 @@ export function valuesOf(
     const matching = variants.filter((variant) =>
       fits(variant, { ...picked, [name]: value }),
     );
+    const isAvailable = matching.some((variant) => variant.isAvailable);
     return {
       value,
       isPicked: picked[name] === value,
-      state: matching.some(({ isAvailable }) => isAvailable)
-        ? 'available'
-        : matching.length
-          ? 'sold-out'
-          : 'other',
+      state: isAvailable ? 'available' : matching.length ? 'sold-out' : 'other',
     };
   });
 }

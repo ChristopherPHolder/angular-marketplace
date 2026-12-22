@@ -7,21 +7,13 @@ export interface CompactOptions {
   readonly thumbnail: (typeof THUMBNAILS)[number];
 }
 
-export const COMPACT_DEFAULTS: CompactOptions = {
-  unfolded: false,
-  thumbnail: 'small',
-};
+export const DEFAULTS: CompactOptions = { unfolded: false, thumbnail: 'small' };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readCompactOptions({
-  unfolded,
-  thumbnail,
-}: Options): CompactOptions {
+export function readOptions({ unfolded, thumbnail }: Options): CompactOptions {
   return {
-    unfolded:
-      typeof unfolded === 'boolean' ? unfolded : COMPACT_DEFAULTS.unfolded,
+    unfolded: typeof unfolded === 'boolean' ? unfolded : DEFAULTS.unfolded,
     thumbnail:
-      THUMBNAILS.find((known) => known === thumbnail) ??
-      COMPACT_DEFAULTS.thumbnail,
+      THUMBNAILS.find((known) => known === thumbnail) ?? DEFAULTS.thumbnail,
   };
 }

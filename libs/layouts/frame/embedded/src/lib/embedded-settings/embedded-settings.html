@@ -1,25 +1,20 @@
-<fieldset>
-  <legend>{{ 'Embedded' | text }}</legend>
-  <label
-    >{{ 'Menu' | text }}
-    <select #menu (change)="change({ menu: menu.value })">
-      <option value="row" [selected]="settings().menu === 'row'">
-        {{ 'Row' | text }}
-      </option>
-      <option value="button" [selected]="settings().menu === 'button'">
-        {{ 'Button' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Menu' | text">
+  <select
+    dsSelect
+    [value]="options().menu"
+    (valueChange)="change({ menu: $event })"
   >
-  <label
-    >{{ 'Edge around it' | text }}
-    <select #edge (change)="change({ edge: edge.value })">
-      <option value="card" [selected]="settings().edge === 'card'">
-        {{ 'Card' | text }}
-      </option>
-      <option value="plain" [selected]="settings().edge === 'plain'">
-        {{ 'Plain' | text }}
-      </option>
-    </select></label
+    <option value="row">{{ 'Row' | text }}</option>
+    <option value="button">{{ 'Button' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-form-field [label]="'Edge around it' | text">
+  <select
+    dsSelect
+    [value]="options().edge"
+    (valueChange)="change({ edge: $event })"
   >
-</fieldset>
+    <option value="card">{{ 'Card' | text }}</option>
+    <option value="plain">{{ 'Plain' | text }}</option>
+  </select>
+</ds-form-field>

@@ -1,0 +1,24 @@
+<div class="notice">
+  <ds-badge variant="outline">{{ 'Sponsored' | text }}</ds-badge>
+  <span class="muted">{{
+    'Paid for by {seller}' | text: { seller: listing().sellerName }
+  }}</span>
+</div>
+<entity-listing-picture [listing]="listing()" ratio="2 / 1" plain />
+<div class="body">
+  <div class="title">
+    @if (link(); as path) {
+      <a
+        dsCardLink
+        [coreMarketLink]="path"
+        [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+        (opened)="opened.emit($event)"
+        >{{ title() }}</a
+      >
+    } @else {
+      <span>{{ title() }}</span>
+    }
+  </div>
+  <entity-price-label class="price" [price]="price()" />
+  <div class="actions"><ng-content select="[slot=actions]" /></div>
+</div>

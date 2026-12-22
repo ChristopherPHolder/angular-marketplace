@@ -1,0 +1,44 @@
+@if (slots()['header'] || slots()['navigation']) {
+  <button [dsSkipLink]="content">{{ 'Skip to content' | text }}</button>
+}
+@if (slots()['header'] || slots()['navigation']) {
+  <header [class.sticky]="options().stickyHeader">
+    @if (slots()['navigation']) {
+      <button
+        dsButton
+        iconOnly
+        class="opener"
+        type="button"
+        variant="ghost"
+        [attr.popovertarget]="menuId"
+        [attr.aria-label]="'Menu' | text"
+      >
+        <ds-icon name="menu" [size]="20" />
+      </button>
+    }
+    @if (slots()['header']; as header) {
+      <div class="brand"><ng-container [ngTemplateOutlet]="header" /></div>
+    }
+    @if (slots()['navigation']; as navigation) {
+      <nav
+        dsPhoneSheet="start"
+        [id]="menuId"
+        [closeLabel]="'Close' | text"
+        [attr.aria-label]="'Main menu' | text"
+      >
+        <ng-container [ngTemplateOutlet]="navigation" />
+      </nav>
+    }
+  </header>
+}
+<div class="body">
+  <main #content id="content" tabindex="-1">
+    <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
+  </main>
+  @if (slots()['aside']; as aside) {
+    <aside><ng-container [ngTemplateOutlet]="aside" /></aside>
+  }
+</div>
+@if (slots()['footer']; as footer) {
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+}

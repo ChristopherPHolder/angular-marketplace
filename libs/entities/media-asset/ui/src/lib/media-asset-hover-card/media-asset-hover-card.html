@@ -1,0 +1,17 @@
+<span
+  class="trigger"
+  [attr.tabindex]="link() ? null : 0"
+  [attr.aria-describedby]="isOpen() ? panelId : null"
+>
+  <entity-media-asset-label [mediaAsset]="mediaAsset()" [link]="link()" />
+</span>
+@if (isOpen()) {
+  <div class="panel" role="tooltip" [id]="panelId">
+    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-media-asset-highlight [mediaAsset]="mediaAsset()" />
+    @let altValue = mediaAsset().alt;
+    @if (altValue !== undefined) {
+      <p>{{ altValue }}</p>
+    }
+  </div>
+}

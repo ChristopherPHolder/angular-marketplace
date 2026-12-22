@@ -1,0 +1,134 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  --bar: 60px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: grid;
+  align-items: center;
+  min-block-size: var(--bar);
+  padding: calc((var(--space) * 2) + env(safe-area-inset-top))
+    calc(var(--space) * 16) calc(var(--space) * 2) calc(var(--space) * 4);
+  transition: background var(--motion);
+}
+
+.solid {
+  background: color-mix(in srgb, var(--color-background) 80%, transparent);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+
+header ~ main {
+  padding-block-start: var(--bar);
+}
+
+// Page templates that begin with a picture pull it up under a clear header.
+:host([data-header='clear']) header ~ main {
+  --frame-over: var(--bar);
+}
+
+main {
+  min-block-size: 100dvh;
+  outline: none;
+  --frame-top: var(--bar);
+  --frame-height: 100dvh;
+}
+
+button.opener {
+  position: fixed;
+  z-index: 4;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: var(--shadow);
+  color: var(--color-on-primary);
+}
+
+.menu {
+  display: grid;
+  place-content: safe center;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 3rem);
+}
+
+aside {
+  position: fixed;
+  inset-block-end: calc((var(--space) * 3) + env(safe-area-inset-bottom));
+  z-index: 3;
+  max-block-size: 60dvh;
+  padding-inline: calc(var(--space) * 5);
+  overflow-y: auto;
+  border-radius: calc(var(--radius) * 2.5);
+  box-shadow: var(--shadow);
+  background: color-mix(in srgb, var(--color-background) 86%, transparent);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 600;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+}
+
+details[open] {
+  padding-block-end: calc(var(--space) * 5);
+}
+
+footer {
+  padding: calc(var(--space) * 12) calc(var(--space) * 4)
+    calc((var(--space) * 24) + env(safe-area-inset-bottom));
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+@media (width < 48rem) {
+  .opener {
+    inset: auto calc(var(--space) * 3)
+      calc((var(--space) * 3) + env(safe-area-inset-bottom)) auto;
+  }
+  main {
+    --frame-bottom: calc(76px + env(safe-area-inset-bottom));
+    --frame-safe-bottom: 0px;
+  }
+  aside {
+    inset-inline: calc(var(--space) * 3) calc((var(--space) * 6) + 60px);
+  }
+  header {
+    padding-inline-end: calc(var(--space) * 4);
+  }
+}
+
+@media (width >= 48rem) {
+  :host {
+    --bar: 80px;
+  }
+  header {
+    padding-inline-start: calc(var(--space) * 10);
+  }
+  .opener {
+    inset: 12px calc(var(--space) * 8) auto auto;
+  }
+  aside {
+    inset-inline-end: calc(var(--space) * 8);
+    max-inline-size: 380px;
+  }
+  footer {
+    padding: calc(var(--space) * 24) calc(var(--space) * 10);
+  }
+}

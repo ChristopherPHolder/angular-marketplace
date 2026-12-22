@@ -3,27 +3,18 @@ import { Options } from '@marketplace/core/configuration/util';
 export interface ConversationOptions {
   /** Never a person's name when nobody is there. */
   readonly name: string;
-  readonly orderFirst: boolean;
+  readonly tilted: boolean;
 }
 
-export const CONVERSATION_DEFAULTS: ConversationOptions = {
+export const DEFAULTS: ConversationOptions = {
   name: 'Checkout assistant',
-  orderFirst: true,
+  tilted: true,
 };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readConversationOptions({
-  name,
-  orderFirst,
-}: Options): ConversationOptions {
+export function readOptions({ name, tilted }: Options): ConversationOptions {
   return {
-    name:
-      typeof name === 'string' && name.trim()
-        ? name
-        : CONVERSATION_DEFAULTS.name,
-    orderFirst:
-      typeof orderFirst === 'boolean'
-        ? orderFirst
-        : CONVERSATION_DEFAULTS.orderFirst,
+    name: typeof name === 'string' && name.trim() ? name : DEFAULTS.name,
+    tilted: typeof tilted === 'boolean' ? tilted : DEFAULTS.tilted,
   };
 }

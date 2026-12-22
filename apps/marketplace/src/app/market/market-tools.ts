@@ -3,12 +3,14 @@ import { ResolveFn } from '@angular/router';
 import { frameLayout } from '@marketplace/core/layout/data-access';
 import { WidgetRegistry } from '@marketplace/core/widgets/util';
 
+export const BAG = 'purchase/bag/bag-button';
+
 /**
  * What stands in the header of every market, left out where its domain is
  * switched off. They are widgets like any other: the app only knows their names.
  */
 export const HEADER_TOOLS = [
-  { widget: 'purchase/bag/bag-button', design: 'compact' },
+  { widget: BAG, design: 'compact' },
   { widget: 'communication/inbox/notification-bell', design: 'compact' },
 ] as const;
 

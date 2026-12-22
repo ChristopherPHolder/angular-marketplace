@@ -7,23 +7,15 @@ export interface EndlessFeedOptions {
   readonly backToTop: boolean;
 }
 
-export const ENDLESS_FEED_DEFAULTS: EndlessFeedOptions = {
+export const DEFAULTS: EndlessFeedOptions = {
   width: 'narrow',
   backToTop: true,
 };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readEndlessFeedOptions({
-  width,
-  backToTop,
-}: Options): EndlessFeedOptions {
+export function readOptions({ width, backToTop }: Options): EndlessFeedOptions {
   return {
-    width:
-      WIDTH_CHOICES.find((known) => known === width) ??
-      ENDLESS_FEED_DEFAULTS.width,
-    backToTop:
-      typeof backToTop === 'boolean'
-        ? backToTop
-        : ENDLESS_FEED_DEFAULTS.backToTop,
+    width: WIDTH_CHOICES.find((known) => known === width) ?? DEFAULTS.width,
+    backToTop: typeof backToTop === 'boolean' ? backToTop : DEFAULTS.backToTop,
   };
 }

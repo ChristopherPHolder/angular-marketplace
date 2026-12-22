@@ -1,23 +1,17 @@
-<fieldset>
-  <legend>{{ 'Timeline' | text }}</legend>
-  <label
-    >{{ 'The line on large screens' | text }}
-    <select #line (change)="change({ line: line.value })">
-      <option value="side" [selected]="settings().line === 'side'">
-        {{ 'Side' | text }}
-      </option>
-      <option value="middle" [selected]="settings().line === 'middle'">
-        {{ 'Middle' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'The line on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().line"
+    (valueChange)="change({ line: $event })"
   >
-  <label class="switch"
-    ><input
-      #now
-      type="checkbox"
-      [checked]="settings().now"
-      (change)="change({ now: now.checked })"
-    />
-    {{ 'Mark the present' | text }}</label
-  >
-</fieldset>
+    <option value="side">{{ 'Side' | text }}</option>
+    <option value="middle">{{ 'Middle' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().now"
+  (checkedChange)="change({ now: $event })"
+>
+  {{ 'Mark the present' | text }}
+</ds-switch>

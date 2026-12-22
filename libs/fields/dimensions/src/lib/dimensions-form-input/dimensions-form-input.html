@@ -1,0 +1,25 @@
+@for (side of sides; track side.name) {
+  <div class="side">
+    <!-- The field has a name for screen readers already. -->
+    <span aria-hidden="true">{{ side.label | text }}</span>
+    <ds-number-input
+      [label]="side.label | text"
+      [decreaseLabel]="'Less' | text"
+      [increaseLabel]="'More' | text"
+      [min]="0"
+      [decimalSeparator]="separator()"
+      [required]="!side.optional && (attribute().required ?? false)"
+      [value]="draft()[side.name] ?? null"
+      (valueChange)="change(side.name, $event ?? undefined)"
+    />
+  </div>
+}
+<label>
+  {{ 'Unit' | text }}
+  <select
+    dsSelect
+    [options]="units"
+    [value]="draft().unit ?? 'cm'"
+    (valueChange)="change('unit', $event)"
+  ></select>
+</label>

@@ -1,0 +1,32 @@
+<div>
+  <!-- Both fields have a name for screen readers already. -->
+  <span aria-hidden="true">{{ 'From' | text }}</span>
+
+  <ds-number-input
+    [label]="'Lowest price' | text"
+    [decreaseLabel]="'Less' | text"
+    [increaseLabel]="'More' | text"
+    [min]="0"
+    [decimalSeparator]="separator()"
+    [value]="draft().amount"
+    [required]="attribute().required ?? false"
+    (valueChange)="change({ amount: $event })"
+  >
+    <span slot="start">{{ currency() }}</span>
+  </ds-number-input>
+</div>
+<div>
+  <span aria-hidden="true">{{ 'To' | text }}</span>
+
+  <ds-number-input
+    [label]="'Highest price' | text"
+    [decreaseLabel]="'Less' | text"
+    [increaseLabel]="'More' | text"
+    [min]="0"
+    [decimalSeparator]="separator()"
+    [value]="draft().to"
+    (valueChange)="change({ to: $event })"
+  >
+    <span slot="start">{{ currency() }}</span>
+  </ds-number-input>
+</div>

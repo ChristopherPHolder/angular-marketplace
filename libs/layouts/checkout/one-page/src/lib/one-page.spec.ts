@@ -1,130 +1,105 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { OnePageDesktop } from './one-page-desktop/one-page-desktop';
-import { readOnePageOptions } from './one-page-options';
-import { OnePagePhone } from './one-page-phone/one-page-phone';
 import { OnePageSettings } from './one-page-settings/one-page-settings';
 import { OnePageSkeleton } from './one-page-skeleton/one-page-skeleton';
+import { OnePage } from './one-page/one-page';
 
-describe.each([
-  ['phone', OnePagePhone],
-  ['desktop', OnePageDesktop],
-])('one-page on a %s', (_, layout) => {
+describe(OnePage, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual(['the main', 'the progress', 'the summary', 'the trust']);
+    await expect.poll(readSlots).toBe('summary progress main trust');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('one-page options', () => {
-  it('shows the order unfolded', async () => {
-    mountLayout(OnePagePhone, { summaryOpen: true });
+  it('names the button that shows the order on a phone', async () => {
+    mountPage();
+    const order = await screen.findByRole('complementary', {
+      name: 'Your order',
+    });
 
-    expect((await screen.findByRole<HTMLDetailsElement>('group')).open).toBe(
-      true,
-    );
-  });
+    const button = screen.getByRole('button', { name: 'Your order' });
 
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readOnePageOptions({ summaryOpen: 'nonsense', summarySide: 'nonsense' }),
-    ).toEqual({ summaryOpen: false, summarySide: 'end' });
+    await expect.poll(() => order.id).toBeTruthy();
+    expect(button.getAttribute('popovertarget')).toBe(order.id);
   });
 });
 
 describe(OnePageSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(OnePageSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          summarySide: 'nonsense',
+          tinted: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
     await userEvent.click(
-      await screen.findByLabelText('Start with the order unfolded on phones'),
+      await screen.findByRole('switch', {
+        name: 'Tint the side with the order',
+      }),
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
-      summaryOpen: true,
+      summarySide: 'end',
+      tinted: false,
     });
   });
 });
 
 describe(OnePageSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(OnePageSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(OnePageSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [OnePage],
   template: `
     <ng-template #progress><p>the progress</p></ng-template>
     <ng-template #main><p>the main</p></ng-template>
     <ng-template #summary><p>the summary</p></ng-template>
     <ng-template #trust><p>the trust</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full() ? { progress, main, summary, trust } : { main },
-        }
-      "
+    <layout-checkout-one-page
+      [options]="options()"
+      [slots]="full() ? { progress, main, summary, trust } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

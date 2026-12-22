@@ -1,0 +1,42 @@
+import {
+  Component,
+  booleanAttribute,
+  computed,
+  input,
+  output,
+} from '@angular/core';
+
+import { CardLink } from '@marketplace/design-system/card';
+import { Icon } from '@marketplace/design-system/icon';
+import {
+  Listing,
+  listingPrice,
+  listingTitle,
+} from '@marketplace/entities/listing/model';
+import { MarketLink } from '@marketplace/core/navigation/ui';
+import {
+  OpenedHere,
+  Opening,
+} from '@marketplace/interactions/opening-a-listing';
+import { PriceLabel } from '@marketplace/entities/price/ui';
+import { ListingPicture } from '../listing-picture/listing-picture';
+
+/** The price is what people compare, so it comes first and largest. */
+@Component({
+  selector: 'entity-listing-price-first-card',
+  imports: [CardLink, Icon, ListingPicture, MarketLink, Opening, PriceLabel],
+  templateUrl: './listing-price-first-card.html',
+  styleUrl: './listing-price-first-card.scss',
+})
+export class ListingPriceFirstCard {
+  readonly listing = input.required<Listing>();
+  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
+  readonly link = input<string>();
+  /** Set it when `opened` is handled. Without it, a click always goes to the page. */
+  readonly openHere = input(false, { transform: booleanAttribute });
+  /** Somebody wants to see it here, the way the market chose. */
+  readonly opened = output<OpenedHere>();
+
+  protected readonly title = computed(() => listingTitle(this.listing()));
+  protected readonly price = computed(() => listingPrice(this.listing()));
+}

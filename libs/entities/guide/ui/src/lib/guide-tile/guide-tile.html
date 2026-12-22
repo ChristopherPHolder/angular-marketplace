@@ -1,0 +1,16 @@
+<ds-image
+  ratio="1"
+  [src]="guide().cover?.src"
+  [alt]="guide().cover?.alt ?? ''"
+/>
+<div class="caption">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  } @else {
+    <span>{{ title() }}</span>
+  }
+  <span class="main">{{
+    guide().minutes
+      | number: { style: 'unit', unit: 'minute', unitDisplay: 'short' }
+  }}</span>
+</div>

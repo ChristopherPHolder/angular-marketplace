@@ -1,0 +1,37 @@
+:host {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5em, 1fr));
+  gap: var(--space);
+}
+label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 2);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+input {
+  position: absolute;
+  opacity: 0;
+}
+label:has(:checked) {
+  border-color: var(--color-primary);
+  font-weight: 600;
+}
+label:has(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+}
+@media (hover: hover) {
+  label:hover {
+    background: var(--color-surface);
+  }
+}
+@media (pointer: coarse) {
+  label {
+    min-block-size: 44px;
+    box-sizing: border-box;
+  }
+}

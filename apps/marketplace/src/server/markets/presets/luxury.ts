@@ -1,0 +1,79 @@
+import { Preset } from '../market-definition';
+import { DETAILS, LANDING, RESULTS, section } from '../page-parts';
+
+/** Full-screen pictures, slow movement. */
+export const luxury: Preset = {
+  name: 'luxury',
+  configuration: {
+    frame: 'immersive',
+    theme: { motion: '600ms' },
+    pages: {
+      [LANDING]: {
+        template: 'shop-window',
+        options: { heroHeight: 'full' },
+        slots: {
+          hero: [section('stack', ['discovery/landing/hero'])],
+          main: [
+            section('stack', ['discovery/collections/collection-carousel']),
+            section('stack', ['blocks/grids/lookbook']),
+            section('stack', ['blocks/text/quote'], { width: 'reading' }),
+          ],
+          extra: [section('stack', ['blocks/calls-to-action/contact-card'])],
+        },
+      },
+      [RESULTS]: {
+        template: 'filters-on-top',
+        slots: {
+          summary: [section('stack', ['search/results/sort-menu'])],
+          filters: [section('stack', ['search/filters/quick-filters'])],
+          main: [
+            section('stack', [
+              'search/results/result-gallery',
+              'search/results/no-results',
+            ]),
+          ],
+        },
+      },
+      [DETAILS]: {
+        template: 'gallery-first',
+        options: { height: 'full' },
+        slots: {
+          media: [section('stack', ['listing/details/gallery'])],
+          summary: [
+            section('stack', [
+              'listing/details/key-facts',
+              'purchase/bag/buy-box',
+            ]),
+          ],
+          main: [
+            section('stack', ['listing/details/description'], {
+              width: 'reading',
+            }),
+            section('stack', ['listing/details/specifications']),
+          ],
+          side: [section('stack', ['listing/sellers/seller-card'])],
+          related: [
+            section('stack', ['discovery/recommendations/similar-listings']),
+          ],
+        },
+      },
+    },
+    interactions: {
+      'opening-a-listing': 'go-to-the-page',
+      'pointing-at-a-card': 'second-image',
+      'swiping-a-card': 'next-image',
+      'loading-more': 'button',
+      'applying-filters': 'with-a-button',
+      'adding-to-the-bag': 'open-the-bag',
+      'moving-a-carousel': 'drag',
+      'appearing-on-screen': 'scale',
+      'changing-page': 'picture-grows-into-the-next-page',
+      searching: 'full-screen',
+      scrolling: 'hide-header-on-the-way-down',
+      'viewing-images': 'magnifier',
+      waiting: 'blurred-preview',
+      confirming: 'ask-first',
+      'showing-feedback': 'dialog',
+    },
+  },
+};

@@ -1,0 +1,208 @@
+import { attribute } from './catalog-parts';
+import { MarketDefinition } from './market-definition';
+import { BROWSING, MEMBERS, RUNNING, SELLING, TALKING } from './module-groups';
+import { DETAILS, section } from './page-parts';
+import { mapFirst } from './presets';
+
+const ENERGY = ['A+', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+/** Homes to buy and to rent, in German. */
+export const wohnhafen: MarketDefinition = {
+  description: 'Wohnungen und Häuser, zuerst auf der Karte.',
+  preset: mapFirst,
+  configuration: {
+    market: 'wohnhafen',
+    name: 'Wohnhafen',
+    language: 'de',
+    currency: 'EUR',
+    theme: {
+      'color-primary': '#0c5a69',
+      'color-on-primary': '#ffffff',
+      'color-background': '#fcfbf8',
+      'color-surface': '#f0eee6',
+      'color-text': '#1b2426',
+      'color-text-muted': '#55605f',
+      'color-border': '#d6d3c6',
+      'color-focus': '#b0480f',
+      radius: '10px',
+      shadow: '0 4px 20px rgb(27 36 38 / 14%)',
+      'font-body': '"Avenir Next", "Segoe UI", sans-serif',
+      'font-heading': '"Avenir Next", "Segoe UI", sans-serif',
+    },
+    texts: {
+      'What are you looking for?': 'Ort, Straße oder Stadtteil',
+    },
+    modules: [
+      ...BROWSING,
+      ...SELLING,
+      ...TALKING,
+      ...MEMBERS,
+      ...RUNNING,
+      'search/map-search',
+      'listing/location',
+      'listing/viewings',
+      'listing/pricing',
+      'services/finance',
+      'services/valuation',
+      'services/paperwork',
+      'kits/homes',
+    ],
+    catalog: {
+      apartment: {
+        label: 'Wohnung',
+        attributes: [
+          attribute('rooms', 'Zimmer', 'number', {
+            filter: 'range',
+            onCard: true,
+            required: true,
+          }),
+          attribute('area', 'Wohnfläche', 'measurement', {
+            unit: 'm²',
+            filter: 'range',
+            onCard: true,
+            required: true,
+          }),
+          attribute('kind', 'Art der Wohnung', 'single-choice', {
+            options: ['Etagenwohnung', 'Dachgeschoss', 'Maisonette', 'Loft'],
+            filter: 'list',
+          }),
+          attribute('floor', 'Etage', 'number', { filter: 'range' }),
+          attribute('address', 'Adresse', 'address', { group: 'Lage' }),
+          attribute('station', 'Weg zum Bahnhof', 'distance', {
+            unit: 'km',
+            group: 'Lage',
+          }),
+          attribute('available', 'Frei ab', 'date', { onCard: true }),
+          attribute('built', 'Baujahr', 'year', {
+            filter: 'range',
+            group: 'Gebäude',
+          }),
+          attribute('condition', 'Zustand', 'single-choice', {
+            options: ['Neubau', 'Saniert', 'Gepflegt', 'Zu renovieren'],
+            filter: 'list',
+            group: 'Gebäude',
+          }),
+          attribute('lift', 'Aufzug', 'yes-or-no', {
+            filter: 'yes-no',
+            group: 'Gebäude',
+          }),
+          attribute('energy', 'Energieklasse', 'energy-class', {
+            options: ENERGY,
+            filter: 'list',
+            group: 'Energie',
+          }),
+          attribute('heating', 'Heizung', 'single-choice', {
+            options: ['Fernwärme', 'Wärmepumpe', 'Gas', 'Holz'],
+            filter: 'list',
+            group: 'Energie',
+          }),
+          attribute('extras', 'Ausstattung', 'multiple-choice', {
+            options: [
+              'Balkon',
+              'Garten',
+              'Keller',
+              'Einbauküche',
+              'Stellplatz',
+            ],
+            filter: 'list',
+          }),
+          attribute('fee', 'Hausgeld', 'recurring-price', { group: 'Kosten' }),
+        ],
+      },
+      house: {
+        label: 'Haus',
+        attributes: [
+          attribute('rooms', 'Zimmer', 'number', {
+            filter: 'range',
+            onCard: true,
+            required: true,
+          }),
+          attribute('area', 'Wohnfläche', 'measurement', {
+            unit: 'm²',
+            filter: 'range',
+            onCard: true,
+            required: true,
+          }),
+          attribute('plot', 'Grundstück', 'measurement', {
+            unit: 'm²',
+            filter: 'range',
+            onCard: true,
+          }),
+          attribute('kind', 'Art des Hauses', 'single-choice', {
+            options: ['Einfamilienhaus', 'Reihenhaus', 'Doppelhaus', 'Hof'],
+            filter: 'list',
+          }),
+          attribute('address', 'Adresse', 'address', { group: 'Lage' }),
+          attribute('built', 'Baujahr', 'year', {
+            filter: 'range',
+            group: 'Gebäude',
+          }),
+          attribute('energy', 'Energieklasse', 'energy-class', {
+            options: ENERGY,
+            filter: 'list',
+            group: 'Energie',
+          }),
+          attribute('solar', 'Solaranlage', 'yes-or-no', {
+            filter: 'yes-no',
+            group: 'Energie',
+          }),
+        ],
+      },
+    },
+    navigation: [
+      { label: 'Start', path: '', icon: 'home' },
+      { label: 'Kaufen und mieten', path: 'search/results', icon: 'search' },
+      {
+        label: 'Karte',
+        path: 'search/map-search',
+        icon: 'map',
+        module: 'search/map-search',
+      },
+      {
+        label: 'Ratgeber',
+        path: 'discovery/guides',
+        icon: 'info',
+        module: 'discovery/guides',
+      },
+      {
+        label: 'Merkliste',
+        path: 'discovery/saved',
+        icon: 'heart',
+        module: 'discovery/saved',
+      },
+    ],
+    pages: {
+      [DETAILS]: {
+        template: 'gallery-first',
+        slots: {
+          summary: [
+            section('stack', [
+              'listing/details/key-facts',
+              'kits/homes/price-per-area',
+              'communication/messages/contact-seller',
+              'listing/viewings/viewing-slots',
+            ]),
+          ],
+          main: [
+            section('stack', ['listing/details/description'], {
+              width: 'reading',
+            }),
+            section('stack', [
+              'listing/details/specifications',
+              'kits/homes/floor-plan',
+              'kits/homes/energy-rating',
+              'kits/homes/nearby-schools',
+              'listing/location/map',
+              'kits/homes/mortgage',
+            ]),
+          ],
+        },
+      },
+    },
+    notifications: [
+      { topic: 'search.new-match', show: 'toast' },
+      { topic: 'listing.price-dropped', show: 'toast' },
+      { topic: 'question.asked', show: 'inbox' },
+    ],
+  },
+};

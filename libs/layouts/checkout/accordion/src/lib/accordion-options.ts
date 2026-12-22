@@ -7,19 +7,12 @@ export interface AccordionOptions {
   readonly numbered: boolean;
 }
 
-export const ACCORDION_DEFAULTS: AccordionOptions = {
-  first: 'main',
-  numbered: true,
-};
+export const DEFAULTS: AccordionOptions = { first: 'main', numbered: true };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readAccordionOptions({
-  first,
-  numbered,
-}: Options): AccordionOptions {
+export function readOptions({ first, numbered }: Options): AccordionOptions {
   return {
-    first: FIRSTS.find((known) => known === first) ?? ACCORDION_DEFAULTS.first,
-    numbered:
-      typeof numbered === 'boolean' ? numbered : ACCORDION_DEFAULTS.numbered,
+    first: FIRSTS.find((known) => known === first) ?? DEFAULTS.first,
+    numbered: typeof numbered === 'boolean' ? numbered : DEFAULTS.numbered,
   };
 }

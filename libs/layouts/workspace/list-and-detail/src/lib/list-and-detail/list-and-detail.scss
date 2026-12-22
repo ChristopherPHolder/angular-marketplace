@@ -1,0 +1,108 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+.top {
+  padding: calc(var(--space) * 2) calc(var(--space) * 4);
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+
+@media (width < 48rem) {
+  :host {
+    min-block-size: var(--frame-height, 100dvh);
+  }
+  .fold {
+    display: none;
+  }
+  .top {
+    position: sticky;
+    inset-block-start: var(--frame-top, 0px);
+    z-index: 2;
+  }
+  nav {
+    padding: calc(var(--space) * 2) calc(var(--space) * 4);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .list {
+    padding: calc(var(--space) * 2) calc(var(--space) * 2)
+      calc(var(--space) * 8);
+  }
+  .detail {
+    padding: var(--space) calc(var(--space) * 4) calc(var(--space) * 8);
+  }
+  .back {
+    position: sticky;
+    inset-block-start: calc(var(--frame-top, 0px) + var(--space));
+    margin-inline-start: calc(var(--space) * -3);
+  }
+  :host(:not(.reading)) .list ~ .detail {
+    display: none;
+  }
+  :host(.reading) :is(.top, .menu, .list) {
+    display: none;
+  }
+}
+
+@media (width >= 48rem) {
+  :host {
+    --list: 380px;
+    display: flex;
+    flex-direction: column;
+    block-size: var(--frame-height, 100dvh);
+  }
+  :host([data-list-width='narrow']) {
+    --list: 300px;
+  }
+  :host([data-list-width='wide']) {
+    --list: 520px;
+  }
+  .panes {
+    display: flex;
+    flex: 1;
+    min-block-size: 0;
+  }
+  .menu,
+  .list,
+  .detail {
+    overflow-y: auto;
+  }
+  .menu {
+    padding: calc(var(--space) * 2);
+    background: color-mix(
+      in srgb,
+      var(--color-text) 4%,
+      var(--color-background)
+    );
+  }
+  nav {
+    inline-size: clamp(150px, 18vw, 200px);
+    padding: var(--space);
+  }
+  :host(.menu-closed) nav {
+    display: none;
+  }
+  // Grows to the full width only without a detail beside it.
+  .list {
+    flex: 1 2 var(--list);
+    min-inline-size: 0;
+    padding: calc(var(--space) * 2);
+  }
+  .detail {
+    flex: 1000 1 280px;
+    min-inline-size: 0;
+    padding: calc(var(--space) * 8);
+    border-inline-start: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  .back {
+    display: none;
+  }
+}

@@ -1,0 +1,16 @@
+@if (slots()['header']; as header) {
+  <section class="header"><ng-container [ngTemplateOutlet]="header" /></section>
+}
+@if (slots()['navigation']; as navigation) {
+  <nav [attr.aria-label]="'Your account' | text">
+    <ng-container [ngTemplateOutlet]="navigation" />
+  </nav>
+}
+<div class="sheet">
+  @if (slots()['main']; as main) {
+    <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+  @if (slots()['side']; as side) {
+    <aside><ng-container [ngTemplateOutlet]="side" /></aside>
+  }
+</div>

@@ -1,0 +1,17 @@
+<ds-image
+  [ratio]="ratio()"
+  [src]="listing().pictures[0]?.src"
+  [alt]="listing().pictures[0]?.alt ?? ''"
+/>
+@if (!plain()) {
+  <span class="notes">
+    @if (listing().sponsored) {
+      <ds-badge size="small">{{ 'Sponsored' | text }}</ds-badge>
+    }
+    @if (status(); as state) {
+      <ds-badge size="small" variant="solid" [tone]="state.tone">{{
+        state.label | text
+      }}</ds-badge>
+    }
+  </span>
+}

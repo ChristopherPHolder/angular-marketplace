@@ -5,46 +5,28 @@
 
 div {
   display: grid;
-  gap: calc(var(--space) * 6);
-  min-block-size: 100dvh;
-}
-
-.phone {
-  grid-template:
-    'masthead' 72px
-    'sections' 48px
-    'main' 1fr / 100%;
-}
-
-.desktop {
   grid-template:
     '. masthead masthead .' 120px
     '. sections sections .' 52px
     '. main aside .' 1fr / 1fr minmax(0, 900px) 248px 1fr;
+  gap: calc(var(--space) * 6);
+  min-block-size: 100dvh;
 }
 
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
-}
-
-.sections {
-  border-radius: 0;
-}
-
-.main {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 12px,
-    transparent 12px 28px
-  );
-}
-
-@keyframes breathe {
-  from {
-    opacity: 0.35;
+@each $part in (masthead, sections, main, aside) {
+  .#{$part} {
+    grid-area: $part;
   }
-  to {
-    opacity: 0.8;
+}
+
+@media (width < 48rem) {
+  div {
+    grid-template:
+      'masthead' 72px
+      'sections' 48px
+      'main' 1fr / 100%;
+  }
+  .aside {
+    display: none;
   }
 }

@@ -7,14 +7,23 @@ import { WidgetHost } from '@marketplace/core/widgets/ui';
 import { WidgetRegistry } from '@marketplace/core/widgets/util';
 import { Icon } from '@marketplace/design-system/icon';
 import { SearchField } from '@marketplace/design-system/search-field';
+import { BagTarget } from '@marketplace/interactions/adding-to-the-bag';
 import { ScrollingHeader } from '@marketplace/interactions/scrolling';
 import { AccountMenu } from '../account-menu/account-menu';
-import { HEADER_TOOLS } from '../market-tools';
+import { BAG, HEADER_TOOLS } from '../market-tools';
 
 /** The market's name, a way to search, and what belongs to the person. */
 @Component({
   selector: 'mkt-market-header',
-  imports: [AccountMenu, Icon, MarketLink, SearchField, TextPipe, WidgetHost],
+  imports: [
+    AccountMenu,
+    BagTarget,
+    Icon,
+    MarketLink,
+    SearchField,
+    TextPipe,
+    WidgetHost,
+  ],
   hostDirectives: [ScrollingHeader],
   templateUrl: './market-header.html',
   styleUrl: './market-header.scss',
@@ -24,6 +33,8 @@ export class MarketHeader {
   private readonly navigation = inject(Navigation);
   protected readonly market = inject(MarketStore).configuration;
 
+  /** Where things fly to when somebody adds them. */
+  protected readonly bag = BAG;
   protected readonly tools = computed(() =>
     HEADER_TOOLS.filter(({ widget }) => this.widgets.find(widget)),
   );

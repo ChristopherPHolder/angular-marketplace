@@ -1,0 +1,17 @@
+<span
+  class="trigger"
+  [attr.tabindex]="link() ? null : 0"
+  [attr.aria-describedby]="isOpen() ? panelId : null"
+>
+  <entity-order-label [order]="order()" [link]="link()" />
+</span>
+@if (isOpen()) {
+  <div class="panel" role="tooltip" [id]="panelId">
+    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-order-highlight [order]="order()" />
+    @let noteValue = order().note;
+    @if (noteValue !== undefined) {
+      <p>{{ noteValue }}</p>
+    }
+  </div>
+}

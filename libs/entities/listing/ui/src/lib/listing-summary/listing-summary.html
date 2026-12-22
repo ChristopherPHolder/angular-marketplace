@@ -1,0 +1,146 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Type' | text }}</dt>
+    <dd>{{ listing().type }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Title' | text }}</dt>
+    <dd>{{ listing().title }}</dd>
+  </div>
+  @let descriptionValue = listing().description;
+  @if (descriptionValue !== undefined) {
+    <div class="wide">
+      <dt>{{ 'Description' | text }}</dt>
+      <dd>{{ descriptionValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Price' | text }}</dt>
+    <dd>{{ listing().price | money }}</dd>
+  </div>
+  @let previousPriceValue = listing().previousPrice;
+  @if (previousPriceValue !== undefined) {
+    <div>
+      <dt>{{ 'Before' | text }}</dt>
+      <dd>{{ previousPriceValue | money }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Priced per' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="perOption().tone">{{
+        perOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Sold by' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="saleModeOption().tone">{{
+        saleModeOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Seller' | text }}</dt>
+    <dd>{{ listing().sellerName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Category' | text }}</dt>
+    <dd>{{ listing().categoryName }}</dd>
+  </div>
+  <div class="wide">
+    <dt>{{ 'Pictures' | text }}</dt>
+    <dd>
+      <span class="chips">
+        @for (one of listing().pictures; track $index) {
+          <ds-image
+            class="small"
+            ratio="4 / 3"
+            [src]="one.src"
+            [alt]="one.alt"
+          />
+        }
+      </span>
+    </dd>
+  </div>
+  @let videoAddressValue = listing().videoAddress;
+  @if (videoAddressValue !== undefined) {
+    <div>
+      <dt>{{ 'Video' | text }}</dt>
+      <dd>{{ videoAddressValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Location' | text }}</dt>
+    <dd>{{ listing().location.city }}, {{ listing().location.country }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Available' | text }}</dt>
+    <dd>{{ listing().quantity | number }}</dd>
+  </div>
+  @let ratingValue = listing().rating;
+  @if (ratingValue !== undefined) {
+    <div>
+      <dt>{{ 'Rating' | text }}</dt>
+      <dd>
+        <ds-rating
+          [value]="ratingValue"
+          [label]="'{rating} out of 5 stars' | text: { rating: ratingValue }"
+          [valueText]="ratingValue | number"
+        />
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Reviews' | text }}</dt>
+    <dd>{{ listing().reviews | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Views' | text }}</dt>
+    <dd>{{ listing().views | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Saved' | text }}</dt>
+    <dd>{{ listing().favorites | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Bids' | text }}</dt>
+    <dd>{{ listing().bids | number }}</dd>
+  </div>
+  @let endsAtValue = listing().endsAt;
+  @if (endsAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Ends' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="endsAtValue">{{ endsAtValue | date }}</time>
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Sponsored' | text }}</dt>
+    <dd>
+      <ds-icon
+        [name]="listing().sponsored ? 'check' : 'minus'"
+        [size]="18"
+        [label]="(listing().sponsored ? 'Yes' : 'No') | text"
+      />
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Published' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="listing().publishedAt">{{
+        listing().publishedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

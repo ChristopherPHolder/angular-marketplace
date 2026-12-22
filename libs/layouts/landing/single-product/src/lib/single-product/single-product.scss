@@ -1,0 +1,111 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+.product {
+  display: grid;
+  align-items: center;
+  margin-block-start: calc(var(--frame-over, 0px) * -1);
+  background: radial-gradient(
+    circle at 50% 40%,
+    var(--color-surface),
+    color-mix(in srgb, var(--color-primary) 17%, var(--color-background))
+  );
+}
+
+details {
+  margin-inline: calc(var(--space) * 4);
+  border-block: 1px solid var(--color-border);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 600;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+  min-block-size: 60px;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  list-style: none;
+  &::after {
+    content: '+';
+    margin-inline-start: auto;
+    font-size: 1.5rem;
+  }
+}
+
+[open] summary::after {
+  content: '–';
+}
+
+[open] {
+  padding-block-end: calc(var(--space) * 4);
+}
+
+footer {
+  padding: calc(var(--space) * 10) calc(var(--space) * 4);
+  color: var(--color-text-muted);
+}
+
+@media (width < 48rem) {
+  .product {
+    min-block-size: calc(var(--frame-height, 100dvh) - (var(--space) * 6));
+    padding: calc(var(--space) * 4);
+  }
+  .story {
+    padding: calc(var(--space) * 10) calc(var(--space) * 4);
+    font-size: 1.0625rem;
+  }
+}
+
+@media (width >= 48rem) {
+  .halves {
+    display: flex;
+    align-items: flex-start;
+  }
+  :host([data-product-side='end']) .halves {
+    flex-direction: row-reverse;
+  }
+  .product {
+    position: sticky;
+    inset-block-start: max(
+      0px,
+      var(--frame-top, 0px) + calc(var(--frame-over, 0px) * -1)
+    );
+    flex: 1 1 0;
+    min-inline-size: 0;
+    block-size: var(--frame-height, 100dvh);
+    padding: calc(var(--space) * 10);
+  }
+  .story {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    max-inline-size: 720px;
+    margin-inline: auto;
+    padding: 12vh clamp(calc(var(--space) * 6), 5vw, calc(var(--space) * 16));
+    font-size: 1.125rem;
+  }
+  details {
+    margin: calc(var(--space) * 10);
+    padding: calc(var(--space) * 4) calc(var(--space) * 12);
+    border: 0;
+    border-radius: calc(var(--radius) * 4);
+    background: var(--color-text);
+    color: var(--color-background);
+  }
+  [open] {
+    padding-block-end: calc(var(--space) * 12);
+  }
+  footer {
+    text-align: center;
+  }
+}

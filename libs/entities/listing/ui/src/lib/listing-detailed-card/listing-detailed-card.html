@@ -1,0 +1,52 @@
+<entity-listing-picture [listing]="listing()" ratio="16 / 9" />
+<div class="body">
+  <div class="top">
+    <div class="title">
+      @if (link(); as path) {
+        <a
+          dsCardLink
+          [coreMarketLink]="path"
+          [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+          (opened)="opened.emit($event)"
+          >{{ title() }}</a
+        >
+      } @else {
+        <span>{{ title() }}</span>
+      }
+    </div>
+    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+  </div>
+  <entity-price-label class="price" [price]="price()" />
+  @if (type(); as listingType) {
+    <core-card-attributes
+      [type]="listingType"
+      [values]="listing().attributes"
+      [limit]="8"
+    />
+  }
+  @if (listing().description) {
+    <p class="text">{{ listing().description }}</p>
+  }
+  <div class="seller">
+    <ds-avatar size="small" shape="square" [name]="listing().sellerName" />
+    <span>{{ listing().sellerName }}</span>
+    <span class="muted"
+      ><ds-icon name="map-pin" [size]="16" />
+      {{ listing().location.city }}</span
+    >
+  </div>
+  @if (listing().rating; as rating) {
+    <ds-rating
+      [value]="rating"
+      [label]="'{rating} out of 5 stars' | text: { rating }"
+      [valueText]="rating | number"
+    >
+      <span class="muted">({{ listing().reviews | number }})</span>
+    </ds-rating>
+  }
+  <span class="muted"
+    >{{ 'Published' | text }} {{ listing().publishedAt | date }} ·
+    {{ '{count} views' | text: { count: listing().views } }}</span
+  >
+  <div class="actions"><ng-content select="[slot=actions]" /></div>
+</div>

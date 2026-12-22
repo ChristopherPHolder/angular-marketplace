@@ -1,0 +1,17 @@
+<div class="highlight">
+  <span class="line">
+    @if (quote().monthly; as monthly) {
+      <strong class="figure">{{ monthly | money }}</strong>
+      <span class="muted">{{
+        'per month, {total} in all' | text: { total: (quote().total | money) }
+      }}</span>
+    } @else {
+      <strong class="figure">{{ quote().total | money }}</strong>
+    }
+  </span>
+  <ul class="ticks">
+    @for (part of quote().includes; track part) {
+      <li><ds-icon name="check" [size]="16" /> {{ part }}</li>
+    }
+  </ul>
+</div>

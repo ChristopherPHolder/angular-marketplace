@@ -1,9 +1,9 @@
 import { randomBytes } from 'node:crypto';
-import { AuthenticatedPerson } from '@marketplace/core/authentication/contract';
+import { Person } from './person';
 
 export interface OpenSession {
   readonly id: string;
-  readonly person: AuthenticatedPerson;
+  readonly person: Person;
   /** The market whose accounts said who this is. */
   readonly signedInAt: string | undefined;
   readonly until: number;
@@ -20,7 +20,7 @@ export class SessionStore {
   constructor(private readonly now: () => number = Date.now) {}
 
   /** Always a new id, so nobody can hand somebody else a session they know. */
-  open(person: AuthenticatedPerson, signedInAt?: string): OpenSession {
+  open(person: Person, signedInAt?: string): OpenSession {
     this.closeOld();
     const session: OpenSession = {
       id: randomBytes(32).toString('base64url'),

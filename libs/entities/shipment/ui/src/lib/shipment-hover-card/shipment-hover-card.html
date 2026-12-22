@@ -1,0 +1,13 @@
+<span
+  class="trigger"
+  [attr.tabindex]="link() ? null : 0"
+  [attr.aria-describedby]="isOpen() ? panelId : null"
+>
+  <entity-shipment-label [shipment]="shipment()" [link]="link()" />
+</span>
+@if (isOpen()) {
+  <div class="panel" role="tooltip" [id]="panelId">
+    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-shipment-highlight [shipment]="shipment()" />
+  </div>
+}

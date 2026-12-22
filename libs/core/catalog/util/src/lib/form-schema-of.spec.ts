@@ -18,6 +18,11 @@ describe(formSchemaOf, () => {
     });
   });
 
+  it('shows a unit once', () => {
+    expect(fieldFor({ type: 'number', unit: 'km' }).unit).toBe('km');
+    expect(fieldFor({ type: 'measurement', unit: 'm²' }).unit).toBeUndefined();
+  });
+
   it('accepts "no" as an answer to a required question', () => {
     expect(fieldFor({ type: 'yes-or-no', required: true })).toMatchObject({
       type: 'yes-no',

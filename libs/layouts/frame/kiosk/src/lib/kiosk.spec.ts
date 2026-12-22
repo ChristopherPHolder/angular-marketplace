@@ -1,138 +1,117 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { KioskDesktop } from './kiosk-desktop/kiosk-desktop';
-import { readKioskOptions } from './kiosk-options';
-import { KioskPhone } from './kiosk-phone/kiosk-phone';
 import { KioskSettings } from './kiosk-settings/kiosk-settings';
 import { KioskSkeleton } from './kiosk-skeleton/kiosk-skeleton';
+import { Kiosk } from './kiosk/kiosk';
 
-describe.each([
-  ['phone', KioskPhone],
-  ['desktop', KioskDesktop],
-])('kiosk on a %s', (_, layout) => {
+describe(Kiosk, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual([
-        'the aside',
-        'the footer',
-        'the header',
-        'the main',
-        'the navigation',
-      ]);
+    await expect.poll(readSlots).toBe('header navigation main aside footer');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('kiosk options', () => {
-  it('leaves out the scroll buttons', async () => {
-    mountLayout(KioskDesktop, { scrollButtons: false });
+  it('scrolls most of a page with the large buttons', async () => {
+    const scrollBy = vi.fn();
+    HTMLElement.prototype.scrollBy = scrollBy;
+    onTestFinished(
+      () => void Reflect.deleteProperty(HTMLElement.prototype, 'scrollBy'),
+    );
+    mountPage();
 
-    expect((await screen.findByRole('main')).textContent).toBe('the main');
-    expect(screen.queryByRole('button', { name: 'Scroll down' })).toBeNull();
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Scroll down' }),
+    );
+
+    expect(scrollBy).toHaveBeenCalledOnce();
   });
 
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readKioskOptions({ scrollButtons: 'nonsense', size: 'nonsense' }),
-    ).toEqual({ scrollButtons: true, size: 'large' });
+  it('leaves out the scroll buttons', async () => {
+    mountPage({ scrollButtons: false });
+
+    await screen.findByText('the main');
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Scroll down' }))
+      .toBeNull();
   });
 });
 
 describe(KioskSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(KioskSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          scrollButtons: 'nonsense',
+          size: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
     await userEvent.click(
-      await screen.findByLabelText('Large buttons to scroll'),
+      await screen.findByRole('switch', { name: 'Large buttons to scroll' }),
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
       scrollButtons: false,
+      size: 'large',
     });
   });
 });
 
 describe(KioskSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(KioskSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(KioskSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [Kiosk],
   template: `
     <ng-template #header><p>the header</p></ng-template>
     <ng-template #navigation><p>the navigation</p></ng-template>
     <ng-template #main><p>the main</p></ng-template>
     <ng-template #aside><p>the aside</p></ng-template>
     <ng-template #footer><p>the footer</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full()
-            ? { header, navigation, main, aside, footer }
-            : { main },
-        }
-      "
+    <layout-frame-kiosk
+      [options]="options()"
+      [slots]="full() ? { header, navigation, main, aside, footer } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

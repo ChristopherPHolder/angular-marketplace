@@ -1,0 +1,37 @@
+<ds-card>
+  <div slot="header" class="head">
+    <ds-avatar
+      class="mark"
+      [name]="title()"
+      [image]="market().logo?.src ?? ''"
+      size="medium"
+      shape="square"
+    />
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+      } @else {
+        <span>{{ title() }}</span>
+      }
+      <span class="subtitle">{{ market().address }}</span>
+    </div>
+    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+  </div>
+  <entity-market-highlight [market]="market()" />
+  @let claimValue = market().claim;
+  @if (claimValue !== undefined) {
+    <p class="text">{{ claimValue }}</p>
+  }
+  <div slot="footer" class="foot">
+    @let publishedAtValue = market().publishedAt;
+    @if (publishedAtValue !== undefined) {
+      <span class="moment"
+        >{{ 'Last published' | text }}
+        <time [attr.datetime]="publishedAtValue">{{
+          publishedAtValue | date
+        }}</time></span
+      >
+    }
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

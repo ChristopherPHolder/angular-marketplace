@@ -52,6 +52,17 @@ describe(Swiper, () => {
     expect(current()).toBe(2);
   });
 
+  it('skips slides that are hidden at this size', async () => {
+    pretendLayout();
+    const { hideFirst } = mountSwiper();
+
+    hideFirst.set(true);
+
+    expect(await screen.findByRole('button', { name: '3 / 3' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: '4 / 4' })).toBeNull();
+    expect(screen.getByText('Trail runner').ariaLabel).toBe('1 / 3');
+  });
+
   it('starts over when it plays by itself, until it is stopped', async () => {
     const user = useFakeTimers();
     const { current, autoplay } = mountSwiper();
@@ -97,7 +108,9 @@ describe(Swiper, () => {
       [autoplay]="autoplay()"
       [(current)]="current"
     >
-      <ds-swiper-slide><input aria-label="Offer" value="80" /></ds-swiper-slide>
+      <ds-swiper-slide [hidden]="hideFirst()"
+        ><input aria-label="Offer" value="80"
+      /></ds-swiper-slide>
       @for (name of ['Trail runner', 'High top', 'Slip-on']; track name) {
         <ds-swiper-slide>{{ name }}</ds-swiper-slide>
       }
@@ -107,6 +120,7 @@ describe(Swiper, () => {
 class SwiperHost {
   readonly itemsPerView = signal(1);
   readonly autoplay = signal(0);
+  readonly hideFirst = signal(false);
   readonly current = signal(0);
 }
 
@@ -127,4 +141,26 @@ function useFakeTimers() {
     vi.useRealTimers();
   });
   return userEvent.setup({ advanceTimers: vi.advanceTimersByTimeAsync });
+}
+
+/** jsdom has no layout, so every slide that isn't hidden gets the width of the swiper. */
+function pretendLayout() {
+  const width = 300;
+  const shown = (element: Element) => !element.hasAttribute('hidden');
+  const layout = {
+    clientWidth: () => width,
+    offsetWidth: (element: Element) => (shown(element) ? width : 0),
+    offsetLeft: (element: Element) => {
+      const siblings = [...(element.parentElement?.children ?? [])];
+      return siblings.filter(shown).indexOf(element) * width;
+    },
+  };
+  for (const [name, measure] of Object.entries(layout)) {
+    const spy = vi
+      .spyOn(HTMLElement.prototype, name as 'offsetWidth', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return measure(this);
+      });
+    onTestFinished(() => spy.mockRestore());
+  }
 }

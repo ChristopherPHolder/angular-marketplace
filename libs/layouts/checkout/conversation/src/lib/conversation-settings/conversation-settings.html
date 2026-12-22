@@ -1,20 +1,15 @@
-<fieldset>
-  <legend>{{ 'Conversation' | text }}</legend>
-  <label
-    >{{ 'Name of who is asking' | text }}
-    <input
-      #name
-      type="text"
-      [value]="settings().name"
-      (change)="change({ name: name.value })"
-  /></label>
-  <label class="switch"
-    ><input
-      #orderFirst
-      type="checkbox"
-      [checked]="settings().orderFirst"
-      (change)="change({ orderFirst: orderFirst.checked })"
-    />
-    {{ 'Begin with the order on phones' | text }}</label
-  >
-</fieldset>
+<ds-form-field [label]="'Name of who is asking' | text">
+  <input
+    #name
+    dsInput
+    [value]="options().name"
+    (change)="change({ name: name.value })"
+  />
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().tilted"
+  (checkedChange)="change({ tilted: $event })"
+>
+  {{ 'Tilt the note with the order on large screens' | text }}
+</ds-switch>

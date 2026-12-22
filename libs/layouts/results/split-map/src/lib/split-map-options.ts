@@ -9,26 +9,24 @@ export interface SplitMapOptions {
   readonly sheet: (typeof SHEETS)[number];
 }
 
-export const SPLIT_MAP_DEFAULTS: SplitMapOptions = {
+export const DEFAULTS: SplitMapOptions = {
   mapSide: 'end',
   mapShare: 50,
   sheet: 'half',
 };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readSplitMapOptions({
+export function readOptions({
   mapSide,
   mapShare,
   sheet,
 }: Options): SplitMapOptions {
   return {
-    mapSide:
-      MAP_SIDES.find((known) => known === mapSide) ??
-      SPLIT_MAP_DEFAULTS.mapSide,
+    mapSide: MAP_SIDES.find((known) => known === mapSide) ?? DEFAULTS.mapSide,
     mapShare:
       typeof mapShare === 'number' && mapShare >= 30 && mapShare <= 70
         ? mapShare
-        : SPLIT_MAP_DEFAULTS.mapShare,
-    sheet: SHEETS.find((known) => known === sheet) ?? SPLIT_MAP_DEFAULTS.sheet,
+        : DEFAULTS.mapShare,
+    sheet: SHEETS.find((known) => known === sheet) ?? DEFAULTS.sheet,
   };
 }

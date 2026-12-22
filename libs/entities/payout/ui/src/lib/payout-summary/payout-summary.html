@@ -1,0 +1,77 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Reference' | text }}</dt>
+    <dd>{{ payout().reference }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Paid to' | text }}</dt>
+    <dd>{{ payout().sellerName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Sales' | text }}</dt>
+    <dd>{{ payout().gross | money }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Fees' | text }}</dt>
+    <dd>{{ payout().fees | money }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Paid out' | text }}</dt>
+    <dd>{{ payout().amount | money }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Orders' | text }}</dt>
+    <dd>{{ payout().orders | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Account' | text }}</dt>
+    <dd>{{ payout().accountText }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Speed' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="speedOption().tone">{{
+        speedOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Sales from' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="payout().from">{{ payout().from | date }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Sales until' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="payout().to">{{ payout().to | date }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Created' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="payout().createdAt">{{
+        payout().createdAt | date
+      }}</time>
+    </dd>
+  </div>
+  @let arrivesAtValue = payout().arrivesAt;
+  @if (arrivesAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Arrives' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="arrivesAtValue">{{
+          arrivesAtValue | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>

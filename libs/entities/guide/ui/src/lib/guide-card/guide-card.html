@@ -1,0 +1,33 @@
+<ds-card>
+  <ds-image
+    slot="media"
+    ratio="4 / 3"
+    [src]="guide().cover?.src"
+    [alt]="guide().cover?.alt ?? ''"
+  />
+  <div slot="header" class="head">
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+      } @else {
+        <span>{{ title() }}</span>
+      }
+      <span class="subtitle">{{ guide().topic }}</span>
+    </div>
+    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+  </div>
+  <entity-guide-highlight [guide]="guide()" />
+  <p class="text">{{ guide().summary }}</p>
+  <div slot="footer" class="foot">
+    @let publishedAtValue = guide().publishedAt;
+    @if (publishedAtValue !== undefined) {
+      <span class="moment"
+        >{{ 'Published' | text }}
+        <time [attr.datetime]="publishedAtValue">{{
+          publishedAtValue | date
+        }}</time></span
+      >
+    }
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

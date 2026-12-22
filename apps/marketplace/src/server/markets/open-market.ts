@@ -1,0 +1,51 @@
+import {
+  MarketConfiguration,
+  mergeConfiguration,
+} from '@marketplace/core/configuration/util';
+import { SourceDefinition } from '@marketplace/core/sources/data-access';
+import { SourceRoutes } from '@marketplace/core/sources/util';
+import { FastifyBaseLogger } from 'fastify';
+import { MarketData } from '../data/market-data';
+import { expandModules } from './expand-modules';
+import { MarketDefinition } from './market-definition';
+
+/** Makes the adapters of one market. Each of them knows its currency and catalog. */
+export type SourcesFor = (
+  market: MarketConfiguration,
+) => readonly SourceDefinition[];
+
+/** A market that is running on this server. */
+export interface OpenMarket {
+  readonly definition: MarketDefinition;
+  readonly configuration: MarketConfiguration;
+  readonly data: MarketData;
+}
+
+export function openMarket(
+  definition: MarketDefinition,
+  sourcesFor: SourcesFor,
+  log: FastifyBaseLogger,
+): OpenMarket {
+  const merged = mergeConfiguration(
+    definition.preset.configuration,
+    definition.configuration,
+  );
+  const configuration = { ...merged, modules: expandModules(merged.modules) };
+  const sources = sourcesFor(configuration);
+  const routes = routesFor(sources, definition.sources);
+  const data = new MarketData(sources, routes, (error, where) =>
+    log.warn(error, `${configuration.market}: ${where}`),
+  );
+  return { definition, configuration, data };
+}
+
+/** `demo` answers for everything a market doesn't say anything about. */
+function routesFor(
+  sources: readonly SourceDefinition[],
+  chosen: SourceRoutes = {},
+): SourceRoutes {
+  const fromDemo = sources
+    .filter(({ source }) => source === 'demo')
+    .map(({ kind }) => [kind, [{ use: 'demo' }]]);
+  return { ...Object.fromEntries(fromDemo), ...chosen };
+}

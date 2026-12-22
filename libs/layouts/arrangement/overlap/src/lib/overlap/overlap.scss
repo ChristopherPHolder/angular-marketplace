@@ -1,0 +1,76 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  // Keeps the layers of this section below menus and dialogs around it.
+  isolation: isolate;
+}
+
+.on-top {
+  position: relative;
+  display: grid;
+  gap: calc(var(--space) * 4);
+  // Clicks beside the cards still reach the widget below.
+  pointer-events: none;
+}
+
+.below,
+.card {
+  min-inline-size: 0;
+}
+
+.card {
+  pointer-events: auto;
+}
+
+.framed .card {
+  padding: calc(var(--space) * 5);
+  border-radius: calc(var(--radius) * 1.5);
+  background: var(--color-background);
+  box-shadow: var(--shadow);
+}
+
+@container (width < 40rem) {
+  .on-top {
+    margin-inline: calc(var(--space) * 3);
+  }
+
+  .below + .on-top {
+    margin-block-start: calc(var(--pixels) * -1);
+  }
+}
+
+@container (width >= 40rem) {
+  .layers {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .below {
+    grid-area: 1 / 1 / 2 / span 8;
+  }
+
+  .on-top {
+    grid-row: 1;
+    grid-column: calc(9 - var(--columns)) / -1;
+    align-self: center;
+    margin-block: calc(var(--space) * 8);
+  }
+
+  .start {
+    .below {
+      grid-column: 5 / -1;
+    }
+
+    .on-top {
+      grid-column: 1 / calc(5 + var(--columns));
+    }
+  }
+
+  .at-start .on-top {
+    align-self: start;
+  }
+
+  .at-end .on-top {
+    align-self: end;
+  }
+}

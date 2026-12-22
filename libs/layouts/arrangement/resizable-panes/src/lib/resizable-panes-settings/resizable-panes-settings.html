@@ -1,35 +1,30 @@
 <fieldset>
   <legend>{{ 'Resizable panes' | text }}</legend>
   <label>
-    {{ 'Widths to start with, in percent, such as 30, 70' | text }}
+    {{ 'Width of the first pane, in percent' | text }}
     <input
-      #sizes
-      type="text"
-      [value]="settings().sizes.join(', ')"
-      (change)="changeSizes(sizes.value)"
+      dsInput
+      type="number"
+      min="10"
+      max="90"
+      [value]="'' + settings().first"
+      (change)="change('first', numberIn($event))"
     />
   </label>
   <label>
     {{ 'Smallest width of a pane, in percent' | text }}
     <input
-      #smallest
+      dsInput
       type="number"
       min="5"
       max="30"
-      [value]="settings().smallest"
-      (change)="change('smallest', smallest.valueAsNumber)"
+      [value]="'' + settings().smallest"
+      (change)="change('smallest', numberIn($event))"
     />
   </label>
-  <label>
-    {{ 'Height on a desktop' | text }}
-    <select
-      #height
-      [value]="settings().height"
-      (change)="change('height', height.value)"
-    >
-      <option value="content">{{ 'As high as the widgets' | text }}</option>
-      <option value="medium">{{ 'Medium' | text }}</option>
-      <option value="screen">{{ 'The full screen' | text }}</option>
-    </select>
-  </label>
+  <ds-checkbox
+    [checked]="settings().sameHeight"
+    (checkedChange)="change('sameHeight', $event)"
+    >{{ 'Same height, and each pane scrolls by itself' | text }}</ds-checkbox
+  >
 </fieldset>

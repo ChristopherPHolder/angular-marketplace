@@ -4,26 +4,21 @@ const HEIGHTS = ['half', 'tall', 'full'] as const;
 
 export interface GalleryFirstOptions {
   readonly height: (typeof HEIGHTS)[number];
-  readonly actionsInBar: boolean;
+  readonly stickyBar: boolean;
 }
 
-export const GALLERY_FIRST_DEFAULTS: GalleryFirstOptions = {
+export const DEFAULTS: GalleryFirstOptions = {
   height: 'tall',
-  actionsInBar: true,
+  stickyBar: true,
 };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readGalleryFirstOptions({
+export function readOptions({
   height,
-  actionsInBar,
+  stickyBar,
 }: Options): GalleryFirstOptions {
   return {
-    height:
-      HEIGHTS.find((known) => known === height) ??
-      GALLERY_FIRST_DEFAULTS.height,
-    actionsInBar:
-      typeof actionsInBar === 'boolean'
-        ? actionsInBar
-        : GALLERY_FIRST_DEFAULTS.actionsInBar,
+    height: HEIGHTS.find((known) => known === height) ?? DEFAULTS.height,
+    stickyBar: typeof stickyBar === 'boolean' ? stickyBar : DEFAULTS.stickyBar,
   };
 }

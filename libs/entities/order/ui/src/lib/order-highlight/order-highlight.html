@@ -1,0 +1,15 @@
+<div class="highlight">
+  <ul class="lines">
+    @for (line of order().lines.slice(0, 3); track $index) {
+      <li>
+        <ds-image ratio="1" alt="" [src]="line.picture?.src" />
+        <span>{{ line.quantity }} × {{ line.listingName }}</span>
+        <span class="muted">{{ line.price | money }}</span>
+      </li>
+    }
+  </ul>
+  <span class="line">
+    <strong class="figure">{{ order().total | money }}</strong>
+    <span class="muted">{{ '{count} items' | text: { count: count() } }}</span>
+  </span>
+</div>

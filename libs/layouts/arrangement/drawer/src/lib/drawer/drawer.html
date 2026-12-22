@@ -1,0 +1,36 @@
+<button type="button" class="trigger" (click)="isOpen.set(true)">
+  {{ label() }}
+</button>
+<dialog
+  [dsModal]="isOpen()"
+  [class]="[options().side, options().phoneHeight]"
+  [class.pulled]="pulled() > 0"
+  [style.--width.px]="widths[options().width]"
+  [style.--pulled.px]="pulled()"
+  [attr.aria-label]="label()"
+  (dismissed)="isOpen.set(false)"
+>
+  <div class="panel">
+    <div
+      class="top"
+      coreSwipeArea="vertical"
+      (swipeMove)="pulled.set($event.y)"
+      (swipeDown)="isOpen.set(false)"
+    >
+      <span class="title">{{ label() }}</span>
+      <button
+        type="button"
+        class="close"
+        [attr.aria-label]="'Close' | text"
+        (click)="isOpen.set(false)"
+      >
+        ×
+      </button>
+    </div>
+    <div class="content">
+      @for (item of items(); track item.id) {
+        <ng-container [ngTemplateOutlet]="item.content" />
+      }
+    </div>
+  </div>
+</dialog>

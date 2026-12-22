@@ -1,23 +1,17 @@
-<fieldset>
-  <legend>{{ 'Immersive' | text }}</legend>
-  <label
-    >{{ 'Header over the page' | text }}
-    <select #header (change)="change({ header: header.value })">
-      <option value="clear" [selected]="settings().header === 'clear'">
-        {{ 'Clear' | text }}
-      </option>
-      <option value="solid" [selected]="settings().header === 'solid'">
-        {{ 'Solid' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Header over the page' | text">
+  <select
+    dsSelect
+    [value]="options().header"
+    (valueChange)="change({ header: $event })"
   >
-  <label class="switch"
-    ><input
-      #asideOpen
-      type="checkbox"
-      [checked]="settings().asideOpen"
-      (change)="change({ asideOpen: asideOpen.checked })"
-    />
-    {{ 'Start with the extra panel open' | text }}</label
-  >
-</fieldset>
+    <option value="clear">{{ 'Clear' | text }}</option>
+    <option value="solid">{{ 'Solid' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().asideOpen"
+  (checkedChange)="change({ asideOpen: $event })"
+>
+  {{ 'Start with the extra panel open' | text }}
+</ds-switch>

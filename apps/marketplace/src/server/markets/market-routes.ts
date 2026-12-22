@@ -1,0 +1,96 @@
+import { FastifyPluginAsync } from 'fastify';
+import { EntityChange, entityRoutes } from '../data/entity-routes';
+import { HttpError } from '../http/http-error';
+import { anyObject } from '../http/schemas';
+import { requestRoutes } from '../requests/request-routes';
+import { RequestStore } from '../requests/request-store';
+import { searchRoutes } from '../search/search-routes';
+import { settingsRoutes } from '../settings/settings-routes';
+import { translate } from '../texts/translate';
+import { OpenMarket } from './open-market';
+
+declare module 'fastify' {
+  interface FastifyRequest {
+    /** The market in the address. Only below `/markets/:market`. */
+    market: OpenMarket;
+  }
+}
+
+/** The same for everybody, so a browser or a proxy may keep it for a moment. */
+const PUBLIC = 'public, max-age=60, stale-while-revalidate=600';
+
+const text = { type: 'string' } as const;
+const list = { type: 'array', items: anyObject } as const;
+const values = { type: 'object', additionalProperties: text } as const;
+
+/** Everything a browser gets to know about a market. Never where its data comes from. */
+const configuration = {
+  type: 'object',
+  properties: {
+    market: text,
+    name: text,
+    language: text,
+    currency: text,
+    theme: values,
+    texts: values,
+    modules: { type: 'array', items: text },
+    catalog: anyObject,
+    navigation: list,
+    frame: text,
+    pages: anyObject,
+    interactions: values,
+    notifications: list,
+    experiments: values,
+  },
+} as const;
+
+export interface MarketRoutesOptions {
+  readonly markets: ReadonlyMap<string, OpenMarket>;
+  readonly requests: RequestStore;
+  readonly onChange: (change: EntityChange) => void;
+}
+
+/** Everything under `/markets/:market`. */
+export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
+  app,
+  { markets, requests, onChange },
+) => {
+  app.addHook('onRequest', async (request) => {
+    const market = markets.get((request.params as { market: string }).market);
+    if (!market) throw new HttpError(404, "This market doesn't exist");
+    request.market = market;
+  });
+
+  app.get(
+    '/configuration',
+    { schema: { response: { 200: configuration } } },
+    async ({ market }, reply) => {
+      reply.header('Cache-Control', PUBLIC);
+      return market.configuration;
+    },
+  );
+
+  app.get<{ Params: { language: string } }>(
+    '/texts/:language',
+    {
+      schema: {
+        response: {
+          200: {
+            type: 'object',
+            properties: { language: text, texts: values },
+          },
+        },
+      },
+    },
+    async ({ market, params }, reply) => {
+      const translation = await translate(market, params.language);
+      reply.header('Cache-Control', PUBLIC);
+      return translation;
+    },
+  );
+
+  await app.register(requestRoutes, { prefix: '/requests', store: requests });
+  await app.register(settingsRoutes, { prefix: '/settings' });
+  await app.register(searchRoutes);
+  await app.register(entityRoutes, { onChange });
+};

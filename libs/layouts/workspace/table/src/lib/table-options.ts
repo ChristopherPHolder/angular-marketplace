@@ -7,20 +7,13 @@ export interface TableOptions {
   readonly detailOpen: boolean;
 }
 
-export const TABLE_DEFAULTS: TableOptions = {
-  density: 'compact',
-  detailOpen: true,
-};
+export const DEFAULTS: TableOptions = { density: 'compact', detailOpen: true };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readTableOptions({
-  density,
-  detailOpen,
-}: Options): TableOptions {
+export function readOptions({ density, detailOpen }: Options): TableOptions {
   return {
-    density:
-      DENSITYS.find((known) => known === density) ?? TABLE_DEFAULTS.density,
+    density: DENSITYS.find((known) => known === density) ?? DEFAULTS.density,
     detailOpen:
-      typeof detailOpen === 'boolean' ? detailOpen : TABLE_DEFAULTS.detailOpen,
+      typeof detailOpen === 'boolean' ? detailOpen : DEFAULTS.detailOpen,
   };
 }

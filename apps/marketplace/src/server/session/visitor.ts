@@ -1,46 +1,39 @@
-import { Request } from 'express';
+import { FastifyRequest, onRequestAsyncHookHandler } from 'fastify';
 import { SessionUser } from '@marketplace/core/session/util';
-import { readCookie } from '../http/cookies';
 import { HttpError } from '../http/http-error';
-import { Membership, membershipIn, toSessionUser } from './roles';
+import { toSessionUser } from './person';
 import { OpenSession, SessionStore } from './session-store';
 
 export const SESSION_COOKIE = 'session';
 
-/** Whoever sent a request, in the market it is about. */
+/** Whoever sent a request. */
 export interface Visitor {
   readonly session?: OpenSession;
   readonly user?: SessionUser;
   readonly sellerId?: string;
 }
 
-/** Works out who somebody is, from their cookie and nothing else they say. */
-export class Visitors {
-  constructor(
-    private readonly sessions: SessionStore,
-    private readonly memberships: Readonly<Record<string, Membership>>,
-  ) {}
+export type SignedIn = Visitor & Required<Pick<Visitor, 'session' | 'user'>>;
 
-  read(request: Request, market: string | undefined): Visitor {
-    const session = this.sessions.find(readCookie(request, SESSION_COOKIE));
-    return session ? this.of(session, market) : {};
-  }
-
-  of(session: OpenSession, market: string | undefined): SignedIn {
-    const membership = membershipIn(
-      this.memberships,
-      session.person.id,
-      market,
-    );
-    return {
-      session,
-      user: toSessionUser(session.person, membership),
-      sellerId: membership.sellerId,
-    };
+declare module 'fastify' {
+  interface FastifyRequest {
+    visitor: Visitor;
   }
 }
 
-export type SignedIn = Visitor & Required<Pick<Visitor, 'session' | 'user'>>;
+/** Who somebody is, from their cookie and nothing else they say. */
+export function readVisitor(
+  sessions: SessionStore,
+  request: FastifyRequest,
+): Visitor {
+  const session = sessions.find(request.cookies[SESSION_COOKIE]);
+  return session ? visitorOf(session) : {};
+}
+
+export function visitorOf(session: OpenSession): SignedIn {
+  const { person } = session;
+  return { session, user: toSessionUser(person), sellerId: person.sellerId };
+}
 
 export function requireSignedIn(visitor: Visitor): SignedIn {
   const { session, user } = visitor;
@@ -58,3 +51,8 @@ export function requirePermission(visitor: Visitor, permission: string): void {
     throw new HttpError(403, "You don't have access to this");
   }
 }
+
+/** For routes: `{ onRequest: signedInOnly }`, before anybody reads the body. */
+export const signedInOnly: onRequestAsyncHookHandler = async ({ visitor }) => {
+  requireSignedIn(visitor);
+};

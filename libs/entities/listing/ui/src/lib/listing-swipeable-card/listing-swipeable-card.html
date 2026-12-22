@@ -1,0 +1,32 @@
+<div
+  class="strip"
+  tabindex="0"
+  role="group"
+  [attr.aria-label]="'Pictures of {title}' | text: { title: title() }"
+>
+  @for (picture of listing().pictures; track $index) {
+    <ds-image ratio="4 / 3" [src]="picture.src" [alt]="picture.alt" />
+  } @empty {
+    <ds-image ratio="4 / 3" alt="" [src]="undefined" />
+  }
+</div>
+<div class="body">
+  <span class="muted">{{
+    '{count} pictures' | text: { count: listing().pictures.length }
+  }}</span>
+  <div class="title">
+    @if (link(); as path) {
+      <a
+        dsCardLink
+        [coreMarketLink]="path"
+        [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+        (opened)="opened.emit($event)"
+        >{{ title() }}</a
+      >
+    } @else {
+      <span>{{ title() }}</span>
+    }
+  </div>
+  <entity-price-label class="price" [price]="price()" />
+  <div class="actions"><ng-content select="[slot=actions]" /></div>
+</div>

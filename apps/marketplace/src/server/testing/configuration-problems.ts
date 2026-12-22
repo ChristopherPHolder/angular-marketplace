@@ -1,0 +1,58 @@
+import { MarketConfiguration } from '@marketplace/core/configuration/util';
+import {
+  findContrastProblems,
+  readTheme,
+} from '@marketplace/core/theming/util';
+import { readPlan } from './plan';
+
+/** Everything a configuration names that isn't in the plan, one line each. */
+export function problemsOf(configuration: MarketConfiguration) {
+  const plan = readPlan();
+  const problems: string[] = [];
+  const check = (what: string, name: string, known: readonly string[]) => {
+    if (!known.includes(name)) problems.push(`${what} "${name}" doesn't exist`);
+  };
+
+  check('Frame', configuration.frame, plan.layouts('frame'));
+  for (const [name, page] of Object.entries(configuration.pages)) {
+    check('Page', name, plan.pages);
+    check(`Template of ${name}`, page.template, plan.layouts(kindOf(name)));
+    for (const { arrange, widgets } of Object.values(page.slots).flat()) {
+      check('Arrangement', arrange, plan.layouts('arrangement'));
+      widgets.forEach(({ widget }) => check('Widget', widget, plan.widgets));
+    }
+  }
+  for (const [name, choice] of Object.entries(configuration.interactions)) {
+    check(`Choice for ${name}`, choice, plan.choices(name));
+  }
+  for (const { topic } of configuration.notifications) {
+    check('Topic', topic, plan.topics);
+  }
+  for (const { label, attributes } of Object.values(configuration.catalog)) {
+    for (const { type } of attributes) check('Field', type, plan.fields);
+    const names = attributes.map(({ name }) => name);
+    if (new Set(names).size < names.length) {
+      problems.push(`${label} asks something twice`);
+    }
+  }
+  for (const { path, module } of configuration.navigation) {
+    // The first page of a domain is at the address of the domain itself.
+    const isPage = [...plan.pages, ...plan.modules, ''].includes(path);
+    if (!isPage) problems.push(`Menu item "${path}" leads nowhere`);
+    if (module) check('Module', module, plan.modules);
+  }
+  for (const name of readTheme(configuration.theme).rejected) {
+    problems.push(`Theme can't use ${name}`);
+  }
+  const pale = findContrastProblems(configuration.theme);
+  for (const { color, on, contrast } of pale) {
+    problems.push(`${color} on ${on} has only ${contrast.toFixed(1)}`);
+  }
+  return problems;
+}
+
+/** Which page templates fit a page. */
+function kindOf(page: string): string {
+  if (page.startsWith('discovery/landing/')) return 'landing';
+  return page.startsWith('search/results/') ? 'results' : 'details';
+}

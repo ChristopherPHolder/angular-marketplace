@@ -1,0 +1,39 @@
+<header>
+  <span class="mark icon"><ds-icon name="gift" [size]="24" /></span>
+  <div class="main">
+    <div class="names">
+      <h1>{{ title() }}</h1>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </div>
+    @let termsValue = promotion().terms;
+    @if (termsValue !== undefined) {
+      <p>{{ termsValue }}</p>
+    }
+    <entity-promotion-highlight [promotion]="promotion()" />
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+  </div>
+  <dl>
+    <div>
+      <dt>{{ 'Kind' | text }}</dt>
+      <dd>
+        <ds-badge size="small" [tone]="kindOption().tone">{{
+          kindOption().label | text
+        }}</ds-badge>
+      </dd>
+    </div>
+    <div>
+      <dt>{{ 'Used' | text }}</dt>
+      <dd>{{ promotion().used | number }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Ends' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="promotion().endsAt">{{
+          promotion().endsAt | date
+        }}</time>
+      </dd>
+    </div>
+  </dl>
+</header>

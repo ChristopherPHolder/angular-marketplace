@@ -1,0 +1,17 @@
+:host {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 calc(var(--space) * 1.5);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+strong {
+  font-weight: inherit;
+}
+.per,
+del {
+  color: var(--color-text-muted);
+  font-size: max(0.75em, 0.8125rem);
+  font-weight: 400;
+}

@@ -1,22 +1,21 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { readLinkHubOptions } from '../link-hub-options';
+import { FormField } from '@marketplace/design-system/form-field';
+import { Select } from '@marketplace/design-system/select';
+import { Switch } from '@marketplace/design-system/switch';
+import { DEFAULTS, readOptions } from '../link-hub-options';
 
 /** Edits the options of this layout in the studio. */
 @Component({
   selector: 'layout-landing-link-hub-settings',
-  imports: [TextPipe],
+  imports: [FormField, Select, Switch, TextPipe],
   templateUrl: './link-hub-settings.html',
-  styleUrl: './link-hub-settings.scss',
+  styles: ':host { display: grid; gap: calc(var(--space) * 4); }',
 })
 export class LinkHubSettings {
-  readonly options = input<Options>({});
+  readonly options = input(DEFAULTS, { transform: readOptions });
   readonly optionsChange = output<Options>();
-
-  protected readonly settings = computed(() =>
-    readLinkHubOptions(this.options()),
-  );
 
   protected change(changed: Options): void {
     this.optionsChange.emit({ ...this.options(), ...changed });

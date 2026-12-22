@@ -1,12 +1,14 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Checkbox } from '@marketplace/design-system/checkbox';
+import { Select } from '@marketplace/design-system/select';
 import { OverlapOptions, readOverlapOptions } from '../overlap-options';
 
 /** The studio's form for overlapping widgets. */
 @Component({
   selector: 'layout-overlap-settings',
-  imports: [TextPipe],
+  imports: [Checkbox, Select, TextPipe],
   templateUrl: './overlap-settings.html',
   styleUrl: './overlap-settings.scss',
 })

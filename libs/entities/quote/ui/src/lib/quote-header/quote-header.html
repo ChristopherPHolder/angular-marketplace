@@ -1,0 +1,39 @@
+<header>
+  <span class="mark icon"><ds-icon name="receipt" [size]="24" /></span>
+  <div class="main">
+    <div class="names">
+      <h1>{{ title() }}</h1>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </div>
+    @let conditionsValue = quote().conditions;
+    @if (conditionsValue !== undefined) {
+      <p>{{ conditionsValue }}</p>
+    }
+    <entity-quote-highlight [quote]="quote()" />
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+  </div>
+  <dl>
+    <div>
+      <dt>{{ 'Total' | text }}</dt>
+      <dd>{{ quote().total | money }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Kind' | text }}</dt>
+      <dd>
+        <ds-badge size="small" [tone]="kindOption().tone">{{
+          kindOption().label | text
+        }}</ds-badge>
+      </dd>
+    </div>
+    <div>
+      <dt>{{ 'Valid until' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="quote().validUntil">{{
+          quote().validUntil | date
+        }}</time>
+      </dd>
+    </div>
+  </dl>
+</header>

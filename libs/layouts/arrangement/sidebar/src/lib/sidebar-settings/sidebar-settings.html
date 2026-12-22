@@ -1,7 +1,8 @@
 <fieldset>
   <legend>{{ 'Sidebar' | text }}</legend>
-  <label
-    >{{ 'Distance between widgets' | text }}<select
+  <label>
+    {{ 'Distance between widgets' | text }}
+    <select
       dsSelect
       [value]="settings().gap"
       (valueChange)="change('gap', $event)"
@@ -10,20 +11,22 @@
       <option value="small">{{ 'Small' | text }}</option>
       <option value="medium">{{ 'Medium' | text }}</option>
       <option value="large">{{ 'Large' | text }}</option>
-    </select></label
-  >
-  <label
-    >{{ 'Side' | text }}<select
+    </select>
+  </label>
+  <label>
+    {{ 'Side' | text }}
+    <select
       dsSelect
       [value]="settings().side"
       (valueChange)="change('side', $event)"
     >
       <option value="start">{{ 'Before the main part' | text }}</option>
       <option value="end">{{ 'After the main part' | text }}</option>
-    </select></label
-  >
-  <label
-    >{{ 'Width of the sidebar' | text }}<select
+    </select>
+  </label>
+  <label>
+    {{ 'Width of the sidebar' | text }}
+    <select
       dsSelect
       [value]="settings().width"
       (valueChange)="change('width', $event)"
@@ -31,8 +34,8 @@
       <option value="narrow">{{ 'Narrow' | text }}</option>
       <option value="medium">{{ 'Medium' | text }}</option>
       <option value="wide">{{ 'Wide' | text }}</option>
-    </select></label
-  >
+    </select>
+  </label>
   <ds-checkbox
     [checked]="settings().sticky"
     (checkedChange)="change('sticky', $event)"

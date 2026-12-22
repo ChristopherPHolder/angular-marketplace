@@ -1,0 +1,116 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  --measure: 1280px;
+  --edge: max(calc(var(--space) * 4), calc((100% - var(--measure)) / 2));
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+}
+
+:host([data-width='narrow']) {
+  --measure: 960px;
+}
+
+:host([data-width='full']) {
+  --measure: 100%;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  min-block-size: 56px;
+  padding: calc(var(--space) * 1.5) var(--edge);
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.sticky {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+}
+
+.sticky ~ .body {
+  --frame-top: 57px;
+  --frame-height: calc(100dvh - var(--frame-top));
+}
+
+.brand {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  inline-size: 100%;
+  max-inline-size: var(--measure);
+  margin-inline: auto;
+}
+
+main {
+  flex: 1;
+  min-inline-size: 0;
+  outline: none;
+}
+
+footer {
+  padding: calc(var(--space) * 8) var(--edge)
+    calc((var(--space) * 8) + env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+@media (width < 48rem) {
+  .body {
+    flex-direction: column;
+  }
+  aside {
+    margin: calc(var(--space) * 4);
+    padding: calc(var(--space) * 4);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+}
+
+@media (width >= 48rem) {
+  .opener {
+    display: none;
+  }
+  header {
+    flex-wrap: wrap;
+    column-gap: calc(var(--space) * 8);
+    min-block-size: 72px;
+  }
+  .sticky ~ .body {
+    --frame-top: 73px;
+  }
+  :host([data-navigation='below']) nav {
+    flex: 1 0 100%;
+    min-block-size: 44px;
+  }
+  :host([data-navigation='below']) .sticky ~ .body {
+    --frame-top: 117px;
+  }
+  aside {
+    position: sticky;
+    inset-block-start: var(--frame-top, 0px);
+    flex: 0 0 280px;
+    align-self: flex-start;
+    max-block-size: var(--frame-height, 100dvh);
+    padding: calc(var(--space) * 6);
+    overflow-y: auto;
+  }
+  footer {
+    margin-block-start: calc(var(--space) * 16);
+    padding-block: calc(var(--space) * 12);
+  }
+}

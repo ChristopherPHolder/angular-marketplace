@@ -1,0 +1,29 @@
+div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+}
+label {
+  position: relative;
+  display: grid;
+  align-items: center;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+input {
+  position: absolute;
+  opacity: 0;
+}
+label:has(:checked) {
+  outline: 2px solid var(--color-primary);
+}
+label:has(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  label {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}

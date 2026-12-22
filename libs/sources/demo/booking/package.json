@@ -1,0 +1,12 @@
+{
+  "name": "@marketplace/sources/demo/booking",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/entities/booking/contract": "0.0.1",
+    "@marketplace/entities/booking/model": "0.0.1",
+    "@marketplace/sources/demo/connection": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

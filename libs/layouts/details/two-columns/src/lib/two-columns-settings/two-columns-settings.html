@@ -1,28 +1,21 @@
-<fieldset>
-  <legend>{{ 'Two columns' | text }}</legend>
-  <label
-    >{{ 'Width of the pictures' | text }}
-    <select #media (change)="change({ media: media.value })">
-      <option value="wide" [selected]="settings().media === 'wide'">
-        {{ 'Wide' | text }}
-      </option>
-      <option value="even" [selected]="settings().media === 'even'">
-        {{ 'Even' | text }}
-      </option>
-      <option value="narrow" [selected]="settings().media === 'narrow'">
-        {{ 'Narrow' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Width of the pictures on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().media"
+    (valueChange)="change({ media: $event })"
   >
-  <label
-    >{{ 'Buttons on phones' | text }}
-    <select #actions (change)="change({ actions: actions.value })">
-      <option value="bar" [selected]="settings().actions === 'bar'">
-        {{ 'Bar' | text }}
-      </option>
-      <option value="inline" [selected]="settings().actions === 'inline'">
-        {{ 'Inline' | text }}
-      </option>
-    </select></label
+    <option value="wide">{{ 'Wide' | text }}</option>
+    <option value="even">{{ 'Even' | text }}</option>
+    <option value="narrow">{{ 'Narrow' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-form-field [label]="'Buttons on phones' | text">
+  <select
+    dsSelect
+    [value]="options().actions"
+    (valueChange)="change({ actions: $event })"
   >
-</fieldset>
+    <option value="bar">{{ 'Bar' | text }}</option>
+    <option value="inline">{{ 'Inline' | text }}</option>
+  </select>
+</ds-form-field>

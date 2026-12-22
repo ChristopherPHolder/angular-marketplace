@@ -1,78 +1,51 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { TabsDesktop } from './tabs-desktop/tabs-desktop';
-import { readTabsOptions } from './tabs-options';
-import { TabsPhone } from './tabs-phone/tabs-phone';
 import { TabsSettings } from './tabs-settings/tabs-settings';
 import { TabsSkeleton } from './tabs-skeleton/tabs-skeleton';
+import { Tabs } from './tabs/tabs';
 
-describe.each([
-  ['phone', TabsPhone],
-  ['desktop', TabsDesktop],
-])('tabs on a %s', (_, layout) => {
+describe(Tabs, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
     await expect
-      .poll(() => getSlots())
-      .toEqual([
-        'the actions',
-        'the main',
-        'the media',
-        'the related',
-        'the side',
-        'the summary',
-      ]);
+      .poll(readSlots)
+      .toBe('media summary actions main side related');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('tabs options', () => {
   it('opens the chosen tab first and moves on with the arrow keys', async () => {
-    mountLayout(TabsDesktop, { first: 'side' });
-    const tab = await screen.findByRole('tab', { selected: true });
-    expect(tab.textContent?.trim()).toBe('Good to know');
+    mountPage({ first: 'side' });
+    const tab = await screen.findByRole('tab', { name: 'Good to know' });
+    await expect.poll(() => tab.getAttribute('aria-selected')).toBe('true');
 
     await userEvent.click(tab);
     await userEvent.keyboard('{ArrowRight}');
 
-    await expect
-      .poll(() =>
-        screen.getByRole('tab', { selected: true }).textContent?.trim(),
-      )
-      .toBe('Similar');
+    const similar = screen.getByRole('tab', { name: 'Similar' });
+    await expect.poll(() => similar.getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(similar);
     expect(screen.getByRole('tabpanel').textContent).toBe('the related');
-  });
-
-  it('falls back when the configuration makes no sense', () => {
-    expect(readTabsOptions({ first: 'nonsense', list: 'nonsense' })).toEqual({
-      first: 'main',
-      list: 'top',
-    });
   });
 });
 
 describe(TabsSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(TabsSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          first: 'nonsense',
+          list: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
@@ -83,25 +56,23 @@ describe(TabsSettings, () => {
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
       first: 'side',
+      list: 'top',
     });
   });
 });
 
 describe(TabsSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(TabsSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(TabsSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [Tabs],
   template: `
     <ng-template #media><p>the media</p></ng-template>
     <ng-template #summary><p>the summary</p></ng-template>
@@ -109,43 +80,33 @@ describe(TabsSkeleton, () => {
     <ng-template #side><p>the side</p></ng-template>
     <ng-template #related><p>the related</p></ng-template>
     <ng-template #actions><p>the actions</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full()
-            ? { media, summary, main, side, related, actions }
-            : { main },
-        }
+    <layout-details-tabs
+      [options]="options()"
+      [slots]="
+        full() ? { media, summary, main, side, related, actions } : { main }
       "
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

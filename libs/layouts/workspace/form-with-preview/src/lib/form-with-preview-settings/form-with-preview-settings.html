@@ -1,25 +1,20 @@
-<fieldset>
-  <legend>{{ 'Form with preview' | text }}</legend>
-  <label
-    >{{ 'Show the preview as' | text }}
-    <select #previewAs (change)="change({ previewAs: previewAs.value })">
-      <option value="phone" [selected]="settings().previewAs === 'phone'">
-        {{ 'Phone' | text }}
-      </option>
-      <option value="desktop" [selected]="settings().previewAs === 'desktop'">
-        {{ 'Desktop' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Show the preview as' | text">
+  <select
+    dsSelect
+    [value]="options().previewAs"
+    (valueChange)="change({ previewAs: $event })"
   >
-  <label
-    >{{ 'Side of the preview on large screens' | text }}
-    <select #previewSide (change)="change({ previewSide: previewSide.value })">
-      <option value="start" [selected]="settings().previewSide === 'start'">
-        {{ 'Start' | text }}
-      </option>
-      <option value="end" [selected]="settings().previewSide === 'end'">
-        {{ 'End' | text }}
-      </option>
-    </select></label
+    <option value="phone">{{ 'Phone' | text }}</option>
+    <option value="desktop">{{ 'Desktop' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-form-field [label]="'Side of the preview on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().previewSide"
+    (valueChange)="change({ previewSide: $event })"
   >
-</fieldset>
+    <option value="start">{{ 'Start' | text }}</option>
+    <option value="end">{{ 'End' | text }}</option>
+  </select>
+</ds-form-field>

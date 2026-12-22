@@ -6,11 +6,11 @@ export interface StickyPairOptions {
   readonly gap: 'none' | 'small' | 'medium' | 'large';
   /** Which one stays in view while the others scroll. */
   readonly sticky: 'first' | 'last';
-  /** How much of the width it gets on a desktop, in percent. */
+  /** How much of the width it gets next to the others, in percent. */
   readonly share: number;
   /** How far from the top of the window it stops, in pixels. Leaves room for a sticky header. */
   readonly offset: number;
-  /** On a phone, start with it pinned to the top. People can change that themselves. */
+  /** In a narrow place, start with it pinned to the top. People can change that themselves. */
   readonly pinOnPhone: boolean;
 }
 
@@ -20,14 +20,6 @@ export const STICKY_PAIR_DEFAULTS: StickyPairOptions = {
   share: 50,
   offset: 16,
   pinOnPhone: true,
-};
-
-/** In units of `--space`. */
-export const GAP_SIZES: Readonly<Record<StickyPairOptions['gap'], number>> = {
-  none: 0,
-  small: 2,
-  medium: 4,
-  large: 8,
 };
 
 /** Configuration may hold anything. What we can't use becomes the default. */
@@ -40,31 +32,27 @@ export function readStickyPairOptions(options: Options): StickyPairOptions {
       defaults.gap,
     ),
     sticky: oneOf(options['sticky'], ['first', 'last'], defaults.sticky),
-    share: whole(options['share'], 25, 75, defaults.share),
-    offset: whole(options['offset'], 0, 200, defaults.offset),
+    share: between(25, options['share'], 75, defaults.share),
+    offset: between(0, options['offset'], 200, defaults.offset),
     pinOnPhone: yesOrNo(options['pinOnPhone'], defaults.pinOnPhone),
   };
 }
 
-function oneOf<T extends string>(
-  value: unknown,
-  choices: readonly T[],
-  otherwise: T,
-): T {
-  return choices.find((choice) => choice === value) ?? otherwise;
-}
+/** In units of `--space`. */
+export const GAPS: Readonly<Record<StickyPairOptions['gap'], number>> = {
+  none: 0,
+  small: 2,
+  medium: 4,
+  large: 8,
+};
 
-function whole(
-  value: unknown,
-  least: number,
-  most: number,
-  otherwise: number,
-): number {
-  return typeof value === 'number' && Number.isFinite(value)
-    ? Math.min(most, Math.max(least, Math.round(value)))
-    : otherwise;
-}
+const oneOf = <T>(value: unknown, choices: readonly T[], otherwise: T) =>
+  choices.find((choice) => choice === value) ?? otherwise;
 
-function yesOrNo(value: unknown, otherwise: boolean): boolean {
-  return typeof value === 'boolean' ? value : otherwise;
-}
+const between = (least: number, value: unknown, most: number, other: number) =>
+  Number.isFinite(value)
+    ? Math.min(most, Math.max(least, value as number))
+    : other;
+
+const yesOrNo = (value: unknown, otherwise: boolean) =>
+  typeof value === 'boolean' ? value : otherwise;

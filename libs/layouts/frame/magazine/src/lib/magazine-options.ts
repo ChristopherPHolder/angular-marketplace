@@ -9,27 +9,25 @@ export interface MagazineOptions {
   readonly asideTitle: string;
 }
 
-export const MAGAZINE_DEFAULTS: MagazineOptions = {
+export const DEFAULTS: MagazineOptions = {
   masthead: 'centered',
   rules: 'thick',
   asideTitle: 'In this issue',
 };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readMagazineOptions({
+export function readOptions({
   masthead,
   rules,
   asideTitle,
 }: Options): MagazineOptions {
   return {
     masthead:
-      MASTHEADS.find((known) => known === masthead) ??
-      MAGAZINE_DEFAULTS.masthead,
-    rules:
-      RULES_CHOICES.find((known) => known === rules) ?? MAGAZINE_DEFAULTS.rules,
+      MASTHEADS.find((known) => known === masthead) ?? DEFAULTS.masthead,
+    rules: RULES_CHOICES.find((known) => known === rules) ?? DEFAULTS.rules,
     asideTitle:
       typeof asideTitle === 'string' && asideTitle.trim()
         ? asideTitle
-        : MAGAZINE_DEFAULTS.asideTitle,
+        : DEFAULTS.asideTitle,
   };
 }

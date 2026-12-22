@@ -1,0 +1,89 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ promotion().name }}</dd>
+  </div>
+  @let codeValue = promotion().code;
+  @if (codeValue !== undefined) {
+    <div>
+      <dt>{{ 'Code' | text }}</dt>
+      <dd>{{ codeValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  @let percentageValue = promotion().percentage;
+  @if (percentageValue !== undefined) {
+    <div>
+      <dt>{{ 'Off' | text }}</dt>
+      <dd>
+        {{
+          percentageValue / 100
+            | number: { style: 'percent', maximumFractionDigits: 1 }
+        }}
+      </dd>
+    </div>
+  }
+  @let amountValue = promotion().amount;
+  @if (amountValue !== undefined) {
+    <div>
+      <dt>{{ 'Amount off' | text }}</dt>
+      <dd>{{ amountValue | money }}</dd>
+    </div>
+  }
+  @let minimumValue = promotion().minimum;
+  @if (minimumValue !== undefined) {
+    <div>
+      <dt>{{ 'From' | text }}</dt>
+      <dd>{{ minimumValue | money }}</dd>
+    </div>
+  }
+  @let termsValue = promotion().terms;
+  @if (termsValue !== undefined) {
+    <div class="wide">
+      <dt>{{ 'Terms' | text }}</dt>
+      <dd>{{ termsValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Used' | text }}</dt>
+    <dd>{{ promotion().used | number }}</dd>
+  </div>
+  @let limitValue = promotion().limit;
+  @if (limitValue !== undefined) {
+    <div>
+      <dt>{{ 'Limit' | text }}</dt>
+      <dd>{{ limitValue | number }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Starts' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="promotion().startsAt">{{
+        promotion().startsAt | date
+      }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Ends' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="promotion().endsAt">{{
+        promotion().endsAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

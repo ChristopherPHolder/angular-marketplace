@@ -1,0 +1,44 @@
+@if (options().several && items().length > 1) {
+  <button type="button" class="all" (click)="toggleAll()">
+    {{ (areAllOpen() ? 'Close all' : 'Open all') | text }}
+  </button>
+}
+<div [class]="['columns', options().look]">
+  @for (column of columns(); track $index) {
+    <div class="column">
+      @for (item of column; track item.id) {
+        @let isOpen = open().includes(item.id);
+        <div class="part" [class.open]="isOpen" [coreOnly]="item.only">
+          <div
+            #heading
+            class="heading"
+            role="heading"
+            [attr.aria-level]="options().headingLevel"
+          >
+            <button
+              type="button"
+              class="name"
+              [id]="item.id + '-name'"
+              [attr.aria-expanded]="isOpen"
+              [attr.aria-controls]="item.id + '-part'"
+              (click)="toggle(item.id, heading)"
+            >
+              {{ item.label }}
+            </button>
+          </div>
+          <div
+            role="region"
+            [id]="item.id + '-part'"
+            [attr.aria-labelledby]="item.id + '-name'"
+            [attr.hidden]="isOpen ? null : 'until-found'"
+            (beforematch)="show(item.id)"
+          >
+            <div class="content">
+              <ng-container [ngTemplateOutlet]="item.content" />
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

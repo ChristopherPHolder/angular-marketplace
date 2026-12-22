@@ -1,23 +1,17 @@
-<fieldset>
-  <legend>{{ 'Steps' | text }}</legend>
-  <label
-    >{{ 'Steps on large screens' | text }}
-    <select #progress (change)="change({ progress: progress.value })">
-      <option value="beside" [selected]="settings().progress === 'beside'">
-        {{ 'Beside' | text }}
-      </option>
-      <option value="top" [selected]="settings().progress === 'top'">
-        {{ 'Top' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Steps on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().progress"
+    (valueChange)="change({ progress: $event })"
   >
-  <label class="switch"
-    ><input
-      #orderButton
-      type="checkbox"
-      [checked]="settings().orderButton"
-      (change)="change({ orderButton: orderButton.checked })"
-    />
-    {{ 'Fold the order away on phones' | text }}</label
-  >
-</fieldset>
+    <option value="beside">{{ 'Beside' | text }}</option>
+    <option value="top">{{ 'Top' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().card"
+  (checkedChange)="change({ card: $event })"
+>
+  {{ 'Put the step on a card on large screens' | text }}
+</ds-switch>

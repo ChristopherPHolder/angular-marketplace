@@ -1,0 +1,53 @@
+<div class="read" aria-hidden="true"></div>
+@if (slots()['media']; as media) {
+  <section class="media"><ng-container [ngTemplateOutlet]="media" /></section>
+}
+@if (slots()['summary']; as summary) {
+  <section class="opening">
+    <ng-container [ngTemplateOutlet]="summary" />
+  </section>
+}
+<div class="columns">
+  @if (
+    options().chapters &&
+    slots()['main'] &&
+    (slots()['related'] || slots()['actions'])
+  ) {
+    <nav [attr.aria-label]="'Chapters' | text">
+      <button dsButton type="button" variant="ghost" (click)="goTo(story)">
+        {{ 'The story' | text }}
+      </button>
+      @if (slots()['actions']) {
+        <button dsButton type="button" variant="ghost" (click)="goTo(decide)">
+          {{ 'Make it yours' | text }}
+        </button>
+      }
+      @if (slots()['related']) {
+        <button dsButton type="button" variant="ghost" (click)="goTo(next)">
+          {{ 'What comes next' | text }}
+        </button>
+      }
+    </nav>
+  }
+  <section #story class="story" tabindex="-1">
+    <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
+  </section>
+  @if (slots()['side']; as side) {
+    <aside><ng-container [ngTemplateOutlet]="side" /></aside>
+  }
+</div>
+<div #decide class="part" tabindex="-1">
+  @if (slots()['actions']; as actions) {
+    <div class="actions" role="group" [attr.aria-label]="'Actions' | text">
+      <ng-container [ngTemplateOutlet]="actions" />
+    </div>
+  }
+</div>
+<div #next class="part" tabindex="-1">
+  @if (slots()['related']; as related) {
+    <section class="next core-around-slot">
+      <h2>{{ 'What comes next' | text }}</h2>
+      <div class="core-slot"><ng-container [ngTemplateOutlet]="related" /></div>
+    </section>
+  }
+</div>

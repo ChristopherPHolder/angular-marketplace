@@ -1,0 +1,18 @@
+:host {
+  display: block;
+}
+.highlight {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+.bubble {
+  margin: 0;
+  padding: calc(var(--space) * 3);
+  border-radius: calc(var(--radius) + 8px) calc(var(--radius) + 8px)
+    calc(var(--radius) + 8px) 0;
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+.bubble strong {
+  display: block;
+}

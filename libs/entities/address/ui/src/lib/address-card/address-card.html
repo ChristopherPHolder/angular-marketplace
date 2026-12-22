@@ -1,0 +1,21 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="map-pin" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+      } @else {
+        <span>{{ title() }}</span>
+      }
+      <span class="subtitle">{{ address().label }}</span>
+    </div>
+  </div>
+  <entity-address-highlight [address]="address()" />
+  @let instructionsValue = address().instructions;
+  @if (instructionsValue !== undefined) {
+    <p class="text">{{ instructionsValue }}</p>
+  }
+  <div slot="footer" class="foot">
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

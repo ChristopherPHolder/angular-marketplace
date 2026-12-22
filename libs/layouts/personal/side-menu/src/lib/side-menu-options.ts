@@ -4,22 +4,15 @@ const SIDES = ['start', 'end'] as const;
 
 export interface SideMenuOptions {
   readonly side: (typeof SIDES)[number];
-  readonly menuOpen: boolean;
+  readonly card: boolean;
 }
 
-export const SIDE_MENU_DEFAULTS: SideMenuOptions = {
-  side: 'start',
-  menuOpen: false,
-};
+export const DEFAULTS: SideMenuOptions = { side: 'start', card: true };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readSideMenuOptions({
-  side,
-  menuOpen,
-}: Options): SideMenuOptions {
+export function readOptions({ side, card }: Options): SideMenuOptions {
   return {
-    side: SIDES.find((known) => known === side) ?? SIDE_MENU_DEFAULTS.side,
-    menuOpen:
-      typeof menuOpen === 'boolean' ? menuOpen : SIDE_MENU_DEFAULTS.menuOpen,
+    side: SIDES.find((known) => known === side) ?? DEFAULTS.side,
+    card: typeof card === 'boolean' ? card : DEFAULTS.card,
   };
 }

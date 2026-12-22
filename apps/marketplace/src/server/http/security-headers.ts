@@ -1,12 +1,11 @@
-import { RequestHandler } from 'express';
+import { FastifyReply, FastifyRequest } from 'fastify';
 
 /** For every answer: pages, files and data. */
-export const setSecurityHeaders: RequestHandler = (
-  _request,
-  response,
-  next,
-) => {
-  response.set({
+export async function setSecurityHeaders(
+  _request: FastifyRequest,
+  reply: FastifyReply,
+): Promise<void> {
+  reply.headers({
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Cross-Origin-Opener-Policy': 'same-origin',
@@ -16,5 +15,4 @@ export const setSecurityHeaders: RequestHandler = (
     'Content-Security-Policy':
       "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'",
   });
-  next();
-};
+}

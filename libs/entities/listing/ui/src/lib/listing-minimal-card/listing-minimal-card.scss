@@ -1,0 +1,18 @@
+:host {
+  position: relative;
+  display: grid;
+  gap: calc(var(--space) * 2);
+  color: var(--color-text);
+  font: 400 0.9375rem / 1.4 var(--font-body);
+}
+entity-listing-picture {
+  overflow: clip;
+  border-radius: var(--radius);
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 calc(var(--space) * 3);
+}

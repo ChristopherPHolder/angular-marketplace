@@ -1,72 +1,107 @@
-import { Request, Router, json } from 'express';
-import { Page, fromQueryParams } from '@marketplace/core/api/util';
+import { FastifyPluginAsync } from 'fastify';
 import { HttpError } from '../http/http-error';
 import { RateLimiter } from '../http/rate-limiter';
-import { queryText, readBody, readText } from '../http/read';
+import { anyObject, openObject, pageOf, sourceId } from '../http/schemas';
 import { domains } from '../registry/domains';
-import { Visitor, requireSignedIn } from '../session/visitor';
-import { RequestStore, SentRequest } from './request-store';
+import { requireSignedIn, signedInOnly } from '../session/visitor';
+import { NewRequest, RequestStore } from './request-store';
 
 const PAGE_SIZE = 24;
 const TEN_MINUTES = 10 * 60 * 1000;
-const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const MODULES: ReadonlySet<string> = new Set(
   domains.map(({ module }) => module),
 );
 
-export interface RequestRoutesOptions {
-  readonly market: string;
-  readonly store: RequestStore;
-  readonly visitorOf: (request: Request) => Visitor;
+/** `<area>/<domain>/<form>` */
+const kind = {
+  type: 'string',
+  maxLength: 200,
+  pattern: '^[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+$',
+} as const;
+
+const sent = {
+  type: 'object',
+  required: ['id', 'kind', 'answers', 'status', 'sentAt'],
+  properties: {
+    id: { type: 'string' },
+    kind: { type: 'string' },
+    about: { type: 'string' },
+    answers: anyObject,
+    status: { type: 'string' },
+    sentAt: { type: 'string' },
+  },
+} as const;
+
+interface ListQuery {
+  readonly kind?: string;
+  readonly page: number;
+  readonly pageSize: number;
 }
 
 /** `/requests`: asking for a test drive or a quote, and what became of it. */
-export function requestRoutes(options: RequestRoutesOptions): Router {
-  const { market, store, visitorOf } = options;
-  const routes = Router();
+export const requestRoutes: FastifyPluginAsync<{
+  readonly store: RequestStore;
+}> = async (app, { store }) => {
   const perSender = new RateLimiter(30, TEN_MINUTES);
 
-  routes.get('/', (request, response) => {
-    const { user } = requireSignedIn(visitorOf(request));
-    const { page = 1, pageSize = PAGE_SIZE } = fromQueryParams(request.query);
-    const kind = queryText(request.query['kind']);
-    const found = store.of(market, user.id, kind);
-    const start = (page - 1) * pageSize;
-    const answer: Page<SentRequest> = {
-      items: found.slice(start, start + pageSize),
-      total: found.length,
-      page,
-      pageSize,
-    };
-    response.json(answer);
-  });
+  app.get<{ Querystring: ListQuery }>(
+    '/',
+    {
+      onRequest: signedInOnly,
+      schema: {
+        querystring: {
+          type: 'object',
+          properties: {
+            kind,
+            page: { type: 'integer', minimum: 1, default: 1 },
+            pageSize: {
+              type: 'integer',
+              minimum: 1,
+              maximum: 100,
+              default: PAGE_SIZE,
+            },
+          },
+        },
+        response: { 200: pageOf(sent) },
+      },
+    },
+    async ({ visitor, market, query }) => {
+      const { user } = requireSignedIn(visitor);
+      const { page, pageSize } = query;
+      const { market: name } = market.configuration;
+      const found = store.of(name, user.id, query.kind);
+      const start = (page - 1) * pageSize;
+      const items = found.slice(start, start + pageSize);
+      return { items, total: found.length, page, pageSize };
+    },
+  );
 
   // Asking doesn't take an account. Only reading it back does.
-  routes.post('/', json({ limit: '32kb' }), (request, response) => {
-    const personId = visitorOf(request).user?.id;
-    const sender = personId ?? request.ip ?? '';
-    if (perSender.isBlocked(sender)) {
-      throw new HttpError(429, 'Too many attempts. Try again later');
-    }
-    const body = readBody(request.body);
-    const kind = readText(body, 'kind');
-    if (!isKind(kind)) throw new HttpError(422, 'Nobody answers this here');
-    const sent = store.add(market, personId, {
-      kind,
-      about: body['about'] ? readText(body, 'about') : undefined,
-      answers: readBody(body['answers']),
-    });
-    perSender.count(sender);
-    response.status(201).json(sent);
-  });
-
-  return routes;
-}
-
-/** `<area>/<domain>/<form>`, of a domain that exists. */
-function isKind(kind: string): boolean {
-  const [area, domain, form, ...rest] = kind.split('/');
-  return (
-    MODULES.has(`${area}/${domain}`) && NAME.test(form ?? '') && !rest.length
+  app.post<{ Body: NewRequest }>(
+    '/',
+    {
+      bodyLimit: 32 * 1024,
+      schema: {
+        body: {
+          type: 'object',
+          required: ['kind', 'answers'],
+          properties: { kind, about: sourceId, answers: openObject },
+        },
+        response: { 201: sent },
+      },
+    },
+    async ({ visitor, market, body, ip }, reply) => {
+      const sender = visitor.user?.id ?? ip;
+      if (perSender.isBlocked(sender)) {
+        throw new HttpError(429, 'Too many attempts. Try again later');
+      }
+      const module = body.kind.split('/').slice(0, 2).join('/');
+      if (!MODULES.has(module)) {
+        throw new HttpError(422, 'Nobody answers this here');
+      }
+      perSender.count(sender);
+      reply.code(201);
+      return store.add(market.configuration.market, visitor.user?.id, body);
+    },
   );
-}
+};

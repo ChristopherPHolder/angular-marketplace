@@ -1,0 +1,29 @@
+<div class="panes" [class.same-height]="options().sameHeight">
+  @for (item of items(); track item.id; let index = $index) {
+    <section
+      [id]="item.id + '-pane'"
+      [attr.aria-label]="item.label"
+      [style.--size]="sizes()[index]"
+    >
+      <div class="content">
+        <ng-container [ngTemplateOutlet]="item.content" />
+      </div>
+    </section>
+  }
+  @for (line of lines(); track $index) {
+    <input
+      type="range"
+      [coreOnly]="line.only"
+      [attr.aria-label]="
+        'Width of {name}' | text: { name: items()[line.before].label }
+      "
+      [attr.aria-controls]="items()[line.before].id + '-pane'"
+      [min]="smallest()"
+      [max]="line.together - smallest()"
+      [value]="sizes()[line.before]"
+      [style.--start.%]="line.start"
+      [style.--room.%]="line.room"
+      (input)="move(line, $event)"
+    />
+  }
+</div>

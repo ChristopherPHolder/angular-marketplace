@@ -1,0 +1,23 @@
+@if (slots()['progress'] || slots()['summary'] || slots()['trust']) {
+  <p>{{ options().name | text }}</p>
+}
+@if (slots()['progress']; as progress) {
+  <section class="says" [attr.aria-label]="'Progress' | text">
+    <ng-container [ngTemplateOutlet]="progress" />
+  </section>
+}
+@if (slots()['summary']; as summary) {
+  <section class="says order" [attr.aria-label]="'Your order' | text">
+    <ng-container [ngTemplateOutlet]="summary" />
+  </section>
+}
+@if (slots()['trust']; as trust) {
+  <section class="says trust">
+    <ng-container [ngTemplateOutlet]="trust" />
+  </section>
+}
+@if (slots()['main']; as main) {
+  <section class="answer" [attr.aria-label]="'Your answer' | text">
+    <ng-container [ngTemplateOutlet]="main" />
+  </section>
+}

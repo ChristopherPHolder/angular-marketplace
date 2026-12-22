@@ -1,0 +1,32 @@
+@if (slots()['header'] || slots()['navigation']) {
+  <header>
+    @if (slots()['header']; as header) {
+      <div class="brand"><ng-container [ngTemplateOutlet]="header" /></div>
+    }
+    @if (slots()['navigation']; as navigation) {
+      @if (options().menu === 'button') {
+        <details>
+          <summary>{{ 'Menu' | text }}</summary>
+          <nav [attr.aria-label]="'Main menu' | text">
+            <ng-container [ngTemplateOutlet]="navigation" />
+          </nav>
+        </details>
+      } @else {
+        <nav class="row" [attr.aria-label]="'Main menu' | text">
+          <ng-container [ngTemplateOutlet]="navigation" />
+        </nav>
+      }
+    }
+  </header>
+}
+<div class="body">
+  <main #content id="content" tabindex="-1">
+    <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
+  </main>
+  @if (slots()['aside']; as aside) {
+    <aside><ng-container [ngTemplateOutlet]="aside" /></aside>
+  }
+</div>
+@if (slots()['footer']; as footer) {
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+}

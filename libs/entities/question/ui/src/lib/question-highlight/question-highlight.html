@@ -1,0 +1,11 @@
+<div class="highlight">
+  @if (question().answer; as answer) {
+    <p class="answer">{{ answer }}</p>
+    <span class="line muted">{{ question().answeredByName }}</span>
+  } @else {
+    <span class="line warn"
+      ><ds-icon name="clock" [size]="18" />
+      {{ 'Nobody has answered yet' | text }}</span
+    >
+  }
+</div>

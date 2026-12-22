@@ -1,0 +1,68 @@
+@if (slots()['toolbar'] || slots()['navigation']) {
+  <div class="top">
+    @if (slots()['toolbar']; as toolbar) {
+      <section class="toolbar">
+        <ng-container [ngTemplateOutlet]="toolbar" />
+      </section>
+    }
+    @if (slots()['navigation']; as navigation) {
+      <nav [attr.aria-label]="'Workspace' | text">
+        <ng-container [ngTemplateOutlet]="navigation" />
+      </nav>
+    }
+  </div>
+}
+<div class="body">
+  <div class="stage">
+    <section
+      #board
+      class="board"
+      tabindex="0"
+      [attr.aria-label]="'Board' | text"
+    >
+      <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
+    </section>
+    @if (options().arrows) {
+      <div class="arrows">
+        <button
+          dsButton
+          iconOnly
+          type="button"
+          variant="ghost"
+          [attr.aria-label]="'Move left' | text"
+          (click)="move(board, -1)"
+        >
+          <ds-icon name="chevron-left" [size]="20" />
+        </button>
+        <button
+          dsButton
+          iconOnly
+          type="button"
+          variant="ghost"
+          [attr.aria-label]="'Move right' | text"
+          (click)="move(board, 1)"
+        >
+          <ds-icon name="chevron-right" [size]="20" />
+        </button>
+      </div>
+    }
+  </div>
+  @if (slots()['detail']; as detail) {
+    <aside class="core-around-slot" [attr.aria-label]="'Details' | text">
+      <button
+        type="button"
+        class="grip"
+        coreSwipeArea="vertical"
+        [attr.aria-expanded]="detailOpen()"
+        (click)="detailOpen.set(!detailOpen())"
+        (swipeUp)="detailOpen.set(true)"
+        (swipeDown)="detailOpen.set(false)"
+      >
+        {{ 'Details' | text }} <ds-icon name="chevron-up" [size]="20" />
+      </button>
+      <div class="detail core-slot" [attr.inert]="detailOpen() ? null : ''">
+        <ng-container [ngTemplateOutlet]="detail" />
+      </div>
+    </aside>
+  }
+</div>

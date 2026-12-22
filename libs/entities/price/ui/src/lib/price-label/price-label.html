@@ -1,0 +1,10 @@
+<strong>{{ price().amount | money }}</strong>
+@if (price().per !== 'once') {
+  <span class="per">/ {{ per().label | text }}</span>
+}
+@if (discount()) {
+  <del>{{ price().before | money }}</del>
+}
+@if (price().negotiable) {
+  <span class="per">{{ 'or best offer' | text }}</span>
+}

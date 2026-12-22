@@ -1,0 +1,28 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, input } from '@angular/core';
+import { LayoutSlots } from '@marketplace/core/layout/util';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Button } from '@marketplace/design-system/button';
+import { DEFAULTS, readOptions } from '../long-story-options';
+
+/**
+ * Set like an article: a narrow text, notes in the margin, chapters to jump
+ * between, and a line at the top that says how far you are.
+ */
+@Component({
+  selector: 'layout-details-long-story',
+  imports: [Button, NgTemplateOutlet, TextPipe],
+  templateUrl: './long-story.html',
+  styleUrl: './long-story.scss',
+  host: { '[attr.data-measure]': 'options().measure' },
+})
+export class LongStory {
+  readonly slots = input.required<LayoutSlots>();
+  readonly options = input(DEFAULTS, { transform: readOptions });
+
+  /** Links to `#part` would leave the page, because a market has a base address. */
+  protected goTo(part: HTMLElement): void {
+    part.scrollIntoView?.({ behavior: 'smooth' });
+    part.focus({ preventScroll: true });
+  }
+}

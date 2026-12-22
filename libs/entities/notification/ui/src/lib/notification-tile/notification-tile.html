@@ -1,0 +1,11 @@
+<span class="mark icon"><ds-icon name="bell" [size]="24" /></span>
+@if (link(); as path) {
+  <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+} @else {
+  <span>{{ title() }}</span>
+}
+<span class="main"
+  ><ds-badge size="small" [tone]="toneOption().tone">{{
+    toneOption().label | text
+  }}</ds-badge></span
+>

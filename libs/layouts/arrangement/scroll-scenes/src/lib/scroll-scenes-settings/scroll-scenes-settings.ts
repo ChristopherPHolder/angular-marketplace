@@ -1,6 +1,8 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Checkbox } from '@marketplace/design-system/checkbox';
+import { Select } from '@marketplace/design-system/select';
 import {
   ScrollScenesOptions,
   readScrollScenesOptions,
@@ -9,7 +11,7 @@ import {
 /** The studio's form for scroll scenes. */
 @Component({
   selector: 'layout-scroll-scenes-settings',
-  imports: [TextPipe],
+  imports: [Checkbox, Select, TextPipe],
   templateUrl: './scroll-scenes-settings.html',
   styleUrl: './scroll-scenes-settings.scss',
 })

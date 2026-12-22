@@ -8,21 +8,15 @@ export interface DistractionFreeOptions {
   readonly menu: (typeof MENUS)[number];
 }
 
-export const DISTRACTION_FREE_DEFAULTS: DistractionFreeOptions = {
+export const DEFAULTS: DistractionFreeOptions = {
   width: 'narrow',
   menu: 'corner',
 };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readDistractionFreeOptions({
-  width,
-  menu,
-}: Options): DistractionFreeOptions {
+export function readOptions({ width, menu }: Options): DistractionFreeOptions {
   return {
-    width:
-      WIDTH_CHOICES.find((known) => known === width) ??
-      DISTRACTION_FREE_DEFAULTS.width,
-    menu:
-      MENUS.find((known) => known === menu) ?? DISTRACTION_FREE_DEFAULTS.menu,
+    width: WIDTH_CHOICES.find((known) => known === width) ?? DEFAULTS.width,
+    menu: MENUS.find((known) => known === menu) ?? DEFAULTS.menu,
   };
 }

@@ -1,0 +1,42 @@
+<entity-listing-picture [listing]="listing()" ratio="3 / 2" />
+<div class="body">
+  <div class="top">
+    <span class="muted"
+      >{{ listing().location.city }}, {{ listing().location.country }}</span
+    >
+    @if (listing().rating; as rating) {
+      <ds-rating
+        [value]="rating"
+        [label]="'{rating} out of 5 stars' | text: { rating }"
+        [valueText]="rating | number"
+      >
+        <span class="muted">({{ listing().reviews | number }})</span>
+      </ds-rating>
+    }
+  </div>
+  <div class="title">
+    @if (link(); as path) {
+      <a
+        dsCardLink
+        [coreMarketLink]="path"
+        [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+        (opened)="opened.emit($event)"
+        >{{ title() }}</a
+      >
+    } @else {
+      <span>{{ title() }}</span>
+    }
+  </div>
+  @if (type(); as listingType) {
+    <core-card-attributes
+      [type]="listingType"
+      [values]="listing().attributes"
+      [limit]="3"
+    />
+  }
+  <span class="rent"
+    ><strong class="price">{{ listing().price | money }}</strong>
+    {{ 'per' | text }} {{ per().label | text }}</span
+  >
+  <div class="actions"><ng-content select="[slot=actions]" /></div>
+</div>

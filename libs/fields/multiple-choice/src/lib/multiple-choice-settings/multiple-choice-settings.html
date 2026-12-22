@@ -1,0 +1,33 @@
+<ds-form-field
+  [label]="'Choices' | text"
+  [help]="'Sellers can choose several of them' | text"
+>
+  <ds-tag-input
+    [label]="'Choices' | text"
+    [removeLabel]="'Remove' | text"
+    [value]="settings().options ?? []"
+    (valueChange)="change({ options: $event })"
+  />
+</ds-form-field>
+
+<ds-switch
+  labelFirst
+  [checked]="settings().required ?? false"
+  (checkedChange)="change({ required: $event })"
+>
+  {{ 'Sellers have to fill it in' | text }}
+</ds-switch>
+<ds-switch
+  labelFirst
+  [checked]="settings().onCard ?? false"
+  (checkedChange)="change({ onCard: $event })"
+>
+  {{ 'Show it on cards' | text }}
+</ds-switch>
+<ds-switch
+  labelFirst
+  [checked]="!!settings().filter"
+  (checkedChange)="change({ filter: $event ? 'list' : undefined })"
+>
+  {{ 'Let people filter by it' | text }}
+</ds-switch>

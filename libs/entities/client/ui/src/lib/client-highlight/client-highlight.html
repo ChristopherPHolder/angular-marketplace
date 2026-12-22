@@ -1,0 +1,19 @@
+<div class="highlight">
+  <ds-meter
+    [value]="client().usage"
+    [label]="'Of its limits used' | text"
+    [valueText]="
+      client().usage / 100
+        | number: { style: 'percent', maximumFractionDigits: 1 }
+    "
+    [low]="60"
+    [high]="90"
+    [optimum]="0"
+  />
+  @if (needsMore()) {
+    <span class="line warn"
+      ><ds-icon name="warning" [size]="18" />
+      {{ 'Needs a larger package' | text }}</span
+    >
+  }
+</div>

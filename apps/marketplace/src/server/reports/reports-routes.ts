@@ -1,4 +1,4 @@
-import { Request, Router } from 'express';
+import { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import {
   BreakdownPart,
   DateRange,
@@ -8,14 +8,12 @@ import {
   previousRange,
 } from '@marketplace/core/reporting/util';
 import { HttpError } from '../http/http-error';
-import { queryText } from '../http/read';
-import { Visitor, requireSignedIn } from '../session/visitor';
+import { requireSignedIn } from '../session/visitor';
 import { madeUpNumber } from './made-up-number';
 
 const LONGEST_RANGE = 731;
 /** Areas whose people work with numbers. */
 const AREAS = ['insights', 'analytics', 'selling', 'earnings', 'advertising'];
-const NAME = /^[a-z][a-z0-9-]{0,60}$/;
 
 const PARTS: Readonly<Record<string, readonly string[]>> = {
   country: ['Germany', 'Spain', 'Austria', 'Switzerland', 'Italy', 'France'],
@@ -24,46 +22,90 @@ const PARTS: Readonly<Record<string, readonly string[]>> = {
 };
 const OTHER_PARTS = ['First', 'Second', 'Third', 'Fourth', 'Fifth'];
 
-/**
- * `GET /api/reports/:metric` and `/api/reports/:metric/by/:part`. The numbers
- * are made up, and the same every time somebody asks.
- */
-export function reportRoutes(
-  visitorOf: (request: Request) => Visitor,
-  marketOf: (request: Request) => string | undefined,
-): Router {
-  const routes = Router();
+const name = { type: 'string', pattern: '^[a-z][a-z0-9-]{0,60}$' } as const;
+const day = { type: 'string', format: 'date' } as const;
+const number = { type: 'number' } as const;
 
-  routes.use((request, _response, next) => {
-    const { user } = requireSignedIn(visitorOf(request));
+const querystring = {
+  type: 'object',
+  required: ['from', 'to'],
+  properties: { from: day, to: day },
+  additionalProperties: { type: 'string', maxLength: 200 },
+} as const;
+
+const report = {
+  type: 'object',
+  required: ['metric', 'range', 'days', 'value', 'before'],
+  properties: {
+    metric: { type: 'string' },
+    range: {
+      type: 'object',
+      properties: { from: { type: 'string' }, to: { type: 'string' } },
+    },
+    days: { type: 'array', items: number },
+    value: number,
+    before: number,
+  },
+} as const;
+
+const breakdown = {
+  type: 'array',
+  items: {
+    type: 'object',
+    properties: { label: { type: 'string' }, value: number, before: number },
+  },
+} as const;
+
+type Query = DateRange & Readonly<Record<string, string>>;
+type Asked<Params> = FastifyRequest<{ Params: Params; Querystring: Query }>;
+
+/**
+ * `GET /reports/:metric` and `/reports/:metric/by/:part`. The numbers are made
+ * up, and the same every time somebody asks.
+ */
+export const reportRoutes: FastifyPluginAsync = async (app) => {
+  app.addHook('onRequest', async ({ visitor }) => {
+    const { user } = requireSignedIn(visitor);
     if (!user.permissions.some((one) => AREAS.includes(one.split('.')[0]))) {
       throw new HttpError(403, "You don't have access to these numbers");
     }
-    next();
   });
 
-  routes.get('/:metric', (request, response) => {
-    const { metric, range, about } = read(request);
-    const days = daysIn(range).map((day) => perDay(metric, about, day));
-    const report: MetricReport = {
-      metric,
-      range,
-      days,
-      value: sum(days),
-      before: sum(
-        daysIn(previousRange(range)).map((day) => perDay(metric, about, day)),
-      ),
-    };
-    response.json(report);
-  });
+  app.get<{ Params: { metric: string }; Querystring: Query }>(
+    '/:metric',
+    {
+      schema: {
+        params: { type: 'object', properties: { metric: name } },
+        querystring,
+        response: { 200: report },
+      },
+    },
+    async (request): Promise<MetricReport> => {
+      const { metric } = request.params;
+      const { range, about } = read(request);
+      const days = daysIn(range).map((one) => perDay(metric, about, one));
+      const before = daysIn(previousRange(range)).map((one) =>
+        perDay(metric, about, one),
+      );
+      return { metric, range, days, value: sum(days), before: sum(before) };
+    },
+  );
 
-  routes.get('/:metric/by/:part', (request, response) => {
-    const { metric, range, about } = read(request);
-    const { part } = request.params;
-    if (!NAME.test(part)) throw new HttpError(404, 'There is no such report');
-    const total = sum(daysIn(range).map((day) => perDay(metric, about, day)));
-    const parts: BreakdownPart[] = (PARTS[part] ?? OTHER_PARTS).map(
-      (label, index) => {
+  app.get<{ Params: { metric: string; part: string }; Querystring: Query }>(
+    '/:metric/by/:part',
+    {
+      schema: {
+        params: { type: 'object', properties: { metric: name, part: name } },
+        querystring,
+        response: { 200: breakdown },
+      },
+    },
+    async (request): Promise<BreakdownPart[]> => {
+      const { metric, part } = request.params;
+      const { range, about } = read(request);
+      const total = sum(daysIn(range).map((one) => perDay(metric, about, one)));
+      const labels = Object.hasOwn(PARTS, part) ? PARTS[part] : OTHER_PARTS;
+      return labels.map((label, index) => {
         const share = 0.45 * 0.6 ** index;
         const change = madeUpNumber(`${metric} ${label} ${about}`, 0.8, 1.2);
         return {
@@ -71,22 +113,20 @@ export function reportRoutes(
           value: Math.round(total * share),
           before: Math.round(total * share * change),
         };
-      },
-    );
-    response.json(parts);
-  });
+      });
+    },
+  );
+};
 
-  return routes;
-
-  function read(request: Request) {
-    const { metric } = request.params;
-    if (!NAME.test(metric)) throw new HttpError(404, 'There is no such report');
-    const { from, to, ...scope } = request.query;
-    const range = { from: queryText(from), to: queryText(to) };
-    if (!isRange(range)) throw new HttpError(400, 'Choose another period');
-    const about = `${marketOf(request)} ${JSON.stringify(scope)}`;
-    return { metric, range, about };
+function read({ query, currentMarket }: Asked<unknown>) {
+  const { from, to, ...scope } = query;
+  const range = { from, to };
+  const days = countDays(range);
+  if (days <= 0 || days > LONGEST_RANGE) {
+    throw new HttpError(400, 'Choose another period');
   }
+  const about = `${currentMarket?.configuration.market} ${JSON.stringify(scope)}`;
+  return { range, about };
 }
 
 /** A slow wave with quieter weekends, so a chart looks like one. */
@@ -97,14 +137,6 @@ function perDay(metric: string, about: string, day: string): number {
   const weekend = [0, 6].includes(date.getUTCDay()) ? 0.7 : 1;
   const noise = madeUpNumber(`${metric} ${about} ${day}`, 0.85, 1.15);
   return Math.round(level * wave * weekend * noise);
-}
-
-function isRange({ from, to }: DateRange): boolean {
-  const areDays = [from, to].every(
-    (day) => /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)),
-  );
-  const days = areDays ? countDays({ from, to }) : 0;
-  return days > 0 && days <= LONGEST_RANGE;
 }
 
 function sum(numbers: readonly number[]): number {

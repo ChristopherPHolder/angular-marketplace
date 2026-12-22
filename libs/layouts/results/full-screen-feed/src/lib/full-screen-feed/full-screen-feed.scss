@@ -1,0 +1,122 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  position: relative;
+  block-size: var(--frame-height, 100dvh);
+}
+
+.group {
+  display: contents;
+}
+
+.stage {
+  position: relative;
+  block-size: 100%;
+}
+
+.feed {
+  block-size: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+}
+
+.rail {
+  position: absolute;
+  inset-inline-end: calc(var(--space) * 3);
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+.map {
+  block-size: 240px;
+  margin-block: calc(var(--space) * 5);
+  overflow: hidden;
+  border-radius: calc(var(--radius) * 2);
+}
+
+footer {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+@media (width < 48rem) {
+  :host {
+    overflow: hidden;
+  }
+  .side {
+    display: contents;
+  }
+  .summary {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    padding: calc(var(--space) * 4) calc(var(--space) * 16)
+      calc(var(--space) * 10) calc(var(--space) * 4);
+    pointer-events: none;
+  }
+  :host(.dim) .summary {
+    background: linear-gradient(
+      color-mix(in srgb, var(--color-background) 80%, transparent),
+      transparent
+    );
+  }
+  .opener {
+    position: absolute;
+    inset-block-start: calc(var(--space) * 3);
+    inset-inline-end: calc(var(--space) * 3);
+    z-index: 1;
+  }
+  .rail {
+    inset-block-end: calc(
+      (var(--space) * 6) + var(--frame-bottom, 0px) +
+        var(--frame-safe-bottom, env(safe-area-inset-bottom))
+    );
+  }
+}
+
+@media (width >= 48rem) {
+  :host {
+    display: flex;
+    gap: calc(var(--space) * 8);
+    padding: calc(var(--space) * 5) calc(var(--space) * 8);
+  }
+  .side {
+    flex: 1 1 240px;
+    max-inline-size: 320px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .summary {
+    padding-block-end: calc(var(--space) * 6);
+  }
+  .opener {
+    display: none;
+  }
+  .stage {
+    flex: 2 1 420px;
+    min-inline-size: 0;
+    max-inline-size: 760px;
+    margin-inline: auto;
+    border-radius: calc(var(--radius) * 3);
+  }
+  :host(.dim) .stage {
+    box-shadow: 0 0 120px color-mix(in srgb, var(--color-text) 14%, transparent);
+  }
+  .feed {
+    border-radius: inherit;
+    background: var(--color-surface);
+  }
+  .rail {
+    inset-block: 0;
+    align-content: center;
+  }
+}

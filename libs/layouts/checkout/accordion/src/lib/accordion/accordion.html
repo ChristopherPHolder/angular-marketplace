@@ -1,0 +1,37 @@
+@if (slots()['progress']; as progress) {
+  <section class="progress" [attr.aria-label]="'Progress' | text">
+    <ng-container [ngTemplateOutlet]="progress" />
+  </section>
+}
+<div class="cards">
+  @if (slots()['summary']; as summary) {
+    <details
+      class="core-around-slot"
+      [attr.name]="name"
+      [open]="options().first === 'summary'"
+    >
+      <summary>{{ 'Your order' | text }}</summary>
+      <div class="core-slot"><ng-container [ngTemplateOutlet]="summary" /></div>
+    </details>
+  }
+  @if (slots()['main']; as main) {
+    @if (slots()['summary'] || slots()['trust']) {
+      <details
+        class="core-around-slot"
+        [attr.name]="name"
+        [open]="options().first === 'main'"
+      >
+        <summary>{{ 'Your details' | text }}</summary>
+        <div class="core-slot"><ng-container [ngTemplateOutlet]="main" /></div>
+      </details>
+    } @else {
+      <section class="only"><ng-container [ngTemplateOutlet]="main" /></section>
+    }
+  }
+  @if (slots()['trust']; as trust) {
+    <details class="core-around-slot" [attr.name]="name">
+      <summary>{{ 'Safety and help' | text }}</summary>
+      <div class="core-slot"><ng-container [ngTemplateOutlet]="trust" /></div>
+    </details>
+  }
+</div>

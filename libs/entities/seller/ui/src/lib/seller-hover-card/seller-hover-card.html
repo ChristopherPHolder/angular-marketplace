@@ -1,0 +1,17 @@
+<span
+  class="trigger"
+  [attr.tabindex]="link() ? null : 0"
+  [attr.aria-describedby]="isOpen() ? panelId : null"
+>
+  <entity-seller-label [seller]="seller()" [link]="link()" />
+</span>
+@if (isOpen()) {
+  <div class="panel" role="tooltip" [id]="panelId">
+    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-seller-highlight [seller]="seller()" />
+    @let aboutValue = seller().about;
+    @if (aboutValue !== undefined) {
+      <p>{{ aboutValue }}</p>
+    }
+  </div>
+}

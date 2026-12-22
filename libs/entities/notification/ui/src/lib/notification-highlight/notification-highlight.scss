@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+.highlight {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+.muted {
+  color: var(--color-text-muted);
+}
+.mark {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+.mark[data-tone='success'] {
+  background: var(--color-success);
+}
+.mark[data-tone='warning'] {
+  background: var(--color-warning);
+}
+.mark[data-tone='danger'] {
+  background: var(--color-danger);
+}

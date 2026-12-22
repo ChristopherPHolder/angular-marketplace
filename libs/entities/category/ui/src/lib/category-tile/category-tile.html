@@ -1,0 +1,13 @@
+<ds-image
+  ratio="1"
+  [src]="category().picture?.src"
+  [alt]="category().picture?.alt ?? ''"
+/>
+<div class="caption">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  } @else {
+    <span>{{ title() }}</span>
+  }
+  <span class="main">{{ category().listings | number }}</span>
+</div>

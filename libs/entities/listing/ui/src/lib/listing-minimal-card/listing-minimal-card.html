@@ -1,0 +1,17 @@
+<entity-listing-picture [listing]="listing()" ratio="1" plain />
+<div class="line">
+  <div class="title">
+    @if (link(); as path) {
+      <a
+        dsCardLink
+        [coreMarketLink]="path"
+        [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+        (opened)="opened.emit($event)"
+        >{{ title() }}</a
+      >
+    } @else {
+      <span>{{ title() }}</span>
+    }
+  </div>
+  <entity-price-label class="price" [price]="price()" />
+</div>

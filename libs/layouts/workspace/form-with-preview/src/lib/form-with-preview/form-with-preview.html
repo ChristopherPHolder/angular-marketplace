@@ -1,0 +1,78 @@
+@if (slots()['navigation'] || slots()['toolbar']) {
+  <div class="top">
+    @if (slots()['navigation']; as navigation) {
+      <nav [attr.aria-label]="'Workspace' | text">
+        <ng-container [ngTemplateOutlet]="navigation" />
+      </nav>
+    }
+    @if (slots()['toolbar']; as toolbar) {
+      <section class="toolbar">
+        <ng-container [ngTemplateOutlet]="toolbar" />
+      </section>
+    }
+  </div>
+}
+<div class="halves">
+  @if (slots()['main']; as main) {
+    <section class="form"><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+  @if (slots()['detail']; as detail) {
+    <div class="around core-around-slot">
+      @if (slots()['main']) {
+        <div
+          class="switch views"
+          role="group"
+          [attr.aria-label]="'Show' | text"
+        >
+          <button
+            dsButton
+            type="button"
+            variant="ghost"
+            [attr.aria-pressed]="!previewing()"
+            (click)="previewing.set(false)"
+          >
+            {{ 'Edit' | text }}
+          </button>
+          <button
+            dsButton
+            type="button"
+            variant="ghost"
+            [attr.aria-pressed]="previewing()"
+            (click)="previewing.set(true)"
+          >
+            {{ 'Preview' | text }}
+          </button>
+        </div>
+      }
+      <section class="preview" [attr.aria-label]="'Preview' | text">
+        <div
+          class="switch devices"
+          role="group"
+          [attr.aria-label]="'Size of the preview' | text"
+        >
+          <button
+            dsButton
+            type="button"
+            variant="ghost"
+            [attr.aria-pressed]="device() === 'phone'"
+            (click)="device.set('phone')"
+          >
+            {{ 'Phone' | text }}
+          </button>
+          <button
+            dsButton
+            type="button"
+            variant="ghost"
+            [attr.aria-pressed]="device() === 'desktop'"
+            (click)="device.set('desktop')"
+          >
+            {{ 'Desktop' | text }}
+          </button>
+        </div>
+        <div class="device core-slot" [class.phone]="device() === 'phone'">
+          <ng-container [ngTemplateOutlet]="detail" />
+        </div>
+      </section>
+    </div>
+  }
+</div>

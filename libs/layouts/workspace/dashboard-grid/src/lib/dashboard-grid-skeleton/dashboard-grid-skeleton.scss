@@ -5,46 +5,39 @@
 
 div {
   display: grid;
+  grid-template:
+    'toolbar toolbar toolbar toolbar' 96px
+    'one two three detail' 120px
+    'chart chart chart detail' 280px
+    'list list list detail' 1fr / 1fr 1fr 1fr 320px;
   gap: calc(var(--space) * 4);
   min-block-size: 100dvh;
 }
 
-.phone {
-  grid-template:
-    'toolbar toolbar' 56px
-    'one two' 100px
-    'chart chart' 220px
-    'list list' 1fr / 1fr 1fr;
-  padding: calc(var(--space) * 4);
+@each $part in (toolbar, one, two, three, detail, chart, list) {
+  .#{$part} {
+    grid-area: $part;
+  }
 }
 
-.desktop {
-  grid-template:
-    'toolbar toolbar toolbar toolbar' 64px
-    'one two three detail' 120px
-    'chart chart chart detail' 280px
-    'list list list detail' 1fr / 1fr 1fr 1fr 320px;
-  padding: calc(var(--space) * 6) calc(var(--space) * 8);
-}
-
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
+.toolbar {
+  --radius: 0;
 }
 
 .list {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 43px,
-    var(--color-background) 43px 48px
-  );
+  mask: repeating-linear-gradient(black 0 44px, transparent 44px 50px);
 }
 
-@keyframes breathe {
-  from {
-    opacity: 0.35;
+@media (width < 48rem) {
+  div {
+    grid-template:
+      'toolbar toolbar' 96px
+      'one two' 100px
+      'chart chart' 220px
+      'list list' 1fr / 1fr 1fr;
   }
-  to {
-    opacity: 0.8;
+  .three,
+  .detail {
+    display: none;
   }
 }

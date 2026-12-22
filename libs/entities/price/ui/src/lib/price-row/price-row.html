@@ -1,0 +1,45 @@
+<span class="mark icon"><ds-icon name="tag" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  } @else {
+    <span>{{ title() }}</span>
+  }
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Per' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="perOption().tone">{{
+        perOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  @let taxRateValue = price().taxRate;
+  @if (taxRateValue !== undefined) {
+    <div>
+      <dt>{{ 'Tax' | text }}</dt>
+      <dd>
+        {{
+          taxRateValue / 100
+            | number: { style: 'percent', maximumFractionDigits: 1 }
+        }}
+      </dd>
+    </div>
+  }
+  @let validUntilValue = price().validUntil;
+  @if (validUntilValue !== undefined) {
+    <div>
+      <dt>{{ 'Valid until' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="validUntilValue">{{
+          validUntilValue | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>
+<div class="end">
+  <strong>{{ price().amount | money }}</strong>
+</div>
+<ng-content select="[slot=actions]" />

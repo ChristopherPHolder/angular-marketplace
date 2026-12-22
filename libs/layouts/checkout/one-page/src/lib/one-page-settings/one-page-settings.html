@@ -1,23 +1,17 @@
-<fieldset>
-  <legend>{{ 'One page' | text }}</legend>
-  <label class="switch"
-    ><input
-      #summaryOpen
-      type="checkbox"
-      [checked]="settings().summaryOpen"
-      (change)="change({ summaryOpen: summaryOpen.checked })"
-    />
-    {{ 'Start with the order unfolded on phones' | text }}</label
+<ds-form-field [label]="'Side of the order on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().summarySide"
+    (valueChange)="change({ summarySide: $event })"
   >
-  <label
-    >{{ 'Side of the order on large screens' | text }}
-    <select #summarySide (change)="change({ summarySide: summarySide.value })">
-      <option value="start" [selected]="settings().summarySide === 'start'">
-        {{ 'Start' | text }}
-      </option>
-      <option value="end" [selected]="settings().summarySide === 'end'">
-        {{ 'End' | text }}
-      </option>
-    </select></label
-  >
-</fieldset>
+    <option value="start">{{ 'Start' | text }}</option>
+    <option value="end">{{ 'End' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().tinted"
+  (checkedChange)="change({ tinted: $event })"
+>
+  {{ 'Tint the side with the order' | text }}
+</ds-switch>

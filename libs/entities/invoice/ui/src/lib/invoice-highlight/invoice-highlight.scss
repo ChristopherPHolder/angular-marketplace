@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+.highlight {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+.muted {
+  color: var(--color-text-muted);
+}
+.sum {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space) calc(var(--space) * 4);
+  margin: 0;
+}
+.sum dd {
+  margin: 0;
+  text-align: end;
+}
+.sum .total {
+  padding-block-start: var(--space);
+  border-block-start: 1px solid var(--color-border);
+  font-weight: 600;
+}

@@ -1,7 +1,8 @@
 <fieldset>
   <legend>{{ 'Even grid' | text }}</legend>
-  <label
-    >{{ 'Distance between widgets' | text }}<select
+  <label>
+    {{ 'Distance between widgets' | text }}
+    <select
       dsSelect
       [value]="settings().gap"
       (valueChange)="change('gap', $event)"
@@ -10,33 +11,38 @@
       <option value="small">{{ 'Small' | text }}</option>
       <option value="medium">{{ 'Medium' | text }}</option>
       <option value="large">{{ 'Large' | text }}</option>
-    </select></label
-  >
-  <label
-    >{{ 'Smallest width of a widget, in pixels' | text }}<input
+    </select>
+  </label>
+  <label>
+    {{ 'Smallest width of a widget, in pixels' | text }}
+    <input
       dsInput
       type="number"
       min="120"
       max="600"
       [value]="'' + settings().minWidth"
       (change)="change('minWidth', numberIn($event))"
-  /></label>
-  <label
-    >{{ 'Most columns' | text }}<input
+    />
+  </label>
+  <label>
+    {{ 'Most columns' | text }}
+    <input
       dsInput
       type="number"
       min="1"
       max="8"
       [value]="'' + settings().maxColumns"
       (change)="change('maxColumns', numberIn($event))"
-  /></label>
+    />
+  </label>
   <ds-checkbox
     [checked]="settings().sameHeight"
     (checkedChange)="change('sameHeight', $event)"
     >{{ 'Same height for every widget in a row' | text }}</ds-checkbox
   >
-  <label
-    >{{ 'On a phone' | text }}<select
+  <label>
+    {{ 'On a phone' | text }}
+    <select
       dsSelect
       [value]="settings().onPhone"
       (valueChange)="change('onPhone', $event)"
@@ -44,6 +50,6 @@
       <option value="grid">{{ 'Two columns' | text }}</option>
       <option value="stack">{{ 'One column' | text }}</option>
       <option value="swiper">{{ 'A row to swipe' | text }}</option>
-    </select></label
-  >
+    </select>
+  </label>
 </fieldset>

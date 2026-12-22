@@ -1,0 +1,31 @@
+<button
+  dsButton
+  type="button"
+  variant="ghost"
+  [disabled]="isLooking()"
+  (click)="useHere()"
+>
+  <ds-icon name="map-pin" /> {{ 'Use where I am' | text }}
+</button>
+<input
+  dsInput
+  type="text"
+  autocomplete="off"
+  spellcheck="false"
+  placeholder="48.2082, 16.3738"
+  [attr.aria-label]="attribute().label | text"
+  [required]="attribute().required ?? false"
+  [invalid]="isWrong()"
+  [value]="typed()"
+  (valueChange)="type($event)"
+  (blur)="left.set(true)"
+/>
+@if (isWrong()) {
+  <p role="alert">
+    {{ 'Copy the numbers from a map, such as 48.2082, 16.3738' | text }}
+  </p>
+}
+
+@if (isLost()) {
+  <p role="alert">{{ 'Your device does not say where you are' | text }}</p>
+}

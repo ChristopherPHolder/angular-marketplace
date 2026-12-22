@@ -1,63 +1,40 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { MagazineDesktop } from './magazine-desktop/magazine-desktop';
-import { readMagazineOptions } from './magazine-options';
-import { MagazinePhone } from './magazine-phone/magazine-phone';
 import { MagazineSettings } from './magazine-settings/magazine-settings';
 import { MagazineSkeleton } from './magazine-skeleton/magazine-skeleton';
+import { Magazine } from './magazine/magazine';
 
-describe.each([
-  ['phone', MagazinePhone],
-  ['desktop', MagazineDesktop],
-])('magazine on a %s', (_, layout) => {
+describe(Magazine, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual(['the extra', 'the footer', 'the hero', 'the main']);
+    await expect.poll(readSlots).toBe('hero extra main footer');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('magazine options', () => {
   it('calls the smaller stories what the market calls them', async () => {
-    mountLayout(MagazinePhone, { extraTitle: 'Fresh from the studio' });
+    mountPage({ extraTitle: 'Fresh from the studio' });
 
     expect(
       await screen.findByRole('heading', { name: 'Fresh from the studio' }),
     ).toBeTruthy();
   });
-
-  it('falls back when the configuration makes no sense', () => {
-    expect(readMagazineOptions({ extraTitle: 7, lead: 'nonsense' })).toEqual({
-      extraTitle: 'More stories',
-      lead: 'start',
-    });
-  });
 });
 
 describe(MagazineSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(MagazineSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({ extraTitle: 7, lead: 'nonsense' })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
@@ -68,7 +45,7 @@ describe(MagazineSettings, () => {
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
+      extraTitle: 'More stories',
       lead: 'end',
     });
   });
@@ -76,57 +53,45 @@ describe(MagazineSettings, () => {
 
 describe(MagazineSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(MagazineSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(MagazineSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [Magazine],
   template: `
     <ng-template #hero><p>the hero</p></ng-template>
     <ng-template #main><p>the main</p></ng-template>
     <ng-template #extra><p>the extra</p></ng-template>
     <ng-template #footer><p>the footer</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full() ? { hero, main, extra, footer } : { main },
-        }
-      "
+    <layout-landing-magazine
+      [options]="options()"
+      [slots]="full() ? { hero, main, extra, footer } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

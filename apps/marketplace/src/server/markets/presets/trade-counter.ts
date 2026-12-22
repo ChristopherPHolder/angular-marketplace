@@ -1,0 +1,89 @@
+import { Preset } from '../market-definition';
+import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
+
+/** Tables, bulk orders, keyboard use. */
+export const tradeCounter: Preset = {
+  name: 'trade counter',
+  configuration: {
+    frame: 'dashboard',
+    theme: { motion: '0s' },
+    pages: {
+      [LANDING]: {
+        template: 'search-first',
+        slots: {
+          hero: [
+            section('stack', ['discovery/landing/hero']),
+            section('stack', ['search/query/search-bar'], { gap: 'small' }),
+          ],
+          main: [
+            section('stack', ['blocks/navigation/quick-links']),
+            section('columns', [
+              'discovery/deals/deal-of-the-day',
+              'discovery/trends/price-index',
+            ]),
+            section('stack', ['blocks/grids/listing-grid']),
+          ],
+        },
+      },
+      [RESULTS]: {
+        template: 'table',
+        slots: {
+          summary: [
+            section('stack', [
+              'search/filters/active-filters',
+              'search/results/sort-menu',
+            ]),
+          ],
+          filters: [section('stack', ['search/filters/quick-filters'])],
+          main: [
+            section('stack', [
+              'search/results/result-list',
+              'search/results/no-results',
+            ]),
+          ],
+        },
+      },
+      [DETAILS]: {
+        template: 'compact',
+        options: { unfolded: true, thumbnail: 'small' },
+        slots: {
+          media: [section('stack', ['listing/details/gallery'])],
+          summary: [
+            section('stack', [
+              'listing/details/key-facts',
+              'listing/availability/stock-level',
+            ]),
+          ],
+          actions: [section('stack', ['purchase/bag/buy-box'])],
+          main: [
+            section('tabs', [
+              labelled('Details', 'listing/details/specifications'),
+              labelled('Documents', 'listing/details/documents'),
+              labelled('Description', 'listing/details/description'),
+            ]),
+          ],
+          side: [section('stack', ['listing/sellers/seller-card'])],
+          related: [
+            section('stack', ['discovery/recommendations/bought-together']),
+          ],
+        },
+      },
+    },
+    interactions: {
+      'opening-a-listing': 'expand-in-place',
+      'pointing-at-a-card': 'show-buttons',
+      'swiping-a-card': 'show-actions',
+      'loading-more': 'pages',
+      'applying-filters': 'at-once',
+      'adding-to-the-bag': 'count-on-the-button',
+      'moving-a-carousel': 'arrows',
+      'appearing-on-screen': 'nothing',
+      'changing-page': 'nothing',
+      searching: 'on-enter',
+      scrolling: 'normal',
+      waiting: 'spinner',
+      confirming: 'undo-afterwards',
+      'showing-feedback': 'inline',
+    },
+  },
+};

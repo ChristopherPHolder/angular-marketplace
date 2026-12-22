@@ -1,0 +1,38 @@
+<ds-image class="mark" ratio="1" alt="" [src]="listing().pictures[0]?.src" />
+<div class="names">
+  @if (link(); as path) {
+    <a
+      dsCardLink
+      [coreMarketLink]="path"
+      [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+      (opened)="opened.emit($event)"
+      >{{ title() }}</a
+    >
+  } @else {
+    <span>{{ title() }}</span>
+  }
+  <span class="subtitle">{{ listing().sellerName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Category' | text }}</dt>
+    <dd>{{ listing().categoryName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Available' | text }}</dt>
+    <dd>{{ listing().quantity | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Published' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="listing().publishedAt">{{
+        listing().publishedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <strong>{{ listing().price | money }}</strong>
+  <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+</div>
+<ng-content select="[slot=actions]" />

@@ -1,0 +1,31 @@
+@if (value(); as certificates) {
+  <ul>
+    @for (certificate of certificates; track $index) {
+      <li>
+        <ds-icon name="shield" />
+        <div>
+          @if (certificate.url; as url) {
+            <a
+              dsLink
+              rel="noopener nofollow ugc"
+              [href]="url"
+              [newTabLabel]="'opens in a new tab' | text"
+              >{{ certificate.name | text }}</a
+            >
+          } @else {
+            <strong>{{ certificate.name | text }}</strong>
+          }
+          @if (expired().includes(certificate)) {
+            <ds-badge tone="warning">{{ 'Expired' | text }}</ds-badge>
+          }
+          <div class="about">
+            {{ certificate.issuer }} {{ certificate.number }}
+            @if (certificate.validUntil; as day) {
+              {{ 'until {day}' | text: { day: (day | date) } }}
+            }
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+}

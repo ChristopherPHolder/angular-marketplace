@@ -1,0 +1,62 @@
+<dl>
+  <div>
+    <dt>{{ 'Status' | text }}</dt>
+    <dd>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'About' | text }}</dt>
+    <dd>{{ conversation().subject }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Started by' | text }}</dt>
+    <dd>{{ conversation().startedByName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'With' | text }}</dt>
+    <dd>{{ conversation().withName }}</dd>
+  </div>
+  @let listingNameValue = conversation().listingName;
+  @if (listingNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Listing' | text }}</dt>
+      <dd>{{ listingNameValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div class="wide">
+    <dt>{{ 'Messages' | text }}</dt>
+    <dd>
+      <ul>
+        @for (one of conversation().messages; track $index) {
+          <li>
+            {{ one.authorName }} · {{ one.text }} ·
+            <time [attr.datetime]="one.sentAt">{{ one.sentAt | date }}</time>
+          </li>
+        }
+      </ul>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Unread' | text }}</dt>
+    <dd>{{ conversation().unread | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Last message' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="conversation().lastMessageAt">{{
+        conversation().lastMessageAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

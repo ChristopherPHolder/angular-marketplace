@@ -7,23 +7,20 @@ export interface ListAndDetailOptions {
   readonly showMenu: boolean;
 }
 
-export const LIST_AND_DETAIL_DEFAULTS: ListAndDetailOptions = {
+export const DEFAULTS: ListAndDetailOptions = {
   listWidth: 'medium',
   showMenu: true,
 };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readListAndDetailOptions({
+export function readOptions({
   listWidth,
   showMenu,
 }: Options): ListAndDetailOptions {
   return {
     listWidth:
       LIST_WIDTH_CHOICES.find((known) => known === listWidth) ??
-      LIST_AND_DETAIL_DEFAULTS.listWidth,
-    showMenu:
-      typeof showMenu === 'boolean'
-        ? showMenu
-        : LIST_AND_DETAIL_DEFAULTS.showMenu,
+      DEFAULTS.listWidth,
+    showMenu: typeof showMenu === 'boolean' ? showMenu : DEFAULTS.showMenu,
   };
 }

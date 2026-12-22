@@ -1,0 +1,20 @@
+:host {
+  display: block;
+}
+.highlight {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+.good {
+  color: var(--color-success);
+}
+address {
+  display: grid;
+  font-style: normal;
+}

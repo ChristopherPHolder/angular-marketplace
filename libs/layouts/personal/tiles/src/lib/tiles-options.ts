@@ -8,13 +8,12 @@ export interface TilesOptions {
   readonly mainFirst: boolean;
 }
 
-export const TILES_DEFAULTS: TilesOptions = { size: 'airy', mainFirst: false };
+export const DEFAULTS: TilesOptions = { size: 'airy', mainFirst: false };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readTilesOptions({ size, mainFirst }: Options): TilesOptions {
+export function readOptions({ size, mainFirst }: Options): TilesOptions {
   return {
-    size: SIZES.find((known) => known === size) ?? TILES_DEFAULTS.size,
-    mainFirst:
-      typeof mainFirst === 'boolean' ? mainFirst : TILES_DEFAULTS.mainFirst,
+    size: SIZES.find((known) => known === size) ?? DEFAULTS.size,
+    mainFirst: typeof mainFirst === 'boolean' ? mainFirst : DEFAULTS.mainFirst,
   };
 }

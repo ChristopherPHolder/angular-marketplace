@@ -1,0 +1,154 @@
+import { attribute } from './catalog-parts';
+import { MarketDefinition } from './market-definition';
+import {
+  BROWSING,
+  MEMBERS,
+  RUNNING,
+  SELLING,
+  SHOPPING,
+  TALKING,
+} from './module-groups';
+import { DETAILS, labelled, section } from './page-parts';
+import { tradeCounter } from './presets';
+
+/** Food by the pallet, for shops and kitchens. */
+export const stockroom: MarketDefinition = {
+  description: 'Groceries by the case and the pallet, for shops and kitchens.',
+  preset: tradeCounter,
+  configuration: {
+    market: 'stockroom',
+    name: 'Stockroom',
+    language: 'en',
+    currency: 'EUR',
+    theme: {
+      'color-primary': '#0b5a9c',
+      'color-on-primary': '#ffffff',
+      'color-background': '#ffffff',
+      'color-surface': '#eff3f7',
+      'color-text': '#14202b',
+      'color-text-muted': '#4d5d6b',
+      'color-border': '#cbd5de',
+      'color-focus': '#9a4d00',
+      radius: '4px',
+      shadow: '0 1px 6px rgb(20 32 43 / 16%)',
+      'font-body': 'system-ui, "Segoe UI", sans-serif',
+      'font-heading': 'system-ui, "Segoe UI", sans-serif',
+    },
+    texts: {
+      'What are you looking for?': 'Product, brand or barcode',
+      'Add to bag': 'Add to order',
+    },
+    modules: [
+      ...BROWSING,
+      ...SHOPPING,
+      ...SELLING,
+      ...TALKING,
+      ...MEMBERS,
+      ...RUNNING,
+      'discovery/deals',
+      'discovery/trends',
+      'search/number-search',
+      'purchase/subscriptions',
+      'account/organizations',
+      'account/loyalty',
+      'kits/groceries',
+      'kits/wholesale',
+    ],
+    catalog: {
+      grocery: {
+        label: 'Groceries',
+        attributes: [
+          attribute('shelf', 'Shelf', 'single-choice', {
+            options: ['Dry goods', 'Dairy', 'Fresh', 'Drinks', 'Frozen'],
+            filter: 'list',
+            required: true,
+          }),
+          attribute('brand', 'Brand', 'brand', {
+            filter: 'list',
+            onCard: true,
+          }),
+          attribute('per-kilo', 'Price per kilogram', 'unit-price', {
+            unit: 'kg',
+            onCard: true,
+          }),
+          attribute('case-size', 'In one case', 'quantity', {
+            filter: 'range',
+            onCard: true,
+          }),
+          attribute('minimum-order', 'Smallest order', 'quantity', {
+            group: 'Ordering',
+          }),
+          attribute('lead-time', 'Days until it arrives', 'number', {
+            group: 'Ordering',
+          }),
+          attribute('barcode', 'Barcode', 'barcode', { group: 'Ordering' }),
+          attribute('case-weight', 'Weight of a case', 'weight', {
+            unit: 'kg',
+            group: 'Ordering',
+          }),
+          attribute('best-before', 'Best before', 'date', { filter: 'range' }),
+          attribute('origin', 'From', 'country', { filter: 'list' }),
+          attribute('diet', 'Good for', 'multiple-choice', {
+            options: ['Vegan', 'Vegetarian', 'Gluten-free', 'Lactose-free'],
+            filter: 'list',
+            group: 'What is in it',
+          }),
+          attribute('nutrition', 'Nutrition', 'nutrition-table', {
+            group: 'What is in it',
+          }),
+          attribute('organic', 'Organic', 'yes-or-no', {
+            filter: 'yes-no',
+            group: 'What is in it',
+          }),
+          attribute('volume', 'Volume', 'volume', { unit: 'l' }),
+          attribute('certificates', 'Certificates', 'certificate', {
+            options: ['Food safety', 'Organic farming'],
+          }),
+        ],
+      },
+    },
+    navigation: [
+      { label: 'Overview', path: '', icon: 'home' },
+      { label: 'Products', path: 'search/results', icon: 'list' },
+      {
+        label: 'Order in bulk',
+        path: 'kits/wholesale',
+        icon: 'package',
+        module: 'kits/wholesale',
+      },
+      {
+        label: 'Orders',
+        path: 'orders/overview',
+        icon: 'receipt',
+        module: 'orders/overview',
+      },
+      {
+        label: 'Look up a number',
+        path: 'search/number-search',
+        icon: 'search',
+        module: 'search/number-search',
+      },
+    ],
+    pages: {
+      [DETAILS]: {
+        template: 'compact',
+        slots: {
+          main: [
+            section('tabs', [
+              labelled('Volume prices', 'kits/wholesale/volume-prices'),
+              labelled('Details', 'listing/details/specifications'),
+              labelled('Nutrition', 'kits/groceries/nutrition'),
+              labelled('Allergens', 'kits/groceries/allergens'),
+              labelled('Delivery', 'kits/wholesale/lead-time'),
+            ]),
+          ],
+        },
+      },
+    },
+    notifications: [
+      { topic: 'order.shipped', show: 'toast' },
+      { topic: 'order.cancelled', show: 'banner' },
+      { topic: 'listing.price-dropped', show: 'inbox' },
+    ],
+  },
+};

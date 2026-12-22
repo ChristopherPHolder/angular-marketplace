@@ -1,27 +1,17 @@
-<fieldset>
-  <legend>{{ 'Split screen' | text }}</legend>
-  <label
-    >{{ 'Share of the page, in percent' | text }}
-    <span class="range"
-      ><input
-        #share
-        type="range"
-        min="30"
-        max="70"
-        step="5"
-        [value]="settings().share"
-        (change)="change({ share: share.valueAsNumber })"
-      />
-      <output>{{ settings().share }}</output></span
-    ></label
-  >
-  <label class="switch"
-    ><input
-      #asideFirst
-      type="checkbox"
-      [checked]="settings().asideFirst"
-      (change)="change({ asideFirst: asideFirst.checked })"
-    />
-    {{ 'Put the second half first' | text }}</label
-  >
-</fieldset>
+<ds-form-field [label]="'Share of the page, in percent' | text">
+  <ds-slider
+    showValue
+    [min]="30"
+    [max]="70"
+    [step]="5"
+    [value]="options().share"
+    (committed)="change({ share: $event })"
+  />
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().asideFirst"
+  (checkedChange)="change({ asideFirst: $event })"
+>
+  {{ 'Put the second half first' | text }}
+</ds-switch>

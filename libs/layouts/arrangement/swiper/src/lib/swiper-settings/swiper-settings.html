@@ -2,36 +2,55 @@
   <legend>{{ 'Swiper' | text }}</legend>
   <label>
     {{ 'Distance between widgets' | text }}
-    <select #gap [value]="settings().gap" (change)="change('gap', gap.value)">
+    <select
+      dsSelect
+      [value]="settings().gap"
+      (valueChange)="change('gap', $event)"
+    >
       <option value="none">{{ 'None' | text }}</option>
       <option value="small">{{ 'Small' | text }}</option>
       <option value="medium">{{ 'Medium' | text }}</option>
       <option value="large">{{ 'Large' | text }}</option>
     </select>
   </label>
-  @for (one of screens; track one.screen) {
-    <label>
-      {{ one.label | text }}
-      <input
-        #field
-        type="number"
-        min="1"
-        max="8"
-        step="0.1"
-        [value]="perView(one.screen)"
-        (change)="changePerView(one.screen, field.valueAsNumber)"
-      />
-    </label>
-  }
+  <label>
+    {{ 'Widgets in view' | text }}
+    <input
+      dsInput
+      type="number"
+      min="1"
+      max="8"
+      step="0.1"
+      [value]="'' + settings().perView"
+      (change)="change('perView', numberIn($event))"
+    />
+  </label>
+  <label>
+    {{ 'Widgets in view on a phone' | text }}
+    <input
+      dsInput
+      type="number"
+      min="1"
+      max="4"
+      step="0.1"
+      [value]="'' + settings().perViewOnPhone"
+      (change)="change('perViewOnPhone', numberIn($event))"
+    />
+  </label>
+  <ds-checkbox
+    [checked]="settings().dots"
+    (checkedChange)="change('dots', $event)"
+    >{{ 'Dots below the widgets' | text }}</ds-checkbox
+  >
   <label>
     {{ 'Seconds until it moves by itself (0 is never)' | text }}
     <input
-      #everySeconds
+      dsInput
       type="number"
       min="0"
       max="30"
-      [value]="settings().everySeconds"
-      (change)="change('everySeconds', everySeconds.valueAsNumber)"
+      [value]="'' + settings().everySeconds"
+      (change)="change('everySeconds', numberIn($event))"
     />
   </label>
 </fieldset>

@@ -1,0 +1,23 @@
+<div class="highlight">
+  <span class="line">
+    <strong class="figure">{{
+      metric().value | number: { maximumFractionDigits: 1 }
+    }}</strong>
+    @if (change(); as percentage) {
+      <span [class]="mood()">{{
+        percentage / 100
+          | number
+            : {
+                style: 'percent',
+                signDisplay: 'always',
+                maximumFractionDigits: 1,
+              }
+      }}</span>
+    }
+  </span>
+  <span class="bars" aria-hidden="true">
+    @for (bar of bars(); track $index) {
+      <span [style.block-size.%]="bar"></span>
+    }
+  </span>
+</div>

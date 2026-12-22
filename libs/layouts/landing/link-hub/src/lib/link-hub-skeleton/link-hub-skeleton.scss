@@ -5,51 +5,29 @@
 
 div {
   display: grid;
-  gap: calc(var(--space) * 4);
-  min-block-size: 100dvh;
-}
-
-.phone {
-  grid-template:
-    '. . .' calc(var(--space) * 6)
-    '. who .' 120px
-    '. links .' 320px
-    '. . .' 1fr / calc(var(--space) * 4) 1fr calc(var(--space) * 4);
-  .who {
-    justify-self: center;
-    inline-size: 120px;
-  }
-}
-
-.desktop {
   grid-template:
     '. . . .' 1fr
     '. who links .' 520px
     '. . . .' 1fr / 1fr minmax(0, 360px) minmax(0, 560px) 1fr;
+  gap: calc(var(--space) * 4);
+  min-block-size: 100dvh;
 }
 
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
-}
-
-.who {
-  border-radius: 999px;
+@each $part in (who, links) {
+  .#{$part} {
+    grid-area: $part;
+  }
 }
 
 .links {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 43px,
-    var(--color-background) 43px 48px
-  );
+  mask: repeating-linear-gradient(black 0 44px, transparent 44px 50px);
 }
 
-@keyframes breathe {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 0.8;
+@media (width < 48rem) {
+  div {
+    grid-template:
+      '. . .' calc(var(--space) * 6)
+      '. who .' 120px
+      '. links .' 1fr / calc(var(--space) * 4) 1fr calc(var(--space) * 4);
   }
 }

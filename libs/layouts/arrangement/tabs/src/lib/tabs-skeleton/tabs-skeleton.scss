@@ -1,40 +1,17 @@
 :host {
   display: block;
+  container-type: inline-size;
 }
 
 .shape {
-  min-block-size: 36px;
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--color-text) 9%, var(--color-background));
-  animation: pulse calc(var(--motion) * 5) ease-in-out infinite alternate;
+  --height: 280px;
 }
 
-.tabs {
-  display: flex;
+.shapes {
+  display: grid;
   gap: calc(var(--space) * 4);
-  overflow: hidden;
-  margin-block-end: calc(var(--space) * 4);
-
-  .shape {
-    flex: 0 0 110px;
-  }
 }
 
-.panel {
-  min-block-size: 220px;
-}
-
-.phone .tabs {
-  gap: calc(var(--space) * 2);
-
-  .shape {
-    min-block-size: 44px;
-    border-radius: 22px;
-  }
-}
-
-@keyframes pulse {
-  to {
-    opacity: 0.45;
-  }
+.shape:first-child {
+  --height: 44px;
 }

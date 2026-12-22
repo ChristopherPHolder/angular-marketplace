@@ -1,0 +1,126 @@
+/*
+ * What the directives in libs/interactions leave to CSS. They only write down
+ * what a market chose; where things go is the same for every market. A component
+ * with styles of its own for one of these wins, because its rules come later.
+ */
+
+/* Buttons on a card wait for the mouse, where there is one. */
+@media (hover: hover) {
+  [data-on-pointing='show-buttons'] .buttons {
+    transition: opacity var(--motion);
+  }
+
+  /* Not hidden from the keyboard: the focus shows them too. */
+  [data-on-pointing='show-buttons']:not([data-pointing]) .buttons {
+    opacity: 0;
+  }
+}
+
+/*
+ * The market's header sits inside the one of the frame, which is what sticks to
+ * the top. Attributes twice, to win from what the frame says about itself.
+ */
+header:has([data-header]) {
+  transition: translate var(--motion);
+}
+
+header:has([data-header='hidden'][data-header]) {
+  translate: 0 -100%;
+}
+
+@media (width >= 48rem) {
+  /* Gives back below what it takes away, or the page would jump. */
+  header:has([data-header='small'][data-header]) {
+    min-block-size: 52px;
+    margin-block-end: 20px;
+    padding-block: 2px;
+  }
+}
+
+/* A message goes where the market wants it. */
+[data-feedback] {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+[data-feedback='toast'] {
+  position: fixed;
+  z-index: 1000;
+  inset-inline-end: calc(var(--space) * 4);
+  inset-block-end: calc(var(--space) * 4);
+  inline-size: min(24rem, 100vw - var(--space) * 8);
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+[data-feedback='banner'] {
+  position: sticky;
+  z-index: 4;
+  inset-block-start: 0;
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+  border-block-end: 1px solid var(--color-border);
+}
+
+[data-feedback='inline'] {
+  margin-block: calc(var(--space) * 2);
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border-inline-start: 4px solid var(--color-border);
+}
+
+[data-feedback='dialog'] {
+  position: fixed;
+  z-index: 1001;
+  inset: 0;
+  block-size: fit-content;
+  max-block-size: calc(100dvh - var(--space) * 8);
+  inline-size: min(28rem, 100vw - var(--space) * 8);
+  margin: auto;
+  padding: calc(var(--space) * 6);
+  overflow-y: auto;
+  border-radius: var(--radius);
+  /* The shadow is also what darkens the page behind it. */
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 45%);
+}
+
+@media (width < 48rem) {
+  /* The bottom of a phone belongs to tabs, sticky bars and the thumb. */
+  [data-feedback='toast'] {
+    inset-block: calc(var(--space) * 2 + env(safe-area-inset-top)) auto;
+  }
+
+  /* Sizes and colors come up from below. Elsewhere they stay in the page. */
+  [data-picking='open-a-sheet'] {
+    position: fixed;
+    z-index: 1000;
+    inset-inline: 0;
+    inset-block-end: 0;
+    max-block-size: 80dvh;
+    padding: calc(var(--space) * 5) calc(var(--space) * 4)
+      calc(var(--space) * 5 + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    visibility: hidden;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border-start-start-radius: calc(var(--radius) * 2);
+    border-start-end-radius: calc(var(--radius) * 2);
+    transition:
+      translate var(--motion) ease-out,
+      visibility var(--motion);
+    translate: 0 100%;
+  }
+
+  [data-picking='open-a-sheet'][data-open] {
+    visibility: visible;
+    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 45%);
+    translate: 0 0;
+  }
+}
+
+/* The header stays where it is while the page below it changes. */
+@media (width >= 48rem) {
+  header:has([data-header]) {
+    view-transition-name: market-header;
+  }
+}

@@ -1,0 +1,31 @@
+<ds-form-field [label]="'Name' | text">
+  <input
+    dsInput
+    autocomplete="off"
+    autocapitalize="words"
+    [required]="attribute().required ?? false"
+    [value]="draft().name ?? ''"
+    (valueChange)="change({ name: $event })"
+  />
+</ds-form-field>
+<ds-form-field
+  [label]="'What they do' | text"
+  [help]="'Such as author or designer' | text"
+>
+  <input
+    dsInput
+    autocomplete="off"
+    [value]="draft().role ?? ''"
+    (valueChange)="change({ role: $event })"
+  />
+</ds-form-field>
+<ds-form-field [label]="'Address of a picture' | text">
+  <input
+    dsInput
+    type="url"
+    inputmode="url"
+    autocomplete="off"
+    [value]="draft().photo ?? ''"
+    (valueChange)="change({ photo: $event })"
+  />
+</ds-form-field>

@@ -1,0 +1,42 @@
+<header>
+  <ds-avatar
+    class="mark"
+    [name]="title()"
+    [image]="client().logo?.src ?? ''"
+    size="huge"
+    shape="square"
+  />
+  <div class="main">
+    <div class="names">
+      <h1>{{ title() }}</h1>
+      <ds-badge dot [tone]="status().tone">{{
+        status().label | text
+      }}</ds-badge>
+    </div>
+
+    <entity-client-highlight [client]="client()" />
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+  </div>
+  <dl>
+    <div>
+      <dt>{{ 'Package' | text }}</dt>
+      <dd>
+        <ds-badge size="small" [tone]="packageOption().tone">{{
+          packageOption().label | text
+        }}</ds-badge>
+      </dd>
+    </div>
+    <div>
+      <dt>{{ 'Markets' | text }}</dt>
+      <dd>{{ client().markets | number }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Renews' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="client().renewsAt">{{
+          client().renewsAt | date
+        }}</time>
+      </dd>
+    </div>
+  </dl>
+</header>

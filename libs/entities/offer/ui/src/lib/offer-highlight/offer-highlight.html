@@ -1,0 +1,19 @@
+<div class="highlight">
+  <span class="line">
+    <strong class="figure">{{ amount() | money }}</strong>
+    <span class="muted">{{
+      'asked for {price}' | text: { price: (offer().askingPrice | money) }
+    }}</span>
+  </span>
+  @if (below(); as percentage) {
+    <span class="line warn">{{
+      '{percentage} less than asked'
+        | text
+          : {
+              percentage:
+                (percentage / 100
+                | number: { style: 'percent', maximumFractionDigits: 1 }),
+            }
+    }}</span>
+  }
+</div>

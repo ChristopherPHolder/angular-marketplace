@@ -1,30 +1,20 @@
-import { Component, input } from '@angular/core';
-import { Screen } from '@marketplace/core/configuration/util';
+import { Component } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
-
-/** What is drawn where, by the names in the style sheet. */
-const SHAPES: Readonly<Record<Screen, readonly string[]>> = {
-  phone: ['progress', 'step', 'bar'],
-  desktop: ['progress', 'step', 'order'],
-};
+import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
 
 /** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-checkout-steps-skeleton',
-  imports: [TextPipe],
+  imports: [Skeleton, SkeletonGroup, TextPipe],
   template: `
-    <section aria-busy="true" [attr.aria-label]="'Loading the page' | text">
-      <div aria-hidden="true" [class]="screen()">
-        @for (shape of shapes[screen()]; track shape) {
-          <span [class]="shape" [style.grid-area]="shape"></span>
-        }
+    <ds-skeleton-group [label]="'Loading the page' | text">
+      <div>
+        <ds-skeleton class="progress" shape="block" />
+        <ds-skeleton class="step" shape="block" />
+        <ds-skeleton class="order" [lines]="8" />
       </div>
-    </section>
+    </ds-skeleton-group>
   `,
   styleUrl: './steps-skeleton.scss',
 })
-export class StepsSkeleton {
-  readonly screen = input.required<Screen>();
-
-  protected readonly shapes = SHAPES;
-}
+export class StepsSkeleton {}

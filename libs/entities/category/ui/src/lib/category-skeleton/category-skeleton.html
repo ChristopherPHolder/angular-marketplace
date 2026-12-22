@@ -1,0 +1,23 @@
+<ds-skeleton-group [label]="'Loading categories' | text">
+  <div [class]="like()">
+    @for (place of places(); track place) {
+      <div class="place">
+        @switch (like()) {
+          @case ('tile') {
+            <ds-skeleton shape="block" ratio="1" />
+          }
+          @case ('row') {
+            <ds-skeleton shape="block" width="40px" height="40px" />
+            <ds-skeleton class="grow" [lines]="2" />
+            <ds-skeleton width="4rem" />
+          }
+          @default {
+            <ds-skeleton shape="block" ratio="4 / 3" />
+            <ds-skeleton width="60%" />
+            <ds-skeleton [lines]="3" />
+          }
+        }
+      </div>
+    }
+  </div>
+</ds-skeleton-group>

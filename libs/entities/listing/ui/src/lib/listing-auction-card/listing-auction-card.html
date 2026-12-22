@@ -1,0 +1,43 @@
+<entity-listing-picture [listing]="listing()" ratio="4 / 3" />
+<div class="body">
+  <div class="title">
+    @if (link(); as path) {
+      <a
+        dsCardLink
+        [coreMarketLink]="path"
+        [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+        (opened)="opened.emit($event)"
+        >{{ title() }}</a
+      >
+    } @else {
+      <span>{{ title() }}</span>
+    }
+  </div>
+  <dl>
+    <div>
+      <dt>{{ (listing().bids ? 'Highest bid' : 'Starts at') | text }}</dt>
+      <dd class="price">{{ listing().price | money }}</dd>
+    </div>
+    <div>
+      <dt>{{ '{count} bids' | text: { count: listing().bids } }}</dt>
+      <dd>
+        @if (listing().endsAt; as endsAt) {
+          <ds-countdown
+            [until]="endsAt"
+            [urgentMinutes]="60"
+            [label]="'Auction ends in' | text"
+            [labels]="{
+              days: 'd' | text,
+              hours: 'h' | text,
+              minutes: 'min' | text,
+              seconds: 's' | text,
+            }"
+          >
+            {{ 'The auction is over' | text }}
+          </ds-countdown>
+        }
+      </dd>
+    </div>
+  </dl>
+  <div class="actions"><ng-content select="[slot=actions]" /></div>
+</div>

@@ -5,60 +5,43 @@
 
 div {
   display: grid;
+  grid-template:
+    'tabs header header' 64px
+    'tabs main aside' 1fr / 96px 1fr 288px;
   gap: calc(var(--space) * 4);
   min-block-size: 100dvh;
 }
 
-.phone {
-  grid-template:
-    'header header header' 52px
-    'main main main' 1fr
-    '. tabs .' 60px
-    '. . .' 0 / calc(var(--space) * 2) 1fr calc(var(--space) * 2);
+@each $part in (tabs, header, main, aside) {
+  .#{$part} {
+    grid-area: $part;
+  }
 }
 
-.desktop {
-  grid-template:
-    'rail header header' 64px
-    'rail main aside' 1fr / 96px 1fr 288px;
-}
-
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
-}
-
+.tabs,
 .header {
-  border-radius: 0;
+  --radius: 0;
 }
 
 .main {
-  background:
-    repeating-linear-gradient(
-      transparent 0 160px,
-      var(--color-background) 160px 176px
-    ),
+  mask:
+    repeating-linear-gradient(black 0 160px, transparent 160px 176px),
     repeating-linear-gradient(
       90deg,
-      var(--color-border) 0 calc(50% - 8px),
-      var(--color-background) calc(50% - 8px) calc(50% + 8px)
+      black 0 calc(50% - 8px),
+      transparent calc(50% - 8px) calc(50% + 8px)
     );
+  mask-composite: intersect;
 }
 
-.tabs {
-  border-radius: 999px;
-}
-
-.rail {
-  border-radius: 0;
-}
-
-@keyframes breathe {
-  from {
-    opacity: 0.35;
+@media (width < 48rem) {
+  div {
+    grid-template:
+      'header' 56px
+      'main' 1fr
+      'tabs' 64px / 100%;
   }
-  to {
-    opacity: 0.8;
+  .aside {
+    display: none;
   }
 }
