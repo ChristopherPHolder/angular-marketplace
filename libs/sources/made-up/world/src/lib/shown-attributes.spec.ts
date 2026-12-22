@@ -1,17 +1,12 @@
 import { Chance } from './chance';
-import { aroundToday, shownValue } from './shown-attributes';
+import { aroundToday, exampleValue, shownValue } from './shown-attributes';
 
 const today = new Date('2026-03-19T18:00:00Z');
 const price = { amount: 1_000, currency: 'EUR' };
 
 describe(shownValue, () => {
   it('asks about as much as others do', () => {
-    const attribute = {
-      name: 'market-price',
-      label: 'Market price',
-      type: 'number',
-      example: 480,
-    };
+    const attribute = { name: 'market-price', example: 480 };
 
     const prices = drawMany(attribute).filter((one) => typeof one === 'number');
 
@@ -23,8 +18,6 @@ describe(shownValue, () => {
   it('takes any of the levels, and sometimes says nothing', () => {
     const attribute = {
       name: 'condition',
-      label: 'Condition',
-      type: 'text',
       options: ['New', 'Good'],
       example: 'Good',
     };
@@ -41,7 +34,27 @@ describe(shownValue, () => {
   }
 });
 
+describe(exampleValue, () => {
+  it('takes what belongs together, and starts again after the last one', () => {
+    const mileage = { name: 'mileage', example: 84_000, others: [31_500] };
+
+    expect(
+      [0, 1, 2].map((which) => exampleValue(mileage, which, today)),
+    ).toEqual([84_000, 31_500, 84_000]);
+  });
+});
+
 describe(aroundToday, () => {
+  it('draws the pictures an example only names', () => {
+    const [picture] = aroundToday(
+      ['drawn:boat:200:0 | At the quay'],
+      today,
+    ) as string[];
+
+    expect(picture).toMatch(/^data:image\/svg\+xml,.+ \| At the quay$/);
+    expect(picture.split('|')).toHaveLength(2);
+  });
+
   it('moves days along, and leaves everything else alone', () => {
     const times = [
       '2026-03-08 | 10:00 | 5 places',

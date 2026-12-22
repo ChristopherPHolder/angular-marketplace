@@ -1,5 +1,7 @@
 import type { Money } from '@marketplace/toolkit/money';
+import { draw } from './artwork';
 import type { Chance } from './chance';
+import type { Motif } from './goods';
 import type { KitAttribute } from './kit-attributes';
 
 const DAY = 86_400_000;
@@ -20,12 +22,36 @@ export function shownValue(
   return aroundToday(example, today);
 }
 
-/** The same example with other days: as far from today as they were when it was written. */
+/**
+ * What a kit asks for, as one of its examples. Examples are written so that all
+ * first ones fit together, all second ones and so on.
+ *
+ * @param which of them this listing has, from 0
+ */
+export function exampleValue(
+  { example, others = [] }: KitAttribute,
+  which: number,
+  today: Date,
+): unknown {
+  const all = [example, ...others];
+  return aroundToday(all[which % all.length], today);
+}
+
+/**
+ * The same example with other days: as far from today as they were when it was written.
+ * `drawn:boat:200:0` becomes the address of a drawing: a motif, its hue and the view.
+ */
 export function aroundToday(value: unknown, today: Date): unknown {
   if (Array.isArray(value)) return value.map((one) => aroundToday(one, today));
   if (typeof value !== 'string') return value;
   const later = Math.floor((today.getTime() - EXAMPLES_FROM) / DAY) * DAY;
-  return value.replace(/\b\d{4}-\d{2}-\d{2}\b/g, (day) =>
-    new Date(Date.parse(day) + later).toISOString().slice(0, 10),
-  );
+  return value
+    .replace(/\b\d{4}-\d{2}-\d{2}\b/g, (day) =>
+      new Date(Date.parse(day) + later).toISOString().slice(0, 10),
+    )
+    .replace(
+      /^drawn:(\w+):(\d+):(\d+)/,
+      (_, motif: Motif, hue: string, view: string) =>
+        draw({ motif, hue: Number(hue), view: Number(view), alt: '' }).src,
+    );
 }
