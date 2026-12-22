@@ -1,0 +1,99 @@
+import {
+  ResourceRef,
+  Service,
+  Signal,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { ListRequest, Page } from '@marketplace/core/api/util';
+import { Reports } from '@marketplace/core/reporting/data-access';
+import { DateRange, MetricReport } from '@marketplace/core/reporting/util';
+import { CategoryLoader } from '@marketplace/entities/category/data-access';
+import { Category } from '@marketplace/entities/category/model';
+import {
+  MetricLoader,
+  MetricRepository,
+} from '@marketplace/entities/metric/data-access';
+import { Metric, MetricDraft } from '@marketplace/entities/metric/model';
+import { RevenueStore } from '@marketplace/insights/revenue/data-access';
+
+/** The numbers this is about, the most telling one first. */
+export const FORECASTS_METRICS = [
+  { name: 'demand', label: 'Expected searches', unit: 'number' },
+  { name: 'supply', label: 'Expected listings', unit: 'number' },
+] as const;
+
+/** What people will want next. */
+@Service()
+export class ForecastsStore {
+  private readonly metricsLoader = inject(MetricLoader);
+  private readonly categoriesLoader = inject(CategoryLoader);
+  private readonly repository = inject(MetricRepository);
+  private readonly reports = inject(Reports);
+  private readonly revenue = inject(RevenueStore);
+  private readonly version = signal(0);
+
+  /** Numbers, a page at a time. Loads again when something changed here. */
+  list(
+    request: () => ListRequest = () => ({}),
+  ): ResourceRef<Page<Metric> | undefined> {
+    return this.metricsLoader.list(() => {
+      this.version();
+      return { ...request() };
+    });
+  }
+
+  one(id: () => string | undefined): ResourceRef<Metric | undefined> {
+    return this.metricsLoader.one(id);
+  }
+
+  /** How many there are, such as `count({ id: …  })`. */
+  count(
+    filters: Readonly<Record<string, string>> = {},
+  ): Signal<number | undefined> {
+    const page = this.list(() => ({ filters, pageSize: 1 }));
+    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
+  }
+
+  async add(draft: MetricDraft): Promise<Metric> {
+    const metric = await this.repository.create(draft);
+    this.refresh();
+    return metric;
+  }
+
+  async change(id: string, changes: Partial<MetricDraft>): Promise<Metric> {
+    const metric = await this.repository.change(id, changes);
+    this.refresh();
+    return metric;
+  }
+
+  async remove(ids: Iterable<string>): Promise<void> {
+    await Promise.all([...ids].map((id) => this.repository.remove(id)));
+    this.refresh();
+  }
+
+  /** Lists that are open load again, also where this one leaves traces. */
+  refresh(): void {
+    this.version.update((version) => version + 1);
+    this.revenue.refresh();
+  }
+
+  categories(
+    request: () => ListRequest = () => ({}),
+  ): ResourceRef<Page<Category> | undefined> {
+    return this.categoriesLoader.list(request);
+  }
+
+  category(id: () => string | undefined): ResourceRef<Category | undefined> {
+    return this.categoriesLoader.one(id);
+  }
+
+  /** One number, day by day. Call it where `inject()` works. */
+  report(
+    name: string,
+    range: () => DateRange,
+  ): ResourceRef<MetricReport | undefined> {
+    return this.reports.metric(name, range);
+  }
+}
