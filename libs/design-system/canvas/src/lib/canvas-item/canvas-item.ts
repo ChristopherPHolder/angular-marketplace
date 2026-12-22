@@ -13,6 +13,8 @@ import {
 } from '@angular/core';
 import { Rectangle } from '@marketplace/toolkit/geometry';
 import { Canvas, Mark } from '../canvas/canvas';
+import { Pull } from '../canvas/canvas-grips';
+import { resizeBox } from '../canvas/resize';
 import { Point } from '../canvas/view';
 
 const ARROWS: Readonly<Record<string, readonly [number, number]>> = {
@@ -35,6 +37,9 @@ interface Drag {
  * ```html
  * <g dsCanvasItem="Table 4" [(x)]="x" [(y)]="y" [selected]="…" (chosen)="…">
  * ```
+ *
+ * With `[(width)]`, `[(height)]` and `resizable` it has grips to pull at once it
+ * is chosen, and it stays inside of the canvas as a whole.
  */
 @Directive({
   selector: '[dsCanvasItem]',
@@ -47,6 +52,8 @@ interface Drag {
     '[style.position]': '"absolute"',
     '[style.inset]': '"0 auto auto 0"',
     '[style.translate]': 'x() + "px " + y() + "px"',
+    '[style.inline-size.px]': 'width()',
+    '[style.block-size.px]': 'height()',
     '[style.cursor]': 'locked() ? "pointer" : drag() ? "grabbing" : "move"',
     '[style.touch-action]': '"none"',
     '[style.user-select]': '"none"',
@@ -66,6 +73,13 @@ export class CanvasItem {
   /** The top left corner, in units of the canvas. */
   readonly x = model.required<number>();
   readonly y = model.required<number>();
+  /** In units of the canvas. Without them it is as large as what is in it. */
+  readonly width = model<number>();
+  readonly height = model<number>();
+  readonly resizable = input(false, { transform: booleanAttribute });
+  /** Width divided by height, when that has to stay. */
+  readonly ratio = input<number>();
+  readonly minSize = input(1);
   /** It only stops at multiples of this. An arrow key goes this far. */
   readonly step = input(1);
   readonly selected = input(false, { transform: booleanAttribute });
@@ -75,6 +89,8 @@ export class CanvasItem {
   readonly chosen = output<void>();
   /** Once, when it is let go somewhere else, or after a key. */
   readonly moved = output<Point>();
+  /** Once, when a grip is let go. */
+  readonly resized = output<Rectangle>();
 
   private readonly canvas = inject(Canvas);
   private readonly host: HTMLElement | SVGElement =
@@ -87,7 +103,7 @@ export class CanvasItem {
 
   constructor() {
     const mark = computed((): Mark | undefined => {
-      const box = this.box();
+      const box = this.sized() ?? this.box();
       const isMarked = this.isFocused() || this.selected();
       return box && isMarked
         ? {
@@ -96,6 +112,8 @@ export class CanvasItem {
             width: box.width,
             height: box.height,
             isFocused: this.isFocused(),
+            keepsRatio: Boolean(this.ratio()),
+            ...(this.resizable() && this.selected() && { resize: this.resize }),
           }
         : undefined;
     });
@@ -104,6 +122,33 @@ export class CanvasItem {
       if (this.isFocused() || this.selected()) this.box.set(measure(this.host));
     });
   }
+
+  /** Its own size, when it was given one. */
+  private readonly sized = computed((): Rectangle | undefined => {
+    const [width, height] = [this.width(), this.height()];
+    return width === undefined || height === undefined
+      ? undefined
+      : { x: 0, y: 0, width, height };
+  });
+  private pulledFrom?: Rectangle;
+
+  private readonly resize = ({ grip, by, phase }: Pull): void => {
+    const size = this.sized();
+    if (!size) return;
+    const now = { ...size, x: this.x(), y: this.y() };
+    if (phase === 'start') this.pulledFrom = now;
+    const from = this.pulledFrom ?? now;
+    if (phase === 'move') {
+      const box = resizeBox(from, grip, by, {
+        room: { width: this.canvas.width(), height: this.canvas.height() },
+        least: this.minSize(),
+        ratio: this.ratio(),
+      });
+      this.take(box);
+    }
+    if (phase === 'cancel') this.take(from);
+    if (phase === 'end') this.resized.emit(now);
+  };
 
   protected grab(event: PointerEvent): void {
     if (event.defaultPrevented || event.button !== 0) return;
@@ -123,15 +168,17 @@ export class CanvasItem {
     const drag = this.drag();
     if (!drag) return;
     const pointer = this.canvas.pointAt(event);
-    this.place(
-      drag.from.x + pointer.x - drag.pointer.x,
-      drag.from.y + pointer.y - drag.pointer.y,
-    );
+    const x = drag.from.x + pointer.x - drag.pointer.x;
+    const y = drag.from.y + pointer.y - drag.pointer.y;
+    const { width = 0, height = 0 } = this.sized() ?? this.box() ?? {};
+    const at = this.canvas.snap({ x, y, width, height });
+    this.place(at.x, at.y);
   }
 
   protected letGo(): void {
     const drag = this.drag();
     this.drag.set(undefined);
+    this.canvas.letGo();
     if (drag && (drag.from.x !== this.x() || drag.from.y !== this.y())) {
       this.moved.emit({ x: this.x(), y: this.y() });
     }
@@ -141,6 +188,7 @@ export class CanvasItem {
     const drag = this.drag();
     if (!drag) return;
     this.drag.set(undefined);
+    this.canvas.letGo();
     this.x.set(drag.from.x);
     this.y.set(drag.from.y);
   }
@@ -171,8 +219,17 @@ export class CanvasItem {
   }
 
   private place(x: number, y: number): void {
-    this.x.set(this.stop(x, this.canvas.width()));
-    this.y.set(this.stop(y, this.canvas.height()));
+    // Something with a size stays inside. The rest only has to be found again.
+    const { width = 0, height = 0 } = this.sized() ?? {};
+    this.x.set(this.stop(x, this.canvas.width() - width));
+    this.y.set(this.stop(y, this.canvas.height() - height));
+  }
+
+  private take({ x, y, width, height }: Rectangle): void {
+    this.x.set(x);
+    this.y.set(y);
+    this.width.set(width);
+    this.height.set(height);
   }
 
   private stop(at: number, end: number): number {

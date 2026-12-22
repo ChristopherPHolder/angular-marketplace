@@ -1,0 +1,63 @@
+button,
+span {
+  position: absolute;
+  inline-size: 24px;
+  block-size: 24px;
+  margin: -12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  touch-action: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 2px solid var(--color-primary);
+    border-radius: 3px;
+    background: var(--color-background);
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::before {
+      border-color: var(--color-focus);
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.top {
+  top: 0;
+}
+.middle {
+  top: 50%;
+}
+.bottom {
+  top: 100%;
+}
+.left {
+  left: 0;
+}
+.center {
+  left: 50%;
+}
+.right {
+  left: 100%;
+}
+
+@media (pointer: coarse) {
+  button,
+  span {
+    inline-size: 44px;
+    block-size: 44px;
+    margin: -22px;
+
+    &::before {
+      inset: 14px;
+    }
+  }
+}

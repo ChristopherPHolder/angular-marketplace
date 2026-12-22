@@ -57,6 +57,20 @@
   }
 }
 
+.line {
+  position: absolute;
+  inset: 0 auto;
+  inline-size: 1px;
+  background: var(--color-danger);
+  pointer-events: none;
+
+  &.across {
+    inset: auto 0;
+    inline-size: auto;
+    block-size: 1px;
+  }
+}
+
 .controls {
   position: absolute;
   right: calc(var(--space) * 3);
@@ -69,7 +83,7 @@
   box-shadow: var(--shadow);
 }
 
-button {
+.controls button {
   display: grid;
   place-items: center;
   inline-size: 40px;
@@ -87,13 +101,13 @@ button {
 }
 
 @media (hover: hover) {
-  button:hover {
+  .controls button:hover {
     background: color-mix(in srgb, var(--color-text) 8%, transparent);
   }
 }
 
 @media (pointer: coarse) {
-  button {
+  .controls button {
     inline-size: 44px;
     block-size: 44px;
   }
