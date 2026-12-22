@@ -1,0 +1,26 @@
+<form (submit)="$event.preventDefault(); ask(typed())">
+  <label [attr.for]="id">{{ question() | text }}</label>
+  <div class="line">
+    <input dsInput autocomplete="off" [attr.id]="id" [(value)]="typed" />
+    <button dsButton>{{ submitLabel() | text }}</button>
+  </div>
+</form>
+@if (examples().length) {
+  <p class="examples">
+    {{ 'For example' | text }}
+    @for (example of examples(); track example) {
+      <button type="button" (click)="ask(example)">{{ example }}</button>
+    }
+  </p>
+}
+<div role="status">
+  @if (answer(); as answer) {
+    <p class="answer" [class.good]="answer.isGood">
+      <ds-icon [name]="answer.isGood ? 'success' : 'warning'" />
+      <span>
+        <strong>{{ answer.text | text: { answer: answer.asked } }}</strong>
+        {{ answer.note | text }}
+      </span>
+    </p>
+  }
+</div>
