@@ -2,7 +2,8 @@
   "name": "@marketplace/design-system/stepper",
   "version": "0.0.1",
   "peerDependencies": {
-    "@angular/core": "^22.3.0"
+    "@angular/core": "^22.3.0",
+    "@marketplace/toolkit/ids": "0.0.1"
   },
   "sideEffects": false,
   "private": true

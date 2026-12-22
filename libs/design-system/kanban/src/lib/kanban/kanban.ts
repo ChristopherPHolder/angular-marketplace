@@ -13,6 +13,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { Icon } from '@marketplace/design-system/icon';
 import { KanbanColumn, KanbanPlace, moveCard, placeOf } from './move-card';
 
@@ -33,8 +34,6 @@ interface Lifted<T> {
 
 /** This close to the side, in pixels, the board scrolls along. */
 const EDGE = 48;
-
-let nextId = 0;
 
 /**
  * Cards in columns, such as orders by state. Drag a card by its handle, or press
@@ -79,7 +78,7 @@ export class Kanban<T> {
 
   protected readonly content =
     contentChild.required<TemplateRef<{ $implicit: T }>>(TemplateRef);
-  protected readonly id = `ds-kanban-${nextId++}`;
+  protected readonly id = inject(UniqueIds).next('ds-kanban');
   protected readonly lifted = signal<Lifted<T> | null>(null);
   protected readonly announcement = computed(() => {
     const lifted = this.lifted();

@@ -9,6 +9,7 @@ import {
   model,
   output,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { Modal } from '@marketplace/design-system/dialog';
 import { matchesSearch } from '@marketplace/toolkit/text';
 
@@ -22,8 +23,6 @@ export interface MenuCommand {
   /** Shown beside it, such as "G then H". */
   readonly shortcut?: string;
 }
-
-let nextId = 0;
 
 /** Everything one can do, a few letters away. For people who know what they want. */
 @Component({
@@ -47,7 +46,7 @@ export class CommandMenu {
 
   private readonly host =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  protected readonly listId = `ds-command-menu-${nextId++}`;
+  protected readonly listId = inject(UniqueIds).next('ds-command-menu');
   /** Starts empty every time. */
   protected readonly search = linkedSignal({
     source: this.open,

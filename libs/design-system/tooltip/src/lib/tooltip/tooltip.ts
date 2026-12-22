@@ -1,11 +1,10 @@
 import { Component, ElementRef, inject, input, output } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 export type TooltipPlacement = 'top' | 'bottom' | 'start' | 'end';
 
 /** Distance to what it describes, and to the edges of the screen. */
 const GAP = 8;
-
-let created = 0;
 
 /** The bubble itself. `dsTooltip` on a button or link creates and places it. */
 @Component({
@@ -24,7 +23,7 @@ export class Tooltip {
   readonly entered = output<void>();
   readonly left = output<void>();
 
-  readonly id = `ds-tooltip-${created++}`;
+  readonly id = inject(UniqueIds).next('ds-tooltip');
   private readonly element: HTMLElement = inject(ElementRef).nativeElement;
 
   /** Shows it next to something, on the other side if there is no room. */

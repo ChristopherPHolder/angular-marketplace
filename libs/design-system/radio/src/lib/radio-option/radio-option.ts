@@ -1,7 +1,6 @@
 import { Component, booleanAttribute, inject, input } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { Radio } from '../radio/radio';
-
-let nextId = 0;
 
 /** One of the options of a `ds-radio`. Its content is its name. */
 @Component({
@@ -36,5 +35,5 @@ export class RadioOption {
   readonly disabled = input(false, { transform: booleanAttribute });
 
   protected readonly radio = inject(Radio);
-  protected readonly descriptionId = `ds-radio-option-${nextId++}`;
+  protected readonly descriptionId = inject(UniqueIds).next('ds-radio-option');
 }

@@ -9,11 +9,10 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 /** How far one press of an arrow key goes. With Shift it goes five times as far. */
 const KEY_STEP = 10;
-
-let nextId = 0;
 
 /** A side panel people make as wide as they like, by its edge. */
 @Component({
@@ -62,7 +61,7 @@ export class ResizablePanel {
   /** Somebody is done resizing: the moment to remember the size. */
   readonly resized = output<number>();
 
-  protected readonly contentId = `ds-resizable-panel-${nextId++}`;
+  protected readonly contentId = inject(UniqueIds).next('ds-resizable-panel');
   protected readonly shownSize = computed(() => this.limit(this.size()));
   protected readonly grabbed = signal<{ x: number; size: number } | null>(null);
   private readonly element =

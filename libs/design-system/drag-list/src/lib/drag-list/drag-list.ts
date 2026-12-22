@@ -13,6 +13,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { Icon } from '@marketplace/design-system/icon';
 
 export interface DragListMove<T> {
@@ -29,8 +30,6 @@ interface Lifted<T> {
   /** Where the pointer holds it, from its top. Missing when a keyboard does. */
   readonly grip?: number;
 }
-
-let nextId = 0;
 
 /**
  * A list to put in order. Drag an item by its handle, or press Space on the
@@ -69,7 +68,7 @@ export class DragList<T> {
     contentChild.required<TemplateRef<{ $implicit: T; index: number }>>(
       TemplateRef,
     );
-  protected readonly helpId = `ds-drag-list-${nextId++}`;
+  protected readonly helpId = inject(UniqueIds).next('ds-drag-list');
   protected readonly lifted = signal<Lifted<T> | null>(null);
   protected readonly announcement = computed(() => {
     const lifted = this.lifted();

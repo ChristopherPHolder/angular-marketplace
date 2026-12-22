@@ -7,10 +7,9 @@ import {
   model,
   viewChild,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { Icon } from '@marketplace/design-system/icon';
 import { Menu } from '@marketplace/design-system/menu';
-
-let nextId = 0;
 
 /**
  * A button with a menu that comes up next to it. Put `dsMenuItem` inside. The
@@ -34,7 +33,7 @@ export class Dropdown {
   readonly align = input<'start' | 'end'>('start');
   readonly disabled = input(false);
 
-  protected readonly menuId = `ds-dropdown-${nextId++}`;
+  protected readonly menuId = inject(UniqueIds).next('ds-dropdown');
   private readonly host =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly trigger =

@@ -8,6 +8,7 @@ import {
   inject,
   input,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 /** What a step needs to know about the stepper it is in. */
 export interface StepProgress {
@@ -15,8 +16,6 @@ export interface StepProgress {
 }
 
 export const STEP_PROGRESS = new InjectionToken<StepProgress>('STEP_PROGRESS');
-
-let created = 0;
 
 @Component({
   selector: 'ds-step',
@@ -41,7 +40,7 @@ export class Step {
   readonly invalid = input(false, { transform: booleanAttribute });
 
   readonly element: HTMLElement = inject(ElementRef).nativeElement;
-  readonly id = `ds-step-${created++}`;
+  readonly id = inject(UniqueIds).next('ds-step');
 
   protected readonly isCurrent = computed(
     () => this.progress.currentStep() === this,

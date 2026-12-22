@@ -10,7 +10,9 @@ import {
   output,
   signal,
   viewChild,
+  inject,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { FormValueControl } from '@angular/forms/signals';
 import { matchesSearch, splitByMatch } from '@marketplace/toolkit/text';
 
@@ -21,8 +23,6 @@ export interface ComboboxOption {
   readonly hint?: string;
   readonly disabled?: boolean;
 }
-
-let nextId = 0;
 
 /** A field that finds one of many options while someone types. */
 @Component({
@@ -56,7 +56,7 @@ export class Combobox implements FormValueControl<string> {
   private readonly field =
     viewChild.required<ElementRef<HTMLInputElement>>('field');
   private readonly list = viewChild<ElementRef<HTMLElement>>('list');
-  protected readonly listId = `ds-combobox-${nextId++}`;
+  protected readonly listId = inject(UniqueIds).next('ds-combobox');
 
   private readonly chosenLabel = computed(
     () =>

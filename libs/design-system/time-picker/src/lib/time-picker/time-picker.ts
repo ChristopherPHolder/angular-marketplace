@@ -10,9 +10,8 @@ import {
   numberAttribute,
   output,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import type { FormValueControl } from '@angular/forms/signals';
-
-let created = 0;
 
 /** A time of day such as `14:30`: typed into a field, or picked from slots. */
 @Component({
@@ -35,7 +34,7 @@ export class TimePicker implements FormValueControl<string> {
   /** The language slots are written in: `14:30` or `2:30 PM`. */
   readonly locale = input(inject(LOCALE_ID));
 
-  readonly name = input(`ds-time-picker-${created++}`);
+  readonly name = input(inject(UniqueIds).next('ds-time-picker'));
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly required = input(false, { transform: booleanAttribute });
