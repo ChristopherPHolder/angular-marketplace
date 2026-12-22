@@ -10,6 +10,10 @@ import {
 const SECOND_STEP = 'session/second-step';
 const DEVICES = 'session/devices';
 
+interface RecoveryCodes {
+  readonly recoveryCodes: readonly string[];
+}
+
 /**
  * How well somebody's account is protected. Whatever changes it needs
  * `Authentication.confirmIdentity()` first, and the backend insists on it.
@@ -35,9 +39,15 @@ export class AccountSecurity {
   /** @returns recovery codes. Nobody can see them a second time. */
   async turnOn(code: string): Promise<readonly string[]> {
     const { recoveryCodes } = await this.change(() =>
-      this.api.put<{ readonly recoveryCodes: readonly string[] }>(SECOND_STEP, {
-        code,
-      }),
+      this.api.put<RecoveryCodes>(SECOND_STEP, { code }),
+    );
+    return recoveryCodes;
+  }
+
+  /** Instead of the ones before, which stop working. */
+  async renewCodes(): Promise<readonly string[]> {
+    const { recoveryCodes } = await this.change(() =>
+      this.api.post<RecoveryCodes>(`${SECOND_STEP}/recovery-codes`),
     );
     return recoveryCodes;
   }

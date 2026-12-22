@@ -74,6 +74,11 @@ export class AccountSecurityFake
     if (code !== AccountSecurityFake.CODE) {
       throw new AuthenticationError('wrong-credentials');
     }
+    return this.renewCodes();
+  }
+
+  async renewCodes(): Promise<readonly string[]> {
+    this.failIfRefused();
     this.state = { isOn: true, codesLeft: 2 };
     return ['abcde-fghjk', 'mnpqr-stuvw'];
   }

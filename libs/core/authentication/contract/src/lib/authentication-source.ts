@@ -13,6 +13,12 @@ export interface AuthenticatedPerson {
    * Never sent to a browser.
    */
   readonly secret?: string;
+  /**
+   * Several people sign in as this one, such as in a demo. What one of them
+   * does to the account is only true in their own session, so nobody can lock
+   * out the others.
+   */
+  readonly isShared?: boolean;
 }
 
 /** Whatever knows who people are: our own accounts, or an identity provider. */
