@@ -5,7 +5,10 @@ export function withoutUnused(styles, template) {
   return blocksOf(styles)
     .map((block) => {
       if (block.body === undefined) return block.text;
-      const { head, body } = block;
+      const { body } = block;
+      const [, note, head] = /^((?:\/\*[\s\S]*?\*\/\s*)*)([\s\S]*)$/.exec(
+        block.head,
+      );
       if (head.startsWith('@keyframes') || head.startsWith('@font-face')) {
         return `${head} {${body}}`;
       }
@@ -16,7 +19,7 @@ export function withoutUnused(styles, template) {
       const kept = splitSelectors(head).filter((one) => fits(one, template));
       if (!kept.length) return '';
       const inside = body.includes('{') ? withoutUnused(body, template) : body;
-      return `${kept.join(', ')} {${inside}}`;
+      return `${note}${kept.join(', ')} {${inside}}`;
     })
     .filter(Boolean)
     .join('\n');
