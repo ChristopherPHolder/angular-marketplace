@@ -1,7 +1,12 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { FilterValues } from '@marketplace/core/catalog/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
-import { injectListAddress } from '@marketplace/core/navigation/data-access';
+import {
+  injectSearch,
+  provideSearch,
+} from '@marketplace/core/search/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
 import {
   ListEmpty,
@@ -9,17 +14,17 @@ import {
   ListPages,
   ListToolbar,
 } from '@marketplace/core/tables/ui';
-import { DealsStore } from '@marketplace/discovery/deals/data-access';
+import { Listing } from '@marketplace/entities/listing/model';
 import { ListingSkeleton } from '@marketplace/entities/listing/ui';
 import { DealsPageCards } from '../deals-page-cards/deals-page-cards';
-import { DealsPageFilterBar } from '../deals-page-filter-bar/deals-page-filter-bar';
+import { DealsPageCounts } from '../deals-page-counts/deals-page-counts';
+import { DealsPageFilters } from '../deals-page-filters/deals-page-filters';
 
 const ORDERS: readonly ListOrder[] = [
+  { value: '', label: 'Best match' },
   { value: '-publishedAt', label: 'Newest first' },
-  { value: 'publishedAt', label: 'Oldest first' },
   { value: 'price', label: 'Cheapest first' },
-  { value: '-quantity', label: 'Available: highest first' },
-  { value: '-reviews', label: 'Reviews: highest first' },
+  { value: '-price', label: 'Most expensive first' },
 ];
 
 /** Prices that really dropped, checked against the last thirty days. */
@@ -27,7 +32,8 @@ const ORDERS: readonly ListOrder[] = [
   selector: 'discovery-deals-page',
   imports: [
     DealsPageCards,
-    DealsPageFilterBar,
+    DealsPageCounts,
+    DealsPageFilters,
     ErrorMessage,
     ListEmpty,
     ListPages,
@@ -37,18 +43,39 @@ const ORDERS: readonly ListOrder[] = [
     PageLayout,
     Slot,
   ],
+  providers: [
+    provideSearch(() => ({
+      path: `markets/${inject(MarketStore).configuration().market}/search`,
+      always: { previousPrice: { min: 0 } },
+    })),
+  ],
   templateUrl: './deals-page.html',
+  styles: `
+    .search {
+      display: grid;
+      gap: calc(var(--space) * 6);
+      container-type: inline-size;
+    }
+    .found {
+      min-inline-size: 0;
+    }
+    @media (width >= 60rem) {
+      .search {
+        grid-template-columns: 17rem minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+  `,
 })
 export class DealsPage {
-  private readonly store = inject(DealsStore);
-
-  protected readonly address = injectListAddress({
-    sort: '-publishedAt',
-    filters: ['status', 'saleMode'],
-    pageSize: 24,
-  });
-  protected readonly list = this.store.list(this.address.request);
+  protected readonly search = injectSearch<Listing>();
   protected readonly orders = ORDERS;
+  protected readonly filters = computed(() => this.search.query().filters);
+  protected readonly isNarrowed = computed(
+    () =>
+      Boolean(this.search.query().text) ||
+      Object.keys(this.filters()).length > 0,
+  );
 
   constructor() {
     describePage(() => ({
@@ -56,5 +83,14 @@ export class DealsPage {
       description:
         'Prices that really dropped, checked against the last thirty days.',
     }));
+  }
+
+  protected show(filters: FilterValues): void {
+    void this.search.filter(filters);
+  }
+
+  protected async clear(): Promise<void> {
+    await this.search.search('');
+    this.show({});
   }
 }
