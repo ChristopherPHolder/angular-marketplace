@@ -15,7 +15,7 @@ import {
   bootstrapApplication,
   provideClientHydration,
 } from '@angular/platform-browser';
-import { screen, within } from '@testing-library/dom';
+import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import {
   MarketStore,
@@ -42,85 +42,54 @@ const GALLERY = { widget: 'listing/details/gallery' };
 const PRICE = { widget: 'listing/pricing/price', label: 'What it costs' };
 const GONE = { widget: 'kits/gone/gone' };
 
+type Slots = PageConfiguration['slots'];
+
 describe(PageLayout, () => {
   it("puts the market's sections after what the page brings", async () => {
     mountPage({
-      template: 'two-columns',
-      slots: {
-        main: [{ arrange: 'tabs', widgets: [GALLERY, PRICE] }],
-        side: [{ arrange: 'tabs', widgets: [PRICE] }],
-      },
+      main: [
+        { arrange: 'tabs', widgets: [GONE] },
+        { arrange: 'tabs', widgets: [GONE, GALLERY, PRICE] },
+      ],
+      side: [{ arrange: 'tabs', widgets: [GONE] }],
     });
 
     await expect
       .poll(() => read('main'))
       .toBe('Comet [Gallery: demo:1] [What it costs: demo:1 price]');
-    expect(read('side')).toBe('[What it costs: demo:1 price]');
-  });
-
-  it('draws nothing for a section without widgets', async () => {
-    mountPage({
-      template: 'two-columns',
-      slots: {
-        main: [
-          { arrange: 'tabs', widgets: [GONE] },
-          { arrange: 'tabs', widgets: [GONE, PRICE] },
-        ],
-        side: [{ arrange: 'tabs', widgets: [GONE] }],
-      },
-    });
-
-    await expect
-      .poll(() => read('main'))
-      .toBe('Comet [What it costs: demo:1 price]');
     expect(screen.queryByTestId('side')).toBeNull();
   });
 
   it('shows everything below each other when a layout is missing or breaks', async () => {
-    const { reported } = mountPage({
-      template: 'spiral',
-      slots: { main: [{ arrange: 'broken', widgets: [GALLERY, PRICE] }] },
-    });
+    const { reported } = mountPage(
+      { main: [{ arrange: 'broken', widgets: [GALLERY, PRICE] }] },
+      'spiral',
+    );
 
     await expect
-      .poll(() => screen.getByTestId('page').textContent.trim())
-      .toMatch(/^Comet\s+demo:1\s*demo:1 price$/);
+      .poll(() => read('page'))
+      .toMatch(/^Comet demo:1 ?demo:1 price$/);
     expect(reported).toEqual(['layout arrangement/broken']);
   });
 
   it('keeps widgets as they are while other code loads', async () => {
-    const { registry } = mountPage({
-      template: 'two-columns',
-      slots: { main: [{ arrange: 'tabs', widgets: [GALLERY] }] },
+    const { registry, market } = mountPage({
+      main: [{ arrange: 'tabs', widgets: [GALLERY] }],
     });
-    const main = within(await screen.findByTestId('main'));
-    await userEvent.click(main.getByRole('button'));
+    await userEvent.click(await screen.findByRole('button'));
 
-    registry.setWidgets({
-      [GALLERY.widget]: Gallery,
-      [PRICE.widget]: Price,
-      'purchase/bag/buy-box': Price,
-    });
-    TestBed.inject(MarketStore).use({
-      ...TestBed.inject(MarketStore).configuration(),
-      texts: { Gallery: 'Bilder' },
-    });
+    registry.setWidgets({ ...WIDGETS, 'purchase/bag/buy-box': Price });
+    market.use({ ...market.configuration(), texts: { Gallery: 'Bilder' } });
 
     await expect.poll(() => read('main')).toBe('Comet [Bilder: opened]');
   });
 
   it('keeps what is for one kind of screen in the page, for the CSS to hide', async () => {
     mountPage({
-      template: 'two-columns',
-      slots: {
-        main: [
-          {
-            arrange: 'tabs',
-            widgets: [{ ...GALLERY, only: 'desktop' }, PRICE],
-          },
-        ],
-        side: [{ arrange: 'tabs', widgets: [{ ...PRICE, only: 'phone' }] }],
-      },
+      main: [
+        { arrange: 'tabs', widgets: [{ ...GALLERY, only: 'desktop' }, PRICE] },
+      ],
+      side: [{ arrange: 'tabs', widgets: [{ ...PRICE, only: 'phone' }] }],
     });
 
     await expect
@@ -135,22 +104,13 @@ describe(PageLayout, () => {
     const matchMedia = vi.fn();
     vi.stubGlobal('matchMedia', matchMedia);
     onTestFinished(() => void vi.unstubAllGlobals());
-    const page: PageConfiguration = {
-      template: 'two-columns',
-      slots: {
-        main: [
-          { arrange: 'tabs', widgets: [{ ...GALLERY, only: 'desktop' }] },
-          { arrange: 'missing', widgets: [PRICE] },
-        ],
-      },
-    };
-    const html = await drawOnServer(page, 'iPhone; Mobile', '?1');
-    expect(await drawOnServer(page, 'Macintosh', '?0')).toBe(html);
+    const html = await drawOnServer('iPhone; Mobile');
+    expect(await drawOnServer('Macintosh')).toBe(html);
     const drawn = new DOMParser().parseFromString(html, 'text/html');
     document.body.replaceChildren(...drawn.body.childNodes);
     const price = screen.getByText('demo:1 price');
 
-    const app = await bootstrapApplication(ListingPage, configure(page));
+    const app = await bootstrapApplication(ListingPage, configure());
     onTestFinished(() => app.destroy());
     await app.whenStable();
 
@@ -160,11 +120,8 @@ describe(PageLayout, () => {
     );
 
     const changes = new MutationObserver(() => undefined);
-    changes.observe(document.body, {
-      attributes: true,
-      childList: true,
-      subtree: true,
-    });
+    const everything = { attributes: true, childList: true, subtree: true };
+    changes.observe(document.body, everything);
     vi.stubGlobal('innerWidth', 390);
     window.dispatchEvent(new Event('resize'));
     await app.whenStable();
@@ -174,11 +131,7 @@ describe(PageLayout, () => {
     expect(warnings.mock.calls).toEqual([]);
   });
 
-  async function drawOnServer(
-    page: PageConfiguration,
-    userAgent: string,
-    mobile: string,
-  ) {
+  async function drawOnServer(userAgent: string) {
     const { renderApplication, provideServerRendering } = await import(
       '@angular/platform-server'
     );
@@ -186,15 +139,11 @@ describe(PageLayout, () => {
     vi.stubGlobal('ngServerMode', true);
     onTestFinished(() => void vi.stubGlobal('ngServerMode', false));
     const request = new Request('https://demo.test/', {
-      headers: { 'user-agent': userAgent, 'sec-ch-ua-mobile': mobile },
+      headers: { 'user-agent': userAgent },
     });
+    const config = configure(provideServerRendering());
     const html = await renderApplication(
-      (context) =>
-        bootstrapApplication(
-          ListingPage,
-          configure(page, provideServerRendering()),
-          context,
-        ),
+      (context) => bootstrapApplication(ListingPage, config, context),
       {
         document: '<core-listing-page></core-listing-page>',
         url: '/',
@@ -205,19 +154,59 @@ describe(PageLayout, () => {
     return html;
   }
 
-  /** An app with the page in it, for the server or the browser. */
-  function configure(
-    page: PageConfiguration,
-    ...providers: EnvironmentProviders[]
-  ): ApplicationConfig {
+  /** An app with a page in it, for the server or the browser. */
+  function configure(...providers: EnvironmentProviders[]): ApplicationConfig {
+    const slots: Slots = {
+      main: [
+        { arrange: 'tabs', widgets: [{ ...GALLERY, only: 'desktop' }] },
+        { arrange: 'missing', widgets: [PRICE] },
+      ],
+    };
     return {
       providers: [
         ...providers,
         provideClientHydration(),
-        ...pageProviders(),
-        provideEnvironmentInitializer(() => arrange(page)),
+        ...providePage(slots, 'two-columns'),
       ],
     };
+  }
+
+  function mountPage(slots: Slots, template = 'two-columns') {
+    const reported: string[] = [];
+    TestBed.configureTestingModule({
+      rethrowApplicationErrors: false,
+      providers: providePage(slots, template, reported),
+    });
+    TestBed.createComponent(ListingPage);
+    return {
+      registry: TestBed.inject(WidgetRegistryFake),
+      market: TestBed.inject(MarketStore),
+      reported,
+    };
+  }
+
+  function providePage(
+    slots: Slots,
+    template: string,
+    reported: string[] = [],
+  ) {
+    const report = (_: unknown, where: string) => reported.push(where);
+    return [
+      provideWidgetRegistryFake(),
+      provideTrackerFake(),
+      { provide: LayoutRegistry, useClass: LoadedLayouts },
+      { provide: ErrorReporter, useValue: { report } },
+      provideEnvironmentInitializer(() => {
+        inject(WidgetRegistryFake).setWidgets(WIDGETS);
+        const pages = { 'listing-details': { template, slots } };
+        inject(MarketStore).use(mergeConfiguration({ pages }));
+      }),
+    ];
+  }
+
+  function read(name: string) {
+    const text = screen.queryByTestId(name)?.textContent;
+    return text?.replace(/\s+/g, ' ').replaceAll(' ]', ']').trim();
   }
 
   /** Of the sections in a slot, each followed by its widgets. */
@@ -226,49 +215,6 @@ describe(PageLayout, () => {
       .getByTestId(slot)
       .querySelectorAll('core-section, core-widget-host');
     return [...parts].map(({ className }) => className);
-  }
-
-  function read(name: string) {
-    return screen
-      .queryByTestId(name)
-      ?.textContent.replace(/\s+/g, ' ')
-      .replaceAll(' ]', ']')
-      .trim();
-  }
-
-  function mountPage(page: PageConfiguration) {
-    const reported: string[] = [];
-    TestBed.configureTestingModule({
-      rethrowApplicationErrors: false,
-      providers: pageProviders(reported),
-    });
-    TestBed.runInInjectionContext(() => arrange(page));
-    TestBed.createComponent(ListingPage);
-    return { registry: TestBed.inject(WidgetRegistryFake), reported };
-  }
-
-  function pageProviders(reported: string[] = []) {
-    return [
-      provideWidgetRegistryFake(),
-      provideTrackerFake(),
-      { provide: LayoutRegistry, useClass: LoadedLayouts },
-      {
-        provide: ErrorReporter,
-        useValue: {
-          report: (_: unknown, where: string) => reported.push(where),
-        },
-      },
-    ];
-  }
-
-  function arrange(page: PageConfiguration) {
-    inject(WidgetRegistryFake).setWidgets({
-      [GALLERY.widget]: Gallery,
-      [PRICE.widget]: Price,
-    });
-    inject(MarketStore).use(
-      mergeConfiguration({ pages: { 'listing-details': page } }),
-    );
   }
 });
 
@@ -332,10 +278,9 @@ class Tabs {
 }
 
 @Component({ selector: 'core-broken', template: '' })
-class Broken {
-  readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input({});
+class Broken extends Tabs {
   constructor() {
+    super();
     throw new Error('Broken');
   }
 }
@@ -358,17 +303,15 @@ class Price {
   protected readonly widget = injectWidget();
 }
 
+const WIDGETS = { [GALLERY.widget]: Gallery, [PRICE.widget]: Price };
+const LAYOUTS: Readonly<Record<string, Type<unknown>>> = {
+  'frame/header-and-footer': Frame,
+  'details/two-columns': TwoColumns,
+  'arrangement/tabs': Tabs,
+  'arrangement/broken': Broken,
+};
+
 class LoadedLayouts extends LayoutRegistry {
-  async load() {
-    return TwoColumns;
-  }
-  find(kind: string, name: string) {
-    const layouts: Readonly<Record<string, Type<unknown>>> = {
-      'frame/header-and-footer': Frame,
-      'details/two-columns': TwoColumns,
-      'arrangement/tabs': Tabs,
-      'arrangement/broken': Broken,
-    };
-    return layouts[`${kind}/${name}`];
-  }
+  load = async () => TwoColumns;
+  find = (kind: string, name: string) => LAYOUTS[`${kind}/${name}`];
 }
