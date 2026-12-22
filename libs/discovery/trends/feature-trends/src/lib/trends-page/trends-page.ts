@@ -12,7 +12,6 @@ import {
 import { TrendsStore } from '@marketplace/discovery/trends/data-access';
 import { CategorySkeleton } from '@marketplace/entities/category/ui';
 import { TrendsPageCards } from '../trends-page-cards/trends-page-cards';
-import { TrendsPageFilterBar } from '../trends-page-filter-bar/trends-page-filter-bar';
 
 const ORDERS: readonly ListOrder[] = [
   { value: 'position', label: 'Position: lowest first' },
@@ -33,7 +32,6 @@ const ORDERS: readonly ListOrder[] = [
     PageLayout,
     Slot,
     TrendsPageCards,
-    TrendsPageFilterBar,
   ],
   templateUrl: './trends-page.html',
 })
@@ -42,7 +40,6 @@ export class TrendsPage {
 
   protected readonly address = injectListAddress({
     sort: 'position',
-    filters: ['status'],
     pageSize: 24,
   });
   protected readonly list = this.store.list(this.address.request);
@@ -50,7 +47,7 @@ export class TrendsPage {
 
   constructor() {
     describePage(() => ({
-      title: 'Trends',
+      title: 'What grows right now',
       description: 'The categories that grew the most this week.',
     }));
   }

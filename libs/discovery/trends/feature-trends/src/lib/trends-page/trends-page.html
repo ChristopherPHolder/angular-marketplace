@@ -1,7 +1,7 @@
 <core-page-layout page="discovery/trends/trends">
   <ng-template coreSlot="main">
     <core-page-heading
-      heading="Trends"
+      heading="What grows right now"
       intro="The categories that grew the most this week."
     />
     <core-list-toolbar
@@ -13,10 +13,7 @@
       (textChange)="address.show({ text: $event })"
       (sortChange)="address.show({ sort: $event })"
     />
-    <discovery-trends-page-filter-bar
-      [filters]="address.filters()"
-      (filtersChange)="address.show($event)"
-    />
+
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
