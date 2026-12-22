@@ -1399,4 +1399,6 @@ export const shared: Words = {
   Wait: 'Warten',
   'Everything else': 'Alles andere',
   Then: 'Danach',
+  "This doesn't exist": 'Das gibt es nicht',
+  'Something went wrong on our side': 'Bei uns ist etwas schiefgegangen',
 };
