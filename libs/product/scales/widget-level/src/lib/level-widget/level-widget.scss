@@ -1,0 +1,30 @@
+p {
+  max-inline-size: 60ch;
+  margin: calc(var(--space) * 3) 0 0;
+  color: var(--color-text-muted);
+}
+
+.dial {
+  max-inline-size: 24rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+strong {
+  font: 600 1.25rem var(--font-heading);
+}
+
+.mine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2) calc(var(--space) * 4);
+  align-items: end;
+  margin-block-start: calc(var(--space) * 5);
+}
+
+.mine p {
+  margin: 0;
+  padding-block-end: calc(var(--space) * 2.5);
+  color: var(--color-text);
+  font-weight: 600;
+}
