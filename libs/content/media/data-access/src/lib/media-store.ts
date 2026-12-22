@@ -1,0 +1,201 @@
+import {
+  DestroyRef,
+  ResourceRef,
+  Service,
+  inject,
+  resource,
+} from '@angular/core';
+import { Page } from '@marketplace/core/api/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
+import { Picture } from '@marketplace/core/media/util';
+import { Session } from '@marketplace/core/session/util';
+import {
+  MediaAssetLoader,
+  MediaAssetRepository,
+} from '@marketplace/entities/media-asset/data-access';
+import {
+  MediaAsset,
+  MediaAssetDraft,
+  MediaAssetKind,
+} from '@marketplace/entities/media-asset/model';
+
+export const FILES_ON_A_PAGE = 24;
+/** To count folders. A library with more than this shows the most used ones. */
+const MOST = 200;
+
+/** What somebody is looking for. */
+export interface MediaRequest {
+  readonly text?: string;
+  readonly folder?: string;
+  readonly kind?: MediaAssetKind;
+  readonly sort?: string;
+  /** From 1. */
+  readonly page?: number;
+  /** Also what was put away. Only files that can be used otherwise. */
+  readonly withArchived?: boolean;
+}
+
+export interface MediaFolder {
+  readonly name: string;
+  readonly count: number;
+}
+
+/** Another picture in the place of one, or beside it. */
+export interface EditedPicture {
+  readonly picture: Picture;
+  readonly bytes: number;
+  readonly name: string;
+}
+
+/** The files a market shows, and everything somebody does with them. */
+@Service()
+export class MediaStore {
+  private readonly repository = inject(MediaAssetRepository);
+  private readonly loader = inject(MediaAssetLoader);
+  private readonly market = inject(MarketStore);
+  private readonly session = inject(Session);
+  private readonly shown = new Set<ResourceRef<unknown>>();
+
+  files(
+    request: () => MediaRequest,
+  ): ResourceRef<Page<MediaAsset> | undefined> {
+    return this.follow(
+      this.loader.list(() => {
+        const { text, folder, kind, sort, page, withArchived } = request();
+        return {
+          pageSize: FILES_ON_A_PAGE,
+          ...(text && { text }),
+          ...(sort && { sort }),
+          ...(page && page > 1 && { page }),
+          filters: {
+            ...(folder && { folder }),
+            ...(kind && { kind }),
+            ...(!withArchived && { status: 'ready' }),
+          },
+        };
+      }),
+    );
+  }
+
+  file(id: () => string | undefined): ResourceRef<MediaAsset | undefined> {
+    return this.follow(this.loader.one(id));
+  }
+
+  /** With how much is in them, by name. */
+  folders(): ResourceRef<readonly MediaFolder[] | undefined> {
+    const { market } = this.market.configuration();
+    return this.follow(
+      resource({
+        id: `media-folders:${market}`,
+        loader: async (): Promise<readonly MediaFolder[]> => {
+          const { items } = await this.repository.list({ pageSize: MOST });
+          const counts = new Map<string, number>();
+          for (const { folder } of items) {
+            counts.set(folder, (counts.get(folder) ?? 0) + 1);
+          }
+          return [...counts]
+            .map(([name, count]) => ({ name, count }))
+            .sort((one, other) => one.name.localeCompare(other.name));
+        },
+      }),
+    );
+  }
+
+  /** A file that was just uploaded. The upload checked it already, so it is ready. */
+  async add(
+    { picture, name, bytes }: EditedPicture,
+    folder: string,
+  ): Promise<MediaAsset> {
+    return this.andRefresh(
+      this.repository.create({
+        name,
+        kind: 'image',
+        picture,
+        bytes,
+        folder,
+        tags: [],
+        ...(picture.alt && { alt: picture.alt }),
+        ownerId: this.userId(),
+        status: 'ready',
+      }),
+    );
+  }
+
+  change(id: string, changes: Partial<MediaAssetDraft>): Promise<MediaAsset> {
+    return this.andRefresh(this.repository.change(id, changes));
+  }
+
+  /** One after the other, so that whatever worked stays when one is refused. */
+  async changeAll(
+    ids: readonly string[],
+    changes: Partial<MediaAssetDraft>,
+  ): Promise<void> {
+    try {
+      for (const id of ids) await this.repository.change(id, changes);
+    } finally {
+      this.refresh();
+    }
+  }
+
+  async remove(id: string): Promise<void> {
+    await this.andRefresh(this.repository.remove(id));
+  }
+
+  /** Everybody who shows this file sees the new picture. The first one is kept. */
+  replace(
+    { id, picture, original }: MediaAsset,
+    edited: EditedPicture,
+  ): Promise<MediaAsset> {
+    return this.change(id, {
+      ...edited,
+      ...(!original && picture && { original: picture }),
+    });
+  }
+
+  /** Beside the other one, in the same folder. */
+  addCopy(
+    { folder, tags, alt, credit }: MediaAsset,
+    { picture, name, bytes }: EditedPicture,
+  ): Promise<MediaAsset> {
+    return this.andRefresh(
+      this.repository.create({
+        name,
+        kind: 'image',
+        picture,
+        bytes,
+        folder,
+        tags,
+        ...(alt && { alt }),
+        ...(credit && { credit }),
+        ownerId: this.userId(),
+        status: 'ready',
+      }),
+    );
+  }
+
+  private userId(): string {
+    const id = this.session.user()?.id;
+    if (!id) throw new Error('Only somebody who is signed in adds files');
+    return id;
+  }
+
+  private follow<T>(shown: ResourceRef<T>): ResourceRef<T> {
+    this.shown.add(shown);
+    inject(DestroyRef).onDestroy(() => this.shown.delete(shown));
+    return shown;
+  }
+
+  private async andRefresh<T>(change: Promise<T>): Promise<T> {
+    const result = await change;
+    this.refresh();
+    return result;
+  }
+
+  private refresh(): void {
+    for (const one of this.shown) one.reload();
+  }
+}
+
+/** Whether there is an earlier picture to go back to. */
+export const hasOriginal = ({ picture, original }: MediaAsset): boolean =>
+  Boolean(original) && original?.src !== picture?.src;
