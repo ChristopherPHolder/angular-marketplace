@@ -112,7 +112,7 @@ describe(pointsOf, () => {
   });
 
   it('has nothing to compare with where the days before are missing', () => {
-    const { daysBefore: _, ...alone } = report;
+    const alone = { ...report, daysBefore: undefined };
 
     expect(pointsOf(alone, 'month')).toEqual([
       { from: '2026-03-06', to: '2026-03-09', value: 9, before: null },

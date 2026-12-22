@@ -60,6 +60,15 @@ const BENCHMARK: ReportDescription = {
   comparedWith: 'similar',
 };
 
+const FUNNEL: ReportDescription = {
+  page: 'insights/conversion/sales-funnel',
+  title: 'Sales funnel',
+  intro: 'From the first look to the paid order.',
+  metrics: ['views'],
+  drawnAs: 'funnel',
+  splits: [{ name: 'step', label: 'Step', heading: 'Step by step' }],
+};
+
 const MARCH = 'from=2026-03-01&to=2026-03-07';
 
 describe(ReportPage, () => {
@@ -156,6 +165,21 @@ describe(ReportPage, () => {
     expect(
       screen.getByRole('heading', { name: 'Views: By source' }),
     ).toBeInstanceOf(HTMLElement);
+  });
+
+  it('has steps that are no parts of a whole', async () => {
+    await open({ path: 'insights/conversion' });
+
+    expect(
+      await screen.findByRole('heading', { name: 'Step by step' }),
+    ).toBeInstanceOf(HTMLElement);
+    const table = await screen.findByRole('table', { name: 'Step by step' });
+    const heads = within(table).getAllByRole('columnheader');
+    expect(heads.map((head) => head.textContent.trim())).toEqual([
+      'Step',
+      'How many',
+      'Change',
+    ]);
   });
 
   describe('the parts', () => {
@@ -342,6 +366,11 @@ describe(ReportPage, () => {
             data: { report: TRAFFIC },
           },
           {
+            path: 'wheels/insights/conversion',
+            component: ReportPage,
+            data: { report: FUNNEL },
+          },
+          {
             path: 'wheels/insights/benchmarks',
             component: ReportPage,
             data: { report: BENCHMARK },
@@ -365,6 +394,10 @@ describe(ReportPage, () => {
       .onGet('reports/views/by/source', [
         { id: 'newsletter', label: 'Newsletter', value: 64, before: 50 },
         { id: 'ads', label: 'Ads', value: 31, before: 40 },
+      ])
+      .onGet('reports/views/by/step', [
+        { label: 'Saw it', value: 90, before: 80 },
+        { label: 'Paid', value: 4, before: 4 },
       ])
       .onGet('reports/visitors/by/listing', [
         { id: 'demo:4', label: 'Trail Pro', value: 12 },

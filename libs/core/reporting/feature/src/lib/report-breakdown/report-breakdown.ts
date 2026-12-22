@@ -38,10 +38,14 @@ export class ReportBreakdown {
   private readonly files = inject(FileSaver);
   protected readonly report = inject(OpenReport);
 
+  /** Steps follow each other: they are no parts of a whole. */
+  protected readonly isSteps = computed(
+    () => this.report.split()?.name === 'step',
+  );
   protected readonly heading = computed(() => {
     const number = this.texts.text(this.report.splitFigure().label);
     const heading = this.texts.text(this.report.split()?.heading ?? '');
-    return `${number}: ${heading}`;
+    return this.isSteps() ? heading : `${number}: ${heading}`;
   });
 
   protected save(): void {
@@ -49,7 +53,7 @@ export class ReportBreakdown {
     if (!parts.hasValue()) return;
     const columns = [
       this.report.split()?.label ?? '',
-      this.report.splitFigure().label,
+      this.isSteps() ? 'How many' : this.report.splitFigure().label,
       'Compared with',
     ].map((column) => this.texts.text(column));
     const rows = parts

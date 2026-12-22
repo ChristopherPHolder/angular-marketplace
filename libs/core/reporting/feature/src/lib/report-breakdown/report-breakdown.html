@@ -22,10 +22,10 @@
       hideLabel
       [label]="heading()"
       [partLabel]="report.split()?.label ?? ''"
-      [valueLabel]="figure.label"
+      [valueLabel]="isSteps() ? 'How many' : figure.label"
       [parts]="report.parts.value()"
       [format]="figure.format"
-      [hideShares]="!!figure.isAverage"
+      [hideShares]="!!figure.isAverage || isSteps()"
       [lessIsBetter]="!!figure.lessIsBetter"
       [link]="report.partLink()"
     />
