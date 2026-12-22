@@ -36,18 +36,18 @@ export interface AdImpactPageFigure {
       margin-block-end: calc(var(--space) * 6);
     }
     button {
-      padding: calc(var(--space) * 4);
-      border: 1px solid var(--color-border);
+      display: grid;
+      padding: 0;
+      border: 0;
       border-radius: var(--radius);
-      background: var(--color-surface);
+      background: none;
       color: inherit;
       font: inherit;
       text-align: start;
       cursor: pointer;
     }
     button[aria-pressed='true'] {
-      border-color: var(--color-primary);
-      box-shadow: inset 0 -3px var(--color-primary);
+      box-shadow: 0 3px var(--color-primary);
     }
     button:focus-visible {
       outline: 2px solid var(--color-focus);
