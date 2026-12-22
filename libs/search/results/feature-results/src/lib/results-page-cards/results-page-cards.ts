@@ -19,9 +19,9 @@ import { ListingCard } from '@marketplace/entities/listing/ui';
   styles: `
     ul {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
       gap: calc(var(--space) * 5);
-      margin: 0;
+      margin: 0 0 calc(var(--space) * 6);
       padding: 0;
       list-style: none;
     }

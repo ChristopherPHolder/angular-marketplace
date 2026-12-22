@@ -7,101 +7,125 @@ import {
 import { RouterTestingHarness } from '@angular/router/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
-import { listingTitle } from '@marketplace/entities/listing/model';
 import {
-  ListingRepositoryFake,
-  listingMother,
-} from '@marketplace/entities/listing/testing';
+  ApiClientFake,
+  provideApiClientFake,
+} from '@marketplace/core/api/testing';
 import {
-  ResultsSeed,
-  provideResultsFakes,
-} from '@marketplace/search/results/testing';
+  apartment,
+  createApartmentValues,
+  provideFieldRegistryFake,
+} from '@marketplace/core/catalog/testing';
+import { useMarket } from '@marketplace/core/configuration/testing';
+import { answerSearch } from '@marketplace/core/search/testing';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { provideResultsFakes } from '@marketplace/search/results/testing';
 import { ResultsPage } from '../results-page/results-page';
 
+const listings = [
+  listingMother.build({
+    id: 'demo:1',
+    title: 'Harbour loft',
+    type: 'apartment',
+    previousPrice: { amount: 1500, currency: 'EUR' },
+    attributes: createApartmentValues({ heating: 'Gas', rooms: 2 }),
+  }),
+  listingMother.build({
+    id: 'demo:2',
+    title: 'Garden room',
+    type: 'apartment',
+    previousPrice: { amount: 900, currency: 'EUR' },
+    attributes: createApartmentValues({ heating: 'Heat pump', rooms: 5 }),
+  }),
+];
+
 describe(ResultsPage, () => {
-  it('shows what there is', async () => {
-    const listings = listingMother.list(3, {});
-    await openPage({ listings });
+  it('shows what was found, and how many', async () => {
+    await openPage();
 
-    expect(
-      await screen.findByRole('heading', { level: 1, name: 'Results' }),
-    ).toBeInstanceOf(HTMLElement);
-    expect(
-      (await screen.findAllByText(listingTitle(listings[0]))).length,
-    ).toBeGreaterThan(0);
+    expect(await screen.findByText('Harbour loft')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('2 found')).toBeInstanceOf(HTMLElement);
   });
 
-  it('finds by words, and keeps them in the address', async () => {
-    await openPage({
-      listings: [
-        listingMother.build({ id: 'demo:1', title: 'Lantern' }),
-        listingMother.build({ id: 'demo:2', title: 'Compass' }),
-      ],
-    });
-    await screen.findAllByText('Compass');
+  it('starts with the words from the address', async () => {
+    await openPage('?q=garden');
 
-    await userEvent.type(screen.getByRole('searchbox'), 'lantern{Enter}');
-
-    await expect.poll(() => screen.queryAllByText('Compass')).toEqual([]);
-    expect((await screen.findAllByText('Lantern')).length).toBeGreaterThan(0);
-    expect(TestBed.inject(Router).url).toContain('q=lantern');
+    expect(await screen.findByText('Garden room')).toBeInstanceOf(HTMLElement);
+    expect(screen.queryByText('Harbour loft')).toBeNull();
   });
 
-  it('says so when nothing fits, and shows everything again', async () => {
-    await openPage({ listings: listingMother.list(2, {}) }, '?q=xyzzy');
+  it('narrows down by what the catalog asks', async () => {
+    await openPage();
+    await screen.findByText('Harbour loft');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Filters' }));
+    await userEvent.click(
+      await screen.findByRole('checkbox', { name: 'Heat pump' }),
+    );
+
+    await expect.poll(() => screen.queryByText('Harbour loft')).toBeNull();
+    expect(await screen.findByText('Garden room')).toBeInstanceOf(HTMLElement);
+    expect(TestBed.inject(Router).url).toContain('f.heating');
+  });
+
+  it('counts what most of them are', async () => {
+    const api = await openPage();
+
+    expect(
+      (await screen.findByRole('group', { name: 'Narrow it down' }))
+        .textContent,
+    ).toContain('Gas');
+    expect(api.reads.at(-1)?.path).toBe('markets/wheels/search');
+  });
+
+  it('shows everything again after nothing fits', async () => {
+    await openPage('?q=xyzzy');
 
     await userEvent.click(
       await screen.findByRole('button', { name: 'Show everything' }),
     );
 
-    await expect.poll(() => screen.queryByText('Nothing fits')).toBeNull();
-    expect(TestBed.inject(Router).url).not.toContain('q=');
+    expect(await screen.findByText('Harbour loft')).toBeInstanceOf(HTMLElement);
   });
 
   it('can be tried again when it fails', async () => {
-    const listings = listingMother.list(1, {});
-    await openPage({ listings }, '', 503);
+    const api = await openPage('', true);
     const again = await screen.findByRole('button', { name: 'Try again' });
 
-    TestBed.inject(ListingRepositoryFake).refuse(undefined);
+    answer(api);
     await userEvent.click(again);
 
-    expect(
-      (await screen.findAllByText(listingTitle(listings[0]))).length,
-    ).toBeGreaterThan(0);
+    expect(await screen.findByText('Harbour loft')).toBeInstanceOf(HTMLElement);
   });
 
-  it('starts with the filters from the address', async () => {
-    const [first, second] = listingMother.list(2);
-    await openPage(
-      {
-        listings: [
-          { ...first, status: 'draft' },
-          { ...second, status: 'review' },
-        ],
-      },
-      '?status=review',
-    );
-
-    expect(
-      (await screen.findAllByText(listingTitle(second))).length,
-    ).toBeGreaterThan(0);
-    expect(screen.queryAllByText(listingTitle(first))).toEqual([]);
-  });
-
-  async function openPage(seed: ResultsSeed, query = '', refusal?: number) {
+  async function openPage(query = '', isDown = false) {
     TestBed.configureTestingModule({
       providers: [
-        provideResultsFakes(seed),
+        provideResultsFakes({ listings: [] }),
         provideApiClientFake(),
+        provideFieldRegistryFake(),
         provideRouter(
           [{ path: 'page', component: ResultsPage }],
           withComponentInputBinding(),
         ),
       ],
     });
-    TestBed.inject(ListingRepositoryFake).refuse(refusal);
+    useMarket({ market: 'wheels', catalog: { apartment } });
+    const api = TestBed.inject(ApiClientFake);
+    if (isDown) api.fail('GET', 'markets/wheels/search', 503);
+    else answer(api);
     await RouterTestingHarness.create(`/page${query}`);
+    return api;
+  }
+
+  function answer(api: ApiClientFake): void {
+    const search = answerSearch(
+      listings.map((listing) => ({
+        ...listing,
+        heating: listing.attributes['heating'],
+      })),
+      { facets: ['heating'] },
+    );
+    api.onGet('markets/wheels/search', search);
   }
 });
