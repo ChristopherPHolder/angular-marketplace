@@ -9,6 +9,12 @@ import { LayoutRegistry } from '@marketplace/core/layout/util';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
+import { Listing } from '@marketplace/entities/listing/model';
+import {
+  ListingRepositoryFake,
+  listingMother,
+  provideListingRepositoryFake,
+} from '@marketplace/entities/listing/testing';
 import { Offer } from '@marketplace/entities/offer/model';
 import {
   OfferRepositoryFake,
@@ -19,6 +25,7 @@ import {
 /** What there is. A few believable ones of each, unless a test says otherwise. */
 export interface OffersSeed {
   readonly offers?: readonly Offer[];
+  readonly listings?: readonly Listing[];
 }
 
 /**
@@ -43,8 +50,12 @@ export function provideOffersFakes(
       } satisfies LayoutRegistry,
     },
     provideOfferRepositoryFake(),
+    provideListingRepositoryFake(),
     provideEnvironmentInitializer(() => {
       inject(OfferRepositoryFake).setOffers(seed.offers ?? offerMother.list(5));
+      inject(ListingRepositoryFake).setListings(
+        seed.listings ?? listingMother.list(5),
+      );
     }),
   ]);
 }

@@ -8,6 +8,8 @@ import {
 } from '@angular/core';
 import { ListRequest, Page } from '@marketplace/core/api/util';
 import { Notifications } from '@marketplace/core/notifications/util';
+import { ListingLoader } from '@marketplace/entities/listing/data-access';
+import { Listing } from '@marketplace/entities/listing/model';
 import {
   OfferLoader,
   OfferRepository,
@@ -31,6 +33,7 @@ const ALLOWED: readonly OfferStatus[] = [
 @Service()
 export class OffersStore {
   private readonly offersLoader = inject(OfferLoader);
+  private readonly listingsLoader = inject(ListingLoader);
   private readonly repository = inject(OfferRepository);
   private readonly notifications = inject(Notifications);
   private readonly version = signal(0);
@@ -97,5 +100,15 @@ export class OffersStore {
   /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
+  }
+
+  listings(
+    request: () => ListRequest | undefined = () => ({}),
+  ): ResourceRef<Page<Listing> | undefined> {
+    return this.listingsLoader.list(request);
+  }
+
+  listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
+    return this.listingsLoader.one(id);
   }
 }
