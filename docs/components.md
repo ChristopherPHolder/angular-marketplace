@@ -12,10 +12,10 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Shared parts of domains            |      1,293 | 3 per domain                                                                                     |
 | Fields                             |        238 | 34 types, shown in 7 places                                                                      |
 | Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                            |
-| Entities                           |        301 | 3 views each, and more where a page shows them                                                   |
+| Entities                           |        306 | 3 views each, and more where a page shows them                                                   |
 | Design system                      |        246 | 82 components with 2 inner parts each                                                            |
 | Core                               |        107 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**                          | **10,661** |                                                                                                  |
+| **Total**                          | **10,666** |                                                                                                  |
 
 <!-- /map -->
 
