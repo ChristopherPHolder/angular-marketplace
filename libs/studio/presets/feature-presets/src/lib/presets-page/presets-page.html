@@ -1,0 +1,42 @@
+<core-page-layout page="studio/presets/presets"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Presets"
+      intro="A whole look at once: the frame, the most important pages and how they react. Your colors, words and listings stay."
+    /><studio-draft-editor
+      [editing]="editing"
+      [ready]="store.presets() !== undefined"
+      ><ng-template>
+        <fieldset [disabled]="!editing.canManage()">
+          <legend>{{ 'Look' | text }}</legend>
+          <div class="presets">
+            @for (preset of store.presets(); track preset.name) {
+              <label class="preset">
+                <input
+                  type="radio"
+                  name="preset"
+                  [value]="preset.name"
+                  [checked]="preset.name === store.current()?.name"
+                  (change)="store.try(preset.name)"
+                />
+                <strong>{{ toWords(preset.name) | text }}</strong>
+                <span>{{ preset.about | text }}</span>
+              </label>
+            }
+          </div>
+        </fieldset>
+        <fieldset [disabled]="!editing.canManage()">
+          <legend>{{ 'What to take over' | text }}</legend>
+          @for (part of parts; track part.name) {
+            <ds-checkbox
+              [checked]="store.takes(part.name)"
+              [disabled]="!editing.canManage()"
+              (checkedChange)="store.take(part.name, $event)"
+              >{{ part.label | text }}</ds-checkbox
+            >
+          }
+        </fieldset>
+      </ng-template></studio-draft-editor
+    ></ng-template
+  ></core-page-layout
+>
