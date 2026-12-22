@@ -59,6 +59,7 @@ import { createShippingProviderShipmentSource } from '@marketplace/sources/shipp
 import { createShippingProviderQuoteSource } from '@marketplace/sources/shipping-provider/quote';
 import { createFinanceProviderQuoteSource } from '@marketplace/sources/finance-provider/quote';
 import { createFinanceProviderPayoutSource } from '@marketplace/sources/finance-provider/payout';
+import { createSearchEngineSearchSource } from '@marketplace/sources/search-engine/search';
 import { createContentSystemGuideSource } from '@marketplace/sources/content-system/guide';
 import { createContentSystemCollectionSource } from '@marketplace/sources/content-system/collection';
 import { createContentSystemLocalizationSource } from '@marketplace/sources/content-system/localization';
@@ -74,6 +75,7 @@ import { createPartnerMarketplaceConnection } from '@marketplace/sources/partner
 import { createPaymentProviderConnection } from '@marketplace/sources/payment-provider/connection';
 import { createShippingProviderConnection } from '@marketplace/sources/shipping-provider/connection';
 import { createFinanceProviderConnection } from '@marketplace/sources/finance-provider/connection';
+import { createSearchEngineConnection } from '@marketplace/sources/search-engine/connection';
 import { createContentSystemConnection } from '@marketplace/sources/content-system/connection';
 import { createReviewProviderConnection } from '@marketplace/sources/review-provider/connection';
 import { createSupportToolConnection } from '@marketplace/sources/support-tool/connection';
@@ -264,6 +266,11 @@ export const sources: readonly PlannedSource[] = [
     create: createFinanceProviderPayoutSource,
   },
   {
+    source: 'search-engine',
+    kind: 'search',
+    create: createSearchEngineSearchSource,
+  },
+  {
     source: 'content-system',
     kind: 'guide',
     create: createContentSystemGuideSource,
@@ -310,6 +317,7 @@ export const connections: Readonly<Record<string, () => unknown>> = {
   'payment-provider': createPaymentProviderConnection,
   'shipping-provider': createShippingProviderConnection,
   'finance-provider': createFinanceProviderConnection,
+  'search-engine': createSearchEngineConnection,
   'content-system': createContentSystemConnection,
   'review-provider': createReviewProviderConnection,
   'support-tool': createSupportToolConnection,
