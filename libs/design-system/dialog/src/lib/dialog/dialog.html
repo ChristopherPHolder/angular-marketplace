@@ -1,0 +1,19 @@
+<dialog
+  [dsModal]="open()"
+  [dismissible]="dismissible()"
+  [class]="size()"
+  [attr.aria-labelledby]="headingId"
+  (dismissed)="open.set(false)"
+>
+  <div class="sheet">
+    <h2 [id]="headingId">{{ heading() }}</h2>
+    <div class="content"><ng-content /></div>
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+    <!-- Last, so the content gets the focus when it opens. -->
+    @if (dismissible()) {
+    <button type="button" class="close" (click)="open.set(false)">
+      <ds-icon name="close" [label]="closeLabel()" />
+    </button>
+    }
+  </div>
+</dialog>

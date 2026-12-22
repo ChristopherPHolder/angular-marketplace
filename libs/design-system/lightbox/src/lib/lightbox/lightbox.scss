@@ -1,0 +1,122 @@
+/* Pictures look best on something neutral and dark, in any theme. */
+dialog {
+  --shade: color-mix(in srgb, var(--color-text) 12%, #000);
+  --on-shade: #fff;
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  padding: 0;
+  border: 0;
+  background: var(--shade);
+  color: var(--on-shade);
+  opacity: 0;
+  transition:
+    opacity var(--motion),
+    overlay var(--motion) allow-discrete,
+    display var(--motion) allow-discrete;
+
+  &[open] {
+    opacity: 1;
+  }
+
+  @starting-style {
+    &[open] {
+      opacity: 0;
+    }
+  }
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  block-size: 100%;
+}
+
+figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: calc(var(--space) * 3);
+  min-block-size: 0;
+  margin: 0;
+  padding: calc(var(--space) * 14) 0 calc(var(--space) * 6);
+  touch-action: pan-y pinch-zoom;
+}
+
+img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  user-select: none;
+  transition: opacity var(--motion);
+
+  &.loading {
+    opacity: 0.4;
+  }
+}
+
+figcaption {
+  max-inline-size: 60ch;
+  margin-inline: auto;
+  padding-inline: calc(var(--space) * 4);
+  text-align: center;
+}
+
+.count {
+  position: absolute;
+  inset-block-start: calc(var(--space) * 5);
+  inset-inline-start: calc(var(--space) * 5);
+  margin: 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--shade) 60%, transparent);
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--motion),
+    opacity var(--motion);
+
+  &:hover {
+    background: color-mix(in srgb, var(--shade), var(--on-shade) 20%);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--on-shade);
+    outline-offset: -4px;
+  }
+
+  &[aria-disabled='true'] {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+/* The keys and swipes go by where things are on the screen, so these do too. */
+.previous,
+.next {
+  inset-block-start: calc(50% - 24px);
+}
+
+.previous {
+  left: calc(var(--space) * 2);
+}
+
+.next {
+  right: calc(var(--space) * 2);
+}
+
+.close {
+  inset-block-start: calc(var(--space) * 2);
+  inset-inline-end: calc(var(--space) * 2);
+}

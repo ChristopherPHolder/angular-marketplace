@@ -1,0 +1,17 @@
+<dialog
+  [dsModal]="open()"
+  [class]="side()"
+  [style.--width]="width()"
+  [attr.aria-labelledby]="headingId"
+  (dismissed)="open.set(false)"
+>
+  <div class="panel">
+    <h2 [id]="headingId">{{ heading() }}</h2>
+    <div class="content"><ng-content /></div>
+    <div class="actions"><ng-content select="[slot=actions]" /></div>
+    <!-- Last, so the content gets the focus when it opens. -->
+    <button type="button" class="close" (click)="open.set(false)">
+      <ds-icon name="close" [label]="closeLabel()" />
+    </button>
+  </div>
+</dialog>
