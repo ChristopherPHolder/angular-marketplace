@@ -3,7 +3,7 @@ import { Component, input, linkedSignal, signal } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
-import { DEFAULTS, readOptions } from '../form-with-preview-options';
+import { FORM_WITH_PREVIEW_OPTIONS } from '../form-with-preview-options';
 
 /**
  * The form on one side, and on the other a device that shows every change as
@@ -21,7 +21,9 @@ import { DEFAULTS, readOptions } from '../form-with-preview-options';
 })
 export class FormWithPreview {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(FORM_WITH_PREVIEW_OPTIONS.standard, {
+    transform: FORM_WITH_PREVIEW_OPTIONS.read,
+  });
 
   protected readonly previewing = signal(false);
   protected readonly device = linkedSignal(() => this.options().previewAs);
