@@ -1644,6 +1644,24 @@
       "@marketplace/sources/made-up/world": [
         "./libs/sources/made-up/world/src/index.ts"
       ],
+      "@marketplace/sources/partner-marketplace/category": [
+        "./libs/sources/partner-marketplace/category/src/index.ts"
+      ],
+      "@marketplace/sources/partner-marketplace/connection": [
+        "./libs/sources/partner-marketplace/connection/src/index.ts"
+      ],
+      "@marketplace/sources/partner-marketplace/conversation": [
+        "./libs/sources/partner-marketplace/conversation/src/index.ts"
+      ],
+      "@marketplace/sources/partner-marketplace/listing": [
+        "./libs/sources/partner-marketplace/listing/src/index.ts"
+      ],
+      "@marketplace/sources/partner-marketplace/offer": [
+        "./libs/sources/partner-marketplace/offer/src/index.ts"
+      ],
+      "@marketplace/sources/partner-marketplace/seller": [
+        "./libs/sources/partner-marketplace/seller/src/index.ts"
+      ],
       "@marketplace/sources/payment-provider/claim": [
         "./libs/sources/payment-provider/claim/src/index.ts"
       ],
