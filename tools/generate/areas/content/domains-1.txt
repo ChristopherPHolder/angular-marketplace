@@ -258,7 +258,7 @@ insights home | How your shop did, and what changed most.
 # insights/visibility | metric | | How often listings are seen.
 visibility | How often your listings turn up, and where.
   * To be seen more: Fill in every detail buyers filter by. A listing without a size is left out of every search for a size.
-listing visibility | Where this one turns up.
+listing visibility @listing | Where this one turns up.
 # insights/search-terms | metric | | What people typed before they came.
 search terms | What people typed before they found you.
 search term | How you do for this one.

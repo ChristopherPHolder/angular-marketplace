@@ -598,19 +598,26 @@ export function planLibraries() {
         (domain.shows ?? []).flatMap((name) =>
           libraries.map((library) => `${area.name}/${name}/${library}`),
         );
-      const pages = domain.pages.map((page) => at(`feature-${slug(page)}`));
       const kinds = new Map(
         domain.pages.map((page) => [
           at(`feature-${slug(page)}`),
           kindOfPage(page, `${area.name}/${domain.name}`),
         ]),
       );
+      // Reports share one page. What is different about each stands next to its route.
+      const reports = [...kinds.values()].filter(isReport);
+      const pages = [...kinds.keys()].filter(
+        (page) => !isReport(kinds.get(page)),
+      );
 
-      if (pages.length) {
+      if (kinds.size) {
         const guarded =
           accessTo(area, domain) !== 'anyone' || domain.signedInPages;
         add(at('feature-shell'), 'area', 'shell', [
           ...pages,
+          ...(reports.length
+            ? [core('reporting', 'feature'), core('reporting', 'util')]
+            : []),
           core('layout', 'data-access'),
           ...(isAlwaysOn(area, domain) ? [] : [core('modules', 'data-access')]),
           ...(guarded
@@ -830,7 +837,7 @@ export function planLibraries() {
         core('configuration', 'testing'),
         core('configuration', 'util'),
         core('session', 'testing'),
-        ...(pages.length
+        ...(kinds.size
           ? [
               core('layout', 'util'),
               core('tracking', 'testing'),
@@ -855,13 +862,21 @@ const KINDS = JSON.parse(
 
 /**
  * What a page is: a `list`, a `form`, the `detail` of one thing with its id in
- * the address, or an `overview`, which needs no id.
+ * the address, or an `overview`, which needs no id. A `report` is about
+ * everything, and a `report of one` about one thing.
  *
  * @param domain with its area, such as `orders/returns`
  */
 export function kindOfPage(page, domain) {
   return KINDS[`${domain}/${slug(page)}`];
 }
+
+/** A few numbers over time. They all are `core/reporting/feature` with a description. */
+export const isReport = (kind) => /^report/.test(kind);
+
+/** Whether the address ends with the id of what the page is about. */
+export const needsAnId = (kind) =>
+  kind === 'detail' || kind === 'report of one';
 
 /** Who can open a domain's pages: its own setting, or its area's. */
 export function accessTo(area, domain) {

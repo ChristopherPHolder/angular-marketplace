@@ -5,6 +5,7 @@ import {
   isAlwaysOn,
   kindOfPage,
   map,
+  needsAnId,
 } from '../../map/libraries.mjs';
 import { entityOf } from './about.mjs';
 import { pascal, slug } from '../names.mjs';
@@ -122,7 +123,7 @@ function pageOf(path, page, content) {
     );
   const kind = kindOfPage(page, path);
   const isFirst = content.pages.keys().next().value === slug(page);
-  const needsId = kind === 'detail' || told.does === 'change';
+  const needsId = needsAnId(kind) || told.does === 'change';
   const at = isFirst ? path : `${path}/${slug(page)}`;
   return {
     ...told,

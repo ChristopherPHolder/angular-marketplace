@@ -1,10 +1,17 @@
 /** `<area>/<domain>/feature-shell`: the addresses of a domain. */
+import { isReport } from '../../map/libraries.mjs';
 import { permissionFor } from '../names.mjs';
 import { importPathOf } from '../../libraries/config-files.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
 import { tag } from './page-list.mjs';
 import { titleOf } from './pages.mjs';
+
+/**
+ * What makes a report different is written by hand, in `reports.ts` next to the
+ * routes. A shell with reports is `handwritten` from then on.
+ */
+const descriptionOf = ({ slug }) => slug.replaceAll('-', '_').toUpperCase();
 
 export function shellFiles(at) {
   const domain = domainOf(at.domain);
@@ -32,11 +39,26 @@ export function shellFiles(at) {
     access === 'anyone' && needsSignIn(page) ? ['signedInGuard'] : [];
   const routeOf = (page) => `{
         path: '${addressOf(page)}',${addressOf(page) ? '' : "\n        pathMatch: 'full',"}
-        title: ${JSON.stringify(titleOf(page))},${own(page).length ? `\n        canMatch: [${own(page).join(', ')}],` : ''}
-        resolve: { page: pageLayout('${page.configName}') },
-        loadComponent: async () => (await import('${importPathOf(`${path}/feature-${page.slug}`)}')).${page.className},
+        title: ${isReport(page.kind) ? `${descriptionOf(page)}.title` : JSON.stringify(titleOf(page))},${own(page).length ? `\n        canMatch: [${own(page).join(', ')}],` : ''}
+${
+  isReport(page.kind)
+    ? `        data: { report: ${descriptionOf(page)} },
+`
+    : ''
+}        resolve: { page: pageLayout('${page.configName}') },
+        loadComponent: async () => ${
+          isReport(page.kind)
+            ? `(await import('@marketplace/core/reporting/feature')).ReportPage`
+            : `(await import('${importPathOf(`${path}/feature-${page.slug}`)}')).${page.className}`
+        },
       }`;
-  const code = `/**
+  const reports = pages.filter(({ kind }) => isReport(kind)).map(descriptionOf);
+  const code = `${
+    reports.length
+      ? `import { ${reports.join(', ')} } from './reports';
+`
+      : ''
+  }/**
  * ${domain.purpose}
  *${
    [
@@ -76,7 +98,7 @@ export const routes: Routes = [
   const tests = [
     `it('has a page behind every address', async () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
-      ${pages.map((page) => `'${addressOf(page)}': '${tag({ domain, name: page.className })}'`).join(',\n      ')},
+      ${pages.map((page) => `'${addressOf(page)}': '${isReport(page.kind) ? 'core-report-page' : tag({ domain, name: page.className })}'`).join(',\n      ')},
     });
   });`,
     protectedAddress &&
