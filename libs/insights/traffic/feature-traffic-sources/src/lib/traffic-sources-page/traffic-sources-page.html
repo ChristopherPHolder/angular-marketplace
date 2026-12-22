@@ -1,0 +1,55 @@
+<core-page-layout page="insights/traffic/traffic-sources">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Traffic sources"
+      intro="Where your visitors come from."
+    />
+    @if (kept.hasValue()) {
+      <insights-traffic-sources-page-toolbar
+        [(words)]="words"
+        [count]="shown().length"
+      />
+      @if (keeping.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (shown().length) {
+        <insights-traffic-sources-page-table
+          [rows]="shown()"
+          [canEdit]="canManage()"
+          (removed)="remove($event)"
+        />
+      } @else {
+        <core-list-empty
+          icon="list"
+          heading="Nothing here yet"
+          hint="Where your visitors come from."
+          [isNarrowed]="words() !== ''"
+          (cleared)="words.set('')"
+        />
+      }
+      @if (lastRemoved(); as row) {
+        <p class="undo" role="status">
+          {{ '“{name}” is gone.' | text: { name: row.source } }}
+          <button
+            type="button"
+            dsButton
+            size="small"
+            variant="ghost"
+            (click)="bringBack()"
+          >
+            {{ 'Bring it back' | text }}
+          </button>
+        </p>
+      }
+    } @else if (kept.error()) {
+      <core-error-message
+        message="We couldn’t load this list"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-skeleton-group [label]="'Loading' | text">
+        <ds-skeleton shape="block" height="12rem" />
+      </ds-skeleton-group>
+    }
+  </ng-template>
+</core-page-layout>
