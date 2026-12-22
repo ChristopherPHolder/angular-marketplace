@@ -1,0 +1,29 @@
+<ds-segmented-control
+  size="small"
+  [label]="'Page to look at' | text"
+  [(value)]="chosen"
+>
+  @for (page of pages(); track page.label) {
+    <ds-segmented-option [value]="page.label">{{
+      page.label | text
+    }}</ds-segmented-option>
+  }
+</ds-segmented-control>
+<div>
+  <figure>
+    <figcaption>{{ beforeLabel() | text }}</figcaption>
+    <studio-live-preview
+      [market]="market()"
+      [path]="path()"
+      [changes]="before()"
+    />
+  </figure>
+  <figure>
+    <figcaption>{{ afterLabel() | text }}</figcaption>
+    <studio-live-preview
+      [market]="market()"
+      [path]="path()"
+      [changes]="after()"
+    />
+  </figure>
+</div>
