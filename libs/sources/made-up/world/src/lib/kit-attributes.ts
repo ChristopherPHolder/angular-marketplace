@@ -547,7 +547,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       },
       { name: 'approved-for-the-road', example: true, others: [false] },
       { name: 'special-tools-needed', example: false, others: [true] },
-      { name: 'deposit-for-the-old-part', example: 45, others: [0, 120] },
+      {
+        name: 'deposit-for-the-old-part',
+        example: { amount: 45, currency: 'EUR' },
+        others: [
+          { amount: 0, currency: 'EUR' },
+          { amount: 120, currency: 'EUR' },
+        ],
+      },
       { name: 'fitting-time', example: 50, others: [20, 180] },
       { name: 'taken-from-a-car-with', example: 61000, others: [118000] },
       {
@@ -602,7 +609,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         others: ['Gas', 'District heating', 'Oil', 'Wood'],
       },
       { name: 'energy-use-a-year', example: 78, others: [142, 210, 38] },
-      { name: 'monthly-charges', example: 285, others: [190, 420] },
+      {
+        name: 'monthly-charges',
+        example: { amount: 285, currency: 'EUR' },
+        others: [
+          { amount: 190, currency: 'EUR' },
+          { amount: 420, currency: 'EUR' },
+        ],
+      },
       {
         name: 'free-from',
         example: '2026-06-01',
@@ -659,7 +673,16 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           '2026-03-19 | 17:30; 18:00',
         ],
       },
-      { name: 'usual-price-per-m', example: 3700 },
+      { name: 'usual-price-per-m', example: { amount: 3700, currency: 'EUR' } },
+      {
+        name: 'tour-stops',
+        example: [
+          'drawn:house:30:0 | You come in through the hall',
+          'drawn:chair:30:0 | The living room, looking south',
+          'drawn:plate:30:0 | The kitchen, with room for six',
+          'drawn:plant:110:0 | Out onto the terrace',
+        ],
+      },
       {
         name: 'schools',
         example: [
@@ -684,9 +707,30 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       { name: 'kind', example: 'Flat', others: ['House', 'Room', 'Studio'] },
       { name: 'rooms', example: 3, others: [2, 4, 1] },
       { name: 'floor-area', example: 74, others: [52, 96, 28] },
-      { name: 'rent-without-charges', example: 940, others: [720, 1380] },
-      { name: 'charges', example: 185, others: [140, 240] },
-      { name: 'deposit', example: 2820, others: [2160, 4140] },
+      {
+        name: 'rent-without-charges',
+        example: { amount: 940, currency: 'EUR' },
+        others: [
+          { amount: 720, currency: 'EUR' },
+          { amount: 1380, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'charges',
+        example: { amount: 185, currency: 'EUR' },
+        others: [
+          { amount: 140, currency: 'EUR' },
+          { amount: 240, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'deposit',
+        example: { amount: 2820, currency: 'EUR' },
+        others: [
+          { amount: 2160, currency: 'EUR' },
+          { amount: 4140, currency: 'EUR' },
+        ],
+      },
       {
         name: 'free-from',
         example: '2026-05-01',
@@ -755,8 +799,22 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       },
       { name: 'floor-area', example: 640, others: [180, 2400] },
       { name: 'split-into-units-from', example: 120, others: [60, 800] },
-      { name: 'rent-for-a-square-metre', example: 14.5, others: [28, 6.2] },
-      { name: 'rent-a-year', example: 111000, others: [60500, 178000] },
+      {
+        name: 'rent-for-a-square-metre',
+        example: { amount: 14.5, currency: 'EUR' },
+        others: [
+          { amount: 28, currency: 'EUR' },
+          { amount: 6.2, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'rent-a-year',
+        example: { amount: 111000, currency: 'EUR' },
+        others: [
+          { amount: 60500, currency: 'EUR' },
+          { amount: 178000, currency: 'EUR' },
+        ],
+      },
       { name: 'ceiling-height', example: 3.2, others: [2.8, 8.4] },
       { name: 'floor-load', example: 500, others: [350, 5000] },
       { name: 'loading-docks', example: 0, others: [1, 4] },
@@ -892,7 +950,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       { name: 'shortest-stay', example: 3, others: [2, 7] },
       { name: 'arrival-from', example: '16:00', others: ['15:00'] },
       { name: 'departure-until', example: '10:00', others: ['11:00'] },
-      { name: 'cleaning', example: 85, others: [45, 140] },
+      {
+        name: 'cleaning',
+        example: { amount: 85, currency: 'EUR' },
+        others: [
+          { amount: 45, currency: 'EUR' },
+          { amount: 140, currency: 'EUR' },
+        ],
+      },
       {
         name: 'dogs',
         example: 'Welcome',
@@ -1297,6 +1362,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           'Mornings only | Sun protection | Always last, also in winter.',
         ],
       },
+      {
+        name: 'results',
+        example: [
+          'drawn:person:15:0 | Before, on a Monday morning',
+          'drawn:person:35:0 | After four weeks, in the same light',
+          'drawn:bottle:320:0 | What was left in the bottle by then',
+        ],
+      },
     ],
     electronics: [
       {
@@ -1414,6 +1487,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         example: [
           '352099001761481 | Not stolen, not locked, paid off.',
           '352099001761499 | The second number of the same phone.',
+        ],
+      },
+      {
+        name: 'phone-pictures',
+        example: [
+          'drawn:landscape:200:0 | The harbour at noon, not edited',
+          'drawn:paw:30:0 | A dog that didn’t sit still, at night mode',
+          'drawn:plate:15:0 | Lunch, from 10 cm away',
         ],
       },
     ],
@@ -1611,6 +1692,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         ],
       },
       {
+        name: 'sample-photos',
+        example: [
+          'drawn:landscape:215:0 | Hollowdale at six in the morning, f/8, 1/60 s',
+          'drawn:person:20:0 | Portrait at the window, f/1.8, 1/250 s',
+          'drawn:ring:45:0 | A ring from close up, f/11, on a tripod',
+        ],
+      },
+      {
         name: 'sensor-size',
         example: ['This one | 3.6 | 2.4', 'APS-C | 2.35 | 1.56'],
       },
@@ -1785,6 +1874,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         others: [
           { value: 210, unit: 'g' },
           { value: 1.9, unit: 'kg' },
+        ],
+      },
+      {
+        name: 'pages-shown',
+        example: [
+          'drawn:book:30:0 | The title page, with a stamp from 1974',
+          'drawn:book:30:1 | The first page of chapter one',
+          'drawn:landscape:40:0 | A map printed on both inner covers',
         ],
       },
       {
@@ -2104,6 +2201,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       { name: 'can-be-washed', example: false, others: [true] },
       { name: 'frame-included', example: true, others: [false] },
       {
+        name: 'room-pictures',
+        example: [
+          'drawn:chair:28:0 | Above a sofa in a flat in Lindenau',
+          'drawn:lamp:40:0 | In a narrow hall, with a lamp above it',
+          'drawn:frame:200:0 | Leaning on a chest of drawers',
+        ],
+      },
+      {
         name: 'colour-matches',
         example: [
           'White and cream walls | 95 | It brings warmth into the room',
@@ -2252,7 +2357,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         example: 'Used',
         others: ['New', 'Like new', 'For repair'],
       },
-      { name: 'for-hire-a-day', example: 14, others: [28, 0] },
+      {
+        name: 'for-hire-a-day',
+        example: { amount: 14, currency: 'EUR' },
+        others: [
+          { amount: 28, currency: 'EUR' },
+          { amount: 0, currency: 'EUR' },
+        ],
+      },
       {
         name: 'same-battery',
         example: [
@@ -2377,7 +2489,10 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           '2026-03-12 | 18:00; 20:00',
         ],
       },
-      { name: 'usual-price-per-kilogram', example: 10 },
+      {
+        name: 'usual-price-per-kilogram',
+        example: { amount: 10, currency: 'EUR' },
+      },
     ],
     wine: [
       {
@@ -2484,7 +2599,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           'Café',
         ],
       },
-      { name: 'main-course-from', example: 14, others: [9, 28] },
+      {
+        name: 'main-course-from',
+        example: { amount: 14, currency: 'EUR' },
+        others: [
+          { amount: 9, currency: 'EUR' },
+          { amount: 28, currency: 'EUR' },
+        ],
+      },
       { name: 'seats', example: 48, others: [16, 120] },
       { name: 'outside', example: 'Terrace', others: ['Garden', 'None'] },
       {
@@ -2494,7 +2616,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       },
       { name: 'brings-food-home', example: true, others: [false] },
       { name: 'minutes-to-the-door', example: 35, others: [25, 55] },
-      { name: 'smallest-order', example: 15, others: [10, 30] },
+      {
+        name: 'smallest-order',
+        example: { amount: 15, currency: 'EUR' },
+        others: [
+          { amount: 10, currency: 'EUR' },
+          { amount: 30, currency: 'EUR' },
+        ],
+      },
       { name: 'takes-reservations', example: true, others: [false] },
       { name: 'step-free', example: true, others: [false] },
       { name: 'children-s-menu', example: true, others: [false] },
@@ -3090,6 +3219,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           '5, The Return | no | Easy to find',
         ],
       },
+      {
+        name: 'close-ups',
+        example: [
+          'drawn:frame:210:0 | The front, in daylight',
+          'drawn:frame:210:1 | The back, without marks',
+          'drawn:frame:210:2 | The upper left corner, ten times larger',
+        ],
+      },
     ],
     coins: [
       {
@@ -3227,7 +3364,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         others: ['Standing'],
       },
       { name: 'tickets', example: 2, others: [1, 4] },
-      { name: 'price-printed-on-it', example: 68, others: [24, 115] },
+      {
+        name: 'price-printed-on-it',
+        example: { amount: 68, currency: 'EUR' },
+        others: [
+          { amount: 24, currency: 'EUR' },
+          { amount: 115, currency: 'EUR' },
+        ],
+      },
       {
         name: 'comes-as',
         example: 'On the phone',
@@ -3244,6 +3388,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           'Block C | 26 | 9 | 10 | 11 | From 92, 14 seats left. Your seats are here',
           'Balcony | 4 | 22 | 32 | 6 | From 48, 60 seats left',
           'Standing | 4 | 29 | 32 | 5 | 35, as long as there is room',
+        ],
+      },
+      {
+        name: 'seat-views',
+        example: [
+          'drawn:person:260:0 | The stage, from row 8',
+          'drawn:screen:260:0 | The screen on the left',
+          'drawn:person:260:1 | Standing up, everybody in front stands, too',
         ],
       },
       {
@@ -3518,7 +3670,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         example: 'Permanent',
         others: ['For a year', 'Internship', 'By the hour'],
       },
-      { name: 'pay-a-month', example: 3400, others: [2600, 5200] },
+      {
+        name: 'pay-a-month',
+        example: { amount: 3400, currency: 'EUR' },
+        others: [
+          { amount: 2600, currency: 'EUR' },
+          { amount: 5200, currency: 'EUR' },
+        ],
+      },
       {
         name: 'place',
         example: 'Westbrook',
@@ -3586,8 +3745,22 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           'Illustrator',
         ],
       },
-      { name: 'price-for-an-hour', example: 85, others: [45, 140] },
-      { name: 'price-for-a-day', example: 640, others: [340, 1050] },
+      {
+        name: 'price-for-an-hour',
+        example: { amount: 85, currency: 'EUR' },
+        others: [
+          { amount: 45, currency: 'EUR' },
+          { amount: 140, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'price-for-a-day',
+        example: { amount: 640, currency: 'EUR' },
+        others: [
+          { amount: 340, currency: 'EUR' },
+          { amount: 1050, currency: 'EUR' },
+        ],
+      },
       {
         name: 'works-from',
         example: 'From home',
@@ -3609,6 +3782,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         others: [['Notebook', 'Recorder']],
       },
       { name: 'rounds-of-changes', example: 2, others: [1, 3] },
+      {
+        name: 'portfolio',
+        example: [
+          'drawn:book:300:0 | A cookbook for a harbour kitchen, 140 pages',
+          'drawn:bottle:90:0 | Labels for four juices',
+          'drawn:screen:210:0 | A timetable people understand',
+        ],
+      },
       {
         name: 'packages',
         example: [
@@ -3645,8 +3826,22 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           'Mover',
         ],
       },
-      { name: 'price-for-an-hour', example: 58, others: [24, 95] },
-      { name: 'way-there', example: 25, others: [0, 45] },
+      {
+        name: 'price-for-an-hour',
+        example: { amount: 58, currency: 'EUR' },
+        others: [
+          { amount: 24, currency: 'EUR' },
+          { amount: 95, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'way-there',
+        example: { amount: 25, currency: 'EUR' },
+        others: [
+          { amount: 0, currency: 'EUR' },
+          { amount: 45, currency: 'EUR' },
+        ],
+      },
       { name: 'comes-within', example: 3, others: [0, 14] },
       { name: 'works-up-to', example: 30, others: [12, 80] },
       {
@@ -3657,7 +3852,11 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       { name: 'people-who-come', example: 2, others: [1, 5] },
       { name: 'years-doing-this', example: 14, others: [3, 41] },
       { name: 'guarantee', example: 5, others: [2, 1] },
-      { name: 'insured-up-to', example: 3000000, others: [1000000] },
+      {
+        name: 'insured-up-to',
+        example: { amount: 3000000, currency: 'EUR' },
+        others: [{ amount: 1000000, currency: 'EUR' }],
+      },
       { name: 'bring-their-own-material', example: true, others: [false] },
       {
         name: 'service-area',
@@ -3672,6 +3871,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         example: [
           'Master of the trade | May work on gas and water, and train others | Chamber of Trades, Westbrook | 2026-01-12',
           'Liability insurance | Pays if a pipe bursts, up to 3 million | Harbour Mutual | 2026-01-02',
+        ],
+      },
+      {
+        name: 'work-examples',
+        example: [
+          'drawn:house:30:0 | A bathroom of 1974, before',
+          'drawn:house:200:0 | The same bathroom, eleven days later',
+          'drawn:tool:200:0 | New pipes, before the wall was closed',
         ],
       },
       {
@@ -3702,7 +3909,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       },
       { name: 'next-appointment-in', example: 4, others: [1, 38] },
       { name: 'an-appointment-takes', example: 30, others: [50, 15] },
-      { name: 'price-without-insurance', example: 75, others: [120, 40] },
+      {
+        name: 'price-without-insurance',
+        example: { amount: 75, currency: 'EUR' },
+        others: [
+          { amount: 120, currency: 'EUR' },
+          { amount: 40, currency: 'EUR' },
+        ],
+      },
       {
         name: 'insurance',
         example: 'Public and private',
@@ -3844,7 +4058,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         others: ['Boho', 'Country', 'Modern', 'By the sea'],
       },
       { name: 'guests-up-to', example: 120, others: [40, 300] },
-      { name: 'price-for-a-guest', example: 95, others: [60, 180] },
+      {
+        name: 'price-for-a-guest',
+        example: { amount: 95, currency: 'EUR' },
+        others: [
+          { amount: 60, currency: 'EUR' },
+          { amount: 180, currency: 'EUR' },
+        ],
+      },
       {
         name: 'free-on-saturdays',
         example: 'A few left',
@@ -3856,6 +4077,15 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       { name: 'music-until', example: '03:00', others: ['23:00'] },
       { name: 'own-caterer-allowed', example: false, others: [true] },
       { name: 'deposit', example: 30, others: [20] },
+      {
+        name: 'mood-board',
+        example: [
+          'drawn:plate:20:0 | A long table under the trees',
+          'drawn:plant:110:0 | Eucalyptus and peach roses',
+          'drawn:ring:45:0 | Rings on a book of poems',
+          'drawn:landscape:200:0 | The last light over the bay',
+        ],
+      },
       {
         name: 'free-days',
         example: [
@@ -3872,9 +4102,30 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         example: 'Mini digger',
         others: ['Lift', 'Generator', 'Van', 'Tent', 'Sound system', 'Drill'],
       },
-      { name: 'price-for-a-day', example: 95, others: [24, 380] },
-      { name: 'price-for-a-week', example: 420, others: [90, 1650] },
-      { name: 'deposit', example: 300, others: [50, 1500] },
+      {
+        name: 'price-for-a-day',
+        example: { amount: 95, currency: 'EUR' },
+        others: [
+          { amount: 24, currency: 'EUR' },
+          { amount: 380, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'price-for-a-week',
+        example: { amount: 420, currency: 'EUR' },
+        others: [
+          { amount: 90, currency: 'EUR' },
+          { amount: 1650, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'deposit',
+        example: { amount: 300, currency: 'EUR' },
+        others: [
+          { amount: 50, currency: 'EUR' },
+          { amount: 1500, currency: 'EUR' },
+        ],
+      },
       {
         name: 'weight',
         example: { value: 1.8, unit: 't' },
@@ -3954,7 +4205,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       { name: 'pieces-in-a-box', example: 24, others: [12, 500] },
       { name: 'boxes-on-a-pallet', example: 60, others: [40] },
       { name: 'ready-in', example: 14, others: [3, 45] },
-      { name: 'price-from-a-hundred', example: 3.6, others: [0.4, 18] },
+      {
+        name: 'price-from-a-hundred',
+        example: { amount: 3.6, currency: 'EUR' },
+        others: [
+          { amount: 0.4, currency: 'EUR' },
+          { amount: 18, currency: 'EUR' },
+        ],
+      },
       { name: 'own-label-possible', example: true, others: [false] },
       { name: 'comes-from', example: 'ES', others: ['DE', 'PT'] },
       { name: 'best-before-from-delivery', example: 9, others: [24] },
@@ -4085,7 +4343,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       },
       { name: 'power', example: 9.8, others: [5, 11] },
       { name: 'makes-a-year', example: 9400, others: [0, 4800] },
-      { name: 'price-for-a-kwh', example: 0.31, others: [0.27, 0.38] },
+      {
+        name: 'price-for-a-kwh',
+        example: { amount: 0.31, currency: 'EUR' },
+        others: [
+          { amount: 0.27, currency: 'EUR' },
+          { amount: 0.38, currency: 'EUR' },
+        ],
+      },
       { name: 'guarantee', example: 25, others: [10, 2] },
       { name: 'installed-within', example: 8, others: [2, 16] },
       { name: 'contract-runs', example: 12, others: [24, 1] },
@@ -4140,8 +4405,22 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         example: 'Port Alder',
         others: ['Hollowdale and around'],
       },
-      { name: 'goal', example: 12000, others: [900, 250000] },
-      { name: 'reached-so-far', example: 7850, others: [120, 96000] },
+      {
+        name: 'goal',
+        example: { amount: 12000, currency: 'EUR' },
+        others: [
+          { amount: 900, currency: 'EUR' },
+          { amount: 250000, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'reached-so-far',
+        example: { amount: 7850, currency: 'EUR' },
+        others: [
+          { amount: 120, currency: 'EUR' },
+          { amount: 96000, currency: 'EUR' },
+        ],
+      },
       { name: 'runs-until', example: '2026-05-31', others: ['2026-12-31'] },
       { name: 'goes-into-the-project', example: 91, others: [84, 97] },
       { name: 'meals-made-possible', example: 18400, others: [600] },
@@ -4215,7 +4494,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         example: 'Not used',
         others: ['Too small', 'Moving', 'Got a new one'],
       },
-      { name: 'original-price', example: 180, others: [45, 1200] },
+      {
+        name: 'original-price',
+        example: { amount: 180, currency: 'EUR' },
+        others: [
+          { amount: 45, currency: 'EUR' },
+          { amount: 1200, currency: 'EUR' },
+        ],
+      },
       {
         name: 'flaws',
         example: 'Small marks',
@@ -4227,6 +4513,13 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       { name: 'bill-is-there', example: true, others: [false] },
       { name: 'carbon-saved', example: 32, others: [4, 210] },
       { name: 'pick-up-only', example: false, others: [true] },
+      {
+        name: 'wear-pictures',
+        example: [
+          'drawn:shirt:28:1 | A pulled thread on the left cuff',
+          'drawn:shirt:28:2 | A button that was sewn on again',
+        ],
+      },
       {
         name: 'why-it-goes',
         example: [
@@ -4249,10 +4542,31 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         ],
       },
       { name: 'founded-in', example: 2008, others: [1964, 2021] },
-      { name: 'turnover-a-year', example: 480000, others: [95000, 3200000] },
-      { name: 'profit-a-year', example: 72000, others: [18000, 410000] },
+      {
+        name: 'turnover-a-year',
+        example: { amount: 480000, currency: 'EUR' },
+        others: [
+          { amount: 95000, currency: 'EUR' },
+          { amount: 3200000, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'profit-a-year',
+        example: { amount: 72000, currency: 'EUR' },
+        others: [
+          { amount: 18000, currency: 'EUR' },
+          { amount: 410000, currency: 'EUR' },
+        ],
+      },
       { name: 'people', example: 9, others: [1, 48] },
-      { name: 'rent-a-month', example: 3200, others: [0, 14000] },
+      {
+        name: 'rent-a-month',
+        example: { amount: 3200, currency: 'EUR' },
+        others: [
+          { amount: 0, currency: 'EUR' },
+          { amount: 14000, currency: 'EUR' },
+        ],
+      },
       {
         name: 'contract-for-the-rooms-until',
         example: '2031-12-31',
@@ -4303,10 +4617,31 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         others: ['Blog', 'App', 'Community', 'Service', 'Only the name'],
       },
       { name: 'online-since', example: 2017, others: [2022, 2010] },
-      { name: 'profit-a-month', example: 2400, others: [350, 11800] },
-      { name: 'income-a-month', example: 4100, others: [520, 23500] },
+      {
+        name: 'profit-a-month',
+        example: { amount: 2400, currency: 'EUR' },
+        others: [
+          { amount: 350, currency: 'EUR' },
+          { amount: 11800, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'income-a-month',
+        example: { amount: 4100, currency: 'EUR' },
+        others: [
+          { amount: 520, currency: 'EUR' },
+          { amount: 23500, currency: 'EUR' },
+        ],
+      },
       { name: 'visitors-a-month', example: 48200, others: [6100, 310000] },
-      { name: 'costs-a-month', example: 310, others: [45, 5400] },
+      {
+        name: 'costs-a-month',
+        example: { amount: 310, currency: 'EUR' },
+        others: [
+          { amount: 45, currency: 'EUR' },
+          { amount: 5400, currency: 'EUR' },
+        ],
+      },
       { name: 'hours-of-work-a-week', example: 6, others: [2, 35] },
       { name: 'newsletter-readers', example: 8900, others: [0, 41000] },
       {
@@ -4390,6 +4725,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           'PNG without background',
           'PSD with layers',
           'EPS',
+        ],
+      },
+      {
+        name: 'previews',
+        example: [
+          'drawn:frame:200:0 | The poster, portrait, with a watermark',
+          'drawn:frame:200:1 | The same poster, landscape',
+          'drawn:screen:260:0 | All 24 icons on one sheet',
         ],
       },
       {
@@ -4525,7 +4868,11 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       },
       { name: 'can-be-printed', example: true, others: [false] },
       { name: 'condition', example: 'New', others: ['Hardly used', 'Used'] },
-      { name: 'price-for-ten', example: 22, others: [14] },
+      {
+        name: 'price-for-ten',
+        example: { amount: 22, currency: 'EUR' },
+        others: [{ amount: 14, currency: 'EUR' }],
+      },
       {
         name: 'sport-sizes',
         example: [
@@ -4668,6 +5015,22 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       { name: 'metres-in-one', example: 220, others: [100, 400] },
       { name: 'washed-at', example: 30, others: [40] },
       {
+        name: 'made-of-it',
+        example: [
+          'drawn:shirt:120:0 | A jumper with a round yoke, four balls',
+          'drawn:shoe:120:0 | Thick socks for boots, one ball',
+          'drawn:bag:120:0 | A net for the market, two balls',
+        ],
+      },
+      {
+        name: 'pattern-pages',
+        example: [
+          'drawn:frame:40:0 | The finished piece',
+          'drawn:frame:40:1 | The chart, 24 stitches wide',
+          'drawn:frame:40:2 | The first ten rows in words',
+        ],
+      },
+      {
         name: 'similar-colours',
         example: [
           'Lichen, 4112 | A little greyer | yes',
@@ -4730,7 +5093,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         others: ['Prepaid', 'Data only', 'For children', 'For companies'],
       },
       { name: 'data', example: 20, others: [5, 100] },
-      { name: 'price-a-month', example: 14.9, others: [4.9, 39.9] },
+      {
+        name: 'price-a-month',
+        example: { amount: 14.9, currency: 'EUR' },
+        others: [
+          { amount: 4.9, currency: 'EUR' },
+          { amount: 39.9, currency: 'EUR' },
+        ],
+      },
       { name: 'speed', example: 150, others: [50, 500] },
       {
         name: 'minutes-and-texts',
@@ -4746,7 +5116,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         others: ['Whole world', 'Costs extra'],
       },
       { name: 'keep-your-number', example: true, others: [false] },
-      { name: 'one-off-fee', example: 0, others: [9.9, 39] },
+      {
+        name: 'one-off-fee',
+        example: { amount: 0, currency: 'EUR' },
+        others: [
+          { amount: 9.9, currency: 'EUR' },
+          { amount: 39, currency: 'EUR' },
+        ],
+      },
       { name: 'slower-after-the-data', example: 64, others: [128] },
       {
         name: 'coverage',
@@ -4959,7 +5336,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       },
       { name: 'article-number', example: 'OF-20118', others: ['OF-7741'] },
       { name: 'in-a-pack', example: 500, others: [12, 1] },
-      { name: 'price-of-a-piece', example: 0.01, others: [0.85, 24] },
+      {
+        name: 'price-of-a-piece',
+        example: { amount: 0.01, currency: 'EUR' },
+        others: [
+          { amount: 0.85, currency: 'EUR' },
+          { amount: 24, currency: 'EUR' },
+        ],
+      },
       { name: 'format', example: 'A4', others: ['A5', 'A3', 'Letter'] },
       { name: 'colour', example: 'White', others: ['Blue', 'Black'] },
       { name: 'recycled', example: true, others: [false] },
@@ -5006,7 +5390,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       },
       { name: 'for-how-many', example: 8, others: [1, 30] },
       { name: 'for-hire', example: true, others: [false] },
-      { name: 'price-for-a-day', example: 18, others: [5, 90] },
+      {
+        name: 'price-for-a-day',
+        example: { amount: 18, currency: 'EUR' },
+        others: [
+          { amount: 5, currency: 'EUR' },
+          { amount: 90, currency: 'EUR' },
+        ],
+      },
       { name: 'washed-after-every-party', example: true, others: [false] },
       { name: 'used-again', example: true, others: [false] },
       {
@@ -5112,14 +5503,25 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       },
       { name: 'people-on-stage', example: 4, others: [1, 9] },
       { name: 'plays-for-how-long', example: 120, others: [45, 300] },
-      { name: 'fee-from', example: 1400, others: [350, 6000] },
+      {
+        name: 'fee-from',
+        example: { amount: 1400, currency: 'EUR' },
+        others: [
+          { amount: 350, currency: 'EUR' },
+          { amount: 6000, currency: 'EUR' },
+        ],
+      },
       { name: 'lives-in', example: 'Westbrook', others: ['Rivermouth'] },
       { name: 'travels-up-to', example: 300, others: [50, 1000] },
       { name: 'languages', example: ['en', 'de'], others: [['es']] },
       { name: 'brings-own-sound', example: true, others: [false] },
       { name: 'room-needed-on-stage', example: '4 × 3 m', others: ['2 × 2 m'] },
       { name: 'shows-a-year', example: 60, others: [12, 140] },
-      { name: 'cost-of-a-kilometre', example: 0.6, others: [0.45] },
+      {
+        name: 'cost-of-a-kilometre',
+        example: { amount: 0.6, currency: 'EUR' },
+        others: [{ amount: 0.45, currency: 'EUR' }],
+      },
       {
         name: 'sample-set',
         example: [
@@ -5169,7 +5571,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           'Care home',
         ],
       },
-      { name: 'price-for-an-hour', example: 28, others: [19, 46] },
+      {
+        name: 'price-for-an-hour',
+        example: { amount: 28, currency: 'EUR' },
+        others: [
+          { amount: 19, currency: 'EUR' },
+          { amount: 46, currency: 'EUR' },
+        ],
+      },
       { name: 'hours-a-week', example: 12, others: [4, 40] },
       { name: 'paid-by-insurance', example: 'Partly', others: ['Fully', 'No'] },
       { name: 'languages', example: ['en', 'es'], others: [['de'], ['en']] },
@@ -5225,7 +5634,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
         example: 'Year 5 to 10',
         others: ['Primary school', 'Before the final exam', 'Adults'],
       },
-      { name: 'price-for-an-hour', example: 32, others: [18, 60] },
+      {
+        name: 'price-for-an-hour',
+        example: { amount: 32, currency: 'EUR' },
+        others: [
+          { amount: 18, currency: 'EUR' },
+          { amount: 60, currency: 'EUR' },
+        ],
+      },
       { name: 'a-lesson-takes', example: 60, others: [45, 90] },
       {
         name: 'where',
@@ -5273,6 +5689,14 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
           'Stopped early | 3',
         ],
       },
+      {
+        name: 'teaching-material',
+        example: [
+          'drawn:frame:20:0 | Fractions, explained with a pizza',
+          'drawn:book:200:0 | 40 exercises, from easy to nasty',
+          'drawn:book:40:0 | The notebook every student gets',
+        ],
+      },
     ],
     'translation-and-writing': [
       {
@@ -5282,8 +5706,22 @@ export const KIT_ATTRIBUTES: Readonly<Record<string, readonly KitAttribute[]>> =
       },
       { name: 'from', example: ['en'], others: [['de'], ['es']] },
       { name: 'into', example: ['de'], others: [['en'], ['es']] },
-      { name: 'price-for-a-word', example: 0.12, others: [0.08, 0.22] },
-      { name: 'smallest-order', example: 40, others: [25, 90] },
+      {
+        name: 'price-for-a-word',
+        example: { amount: 0.12, currency: 'EUR' },
+        others: [
+          { amount: 0.08, currency: 'EUR' },
+          { amount: 0.22, currency: 'EUR' },
+        ],
+      },
+      {
+        name: 'smallest-order',
+        example: { amount: 40, currency: 'EUR' },
+        others: [
+          { amount: 25, currency: 'EUR' },
+          { amount: 90, currency: 'EUR' },
+        ],
+      },
       { name: 'words-a-day', example: 2200, others: [5000, 1200] },
       { name: 'sworn', example: true, others: [false] },
       { name: 'mother-tongue', example: ['de'], others: [['en'], ['es']] },

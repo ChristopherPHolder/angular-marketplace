@@ -31,11 +31,15 @@ export function shownValue(
 export function exampleValue(
   { example, others = [] }: KitAttribute,
   which: number,
-  today: Date,
+  { currency, today }: { readonly currency: string; readonly today: Date },
 ): unknown {
   const all = [example, ...others];
-  return aroundToday(all[which % all.length], today);
+  const value = all[which % all.length];
+  return isMoney(value) ? { ...value, currency } : aroundToday(value, today);
 }
+
+const isMoney = (value: unknown): value is Money =>
+  typeof value === 'object' && value !== null && 'amount' in value;
 
 /**
  * The same example with other days: as far from today as they were when it was written.

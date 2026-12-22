@@ -39,8 +39,22 @@ describe(exampleValue, () => {
     const mileage = { name: 'mileage', example: 84_000, others: [31_500] };
 
     expect(
-      [0, 1, 2].map((which) => exampleValue(mileage, which, today)),
+      [0, 1, 2].map((which) =>
+        exampleValue(mileage, which, { currency: 'CHF', today }),
+      ),
     ).toEqual([84_000, 31_500, 84_000]);
+  });
+
+  it('writes amounts in the currency of the market', () => {
+    const deposit = {
+      name: 'deposit',
+      example: { amount: 300, currency: 'EUR' },
+    };
+
+    expect(exampleValue(deposit, 0, { currency: 'CHF', today })).toEqual({
+      amount: 300,
+      currency: 'CHF',
+    });
   });
 });
 

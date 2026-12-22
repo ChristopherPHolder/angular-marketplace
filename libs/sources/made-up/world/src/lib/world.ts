@@ -401,7 +401,10 @@ export function makeListings(
     const which = apart.between(0, 5);
     for (const attribute of kitAttributesOf(market, type)) {
       if (!apart.happens(0.08))
-        attributes[attribute.name] ??= exampleValue(attribute, which, now);
+        attributes[attribute.name] ??= exampleValue(attribute, which, {
+          currency: market.currency,
+          today: now,
+        });
     }
     for (const attribute of KIT_ATTRIBUTES['listing'] ?? []) {
       const value = shownValue(attribute, about, apart);
