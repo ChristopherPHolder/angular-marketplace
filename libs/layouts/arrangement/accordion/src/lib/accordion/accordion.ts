@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { LayoutItem, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { ACCORDION_DEFAULTS, readAccordionOptions } from '../accordion-options';
+import { ACCORDION_OPTIONS } from '../accordion-options';
 
 /**
  * Names that open what is below them, in one or two columns. In a narrow place the name
@@ -24,8 +24,8 @@ import { ACCORDION_DEFAULTS, readAccordionOptions } from '../accordion-options';
 })
 export class Accordion {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(ACCORDION_DEFAULTS, {
-    transform: readAccordionOptions,
+  readonly options = input(ACCORDION_OPTIONS.standard, {
+    transform: ACCORDION_OPTIONS.read,
   });
 
   private readonly injector = inject(Injector);
