@@ -8,12 +8,12 @@ export interface TabsOptions {
   readonly list: (typeof LISTS)[number];
 }
 
-export const TABS_DEFAULTS: TabsOptions = { first: 'main', list: 'top' };
+export const DEFAULTS: TabsOptions = { first: 'main', list: 'top' };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readTabsOptions({ first, list }: Options): TabsOptions {
+export function readOptions({ first, list }: Options): TabsOptions {
   return {
-    first: FIRSTS.find((known) => known === first) ?? TABS_DEFAULTS.first,
-    list: LISTS.find((known) => known === list) ?? TABS_DEFAULTS.list,
+    first: FIRSTS.find((known) => known === first) ?? DEFAULTS.first,
+    list: LISTS.find((known) => known === list) ?? DEFAULTS.list,
   };
 }

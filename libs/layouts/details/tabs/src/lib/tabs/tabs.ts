@@ -7,36 +7,37 @@ import {
   linkedSignal,
   viewChildren,
 } from '@angular/core';
-import { Options } from '@marketplace/core/configuration/util';
 import { LayoutSlots } from '@marketplace/core/layout/util';
-import { SwipeArea } from '@marketplace/core/motion/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { readTabsOptions } from '../tabs-options';
+import { SwipeArea } from '@marketplace/core/motion/ui';
+import { DEFAULTS, readOptions } from '../tabs-options';
 
 /** Two of these on one page, such as in the studio, need ids of their own. */
 let count = 0;
-
 const TABS = [
   { slot: 'main', label: 'Details' },
   { slot: 'side', label: 'Good to know' },
   { slot: 'related', label: 'Similar' },
 ] as const;
 
-/** Short pages next to each other. Swipe, or use the tabs that stick to the top. */
+/**
+ * Everything important fits one screen, and the rest is one click away in tabs. On
+ * a phone they stick to the top, swiping goes from one to the next, and the
+ * buttons wait at the bottom.
+ */
 @Component({
-  selector: 'layout-details-tabs-phone',
+  selector: 'layout-details-tabs',
   imports: [NgTemplateOutlet, SwipeArea, TextPipe],
-  templateUrl: './tabs-phone.html',
-  styleUrl: './tabs-phone.scss',
+  templateUrl: './tabs.html',
+  styleUrl: './tabs.scss',
+  host: { '[attr.data-list]': 'options().list' },
 })
-export class TabsPhone {
+export class Tabs {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input<Options>({});
-
-  protected readonly settings = computed(() => readTabsOptions(this.options()));
+  readonly options = input(DEFAULTS, { transform: readOptions });
 
   protected readonly id = `layout-tab-${count++}-`;
-  protected readonly chosen = linkedSignal<string>(() => this.settings().first);
+  protected readonly chosen = linkedSignal<string>(() => this.options().first);
   protected readonly tabs = computed(() =>
     TABS.filter(({ slot }) => this.slots()[slot]),
   );
@@ -49,8 +50,7 @@ export class TabsPhone {
 
   protected move(by: number, focus = true): void {
     const tabs = this.tabs();
-    const from = tabs.findIndex(({ slot }) => slot === this.open());
-    const to = Math.min(tabs.length - 1, Math.max(0, from + by));
+    const to = tabs.findIndex(({ slot }) => slot === this.open()) + by;
     if (!tabs[to]) return;
     this.chosen.set(tabs[to].slot);
     if (focus) this.buttons()[to].nativeElement.focus();
