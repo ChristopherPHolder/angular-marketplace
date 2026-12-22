@@ -57,6 +57,14 @@ describe('the views of a collection', () => {
     expect(await screen.findByText('Draft')).toBeTruthy();
   });
 
+  it('says nothing about it while everything is as usual', async () => {
+    mount(CollectionCard, 'somewhere', { isUsual: true });
+
+    await screen.findByRole('link', { name: 'Comet' });
+
+    expect(screen.queryByText('Published')).toBeNull();
+  });
+
   it('lists everything known, and leaves out the rest', async () => {
     mount(CollectionSummary);
 
@@ -120,9 +128,10 @@ describe('the views of a collection', () => {
   });
 });
 
-function mount(view: Type<unknown>, link?: string) {
+function mount(view: Type<unknown>, link?: string, { isUsual = false } = {}) {
   const collection = collectionMother.build({
     ...{ id: 'demo:1', name: 'Comet', status: 'draft' },
+    ...(isUsual && { status: 'published' }),
 
     updatedAt: '2026-03-09T12:00:00Z',
   });

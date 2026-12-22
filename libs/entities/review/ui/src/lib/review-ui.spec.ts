@@ -57,6 +57,14 @@ describe('the views of a review', () => {
     expect(await screen.findByText('In review')).toBeTruthy();
   });
 
+  it('says nothing about it while everything is as usual', async () => {
+    mount(ReviewCard, 'somewhere', { isUsual: true });
+
+    await screen.findByRole('link', { name: 'Comet' });
+
+    expect(screen.queryByText('Published')).toBeNull();
+  });
+
   it('lists everything known, and leaves out the rest', async () => {
     mount(ReviewSummary);
 
@@ -120,9 +128,10 @@ describe('the views of a review', () => {
   });
 });
 
-function mount(view: Type<unknown>, link?: string) {
+function mount(view: Type<unknown>, link?: string, { isUsual = false } = {}) {
   const review = reviewMother.build({
     ...{ id: 'demo:1', title: 'Comet', status: 'pending' },
+    ...(isUsual && { status: 'published' }),
 
     writtenAt: '2026-03-09T12:00:00Z',
   });

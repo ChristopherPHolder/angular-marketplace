@@ -123,6 +123,7 @@ describe('the views of a claim', () => {
 function mount(view: Type<unknown>, link?: string) {
   const claim = claimMother.build({
     ...{ id: 'demo:1', subject: 'Comet', status: 'open' },
+
     amount: { amount: 120, currency: 'EUR' },
     openedAt: '2026-03-09T12:00:00Z',
   });

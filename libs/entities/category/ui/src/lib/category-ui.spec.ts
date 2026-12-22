@@ -29,7 +29,7 @@ describe('the views of a category', () => {
     const link = await screen.findByRole('link', { name: 'Comet' });
 
     expect(link.getAttribute('href')).toBe('/orbit/somewhere');
-    expect(screen.getAllByText('Visible').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Hidden').length).toBeGreaterThan(0);
   });
 
   it.each<[string, Type<unknown>]>([
@@ -54,7 +54,15 @@ describe('the views of a category', () => {
   it('says where it stands', async () => {
     mount(CategoryLabel);
 
-    expect(await screen.findByText('Visible')).toBeTruthy();
+    expect(await screen.findByText('Hidden')).toBeTruthy();
+  });
+
+  it('says nothing about it while everything is as usual', async () => {
+    mount(CategoryCard, 'somewhere', { isUsual: true });
+
+    await screen.findByRole('link', { name: 'Comet' });
+
+    expect(screen.queryByText('Visible')).toBeNull();
   });
 
   it('lists everything known, and leaves out the rest', async () => {
@@ -81,8 +89,8 @@ describe('the views of a category', () => {
   it('picks one by typing', async () => {
     const value = signal('');
     const categories = [
-      categoryMother.build({ id: 'demo:1', name: 'Comet', status: 'visible' }),
-      categoryMother.build({ id: 'demo:2', name: 'Zephyr', status: 'visible' }),
+      categoryMother.build({ id: 'demo:1', name: 'Comet', status: 'hidden' }),
+      categoryMother.build({ id: 'demo:2', name: 'Zephyr', status: 'hidden' }),
     ];
     TestBed.createComponent(CategoryPicker, {
       bindings: [
@@ -119,9 +127,10 @@ describe('the views of a category', () => {
   });
 });
 
-function mount(view: Type<unknown>, link?: string) {
+function mount(view: Type<unknown>, link?: string, { isUsual = false } = {}) {
   const category = categoryMother.build({
-    ...{ id: 'demo:1', name: 'Comet', status: 'visible' },
+    ...{ id: 'demo:1', name: 'Comet', status: 'hidden' },
+    ...(isUsual && { status: 'visible' }),
   });
   TestBed.configureTestingModule({
     providers: [provideRouter([]), provideMarket({ market: 'orbit' })],

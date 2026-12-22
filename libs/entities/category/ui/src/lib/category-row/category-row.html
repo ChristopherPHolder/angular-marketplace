@@ -28,6 +28,8 @@
   </div>
 </dl>
 <div class="end">
-  <entity-category-label [category]="category()" />
+  @if (category().status !== 'visible') {
+    <entity-category-label [category]="category()" />
+  }
 </div>
 <ng-content select="[slot=actions]" />

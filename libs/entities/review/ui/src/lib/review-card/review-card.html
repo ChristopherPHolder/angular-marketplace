@@ -9,7 +9,9 @@
       }
       <span class="subtitle">{{ review().authorName }}</span>
     </div>
-    <entity-review-label [review]="review()" />
+    @if (review().status !== 'published') {
+      <entity-review-label [review]="review()" />
+    }
   </div>
   <entity-review-highlight [review]="review()" />
   <p class="text">{{ review().text }}</p>

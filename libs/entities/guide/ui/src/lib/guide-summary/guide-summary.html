@@ -1,8 +1,10 @@
 <dl>
-  <div>
-    <dt>{{ 'Status' | text }}</dt>
-    <dd><entity-guide-label [guide]="guide()" /></dd>
-  </div>
+  @if (guide().status !== 'published') {
+    <div>
+      <dt>{{ 'Status' | text }}</dt>
+      <dd><entity-guide-label [guide]="guide()" /></dd>
+    </div>
+  }
   <div>
     <dt>{{ 'Title' | text }}</dt>
     <dd>{{ guide().title }}</dd>

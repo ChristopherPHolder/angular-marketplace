@@ -123,6 +123,7 @@ describe('the views of an invoice', () => {
 function mount(view: Type<unknown>, link?: string) {
   const invoice = invoiceMother.build({
     ...{ id: 'demo:1', number: 'Comet', status: 'draft' },
+
     total: { amount: 120, currency: 'EUR' },
     issuedAt: '2026-03-09T12:00:00Z',
   });

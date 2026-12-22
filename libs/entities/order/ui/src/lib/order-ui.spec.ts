@@ -123,6 +123,7 @@ describe('the views of an order', () => {
 function mount(view: Type<unknown>, link?: string) {
   const order = orderMother.build({
     ...{ id: 'demo:1', number: 'Comet', status: 'placed' },
+
     total: { amount: 120, currency: 'EUR' },
     placedAt: '2026-03-09T12:00:00Z',
   });

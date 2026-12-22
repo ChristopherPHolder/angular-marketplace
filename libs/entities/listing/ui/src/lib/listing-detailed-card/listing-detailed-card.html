@@ -14,7 +14,9 @@
         <span>{{ listing() | listingTitle }}</span>
       }
     </div>
-    <entity-listing-label [listing]="listing()" />
+    @if (listing().status !== 'live') {
+      <entity-listing-label [listing]="listing()" />
+    }
   </div>
   <entity-price-label class="price" [price]="price()" />
   @if (type(); as listingType) {

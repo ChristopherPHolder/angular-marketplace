@@ -125,6 +125,7 @@ describe('the views of a client', () => {
 function mount(view: Type<unknown>, link?: string) {
   const client = clientMother.build({
     ...{ id: 'demo:1', name: 'Comet', status: 'trial' },
+
     monthlyFee: { amount: 120, currency: 'EUR' },
     signedAt: '2026-03-09T12:00:00Z',
   });

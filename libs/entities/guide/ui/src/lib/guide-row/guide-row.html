@@ -31,6 +31,8 @@
   </div>
 </dl>
 <div class="end">
-  <entity-guide-label [guide]="guide()" />
+  @if (guide().status !== 'published') {
+    <entity-guide-label [guide]="guide()" />
+  }
 </div>
 <ng-content select="[slot=actions]" />

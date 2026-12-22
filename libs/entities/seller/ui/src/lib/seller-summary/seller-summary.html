@@ -1,8 +1,10 @@
 <dl>
-  <div>
-    <dt>{{ 'Status' | text }}</dt>
-    <dd><entity-seller-label [seller]="seller()" /></dd>
-  </div>
+  @if (seller().status !== 'active') {
+    <div>
+      <dt>{{ 'Status' | text }}</dt>
+      <dd><entity-seller-label [seller]="seller()" /></dd>
+    </div>
+  }
   <div>
     <dt>{{ 'Name' | text }}</dt>
     <dd>{{ seller().name }}</dd>

@@ -16,7 +16,9 @@
       }
       <span class="subtitle">{{ collection().curator }}</span>
     </div>
-    <entity-collection-label [collection]="collection()" />
+    @if (collection().status !== 'published') {
+      <entity-collection-label [collection]="collection()" />
+    }
   </div>
   <entity-collection-highlight [collection]="collection()" />
   @let descriptionValue = collection().description;

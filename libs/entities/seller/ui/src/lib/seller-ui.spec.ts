@@ -59,6 +59,14 @@ describe('the views of a seller', () => {
     expect(await screen.findByText('Waiting for approval')).toBeTruthy();
   });
 
+  it('says nothing about it while everything is as usual', async () => {
+    mount(SellerCard, 'somewhere', { isUsual: true });
+
+    await screen.findByRole('link', { name: 'Comet' });
+
+    expect(screen.queryByText('Active')).toBeNull();
+  });
+
   it('lists everything known, and leaves out the rest', async () => {
     mount(SellerSummary);
 
@@ -124,9 +132,10 @@ describe('the views of a seller', () => {
   });
 });
 
-function mount(view: Type<unknown>, link?: string) {
+function mount(view: Type<unknown>, link?: string, { isUsual = false } = {}) {
   const seller = sellerMother.build({
     ...{ id: 'demo:1', name: 'Comet', status: 'pending' },
+    ...(isUsual && { status: 'active' }),
 
     joinedAt: '2026-03-09T12:00:00Z',
   });

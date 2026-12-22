@@ -28,6 +28,8 @@
   </div>
 </dl>
 <div class="end">
-  <entity-review-label [review]="review()" />
+  @if (review().status !== 'published') {
+    <entity-review-label [review]="review()" />
+  }
 </div>
 <ng-content select="[slot=actions]" />

@@ -1,8 +1,10 @@
 <dl>
-  <div>
-    <dt>{{ 'Status' | text }}</dt>
-    <dd><entity-listing-label [listing]="listing()" /></dd>
-  </div>
+  @if (listing().status !== 'live') {
+    <div>
+      <dt>{{ 'Status' | text }}</dt>
+      <dd><entity-listing-label [listing]="listing()" /></dd>
+    </div>
+  }
   <div>
     <dt>{{ 'Type' | text }}</dt>
     <dd>{{ listing().type }}</dd>

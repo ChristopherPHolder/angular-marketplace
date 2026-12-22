@@ -14,7 +14,9 @@
       }
       <span class="subtitle">{{ guide().topic }}</span>
     </div>
-    <entity-guide-label [guide]="guide()" />
+    @if (guide().status !== 'published') {
+      <entity-guide-label [guide]="guide()" />
+    }
   </div>
   <entity-guide-highlight [guide]="guide()" />
   <p class="text">{{ guide().summary }}</p>

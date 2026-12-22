@@ -133,6 +133,7 @@ describe('the views of a payout', () => {
 function mount(view: Type<unknown>, link?: string) {
   const payout = payoutMother.build({
     ...{ id: 'demo:1', reference: 'Comet', status: 'scheduled' },
+
     amount: { amount: 120, currency: 'EUR' },
     from: '2026-03-09T12:00:00Z',
   });
