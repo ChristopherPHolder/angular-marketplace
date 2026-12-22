@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { screen } from '@testing-library/dom';
 import { horsesRoutes } from './horses.routes';
 
 describe('horsesRoutes', () => {
@@ -8,8 +9,9 @@ describe('horsesRoutes', () => {
     TestBed.configureTestingModule({
       providers: [provideRouter(horsesRoutes)],
     });
-    const harness = await RouterTestingHarness.create('/');
-    const heading = harness.routeNativeElement?.querySelector('h1');
-    expect(heading?.textContent).toBe('Horses');
+
+    await RouterTestingHarness.create('/');
+
+    expect(await screen.findByRole('heading', { name: 'Horses' })).toBeTruthy();
   });
 });

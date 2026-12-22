@@ -1,3 +1,5 @@
-<h2>{{ name() }}</h2>
-<p>{{ lengthFt() }} ft · {{ formattedPrice() }}</p>
-<button type="button" (click)="buy.emit()">Add to bag</button>
+<article [attr.aria-label]="name()">
+  <h2>{{ name() }}</h2>
+  <p>{{ lengthFt() }} ft · {{ formattedPrice() }}</p>
+  <button type="button" (click)="buy.emit()">Add to bag</button>
+</article>

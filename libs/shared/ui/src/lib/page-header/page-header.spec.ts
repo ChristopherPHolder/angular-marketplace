@@ -1,11 +1,14 @@
+import { inputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { screen } from '@testing-library/dom';
 import { PageHeader } from './page-header';
 
-describe('PageHeader', () => {
-  it('renders the heading', async () => {
-    const fixture = TestBed.createComponent(PageHeader);
-    fixture.componentRef.setInput('heading', 'Boats');
-    await fixture.whenStable();
-    expect(fixture.nativeElement.querySelector('h1').textContent).toBe('Boats');
+describe(PageHeader, () => {
+  it('shows the heading', async () => {
+    TestBed.createComponent(PageHeader, {
+      bindings: [inputBinding('heading', () => 'Boats')],
+    });
+
+    expect(await screen.findByRole('heading', { name: 'Boats' })).toBeTruthy();
   });
 });

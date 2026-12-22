@@ -1,19 +1,36 @@
+import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { HorseCard } from './horse-card';
 
-describe('HorseCard', () => {
-  it('shows the listing and emits when bought', async () => {
-    const fixture = TestBed.createComponent(HorseCard);
-    fixture.componentRef.setInput('name', 'Comet');
-    fixture.componentRef.setInput('heightCm', 168);
-    fixture.componentRef.setInput('price', 18000);
-    await fixture.whenStable();
-    const buy = vi.fn();
-    fixture.componentInstance.buy.subscribe(buy);
+describe(HorseCard, () => {
+  it('shows the size and price', async () => {
+    mountHorseCard();
 
-    const element: HTMLElement = fixture.nativeElement;
-    element.querySelector('button')?.click();
-    expect(element.querySelector('p')?.textContent).toBe('168 cm · €18,000');
+    expect(await screen.findByText('168 cm · €18,000')).toBeTruthy();
+  });
+
+  it('asks to buy the horse', async () => {
+    const { buy } = mountHorseCard();
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Add to bag' }),
+    );
+
     expect(buy).toHaveBeenCalledOnce();
   });
+
+  function mountHorseCard() {
+    const buy = vi.fn();
+    TestBed.createComponent(HorseCard, {
+      bindings: [
+        inputBinding('name', () => 'Comet'),
+        inputBinding('heightCm', () => 168),
+        inputBinding('price', () => 18000),
+        outputBinding('buy', buy),
+      ],
+    });
+    return { buy };
+  }
 });

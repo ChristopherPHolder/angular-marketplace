@@ -1,27 +1,70 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Router } from '@angular/router';
+import {
+  provideRouter,
+  Router,
+  withComponentInputBinding,
+} from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { AuthStore } from '@marketplace/auth/data-access';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { SignIn } from './sign-in';
 
-describe('SignIn', () => {
-  async function signIn(redirect?: string) {
-    const navigate = vi
-      .spyOn(TestBed.inject(Router), 'navigateByUrl')
-      .mockResolvedValue(true);
-    const fixture = TestBed.createComponent(SignIn);
-    fixture.componentRef.setInput('redirect', redirect);
-    await fixture.whenStable();
-    fixture.nativeElement.querySelector('button').click();
-    return navigate;
+describe(SignIn, () => {
+  it('signs the user in', async () => {
+    const { auth, clickSignIn } = await mountSignIn('/sign-in');
+
+    await clickSignIn();
+
+    expect(auth.signedIn()).toBe(true);
+  });
+
+  it('returns to the page the visitor wanted', async () => {
+    const { clickSignIn, getCurrentUrl } = await mountSignIn(
+      '/sign-in?redirect=%2Fcheckout',
+    );
+
+    await clickSignIn();
+
+    await expect.poll(getCurrentUrl).toBe('/checkout');
+  });
+
+  it('goes home instead of following a link to another site', async () => {
+    const { clickSignIn, getCurrentUrl } = await mountSignIn(
+      '/sign-in?redirect=%2F%2Fevil.example',
+    );
+
+    await clickSignIn();
+
+    await expect.poll(getCurrentUrl).toBe('/');
+  });
+
+  async function mountSignIn(url: string) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(
+          [
+            { path: '', pathMatch: 'full', component: Dummy },
+            { path: 'sign-in', component: SignIn },
+            { path: 'checkout', component: Dummy },
+          ],
+          withComponentInputBinding(),
+        ),
+      ],
+    });
+    await RouterTestingHarness.create(url);
+
+    return {
+      auth: TestBed.inject(AuthStore),
+      clickSignIn: async () =>
+        userEvent.click(
+          await screen.findByRole('button', { name: 'Continue as demo user' }),
+        ),
+      getCurrentUrl: () => TestBed.inject(Router).url,
+    };
   }
 
-  it('signs in and returns to the requested page', async () => {
-    const navigate = await signIn('/checkout');
-    expect(TestBed.inject(AuthStore).signedIn()).toBe(true);
-    expect(navigate).toHaveBeenCalledWith('/checkout');
-  });
-
-  it('ignores redirects to other sites', async () => {
-    expect(await signIn('//evil.example')).toHaveBeenCalledWith('/');
-  });
+  @Component({ template: '' })
+  class Dummy {}
 });
