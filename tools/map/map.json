@@ -401,7 +401,7 @@
           "pages": ["checkout", "guest checkout", "confirmation"],
           "widgets": ["order summary", "express checkout"],
           "uses": ["payments", "taxes"],
-          "entities": ["order", "address"],
+          "entities": ["order", "address", "listing"],
           "core": ["processes"]
         },
         {

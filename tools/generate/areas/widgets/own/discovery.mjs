@@ -161,7 +161,8 @@ const listings = [
   return {
     ...base,
     injects: `${base.injects}
-  private readonly actions = inject(Actions);`,
+  private readonly actions = inject(Actions);
+  private readonly version = readFromPage(CHOSEN_VARIANT);`,
     about: {
       id: 'listingId',
       member: 'listingId',
@@ -202,10 +203,14 @@ const listings = [
       { name: 'toggled', type: 'string', call: 'toggle($event)' },
       { name: 'added', call: 'addAll()' },
     ],
-    members: `  /** The one of the page first. */
+    members: `  private readonly variant = computed(() =>
+    chosenVariant(this.one.hasValue() ? this.one.value() : undefined, this.version()),
+  );
+  /** The one of the page first, the way somebody chose it. */
   protected readonly together = computed((): readonly Listing[] => {
-    const one = this.one.hasValue() ? this.one.value() : undefined;
-    if (!one) return [];
+    const page = this.one.hasValue() ? this.one.value() : undefined;
+    if (!page) return [];
+    const one = asVariant(page, this.variant());
     const all = this.listings.hasValue() ? (this.listings.value()?.items ?? []) : [];
     const others = all.filter(({ id, saleMode }) => id !== one.id && saleMode === 'fixed-price');
     return [one, ...others.slice(0, this.options.count)];
@@ -223,8 +228,13 @@ const listings = [
   }
 
   protected async addAll(): Promise<void> {
+    const variant = this.variant()?.id;
     for (const { id } of this.chosen()) {
-      await this.actions.run({ name: 'bag.add', params: { listingId: id } });
+      const isOfPage = id === this.listingId;
+      await this.actions.run({
+        name: 'bag.add',
+        params: { listingId: id, ...(isOfPage && variant && { variant }) },
+      });
     }
   }`,
     designs: {

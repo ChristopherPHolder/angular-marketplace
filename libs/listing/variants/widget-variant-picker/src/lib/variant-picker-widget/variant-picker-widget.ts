@@ -1,11 +1,15 @@
-import { Component, computed, inject, linkedSignal } from '@angular/core';
-import { Router } from '@angular/router';
-import { rowsIn } from '@marketplace/core/catalog/util';
+import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { shareWithPage } from '@marketplace/core/page-state/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import {
+  CHOSEN_VARIANT,
+  chosenVariant,
+  listingVariants,
+} from '@marketplace/entities/listing/model';
 import { Picked } from '@marketplace/interactions/picking-a-variant';
 import { VariantsStore } from '@marketplace/listing/variants/data-access';
 import { VariantPickerButtons } from '../variant-picker-buttons/variant-picker-buttons';
@@ -16,11 +20,10 @@ import {
   readVariantPickerOptions,
 } from '../variant-picker-options';
 import { VariantPickerSwatches } from '../variant-picker-swatches/variant-picker-swatches';
-import { readVariant } from '../variant-picker-variant';
 
 /**
- * Sizes, colours and versions. What somebody picks goes into the address, so
- * the bag and a shared link know it.
+ * Sizes, colours and versions. The pictures, the price and the bag follow what
+ * somebody picks, and so does a shared link.
  */
 @Component({
   selector: 'listing-variant-picker-widget',
@@ -58,43 +61,23 @@ export class VariantPickerWidget {
   private readonly widget = injectWidget<VariantPickerOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(VariantsStore);
-  private readonly router = inject(Router);
+  private readonly chosen = shareWithPage(CHOSEN_VARIANT);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'swatches';
   protected readonly options = readVariantPickerOptions(this.widget.options);
   protected readonly listing = this.store.one(() => this.listingId);
-  protected readonly variants = computed(() =>
-    this.listing.hasValue()
-      ? rowsIn(this.listing.value()?.attributes['variants']).map(readVariant)
-      : [],
-  );
-  /** The one from the address, or the first one that can be bought. */
-  protected readonly picked = linkedSignal((): Picked => {
-    const variants = this.variants();
-    const asked = this.router.parseUrl(this.router.url).queryParams['variant'];
-    const start =
-      variants.find(({ id }) => id === asked) ??
-      variants.find(({ isAvailable }) => isAvailable);
-    return start?.options ?? {};
+  protected readonly variants = computed(() => {
+    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    return listing ? listingVariants(listing) : [];
   });
+  /** The same one the other widgets of the page show, also before anybody chose. */
   protected readonly variant = computed(() =>
-    this.variants().find(({ options }) =>
-      Object.entries(options).every(
-        ([name, value]) => this.picked()[name] === value,
-      ),
+    chosenVariant(
+      this.listing.hasValue() ? this.listing.value() : undefined,
+      this.chosen(),
     ),
   );
-
-  protected pick(picked: Picked): void {
-    this.picked.set(picked);
-    const address = this.router.parseUrl(this.router.url);
-    address.queryParams = {
-      ...address.queryParams,
-      variant: this.variant()?.id,
-    };
-    void this.router.navigateByUrl(address, {
-      replaceUrl: true,
-      scroll: 'manual',
-    });
-  }
+  protected readonly picked = computed(
+    (): Picked => this.variant()?.options ?? {},
+  );
 }

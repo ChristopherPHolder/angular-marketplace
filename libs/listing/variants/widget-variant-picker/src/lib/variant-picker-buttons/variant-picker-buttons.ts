@@ -1,12 +1,12 @@
 import { Component, input, output } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { ListingVariant } from '@marketplace/entities/listing/model';
 import {
   Picked,
   VariantOption,
   VariantPicker,
 } from '@marketplace/interactions/picking-a-variant';
 import { VariantPickerOptions } from '../variant-picker-options';
-import { VariantPickerVariant } from '../variant-picker-variant';
 
 /** Every value as a button, the quickest way for few of them. */
 @Component({
@@ -65,7 +65,7 @@ import { VariantPickerVariant } from '../variant-picker-variant';
 })
 export class VariantPickerButtons {
   readonly options = input.required<VariantPickerOptions>();
-  readonly variants = input.required<readonly VariantPickerVariant[]>();
+  readonly variants = input.required<readonly ListingVariant[]>();
   readonly picked = input.required<Picked>();
   readonly chosen = output<Picked>();
 }

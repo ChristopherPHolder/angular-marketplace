@@ -17,6 +17,8 @@ import { Notifications } from '@marketplace/core/notifications/util';
 import { NextStep } from '@marketplace/core/processes/util';
 import { AddressLoader } from '@marketplace/entities/address/data-access';
 import { Address } from '@marketplace/entities/address/model';
+import { ListingLoader } from '@marketplace/entities/listing/data-access';
+import { Listing } from '@marketplace/entities/listing/model';
 import {
   OrderLoader,
   OrderRepository,
@@ -51,6 +53,7 @@ export interface SentForm {
 export class CheckoutStore {
   private readonly ordersLoader = inject(OrderLoader);
   private readonly addressesLoader = inject(AddressLoader);
+  private readonly listingsLoader = inject(ListingLoader);
   private readonly repository = inject(OrderRepository);
   private readonly notifications = inject(Notifications);
   private readonly api = inject(ApiClient);
@@ -120,6 +123,16 @@ export class CheckoutStore {
 
   address(id: () => string | undefined): ResourceRef<Address | undefined> {
     return this.addressesLoader.one(id);
+  }
+
+  listings(
+    request: () => ListRequest | undefined = () => ({}),
+  ): ResourceRef<Page<Listing> | undefined> {
+    return this.listingsLoader.list(request);
+  }
+
+  listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
+    return this.listingsLoader.one(id);
   }
 
   /**

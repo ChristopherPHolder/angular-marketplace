@@ -2,11 +2,17 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Actions } from '@marketplace/core/actions/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { readFromPage } from '@marketplace/core/page-state/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { RecommendationsStore } from '@marketplace/discovery/recommendations/data-access';
-import { Listing } from '@marketplace/entities/listing/model';
+import {
+  CHOSEN_VARIANT,
+  Listing,
+  asVariant,
+  chosenVariant,
+} from '@marketplace/entities/listing/model';
 import { sumMoney } from '@marketplace/toolkit/money';
 import { BoughtTogetherEquation } from '../bought-together-equation/bought-together-equation';
 import { BoughtTogetherList } from '../bought-together-list/bought-together-list';
@@ -50,6 +56,7 @@ export class BoughtTogetherWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(RecommendationsStore);
   private readonly actions = inject(Actions);
+  private readonly version = readFromPage(CHOSEN_VARIANT);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'equation';
   protected readonly options = readBoughtTogetherOptions(this.widget.options);
@@ -63,10 +70,17 @@ export class BoughtTogetherWidget {
       }
     );
   });
-  /** The one of the page first. */
+  private readonly variant = computed(() =>
+    chosenVariant(
+      this.one.hasValue() ? this.one.value() : undefined,
+      this.version(),
+    ),
+  );
+  /** The one of the page first, the way somebody chose it. */
   protected readonly together = computed((): readonly Listing[] => {
-    const one = this.one.hasValue() ? this.one.value() : undefined;
-    if (!one) return [];
+    const page = this.one.hasValue() ? this.one.value() : undefined;
+    if (!page) return [];
+    const one = asVariant(page, this.variant());
     const all = this.listings.hasValue()
       ? (this.listings.value()?.items ?? [])
       : [];
@@ -97,8 +111,13 @@ export class BoughtTogetherWidget {
   }
 
   protected async addAll(): Promise<void> {
+    const variant = this.variant()?.id;
     for (const { id } of this.chosen()) {
-      await this.actions.run({ name: 'bag.add', params: { listingId: id } });
+      const isOfPage = id === this.listingId;
+      await this.actions.run({
+        name: 'bag.add',
+        params: { listingId: id, ...(isOfPage && variant && { variant }) },
+      });
     }
   }
 }

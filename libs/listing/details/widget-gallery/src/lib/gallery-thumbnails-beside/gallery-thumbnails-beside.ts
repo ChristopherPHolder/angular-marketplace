@@ -1,4 +1,4 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, input, linkedSignal, output } from '@angular/core';
 import { Picture } from '@marketplace/core/media/util';
 import { Listing } from '@marketplace/entities/listing/model';
 import { GalleryOptions } from '../gallery-options';
@@ -43,5 +43,9 @@ export class GalleryThumbnailsBeside {
   readonly pictures = input.required<readonly Picture[]>();
   readonly opened = output<number>();
 
-  protected readonly index = signal(0);
+  /** Starts with the first one again when others come. */
+  protected readonly index = linkedSignal({
+    source: this.pictures,
+    computation: () => 0,
+  });
 }

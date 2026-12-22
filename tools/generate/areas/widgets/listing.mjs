@@ -303,6 +303,7 @@ const marketShare = (market: number | undefined, asked: number) =>
       entity: 'listing',
       value: 'listing.quantity',
       with: 'quantity: 12',
+      asChosen: true,
     },
     expected: 12,
     unit: 'left',

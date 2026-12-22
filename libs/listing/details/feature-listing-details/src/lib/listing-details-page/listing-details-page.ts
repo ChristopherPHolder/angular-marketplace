@@ -1,5 +1,6 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, viewChild } from '@angular/core';
 import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
+import { ActionParams } from '@marketplace/core/actions/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import {
@@ -13,7 +14,11 @@ import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
+  CHOSEN_QUANTITY,
+  CHOSEN_VARIANT,
   ListingSaleMode,
+  asVariant,
+  chosenVariant,
   isListingAvailable,
   listingPrice,
   listingTitle,
@@ -94,6 +99,7 @@ export class ListingDetailsPage {
   private readonly store = inject(DetailsStore);
 
   private readonly market = inject(MarketStore);
+  private readonly layout = viewChild.required(PageLayout);
 
   protected readonly id = injectRouteId();
   protected readonly listing = this.store.one(this.id);
@@ -103,10 +109,27 @@ export class ListingDetailsPage {
       ? this.around.value().items.filter(({ id }) => id !== this.id())
       : [],
   );
+  /** In the size or colour somebody chose in a widget of this page. */
+  private readonly version = computed(() => {
+    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    const chosen = this.layout().state.get(CHOSEN_VARIANT);
+    return listing && asVariant(listing, chosenVariant(listing, chosen));
+  });
   protected readonly price = computed(() => {
-    return this.listing.hasValue()
-      ? listingPrice(this.listing.value())
-      : undefined;
+    const version = this.version();
+    return version && listingPrice(version);
+  });
+  /** With the size or colour somebody chose in a widget of this page. */
+  protected readonly params = computed((): ActionParams => {
+    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    const { state } = this.layout();
+    const variant = chosenVariant(listing, state.get(CHOSEN_VARIANT))?.id;
+    const quantity = state.get(CHOSEN_QUANTITY);
+    return {
+      ...(listing && { listingId: listing.id }),
+      ...(variant && { variant }),
+      ...(quantity && { quantity: String(quantity) }),
+    };
   });
   /** Only what fits how it is sold, and what no widget on the page does already. */
   protected readonly actions = computed(() => {

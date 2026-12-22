@@ -36,7 +36,7 @@ export function valueFrom(at, say, name = 'value', kind = 'number') {
   );`,
     };
   }
-  const { entity: entityName, value, first, ...changes } = say.of;
+  const { entity: entityName, value, first, asChosen, ...changes } = say.of;
   const entity = entityOf(entityName);
   const { variable, plural } = namesOf(entity);
   if (first) {
@@ -53,13 +53,29 @@ export function valueFrom(at, say, name = 'value', kind = 'number') {
   });`,
     };
   }
+  const base = about(at, entityName, {
+    with: changes.with,
+    isEmpty: `${name}() === undefined`,
+    empty: say.empty ?? NOTHING_SAID,
+    without: changes.without,
+  });
+  if (asChosen) {
+    return {
+      base: {
+        ...base,
+        injects: `${base.injects}
+  private readonly chosen = readFromPage(CHOSEN_VARIANT);`,
+      },
+      members: `  /** Of the size or colour somebody chose elsewhere on the page. */
+  protected readonly ${name} = computed(() => {
+    const loaded = this.${variable}.hasValue() ? this.${variable}.value() : undefined;
+    const ${variable} = loaded && asVariant(loaded, chosenVariant(loaded, this.chosen()));
+    return ${variable} && ${value};
+  });`,
+    };
+  }
   return {
-    base: about(at, entityName, {
-      with: changes.with,
-      isEmpty: `${name}() === undefined`,
-      empty: say.empty ?? NOTHING_SAID,
-      without: changes.without,
-    }),
+    base,
     members: `  protected readonly ${name} = computed(() => {
     const ${variable} = this.${variable}.hasValue() ? this.${variable}.value() : undefined;
     return ${variable} && ${value};

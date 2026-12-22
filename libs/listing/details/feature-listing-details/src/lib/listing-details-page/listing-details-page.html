@@ -17,10 +17,7 @@
           <entity-price-label summary class="amount" [price]="price" />
         }
 
-        <core-actions-menu
-          [actions]="actions()"
-          [params]="{ listingId: shown.id }"
-        />
+        <core-actions-menu [actions]="actions()" [params]="params()" />
       </core-record-heading>
     </ng-template>
     <ng-template coreSlot="main" use="default">
