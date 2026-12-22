@@ -1,8 +1,12 @@
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { Money } from '@marketplace/toolkit/money';
-import { Chance } from './chance';
+import {
+  Chance,
+  World,
+  WorldKind,
+  makeWorld,
+} from '@marketplace/sources/made-up/world';
 import { DemoTable } from './demo-table';
-import { World, WorldKind, makeWorld } from './world';
 
 export interface DemoOptions {
   /** What time it is. Everything in the demo happened shortly before. */

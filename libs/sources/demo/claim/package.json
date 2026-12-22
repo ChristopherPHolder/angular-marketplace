@@ -5,7 +5,8 @@
     "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/entities/claim/contract": "0.0.1",
     "@marketplace/entities/claim/model": "0.0.1",
-    "@marketplace/sources/demo/connection": "0.0.1"
+    "@marketplace/sources/demo/connection": "0.0.1",
+    "@marketplace/sources/made-up/world": "0.0.1"
   },
   "sideEffects": false,
   "private": true

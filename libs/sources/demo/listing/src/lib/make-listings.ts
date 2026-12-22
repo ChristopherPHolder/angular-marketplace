@@ -1,9 +1,8 @@
-import type {
-  Chance,
-  DemoMarket,
-  WorldListing,
-} from '@marketplace/sources/demo/connection';
-
+import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import {
+  type Chance,
+  type WorldListing,
+} from '@marketplace/sources/made-up/world';
 import type { Listing } from '@marketplace/entities/listing/model';
 import type { Coordinates } from '@marketplace/toolkit/geometry';
 
@@ -64,6 +63,7 @@ export function makeListings(
   return demo.world.listings.map((listing, index) => {
     const {
       id,
+      status,
       type,
       title,
       price,
@@ -76,16 +76,6 @@ export function makeListings(
       city,
       publishedAt,
     } = listing;
-    const status = chance.weighted({
-      live: 40,
-      reserved: 2,
-      paused: 2,
-      sold: 4,
-      draft: 2,
-      review: 2,
-      expired: 1,
-      rejected: 1,
-    });
     const isAuction = saleMode === 'auction';
     const isReduced = !isAuction && chance.happens(0.2);
     return {

@@ -1,5 +1,6 @@
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { SearchSource } from '@marketplace/core/search/contract';
+import { wordsIn } from '@marketplace/core/catalog/util';
 import { searchWithin } from '@marketplace/core/search/util';
 import type {
   DemoConnection,
@@ -57,7 +58,11 @@ export function createDemoSearchSource(
     async search({ pageSize, facets, ...query }) {
       const found = searchWithin(listings(), query, {
         text: words,
-        values: (listing) => ({ ...listing.attributes, ...listing }),
+        values: ({ attributes, ...listing }) => ({
+          ...attributes,
+          ...wordsOf(attributes, facets),
+          ...listing,
+        }),
         pageSize,
         facets,
       });
@@ -83,3 +88,14 @@ export function createDemoSearchSource(
     },
   };
 }
+
+/** A brand is counted and chosen by its name, not by all that is known about it. */
+const wordsOf = (
+  attributes: ListingFacts['attributes'],
+  names: readonly string[],
+) =>
+  Object.fromEntries(
+    names
+      .filter((name) => name in attributes)
+      .map((name) => [name, wordsIn(attributes[name])]),
+  );

@@ -1,5 +1,5 @@
-import type { Chance, DemoMarket } from '@marketplace/sources/demo/connection';
-
+import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Address } from '@marketplace/entities/address/model';
 import type { Coordinates } from '@marketplace/toolkit/geometry';
 

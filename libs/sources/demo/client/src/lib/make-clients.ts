@@ -1,5 +1,5 @@
-import type { Chance, DemoMarket } from '@marketplace/sources/demo/connection';
-import { drawLogo } from '@marketplace/sources/demo/connection';
+import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import { type Chance, drawLogo } from '@marketplace/sources/made-up/world';
 import type { Client } from '@marketplace/entities/client/model';
 
 const FEES = { starter: 240, growth: 1_400, enterprise: 6_200 };

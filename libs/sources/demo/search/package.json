@@ -2,6 +2,7 @@
   "name": "@marketplace/sources/demo/search",
   "version": "0.0.1",
   "peerDependencies": {
+    "@marketplace/core/catalog/util": "0.0.1",
     "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/search/contract": "0.0.1",
     "@marketplace/core/search/util": "0.0.1",

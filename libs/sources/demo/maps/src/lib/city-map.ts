@@ -1,6 +1,6 @@
 import type { MapShape } from '@marketplace/core/maps/util';
-import { Chance, STREET_NAMES } from '@marketplace/sources/demo/connection';
-import type { City } from '@marketplace/sources/demo/connection';
+import { Chance, STREET_NAMES } from '@marketplace/sources/made-up/world';
+import type { City } from '@marketplace/sources/made-up/world';
 import type { Bounds, Coordinates } from '@marketplace/toolkit/geometry';
 
 /** Half the width of a city, in degrees. */

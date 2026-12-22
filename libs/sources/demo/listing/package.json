@@ -6,6 +6,7 @@
     "@marketplace/entities/listing/contract": "0.0.1",
     "@marketplace/entities/listing/model": "0.0.1",
     "@marketplace/sources/demo/connection": "0.0.1",
+    "@marketplace/sources/made-up/world": "0.0.1",
     "@marketplace/toolkit/geometry": "0.0.1"
   },
   "sideEffects": false,

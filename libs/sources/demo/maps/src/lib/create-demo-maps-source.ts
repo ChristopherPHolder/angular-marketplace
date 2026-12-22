@@ -1,11 +1,8 @@
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { MapSource } from '@marketplace/core/maps/contract';
 import type { FoundPlace, MapShape } from '@marketplace/core/maps/util';
-import {
-  CITIES,
-  City,
-  DemoConnection,
-} from '@marketplace/sources/demo/connection';
+import type { DemoConnection } from '@marketplace/sources/demo/connection';
+import { CITIES, City } from '@marketplace/sources/made-up/world';
 import {
   Bounds,
   Coordinates,

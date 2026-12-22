@@ -1,5 +1,10 @@
-import type { Chance, DemoMarket } from '@marketplace/sources/demo/connection';
-import { draw, CITIES, personName } from '@marketplace/sources/demo/connection';
+import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import {
+  type Chance,
+  draw,
+  CITIES,
+  personName,
+} from '@marketplace/sources/made-up/world';
 import type { Guide } from '@marketplace/entities/guide/model';
 
 const IDEAS = [

@@ -1,5 +1,5 @@
-import type { Chance, DemoMarket } from '@marketplace/sources/demo/connection';
-import { draw } from '@marketplace/sources/demo/connection';
+import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import { type Chance, draw } from '@marketplace/sources/made-up/world';
 import type { User } from '@marketplace/entities/user/model';
 
 const ABOUT = [
