@@ -52,7 +52,7 @@ export class GuideIndexPage {
 
   constructor() {
     describePage(() => ({
-      title: 'Guide index',
+      title: 'Guides and advice',
       description:
         'Advice from people who have bought a lot, and sent some of it back.',
     }));
