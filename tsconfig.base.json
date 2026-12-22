@@ -1344,9 +1344,6 @@
       "@marketplace/fields/opening-hours": [
         "./libs/fields/opening-hours/src/index.ts"
       ],
-      "@marketplace/fields/percentage": [
-        "./libs/fields/percentage/src/index.ts"
-      ],
       "@marketplace/fields/person": ["./libs/fields/person/src/index.ts"],
       "@marketplace/fields/phone-number": [
         "./libs/fields/phone-number/src/index.ts"
@@ -1356,7 +1353,6 @@
         "./libs/fields/price-range/src/index.ts"
       ],
       "@marketplace/fields/price": ["./libs/fields/price/src/index.ts"],
-      "@marketplace/fields/quantity": ["./libs/fields/quantity/src/index.ts"],
       "@marketplace/fields/rating": ["./libs/fields/rating/src/index.ts"],
       "@marketplace/fields/recurring-price": [
         "./libs/fields/recurring-price/src/index.ts"
@@ -1376,7 +1372,6 @@
         "./libs/fields/unit-price/src/index.ts"
       ],
       "@marketplace/fields/video": ["./libs/fields/video/src/index.ts"],
-      "@marketplace/fields/year": ["./libs/fields/year/src/index.ts"],
       "@marketplace/fields/yes-or-no": ["./libs/fields/yes-or-no/src/index.ts"],
       "@marketplace/insights/ad-impact/data-access": [
         "./libs/insights/ad-impact/data-access/src/index.ts"

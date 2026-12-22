@@ -78,11 +78,13 @@ export const stockroom: MarketDefinition = {
             unit: 'kg',
             onCard: true,
           }),
-          attribute('case-size', 'In one case', 'quantity', {
+          attribute('case-size', 'In one case', 'number', {
+            settings: { format: 'count' },
             filter: 'range',
             onCard: true,
           }),
-          attribute('minimum-order', 'Smallest order', 'quantity', {
+          attribute('minimum-order', 'Smallest order', 'number', {
+            settings: { format: 'count' },
             group: 'Ordering',
           }),
           attribute('lead-time', 'Days until it arrives', 'number', {

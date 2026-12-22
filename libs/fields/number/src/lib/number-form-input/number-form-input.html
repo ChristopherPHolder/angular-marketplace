@@ -1,0 +1,32 @@
+@if (format() === 'year') {
+  <input
+    dsInput
+    inputmode="numeric"
+    maxlength="4"
+    autocomplete="off"
+    [attr.aria-label]="attribute().label | text"
+    [required]="attribute().required ?? false"
+    [invalid]="isWrong()"
+    [value]="typed()"
+    (valueChange)="type($event)"
+    (blur)="left.set(true)"
+  />
+  @if (isWrong()) {
+    <p role="alert">{{ 'Write a year with four digits' | text }}</p>
+  }
+} @else {
+  <ds-number-input
+    [label]="attribute().label | text"
+    [decreaseLabel]="'Less' | text"
+    [increaseLabel]="'More' | text"
+    [min]="format() === 'count' ? 0 : undefined"
+    [required]="attribute().required ?? false"
+    [decimalSeparator]="separator()"
+    [value]="value() ?? null"
+    (valueChange)="change($event)"
+  >
+    <span slot="end">{{
+      format() === 'percent' ? '%' : (attribute().unit | text)
+    }}</span>
+  </ds-number-input>
+}

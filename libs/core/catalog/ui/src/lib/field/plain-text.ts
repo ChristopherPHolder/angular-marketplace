@@ -5,18 +5,22 @@ import { Texts } from '@marketplace/core/localization/util';
 /** Any value as words, for when the field's own component isn't there. */
 export function plainText(
   value: unknown,
-  { type, unit }: Pick<AttributeDefinition, 'type' | 'unit'>,
+  attribute: Pick<AttributeDefinition, 'type' | 'unit' | 'settings'>,
   texts: Texts,
 ): string {
   if (!hasValue(value)) return '';
   if (Array.isArray(value)) {
-    return value.map((one) => plainText(one, { type, unit }, texts)).join(', ');
+    return value.map((one) => plainText(one, attribute, texts)).join(', ');
   }
   switch (typeof value) {
     case 'boolean':
       return texts.text(value ? 'Yes' : 'No');
     case 'number': {
-      const number = type === 'year' ? String(value) : texts.number(value);
+      const { unit, settings } = attribute;
+      const format = settings?.['format'];
+      // Nobody writes the year 2,024.
+      const number = format === 'year' ? String(value) : texts.number(value);
+      if (format === 'percent') return `${number}%`;
       return unit ? `${number} ${unit}` : number;
     }
     case 'object':

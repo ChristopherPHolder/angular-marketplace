@@ -763,39 +763,6 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'percentage',
-    load: {
-      display: () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageFilter,
-        ),
-      'form-input': () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageSettings,
-        ),
-    },
-  },
-  {
     type: 'opening-hours',
     load: {
       display: () =>
@@ -826,25 +793,6 @@ export const fields: readonly FieldDefinition[] = [
         import('@marketplace/fields/opening-hours').then(
           (m) => m.OpeningHoursSettings,
         ),
-    },
-  },
-  {
-    type: 'year',
-    load: {
-      display: () =>
-        import('@marketplace/fields/year').then((m) => m.YearDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/year').then((m) => m.YearCardLabel),
-      filter: () =>
-        import('@marketplace/fields/year').then((m) => m.YearFilter),
-      'form-input': () =>
-        import('@marketplace/fields/year').then((m) => m.YearFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/year').then((m) => m.YearComparisonCell),
-      'table-cell': () =>
-        import('@marketplace/fields/year').then((m) => m.YearTableCell),
-      settings: () =>
-        import('@marketplace/fields/year').then((m) => m.YearSettings),
     },
   },
   {
@@ -1115,27 +1063,6 @@ export const fields: readonly FieldDefinition[] = [
         import('@marketplace/fields/tags').then((m) => m.TagsTableCell),
       settings: () =>
         import('@marketplace/fields/tags').then((m) => m.TagsSettings),
-    },
-  },
-  {
-    type: 'quantity',
-    load: {
-      display: () =>
-        import('@marketplace/fields/quantity').then((m) => m.QuantityDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/quantity').then((m) => m.QuantityCardLabel),
-      filter: () =>
-        import('@marketplace/fields/quantity').then((m) => m.QuantityFilter),
-      'form-input': () =>
-        import('@marketplace/fields/quantity').then((m) => m.QuantityFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/quantity').then(
-          (m) => m.QuantityComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/quantity').then((m) => m.QuantityTableCell),
-      settings: () =>
-        import('@marketplace/fields/quantity').then((m) => m.QuantitySettings),
     },
   },
   {

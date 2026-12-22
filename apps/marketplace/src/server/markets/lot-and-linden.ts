@@ -76,7 +76,10 @@ export const lotAndLinden: MarketDefinition = {
             onCard: true,
             required: true,
           }),
-          attribute('made', 'Made in', 'year', { filter: 'range' }),
+          attribute('made', 'Made in', 'number', {
+            settings: { format: 'year' },
+            filter: 'range',
+          }),
           attribute('dimensions', 'Dimensions', 'dimensions', { unit: 'cm' }),
           attribute('technique', 'Technique', 'multiple-choice', {
             options: ['Oil', 'Watercolour', 'Etching', 'Bronze', 'Charcoal'],

@@ -98,7 +98,10 @@ export const solestead: MarketDefinition = {
             filter: 'list',
             onCard: true,
           }),
-          attribute('released', 'Released', 'year', { filter: 'range' }),
+          attribute('released', 'Released', 'number', {
+            settings: { format: 'year' },
+            filter: 'range',
+          }),
           attribute('retail-price', 'Price when new', 'price'),
           attribute('upper', 'Upper', 'material-mix', { group: 'Made of' }),
           attribute('sole', 'Sole', 'single-choice', {

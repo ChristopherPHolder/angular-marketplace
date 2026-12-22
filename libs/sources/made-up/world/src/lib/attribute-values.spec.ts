@@ -34,9 +34,7 @@ const SHAPES: readonly (readonly [
   ['text', {}, word],
   ['long-text', {}, word],
   ['number', {}, number],
-  ['quantity', {}, number],
-  ['percentage', {}, number],
-  ['year', {}, number],
+  ['number', { settings: { format: 'percent' } }, number],
   ['duration', { unit: 'h' }, number],
   ['measurement', { unit: 'kW' }, { value: number, unit: 'kW' }],
   ['measurement', { settings: { away: true } }, { value: number, unit: 'km' }],
@@ -150,6 +148,20 @@ describe(attributeValue, () => {
       );
     },
   );
+
+  it('says a year as somebody would write it', () => {
+    const attribute = {
+      name: 'made',
+      label: 'Made',
+      type: 'number',
+      settings: { format: 'year' },
+    };
+
+    const year = attributeValue(new Chance('test'), attribute, about);
+
+    expect(year).toBeGreaterThan(2000);
+    expect(year).toBeLessThanOrEqual(now().getUTCFullYear());
+  });
 
   it('gives a barcode the check digit scanners expect', () => {
     const attribute = { name: 'code', label: 'Barcode', type: 'barcode' };

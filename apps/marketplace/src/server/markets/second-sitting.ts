@@ -102,7 +102,10 @@ export const secondSitting: MarketDefinition = {
             filter: 'list',
           }),
           attribute('colour', 'Colour', 'colour', { filter: 'list' }),
-          attribute('made', 'Made around', 'year', { filter: 'range' }),
+          attribute('made', 'Made around', 'number', {
+            settings: { format: 'year' },
+            filter: 'range',
+          }),
           attribute('maker', 'Maker', 'brand', { filter: 'list' }),
           attribute('apart', 'Comes apart', 'yes-or-no', {
             filter: 'yes-no',

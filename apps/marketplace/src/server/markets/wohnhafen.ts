@@ -81,7 +81,8 @@ export const wohnhafen: MarketDefinition = {
             group: 'Lage',
           }),
           attribute('available', 'Frei ab', 'date', { onCard: true }),
-          attribute('built', 'Baujahr', 'year', {
+          attribute('built', 'Baujahr', 'number', {
+            settings: { format: 'year' },
             filter: 'range',
             group: 'Gebäude',
           }),
@@ -146,7 +147,8 @@ export const wohnhafen: MarketDefinition = {
             filter: 'list',
           }),
           attribute('address', 'Adresse', 'address', { group: 'Lage' }),
-          attribute('built', 'Baujahr', 'year', {
+          attribute('built', 'Baujahr', 'number', {
+            settings: { format: 'year' },
             filter: 'range',
             group: 'Gebäude',
           }),

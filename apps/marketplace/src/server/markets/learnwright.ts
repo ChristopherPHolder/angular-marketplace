@@ -89,7 +89,9 @@ export const learnwright: MarketDefinition = {
           attribute('starts', 'Starts on', 'date', { filter: 'range' }),
           attribute('hours', 'Class hours', 'schedule'),
           attribute('language', 'Taught in', 'language', { filter: 'list' }),
-          attribute('group-size', 'People in a group', 'quantity'),
+          attribute('group-size', 'People in a group', 'number', {
+            settings: { format: 'count' },
+          }),
           attribute('certificate', 'Certificate', 'certificate', {
             group: 'What you get',
             options: ['Course certificate'],

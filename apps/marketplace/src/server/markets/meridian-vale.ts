@@ -69,7 +69,11 @@ export const meridianVale: MarketDefinition = {
             onCard: true,
           }),
           attribute('reference', 'Reference', 'serial-number'),
-          attribute('year', 'Year', 'year', { filter: 'range', onCard: true }),
+          attribute('year', 'Year', 'number', {
+            settings: { format: 'year' },
+            filter: 'range',
+            onCard: true,
+          }),
           attribute('diameter', 'Diameter', 'measurement', {
             unit: 'mm',
             filter: 'range',

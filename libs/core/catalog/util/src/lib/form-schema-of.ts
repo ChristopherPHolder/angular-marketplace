@@ -14,9 +14,6 @@ const PLAIN: Readonly<Record<string, FieldType>> = {
   text: 'text',
   'long-text': 'long-text',
   number: 'number',
-  percentage: 'number',
-  year: 'number',
-  quantity: 'number',
   date: 'date',
   time: 'time',
   'phone-number': 'phone',
@@ -34,7 +31,7 @@ export function formSchemaOf({ attributes }: ListingType): FormSchema {
 }
 
 function fieldOf(attribute: AttributeDefinition): FieldSchema {
-  const { name, label, unit, options, required } = attribute;
+  const { name, label, unit, options, required, settings } = attribute;
   const type = PLAIN[attribute.type] ?? 'custom';
   return {
     name,
@@ -43,7 +40,12 @@ function fieldOf(attribute: AttributeDefinition): FieldSchema {
     // "No balcony" is an answer too, so nobody has to tick it.
     required: type === 'yes-no' ? false : required,
     // A field that draws itself also shows its unit.
-    unit: type === 'custom' ? undefined : unit,
+    unit:
+      type === 'custom'
+        ? undefined
+        : settings?.['format'] === 'percent'
+          ? '%'
+          : unit,
     options: options && toOptions(options),
   };
 }

@@ -1,14 +1,24 @@
-<ds-form-field
-  [label]="'Unit' | text"
-  [help]="'Written after the number, such as pages' | text"
->
-  <input
-    dsInput
-    autocomplete="off"
-    [value]="settings().unit ?? ''"
-    (valueChange)="change({ unit: $event.trim() || undefined })"
-  />
+<ds-form-field [label]="'What kind of number' | text">
+  <select
+    dsSelect
+    [options]="formats()"
+    [value]="format()"
+    (valueChange)="setOwn({ format: $event === 'plain' ? undefined : $event })"
+  ></select>
 </ds-form-field>
+@if (format() === 'plain' || format() === 'count') {
+  <ds-form-field
+    [label]="'Unit' | text"
+    [help]="'Written after the number, such as pages' | text"
+  >
+    <input
+      dsInput
+      autocomplete="off"
+      [value]="settings().unit ?? ''"
+      (valueChange)="change({ unit: $event.trim() || undefined })"
+    />
+  </ds-form-field>
+}
 <ds-switch
   labelFirst
   [checked]="settings().required ?? false"
