@@ -1,0 +1,28 @@
+{
+  "name": "@marketplace/account/profile/feature-profile",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/account/profile/data-access": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/forms/ui": "0.0.1",
+    "@marketplace/core/forms/util": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/data-access": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/media/data-access": "0.0.1",
+    "@marketplace/core/media/util": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/avatar": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/dialog": "0.0.1",
+    "@marketplace/design-system/image-cropper": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/entities/user/model": "0.0.1",
+    "@marketplace/entities/user/ui": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

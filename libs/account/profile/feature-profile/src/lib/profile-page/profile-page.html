@@ -1,0 +1,45 @@
+<core-page-layout page="account/profile/profile">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Profile"
+      intro="People like to know who they are dealing with."
+    />
+    @if (preview(); as preview) {
+      <core-with-summary>
+        <account-profile-picture
+          [name]="preview.name"
+          [picture]="preview.picture"
+          (changed)="keepPicture($event)"
+          (removed)="keepPicture(null)"
+        />
+        <core-schema-form
+          [schema]="schema"
+          [value]="answers()"
+          [busy]="saving.isBusy()"
+          submitLabel="Save your profile"
+          (valueChange)="follow($event)"
+          (submitted)="save($event)"
+        />
+        <div role="status">
+          @if (isSaved()) {
+            <ds-alert tone="success">{{ 'Saved' | text }}</ds-alert>
+          }
+        </div>
+        @if (saving.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <section slot="summary">
+          <h2>{{ 'What others see' | text }}</h2>
+          <entity-user-card [user]="preview" />
+        </section>
+      </core-with-summary>
+    } @else if (me.error()) {
+      <core-error-message
+        message="We couldn’t load your profile"
+        (retry)="me.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="5" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

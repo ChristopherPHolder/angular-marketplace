@@ -1,0 +1,57 @@
+<ds-avatar size="large" [name]="name()" [image]="picture()?.src ?? ''" />
+<div class="buttons">
+  <button
+    dsButton
+    type="button"
+    variant="secondary"
+    [loading]="isBusy()"
+    (click)="file.click()"
+  >
+    {{ (picture() ? 'Change your picture' : 'Add a picture of you') | text }}
+  </button>
+  @if (picture()) {
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      [disabled]="isBusy()"
+      (click)="removed.emit()"
+    >
+      {{ 'Remove your picture' | text }}
+    </button>
+  }
+</div>
+<input
+  #file
+  hidden
+  type="file"
+  [attr.aria-label]="'Picture of you' | text"
+  [accept]="accept"
+  (change)="choose(file)"
+/>
+@if (problem(); as problem) {
+  <ds-alert tone="danger">{{ problem.text | text: problem.values }}</ds-alert>
+}
+@if (hasFailed()) {
+  <ds-alert tone="danger">
+    {{ 'Your picture didn’t arrive.' | text }}
+    <button
+      dsButton
+      type="button"
+      size="small"
+      variant="ghost"
+      (click)="retry()"
+    >
+      {{ 'Try again' | text }}
+    </button>
+  </ds-alert>
+}
+@defer (when chosen()) {
+  @if (chosen(); as address) {
+    <account-picture-cut
+      [src]="address"
+      (cut)="send($event)"
+      (canceled)="close()"
+    />
+  }
+}
