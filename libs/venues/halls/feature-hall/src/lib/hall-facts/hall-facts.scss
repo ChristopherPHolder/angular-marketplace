@@ -1,0 +1,28 @@
+:host {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 3);
+}
+
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+ul {
+  display: grid;
+  gap: var(--space);
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}

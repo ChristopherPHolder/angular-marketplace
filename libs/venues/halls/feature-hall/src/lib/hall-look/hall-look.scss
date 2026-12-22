@@ -1,0 +1,47 @@
+:host {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 4);
+  container-type: inline-size;
+}
+
+.look {
+  display: grid;
+  gap: calc(var(--space) * 5);
+  inline-size: 100%;
+}
+
+ds-hall-plan {
+  block-size: min(70vh, 34rem);
+  min-inline-size: 0;
+}
+
+venues-hall-numbers {
+  inline-size: 100%;
+}
+
+section {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 2);
+}
+
+h3,
+p {
+  margin: 0;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+p,
+small {
+  color: var(--color-text-muted);
+}
+
+@container (width >= 48rem) {
+  .look {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+}

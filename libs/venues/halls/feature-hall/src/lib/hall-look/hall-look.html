@@ -1,0 +1,60 @@
+@if ((plan().floors?.length ?? 0) > 1) {
+  <ds-segmented-control
+    [label]="'Floor' | text"
+    [value]="floor() ?? ''"
+    (valueChange)="floor.set($event)"
+  >
+    @for (floor of plan().floors; track floor) {
+      <ds-segmented-option [value]="floor">{{ floor }}</ds-segmented-option>
+    }
+  </ds-segmented-control>
+}
+<div class="look">
+  <ds-hall-plan
+    [plan]="plan()"
+    [label]="'The hall from above' | text"
+    [labels]="hallTexts.labels()"
+    [help]="hallTexts.help()"
+    [landmarkNames]="hallTexts.landmarks()"
+    [floor]="floor()"
+    [textOf]="textOf"
+    [most]="1"
+    choosesTaken
+    [(selected)]="chosen"
+  />
+  <section aria-live="polite">
+    @if (seat(); as seat) {
+      <h3>{{ seat.name }}</h3>
+      <ds-seat-view
+        [plan]="plan()"
+        [placeId]="seat.id"
+        [label]="'What you see from {seat}' | text: { seat: seat.name }"
+      />
+      @if (seat.distance; as distance) {
+        <p>
+          {{
+            '{count} m to the middle of the stage'
+              | text
+                : { count: (distance | number: { maximumFractionDigits: 0 }) }
+          }}
+        </p>
+      }
+      @if (seat.isAside) {
+        <p>{{ 'Far to the side, so a part of the stage is hidden.' | text }}</p>
+      }
+      @if (seat.mark) {
+        <p>{{ seat.mark | text }}</p>
+      }
+      <small>{{
+        'Roughly, with everybody sitting and all seats taken.' | text
+      }}</small>
+    } @else {
+      <h3>{{ 'The view from a seat' | text }}</h3>
+      <p>{{ 'Press a seat to see what people see from there.' | text }}</p>
+    }
+  </section>
+</div>
+@if (legend().length) {
+  <ds-hall-legend [entries]="legend()" />
+}
+<venues-hall-numbers [plan]="plan()" />
