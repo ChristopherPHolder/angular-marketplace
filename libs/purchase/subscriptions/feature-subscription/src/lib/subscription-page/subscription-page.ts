@@ -11,11 +11,11 @@ import { Alert } from '@marketplace/design-system/alert';
 import { OrderStatus, orderTitle } from '@marketplace/entities/order/model';
 import { SubscriptionsStore } from '@marketplace/purchase/subscriptions/data-access';
 import { SubscriptionsNextSteps } from '@marketplace/purchase/subscriptions/ui';
-import { SubscriptionPageHeader } from '../subscription-page-header/subscription-page-header';
-import { SubscriptionPageMainSection } from '../subscription-page-main-section/subscription-page-main-section';
-import { SubscriptionPageRelatedSection } from '../subscription-page-related-section/subscription-page-related-section';
+import { SubscriptionPageFacts } from '../subscription-page-facts/subscription-page-facts';
+import { SubscriptionPageHeading } from '../subscription-page-heading/subscription-page-heading';
+import { SubscriptionPageRelated } from '../subscription-page-related/subscription-page-related';
 import { SubscriptionPageSkeleton } from '../subscription-page-skeleton/subscription-page-skeleton';
-import { SubscriptionPageSummary } from '../subscription-page-summary/subscription-page-summary';
+import { SubscriptionPageStory } from '../subscription-page-story/subscription-page-story';
 
 /** When it comes, what it costs, and how to pause it. */
 @Component({
@@ -27,41 +27,25 @@ import { SubscriptionPageSummary } from '../subscription-page-summary/subscripti
     Moments,
     PageLayout,
     Slot,
-    SubscriptionPageHeader,
-    SubscriptionPageMainSection,
-    SubscriptionPageRelatedSection,
+    SubscriptionPageFacts,
+    SubscriptionPageHeading,
+    SubscriptionPageRelated,
     SubscriptionPageSkeleton,
-    SubscriptionPageSummary,
+    SubscriptionPageStory,
     SubscriptionsNextSteps,
     TextPipe,
   ],
   templateUrl: './subscription-page.html',
   styles: `
-    .columns {
-      display: grid;
-      gap: calc(var(--space) * 8);
-      margin-block: calc(var(--space) * 6);
+    section {
+      margin-block-start: calc(var(--space) * 8);
     }
-    .columns > div {
-      display: grid;
-      align-content: start;
-      gap: calc(var(--space) * 8);
-      min-inline-size: 0;
+    section:first-child {
+      margin-block-start: 0;
     }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-    }
-    @media (width >= 60rem) {
-      .columns {
-        grid-template-columns: minmax(0, 1fr) 22rem;
-      }
-      aside {
-        position: sticky;
-        inset-block-start: calc(var(--space) * 4);
-        align-self: start;
-      }
+      font: 600 1.25rem / 1.3 var(--font-heading);
     }
   `,
 })

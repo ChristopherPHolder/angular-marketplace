@@ -11,11 +11,11 @@ import { Alert } from '@marketplace/design-system/alert';
 import { BidStatus, bidTitle } from '@marketplace/entities/bid/model';
 import { AuctionsStore } from '@marketplace/purchase/auctions/data-access';
 import { AuctionsNextSteps } from '@marketplace/purchase/auctions/ui';
-import { AuctionPageHeader } from '../auction-page-header/auction-page-header';
-import { AuctionPageMainSection } from '../auction-page-main-section/auction-page-main-section';
-import { AuctionPageRelatedSection } from '../auction-page-related-section/auction-page-related-section';
+import { AuctionPageFacts } from '../auction-page-facts/auction-page-facts';
+import { AuctionPageHeading } from '../auction-page-heading/auction-page-heading';
+import { AuctionPageRelated } from '../auction-page-related/auction-page-related';
 import { AuctionPageSkeleton } from '../auction-page-skeleton/auction-page-skeleton';
-import { AuctionPageSummary } from '../auction-page-summary/auction-page-summary';
+import { AuctionPageStory } from '../auction-page-story/auction-page-story';
 
 const ACTIONS: readonly MenuAction[] = [
   { name: 'checkout.start', label: 'Go to checkout', icon: 'credit-card' },
@@ -27,11 +27,11 @@ const ACTIONS: readonly MenuAction[] = [
   imports: [
     ActionsMenu,
     Alert,
-    AuctionPageHeader,
-    AuctionPageMainSection,
-    AuctionPageRelatedSection,
+    AuctionPageFacts,
+    AuctionPageHeading,
+    AuctionPageRelated,
     AuctionPageSkeleton,
-    AuctionPageSummary,
+    AuctionPageStory,
     AuctionsNextSteps,
     LoadFailure,
     Moments,
@@ -41,31 +41,15 @@ const ACTIONS: readonly MenuAction[] = [
   ],
   templateUrl: './auction-page.html',
   styles: `
-    .columns {
-      display: grid;
-      gap: calc(var(--space) * 8);
-      margin-block: calc(var(--space) * 6);
+    section {
+      margin-block-start: calc(var(--space) * 8);
     }
-    .columns > div {
-      display: grid;
-      align-content: start;
-      gap: calc(var(--space) * 8);
-      min-inline-size: 0;
+    section:first-child {
+      margin-block-start: 0;
     }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-    }
-    @media (width >= 60rem) {
-      .columns {
-        grid-template-columns: minmax(0, 1fr) 22rem;
-      }
-      aside {
-        position: sticky;
-        inset-block-start: calc(var(--space) * 4);
-        align-self: start;
-      }
+      font: 600 1.25rem / 1.3 var(--font-heading);
     }
   `,
 })

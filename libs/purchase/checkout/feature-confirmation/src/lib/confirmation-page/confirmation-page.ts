@@ -5,17 +5,16 @@ import { Attempt } from '@marketplace/core/errors/util';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
-import { Moment, Moments } from '@marketplace/core/processes/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { OrderStatus, orderTitle } from '@marketplace/entities/order/model';
 import { CheckoutStore } from '@marketplace/purchase/checkout/data-access';
 import { CheckoutNextSteps } from '@marketplace/purchase/checkout/ui';
-import { ConfirmationPageHeader } from '../confirmation-page-header/confirmation-page-header';
-import { ConfirmationPageMainSection } from '../confirmation-page-main-section/confirmation-page-main-section';
-import { ConfirmationPageRelatedSection } from '../confirmation-page-related-section/confirmation-page-related-section';
+import { ConfirmationPageFacts } from '../confirmation-page-facts/confirmation-page-facts';
+import { ConfirmationPageHeading } from '../confirmation-page-heading/confirmation-page-heading';
+import { ConfirmationPageRelated } from '../confirmation-page-related/confirmation-page-related';
 import { ConfirmationPageSkeleton } from '../confirmation-page-skeleton/confirmation-page-skeleton';
-import { ConfirmationPageSummary } from '../confirmation-page-summary/confirmation-page-summary';
+import { ConfirmationPageStory } from '../confirmation-page-story/confirmation-page-story';
 
 const ACTIONS: readonly MenuAction[] = [
   { name: 'transport.quote', label: 'Have it delivered', icon: 'truck' },
@@ -28,46 +27,17 @@ const ACTIONS: readonly MenuAction[] = [
     ActionsMenu,
     Alert,
     CheckoutNextSteps,
-    ConfirmationPageHeader,
-    ConfirmationPageMainSection,
-    ConfirmationPageRelatedSection,
+    ConfirmationPageFacts,
+    ConfirmationPageHeading,
+    ConfirmationPageRelated,
     ConfirmationPageSkeleton,
-    ConfirmationPageSummary,
+    ConfirmationPageStory,
     LoadFailure,
-    Moments,
     PageLayout,
     Slot,
     TextPipe,
   ],
   templateUrl: './confirmation-page.html',
-  styles: `
-    .columns {
-      display: grid;
-      gap: calc(var(--space) * 8);
-      margin-block: calc(var(--space) * 6);
-    }
-    .columns > div {
-      display: grid;
-      align-content: start;
-      gap: calc(var(--space) * 8);
-      min-inline-size: 0;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-    }
-    @media (width >= 60rem) {
-      .columns {
-        grid-template-columns: minmax(0, 1fr) 22rem;
-      }
-      aside {
-        position: sticky;
-        inset-block-start: calc(var(--space) * 4);
-        align-self: start;
-      }
-    }
-  `,
 })
 export class ConfirmationPage {
   private readonly store = inject(CheckoutStore);
@@ -81,13 +51,7 @@ export class ConfirmationPage {
       : [],
   );
   protected readonly actions = ACTIONS;
-  protected readonly moments = computed((): readonly Moment[] => {
-    const order = this.order.hasValue() ? this.order.value() : undefined;
-    return [
-      { label: 'Ordered', at: order?.placedAt },
-      { label: 'Arrives', at: order?.expectedAt },
-    ];
-  });
+
   protected readonly steps = computed(() =>
     this.order.hasValue() ? this.store.steps(this.order.value()) : [],
   );

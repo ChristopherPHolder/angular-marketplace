@@ -1,13 +1,14 @@
 import { Component, input } from '@angular/core';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Icon } from '@marketplace/design-system/icon';
+import { Link } from '@marketplace/design-system/link';
 import { Offer } from '@marketplace/entities/offer/model';
 import { OfferTitlePipe } from '@marketplace/entities/offer/ui';
 
 /** Tells one of the offers from the others, and what it says. */
 @Component({
   selector: 'purchase-my-offers-page-item',
-  imports: [Icon, MarketLink, OfferTitlePipe],
+  imports: [Icon, Link, MarketLink, OfferTitlePipe],
   template: `<span class="mark"><ds-icon name="message" [size]="20" /></span>
     <div>
       <a
@@ -16,7 +17,7 @@ import { OfferTitlePipe } from '@marketplace/entities/offer/ui';
         >{{ offer() | offerTitle }}</a
       >
       <small>
-        <a [coreMarketLink]="'listing/sellers/' + offer().sellerId">{{
+        <a dsLink [coreMarketLink]="'listing/sellers/' + offer().sellerId">{{
           offer().sellerName
         }}</a>
       </small>

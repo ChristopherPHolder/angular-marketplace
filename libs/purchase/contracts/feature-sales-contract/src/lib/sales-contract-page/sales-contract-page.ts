@@ -8,11 +8,11 @@ import { Moment, Moments } from '@marketplace/core/processes/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { orderTitle } from '@marketplace/entities/order/model';
 import { ContractsStore } from '@marketplace/purchase/contracts/data-access';
-import { SalesContractPageHeader } from '../sales-contract-page-header/sales-contract-page-header';
-import { SalesContractPageMainSection } from '../sales-contract-page-main-section/sales-contract-page-main-section';
-import { SalesContractPageRelatedSection } from '../sales-contract-page-related-section/sales-contract-page-related-section';
+import { SalesContractPageFacts } from '../sales-contract-page-facts/sales-contract-page-facts';
+import { SalesContractPageHeading } from '../sales-contract-page-heading/sales-contract-page-heading';
+import { SalesContractPageRelated } from '../sales-contract-page-related/sales-contract-page-related';
 import { SalesContractPageSkeleton } from '../sales-contract-page-skeleton/sales-contract-page-skeleton';
-import { SalesContractPageSummary } from '../sales-contract-page-summary/sales-contract-page-summary';
+import { SalesContractPageStory } from '../sales-contract-page-story/sales-contract-page-story';
 
 /** What you both agreed on, in plain words. */
 @Component({
@@ -22,41 +22,25 @@ import { SalesContractPageSummary } from '../sales-contract-page-summary/sales-c
     LoadFailure,
     Moments,
     PageLayout,
-    SalesContractPageHeader,
-    SalesContractPageMainSection,
-    SalesContractPageRelatedSection,
+    SalesContractPageFacts,
+    SalesContractPageHeading,
+    SalesContractPageRelated,
     SalesContractPageSkeleton,
-    SalesContractPageSummary,
+    SalesContractPageStory,
     Slot,
     TextPipe,
   ],
   templateUrl: './sales-contract-page.html',
   styles: `
-    .columns {
-      display: grid;
-      gap: calc(var(--space) * 8);
-      margin-block: calc(var(--space) * 6);
+    section {
+      margin-block-start: calc(var(--space) * 8);
     }
-    .columns > div {
-      display: grid;
-      align-content: start;
-      gap: calc(var(--space) * 8);
-      min-inline-size: 0;
+    section:first-child {
+      margin-block-start: 0;
     }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-    }
-    @media (width >= 60rem) {
-      .columns {
-        grid-template-columns: minmax(0, 1fr) 22rem;
-      }
-      aside {
-        position: sticky;
-        inset-block-start: calc(var(--space) * 4);
-        align-self: start;
-      }
+      font: 600 1.25rem / 1.3 var(--font-heading);
     }
   `,
 })

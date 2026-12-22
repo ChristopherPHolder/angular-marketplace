@@ -2,30 +2,34 @@
   page="purchase/contracts/sales-contract"
   [context]="{ orderId: id() }"
 >
-  <ng-template coreSlot="main">
-    @if (order.hasValue()) {
-      @let shown = order.value();
-      <purchase-sales-contract-page-header [order]="shown">
-        <core-actions-menu [params]="{ orderId: shown.id }" />
-      </purchase-sales-contract-page-header>
+  @if (order.hasValue()) {
+    @let shown = order.value();
 
-      <div class="columns">
-        <div>
-          <purchase-sales-contract-page-main-section [order]="shown" />
-          <section>
-            <h2>{{ 'What happened when' | text }}</h2>
-            <core-moments [moments]="moments()" />
-          </section>
-        </div>
-        <aside>
-          <purchase-sales-contract-page-summary [order]="shown" />
-        </aside>
-      </div>
-      <purchase-sales-contract-page-related-section [items]="others()" />
-    } @else if (order.error()) {
+    <ng-template coreSlot="summary">
+      <purchase-sales-contract-page-heading [order]="shown">
+        <core-actions-menu [params]="{ orderId: shown.id }" />
+      </purchase-sales-contract-page-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <purchase-sales-contract-page-story [order]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <purchase-sales-contract-page-facts [order]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      <purchase-sales-contract-page-related [items]="others()" />
+    </ng-template>
+  } @else if (order.error()) {
+    <ng-template coreSlot="main" use="alone">
       <core-load-failure [error]="order.error()" (retry)="order.reload()" />
-    } @else {
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
       <purchase-sales-contract-page-skeleton />
-    }
-  </ng-template>
+    </ng-template>
+  }
 </core-page-layout>
