@@ -1,21 +1,19 @@
 # services/finance | quote | accepted,declined | Paying over time.
 finance calculator | ask | Work it out | This is what it costs each month. | See what it costs a month before you decide.
-  Loan: Price!~number 100-1000000; Down payment~number 0-1000000; Months!~number 6-120
-  Terms: A last large payment~yes; My income each month~number 0-100000
+  Loan: Price!~number 100-1000000; Down payment~number 0-1000000; Months!~number 6-420
 finance application | ask | Send the application | We ask three banks and answer within a day. | One form for three banks. Asking doesn't change your score.
   You: Full name!; Date of birth!~date; Address!; Living there since~date
   Income: Work!~choice Employed/Self-employed/Retired/Studying; Income each month!~number 0-100000; Rent or mortgage~number 0-100000
-  Loan: Amount!~number 500-500000; Months!~number 6-120; You may ask the credit office!~yes
+  Loan: Amount!~number 500-1000000; Months!~number 6-420; You may ask the credit office!~yes
 my finance kind=loan | What you asked for, and what the banks said.
 # services/insurance | quote | accepted,declined | Covering what somebody buys.
 insurance quote | ask | Show the price | Here is your price. It holds for thirty days. | Four questions, no phone call.
-  What: What do you want to cover?!~choice A vehicle/A home/A device/A trip; What is it worth?!~number 50-5000000
-  You: Year of birth!~number 1920-2010; Postal code!; Claims in the last three years~number 0-20
-compare cover kind=insurance | What each one covers, and what it leaves out.
-my policies status=accepted | What you are covered for.
-# services/inspections | booking | confirmed,cancelled | Having somebody look at it first.
+  Cover: What do you want to cover?!~choice A vehicle/A home/A device/A trip; What is it worth?!~number 50-5000000; Claims in the last three years~number 0-20; What you pay yourself each time~number 0-5000
+my policies kind=insurance | What you are covered for, and what we offered you.
+# services/inspections | booking | cancelled | Having somebody look at it first.
 book an inspection | +booking | Book the inspector | Booked. You get the report the same day. | Somebody who knows goes and looks, so you don't have to.
-inspection report | What the inspector saw, tested and measured.
+my inspections kind=appointment | Who looks at what, and when.
+inspection | When the inspector goes, where, and what they look at.
 # services/transport | quote | accepted,declined | Getting something large home.
 transport quote | ask | Show the price | Here are three prices. | For everything that doesn't fit in a parcel.
   Way: From!; To!; Day~date
@@ -23,22 +21,20 @@ transport quote | ask | Show the price | Here are three prices. | For everything
 book transport | ask | Book it | Booked. The driver calls you the evening before. | The driver calls the evening before.
   When: Day!~date; Time~choice Morning/Afternoon/Evening
   Who: Person at the start!; Their phone!~phone; Person at the end!; Phone there!~phone
+my transports kind=transport | What is on its way, and what you asked about.
 # services/valuation | quote | | What something is worth.
-value my item | ask | Show me the value | This is what similar ones went for. | An honest number, from what was really paid.
-  What: What is it?!; Year or age; Condition!~choice Like new/Good/Used/Needs work
-  More: Something special about it~long; I want to sell it soon~yes
-valuation | What it is worth, and how we got there.
-# services/paperwork | order | | Forms, offices and stamps.
+value my item | ask | Show me the value | This is what similar ones cost here. | An honest range, from what similar ones cost here.
+  What: What is it?!; Condition!~choice Like new/Good/Used/Needs work; I want to sell it soon~yes
+# services/paperwork | quote | accepted,declined | Forms, offices and stamps.
 paperwork help | We fill in the forms, and stand in the line.
   * What we need: A copy of your identity card and the sales contract. Photos are fine.
   * How long it takes: Three working days for vehicles, two weeks for homes.
-paperwork order | How far the office is.
-# services/rentals | booking | confirmed,completed,cancelled | Borrowing for money.
+order paperwork | ask | Order it | We have it. You hear from us within a day. | Say what it is about, and we do the rest.
+  What: What do you need?!~choice Register it/Change the owner/Take it off the register/Papers for abroad; Number or address on the papers!; Full name!; By when~date
+my paperwork kind=paperwork | How far the office is.
+# services/rentals | booking | cancelled | Borrowing for money.
 rentals kind=reservation | What you rent, and when it goes back.
 rental booking | When to pick it up, and when to bring it back.
-# services/providers | seller | | People who help with a purchase.
-provider directory kind=professional | Inspectors, drivers and fitters we have worked with.
-provider | What they do, and what others say.
 # account/access | user | | Getting in.
 sign in | ask | Sign in | Welcome back. | Good to see you again.
   Account: E-mail!~email; Password!~password; Keep me signed in~yes

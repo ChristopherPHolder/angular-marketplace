@@ -898,14 +898,14 @@
         {
           "name": "finance",
           "pages": ["finance calculator", "finance application", "my finance"],
-          "widgets": ["monthly cost", "prequalify"],
+          "widgets": ["monthly cost", "affordable price"],
           "uses": [],
-          "entities": ["price", "quote"],
+          "entities": ["listing", "quote"],
           "signedInPages": ["finance application", "my finance"]
         },
         {
           "name": "insurance",
-          "pages": ["insurance quote", "compare cover", "my policies"],
+          "pages": ["insurance quote", "my policies"],
           "widgets": ["insurance offer"],
           "uses": [],
           "entities": ["listing", "quote"],
@@ -913,34 +913,40 @@
         },
         {
           "name": "inspections",
-          "pages": ["book an inspection", "inspection report"],
+          "pages": ["book an inspection", "my inspections", "inspection"],
           "widgets": ["inspection offer"],
-          "uses": ["providers"],
+          "uses": [],
           "entities": ["booking", "listing"],
-          "signedInPages": ["book an inspection", "inspection report"]
+          "signedInPages": [
+            "book an inspection",
+            "my inspections",
+            "inspection"
+          ]
         },
         {
           "name": "transport",
-          "pages": ["transport quote", "book transport"],
+          "pages": ["transport quote", "book transport", "my transports"],
           "widgets": ["transport estimate"],
-          "uses": ["providers"],
-          "entities": ["shipment", "address", "quote"],
-          "signedInPages": ["book transport"]
+          "uses": [],
+          "entities": ["quote", "listing"],
+          "signedInPages": ["book transport", "my transports"],
+          "core": ["maps"],
+          "needs": ["maps"]
         },
         {
           "name": "valuation",
-          "pages": ["value my item", "valuation"],
+          "pages": ["value my item"],
           "widgets": ["valuation teaser"],
           "uses": [],
-          "entities": ["price", "listing", "quote"]
+          "entities": ["listing", "quote"]
         },
         {
           "name": "paperwork",
-          "pages": ["paperwork help", "paperwork order"],
+          "pages": ["paperwork help", "order paperwork", "my paperwork"],
           "widgets": ["paperwork checklist"],
           "uses": [],
-          "entities": ["order"],
-          "signedInPages": ["paperwork order"]
+          "entities": ["quote"],
+          "signedInPages": ["order paperwork", "my paperwork"]
         },
         {
           "name": "rentals",
@@ -948,15 +954,8 @@
           "widgets": ["rental offer"],
           "uses": [],
           "entities": ["booking", "listing"],
-          "signedInPages": ["rental booking"],
+          "signedInPages": ["rentals", "rental booking"],
           "core": ["processes"]
-        },
-        {
-          "name": "providers",
-          "pages": ["provider directory", "provider"],
-          "widgets": ["provider card"],
-          "uses": [],
-          "entities": ["seller", "review"]
         }
       ],
       "access": "anyone",
