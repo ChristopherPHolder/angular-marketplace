@@ -1,0 +1,47 @@
+@switch (format()) {
+  @case ('long') {
+    <ds-switch
+      [checked]="value() === true"
+      (checkedChange)="valueChange.emit($event || undefined)"
+    >
+      {{ 'Only with a description' | text }}
+    </ds-switch>
+  }
+  @case ('code') {
+    <input
+      dsInput
+      #code
+      type="search"
+      inputmode="text"
+      enterkeyhint="search"
+      autocomplete="off"
+      autocapitalize="characters"
+      spellcheck="false"
+      [attr.aria-label]="attribute().label | text"
+      [placeholder]="'The whole number' | text"
+      value="{{ chosen()[0] }}"
+      (change)="searchCode(code.value())"
+    />
+  }
+  @default {
+    @for (option of attribute().options; track option) {
+      <ds-checkbox
+        [checked]="chosen().includes(option)"
+        (checkedChange)="toggle(option)"
+        >{{ option | text }}</ds-checkbox
+      >
+    } @empty {
+      <input
+        dsInput
+        #name
+        type="search"
+        enterkeyhint="search"
+        autocomplete="off"
+        [attr.aria-label]="attribute().label | text"
+        [placeholder]="'Exactly as it is written' | text"
+        value="{{ chosen()[0] }}"
+        (change)="search(name.value())"
+      />
+    }
+  }
+}

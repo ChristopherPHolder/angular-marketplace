@@ -102,7 +102,8 @@ export const lotAndLinden: MarketDefinition = {
             filter: 'yes-no',
             group: 'Condition',
           }),
-          attribute('provenance', 'Provenance', 'long-text', {
+          attribute('provenance', 'Provenance', 'text', {
+            settings: { format: 'long' },
             group: 'Papers',
           }),
           attribute('certificate', 'Certificate', 'certificate', {

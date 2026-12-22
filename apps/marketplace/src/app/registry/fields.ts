@@ -703,33 +703,6 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'long-text',
-    load: {
-      display: () =>
-        import('@marketplace/fields/long-text').then((m) => m.LongTextDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/long-text').then(
-          (m) => m.LongTextCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/long-text').then((m) => m.LongTextFilter),
-      'form-input': () =>
-        import('@marketplace/fields/long-text').then(
-          (m) => m.LongTextFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/long-text').then(
-          (m) => m.LongTextComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/long-text').then(
-          (m) => m.LongTextTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/long-text').then((m) => m.LongTextSettings),
-    },
-  },
-  {
     type: 'opening-hours',
     load: {
       display: () =>
@@ -852,39 +825,6 @@ export const fields: readonly FieldDefinition[] = [
         import('@marketplace/fields/brand').then((m) => m.BrandTableCell),
       settings: () =>
         import('@marketplace/fields/brand').then((m) => m.BrandSettings),
-    },
-  },
-  {
-    type: 'serial-number',
-    load: {
-      display: () =>
-        import('@marketplace/fields/serial-number').then(
-          (m) => m.SerialNumberDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/serial-number').then(
-          (m) => m.SerialNumberCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/serial-number').then(
-          (m) => m.SerialNumberFilter,
-        ),
-      'form-input': () =>
-        import('@marketplace/fields/serial-number').then(
-          (m) => m.SerialNumberFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/serial-number').then(
-          (m) => m.SerialNumberComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/serial-number').then(
-          (m) => m.SerialNumberTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/serial-number').then(
-          (m) => m.SerialNumberSettings,
-        ),
     },
   },
   {

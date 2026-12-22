@@ -6,7 +6,7 @@ describe(filtersOf, () => {
       label: 'Bicycle',
       attributes: [
         { name: 'frame', label: 'Frame', type: 'number', filter: 'range' },
-        { name: 'story', label: 'Story', type: 'long-text' },
+        { name: 'story', label: 'Story', type: 'text' },
       ],
     });
 

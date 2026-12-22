@@ -32,7 +32,12 @@ const SHAPES: readonly (readonly [
   unknown,
 ])[] = [
   ['text', {}, word],
-  ['long-text', {}, word],
+  ['text', { settings: { format: 'long' } }, word],
+  [
+    'text',
+    { settings: { format: 'code' } },
+    expect.stringMatching(/^[A-Z]{2}-\d{6}$/),
+  ],
   ['number', {}, number],
   ['number', { settings: { format: 'percent' } }, number],
   ['duration', { unit: 'h' }, number],
@@ -79,7 +84,6 @@ const SHAPES: readonly (readonly [
   ['phone-number', {}, expect.stringMatching(/^\+447700900\d{3}$/)],
   ['email-address', {}, expect.stringMatching(/^\S+@mail\.invalid$/)],
   ['link', {}, { url: 'https://more.invalid/', label: 'Something' }],
-  ['serial-number', {}, expect.stringMatching(/^[A-Z]{2}-\d{6}$/)],
   ['barcode', {}, expect.stringMatching(/^20\d{11}$/)],
   ['date', {}, day],
   ['date-range', {}, { from: day, to: day }],

@@ -103,7 +103,9 @@ export const learnwright: MarketDefinition = {
           attribute('skills', 'Skills', 'tags', {
             options: ['Measuring', 'Planning', 'Tool care', 'Finishing'],
           }),
-          attribute('before', 'What you need to know', 'long-text'),
+          attribute('before', 'What you need to know', 'text', {
+            settings: { format: 'long' },
+          }),
           attribute('rating', 'Rated by students', 'rating'),
         ],
       },

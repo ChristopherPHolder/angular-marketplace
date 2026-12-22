@@ -68,7 +68,9 @@ export const meridianVale: MarketDefinition = {
             filter: 'list',
             onCard: true,
           }),
-          attribute('reference', 'Reference', 'serial-number'),
+          attribute('reference', 'Reference', 'text', {
+            settings: { format: 'code' },
+          }),
           attribute('year', 'Year', 'number', {
             settings: { format: 'year' },
             filter: 'range',

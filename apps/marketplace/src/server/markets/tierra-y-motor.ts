@@ -108,7 +108,8 @@ export const tierraYMotor: MarketDefinition = {
           attribute('last-service', 'Última revisión', 'date', {
             group: 'Estado',
           }),
-          attribute('serial', 'Número de serie', 'serial-number', {
+          attribute('serial', 'Número de serie', 'text', {
+            settings: { format: 'code' },
             group: 'Papeles',
           }),
           attribute('certificates', 'Certificados', 'certificate', {

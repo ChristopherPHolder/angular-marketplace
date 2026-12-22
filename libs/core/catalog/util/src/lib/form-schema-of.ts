@@ -12,14 +12,12 @@ import {
 /** The fields a plain input can fill in. Any other draws its own `form-input`. */
 const PLAIN: Readonly<Record<string, FieldType>> = {
   text: 'text',
-  'long-text': 'long-text',
   number: 'number',
   date: 'date',
   time: 'time',
   'phone-number': 'phone',
   'email-address': 'email',
   link: 'link',
-  'serial-number': 'text',
   'yes-or-no': 'yes-no',
   'single-choice': 'choice',
   'multiple-choice': 'choices',
@@ -32,7 +30,9 @@ export function formSchemaOf({ attributes }: ListingType): FormSchema {
 
 function fieldOf(attribute: AttributeDefinition): FieldSchema {
   const { name, label, unit, options, required, settings } = attribute;
-  const type = PLAIN[attribute.type] ?? 'custom';
+  const format = settings?.['format'];
+  const isLong = attribute.type === 'text' && format === 'long';
+  const type = isLong ? 'long-text' : (PLAIN[attribute.type] ?? 'custom');
   return {
     name,
     label,
@@ -40,12 +40,7 @@ function fieldOf(attribute: AttributeDefinition): FieldSchema {
     // "No balcony" is an answer too, so nobody has to tick it.
     required: type === 'yes-no' ? false : required,
     // A field that draws itself also shows its unit.
-    unit:
-      type === 'custom'
-        ? undefined
-        : settings?.['format'] === 'percent'
-          ? '%'
-          : unit,
+    unit: type === 'custom' ? undefined : format === 'percent' ? '%' : unit,
     options: options && toOptions(options),
   };
 }

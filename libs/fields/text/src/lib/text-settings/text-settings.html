@@ -1,17 +1,26 @@
-<ds-form-field
-  [label]="'Suggestions' | text"
-  [help]="
-    'Shown while a seller types. They can still write something else.' | text
-  "
->
-  <ds-tag-input
-    [label]="'Suggestions' | text"
-    [removeLabel]="'Remove' | text"
-    [value]="settings().options ?? []"
-    (valueChange)="change({ options: $event })"
-  />
+<ds-form-field [label]="'What kind of text' | text">
+  <select
+    dsSelect
+    [options]="formats()"
+    [value]="format()"
+    (valueChange)="setOwn({ format: $event === 'line' ? undefined : $event })"
+  ></select>
 </ds-form-field>
-
+@if (format() === 'line') {
+  <ds-form-field
+    [label]="'Suggestions' | text"
+    [help]="
+      'Shown while a seller types. They can still write something else.' | text
+    "
+  >
+    <ds-tag-input
+      [label]="'Suggestions' | text"
+      [removeLabel]="'Remove' | text"
+      [value]="settings().options ?? []"
+      (valueChange)="change({ options: $event })"
+    />
+  </ds-form-field>
+}
 <ds-switch
   labelFirst
   [checked]="settings().required ?? false"
@@ -29,7 +38,11 @@
 <ds-switch
   labelFirst
   [checked]="!!settings().filter"
-  (checkedChange)="change({ filter: $event ? 'list' : undefined })"
+  (checkedChange)="
+    change({
+      filter: $event ? (format() === 'long' ? 'yes-no' : 'list') : undefined,
+    })
+  "
 >
   {{ 'Let people filter by it' | text }}
 </ds-switch>

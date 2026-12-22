@@ -148,7 +148,9 @@ export const secondSitting: MarketDefinition = {
             onCard: true,
           }),
           attribute('pickup', 'Pick up in', 'place', { onCard: true }),
-          attribute('story', 'Its story', 'long-text'),
+          attribute('story', 'Its story', 'text', {
+            settings: { format: 'long' },
+          }),
         ],
       },
     },

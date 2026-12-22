@@ -1312,7 +1312,6 @@
       "@marketplace/fields/image": ["./libs/fields/image/src/index.ts"],
       "@marketplace/fields/language": ["./libs/fields/language/src/index.ts"],
       "@marketplace/fields/link": ["./libs/fields/link/src/index.ts"],
-      "@marketplace/fields/long-text": ["./libs/fields/long-text/src/index.ts"],
       "@marketplace/fields/material-mix": [
         "./libs/fields/material-mix/src/index.ts"
       ],
@@ -1340,9 +1339,6 @@
       "@marketplace/fields/price": ["./libs/fields/price/src/index.ts"],
       "@marketplace/fields/rating": ["./libs/fields/rating/src/index.ts"],
       "@marketplace/fields/schedule": ["./libs/fields/schedule/src/index.ts"],
-      "@marketplace/fields/serial-number": [
-        "./libs/fields/serial-number/src/index.ts"
-      ],
       "@marketplace/fields/single-choice": [
         "./libs/fields/single-choice/src/index.ts"
       ],

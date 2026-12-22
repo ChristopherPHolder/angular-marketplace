@@ -5,3 +5,4 @@ export * from './lib/text-form-input/text-form-input';
 export * from './lib/text-comparison-cell/text-comparison-cell';
 export * from './lib/text-table-cell/text-table-cell';
 export * from './lib/text-settings/text-settings';
+export type { TextFormat } from './lib/text';

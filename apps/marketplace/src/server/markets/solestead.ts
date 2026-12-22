@@ -120,7 +120,8 @@ export const solestead: MarketDefinition = {
           attribute('laces', 'Spare laces', 'yes-or-no', {
             group: 'What comes with it',
           }),
-          attribute('style-code', 'Style code', 'serial-number', {
+          attribute('style-code', 'Style code', 'text', {
+            settings: { format: 'code' },
             group: 'Proof',
           }),
           attribute('checked', 'Checked by', 'certificate', { group: 'Proof' }),
