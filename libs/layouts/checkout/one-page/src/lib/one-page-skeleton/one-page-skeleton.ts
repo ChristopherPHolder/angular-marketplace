@@ -1,19 +1,15 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-checkout-one-page-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="main" shape="block" />
-        <ds-skeleton class="summary" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="'main summary' 1fr / 1.25fr 1fr"
+      phone="'summary' 56px 'main' 1fr / 100%"
+      [looks]="{ main: 'rows', summary: 'flat' }"
+    />
   `,
-  styleUrl: './one-page-skeleton.scss',
 })
 export class OnePageSkeleton {}
