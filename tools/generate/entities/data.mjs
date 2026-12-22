@@ -141,10 +141,11 @@ export class ${typeName}Loader {
     });
   }
 
-  /** One page of them, the way the request describes. */
-  list(request: () => ListRequest = () => ({})): ResourceRef<Page<${typeName}> | undefined> {
+  /** One page of them, the way the request describes. Nothing is loaded while there is none. */
+  list(request: () => ListRequest | undefined = () => ({})): ResourceRef<Page<${typeName}> | undefined> {
+    const first = untracked(request);
     return resource({
-      id: this.idFor(\`list:\${JSON.stringify(toQueryParams(untracked(request)))}\`),
+      id: this.idFor(first ? \`list:\${JSON.stringify(toQueryParams(first))}\` : 'no list'),
       params: request,
       loader: ({ params }) => this.repository.list(params),
     });
@@ -158,6 +159,7 @@ export class ${typeName}Loader {
     [`lib/${name}-repository.spec.ts`]: `import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ApiClientFake, provideApiClientFake } from '@marketplace/core/api/testing';
+import type { ListRequest } from '@marketplace/core/api/util';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import type { ${typeName} } from '${model(entity)}';
 import { ${typeName}Loader } from './${name}-loader';
@@ -231,6 +233,19 @@ describe(${typeName}Loader, () => {
     id.set('demo:2');
 
     await expect.poll(() => one.value()?.id).toBe('demo:2');
+  });
+
+  it('loads a list only once somebody knows what to ask for', async () => {
+    const { api } = create${typeName}Repository();
+    api.onGet('markets/orbit/${plural}', { items: createMany(2), total: 2, page: 1, pageSize: 24 });
+    const request = signal<ListRequest | undefined>(undefined);
+    const some = TestBed.runInInjectionContext(() => TestBed.inject(${typeName}Loader).list(request));
+    expect(some.status()).toBe('idle');
+
+    request.set({ text: 'comet' });
+
+    await expect.poll(() => some.value()?.total).toBe(2);
+    expect(api.reads.map(({ params }) => params?.['text'])).toEqual(['comet']);
   });
 
   it('says when a list could not be loaded', async () => {
