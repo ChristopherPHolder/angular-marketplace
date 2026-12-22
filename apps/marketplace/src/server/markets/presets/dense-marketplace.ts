@@ -1,5 +1,12 @@
 import { Preset } from '../market-definition';
-import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
+import {
+  CHECKOUT,
+  DETAILS,
+  LANDING,
+  RESULTS,
+  labelled,
+  section,
+} from '../page-parts';
 
 export const denseMarketplace: Preset = {
   name: 'dense marketplace',
@@ -79,6 +86,12 @@ export const denseMarketplace: Preset = {
               'discovery/recommendations/similar-listings',
             ]),
           ],
+        },
+      },
+      [CHECKOUT]: {
+        template: 'one-page',
+        slots: {
+          main: [section('stack', ['account/addresses/address-picker'])],
         },
       },
     },
