@@ -8,9 +8,9 @@ import { liveRoutes } from './live/live-routes';
 import { tellPeople } from './live/tell-people';
 import { mapRoutes } from './maps/map-routes';
 import { MarketDefinition } from './markets/market-definition';
+import { marketListRoutes } from './markets/market-list-routes';
 import { marketRoutes } from './markets/market-routes';
 import { OpenMarket, SourcesFor, openMarket } from './markets/open-market';
-import { summarize, summary } from './markets/summarize';
 import { fileRoutes, uploadRoutes } from './media/media-routes';
 import { MediaStore } from './media/media-store';
 import { reportRoutes } from './reports/reports-routes';
@@ -58,11 +58,9 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
   app,
   { markets, sourcesFor, demoPeople = [] },
 ) => {
+  const start = (one: MarketDefinition) => openMarket(one, sourcesFor, app.log);
   const open = new Map(
-    markets.map((one) => [
-      one.configuration.market,
-      openMarket(one, sourcesFor, app.log),
-    ]),
+    markets.map((one) => [one.configuration.market, start(one)]),
   );
   const sessions = new SessionStore();
   const hub = new LiveHub();
@@ -108,14 +106,7 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
   await app.register(mapRoutes, { prefix: '/maps' });
   await app.register(reportRoutes, { prefix: '/reports' });
 
-  app.get(
-    '/markets',
-    { schema: { response: { 200: { type: 'array', items: summary } } } },
-    async (_request, reply) => {
-      reply.header('Cache-Control', 'public, max-age=60');
-      return [...open.values()].map(summarize);
-    },
-  );
+  await app.register(marketListRoutes, { markets: open, start });
   app.get(
     '/demo-people',
     { schema: { response: { 200: { type: 'array', items: demoPerson } } } },

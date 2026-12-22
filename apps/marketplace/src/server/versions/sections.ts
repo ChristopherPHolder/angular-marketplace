@@ -153,6 +153,9 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
   experiments: byName(text(60), 40),
 };
 
+/** What a section may hold, for whoever fills in only some of them. */
+export const schemaOf = (section: SectionName) => SCHEMAS[section];
+
 /** `null` gives a section back to what is published. */
 export const changesSchema = {
   type: 'object',
