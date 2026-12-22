@@ -73,11 +73,9 @@ export class ViewingPage {
 
   protected readonly id = injectRouteId();
   protected readonly booking = this.store.one(this.id);
-  private readonly around = this.store.list(() => ({ pageSize: 5 }));
+  private readonly around = this.store.listings(() => ({ pageSize: 4 }));
   protected readonly others = computed(() =>
-    this.around.hasValue()
-      ? this.around.value().items.filter(({ id }) => id !== this.id())
-      : [],
+    this.around.hasValue() ? this.around.value().items : [],
   );
 
   protected readonly moments = computed((): readonly Moment[] => {

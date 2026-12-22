@@ -6,6 +6,8 @@
     "@marketplace/core/api/util": "0.0.1",
     "@marketplace/entities/booking/data-access": "0.0.1",
     "@marketplace/entities/booking/model": "0.0.1",
+    "@marketplace/entities/listing/data-access": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1",
     "@marketplace/listing/availability/data-access": "0.0.1"
   },
   "sideEffects": false,

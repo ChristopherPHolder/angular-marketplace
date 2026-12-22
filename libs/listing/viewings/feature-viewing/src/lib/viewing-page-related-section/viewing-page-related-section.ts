@@ -1,20 +1,20 @@
 import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { Booking } from '@marketplace/entities/booking/model';
-import { BookingTile } from '@marketplace/entities/booking/ui';
+import { Listing } from '@marketplace/entities/listing/model';
+import { ListingTile } from '@marketplace/entities/listing/ui';
 
-/** A few other bookings. Not there when this is the only one. */
+/** A few listings that belong here. */
 @Component({
   selector: 'listing-viewing-page-related-section',
-  imports: [BookingTile, TextPipe],
+  imports: [ListingTile, TextPipe],
   template: `@if (items().length) {
-    <h2>{{ 'More bookings' | text }}</h2>
+    <h2>{{ 'Listings' | text }}</h2>
     <ul>
-      @for (booking of items(); track booking.id) {
+      @for (listing of items(); track listing.id) {
         <li>
-          <entity-booking-tile
-            [booking]="booking"
-            [link]="'listing/viewings/viewing/' + booking.id"
+          <entity-listing-tile
+            [listing]="listing"
+            [link]="'listing/details/' + listing.id"
           />
         </li>
       }
@@ -37,5 +37,5 @@ import { BookingTile } from '@marketplace/entities/booking/ui';
   `,
 })
 export class ViewingPageRelatedSection {
-  readonly items = input.required<readonly Booking[]>();
+  readonly items = input.required<readonly Listing[]>();
 }
