@@ -7,6 +7,7 @@
  *   facts     three or four fields for rows and hover cards, the first one last to go
  *   text      a longer text, cut after a few lines
  *   moment    when it happened, or happens
+ *   usual     the status nobody has to read about where people choose, such as `live`
  *   highlight the part no other entity has: `template` with `$` for the entity itself,
  *             `styles`, `code` for the class, and `uses` from its own model
  */
@@ -161,6 +162,7 @@ export const LOOKS = {
     },
   },
   category: {
+    usual: 'visible',
     image: 'picture',
     subtitle: 'path',
     facts: ['listings', 'position', 'featured'],
@@ -176,6 +178,7 @@ export const LOOKS = {
     },
   },
   seller: {
+    usual: 'active',
     avatar: 'logo',
     subtitle: 'city',
     facts: ['rating', 'sales', 'answersWithin'],
@@ -204,12 +207,12 @@ export const LOOKS = {
     },
   },
   listing: {
+    usual: 'live',
     image: 'pictures',
     subtitle: 'sellerName',
     amount: 'price',
     facts: ['price', 'categoryName', 'quantity', 'publishedAt'],
     text: 'description',
-    moment: 'publishedAt',
     highlight: {
       uses: ['listingPrice'],
       code: `private readonly market = inject(MarketStore);
@@ -231,6 +234,7 @@ import { PriceLabel } from '@marketplace/entities/price/ui';`,
     },
   },
   collection: {
+    usual: 'published',
     image: 'cover',
     subtitle: 'curator',
     facts: ['kind', 'followers', 'updatedAt'],
@@ -244,6 +248,7 @@ import { PriceLabel } from '@marketplace/entities/price/ui';`,
     },
   },
   guide: {
+    usual: 'published',
     image: 'cover',
     subtitle: 'topic',
     facts: ['kind', 'minutes', 'authorName'],
@@ -264,6 +269,7 @@ import { PriceLabel } from '@marketplace/entities/price/ui';`,
     },
   },
   review: {
+    usual: 'published',
     image: undefined,
     subtitle: 'authorName',
     facts: ['rating', 'listingName', 'helpful'],
