@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, ElementRef, input, viewChild } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { DEFAULTS, readOptions } from '../search-first-options';
+import { SEARCH_FIRST_OPTIONS } from '../search-first-options';
 
 /**
  * One question in the middle of an empty page, and / goes back to it from
@@ -20,7 +20,9 @@ import { DEFAULTS, readOptions } from '../search-first-options';
 })
 export class SearchFirst {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(SEARCH_FIRST_OPTIONS.standard, {
+    transform: SEARCH_FIRST_OPTIONS.read,
+  });
 
   private readonly hero = viewChild<ElementRef<HTMLElement>>('question');
 
