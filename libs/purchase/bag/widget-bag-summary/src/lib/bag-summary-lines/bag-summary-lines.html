@@ -1,0 +1,41 @@
+<ul>
+  @for (item of items(); track item.listingId) {
+    <li>
+      <ds-image ratio="1" [src]="item.listing.pictures[0]?.src" alt="" />
+      <div>
+        <a
+          dsLink
+          look="quiet"
+          [coreMarketLink]="'listing/details/' + item.listingId"
+          >{{ item.listing | listingTitle }}</a
+        >
+        <span>{{ item.listing.price | money }}</span>
+        <div class="many">
+          <ds-number-input
+            [value]="item.quantity"
+            (valueChange)="
+              changed.emit({ listingId: item.listingId, quantity: $event ?? 1 })
+            "
+            [min]="1"
+            [max]="item.listing.quantity || 1"
+            [label]="'How many' | text"
+            [decreaseLabel]="'One less' | text"
+            [increaseLabel]="'One more' | text"
+          />
+          <button
+            type="button"
+            dsButton
+            variant="ghost"
+            iconOnly
+            [attr.aria-label]="
+              'Take {title} out' | text: { title: item.listing.title }
+            "
+            (click)="changed.emit({ listingId: item.listingId, quantity: 0 })"
+          >
+            <ds-icon name="trash" />
+          </button>
+        </div>
+      </div>
+    </li>
+  }
+</ul>

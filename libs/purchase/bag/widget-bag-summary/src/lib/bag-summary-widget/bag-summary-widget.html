@@ -1,0 +1,36 @@
+@if (listings.hasValue()) {
+  @if (!items().length) {
+    <ds-empty-state [heading]="'Your bag is empty' | text" [level]="3" />
+  } @else {
+    @if (design !== 'drawer') {
+      @if (!label) {
+        <h2>{{ options.title | text }}</h2>
+      }
+    }
+    @switch (design) {
+      @case ('panel') {
+        <purchase-bag-summary-panel
+          [options]="options"
+          [items]="items()"
+          [total]="total()"
+          (changed)="store.changeQuantity($event.listingId, $event.quantity)"
+        />
+      }
+      @default {
+        <purchase-bag-summary-drawer
+          [options]="options"
+          [items]="items()"
+          [total]="total()"
+          (changed)="store.changeQuantity($event.listingId, $event.quantity)"
+        />
+      }
+    }
+  }
+} @else if (listings.error()) {
+  <core-error-message
+    message="We couldn’t load your bag"
+    (retry)="listings.reload()"
+  />
+} @else {
+  <purchase-bag-summary-skeleton />
+}

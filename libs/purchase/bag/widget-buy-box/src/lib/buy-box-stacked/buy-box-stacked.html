@@ -1,0 +1,26 @@
+<div class="price"><entity-price-label [price]="price()" /></div>
+@if (isAvailable()) {
+  @if (way() === 'buy' && listing().quantity > 1) {
+    <div class="many">
+      <ds-number-input
+        [value]="quantity()"
+        (valueChange)="changed.emit($event ?? 1)"
+        [min]="1"
+        [max]="listing().quantity"
+        [label]="'How many' | text"
+        [decreaseLabel]="'One less' | text"
+        [increaseLabel]="'One more' | text"
+      />
+      <span>{{ '{count} left' | text: { count: listing().quantity } }}</span>
+    </div>
+  }
+  <button type="button" dsButton size="large" wide (click)="pressed.emit()">
+    <ds-icon [name]="way() === 'buy' ? 'bag' : 'message'" />
+    {{ (way() === 'buy' ? options().button : 'Write to the seller') | text }}
+  </button>
+  @if (way() === 'buy') {
+    <p>{{ options().note | text }}</p>
+  }
+} @else {
+  <p role="status">{{ 'Somebody was quicker, this one is gone' | text }}</p>
+}
