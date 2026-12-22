@@ -8,10 +8,10 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { ConfirmingChoice } from './confirming';
-import { ConfirmingDirective } from './confirming-directive';
+import { ConfirmingChoice } from '../confirming';
+import { Confirming } from './confirming';
 
-describe(ConfirmingDirective, () => {
+describe(Confirming, () => {
   it('asks before anything happens', async () => {
     const { user, asked, confirmed } = await mountButton('ask-first');
 
@@ -42,7 +42,7 @@ describe(ConfirmingDirective, () => {
 
     await user.pointer({ keys: '[MouseLeft>]', target: getButton() });
     await vi.advanceTimersByTimeAsync(1000);
-    expect(getButton().dataset['holding']).toBe('');
+    expect(getButton().style.backgroundSize).toBe('100% 100%');
     await user.pointer({ keys: '[/MouseLeft]', target: getButton() });
     await vi.advanceTimersByTimeAsync(1000);
     expect(confirmed).not.toHaveBeenCalled();
@@ -98,7 +98,7 @@ describe(ConfirmingDirective, () => {
 
 @Component({
   selector: 'interaction-delete-button',
-  imports: [ConfirmingDirective],
+  imports: [Confirming],
   template: `<button
     type="button"
     [interactionConfirming]="choice()"

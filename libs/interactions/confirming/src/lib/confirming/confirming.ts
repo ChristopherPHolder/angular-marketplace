@@ -9,28 +9,43 @@ import {
   signal,
 } from '@angular/core';
 import { Interactions } from '@marketplace/core/interactions/util';
-import {
-  ConfirmingChoice,
-  HOLD_TIME,
-  confirming,
-  safeChoice,
-} from './confirming';
+import { ConfirmingChoice, confirming } from '../confirming';
+
+/** Long enough to not happen by accident. In milliseconds. */
+const HOLD_TIME = 1200;
 
 /** A click this soon after letting go belongs to it. In milliseconds. */
 const SAME_CLICK = 500;
 
 /**
  * For a button that does something people may regret. It never does it itself:
- * listen to `asked` to show a question, and to `confirmed` to do it. While it
- * is held, `[data-holding]` is there, so the button can fill up within
- * `var(--hold-time)`.
+ *
+ * ```html
+ * <button
+ *   interactionConfirming
+ *   [canBeUndone]="true"
+ *   (asked)="question.open()"
+ *   (confirmed)="remove(); $event.undo && offerUndo()"
+ * >
+ *   Delete
+ * </button>
+ * ```
+ *
+ * `asked` wants a question first. `confirmed` means do it, and with `undo` also
+ * offer a way back. While the button is held, it fills up.
  */
 @Directive({
   selector: 'button[interactionConfirming]',
+  exportAs: 'interactionConfirming',
   host: {
     '[attr.data-holding]': "holding() ? '' : null",
     '[attr.aria-haspopup]': "choice() === 'ask-first' ? 'dialog' : null",
-    '[style.--hold-time]': "holds() ? HOLD_TIME + 'ms' : null",
+    '[style.background-image]':
+      "holds() ? 'linear-gradient(rgb(0 0 0 / 0.25) 0 0)' : null",
+    '[style.background-repeat]': "holds() ? 'no-repeat' : null",
+    '[style.background-size]':
+      "holds() ? (holding() ? '100% 100%' : '0% 100%') : null",
+    '[style.transition]': 'holding() ? filling : null',
     '[style.touch-action]': "holds() ? 'manipulation' : null",
     '[style.user-select]': "holds() ? 'none' : null",
     '(click)': 'click($event)',
@@ -45,13 +60,11 @@ const SAME_CLICK = 500;
     '(contextmenu)': 'holds() && $event.preventDefault()',
   },
 })
-export class ConfirmingDirective {
+export class Confirming {
   private readonly interactions = inject(Interactions);
 
   /** Overrules what the market chose, for this button only. */
-  readonly given = input<ConfirmingChoice | ''>('', {
-    alias: 'interactionConfirming',
-  });
+  readonly interactionConfirming = input<ConfirmingChoice | ''>('');
   readonly canBeUndone = input(false, { transform: booleanAttribute });
 
   /** Show a question, and do it when the answer is yes. */
@@ -59,17 +72,19 @@ export class ConfirmingDirective {
   /** Do it now. With `undo` it needs a message with a way back. */
   readonly confirmed = output<{ readonly undo: boolean }>();
 
-  protected readonly HOLD_TIME = HOLD_TIME;
-  protected readonly choice = computed(() =>
-    safeChoice(
-      this.given() || this.interactions.choice(confirming),
-      this.canBeUndone(),
-    ),
-  );
+  protected readonly filling = `background-size ${HOLD_TIME}ms linear`;
+  readonly choice = computed(() => {
+    const choice =
+      this.interactionConfirming() || this.interactions.choice(confirming);
+    // Where there is no way back, such as after a payment, only asking is honest.
+    return choice === 'undo-afterwards' && !this.canBeUndone()
+      ? 'ask-first'
+      : choice;
+  });
   protected readonly holds = computed(
     () => this.choice() === 'hold-to-confirm',
   );
-  protected readonly holding = signal(false);
+  readonly holding = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
   /** When a finger, mouse button or key last went up. */
   private letGoAt = -Infinity;
