@@ -598,24 +598,18 @@ export function planLibraries() {
         (domain.shows ?? []).flatMap((name) =>
           libraries.map((library) => `${area.name}/${name}/${library}`),
         );
-      const kinds = new Map(
-        domain.pages.map((page) => [
-          at(`feature-${slug(page)}`),
-          kindOfPage(page, `${area.name}/${domain.name}`),
-        ]),
-      );
+      const features = featuresOf(domain, area.name);
       // Reports share one page. What is different about each stands next to its route.
-      const reports = [...kinds.values()].filter(isReport);
-      const pages = [...kinds.keys()].filter(
-        (page) => !isReport(kinds.get(page)),
+      const hasReports = domain.pages.some((page) =>
+        isReport(kindOfPage(page, `${area.name}/${domain.name}`)),
       );
 
-      if (kinds.size) {
+      if (domain.pages.length) {
         const guarded =
           accessTo(area, domain) !== 'anyone' || domain.signedInPages;
         add(at('feature-shell'), 'area', 'shell', [
-          ...pages,
-          ...(reports.length
+          ...features.map(({ library }) => at(library)),
+          ...(hasReports
             ? [core('reporting', 'feature'), core('reporting', 'util')]
             : []),
           core('layout', 'data-access'),
@@ -628,9 +622,14 @@ export function planLibraries() {
             : []),
         ]);
       }
-      for (const page of pages) {
+      for (const { library, pages } of features) {
+        const kinds = pages.map((page) =>
+          kindOfPage(page, `${area.name}/${domain.name}`),
+        );
+        const isIn = (list) =>
+          pages.some((page) => list.includes(at(`feature-${slug(page)}`)));
         add(
-          page,
+          at(library),
           'area',
           'feature',
           [
@@ -651,10 +650,10 @@ export function planLibraries() {
             core('api', 'util'),
             core('session', 'util'),
             core('configuration', 'util'),
-            ...(ON_A_MAP.includes(page)
+            ...(isIn(ON_A_MAP)
               ? [core('maps', 'ui'), core('maps', 'util')]
               : []),
-            ...(ON_SEARCH.includes(page)
+            ...(isIn(ON_SEARCH)
               ? [
                   core('search', 'data-access'),
                   core('search', 'util'),
@@ -662,14 +661,14 @@ export function planLibraries() {
                   core('catalog', 'util'),
                 ]
               : []),
-            ...(kinds.get(page) === 'list'
+            ...(kinds.includes('list')
               ? [
                   core('tables', 'ui'),
                   core('tables', 'util'),
                   'interactions/applying-filters',
                 ]
               : []),
-            ...(kinds.get(page) === 'detail'
+            ...(kinds.includes('detail')
               ? [
                   core('actions', 'ui'),
                   core('processes', 'ui'),
@@ -689,7 +688,7 @@ export function planLibraries() {
             ...((domain.core ?? []).includes('processes')
               ? [core('processes', 'ui'), core('processes', 'util')]
               : []),
-            ...(kinds.get(page) === 'form'
+            ...(kinds.includes('form')
               ? [
                   core('forms', 'data-access'),
                   core('forms', 'ui'),
@@ -700,7 +699,7 @@ export function planLibraries() {
             ...needs('ui', 'data-access', 'util'),
             ...shows('ui', 'data-access'),
           ],
-          map.pageParts[kinds.get(page)] ?? OVERVIEW_PARTS,
+          kinds.flatMap((kind) => map.pageParts[kind] ?? OVERVIEW_PARTS),
         );
       }
       for (const widget of domain.widgets) {
@@ -839,7 +838,7 @@ export function planLibraries() {
         core('configuration', 'testing'),
         core('configuration', 'util'),
         core('session', 'testing'),
-        ...(kinds.size
+        ...(domain.pages.length
           ? [
               core('layout', 'util'),
               core('tracking', 'testing'),
@@ -879,6 +878,28 @@ export const isReport = (kind) => /^report/.test(kind);
 /** Whether the address ends with the id of what the page is about. */
 export const needsAnId = (kind) =>
   kind === 'detail' || kind === 'report of one';
+
+/**
+ * The libraries a domain's pages are in. Usually each has its own. Pages of one
+ * thing that always change together can share one, such as a list and its detail
+ * page: `"together": { "orders": ["orders", "order"] }` in the domain.
+ * Reports have none: they are all the same page.
+ */
+export function featuresOf({ name, pages, together = {} }, area) {
+  const shared = Object.entries(together);
+  const isAlone = (page) =>
+    !shared.some(([, theirs]) => theirs.includes(page)) &&
+    !isReport(kindOfPage(page, `${area}/${name}`));
+  return [
+    ...shared.map(([library, theirs]) => ({
+      library: `feature-${slug(library)}`,
+      pages: theirs,
+    })),
+    ...pages
+      .filter(isAlone)
+      .map((page) => ({ library: `feature-${slug(page)}`, pages: [page] })),
+  ];
+}
 
 /** Who can open a domain's pages: its own setting, or its area's. */
 export function accessTo(area, domain) {
@@ -992,6 +1013,18 @@ export function findProblems(libraries) {
         const other = find(area.domains, used);
         if (other && isAlwaysOn(area, domain) && !isAlwaysOn(area, other)) {
           problems.push(`${name} is always on, but ${used} can be off`);
+        }
+      }
+      const grouped = Object.values(domain.together ?? {}).flat();
+      for (const page of grouped) {
+        if (isReport(kindOfPage(page, name))) {
+          problems.push(`${name} puts the report "${page}" in a library`);
+        }
+        if (!domain.pages.includes(page)) {
+          problems.push(`${name} has no page "${page}" to put with others`);
+        }
+        if (grouped.filter((one) => one === page).length > 1) {
+          problems.push(`${name} puts the page "${page}" in two libraries`);
         }
       }
       for (const page of domain.signedInPages ?? []) {

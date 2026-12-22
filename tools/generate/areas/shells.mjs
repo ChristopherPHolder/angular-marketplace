@@ -1,7 +1,7 @@
 /** `<area>/<domain>/feature-shell`: the addresses of a domain. */
-import { isReport } from '../../map/libraries.mjs';
 import { permissionFor } from '../names.mjs';
 import { importPathOf } from '../../libraries/config-files.mjs';
+import { featuresOf, isReport, map } from '../../map/libraries.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
 import { tag } from './page-list.mjs';
@@ -37,6 +37,14 @@ export function shellFiles(at) {
   );
   const own = (page) =>
     access === 'anyone' && needsSignIn(page) ? ['signedInGuard'] : [];
+  const features = featuresOf(
+    map.areas
+      .find((area) => area.name === areaName)
+      .domains.find((one) => one.name === name),
+    areaName,
+  );
+  const libraryOf = (page) =>
+    features.find(({ pages }) => pages.includes(page.name)).library;
   const routeOf = (page) => `{
         path: '${addressOf(page)}',${addressOf(page) ? '' : "\n        pathMatch: 'full',"}
         title: ${isReport(page.kind) ? `${descriptionOf(page)}.title` : JSON.stringify(titleOf(page))},${own(page).length ? `\n        canMatch: [${own(page).join(', ')}],` : ''}
@@ -49,7 +57,7 @@ ${
         loadComponent: async () => ${
           isReport(page.kind)
             ? `(await import('@marketplace/core/reporting/feature')).ReportPage`
-            : `(await import('${importPathOf(`${path}/feature-${page.slug}`)}')).${page.className}`
+            : `(await import('${importPathOf(`${path}/${libraryOf(page)}`)}')).${page.className}`
         },
       }`;
   const reports = pages.filter(({ kind }) => isReport(kind)).map(descriptionOf);
