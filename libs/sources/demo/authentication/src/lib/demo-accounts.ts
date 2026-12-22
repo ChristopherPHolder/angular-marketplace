@@ -36,8 +36,8 @@ export class DemoAccounts implements AccountSource {
     return known && { ...known, isShared: true };
   }
 
-  has(personId: string): boolean {
-    return [...this.opened.values()].some(({ id }) => id === personId);
+  byId(personId: string): DemoPerson | undefined {
+    return [...this.opened.values()].find(({ id }) => id === personId);
   }
 
   /** Any password will do, until somebody chooses one. */

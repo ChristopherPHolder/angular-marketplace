@@ -5,7 +5,7 @@ import type { DemoConnection } from '@marketplace/sources/demo/connection';
 import { createDemoUserSource } from '@marketplace/sources/demo/user';
 import { DemoAccounts } from './demo-accounts';
 import { DemoCompanies } from './demo-companies';
-import { DEMO_PEOPLE, DemoPerson, demoPerson } from './demo-people';
+import { DemoPerson, EVERYBODY_WITH_A_PART, demoPerson } from './demo-people';
 
 /** What the sign-in page suggests. Any other works as well: there is nothing to protect. */
 export const DEMO_PASSWORD = 'demo';
@@ -13,6 +13,7 @@ export const DEMO_PASSWORD = 'demo';
 /** Knows more than an identity provider: what the three of them may do here. */
 export interface DemoAuthenticationSource extends AuthenticationSource {
   signIn(credentials: Credentials): Promise<DemoPerson | undefined>;
+  find(personId: string): Promise<DemoPerson | undefined>;
   readonly accounts: DemoAccounts;
   readonly companies: DemoCompanies;
 }
@@ -27,7 +28,7 @@ export function createDemoAuthenticationSource(
   const accounts = new DemoAccounts(
     {
       byEmail(email) {
-        const known = DEMO_PEOPLE.find((one) => one.email === email);
+        const known = EVERYBODY_WITH_A_PART.find((one) => one.email === email);
         if (known) return known;
         const other = world.people.find((one) => one.email === email);
         return other && buyer(other);
@@ -44,13 +45,17 @@ export function createDemoAuthenticationSource(
     },
     now,
   );
-  const isSomebody = (id: string) =>
-    Boolean(demoPerson(id) ?? world.people.find((one) => one.id === id)) ||
-    accounts.has(id);
+  const find = (id: string) => {
+    const known = demoPerson(id) ?? accounts.byId(id);
+    if (known) return known;
+    const other = world.people.find((one) => one.id === id);
+    return other && buyer(other);
+  };
 
   return {
     accounts,
     companies: new DemoCompanies(world.sellers),
+    find: async (personId) => find(personId),
     async signIn({ email, password }) {
       const person = accounts.find(email.trim().toLowerCase());
       return person && (await accounts.isPassword(person.id, password))
@@ -58,12 +63,13 @@ export function createDemoAuthenticationSource(
         : undefined;
     },
     confirm: async (personId, password) =>
-      isSomebody(personId) && accounts.isPassword(personId, password),
+      Boolean(find(personId)) && accounts.isPassword(personId, password),
     // Nothing is open anywhere else, so there is nothing to end.
     signOut: async () => undefined,
   };
 }
 
+/** Whoever has no part in the demo can still buy something. */
 function buyer({
   id,
   name,

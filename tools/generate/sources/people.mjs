@@ -3,7 +3,7 @@ import { accessTo } from '../../map/libraries.mjs';
 
 const AREAS = {
   SELLING: ['selling', 'insights', 'earnings', 'advertising'],
-  STAFF: ['studio', 'analytics', 'operations', 'platform', 'venues', 'live', 'learning'],
+  STAFF: ['studio', 'analytics', 'operations', 'platform', 'venues', 'live', 'learning', 'staff', 'automation'],
 };
 
 export function peopleFile(map) {
@@ -56,5 +56,11 @@ export const ACCOUNTS: readonly WorldAccount[] = [
     organization: 'The marketplace',
   },
 ];
+
+/** They work with Noor: somebody has to approve what Noor may not, or stand in. */
+export const COLLEAGUES: readonly WorldAccount[] = [
+  ['demo:27', 'Tarek Moss', 'tarek.moss@mail.invalid'],
+  ['demo:54', 'Ines Quill', 'ines.quill@mail.invalid'],
+].map(([id, name, email]) => ({ ...ACCOUNTS[2], id, name, email }));
 `;
 }
