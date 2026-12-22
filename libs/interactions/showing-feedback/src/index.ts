@@ -1,2 +1,2 @@
-export * from './lib/feedback';
-export * from './lib/feedback-directive';
+export * from './lib/showing-feedback';
+export * from './lib/showing-feedback/showing-feedback';
