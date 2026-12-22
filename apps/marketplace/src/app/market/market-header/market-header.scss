@@ -1,7 +1,9 @@
 :host {
   display: flex;
+  /* The name of the market is never shortened: it gets a row of its own first. */
+  flex-wrap: wrap;
   align-items: center;
-  gap: calc(var(--space) * 4);
+  gap: 0 calc(var(--space) * 4);
   container: market-header / inline-size;
   inline-size: 100%;
   min-inline-size: 0;
@@ -12,19 +14,17 @@
 
 .brand {
   flex: 0 1 auto;
-  overflow: hidden;
   color: inherit;
   font: 700 1.25rem/1.2 var(--font-heading);
   letter-spacing: -0.01em;
   text-decoration: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   transition: font-size var(--motion);
 }
 
 .search {
   display: none;
-  flex: 1 1 240px;
+  flex: 1 1 8rem;
   max-inline-size: 480px;
 }
 
