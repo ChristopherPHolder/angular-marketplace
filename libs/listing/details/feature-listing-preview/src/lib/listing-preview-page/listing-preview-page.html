@@ -4,41 +4,29 @@
 >
   <ng-template coreSlot="main">
     @if (listing.hasValue()) {
-      @if (listing.value(); as shown) {
-        <listing-listing-preview-page-header [listing]="shown">
-          <listing-listing-preview-page-actions-menu [listing]="shown" />
-        </listing-listing-preview-page-header>
-
-        <div class="columns">
-          <div>
-            <listing-listing-preview-page-main-section [listing]="shown" />
-            <listing-listing-preview-page-history [listing]="shown" />
-          </div>
-          <aside>
-            <listing-listing-preview-page-summary [listing]="shown" />
-          </aside>
-        </div>
-        <listing-listing-preview-page-related-section [items]="others()" />
-      }
-    } @else if (listing.error()) {
-      @if (isGone()) {
-        <ds-empty-state
-          icon="tag"
-          [heading]="'This isn’t here any more' | text"
-        >
-          <p>
-            {{
-              'It may have been removed, or the address has a mistake in it.'
-                | text
-            }}
-          </p>
-        </ds-empty-state>
-      } @else {
-        <core-error-message
-          message="We couldn’t load this page"
-          (retry)="listing.reload()"
+      @let shown = listing.value();
+      <listing-listing-preview-page-header [listing]="shown">
+        <core-actions-menu
+          [actions]="actions"
+          [params]="{ listingId: shown.id }"
         />
-      }
+      </listing-listing-preview-page-header>
+
+      <div class="columns">
+        <div>
+          <listing-listing-preview-page-main-section [listing]="shown" />
+          <section>
+            <h2>{{ 'What happened when' | text }}</h2>
+            <core-moments [moments]="moments()" />
+          </section>
+        </div>
+        <aside>
+          <listing-listing-preview-page-summary [listing]="shown" />
+        </aside>
+      </div>
+      <listing-listing-preview-page-related-section [items]="others()" />
+    } @else if (listing.error()) {
+      <core-load-failure [error]="listing.error()" (retry)="listing.reload()" />
     } @else {
       <listing-listing-preview-page-skeleton />
     }

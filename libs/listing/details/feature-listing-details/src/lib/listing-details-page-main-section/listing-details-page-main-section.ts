@@ -13,7 +13,7 @@ import { ListingHighlight } from '@marketplace/entities/listing/ui';
         <h2>{{ 'Description' | text }}</h2>
         <p>{{ description }}</p>
       </section>
-    }`,
+    } `,
   styles: `
     :host {
       display: grid;

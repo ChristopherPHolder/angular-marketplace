@@ -1,35 +1,39 @@
-import { Component, computed, effect, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
-import { ApiError } from '@marketplace/core/api/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { Component, computed, inject } from '@angular/core';
+import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
+import { LoadFailure } from '@marketplace/core/errors/ui';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { Seo } from '@marketplace/core/seo/data-access';
-import { EmptyState } from '@marketplace/design-system/empty-state';
+import { injectRouteId } from '@marketplace/core/navigation/data-access';
+import { Moment, Moments } from '@marketplace/core/processes/ui';
+import { describePage } from '@marketplace/core/seo/data-access';
 import { listingTitle } from '@marketplace/entities/listing/model';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
-import { ListingDetailsPageActionsMenu } from '../listing-details-page-actions-menu/listing-details-page-actions-menu';
 import { ListingDetailsPageHeader } from '../listing-details-page-header/listing-details-page-header';
-import { ListingDetailsPageHistory } from '../listing-details-page-history/listing-details-page-history';
 import { ListingDetailsPageMainSection } from '../listing-details-page-main-section/listing-details-page-main-section';
 import { ListingDetailsPageRelatedSection } from '../listing-details-page-related-section/listing-details-page-related-section';
 import { ListingDetailsPageSkeleton } from '../listing-details-page-skeleton/listing-details-page-skeleton';
 import { ListingDetailsPageSummary } from '../listing-details-page-summary/listing-details-page-summary';
 
-/** Listing details: Everything about it, from the seller and from us. */
+const ACTIONS: readonly MenuAction[] = [
+  { name: 'bag.add', label: 'Add to bag', icon: 'bag' },
+  { name: 'saved.toggle', label: 'Save it for later', icon: 'heart' },
+  { name: 'compare.add', label: 'Compare', icon: 'copy' },
+  { name: 'offer.start', label: 'Make an offer', icon: 'tag' },
+  { name: 'report.start', label: 'Report it', icon: 'flag' },
+];
+
+/** Everything about it, from the seller and from us. */
 @Component({
   selector: 'listing-listing-details-page',
   imports: [
-    EmptyState,
-    ErrorMessage,
-    ListingDetailsPageActionsMenu,
+    ActionsMenu,
     ListingDetailsPageHeader,
-    ListingDetailsPageHistory,
     ListingDetailsPageMainSection,
     ListingDetailsPageRelatedSection,
     ListingDetailsPageSkeleton,
     ListingDetailsPageSummary,
+    LoadFailure,
+    Moments,
     PageLayout,
     Slot,
     TextPipe,
@@ -47,6 +51,11 @@ import { ListingDetailsPageSummary } from '../listing-details-page-summary/listi
       gap: calc(var(--space) * 8);
       min-inline-size: 0;
     }
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+    }
     @media (width >= 60rem) {
       .columns {
         grid-template-columns: minmax(0, 1fr) 22rem;
@@ -61,36 +70,34 @@ import { ListingDetailsPageSummary } from '../listing-details-page-summary/listi
 })
 export class ListingDetailsPage {
   private readonly store = inject(DetailsStore);
-  private readonly seo = inject(Seo);
 
-  private readonly params = toSignal(inject(ActivatedRoute).params, {
-    requireSync: true,
-  });
-  /** From the address. */
-  protected readonly id = computed((): string => this.params()['id']);
-
+  protected readonly id = injectRouteId();
   protected readonly listing = this.store.one(this.id);
-  protected readonly isGone = computed(() => {
-    const error = this.listing.error();
-    return error instanceof ApiError && error.status === 404;
-  });
   private readonly around = this.store.list(() => ({ pageSize: 5 }));
   protected readonly others = computed(() =>
-    (this.around.hasValue() ? (this.around.value()?.items ?? []) : [])
-      .filter(({ id }) => id !== this.id())
-      .slice(0, 4),
+    this.around.hasValue()
+      ? this.around.value().items.filter(({ id }) => id !== this.id())
+      : [],
   );
+  protected readonly actions = ACTIONS;
+  protected readonly moments = computed((): readonly Moment[] => {
+    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    return [
+      { label: 'Ends', at: listing?.endsAt },
+      { label: 'Published', at: listing?.publishedAt },
+    ];
+  });
 
   constructor() {
-    effect(() => {
+    describePage(() => {
       const listing = this.listing.hasValue()
         ? this.listing.value()
         : undefined;
-      this.seo.describe({
+      return {
         title: listing ? listingTitle(listing) : 'Listing details',
         description: listing?.description,
         image: listing?.pictures[0]?.src,
-      });
+      };
     });
   }
 }
