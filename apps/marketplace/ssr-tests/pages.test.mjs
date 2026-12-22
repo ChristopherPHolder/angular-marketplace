@@ -12,6 +12,7 @@ const SERVER = fileURLToPath(
   new URL('../../../dist/apps/marketplace/server/server.mjs', import.meta.url),
 );
 const PORT = 4390;
+const ORIGIN = `http://localhost:${PORT}`;
 const PHONE =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) Mobile/15E148';
 const DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/150.0.0.0';
@@ -29,7 +30,10 @@ after(async () => {
 });
 
 const get = async (path, headers = {}) => {
-  const response = await fetch(`http://localhost:${PORT}${path}`, { headers });
+  const response = await fetch(`${ORIGIN}${path}`, {
+    headers,
+    redirect: 'manual',
+  });
   return {
     status: response.status,
     headers: response.headers,
@@ -84,4 +88,51 @@ for (const [what, path] of [
     // Says so, instead of an empty page.
     assert.match(html, /doesn.t exist|isn.t here any more/);
   });
+}
+
+const INSIGHTS = '/solestead/insights/summary';
+
+test('a visitor signs in before a page for sellers, and comes back', async () => {
+  const { status, headers } = await get(INSIGHTS);
+
+  assert.equal(status, 302);
+  assert.equal(
+    headers.get('location'),
+    `/solestead/sign-in?returnTo=${encodeURIComponent(INSIGHTS)}`,
+  );
+});
+
+for (const [role, expected] of [
+  ['buyer', 403],
+  ['seller', 200],
+]) {
+  test(`a ${role} gets ${expected} for a page for sellers, kept by no cache`, async () => {
+    const { status, headers } = await get(INSIGHTS, {
+      cookie: await signInAs(role),
+    });
+
+    assert.equal(status, expected);
+    assert.match(headers.get('cache-control'), /no-store/);
+  });
+}
+
+/** @returns the cookies a browser would have afterwards */
+async function signInAs(role) {
+  const people = await (await fetch(`${ORIGIN}/api/demo-people`)).json();
+  const { email, password } = people.find((one) => one.role === role);
+  const cookiesOf = (response) =>
+    response.headers.getSetCookie().map((cookie) => cookie.split(';')[0]);
+
+  const visit = cookiesOf(await fetch(`${ORIGIN}/api/session`));
+  const [, token] = visit.join().match(/XSRF-TOKEN=([^,]+)/);
+  const signedIn = await fetch(`${ORIGIN}/api/session`, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-xsrf-token': token,
+      cookie: visit.join('; '),
+    },
+    body: JSON.stringify({ email, password }),
+  });
+  return [...visit, ...cookiesOf(signedIn)].join('; ');
 }
