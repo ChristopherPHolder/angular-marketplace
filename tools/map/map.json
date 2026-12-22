@@ -535,6 +535,7 @@
           "widgets": ["refund status"],
           "uses": [],
           "entities": ["payment", "order"],
+          "util": true,
           "needs": ["modules"]
         },
         {
@@ -561,6 +562,8 @@
           "widgets": [],
           "uses": [],
           "entities": ["invoice", "order"],
+          "util": true,
+          "needs": ["documents", "reporting", "localization"],
           "core": ["documents"]
         },
         {
