@@ -546,6 +546,20 @@ export function planLibraries() {
     /** Blocks share their parts across the whole area, so only some groups have more. */
     const isBlocks = area.name === 'blocks';
     const shared = area.parts ? [`${area.name}/parts/ui`] : [];
+    /** `"lean": true`: only what it says, so no store where nothing is loaded. */
+    const isLean = isBlocks || area.lean || area.basics;
+    // What everybody shares loads the listing already.
+    const loadsSomething = ({ asks, entities }) =>
+      !isLean ||
+      Boolean(asks) ||
+      entities.some((one) => !area.basics || one !== 'listing');
+    /** What nearly every page and widget of an area draws with, by its name in core. */
+    const drawnWith = (names, libraries) =>
+      names.flatMap((name) =>
+        find(map.core, name)
+          .libraries.filter((library) => libraries.includes(library))
+          .map((library) => core(name, library)),
+      );
     for (const path of shared) {
       add(
         path,
@@ -555,18 +569,30 @@ export function planLibraries() {
           core('configuration', 'util'),
           core('localization', 'ui'),
           core('navigation', 'util'),
+          ...drawnWith(area.needs ?? [], ['ui', 'util']),
         ],
         area.parts,
       );
     }
     const basics = area.basics ? addBasics(area, add) : [];
     shared.push(...basics);
+    /** A page that is nothing but its arrangement. The routes say which one. */
+    const arrangedPage = `${area.name}/parts/feature-page`;
+    const arrangedStart = `${area.name}/parts/util`;
+    if (area.domains.some(({ arranged }) => arranged)) {
+      add(arrangedStart, 'area', 'util', [
+        core('configuration', 'util'),
+        core('layout', 'util'),
+      ]);
+      add(arrangedPage, 'area', 'feature', [
+        ...shared,
+        core('layout', 'ui'),
+        core('seo', 'data-access'),
+      ]);
+    }
     for (const domain of area.domains) {
-      const hasUi = !(isBlocks || area.basics) || Boolean(domain.parts);
-      // What everybody shares there loads the listing already.
-      const hasStore = area.basics
-        ? domain.asks || domain.entities.some((one) => one !== 'listing')
-        : !isBlocks || domain.entities.length > 0 || domain.asks;
+      const hasUi = !isLean || Boolean(domain.parts);
+      const hasStore = loadsSomething(domain);
       const at = (library) => `${area.name}/${domain.name}/${library}`;
       /** Calculations and rules of its own, written by hand: `"util": true`. */
       const rules = domain.util ? [at('util')] : [];
@@ -592,11 +618,7 @@ export function planLibraries() {
         );
       /** What a tool for running a market works with, such as the layouts there are. */
       const needs = (...libraries) =>
-        (domain.needs ?? []).flatMap((name) =>
-          find(map.core, name)
-            .libraries.filter((library) => libraries.includes(library))
-            .map((library) => core(name, library)),
-        );
+        drawnWith([...(area.needs ?? []), ...(domain.needs ?? [])], libraries);
       /** Domains whose pages this one's build on: they share a draft and a preview. */
       const shows = (...libraries) =>
         (domain.shows ?? []).flatMap((name) =>
@@ -616,7 +638,9 @@ export function planLibraries() {
           ...(hasReports
             ? [core('reporting', 'feature'), core('reporting', 'util')]
             : []),
+          ...(domain.arranged ? [arrangedPage, arrangedStart] : []),
           core('layout', 'data-access'),
+          core('layout', 'util'),
           ...(isAlwaysOn(area, domain) ? [] : [core('modules', 'data-access')]),
           ...(guarded
             ? [
@@ -637,7 +661,7 @@ export function planLibraries() {
           'area',
           'feature',
           [
-            ...basics,
+            ...(isBlocks ? [] : shared),
             ...(hasUi ? [at('ui')] : []),
             ...(hasStore ? [at('data-access')] : []),
             ...rules,
@@ -817,7 +841,9 @@ export function planLibraries() {
         ...rules,
         ...entities('data-access'),
         ...entities('model'),
-        ...domain.uses.map((used) => `${area.name}/${used}/data-access`),
+        ...domain.uses
+          .filter((used) => loadsSomething(find(area.domains, used)))
+          .map((used) => `${area.name}/${used}/data-access`),
         core('api', 'util'),
         core('configuration', 'util'),
         ...[...area.core, ...(domain.core ?? [])].map((name) =>
@@ -937,11 +963,14 @@ export const needsAnId = (kind) =>
  * The libraries a domain's pages are in. Usually each has its own. Pages of one
  * thing that always change together can share one, such as a list and its detail
  * page: `"together": { "orders": ["orders", "order"] }` in the domain.
- * Reports have none: they are all the same page.
+ * Reports have none: they are all the same page. Neither have pages that are
+ * nothing but their arrangement: `"arranged": ["about us"]`.
  */
-export function featuresOf({ name, pages, together = {} }, area) {
+export function featuresOf(domain, area) {
+  const { name, pages, together = {}, arranged = [] } = domain;
   const shared = Object.entries(together);
   const isAlone = (page) =>
+    !arranged.includes(page) &&
     !shared.some(([, theirs]) => theirs.includes(page)) &&
     !isReport(kindOfPage(page, `${area}/${name}`));
   return [
