@@ -1,82 +1,57 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { FiltersBesideDesktop } from './filters-beside-desktop/filters-beside-desktop';
-import { readFiltersBesideOptions } from './filters-beside-options';
-import { FiltersBesidePhone } from './filters-beside-phone/filters-beside-phone';
 import { FiltersBesideSettings } from './filters-beside-settings/filters-beside-settings';
 import { FiltersBesideSkeleton } from './filters-beside-skeleton/filters-beside-skeleton';
+import { FiltersBeside } from './filters-beside/filters-beside';
 
-describe.each([
-  ['phone', FiltersBesidePhone],
-  ['desktop', FiltersBesideDesktop],
-])('filters-beside on a %s', (_, layout) => {
+describe(FiltersBeside, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual([
-        'the filters',
-        'the footer',
-        'the main',
-        'the map',
-        'the summary',
-      ]);
+    await expect.poll(readSlots).toBe('summary filters map main footer');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('filters-beside options', () => {
   it('starts with the filters folded away', async () => {
-    mountLayout(FiltersBesideDesktop, { filtersOpen: false });
+    mountPage({ filtersOpen: false });
     const button = await screen.findByRole('button', { name: 'Show filters' });
-    expect(screen.queryByRole('complementary')).toBeNull();
+    expect(button.getAttribute('aria-expanded')).toBe('false');
 
     await userEvent.click(button);
 
-    expect((await screen.findByRole('complementary')).textContent).toBe(
-      'the filters',
-    );
-  });
-
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readFiltersBesideOptions({ side: 'nonsense', filtersOpen: 'nonsense' }),
-    ).toEqual({ side: 'start', filtersOpen: true });
+    await expect.poll(() => button.textContent?.trim()).toBe('Hide filters');
   });
 });
 
 describe(FiltersBesideSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(FiltersBesideSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          side: 'nonsense',
+          filtersOpen: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
     await userEvent.click(
-      await screen.findByLabelText('Start with the filters open'),
+      await screen.findByRole('switch', {
+        name: 'Start with the filters open on large screens',
+      }),
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
+      side: 'start',
       filtersOpen: false,
     });
   });
@@ -84,58 +59,46 @@ describe(FiltersBesideSettings, () => {
 
 describe(FiltersBesideSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(FiltersBesideSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(FiltersBesideSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [FiltersBeside],
   template: `
     <ng-template #summary><p>the summary</p></ng-template>
     <ng-template #filters><p>the filters</p></ng-template>
     <ng-template #main><p>the main</p></ng-template>
     <ng-template #map><p>the map</p></ng-template>
     <ng-template #footer><p>the footer</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full() ? { summary, filters, main, map, footer } : { main },
-        }
-      "
+    <layout-results-filters-beside
+      [options]="options()"
+      [slots]="full() ? { summary, filters, main, map, footer } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

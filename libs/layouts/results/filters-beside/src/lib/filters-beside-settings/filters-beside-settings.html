@@ -1,23 +1,17 @@
-<fieldset>
-  <legend>{{ 'Filters beside' | text }}</legend>
-  <label
-    >{{ 'Side of the filters' | text }}
-    <select #side (change)="change({ side: side.value })">
-      <option value="start" [selected]="settings().side === 'start'">
-        {{ 'Start' | text }}
-      </option>
-      <option value="end" [selected]="settings().side === 'end'">
-        {{ 'End' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Side of the filters' | text">
+  <select
+    dsSelect
+    [value]="options().side"
+    (valueChange)="change({ side: $event })"
   >
-  <label class="switch"
-    ><input
-      #filtersOpen
-      type="checkbox"
-      [checked]="settings().filtersOpen"
-      (change)="change({ filtersOpen: filtersOpen.checked })"
-    />
-    {{ 'Start with the filters open' | text }}</label
-  >
-</fieldset>
+    <option value="start">{{ 'Start' | text }}</option>
+    <option value="end">{{ 'End' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().filtersOpen"
+  (checkedChange)="change({ filtersOpen: $event })"
+>
+  {{ 'Start with the filters open on large screens' | text }}
+</ds-switch>

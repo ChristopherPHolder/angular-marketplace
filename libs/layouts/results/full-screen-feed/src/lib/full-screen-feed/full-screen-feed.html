@@ -1,0 +1,91 @@
+@if (
+  slots()['summary'] ||
+  slots()['filters'] ||
+  slots()['map'] ||
+  slots()['footer']
+) {
+  <div class="side">
+    @if (slots()['summary']; as summary) {
+      <section class="summary">
+        <ng-container [ngTemplateOutlet]="summary" />
+      </section>
+    }
+    @if (slots()['filters'] || slots()['map'] || slots()['footer']) {
+      <div class="group core-around-slot">
+        <button
+          dsButton
+          iconOnly
+          class="opener"
+          type="button"
+          variant="secondary"
+          [attr.popovertarget]="panelId"
+          [attr.aria-label]="'Filters and more' | text"
+        >
+          <ds-icon name="filter" [size]="20" />
+        </button>
+        <div
+          class="panel"
+          role="group"
+          dsPhoneSheet="bottom"
+          [id]="panelId"
+          [closeLabel]="'Show results' | text"
+          [attr.aria-label]="'Filters and more' | text"
+        >
+          @if (slots()['filters']; as filters) {
+            <section class="core-slot">
+              <ng-container [ngTemplateOutlet]="filters" />
+            </section>
+          }
+          @if (slots()['map']; as map) {
+            <section class="map core-slot">
+              <ng-container [ngTemplateOutlet]="map" />
+            </section>
+          }
+          @if (slots()['footer']; as footer) {
+            <footer class="core-slot">
+              <ng-container [ngTemplateOutlet]="footer" />
+            </footer>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}
+<div class="stage">
+  <section
+    #feed
+    class="feed"
+    tabindex="0"
+    [attr.aria-label]="'Results' | text"
+    (keydown.arrowdown)="move(feed, 1, $event)"
+    (keydown.arrowup)="move(feed, -1, $event)"
+  >
+    <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
+  </section>
+  @if (options().controls) {
+    <div class="rail">
+      <button
+        dsButton
+        iconOnly
+        type="button"
+        size="large"
+        variant="secondary"
+        [attr.aria-label]="'Previous result' | text"
+        (click)="move(feed, -1)"
+      >
+        <ds-icon name="chevron-up" [size]="20" />
+      </button>
+      <button
+        dsButton
+        iconOnly
+        type="button"
+        size="large"
+        variant="secondary"
+        [attr.aria-label]="'Next result' | text"
+        (click)="move(feed, 1)"
+      >
+        <ds-icon name="chevron-down" [size]="20" />
+      </button>
+    </div>
+  }
+</div>

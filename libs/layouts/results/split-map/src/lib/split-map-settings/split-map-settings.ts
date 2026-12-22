@@ -1,22 +1,21 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { readSplitMapOptions } from '../split-map-options';
+import { FormField } from '@marketplace/design-system/form-field';
+import { Select } from '@marketplace/design-system/select';
+import { Slider } from '@marketplace/design-system/slider';
+import { DEFAULTS, readOptions } from '../split-map-options';
 
 /** Edits the options of this layout in the studio. */
 @Component({
   selector: 'layout-results-split-map-settings',
-  imports: [TextPipe],
+  imports: [FormField, Select, Slider, TextPipe],
   templateUrl: './split-map-settings.html',
-  styleUrl: './split-map-settings.scss',
+  styles: ':host { display: grid; gap: calc(var(--space) * 4); }',
 })
 export class SplitMapSettings {
-  readonly options = input<Options>({});
+  readonly options = input(DEFAULTS, { transform: readOptions });
   readonly optionsChange = output<Options>();
-
-  protected readonly settings = computed(() =>
-    readSplitMapOptions(this.options()),
-  );
 
   protected change(changed: Options): void {
     this.optionsChange.emit({ ...this.options(), ...changed });

@@ -1,67 +1,51 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { TableDesktop } from './table-desktop/table-desktop';
-import { readTableOptions } from './table-options';
-import { TablePhone } from './table-phone/table-phone';
 import { TableSettings } from './table-settings/table-settings';
 import { TableSkeleton } from './table-skeleton/table-skeleton';
+import { Table } from './table/table';
 
-describe.each([
-  ['phone', TablePhone],
-  ['desktop', TableDesktop],
-])('table on a %s', (_, layout) => {
+describe(Table, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual([
-        'the filters',
-        'the footer',
-        'the main',
-        'the map',
-        'the summary',
-      ]);
+    await expect.poll(readSlots).toBe('summary filters main map footer');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('table options', () => {
-  it('puts the filters into a drawer', async () => {
-    mountLayout(TableDesktop, { filters: 'drawer' });
+  it('puts the filters into a drawer on large screens too', async () => {
+    mountPage({ filters: 'drawer' });
 
-    expect(await screen.findByRole('button', { name: 'Filters' })).toBeTruthy();
-    expect(screen.queryByRole('region', { name: 'Filters' })).toBeNull();
+    const filters = await screen.findByRole('region', { name: 'Filters' });
+
+    await expect.poll(() => filters.dataset).toHaveProperty('everywhere');
   });
 
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readTableOptions({ filters: 'nonsense', density: 'nonsense' }),
-    ).toEqual({ filters: 'row', density: 'compact' });
+  it('is a table the keyboard can scroll', async () => {
+    mountPage();
+
+    const table = await screen.findByRole('region', { name: 'Results' });
+
+    expect(table.tabIndex).toBe(0);
   });
 });
 
 describe(TableSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(TableSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          filters: 'nonsense',
+          density: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
@@ -72,66 +56,54 @@ describe(TableSettings, () => {
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
       filters: 'drawer',
+      density: 'compact',
     });
   });
 });
 
 describe(TableSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(TableSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(TableSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [Table],
   template: `
     <ng-template #summary><p>the summary</p></ng-template>
     <ng-template #filters><p>the filters</p></ng-template>
     <ng-template #main><p>the main</p></ng-template>
     <ng-template #map><p>the map</p></ng-template>
     <ng-template #footer><p>the footer</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full() ? { summary, filters, main, map, footer } : { main },
-        }
-      "
+    <layout-results-table
+      [options]="options()"
+      [slots]="full() ? { summary, filters, main, map, footer } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

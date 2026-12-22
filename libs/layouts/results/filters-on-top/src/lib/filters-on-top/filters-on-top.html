@@ -1,0 +1,33 @@
+@if (slots()['summary']; as summary) {
+  <section class="summary">
+    <ng-container [ngTemplateOutlet]="summary" />
+  </section>
+}
+@if (slots()['map']; as map) {
+  <div class="group core-around-slot">
+    <button
+      dsButton
+      type="button"
+      variant="secondary"
+      [attr.aria-expanded]="mapOpen()"
+      (click)="mapOpen.set(!mapOpen())"
+    >
+      <ds-icon name="map" [size]="20" />
+      {{ (mapOpen() ? 'Hide the map' : 'Show the map') | text }}
+    </button>
+    <section class="map" [hidden]="!mapOpen()" [attr.aria-label]="'Map' | text">
+      <div class="core-slot"><ng-container [ngTemplateOutlet]="map" /></div>
+    </section>
+  </div>
+}
+@if (slots()['filters']; as filters) {
+  <section class="filters" [attr.aria-label]="'Filters' | text">
+    <ng-container [ngTemplateOutlet]="filters" />
+  </section>
+}
+@if (slots()['main']; as main) {
+  <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+}
+@if (slots()['footer']; as footer) {
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+}

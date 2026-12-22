@@ -1,0 +1,72 @@
+@if (slots()['summary']; as summary) {
+  <section class="summary">
+    <ng-container [ngTemplateOutlet]="summary" />
+  </section>
+}
+<div class="body">
+  @if (slots()['filters']; as filters) {
+    <div class="side core-around-slot">
+      <button
+        dsButton
+        class="opener"
+        type="button"
+        variant="secondary"
+        [attr.popovertarget]="filtersId"
+      >
+        <ds-icon name="filter" [size]="20" /> {{ 'Filters' | text }}
+      </button>
+      <button
+        dsButton
+        class="fold"
+        type="button"
+        variant="secondary"
+        [attr.aria-expanded]="filtersOpen()"
+        (click)="filtersOpen.set(!filtersOpen())"
+      >
+        <ds-icon name="filter" [size]="20" />
+        {{ (filtersOpen() ? 'Hide filters' : 'Show filters') | text }}
+      </button>
+      <aside
+        class="filters"
+        dsPhoneSheet="bottom"
+        [id]="filtersId"
+        [closeLabel]="'Show results' | text"
+        [attr.aria-label]="'Filters' | text"
+      >
+        <div class="core-slot">
+          <ng-container [ngTemplateOutlet]="filters" />
+        </div>
+      </aside>
+    </div>
+  }
+  <div class="results">
+    @if (slots()['map']; as map) {
+      <div class="group core-around-slot">
+        <button
+          dsButton
+          class="opener"
+          type="button"
+          variant="secondary"
+          [attr.popovertarget]="mapId"
+        >
+          <ds-icon name="map" [size]="20" /> {{ 'Map' | text }}
+        </button>
+        <section
+          class="map"
+          dsPhoneSheet="bottom"
+          [id]="mapId"
+          [closeLabel]="'Close' | text"
+          [attr.aria-label]="'Map' | text"
+        >
+          <div class="core-slot"><ng-container [ngTemplateOutlet]="map" /></div>
+        </section>
+      </div>
+    }
+    @if (slots()['main']; as main) {
+      <section><ng-container [ngTemplateOutlet]="main" /></section>
+    }
+  </div>
+</div>
+@if (slots()['footer']; as footer) {
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+}

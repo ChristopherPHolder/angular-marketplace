@@ -1,76 +1,48 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { SplitMapDesktop } from './split-map-desktop/split-map-desktop';
-import { readSplitMapOptions } from './split-map-options';
-import { SplitMapPhone } from './split-map-phone/split-map-phone';
 import { SplitMapSettings } from './split-map-settings/split-map-settings';
 import { SplitMapSkeleton } from './split-map-skeleton/split-map-skeleton';
+import { SplitMap } from './split-map/split-map';
 
-describe.each([
-  ['phone', SplitMapPhone],
-  ['desktop', SplitMapDesktop],
-])('split-map on a %s', (_, layout) => {
+describe(SplitMap, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual([
-        'the filters',
-        'the footer',
-        'the main',
-        'the map',
-        'the summary',
-      ]);
+    await expect.poll(readSlots).toBe('summary filters main footer map');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('split-map options', () => {
   it('pulls the list up over the map', async () => {
-    mountLayout(SplitMapPhone, { sheet: 'half' });
+    mountPage({ sheet: 'half' });
     const up = await screen.findByRole<HTMLButtonElement>('button', {
       name: 'More of the list',
     });
-    expect(up.disabled).toBe(false);
+    await expect.poll(() => up.disabled).toBe(false);
 
     await userEvent.click(up);
 
     await expect.poll(() => up.disabled).toBe(true);
   });
-
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readSplitMapOptions({
-        mapSide: 'nonsense',
-        mapShare: 7000,
-        sheet: 'nonsense',
-      }),
-    ).toEqual({ mapSide: 'end', mapShare: 50, sheet: 'half' });
-  });
 });
 
 describe(SplitMapSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(SplitMapSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          mapSide: 'nonsense',
+          mapShare: 7000,
+          sheet: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
@@ -81,66 +53,55 @@ describe(SplitMapSettings, () => {
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
       mapSide: 'start',
+      mapShare: 50,
+      sheet: 'half',
     });
   });
 });
 
 describe(SplitMapSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(SplitMapSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(SplitMapSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [SplitMap],
   template: `
     <ng-template #summary><p>the summary</p></ng-template>
     <ng-template #filters><p>the filters</p></ng-template>
     <ng-template #main><p>the main</p></ng-template>
     <ng-template #map><p>the map</p></ng-template>
     <ng-template #footer><p>the footer</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full() ? { summary, filters, main, map, footer } : { main },
-        }
-      "
+    <layout-results-split-map
+      [options]="options()"
+      [slots]="full() ? { summary, filters, main, map, footer } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

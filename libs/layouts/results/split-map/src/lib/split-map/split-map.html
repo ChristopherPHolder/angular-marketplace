@@ -1,0 +1,77 @@
+<div class="list">
+  @if (slots()['map']) {
+    <div
+      class="handle"
+      coreSwipeArea="vertical"
+      (swipeUp)="pull(true)"
+      (swipeDown)="pull(false)"
+    >
+      <button
+        dsButton
+        iconOnly
+        type="button"
+        variant="ghost"
+        [disabled]="sheet() === 'peek'"
+        [attr.aria-label]="'More of the map' | text"
+        (click)="pull(false)"
+      >
+        <ds-icon name="chevron-down" [size]="20" />
+      </button>
+      <button
+        dsButton
+        iconOnly
+        type="button"
+        variant="ghost"
+        [disabled]="sheet() === 'full'"
+        [attr.aria-label]="'More of the list' | text"
+        (click)="pull(true)"
+      >
+        <ds-icon name="chevron-up" [size]="20" />
+      </button>
+    </div>
+  }
+  <div class="top">
+    @if (slots()['summary']; as summary) {
+      <section class="summary">
+        <ng-container [ngTemplateOutlet]="summary" />
+      </section>
+    }
+    @if (slots()['filters']; as filters) {
+      <div class="core-around-slot">
+        <button
+          dsButton
+          class="opener"
+          type="button"
+          variant="secondary"
+          [attr.popovertarget]="filtersId"
+        >
+          <ds-icon name="filter" [size]="20" /> {{ 'Filters' | text }}
+        </button>
+        <section
+          everywhere
+          dsPhoneSheet="end"
+          [id]="filtersId"
+          [closeLabel]="'Show results' | text"
+          [attr.aria-label]="'Filters' | text"
+        >
+          <div class="core-slot">
+            <ng-container [ngTemplateOutlet]="filters" />
+          </div>
+        </section>
+      </div>
+    }
+  </div>
+  <div class="scroll">
+    @if (slots()['main']; as main) {
+      <section><ng-container [ngTemplateOutlet]="main" /></section>
+    }
+    @if (slots()['footer']; as footer) {
+      <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+    }
+  </div>
+</div>
+@if (slots()['map']; as map) {
+  <section class="map" [attr.aria-label]="'Map' | text">
+    <ng-container [ngTemplateOutlet]="map" />
+  </section>
+}
