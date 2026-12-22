@@ -1,0 +1,66 @@
+@let list = checklist();
+@let counted =
+  '{count} of {all} done' | text: { count: done(), all: list.tasks.length };
+<header>
+  <h2>
+    <a dsLink [coreMarketLink]="'listing/details/' + list.listingId">{{
+      list.title
+    }}</a>
+  </h2>
+  <button
+    dsButton
+    type="button"
+    variant="ghost"
+    size="small"
+    class="on-screen"
+    [attr.aria-label]="
+      'Remove the list for {name}' | text: { name: list.title }
+    "
+    (click)="dropped.emit()"
+  >
+    {{ 'Remove' | text }}
+  </button>
+</header>
+<ds-progress
+  [value]="done()"
+  [max]="list.tasks.length"
+  [tone]="done() === list.tasks.length ? 'success' : 'primary'"
+  [label]="list.title"
+  [valueText]="counted"
+/>
+<p>{{ counted }}</p>
+<ul>
+  @for (task of shown(); track task.name) {
+    <li>
+      <ds-checkbox
+        [checked]="task.isDone"
+        (checkedChange)="tick(task.name, $event)"
+        >{{ task.isOwn ? task.name : (task.name | text) }}</ds-checkbox
+      >
+      @if (task.isOwn) {
+        <button
+          dsButton
+          type="button"
+          variant="ghost"
+          size="small"
+          class="on-screen"
+          [attr.aria-label]="'Remove {name}' | text: { name: task.name }"
+          (click)="remove(task.name)"
+        >
+          <ds-icon name="close" [size]="16" />
+        </button>
+      }
+    </li>
+  }
+</ul>
+<form class="on-screen" (submit)="add($event)">
+  <input
+    dsInput
+    [attr.aria-label]="'Something else for {name}' | text: { name: list.title }"
+    [placeholder]="'Something else' | text"
+    [(value)]="draft"
+  />
+  <button dsButton type="submit" variant="secondary">
+    {{ 'Add' | text }}
+  </button>
+</form>
