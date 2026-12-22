@@ -4511,6 +4511,14 @@
       "uses": ["api", "charts"]
     },
     {
+      "name": "activity",
+      "group": "page",
+      "purpose": "What happened to a record, and notes about it",
+      "libraries": ["ui"],
+      "components": ["activity log", "notes"],
+      "uses": ["localization"]
+    },
+    {
       "name": "tables",
       "group": "page",
       "purpose": "Sorting, paging and bulk selection",

@@ -1,0 +1,45 @@
+@if (shown().length) {
+  <ds-timeline [label]="'What happened' | text">
+    @for (entry of shown(); track entry.id) {
+      <ds-timeline-item
+        [heading]="entry.label | text"
+        [time]="entry.at | date"
+        [dateTime]="entry.at"
+      >
+        <span class="who">{{ entry.personName ?? ('By itself' | text) }}</span>
+        @if (entry.from || entry.to) {
+          <p class="change">
+            @if (entry.from) {
+              <del
+                ><span class="unseen">{{ 'Before:' | text }}</span>
+                {{ entry.from | text }}</del
+              >
+            }
+            @if (entry.to) {
+              <ins
+                ><span class="unseen">{{ 'Now:' | text }}</span>
+                {{ entry.to | text }}</ins
+              >
+            }
+          </p>
+        }
+        @if (entry.text) {
+          <blockquote>{{ entry.text }}</blockquote>
+        }
+      </ds-timeline-item>
+    }
+  </ds-timeline>
+  @if (hasMore()) {
+    <button
+      type="button"
+      dsButton
+      variant="secondary"
+      size="small"
+      (click)="showsAll.set(true)"
+    >
+      {{ 'Show all {count}' | text: { count: entries().length } }}
+    </button>
+  }
+} @else {
+  <p class="nothing">{{ 'Nothing has happened yet.' | text }}</p>
+}
