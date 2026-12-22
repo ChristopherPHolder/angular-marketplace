@@ -890,13 +890,14 @@ function addBasics({ name }, add) {
     listing('data-access'),
     listing('model'),
     ...core('catalog/util', 'configuration/util', 'localization/util'),
-    ...core('widgets/util'),
+    ...core('storage/util', 'widgets/util'),
   ]);
   add(at('testing'), 'area', 'testing', [
     at('data-access'),
     listing('model'),
     listing('testing'),
     ...core('configuration/testing', 'configuration/util', 'widgets/util'),
+    ...core('storage/testing', 'storage/util'),
   ]);
   return ['util', 'ui', 'data-access'].map(at);
 }

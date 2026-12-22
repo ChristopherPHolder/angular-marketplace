@@ -153,7 +153,7 @@ community/groups: group card = spotlight
 community/members: member card = spotlight
 community/experts: expert answer = spotlight
 
-product/facts: fact table = facts, share of a day = facts, amount breakdown = ranking, headline number = stat
+product/facts: fact table = facts
 product/labels: feature tags = tags, ingredient list = tags, suited for = tags
 product/records: dated log = records, entry table = records, family tree = records, programme = records
 product/scales: level = scale
