@@ -1321,14 +1321,29 @@
       "@marketplace/sources/demo/address": [
         "./libs/sources/demo/address/src/index.ts"
       ],
+      "@marketplace/sources/demo/category": [
+        "./libs/sources/demo/category/src/index.ts"
+      ],
       "@marketplace/sources/demo/client": [
         "./libs/sources/demo/client/src/index.ts"
+      ],
+      "@marketplace/sources/demo/collection": [
+        "./libs/sources/demo/collection/src/index.ts"
       ],
       "@marketplace/sources/demo/connection": [
         "./libs/sources/demo/connection/src/index.ts"
       ],
+      "@marketplace/sources/demo/guide": [
+        "./libs/sources/demo/guide/src/index.ts"
+      ],
+      "@marketplace/sources/demo/listing": [
+        "./libs/sources/demo/listing/src/index.ts"
+      ],
       "@marketplace/sources/demo/market": [
         "./libs/sources/demo/market/src/index.ts"
+      ],
+      "@marketplace/sources/demo/media-asset": [
+        "./libs/sources/demo/media-asset/src/index.ts"
       ],
       "@marketplace/sources/demo/seller": [
         "./libs/sources/demo/seller/src/index.ts"
