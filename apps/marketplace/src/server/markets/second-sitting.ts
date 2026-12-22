@@ -189,4 +189,9 @@ export const secondSitting: MarketDefinition = {
       { topic: 'search.new-match', show: 'toast' },
     ],
   },
+  // Sofas are heavy: somebody else brings them, and tells what that costs.
+  sources: {
+    shipment: [{ use: 'shipping-provider' }],
+    quote: [{ use: 'shipping-provider' }],
+  },
 };
