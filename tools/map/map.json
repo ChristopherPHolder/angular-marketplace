@@ -3664,7 +3664,7 @@
       "group": "page",
       "purpose": "Menus and links that work in every market",
       "libraries": ["ui", "data-access", "util"],
-      "uses": ["configuration", "permissions", "modules"]
+      "uses": ["api", "configuration", "permissions", "modules"]
     },
     {
       "name": "layout",
@@ -3714,7 +3714,7 @@
       "group": "page",
       "purpose": "Form fields and validation, drawn from a schema",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["storage"]
+      "uses": ["storage", "errors"]
     },
     {
       "name": "search",
@@ -3829,7 +3829,7 @@
       "group": "page",
       "purpose": "Titles, descriptions and structured data",
       "libraries": ["data-access", "util"],
-      "uses": ["configuration"]
+      "uses": ["configuration", "localization"]
     },
     {
       "name": "notifications",
@@ -4951,15 +4951,7 @@
       "empty state",
       "skeleton"
     ],
-    "form": [
-      "page",
-      "step navigation",
-      "main section",
-      "details section",
-      "review section",
-      "success message",
-      "skeleton"
-    ],
+    "form": ["page", "success message", "skeleton"],
     "detail": [
       "page",
       "header",
