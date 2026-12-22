@@ -51,7 +51,7 @@ export class ShareOfADayWidget {
     const { per, unit, portion, pack } = this.options;
     const sizes = [
       { value: 'portion', label: 'A portion', size: this.sizeOf(portion) },
-      { value: 'per', label: 'By weight', size: per },
+      { value: 'per', label: '', size: per },
       { value: 'pack', label: 'All of it', size: this.sizeOf(pack) },
     ];
     return sizes.flatMap(({ size, ...choice }) =>
