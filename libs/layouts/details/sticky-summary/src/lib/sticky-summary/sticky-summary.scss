@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+aside {
+  color: var(--color-text-muted);
+}
+
+@media (width < 48rem) {
+  :host {
+    display: flex;
+    flex-direction: column;
+  }
+  .columns,
+  .travel,
+  .card,
+  .long {
+    display: contents;
+  }
+  .media {
+    order: -1;
+  }
+  .summary {
+    position: sticky;
+    inset-block-start: var(--frame-top, 0px);
+    z-index: 2;
+    padding: calc(var(--space) * 3) calc(var(--space) * 4);
+    border-block-end: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  .main {
+    order: 1;
+    padding: calc(var(--space) * 6) calc(var(--space) * 4);
+  }
+  aside {
+    order: 2;
+    margin: 0 calc(var(--space) * 4) calc(var(--space) * 6);
+    padding-inline-start: calc(var(--space) * 4);
+    border-inline-start: 3px solid var(--color-primary);
+  }
+  .related {
+    order: 3;
+    padding: calc(var(--space) * 6) calc(var(--space) * 4)
+      calc(var(--space) * 8);
+  }
+  .actions {
+    position: sticky;
+    inset-block-end: var(--frame-bottom, 0px);
+    z-index: 2;
+    order: 4;
+    padding: calc(var(--space) * 3) calc(var(--space) * 4)
+      calc(
+        (var(--space) * 3) +
+          var(--frame-safe-bottom, env(safe-area-inset-bottom))
+      );
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+}
+
+@media (width >= 48rem) {
+  :host {
+    max-inline-size: 1280px;
+    margin-inline: auto;
+    padding: calc(var(--space) * 8);
+  }
+  .columns {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: calc(var(--space) * 10);
+  }
+  :host([data-side='start']) .columns {
+    flex-direction: row;
+  }
+  .long {
+    display: grid;
+    flex: 1;
+    gap: calc(var(--space) * 12);
+    min-inline-size: 0;
+  }
+  .travel {
+    position: sticky;
+    inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 2));
+    flex: 0 0 auto;
+    max-inline-size: clamp(260px, 34vw, 400px);
+    max-block-size: calc(var(--frame-height, 100dvh) - (var(--space) * 4));
+    margin: calc(var(--space) * -4);
+    padding: calc(var(--space) * 4);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .card {
+    display: grid;
+    gap: calc(var(--space) * 6);
+    inline-size: clamp(228px, 34vw - 32px, 368px);
+    padding: calc(var(--space) * 7);
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) * 2);
+  }
+  :host([data-card='raised']) .card {
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+  }
+  aside {
+    padding: calc(var(--space) * 6) calc(var(--space) * 7);
+    font-size: 0.9375rem;
+  }
+  .related {
+    margin-block-start: calc(var(--space) * 16);
+    padding-block-start: calc(var(--space) * 10);
+    border-block-start: 1px solid var(--color-border);
+  }
+}

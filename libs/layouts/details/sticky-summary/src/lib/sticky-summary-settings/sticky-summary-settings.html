@@ -1,25 +1,20 @@
-<fieldset>
-  <legend>{{ 'Sticky summary' | text }}</legend>
-  <label
-    >{{ 'Side of the summary' | text }}
-    <select #side (change)="change({ side: side.value })">
-      <option value="start" [selected]="settings().side === 'start'">
-        {{ 'Start' | text }}
-      </option>
-      <option value="end" [selected]="settings().side === 'end'">
-        {{ 'End' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Side of the summary on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().side"
+    (valueChange)="change({ side: $event })"
   >
-  <label
-    >{{ 'Where similar things go on large screens' | text }}
-    <select #related (change)="change({ related: related.value })">
-      <option value="beside" [selected]="settings().related === 'beside'">
-        {{ 'Beside' | text }}
-      </option>
-      <option value="below" [selected]="settings().related === 'below'">
-        {{ 'Below' | text }}
-      </option>
-    </select></label
+    <option value="start">{{ 'Start' | text }}</option>
+    <option value="end">{{ 'End' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-form-field [label]="'Look of the summary on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().card"
+    (valueChange)="change({ card: $event })"
   >
-</fieldset>
+    <option value="raised">{{ 'Raised' | text }}</option>
+    <option value="plain">{{ 'Plain' | text }}</option>
+  </select>
+</ds-form-field>
