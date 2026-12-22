@@ -176,6 +176,7 @@ listing types | rows Type; Attributes~number; Listings~number; Ways to sell | Wh
   Car | 42 | 18200 | Fixed price, offers, auction
   Home | 38 | 4100 | Contact, offers
   Bicycle | 21 | 9400 | Fixed price
+listing type | Everything about one kind of listing, with a preview beside it.
 attributes | rows Attribute; Kind; Needed~yes; Filter~yes | What sellers are asked about a listing.
   Mileage | Number | yes | yes
   Colour | Choice | no | yes
