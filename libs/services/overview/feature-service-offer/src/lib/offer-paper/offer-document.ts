@@ -1,6 +1,6 @@
 import { ContractDocument } from '@marketplace/core/documents/util';
 import { Texts } from '@marketplace/core/localization/util';
-import { Quote, extraCost } from '@marketplace/entities/quote/model';
+import { Quote } from '@marketplace/entities/quote/model';
 
 /** An offer the way somebody prints and signs it. */
 export function offerDocument(offer: Quote, texts: Texts): ContractDocument {
@@ -34,13 +34,9 @@ export function offerDocument(offer: Quote, texts: Texts): ContractDocument {
 
 function priceOf(offer: Quote, texts: Texts): string {
   if (!offer.monthly || !offer.months) return texts.money(offer.total);
-  return texts.text(
-    '{total} now, paid back in {months} payments of {monthly}. That is {extra} on top.',
-    {
-      total: texts.money(offer.total),
-      months: offer.months,
-      monthly: texts.money(offer.monthly),
-      extra: texts.money({ ...offer.total, amount: extraCost(offer) ?? 0 }),
-    },
-  );
+  return texts.text('{months} payments of {monthly}, {total} in all', {
+    months: offer.months,
+    monthly: texts.money(offer.monthly),
+    total: texts.money(offer.total),
+  });
 }

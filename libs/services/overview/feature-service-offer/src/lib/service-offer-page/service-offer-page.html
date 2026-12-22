@@ -41,19 +41,13 @@
             }}</span>
             <dl>
               <div>
-                <dt>{{ 'You get' | text }}</dt>
+                <dt>{{ 'In all' | text }}</dt>
                 <dd>{{ offer.total | money }}</dd>
               </div>
               @if (offer.interest !== undefined) {
                 <div>
                   <dt>{{ 'Interest a year' | text }}</dt>
                   <dd>{{ offer.interest | amount: '%' }}</dd>
-                </div>
-              }
-              @if (extra(); as extra) {
-                <div>
-                  <dt>{{ 'What it costs on top' | text }}</dt>
-                  <dd>{{ extra | amount: 'money' }}</dd>
                 </div>
               }
             </dl>
@@ -81,7 +75,7 @@
               }
             }
             @case ('declined') {
-              <p>{{ 'You said no to this one.' | text }}</p>
+              <p>{{ 'Nothing came of this one.' | text }}</p>
             }
             @default {
               @if (canAnswer()) {

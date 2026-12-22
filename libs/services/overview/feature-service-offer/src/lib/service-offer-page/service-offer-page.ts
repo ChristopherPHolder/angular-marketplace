@@ -23,7 +23,7 @@ import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ListingRow } from '@marketplace/entities/listing/ui';
-import { QUOTE_STATUSES, extraCost } from '@marketplace/entities/quote/model';
+import { QUOTE_STATUSES } from '@marketplace/entities/quote/model';
 import {
   OverviewStore,
   daysLeft,
@@ -91,10 +91,6 @@ export class ServiceOfferPage {
   protected readonly canAnswer = computed(
     () => this.offer()?.status === 'offered' && this.daysLeft() >= 0,
   );
-  protected readonly extra = computed(() => {
-    const offer = this.offer();
-    return offer ? extraCost(offer) : undefined;
-  });
   protected readonly next = computed(() => {
     const offer = this.offer();
     if (offer?.status !== 'accepted') return undefined;
