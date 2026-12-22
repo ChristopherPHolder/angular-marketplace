@@ -178,6 +178,21 @@ describe('versionRoutes', () => {
     expect(saved.json().changes).toEqual({ catalog: { boat } });
   });
 
+  it('keeps what people own, which has no page to arrange', async () => {
+    const { elif } = await openStudio();
+    const bike = {
+      label: 'Bike',
+      attributes: [{ name: 'make', label: 'Make', type: 'text' }],
+    };
+
+    const saved = await elif.post(DRAFT, {
+      revision: 1,
+      changes: { things: { bike: { ...bike, slots: {} } } },
+    });
+
+    expect(saved.json().changes).toEqual({ things: { bike } });
+  });
+
   it('forgets a change that is taken back, or was none', async () => {
     const { elif } = await openStudio();
     const { published } = (await elif.get(DRAFT)).json();

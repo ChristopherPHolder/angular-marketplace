@@ -42,6 +42,7 @@ const configuration = {
     texts: values,
     modules: { type: 'array', items: text },
     catalog: anyObject,
+    things: anyObject,
     navigation: list,
     frame: text,
     frameOptions: anyObject,
