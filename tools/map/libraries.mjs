@@ -100,7 +100,7 @@ const DRAWS = [
   ],
   [
     'media',
-    /^gallery|gallery$|photos|image|picture|hero$|samples$|portfolio|look inside|lookbook|before and after|preview$/,
+    /^gallery|gallery$|photos|^review list$|^variant picker$|image|picture|hero$|samples$|portfolio|look inside|lookbook|before and after|preview$/,
   ],
   [
     'catalog',
@@ -108,7 +108,7 @@ const DRAWS = [
   ],
   [
     'maps',
-    /\bmaps?\b(?! pin)|locator|route|nearby|neighbourhood|distance|draw an area|points|area|berth|pitch finder|directions|meeting point|location|local tips|commute|delivery area|branch|open house|footer|courier/,
+    /\bmaps?\b(?! pin)|locator|route|nearby|neighbourhood|distance|draw an area|points|area|berth|pitch finder|directions|meeting point|location|local tips|commute|delivery area|branch|open house|footer|courier|^seller card$/,
   ],
 ];
 const drawsWith = (widget, area, family) => [
@@ -499,6 +499,7 @@ export function planLibraries() {
             ...entities('ui'),
             ...entities('model'),
             core('localization', 'ui'),
+            core('localization', 'util'),
             core('widgets', 'util'),
             core('actions', 'util'),
             core('errors', 'ui'),
