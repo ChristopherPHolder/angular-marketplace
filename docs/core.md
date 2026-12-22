@@ -9,7 +9,7 @@ It isn't one thing but a set of mechanisms:
 ```mermaid
 flowchart TB
   market["<b>Decides what this market is</b><br/>configuration, modules, theming, localization, experiments, catalog, processes"]
-  page["<b>Builds the page</b><br/>navigation, layout, interactions, motion, widgets, actions, forms, search, media, charts, maps, reporting, activity, tables, editor, documents, seo"]
+  page["<b>Builds the page</b><br/>navigation, layout, interactions, motion, widgets, page-state, actions, forms, search, media, charts, maps, reporting, activity, tables, editor, documents, seo"]
   live["<b>Keeps people informed</b><br/>notifications, realtime, offline"]
   base["<b>Everything relies on</b><br/>authentication, session, permissions, tracking, errors, storage, api, sources"]
   market --> page & live --> base
@@ -29,6 +29,7 @@ flowchart TB
 | `interactions`   | Decides how things respond, such as what a click on a card does                             |
 | `motion`         | Animations and gestures that respect what people have switched off                          |
 | `widgets`        | Finds, loads and renders a widget by name                                                   |
+| `page-state`     | Holds what several widgets of one page share, such as the chosen variant                    |
 | `actions`        | Runs what a widget asks for by name, such as "add to bag"                                   |
 | `forms`          | Form fields and validation, drawn from a schema                                             |
 | `search`         | Queries, filters and results, whichever search engine answers                               |
