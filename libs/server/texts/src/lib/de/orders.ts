@@ -233,4 +233,117 @@ export const orders: Words = {
   'You took it back, so nothing happens any more.':
     'Sie haben sie zurückgezogen, es passiert also nichts mehr.',
   'It is decided.': 'Es ist entschieden.',
+  'A part of {amount}': 'Ein Teil von {amount}',
+  'All of it, delivery included, the way you paid. Banks take up to three days to show it.':
+    'Alles, auch die Lieferung, auf dem Weg, auf dem Sie bezahlt haben. Banken zeigen es nach bis zu drei Tagen.',
+  'All your orders': 'Alle Ihre Bestellungen',
+  'Came back in {year}': '{year} zurückbekommen',
+  'Cancel an order': 'Bestellung stornieren',
+  'Cancel the order': 'Bestellung stornieren',
+  'Everything you ordered is with you or on its way.':
+    'Alles, was Sie bestellt haben, ist bei Ihnen oder unterwegs.',
+  'Follow the money': 'Dem Geld folgen',
+  'For order {number}': 'Für Bestellung {number}',
+  'For payment {number}': 'Für Zahlung {number}',
+  'I don’t need it any more': 'Ich brauche es nicht mehr',
+  'I found it for less somewhere else':
+    'Ich habe es woanders günstiger gefunden',
+  'I ordered the wrong thing': 'Ich habe das Falsche bestellt',
+  'Invoice {number}': 'Rechnung {number}',
+  'Invoices {year}': 'Rechnungen {year}',
+  'It hasn’t left yet, so you get all your money back.':
+    'Es ist noch nicht unterwegs, also bekommen Sie Ihr ganzes Geld zurück.',
+  'It is on its way. When it is with you, you can send it back within 30 days.':
+    'Es ist unterwegs. Sobald es bei Ihnen ist, können Sie es 30 Tage lang zurückschicken.',
+  'It is too late to cancel this one': 'Diese lässt sich nicht mehr stornieren',
+  'It should be with you on {day}.': 'Es sollte am {day} bei Ihnen sein.',
+  'It takes too long': 'Es dauert zu lange',
+  'It was cancelled already.': 'Sie wurde schon storniert.',
+  'No money is on its way back to you':
+    'Es ist kein Geld auf dem Rückweg zu Ihnen',
+  'Not there after that? Ask your bank for {number}.':
+    'Danach noch nicht da? Fragen Sie Ihre Bank nach {number}.',
+  'Nothing came back of this payment': 'Von dieser Zahlung kam nichts zurück',
+  'Order {number} from {seller}': 'Bestellung {number} bei {seller}',
+  'Order {number} is cancelled': 'Bestellung {number} ist storniert',
+  'Order {number} of {day}': 'Bestellung {number} vom {day}',
+  'Please pay {amount} by {day}.': 'Bitte zahlen Sie {amount} bis {day}.',
+  'Print {count}': '{count} drucken',
+  'Print, or save as PDF': 'Drucken oder als PDF sichern',
+  Refund: 'Rückzahlung',
+  Refunds: 'Rückzahlungen',
+  'Save as a table': 'Als Tabelle sichern',
+  'See the order': 'Bestellung ansehen',
+  'See the refund': 'Rückzahlung ansehen',
+  'The address is wrong': 'Die Adresse stimmt nicht',
+  'The order is cancelled': 'Die Bestellung ist storniert',
+  'The seller called this invoice off. You don’t have to pay it.':
+    'Der Verkäufer hat diese Rechnung zurückgenommen. Sie müssen sie nicht bezahlen.',
+  'The seller doesn’t have to do anything for this.':
+    'Der Verkäufer muss dafür nichts tun.',
+  'The seller is getting it ready. Only cancel if you are sure.':
+    'Der Verkäufer macht sie gerade fertig. Stornieren Sie nur, wenn Sie sicher sind.',
+  'The seller keeps': 'Der Verkäufer behält',
+  'The way of your money': 'Der Weg Ihres Geldes',
+  'There is nothing to cancel': 'Es gibt nichts zu stornieren',
+  'We sent it back': 'Wir haben es zurückgeschickt',
+  'We told the seller. You have nothing to pay.':
+    'Wir haben dem Verkäufer Bescheid gesagt. Sie müssen nichts bezahlen.',
+  'We told the seller. Your {amount} is on its way back.':
+    'Wir haben dem Verkäufer Bescheid gesagt. Ihre {amount} sind auf dem Rückweg.',
+  'What it was for': 'Wofür es war',
+  'When you cancel the order or send something back, you can follow the money here.':
+    'Wenn Sie die Bestellung stornieren oder etwas zurückschicken, können Sie dem Geld hier folgen.',
+  'When you cancel an order or send something back, you can follow the money here.':
+    'Wenn Sie eine Bestellung stornieren oder etwas zurückschicken, können Sie dem Geld hier folgen.',
+  'Why? You don’t have to say.': 'Warum? Sie müssen es nicht sagen.',
+  'Write to the seller first. As long as nobody packed it, they can still change the address.':
+    'Schreiben Sie zuerst dem Verkäufer. Solange niemand gepackt hat, lässt sich die Adresse noch ändern.',
+  'You can order the right one at once. Nobody has to send this back.':
+    'Sie können gleich das Richtige bestellen. Zurückschicken muss das niemand.',
+  'You get back': 'Sie bekommen zurück',
+  'You haven’t paid yet, so there is nothing to give back.':
+    'Sie haben noch nicht bezahlt, also gibt es nichts zurückzugeben.',
+  'You paid': 'Sie haben bezahlt',
+  'Your refund': 'Ihre Rückzahlung',
+  '{amount} in total': 'insgesamt {amount}',
+  '{amount} of it tax': 'davon {amount} Steuer',
+  '{amount} should have been paid by {day}.':
+    '{amount} waren bis {day} fällig.',
+  '1 to 2 working days': '1 bis 2 Werktage',
+  '3 to 5 working days': '3 bis 5 Werktage',
+  'A few minutes': 'Ein paar Minuten',
+  'At once': 'Sofort',
+  'It is back in your wallet': 'Es ist wieder in Ihrem Guthaben',
+  'It is back on the gift card': 'Es ist wieder auf der Geschenkkarte',
+  'It is on the account you paid from':
+    'Es ist auf dem Konto, von dem Sie bezahlt haben',
+  'It shows up on your card statement': 'Es steht auf Ihrer Kartenabrechnung',
+  'Money goes back the way you paid. How fast that is depends on your bank.':
+    'Geld geht den Weg zurück, auf dem Sie bezahlt haben. Wie schnell das geht, hängt von Ihrer Bank ab.',
+  'No invoices yet': 'Noch keine Rechnungen',
+  'No refunds': 'Keine Rückzahlungen',
+  'Print one, or take a whole year along for your taxes.':
+    'Drucken Sie eine, oder nehmen Sie ein ganzes Jahr für die Steuer mit.',
+  'Search by number or seller': 'Nach Nummer oder Verkäufer suchen',
+  'The order was cancelled before it left.':
+    'Die Bestellung wurde storniert, bevor sie losging.',
+  'The seller writes one when your order leaves.':
+    'Der Verkäufer schreibt eine, wenn Ihre Bestellung losgeht.',
+  'Until it leaves, you can stop an order without a reason and without any costs.':
+    'Bis sie losgeht, können Sie eine Bestellung ohne Grund und ohne Kosten stoppen.',
+  'We couldn’t load the invoices': 'Wir konnten die Rechnungen nicht laden',
+  'We couldn’t load the refunds': 'Wir konnten die Rückzahlungen nicht laden',
+  'We sent it. Banks take up to three days to show it.':
+    'Wir haben es losgeschickt. Banken zeigen es nach bis zu drei Tagen.',
+  'With the next instalment': 'Mit der nächsten Rate',
+  'You and the seller agreed on it, or we decided so.':
+    'Sie haben sich mit dem Verkäufer geeinigt, oder wir haben so entschieden.',
+  'You sent it back, and the seller has it.':
+    'Sie haben es zurückgeschickt, und der Verkäufer hat es.',
+  'Your next instalments are smaller': 'Ihre nächsten Raten werden kleiner',
+  Net: 'Netto',
+  'Tax rate': 'Steuersatz',
+  Currency: 'Währung',
+  'Paid on': 'Bezahlt am',
 };
