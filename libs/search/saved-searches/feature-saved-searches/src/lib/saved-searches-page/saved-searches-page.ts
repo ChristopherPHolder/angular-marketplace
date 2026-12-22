@@ -4,6 +4,7 @@ import { Attempt } from '@marketplace/core/errors/util';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectListAddress } from '@marketplace/core/navigation/data-access';
+import { sharedSteps } from '@marketplace/core/processes/util';
 import { describePage } from '@marketplace/core/seo/data-access';
 import {
   BulkActions,

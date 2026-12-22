@@ -689,6 +689,9 @@ export function planLibraries() {
                   core('tables', 'ui'),
                   core('tables', 'util'),
                   'interactions/applying-filters',
+                  ...(domain.entities.length
+                    ? [core('processes', 'util')]
+                    : []),
                 ]
               : []),
             ...(kinds.includes('detail')
