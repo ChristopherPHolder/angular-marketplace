@@ -2,7 +2,7 @@ import {
   TextSource,
   Translation,
 } from '@marketplace/core/localization/contract';
-import { HttpError } from '../http/http-error';
+import { HttpError } from '@marketplace/server/http';
 import { OpenMarket } from '../markets/open-market';
 import { de } from './de';
 import { es } from './es';

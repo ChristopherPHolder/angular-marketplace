@@ -14,6 +14,7 @@ import { search } from './search';
 import { selling } from './selling';
 import { services } from './services';
 import { shared } from './shared';
+import { venues } from './venues';
 
 /** By area, so that several people can add words at the same time. */
 export const de = {
@@ -33,4 +34,5 @@ export const de = {
   community,
   blocks,
   product,
+  venues,
 };

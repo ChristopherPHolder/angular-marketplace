@@ -1,0 +1,37 @@
+<ds-image class="mark" ratio="1" alt="" [src]="article().picture?.src" />
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ article() | articleTitle }}</a>
+  } @else {
+    <span>{{ article() | articleTitle }}</span>
+  }
+  <span class="subtitle">{{ article().topic }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Written by' | text }}</dt>
+    <dd>{{ article().authorName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Changed' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="article().updatedAt">{{
+        article().updatedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  @if (article().status !== 'published') {
+    <entity-article-label [article]="article()" />
+  }
+</div>
+<ng-content select="[slot=actions]" />

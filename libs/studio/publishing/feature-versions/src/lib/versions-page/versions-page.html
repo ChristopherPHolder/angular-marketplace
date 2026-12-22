@@ -1,0 +1,122 @@
+<core-page-layout page="studio/publishing/versions"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Versions"
+      intro="Everything people ever saw here. Compare any two, and go back to one that was better."
+    />
+    @if (restored(); as number) {
+      <ds-alert tone="success"
+        >{{
+          'Version {number} is your draft now. Publish it to bring it back.'
+            | text: { number }
+        }}
+        <a coreMarketLink="studio/publishing/publish">{{
+          'On to publishing' | text
+        }}</a></ds-alert
+      >
+    }
+    @if (restoring.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (rows(); as rows) {
+      <ds-form-field [label]="'Which changed' | text">
+        <select
+          dsSelect
+          [value]="chosenPart()"
+          (valueChange)="chosenPart.set($event)"
+        >
+          <option value="">{{ 'Anything' | text }}</option>
+          @for (part of parts; track part.domain) {
+            <option [value]="part.domain">{{ part.label | text }}</option>
+          }
+        </select>
+      </ds-form-field>
+      <ol role="list">
+        @for (version of rows; track version.number) {
+          <li>
+            <div class="about">
+              <h2>
+                {{
+                  version.note ||
+                    ('Version {number}' | text: { number: version.number })
+                }}
+                @if (version.isLive) {
+                  <ds-badge size="small" tone="success">{{
+                    'What people see now' | text
+                  }}</ds-badge>
+                }
+              </h2>
+              <small
+                >{{ version.date }} ·
+                {{ version.by ?? ('How the market started' | text) }}</small
+              >
+              @if (version.changed) {
+                <small>{{ version.changed }}</small>
+              }
+            </div>
+            @if (all().length > 1) {
+              <button
+                dsButton
+                type="button"
+                variant="ghost"
+                size="small"
+                [attr.aria-expanded]="opened() === version.number"
+                [attr.aria-label]="
+                  'Compare version {number}' | text: { number: version.number }
+                "
+                (click)="
+                  opened.set(
+                    opened() === version.number ? undefined : version.number
+                  )
+                "
+              >
+                {{ 'Compare' | text }}
+              </button>
+            }
+            @if (canPublish() && !version.isLive) {
+              <button
+                dsButton
+                type="button"
+                variant="secondary"
+                size="small"
+                [disabled]="restoring.isBusy()"
+                [attr.aria-label]="
+                  'Go back to version {number}'
+                    | text: { number: version.number }
+                "
+                (click)="restore(version.number)"
+              >
+                {{ 'Go back to this' | text }}
+              </button>
+            }
+            @if (opened() === version.number) {
+              <studio-version-comparison
+                [version]="version.number"
+                [versions]="all()"
+              />
+            }
+          </li>
+        } @empty {
+          <li>
+            <ds-empty-state
+              icon="clock"
+              [heading]="'No version changed this' | text"
+            />
+          </li>
+        }
+      </ol>
+    } @else if (versions.error()) {
+      <core-error-message
+        message="We couldn’t load the history"
+        (retry)="versions.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="320px" />
+    }
+    <p>
+      <a coreMarketLink="studio/publishing">{{
+        'What is waiting now' | text
+      }}</a>
+    </p>
+  </ng-template></core-page-layout
+>

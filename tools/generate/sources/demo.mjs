@@ -157,6 +157,8 @@ const KNOWN_NAMES = { 'user demo:1': 'Ada Field', 'user demo:2': 'Milo Brandt', 
 function specFile({ entity, own, source, references }) {
   const { name, typeName, labelMany, statuses } = entity;
   const { draft, expects = {}, few } = own;
+  // What the tests call of the model, besides what they are told to.
+  const testUses = [...new Set([...(own.uses ?? []), ...(own.testUses ?? [])])].filter((one) => new RegExp(`\\b${one}\\b`).test(own.tests ?? ''));
   const start = statuses?.find(({ value }) => value === (own.begin?.status?.replaceAll("'", '') ?? statuses[0].value));
   const refused = statuses?.find(({ value }) => value !== start.value && !start.next.includes(value));
   const known = references
@@ -168,6 +170,7 @@ function specFile({ entity, own, source, references }) {
   return `import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { ${typeName}Draft } from '@marketplace/entities/${name}/model';
+${testUses.length ? `import { ${testUses.join(', ')} } from '@marketplace/entities/${name}/model';` : ''}
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { ${source} } from './create-demo-${name}-source';
 

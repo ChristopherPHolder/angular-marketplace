@@ -1,0 +1,244 @@
+@let shown = block();
+@switch (shown.kind) {
+  @case ('text') {
+    <core-rich-text-editor
+      [label]="'Text' | text"
+      [placeholder]="'Write, or type / to add something else' | text"
+      [value]="shown.text"
+      [disabled]="disabled()"
+      (valueChange)="set('text', { text: $event })"
+    />
+  }
+  @case ('heading') {
+    <div class="row">
+      <input
+        dsInput
+        class="heading"
+        [attr.aria-label]="'Heading' | text"
+        [placeholder]="'Heading' | text"
+        [value]="shown.title"
+        [disabled]="disabled()"
+        (valueChange)="set('heading', { title: $event })"
+      />
+      <select
+        dsSelect
+        class="narrow"
+        [attr.aria-label]="'Size' | text"
+        [value]="'' + shown.level"
+        [disabled]="disabled()"
+        (valueChange)="set('heading', { level: asLevel($event) })"
+      >
+        @for (one of levels; track one.value) {
+          <option [value]="one.value">{{ one.label | text }}</option>
+        }
+      </select>
+    </div>
+  }
+  @case ('picture') {
+    <core-pictures-fields
+      [pictures]="shown.picture ? [shown.picture] : []"
+      [most]="1"
+      [disabled]="disabled()"
+      (changed)="set('picture', { picture: $event[0] })"
+      (pictureWanted)="pictureWanted.emit($event)"
+    />
+    <div class="row">
+      <input
+        dsInput
+        [attr.aria-label]="'Line below the picture' | text"
+        [placeholder]="'Line below the picture' | text"
+        [value]="shown.caption"
+        [disabled]="disabled()"
+        (valueChange)="set('picture', { caption: $event })"
+      />
+      <select
+        dsSelect
+        class="narrow"
+        [attr.aria-label]="'Width' | text"
+        [value]="shown.width"
+        [disabled]="disabled()"
+        (valueChange)="set('picture', { width: asWidth($event) })"
+      >
+        @for (one of widths; track one.value) {
+          <option [value]="one.value">{{ one.label | text }}</option>
+        }
+      </select>
+    </div>
+  }
+  @case ('gallery') {
+    <core-pictures-fields
+      [pictures]="shown.pictures"
+      [disabled]="disabled()"
+      (changed)="set('gallery', { pictures: $event })"
+      (pictureWanted)="pictureWanted.emit($event)"
+    />
+    <select
+      dsSelect
+      class="narrow"
+      [attr.aria-label]="'Columns' | text"
+      [value]="'' + shown.columns"
+      [disabled]="disabled()"
+      (valueChange)="set('gallery', { columns: +$event })"
+    >
+      @for (count of [1, 2, 3, 4, 5, 6]; track count) {
+        <option [value]="'' + count">
+          {{ '{count} side by side' | text: { count } }}
+        </option>
+      }
+    </select>
+  }
+  @case ('quote') {
+    <textarea
+      dsTextarea
+      [attr.aria-label]="'What was said' | text"
+      [placeholder]="'What was said' | text"
+      [value]="shown.quote"
+      [disabled]="disabled()"
+      (valueChange)="set('quote', { quote: $event })"
+    ></textarea>
+    <input
+      dsInput
+      [attr.aria-label]="'Who said it' | text"
+      [placeholder]="'Who said it' | text"
+      [value]="shown.by"
+      [disabled]="disabled()"
+      (valueChange)="set('quote', { by: $event })"
+    />
+  }
+  @case ('steps') {
+    <core-items-fields
+      titleLabel="What to do"
+      textLabel="How it is done"
+      addLabel="Add a step"
+      [items]="shown.items"
+      [disabled]="disabled()"
+      (changed)="set('steps', { items: $event })"
+    />
+  }
+  @case ('questions') {
+    <core-items-fields
+      titleLabel="Question"
+      textLabel="Answer"
+      addLabel="Add a question"
+      [items]="shown.items"
+      [disabled]="disabled()"
+      (changed)="set('questions', { items: $event })"
+    />
+  }
+  @case ('table') {
+    <core-table-fields
+      [rows]="shown.rows"
+      [disabled]="disabled()"
+      (changed)="set('table', { rows: $event })"
+    />
+    <input
+      dsInput
+      [attr.aria-label]="'What the table shows' | text"
+      [placeholder]="'What the table shows' | text"
+      [value]="shown.caption"
+      [disabled]="disabled()"
+      (valueChange)="set('table', { caption: $event })"
+    />
+  }
+  @case ('notice') {
+    <div class="row">
+      <input
+        dsInput
+        [attr.aria-label]="'Title' | text"
+        [placeholder]="'Title' | text"
+        [value]="shown.title"
+        [disabled]="disabled()"
+        (valueChange)="set('notice', { title: $event })"
+      />
+      <select
+        dsSelect
+        class="narrow"
+        [attr.aria-label]="'Kind of notice' | text"
+        [value]="shown.tone"
+        [disabled]="disabled()"
+        (valueChange)="set('notice', { tone: asTone($event) })"
+      >
+        @for (one of tones; track one.value) {
+          <option [value]="one.value">{{ one.label | text }}</option>
+        }
+      </select>
+    </div>
+    <textarea
+      dsTextarea
+      [attr.aria-label]="'Text' | text"
+      [placeholder]="'Text' | text"
+      [value]="shown.text"
+      [disabled]="disabled()"
+      (valueChange)="set('notice', { text: $event })"
+    ></textarea>
+  }
+  @case ('button') {
+    <div class="row">
+      <input
+        dsInput
+        [attr.aria-label]="'Text on the button' | text"
+        [placeholder]="'Text on the button' | text"
+        [value]="shown.label"
+        [disabled]="disabled()"
+        (valueChange)="set('button', { label: $event })"
+      />
+      <input
+        #link
+        dsInput
+        inputmode="url"
+        [attr.aria-label]="'Where it leads' | text"
+        [placeholder]="'/search or example.com' | text"
+        [value]="shown.link"
+        [invalid]="!!shown.label && !shown.link"
+        [disabled]="disabled()"
+        (change)="setLink(link.value())"
+      />
+    </div>
+  }
+  @case ('video') {
+    <div class="row">
+      <input
+        dsInput
+        [attr.aria-label]="'What the video shows' | text"
+        [placeholder]="'What the video shows' | text"
+        [value]="shown.title"
+        [disabled]="disabled()"
+        (valueChange)="set('video', { title: $event })"
+      />
+      <input
+        dsInput
+        inputmode="url"
+        [attr.aria-label]="'Address of the video' | text"
+        [placeholder]="'Address of the video' | text"
+        [value]="shown.address"
+        [disabled]="disabled()"
+        (valueChange)="set('video', { address: $event })"
+      />
+    </div>
+    <button type="button" [disabled]="disabled()" (click)="choosePoster()">
+      {{
+        (shown.poster ? 'Choose another preview' : 'Choose a preview') | text
+      }}
+    </button>
+  }
+  @case ('divider') {
+    <hr />
+  }
+  @case ('widget') {
+    <p>
+      @if (shown.placement.widget) {
+        <code>{{ shown.placement.widget }}</code>
+      }
+      <button
+        type="button"
+        [disabled]="disabled()"
+        (click)="widgetWanted.emit()"
+      >
+        {{
+          (shown.placement.widget ? 'Choose another widget' : 'Choose a widget')
+            | text
+        }}
+      </button>
+    </p>
+  }
+}

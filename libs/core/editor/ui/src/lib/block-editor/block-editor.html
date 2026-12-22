@@ -1,0 +1,87 @@
+@if (!disabled()) {
+  <div class="history">
+    <button type="button" [disabled]="!canUndo()" (click)="travel('undo')">
+      <ds-icon name="returns" [size]="18" />
+      {{ 'Undo' | text }}
+    </button>
+    <button type="button" [disabled]="!canRedo()" (click)="travel('redo')">
+      <ds-icon name="refresh" [size]="18" />
+      {{ 'Redo' | text }}
+    </button>
+    <button
+      type="button"
+      class="add-first"
+      [attr.aria-expanded]="menuAfter() === ''"
+      (click)="menuAfter.set('')"
+    >
+      <ds-icon name="plus" [size]="18" />
+      {{ 'Add at the top' | text }}
+    </button>
+  </div>
+}
+@if (menuAfter() === '') {
+  <core-block-menu
+    [kinds]="kinds()"
+    (chosen)="insert($event)"
+    (dismissed)="closeMenu()"
+  />
+}
+<ds-drag-list
+  [items]="ids()"
+  [label]="label()"
+  [handleLabel]="handleLabel"
+  [placeText]="placeText"
+  [help]="'Press Space to lift it, then the arrow keys' | text"
+  [disabled]="disabled()"
+  (itemsChange)="sort($event)"
+>
+  <!-- By id: a block that changes stays the same row, with the cursor in it. -->
+  <ng-template let-id let-index="index">
+    @if (byId().get(id); as block) {
+      <div
+        class="block"
+        [class.current]="current() === id"
+        [attr.data-block]="id"
+        (focusin)="current.set(id)"
+      >
+        <core-block-tools
+          [kind]="block.kind"
+          [likewise]="kindsFor(block)"
+          [isFirst]="index === 0"
+          [isLast]="index === ids().length - 1"
+          [disabled]="disabled()"
+          (moved)="move(id, $event)"
+          (turned)="turn(block, $event)"
+          (copied)="copy(id)"
+          (removed)="remove(id)"
+        />
+        <core-block-fields
+          [block]="block"
+          [disabled]="disabled()"
+          (changed)="write($event)"
+          (pictureWanted)="pictureWanted.emit($event)"
+          (widgetWanted)="askForWidget(id)"
+        />
+      </div>
+      @if (menuAfter() === id) {
+        <core-block-menu
+          [kinds]="kinds()"
+          (chosen)="insert($event)"
+          (dismissed)="closeMenu()"
+        />
+      } @else if (!disabled()) {
+        <button
+          type="button"
+          class="add"
+          [attr.aria-label]="'Add a block here' | text"
+          (click)="menuAfter.set(id)"
+        >
+          <ds-icon name="plus" [size]="18" />
+        </button>
+      }
+    }
+  </ng-template>
+</ds-drag-list>
+@if (!ids().length && menuAfter() === undefined) {
+  <p class="empty">{{ 'Nothing in it yet' | text }}</p>
+}

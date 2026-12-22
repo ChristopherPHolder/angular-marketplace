@@ -1,7 +1,7 @@
 import fastifyStatic from '@fastify/static';
 import { FastifyInstance } from 'fastify';
 import { IncomingMessage, ServerResponse } from 'node:http';
-import { SESSION_COOKIE } from './session/visitor';
+import { SESSION_COOKIE } from '@marketplace/server/session';
 
 export interface PagesOptions {
   /** The folder with everything the browser downloads. */

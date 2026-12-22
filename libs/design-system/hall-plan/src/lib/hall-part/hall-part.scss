@@ -1,0 +1,85 @@
+path {
+  fill: var(--place, var(--color-primary));
+  stroke: var(--place, var(--color-primary));
+  stroke-width: 0;
+}
+
+.taken {
+  fill: var(--color-text-muted);
+  opacity: 0.35;
+}
+
+.held {
+  fill: transparent;
+  stroke-width: 0.07;
+}
+
+.inside {
+  stroke-width: 0.12;
+  stroke: var(--color-success);
+}
+
+/* Something is in the way, so part of the seat is missing too. */
+.limited {
+  fill: color-mix(
+    in srgb,
+    var(--place, var(--color-primary)) 45%,
+    var(--color-surface)
+  );
+  stroke-width: 0.05;
+}
+
+.area {
+  fill: color-mix(
+    in srgb,
+    var(--place, var(--color-primary)) 22%,
+    var(--color-surface)
+  );
+  stroke-width: 0.08;
+
+  &.taken {
+    fill: var(--color-border);
+    stroke: var(--color-text-muted);
+  }
+}
+
+.dimmed {
+  opacity: 0.18;
+}
+
+circle,
+rect {
+  fill: var(--color-background);
+  stroke: var(--color-border);
+  stroke-width: 0.05;
+}
+
+text {
+  fill: var(--color-text-muted);
+  font-family: var(--font-body);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  user-select: none;
+}
+
+.name {
+  fill: var(--color-text);
+  /* It still can be read when somebody looks from far away. */
+  font-size: max(0.75px, 12px / var(--canvas-zoom, 20));
+  font-weight: 600;
+
+  &.rows {
+    dominant-baseline: hanging;
+  }
+
+  &.table {
+    fill: var(--color-text);
+    font-size: max(0.4px, 10px / var(--canvas-zoom, 20));
+    stroke: none;
+  }
+}
+
+.row {
+  font-size: 0.32px;
+}

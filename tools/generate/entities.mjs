@@ -20,11 +20,13 @@
  *   options       of a choice: [{ value, label, tone }]
  *   entity        of a reference: which one. `nameField` is the property that holds its name
  *   type, from, read, sample   of a format: its interface, the library with it and its reader, and one
+ *   many, words   of a format: there are several, and what gives the words in it for a search
  *   type, fields  of an object or items: the name of its interface, and its own fields
  *   examples, range, days   believable values. `days` are from now, `range` includes both ends
  */
 import { COMPANY_ENTITIES } from './company/entities.mjs';
 import { EVENTS_ENTITIES } from './events/entities.mjs';
+import { BLOCKS, CONTENT_ENTITIES } from './content/entities.mjs';
 import {
   attributes,
   choice,
@@ -33,6 +35,7 @@ import {
   COUNTRIES,
   date,
   flag,
+  format,
   future,
   items,
   list,
@@ -652,6 +655,8 @@ const DESCRIPTIONS = {
           ],
         }),
       ]),
+      // Blocks instead of sections, for those that somebody wrote in the editor.
+      format('body', 'Content', { ...BLOCKS, ...optional }),
       picture('cover', 'Cover picture', optional),
       text('topic', 'Topic', {
         examples: ['Buying', 'Selling', 'Safety', 'Events'],
@@ -1671,6 +1676,7 @@ const DESCRIPTIONS = {
 
   ...COMPANY_ENTITIES,
   ...EVENTS_ENTITIES,
+  ...CONTENT_ENTITIES,
 };
 
 /** By name. In the order of the plan, so each one only needs those before it. */

@@ -1,10 +1,8 @@
-import fastifyCookie from '@fastify/cookie';
 import { FastifyPluginAsync } from 'fastify';
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
 import { EntityChange } from './data/entity-routes';
 import { followUp } from './data/follow-up';
-import { refuseForgeries } from './http/forgery';
-import { HttpError, sendError, sendMissing } from './http/http-error';
+import { HttpError, sendError, sendMissing } from '@marketplace/server/http';
 import { LiveHub } from './live/live-hub';
 import { liveRoutes } from './live/live-routes';
 import { tellPeople } from './live/tell-people';
@@ -18,8 +16,7 @@ import { MediaStore } from './media/media-store';
 import { reportRoutes } from './reports/reports-routes';
 import { RequestStore } from './requests/request-store';
 import { sessionRoutes } from './session/session-routes';
-import { SessionStore } from './session/session-store';
-import { readVisitor } from './session/visitor';
+import { SessionStore, knowVisitors } from '@marketplace/server/session';
 import { TrackedEvents } from './tracking/tracked-events';
 import { trackingRoutes } from './tracking/tracking-routes';
 
@@ -68,23 +65,17 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
   const hub = new LiveHub();
   const media = new MediaStore();
 
-  await app.register(fastifyCookie);
+  await knowVisitors(app, sessions);
   app.setErrorHandler(sendError);
   app.setNotFoundHandler(sendMissing);
   // Only the beacon talks in plain text.
   app.removeContentTypeParser('text/plain');
 
-  // They hold something new for every request, which the hook below puts there.
-  app.decorateRequest('visitor');
   app.decorateRequest('market');
   app.decorateRequest('currentMarket');
-  app.addHook('onRequest', async (request, reply) => {
-    request.visitor = readVisitor(sessions, request);
+  app.addHook('onRequest', async (request) => {
     request.currentMarket = open.get(String(request.headers['x-market']));
-    // Somebody's own answers. What is the same for everybody says so itself.
-    reply.header('Cache-Control', 'no-store');
   });
-  app.addHook('onRequest', refuseForgeries);
 
   await app.register(sessionRoutes, {
     prefix: '/session',

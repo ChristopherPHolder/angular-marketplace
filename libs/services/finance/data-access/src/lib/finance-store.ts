@@ -35,14 +35,25 @@ export class FinanceStore {
     aboutThem: Readonly<Record<string, unknown>>,
   ): Promise<Quote> {
     const quote = await this.quotes.create(draft);
-    await this.api.post(
-      `markets/${this.market.configuration().market}/requests`,
-      {
-        kind: 'services/finance/finance-application',
-        about: quote.id,
-        answers: aboutThem,
-      },
-    );
+    await this.ask('finance-application', quote.id, aboutThem);
     return quote;
+  }
+
+  /** Asks the bank of a running loan whether more can be paid every month. */
+  askToPayMore(loan: Quote, extra: number): Promise<unknown> {
+    return this.ask('my-loan', loan.id, { extra });
+  }
+
+  private ask(
+    what: string,
+    about: string,
+    answers: Readonly<Record<string, unknown>>,
+  ): Promise<unknown> {
+    const { market } = this.market.configuration();
+    return this.api.post(`markets/${market}/requests`, {
+      kind: `services/finance/${what}`,
+      about,
+      answers,
+    });
   }
 }

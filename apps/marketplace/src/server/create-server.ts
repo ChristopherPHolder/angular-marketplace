@@ -1,6 +1,6 @@
 import fastify, { FastifyInstance, FastifyServerOptions } from 'fastify';
 import { ApiOptions, api } from './api';
-import { setSecurityHeaders } from './http/security-headers';
+import { setSecurityHeaders } from '@marketplace/server/http';
 import { PagesOptions, servePages } from './pages';
 
 export interface ServerOptions extends ApiOptions {

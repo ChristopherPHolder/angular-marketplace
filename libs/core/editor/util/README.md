@@ -1,3 +1,3 @@
 # core-editor-util
 
-Rich text editing. Types and plain functions.
+Writing text and content made of blocks, and showing it. Types and plain functions.

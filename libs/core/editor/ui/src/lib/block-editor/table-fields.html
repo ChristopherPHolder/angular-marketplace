@@ -1,0 +1,68 @@
+<div class="scroll">
+  <table>
+    <tbody>
+      @for (row of rows(); track $index; let y = $index) {
+        <tr>
+          @for (cell of row; track $index; let x = $index) {
+            <td>
+              <input
+                #field
+                type="text"
+                [class.name]="y === 0"
+                [attr.data-cell]="y + '-' + x"
+                [attr.aria-label]="
+                  (y === 0 ? 'Name of column {column}' : 'Row {row}, {name}')
+                    | text
+                      : { column: x + 1, row: y, name: rows()[0][x] || x + 1 }
+                "
+                [value]="cell"
+                [disabled]="disabled()"
+                (input)="write(y, x, field.value)"
+                (paste)="paste($event, y, x)"
+                (keydown.enter)="goDown($event, y, x)"
+              />
+            </td>
+          }
+          <td class="tool">
+            <button
+              type="button"
+              [attr.aria-label]="'Remove row {row}' | text: { row: y }"
+              [disabled]="disabled() || y === 0 || rows().length === 2"
+              (click)="removeRow(y)"
+            >
+              <ds-icon name="close" [size]="16" />
+            </button>
+          </td>
+        </tr>
+      }
+      <tr>
+        @for (name of rows()[0]; track $index) {
+          <td class="tool">
+            <button
+              type="button"
+              [attr.aria-label]="
+                'Remove column {name}' | text: { name: name || $index + 1 }
+              "
+              [disabled]="disabled() || columns() === 1"
+              (click)="removeColumn($index)"
+            >
+              <ds-icon name="close" [size]="16" />
+            </button>
+          </td>
+        }
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div>
+  <button type="button" [disabled]="disabled()" (click)="addRow()">
+    <ds-icon name="plus" [size]="18" /> {{ 'Row' | text }}
+  </button>
+  <button
+    type="button"
+    [disabled]="disabled() || columns() >= 12"
+    (click)="addColumn()"
+  >
+    <ds-icon name="plus" [size]="18" /> {{ 'Column' | text }}
+  </button>
+</div>

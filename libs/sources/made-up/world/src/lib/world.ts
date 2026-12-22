@@ -9,6 +9,7 @@ import { draw } from './artwork';
 import { attributeValue } from './attribute-values';
 import { Chance } from './chance';
 import { describe } from './descriptions';
+import { MADE_UP_FORMS, formAbout } from './form-about';
 import { Goods, Per, goodsOf, roundPrice } from './goods';
 import { KIT_ATTRIBUTES, KitAttribute } from './kit-attributes';
 import { InEveryLanguage, Language, languageOf } from './languages';
@@ -23,6 +24,7 @@ import {
   streetName,
 } from './made-up-names';
 import { titleOf } from './titles';
+import { VenueKind, VenueWorld, makeVenues } from './venues';
 import { versionsOf } from './versions';
 import { WORDS } from './words';
 
@@ -138,6 +140,10 @@ export interface World {
   readonly markets: readonly NamedThing[];
   readonly promotions: readonly NamedThing[];
   readonly conversations: readonly NamedThing[];
+  /** Halls and events. Made when somebody first asks: most markets have none. */
+  readonly venues: VenueWorld;
+  /** What visitors can fill in. */
+  readonly forms: readonly NamedThing[];
   /** Somebody to write or buy something. The buyer to sign in as is chosen often. */
   somebody(chance: Chance): WorldPerson;
   nameOf(kind: WorldKind, id: string): string | undefined;
@@ -152,7 +158,9 @@ export type WorldKind =
   | 'client'
   | 'market'
   | 'promotion'
-  | 'conversation';
+  | 'conversation'
+  | 'form'
+  | VenueKind;
 
 const DAY = 86_400_000;
 const FALLBACK: ListingType = { label: 'Item', attributes: [] };
@@ -253,8 +261,14 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
       id: idOf(number),
       name: SUBJECTS[number % SUBJECTS.length],
     })),
+    forms: count(MADE_UP_FORMS, (number) => ({
+      id: idOf(number),
+      name: formAbout(language, number - 1).name,
+    })),
   };
-  const names: Readonly<Record<WorldKind, ReadonlyMap<string, string>>> = {
+  const names: Readonly<
+    Partial<Record<WorldKind, ReadonlyMap<string, string>>>
+  > = {
     user: named(people),
     address: new Map(
       world.addresses.map(({ id, street, city }) => [
@@ -270,11 +284,24 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
     market: named(world.markets),
     promotion: named(world.promotions),
     conversation: named(world.conversations),
+    form: named(world.forms),
   };
+  let venues: VenueWorld | undefined;
+  const halls = () =>
+    (venues ??= makeVenues(people, market.market, market.currency, now));
   return {
     ...world,
     somebody,
-    nameOf: (kind, id) => names[kind].get(id.includes(':') ? id : `demo:${id}`),
+    get venues() {
+      return halls();
+    },
+    nameOf: (kind, id) => {
+      const whole = id.includes(':') ? id : `demo:${id}`;
+      const known = names[kind];
+      return known
+        ? known.get(whole)
+        : halls().nameOf(kind as VenueKind, whole);
+    },
   };
 }
 

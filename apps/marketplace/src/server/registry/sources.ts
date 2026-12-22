@@ -36,6 +36,14 @@ import { createDemoMediaSource } from '@marketplace/sources/demo/media';
 import { createDemoMapsSource } from '@marketplace/sources/demo/maps';
 import { createDemoNotificationsSource } from '@marketplace/sources/demo/notifications';
 import { createDemoAuthenticationSource } from '@marketplace/sources/demo/authentication';
+import { createDemoArticleSource } from '@marketplace/sources/demo/article';
+import { createDemoMessageTemplateSource } from '@marketplace/sources/demo/message-template';
+import { createDemoFormSource } from '@marketplace/sources/demo/form';
+import { createDemoFormAnswerSource } from '@marketplace/sources/demo/form-answer';
+import { createDemoVenueSource } from '@marketplace/sources/demo/venue';
+import { createDemoVenueEventSource } from '@marketplace/sources/demo/venue-event';
+import { createDemoSeasonSource } from '@marketplace/sources/demo/season';
+import { createDemoTicketSource } from '@marketplace/sources/demo/ticket';
 import { createCommercePlatformListingSource } from '@marketplace/sources/commerce-platform/listing';
 import { createCommercePlatformCategorySource } from '@marketplace/sources/commerce-platform/category';
 import { createCommercePlatformCollectionSource } from '@marketplace/sources/commerce-platform/collection';
@@ -161,6 +169,18 @@ export const sources: readonly PlannedSource[] = [
     kind: 'authentication',
     create: createDemoAuthenticationSource,
   },
+  { source: 'demo', kind: 'article', create: createDemoArticleSource },
+  {
+    source: 'demo',
+    kind: 'message-template',
+    create: createDemoMessageTemplateSource,
+  },
+  { source: 'demo', kind: 'form', create: createDemoFormSource },
+  { source: 'demo', kind: 'form-answer', create: createDemoFormAnswerSource },
+  { source: 'demo', kind: 'venue', create: createDemoVenueSource },
+  { source: 'demo', kind: 'venue-event', create: createDemoVenueEventSource },
+  { source: 'demo', kind: 'season', create: createDemoSeasonSource },
+  { source: 'demo', kind: 'ticket', create: createDemoTicketSource },
   {
     source: 'commerce-platform',
     kind: 'listing',

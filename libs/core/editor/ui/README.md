@@ -1,3 +1,3 @@
 # core-editor-ui
 
-Rich text editing. How it looks.
+Writing text and content made of blocks, and showing it. How it looks.

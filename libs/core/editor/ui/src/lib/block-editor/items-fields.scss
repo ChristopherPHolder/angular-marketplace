@@ -1,0 +1,47 @@
+:host {
+  display: grid;
+  gap: calc(var(--space, 4px) * 2);
+}
+
+ol {
+  display: grid;
+  gap: calc(var(--space, 4px) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: calc(var(--space, 4px) * 2);
+}
+
+textarea {
+  grid-column: 1 / -1;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space, 4px) * 2);
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+}
+
+.add {
+  justify-self: start;
+  padding-inline: calc(var(--space, 4px) * 3);
+}

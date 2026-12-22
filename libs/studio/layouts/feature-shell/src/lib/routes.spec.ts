@@ -12,7 +12,6 @@ describe('routes of studio/layouts', () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
       '': 'studio-pages-page',
       'layout-editor': 'studio-layout-editor-page',
-      'layout-history': 'studio-layout-history-page',
       'choose-a-frame': 'studio-choose-a-frame-page',
       'choose-a-page-template': 'studio-choose-a-page-template-page',
     });

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { createTestServer } from '../testing/create-test-server';
-import { CODE } from '../testing/people';
+import { CODE } from '@marketplace/server/testing';
 
 const RUNE = {
   name: 'Rune',

@@ -1,15 +1,6 @@
 /** What is special about each of them, like ../entities/rules.mjs. */
 const MONEY = `import type { Money } from '@marketplace/toolkit/money';`;
 
-/** Written by hand in `code/`, and part of the model like the rest. */
-const codeOf = (entity, ...names) =>
-  Object.fromEntries(
-    names.map((name) => [
-      name,
-      new URL(`./code/${entity}/${name}.txt`, import.meta.url),
-    ]),
-  );
-
 export const EVENTS_RULES = {
   venue: {
     exports: ['venueProblem'],
@@ -36,7 +27,6 @@ export function venueProblem({ status, plan }: Pick<Venue, 'status' | 'plan'>): 
   },
 
   'venue-event': {
-    files: codeOf('venue-event', 'places-taken.ts', 'places-taken.spec.ts'),
     exports: [
       'activeHolds',
       'cheapestPrice',

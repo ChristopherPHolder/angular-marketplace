@@ -13,22 +13,24 @@ flowchart TB
   ds["<b>Design system</b><br/>buttons, dialogs, tables"]
   toolkit["<b>Toolkit</b><br/>money, dates, ids"]
   sources["<b>Sources</b>, on the server<br/>where the data comes from"]
+  server["<b>Server</b><br/>sessions, answers, what an area does there"]
   app --> areas --> entities --> core --> ds --> toolkit
-  app --> sources --> entities
+  app --> server --> sources --> entities
 ```
 
 Arrows are imports. A layer may import itself and every layer below it, never one above.
 
-| Layer           | Folder                                             | Knows about                                                                         |
-| --------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `app`           | `apps/marketplace`                                 | Everything. It mounts the areas, provides the services and holds the server         |
-| `area`          | `libs/<area>/<domain>/<type>`                      | One thing people do. Never another area                                             |
-| `entities`      | `libs/entities/<entity>/<type>`                    | One business object: its shape, how to load it and how to show it                   |
-| `core`          | `libs/core/<mechanism>/<type>`                     | How the app works. It has no idea what a bag or a review is. See [core](core.md)    |
-| `core`          | `libs/fields`, `libs/layouts`, `libs/interactions` | Pieces a market picks from: kinds of input, [layouts and behavior](layouts.md)      |
-| `design-system` | `libs/design-system/<component>`                   | How things look. No markets, no translations: it takes every text as an input       |
-| `toolkit`       | `libs/toolkit/<name>`                              | Small helpers without any look: money, dates, ids                                   |
-| `sources`       | `libs/sources/<source>/<entity>`                   | One outside system. Only the server loads them, and the design system is off limits |
+| Layer           | Folder                                             | Knows about                                                                                 |
+| --------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `app`           | `apps/marketplace`                                 | Everything. It mounts the areas, provides the services and holds the server                 |
+| `area`          | `libs/<area>/<domain>/<type>`                      | One thing people do. Never another area                                                     |
+| `entities`      | `libs/entities/<entity>/<type>`                    | One business object: its shape, how to load it and how to show it                           |
+| `core`          | `libs/core/<mechanism>/<type>`                     | How the app works. It has no idea what a bag or a review is. See [core](core.md)            |
+| `core`          | `libs/fields`, `libs/layouts`, `libs/interactions` | Pieces a market picks from: kinds of input, [layouts and behavior](layouts.md)              |
+| `design-system` | `libs/design-system/<component>`                   | How things look. No markets, no translations: it takes every text as an input               |
+| `toolkit`       | `libs/toolkit/<name>`                              | Small helpers without any look: money, dates, ids                                           |
+| `server`        | `libs/server/<name>`, `libs/<area>/server`         | What only the server may know or decide. The browser asks it over HTTP and never imports it |
+| `sources`       | `libs/sources/<source>/<entity>`                   | One outside system. Only the server loads them, and the design system is off limits         |
 
 ## Areas meet without importing each other
 
@@ -40,6 +42,39 @@ An order page shows a review form, but `orders` can't import `listing`. There ar
 - a **route**
 
 [Connections](connections.md) lists every one of them. Domains in the _same_ area may use each other's `data-access`.
+
+## Server code of an area
+
+Most areas need none: the server already reads and writes every entity, with [rules](access.md) for who may. An area gets a library `libs/<area>/server` when something has to be decided where nobody can change it, such as running a workflow, checking a key or selling a seat only once.
+
+It holds one Fastify plugin, named after the area:
+
+```ts
+export const insightsServer: AreaPlugin = async (app, { marketOf }) => {
+  app.get(
+    '/orders.csv',
+    {
+      onRequest: async ({ visitor }) => requirePermission(visitor, 'insights.exports.view'),
+    },
+    async (request) => {
+      const { sellerId } = request.visitor;
+      const orders = await marketOf(request).data.all('order', { filters: { sellerId } });
+      // …
+    },
+  );
+};
+```
+
+- **To add one**, write `"server": {}` next to the area's name in [`map.json`](../tools/map/map.json) and run `npm run libraries -- <area>/server`. That creates the files and adds the plugin to the list the server registers. More of the core goes into `"server": { "core": ["documents"] }`.
+- **Its address** is `/api/markets/<market>/areas/<area>/…`.
+- **`request.visitor`** is who is asking, from their session. `requireSignedIn`, `requirePermission` and `can` come from `server/session`. Check in `onRequest`, before the body is read.
+- **`marketOf(request)`** has the market's configuration, its data and its audit log. The data comes unchecked: the route decides what this person may see of it.
+- **Cookies, forged requests, error messages and caching** are taken care of before the plugin runs.
+- **State** belongs inside the plugin function, by market. A variable of the module would be shared by all of them.
+- **Rules that both sides need** go into `<area>/<domain>/util` as plain functions.
+- **Tests** ask it over HTTP: `createPluginServer(plugin, { items })` from `server/testing`.
+
+[`insights/server`](../libs/insights/server/src/lib/insights-server.ts) is a small example with all of it.
 
 ## Library types
 
@@ -62,6 +97,7 @@ flowchart TB
 | `ui`          | Components, directives and pipes. Never `HttpClient`                | `ui`, `util`                                 |
 | `data-access` | State, requests and guards                                          | `data-access`, `contract`, `util`            |
 | `contract`    | What a source has to deliver. Only types                            | `util`                                       |
+| `server`      | Routes, sessions and rules on the server. Fastify plugins           | `server`, `source`, `contract`, `util`       |
 | `source`      | An implementation of contracts for one outside system               | `source`, `contract`, `util`                 |
 | `util`        | Types, abstract services and plain functions. For entities: `model` | `util`                                       |
 | `testing`     | Fakes and sample data, for specs                                    | `testing`, `data-access`, `contract`, `util` |
@@ -83,7 +119,7 @@ Every library carries tags in its `project.json`, and ESLint checks each import 
 | Tag          | Example            | Checks                                                                                            |
 | ------------ | ------------------ | ------------------------------------------------------------------------------------------------- |
 | `layer:`     | `layer:area`       | Only downward                                                                                     |
-| `scope:`     | `scope:listing`    | Areas don't import each other                                                                     |
+| `scope:`     | `scope:listing`    | Areas don't import each other. `scope:server` are the server's own parts, which know no area      |
 | `type:`      | `type:feature`     | The table above                                                                                   |
 | `mechanism:` | `mechanism:media`  | The part of the core. Only `account` may use `authentication`                                     |
 | `origin:`    | `origin:generated` | Nothing. It says [the generator](../tools/generate/README.md) wrote the code and may overwrite it |

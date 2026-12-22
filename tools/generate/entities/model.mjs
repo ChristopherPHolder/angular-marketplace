@@ -17,7 +17,6 @@ import {
 } from './kinds.mjs';
 import { camel, pascal } from '../names.mjs';
 import { RULES } from './rules.mjs';
-import { readFileSync } from 'node:fs';
 
 /** What only one entity knows, written by hand: `code/<entity>/*.ts.txt`. */
 const OWN = fileURLToPath(new URL('./code', import.meta.url));
@@ -43,9 +42,6 @@ export function modelFiles(entity) {
     [`lib/${entity.name}-rules.spec.ts`]: rulesSpec(entity),
     [`lib/read-${entity.name}.spec.ts`]: readSpec(entity),
   };
-  // What is too long for a string in `rules.mjs`.
-  for (const [name, url] of Object.entries(RULES[entity.name]?.files ?? {}))
-    files[`lib/${name}`] = readFileSync(url, 'utf8');
   if (!choices(entity).length && !nestedChoices(entity.fields).length && !entity.statuses)
     delete files[`lib/${entity.name}-options.ts`];
   const index = Object.keys(files)
@@ -227,10 +223,13 @@ const readerName = (type) => `read${type}`;
 function readerOf(entity, field, owner) {
   if (field.kind === 'choice')
     return `oneOf(${owner === entity.typeName ? optionsName(entity, field) : nestedOptionsName(owner, field)})`;
+  if (field.kind === 'format') {
+    // Several of them read as none when they are missing, which isn't the same.
+    return field.many ? `(value) => (Array.isArray(value) ? ${field.read}(value) : undefined)` : field.read;
+  }
   if (field.kind === 'list') return 'listOf(text)';
   if (field.kind === 'pictures') return 'listOf(picture)';
   if (field.kind === 'object') return readerName(field.type);
-  if (field.kind === 'format') return field.read;
   if (field.kind === 'items') return `listOf(${readerName(field.type)})`;
   return READER[field.kind];
 }
@@ -291,6 +290,7 @@ ${importLine(readers, './readers')}
 ${everyField(fields)
   .filter(({ kind }) => kind === 'format')
   .map(({ read, from }) => importLine([read], from))
+  .filter((line, at, lines) => lines.indexOf(line) === at)
   .join('\n')}
 
 ${code}`;
@@ -418,6 +418,7 @@ function selectFile(entity) {
         .map((own) => `...${it}.${one}.map((one) => one.${own.name})`)
         .join(', ');
     if (field?.kind === 'list') return `...${it}.${one}`;
+    if (field?.kind === 'format') return `${field.words}(${it}.${one})`;
     return `${it}.${one}`;
   };
   const values =
@@ -427,6 +428,11 @@ function selectFile(entity) {
   return `import type { ListRequest, Page } from '@marketplace/core/api/util';
 import { askedFilters, searchWithin } from '@marketplace/core/search/util';
 import type { ${typeName} } from './${name}';
+${search
+  .map((one) => all.find((other) => other.name === one))
+  .filter((field) => field?.kind === 'format')
+  .map(({ words, from }) => importLine([words], from))
+  .join('\n')}
 
 /** ${sort.startsWith('-') ? 'The newest or highest first' : 'From the start'}, unless asked otherwise. */
 export const STANDARD_${constant(name)}_SORT = ${quote(sort)};

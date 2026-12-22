@@ -1,7 +1,7 @@
 import { FastifyPluginAsync } from 'fastify';
 import { MapSource } from '@marketplace/core/maps/contract';
 import { Coordinates } from '@marketplace/toolkit/geometry';
-import { HttpError } from '../http/http-error';
+import { HttpError } from '@marketplace/server/http';
 import { OpenMarket } from '../markets/open-market';
 
 /** Such as `40.12,-30.5`, always latitude first. */

@@ -2,9 +2,8 @@ import { onTestFinished } from 'vitest';
 import { SourceDefinition } from '@marketplace/core/sources/data-access';
 import { SourceRoutes } from '@marketplace/core/sources/util';
 import { createServer } from '../create-server';
-import { Client } from './client';
+import { Client, Name, createAccounts } from '@marketplace/server/testing';
 import { MemorySource } from './memory-source';
-import { Name, createAccounts } from './people';
 
 /** Whatever the `testing` libraries of the entities make. */
 type Thing = { readonly id: string };

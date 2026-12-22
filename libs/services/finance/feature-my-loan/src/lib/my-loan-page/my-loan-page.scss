@@ -1,0 +1,23 @@
+ds-progress {
+  display: block;
+  margin-block: calc(var(--space) * 6) calc(var(--space) * 10);
+}
+
+core-page-section {
+  max-inline-size: 56rem;
+  margin-block-end: calc(var(--space) * 10);
+}
+
+[dsButton],
+core-page-section ds-alert {
+  margin-block-start: calc(var(--space) * 4);
+}
+
+.payments {
+  display: grid;
+  gap: calc(var(--space) * 6);
+}
+
+small {
+  color: var(--color-text-muted);
+}

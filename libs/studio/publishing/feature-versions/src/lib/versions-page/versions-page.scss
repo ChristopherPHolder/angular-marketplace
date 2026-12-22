@@ -1,0 +1,35 @@
+ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  padding-block: calc(var(--space) * 4);
+  border-block-end: 1px solid var(--color-border);
+}
+.about {
+  display: grid;
+  flex: 1 1 16rem;
+  gap: var(--space);
+}
+h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  margin: 0;
+  font-size: 1rem;
+}
+small {
+  color: var(--color-text-muted);
+}
+studio-version-comparison {
+  flex: 1 1 100%;
+  min-inline-size: 0;
+}

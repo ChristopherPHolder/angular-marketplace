@@ -1,5 +1,5 @@
 import { History, HistoryEntry } from '../history/history';
-import { Visitor } from '../session/visitor';
+import { Visitor } from '@marketplace/server/session';
 
 /** One line of what the people who run a market did. */
 export interface AuditLine {

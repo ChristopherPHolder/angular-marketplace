@@ -19,6 +19,10 @@ export class EditHistory<T> {
     if (this.past.length > LONGEST) this.past.shift();
   }
 
+  get steps(): { readonly undo: number; readonly redo: number } {
+    return { undo: this.past.length, redo: this.future.length };
+  }
+
   undo(now: T): T | undefined {
     return this.travel(this.past, this.future, now);
   }

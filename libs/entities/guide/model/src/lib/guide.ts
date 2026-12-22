@@ -1,4 +1,5 @@
 import type { Picture } from '@marketplace/core/media/util';
+import type { ContentBlock } from '@marketplace/core/editor/util';
 import type { GuideKind, GuideStatus } from './guide-options';
 
 export interface GuideSection {
@@ -14,6 +15,7 @@ export interface Guide {
   readonly title: string;
   readonly summary: string;
   readonly sections: readonly GuideSection[];
+  readonly body?: readonly ContentBlock[];
   readonly cover?: Picture;
   readonly topic: string;
   readonly kind: GuideKind;

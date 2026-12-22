@@ -3,7 +3,7 @@ import { angularConfig } from '../../eslint.config.mjs';
 export default [
   ...angularConfig('mkt'),
   {
-    // Sources need secret keys, so they may never reach the browser.
+    // Sources and the server know secrets, so they may never reach the browser.
     files: ['src/app/**/*.ts', 'src/main.ts'],
     rules: {
       'no-restricted-imports': [
@@ -11,8 +11,12 @@ export default [
         {
           patterns: [
             {
-              group: ['@marketplace/sources/*'],
-              message: 'Sources run on the server only. Ask our API instead.',
+              group: [
+                '@marketplace/sources/*',
+                '@marketplace/server/*',
+                '@marketplace/*/server',
+              ],
+              message: 'This runs on the server only. Ask our API instead.',
             },
           ],
         },

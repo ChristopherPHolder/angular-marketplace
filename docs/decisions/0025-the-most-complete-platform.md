@@ -10,9 +10,9 @@ A first plan to get there added components by rule, such as a settings form and 
 
 ## Decision
 
-The app grows by **things people can do**. We expect about 8,000 components from it.
+The app grows by **things people can do**. We aim for about 8,000 components. Without the company behind the shop, the plan has about 7,100.
 
-- **The company behind the shop:** `warehouse`, `fleet`, `stores`, `purchasing`, `product-data`, `customers`, `finance`, `business`, `compliance`, `staff`, `repairs` and `saleroom`.
+- **Later, the company behind the shop:** `warehouse`, `fleet`, `stores`, `purchasing`, `product-data`, `customers`, `finance`, `business`, `compliance`, `staff`, `repairs` and `saleroom`. They are planned in detail and wait in [Later](../later.md), so that everything around the shop gets finished first.
 - **Content and promotion:** `content` with editors for pages, emails, forms and pictures, `marketing`, `company-site` and `live` shows.
 - **Tools around it:** `developers`, `automation`, `learning`, `documents` and `venues` for events and tickets.
 - **Pages are complete:** they have what somebody needs who works with them all day, such as an editor with a preview, a planner or a comparison.
@@ -29,6 +29,6 @@ What we left out: icons as components, copies per country, and several designs f
 
 - Many teams' work is in one build, as in many large companies. Visitors of the shop don't download it, because every domain is loaded on demand.
 - Builds, lint and tests take clearly longer. That is the point of the demo.
-- The menu for staff has to stay usable with more than thirty areas.
+- The menu for staff has to stay usable with about thirty areas.
 - Special parts are written by hand. That takes longer than generating them.
 - In reality, some companies would make these separate apps. One app shows best what the tools have to handle.

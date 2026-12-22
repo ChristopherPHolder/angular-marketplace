@@ -1,7 +1,6 @@
 import { Picture } from '@marketplace/core/media/util';
 import {
   LINE_KINDS,
-  LineKind,
   RichLine,
   RichSpan,
   RichText,
@@ -43,7 +42,10 @@ export function cleanText(value: unknown): RichText {
 function cleanLine(line: unknown): RichLine[] {
   if (!isRecord(line)) return [];
   const kind = LINE_KINDS.find((one) => one === line['kind']) ?? 'paragraph';
-  if (kind === 'picture') return cleanPicture(kind, line['picture']);
+  if (kind === 'picture') {
+    const picture = cleanPicture(line['picture']);
+    return picture ? [{ kind, text: [], picture }] : [];
+  }
   const spans = Array.isArray(line['text']) ? line['text'] : [];
   return [{ kind, text: joinSpans(spans.flatMap(cleanSpan)) }];
 }
@@ -61,16 +63,22 @@ function cleanSpan(span: unknown): RichSpan[] {
   ];
 }
 
-function cleanPicture(kind: LineKind, picture: unknown): RichLine[] {
-  if (!isRecord(picture)) return [];
-  const src = safeLink(picture['src']);
+/** A picture with an address and a size, or nothing. */
+export function cleanPicture(picture: unknown): Picture | undefined {
+  if (!isRecord(picture)) return undefined;
+  const src = safePicture(picture['src']);
   const [width, height] = [Number(picture['width']), Number(picture['height'])];
-  if (!src || !(width > 0) || !(height > 0)) return [];
+  if (!src || !(width > 0) || !(height > 0)) return undefined;
   const alt = typeof picture['alt'] === 'string' ? picture['alt'] : '';
-  const clean: Picture = { src, alt, width, height };
-  return [{ kind, text: [], picture: clean }];
+  return { src, alt, width, height };
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+/** An image can't run anything, so drawings that come as data are fine as well. */
+function safePicture(src: unknown): string | undefined {
+  const isDrawing = typeof src === 'string' && /^data:image\//.test(src);
+  return isDrawing ? src : safeLink(src);
+}
+
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }

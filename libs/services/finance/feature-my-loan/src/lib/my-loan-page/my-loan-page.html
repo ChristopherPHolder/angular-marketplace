@@ -1,0 +1,95 @@
+<core-page-layout page="services/finance/my-loan">
+  <ng-template coreSlot="main">
+    @if (running(); as running) {
+      <core-page-heading
+        [heading]="running.quote.title"
+        [intro]="running.quote.provider"
+      />
+      @let count =
+        '{paid} of {all} payments'
+          | text: { paid: running.progress.paid, all: running.payments.length };
+      <ds-stat-group divided>
+        <ds-stat
+          [label]="'What is left' | text"
+          [value]="running.progress.left | amount: 'money'"
+          ><small>{{ count }}</small></ds-stat
+        >
+        @if (running.progress.next; as next) {
+          <ds-stat
+            [label]="'The next payment' | text"
+            [value]="next.amount | amount: 'money'"
+            ><small>{{ next.day | date }}</small></ds-stat
+          >
+        }
+        <ds-stat
+          [label]="'Done on' | text"
+          [value]="running.progress.end | date"
+        />
+      </ds-stat-group>
+      <ds-progress
+        [label]="'Paid back' | text"
+        [value]="running.repaid"
+        [max]="running.amount"
+        [valueText]="count"
+      />
+      @if (running.progress.next) {
+        <core-page-section heading="If you pay a little more" name="extra">
+          <services-extra-payment [loan]="running.rest" [(extra)]="extra" />
+          @if (isAsked()) {
+            <ds-alert tone="success">{{
+              'We asked the bank. They write to you when it changes.' | text
+            }}</ds-alert>
+          } @else {
+            @if (asking.problem(); as problem) {
+              <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+            }
+            <button
+              type="button"
+              dsButton
+              variant="secondary"
+              [disabled]="!extra()"
+              [loading]="asking.isBusy()"
+              (click)="askToPayMore()"
+            >
+              {{ 'Ask the bank for this' | text }}
+            </button>
+          }
+        </core-page-section>
+      }
+      <core-page-section heading="Every payment" name="payments">
+        <div class="payments">
+          @defer (on viewport) {
+            <services-repayment-chart [payments]="running.payments" />
+          } @placeholder {
+            <ds-skeleton shape="block" height="22rem" />
+          }
+          <services-repayment-schedule
+            [payments]="running.payments"
+            [start]="running.first"
+            [paid]="running.progress.paid"
+          />
+        </div>
+      </core-page-section>
+    } @else if (quote.error()) {
+      <core-load-failure
+        [error]="quote.error()"
+        message="We couldn’t load this loan"
+        (retry)="quote.reload()"
+      />
+    } @else if (quote.hasValue()) {
+      <core-page-heading
+        [heading]="quote.value()?.title ?? ''"
+        intro="This isn’t running yet. Payments appear here once you said yes to the offer."
+      />
+      <a
+        dsButton
+        [coreMarketLink]="
+          'services/overview/service-offer/' + quote.value()?.id
+        "
+        >{{ 'See the offer' | text }}</a
+      >
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

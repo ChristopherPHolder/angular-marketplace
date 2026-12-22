@@ -127,6 +127,7 @@ ${map.areas
 | [Interactions](layouts.md#interactions) | | | | | ${under('interactions')} | |
 | Design system | | | | | ${under('design-system')} | ${componentsUnder('design-system')} |
 | Toolkit | | | | | ${under('toolkit')} | |
+| Server | | | | | ${count(({ layer }) => layer === 'server')} | |
 | **Total** | | **${domains + map.entities.length + map.sources.length + map.core.length + map.fields.types.length + map.layouts.length}** | **${pages}** | **${widgets}** | **${number(libraries.size)}** | **${number(componentsIn(all))}** |
 
 These libraries import each other ${number(imports)} times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
@@ -141,6 +142,7 @@ ${[
   ['testing', 'Fakes and sample data for the tests of other libraries'],
   ['shell', "A domain's routes"],
   ['util', 'Types and plain functions'],
+  ['server', "The server's own parts, and what an area does there"],
   ['source', 'Fulfils one contract for one outside system, on the server'],
   ['contract', 'What the app needs from a source, as an interface'],
 ]
@@ -203,15 +205,29 @@ const LINK_KINDS = {
   topic: ({ name, from, to }) =>
     `\`${from}\` tells \`${to}\` about \`${name}\``,
 };
+const waitingEntities = new Set(
+  wholeMap.entities.filter(({ later }) => later).map(({ name }) => name),
+);
 const describeLater = (area) => {
   const links = laterLinks.filter(({ from, to }) =>
     [from, to].some(
       (path) => path.startsWith(`${area.name}/`) && isLater(path),
     ),
   );
+  const entities = [
+    ...new Set(area.domains.flatMap(({ entities: list }) => list)),
+  ];
+  const isWaiting = (name) => waitingEntities.has(name);
+  const listed = (names) => names.map((name) => `\`${name}\``).join(', ');
   const needs = [
-    ...new Set(area.domains.flatMap(({ entities }) => entities)),
-  ].map((name) => `\`${name}\``);
+    [
+      entities.filter((name) => !isWaiting(name)),
+      "Works with entities that don't wait",
+    ],
+    [entities.filter(isWaiting), 'Needs entities that wait too'],
+  ]
+    .filter(([names]) => names.length)
+    .map(([names, what]) => `${what}: ${listed(names)}.`);
   return `## ${title(area.name)}
 
 ${area.purpose}. ${area.all ? 'The whole area is left out.' : `${area.domains.length} of its ${wholeMap.areas.find(({ name }) => name === area.name).domains.length} domains are left out, the others exist.`}
@@ -224,7 +240,7 @@ ${area.domains
       `| \`${domain.name}\` | ${domain.pages.join(', ')} | ${domain.widgets.join(', ')} | ${domain.uses.map((name) => `\`${name}\``).join(', ')} |`,
   )
   .join('\n')}
-${needs.length ? `\nWorks with ${needs.join(', ')}. These entities and their demo data exist.\n` : ''}${links.length ? `\nConnections that wait for it:\n\n${links.map((link) => `- ${LINK_KINDS[link.via](link)}`).join('\n')}\n` : ''}`;
+${needs.length ? `\n${needs.join('\n\n')}\n` : ''}${links.length ? `\nConnections that wait for it:\n\n${links.map((link) => `- ${LINK_KINDS[link.via](link)}`).join('\n')}\n` : ''}`;
 };
 await writeSection(
   'docs/later.md',

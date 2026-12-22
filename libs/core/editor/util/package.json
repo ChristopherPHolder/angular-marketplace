@@ -2,6 +2,7 @@
   "name": "@marketplace/core/editor/util",
   "version": "0.0.1",
   "peerDependencies": {
+    "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/media/util": "0.0.1"
   },
   "sideEffects": false,

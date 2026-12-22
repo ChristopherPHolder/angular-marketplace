@@ -1,0 +1,83 @@
+<div class="board" role="group" [attr.aria-label]="label()">
+  <div class="times" aria-hidden="true">
+    @for (hour of hours(); track hour) {
+      <span [style.inset-block-start]="share(hour)">{{
+        timeText()(hour)
+      }}</span>
+    }
+  </div>
+  @for (one of board(); track one.column.id) {
+    @let headId = helpId + '-' + $index;
+    <section [attr.aria-labelledby]="headId">
+      <header>
+        <strong [id]="headId">{{ one.column.label }}</strong>
+        @if (one.column.note) {
+          <span>{{ one.column.note }}</span>
+        }
+      </header>
+      <!-- Pressing where nothing is only helps those who see the place. -->
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+      <ul class="lanes" (click)="pick($event, one.column.id)">
+        @for (time of one.closed; track $index) {
+          <li
+            class="closed"
+            aria-hidden="true"
+            [style.inset-block-start]="share(time.start)"
+            [style.inset-block-end]="'calc(100% - ' + share(time.end) + ')'"
+          ></li>
+        }
+        @if (now(); as now) {
+          <li
+            class="now"
+            aria-hidden="true"
+            [style.inset-block-start]="share(now)"
+          ></li>
+        }
+        @for (lane of one.lanes; track lane.entry.of.id) {
+          @let entry = lane.entry.of;
+          <li
+            [class.lifted]="lifted()?.id === entry.id"
+            [style.--start]="share(lane.entry.start)"
+            [style.--end]="share(lane.entry.end)"
+            [style.--lane]="lane.lane"
+            [style.--lanes]="lane.lanes"
+          >
+            <button
+              type="button"
+              [class]="entry.tone ?? 'primary'"
+              [class.locked]="entry.locked"
+              [class.short]="lane.entry.end - lane.entry.start < 30"
+              [attr.data-entry]="entry.id"
+              [attr.aria-label]="nameOf(entry, lane.entry)"
+              [attr.aria-describedby]="help() && !entry.locked ? helpId : null"
+              (pointerdown)="press($event, entry)"
+              (click)="choose(entry)"
+              (keydown)="type($event, entry)"
+              (blur)="leave()"
+            >
+              <span class="time"
+                >{{ timeText()(lane.entry.start) }}–{{
+                  timeText()(lane.entry.end)
+                }}</span
+              >
+              <span
+                ><ng-container
+                  [ngTemplateOutlet]="content()"
+                  [ngTemplateOutletContext]="{ $implicit: entry }"
+              /></span>
+              @if (!entry.locked) {
+                <span class="edge"></span>
+              }
+            </button>
+          </li>
+        } @empty {
+          <li class="empty">{{ emptyText() }}</li>
+        }
+      </ul>
+    </section>
+  }
+</div>
+<p class="unseen" aria-live="assertive">{{ announcement() }}</p>
+@if (help()) {
+  <p hidden [id]="helpId">{{ help() }}</p>
+}

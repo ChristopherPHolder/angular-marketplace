@@ -1,7 +1,7 @@
 import { ApiError, ListRequest, Page } from '@marketplace/core/api/util';
 import { Item } from '../data/entity-access';
 import { ItemSource } from '../data/market-data';
-import { Body } from '../http/schemas';
+import { Body } from '@marketplace/server/http';
 
 /** A system that keeps what a test gives it, and knows only its own ids. */
 export class MemorySource implements ItemSource {

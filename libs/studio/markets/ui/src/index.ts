@@ -1,3 +1,4 @@
+export * from './lib/before-and-after/before-and-after';
 export * from './lib/choice-row/choice-row';
 export * from './lib/live-preview/live-preview';
 export * from './lib/market-tile/market-tile';

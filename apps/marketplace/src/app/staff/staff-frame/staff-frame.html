@@ -7,11 +7,16 @@
         <ds-icon name="arrow-left" [size]="18" />
         <span>{{ market().name }}</span>
       </a>
-      <mkt-staff-sections />
+      <mkt-staff-menu />
       <mkt-account-menu />
     </div>
   </ng-template>
-  <ng-template coreSlot="navigation"><mkt-staff-menu /></ng-template>
+  <ng-template coreSlot="navigation"
+    ><core-section-menu
+      [sections]="place.sections()"
+      [current]="place.path()"
+      [pages]="place.pages()"
+  /></ng-template>
   <ng-template coreSlot="main"
     ><div class="page"><router-outlet /></div
   ></ng-template>

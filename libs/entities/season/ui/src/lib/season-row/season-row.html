@@ -1,0 +1,36 @@
+<span class="mark icon"><ds-icon name="bookmark" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ season() | seasonTitle }}</a>
+  } @else {
+    <span>{{ season() | seasonTitle }}</span>
+  }
+  <span class="subtitle">{{ season().venueName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Where' | text }}</dt>
+    <dd>{{ season().venueName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Less than single tickets' | text }}</dt>
+    <dd>
+      {{
+        season().discount / 100
+          | number: { style: 'percent', maximumFractionDigits: 1 }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Sold until' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="season().endsAt">{{
+        season().endsAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-season-label [season]="season()" />
+</div>
+<ng-content select="[slot=actions]" />

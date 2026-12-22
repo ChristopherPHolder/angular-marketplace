@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { Item } from '../data/entity-access';
-import { Visitor } from '../session/visitor';
+import { Visitor } from '@marketplace/server/session';
 
 /**
  * Who somebody is to what they changed. `maker` is whoever it belongs to: the

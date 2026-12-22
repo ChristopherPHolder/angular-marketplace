@@ -68,6 +68,18 @@ const depConstraints = [
       'toolkit',
     ]),
   },
+  {
+    // What it may use of an area is narrowed below: only the rules of its own.
+    sourceTag: 'layer:server',
+    onlyDependOnLibsWithTags: tags('layer', [
+      'server',
+      'sources',
+      'entities',
+      'core',
+      'toolkit',
+      'area',
+    ]),
+  },
 
   // Which area it belongs to. Areas meet through widgets, actions, topics and routes.
   ...AREAS.map((area) => ({
@@ -75,8 +87,19 @@ const depConstraints = [
     onlyDependOnLibsWithTags: [
       `scope:${area}`,
       ...tags('layer', LAYERS.slice(1)),
+      // Only for `<area>/server`. The layers above keep it from everybody else.
+      'scope:server',
+      'layer:sources',
     ],
   })),
+  {
+    // The server's own parts don't know the areas that plug into it.
+    sourceTag: 'scope:server',
+    onlyDependOnLibsWithTags: [
+      'scope:server',
+      ...tags('layer', ['sources', 'entities', 'core', 'toolkit']),
+    ],
+  },
 
   // What it is for.
   { sourceTag: 'type:app', onlyDependOnLibsWithTags: ['type:*'] },
@@ -117,9 +140,20 @@ const depConstraints = [
     ]),
   },
   {
+    sourceTag: 'type:server',
+    onlyDependOnLibsWithTags: tags('type', [
+      'server',
+      'source',
+      'contract',
+      'util',
+      'testing',
+    ]),
+  },
+  {
     sourceTag: 'type:testing',
     onlyDependOnLibsWithTags: tags('type', [
       'testing',
+      'server',
       'data-access',
       'contract',
       'util',
@@ -128,8 +162,9 @@ const depConstraints = [
   { sourceTag: 'type:contract', onlyDependOnLibsWithTags: ['type:util'] },
   { sourceTag: 'type:util', onlyDependOnLibsWithTags: ['type:util'] },
   // Only `account` signs people in; everyone else asks `session` and `permissions`.
+  // On the server, sessions are built on it, so this is about the browser.
   ...AREAS.filter((area) => area !== 'account').map((area) => ({
-    sourceTag: `scope:${area}`,
+    allSourceTags: ['layer:area', `scope:${area}`],
     notDependOnLibsWithTags: ['mechanism:authentication'],
   })),
   {

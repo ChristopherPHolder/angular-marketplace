@@ -13,6 +13,7 @@
  */
 import { COMPANY_LOOKS } from '../company/looks.mjs';
 import { EVENTS_LOOKS } from '../events/looks.mjs';
+import { CONTENT_LOOKS } from '../content/looks.mjs';
 
 const percent = `number: { style: 'percent', maximumFractionDigits: 1 }`;
 const unit = (name) => `number: { style: 'unit', unit: '${name}', unitDisplay: 'long' }`;
@@ -685,4 +686,5 @@ code { font-size: 1.125em; letter-spacing: 0.08em; }`,
 
   ...COMPANY_LOOKS,
   ...EVENTS_LOOKS,
+  ...CONTENT_LOOKS,
 };

@@ -1,7 +1,6 @@
 import { FastifyPluginAsync } from 'fastify';
 import { EntityChange, entityRoutes } from '../data/entity-routes';
-import { HttpError } from '../http/http-error';
-import { anyObject } from '../http/schemas';
+import { HttpError, anyObject } from '@marketplace/server/http';
 import { historyRoutes } from '../history/history-routes';
 import { requestRoutes } from '../requests/request-routes';
 import { RequestStore } from '../requests/request-store';
@@ -10,6 +9,8 @@ import { searchRoutes } from '../search/search-routes';
 import { settingsRoutes } from '../settings/settings-routes';
 import { versionRoutes } from '../versions/version-routes';
 import { translate } from '../texts/translate';
+import { registerAreaPlugins } from '@marketplace/server/plugins';
+import { areaPlugins } from '../registry/area-plugins';
 import { OpenMarket } from './open-market';
 
 declare module 'fastify' {
@@ -99,6 +100,9 @@ export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
     },
   );
 
+  await registerAreaPlugins(app, areaPlugins, {
+    marketOf: ({ market }) => market,
+  });
   await app.register(requestRoutes, { prefix: '/requests', store: requests });
   await app.register(settingsRoutes, { prefix: '/settings' });
   await app.register(historyRoutes, { prefix: '/history' });

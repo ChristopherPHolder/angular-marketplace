@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen } from '@testing-library/dom';
+import { fireEvent, screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import {
   Changes,
@@ -18,7 +18,7 @@ describe(PublishPage, () => {
     const backend = await open({ name: 'Two Feet' });
 
     await userEvent.type(
-      await screen.findByRole('textbox', { name: 'What is new' }),
+      await screen.findByRole('textbox', { name: /^What is new/ }),
       'A better name',
     );
     await userEvent.click(
@@ -28,21 +28,47 @@ describe(PublishPage, () => {
     await screen.findByText('Version 2 is what people see now.', {
       exact: false,
     });
-    await screen.findByText('A better name');
     expect(backend.published.name).toBe('Two Feet');
   });
 
-  it('brings an earlier version back as a draft', async () => {
+  it('takes it back when it looks wrong', async () => {
     const backend = await open({ name: 'Two Feet' });
-    await TestBed.inject(StudioDraft).publish('A better name');
-
     await userEvent.click(
-      await screen.findByRole('button', { name: 'Go back to version 1' }),
+      await screen.findByRole('button', { name: 'Publish for everybody' }),
     );
 
-    await screen.findByText('Version 1 is your draft now.', { exact: false });
-    expect(backend.published.name).toBe('Two Feet');
-    expect(backend.saved).not.toMatchObject({ name: 'Two Feet' });
+    await userEvent.click(await screen.findByRole('button', { name: 'Undo' }));
+
+    await screen.findByText('Version 3 is what people see now.', {
+      exact: false,
+    });
+    expect(backend.published.name).toBe('Sole Trade');
+  });
+
+  it('plans it for later, and can be stopped', async () => {
+    const backend = await open({ name: 'Two Feet' });
+
+    await userEvent.click(
+      await screen.findByRole('radio', { name: 'Later, by itself' }),
+    );
+    fireEvent.input(await screen.findByLabelText(/^Day/), {
+      target: { value: '2099-03-01' },
+    });
+    fireEvent.input(screen.getByLabelText(/^Time/), {
+      target: { value: '18:30' },
+    });
+    await userEvent.click(screen.getByRole('button', { name: 'Plan it' }));
+
+    await screen.findByText(/everybody sees what Ada Field planned: Name/);
+    expect(backend.planned?.at).toBe(
+      new Date('2099-03-01T18:30').toISOString(),
+    );
+    expect(backend.published.name).toBe('Sole Trade');
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Don’t publish it' }),
+    );
+    await expect.poll(() => backend.planned).toBeUndefined();
   });
 
   it('waits until every problem is solved', async () => {
@@ -54,8 +80,8 @@ describe(PublishPage, () => {
 
     await screen.findByText('There is no such frame');
     expect(
-      screen.getByRole('button', { name: 'Publish for everybody' }),
-    ).toHaveProperty('disabled', true);
+      screen.queryByRole('button', { name: 'Publish for everybody' }),
+    ).toBeNull();
   });
 
   it('is only for people who may publish', async () => {

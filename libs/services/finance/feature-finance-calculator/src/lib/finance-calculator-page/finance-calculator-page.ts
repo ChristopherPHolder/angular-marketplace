@@ -12,7 +12,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Button } from '@marketplace/design-system/button';
 import { Skeleton } from '@marketplace/design-system/skeleton';
-import { ListingSummary } from '@marketplace/entities/listing/ui';
+import { ListingRow } from '@marketplace/entities/listing/ui';
 import { FinanceStore } from '@marketplace/services/finance/data-access';
 import {
   ExtraPayment,
@@ -44,7 +44,7 @@ const USUAL_PRICE = 15_000;
     Button,
     ExtraPayment,
     LenderComparison,
-    ListingSummary,
+    ListingRow,
     LoanCosts,
     LoanQuestions,
     MarketLink,
@@ -69,9 +69,12 @@ export class FinanceCalculatorPage {
   protected readonly listing = this.store.listing(
     () => this.about.values().listing || undefined,
   );
+  protected readonly item = computed(() =>
+    this.listing.hasValue() ? this.listing.value() : undefined,
+  );
   private readonly address = injectAddressValues(
     () => ({
-      ...usualWish(this.priceOfListing() ?? USUAL_PRICE),
+      ...usualWish(this.item()?.price.amount ?? USUAL_PRICE),
       lender: '',
       way: 'equal',
       extra: 0,
@@ -81,9 +84,6 @@ export class FinanceCalculatorPage {
       ...fitWish(values),
       extra: Math.max(0, values.extra),
     }),
-  );
-  private readonly priceOfListing = computed(() =>
-    this.listing.hasValue() ? this.listing.value()?.price.amount : undefined,
   );
 
   protected readonly choice = computed(() => {

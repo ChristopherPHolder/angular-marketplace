@@ -1,9 +1,7 @@
 import { FastifyPluginAsync } from 'fastify';
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
 import { Credentials } from '@marketplace/core/authentication/util';
-import { HttpError } from '../http/http-error';
-import { giveToken } from '../http/forgery';
-import { nothing } from '../http/schemas';
+import { HttpError, giveToken, nothing } from '@marketplace/server/http';
 import { accountRoutes } from './account-routes';
 import { companyRoutes } from './company-routes';
 import { deviceRoutes } from './device-routes';
@@ -11,8 +9,11 @@ import { FrontDoor, confirmedFromNow, tooMany } from './front-door';
 import { secondStepRoutes } from './second-step-routes';
 import { SecondSteps } from './second-steps';
 import { SMALL, admitted, bodyOf, password, user } from './session-schemas';
-import { SessionStore } from './session-store';
-import { requireSignedIn, signedInOnly } from './visitor';
+import {
+  SessionStore,
+  requireSignedIn,
+  signedInOnly,
+} from '@marketplace/server/session';
 
 export interface SessionOptions {
   readonly sessions: SessionStore;

@@ -49,6 +49,14 @@ export const widgetSettings: Readonly<
     import('@marketplace/purchase/payments/widget-deposit').then(
       (m) => m.depositSettings,
     ),
+  'services/finance/monthly-cost': () =>
+    import('@marketplace/services/finance/widget-monthly-cost').then(
+      (m) => m.monthlyCostSettings,
+    ),
+  'services/finance/affordable-price': () =>
+    import('@marketplace/services/finance/widget-affordable-price').then(
+      (m) => m.affordablePriceSettings,
+    ),
   'blocks/showcases/lookbook': () =>
     import('@marketplace/blocks/showcases/widget-lookbook').then(
       (m) => m.lookbookSettings,

@@ -70,12 +70,12 @@ flowchart LR
 
 ## The busiest page
 
-`listing/details` shows widgets from 7 other areas and can start actions in more, without importing any of them.
+`listing/details` shows widgets from 6 other areas and can start actions in more, without importing any of them.
 
 ```mermaid
 flowchart LR
-  shown["<b>Widgets it shows</b><br/>similar listings, from discovery/recommendations<br/>offer button, from purchase/offers<br/>buy box, from purchase/bag<br/>bid box, from purchase/auctions<br/>deposit, from purchase/payments<br/>contact seller, from communication/messages<br/>monthly cost, from services/finance<br/>transport estimate, from services/transport<br/>variant picker, from listing/variants<br/>size table, from product/sizes<br/>floor plan, from product/drawings<br/>seat map, from product/seating<br/>share of a day, from product/facts<br/>recall notice, from compliance/recalls"]
-  started["<b>Actions it starts</b><br/>bag.add, in purchase/bag<br/>saved.toggle, in discovery/saved<br/>compare.add, in discovery/compare<br/>offer.start, in purchase/offers<br/>message.start, in communication/messages<br/>report.start, in communication/abuse-reports<br/>requisition.start, in business/requisitions<br/>trade-in.start, in repairs/trade-in<br/>quote.start, in product/requests"]
+  shown["<b>Widgets it shows</b><br/>similar listings, from discovery/recommendations<br/>offer button, from purchase/offers<br/>buy box, from purchase/bag<br/>bid box, from purchase/auctions<br/>deposit, from purchase/payments<br/>contact seller, from communication/messages<br/>monthly cost, from services/finance<br/>transport estimate, from services/transport<br/>variant picker, from listing/variants<br/>size table, from product/sizes<br/>floor plan, from product/drawings<br/>seat map, from product/seating<br/>share of a day, from product/facts"]
+  started["<b>Actions it starts</b><br/>bag.add, in purchase/bag<br/>saved.toggle, in discovery/saved<br/>compare.add, in discovery/compare<br/>offer.start, in purchase/offers<br/>message.start, in communication/messages<br/>report.start, in communication/abuse-reports<br/>quote.start, in product/requests"]
   shown --> page["<b>listing/details</b>"] --> started
 ```
 
@@ -104,125 +104,88 @@ flowchart LR
   abuse-report --> listing
   case --> conversation
   source-connection --> market
-  budget --> company
   item --> category
-  supplier-price --> supplier
-  supplier-price --> item
-  purchase-order --> supplier
-  stock-item --> item
-  stock-item --> storage-place
-  stock-movement --> stock-item
-  route --> vehicle
-  till --> store
   shift --> store
-  ledger-entry --> ledger-account
-  requisition --> company
-  requisition --> listing
-  recall --> item
-  repair --> item
-  lot --> auction-sale
-  lot --> listing
-  bidder --> auction-sale
   marketing-campaign --> segment
   workflow-run --> workflow
   course-progress --> course
   venue-event --> venue
+  season --> venue
+  season --> venue-event
   ticket --> venue-event
+  ticket --> season
 ```
 
 The chart leaves out `user`, `price`, `address`, `media-asset`, which many others use, and entities with no other links.
 
-| Entity               | Used by                                                                                                                                                                                                |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `user`               | search, selling, insights, account, communication, community, fleet, customers, compliance, staff, saleroom, marketing, company-site, learning, documents, live, venues, studio, analytics, operations |
-| `address`            | search, listing, purchase, account                                                                                                                                                                     |
-| `price`              | discovery, search, listing, purchase, selling, insights, earnings, business, company-site, venues, studio                                                                                              |
-| `metric`             | insights, fleet, stores, purchasing, finance, business, company-site, live, analytics                                                                                                                  |
-| `media-asset`        | search, listing, selling, advertising, account, community, product-data, content, marketing, company-site, learning                                                                                    |
-| `client`             | platform                                                                                                                                                                                               |
-| `market`             | studio, analytics, operations, platform                                                                                                                                                                |
-| `category`           | discovery, search, selling, insights, blocks, studio, analytics                                                                                                                                        |
-| `seller`             | discovery, listing, selling, blocks, analytics, operations                                                                                                                                             |
-| `listing`            | discovery, search, listing, purchase, orders, selling, insights, advertising, services, blocks, product, stores, business, repairs, saleroom, marketing, developers, live, studio, operations          |
-| `collection`         | discovery, selling, blocks, business                                                                                                                                                                   |
-| `guide`              | discovery, communication, community, blocks                                                                                                                                                            |
-| `review`             | listing, selling, blocks                                                                                                                                                                               |
-| `question`           | listing, community, live                                                                                                                                                                               |
-| `booking`            | listing, purchase, services, product, stores, company-site, learning                                                                                                                                   |
-| `offer`              | purchase, selling, saleroom                                                                                                                                                                            |
-| `bid`                | purchase, saleroom                                                                                                                                                                                     |
-| `order`              | purchase, orders, selling, insights, account, warehouse, stores, customers, business, analytics, operations                                                                                            |
-| `shipment`           | orders, selling, warehouse, fleet, operations                                                                                                                                                          |
-| `payment`            | purchase, orders, earnings, stores, venues, operations                                                                                                                                                 |
-| `payout`             | earnings, operations                                                                                                                                                                                   |
-| `invoice`            | orders, earnings, purchasing, finance, saleroom, platform                                                                                                                                              |
-| `claim`              | orders, selling, warehouse, stores, analytics, operations                                                                                                                                              |
-| `promotion`          | discovery, purchase, selling, account, blocks, customers, marketing                                                                                                                                    |
-| `campaign`           | insights, advertising, blocks                                                                                                                                                                          |
-| `conversation`       | search, communication, community, customers, documents, operations                                                                                                                                     |
-| `notification`       | search, insights, account, communication, studio                                                                                                                                                       |
-| `abuse-report`       | communication, live, operations                                                                                                                                                                        |
-| `case`               | communication, purchasing, compliance, operations                                                                                                                                                      |
-| `source-connection`  | product-data, marketing, automation, studio, platform                                                                                                                                                  |
-| `quote`              | services, product, repairs                                                                                                                                                                             |
-| `task`               | warehouse, fleet, purchasing, product-data, customers, finance, compliance, staff, repairs, content, automation, venues                                                                                |
-| `document`           | purchasing, customers, finance, compliance, staff, content, company-site, documents                                                                                                                    |
-| `company`            | customers, business, documents, venues                                                                                                                                                                 |
-| `budget`             | finance, business                                                                                                                                                                                      |
-| `item`               | product-data, compliance, marketing                                                                                                                                                                    |
-| `segment`            | customers, marketing                                                                                                                                                                                   |
-| `supplier`           | purchasing, finance                                                                                                                                                                                    |
-| `supplier-price`     | purchasing                                                                                                                                                                                             |
-| `purchase-order`     | warehouse, purchasing                                                                                                                                                                                  |
-| `storage-place`      | warehouse                                                                                                                                                                                              |
-| `stock-item`         | warehouse, stores, purchasing, repairs                                                                                                                                                                 |
-| `stock-movement`     | warehouse                                                                                                                                                                                              |
-| `vehicle`            | fleet                                                                                                                                                                                                  |
-| `route`              | fleet                                                                                                                                                                                                  |
-| `delivery-area`      | fleet                                                                                                                                                                                                  |
-| `store`              | stores, company-site                                                                                                                                                                                   |
-| `till`               | stores                                                                                                                                                                                                 |
-| `shift`              | fleet, staff, venues                                                                                                                                                                                   |
-| `time-entry`         | staff                                                                                                                                                                                                  |
-| `absence`            | staff                                                                                                                                                                                                  |
-| `training`           | staff                                                                                                                                                                                                  |
-| `ledger-account`     | finance                                                                                                                                                                                                |
-| `ledger-entry`       | finance                                                                                                                                                                                                |
-| `bank-transaction`   | finance                                                                                                                                                                                                |
-| `requisition`        | business                                                                                                                                                                                               |
-| `recall`             | compliance                                                                                                                                                                                             |
-| `repair`             | repairs                                                                                                                                                                                                |
-| `auction-sale`       | saleroom                                                                                                                                                                                               |
-| `consignment`        | saleroom                                                                                                                                                                                               |
-| `lot`                | saleroom                                                                                                                                                                                               |
-| `bidder`             | saleroom                                                                                                                                                                                               |
-| `article`            | content, marketing, company-site, developers                                                                                                                                                           |
-| `message-template`   | content, marketing                                                                                                                                                                                     |
-| `form`               | content                                                                                                                                                                                                |
-| `marketing-campaign` | marketing                                                                                                                                                                                              |
-| `partner`            | marketing, company-site                                                                                                                                                                                |
-| `job`                | company-site                                                                                                                                                                                           |
-| `app`                | developers                                                                                                                                                                                             |
-| `workflow`           | automation                                                                                                                                                                                             |
-| `workflow-run`       | automation                                                                                                                                                                                             |
-| `course`             | learning                                                                                                                                                                                               |
-| `course-progress`    | learning                                                                                                                                                                                               |
-| `live-show`          | live                                                                                                                                                                                                   |
-| `venue`              | venues                                                                                                                                                                                                 |
-| `venue-event`        | venues                                                                                                                                                                                                 |
-| `ticket`             | venues                                                                                                                                                                                                 |
+| Entity               | Used by                                                                                                                                                  |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `user`               | search, selling, insights, account, communication, community, marketing, company-site, learning, documents, live, venues, studio, analytics, operations  |
+| `address`            | search, listing, purchase, account                                                                                                                       |
+| `price`              | discovery, search, listing, purchase, selling, insights, earnings, company-site, venues, studio                                                          |
+| `metric`             | insights, company-site, live, analytics                                                                                                                  |
+| `media-asset`        | search, listing, selling, advertising, account, community, content, marketing, company-site, learning                                                    |
+| `client`             | platform                                                                                                                                                 |
+| `market`             | studio, analytics, operations, platform                                                                                                                  |
+| `category`           | discovery, search, selling, insights, blocks, studio, analytics                                                                                          |
+| `seller`             | discovery, listing, selling, blocks, analytics, operations                                                                                               |
+| `listing`            | discovery, search, listing, purchase, orders, selling, insights, advertising, services, blocks, product, marketing, developers, live, studio, operations |
+| `collection`         | discovery, selling, blocks                                                                                                                               |
+| `guide`              | discovery, communication, community, blocks                                                                                                              |
+| `review`             | listing, selling, blocks                                                                                                                                 |
+| `question`           | listing, community, live                                                                                                                                 |
+| `booking`            | listing, purchase, services, product, company-site, learning                                                                                             |
+| `offer`              | purchase, selling                                                                                                                                        |
+| `bid`                | purchase                                                                                                                                                 |
+| `order`              | purchase, orders, selling, insights, account, analytics, operations                                                                                      |
+| `shipment`           | orders, selling, operations                                                                                                                              |
+| `payment`            | purchase, orders, earnings, venues, operations                                                                                                           |
+| `payout`             | earnings, operations                                                                                                                                     |
+| `invoice`            | orders, earnings, platform                                                                                                                               |
+| `claim`              | orders, selling, analytics, operations                                                                                                                   |
+| `promotion`          | discovery, purchase, selling, account, blocks, marketing                                                                                                 |
+| `campaign`           | insights, advertising, blocks                                                                                                                            |
+| `conversation`       | search, communication, community, documents, operations                                                                                                  |
+| `notification`       | search, insights, account, communication, studio                                                                                                         |
+| `abuse-report`       | communication, live, operations                                                                                                                          |
+| `case`               | communication, operations                                                                                                                                |
+| `source-connection`  | marketing, automation, studio, platform                                                                                                                  |
+| `quote`              | services, product                                                                                                                                        |
+| `task`               | content, automation, venues                                                                                                                              |
+| `document`           | content, company-site, documents                                                                                                                         |
+| `company`            | documents, venues                                                                                                                                        |
+| `item`               | marketing                                                                                                                                                |
+| `segment`            | marketing                                                                                                                                                |
+| `store`              | company-site                                                                                                                                             |
+| `shift`              | venues                                                                                                                                                   |
+| `article`            | content, marketing, company-site, developers                                                                                                             |
+| `message-template`   | content, marketing                                                                                                                                       |
+| `form`               | content                                                                                                                                                  |
+| `marketing-campaign` | marketing                                                                                                                                                |
+| `partner`            | marketing, company-site                                                                                                                                  |
+| `job`                | company-site                                                                                                                                             |
+| `app`                | developers                                                                                                                                               |
+| `workflow`           | automation                                                                                                                                               |
+| `workflow-run`       | automation                                                                                                                                               |
+| `course`             | learning                                                                                                                                                 |
+| `course-progress`    | learning                                                                                                                                                 |
+| `live-show`          | live                                                                                                                                                     |
+| `venue`              | venues                                                                                                                                                   |
+| `venue-event`        | venues                                                                                                                                                   |
+| `season`             | venues                                                                                                                                                   |
+| `ticket`             | venues                                                                                                                                                   |
 
 ## What a change reaches
 
-How many of the 3,996 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 3,035 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,907 |
-| `core/session/data-access`              |          1,782 |
-| `entities/listing/ui`                   |            927 |
+| `core/api/data-access`                  |          1,412 |
+| `core/session/data-access`              |          1,287 |
+| `entities/listing/ui`                   |            743 |
 | `core/reporting/ui`                     |            101 |
-| `entities/order/data-access`            |            266 |
+| `entities/order/data-access`            |            179 |
 | `purchase/bag/data-access`              |              7 |
 | `listing/reviews/ui`                    |              6 |
 | `listing/reviews/widget-rating-summary` |              0 |
@@ -277,12 +240,6 @@ How many of the 3,996 libraries depend on these, directly or through others. The
 | seat map            | `product/seating`              | `listing/details`        |
 | share of a day      | `product/facts`                | `listing/details`        |
 | fits mine           | `product/compatibility`        | `search/results`         |
-| your price          | `business/agreed-prices`       | `listing/pricing`        |
-| stock in stores     | `stores/store-stock`           | `listing/availability`   |
-| recall notice       | `compliance/recalls`           | `listing/details`        |
-| live sale           | `saleroom/live`                | `purchase/auctions`      |
-| next stop           | `fleet/my-tour`                | `orders/delivery`        |
-| my next shift       | `staff/today`                  | `account/profile`        |
 | live now            | `live/home`                    | `discovery/landing`      |
 | running contest     | `marketing/contests`           | `discovery/landing`      |
 | continue learning   | `learning/home`                | `selling/overview`       |
@@ -290,54 +247,45 @@ How many of the 3,996 libraries depend on these, directly or through others. The
 
 ### Actions
 
-| Action             | Started in                | Handled by                    |
-| ------------------ | ------------------------- | ----------------------------- |
-| bag.add            | `listing/details`         | `purchase/bag`                |
-| bag.add            | `discovery/deals`         | `purchase/bag`                |
-| saved.toggle       | `listing/details`         | `discovery/saved`             |
-| saved.toggle       | `search/results`          | `discovery/saved`             |
-| compare.add        | `listing/details`         | `discovery/compare`           |
-| offer.start        | `listing/details`         | `purchase/offers`             |
-| checkout.start     | `purchase/offers`         | `purchase/checkout`           |
-| message.start      | `listing/details`         | `communication/messages`      |
-| message.start      | `listing/sellers`         | `communication/messages`      |
-| message.start      | `orders/history`          | `communication/messages`      |
-| message.start      | `selling/sales`           | `communication/messages`      |
-| report.start       | `listing/details`         | `communication/abuse-reports` |
-| report.start       | `community/forums`        | `communication/abuse-reports` |
-| return.start       | `communication/assistant` | `orders/returns`              |
-| sign-in.start      | `purchase/auctions`       | `account/access`              |
-| sign-in.start      | `purchase/checkout`       | `account/access`              |
-| sign-in.start      | `discovery/saved`         | `account/access`              |
-| boost.start        | `selling/inventory`       | `advertising/boosts`          |
-| review.write       | `orders/history`          | `listing/reviews`             |
-| insurance.quote    | `orders/handover`         | `services/insurance`          |
-| transport.quote    | `purchase/checkout`       | `services/transport`          |
-| valuation.start    | `selling/editor`          | `services/valuation`          |
-| boost.start        | `insights/visibility`     | `advertising/boosts`          |
-| repricing.start    | `insights/benchmarks`     | `selling/repricing`           |
-| sign-in.start      | `purchase/offers`         | `account/access`              |
-| sign-in.start      | `listing/questions`       | `account/access`              |
-| identity.confirm   | `earnings/payouts`        | `account/access`              |
-| identity.confirm   | `account/security`        | `account/access`              |
-| company.switch     | `selling/overview`        | `account/access`              |
-| checkout.start     | `purchase/bag`            | `purchase/checkout`           |
-| checkout.start     | `purchase/auctions`       | `purchase/checkout`           |
-| checkout.start     | `purchase/reservations`   | `purchase/checkout`           |
-| bag.add            | `blocks/ads`              | `purchase/bag`                |
-| bag.add            | `business/order-lists`    | `purchase/bag`                |
-| bag.add            | `business/quick-order`    | `purchase/bag`                |
-| requisition.start  | `listing/details`         | `business/requisitions`       |
-| message.start      | `customers/timelines`     | `communication/messages`      |
-| trade-in.start     | `listing/details`         | `repairs/trade-in`            |
-| consignment.start  | `selling/onboarding`      | `saleroom/consignments`       |
-| absentee-bid.start | `purchase/auctions`       | `saleroom/absentee-bids`      |
-| task.start         | `compliance/audits`       | `staff/tasks`                 |
-| quote.start        | `listing/details`         | `product/requests`            |
-| requisition.start  | `product/requests`        | `business/requisitions`       |
-| bag.add            | `live/room`               | `purchase/bag`                |
-| media.pick         | `marketing/campaigns`     | `content/media`               |
-| sign.start         | `purchase/contracts`      | `documents/signing`           |
+| Action           | Started in                | Handled by                    |
+| ---------------- | ------------------------- | ----------------------------- |
+| bag.add          | `listing/details`         | `purchase/bag`                |
+| bag.add          | `discovery/deals`         | `purchase/bag`                |
+| saved.toggle     | `listing/details`         | `discovery/saved`             |
+| saved.toggle     | `search/results`          | `discovery/saved`             |
+| compare.add      | `listing/details`         | `discovery/compare`           |
+| offer.start      | `listing/details`         | `purchase/offers`             |
+| checkout.start   | `purchase/offers`         | `purchase/checkout`           |
+| message.start    | `listing/details`         | `communication/messages`      |
+| message.start    | `listing/sellers`         | `communication/messages`      |
+| message.start    | `orders/history`          | `communication/messages`      |
+| message.start    | `selling/sales`           | `communication/messages`      |
+| report.start     | `listing/details`         | `communication/abuse-reports` |
+| report.start     | `community/forums`        | `communication/abuse-reports` |
+| return.start     | `communication/assistant` | `orders/returns`              |
+| sign-in.start    | `purchase/auctions`       | `account/access`              |
+| sign-in.start    | `purchase/checkout`       | `account/access`              |
+| sign-in.start    | `discovery/saved`         | `account/access`              |
+| boost.start      | `selling/inventory`       | `advertising/boosts`          |
+| review.write     | `orders/history`          | `listing/reviews`             |
+| insurance.quote  | `orders/handover`         | `services/insurance`          |
+| transport.quote  | `purchase/checkout`       | `services/transport`          |
+| valuation.start  | `selling/editor`          | `services/valuation`          |
+| boost.start      | `insights/visibility`     | `advertising/boosts`          |
+| repricing.start  | `insights/benchmarks`     | `selling/repricing`           |
+| sign-in.start    | `purchase/offers`         | `account/access`              |
+| sign-in.start    | `listing/questions`       | `account/access`              |
+| identity.confirm | `earnings/payouts`        | `account/access`              |
+| identity.confirm | `account/security`        | `account/access`              |
+| company.switch   | `selling/overview`        | `account/access`              |
+| checkout.start   | `purchase/bag`            | `purchase/checkout`           |
+| checkout.start   | `purchase/auctions`       | `purchase/checkout`           |
+| checkout.start   | `purchase/reservations`   | `purchase/checkout`           |
+| bag.add          | `blocks/ads`              | `purchase/bag`                |
+| quote.start      | `listing/details`         | `product/requests`            |
+| bag.add          | `live/room`               | `purchase/bag`                |
+| media.pick       | `marketing/campaigns`     | `content/media`               |
+| sign.start       | `purchase/contracts`      | `documents/signing`           |
 
 ### Topics
 
@@ -381,27 +329,6 @@ How many of the 3,996 libraries depend on these, directly or through others. The
 | source.failed            | `studio/sources`                | `communication/inbox`           |
 | import.finished          | `studio/imports`                | `operations/moderation`         |
 | module.switched          | `studio/modules`                | `operations/audit`              |
-| goods.received           | `warehouse/receiving`           | `purchasing/purchase-orders`    |
-| order.packed             | `warehouse/packing`             | `orders/delivery`               |
-| order.placed             | `purchase/checkout`             | `warehouse/picking`             |
-| return.checked           | `warehouse/returned-goods`      | `orders/refunds`                |
-| parcel.delivered         | `fleet/my-tour`                 | `orders/delivery`               |
-| delivery.failed          | `fleet/my-tour`                 | `fleet/failed-deliveries`       |
-| stock.low                | `warehouse/stock`               | `purchasing/reordering`         |
-| purchase.approved        | `purchasing/approvals`          | `purchasing/purchase-orders`    |
-| bill.checked             | `purchasing/supplier-bills`     | `finance/payables`              |
-| till.closed              | `stores/tills`                  | `finance/ledger`                |
-| budget.exceeded          | `finance/budgets`               | `purchasing/approvals`          |
-| item.approved            | `product-data/approvals`        | `selling/inventory`             |
-| recall.started           | `compliance/recalls`            | `communication/inbox`           |
-| recall.started           | `compliance/recalls`            | `warehouse/stock`               |
-| requisition.approved     | `business/approvals`            | `business/requisitions`         |
-| task.assigned            | `staff/tasks`                   | `communication/inbox`           |
-| shift.offered            | `staff/swaps`                   | `communication/inbox`           |
-| repair.finished          | `repairs/jobs`                  | `communication/inbox`           |
-| lot.sold                 | `saleroom/live`                 | `saleroom/settlement`           |
-| sale.settled             | `saleroom/settlement`           | `finance/receivables`           |
-| goodwill.offered         | `customers/goodwill`            | `communication/inbox`           |
 | article.published        | `content/articles`              | `communication/inbox`           |
 | content.approved         | `content/approvals`             | `content/articles`              |
 | form.answered            | `content/forms`                 | `automation/workflows`          |

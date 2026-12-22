@@ -1,0 +1,48 @@
+<div class="search">
+  <ds-icon name="search" [size]="18" />
+  <input
+    #field
+    type="text"
+    role="combobox"
+    aria-expanded="true"
+    aria-autocomplete="list"
+    autocomplete="off"
+    [attr.aria-controls]="listId"
+    [attr.aria-activedescendant]="found().length ? listId + active() : null"
+    [attr.aria-label]="'What to add' | text"
+    [placeholder]="'What to add' | text"
+    [value]="typed()"
+    (input)="typed.set(field.value)"
+    (keydown.arrowDown)="step($event, 1)"
+    (keydown.arrowUp)="step($event, -1)"
+    (keydown.enter)="choose($event)"
+  />
+  <button
+    type="button"
+    [attr.aria-label]="'Close' | text"
+    (click)="dismissed.emit()"
+  >
+    <ds-icon name="close" [size]="18" />
+  </button>
+</div>
+<div role="listbox" [id]="listId" [attr.aria-label]="'Blocks' | text">
+  @for (info of found(); track info.kind) {
+    <!-- The focus stays in the field, which has the keys. -->
+    <div
+      role="option"
+      [id]="listId + $index"
+      [attr.aria-selected]="$index === active()"
+      (pointerenter)="active.set($index)"
+      (mousedown)="$event.preventDefault()"
+      (click)="chosen.emit(info.kind)"
+    >
+      <ds-icon [name]="info.icon" />
+      <span>
+        <strong>{{ info.name | text }}</strong>
+        <small>{{ info.hint | text }}</small>
+      </span>
+    </div>
+  } @empty {
+    <p>{{ 'Nothing is called that' | text }}</p>
+  }
+</div>

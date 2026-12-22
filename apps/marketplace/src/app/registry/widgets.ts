@@ -124,6 +124,11 @@ export const widgets: readonly WidgetDefinition[] = [
     },
     () => import('./widgets/insights').then((m) => m.loads),
   ),
+  ...widgetsOf(
+    'services',
+    { finance: ['monthly-cost', 'affordable-price'] },
+    () => import('./widgets/services').then((m) => m.loads),
+  ),
   ...widgetsOf('account', { addresses: ['address-picker'] }, () =>
     import('./widgets/account').then((m) => m.loads),
   ),

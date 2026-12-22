@@ -1,0 +1,25 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="receipt" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ ticket() | ticketTitle }}</a>
+      } @else {
+        <span>{{ ticket() | ticketTitle }}</span>
+      }
+      <span class="subtitle">{{ ticket().eventName }}</span>
+    </div>
+    <entity-ticket-label [ticket]="ticket()" />
+  </div>
+  <entity-ticket-highlight [ticket]="ticket()" />
+
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Bought' | text }}
+      <time [attr.datetime]="ticket().bookedAt">{{
+        ticket().bookedAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

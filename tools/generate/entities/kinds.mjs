@@ -48,7 +48,7 @@ export function typeOf(field, owner) {
       return 'Coordinates';
     case 'object':
     case 'format':
-      return field.type;
+      return field.many ? `readonly ${field.type}[]` : field.type;
     case 'items':
       return `readonly ${field.type}[]`;
     default:

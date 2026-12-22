@@ -58,6 +58,11 @@ export interface EntityRules {
 }
 
 const CONTENT = ['content.articles.manage'];
+const FORMS = [
+  'content.forms.manage',
+  'content.surveys.manage',
+  'content.content-types.manage',
+];
 
 export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
   user: {
@@ -157,6 +162,81 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     create: CONTENT,
     staff: CONTENT,
     publicStatuses: ['published'],
+  },
+  article: {
+    plural: 'articles',
+    read: 'anyone',
+    create: [
+      ...CONTENT,
+      'content.page-builder.manage',
+      'content.social-posts.manage',
+    ],
+    staff: [
+      ...CONTENT,
+      'content.page-builder.manage',
+      'content.social-posts.manage',
+    ],
+    look: [
+      'content.articles.view',
+      'content.home.view',
+      'content.calendar.view',
+      'content.search-engines.view',
+    ],
+    partly: {
+      // Whoever approves puts it online as well, and that moves the text.
+      'content.approvals.manage': [
+        'stage',
+        'reviewerId',
+        'status',
+        'publishAt',
+        'title',
+        'summary',
+        'picture',
+        'body',
+        'changes',
+      ],
+      'content.calendar.manage': ['status', 'publishAt'],
+      'content.translation-desk.manage': ['translations'],
+      'content.search-engines.manage': [
+        'slug',
+        'searchTitle',
+        'searchDescription',
+        'keyword',
+        'unlisted',
+      ],
+    },
+    publicStatuses: ['published'],
+    privateFields: [
+      'changes',
+      'posts',
+      'keyword',
+      'stage',
+      'reviewerId',
+      'reviewerName',
+    ],
+  },
+  'message-template': {
+    plural: 'message-templates',
+    read: ['content.emails.view'],
+    create: ['content.emails.manage'],
+    staff: ['content.emails.manage'],
+  },
+  form: {
+    plural: 'forms',
+    read: 'anyone',
+    create: FORMS,
+    staff: FORMS,
+    look: ['content.forms.view', 'content.surveys.view'],
+    publicStatuses: ['open'],
+    // Somebody follows a link from an old email. The page says that it closed.
+    unlistedStatuses: ['closed'],
+    privateFields: ['opened', 'ownerId', 'ownerName'],
+  },
+  'form-answer': {
+    plural: 'form-answers',
+    read: ['content.forms.view', 'content.surveys.view'],
+    create: FORMS,
+    staff: FORMS,
   },
   review: {
     plural: 'reviews',
@@ -338,6 +418,56 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     create: 'anyone',
     staff: ['operations.order-admin.manage'],
     people: ['customerId'],
+  },
+  venue: {
+    plural: 'venues',
+    read: 'anyone',
+    create: ['venues.halls.manage'],
+    staff: ['venues.halls.manage'],
+    look: ['venues.halls.view'],
+    publicStatuses: ['open'],
+  },
+  'venue-event': {
+    plural: 'venue-events',
+    read: 'anyone',
+    create: ['venues.events.manage'],
+    staff: ['venues.events.manage'],
+    look: ['venues.events.view', 'venues.box-office.view', 'venues.entry.view'],
+    partly: {
+      'venues.price-plans.manage': ['zones'],
+      'venues.holds.manage': ['holds'],
+    },
+    publicStatuses: ['announced', 'on-sale', 'paused', 'over', 'cancelled'],
+    // Whom a place is kept for is between the house and them.
+    privateFields: ['holds', 'inside', 'revenue'],
+  },
+  season: {
+    plural: 'seasons',
+    read: 'anyone',
+    create: ['venues.seasons.manage'],
+    staff: ['venues.seasons.manage'],
+    look: ['venues.seasons.view'],
+    publicStatuses: ['on-sale'],
+  },
+  ticket: {
+    plural: 'tickets',
+    // Those for resale, without who sells them and what opens the door.
+    read: 'anyone',
+    publicStatuses: ['offered'],
+    privateFields: ['code', 'holdCode', 'buyerId', 'buyerName', 'holderName'],
+    // Everybody else buys at the desk, which holds the place first.
+    create: ['venues.box-office.manage'],
+    staff: ['venues.box-office.manage'],
+    look: ['venues.box-office.view', 'venues.entry.view'],
+    partly: { 'venues.entry.manage': ['status', 'gate'] },
+    people: ['buyerId'],
+    fixedFields: ['eventId', 'placeId', 'channel', 'seasonId', 'needsProof'],
+    approvals: {
+      reserved: ['valid'],
+      valid: ['inside'],
+      inside: ['outside'],
+      outside: ['inside'],
+    },
   },
 };
 

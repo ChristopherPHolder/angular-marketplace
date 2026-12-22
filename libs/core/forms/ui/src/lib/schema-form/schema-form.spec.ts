@@ -13,6 +13,7 @@ import {
   FieldProblem,
   FormValues,
   serverProblem,
+  toOptions,
 } from '@marketplace/core/forms/util';
 import { CustomField } from '../custom-field/custom-field';
 import { SchemaForm } from './schema-form';
@@ -43,6 +44,39 @@ describe(SchemaForm, () => {
           },
         ],
       ]);
+  });
+
+  it('asks on a scale and for an order', async () => {
+    const { schema, submitted, send } = mountForm();
+    schema.set({
+      fields: [
+        {
+          name: 'likely',
+          label: 'Would you come back?',
+          type: 'scale',
+          min: 1,
+          max: 5,
+          ends: ['Never', 'Tomorrow'],
+        },
+        {
+          name: 'matters',
+          label: 'What matters most?',
+          type: 'ranking',
+          options: toOptions(['Price', 'Speed']),
+        },
+      ],
+    });
+    await screen.findByText('Tomorrow');
+
+    await userEvent.click(screen.getByRole('radio', { name: '4' }));
+    const lift = screen.getByRole('button', { name: 'Move Speed' });
+    lift.focus();
+    await userEvent.keyboard(' {ArrowUp} ');
+    await send();
+
+    await expect
+      .poll(() => submitted.mock.calls)
+      .toEqual([[{ likely: 4, matters: ['Speed', 'Price'] }]]);
   });
 
   it('leads from the summary to the answer that is wrong', async () => {

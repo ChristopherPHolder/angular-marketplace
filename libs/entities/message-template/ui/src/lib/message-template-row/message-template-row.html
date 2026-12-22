@@ -1,0 +1,37 @@
+<span class="mark icon"><ds-icon name="mail" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      messageTemplate() | messageTemplateTitle
+    }}</a>
+  } @else {
+    <span>{{ messageTemplate() | messageTemplateTitle }}</span>
+  }
+  <span class="subtitle">{{ messageTemplate().subject }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'What it is for' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="purposeOption().tone">{{
+        purposeOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Sent by' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="channelOption().tone">{{
+        channelOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Sent' | text }}</dt>
+    <dd>{{ messageTemplate().sent | number }}</dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-message-template-label [messageTemplate]="messageTemplate()" />
+</div>
+<ng-content select="[slot=actions]" />

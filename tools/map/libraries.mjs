@@ -6,12 +6,12 @@ export const wholeMap = JSON.parse(
 );
 
 /**
- * What the libraries are generated from. An area or domain with `"later": true`
- * isn't in it, and neither is what leads there. See docs/later.md.
+ * What the libraries are generated from. An area, domain or entity with
+ * `"later": true` isn't in it, and neither is what leads there. See docs/later.md.
  */
 export const map = withoutLater(wholeMap);
 
-function withoutLater({ areas, links, ...others }) {
+function withoutLater({ areas, links, entities, sources, ...others }) {
   const now = areas
     .filter(({ later }) => !later)
     .map((area) => {
@@ -31,8 +31,16 @@ function withoutLater({ areas, links, ...others }) {
     now.some(({ name, domains }) =>
       domains.some((domain) => `${name}/${domain.name}` === path),
     );
+  const waiting = new Set(
+    entities.filter(({ later }) => later).map(({ name }) => `entities/${name}`),
+  );
   return {
     ...others,
+    entities: entities.filter(({ later }) => !later),
+    sources: sources.map((source) => ({
+      ...source,
+      provides: source.provides.filter((path) => !waiting.has(path)),
+    })),
     areas: now,
     links: links.filter(({ from, to }) => isPlanned(from) && isPlanned(to)),
   };
@@ -229,7 +237,8 @@ const ALLOWED_TYPES = {
   ui: ['ui', 'util'],
   'data-access': ['data-access', 'contract', 'util'],
   source: ['source', 'contract', 'util'],
-  testing: ['data-access', 'contract', 'util'],
+  server: ['server', 'source', 'contract', 'util'],
+  testing: ['data-access', 'server', 'contract', 'util'],
   contract: ['util'],
   util: ['util'],
 };
@@ -238,6 +247,7 @@ const ACCESS = ['anyone', 'signed-in', 'permission'];
 const MADE_UP_WORLD = 'sources/made-up/world';
 const LAYERS = [
   'area',
+  'server',
   'sources',
   'entities',
   'core',
@@ -370,7 +380,14 @@ export function planLibraries() {
 
   const entityHas = (name, library) =>
     (find(map.entities, name)?.libraries ?? ENTITY_LIBRARIES).includes(library);
-  for (const { name, uses, views = [], labelOnly } of map.entities) {
+  for (const {
+    name,
+    uses,
+    views = [],
+    labelOnly,
+    // Core mechanisms that describe a part of it, such as the blocks of an article.
+    core: describedBy = [],
+  } of map.entities) {
     const at = (entity, library) => `entities/${entity}/${library}`;
     const imports = {
       model: [
@@ -378,6 +395,7 @@ export function planLibraries() {
         core('api', 'util'),
         core('search', 'util'),
         core('media', 'util'),
+        ...describedBy.map((one) => core(one, 'util')),
         ...(name === 'listing'
           ? [core('catalog', 'util'), core('page-state', 'util')]
           : []),
@@ -438,6 +456,8 @@ export function planLibraries() {
     core('configuration', 'util'),
     core('media', 'util'),
     core('catalog', 'util'),
+    core('editor', 'util'),
+    core('forms', 'util'),
   ]);
   for (const { name, provides } of map.sources) {
     const connection = `sources/${name}/connection`;
@@ -465,6 +485,46 @@ export function planLibraries() {
         ...translating,
       ]);
     }
+  }
+
+  const coreForServer = (names) =>
+    names.flatMap((name) =>
+      find(map.core, name)
+        .libraries.filter((one) => ['contract', 'util'].includes(one))
+        .map((one) => core(name, one)),
+    );
+  for (const { name, uses, core: needed } of map.server) {
+    add(`server/${name}`, 'server', name === 'testing' ? 'testing' : 'server', [
+      ...uses.map((used) => `server/${used}`),
+      ...coreForServer(needed),
+    ]);
+  }
+  for (const { name, domains, server } of map.areas) {
+    // Only where an area does more than read and write its entities.
+    if (!server) continue;
+    const entities = new Set([
+      ...domains.flatMap((domain) => domain.entities),
+      ...(server.entities ?? []),
+    ]);
+    add(`${name}/server`, 'server', 'server', [
+      ...map.server
+        .filter((one) => one.name !== 'testing')
+        .map((one) => `server/${one.name}`),
+      ...domains
+        .filter(({ util }) => util)
+        .map((domain) => `${name}/${domain.name}/util`),
+      ...[...entities].flatMap((entity) =>
+        ['model', 'contract']
+          .filter((library) => entityHas(entity, library))
+          .map((library) => `entities/${entity}/${library}`),
+      ),
+      ...coreForServer([
+        'api',
+        'configuration',
+        'session',
+        ...(server.core ?? []),
+      ]),
+    ]);
   }
 
   for (const area of map.areas) {
@@ -813,11 +873,16 @@ export function findProblems(libraries) {
         problems.push(`${path} imports ${target}, which doesn't exist`);
         continue;
       }
-      if (LAYERS.indexOf(other.layer) < LAYERS.indexOf(layer)) {
+      const isOwnRule =
+        layer === 'server' &&
+        other.type === 'util' &&
+        path.split('/')[0] === target.split('/')[0];
+      if (LAYERS.indexOf(other.layer) < LAYERS.indexOf(layer) && !isOwnRule) {
         problems.push(`${path} imports ${target} from a layer above`);
       }
       if (
         other.layer === 'sources' &&
+        layer !== 'server' &&
         target !== MADE_UP_WORLD &&
         path.split('/').slice(0, 2).join() !==
           target.split('/').slice(0, 2).join()
@@ -830,8 +895,11 @@ export function findProblems(libraries) {
       if (
         onlyUsedBy &&
         other.type !== 'contract' &&
-        // Sources sign people in, so they speak its language.
-        !(layer === 'sources' && other.type === 'util') &&
+        // Sources and our server sign people in, so they speak its language.
+        !(
+          (layer === 'sources' || path.startsWith('server/')) &&
+          other.type === 'util'
+        ) &&
         ![...onlyUsedBy, `core/${mechanism}`].some((allowed) =>
           path.startsWith(`${allowed}/`),
         )

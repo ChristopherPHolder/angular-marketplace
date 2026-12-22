@@ -67,6 +67,19 @@ function create(n: number): Guide {
         n,
       ),
     })),
+    body:
+      n % 4 === 3
+        ? undefined
+        : [
+            { id: 'b1', kind: 'heading', title: 'Before you start', level: 2 },
+            {
+              id: 'b2',
+              kind: 'notice',
+              tone: 'info',
+              title: '',
+              text: 'Take your time.',
+            },
+          ],
     cover: n % 4 === 3 ? undefined : drawing(n),
     topic: pick(['Buying', 'Selling', 'Safety', 'Events'], n),
     kind: pick(['article', 'checklist', 'video', 'event'] as const, n),

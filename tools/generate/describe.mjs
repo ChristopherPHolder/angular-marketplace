@@ -16,6 +16,7 @@ export const coordinates = field('coordinates');
 /**
  * Something with a type and a reader of its own, written by hand in a library:
  * `{ type: 'HallPlan', from: '@marketplace/toolkit/hall-plan', read: 'readHallPlan', sample }`.
+ * With `many` there are several of them, and `words` names what makes text of them for a search.
  */
 export const format = field('format');
 const options = (all) =>

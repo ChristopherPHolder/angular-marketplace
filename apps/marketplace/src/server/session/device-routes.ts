@@ -1,9 +1,8 @@
 import { FastifyPluginAsync } from 'fastify';
 import { Device } from '@marketplace/core/authentication/util';
-import { HttpError } from '../http/http-error';
-import { nothing } from '../http/schemas';
+import { HttpError, nothing } from '@marketplace/server/http';
 import type { DoorOptions } from './session-routes';
-import { requireSignedIn, signedInOnly } from './visitor';
+import { requireSignedIn, signedInOnly } from '@marketplace/server/session';
 
 const device = {
   type: 'object',

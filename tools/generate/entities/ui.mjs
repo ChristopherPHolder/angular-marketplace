@@ -206,13 +206,14 @@ export function present(entity, field, path = `$$.${field.name}`, compact = fals
         .join(', ');
     case 'items':
       return `<ul>@for (one of ${path}; track $index) {<li>${withNames(field.fields)
-        .filter((one) => !['picture', 'reference'].includes(one.kind) && one.name !== 'id')
+        .filter((one) => !['picture', 'reference', 'format'].includes(one.kind) && one.name !== 'id')
         .map((one) => {
           const text = present(entity, one, `one.${one.name}`, true);
           return one.optional ? `@if (one.${one.name}) {${text}}` : text;
         })
         .join(' · ')}</li>}</ul>`;
     case 'attributes':
+    case 'format':
       return '';
     default:
       return `{{ ${path} }}`;
@@ -515,7 +516,7 @@ dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); 
 
   summary(entity, look) {
     const fields = withNames(entity.fields).filter(
-      (one) => one.kind !== 'attributes' && !(one.kind === 'reference') && !one.name.match(/^(cover|logo)$/),
+      (one) => !['attributes', 'format'].includes(one.kind) && !(one.kind === 'reference') && !one.name.match(/^(cover|logo)$/),
     );
     const wide = (one) => ['long-text', 'items', 'pictures', 'object'].includes(one.kind) && one.kind !== 'object';
     return {

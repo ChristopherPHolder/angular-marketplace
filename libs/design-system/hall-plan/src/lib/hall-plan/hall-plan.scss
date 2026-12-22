@@ -1,0 +1,56 @@
+:host {
+  position: relative;
+  display: grid;
+}
+
+svg {
+  display: block;
+  outline: none;
+  overflow: visible;
+
+  &.framing {
+    cursor: crosshair;
+  }
+}
+
+.chosen {
+  fill: var(--color-text);
+}
+
+.area .chosen {
+  fill: color-mix(in srgb, var(--color-text) 20%, transparent);
+  stroke: var(--color-text);
+  stroke-width: 0.12;
+}
+
+.tick {
+  fill: none;
+  stroke: var(--color-background);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--color-focus);
+  stroke-width: calc(3px / var(--canvas-zoom, 20));
+}
+
+.frame {
+  fill: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  stroke: var(--color-primary);
+  stroke-width: calc(1px / var(--canvas-zoom, 20));
+}
+
+.hint {
+  position: absolute;
+  inset: calc(var(--space) * 2) auto auto calc(var(--space) * 2);
+  max-inline-size: calc(100% - var(--space) * 4);
+  margin: 0;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 3);
+  border-radius: var(--radius);
+  background: var(--color-text);
+  color: var(--color-background);
+  pointer-events: none;
+}

@@ -279,7 +279,8 @@ export const EVENTS_ENTITIES = {
         ...system,
         examples: ['T-20001', 'T-20002'],
       }),
-      text('code', 'Code', { ...system, examples: ['7KQ2M9XW', '3HF8PZLD'] }),
+      // Whoever has it gets in, so only the owner and the people at the door see it.
+      text('code', 'Code', { ...own, examples: ['7KQ2M9XW', '3HF8PZLD'] }),
       reference('eventId', 'Event', 'venue-event'),
       text('placeId', 'Place', { examples: ['A/1/1', 'A/1/2', 'A/2/3'] }),
       text('placeName', 'Where', {

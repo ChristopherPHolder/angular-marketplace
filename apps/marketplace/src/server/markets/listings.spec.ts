@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { onTestFinished } from 'vitest';
 import { createServer } from '../create-server';
-import { Client } from '../testing/client';
+import { Client } from '@marketplace/server/testing';
 import { markets } from './index';
 import { plannedSources } from './planned-sources';
 

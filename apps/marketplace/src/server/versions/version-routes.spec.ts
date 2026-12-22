@@ -3,6 +3,7 @@ import { createTestServer } from '../testing/create-test-server';
 
 const DRAFT = '/api/markets/sneakers/draft';
 const VERSIONS = '/api/markets/sneakers/versions';
+const PLAN = '/api/markets/sneakers/plan';
 const CONFIGURATION = '/api/markets/sneakers/configuration';
 
 describe('versionRoutes', () => {
@@ -85,6 +86,69 @@ describe('versionRoutes', () => {
     expect(
       (await elif.post(`${VERSIONS}/9/restore`, { revision: 4 })).statusCode,
     ).toBe(404);
+  });
+
+  it('publishes what was planned once its time has come', async () => {
+    vi.useFakeTimers({
+      toFake: ['Date'],
+      now: Date.parse('2026-03-01T08:00Z'),
+    });
+    onTestFinished(() => void vi.useRealTimers());
+    const { elif, visitor } = await openStudio();
+    const nameNow = async () =>
+      (await visitor.get(CONFIGURATION)).json().name as string;
+    await elif.post(DRAFT, { revision: 1, changes: { name: 'Laces' } });
+    const at = '2026-03-01T18:00:00.000Z';
+    await elif.put(PLAN, { revision: 2, at, note: 'Spring' });
+    // Not part of the plan any more.
+    await elif.post(DRAFT, {
+      revision: 2,
+      changes: { name: 'Knots', frame: 'side-menu' },
+    });
+    expect((await elif.get(DRAFT)).json().plan).toMatchObject({ at });
+    expect(await nameNow()).toBe('sneakers');
+
+    vi.setSystemTime(Date.parse('2026-03-01T18:01Z'));
+
+    expect(await nameNow()).toBe('Laces');
+    expect((await elif.get(VERSIONS)).json()[0]).toMatchObject({
+      publishedAt: at,
+      by: 'Elif',
+      note: 'Spring',
+      sections: ['name'],
+    });
+    const draft = (await elif.get(DRAFT)).json();
+    expect(draft).not.toHaveProperty('plan');
+    expect(draft.changes).toEqual({ name: 'Knots', frame: 'side-menu' });
+  });
+
+  it('can still be told not to', async () => {
+    const { elif } = await openStudio();
+    await elif.post(DRAFT, { revision: 1, changes: { name: 'Laces' } });
+    const past = await elif.put(PLAN, {
+      revision: 2,
+      at: '2020-01-01T00:00:00Z',
+    });
+    await elif.put(PLAN, { revision: 2, at: '2099-01-01T00:00:00Z' });
+
+    const cancelled = await elif.delete(PLAN);
+
+    expect([past.statusCode, cancelled.statusCode]).toEqual([422, 204]);
+    const draft = (await elif.get(DRAFT)).json();
+    expect(draft).not.toHaveProperty('plan');
+    expect(draft.changes).toEqual({ name: 'Laces' });
+  });
+
+  it('shows an earlier version to compare it', async () => {
+    const { elif, visitor } = await openStudio();
+    await elif.post(DRAFT, { revision: 1, changes: { name: 'Laces' } });
+    await elif.post(VERSIONS, { revision: 2 });
+
+    const first = await elif.get(`${VERSIONS}/1`);
+
+    expect(first.json().name).toBe('sneakers');
+    expect((await elif.get(`${VERSIONS}/7`)).statusCode).toBe(404);
+    expect((await visitor.get(`${VERSIONS}/1`)).statusCode).toBe(401);
   });
 
   it('keeps what a kind of listing brings to its page', async () => {
@@ -172,6 +236,9 @@ describe('versionRoutes', () => {
 
     expect([text.statusCode, look.statusCode]).toEqual([200, 403]);
     expect((await finn.post(VERSIONS, { revision: 2 })).statusCode).toBe(403);
+    const at = '2099-01-01T00:00:00Z';
+    expect((await finn.put(PLAN, { revision: 2, at })).statusCode).toBe(403);
+    expect((await finn.delete(PLAN)).statusCode).toBe(403);
     expect((await elif.post(VERSIONS, { revision: 2 })).statusCode).toBe(201);
   });
 

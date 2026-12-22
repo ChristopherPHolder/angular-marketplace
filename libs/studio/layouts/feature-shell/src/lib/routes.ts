@@ -28,14 +28,6 @@ export const routes: Routes = [
             .LayoutEditorPage,
       },
       {
-        path: 'layout-history',
-        title: 'Layout history',
-        resolve: { page: pageLayout('studio/layouts/layout-history') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/layouts/feature-layout-history'))
-            .LayoutHistoryPage,
-      },
-      {
         path: 'choose-a-frame',
         title: 'Choose a frame',
         resolve: { page: pageLayout('studio/layouts/choose-a-frame') },

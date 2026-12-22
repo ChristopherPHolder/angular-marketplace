@@ -2,7 +2,7 @@ import {
   MarketConfiguration,
   Options,
 } from '@marketplace/core/configuration/util';
-import { Body } from '../http/schemas';
+import { Body } from '@marketplace/server/http';
 
 /** A part of a configuration that is saved as a whole. The address of a market never changes. */
 export type SectionName = Exclude<keyof MarketConfiguration, 'market'>;

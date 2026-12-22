@@ -12,7 +12,9 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { ChoiceList } from '../choice-list/choice-list';
 import { CustomFieldContext } from '../custom-field/custom-field';
 import { GroupControl } from '../group-control/group-control';
+import { RankingControl } from '../ranking-control/ranking-control';
 import { RowsControl } from '../rows-control/rows-control';
+import { ScaleControl } from '../scale-control/scale-control';
 
 const INPUT_TYPES: Partial<Record<FieldType, string>> = {
   date: 'date',
@@ -33,7 +35,9 @@ const MOST_RADIOS = 5;
     FormField,
     GroupControl,
     NgTemplateOutlet,
+    RankingControl,
     RowsControl,
+    ScaleControl,
     TextPipe,
   ],
   templateUrl: './schema-form-field.html',
@@ -57,7 +61,15 @@ export class SchemaFormField {
   });
   /** Several controls share one question, so they need a group with a name. */
   protected readonly isGroup = computed(() =>
-    ['radios', 'choices', 'rows', 'group', 'custom'].includes(this.control()),
+    [
+      'radios',
+      'choices',
+      'scale',
+      'ranking',
+      'rows',
+      'group',
+      'custom',
+    ].includes(this.control()),
   );
   protected readonly problem = computed(() => {
     const { touched, errors } = this.state();
@@ -100,6 +112,13 @@ export class SchemaFormField {
     { name }: FieldSchema,
   ): FieldTree<unknown> {
     return fieldOf(fieldOf(this.tree(), `${index}`), name);
+  }
+
+  protected asNumber(
+    limit: number | string | undefined,
+    otherwise: number,
+  ): number {
+    return limit === undefined ? otherwise : Number(limit);
   }
 
   protected limit(limit: number | string | undefined): string | null {

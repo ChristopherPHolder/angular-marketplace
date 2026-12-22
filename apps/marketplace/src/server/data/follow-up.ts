@@ -1,11 +1,16 @@
+import { wordsOfBlocks, countWords } from '@marketplace/core/editor/util';
+import type { Article } from '@marketplace/entities/article/model';
+import { Guide, canGuideBecome } from '@marketplace/entities/guide/model';
 import { Order, canOrderBecome } from '@marketplace/entities/order/model';
 import { Payment, canPaymentBecome } from '@marketplace/entities/payment/model';
 import { Item } from './entity-access';
 import type { EntityChange } from './entity-routes';
 
+const WORDS_A_MINUTE = 200;
+
 /**
- * What happens by itself once an order, parcel or claim moves on: money goes
- * back, a label waits for the seller, an order is on its way. In a real market
+ * What happens by itself once an order, parcel or article moves on: money goes
+ * back, a label waits for the seller, a guide says what its article says. In a real market
  * the systems behind us do most of this, and this file goes away.
  *
  * @returns what changed because of it, so people hear about that as well
@@ -14,6 +19,8 @@ export async function followUp(
   change: EntityChange,
 ): Promise<readonly EntityChange[]> {
   const { kind, item, before } = change;
+  // Every word counts here, not only the status.
+  if (kind === 'article') return afterArticle(change);
   if (item['status'] === before?.['status']) return [];
   if (kind === 'order') return afterOrder(change);
   if (kind === 'shipment') return afterShipment(change);
@@ -89,6 +96,53 @@ async function afterShipment(
   const canMove =
     order['status'] !== next && canOrderBecome(order as Item & Order, next);
   return canMove ? [await move(change, 'order', order, next)] : [];
+}
+
+/** Visitors read guides. What an editor publishes has to arrive there. */
+async function afterArticle(
+  change: EntityChange,
+): Promise<readonly EntityChange[]> {
+  const article = change.item as Item & Article;
+  const { data } = change.market;
+  if (article.kind !== 'guide') return [];
+  if (!article.guideId) {
+    if (article.status !== 'published') return [];
+    const made = await data.create('guide', {
+      ...guideOf(article),
+      kind: 'article',
+      status: 'published',
+    });
+    // Tells the article where its guide is, which nobody has to hear about.
+    await data.change('article', article.id, { guideId: made.id });
+    return [{ ...change, kind: 'guide', item: made, before: undefined }];
+  }
+  const [guide] = await data.find('guide', [article.guideId]);
+  if (!guide) return [];
+  const status = article.status === 'published' ? 'published' : 'archived';
+  const words = guideOf(article);
+  const isSame =
+    guide['status'] === status &&
+    Object.entries(words).every(
+      ([name, value]) => JSON.stringify(guide[name]) === JSON.stringify(value),
+    );
+  if (isSame || !canGuideBecome(guide as Item & Guide, status)) return [];
+  const item = await data.change('guide', guide.id, { ...words, status });
+  return [{ ...change, kind: 'guide', item, before: guide }];
+}
+
+function guideOf(article: Article): Partial<Guide> {
+  const { title, summary, topic, picture, body, authorName } = article;
+  const words = countWords(wordsOfBlocks(body));
+  return {
+    title,
+    summary,
+    topic,
+    body,
+    authorName,
+    sections: [],
+    minutes: Math.max(1, Math.round(words / WORDS_A_MINUTE)),
+    ...(picture && { cover: picture }),
+  };
 }
 
 async function move(

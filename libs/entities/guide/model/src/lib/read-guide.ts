@@ -9,6 +9,7 @@ import {
   picture,
   text,
 } from './readers';
+import { cleanBlocks } from '@marketplace/core/editor/util';
 
 const readGuideSection = object<GuideSection>(
   {
@@ -32,6 +33,7 @@ const read = object<Guide>(
     views: number,
   },
   {
+    body: (value) => (Array.isArray(value) ? cleanBlocks(value) : undefined),
     cover: picture,
     startsAt: moment,
     place: text,

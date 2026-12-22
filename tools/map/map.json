@@ -3,7 +3,7 @@
     {
       "name": "discovery",
       "purpose": "Find something worth looking at",
-      "core": [],
+      "core": ["editor"],
       "domains": [
         {
           "name": "landing",
@@ -679,6 +679,7 @@
     {
       "name": "insights",
       "purpose": "Understand how visible you are and what sells",
+      "server": {},
       "core": ["reporting"],
       "domains": [
         {
@@ -1646,6 +1647,7 @@
     },
     {
       "name": "warehouse",
+      "later": true,
       "purpose": "Keep goods and get them out of the door",
       "core": [],
       "domains": [
@@ -1725,6 +1727,7 @@
     },
     {
       "name": "fleet",
+      "later": true,
       "purpose": "Bring it to the customer with vehicles of your own",
       "core": [],
       "domains": [
@@ -1804,6 +1807,7 @@
     },
     {
       "name": "stores",
+      "later": true,
       "purpose": "Sell across the counter",
       "core": [],
       "domains": [
@@ -1883,6 +1887,7 @@
     },
     {
       "name": "purchasing",
+      "later": true,
       "purpose": "Buy what gets sold",
       "core": [],
       "domains": [
@@ -1966,6 +1971,7 @@
     },
     {
       "name": "product-data",
+      "later": true,
       "purpose": "Say the right thing about every product",
       "core": [],
       "domains": [
@@ -2045,6 +2051,7 @@
     },
     {
       "name": "customers",
+      "later": true,
       "purpose": "Know customers and look after them",
       "core": [],
       "domains": [
@@ -2124,6 +2131,7 @@
     },
     {
       "name": "finance",
+      "later": true,
       "purpose": "Know what is owed, paid and left",
       "core": [],
       "domains": [
@@ -2203,6 +2211,7 @@
     },
     {
       "name": "business",
+      "later": true,
       "purpose": "Buy for a company",
       "core": [],
       "domains": [
@@ -2279,6 +2288,7 @@
     },
     {
       "name": "compliance",
+      "later": true,
       "purpose": "Keep the rules, and be able to prove it",
       "core": [],
       "domains": [
@@ -2362,6 +2372,7 @@
     },
     {
       "name": "staff",
+      "later": true,
       "purpose": "Plan the work and look after the team",
       "core": [],
       "domains": [
@@ -2441,6 +2452,7 @@
     },
     {
       "name": "repairs",
+      "later": true,
       "purpose": "Fix it, grade it and sell it again",
       "core": [],
       "domains": [
@@ -2521,6 +2533,7 @@
     },
     {
       "name": "saleroom",
+      "later": true,
       "purpose": "Run auctions in a room and online",
       "core": [],
       "domains": [
@@ -3508,7 +3521,6 @@
           "pages": [
             "pages",
             "layout editor",
-            "layout history",
             "choose a frame",
             "choose a page template"
           ],
@@ -3618,10 +3630,16 @@
         },
         {
           "name": "publishing",
-          "pages": ["changes", "publish"],
+          "pages": ["changes", "publish", "versions"],
           "widgets": ["unpublished changes"],
           "uses": ["markets"],
-          "needs": ["configuration", "layout", "localization"],
+          "needs": [
+            "configuration",
+            "errors",
+            "forms",
+            "layout",
+            "localization"
+          ],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -4008,6 +4026,7 @@
     {
       "name": "guide",
       "uses": ["media-asset"],
+      "core": ["editor"],
       "views": ["row", "tile"]
     },
     {
@@ -4108,6 +4127,7 @@
     },
     {
       "name": "budget",
+      "later": true,
       "uses": ["company", "price"],
       "views": ["row"]
     },
@@ -4123,46 +4143,55 @@
     },
     {
       "name": "supplier",
+      "later": true,
       "uses": ["address"],
       "views": ["row"]
     },
     {
       "name": "supplier-price",
+      "later": true,
       "uses": ["supplier", "item", "price"],
       "views": ["row"]
     },
     {
       "name": "purchase-order",
+      "later": true,
       "uses": ["supplier", "price"],
       "views": ["row"]
     },
     {
       "name": "storage-place",
+      "later": true,
       "uses": [],
       "views": ["row"]
     },
     {
       "name": "stock-item",
+      "later": true,
       "uses": ["item", "storage-place"],
       "views": ["row"]
     },
     {
       "name": "stock-movement",
+      "later": true,
       "uses": ["stock-item", "user"],
       "views": ["row"]
     },
     {
       "name": "vehicle",
+      "later": true,
       "uses": [],
       "views": ["row"]
     },
     {
       "name": "route",
+      "later": true,
       "uses": ["vehicle", "user"],
       "views": ["row"]
     },
     {
       "name": "delivery-area",
+      "later": true,
       "uses": [],
       "views": ["row"]
     },
@@ -4173,6 +4202,7 @@
     },
     {
       "name": "till",
+      "later": true,
       "uses": ["store", "user"],
       "views": ["row"]
     },
@@ -4183,82 +4213,104 @@
     },
     {
       "name": "time-entry",
+      "later": true,
       "uses": ["user"],
       "views": ["row"]
     },
     {
       "name": "absence",
+      "later": true,
       "uses": ["user"],
       "views": ["row"]
     },
     {
       "name": "training",
+      "later": true,
       "uses": ["media-asset"],
       "views": ["row"]
     },
     {
       "name": "ledger-account",
+      "later": true,
       "uses": [],
       "views": ["row"]
     },
     {
       "name": "ledger-entry",
+      "later": true,
       "uses": ["ledger-account", "price"],
       "views": ["row"]
     },
     {
       "name": "bank-transaction",
+      "later": true,
       "uses": ["price"],
       "views": ["row"]
     },
     {
       "name": "requisition",
+      "later": true,
       "uses": ["user", "company", "listing", "price"],
       "views": ["row"]
     },
     {
       "name": "recall",
+      "later": true,
       "uses": ["item"],
       "views": ["row"]
     },
     {
       "name": "repair",
+      "later": true,
       "uses": ["user", "item", "price"],
       "views": ["row"]
     },
     {
       "name": "auction-sale",
+      "later": true,
       "uses": ["media-asset"],
       "views": ["row"]
     },
     {
       "name": "consignment",
+      "later": true,
       "uses": ["user", "price"],
       "views": ["row"]
     },
     {
       "name": "lot",
+      "later": true,
       "uses": ["auction-sale", "listing", "price"],
       "views": ["row", "tile"]
     },
     {
       "name": "bidder",
+      "later": true,
       "uses": ["user", "auction-sale"],
       "views": ["row"]
     },
     {
       "name": "article",
       "uses": ["user", "media-asset"],
+      "core": ["editor"],
       "views": ["row", "tile"]
     },
     {
       "name": "message-template",
-      "uses": ["media-asset"],
+      "uses": ["media-asset", "user"],
+      "core": ["editor"],
       "views": ["row"]
     },
     {
       "name": "form",
-      "uses": [],
+      "uses": ["user"],
+      "core": ["forms"],
+      "views": ["row"]
+    },
+    {
+      "name": "form-answer",
+      "uses": ["user", "form"],
+      "core": ["forms"],
       "views": ["row"]
     },
     {
@@ -4550,9 +4602,9 @@
     {
       "name": "editor",
       "group": "page",
-      "purpose": "Rich text editing",
+      "purpose": "Writing text and content made of blocks, and showing it",
       "libraries": ["ui", "util"],
-      "uses": ["media"]
+      "uses": ["media", "configuration", "localization", "navigation", "widgets"]
     },
     {
       "name": "documents",
@@ -4689,6 +4741,7 @@
     "date-picker",
     "date-range-picker",
     "dialog",
+    "diff-view",
     "divider",
     "drag-list",
     "drawer",
@@ -4696,6 +4749,7 @@
     "empty-state",
     "file-picker",
     "form-field",
+    "hall-plan",
     "icon",
     "image",
     "image-cropper",
@@ -4722,6 +4776,7 @@
     "rating-input",
     "resizable-panel",
     "scale",
+    "scheduler",
     "scroll-area",
     "search-field",
     "segmented-control",
@@ -5785,6 +5840,32 @@
       "to": "account/profile"
     }
   ],
+  "server": [
+    {
+      "name": "http",
+      "purpose": "Refusals, limits and shapes that every route shares",
+      "uses": [],
+      "core": ["api"]
+    },
+    {
+      "name": "session",
+      "purpose": "Who sent a request, and what they may do",
+      "uses": ["http"],
+      "core": ["authentication", "session"]
+    },
+    {
+      "name": "plugins",
+      "purpose": "What the server gives to an area that has routes of its own",
+      "uses": ["http", "session"],
+      "core": ["api", "configuration"]
+    },
+    {
+      "name": "testing",
+      "purpose": "A small server for one plugin, people to sign in as, and a browser to ask with",
+      "uses": ["http", "session", "plugins"],
+      "core": ["authentication", "configuration"]
+    }
+  ],
   "toolkit": [
     "money",
     "dates",
@@ -5875,6 +5956,7 @@
         "entities/article",
         "entities/message-template",
         "entities/form",
+        "entities/form-answer",
         "entities/marketing-campaign",
         "entities/partner",
         "entities/job",

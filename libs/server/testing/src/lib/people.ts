@@ -1,0 +1,155 @@
+import { AuthenticationSource } from '@marketplace/core/authentication/contract';
+import { NewAccount } from '@marketplace/core/authentication/util';
+import { Person } from '@marketplace/server/session';
+
+/**
+ * Ada buys, Ben and Cleo sell. Gus sells and pays for ads. Hana may sell, but
+ * has no shop yet. The others work for the market: Dora with people, Elif and
+ * Finn in the studio, Gita only looks, Hugo has two small desks, and Iris the
+ * help desk with its logs.
+ */
+export const people = {
+  ada: { id: 'demo:ada', name: 'Ada', secret: 'refresh-token' },
+  ben: {
+    id: 'demo:ben',
+    name: 'Ben',
+    organization: 'Kicks & Co',
+    sellerId: 'demo:kicks',
+    permissions: [
+      'selling.editor.view',
+      'selling.editor.manage',
+      'selling.sales.view',
+      'selling.promotions.manage',
+    ],
+  },
+  cleo: {
+    id: 'demo:cleo',
+    name: 'Cleo',
+    sellerId: 'demo:other',
+    permissions: ['selling.editor.manage'],
+  },
+  dora: {
+    id: 'demo:dora',
+    name: 'Dora',
+    permissions: [
+      'operations.moderation.manage',
+      'operations.order-admin.manage',
+    ],
+  },
+  elif: {
+    id: 'demo:elif',
+    name: 'Elif',
+    permissions: [
+      ...['markets', 'themes', 'texts', 'modules', 'layouts', 'navigation'],
+      ...['publishing', 'catalog', 'interactions'],
+    ].flatMap((domain) => [`studio.${domain}.view`, `studio.${domain}.manage`]),
+  },
+  finn: {
+    id: 'demo:finn',
+    name: 'Finn',
+    permissions: ['studio.texts.view', 'studio.texts.manage'],
+  },
+  gus: {
+    id: 'demo:gus',
+    name: 'Gus',
+    sellerId: 'demo:billboard',
+    permissions: ['advertising.campaigns.manage'],
+  },
+  hana: {
+    id: 'demo:hana',
+    name: 'Hana',
+    permissions: ['selling.promotions.manage'],
+  },
+  gita: {
+    id: 'demo:gita',
+    name: 'Gita',
+    permissions: [
+      'operations.disputes.view',
+      'operations.reported.view',
+      'analytics.sales.view',
+    ],
+  },
+  hugo: {
+    id: 'demo:hugo',
+    name: 'Hugo',
+    permissions: ['fraud', 'roles'].flatMap((domain) => [
+      `operations.${domain}.view`,
+      `operations.${domain}.manage`,
+    ]),
+  },
+  iris: {
+    id: 'demo:iris',
+    name: 'Iris',
+    permissions: ['support-desk', 'support-access', 'audit'].flatMap(
+      (domain) => [`operations.${domain}.view`, `operations.${domain}.manage`],
+    ),
+  },
+} satisfies Record<string, Person>;
+
+export type Name = keyof typeof people;
+
+/** The code of every e-mail. */
+export const CODE = '123456';
+
+/**
+ * Everybody's password is `demo` until they choose another, and their address
+ * their name. Ben also helps in Cleo's shop, where he may do nothing.
+ */
+export function createAccounts(): AuthenticationSource {
+  const everybody = new Map<string, Person>(
+    Object.values(people).map((one) => [
+      `${one.name.toLowerCase()}@example.com`,
+      one,
+    ]),
+  );
+  const waiting = new Map<string, NewAccount>();
+  const passwords = new Map<string, string>();
+  const isRight = (id: string, password: string) =>
+    password === (passwords.get(id) ?? 'demo');
+
+  return {
+    async signIn({ email, password }) {
+      const person = everybody.get(email);
+      return person && isRight(person.id, password) ? person : undefined;
+    },
+    confirm: async (id, password) => isRight(id, password),
+    signOut: async () => undefined,
+    accounts: {
+      async register(account) {
+        if (!everybody.has(account.email)) waiting.set(account.email, account);
+      },
+      sendCode: async () => CODE,
+      async redeemCode(email, code) {
+        if (code !== CODE) return undefined;
+        const account = waiting.get(email);
+        if (account) {
+          const id = `demo:${account.name.toLowerCase()}`;
+          everybody.set(email, { id, name: account.name });
+          passwords.set(id, account.password);
+        }
+        return everybody.get(email);
+      },
+      async changePassword(id, password) {
+        passwords.set(id, password);
+      },
+    },
+    companies: {
+      list: async (id) =>
+        id === people.ben.id
+          ? [
+              { id: 'demo:kicks', name: 'Kicks & Co', role: 'Owner' },
+              { id: 'demo:other', name: 'Other & Sons', role: 'Helps out' },
+            ]
+          : [],
+      async actFor(id, company) {
+        const { ben } = people;
+        if (id !== ben.id) return undefined;
+        if (!company) return { id, name: ben.name };
+        if (company === ben.sellerId) return ben;
+        return company === 'demo:other'
+          ? { id, name: ben.name, organization: 'Other & Sons' }
+          : undefined;
+      },
+    },
+  };
+}

@@ -39,7 +39,7 @@ flowchart TB
 | `reporting`      | Metrics, date ranges, breakdowns and exports                                                |
 | `activity`       | What happened to a record, and notes about it                                               |
 | `tables`         | Sorting, paging and bulk selection                                                          |
-| `editor`         | Rich text editing                                                                           |
+| `editor`         | Writing text and content made of blocks, and showing it                                     |
 | `documents`      | Printable pages, such as invoices, tickets and labels                                       |
 | `seo`            | Titles, descriptions and structured data                                                    |
 | `notifications`  | Takes messages from anywhere and delivers them where they belong                            |

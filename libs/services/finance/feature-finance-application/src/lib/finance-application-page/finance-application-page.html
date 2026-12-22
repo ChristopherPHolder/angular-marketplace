@@ -1,0 +1,59 @@
+<core-page-layout page="services/finance/finance-application">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Apply for the loan"
+      intro="Three short steps, and the bank answers within two days."
+    />
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The bank has it. You hear from them within two days."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'services/overview/service-offer/' + asked()"
+          >{{ 'See what you asked for' | text }}</a
+        >
+      </core-form-success>
+    } @else if (plan().chosen; as chosen) {
+      <core-with-summary>
+        <core-form-flow
+          [flow]="flow"
+          submitLabel="Send it to the bank"
+          (sent)="send()"
+        />
+        <div slot="summary" class="summary">
+          <h2>{{ chosen.lender.name }}</h2>
+          @if (item(); as item) {
+            <p>{{ item.title }}</p>
+          }
+          <services-loan-costs
+            [payments]="plan().payments"
+            [effectiveInterest]="chosen.effectiveInterest"
+          />
+          @if (verdict(); as verdict) {
+            <ds-alert [tone]="verdict.tone">{{ verdict.text | text }}</ds-alert>
+          }
+          <a
+            dsButton
+            variant="ghost"
+            wide
+            coreMarketLink="services/finance"
+            [marketLinkParams]="changing()"
+            >{{ 'Change the loan' | text }}</a
+          >
+          <p class="hint">
+            {{ 'An example with made-up banks, not an offer.' | text }}
+          </p>
+        </div>
+      </core-with-summary>
+    } @else {
+      <ds-alert tone="warning">
+        {{ 'Nobody lends this much for that long' | text }}
+        <a dsButton variant="ghost" coreMarketLink="services/finance">{{
+          'Change the loan' | text
+        }}</a>
+      </ds-alert>
+    }
+  </ng-template>
+</core-page-layout>
