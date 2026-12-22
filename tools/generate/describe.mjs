@@ -13,6 +13,11 @@ export const picture = field('picture');
 export const pictures = field('pictures');
 export const attributes = field('attributes');
 export const coordinates = field('coordinates');
+/**
+ * Something with a type and a reader of its own, written by hand in a library:
+ * `{ type: 'HallPlan', from: '@marketplace/toolkit/hall-plan', read: 'readHallPlan', sample }`.
+ */
+export const format = field('format');
 const options = (all) =>
   Object.entries(all).map(([value, one]) => {
     const [label, tone = 'neutral'] = [one].flat();

@@ -3,6 +3,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CollectionsStore } from '@marketplace/discovery/collections/data-access';
 import { CollectionCarouselCards } from '../collection-carousel-cards/collection-carousel-cards';
 import { CollectionCarouselCovers } from '../collection-carousel-covers/collection-carousel-covers';
@@ -10,7 +11,6 @@ import {
   CollectionCarouselOptions,
   readCollectionCarouselOptions,
 } from '../collection-carousel-options';
-import { CollectionCarouselSkeleton } from '../collection-carousel-skeleton/collection-carousel-skeleton';
 
 /** Things that go together, put together by people. */
 @Component({
@@ -18,9 +18,9 @@ import { CollectionCarouselSkeleton } from '../collection-carousel-skeleton/coll
   imports: [
     CollectionCarouselCards,
     CollectionCarouselCovers,
-    CollectionCarouselSkeleton,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './collection-carousel-widget.html',

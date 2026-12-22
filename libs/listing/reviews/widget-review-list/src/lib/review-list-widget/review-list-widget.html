@@ -29,5 +29,5 @@
     (retry)="reviews.reload()"
   />
 } @else {
-  <listing-review-list-skeleton />
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
 }

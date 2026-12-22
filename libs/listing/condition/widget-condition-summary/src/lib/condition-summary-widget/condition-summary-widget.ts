@@ -4,13 +4,13 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ConditionStore } from '@marketplace/listing/condition/data-access';
 import { ConditionSummaryDial } from '../condition-summary-dial/condition-summary-dial';
 import {
   ConditionSummaryOptions,
   readConditionSummaryOptions,
 } from '../condition-summary-options';
-import { ConditionSummarySkeleton } from '../condition-summary-skeleton/condition-summary-skeleton';
 import { ConditionSummaryStanding } from '../condition-summary-standing';
 import { ConditionSummarySteps } from '../condition-summary-steps/condition-summary-steps';
 
@@ -21,10 +21,10 @@ const TONES = ['danger', 'warning', 'success'] as const;
   selector: 'listing-condition-summary-widget',
   imports: [
     ConditionSummaryDial,
-    ConditionSummarySkeleton,
     ConditionSummarySteps,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './condition-summary-widget.html',

@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   GuidesSeed,
@@ -14,8 +12,6 @@ import {
   GuideRepositoryFake,
   guideMother,
 } from '@marketplace/entities/guide/testing';
-import { GuideTeaserOptions } from '../guide-teaser-options';
-import { GuideTeaserSettings } from '../guide-teaser-settings/guide-teaser-settings';
 import { GuideTeaserWidget } from '../guide-teaser-widget/guide-teaser-widget';
 
 const guide = guideMother.build({ id: 'demo:1', status: 'published' });
@@ -66,19 +62,6 @@ describe(GuideTeaserWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountGuideTeaser({
     seed = { guides: [guide] },
     refusal,
@@ -98,17 +81,5 @@ describe(GuideTeaserWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(GuideTeaserWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<GuideTeaserOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<GuideTeaserOptions>) => void>();
-    TestBed.createComponent(GuideTeaserSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

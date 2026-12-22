@@ -3,24 +3,18 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import {
   DescriptionOptions,
   readDescriptionOptions,
 } from '../description-options';
-import { DescriptionSkeleton } from '../description-skeleton/description-skeleton';
 import { DescriptionView } from '../description-view/description-view';
 
 /** What the seller wrote about it, in their own words. */
 @Component({
   selector: 'listing-description-widget',
-  imports: [
-    DescriptionSkeleton,
-    DescriptionView,
-    EmptyState,
-    ErrorMessage,
-    TextPipe,
-  ],
+  imports: [DescriptionView, EmptyState, ErrorMessage, LoadingState, TextPipe],
   templateUrl: './description-widget.html',
   styles: `
     :host {

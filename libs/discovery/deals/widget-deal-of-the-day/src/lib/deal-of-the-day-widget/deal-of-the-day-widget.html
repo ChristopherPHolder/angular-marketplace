@@ -29,5 +29,5 @@
     (retry)="listings.reload()"
   />
 } @else {
-  <discovery-deal-of-the-day-skeleton />
+  <ds-loading-state like="card" [label]="'Loading' | text" />
 }

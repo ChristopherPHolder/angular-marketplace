@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,7 +6,6 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import {
@@ -18,8 +16,6 @@ import {
   SellersSeed,
   provideSellersFakes,
 } from '@marketplace/listing/sellers/testing';
-import { SellerCardOptions } from '../seller-card-options';
-import { SellerCardSettings } from '../seller-card-settings/seller-card-settings';
 import { SellerCardWidget } from '../seller-card-widget/seller-card-widget';
 
 const seller = sellerMother.build({
@@ -86,19 +82,6 @@ describe(SellerCardWidget, () => {
     },
   );
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'When there is nothing to show': 'say' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ whenEmpty: 'say' });
-  });
-
   function mountSellerCard({
     seed = { listings: [listing], sellers: [seller] },
     refusal,
@@ -119,17 +102,5 @@ describe(SellerCardWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(SellerCardWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<SellerCardOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<SellerCardOptions>) => void>();
-    TestBed.createComponent(SellerCardSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

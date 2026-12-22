@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
@@ -13,8 +11,6 @@ import {
   MapSearchSeed,
   provideMapSearchFakes,
 } from '@marketplace/search/map-search/testing';
-import { NearbyListingsOptions } from '../nearby-listings-options';
-import { NearbyListingsSettings } from '../nearby-listings-settings/nearby-listings-settings';
 import { NearbyListingsWidget } from '../nearby-listings-widget/nearby-listings-widget';
 
 describe(NearbyListingsWidget, () => {
@@ -68,19 +64,6 @@ describe(NearbyListingsWidget, () => {
       .toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountNearbyListings({
     seed = {
       listings: listingMother.list(4, { status: 'live', favorites: 7 }),
@@ -102,17 +85,5 @@ describe(NearbyListingsWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(NearbyListingsWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<NearbyListingsOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<NearbyListingsOptions>) => void>();
-    TestBed.createComponent(NearbyListingsSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

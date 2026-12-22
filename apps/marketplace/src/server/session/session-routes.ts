@@ -1,42 +1,18 @@
-import { CookieSerializeOptions } from '@fastify/cookie';
 import { FastifyPluginAsync } from 'fastify';
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
 import { Credentials } from '@marketplace/core/authentication/util';
 import { HttpError } from '../http/http-error';
 import { giveToken } from '../http/forgery';
-import { RateLimiter } from '../http/rate-limiter';
 import { nothing } from '../http/schemas';
-import { SESSION_LENGTH, SessionStore } from './session-store';
-import {
-  SESSION_COOKIE,
-  requireSignedIn,
-  signedInOnly,
-  visitorOf,
-} from './visitor';
-
-const MINUTE = 60 * 1000;
-const CONFIRMED_FOR = 10 * MINUTE;
-
-const COOKIE: CookieSerializeOptions = {
-  httpOnly: true,
-  sameSite: 'lax',
-  secure: 'auto',
-  path: '/',
-};
-
-const password = { type: 'string', minLength: 1, maxLength: 200 } as const;
-
-/** Only these reach the browser, whatever a source adds to a person. */
-const user = {
-  type: ['object', 'null'],
-  required: ['id', 'name', 'permissions'],
-  properties: {
-    id: { type: 'string' },
-    name: { type: 'string' },
-    organization: { type: 'string' },
-    permissions: { type: 'array', items: { type: 'string' } },
-  },
-} as const;
+import { accountRoutes } from './account-routes';
+import { companyRoutes } from './company-routes';
+import { deviceRoutes } from './device-routes';
+import { FrontDoor, confirmedFromNow, tooMany } from './front-door';
+import { secondStepRoutes } from './second-step-routes';
+import { SecondSteps } from './second-steps';
+import { SMALL, admitted, bodyOf, password, user } from './session-schemas';
+import { SessionStore } from './session-store';
+import { requireSignedIn, signedInOnly } from './visitor';
 
 export interface SessionOptions {
   readonly sessions: SessionStore;
@@ -45,18 +21,23 @@ export interface SessionOptions {
   readonly onEnd: (sessionId: string) => void;
 }
 
+/** What the routes below `/session` share. */
+export interface DoorOptions {
+  readonly door: FrontDoor;
+  readonly authentication: SessionOptions['authentication'];
+}
+
 /** `/session`: who is here, signing in and out, and "is it still you?". */
 export const sessionRoutes: FastifyPluginAsync<SessionOptions> = async (
   app,
   { sessions, authentication, onEnd },
 ) => {
-  const perAccount = new RateLimiter(5, 5 * MINUTE);
-  const perAddress = new RateLimiter(30, 5 * MINUTE);
-
-  const end = (id: string) => {
-    sessions.close(id);
-    onEnd(id);
-  };
+  const door = new FrontDoor(sessions, new SecondSteps(), onEnd);
+  const options: DoorOptions = { door, authentication };
+  await app.register(accountRoutes, options);
+  await app.register(secondStepRoutes, { ...options, prefix: '/second-step' });
+  await app.register(deviceRoutes, { ...options, prefix: '/devices' });
+  await app.register(companyRoutes, { ...options, prefix: '/companies' });
 
   app.get(
     '/',
@@ -71,23 +52,20 @@ export const sessionRoutes: FastifyPluginAsync<SessionOptions> = async (
   app.post<{ Body: Credentials }>(
     '/',
     {
-      bodyLimit: 4 * 1024,
+      bodyLimit: SMALL,
       schema: {
-        body: {
-          type: 'object',
-          required: ['email', 'password'],
-          properties: {
-            email: { type: 'string', minLength: 1, maxLength: 200 },
-            password,
-          },
-        },
-        response: { 201: user },
+        body: bodyOf({
+          email: { type: 'string', minLength: 1, maxLength: 200 },
+          password,
+        }),
+        response: admitted,
       },
     },
     async (request, reply) => {
       const email = request.body.email.trim().toLowerCase();
-      if (perAccount.isBlocked(email) || perAddress.isBlocked(request.ip)) {
-        throw new HttpError(429, 'Too many attempts. Try again later');
+      const { guesses, perAddress } = door;
+      if (guesses.isBlocked(email) || perAddress.isBlocked(request.ip)) {
+        throw tooMany();
       }
       const market = request.currentMarket?.configuration.market;
       const person = await authentication(market).signIn({
@@ -95,21 +73,12 @@ export const sessionRoutes: FastifyPluginAsync<SessionOptions> = async (
         password: request.body.password,
       });
       if (!person) {
-        perAccount.count(email);
+        guesses.count(email);
         perAddress.count(request.ip);
         throw new HttpError(401, "That doesn't match");
       }
-      perAccount.clear(email);
-
-      const { session: before } = request.visitor;
-      if (before) end(before.id);
-      const session = sessions.open(person, market);
-      reply.setCookie(SESSION_COOKIE, session.id, {
-        ...COOKIE,
-        maxAge: SESSION_LENGTH / 1000,
-      });
-      reply.code(201);
-      return visitorOf(session).user;
+      guesses.clear(email);
+      return door.admit(request, reply, person, market);
     },
   );
 
@@ -119,8 +88,7 @@ export const sessionRoutes: FastifyPluginAsync<SessionOptions> = async (
     async (request, reply) => {
       const { session } = requireSignedIn(request.visitor);
       // First ours, so somebody is out even when the provider doesn't answer.
-      end(session.id);
-      reply.clearCookie(SESSION_COOKIE, COOKIE);
+      door.leave(reply, session);
       await authentication(session.signedInAt)
         .signOut(session.person)
         .catch((error: unknown) => request.log.error(error, 'sign out'));
@@ -132,13 +100,9 @@ export const sessionRoutes: FastifyPluginAsync<SessionOptions> = async (
     '/confirmation',
     {
       onRequest: signedInOnly,
-      bodyLimit: 4 * 1024,
+      bodyLimit: SMALL,
       schema: {
-        body: {
-          type: 'object',
-          required: ['password'],
-          properties: { password },
-        },
+        body: bodyOf({ password }),
         response: {
           200: { type: 'object', properties: { until: { type: 'string' } } },
         },
@@ -147,15 +111,14 @@ export const sessionRoutes: FastifyPluginAsync<SessionOptions> = async (
     async (request) => {
       const { session } = requireSignedIn(request.visitor);
       const { id } = session.person;
-      if (perAccount.isBlocked(id)) {
-        throw new HttpError(429, 'Too many attempts. Try again later');
-      }
-      const source = authentication(session.signedInAt);
-      if (!(await source.confirm(id, request.body.password))) {
-        perAccount.count(id);
-        throw new HttpError(422, "That doesn't match");
-      }
-      session.confirmedUntil = Date.now() + CONFIRMED_FOR;
+      // Asking the source takes a while, so this can't be one step like for codes.
+      if (door.guesses.isBlocked(id)) throw tooMany();
+      const isRight = await authentication(session.signedInAt).confirm(
+        id,
+        request.body.password,
+      );
+      door.guard(id, () => isRight);
+      session.confirmedUntil = confirmedFromNow();
       return { until: new Date(session.confirmedUntil).toISOString() };
     },
   );

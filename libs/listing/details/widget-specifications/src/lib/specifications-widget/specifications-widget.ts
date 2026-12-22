@@ -5,13 +5,13 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { SpecificationsAccordion } from '../specifications-accordion/specifications-accordion';
 import {
   SpecificationsOptions,
   readSpecificationsOptions,
 } from '../specifications-options';
-import { SpecificationsSkeleton } from '../specifications-skeleton/specifications-skeleton';
 import { SpecificationsTable } from '../specifications-table/specifications-table';
 
 /** Everything the seller filled in, in the groups of the market’s catalog. */
@@ -20,8 +20,8 @@ import { SpecificationsTable } from '../specifications-table/specifications-tabl
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     SpecificationsAccordion,
-    SpecificationsSkeleton,
     SpecificationsTable,
     TextPipe,
   ],

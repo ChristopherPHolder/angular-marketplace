@@ -4,12 +4,12 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   ProductHeroOptions,
   readProductHeroOptions,
 } from '../product-hero-options';
 import { ProductHeroSingle } from '../product-hero-single/product-hero-single';
-import { ProductHeroSkeleton } from '../product-hero-skeleton/product-hero-skeleton';
 import { ProductHeroTrio } from '../product-hero-trio/product-hero-trio';
 
 /** One thing the page is about, larger than anything else on it. */
@@ -18,8 +18,8 @@ import { ProductHeroTrio } from '../product-hero-trio/product-hero-trio';
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     ProductHeroSingle,
-    ProductHeroSkeleton,
     ProductHeroTrio,
     TextPipe,
   ],
@@ -51,7 +51,7 @@ import { ProductHeroTrio } from '../product-hero-trio/product-hero-trio';
         (retry)="listings.reload()"
       />
     } @else {
-      <blocks-product-hero-skeleton />
+      <ds-loading-state like="picture" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

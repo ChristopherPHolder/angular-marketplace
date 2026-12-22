@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -9,7 +8,6 @@ import {
   provideFieldRegistryFake,
 } from '@marketplace/core/catalog/testing';
 import { useMarket } from '@marketplace/core/configuration/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
@@ -19,8 +17,6 @@ import {
   DetailsSeed,
   provideDetailsFakes,
 } from '@marketplace/listing/details/testing';
-import { KeyFactsOptions } from '../key-facts-options';
-import { KeyFactsSettings } from '../key-facts-settings/key-facts-settings';
 import { KeyFactsWidget } from '../key-facts-widget/key-facts-widget';
 
 const listing = listingMother.build({
@@ -92,19 +88,6 @@ describe(KeyFactsWidget, () => {
     expect((await screen.findAllByText(/^82/)).length).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'Heading for screen readers': 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountKeyFacts({
     seed = { listings: [listing] },
     refusal,
@@ -126,16 +109,5 @@ describe(KeyFactsWidget, () => {
     useMarket({ market: 'wheels', catalog: { apartment } });
     TestBed.createComponent(KeyFactsWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<KeyFactsOptions>) {
-    const optionsChange = vi.fn<(options: Partial<KeyFactsOptions>) => void>();
-    TestBed.createComponent(KeyFactsSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

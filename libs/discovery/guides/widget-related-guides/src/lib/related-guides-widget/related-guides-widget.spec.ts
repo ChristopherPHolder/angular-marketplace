@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   GuidesSeed,
@@ -13,8 +11,6 @@ import {
   GuideRepositoryFake,
   guideMother,
 } from '@marketplace/entities/guide/testing';
-import { RelatedGuidesOptions } from '../related-guides-options';
-import { RelatedGuidesSettings } from '../related-guides-settings/related-guides-settings';
 import { RelatedGuidesWidget } from '../related-guides-widget/related-guides-widget';
 
 describe(RelatedGuidesWidget, () => {
@@ -68,19 +64,6 @@ describe(RelatedGuidesWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountRelatedGuides({
     seed = { guides: guideMother.list(4, { status: 'published', views: 40 }) },
     refusal,
@@ -100,17 +83,5 @@ describe(RelatedGuidesWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(RelatedGuidesWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<RelatedGuidesOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<RelatedGuidesOptions>) => void>();
-    TestBed.createComponent(RelatedGuidesSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

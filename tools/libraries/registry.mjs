@@ -246,18 +246,18 @@ export const blocks: Blocks = ${JSON.stringify(studioBlocks(libraries.exportsOf,
   const settings = domains.flatMap(({ domain, path }) =>
     domain.widgets.flatMap((widget) => {
       const library = `${path}/widget-${slug(widget)}`;
-      const name = `${pascal(widget)}Settings`;
+      const name = `${camel(widget)}Settings`;
       return libraries.exportsOf(library).has(name)
         ? [`'${path}/${slug(widget)}': ${load(library, name)}`]
         : [];
     }),
   );
   files[`${APP}/studio/widget-settings.ts`] =
-    `${HEADER}import { Type } from '@angular/core';
+    `${HEADER}import { WidgetSettings } from '@marketplace/core/widgets/util';
 
-/** The form each widget brings for its own options. */
+/** What can be chosen about each widget. */
 export const widgetSettings: Readonly<
-  Record<string, () => Promise<Type<unknown>>>
+  Record<string, () => Promise<WidgetSettings>>
 > = {${settings.join(',\n')}};
 `;
 

@@ -12,6 +12,7 @@ import {
   toDay,
 } from '@marketplace/core/reporting/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Stat, StatGroup } from '@marketplace/design-system/stat';
 import {
   REVENUE_METRICS,
@@ -21,7 +22,6 @@ import {
   RevenueChartOptions,
   readRevenueChartOptions,
 } from '../revenue-chart-options';
-import { RevenueChartSkeleton } from '../revenue-chart-skeleton/revenue-chart-skeleton';
 
 /** What came in, day by day. */
 @Component({
@@ -29,8 +29,8 @@ import { RevenueChartSkeleton } from '../revenue-chart-skeleton/revenue-chart-sk
   imports: [
     ErrorMessage,
     LineChart,
+    LoadingState,
     NumberPipe,
-    RevenueChartSkeleton,
     Stat,
     StatGroup,
     TextPipe,

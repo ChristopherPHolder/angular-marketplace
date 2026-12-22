@@ -5,6 +5,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Picked } from '@marketplace/interactions/picking-a-variant';
 import { VariantsStore } from '@marketplace/listing/variants/data-access';
 import { VariantPickerButtons } from '../variant-picker-buttons/variant-picker-buttons';
@@ -14,7 +15,6 @@ import {
   VariantPickerOptions,
   readVariantPickerOptions,
 } from '../variant-picker-options';
-import { VariantPickerSkeleton } from '../variant-picker-skeleton/variant-picker-skeleton';
 import { VariantPickerSwatches } from '../variant-picker-swatches/variant-picker-swatches';
 import { readVariant } from '../variant-picker-variant';
 
@@ -27,11 +27,11 @@ import { readVariant } from '../variant-picker-variant';
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
     VariantPickerButtons,
     VariantPickerImages,
     VariantPickerMatrix,
-    VariantPickerSkeleton,
     VariantPickerSwatches,
   ],
   templateUrl: './variant-picker-widget.html',

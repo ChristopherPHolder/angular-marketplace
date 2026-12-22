@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -13,8 +12,6 @@ import {
   LandingSeed,
   provideLandingFakes,
 } from '@marketplace/discovery/landing/testing';
-import { NewsletterSignupOptions } from '../newsletter-signup-options';
-import { NewsletterSignupSettings } from '../newsletter-signup-settings/newsletter-signup-settings';
 import { NewsletterSignupWidget } from '../newsletter-signup-widget/newsletter-signup-widget';
 
 describe(NewsletterSignupWidget, () => {
@@ -49,19 +46,6 @@ describe(NewsletterSignupWidget, () => {
     ).toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountNewsletterSignup({
     seed = {},
     ...placed
@@ -79,17 +63,5 @@ describe(NewsletterSignupWidget, () => {
       status: 'sent',
     });
     TestBed.createComponent(NewsletterSignupWidget);
-  }
-
-  function mountSettings(options: Partial<NewsletterSignupOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<NewsletterSignupOptions>) => void>();
-    TestBed.createComponent(NewsletterSignupSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

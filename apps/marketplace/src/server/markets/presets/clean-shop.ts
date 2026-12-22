@@ -1,5 +1,12 @@
 import { Preset } from '../market-definition';
-import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
+import {
+  CHECKOUT,
+  DETAILS,
+  LANDING,
+  RESULTS,
+  labelled,
+  section,
+} from '../page-parts';
 
 export const cleanShop: Preset = {
   name: 'clean shop',
@@ -66,6 +73,12 @@ export const cleanShop: Preset = {
               'discovery/recommendations/recently-viewed',
             ]),
           ],
+        },
+      },
+      [CHECKOUT]: {
+        template: 'one-page',
+        slots: {
+          main: [section('stack', ['account/addresses/address-picker'])],
         },
       },
     },

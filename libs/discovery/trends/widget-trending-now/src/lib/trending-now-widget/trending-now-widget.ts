@@ -5,6 +5,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { TrendsStore } from '@marketplace/discovery/trends/data-access';
 import { TrendingNowCarousel } from '../trending-now-carousel/trending-now-carousel';
 import {
@@ -12,7 +13,6 @@ import {
   readTrendingNowOptions,
 } from '../trending-now-options';
 import { TrendingNowRows } from '../trending-now-rows/trending-now-rows';
-import { TrendingNowSkeleton } from '../trending-now-skeleton/trending-now-skeleton';
 
 /** Where the most is happening. */
 @Component({
@@ -21,11 +21,11 @@ import { TrendingNowSkeleton } from '../trending-now-skeleton/trending-now-skele
     EmptyState,
     ErrorMessage,
     Link,
+    LoadingState,
     MarketLink,
     TextPipe,
     TrendingNowCarousel,
     TrendingNowRows,
-    TrendingNowSkeleton,
   ],
   templateUrl: './trending-now-widget.html',
   styles: `

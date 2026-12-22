@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,7 +6,6 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
@@ -17,8 +15,6 @@ import {
   OffersSeed,
   provideOffersFakes,
 } from '@marketplace/purchase/offers/testing';
-import { OfferButtonOptions } from '../offer-button-options';
-import { OfferButtonSettings } from '../offer-button-settings/offer-button-settings';
 import { OfferButtonWidget } from '../offer-button-widget/offer-button-widget';
 
 const listing = listingMother.build({
@@ -75,19 +71,6 @@ describe(OfferButtonWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountOfferButton({
     seed = { listings: [listing] },
     ...placed
@@ -101,17 +84,5 @@ describe(OfferButtonWidget, () => {
       ],
     });
     TestBed.createComponent(OfferButtonWidget);
-  }
-
-  function mountSettings(options: Partial<OfferButtonOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<OfferButtonOptions>) => void>();
-    TestBed.createComponent(OfferButtonSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

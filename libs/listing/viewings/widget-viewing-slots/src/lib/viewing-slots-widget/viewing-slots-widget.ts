@@ -6,6 +6,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ViewingsStore } from '@marketplace/listing/viewings/data-access';
 import { ViewingSlotsDay, ViewingSlotsMoment } from '../viewing-slots-day';
 import {
@@ -13,7 +14,6 @@ import {
   readViewingSlotsOptions,
 } from '../viewing-slots-options';
 import { ViewingSlotsRow } from '../viewing-slots-row';
-import { ViewingSlotsSkeleton } from '../viewing-slots-skeleton/viewing-slots-skeleton';
 
 /** When the seller has time to show it. */
 @Component({
@@ -23,9 +23,9 @@ import { ViewingSlotsSkeleton } from '../viewing-slots-skeleton/viewing-slots-sk
     DatePipe,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     MarketLink,
     TextPipe,
-    ViewingSlotsSkeleton,
   ],
   templateUrl: './viewing-slots-widget.html',
   styles: `

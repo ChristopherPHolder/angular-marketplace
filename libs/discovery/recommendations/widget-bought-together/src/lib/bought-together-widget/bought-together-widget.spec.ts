@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,7 +6,6 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
@@ -18,8 +16,6 @@ import {
   ListingRepositoryFake,
   listingMother,
 } from '@marketplace/entities/listing/testing';
-import { BoughtTogetherOptions } from '../bought-together-options';
-import { BoughtTogetherSettings } from '../bought-together-settings/bought-together-settings';
 import { BoughtTogetherWidget } from '../bought-together-widget/bought-together-widget';
 
 const price = (amount: number) => ({ amount, currency: 'EUR' });
@@ -121,19 +117,6 @@ describe(BoughtTogetherWidget, () => {
     expect((await screen.findAllByText('€1,000')).length).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountBoughtTogether({
     seed = { listings },
     refusal,
@@ -155,17 +138,5 @@ describe(BoughtTogetherWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(BoughtTogetherWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<BoughtTogetherOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<BoughtTogetherOptions>) => void>();
-    TestBed.createComponent(BoughtTogetherSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

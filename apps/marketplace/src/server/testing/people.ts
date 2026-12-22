@@ -1,4 +1,5 @@
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
+import { NewAccount } from '@marketplace/core/authentication/util';
 import { Person } from '../session/person';
 
 /**
@@ -87,14 +88,68 @@ export const people = {
 
 export type Name = keyof typeof people;
 
-/** Everybody's password is `demo`, and their address their name. */
-export const accounts: AuthenticationSource = {
-  signIn: async ({ email, password }) =>
-    password === 'demo'
-      ? Object.values(people).find(
-          ({ name }) => `${name.toLowerCase()}@example.com` === email,
-        )
-      : undefined,
-  confirm: async (_personId, password) => password === 'demo',
-  signOut: async () => undefined,
-};
+/** The code of every e-mail. */
+export const CODE = '123456';
+
+/**
+ * Everybody's password is `demo` until they choose another, and their address
+ * their name. Ben also helps in Cleo's shop, where he may do nothing.
+ */
+export function createAccounts(): AuthenticationSource {
+  const everybody = new Map<string, Person>(
+    Object.values(people).map((one) => [
+      `${one.name.toLowerCase()}@example.com`,
+      one,
+    ]),
+  );
+  const waiting = new Map<string, NewAccount>();
+  const passwords = new Map<string, string>();
+  const isRight = (id: string, password: string) =>
+    password === (passwords.get(id) ?? 'demo');
+
+  return {
+    async signIn({ email, password }) {
+      const person = everybody.get(email);
+      return person && isRight(person.id, password) ? person : undefined;
+    },
+    confirm: async (id, password) => isRight(id, password),
+    signOut: async () => undefined,
+    accounts: {
+      async register(account) {
+        if (!everybody.has(account.email)) waiting.set(account.email, account);
+      },
+      sendCode: async () => CODE,
+      async redeemCode(email, code) {
+        if (code !== CODE) return undefined;
+        const account = waiting.get(email);
+        if (account) {
+          const id = `demo:${account.name.toLowerCase()}`;
+          everybody.set(email, { id, name: account.name });
+          passwords.set(id, account.password);
+        }
+        return everybody.get(email);
+      },
+      async changePassword(id, password) {
+        passwords.set(id, password);
+      },
+    },
+    companies: {
+      list: async (id) =>
+        id === people.ben.id
+          ? [
+              { id: 'demo:kicks', name: 'Kicks & Co', role: 'Owner' },
+              { id: 'demo:other', name: 'Other & Sons', role: 'Helps out' },
+            ]
+          : [],
+      async actFor(id, company) {
+        const { ben } = people;
+        if (id !== ben.id) return undefined;
+        if (!company) return { id, name: ben.name };
+        if (company === ben.sellerId) return ben;
+        return company === 'demo:other'
+          ? { id, name: ben.name, organization: 'Other & Sons' }
+          : undefined;
+      },
+    },
+  };
+}

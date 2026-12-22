@@ -14,19 +14,19 @@ import {
 } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { AuctionsStore } from '@marketplace/purchase/auctions/data-access';
 import { CountdownOptions, readCountdownOptions } from '../countdown-options';
-import { CountdownSkeleton } from '../countdown-skeleton/countdown-skeleton';
 import { timeUntil } from '../time-left';
 
 /** How long people can still bid. It never starts again by itself. */
 @Component({
   selector: 'purchase-countdown-widget',
   imports: [
-    CountdownSkeleton,
     DatePipe,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     NumberPipe,
     TextPipe,
   ],

@@ -46,9 +46,14 @@ export class FormFlow {
     this.problem = this.sending.problem;
   }
 
+  /** Remembers answers and stays where it is. */
+  keep(answers: FormValues): void {
+    this.answers.update((known) => ({ ...known, ...answers }));
+  }
+
   /** Remembers the answers of a step and goes on. */
   next(answers: FormValues): void {
-    this.answers.update((known) => ({ ...known, ...answers }));
+    this.keep(answers);
     this.at.update((step) => Math.min(step + 1, this.steps.length));
   }
 

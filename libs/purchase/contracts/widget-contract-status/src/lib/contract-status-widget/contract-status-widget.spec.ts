@@ -1,10 +1,8 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { orderTitle } from '@marketplace/entities/order/model';
 import {
@@ -15,8 +13,6 @@ import {
   ContractsSeed,
   provideContractsFakes,
 } from '@marketplace/purchase/contracts/testing';
-import { ContractStatusOptions } from '../contract-status-options';
-import { ContractStatusSettings } from '../contract-status-settings/contract-status-settings';
 import { ContractStatusWidget } from '../contract-status-widget/contract-status-widget';
 
 const order = orderMother.build({ id: 'demo:1', status: 'placed' });
@@ -79,19 +75,6 @@ describe(ContractStatusWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountContractStatus({
     seed = { orders: [order] },
     refusal,
@@ -112,17 +95,5 @@ describe(ContractStatusWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(ContractStatusWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<ContractStatusOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<ContractStatusOptions>) => void>();
-    TestBed.createComponent(ContractStatusSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

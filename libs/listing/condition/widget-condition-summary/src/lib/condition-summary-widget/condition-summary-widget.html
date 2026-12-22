@@ -35,5 +35,5 @@
     (retry)="listing.reload()"
   />
 } @else {
-  <listing-condition-summary-skeleton />
+  <ds-loading-state like="bar" [label]="'Loading' | text" />
 }

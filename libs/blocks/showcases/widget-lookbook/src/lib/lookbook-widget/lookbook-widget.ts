@@ -4,10 +4,10 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { LookbookCollage } from '../lookbook-collage/lookbook-collage';
 import { LookbookHotspots } from '../lookbook-hotspots/lookbook-hotspots';
 import { LookbookOptions, readLookbookOptions } from '../lookbook-options';
-import { LookbookSkeleton } from '../lookbook-skeleton/lookbook-skeleton';
 
 /** Things for sale the way they look together, not one by one. */
 @Component({
@@ -15,9 +15,9 @@ import { LookbookSkeleton } from '../lookbook-skeleton/lookbook-skeleton';
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     LookbookCollage,
     LookbookHotspots,
-    LookbookSkeleton,
     TextPipe,
   ],
   template: `@if (listings.hasValue()) {
@@ -45,7 +45,7 @@ import { LookbookSkeleton } from '../lookbook-skeleton/lookbook-skeleton';
         (retry)="listings.reload()"
       />
     } @else {
-      <blocks-lookbook-skeleton />
+      <ds-loading-state like="picture" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

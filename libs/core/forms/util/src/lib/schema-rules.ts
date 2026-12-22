@@ -1,5 +1,5 @@
 import { FieldTree, SchemaFn, validateTree } from '@angular/forms/signals';
-import { FormSchema } from './form-schema';
+import { FormSchema, FormValues } from './form-schema';
 import { FieldProblem, validate } from './validate';
 
 /**
@@ -22,7 +22,26 @@ export function schemaRules(
     );
 }
 
-/** One field of a form made from a schema, whose fields TypeScript can't know. */
+/**
+ * One field of a form made from a schema, whose fields TypeScript can't know.
+ * @param name of a field, or the way to one in a group: `passengers.1.name`
+ */
 export function fieldOf<T = unknown>(form: object, name: string): FieldTree<T> {
-  return (form as Record<string, FieldTree<T>>)[name];
+  return stepsTo(form, name).reduce<object>(
+    (inside, step) => (inside as Record<string, object>)[step],
+    form,
+  ) as FieldTree<T>;
+}
+
+/** What was answered there. */
+export function answerTo(values: FormValues, name: string): unknown {
+  return stepsTo(values, name).reduce<unknown>(
+    (inside, step) => (inside as FormValues | undefined)?.[step],
+    values,
+  );
+}
+
+/** A name can have a dot itself. Then it is there as it is. */
+function stepsTo(inside: object, name: string): readonly string[] {
+  return name in inside ? [name] : name.split('.');
 }

@@ -36,5 +36,5 @@
     (retry)="listing.reload()"
   />
 } @else {
-  <purchase-buy-box-skeleton />
+  <ds-loading-state like="form" [label]="'Loading' | text" />
 }

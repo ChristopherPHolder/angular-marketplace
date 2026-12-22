@@ -9,24 +9,18 @@ import {
   BreadcrumbItem,
 } from '@marketplace/design-system/breadcrumb';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
 import {
   BreadcrumbsOptions,
   readBreadcrumbsOptions,
 } from '../breadcrumbs-options';
-import { BreadcrumbsSkeleton } from '../breadcrumbs-skeleton/breadcrumbs-skeleton';
 import { BreadcrumbsStep } from '../breadcrumbs-step';
 
 /** Where somebody is, and the way back up. */
 @Component({
   selector: 'discovery-breadcrumbs-widget',
-  imports: [
-    Breadcrumb,
-    BreadcrumbsSkeleton,
-    EmptyState,
-    ErrorMessage,
-    TextPipe,
-  ],
+  imports: [Breadcrumb, EmptyState, ErrorMessage, LoadingState, TextPipe],
   template: `@if (!categoryId) {
       <ds-empty-state
         [heading]="'Open a category to see this' | text"
@@ -44,7 +38,7 @@ import { BreadcrumbsStep } from '../breadcrumbs-step';
         (retry)="category.reload()"
       />
     } @else {
-      <discovery-breadcrumbs-skeleton />
+      <ds-loading-state like="bar" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

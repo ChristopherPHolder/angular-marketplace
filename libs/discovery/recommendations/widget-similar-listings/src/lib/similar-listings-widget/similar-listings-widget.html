@@ -35,7 +35,7 @@
       (retry)="listings.reload()"
     />
   } @else {
-    <discovery-similar-listings-skeleton />
+    <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
   }
 } @else if (one.error()) {
   <core-error-message
@@ -43,5 +43,5 @@
     (retry)="one.reload()"
   />
 } @else {
-  <discovery-similar-listings-skeleton />
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
 }

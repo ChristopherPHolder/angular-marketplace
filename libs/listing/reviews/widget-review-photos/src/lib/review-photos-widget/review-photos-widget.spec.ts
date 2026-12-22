@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ReviewRepositoryFake,
@@ -13,8 +11,6 @@ import {
   ReviewsSeed,
   provideReviewsFakes,
 } from '@marketplace/listing/reviews/testing';
-import { ReviewPhotosOptions } from '../review-photos-options';
-import { ReviewPhotosSettings } from '../review-photos-settings/review-photos-settings';
 import { ReviewPhotosWidget } from '../review-photos-widget/review-photos-widget';
 
 describe(ReviewPhotosWidget, () => {
@@ -75,19 +71,6 @@ describe(ReviewPhotosWidget, () => {
     );
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountReviewPhotos({
     seed = { reviews: reviewMother.list(4) },
     refusal,
@@ -107,17 +90,5 @@ describe(ReviewPhotosWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(ReviewPhotosWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<ReviewPhotosOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<ReviewPhotosOptions>) => void>();
-    TestBed.createComponent(ReviewPhotosSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

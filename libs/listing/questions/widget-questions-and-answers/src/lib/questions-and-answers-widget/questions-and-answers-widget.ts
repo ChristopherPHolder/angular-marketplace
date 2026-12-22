@@ -3,6 +3,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { QuestionsStore } from '@marketplace/listing/questions/data-access';
 import { QuestionsAndAnswersCarousel } from '../questions-and-answers-carousel/questions-and-answers-carousel';
 import {
@@ -10,7 +11,6 @@ import {
   readQuestionsAndAnswersOptions,
 } from '../questions-and-answers-options';
 import { QuestionsAndAnswersRows } from '../questions-and-answers-rows/questions-and-answers-rows';
-import { QuestionsAndAnswersSkeleton } from '../questions-and-answers-skeleton/questions-and-answers-skeleton';
 
 /** What others asked about this listing, with the seller’s answers. */
 @Component({
@@ -18,9 +18,9 @@ import { QuestionsAndAnswersSkeleton } from '../questions-and-answers-skeleton/q
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     QuestionsAndAnswersCarousel,
     QuestionsAndAnswersRows,
-    QuestionsAndAnswersSkeleton,
     TextPipe,
   ],
   templateUrl: './questions-and-answers-widget.html',

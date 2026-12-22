@@ -4,7 +4,7 @@ import { SourceRoutes } from '@marketplace/core/sources/util';
 import { createServer } from '../create-server';
 import { Client } from './client';
 import { MemorySource } from './memory-source';
-import { Name, accounts } from './people';
+import { Name, createAccounts } from './people';
 
 /** Whatever the `testing` libraries of the entities make. */
 type Thing = { readonly id: string };
@@ -33,6 +33,7 @@ export async function createTestServer(options: TestServerOptions = {}) {
       );
       return { source, kind, create: () => memory };
     });
+  const authentication = createAccounts();
   const sourcesOf = new Map<string, readonly SourceDefinition[]>();
   const app = createServer({
     markets: ['sneakers', 'homes'].map((market) => ({
@@ -50,7 +51,7 @@ export async function createTestServer(options: TestServerOptions = {}) {
       const definitions = [
         ...definitionsFor('demo', items),
         ...definitionsFor('feed', feed),
-        ...Object.entries({ authentication: accounts, ...services }).map(
+        ...Object.entries({ authentication, ...services }).map(
           ([kind, service]) => ({
             source: 'demo',
             kind,

@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/account/addresses/feature-addresses",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/account/addresses/data-access": "0.0.1",
+    "@marketplace/account/addresses/ui": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/drawer": "0.0.1",
+    "@marketplace/design-system/empty-state": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/entities/address/model": "0.0.1",
+    "@marketplace/entities/address/ui": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

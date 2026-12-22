@@ -4,12 +4,12 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Lightbox } from '@marketplace/design-system/lightbox';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { GalleryFullBleed } from '../gallery-full-bleed/gallery-full-bleed';
 import { GalleryGrid } from '../gallery-grid/gallery-grid';
 import { GalleryOptions, readGalleryOptions } from '../gallery-options';
 import { GalleryScroller } from '../gallery-scroller/gallery-scroller';
-import { GallerySkeleton } from '../gallery-skeleton/gallery-skeleton';
 import { GalleryThumbnailsBeside } from '../gallery-thumbnails-beside/gallery-thumbnails-beside';
 
 /** The pictures of a listing, and all of them in full screen. */
@@ -21,9 +21,9 @@ import { GalleryThumbnailsBeside } from '../gallery-thumbnails-beside/gallery-th
     GalleryFullBleed,
     GalleryGrid,
     GalleryScroller,
-    GallerySkeleton,
     GalleryThumbnailsBeside,
     Lightbox,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './gallery-widget.html',

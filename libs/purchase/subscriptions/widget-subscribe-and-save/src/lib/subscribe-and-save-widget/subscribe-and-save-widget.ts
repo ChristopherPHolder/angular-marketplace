@@ -3,6 +3,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SubscriptionsStore } from '@marketplace/purchase/subscriptions/data-access';
 import { SubscribeAndSaveColumns } from '../subscribe-and-save-columns/subscribe-and-save-columns';
 import {
@@ -10,7 +11,6 @@ import {
   readSubscribeAndSaveOptions,
 } from '../subscribe-and-save-options';
 import { SubscribeAndSavePlan } from '../subscribe-and-save-plan';
-import { SubscribeAndSaveSkeleton } from '../subscribe-and-save-skeleton/subscribe-and-save-skeleton';
 import { SubscribeAndSaveTable } from '../subscribe-and-save-table/subscribe-and-save-table';
 
 /** For what people buy again and again: cheaper when it comes by itself. */
@@ -19,8 +19,8 @@ import { SubscribeAndSaveTable } from '../subscribe-and-save-table/subscribe-and
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     SubscribeAndSaveColumns,
-    SubscribeAndSaveSkeleton,
     SubscribeAndSaveTable,
     TextPipe,
   ],

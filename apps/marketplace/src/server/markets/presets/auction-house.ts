@@ -1,5 +1,12 @@
 import { Preset } from '../market-definition';
-import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
+import {
+  CHECKOUT,
+  DETAILS,
+  LANDING,
+  RESULTS,
+  labelled,
+  section,
+} from '../page-parts';
 
 export const auctionHouse: Preset = {
   name: 'auction house',
@@ -60,6 +67,12 @@ export const auctionHouse: Preset = {
           related: [
             section('stack', ['discovery/recommendations/similar-listings']),
           ],
+        },
+      },
+      [CHECKOUT]: {
+        template: 'one-page',
+        slots: {
+          main: [section('stack', ['account/addresses/address-picker'])],
         },
       },
     },

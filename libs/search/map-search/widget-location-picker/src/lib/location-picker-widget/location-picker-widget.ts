@@ -4,24 +4,18 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { PlaceMap } from '@marketplace/core/maps/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { MapSearchStore } from '@marketplace/search/map-search/data-access';
 import {
   LocationPickerOptions,
   readLocationPickerOptions,
 } from '../location-picker-options';
 import { LocationPickerPoint } from '../location-picker-point';
-import { LocationPickerSkeleton } from '../location-picker-skeleton/location-picker-skeleton';
 
 /** The places somebody uses most, to look from there. */
 @Component({
   selector: 'search-location-picker-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    LocationPickerSkeleton,
-    PlaceMap,
-    TextPipe,
-  ],
+  imports: [EmptyState, ErrorMessage, LoadingState, PlaceMap, TextPipe],
   templateUrl: './location-picker-widget.html',
   styles: `
     :host {

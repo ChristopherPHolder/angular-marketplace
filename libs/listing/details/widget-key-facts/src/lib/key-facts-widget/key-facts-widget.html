@@ -22,5 +22,5 @@
     (retry)="listing.reload()"
   />
 } @else {
-  <listing-key-facts-skeleton />
+  <ds-loading-state like="bar" [label]="'Loading' | text" />
 }

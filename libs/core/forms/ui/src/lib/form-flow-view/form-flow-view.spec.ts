@@ -59,6 +59,18 @@ describe(FormFlowView, () => {
     );
   });
 
+  it('keeps what was typed when something else on the page fills in the rest', async () => {
+    const { flow } = mountFlow([WHAT, WISH]);
+    await userEvent.type(await screen.findByLabelText(/Subject/), 'Lamp');
+
+    flow.keep({ urgent: true });
+
+    await expect
+      .poll(() => screen.getByRole('checkbox', { name: /urgent/ }))
+      .toHaveProperty('checked', true);
+    expect(screen.getByLabelText(/Subject/)).toHaveProperty('value', 'Lamp');
+  });
+
   it('does not go on while something is missing', async () => {
     const { flow } = mountFlow([WHAT, WISH]);
 

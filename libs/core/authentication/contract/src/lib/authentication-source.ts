@@ -1,4 +1,8 @@
-import { Credentials } from '@marketplace/core/authentication/util';
+import {
+  Company,
+  Credentials,
+  NewAccount,
+} from '@marketplace/core/authentication/util';
 
 /** Somebody the identity provider vouches for. Stays on our server. */
 export interface AuthenticatedPerson {
@@ -18,4 +22,41 @@ export interface AuthenticationSource {
   /** Whether it's still them, before something sensitive. */
   confirm(personId: string, password: string): Promise<boolean>;
   signOut(person: AuthenticatedPerson): Promise<void>;
+  /** A provider that does this on pages of its own has none. */
+  readonly accounts?: AccountSource;
+  /** Only where people act for companies. */
+  readonly companies?: CompanySource;
+}
+
+/** Opening an account, and getting back into one. */
+export interface AccountSource {
+  /**
+   * Keeps the account closed until a code proves the address. When there is one
+   * already it does nothing and doesn't say so, or strangers could find out.
+   */
+  register(account: NewAccount): Promise<void>;
+  /**
+   * Sends a code that works once and for a few minutes, if somebody has this
+   * address. Only a stand-in that sends nothing gives the code back.
+   */
+  sendCode(email: string): Promise<string | undefined>;
+  /** Opens a new account as well. */
+  redeemCode(
+    email: string,
+    code: string,
+  ): Promise<AuthenticatedPerson | undefined>;
+  changePassword(personId: string, password: string): Promise<void>;
+}
+
+export interface CompanySource {
+  /** Those somebody may act for. */
+  list(personId: string): Promise<readonly Omit<Company, 'isCurrent'>[]>;
+  /**
+   * The same person with what they may do there, or for themselves without a
+   * company. `undefined` when that company doesn't know them.
+   */
+  actFor(
+    personId: string,
+    companyId: string | undefined,
+  ): Promise<AuthenticatedPerson | undefined>;
 }

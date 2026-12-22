@@ -7,20 +7,14 @@ import { BreakdownTable } from '@marketplace/core/reporting/ui';
 import { metricFormat, rangeOf, toDay } from '@marketplace/core/reporting/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CustomersStore } from '@marketplace/insights/customers/data-access';
 import { BuyerMapOptions, readBuyerMapOptions } from '../buyer-map-options';
-import { BuyerMapSkeleton } from '../buyer-map-skeleton/buyer-map-skeleton';
 
 /** The countries most buyers come from. */
 @Component({
   selector: 'insights-buyer-map-widget',
-  imports: [
-    BreakdownTable,
-    BuyerMapSkeleton,
-    EmptyState,
-    ErrorMessage,
-    TextPipe,
-  ],
+  imports: [BreakdownTable, EmptyState, ErrorMessage, LoadingState, TextPipe],
   template: `@if (parts.hasValue()) {
       @if (!entries().length) {
         <ds-empty-state
@@ -46,7 +40,7 @@ import { BuyerMapSkeleton } from '../buyer-map-skeleton/buyer-map-skeleton';
         (retry)="parts.reload()"
       />
     } @else {
-      <insights-buyer-map-skeleton />
+      <ds-loading-state like="list" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

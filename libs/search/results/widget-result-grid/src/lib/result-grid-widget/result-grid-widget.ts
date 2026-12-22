@@ -9,6 +9,7 @@ import { ListPages } from '@marketplace/core/tables/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Listing } from '@marketplace/entities/listing/model';
 import { LoadingMore } from '@marketplace/interactions/loading-more';
 import { ResultGridLargeTiles } from '../result-grid-large-tiles/result-grid-large-tiles';
@@ -17,7 +18,6 @@ import {
   ResultGridOptions,
   readResultGridOptions,
 } from '../result-grid-options';
-import { ResultGridSkeleton } from '../result-grid-skeleton/result-grid-skeleton';
 import { ResultGridSmallTiles } from '../result-grid-small-tiles/result-grid-small-tiles';
 
 /** What a search found, as pictures beside each other. */
@@ -29,9 +29,9 @@ import { ResultGridSmallTiles } from '../result-grid-small-tiles/result-grid-sma
     ErrorMessage,
     ListPages,
     LoadingMore,
+    LoadingState,
     ResultGridLargeTiles,
     ResultGridMasonry,
-    ResultGridSkeleton,
     ResultGridSmallTiles,
     TextPipe,
   ],

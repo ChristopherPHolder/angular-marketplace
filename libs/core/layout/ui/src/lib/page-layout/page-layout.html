@@ -11,6 +11,9 @@
         [coreOnly]="section.only"
       />
     }
+    @for (last of slot.last; track last) {
+      <ng-container [ngTemplateOutlet]="last.template" />
+    }
   </ng-template>
 }
 

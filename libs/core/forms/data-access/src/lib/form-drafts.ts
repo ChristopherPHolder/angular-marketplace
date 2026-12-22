@@ -7,6 +7,7 @@ import {
   effect,
   inject,
   makeEnvironmentProviders,
+  signal,
 } from '@angular/core';
 import { FormValues, isEmpty } from '@marketplace/core/forms/util';
 
@@ -48,10 +49,18 @@ export function provideFormDrafts(
   ]);
 }
 
+/** A form that is on the page now. */
+interface OpenForm {
+  readonly take: (values: FormValues) => void;
+  /** The names of what it asks at this moment. */
+  readonly asks: () => readonly string[];
+}
+
 /** Keeps what somebody typed, so an accident doesn't cost them their work. */
 @Service()
 export class FormDrafts {
   private readonly storage = inject(DRAFT_STORAGE);
+  private readonly open = signal<ReadonlyMap<string, OpenForm>>(new Map());
 
   /** @param form what is being written, such as `listing:demo:12` */
   keep(form: string, values: FormValues): void {
@@ -66,6 +75,32 @@ export class FormDrafts {
     if (Date.now() - draft.savedAt < KEPT_FOR) return draft;
     this.discard(form);
     return undefined;
+  }
+
+  /**
+   * Fills in part of a form from somewhere else on the page, such as a saved
+   * address. A form that opens later finds it as well.
+   */
+  offer(form: string, values: FormValues): void {
+    this.keep(form, { ...this.find(form)?.values, ...values });
+    this.open().get(form)?.take(values);
+  }
+
+  /** Whether a form on the page asks for this now. Follows its steps. */
+  isAsking(form: string, field: string): boolean {
+    return this.open().get(form)?.asks().includes(field) ?? false;
+  }
+
+  /** Lets others on the page fill in a form while it is there. Call it where `inject()` works. */
+  register(form: string, open: OpenForm): void {
+    this.open.update((all) => new Map(all).set(form, open));
+    inject(DestroyRef).onDestroy(() =>
+      this.open.update((all) => {
+        const rest = new Map(all);
+        if (rest.get(form) === open) rest.delete(form);
+        return rest;
+      }),
+    );
   }
 
   /** Once it is sent, or when somebody starts over. */
@@ -99,5 +134,9 @@ export class FormDrafts {
 const key = (form: string) => `draft:${form}`;
 
 function isNothing(value: unknown): boolean {
+  if (Array.isArray(value)) return value.every(isNothing);
+  if (typeof value === 'object' && value !== null) {
+    return Object.values(value).every(isNothing);
+  }
   return isEmpty(value) || value === false;
 }

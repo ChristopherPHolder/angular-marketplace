@@ -4,13 +4,13 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { HistoryStore } from '@marketplace/listing/history/data-access';
 import {
   OwnershipTimelineOptions,
   readOwnershipTimelineOptions,
 } from '../ownership-timeline-options';
 import { OwnershipTimelineRecord } from '../ownership-timeline-record';
-import { OwnershipTimelineSkeleton } from '../ownership-timeline-skeleton/ownership-timeline-skeleton';
 import { OwnershipTimelineTable } from '../ownership-timeline-table/ownership-timeline-table';
 import { OwnershipTimelineTimeline } from '../ownership-timeline-timeline/ownership-timeline-timeline';
 
@@ -20,7 +20,7 @@ import { OwnershipTimelineTimeline } from '../ownership-timeline-timeline/owners
   imports: [
     EmptyState,
     ErrorMessage,
-    OwnershipTimelineSkeleton,
+    LoadingState,
     OwnershipTimelineTable,
     OwnershipTimelineTimeline,
     TextPipe,

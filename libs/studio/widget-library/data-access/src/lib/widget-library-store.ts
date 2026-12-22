@@ -1,15 +1,9 @@
-import {
-  Service,
-  Signal,
-  Type,
-  computed,
-  inject,
-  resource,
-} from '@angular/core';
+import { Service, Signal, computed, inject, resource } from '@angular/core';
 import {
   MarketConfiguration,
   WidgetPlacement,
 } from '@marketplace/core/configuration/util';
+import { WidgetSettings } from '@marketplace/core/widgets/util';
 import {
   BuildingBlocks,
   StudioDraft,
@@ -58,18 +52,18 @@ export class WidgetLibraryStore {
   }
 
   /**
-   * The form it brings for its own options, or `null` when it has none. Call it
-   * where `inject()` works.
+   * What can be chosen about it, or `null` when there is nothing. Call it where
+   * `inject()` works.
    */
   settings(
     name: () => string | undefined,
-  ): Signal<Type<unknown> | null | undefined> {
-    const form = resource({
+  ): Signal<WidgetSettings | null | undefined> {
+    const settings = resource({
       params: name,
       loader: async ({ params }) =>
         (await this.blocks.widgetSettings(params)) ?? null,
     });
-    return computed(() => (form.hasValue() ? form.value() : undefined));
+    return computed(() => (settings.hasValue() ? settings.value() : undefined));
   }
 
   /** Changes how a widget looks in one place. */

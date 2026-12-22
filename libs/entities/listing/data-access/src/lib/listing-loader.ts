@@ -5,7 +5,12 @@ import {
   resource,
   untracked,
 } from '@angular/core';
-import { ListRequest, Page, toQueryParams } from '@marketplace/core/api/util';
+import {
+  ListRequest,
+  Page,
+  SharedLoads,
+  toQueryParams,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import type { Listing } from '@marketplace/entities/listing/model';
 import { ListingRepository } from './listing-repository';
@@ -19,13 +24,15 @@ import { ListingRepository } from './listing-repository';
 export class ListingLoader {
   private readonly repository = inject(ListingRepository);
   private readonly market = inject(MarketStore);
+  private readonly shared = inject(SharedLoads);
 
-  /** One. Nothing is loaded while there is no id. */
+  /** One, loaded once for everybody who shows it. Nothing while there is no id. */
   one(id: () => string | undefined): ResourceRef<Listing | undefined> {
-    return resource({
-      id: this.idFor(untracked(id) ?? 'none'),
-      params: id,
-      loader: ({ params }) => this.repository.get(params),
+    return this.shared.follow(() => {
+      const one = id();
+      return one === undefined
+        ? undefined
+        : { id: this.idFor(one), loader: () => this.repository.get(one) };
     });
   }
 

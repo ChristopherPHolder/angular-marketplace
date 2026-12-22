@@ -103,6 +103,9 @@ export const widgets: readonly WidgetDefinition[] = [
     },
     () => import('./widgets/purchase').then((m) => m.loads),
   ),
+  ...widgetsOf('orders', { history: ['latest-order'] }, () =>
+    import('./widgets/orders').then((m) => m.loads),
+  ),
   ...widgetsOf(
     'insights',
     {
@@ -120,6 +123,9 @@ export const widgets: readonly WidgetDefinition[] = [
       alerts: ['latest-insight-alerts'],
     },
     () => import('./widgets/insights').then((m) => m.loads),
+  ),
+  ...widgetsOf('account', { addresses: ['address-picker'] }, () =>
+    import('./widgets/account').then((m) => m.loads),
   ),
   ...widgetsOf(
     'blocks',

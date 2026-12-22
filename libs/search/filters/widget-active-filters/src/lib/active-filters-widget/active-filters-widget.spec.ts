@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -9,7 +8,6 @@ import {
 } from '@marketplace/core/api/testing';
 import { provideFieldRegistryFake } from '@marketplace/core/catalog/testing';
 import { useMarket } from '@marketplace/core/configuration/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { answerSearch } from '@marketplace/core/search/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
@@ -17,8 +15,6 @@ import {
   FiltersSeed,
   provideFiltersFakes,
 } from '@marketplace/search/filters/testing';
-import { ActiveFiltersOptions } from '../active-filters-options';
-import { ActiveFiltersSettings } from '../active-filters-settings/active-filters-settings';
 import { ActiveFiltersWidget } from '../active-filters-widget/active-filters-widget';
 
 const listings = [
@@ -80,19 +76,6 @@ describe(ActiveFiltersWidget, () => {
     expect((await screen.findAllByText(/Heating/)).length).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'When there is nothing to show': 'say' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ whenEmpty: 'say' });
-  });
-
   async function mountActiveFilters({
     url = '/?f.heating=Gas&f.price=100..500',
     seed = {},
@@ -136,17 +119,5 @@ describe(ActiveFiltersWidget, () => {
     await TestBed.inject(Router).navigateByUrl(url);
     TestBed.createComponent(ActiveFiltersWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<ActiveFiltersOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<ActiveFiltersOptions>) => void>();
-    TestBed.createComponent(ActiveFiltersSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

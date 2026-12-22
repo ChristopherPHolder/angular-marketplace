@@ -1,0 +1,52 @@
+<core-page-layout page="orders/history/orders">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Orders"
+      intro="Everything you bought, with the newest on top."
+    />
+    <orders-orders-tabs
+      [status]="address.filters().status"
+      (statusChange)="address.show({ status: $event })"
+    />
+    <core-list-toolbar
+      searchLabel="Search by number, seller or thing"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    @if (list.hasValue()) {
+      @for (month of months(); track $index) {
+        <orders-orders-month [month]="month" />
+      } @empty {
+        <core-list-empty
+          icon="package"
+          heading="No orders yet"
+          hint="Your first order will show up here."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+      <core-list-pages
+        [count]="address.pageCount(list.value().total)"
+        [page]="address.page()"
+        (pageChange)="address.show({ page: $event })"
+      />
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the orders"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <entity-order-skeleton like="card" [count]="4" />
+    }
+  </ng-template>
+  <ng-template coreSlot="side" use="default">
+    <a dsButton variant="secondary" coreMarketLink="orders/history/buy-again">
+      <ds-icon name="refresh" />
+      {{ 'Buy something again' | text }}
+    </a>
+  </ng-template>
+</core-page-layout>

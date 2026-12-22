@@ -15,8 +15,9 @@ describe(WidgetOptionsPage, () => {
     openPage(GALLERY);
     await screen.findByRole('heading', { name: 'Listing details, in Main' });
 
+    await userEvent.click(await screen.findByRole('radio', { name: '1' }));
     await userEvent.click(
-      await screen.findByRole('button', { name: /^Square/ }),
+      screen.getByRole('button', { name: 'Use these settings' }),
     );
     await userEvent.click(
       screen.getByRole('button', { name: 'Save the draft' }),

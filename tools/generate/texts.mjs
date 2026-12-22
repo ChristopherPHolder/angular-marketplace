@@ -45,7 +45,7 @@ function textsOf(area) {
     const texts = file.endsWith('.html')
       ? textsInTemplate(code)
       : textsIn(code);
-    const readers = /-settings\//.test(file) ? found.studio : found.visitors;
+    const readers = /-settings(\/|\.ts$)/.test(file) ? found.studio : found.visitors;
     const [library] = file.split('/src/');
     for (const text of texts) {
       if (!readers.has(text)) readers.set(text, library);

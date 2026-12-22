@@ -7,6 +7,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Stat, StatGroup } from '@marketplace/design-system/stat';
 import { PricingStore } from '@marketplace/listing/pricing/data-access';
 import {
@@ -14,7 +15,6 @@ import {
   readPriceHistoryOptions,
 } from '../price-history-options';
 import { PriceHistoryPoint } from '../price-history-point';
-import { PriceHistorySkeleton } from '../price-history-skeleton/price-history-skeleton';
 
 /** What this listing cost since it is here. */
 @Component({
@@ -23,8 +23,8 @@ import { PriceHistorySkeleton } from '../price-history-skeleton/price-history-sk
     EmptyState,
     ErrorMessage,
     LineChart,
+    LoadingState,
     NumberPipe,
-    PriceHistorySkeleton,
     Stat,
     StatGroup,
     TextPipe,

@@ -5,25 +5,18 @@ import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ConditionStore } from '@marketplace/listing/condition/data-access';
 import { InspectionBadgeCheck } from '../inspection-badge-check';
 import {
   InspectionBadgeOptions,
   readInspectionBadgeOptions,
 } from '../inspection-badge-options';
-import { InspectionBadgeSkeleton } from '../inspection-badge-skeleton/inspection-badge-skeleton';
 
 /** Says that somebody who knows about it has looked at it. */
 @Component({
   selector: 'listing-inspection-badge-widget',
-  imports: [
-    DatePipe,
-    EmptyState,
-    ErrorMessage,
-    Icon,
-    InspectionBadgeSkeleton,
-    TextPipe,
-  ],
+  imports: [DatePipe, EmptyState, ErrorMessage, Icon, LoadingState, TextPipe],
   templateUrl: './inspection-badge-widget.html',
   styles: `
     :host {

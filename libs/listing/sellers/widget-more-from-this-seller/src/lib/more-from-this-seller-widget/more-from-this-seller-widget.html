@@ -34,5 +34,5 @@
     (retry)="offered.reload(); listings.reload()"
   />
 } @else {
-  <listing-more-from-this-seller-skeleton />
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
 }

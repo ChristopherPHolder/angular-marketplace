@@ -1,0 +1,76 @@
+@let before = item();
+@let today = listing();
+<ds-checkbox
+  [label]="'Choose {name}' | text: { name: before.last.listingName }"
+  [checked]="chosen()"
+  [disabled]="!isForSale()"
+  (checkedChange)="chosenChange.emit($event)"
+/>
+<ds-image
+  ratio="1"
+  alt=""
+  [src]="today?.pictures?.[0]?.src ?? before.last.picture?.src"
+/>
+<div class="names">
+  @if (today) {
+    <a dsLink [coreMarketLink]="'listing/details/' + today.id">{{
+      today.title
+    }}</a>
+  } @else {
+    <span>{{ before.last.listingName }}</span>
+  }
+  <span class="muted">
+    @if (before.orders > 1) {
+      {{
+        'Bought {count} times, last on {day}'
+          | text: { count: before.orders, day: before.lastAt | date }
+      }}
+    } @else {
+      {{ 'Bought on {day}' | text: { day: before.lastAt | date } }}
+    }
+  </span>
+  @if (isDue() && isForSale()) {
+    <ds-badge tone="primary" size="small">{{
+      'You usually buy it every {count} days'
+        | text: { count: before.everyDays ?? 0 }
+    }}</ds-badge>
+  }
+</div>
+@if (today && isForSale()) {
+  <div class="price">
+    <strong>{{ today.price | money }}</strong>
+    @if (change(); as change) {
+      @if (change.amount > 0) {
+        <span class="muted">{{
+          '{amount} more than last time' | text: { amount: change | money }
+        }}</span>
+      } @else {
+        <span class="less">{{
+          '{amount} less than last time'
+            | text
+              : {
+                  amount:
+                    { amount: -change.amount, currency: change.currency }
+                    | money,
+                }
+        }}</span>
+      }
+    }
+  </div>
+  <div class="buy">
+    <ds-number-input
+      [label]="'How many' | text"
+      [decreaseLabel]="'One less' | text"
+      [increaseLabel]="'One more' | text"
+      [min]="1"
+      [max]="today.quantity"
+      [value]="quantity()"
+      (valueChange)="ask($event)"
+    />
+    <button dsButton variant="secondary" type="button" (click)="add()">
+      {{ 'Add to bag' | text }}
+    </button>
+  </div>
+} @else {
+  <p class="muted">{{ 'Nobody sells it at the moment' | text }}</p>
+}

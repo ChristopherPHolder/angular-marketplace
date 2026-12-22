@@ -35,13 +35,14 @@
     />
   </ds-form-field>
 </div>
-@if (settings(); as form) {
+@if (settings(); as settings) {
   <section>
     <h3>{{ 'What it shows' | text }}</h3>
-    <ng-container
-      [studioSettings]="form"
-      [options]="placement().options ?? {}"
-      (optionsChange)="choose({ options: $event })"
+    <core-schema-form
+      [schema]="settings.schema"
+      [value]="answers()"
+      submitLabel="Use these settings"
+      (submitted)="choose({ options: settings.toOptions($event) })"
     />
   </section>
 } @else if (settings() === null) {

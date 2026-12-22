@@ -5,10 +5,10 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { KeyFactsIcons } from '../key-facts-icons/key-facts-icons';
 import { KeyFactsOptions, readKeyFactsOptions } from '../key-facts-options';
-import { KeyFactsSkeleton } from '../key-facts-skeleton/key-facts-skeleton';
 import { KeyFactsTable } from '../key-facts-table/key-facts-table';
 
 /** The few facts people decide by, which the market picked for its cards. */
@@ -18,8 +18,8 @@ import { KeyFactsTable } from '../key-facts-table/key-facts-table';
     EmptyState,
     ErrorMessage,
     KeyFactsIcons,
-    KeyFactsSkeleton,
     KeyFactsTable,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './key-facts-widget.html',

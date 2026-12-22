@@ -51,5 +51,5 @@
     (retry)="listing.reload()"
   />
 } @else {
-  <purchase-countdown-skeleton />
+  <ds-loading-state like="bar" [label]="'Loading' | text" />
 }

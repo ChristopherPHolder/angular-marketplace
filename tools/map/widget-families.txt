@@ -132,15 +132,12 @@ services/transport: transport estimate = calculator
 services/valuation: valuation teaser = form
 services/paperwork: paperwork checklist = checklist
 services/rentals: rental offer = calculator
-account/access: account menu = picker, sign in prompt = notice
+account/access: sign in prompt = notice
 account/profile: profile completeness = goal
-account/addresses: address picker = picker, address form = form
+account/addresses: address picker = picker
 account/security: security check = checklist
 account/privacy: consent banner = notice
-account/preferences: language picker = picker, currency picker = picker
 account/loyalty: points balance = goal, reward offer = spotlight
-account/verification: verified badge = badge
-account/activity: recent activity = records
 account/organizations: company switcher = picker
 account/referrals: referral banner = notice
 communication/messages: unread messages = counter, quick replies = tags

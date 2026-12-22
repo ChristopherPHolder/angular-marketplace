@@ -43,5 +43,5 @@
     (retry)="listing.reload()"
   />
 } @else {
-  <listing-share-menu-skeleton />
+  <ds-loading-state like="bar" [label]="'Loading' | text" />
 }

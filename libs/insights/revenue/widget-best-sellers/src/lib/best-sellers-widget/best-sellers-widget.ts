@@ -7,23 +7,17 @@ import { BreakdownTable } from '@marketplace/core/reporting/ui';
 import { metricFormat, rangeOf, toDay } from '@marketplace/core/reporting/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { RevenueStore } from '@marketplace/insights/revenue/data-access';
 import {
   BestSellersOptions,
   readBestSellersOptions,
 } from '../best-sellers-options';
-import { BestSellersSkeleton } from '../best-sellers-skeleton/best-sellers-skeleton';
 
 /** The listings that brought in most. */
 @Component({
   selector: 'insights-best-sellers-widget',
-  imports: [
-    BestSellersSkeleton,
-    BreakdownTable,
-    EmptyState,
-    ErrorMessage,
-    TextPipe,
-  ],
+  imports: [BreakdownTable, EmptyState, ErrorMessage, LoadingState, TextPipe],
   template: `@if (parts.hasValue()) {
       @if (!entries().length) {
         <ds-empty-state
@@ -49,7 +43,7 @@ import { BestSellersSkeleton } from '../best-sellers-skeleton/best-sellers-skele
         (retry)="parts.reload()"
       />
     } @else {
-      <insights-best-sellers-skeleton />
+      <ds-loading-state like="list" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

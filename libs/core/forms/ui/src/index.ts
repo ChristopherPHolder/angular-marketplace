@@ -6,3 +6,5 @@ export * from './lib/form-success/form-success';
 export * from './lib/rows-control/rows-control';
 export * from './lib/quick-check/quick-check';
 export * from './lib/number-play/number-play';
+export * from './lib/draft-notice/draft-notice';
+export * from './lib/group-control/group-control';

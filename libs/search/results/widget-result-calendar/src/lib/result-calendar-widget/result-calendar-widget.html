@@ -28,5 +28,5 @@
     (retry)="search.reload()"
   />
 } @else {
-  <search-result-calendar-skeleton />
+  <ds-loading-state like="table" [label]="'Loading' | text" />
 }

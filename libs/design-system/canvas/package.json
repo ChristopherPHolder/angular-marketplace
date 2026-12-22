@@ -1,0 +1,12 @@
+{
+  "name": "@marketplace/design-system/canvas",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/toolkit/geometry": "0.0.1",
+    "@marketplace/toolkit/ids": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

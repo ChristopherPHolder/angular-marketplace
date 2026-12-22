@@ -5,13 +5,13 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { NotificationCard } from '@marketplace/entities/notification/ui';
 import { AlertsStore } from '@marketplace/insights/alerts/data-access';
 import {
   LatestInsightAlertsOptions,
   readLatestInsightAlertsOptions,
 } from '../latest-insight-alerts-options';
-import { LatestInsightAlertsSkeleton } from '../latest-insight-alerts-skeleton/latest-insight-alerts-skeleton';
 
 /** Numbers that went up or down more than usual. */
 @Component({
@@ -19,8 +19,8 @@ import { LatestInsightAlertsSkeleton } from '../latest-insight-alerts-skeleton/l
   imports: [
     EmptyState,
     ErrorMessage,
-    LatestInsightAlertsSkeleton,
     Link,
+    LoadingState,
     MarketLink,
     NotificationCard,
     TextPipe,

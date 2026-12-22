@@ -4,8 +4,10 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/forms/ui": "0.0.1",
     "@marketplace/core/layout/util": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/design-system/badge": "0.0.1",
     "@marketplace/design-system/form-field": "0.0.1",
     "@marketplace/design-system/input": "0.0.1",

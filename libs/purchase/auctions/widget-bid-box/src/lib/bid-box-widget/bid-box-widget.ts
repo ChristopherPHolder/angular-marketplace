@@ -7,6 +7,7 @@ import { Session } from '@marketplace/core/session/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Alert } from '@marketplace/design-system/alert';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { highestBid, lowestNextBid } from '@marketplace/entities/bid/model';
 import { isAuctionRunning } from '@marketplace/entities/listing/model';
 import { AuctionsStore } from '@marketplace/purchase/auctions/data-access';
@@ -15,7 +16,6 @@ import { BidBoxLive } from '../bid-box-live/bid-box-live';
 import { BidBoxOptions, readBidBoxOptions } from '../bid-box-options';
 import { BidBoxSealed } from '../bid-box-sealed/bid-box-sealed';
 import { BidBoxSimple } from '../bid-box-simple/bid-box-simple';
-import { BidBoxSkeleton } from '../bid-box-skeleton/bid-box-skeleton';
 
 /** Where the bidding stands, and a field to go higher. */
 @Component({
@@ -25,9 +25,9 @@ import { BidBoxSkeleton } from '../bid-box-skeleton/bid-box-skeleton';
     BidBoxLive,
     BidBoxSealed,
     BidBoxSimple,
-    BidBoxSkeleton,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     MoneyPipe,
     TextPipe,
   ],

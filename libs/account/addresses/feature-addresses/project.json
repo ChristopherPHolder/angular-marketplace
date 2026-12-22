@@ -1,0 +1,31 @@
+{
+  "name": "account-addresses-feature-addresses",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/account/addresses/feature-addresses/src",
+  "prefix": "account",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:account"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/account/addresses/feature-addresses/ng-package.json",
+        "tsConfig": "libs/account/addresses/feature-addresses/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/account/addresses/feature-addresses/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

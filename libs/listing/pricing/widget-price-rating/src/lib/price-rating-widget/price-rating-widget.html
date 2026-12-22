@@ -35,5 +35,5 @@
     (retry)="listing.reload()"
   />
 } @else {
-  <listing-price-rating-skeleton />
+  <ds-loading-state like="bar" [label]="'Loading' | text" />
 }

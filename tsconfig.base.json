@@ -15,6 +15,24 @@
     "skipDefaultLibCheck": true,
     "strict": true,
     "paths": {
+      "@marketplace/account/addresses/data-access": [
+        "./libs/account/addresses/data-access/src/index.ts"
+      ],
+      "@marketplace/account/addresses/feature-addresses": [
+        "./libs/account/addresses/feature-addresses/src/index.ts"
+      ],
+      "@marketplace/account/addresses/feature-shell": [
+        "./libs/account/addresses/feature-shell/src/index.ts"
+      ],
+      "@marketplace/account/addresses/testing": [
+        "./libs/account/addresses/testing/src/index.ts"
+      ],
+      "@marketplace/account/addresses/ui": [
+        "./libs/account/addresses/ui/src/index.ts"
+      ],
+      "@marketplace/account/addresses/widget-address-picker": [
+        "./libs/account/addresses/widget-address-picker/src/index.ts"
+      ],
       "@marketplace/blocks/banners/data-access": [
         "./libs/blocks/banners/data-access/src/index.ts"
       ],
@@ -144,6 +162,10 @@
       "@marketplace/core/actions/util": [
         "./libs/core/actions/util/src/index.ts"
       ],
+      "@marketplace/core/activity/ui": ["./libs/core/activity/ui/src/index.ts"],
+      "@marketplace/core/activity/util": [
+        "./libs/core/activity/util/src/index.ts"
+      ],
       "@marketplace/core/api/data-access": [
         "./libs/core/api/data-access/src/index.ts"
       ],
@@ -261,6 +283,9 @@
       "@marketplace/core/media/data-access": [
         "./libs/core/media/data-access/src/index.ts"
       ],
+      "@marketplace/core/media/testing": [
+        "./libs/core/media/testing/src/index.ts"
+      ],
       "@marketplace/core/media/ui": ["./libs/core/media/ui/src/index.ts"],
       "@marketplace/core/media/util": ["./libs/core/media/util/src/index.ts"],
       "@marketplace/core/modules/data-access": [
@@ -304,6 +329,12 @@
       "@marketplace/core/offline/ui": ["./libs/core/offline/ui/src/index.ts"],
       "@marketplace/core/offline/util": [
         "./libs/core/offline/util/src/index.ts"
+      ],
+      "@marketplace/core/page-state/data-access": [
+        "./libs/core/page-state/data-access/src/index.ts"
+      ],
+      "@marketplace/core/page-state/util": [
+        "./libs/core/page-state/util/src/index.ts"
       ],
       "@marketplace/core/permissions/data-access": [
         "./libs/core/permissions/data-access/src/index.ts"
@@ -450,6 +481,9 @@
       ],
       "@marketplace/design-system/calendar": [
         "./libs/design-system/calendar/src/index.ts"
+      ],
+      "@marketplace/design-system/canvas": [
+        "./libs/design-system/canvas/src/index.ts"
       ],
       "@marketplace/design-system/card": [
         "./libs/design-system/card/src/index.ts"
@@ -2179,6 +2213,33 @@
       "@marketplace/listing/viewings/widget-viewing-slots": [
         "./libs/listing/viewings/widget-viewing-slots/src/index.ts"
       ],
+      "@marketplace/orders/history/data-access": [
+        "./libs/orders/history/data-access/src/index.ts"
+      ],
+      "@marketplace/orders/history/feature-buy-again": [
+        "./libs/orders/history/feature-buy-again/src/index.ts"
+      ],
+      "@marketplace/orders/history/feature-order": [
+        "./libs/orders/history/feature-order/src/index.ts"
+      ],
+      "@marketplace/orders/history/feature-orders": [
+        "./libs/orders/history/feature-orders/src/index.ts"
+      ],
+      "@marketplace/orders/history/feature-shell": [
+        "./libs/orders/history/feature-shell/src/index.ts"
+      ],
+      "@marketplace/orders/history/testing": [
+        "./libs/orders/history/testing/src/index.ts"
+      ],
+      "@marketplace/orders/history/ui": [
+        "./libs/orders/history/ui/src/index.ts"
+      ],
+      "@marketplace/orders/history/util": [
+        "./libs/orders/history/util/src/index.ts"
+      ],
+      "@marketplace/orders/history/widget-latest-order": [
+        "./libs/orders/history/widget-latest-order/src/index.ts"
+      ],
       "@marketplace/purchase/auctions/data-access": [
         "./libs/purchase/auctions/data-access/src/index.ts"
       ],
@@ -2694,6 +2755,18 @@
       "@marketplace/search/wanted/ui": ["./libs/search/wanted/ui/src/index.ts"],
       "@marketplace/search/wanted/widget-wanted-card": [
         "./libs/search/wanted/widget-wanted-card/src/index.ts"
+      ],
+      "@marketplace/services/finance/data-access": [
+        "./libs/services/finance/data-access/src/index.ts"
+      ],
+      "@marketplace/services/finance/feature-finance-calculator": [
+        "./libs/services/finance/feature-finance-calculator/src/index.ts"
+      ],
+      "@marketplace/services/finance/testing": [
+        "./libs/services/finance/testing/src/index.ts"
+      ],
+      "@marketplace/services/finance/ui": [
+        "./libs/services/finance/ui/src/index.ts"
       ],
       "@marketplace/services/finance/util": [
         "./libs/services/finance/util/src/index.ts"

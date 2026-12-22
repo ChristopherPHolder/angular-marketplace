@@ -74,6 +74,28 @@ describe(LayoutsStore, () => {
     expect(store.kind()).toBe('landing');
   });
 
+  it('starts with what the page shows by itself', async () => {
+    const hero = [{ arrange: 'stack', widgets: [{ widget: 'a/b/hero' }] }];
+    TestBed.inject(BuildingBlocksFake).setPageStart(
+      'discovery/landing/landing',
+      { template: 'magazine', slots: { hero } },
+    );
+    const { store, draft } = await openStore();
+    store.open('discovery/landing/landing');
+    await expect
+      .poll(() => store.page())
+      .toMatchObject({ template: { label: 'Magazine' }, widgets: 1 });
+    expect(draft.isEdited('pages')).toBe(false);
+
+    store.change({ options: { columns: 2 } });
+
+    expect(draft.configuration()?.pages['discovery/landing/landing']).toEqual({
+      template: 'magazine',
+      slots: { hero },
+      options: { columns: 2 },
+    });
+  });
+
   async function openStore() {
     const store = TestBed.inject(LayoutsStore);
     await expect.poll(() => store.isLoaded()).toBe(true);

@@ -1,5 +1,9 @@
-import { Type } from '@angular/core';
-import { LayoutKind, OptionsDeclaration } from '@marketplace/core/layout/util';
+import {
+  LayoutKind,
+  OptionsDeclaration,
+  PageStart,
+} from '@marketplace/core/layout/util';
+import { WidgetSettings } from '@marketplace/core/widgets/util';
 
 /** One of a few, with the words people in the studio read. */
 export interface Choice {
@@ -88,15 +92,15 @@ export abstract class BuildingBlocks {
   /** Loaded once. */
   abstract all(): Promise<Blocks>;
 
+  /** How a page is arranged until a market arranges it, by its name. */
+  abstract pageStart(page: string): Promise<PageStart | undefined>;
+
   /** What can be chosen about a layout, if there is anything. */
   abstract layoutOptions(
     kind: LayoutKind,
     name: string,
   ): Promise<OptionsDeclaration | undefined>;
 
-  /**
-   * The form a widget brings for its own options, with the input `options` and
-   * the output `optionsChange`.
-   */
-  abstract widgetSettings(name: string): Promise<Type<unknown> | undefined>;
+  /** What can be chosen about a widget, if there is anything. */
+  abstract widgetSettings(name: string): Promise<WidgetSettings | undefined>;
 }

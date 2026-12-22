@@ -20,7 +20,7 @@
             (chosen)="pick($event)"
           />
         } @placeholder {
-          <listing-variant-picker-skeleton />
+          <ds-loading-state like="form" [label]="'Loading' | text" />
         }
       }
       @case ('images') {
@@ -33,7 +33,7 @@
             (chosen)="pick($event)"
           />
         } @placeholder {
-          <listing-variant-picker-skeleton />
+          <ds-loading-state like="form" [label]="'Loading' | text" />
         }
       }
       @case ('matrix') {
@@ -45,7 +45,7 @@
             (chosen)="pick($event)"
           />
         } @placeholder {
-          <listing-variant-picker-skeleton />
+          <ds-loading-state like="form" [label]="'Loading' | text" />
         }
       }
       @default {
@@ -57,7 +57,7 @@
             (chosen)="pick($event)"
           />
         } @placeholder {
-          <listing-variant-picker-skeleton />
+          <ds-loading-state like="form" [label]="'Loading' | text" />
         }
       }
     }
@@ -78,5 +78,5 @@
     (retry)="listing.reload()"
   />
 } @else {
-  <listing-variant-picker-skeleton />
+  <ds-loading-state like="form" [label]="'Loading' | text" />
 }

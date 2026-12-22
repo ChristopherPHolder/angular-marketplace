@@ -8,6 +8,7 @@ import {
 export const LANDING = 'discovery/landing/landing';
 export const RESULTS = 'search/results/results';
 export const DETAILS = 'listing/details/listing-details';
+export const CHECKOUT = 'purchase/checkout/checkout';
 
 /**
  * What the start page says about how a market works. One sentence can't fit

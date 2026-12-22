@@ -197,29 +197,6 @@ export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
     },
     { id: 'row-3', what: 'Boost', when: 'While it runs', share: '–', least: 1 },
   ],
-  'advertising/audiences/audiences': [
-    {
-      id: 'row-1',
-      name: 'Weekend cooks',
-      people: 18200,
-      whoTheyAre: 'Looked at kitchens twice this month',
-      updated: '2026-03-08',
-    },
-    {
-      id: 'row-2',
-      name: 'Came back',
-      people: 960,
-      whoTheyAre: 'Bought from you before',
-      updated: '2026-03-09',
-    },
-    {
-      id: 'row-3',
-      name: 'Close by',
-      people: 41000,
-      whoTheyAre: 'Within twenty kilometres',
-      updated: '2026-03-02',
-    },
-  ],
   'account/security/sessions': [
     {
       id: 'row-1',

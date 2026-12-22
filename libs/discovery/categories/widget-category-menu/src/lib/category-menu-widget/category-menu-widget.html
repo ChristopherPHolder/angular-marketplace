@@ -27,5 +27,5 @@
     (retry)="categories.reload()"
   />
 } @else {
-  <discovery-category-menu-skeleton />
+  <ds-loading-state like="list" [label]="'Loading' | text" />
 }

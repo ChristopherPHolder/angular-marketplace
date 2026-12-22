@@ -9,12 +9,12 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
 import { Image } from '@marketplace/design-system/image';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CheckoutStore } from '@marketplace/purchase/checkout/data-access';
 import {
   OrderSummaryOptions,
   readOrderSummaryOptions,
 } from '../order-summary-options';
-import { OrderSummarySkeleton } from '../order-summary-skeleton/order-summary-skeleton';
 
 /** What was ordered, where it goes, and what it comes to. */
 @Component({
@@ -24,9 +24,9 @@ import { OrderSummarySkeleton } from '../order-summary-skeleton/order-summary-sk
     ErrorMessage,
     Icon,
     Image,
+    LoadingState,
     MoneyPipe,
     NumberPipe,
-    OrderSummarySkeleton,
     TextPipe,
   ],
   templateUrl: './order-summary-widget.html',

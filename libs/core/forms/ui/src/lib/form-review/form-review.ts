@@ -41,6 +41,7 @@ export class FormReview {
     if (typeof value === 'boolean')
       return this.texts.text(value ? 'Yes' : 'No');
     if (field.type === 'rows') return this.saidInRows(value, field);
+    if (field.type === 'group') return this.saidInGroups(value, field);
     if (Array.isArray(value)) {
       return value.map((one) => this.said(one, field)).join(', ');
     }
@@ -61,6 +62,19 @@ export class FormReview {
           .filter(Boolean)
           .join(', '),
       )
+      .join('; ');
+  }
+
+  /** `Ida, March 1, 1990; Tom, April 2, 1988` */
+  private saidInGroups(groups: unknown, { fields = [] }: FieldSchema): string {
+    return (groups as readonly FormValues[])
+      .map((group) =>
+        fields
+          .map((field) => this.said(group[field.name], field))
+          .filter(Boolean)
+          .join(', '),
+      )
+      .filter(Boolean)
       .join('; ');
   }
 

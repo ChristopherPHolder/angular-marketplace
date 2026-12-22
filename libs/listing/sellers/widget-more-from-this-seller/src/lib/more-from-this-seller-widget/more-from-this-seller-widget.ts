@@ -3,6 +3,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SellersStore } from '@marketplace/listing/sellers/data-access';
 import { MoreFromThisSellerCarousel } from '../more-from-this-seller-carousel/more-from-this-seller-carousel';
 import {
@@ -10,7 +11,6 @@ import {
   readMoreFromThisSellerOptions,
 } from '../more-from-this-seller-options';
 import { MoreFromThisSellerRows } from '../more-from-this-seller-rows/more-from-this-seller-rows';
-import { MoreFromThisSellerSkeleton } from '../more-from-this-seller-skeleton/more-from-this-seller-skeleton';
 
 /** What else whoever sells this has to offer. */
 @Component({
@@ -18,9 +18,9 @@ import { MoreFromThisSellerSkeleton } from '../more-from-this-seller-skeleton/mo
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     MoreFromThisSellerCarousel,
     MoreFromThisSellerRows,
-    MoreFromThisSellerSkeleton,
     TextPipe,
   ],
   templateUrl: './more-from-this-seller-widget.html',

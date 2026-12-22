@@ -43,5 +43,5 @@
     (retry)="search.reload()"
   />
 } @else {
-  <search-result-gallery-skeleton />
+  <ds-loading-state like="picture" [label]="'Loading' | text" />
 }

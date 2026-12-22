@@ -4,13 +4,13 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { HistoryStore } from '@marketplace/listing/history/data-access';
 import {
   ServiceRecordsOptions,
   readServiceRecordsOptions,
 } from '../service-records-options';
 import { ServiceRecordsRecord } from '../service-records-record';
-import { ServiceRecordsSkeleton } from '../service-records-skeleton/service-records-skeleton';
 import { ServiceRecordsTable } from '../service-records-table/service-records-table';
 import { ServiceRecordsTimeline } from '../service-records-timeline/service-records-timeline';
 
@@ -20,7 +20,7 @@ import { ServiceRecordsTimeline } from '../service-records-timeline/service-reco
   imports: [
     EmptyState,
     ErrorMessage,
-    ServiceRecordsSkeleton,
+    LoadingState,
     ServiceRecordsTable,
     ServiceRecordsTimeline,
     TextPipe,

@@ -23,7 +23,7 @@ export function usedTexts(
   const found = new Map<string, string>();
   for (const file of patterns.flatMap((pattern) => globSync(pattern)).sort()) {
     if (/\.spec\.ts$|\/(?:testing|node_modules)\//.test(file)) continue;
-    if (/-settings\//.test(file)) continue;
+    if (/-settings\/|\/widget-[^/]+\/.*-settings\.ts$/.test(file)) continue;
     for (const text of textsIn(readFileSync(file, 'utf8'))) {
       if (!found.has(text)) found.set(text, file);
     }

@@ -1,5 +1,6 @@
 import { Preset } from '../market-definition';
 import {
+  CHECKOUT,
   DETAILS,
   LANDING,
   RESULTS,
@@ -73,6 +74,12 @@ export const appLike: Preset = {
           related: [
             section('stack', ['discovery/recommendations/similar-listings']),
           ],
+        },
+      },
+      [CHECKOUT]: {
+        template: 'steps',
+        slots: {
+          main: [section('stack', ['account/addresses/address-picker'])],
         },
       },
     },

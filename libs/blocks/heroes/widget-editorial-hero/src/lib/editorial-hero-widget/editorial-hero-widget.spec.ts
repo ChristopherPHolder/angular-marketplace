@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,14 +6,11 @@ import {
   HeroesSeed,
   provideHeroesFakes,
 } from '@marketplace/blocks/heroes/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   GuideRepositoryFake,
   guideMother,
 } from '@marketplace/entities/guide/testing';
-import { EditorialHeroOptions } from '../editorial-hero-options';
-import { EditorialHeroSettings } from '../editorial-hero-settings/editorial-hero-settings';
 import { EditorialHeroWidget } from '../editorial-hero-widget/editorial-hero-widget';
 
 describe(EditorialHeroWidget, () => {
@@ -70,21 +66,6 @@ describe(EditorialHeroWidget, () => {
     },
   );
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({
-      'Only about this topic, or empty for all': 'Something of our own',
-    });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ topic: 'Something of our own' });
-  });
-
   function mountEditorialHero({
     seed = {
       guides: guideMother.list(4, {
@@ -109,17 +90,5 @@ describe(EditorialHeroWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(EditorialHeroWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<EditorialHeroOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<EditorialHeroOptions>) => void>();
-    TestBed.createComponent(EditorialHeroSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

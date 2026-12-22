@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
@@ -13,8 +11,6 @@ import {
   AvailabilitySeed,
   provideAvailabilityFakes,
 } from '@marketplace/listing/availability/testing';
-import { AvailabilityCalendarOptions } from '../availability-calendar-options';
-import { AvailabilityCalendarSettings } from '../availability-calendar-settings/availability-calendar-settings';
 import { AvailabilityCalendarWidget } from '../availability-calendar-widget/availability-calendar-widget';
 
 const listing = listingMother.build({
@@ -69,19 +65,6 @@ describe(AvailabilityCalendarWidget, () => {
       .toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountAvailabilityCalendar({
     seed = { listings: [listing] },
     refusal,
@@ -101,18 +84,6 @@ describe(AvailabilityCalendarWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(AvailabilityCalendarWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<AvailabilityCalendarOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<AvailabilityCalendarOptions>) => void>();
-    TestBed.createComponent(AvailabilityCalendarSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });
 

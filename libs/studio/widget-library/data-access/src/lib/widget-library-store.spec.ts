@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { widgetSettings } from '@marketplace/core/widgets/util';
 import { StudioDraft } from '@marketplace/studio/markets/data-access';
 import {
   BuildingBlocksFake,
@@ -44,16 +44,16 @@ describe(WidgetLibraryStore, () => {
     expect(buyBox && store.isOn(buyBox)).toBe(false);
   });
 
-  it('finds the form a widget brings, or that it has none', async () => {
+  it('finds what can be chosen about a widget, or that there is nothing', async () => {
     const { store } = await openLibrary();
-    TestBed.inject(BuildingBlocksFake).setWidgetSettings(GALLERY, Form);
+    TestBed.inject(BuildingBlocksFake).setWidgetSettings(GALLERY, SETTINGS);
 
-    const [form, none] = TestBed.runInInjectionContext(() => [
+    const [settings, none] = TestBed.runInInjectionContext(() => [
       store.settings(() => GALLERY),
       store.settings(() => 'purchase/bag/buy-box'),
     ]);
 
-    await expect.poll(form).toBe(Form);
+    await expect.poll(settings).toBe(SETTINGS);
     await expect.poll(none).toBe(null);
   });
 
@@ -65,7 +65,9 @@ describe(WidgetLibraryStore, () => {
     await expect.poll(() => store.widgets()).toBeDefined();
     return { store, draft };
   }
-
-  @Component({ template: '' })
-  class Form {}
 });
+
+const SETTINGS = widgetSettings(
+  () => ({ ratio: '1' }),
+  [{ name: 'ratio', label: 'Shape', type: 'text' }],
+);

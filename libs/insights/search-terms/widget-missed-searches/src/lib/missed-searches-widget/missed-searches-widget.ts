@@ -7,23 +7,17 @@ import { BreakdownTable } from '@marketplace/core/reporting/ui';
 import { metricFormat, rangeOf, toDay } from '@marketplace/core/reporting/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SearchTermsStore } from '@marketplace/insights/search-terms/data-access';
 import {
   MissedSearchesOptions,
   readMissedSearchesOptions,
 } from '../missed-searches-options';
-import { MissedSearchesSkeleton } from '../missed-searches-skeleton/missed-searches-skeleton';
 
 /** What people looked for and didn’t find, for ideas about what to offer. */
 @Component({
   selector: 'insights-missed-searches-widget',
-  imports: [
-    BreakdownTable,
-    EmptyState,
-    ErrorMessage,
-    MissedSearchesSkeleton,
-    TextPipe,
-  ],
+  imports: [BreakdownTable, EmptyState, ErrorMessage, LoadingState, TextPipe],
   template: `@if (parts.hasValue()) {
       @if (!entries().length) {
         <ds-empty-state
@@ -49,7 +43,7 @@ import { MissedSearchesSkeleton } from '../missed-searches-skeleton/missed-searc
         (retry)="parts.reload()"
       />
     } @else {
-      <insights-missed-searches-skeleton />
+      <ds-loading-state like="list" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

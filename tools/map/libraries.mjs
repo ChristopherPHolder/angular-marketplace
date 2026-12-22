@@ -271,7 +271,14 @@ export function planLibraries() {
     const { name, libraries: own, uses, components, interactions = [] } = entry;
     for (const library of own) {
       const imports = library === 'util' ? [] : [core(name, 'util')];
-      if (library === 'testing') imports.push(core(name, 'data-access'));
+      if (library === 'testing') {
+        imports.push(core(name, 'data-access'));
+        // A fake of something that talks to the backend answers in its place.
+        for (const used of uses) {
+          const { libraries: theirs } = find(map.core, used);
+          if (theirs.includes('testing')) imports.push(core(used, 'testing'));
+        }
+      }
       if (library === 'ui') {
         // Core ui asks for services through abstract classes in `util`.
         for (const used of uses) {
@@ -371,7 +378,9 @@ export function planLibraries() {
         core('api', 'util'),
         core('search', 'util'),
         core('media', 'util'),
-        ...(name === 'listing' ? [core('catalog', 'util')] : []),
+        ...(name === 'listing'
+          ? [core('catalog', 'util'), core('page-state', 'util')]
+          : []),
       ],
       contract: [at(name, 'model'), core('api', 'util')],
       'data-access': [
@@ -441,7 +450,9 @@ export function planLibraries() {
     ];
     add(connection, 'sources', 'source', [MADE_UP_WORLD, ...translating]);
     for (const provided of provides) {
-      const thing = provided.split('/')[1];
+      const [folder, thing] = provided.split('/');
+      const { uses = [] } =
+        (folder === 'entities' && find(map.entities, thing)) || {};
       add(`sources/${name}/${thing}`, 'sources', 'source', [
         connection,
         MADE_UP_WORLD,
@@ -449,6 +460,8 @@ export function planLibraries() {
         ...(provided.startsWith('entities/')
           ? [`${provided}/model`]
           : [`${provided}/util`]),
+        // A ticket is only sold at a price of its event.
+        ...uses.map((used) => `entities/${used}/model`),
         ...translating,
       ]);
     }
@@ -544,6 +557,7 @@ export function planLibraries() {
             core('seo', 'data-access'),
             core('errors', 'ui'),
             core('errors', 'util'),
+            core('page-state', 'util'),
             core('navigation', 'ui'),
             core('navigation', 'data-access'),
             core('permissions', 'util'),
@@ -622,6 +636,7 @@ export function planLibraries() {
             core('localization', 'ui'),
             core('localization', 'util'),
             core('widgets', 'util'),
+            core('page-state', 'util'),
             core('actions', 'util'),
             core('errors', 'ui'),
             core('navigation', 'ui'),
@@ -636,6 +651,10 @@ export function planLibraries() {
             core('configuration', 'util'),
             core('errors', 'util'),
             core('session', 'util'),
+            // They fill in a form that is elsewhere on the page.
+            ...((domain.core ?? []).includes('forms')
+              ? [core('forms', 'data-access')]
+              : []),
             // They ask the search engine, or read what is asked from the address.
             ...((domain.core ?? []).includes('search')
               ? [
@@ -665,7 +684,7 @@ export function planLibraries() {
             ...needs('ui', 'util'),
             ...shows('ui', 'data-access'),
           ],
-          [...designs, ...map.designs.extras],
+          designs,
         );
       }
       if (hasUi) {
@@ -687,6 +706,10 @@ export function planLibraries() {
                   core(name, 'util'),
                 ])
               : []),
+            // Forms that more than one page or widget of a domain shows.
+            ...((domain.core ?? []).includes('forms')
+              ? [core('forms', 'ui'), core('forms', 'util')]
+              : []),
             // Some blocks write a day their own way.
             ...(isBlocks ? [core('localization', 'util')] : []),
             ...needs('ui', 'util'),
@@ -705,6 +728,9 @@ export function planLibraries() {
         ...[...area.core, ...(domain.core ?? [])].map((name) =>
           core(name, 'data-access'),
         ),
+        ...((domain.core ?? []).includes('session')
+          ? [core('session', 'util')]
+          : []),
         ...(area.core.includes('reporting') ? [core('reporting', 'util')] : []),
         ...(sends('topic', 'from') || sends('topic', 'to')
           ? [core('notifications', 'util')]

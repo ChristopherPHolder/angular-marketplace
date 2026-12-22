@@ -1,5 +1,5 @@
 import { Preset } from '../market-definition';
-import { DETAILS, LANDING, RESULTS, section } from '../page-parts';
+import { CHECKOUT, DETAILS, LANDING, RESULTS, section } from '../page-parts';
 
 export const luxury: Preset = {
   name: 'luxury',
@@ -55,6 +55,12 @@ export const luxury: Preset = {
           related: [
             section('stack', ['discovery/recommendations/similar-listings']),
           ],
+        },
+      },
+      [CHECKOUT]: {
+        template: 'steps',
+        slots: {
+          main: [section('stack', ['account/addresses/address-picker'])],
         },
       },
     },

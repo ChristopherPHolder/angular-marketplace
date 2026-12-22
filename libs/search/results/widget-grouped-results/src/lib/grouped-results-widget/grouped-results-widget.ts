@@ -8,12 +8,12 @@ import {
 import { ListPages } from '@marketplace/core/tables/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
   GroupedResultsOptions,
   readGroupedResultsOptions,
 } from '../grouped-results-options';
-import { GroupedResultsSkeleton } from '../grouped-results-skeleton/grouped-results-skeleton';
 import { GroupedResultsView } from '../grouped-results-view/grouped-results-view';
 
 /**
@@ -25,9 +25,9 @@ import { GroupedResultsView } from '../grouped-results-view/grouped-results-view
   imports: [
     EmptyState,
     ErrorMessage,
-    GroupedResultsSkeleton,
     GroupedResultsView,
     ListPages,
+    LoadingState,
     TextPipe,
   ],
   providers: [provideSharedSearch()],
@@ -56,7 +56,7 @@ import { GroupedResultsView } from '../grouped-results-view/grouped-results-view
         (retry)="search.reload()"
       />
     } @else {
-      <search-grouped-results-skeleton />
+      <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

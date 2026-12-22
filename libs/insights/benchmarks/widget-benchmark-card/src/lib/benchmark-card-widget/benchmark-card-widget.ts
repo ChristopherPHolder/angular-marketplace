@@ -1,22 +1,23 @@
 import { Component, computed, inject } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { MetricTile } from '@marketplace/core/reporting/ui';
 import { metricFormat, rangeOf, toDay } from '@marketplace/core/reporting/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { BenchmarksStore } from '@marketplace/insights/benchmarks/data-access';
 import {
   BenchmarkCardOptions,
   readBenchmarkCardOptions,
 } from '../benchmark-card-options';
-import { BenchmarkCardSkeleton } from '../benchmark-card-skeleton/benchmark-card-skeleton';
 
 /**
  * A seller’s prices next to those of others like them. 100 is the usual price.
  */
 @Component({
   selector: 'insights-benchmark-card-widget',
-  imports: [BenchmarkCardSkeleton, ErrorMessage, MetricTile],
+  imports: [ErrorMessage, LoadingState, MetricTile, TextPipe],
   template: `@if (report.hasValue()) {
       <core-metric-tile
         [label]="options.title"
@@ -29,7 +30,7 @@ import { BenchmarkCardSkeleton } from '../benchmark-card-skeleton/benchmark-card
         (retry)="report.reload()"
       />
     } @else {
-      <insights-benchmark-card-skeleton />
+      <ds-loading-state like="chart" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

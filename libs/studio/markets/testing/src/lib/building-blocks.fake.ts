@@ -1,10 +1,12 @@
-import { Service, Type } from '@angular/core';
+import { Service } from '@angular/core';
 import {
   LayoutKind,
   OptionsDeclaration,
+  PageStart,
   defineOptions,
   wholeNumber,
 } from '@marketplace/core/layout/util';
+import { WidgetSettings } from '@marketplace/core/widgets/util';
 import {
   Blocks,
   BuildingBlocks,
@@ -115,18 +117,27 @@ export class BuildingBlocksFake extends BuildingBlocks {
     { value: 'es', label: 'Español' },
   ];
   private blocks = BLOCKS;
-  private readonly settings = new Map<string, Type<unknown>>();
+  private readonly starts = new Map<string, PageStart>();
+  private readonly settings = new Map<string, WidgetSettings>();
 
   setBlocks(changes: Partial<Blocks>): void {
     this.blocks = { ...this.blocks, ...changes };
   }
 
-  setWidgetSettings(widget: string, form: Type<unknown>): void {
-    this.settings.set(widget, form);
+  setWidgetSettings(widget: string, settings: WidgetSettings): void {
+    this.settings.set(widget, settings);
+  }
+
+  setPageStart(page: string, start: PageStart): void {
+    this.starts.set(page, start);
   }
 
   all(): Promise<Blocks> {
     return Promise.resolve(this.blocks);
+  }
+
+  pageStart(page: string): Promise<PageStart | undefined> {
+    return Promise.resolve(this.starts.get(page));
   }
 
   layoutOptions(
@@ -138,7 +149,7 @@ export class BuildingBlocksFake extends BuildingBlocks {
     );
   }
 
-  widgetSettings(name: string): Promise<Type<unknown> | undefined> {
+  widgetSettings(name: string): Promise<WidgetSettings | undefined> {
     return Promise.resolve(this.settings.get(name));
   }
 }

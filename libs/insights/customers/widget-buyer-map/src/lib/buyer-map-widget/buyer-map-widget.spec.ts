@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,14 +6,11 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   CustomersSeed,
   provideCustomersFakes,
 } from '@marketplace/insights/customers/testing';
-import { BuyerMapOptions } from '../buyer-map-options';
-import { BuyerMapSettings } from '../buyer-map-settings/buyer-map-settings';
 import { BuyerMapWidget } from '../buyer-map-widget/buyer-map-widget';
 
 const path = 'reports/buyers/by/country';
@@ -52,19 +48,6 @@ describe(BuyerMapWidget, () => {
       .toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountBuyerMap({
     seed = {},
     ...placed
@@ -81,16 +64,5 @@ describe(BuyerMapWidget, () => {
     api.onGet(path, answer);
     TestBed.createComponent(BuyerMapWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<BuyerMapOptions>) {
-    const optionsChange = vi.fn<(options: Partial<BuyerMapOptions>) => void>();
-    TestBed.createComponent(BuyerMapSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

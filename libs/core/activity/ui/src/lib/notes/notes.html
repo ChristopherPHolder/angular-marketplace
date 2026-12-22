@@ -1,0 +1,77 @@
+<form (submit)="write($event)">
+  <ds-form-field
+    [label]="'A note for your side' | text"
+    [help]="'Only people on your side can read it.' | text"
+  >
+    <textarea dsTextarea rows="2" [(value)]="draft"></textarea>
+  </ds-form-field>
+  @if (problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+  <button
+    dsButton
+    variant="secondary"
+    [disabled]="!draft().trim()"
+    [loading]="busy()"
+  >
+    {{ 'Keep the note' | text }}
+  </button>
+</form>
+@if (newestFirst().length) {
+  <ul>
+    @for (note of newestFirst(); track note.id) {
+      <li [attr.data-note]="note.id">
+        <p class="text">{{ note.text }}</p>
+        <p class="who">
+          {{ note.personName }} ·
+          <time [attr.datetime]="note.at">{{ note.at | date }}</time>
+        </p>
+        @if (asked() === note.id) {
+          <div
+            class="question"
+            role="group"
+            [attr.aria-label]="'Remove this note?' | text"
+          >
+            {{ 'Remove this note?' | text }}
+            <button
+              type="button"
+              dsButton
+              class="sure"
+              variant="danger"
+              size="small"
+              (click)="remove(note)"
+            >
+              {{ 'Remove' | text }}
+            </button>
+            <button
+              type="button"
+              dsButton
+              variant="ghost"
+              size="small"
+              (click)="keep(note.id)"
+            >
+              {{ 'Keep it' | text }}
+            </button>
+          </div>
+        } @else if (note.isMine) {
+          <button
+            type="button"
+            dsButton
+            class="remove"
+            variant="ghost"
+            size="small"
+            [disabled]="busy()"
+            [attr.aria-label]="
+              'Remove the note “{note}”' | text: { note: note.text }
+            "
+            (click)="ask(note.id)"
+          >
+            {{ 'Remove' | text }}
+          </button>
+        }
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="who">{{ 'No notes yet.' | text }}</p>
+}

@@ -28,5 +28,5 @@
     (retry)="listing.reload()"
   />
 } @else {
-  <listing-ownership-timeline-skeleton />
+  <ds-loading-state like="table" [label]="'Loading' | text" />
 }

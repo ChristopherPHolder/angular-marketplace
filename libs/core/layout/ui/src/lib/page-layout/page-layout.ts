@@ -22,12 +22,14 @@ import {
   LayoutSlots,
   ListingTypeLoader,
   Only,
+  PageStarts,
   SLOT_NAMES,
   fitSlots,
   onlyOf,
   planPage,
   readTemplate,
 } from '@marketplace/core/layout/util';
+import { PageState } from '@marketplace/core/page-state/util';
 import { PageContext, WidgetRegistry } from '@marketplace/core/widgets/util';
 import { LayoutOutlet } from '../layout-outlet/layout-outlet';
 import { LayoutPart } from '../layout-outlet/layout-part';
@@ -49,13 +51,16 @@ type FilledSlot = Pick<LayoutSlot, 'only' | 'isSingle'> & {
  * </core-page-layout>
  * ```
  *
- * The route loads what it needs with `pageLayout()`. A page the market didn't
- * arrange shows only what the code brings. It may bring something for several
+ * The route loads what it needs with `pageLayout()`, which can also say how the
+ * page is arranged until the market arranges it. Without either, it shows only
+ * what the code brings. It may bring something for several
  * slots: what a template has no slot for joins `main`, and `use="default"` makes
  * room for whatever the market chose instead.
  *
  * With `listingType`, what the catalog says about that kind of listing joins the
  * market's own sections.
+ *
+ * What its widgets share is theirs alone: every page has a `PageState` of its own.
  */
 @Component({
   selector: 'core-page-layout',
@@ -64,9 +69,11 @@ type FilledSlot = Pick<LayoutSlot, 'only' | 'isSingle'> & {
   styleUrl: './page-layout.css',
   // Its CSS also hides what a template or an arrangement put around a widget.
   encapsulation: ViewEncapsulation.None,
+  providers: [PageState],
 })
 export class PageLayout {
   private readonly market = inject(MarketStore);
+  private readonly starts = inject(PageStarts);
   private readonly layouts = inject(LayoutRegistry);
   private readonly widgets = inject(WidgetRegistry);
   private readonly listingTypes = inject(ListingTypeLoader);
@@ -78,11 +85,14 @@ export class PageLayout {
   /** The kind of listing it is about, once that is known. */
   readonly listingType = input<string>();
 
+  /** For the page itself. What it brings gets it with `readFromPage()`. */
+  readonly state = inject(PageState);
+
   private readonly fixed = contentChildren(Slot);
   private readonly parts = viewChildren<LayoutPart<FilledSlot>>(LayoutPart);
 
   private readonly arranged = computed(
-    () => this.market.configuration().pages[this.page()] ?? NOT_ARRANGED,
+    () => this.starts.arrangementOf(this.page()) ?? NOT_ARRANGED,
   );
 
   protected readonly template = computed(() => {
@@ -152,27 +162,33 @@ export class PageLayout {
           }))
           .filter(({ widgets }) => widgets.length)
           .map((section) => ({ ...section, only: onlyOf(section.widgets) }));
+        const mine = brought.filter(
+          (slot) =>
+            slot.name === name &&
+            (slot.use !== 'default' ||
+              sections.every(({ plan }) => plan.isOfTheListing)),
+        );
         return {
           name,
           sections,
-          fixed: brought.filter(
-            (slot) =>
-              slot.name === name &&
-              (slot.use !== 'default' ||
-                sections.every(({ plan }) => plan.isOfTheListing)),
-          ),
+          fixed: mine.filter(({ use }) => use !== 'last'),
+          last: mine.filter(({ use }) => use === 'last'),
         };
       })
-      .filter(({ fixed, sections }) => fixed.length || sections.length)
-      .map((slot) => ({
-        ...slot,
-        // What the code itself brings is there on every screen.
-        only: slot.fixed.length ? undefined : onlyOf(slot.sections),
-        isSingle:
-          slot.fixed.length +
-            slot.sections.flatMap(({ widgets }) => widgets).length ===
-          1,
-      }));
+      .filter(
+        ({ fixed, last, sections }) =>
+          fixed.length || last.length || sections.length,
+      )
+      .map((slot) => {
+        const own = slot.fixed.length + slot.last.length;
+        const widgets = slot.sections.flatMap((section) => section.widgets);
+        return {
+          ...slot,
+          // What the code itself brings is there on every screen.
+          only: own ? undefined : onlyOf(slot.sections),
+          isSingle: own + widgets.length === 1,
+        };
+      });
   });
 
   protected readonly inputs = computed(() => ({
@@ -193,6 +209,11 @@ export class PageLayout {
   );
 
   constructor() {
+    this.state.isAbout(() => {
+      const { market } = this.market.configuration();
+      const context = Object.entries(this.context()).sort();
+      return `${market}/${this.page()}?${new URLSearchParams(context)}`;
+    });
     // The server waits for it. The browser starts with what the server drew.
     resource({
       params: () => {

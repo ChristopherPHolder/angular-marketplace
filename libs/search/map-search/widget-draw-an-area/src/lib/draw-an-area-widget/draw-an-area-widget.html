@@ -36,5 +36,5 @@
     (retry)="listings.reload()"
   />
 } @else {
-  <search-draw-an-area-skeleton />
+  <ds-loading-state like="picture" [label]="'Loading' | text" />
 }

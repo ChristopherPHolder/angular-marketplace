@@ -40,5 +40,5 @@
     (retry)="listing.reload()"
   />
 } @else {
-  <listing-view360-skeleton />
+  <ds-loading-state like="picture" [label]="'Loading' | text" />
 }

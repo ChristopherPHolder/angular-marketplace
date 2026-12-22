@@ -1,15 +1,10 @@
-import {
-  Component,
-  inputBinding,
-  output,
-  outputBinding,
-  signal,
-  input,
-} from '@angular/core';
+import { inputBinding, outputBinding, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { WidgetPlacement } from '@marketplace/core/configuration/util';
+import { toOptions } from '@marketplace/core/forms/util';
+import { widgetSettings } from '@marketplace/core/widgets/util';
 import { PlacementForm } from './placement-form';
 
 const GALLERY = 'listing/details/gallery';
@@ -41,18 +36,20 @@ describe(PlacementForm, () => {
     expect(placement()).toEqual({ widget: GALLERY });
   });
 
-  it('shows the form the widget brings, and takes what it says', async () => {
+  it('asks what can be chosen about the widget, and keeps the answer', async () => {
     const placement = mountForm({
       widget: GALLERY,
       options: { ratio: '4 / 3' },
     });
 
+    const chosen = await screen.findByRole('radio', { name: '4 / 3' });
+    expect(chosen).toHaveProperty('checked', true);
+    await userEvent.click(screen.getByRole('radio', { name: '1' }));
     await userEvent.click(
-      await screen.findByRole('button', { name: 'Now 4 / 3' }),
+      screen.getByRole('button', { name: 'Use these settings' }),
     );
 
-    expect(placement().options).toEqual({ ratio: '1' });
-    await screen.findByRole('button', { name: 'Now 1' });
+    await expect.poll(() => placement().options).toEqual({ ratio: '1' });
   });
 
   function mountForm(start: WidgetPlacement) {
@@ -61,7 +58,7 @@ describe(PlacementForm, () => {
       bindings: [
         inputBinding('placement', placement),
         inputBinding('designs', () => ['thumbnails', 'full-bleed']),
-        inputBinding('settings', () => Settings),
+        inputBinding('settings', () => SETTINGS),
         outputBinding<WidgetPlacement>('changed', (changed) =>
           placement.set(changed),
         ),
@@ -69,14 +66,16 @@ describe(PlacementForm, () => {
     });
     return placement;
   }
-
-  @Component({
-    template: `<button (click)="optionsChange.emit({ ratio: '1' })">
-      Now {{ options()['ratio'] }}
-    </button>`,
-  })
-  class Settings {
-    readonly options = input<Record<string, unknown>>({});
-    readonly optionsChange = output<object>();
-  }
 });
+
+const SETTINGS = widgetSettings<{ ratio: string }>(
+  (options) => ({ ratio: '16 / 9', ...options }),
+  [
+    {
+      name: 'ratio',
+      label: 'Shape',
+      type: 'choice',
+      options: toOptions(['1', '4 / 3', '16 / 9']),
+    },
+  ],
+);

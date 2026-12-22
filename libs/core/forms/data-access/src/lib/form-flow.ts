@@ -3,6 +3,7 @@ import {
   FormFlow,
   FormFlowSettings,
   FormStep,
+  FormValues,
 } from '@marketplace/core/forms/util';
 import { FormDrafts } from './form-drafts';
 
@@ -19,7 +20,16 @@ export function injectFormFlow(
 ): FormFlow {
   const drafts = inject(FormDrafts);
   const flow = new FormFlow(steps, settings);
-  drafts.autosave(form, () => (flow.isDone() ? {} : flow.answers()));
+  drafts.autosave(form, () =>
+    flow.isDone() ? {} : withoutSecrets(steps, flow.answers()),
+  );
+  drafts.register(form, {
+    take: (values) => flow.keep(values),
+    asks: () =>
+      flow.isDone()
+        ? []
+        : (flow.current()?.schema.fields.map(({ name }) => name) ?? []),
+  });
   // Only this browser knows the draft, so it comes after what the server sent.
   if (!settings?.start) {
     afterNextRender(() => {
@@ -28,4 +38,18 @@ export function injectFormFlow(
     });
   }
   return flow;
+}
+
+/** A password never stays behind in the browser, not even for a moment. */
+function withoutSecrets(
+  steps: readonly FormStep[],
+  answers: FormValues,
+): FormValues {
+  const secrets = steps
+    .flatMap(({ schema }) => schema.fields)
+    .filter(({ type }) => type === 'password')
+    .map(({ name }) => name);
+  return Object.fromEntries(
+    Object.entries(answers).filter(([name]) => !secrets.includes(name)),
+  );
 }

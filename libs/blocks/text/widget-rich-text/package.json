@@ -6,12 +6,8 @@
     "@marketplace/blocks/parts/ui": "0.0.1",
     "@marketplace/core/editor/ui": "0.0.1",
     "@marketplace/core/editor/util": "0.0.1",
-    "@marketplace/core/forms/ui": "0.0.1",
-    "@marketplace/core/forms/util": "0.0.1",
-    "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/localization/util": "0.0.1",
-    "@marketplace/core/widgets/util": "0.0.1",
-    "@marketplace/design-system/skeleton": "0.0.1"
+    "@marketplace/core/widgets/util": "0.0.1"
   },
   "sideEffects": false,
   "private": true

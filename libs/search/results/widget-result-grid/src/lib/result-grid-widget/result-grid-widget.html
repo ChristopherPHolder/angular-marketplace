@@ -46,5 +46,5 @@
     (retry)="search.reload()"
   />
 } @else {
-  <search-result-grid-skeleton />
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
 }

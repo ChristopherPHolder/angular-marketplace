@@ -5,10 +5,13 @@ import {
   FieldProblem,
   FieldSchema,
   FieldType,
+  FormValues,
+  fieldOf,
 } from '@marketplace/core/forms/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { ChoiceList } from '../choice-list/choice-list';
 import { CustomFieldContext } from '../custom-field/custom-field';
+import { GroupControl } from '../group-control/group-control';
 import { RowsControl } from '../rows-control/rows-control';
 
 const INPUT_TYPES: Partial<Record<FieldType, string>> = {
@@ -25,7 +28,14 @@ const MOST_RADIOS = 5;
 /** One question: its label, the control that fits, help and what is wrong. */
 @Component({
   selector: 'core-schema-form-field',
-  imports: [ChoiceList, FormField, NgTemplateOutlet, RowsControl, TextPipe],
+  imports: [
+    ChoiceList,
+    FormField,
+    GroupControl,
+    NgTemplateOutlet,
+    RowsControl,
+    TextPipe,
+  ],
   templateUrl: './schema-form-field.html',
   styleUrls: ['./schema-form-field.scss', '../options.scss'],
 })
@@ -47,7 +57,7 @@ export class SchemaFormField {
   });
   /** Several controls share one question, so they need a group with a name. */
   protected readonly isGroup = computed(() =>
-    ['radios', 'choices', 'rows', 'custom'].includes(this.control()),
+    ['radios', 'choices', 'rows', 'group', 'custom'].includes(this.control()),
   );
   protected readonly problem = computed(() => {
     const { touched, errors } = this.state();
@@ -76,10 +86,21 @@ export class SchemaFormField {
     () => this.tree() as FieldTree<readonly string[]>,
   );
 
+  protected readonly groups = computed(
+    () => this.tree() as FieldTree<readonly FormValues[]>,
+  );
+
   private readonly answer = (value: unknown) => {
     this.state().value.set(value);
     this.state().markAsDirty();
   };
+
+  protected innerTree(
+    index: number,
+    { name }: FieldSchema,
+  ): FieldTree<unknown> {
+    return fieldOf(fieldOf(this.tree(), `${index}`), name);
+  }
 
   protected limit(limit: number | string | undefined): string | null {
     return typeof limit === 'string' ? limit : null;

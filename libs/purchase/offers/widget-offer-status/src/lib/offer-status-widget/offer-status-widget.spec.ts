@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { offerTitle } from '@marketplace/entities/offer/model';
 import {
@@ -14,8 +12,6 @@ import {
   OffersSeed,
   provideOffersFakes,
 } from '@marketplace/purchase/offers/testing';
-import { OfferStatusOptions } from '../offer-status-options';
-import { OfferStatusSettings } from '../offer-status-settings/offer-status-settings';
 import { OfferStatusWidget } from '../offer-status-widget/offer-status-widget';
 
 const offer = offerMother.build({
@@ -77,19 +73,6 @@ describe(OfferStatusWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountOfferStatus({
     seed = { offers: [offer] },
     refusal,
@@ -109,17 +92,5 @@ describe(OfferStatusWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(OfferStatusWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<OfferStatusOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<OfferStatusOptions>) => void>();
-    TestBed.createComponent(OfferStatusSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

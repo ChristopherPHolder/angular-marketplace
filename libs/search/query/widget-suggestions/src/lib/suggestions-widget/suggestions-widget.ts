@@ -6,6 +6,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { fromSearchParams } from '@marketplace/core/search/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   QueryStore,
   suggestionsFor,
@@ -14,7 +15,6 @@ import {
   SuggestionsOptions,
   readSuggestionsOptions,
 } from '../suggestions-options';
-import { SuggestionsSkeleton } from '../suggestions-skeleton/suggestions-skeleton';
 import { SuggestionsText } from '../suggestions-text/suggestions-text';
 import { SuggestionsWithImages } from '../suggestions-with-images/suggestions-with-images';
 
@@ -27,7 +27,7 @@ import { SuggestionsWithImages } from '../suggestions-with-images/suggestions-wi
   imports: [
     EmptyState,
     ErrorMessage,
-    SuggestionsSkeleton,
+    LoadingState,
     SuggestionsText,
     SuggestionsWithImages,
     TextPipe,

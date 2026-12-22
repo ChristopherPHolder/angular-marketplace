@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
@@ -13,8 +11,6 @@ import {
   LocationSeed,
   provideLocationFakes,
 } from '@marketplace/listing/location/testing';
-import { DistanceOptions } from '../distance-options';
-import { DistanceSettings } from '../distance-settings/distance-settings';
 import { DistanceWidget } from '../distance-widget/distance-widget';
 
 const listing = listingMother.build({
@@ -110,19 +106,6 @@ describe(DistanceWidget, () => {
       .toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountDistance({
     seed = { listings: [listing] },
     refusal,
@@ -142,16 +125,5 @@ describe(DistanceWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(DistanceWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<DistanceOptions>) {
-    const optionsChange = vi.fn<(options: Partial<DistanceOptions>) => void>();
-    TestBed.createComponent(DistanceSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

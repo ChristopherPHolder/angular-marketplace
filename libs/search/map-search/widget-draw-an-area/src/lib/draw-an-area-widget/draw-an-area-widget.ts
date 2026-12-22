@@ -4,13 +4,13 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { PlaceMap } from '@marketplace/core/maps/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { MapSearchStore } from '@marketplace/search/map-search/data-access';
 import {
   DrawAnAreaOptions,
   readDrawAnAreaOptions,
 } from '../draw-an-area-options';
 import { DrawAnAreaPoint } from '../draw-an-area-point';
-import { DrawAnAreaSkeleton } from '../draw-an-area-skeleton/draw-an-area-skeleton';
 
 /**
  * What there is on a map, with the way to one where people draw their own
@@ -18,7 +18,7 @@ import { DrawAnAreaSkeleton } from '../draw-an-area-skeleton/draw-an-area-skelet
  */
 @Component({
   selector: 'search-draw-an-area-widget',
-  imports: [DrawAnAreaSkeleton, EmptyState, ErrorMessage, PlaceMap, TextPipe],
+  imports: [EmptyState, ErrorMessage, LoadingState, PlaceMap, TextPipe],
   templateUrl: './draw-an-area-widget.html',
   styles: `
     :host {

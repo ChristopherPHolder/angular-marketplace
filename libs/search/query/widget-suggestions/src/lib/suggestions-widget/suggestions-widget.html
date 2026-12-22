@@ -29,5 +29,5 @@
     (retry)="categories.reload()"
   />
 } @else {
-  <search-suggestions-skeleton />
+  <ds-loading-state [label]="'Loading' | text" />
 }

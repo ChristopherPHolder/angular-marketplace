@@ -1,0 +1,55 @@
+<core-page-layout page="orders/history/buy-again">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Buy again"
+      intro="Everything you bought before, at today’s price."
+    />
+    @if (orders.hasValue()) {
+      <ds-search-field
+        [label]="'Search in what you bought' | text"
+        [placeholder]="'Search in what you bought' | text"
+        [clearLabel]="'Clear' | text"
+        [(value)]="words"
+      />
+      <div class="items">
+        @for (item of items(); track item.listingId) {
+          <orders-buy-again-item
+            [item]="item"
+            [listing]="byId().get(item.listingId)"
+            [chosen]="chosen().includes(item.listingId)"
+            (chosenChange)="toggle(item.listingId)"
+            (quantityChange)="setQuantity(item.listingId, $event)"
+          />
+        } @empty {
+          <core-list-empty
+            icon="package"
+            heading="You haven’t bought anything yet"
+            hint="What you buy shows up here, so you find it again."
+            [isNarrowed]="!!words()"
+            (cleared)="words.set('')"
+          />
+        }
+      </div>
+      @if (chosen().length) {
+        <div class="bar" role="status">
+          <span
+            >{{ '{count} chosen' | text: { count: chosen().length } }}
+            @if (sum(); as total) {
+              · <strong>{{ total | money }}</strong>
+            }
+          </span>
+          <button dsButton type="button" (click)="addChosen()">
+            {{ 'Put them in the bag' | text }}
+          </button>
+        </div>
+      }
+    } @else if (orders.error()) {
+      <core-error-message
+        message="We couldn’t load the orders"
+        (retry)="orders.reload()"
+      />
+    } @else {
+      <ds-loading-state like="list" [label]="'Loading' | text" [count]="6" />
+    }
+  </ng-template>
+</core-page-layout>

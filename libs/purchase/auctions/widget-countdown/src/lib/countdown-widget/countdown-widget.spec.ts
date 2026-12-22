@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
@@ -13,8 +11,6 @@ import {
   AuctionsSeed,
   provideAuctionsFakes,
 } from '@marketplace/purchase/auctions/testing';
-import { CountdownOptions } from '../countdown-options';
-import { CountdownSettings } from '../countdown-settings/countdown-settings';
 import { CountdownWidget } from '../countdown-widget/countdown-widget';
 
 const listing = listingMother.build({
@@ -84,19 +80,6 @@ describe(CountdownWidget, () => {
       .toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountCountdown({
     seed = { listings: [listing] },
     refusal,
@@ -116,16 +99,5 @@ describe(CountdownWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(CountdownWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<CountdownOptions>) {
-    const optionsChange = vi.fn<(options: Partial<CountdownOptions>) => void>();
-    TestBed.createComponent(CountdownSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

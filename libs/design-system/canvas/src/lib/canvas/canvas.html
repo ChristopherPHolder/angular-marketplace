@@ -1,0 +1,61 @@
+<div
+  class="surface"
+  role="group"
+  tabindex="0"
+  [attr.aria-label]="label()"
+  [attr.aria-describedby]="help() ? helpId : null"
+  (wheel)="roll($event)"
+  (pointerdown)="press($event)"
+  (pointermove)="drag($event)"
+  (pointerup)="release($event)"
+  (pointercancel)="release($event)"
+  (keydown)="type($event)"
+>
+  @if (gap(); as gap) {
+    <div
+      class="grid"
+      [style.background-size]="gap + 'px ' + gap + 'px'"
+      [style.background-position]="view().x + 'px ' + view().y + 'px'"
+    ></div>
+  }
+  <div
+    class="content"
+    [style.width.px]="width()"
+    [style.height.px]="height()"
+    [style.transform]="transform()"
+  >
+    <ng-content />
+  </div>
+  @for (mark of marks(); track $index) {
+    <div
+      class="mark"
+      [class.focused]="mark.isFocused"
+      [style.left.px]="mark.left"
+      [style.top.px]="mark.top"
+      [style.width.px]="mark.width"
+      [style.height.px]="mark.height"
+    ></div>
+  }
+</div>
+<div class="controls">
+  <button
+    type="button"
+    [attr.aria-label]="labels().zoomOut"
+    (click)="zoomBy(1 / closer)"
+  >
+    <ds-icon name="zoom-out" />
+  </button>
+  <button
+    type="button"
+    [attr.aria-label]="labels().zoomIn"
+    (click)="zoomBy(closer)"
+  >
+    <ds-icon name="zoom-in" />
+  </button>
+  <button type="button" [attr.aria-label]="labels().fit" (click)="fit()">
+    <ds-icon name="expand" />
+  </button>
+</div>
+@if (help()) {
+  <p hidden [id]="helpId">{{ help() }}</p>
+}

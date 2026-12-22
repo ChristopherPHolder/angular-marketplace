@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
@@ -7,15 +6,12 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { createMetricReport } from '@marketplace/core/reporting/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   TrafficSeed,
   provideTrafficFakes,
 } from '@marketplace/insights/traffic/testing';
-import { ViewsChartOptions } from '../views-chart-options';
-import { ViewsChartSettings } from '../views-chart-settings/views-chart-settings';
 import { ViewsChartWidget } from '../views-chart-widget/views-chart-widget';
 
 const path = 'reports/views';
@@ -56,19 +52,6 @@ describe(ViewsChartWidget, () => {
       .toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountViewsChart({
     seed = {},
     ...placed
@@ -85,17 +68,5 @@ describe(ViewsChartWidget, () => {
     api.onGet(path, answer);
     TestBed.createComponent(ViewsChartWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<ViewsChartOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<ViewsChartOptions>) => void>();
-    TestBed.createComponent(ViewsChartSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

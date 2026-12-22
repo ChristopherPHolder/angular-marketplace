@@ -4,6 +4,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Metric } from '@marketplace/entities/metric/model';
 import { SummaryStore } from '@marketplace/insights/summary/data-access';
 import {
@@ -11,7 +12,6 @@ import {
   readPerformanceScoreOptions,
 } from '../performance-score-options';
 import { PerformanceScorePart } from '../performance-score-part';
-import { PerformanceScoreSkeleton } from '../performance-score-skeleton/performance-score-skeleton';
 
 /** How much of the goal is reached, in percent. Some numbers are better when they are low. */
 const reached = ({ value, target = 0, goodWhen }: Metric) =>
@@ -26,13 +26,7 @@ const reached = ({ value, target = 0, goodWhen }: Metric) =>
 /** How well a seller does what they set out to do, in one number. */
 @Component({
   selector: 'insights-performance-score-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    PerformanceScoreSkeleton,
-    Score,
-    TextPipe,
-  ],
+  imports: [EmptyState, ErrorMessage, LoadingState, Score, TextPipe],
   template: `@if (metrics.hasValue()) {
       @if (!parts().length) {
         <ds-empty-state
@@ -59,7 +53,7 @@ const reached = ({ value, target = 0, goodWhen }: Metric) =>
         (retry)="metrics.reload()"
       />
     } @else {
-      <insights-performance-score-skeleton />
+      <ds-loading-state like="row" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

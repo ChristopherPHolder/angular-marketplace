@@ -1,0 +1,98 @@
+import { AttributeValues, rowsIn } from '@marketplace/core/catalog/util';
+import type { Money } from '@marketplace/toolkit/money';
+import type { Listing } from './listing';
+import type { ChosenVariant } from './listing-choice';
+
+/** One version somebody can buy. */
+export interface ListingVariant {
+  readonly id: string;
+  readonly options: ChosenVariant;
+  readonly left: number;
+  readonly isAvailable: boolean;
+  /** Which of the listing's pictures shows it, from 0. */
+  readonly image?: number;
+  /** When it isn't the price of the listing. */
+  readonly price?: Money;
+  /** By value: the colour to show for it, when it has one. */
+  readonly colors: Readonly<Record<string, string>>;
+}
+
+const COLOR = /\s*(#[\da-f]{6})$/i;
+
+/**
+ * The sizes, colours and versions of a listing. Each is one text in its
+ * attributes: `Colour=Moss #6b7d4f; Size=M | 4 | 1 | 89`, which is what it is,
+ * how many are left, its picture and its price. The last two can be missing.
+ */
+export function listingVariants({
+  attributes,
+  price,
+}: {
+  readonly attributes: AttributeValues;
+  readonly price: Money;
+}): readonly ListingVariant[] {
+  return rowsIn(attributes['variants']).map(
+    ([told = '', left = '0', picture = '', amount = '']) => {
+      const pairs = told
+        .split(';')
+        .map((pair) => pair.split('=').map((part) => part.trim()));
+      const nameOf = (value = '') => value.replace(COLOR, '');
+      const options = Object.fromEntries(
+        pairs.map(([name, value]) => [name, nameOf(value)]),
+      );
+      return {
+        id: Object.values(options).join('-').toLowerCase().replaceAll(' ', '-'),
+        options,
+        left: Number(left),
+        isAvailable: Number(left) > 0,
+        ...(picture && { image: Number(picture) - 1 }),
+        ...(amount && { price: { ...price, amount: Number(amount) } }),
+        colors: Object.fromEntries(
+          pairs.flatMap(([, value = '']) => {
+            const color = COLOR.exec(value)?.[1];
+            return color ? [[nameOf(value), color]] : [];
+          }),
+        ),
+      };
+    },
+  );
+}
+
+/**
+ * The version somebody gets: what they chose, completed where they left
+ * something open, or the first one that can be bought. Every widget asks this,
+ * so all of them show the same one before anybody chose.
+ */
+export function chosenVariant(
+  listing: Listing | undefined,
+  chosen: ChosenVariant = {},
+): ListingVariant | undefined {
+  const variants = listing ? listingVariants(listing) : [];
+  const wanted = Object.entries(chosen);
+  const fits = ({ options }: ListingVariant) =>
+    wanted.every(([name, value]) => options[name] === value);
+  const isLeft = ({ isAvailable }: ListingVariant) => isAvailable;
+  return (
+    variants.find((variant) => fits(variant) && isLeft(variant)) ??
+    variants.find(fits) ??
+    variants.find(isLeft)
+  );
+}
+
+/** The listing as that version: its price, how many are left and its picture first. */
+export function asVariant(
+  listing: Listing,
+  variant: ListingVariant | undefined,
+): Listing {
+  if (!variant) return listing;
+  const { price = listing.price, left, image = 0 } = variant;
+  const picture = listing.pictures[image];
+  return {
+    ...listing,
+    price,
+    quantity: left,
+    pictures: picture
+      ? [picture, ...listing.pictures.filter((one) => one !== picture)]
+      : listing.pictures,
+  };
+}

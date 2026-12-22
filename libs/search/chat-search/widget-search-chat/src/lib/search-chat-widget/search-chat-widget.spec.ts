@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -14,8 +13,6 @@ import {
   ChatSearchSeed,
   provideChatSearchFakes,
 } from '@marketplace/search/chat-search/testing';
-import { SearchChatOptions } from '../search-chat-options';
-import { SearchChatSettings } from '../search-chat-settings/search-chat-settings';
 import { SearchChatWidget } from '../search-chat-widget/search-chat-widget';
 
 describe(SearchChatWidget, () => {
@@ -50,19 +47,6 @@ describe(SearchChatWidget, () => {
     ).toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountSearchChat({
     seed = {},
     ...placed
@@ -81,17 +65,5 @@ describe(SearchChatWidget, () => {
       status: 'sent',
     });
     TestBed.createComponent(SearchChatWidget);
-  }
-
-  function mountSettings(options: Partial<SearchChatOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<SearchChatOptions>) => void>();
-    TestBed.createComponent(SearchChatSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

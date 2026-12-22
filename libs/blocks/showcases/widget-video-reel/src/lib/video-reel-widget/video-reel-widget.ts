@@ -4,9 +4,9 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { VideoReelHorizontal } from '../video-reel-horizontal/video-reel-horizontal';
 import { VideoReelOptions, readVideoReelOptions } from '../video-reel-options';
-import { VideoReelSkeleton } from '../video-reel-skeleton/video-reel-skeleton';
 import { VideoReelVertical } from '../video-reel-vertical/video-reel-vertical';
 
 /** Short videos of things for sale. */
@@ -15,9 +15,9 @@ import { VideoReelVertical } from '../video-reel-vertical/video-reel-vertical';
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
     VideoReelHorizontal,
-    VideoReelSkeleton,
     VideoReelVertical,
   ],
   template: `@if (listings.hasValue()) {
@@ -48,7 +48,7 @@ import { VideoReelVertical } from '../video-reel-vertical/video-reel-vertical';
         (retry)="listings.reload()"
       />
     } @else {
-      <blocks-video-reel-skeleton />
+      <ds-loading-state like="picture" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

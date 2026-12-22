@@ -1,5 +1,12 @@
 import { Preset } from '../market-definition';
-import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
+import {
+  CHECKOUT,
+  DETAILS,
+  LANDING,
+  RESULTS,
+  labelled,
+  section,
+} from '../page-parts';
 
 export const tradeCounter: Preset = {
   name: 'trade counter',
@@ -63,6 +70,12 @@ export const tradeCounter: Preset = {
           related: [
             section('stack', ['discovery/recommendations/bought-together']),
           ],
+        },
+      },
+      [CHECKOUT]: {
+        template: 'accordion',
+        slots: {
+          main: [section('stack', ['account/addresses/address-picker'])],
         },
       },
     },

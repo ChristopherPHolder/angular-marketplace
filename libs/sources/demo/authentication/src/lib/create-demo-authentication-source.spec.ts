@@ -47,6 +47,70 @@ describe(createDemoAuthenticationSource, () => {
     expect(await source.confirm('demo:1', '')).toBe(false);
     expect(await source.confirm('demo:999', 'demo')).toBe(false);
   });
+
+  it('opens an account once the address is proven', async () => {
+    const source = setup();
+    const mail = 'rune.hale@mail.invalid';
+    const account = { name: 'Rune Hale', email: mail, password: 'long enough' };
+    await source.accounts.register(account);
+    const code = await source.accounts.sendCode(mail);
+
+    expect(await source.signIn(account)).toBeUndefined();
+    expect(await source.accounts.redeemCode(mail, 'wrong!')).toBeUndefined();
+    const opened = await source.accounts.redeemCode(mail, code);
+
+    expect(opened).toMatchObject({ name: 'Rune Hale', role: 'buyer' });
+    expect(await source.signIn(account)).toEqual(opened);
+    expect(await source.accounts.redeemCode(mail, code)).toBeUndefined();
+  });
+
+  it('answers an address nobody has like any other, and opens nothing', async () => {
+    const { accounts } = setup();
+
+    const code = await accounts.sendCode('nobody@mail.invalid');
+
+    expect(code).toMatch(/^\d{6}$/);
+    expect(
+      await accounts.redeemCode('nobody@mail.invalid', code),
+    ).toBeUndefined();
+  });
+
+  it('forgets a code after ten minutes', async () => {
+    const clock = fixedClock();
+    const { accounts } = setup(clock.now);
+    const mail = 'ada.field@mail.invalid';
+    const code = await accounts.sendCode(mail);
+
+    clock.advance({ minutes: 11 });
+
+    expect(await accounts.redeemCode(mail, code)).toBeUndefined();
+  });
+
+  it('takes only the new password once somebody chose one', async () => {
+    const source = setup();
+    const email = 'ada.field@mail.invalid';
+
+    await source.accounts.changePassword('demo:1', 'blue kettle song');
+
+    expect(await source.signIn({ email, password: 'demo' })).toBeUndefined();
+    expect(await source.confirm('demo:1', 'blue kettle song')).toBe(true);
+  });
+
+  it('lets the seller act for two shops, and for themselves', async () => {
+    const { companies } = setup();
+
+    const [own, other] = await companies.list('demo:2');
+    const helping = await companies.actFor('demo:2', other.id);
+    const privately = await companies.actFor('demo:2', undefined);
+
+    expect(own).toMatchObject({ name: 'Harbour Supply', role: 'Owner' });
+    expect(helping?.sellerId).toBe(other.id);
+    expect(helping?.permissions).toContain('selling.sales.view');
+    expect(helping?.permissions).not.toContain('selling.sales.manage');
+    expect(privately).toMatchObject({ name: 'Milo Brandt', permissions: [] });
+    expect(privately).not.toHaveProperty('sellerId');
+    expect(await companies.actFor('demo:1', own.id)).toBeUndefined();
+  });
 });
 
 describe('the people of the demo', () => {
@@ -61,10 +125,7 @@ describe('the people of the demo', () => {
   });
 });
 
-function setup() {
+function setup(now = fixedClock().now) {
   const harbour = mergeConfiguration({ market: 'harbour' });
-  return createDemoAuthenticationSource(
-    harbour,
-    createDemoConnection({ now: fixedClock().now }),
-  );
+  return createDemoAuthenticationSource(harbour, createDemoConnection({ now }));
 }

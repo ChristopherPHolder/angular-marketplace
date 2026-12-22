@@ -17,7 +17,7 @@ describe('settingsRoutes', () => {
   it('starts a list with its first rows, until somebody changes it', async () => {
     const ben = await (await createTestServer()).signedIn('ben');
     const rules =
-      '/api/markets/sneakers/settings/account/security/connected-apps';
+      '/api/markets/sneakers/settings/purchase/payments/payment-methods';
     const { rows } = (await ben.get(rules)).json();
     expect(rows.length).toBeGreaterThan(0);
 
@@ -55,7 +55,7 @@ describe('settingsRoutes', () => {
   it('gives everybody settings of their own on pages for everybody', async () => {
     const server = await createTestServer();
     const mine =
-      '/api/markets/sneakers/settings/account/preferences/accessibility';
+      '/api/markets/sneakers/settings/account/preferences/reading-and-display';
     const [ben, ada] = [
       await server.signedIn('ben'),
       await server.signedIn('ada'),

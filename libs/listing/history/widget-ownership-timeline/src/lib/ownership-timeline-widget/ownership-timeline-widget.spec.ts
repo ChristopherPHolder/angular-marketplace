@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
@@ -13,8 +11,6 @@ import {
   HistorySeed,
   provideHistoryFakes,
 } from '@marketplace/listing/history/testing';
-import { OwnershipTimelineOptions } from '../ownership-timeline-options';
-import { OwnershipTimelineSettings } from '../ownership-timeline-settings/ownership-timeline-settings';
 import { OwnershipTimelineWidget } from '../ownership-timeline-widget/ownership-timeline-widget';
 
 const listing = listingMother.build({
@@ -100,19 +96,6 @@ describe(OwnershipTimelineWidget, () => {
     },
   );
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountOwnershipTimeline({
     seed = { listings: [listing] },
     refusal,
@@ -132,17 +115,5 @@ describe(OwnershipTimelineWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(OwnershipTimelineWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<OwnershipTimelineOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<OwnershipTimelineOptions>) => void>();
-    TestBed.createComponent(OwnershipTimelineSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

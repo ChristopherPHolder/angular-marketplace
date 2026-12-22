@@ -22,7 +22,7 @@ flowchart TB
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ company ~~~ platform
   end
   entities["<b>Entities</b><br/>listing, order, user, seller and 73 more"]
-  core["<b>Core</b><br/>configuration, widgets, notifications and 31 more"]
+  core["<b>Core</b><br/>configuration, widgets, notifications and 33 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
   app --> areas --> entities --> core --> base
@@ -37,67 +37,67 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 | Piece                                                       | Part of              | Domains |   Pages | Widgets | Libraries | Components |
 | ----------------------------------------------------------- | -------------------- | ------: | ------: | ------: | --------: | ---------: |
-| [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      20 |        76 |        227 |
-| [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        226 |
-| [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        254 |
-| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        90 |        269 |
-| [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        76 |        221 |
-| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        323 |
-| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        91 |        253 |
-| [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |        128 |
-| [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        34 |         86 |
-| [`services`](#services)                                     | For everyone         |       7 |      17 |       8 |        60 |        172 |
-| [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |        298 |
-| [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        176 |
-| [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |        124 |
-| [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      55 |        85 |        194 |
-| [`product`](#product)                                       | For everyone         |      25 |      31 |      90 |       216 |        605 |
-| [`warehouse`](#warehouse)                                   | Running the company  |      10 |      22 |       9 |        71 |        222 |
-| [`fleet`](#fleet)                                           | Running the company  |      10 |      22 |       8 |        70 |        220 |
-| [`stores`](#stores)                                         | Running the company  |      10 |      21 |       8 |        69 |        212 |
-| [`purchasing`](#purchasing)                                 | Running the company  |      10 |      22 |       9 |        71 |        224 |
-| [`product-data`](#product-data)                             | Running the company  |      10 |      21 |       7 |        68 |        210 |
-| [`customers`](#customers)                                   | Running the company  |      10 |      22 |       7 |        69 |        218 |
-| [`finance`](#finance)                                       | Running the company  |      10 |      21 |      10 |        71 |        220 |
-| [`business`](#business)                                     | Buying               |       9 |      17 |       8 |        61 |        179 |
-| [`compliance`](#compliance)                                 | Running the company  |      10 |      24 |       8 |        72 |        238 |
-| [`staff`](#staff)                                           | Running the company  |      10 |      22 |       8 |        70 |        222 |
-| [`repairs`](#repairs)                                       | Running the company  |      10 |      20 |       8 |        68 |        204 |
-| [`saleroom`](#saleroom)                                     | Running the company  |      10 |      23 |       8 |        71 |        227 |
-| [`content`](#content)                                       | Running the company  |      14 |      35 |       7 |        98 |        327 |
-| [`marketing`](#marketing)                                   | Running the company  |      14 |      40 |      11 |       107 |        378 |
-| [`company-site`](#company-site)                             | For everyone         |      14 |      35 |      10 |       101 |        334 |
-| [`developers`](#developers)                                 | Running the platform |      12 |      27 |       6 |        81 |        261 |
-| [`automation`](#automation)                                 | Running the company  |      10 |      23 |       5 |        68 |        220 |
-| [`learning`](#learning)                                     | For everyone         |      10 |      21 |       6 |        67 |        207 |
-| [`documents`](#documents)                                   | Running the company  |      10 |      24 |       3 |        67 |        218 |
-| [`live`](#live)                                             | For everyone         |      10 |      18 |       5 |        63 |        179 |
-| [`venues`](#venues)                                         | Running the company  |      14 |      32 |       4 |        92 |        293 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      48 |      17 |       149 |        481 |
-| [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        72 |        188 |
-| [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        90 |        278 |
-| [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        40 |        115 |
+| [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      20 |        76 |        187 |
+| [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        170 |
+| [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        194 |
+| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        90 |        225 |
+| [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        77 |        197 |
+| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        287 |
+| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        91 |        219 |
+| [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |        120 |
+| [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        34 |         74 |
+| [`services`](#services)                                     | For everyone         |       8 |      19 |       9 |        67 |        180 |
+| [`account`](#account)                                       | For everyone         |      10 |      24 |       9 |        73 |        212 |
+| [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        152 |
+| [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |        114 |
+| [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      55 |        85 |         84 |
+| [`product`](#product)                                       | For everyone         |      25 |      31 |      90 |       216 |        425 |
+| [`warehouse`](#warehouse)                                   | Running the company  |      10 |      22 |       9 |        71 |        204 |
+| [`fleet`](#fleet)                                           | Running the company  |      10 |      22 |       8 |        70 |        204 |
+| [`stores`](#stores)                                         | Running the company  |      10 |      21 |       8 |        69 |        196 |
+| [`purchasing`](#purchasing)                                 | Running the company  |      10 |      22 |       9 |        71 |        206 |
+| [`product-data`](#product-data)                             | Running the company  |      10 |      21 |       7 |        68 |        196 |
+| [`customers`](#customers)                                   | Running the company  |      10 |      22 |       7 |        69 |        204 |
+| [`finance`](#finance)                                       | Running the company  |      10 |      21 |      10 |        71 |        200 |
+| [`business`](#business)                                     | Buying               |       9 |      17 |       8 |        61 |        163 |
+| [`compliance`](#compliance)                                 | Running the company  |      10 |      24 |       8 |        72 |        222 |
+| [`staff`](#staff)                                           | Running the company  |      10 |      22 |       8 |        70 |        206 |
+| [`repairs`](#repairs)                                       | Running the company  |      10 |      20 |       8 |        68 |        188 |
+| [`saleroom`](#saleroom)                                     | Running the company  |      10 |      23 |       8 |        71 |        211 |
+| [`content`](#content)                                       | Running the company  |      14 |      35 |       7 |        98 |        313 |
+| [`marketing`](#marketing)                                   | Running the company  |      14 |      40 |      11 |       107 |        356 |
+| [`company-site`](#company-site)                             | For everyone         |      14 |      35 |      10 |       101 |        314 |
+| [`developers`](#developers)                                 | Running the platform |      12 |      27 |       6 |        81 |        249 |
+| [`automation`](#automation)                                 | Running the company  |      10 |      23 |       5 |        68 |        210 |
+| [`learning`](#learning)                                     | For everyone         |      10 |      21 |       6 |        67 |        195 |
+| [`documents`](#documents)                                   | Running the company  |      10 |      24 |       3 |        67 |        212 |
+| [`live`](#live)                                             | For everyone         |      10 |      18 |       5 |        63 |        169 |
+| [`venues`](#venues)                                         | Running the company  |      14 |      32 |       4 |        92 |        285 |
+| [`studio`](#studio)                                         | Running a market     |      21 |      48 |      17 |       149 |        447 |
+| [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        72 |        164 |
+| [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        90 |        264 |
+| [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        40 |        103 |
 | [Entities](connections.md#entities)                         |                      |      77 |         |         |       383 |        306 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       138 |            |
-| [Core](core.md)                                             |                      |      34 |         |         |       113 |        107 |
+| [Core](core.md)                                             |                      |      36 |         |         |       118 |        110 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
-| Design system                                               |                      |         |         |         |        82 |        246 |
+| Design system                                               |                      |         |         |         |        83 |        249 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **613** | **874** | **539** | **3,998** | **10,666** |
+| **Total**                                                   |                      | **615** | **870** | **534** | **3,996** |  **9,562** |
 
-These libraries import each other 43,297 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 44,683 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       874 | A page, opened by a route                                  |
-| `widget`      |       539 | A self-contained piece that a layout can place on any page |
-| `ui`          |       724 | Presentational components                                  |
-| `data-access` |       549 | State and API calls                                        |
-| `testing`     |       541 | Fakes and sample data for the tests of other libraries     |
+| `feature`     |       870 | A page, opened by a route                                  |
+| `widget`      |       534 | A self-contained piece that a layout can place on any page |
+| `ui`          |       726 | Presentational components                                  |
+| `data-access` |       550 | State and API calls                                        |
+| `testing`     |       542 | Fakes and sample data for the tests of other libraries     |
 | `shell`       |       420 | A domain's routes                                          |
-| `util`        |       131 | Types and plain functions                                  |
+| `util`        |       134 | Types and plain functions                                  |
 | `source`      |       138 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        82 | What the app needs from a source, as an interface          |
 
@@ -519,8 +519,11 @@ Finance, insure, inspect and move it.
 ```mermaid
 flowchart LR
   services(["<b>services</b>"])
+  services --- services_overview["<b>overview</b>"]
+  services_overview --- services_overview_pages["my services<br/>service offer"]:::pages
+  services_overview_pages --- services_overview_widgets["open service offers"]:::widgets
   services --- services_finance["<b>finance</b>"]
-  services_finance --- services_finance_pages["finance calculator<br/>finance application<br/>my finance"]:::pages
+  services_finance --- services_finance_pages["finance calculator<br/>finance application<br/>my loan"]:::pages
   services_finance_pages --- services_finance_widgets["monthly cost<br/>affordable price"]:::widgets
   services --- services_insurance["<b>insurance</b>"]
   services_insurance --- services_insurance_pages["insurance quote<br/>my policies"]:::pages
@@ -555,31 +558,26 @@ flowchart LR
   account(["<b>account</b>"])
   account --- account_access["<b>access</b>"]
   account_access --- account_access_pages["sign in<br/>register<br/>reset password<br/>sign in with a code<br/>confirm it's you<br/>choose a company"]:::pages
-  account_access_pages --- account_access_widgets["account menu<br/>sign in prompt"]:::widgets
+  account_access_pages --- account_access_widgets["sign in prompt"]:::widgets
   account --- account_profile["<b>profile</b>"]
-  account_profile --- account_profile_pages["profile<br/>public profile"]:::pages
+  account_profile --- account_profile_pages["profile"]:::pages
   account_profile_pages --- account_profile_widgets["profile completeness"]:::widgets
   account --- account_addresses["<b>addresses</b>"]
   account_addresses --- account_addresses_pages["addresses"]:::pages
-  account_addresses_pages --- account_addresses_widgets["address picker<br/>address form"]:::widgets
+  account_addresses_pages --- account_addresses_widgets["address picker"]:::widgets
   account --- account_security["<b>security</b>"]
-  account_security --- account_security_pages["password<br/>two-step sign-in<br/>sessions<br/>passkeys<br/>connected apps"]:::pages
+  account_security --- account_security_pages["password<br/>two-step sign-in<br/>sessions"]:::pages
   account_security_pages --- account_security_widgets["security check"]:::widgets
   account --- account_privacy["<b>privacy</b>"]
   account_privacy --- account_privacy_pages["data and consent<br/>download my data<br/>delete account"]:::pages
   account_privacy_pages --- account_privacy_widgets["consent banner"]:::widgets
   account --- account_preferences["<b>preferences</b>"]
-  account_preferences --- account_preferences_pages["notification settings<br/>language and currency<br/>accessibility"]:::pages
-  account_preferences_pages --- account_preferences_widgets["language picker<br/>currency picker"]:::widgets
+  account_preferences --- account_preferences_pages["notification settings<br/>reading and display"]:::pages
   account --- account_loyalty["<b>loyalty</b>"]
-  account_loyalty --- account_loyalty_pages["membership<br/>rewards<br/>points history"]:::pages
+  account_loyalty --- account_loyalty_pages["membership<br/>rewards"]:::pages
   account_loyalty_pages --- account_loyalty_widgets["points balance<br/>reward offer"]:::widgets
   account --- account_verification["<b>verification</b>"]
   account_verification --- account_verification_pages["identity check<br/>business check"]:::pages
-  account_verification_pages --- account_verification_widgets["verified badge"]:::widgets
-  account --- account_activity["<b>activity</b>"]
-  account_activity --- account_activity_pages["my activity"]:::pages
-  account_activity_pages --- account_activity_widgets["recent activity"]:::widgets
   account --- account_organizations["<b>organizations</b>"]
   account_organizations --- account_organizations_pages["company account<br/>company members<br/>approvals"]:::pages
   account_organizations_pages --- account_organizations_widgets["company switcher"]:::widgets

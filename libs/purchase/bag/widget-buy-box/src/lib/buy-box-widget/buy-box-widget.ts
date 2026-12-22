@@ -4,13 +4,13 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   ListingSaleMode,
   isListingAvailable,
 } from '@marketplace/entities/listing/model';
 import { BagStore } from '@marketplace/purchase/bag/data-access';
 import { BuyBoxOptions, readBuyBoxOptions } from '../buy-box-options';
-import { BuyBoxSkeleton } from '../buy-box-skeleton/buy-box-skeleton';
 import { BuyBoxStacked } from '../buy-box-stacked/buy-box-stacked';
 import { BuyBoxStickyBar } from '../buy-box-sticky-bar/buy-box-sticky-bar';
 import { BuyBoxWay } from '../buy-box-way';
@@ -32,11 +32,11 @@ const ACTIONS = { buy: 'bag.add', ask: 'message.start' } as const;
 @Component({
   selector: 'purchase-buy-box-widget',
   imports: [
-    BuyBoxSkeleton,
     BuyBoxStacked,
     BuyBoxStickyBar,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './buy-box-widget.html',

@@ -6,9 +6,9 @@ import { Picture } from '@marketplace/core/media/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { MediaStore } from '@marketplace/listing/media/data-access';
 import { View360Options, readView360Options } from '../view360-options';
-import { View360Skeleton } from '../view360-skeleton/view360-skeleton';
 import { View360Turning } from '../view360-turning';
 
 /** Turns the thing around, picture by picture. */
@@ -18,9 +18,9 @@ import { View360Turning } from '../view360-turning';
     Button,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     MediaImage,
     TextPipe,
-    View360Skeleton,
     View360Turning,
   ],
   templateUrl: './view360-widget.html',

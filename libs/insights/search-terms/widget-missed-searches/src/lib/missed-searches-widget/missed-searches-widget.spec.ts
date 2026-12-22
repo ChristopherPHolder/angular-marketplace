@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,14 +6,11 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   SearchTermsSeed,
   provideSearchTermsFakes,
 } from '@marketplace/insights/search-terms/testing';
-import { MissedSearchesOptions } from '../missed-searches-options';
-import { MissedSearchesSettings } from '../missed-searches-settings/missed-searches-settings';
 import { MissedSearchesWidget } from '../missed-searches-widget/missed-searches-widget';
 
 const path = 'reports/missed-searches/by/term';
@@ -52,19 +48,6 @@ describe(MissedSearchesWidget, () => {
       .toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountMissedSearches({
     seed = {},
     ...placed
@@ -81,17 +64,5 @@ describe(MissedSearchesWidget, () => {
     api.onGet(path, answer);
     TestBed.createComponent(MissedSearchesWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<MissedSearchesOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<MissedSearchesOptions>) => void>();
-    TestBed.createComponent(MissedSearchesSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

@@ -46,5 +46,5 @@
     (retry)="listing.reload()"
   />
 } @else {
-  <listing-availability-calendar-skeleton />
+  <ds-loading-state like="picture" [label]="'Loading' | text" />
 }

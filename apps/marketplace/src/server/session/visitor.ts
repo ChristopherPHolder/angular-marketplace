@@ -41,6 +41,15 @@ export function requireSignedIn(visitor: Visitor): SignedIn {
   return { ...visitor, session, user };
 }
 
+/** Before something sensitive: they said a moment ago that it's still them. */
+export function requireConfirmed(visitor: Visitor): SignedIn {
+  const signedIn = requireSignedIn(visitor);
+  if (signedIn.session.confirmedUntil <= Date.now()) {
+    throw new HttpError(403, "Confirm that it's you first");
+  }
+  return signedIn;
+}
+
 export function can({ user }: Visitor, permission: string): boolean {
   return user?.permissions.includes(permission) ?? false;
 }

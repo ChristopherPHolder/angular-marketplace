@@ -1,0 +1,48 @@
+@if (keys().length) {
+  <ds-drag-list
+    [items]="keys()"
+    [label]="field().label | text"
+    [handleLabel]="moveLabel"
+    [placeText]="placeText"
+    [help]="
+      'Press Space, move it with the arrow keys, and press Space again.' | text
+    "
+    [disabled]="keys().length < 2"
+    (itemsChange)="arrange($event)"
+  >
+    <ng-template let-key let-index="index">
+      <fieldset [attr.data-group]="key">
+        <legend>{{ titleOf(key) }}</legend>
+        <ng-container
+          [ngTemplateOutlet]="questions()"
+          [ngTemplateOutletContext]="{ $implicit: index }"
+        />
+        @if (canRemove()) {
+          <button
+            type="button"
+            dsButton
+            class="remove"
+            variant="ghost"
+            size="small"
+            [attr.aria-label]="'Remove {name}' | text: { name: titleOf(key) }"
+            (click)="remove(key)"
+          >
+            {{ 'Remove' | text }}
+          </button>
+        }
+      </fieldset>
+    </ng-template>
+  </ds-drag-list>
+}
+<button
+  type="button"
+  dsButton
+  class="add"
+  variant="secondary"
+  size="small"
+  [disabled]="isFull()"
+  (click)="add()"
+>
+  <ds-icon name="plus" />
+  {{ field().addLabel ?? 'Add another' | text }}
+</button>

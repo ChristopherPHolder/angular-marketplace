@@ -8,13 +8,13 @@ import {
 } from '@marketplace/core/search/data-access';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Listing } from '@marketplace/entities/listing/model';
 import { ListingComparisonCard } from '@marketplace/entities/listing/ui';
 import {
   ResultComparisonOptions,
   readResultComparisonOptions,
 } from '../result-comparison-options';
-import { ResultComparisonSkeleton } from '../result-comparison-skeleton/result-comparison-skeleton';
 
 /** The best few of what a search found, next to each other. */
 @Component({
@@ -23,7 +23,7 @@ import { ResultComparisonSkeleton } from '../result-comparison-skeleton/result-c
     EmptyState,
     ErrorMessage,
     ListingComparisonCard,
-    ResultComparisonSkeleton,
+    LoadingState,
     TextPipe,
   ],
   providers: [provideSharedSearch()],

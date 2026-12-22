@@ -1,0 +1,22 @@
+<header>
+  <div>
+    <a dsLink [coreMarketLink]="'orders/history/order/' + order().id">{{
+      order() | orderTitle
+    }}</a>
+    <span class="muted">{{ order().sellerName }}</span>
+  </div>
+  <entity-order-label [order]="order()" />
+  <strong>{{ order().total | money }}</strong>
+</header>
+<div class="things">
+  <orders-order-pictures [lines]="order().lines" />
+  <p class="muted">{{ names() }}</p>
+</div>
+<orders-advice
+  [order]="order()"
+  [busy]="confirming.isBusy()"
+  (confirmed)="confirm()"
+/>
+@if (confirming.problem(); as problem) {
+  <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+}

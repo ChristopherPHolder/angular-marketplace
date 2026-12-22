@@ -4,6 +4,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ListingGridEven } from '../listing-grid-even/listing-grid-even';
 import { ListingGridFeaturedFirst } from '../listing-grid-featured-first/listing-grid-featured-first';
 import { ListingGridMasonry } from '../listing-grid-masonry/listing-grid-masonry';
@@ -11,7 +12,6 @@ import {
   ListingGridOptions,
   readListingGridOptions,
 } from '../listing-grid-options';
-import { ListingGridSkeleton } from '../listing-grid-skeleton/listing-grid-skeleton';
 
 /** What each choice of a market means for the list. */
 const SORT = {
@@ -32,7 +32,7 @@ const SORT = {
     ListingGridEven,
     ListingGridFeaturedFirst,
     ListingGridMasonry,
-    ListingGridSkeleton,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './listing-grid-widget.html',

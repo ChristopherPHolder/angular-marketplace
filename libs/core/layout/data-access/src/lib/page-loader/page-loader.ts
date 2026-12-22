@@ -4,6 +4,7 @@ import { ErrorReporter } from '@marketplace/core/errors/util';
 import {
   LayoutKind,
   ListingTypeLoader,
+  PageStarts,
   TemplateName,
   planPage,
 } from '@marketplace/core/layout/util';
@@ -21,11 +22,12 @@ export class PageLoader {
   private readonly widgets = inject(WidgetRegistry);
   private readonly errors = inject(ErrorReporter);
   private readonly listingTypes = inject(ListingTypeLoader);
+  private readonly starts = inject(PageStarts);
 
   /** Never rejects: a page is better with something missing than not at all. */
   async open(page: string | undefined): Promise<void> {
-    const { frame, pages } = this.market.configuration();
-    const configured = page && pages[page];
+    const { frame } = this.market.configuration();
+    const configured = page && this.starts.arrangementOf(page);
     const loading = [this.load('frame', frame)];
     if (configured) {
       const { template, slots } = planPage(configured);

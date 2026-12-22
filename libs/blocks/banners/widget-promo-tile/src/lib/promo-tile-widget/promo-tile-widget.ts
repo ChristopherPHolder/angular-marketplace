@@ -7,9 +7,9 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { PromotionTitlePipe } from '@marketplace/entities/promotion/ui';
 import { PromoTileOptions, readPromoTileOptions } from '../promo-tile-options';
-import { PromoTileSkeleton } from '../promo-tile-skeleton/promo-tile-skeleton';
 
 /**
  * The promotion that ends first, as a ticket that stands between other things.
@@ -23,8 +23,8 @@ import { PromoTileSkeleton } from '../promo-tile-skeleton/promo-tile-skeleton';
     DatePipe,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     MarketLink,
-    PromoTileSkeleton,
     PromotionTitlePipe,
     TextPipe,
   ],

@@ -12,6 +12,7 @@ import {
   toDay,
 } from '@marketplace/core/reporting/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Stat, StatGroup } from '@marketplace/design-system/stat';
 import {
   ENGAGEMENT_METRICS,
@@ -21,15 +22,14 @@ import {
   FavouritesTrendOptions,
   readFavouritesTrendOptions,
 } from '../favourites-trend-options';
-import { FavouritesTrendSkeleton } from '../favourites-trend-skeleton/favourites-trend-skeleton';
 
 /** What people do besides looking: saving, asking and sharing. */
 @Component({
   selector: 'insights-favourites-trend-widget',
   imports: [
     ErrorMessage,
-    FavouritesTrendSkeleton,
     LineChart,
+    LoadingState,
     NumberPipe,
     Stat,
     StatGroup,

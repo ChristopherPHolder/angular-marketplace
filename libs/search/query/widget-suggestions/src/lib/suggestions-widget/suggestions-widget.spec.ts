@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,7 +6,6 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
@@ -18,8 +16,6 @@ import {
   QuerySeed,
   provideQueryFakes,
 } from '@marketplace/search/query/testing';
-import { SuggestionsOptions } from '../suggestions-options';
-import { SuggestionsSettings } from '../suggestions-settings/suggestions-settings';
 import { SuggestionsWidget } from '../suggestions-widget/suggestions-widget';
 
 const categories = [
@@ -90,19 +86,6 @@ describe(SuggestionsWidget, () => {
     },
   );
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountSuggestions({
     seed = { categories },
     refusal,
@@ -128,17 +111,5 @@ describe(SuggestionsWidget, () => {
     ]);
     TestBed.createComponent(SuggestionsWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<SuggestionsOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<SuggestionsOptions>) => void>();
-    TestBed.createComponent(SuggestionsSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

@@ -3,6 +3,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { PaymentsStore } from '@marketplace/purchase/payments/data-access';
 import { InstallmentPickerColumns } from '../installment-picker-columns/installment-picker-columns';
 import {
@@ -10,7 +11,6 @@ import {
   readInstallmentPickerOptions,
 } from '../installment-picker-options';
 import { InstallmentPickerPlan } from '../installment-picker-plan';
-import { InstallmentPickerSkeleton } from '../installment-picker-skeleton/installment-picker-skeleton';
 import { InstallmentPickerTable } from '../installment-picker-table/installment-picker-table';
 
 /** What it costs a month, for who would rather pay in parts. */
@@ -20,8 +20,8 @@ import { InstallmentPickerTable } from '../installment-picker-table/installment-
     EmptyState,
     ErrorMessage,
     InstallmentPickerColumns,
-    InstallmentPickerSkeleton,
     InstallmentPickerTable,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './installment-picker-widget.html',

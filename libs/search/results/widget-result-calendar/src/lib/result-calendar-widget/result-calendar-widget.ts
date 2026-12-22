@@ -9,6 +9,7 @@ import {
 import { ListPages } from '@marketplace/core/tables/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Listing } from '@marketplace/entities/listing/model';
 import { groupBy } from '@marketplace/toolkit/collections';
 import { Day } from '@marketplace/toolkit/dates';
@@ -18,7 +19,6 @@ import {
   ResultCalendarOptions,
   readResultCalendarOptions,
 } from '../result-calendar-options';
-import { ResultCalendarSkeleton } from '../result-calendar-skeleton/result-calendar-skeleton';
 
 /** A day with something on it. */
 export interface ResultDay {
@@ -36,9 +36,9 @@ export interface ResultDay {
     EmptyState,
     ErrorMessage,
     ListPages,
+    LoadingState,
     ResultCalendarAgenda,
     ResultCalendarMonth,
-    ResultCalendarSkeleton,
     TextPipe,
   ],
   providers: [provideSharedSearch()],
