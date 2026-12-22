@@ -1,0 +1,26 @@
+<core-page-layout page="purchase/payments/add-a-payment-method">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a payment method"
+      intro="We never see the full number. Our payment partner keeps it."
+    />
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'Saved. You can pay with it from now on.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow [flow]="flow" submitLabel="Save it" (sent)="send()" />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-skeleton-group [label]="'Loading' | text">
+        <ds-skeleton shape="block" height="25rem" />
+      </ds-skeleton-group>
+    }
+  </ng-template>
+</core-page-layout>
