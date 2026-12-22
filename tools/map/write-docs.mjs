@@ -31,6 +31,7 @@ const ACTIVITIES = {
   selling: 'Selling',
   everyone: 'For everyone',
   market: 'Running a market',
+  company: 'Running the company',
   platform: 'Running the platform',
 };
 const EVERYWHERE = ['user', 'price', 'address', 'media-asset'];
@@ -546,7 +547,7 @@ await writeSection(
   `
 | Where | Components | How it is counted |
 | --- | --: | --- |
-| Pages | ${number(componentsIn(ofType('feature')))} | ${pages} pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
+| Pages | ${number(componentsIn(ofType('feature')))} | ${pages} pages, ${(componentsIn(ofType('feature')) / pages).toFixed(1)} parts each on average, depending on whether it is a list, a form or a detail page |
 | Widget designs | ${number(widgetDesigns)} | ${withChoice} of the ${widgets} widgets have several designs to choose from, the others have one |
 | Widget loading states and settings | ${number(widgets * map.designs.extras.length)} | One of each per widget |
 | Shared parts of domains | ${number(areaUi)} | 3 per domain |

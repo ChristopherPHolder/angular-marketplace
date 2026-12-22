@@ -48,6 +48,7 @@ const OVERVIEW_PARTS = [
   'figures',
   'main section',
   'related section',
+  'to do',
   'skeleton',
 ];
 

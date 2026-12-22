@@ -20,7 +20,7 @@ It made the app larger without making it more like a real one, and a measurement
 - A thing exists **in one area**. Any page may show it from there.
 - There is a type of field for each **kind of value**. Units, limits and formats are settings.
 - An entity has the **views that a page shows**. The next one comes with the page that needs it.
-- The number of components is what comes out. We still want well over 1,000 libraries, see [13](0013-size.md).
+- More components come from more things people can do, never from repeating what exists. See [25](0025-the-company-behind-the-shop.md) for the size we want.
 
 ## Consequences
 
