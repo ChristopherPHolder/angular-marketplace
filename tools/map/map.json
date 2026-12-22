@@ -1753,6 +1753,7 @@
         {
           "name": "notification-rules",
           "pages": ["notification rules"],
+          "laterPages": ["rule editor"],
           "widgets": [],
           "uses": ["markets"],
           "needs": ["configuration", "layout", "localization"],
