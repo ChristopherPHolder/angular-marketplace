@@ -1,0 +1,23 @@
+<ul>
+  @for (listing of listings(); track listing.id) {
+    <li [class.out]="leftOut().includes(listing.id)">
+      <entity-listing-picture [listing]="listing" />
+      <ds-checkbox
+        [checked]="!leftOut().includes(listing.id)"
+        (checkedChange)="toggled.emit(listing.id)"
+        [label]="listing | listingTitle"
+      />
+      <span>{{ listing.price | money }}</span>
+    </li>
+  }
+</ul>
+<div class="end">
+  <p class="total">
+    {{ 'Together' | text }} <strong>{{ total() | money }}</strong>
+  </p>
+  @if (canBuy()) {
+    <button type="button" dsButton [disabled]="!count()" (click)="added.emit()">
+      {{ 'Put {count} in the bag' | text: { count: count() } }}
+    </button>
+  }
+</div>
