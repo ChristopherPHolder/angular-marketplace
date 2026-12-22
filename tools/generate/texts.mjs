@@ -76,10 +76,11 @@ function textsInTemplate(template) {
   for (const expression of expressions) {
     for (const [before] of expression.matchAll(/[\s\S]*?\|\s*text\b/g)) {
       // A text can be one of two, but not what decides between them.
-      for (const [, said] of before.matchAll(
-        /(?<![=!]==?\s*)'((?:[^'\\]|\\.)*)'(?!\s*[\]:]\s*(?![\s\S]*\|\s*text))/g,
+      for (const { 1: said, index } of before.matchAll(
+        /'((?:[^'\\]|\\.)*)'/g,
       )) {
-        texts.push(said.replaceAll("\\'", "'"));
+        const decides = /[=!]==?\s*$/.test(before.slice(0, index));
+        if (!decides) texts.push(said.replaceAll("\\'", "'"));
       }
     }
   }
@@ -125,7 +126,9 @@ function textsIn(code) {
       return;
     }
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
-      if (isForPeople(node.text, key)) texts.push(node.text);
+      // What is in a plan stands in one text, but is shown point by point.
+      const parts = key === 'includes' ? node.text.split(/;\s*/) : [node.text];
+      texts.push(...parts.filter((part) => isForPeople(part, key)));
       return;
     }
     ts.forEachChild(node, (child) => visit(child, key));
