@@ -1,4 +1,4 @@
-import { Signal, computed, inject } from '@angular/core';
+import { ResourceRef, Signal, computed, inject } from '@angular/core';
 import {
   AttributeValues,
   textIn,
@@ -27,13 +27,13 @@ import {
 const NOTHING_SAID: AttributeValues = {};
 
 /**
- * The listing a widget or a page is about, and what its seller said about it. Fields
- * go by the name the market gave them, and one that doesn't exist or isn't
- * filled in is just missing.
+ * The listing a widget or a page is about, and what its seller said about it.
+ * Fields go by the name the market gave them, and one that doesn't exist or
+ * isn't filled in is just missing.
  */
 export class OnListing implements Shown {
   private readonly market = inject(MarketStore);
-  private readonly loading = inject(ListingLoader).one(() => this.id());
+  private readonly loading: ResourceRef<Listing | undefined>;
 
   readonly listing: Signal<Listing | undefined> = computed(() =>
     this.loading.hasValue() ? this.loading.value() : undefined,
@@ -63,7 +63,10 @@ export class OnListing implements Shown {
     private readonly hasSomething: () => boolean,
     private readonly whenEmpty: WhenEmpty = 'say',
     readonly label?: string,
-  ) {}
+  ) {
+    // It asks for the id at once, so that comes first.
+    this.loading = inject(ListingLoader).one(id);
+  }
 
   retry(): void {
     this.loading.reload();
