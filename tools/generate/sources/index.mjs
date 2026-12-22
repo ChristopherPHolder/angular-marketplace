@@ -13,7 +13,7 @@ import { peopleFile } from './people.mjs';
 export async function filesFor({ path }, { map }) {
   const [, source, thing] = path.split('/');
   const files = written(source, thing);
-  if (path === 'sources/demo/connection') {
+  if (path === 'sources/made-up/world') {
     files['lib/kit-attributes.ts'] = await kitAttributesFile(map);
   }
   if (path === 'sources/demo/authentication') {
