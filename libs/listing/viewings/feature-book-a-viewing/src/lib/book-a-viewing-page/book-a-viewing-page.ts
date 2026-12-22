@@ -54,12 +54,6 @@ import { bookingDraftFrom } from '../booking-draft';
       }
     </ng-template>
   </core-page-layout>`,
-  styles: `
-    core-form-flow {
-      display: block;
-      max-inline-size: 42rem;
-    }
-  `,
 })
 export class BookAViewingPage {
   private readonly store = inject(ViewingsStore);

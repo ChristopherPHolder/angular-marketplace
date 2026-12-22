@@ -1,17 +1,17 @@
 import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingCard } from '@marketplace/entities/listing/ui';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 import { MoreFromThisSellerOptions } from '../more-from-this-seller-options';
 
 /** Everything the same size, as many beside each other as fit. */
 @Component({
   selector: 'listing-more-from-this-seller-full',
-  imports: [ListingCard, TextPipe],
+  imports: [ListingMinimalCard, TextPipe],
   template: `<ul class="items" [attr.aria-label]="options().title | text">
     @for (item of listings(); track item.id) {
       <li>
-        <entity-listing-card
+        <entity-listing-minimal-card
           [listing]="item"
           [link]="'listing/details/' + item.id"
         />
@@ -30,7 +30,10 @@ import { MoreFromThisSellerOptions } from '../more-from-this-seller-options';
       list-style: none;
     }
     .items {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(calc(50% - var(--space) * 2), 14rem), 1fr)
+      );
     }
   `,
 })

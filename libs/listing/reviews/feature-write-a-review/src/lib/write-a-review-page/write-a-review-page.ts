@@ -51,12 +51,6 @@ import { STEPS } from '../write-a-review-steps';
       }
     </ng-template>
   </core-page-layout>`,
-  styles: `
-    core-form-flow {
-      display: block;
-      max-inline-size: 42rem;
-    }
-  `,
 })
 export class WriteAReviewPage {
   private readonly store = inject(ReviewsStore);
