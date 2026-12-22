@@ -1,17 +1,6 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, yesNo } from '@marketplace/core/layout/util';
 
-export interface BoardOptions {
-  readonly detailOpen: boolean;
-  readonly arrows: boolean;
-}
-
-export const DEFAULTS: BoardOptions = { detailOpen: false, arrows: true };
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({ detailOpen, arrows }: Options): BoardOptions {
-  return {
-    detailOpen:
-      typeof detailOpen === 'boolean' ? detailOpen : DEFAULTS.detailOpen,
-    arrows: typeof arrows === 'boolean' ? arrows : DEFAULTS.arrows,
-  };
-}
+export const BOARD_OPTIONS = defineOptions({
+  detailOpen: yesNo(false, 'Start with the details open'),
+  arrows: yesNo(true, 'Buttons to move the board sideways on large screens'),
+});

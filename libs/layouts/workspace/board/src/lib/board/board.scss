@@ -135,6 +135,7 @@ ds-icon {
     padding: calc(var(--space) * 6);
   }
   .arrows {
+    direction: ltr;
     position: absolute;
     inset: auto auto calc(var(--space) * 6) 50%;
     display: flex;

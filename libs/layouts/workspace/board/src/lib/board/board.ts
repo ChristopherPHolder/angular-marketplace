@@ -5,7 +5,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { SwipeArea } from '@marketplace/core/motion/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
-import { DEFAULTS, readOptions } from '../board-options';
+import { BOARD_OPTIONS } from '../board-options';
 
 /**
  * The board fills the window from edge to edge and moves sideways, with the
@@ -21,7 +21,9 @@ import { DEFAULTS, readOptions } from '../board-options';
 })
 export class Board {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(BOARD_OPTIONS.standard, {
+    transform: BOARD_OPTIONS.read,
+  });
 
   protected readonly detailOpen = linkedSignal(() => this.options().detailOpen);
 
