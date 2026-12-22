@@ -12,8 +12,9 @@ import { CoordinatesPipe } from '../coordinates-pipe';
   imports: [CoordinatesPipe, Icon, TextPipe],
   template: `
     @if (value(); as place) {
-      <ds-icon name="map-pin" />
-      <span [title]="place | coordinates">{{ 'On the map' | text }}</span>
+      <span [title]="place | coordinates"
+        ><ds-icon name="map-pin" /> {{ 'On the map' | text }}</span
+      >
     }
   `,
 })

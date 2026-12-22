@@ -302,10 +302,19 @@ ${currency}
   },
   formInput: {
     template: `
+<div>
+<!-- Both fields have a name for screen readers already. -->
+<span aria-hidden="true">{{ 'From' | text }}</span>
 ${amount('draft().amount', "'Lowest price' | text", `[required]="attribute().required ?? false" (valueChange)="change({ amount: $event })"`)}
-${amount('draft().to', "'Highest price' | text", '(valueChange)="change({ to: $event })"')}`,
+</div>
+<div>
+<span aria-hidden="true">{{ 'To' | text }}</span>
+${amount('draft().to', "'Highest price' | text", '(valueChange)="change({ to: $event })"')}
+</div>`,
     styles: `
-:host { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); }`,
+:host { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 3); }
+div { display: grid; gap: var(--space); }
+span[aria-hidden] { color: var(--color-text-muted); font-size: 0.875em; }`,
     members: `
 ${separator}
   protected readonly currency = computed(

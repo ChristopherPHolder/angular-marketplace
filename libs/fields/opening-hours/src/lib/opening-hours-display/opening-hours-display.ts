@@ -24,7 +24,7 @@ import { WeekdayPipe } from '../weekday-pipe';
       max-inline-size: 100%;
       font-variant-numeric: tabular-nums;
     }
-    th {
+    th[scope='row'] {
       font-weight: inherit;
       text-align: start;
     }

@@ -19,31 +19,7 @@ import { WeekdayPipe } from '../weekday-pipe';
   selector: 'field-schedule-form-input',
   imports: [Button, Input, Select, TextPipe, TimePicker, WeekdayPipe],
   templateUrl: './schedule-form-input.html',
-  styles: `
-    :host {
-      display: grid;
-      justify-items: start;
-      gap: calc(var(--space) * 4);
-      container-type: inline-size;
-    }
-    .entry {
-      display: grid;
-      gap: calc(var(--space) * 2);
-      inline-size: 100%;
-    }
-    .time {
-      display: flex;
-      align-items: center;
-      gap: calc(var(--space) * 2);
-    }
-
-    @container (min-width: 640px) {
-      .entry {
-        grid-template-columns: 9em auto 1fr auto;
-        align-items: center;
-      }
-    }
-  `,
+  styleUrl: './schedule-form-input.scss',
 })
 export class ScheduleFormInput {
   readonly attribute = input.required<AttributeDefinition>();

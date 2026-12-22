@@ -32,6 +32,7 @@ import { matchesSearch } from '@marketplace/toolkit/text';
   styles: `
     :host {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space);
       max-block-size: 24em;
       overflow-y: auto;

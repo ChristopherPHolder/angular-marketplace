@@ -41,6 +41,7 @@ import { CountryPipe } from '../country-pipe';
     }
     ds-combobox {
       flex-basis: 100%;
+      min-inline-size: 0;
     }
   `,
 })

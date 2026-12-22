@@ -36,6 +36,7 @@ import { VideoValue, readVideo } from '../video';
   styles: `
     :host {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: calc(var(--space) * 3);
     }
     .chosen {

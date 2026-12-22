@@ -15,8 +15,13 @@
 }
 .time {
   display: flex;
+  flex: 0 1 17em;
   align-items: center;
   gap: calc(var(--space) * 2);
+}
+/* A picker takes the room it gets, and none without being told. */
+ds-time-picker {
+  flex: 1;
 }
 p {
   margin: 0;

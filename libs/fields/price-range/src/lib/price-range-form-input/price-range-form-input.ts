@@ -19,37 +19,20 @@ import { PriceRange, readPriceRange } from '../price-range';
 @Component({
   selector: 'field-price-range-form-input',
   imports: [NumberInput, TextPipe],
-  template: `
-    <ds-number-input
-      [label]="'Lowest price' | text"
-      [decreaseLabel]="'Less' | text"
-      [increaseLabel]="'More' | text"
-      [min]="0"
-      [decimalSeparator]="separator()"
-      [value]="draft().amount"
-      [required]="attribute().required ?? false"
-      (valueChange)="change({ amount: $event })"
-    >
-      <span slot="start">{{ currency() }}</span>
-    </ds-number-input>
-
-    <ds-number-input
-      [label]="'Highest price' | text"
-      [decreaseLabel]="'Less' | text"
-      [increaseLabel]="'More' | text"
-      [min]="0"
-      [decimalSeparator]="separator()"
-      [value]="draft().to"
-      (valueChange)="change({ to: $event })"
-    >
-      <span slot="start">{{ currency() }}</span>
-    </ds-number-input>
-  `,
+  templateUrl: './price-range-form-input.html',
   styles: `
     :host {
       display: flex;
       flex-wrap: wrap;
-      gap: calc(var(--space) * 2);
+      gap: calc(var(--space) * 3);
+    }
+    div {
+      display: grid;
+      gap: var(--space);
+    }
+    span[aria-hidden] {
+      color: var(--color-text-muted);
+      font-size: 0.875em;
     }
   `,
 })

@@ -207,7 +207,7 @@ export class BarcodeStripes {
   }
 }`,
     styles: `
-.kind { color: var(--color-text-muted); }`,
+.kind { margin-inline: calc(var(--space) * 2); color: var(--color-text-muted); }`,
     members: `
   protected readonly isRight = computed(() =>
     hasRightCheckDigit(this.value() ?? ''),

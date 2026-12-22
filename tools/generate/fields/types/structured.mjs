@@ -605,7 +605,7 @@ function readAmount(value: unknown): number | undefined {
     <caption>{{ 'Nutrition per {amount}' | text: { amount: table.per } }}</caption>
     <thead>
       <tr>
-        <td></td>
+        <th scope="col">{{ 'Nutrient' | text }}</th>
         <th scope="col" data-numeric>{{ 'Amount' | text }}</th>
         <th scope="col" data-numeric><abbr [title]="'Of what an adult needs in a day' | text">{{ 'Daily' | text }}</abbr></th>
       </tr>
@@ -739,7 +739,7 @@ function readDraftOf({ per, ...amounts }: Draft): NutritionTable | undefined {
   shows: [
     [
       { per: '100 g', energy: 250, fat: 3.5, saturates: 1, salt: 0 },
-      'Nutrition per 100 g AmountDailyEnergy1,046 kJ / 250 kcal13% Fat 3.5 g 5% of which saturates 1 g 5% Salt 0 g 0%',
+      'Nutrition per 100 g NutrientAmountDailyEnergy1,046 kJ / 250 kcal13% Fat 3.5 g 5% of which saturates 1 g 5% Salt 0 g 0%',
     ],
   ],
   hides: [{ per: '100 g' }, { energy: '250' }, { energy: -1 }, 250, null, []],
@@ -846,7 +846,7 @@ export function mapLinkOf({ latitude, longitude }: Coordinates): string {
     doc: 'On a card. Numbers say nothing there, but that it can be found on a map does.',
     template: `
 @if (value(); as place) {
-  <ds-icon name="map-pin" /> <span [title]="place | coordinates">{{ 'On the map' | text }}</span>
+  <span [title]="place | coordinates"><ds-icon name="map-pin" /> {{ 'On the map' | text }}</span>
 }`,
   },
   filter: presenceFilter('Only with a place on the map'),

@@ -30,6 +30,9 @@ import { Certificate, isExpired, readCertificate } from '../certificate';
       display: flex;
       gap: calc(var(--space) * 2);
     }
+    ds-badge {
+      margin-inline-start: calc(var(--space) * 2);
+    }
     .about {
       color: var(--color-text-muted);
       font-size: 0.875em;

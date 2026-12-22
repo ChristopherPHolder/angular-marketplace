@@ -898,7 +898,7 @@ export function hasOverlap(hours: readonly OpeningHours[]): boolean {
 }`,
     styles: `
 table { inline-size: auto; max-inline-size: 100%; font-variant-numeric: tabular-nums; }
-th { font-weight: inherit; text-align: start; }
+th[scope='row'] { font-weight: inherit; text-align: start; }
 tr[aria-current] { font-weight: 600; }
 .closed { color: var(--color-text-muted); }
 .visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }`,
@@ -950,7 +950,9 @@ tr[aria-current] { font-weight: 600; }
 :host { display: grid; gap: calc(var(--space) * 3); container-type: inline-size; }
 .day { display: grid; gap: calc(var(--space) * 2); }
 .times { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); }
-.time { display: flex; align-items: center; gap: calc(var(--space) * 2); }
+.time { display: flex; flex: 0 1 17em; align-items: center; gap: calc(var(--space) * 2); }
+/* A picker takes the room it gets, and none without being told. */
+ds-time-picker { flex: 1; }
 p { margin: 0; color: var(--color-danger); }
 
 @container (min-width: 480px) {
@@ -1198,9 +1200,11 @@ dd { display: flex; flex-wrap: wrap; column-gap: calc(var(--space) * 2); margin:
 :host { display: grid; justify-items: start; gap: calc(var(--space) * 4); container-type: inline-size; }
 .entry { display: grid; gap: calc(var(--space) * 2); inline-size: 100%; }
 .time { display: flex; align-items: center; gap: calc(var(--space) * 2); }
+/* A picker takes the room it gets, and none without being told. */
+ds-time-picker { flex: 1; }
 
 @container (min-width: 640px) {
-  .entry { grid-template-columns: 9em auto 1fr auto; align-items: center; }
+  .entry { grid-template-columns: 9em 16em 1fr auto; align-items: center; }
 }`,
     members: `
   protected readonly language = computed(() => this.texts.language());

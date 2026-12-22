@@ -6,6 +6,11 @@ import { readEmailAddress } from '../email-address';
 @Component({
   selector: 'field-email-address-card-label',
   template: ` {{ value() }} `,
+  styles: `
+    :host {
+      overflow-wrap: anywhere;
+    }
+  `,
 })
 export class EmailAddressCardLabel {
   readonly attribute = input.required<AttributeDefinition>();

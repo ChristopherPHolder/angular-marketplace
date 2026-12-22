@@ -20,6 +20,7 @@ import { readYesOrNo } from '../yes-or-no';
   `,
   styles: `
     ds-icon {
+      margin-inline-end: var(--space);
       color: var(--color-success);
     }
   `,

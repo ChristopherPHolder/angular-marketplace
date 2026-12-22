@@ -35,7 +35,7 @@ ds-icon { color: var(--color-text-muted); }
   {{ 'No {thing}' | text: { thing: (attribute().label | text).toLowerCase() } }}
 }`,
     styles: `
-ds-icon { color: var(--color-success); }`,
+ds-icon { margin-inline-end: var(--space); color: var(--color-success); }`,
   },
   filter: {
     doc: 'Beside the search results. Most people want it or don\'t care, but some want none.',
@@ -604,7 +604,7 @@ ds-color-picker { flex-basis: 100%; }`,
   <legend>{{ 'Colours sellers can choose' | text }}</legend>
   @for (colour of colours; track colour) {
     <ds-checkbox [checked]="settings().options?.includes(colour) ?? false" (checkedChange)="toggle(colour)">
-      <field-colour-dot [colour]="colour" /> {{ colour | text }}
+      <span><field-colour-dot [colour]="colour" /> {{ colour | text }}</span>
     </ds-checkbox>
   }
   <p>{{ 'Without a choice, sellers can use every colour' | text }}</p>

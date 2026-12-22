@@ -80,7 +80,7 @@ const fileInput = ({
   <p role="alert">{{ (reason === 'size' ? 'This file is larger than {size}' : 'This kind of file does not work here') | text: { size: (maxSize | fileSize) } }}</p>
 }`,
   styles: `
-:host { display: grid; gap: calc(var(--space) * 3); }
+:host { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--space) * 3); }
 .chosen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--space) * 2); overflow-wrap: anywhere; }
 p { margin: 0; color: var(--color-danger); }
 ${styles}`,
@@ -927,6 +927,7 @@ export function isExpired({ validUntil }: Certificate, today: Day): boolean {
     styles: `
 ul { display: grid; gap: calc(var(--space) * 3); margin: 0; padding: 0; list-style: none; }
 li { display: flex; gap: calc(var(--space) * 2); }
+ds-badge { margin-inline-start: calc(var(--space) * 2); }
 .about { color: var(--color-text-muted); font-size: 0.875em; }`,
     members: `
   /** Only in the browser: a page can be older than the day somebody sees it. */

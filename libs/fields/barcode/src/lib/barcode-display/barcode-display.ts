@@ -25,6 +25,7 @@ import { BarcodeStripes } from '../barcode-stripes/barcode-stripes';
   `,
   styles: `
     .kind {
+      margin-inline: calc(var(--space) * 2);
       color: var(--color-text-muted);
     }
   `,

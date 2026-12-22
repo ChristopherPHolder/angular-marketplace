@@ -1,0 +1,27 @@
+:host {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 4);
+  container-type: inline-size;
+}
+.entry {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  inline-size: 100%;
+}
+.time {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+/* A picker takes the room it gets, and none without being told. */
+ds-time-picker {
+  flex: 1;
+}
+
+@container (min-width: 640px) {
+  .entry {
+    grid-template-columns: 9em 16em 1fr auto;
+    align-items: center;
+  }
+}

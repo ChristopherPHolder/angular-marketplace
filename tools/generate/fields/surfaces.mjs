@@ -513,7 +513,7 @@ export const severalPicker = ({ options, pipe, chosen, emit, label, empty }) => 
 <ds-combobox #finder [label]="${label}" [placeholder]="'Type to find one' | text" [emptyLabel]="'${empty}' | text" [options]="left()" (valueChange)="toggle($event); finder.value.set('')" />`,
   styles: `
 :host { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); }
-ds-combobox { flex-basis: 100%; }`,
+ds-combobox { flex-basis: 100%; min-inline-size: 0; }`,
   members: `
   protected readonly left = computed<ComboboxOption[]>(() => {
     const chosen = this.${chosen.replace(/ \?\? \[\]$/, '')}${/\?\? \[\]$/.test(chosen) ? ' ?? []' : ''};

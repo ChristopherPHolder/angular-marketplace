@@ -5,7 +5,7 @@
       [checked]="settings().options?.includes(colour) ?? false"
       (checkedChange)="toggle(colour)"
     >
-      <field-colour-dot [colour]="colour" /> {{ colour | text }}
+      <span><field-colour-dot [colour]="colour" /> {{ colour | text }}</span>
     </ds-checkbox>
   }
   <p>{{ 'Without a choice, sellers can use every colour' | text }}</p>

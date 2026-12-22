@@ -134,7 +134,7 @@ export function flagOf(code: string): string {
       styles: `
 fieldset { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); margin: 0; padding: 0; border: 0; }
 legend { padding: 0; font-weight: 600; }
-ds-combobox, p { flex-basis: 100%; }
+ds-combobox, p { flex-basis: 100%; min-inline-size: 0; }
 p { margin: 0; color: var(--color-text-muted); }`,
       members: `${picker.members}\n`,
       tests: [
@@ -884,7 +884,11 @@ function isOneSlipAway(typed: string, meant: string): boolean {
 a { overflow-wrap: anywhere; }
 @media (pointer: coarse) { a { display: inline-flex; align-items: center; gap: var(--space); min-block-size: 44px; } }`,
   },
-  cardLabel: 'value()',
+  cardLabel: {
+    template: '{{ value() }}',
+    styles: `
+:host { overflow-wrap: anywhere; }`,
+  },
   filter: presenceFilter('Only sellers with an email address'),
   formInput: typedInput({
     attributes:
@@ -1333,7 +1337,7 @@ ds-image { display: block; inline-size: 120px; block-size: 48px; }`,
   <ds-checkbox [checked]="value().includes(brand)" (checkedChange)="toggle(brand)">{{ brand }}</ds-checkbox>
 }`,
     styles: `
-:host { display: grid; gap: var(--space); max-block-size: 24em; overflow-y: auto; }`,
+:host { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space); max-block-size: 24em; overflow-y: auto; }`,
     members: `
   protected readonly search = signal('');
   /** What is chosen comes first and stays, whatever people type after it. */

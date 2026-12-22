@@ -21,7 +21,7 @@ describe('fields/nutrition-table', () => {
   it.each([
     [
       { per: '100 g', energy: 250, fat: 3.5, saturates: 1, salt: 0 },
-      'Nutrition per 100 g AmountDailyEnergy1,046 kJ / 250 kcal13% Fat 3.5 g 5% of which saturates 1 g 5% Salt 0 g 0%',
+      'Nutrition per 100 g NutrientAmountDailyEnergy1,046 kJ / 250 kcal13% Fat 3.5 g 5% of which saturates 1 g 5% Salt 0 g 0%',
     ],
   ])('writes %j as %j', async (value, text) => {
     const { read } = show(NutritionTableDisplay, value);
@@ -47,7 +47,7 @@ describe('fields/nutrition-table', () => {
     await expect
       .poll(read)
       .toBe(
-        'Nutrition per 100 g AmountDailyEnergy1,046 kJ / 250 kcal13% Fat 3.5 g 5% of which saturates 1 g 5% Salt 0 g 0%',
+        'Nutrition per 100 g NutrientAmountDailyEnergy1,046 kJ / 250 kcal13% Fat 3.5 g 5% of which saturates 1 g 5% Salt 0 g 0%',
       );
 
     value.set(wrong);
