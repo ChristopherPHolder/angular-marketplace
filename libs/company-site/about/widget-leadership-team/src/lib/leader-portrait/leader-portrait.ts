@@ -29,7 +29,7 @@ import { Leader } from '../leadership-team-options';
       object-fit: cover;
     }
     span {
-      margin: 0 0 -0.14em -0.05em;
+      margin: 0 0 -0.14em 0.03em;
       color: var(--color-primary);
       font: 800 62cqi / 0.9 var(--font-heading);
       letter-spacing: -0.07em;
