@@ -1650,6 +1650,15 @@
       "@marketplace/sources/payment-provider/payout": [
         "./libs/sources/payment-provider/payout/src/index.ts"
       ],
+      "@marketplace/sources/review-provider/connection": [
+        "./libs/sources/review-provider/connection/src/index.ts"
+      ],
+      "@marketplace/sources/review-provider/question": [
+        "./libs/sources/review-provider/question/src/index.ts"
+      ],
+      "@marketplace/sources/review-provider/review": [
+        "./libs/sources/review-provider/review/src/index.ts"
+      ],
       "@marketplace/sources/shipping-provider/connection": [
         "./libs/sources/shipping-provider/connection/src/index.ts"
       ],
