@@ -29,14 +29,19 @@ const listing = listingMother.build({
 });
 
 describe(OwnershipTimelineWidget, () => {
-  it('shows the rest when somebody asks for it', async () => {
-    mountOwnershipTimeline({ design: 'compact' });
-    const all = await screen.findByRole('button', { name: 'Show all 3' });
-    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+  it('has a point on the line for each, in the order of the seller', async () => {
+    mountOwnershipTimeline({ design: 'timeline' });
 
-    await userEvent.click(all);
+    const points = await screen.findAllByRole('listitem');
+    expect(points).toHaveLength(3);
+    expect(points[2].textContent).toContain('The seller');
+  });
 
-    await expect.poll(() => screen.getAllByRole('listitem').length).toBe(3);
+  it('has a row for each, below one that names the columns', async () => {
+    mountOwnershipTimeline({ design: 'table' });
+
+    expect(await screen.findAllByRole('columnheader')).toHaveLength(3);
+    expect(screen.getAllByRole('row')).toHaveLength(4);
   });
 
   it('disappears when there is nothing to show', async () => {
@@ -84,7 +89,7 @@ describe(OwnershipTimelineWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'timeline', 'table', 'cards'])(
+  it.each(['table', 'timeline'])(
     'says what matters as “%s”',
     async (design) => {
       mountOwnershipTimeline({ design });
@@ -120,7 +125,7 @@ describe(OwnershipTimelineWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideHistoryFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

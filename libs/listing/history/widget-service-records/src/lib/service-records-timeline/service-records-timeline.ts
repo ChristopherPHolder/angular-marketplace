@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import {
+  AmountPipe,
   DatePipe,
-  MoneyPipe,
   TextPipe,
 } from '@marketplace/core/localization/ui';
 import { Timeline, TimelineItem } from '@marketplace/design-system/timeline';
@@ -11,7 +11,7 @@ import { ServiceRecordsRecord } from '../service-records-record';
 /** Along a line, in the order it happened. */
 @Component({
   selector: 'listing-service-records-timeline',
-  imports: [DatePipe, MoneyPipe, TextPipe, Timeline, TimelineItem],
+  imports: [AmountPipe, DatePipe, TextPipe, Timeline, TimelineItem],
   template: `<ds-timeline [label]="options().title | text">
     @for (row of rows(); track $index) {
       <ds-timeline-item
@@ -21,7 +21,7 @@ import { ServiceRecordsRecord } from '../service-records-record';
       >
         <p>
           <span>{{ row.by }}</span>
-          <span>{{ { amount: row.cost, currency: currency() } | money }}</span>
+          <span>{{ row.cost | amount: 'money' }}</span>
         </p>
       </ds-timeline-item>
     }
@@ -39,5 +39,4 @@ import { ServiceRecordsRecord } from '../service-records-record';
 export class ServiceRecordsTimeline {
   readonly options = input.required<ServiceRecordsOptions>();
   readonly rows = input.required<readonly ServiceRecordsRecord[]>();
-  readonly currency = input.required<string>();
 }

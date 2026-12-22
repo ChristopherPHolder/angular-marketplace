@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import {
+  AmountPipe,
   DatePipe,
-  MoneyPipe,
   TextPipe,
 } from '@marketplace/core/localization/ui';
 import { Table, TableContainer } from '@marketplace/design-system/table';
@@ -11,11 +11,10 @@ import { ServiceRecordsRecord } from '../service-records-record';
 /** A table, whose rows become blocks where there is little room. */
 @Component({
   selector: 'listing-service-records-table',
-  imports: [DatePipe, MoneyPipe, Table, TableContainer, TextPipe],
+  imports: [AmountPipe, DatePipe, Table, TableContainer, TextPipe],
   templateUrl: './service-records-table.html',
 })
 export class ServiceRecordsTable {
   readonly options = input.required<ServiceRecordsOptions>();
   readonly rows = input.required<readonly ServiceRecordsRecord[]>();
-  readonly currency = input.required<string>();
 }

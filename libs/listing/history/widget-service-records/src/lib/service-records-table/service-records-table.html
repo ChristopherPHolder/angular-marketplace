@@ -17,7 +17,7 @@
           <td [attr.data-label]="'Work' | text">{{ row.work }}</td>
           <td [attr.data-label]="'Done by' | text">{{ row.by }}</td>
           <td [attr.data-label]="'Cost' | text">
-            {{ { amount: row.cost, currency: currency() } | money }}
+            {{ row.cost | amount: 'money' }}
           </td>
         </tr>
       }
