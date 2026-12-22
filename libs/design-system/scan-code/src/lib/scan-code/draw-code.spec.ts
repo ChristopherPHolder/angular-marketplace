@@ -1,4 +1,4 @@
-import { drawCode } from './app-download-code';
+import { drawCode } from './draw-code';
 
 describe(drawCode, () => {
   it('grows with the text', () => {

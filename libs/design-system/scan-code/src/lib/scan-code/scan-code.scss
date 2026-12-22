@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  inline-size: 13rem;
+  max-inline-size: 100%;
+}
+/* A camera needs dark squares on light, whatever the theme. */
+svg {
+  display: block;
+  inline-size: 100%;
+  padding: calc(var(--space) * 2);
+  border: calc(var(--space) * 1) solid var(--color-primary);
+  border-radius: calc(var(--radius) * 2);
+  background: white;
+  fill: black;
+  shape-rendering: crispedges;
+}

@@ -1,13 +1,9 @@
 <div class="block">
-  @if (squares(); as rows) {
-    <svg
-      role="img"
-      [attr.aria-label]="'Code that leads to the app' | text"
-      [attr.viewBox]="'-2 -2 ' + (rows.length + 4) + ' ' + (rows.length + 4)"
-    >
-      <path [attr.d]="path()" />
-    </svg>
-  }
+  <ds-scan-code
+    class="code"
+    [text]="options.code"
+    [label]="'Code that leads to the app' | text"
+  />
   <div class="words">
     <blocks-block-heading [heading]="options.title" [text]="options.text" />
     <div class="stores">
