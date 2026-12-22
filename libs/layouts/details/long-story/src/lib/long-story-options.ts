@@ -7,21 +7,12 @@ export interface LongStoryOptions {
   readonly measure: (typeof MEASURES)[number];
 }
 
-export const LONG_STORY_DEFAULTS: LongStoryOptions = {
-  chapters: true,
-  measure: 'narrow',
-};
+export const DEFAULTS: LongStoryOptions = { chapters: true, measure: 'narrow' };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readLongStoryOptions({
-  chapters,
-  measure,
-}: Options): LongStoryOptions {
+export function readOptions({ chapters, measure }: Options): LongStoryOptions {
   return {
-    chapters:
-      typeof chapters === 'boolean' ? chapters : LONG_STORY_DEFAULTS.chapters,
-    measure:
-      MEASURES.find((known) => known === measure) ??
-      LONG_STORY_DEFAULTS.measure,
+    chapters: typeof chapters === 'boolean' ? chapters : DEFAULTS.chapters,
+    measure: MEASURES.find((known) => known === measure) ?? DEFAULTS.measure,
   };
 }
