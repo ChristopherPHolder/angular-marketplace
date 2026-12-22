@@ -4804,7 +4804,7 @@
       "group": "page",
       "purpose": "Image sizes, uploads and galleries",
       "libraries": ["contract", "ui", "data-access", "util", "testing"],
-      "uses": ["api"]
+      "uses": ["api", "actions"]
     },
     {
       "name": "charts",
@@ -6126,7 +6126,9 @@
       "via": "action",
       "name": "media.pick",
       "from": "marketing/campaigns",
-      "to": "content/media"
+      "to": "content/media",
+      "in": "widget-media-picker",
+      "permission": "view"
     },
     {
       "via": "action",
