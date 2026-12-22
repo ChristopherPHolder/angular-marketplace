@@ -1,0 +1,69 @@
+@if (questions.hasValue()) {
+  @if (!questions.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nobody has asked anything yet' | text"
+      [level]="3"
+    />
+  } @else {
+    <h2>{{ options.title | text }}</h2>
+    @switch (design) {
+      @case ('compact') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-questions-and-answers-compact
+            [options]="options"
+            [questions]="questions.value().items"
+          />
+        } @placeholder {
+          <listing-questions-and-answers-skeleton />
+        }
+      }
+      @case ('rows') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-questions-and-answers-rows
+            [options]="options"
+            [questions]="questions.value().items"
+          />
+        } @placeholder {
+          <listing-questions-and-answers-skeleton />
+        }
+      }
+      @case ('carousel') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-questions-and-answers-carousel
+            [options]="options"
+            [questions]="questions.value().items"
+          />
+        } @placeholder {
+          <listing-questions-and-answers-skeleton />
+        }
+      }
+      @case ('table') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-questions-and-answers-table
+            [options]="options"
+            [questions]="questions.value().items"
+          />
+        } @placeholder {
+          <listing-questions-and-answers-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-questions-and-answers-full
+            [options]="options"
+            [questions]="questions.value().items"
+          />
+        } @placeholder {
+          <listing-questions-and-answers-skeleton />
+        }
+      }
+    }
+  }
+} @else if (questions.error()) {
+  <core-error-message
+    message="We couldn’t load the questions"
+    (retry)="questions.reload()"
+  />
+} @else {
+  <listing-questions-and-answers-skeleton />
+}

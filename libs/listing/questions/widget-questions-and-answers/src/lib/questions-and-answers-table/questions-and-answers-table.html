@@ -1,0 +1,26 @@
+<ds-table-container [label]="options().title | text">
+  <table dsTable>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Question' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Asked' | text }}</th>
+        <th scope="col">{{ 'Found helpful' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of questions(); track item.id) {
+        <tr>
+          <th scope="row">{{ item | questionTitle }}</th>
+          <td><entity-question-label [question]="item" /></td>
+          <td>
+            <time [attr.datetime]="item.askedAt">{{
+              item.askedAt | date
+            }}</time>
+          </td>
+          <td>{{ item.helpful | number }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>
