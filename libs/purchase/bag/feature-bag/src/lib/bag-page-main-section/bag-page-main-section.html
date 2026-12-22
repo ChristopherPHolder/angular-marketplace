@@ -1,0 +1,46 @@
+<ul>
+  @for (item of items(); track item.listingId) {
+    <li>
+      <entity-listing-row
+        [listing]="item.listing"
+        [link]="'listing/details/' + item.listingId"
+      >
+        <div slot="actions" class="actions">
+          <ds-number-input
+            [value]="item.quantity"
+            (valueChange)="
+              changed.emit({ listingId: item.listingId, quantity: $event ?? 1 })
+            "
+            [min]="1"
+            [max]="item.listing.quantity || 1"
+            [label]="'How many' | text"
+            [decreaseLabel]="'One less' | text"
+            [increaseLabel]="'One more' | text"
+          />
+          <button
+            type="button"
+            dsButton
+            variant="ghost"
+            size="small"
+            (click)="asideForLater.emit(item.listingId)"
+          >
+            {{ 'Keep for later' | text }}
+          </button>
+          <button
+            type="button"
+            dsButton
+            variant="ghost"
+            size="small"
+            iconOnly
+            [attr.aria-label]="
+              'Take {title} out' | text: { title: item.listing.title }
+            "
+            (click)="changed.emit({ listingId: item.listingId, quantity: 0 })"
+          >
+            <ds-icon name="trash" />
+          </button>
+        </div>
+      </entity-listing-row>
+    </li>
+  }
+</ul>
