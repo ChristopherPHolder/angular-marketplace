@@ -49,6 +49,10 @@ export const widgetSettings: Readonly<
     import('@marketplace/purchase/payments/widget-deposit').then(
       (m) => m.depositSettings,
     ),
+  'services/overview/open-service-offers': () =>
+    import('@marketplace/services/overview/widget-open-service-offers').then(
+      (m) => m.openServiceOffersSettings,
+    ),
   'services/finance/monthly-cost': () =>
     import('@marketplace/services/finance/widget-monthly-cost').then(
       (m) => m.monthlyCostSettings,

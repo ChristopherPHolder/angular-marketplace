@@ -2,6 +2,10 @@
 import { WidgetLoads } from '../../widgets/widgets-of';
 
 export const loads: WidgetLoads = {
+  'overview/open-service-offers': () =>
+    import('@marketplace/services/overview/widget-open-service-offers').then(
+      (m) => m.OpenServiceOffersWidget,
+    ),
   'finance/monthly-cost': () =>
     import('@marketplace/services/finance/widget-monthly-cost').then(
       (m) => m.MonthlyCostWidget,

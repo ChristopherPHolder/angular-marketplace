@@ -2961,6 +2961,27 @@
       "@marketplace/services/insurance/util": [
         "./libs/services/insurance/util/src/index.ts"
       ],
+      "@marketplace/services/overview/data-access": [
+        "./libs/services/overview/data-access/src/index.ts"
+      ],
+      "@marketplace/services/overview/feature-my-services": [
+        "./libs/services/overview/feature-my-services/src/index.ts"
+      ],
+      "@marketplace/services/overview/feature-service-offer": [
+        "./libs/services/overview/feature-service-offer/src/index.ts"
+      ],
+      "@marketplace/services/overview/feature-shell": [
+        "./libs/services/overview/feature-shell/src/index.ts"
+      ],
+      "@marketplace/services/overview/testing": [
+        "./libs/services/overview/testing/src/index.ts"
+      ],
+      "@marketplace/services/overview/ui": [
+        "./libs/services/overview/ui/src/index.ts"
+      ],
+      "@marketplace/services/overview/widget-open-service-offers": [
+        "./libs/services/overview/widget-open-service-offers/src/index.ts"
+      ],
       "@marketplace/services/paperwork/util": [
         "./libs/services/paperwork/util/src/index.ts"
       ],

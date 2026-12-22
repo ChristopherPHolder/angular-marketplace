@@ -132,7 +132,10 @@ export const widgets: readonly WidgetDefinition[] = [
   ),
   ...widgetsOf(
     'services',
-    { finance: ['monthly-cost', 'affordable-price'] },
+    {
+      overview: ['open-service-offers'],
+      finance: ['monthly-cost', 'affordable-price'],
+    },
     () => import('./widgets/services').then((m) => m.loads),
   ),
   ...widgetsOf('account', { addresses: ['address-picker'] }, () =>
