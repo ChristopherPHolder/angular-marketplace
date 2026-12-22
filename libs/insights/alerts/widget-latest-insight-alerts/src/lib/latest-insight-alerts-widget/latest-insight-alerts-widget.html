@@ -1,0 +1,30 @@
+@if (notifications.hasValue()) {
+  @if (!notifications.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nothing unusual. We tell you when something is' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ul class="items" [attr.aria-label]="options.title | text">
+      @for (item of notifications.value().items; track item.id) {
+        <li><entity-notification-card [notification]="item" /></li>
+      }
+    </ul>
+    <a
+      dsLink
+      look="standalone"
+      coreMarketLink="insights/alerts/insight-alerts"
+      >{{ 'All alerts' | text }}</a
+    >
+  }
+} @else if (notifications.error()) {
+  <core-error-message
+    message="We couldn’t load the notifications"
+    (retry)="notifications.reload()"
+  />
+} @else {
+  <insights-latest-insight-alerts-skeleton />
+}

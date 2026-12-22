@@ -73,7 +73,7 @@ export class InsightAlertsPage {
   constructor() {
     describePage(() => ({
       title: 'Insight alerts',
-      description: "We watch your numbers, so you don't have to.",
+      description: 'We watch your numbers, so you don’t have to.',
       isPrivate: true,
     }));
   }
