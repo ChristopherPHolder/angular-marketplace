@@ -9,55 +9,17 @@
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-upcoming-events-compact
-            [options]="options"
-            [guides]="guides.value().items"
-          />
-        } @placeholder {
-          <discovery-upcoming-events-skeleton />
-        }
-      }
-      @case ('rows') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-upcoming-events-rows
-            [options]="options"
-            [guides]="guides.value().items"
-          />
-        } @placeholder {
-          <discovery-upcoming-events-skeleton />
-        }
-      }
       @case ('carousel') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-upcoming-events-carousel
-            [options]="options"
-            [guides]="guides.value().items"
-          />
-        } @placeholder {
-          <discovery-upcoming-events-skeleton />
-        }
-      }
-      @case ('table') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-upcoming-events-table
-            [options]="options"
-            [guides]="guides.value().items"
-          />
-        } @placeholder {
-          <discovery-upcoming-events-skeleton />
-        }
+        <discovery-upcoming-events-carousel
+          [options]="options"
+          [guides]="guides.value().items"
+        />
       }
       @default {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-upcoming-events-full
-            [options]="options"
-            [guides]="guides.value().items"
-          />
-        } @placeholder {
-          <discovery-upcoming-events-skeleton />
-        }
+        <discovery-upcoming-events-rows
+          [options]="options"
+          [guides]="guides.value().items"
+        />
       }
     }
     <a

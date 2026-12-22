@@ -22,28 +22,7 @@ const REQUEST: ListRequest = { filters: { kind: 'event' }, pageSize: 6 };
     PageLayout,
     Slot,
   ],
-  template: `<core-page-layout page="discovery/events/event-calendar">
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Event calendar"
-        intro="Fairs, open days and workshops in the coming weeks."
-      />
-
-      @if (list.hasValue()) {
-        <discovery-event-calendar-page-main-section
-          [items]="list.value().items"
-        />
-      } @else if (list.error()) {
-        <core-error-message
-          message="We couldn’t load this page"
-          (retry)="list.reload()"
-        />
-      } @else {
-        <entity-guide-skeleton like="card" [count]="3" />
-      }
-      <discovery-event-calendar-page-related-section />
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './event-calendar-page.html',
 })
 export class EventCalendarPage {
   private readonly store = inject(EventsStore);
