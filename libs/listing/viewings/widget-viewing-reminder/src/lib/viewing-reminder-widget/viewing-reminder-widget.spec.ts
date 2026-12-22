@@ -1,7 +1,7 @@
 import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen } from '@testing-library/dom';
+import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
@@ -28,9 +28,11 @@ const booking = bookingMother.build({
 
 describe(ViewingReminderWidget, () => {
   it('says how far it is', async () => {
-    mountViewingReminder({ design: 'way' });
+    mountViewingReminder();
 
-    expect(await screen.findByText('Step 2 of 3')).toBeInstanceOf(HTMLElement);
+    const way = within(await screen.findByRole('list', { name: 'Progress' }));
+    const now = way.getByRole('listitem', { current: 'step' });
+    expect(now.textContent).toContain('Confirmed');
   });
 
   it('says what happens next', async () => {
@@ -42,15 +44,6 @@ describe(ViewingReminderWidget, () => {
       ),
     ).toBeInstanceOf(HTMLElement);
   });
-
-  it.each(['compact', 'card', 'one-line'])(
-    'names its state as “%s”',
-    async (design) => {
-      mountViewingReminder({ design });
-
-      expect(await screen.findByText('Confirmed')).toBeInstanceOf(HTMLElement);
-    },
-  );
 
   it('disappears when there is nothing to show', async () => {
     mountViewingReminder({ seed: { bookings: [] } });
@@ -83,16 +76,13 @@ describe(ViewingReminderWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'card', 'way', 'one-line'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountViewingReminder({ design });
+  it('says what matters', async () => {
+    mountViewingReminder();
 
-      expect(
-        (await screen.findAllByText(bookingTitle(booking))).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText(bookingTitle(booking))).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -119,7 +109,7 @@ describe(ViewingReminderWidget, () => {
       providers: [
         provideWidget(placed),
         provideViewingsFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(BookingRepositoryFake);

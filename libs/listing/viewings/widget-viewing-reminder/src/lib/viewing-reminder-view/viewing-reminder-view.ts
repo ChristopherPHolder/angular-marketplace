@@ -19,7 +19,7 @@ const NEXT: Readonly<Partial<Record<BookingStatus, string>>> = {
 
 /** Every state on its way, when it got there, and what happens next. */
 @Component({
-  selector: 'listing-viewing-reminder-full',
+  selector: 'listing-viewing-reminder-view',
   imports: [BookingTitlePipe, Link, MarketLink, Moments, StatusWay, TextPipe],
   template: `<div class="head">
       <strong>{{ one() | bookingTitle }}</strong>
@@ -49,7 +49,7 @@ const NEXT: Readonly<Partial<Record<BookingStatus, string>>> = {
     }
   `,
 })
-export class ViewingReminderFull {
+export class ViewingReminderView {
   readonly one = input.required<Booking>();
 
   protected readonly statuses = BOOKING_STATUSES;

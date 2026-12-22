@@ -12,10 +12,7 @@
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
-    "@marketplace/design-system/icon": "0.0.1",
-    "@marketplace/design-system/select": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
-    "@marketplace/design-system/tabs": "0.0.1",
     "@marketplace/listing/viewings/data-access": "0.0.1"
   },
   "sideEffects": false,

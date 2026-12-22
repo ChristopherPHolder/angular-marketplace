@@ -13,63 +13,27 @@
     @if (!label) {
       <h2>{{ options.title | text }}</h2>
     }
-    @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-viewing-slots-compact
-            [days]="days()"
-            [moment]="moment()"
-            (picked)="moment.set($event)"
-          />
-        } @placeholder {
-          <listing-viewing-slots-skeleton />
-        }
+    <ol>
+      @for (one of days(); track one.day) {
+        <li>
+          <time [attr.datetime]="one.day">{{ one.day | date }}</time>
+          @for (time of one.times; track time) {
+            <button
+              type="button"
+              dsButton
+              size="small"
+              [variant]="isPicked(one.day, time) ? 'primary' : 'secondary'"
+              [attr.aria-pressed]="isPicked(one.day, time)"
+              (click)="moment.set({ day: one.day, time })"
+            >
+              {{ time }}
+            </button>
+          } @empty {
+            <small>{{ 'Nothing free' | text }}</small>
+          }
+        </li>
       }
-      @case ('week') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-viewing-slots-week
-            [options]="options"
-            [days]="days()"
-            [moment]="moment()"
-            (picked)="moment.set($event)"
-          />
-        } @placeholder {
-          <listing-viewing-slots-skeleton />
-        }
-      }
-      @case ('list') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-viewing-slots-list
-            [days]="days()"
-            [moment]="moment()"
-            (picked)="moment.set($event)"
-          />
-        } @placeholder {
-          <listing-viewing-slots-skeleton />
-        }
-      }
-      @case ('next-free') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-viewing-slots-next-free
-            [days]="days()"
-            (picked)="moment.set($event)"
-          />
-        } @placeholder {
-          <listing-viewing-slots-skeleton />
-        }
-      }
-      @default {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-viewing-slots-full
-            [days]="days()"
-            [moment]="moment()"
-            (picked)="moment.set($event)"
-          />
-        } @placeholder {
-          <listing-viewing-slots-skeleton />
-        }
-      }
-    }
+    </ol>
     @if (moment(); as chosen) {
       <p class="chosen" role="status">
         <strong>{{ chosen.day | date: 'full' }}, {{ chosen.time }}</strong>
