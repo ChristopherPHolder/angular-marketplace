@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+.switch {
+  display: flex;
+  padding: var(--space);
+  background: var(--color-surface);
+  button {
+    flex: 1;
+  }
+}
+
+button[aria-pressed='true'] {
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+.around {
+  display: contents;
+}
+
+.device {
+  container-type: inline-size;
+  background: var(--color-background);
+}
+
+@media (width < 48rem) {
+  :host {
+    display: flex;
+    flex-direction: column;
+    min-block-size: var(--frame-height, 100dvh);
+  }
+  .top {
+    display: contents;
+  }
+  nav {
+    padding: calc(var(--space) * 2) calc(var(--space) * 4);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .views {
+    position: sticky;
+    inset-block-start: var(--frame-top, 0px);
+    z-index: 2;
+    order: -1;
+    border-block-end: 1px solid var(--color-border);
+  }
+  .halves {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .form {
+    padding: calc(var(--space) * 5) calc(var(--space) * 4);
+  }
+  .devices {
+    display: none;
+  }
+  .preview {
+    padding: calc(var(--space) * 4);
+  }
+  .device {
+    padding: calc(var(--space) * 3);
+    border-radius: calc(var(--radius) * 2);
+    box-shadow: var(--shadow);
+  }
+  :host(:not(.previewing)) .form ~ .around .preview,
+  :host(.previewing) .form {
+    display: none;
+  }
+  .toolbar {
+    position: sticky;
+    inset-block-end: var(--frame-bottom, 0px);
+    z-index: 2;
+    order: 1;
+    padding: calc(var(--space) * 3) calc(var(--space) * 4)
+      calc(
+        (var(--space) * 3) +
+          var(--frame-safe-bottom, env(safe-area-inset-bottom))
+      );
+    border-block-start: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+}
+
+@media (width >= 48rem) {
+  .top {
+    position: sticky;
+    inset-block-start: var(--frame-top, 0px);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space) * 6);
+    min-block-size: 60px;
+    padding: calc(var(--space) * 2) calc(var(--space) * 8);
+    border-block-end: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  .toolbar {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .views {
+    display: none;
+  }
+  .halves {
+    display: flex;
+    align-items: flex-start;
+  }
+  :host([data-preview-side='start']) .halves {
+    flex-direction: row-reverse;
+  }
+  .form {
+    flex: 1;
+    min-inline-size: 0;
+    max-inline-size: 760px;
+    margin-inline: auto;
+    padding: clamp(calc(var(--space) * 6), 3vw, calc(var(--space) * 10));
+  }
+  .preview {
+    position: sticky;
+    inset-block-start: calc(var(--frame-top, 0px) + 60px);
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    flex: 1;
+    justify-items: center;
+    gap: calc(var(--space) * 4);
+    min-inline-size: 0;
+    block-size: calc(var(--frame-height, 100dvh) - 60px);
+    padding: calc(var(--space) * 5);
+    background: radial-gradient(var(--color-border) 1px, transparent 1px) 0 0 /
+      20px 20px;
+  }
+  .devices {
+    border-radius: calc(var(--radius) * 2);
+    box-shadow: var(--shadow);
+  }
+  .device {
+    inline-size: 100%;
+    overflow: auto;
+    border-radius: calc(var(--radius) * 2);
+    box-shadow: var(--shadow);
+    transition: inline-size var(--motion) ease;
+  }
+  .phone {
+    inline-size: 390px;
+    max-inline-size: 100%;
+    padding: calc(var(--space) * 9) calc(var(--space) * 3);
+    border: calc(var(--space) * 2.5) solid var(--color-text);
+    border-radius: 44px;
+  }
+}

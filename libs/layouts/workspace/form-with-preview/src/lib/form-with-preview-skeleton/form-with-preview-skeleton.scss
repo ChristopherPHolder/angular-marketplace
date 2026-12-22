@@ -5,45 +5,34 @@
 
 div {
   display: grid;
+  grid-template:
+    'toolbar toolbar toolbar toolbar' 60px
+    'form . device .' 1fr / 1fr 60px 390px 60px;
   gap: calc(var(--space) * 4);
   min-block-size: 100dvh;
 }
 
-.phone {
-  grid-template:
-    'edit preview' 48px
-    'form form' 1fr
-    'save save' 64px / 1fr 1fr;
-}
-
-.desktop {
-  grid-template:
-    'toolbar toolbar toolbar toolbar' 60px
-    'form . device .' 1fr / 1fr 60px 390px 60px;
-}
-
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
-}
-
-.form {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 43px,
-    var(--color-background) 43px 48px
-  );
+@each $part in (toolbar, form, device) {
+  .#{$part} {
+    grid-area: $part;
+  }
 }
 
 .toolbar {
-  border-radius: 0;
+  --radius: 0;
 }
 
-@keyframes breathe {
-  from {
-    opacity: 0.35;
+.form {
+  mask: repeating-linear-gradient(black 0 44px, transparent 44px 50px);
+}
+
+@media (width < 48rem) {
+  div {
+    grid-template:
+      'form' 1fr
+      'toolbar' 64px / 100%;
   }
-  to {
-    opacity: 0.8;
+  .device {
+    display: none;
   }
 }
