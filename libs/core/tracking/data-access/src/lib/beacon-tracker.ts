@@ -1,5 +1,6 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { DestroyRef, PLATFORM_ID, Service, inject } from '@angular/core';
+import { Consent } from '@marketplace/core/consent/util';
 import { TrackedEvent, Tracker } from '@marketplace/core/tracking/util';
 
 const URL = '/api/tracking';
@@ -9,7 +10,7 @@ const SEND_AT = 20;
 /**
  * Collects events and sends them together, also when somebody leaves the page.
  * Sends nothing from the server, where nobody sees or clicks anything, nor for
- * people whose browser asks not to be followed.
+ * people who didn't agree to it.
  */
 @Service({ autoProvided: false })
 export class BeaconTracker extends Tracker {
@@ -17,14 +18,13 @@ export class BeaconTracker extends Tracker {
   private readonly navigator = isPlatformBrowser(inject(PLATFORM_ID))
     ? this.document.defaultView?.navigator
     : undefined;
-  private readonly mayTrack =
-    this.navigator !== undefined && !asksForPrivacy(this.navigator);
+  private readonly consent = inject(Consent);
   private waiting: TrackedEvent[] = [];
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
     super();
-    if (!this.mayTrack) return;
+    if (!this.navigator) return;
     const sendWhenHidden = () => {
       if (this.document.visibilityState === 'hidden') this.send();
     };
@@ -36,7 +36,7 @@ export class BeaconTracker extends Tracker {
   }
 
   track(event: TrackedEvent): void {
-    if (!this.mayTrack) return;
+    if (!this.navigator || !this.consent.isAllowed('measuring')) return;
     this.waiting.push(event);
     if (this.waiting.length >= SEND_AT) this.send();
     else this.timer ??= setTimeout(() => this.send(), SEND_AFTER);
@@ -50,10 +50,4 @@ export class BeaconTracker extends Tracker {
     this.navigator?.sendBeacon?.(URL, JSON.stringify(this.waiting));
     this.waiting = [];
   }
-}
-
-function asksForPrivacy(
-  navigator: Navigator & { readonly globalPrivacyControl?: boolean },
-): boolean {
-  return navigator.globalPrivacyControl === true;
 }

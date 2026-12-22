@@ -17,6 +17,7 @@ import { provideActions } from '@marketplace/core/actions/data-access';
 import { provideApi } from '@marketplace/core/api/data-access';
 import { provideFields } from '@marketplace/core/catalog/data-access';
 import { provideConfiguration } from '@marketplace/core/configuration/data-access';
+import { provideConsent } from '@marketplace/core/consent/data-access';
 import {
   ConsoleErrorReporter,
   provideErrorReporting,
@@ -76,6 +77,7 @@ export const appConfig: ApplicationConfig = {
     provideErrorReporting(),
     { provide: ConsoleErrorReporter, useClass: MissingWidgetsOnce },
     provideBrowserStorage(),
+    provideConsent(),
     provideTracking(),
     provideSession(),
     provideRealtime(),

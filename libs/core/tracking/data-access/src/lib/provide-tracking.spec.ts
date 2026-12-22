@@ -3,6 +3,8 @@ import { Component, PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { provideConsentFake } from '@marketplace/core/consent/testing';
+import { Purpose } from '@marketplace/core/consent/util';
 import { Tracker } from '@marketplace/core/tracking/util';
 import { provideTracking } from './provide-tracking';
 
@@ -43,10 +45,8 @@ describe(provideTracking, () => {
     expect(getSent()).toEqual([[{ type: 'page-view', path: '/homes/search' }]]);
   });
 
-  it('respects a browser that asks for privacy', () => {
-    const { tracker, getSent, leave } = setUpTracking({
-      globalPrivacyControl: true,
-    });
+  it('counts nothing of somebody who didn’t agree', () => {
+    const { tracker, getSent, leave } = setUpTracking([]);
 
     tracker.track({ type: 'click', target: 'bag.add' });
     leave();
@@ -64,7 +64,7 @@ describe(provideTracking, () => {
     expect(getSent()).toEqual([]);
   });
 
-  function setUpTracking(preferences: object = {}) {
+  function setUpTracking(allowed: readonly Purpose[] = ['measuring']) {
     vi.useFakeTimers();
     onTestFinished(() => {
       vi.useRealTimers();
@@ -74,7 +74,6 @@ describe(provideTracking, () => {
     const sendBeacon = (_url: string, body: string) =>
       sent.push(JSON.parse(body));
     const replaced = Object.assign(Object.create(navigator), {
-      ...preferences,
       sendBeacon,
     });
     vi.stubGlobal('navigator', replaced);
@@ -85,6 +84,7 @@ describe(provideTracking, () => {
     TestBed.configureTestingModule({
       providers: [
         provideTracking(),
+        provideConsentFake(allowed),
         provideRouter([{ path: '**', component: Page }]),
       ],
     });
