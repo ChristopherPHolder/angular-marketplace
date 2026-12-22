@@ -1,0 +1,44 @@
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import {
+  CompanyTextPipe,
+  Part,
+  ReachablePipe,
+} from '@marketplace/company-site/parts/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
+import { injectWidget } from '@marketplace/core/widgets/util';
+import { Icon } from '@marketplace/design-system/icon';
+import { WaysOnOptions, readWaysOnOptions } from '../ways-on-options';
+
+/**
+ * Where to go from here, as large lines. What the market switched off isn't
+ * offered, and neither is the page somebody is on.
+ */
+@Component({
+  selector: 'company-site-ways-on-widget',
+  imports: [CompanyTextPipe, Icon, MarketLink, Part, ReachablePipe],
+  template: `<company-site-part [heading]="heading">
+    <ul>
+      @for (way of ways | reachable; track way.path) {
+        <li>
+          <a [coreMarketLink]="way.path">
+            <strong>{{ way.title | companyText }}</strong>
+            <span>{{ way.text | companyText }}</span>
+            <ds-icon name="arrow-right" />
+          </a>
+        </li>
+      }
+    </ul>
+  </company-site-part>`,
+  styleUrl: './ways-on-widget.scss',
+})
+export class WaysOnWidget {
+  private readonly widget = injectWidget<WaysOnOptions>();
+  private readonly address = inject(Router).url.split(/[?#]/)[0];
+
+  protected readonly options = readWaysOnOptions(this.widget.options);
+  protected readonly heading = this.widget.label ? '' : this.options.heading;
+  protected readonly ways = this.options.ways.filter(
+    ({ path }) => !path || !this.address.endsWith(`/${path}`),
+  );
+}
