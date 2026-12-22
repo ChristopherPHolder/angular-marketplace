@@ -43,8 +43,16 @@ import { createCommercePlatformMediaAssetSource } from '@marketplace/sources/com
 import { createCommercePlatformOrderSource } from '@marketplace/sources/commerce-platform/order';
 import { createCommercePlatformPromotionSource } from '@marketplace/sources/commerce-platform/promotion';
 import { createCommercePlatformUserSource } from '@marketplace/sources/commerce-platform/user';
+import { createPaymentProviderPaymentSource } from '@marketplace/sources/payment-provider/payment';
+import { createPaymentProviderPayoutSource } from '@marketplace/sources/payment-provider/payout';
+import { createPaymentProviderInvoiceSource } from '@marketplace/sources/payment-provider/invoice';
+import { createPaymentProviderClaimSource } from '@marketplace/sources/payment-provider/claim';
+import { createShippingProviderShipmentSource } from '@marketplace/sources/shipping-provider/shipment';
+import { createShippingProviderQuoteSource } from '@marketplace/sources/shipping-provider/quote';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import { createCommercePlatformConnection } from '@marketplace/sources/commerce-platform/connection';
+import { createPaymentProviderConnection } from '@marketplace/sources/payment-provider/connection';
+import { createShippingProviderConnection } from '@marketplace/sources/shipping-provider/connection';
 
 export interface PlannedSource {
   readonly source: string;
@@ -150,10 +158,42 @@ export const sources: readonly PlannedSource[] = [
     kind: 'user',
     create: createCommercePlatformUserSource,
   },
+  {
+    source: 'payment-provider',
+    kind: 'payment',
+    create: createPaymentProviderPaymentSource,
+  },
+  {
+    source: 'payment-provider',
+    kind: 'payout',
+    create: createPaymentProviderPayoutSource,
+  },
+  {
+    source: 'payment-provider',
+    kind: 'invoice',
+    create: createPaymentProviderInvoiceSource,
+  },
+  {
+    source: 'payment-provider',
+    kind: 'claim',
+    create: createPaymentProviderClaimSource,
+  },
+  {
+    source: 'shipping-provider',
+    kind: 'shipment',
+    create: createShippingProviderShipmentSource,
+  },
+  {
+    source: 'shipping-provider',
+    kind: 'quote',
+    create: createShippingProviderQuoteSource,
+  },
 ];
 
 /** How to reach each of them. Once per server is enough. */
 export const connections: Readonly<Record<string, () => unknown>> = {
   demo: createDemoConnection,
   'commerce-platform': createCommercePlatformConnection,
+  'payment-provider': createPaymentProviderConnection,
+  'shipping-provider': createShippingProviderConnection,
 };
