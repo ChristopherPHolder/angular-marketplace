@@ -1,6 +1,9 @@
 {
   "name": "@marketplace/core/search/contract",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/search/util": "0.0.1"
+  },
   "sideEffects": false,
   "private": true
 }
