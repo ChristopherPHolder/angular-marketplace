@@ -51,6 +51,7 @@ const TONES = ['danger', 'warning', 'success'] as const;
 })
 export class ConditionSummaryWidget {
   private readonly widget = injectWidget<ConditionSummaryOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(ConditionStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

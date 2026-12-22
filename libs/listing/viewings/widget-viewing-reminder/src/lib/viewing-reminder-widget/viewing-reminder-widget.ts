@@ -47,6 +47,7 @@ import { ViewingReminderWay } from '../viewing-reminder-way/viewing-reminder-way
 })
 export class ViewingReminderWidget {
   private readonly widget = injectWidget<ViewingReminderOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(ViewingsStore);
   protected readonly design = this.widget.design ?? 'full';
   protected readonly options = readViewingReminderOptions(this.widget.options);

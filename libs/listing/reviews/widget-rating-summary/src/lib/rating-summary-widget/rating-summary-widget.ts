@@ -44,6 +44,7 @@ import { RatingSummaryStars } from '../rating-summary-stars/rating-summary-stars
 })
 export class RatingSummaryWidget {
   private readonly widget = injectWidget<RatingSummaryOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(ReviewsStore);
   private readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'stars';

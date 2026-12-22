@@ -46,6 +46,7 @@ import { DocumentsTimeline } from '../documents-timeline/documents-timeline';
 })
 export class DocumentsWidget {
   private readonly widget = injectWidget<DocumentsOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(DetailsStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

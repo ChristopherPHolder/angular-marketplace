@@ -44,6 +44,7 @@ import { MapSkeleton } from '../map-skeleton/map-skeleton';
 })
 export class MapWidget {
   private readonly widget = injectWidget<MapOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(LocationStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

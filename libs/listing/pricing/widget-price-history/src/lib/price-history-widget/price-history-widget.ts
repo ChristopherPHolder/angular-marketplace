@@ -51,6 +51,7 @@ import { PriceHistoryTable } from '../price-history-table/price-history-table';
 })
 export class PriceHistoryWidget {
   private readonly widget = injectWidget<PriceHistoryOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(PricingStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

@@ -8,7 +8,9 @@
     />
   } @else {
     @if (design !== 'badge') {
-      <h2>{{ options.title | text }}</h2>
+      @if (!label) {
+        <h2>{{ options.title | text }}</h2>
+      }
     }
     @if (standing(); as at) {
       @switch (design) {

@@ -25,6 +25,15 @@ describe(MoreFromThisSellerWidget, () => {
     expect(screen.queryByText(listingMother.list(3)[2].title)).toBeNull();
   });
 
+  it('leaves the heading to a tab around it', async () => {
+    mountMoreFromThisSeller({ label: 'In a tab' });
+
+    await screen.findAllByText(listingMother.list(1)[0].title);
+    expect(
+      screen.queryByRole('heading', { name: 'More from this seller' }),
+    ).toBeNull();
+  });
+
   it('disappears when there is nothing to show', async () => {
     mountMoreFromThisSeller({
       seed: { listings: listingMother.list(4).slice(3) },

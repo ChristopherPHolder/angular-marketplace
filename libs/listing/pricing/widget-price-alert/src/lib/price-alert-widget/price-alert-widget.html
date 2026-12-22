@@ -2,7 +2,9 @@
   <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
 } @else {
   @if (design !== 'compact' && design !== 'one-line') {
-    <h2>{{ options.title | text }}</h2>
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
   }
   @if (isSent()) {
     <core-form-success

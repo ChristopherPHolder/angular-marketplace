@@ -26,6 +26,15 @@ describe(QuestionsAndAnswersWidget, () => {
     expect(screen.queryByText(questionMother.list(3)[2].text)).toBeNull();
   });
 
+  it('leaves the heading to a tab around it', async () => {
+    mountQuestionsAndAnswers({ label: 'In a tab' });
+
+    await screen.findAllByText(questionMother.list(1)[0].text);
+    expect(
+      screen.queryByRole('heading', { name: 'Questions and answers' }),
+    ).toBeNull();
+  });
+
   it('disappears when there is nothing to show', async () => {
     mountQuestionsAndAnswers({
       seed: { questions: [] },

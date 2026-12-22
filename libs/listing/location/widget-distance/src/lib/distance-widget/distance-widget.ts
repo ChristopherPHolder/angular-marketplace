@@ -47,6 +47,7 @@ import { DistanceSkeleton } from '../distance-skeleton/distance-skeleton';
 })
 export class DistanceWidget {
   private readonly widget = injectWidget<DistanceOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(LocationStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

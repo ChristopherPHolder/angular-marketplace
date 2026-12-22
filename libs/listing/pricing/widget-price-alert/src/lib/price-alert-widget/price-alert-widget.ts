@@ -49,6 +49,7 @@ import { PriceAlertSteps } from '../price-alert-steps/price-alert-steps';
 })
 export class PriceAlertWidget {
   private readonly widget = injectWidget<PriceAlertOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(PricingStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

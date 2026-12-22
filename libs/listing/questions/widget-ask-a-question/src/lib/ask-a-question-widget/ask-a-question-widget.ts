@@ -50,6 +50,7 @@ import { AskAQuestionSteps } from '../ask-a-question-steps/ask-a-question-steps'
 })
 export class AskAQuestionWidget {
   private readonly widget = injectWidget<AskAQuestionOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(QuestionsStore);
   private readonly session = inject(Session);
   protected readonly listingId = this.widget.context['listingId'];

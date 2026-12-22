@@ -50,6 +50,7 @@ const TONES = ['danger', 'warning', 'success'] as const;
 })
 export class StockLevelWidget {
   private readonly widget = injectWidget<StockLevelOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(AvailabilityStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

@@ -48,6 +48,7 @@ import { VideoPlayerTrack } from '../video-player-track';
 })
 export class VideoPlayerWidget {
   private readonly widget = injectWidget<VideoPlayerOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(MediaStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

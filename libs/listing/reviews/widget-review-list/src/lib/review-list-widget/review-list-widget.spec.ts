@@ -25,6 +25,13 @@ describe(ReviewListWidget, () => {
     expect(screen.queryByText(reviewMother.list(3)[2].title)).toBeNull();
   });
 
+  it('leaves the heading to a tab around it', async () => {
+    mountReviewList({ label: 'In a tab' });
+
+    await screen.findAllByText(reviewMother.list(1)[0].title);
+    expect(screen.queryByRole('heading', { name: 'Reviews' })).toBeNull();
+  });
+
   it('disappears when there is nothing to show', async () => {
     mountReviewList({ seed: { reviews: [] } });
 

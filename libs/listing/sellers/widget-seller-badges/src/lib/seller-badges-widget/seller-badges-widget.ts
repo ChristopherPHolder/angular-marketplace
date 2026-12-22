@@ -48,6 +48,7 @@ import { SellerBadgesTag } from '../seller-badges-tag';
 })
 export class SellerBadgesWidget {
   private readonly widget = injectWidget<SellerBadgesOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(SellersStore);
   private readonly offered = this.store.listing(() =>
     this.widget.context['sellerId']

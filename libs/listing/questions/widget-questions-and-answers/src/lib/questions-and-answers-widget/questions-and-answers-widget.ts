@@ -47,6 +47,7 @@ import { QuestionsAndAnswersTable } from '../questions-and-answers-table/questio
 })
 export class QuestionsAndAnswersWidget {
   private readonly widget = injectWidget<QuestionsAndAnswersOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(QuestionsStore);
   private readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

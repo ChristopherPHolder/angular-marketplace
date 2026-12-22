@@ -48,6 +48,7 @@ import { SpecificationsTabs } from '../specifications-tabs/specifications-tabs';
 })
 export class SpecificationsWidget {
   private readonly widget = injectWidget<SpecificationsOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(DetailsStore);
   private readonly market = inject(MarketStore);
   protected readonly listingId = this.widget.context['listingId'];

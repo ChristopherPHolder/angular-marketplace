@@ -58,6 +58,7 @@ import { readVariant } from '../variant-picker-variant';
 })
 export class VariantPickerWidget {
   private readonly widget = injectWidget<VariantPickerOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(VariantsStore);
   private readonly router = inject(Router);
   protected readonly listingId = this.widget.context['listingId'];

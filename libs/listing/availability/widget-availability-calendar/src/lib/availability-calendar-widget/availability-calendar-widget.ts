@@ -75,6 +75,7 @@ import { AvailabilityCalendarTwoMonths } from '../availability-calendar-two-mont
 })
 export class AvailabilityCalendarWidget {
   private readonly widget = injectWidget<AvailabilityCalendarOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(AvailabilityStore);
   private readonly market = inject(MarketStore);
   protected readonly listingId = this.widget.context['listingId'];

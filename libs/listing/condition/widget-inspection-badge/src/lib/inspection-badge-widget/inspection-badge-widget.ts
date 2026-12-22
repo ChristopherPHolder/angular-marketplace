@@ -49,6 +49,7 @@ import { InspectionBadgeSkeleton } from '../inspection-badge-skeleton/inspection
 })
 export class InspectionBadgeWidget {
   private readonly widget = injectWidget<InspectionBadgeOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(ConditionStore);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'full';

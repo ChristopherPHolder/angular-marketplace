@@ -51,6 +51,7 @@ import { ReviewListWithPhotos } from '../review-list-with-photos/review-list-wit
 })
 export class ReviewListWidget {
   private readonly widget = injectWidget<ReviewListOptions>();
+  protected readonly label = this.widget.label;
   private readonly store = inject(ReviewsStore);
   private readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'cards';
