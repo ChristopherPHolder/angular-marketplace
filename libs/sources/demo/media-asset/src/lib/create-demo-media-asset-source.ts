@@ -25,6 +25,8 @@ export function createDemoMediaAssetSource(
   const settle = (item: MediaAssetRecord): MediaAsset => ({
     ...item,
     ownerName: demo.nameOf('user', item.ownerId),
+    address:
+      item.kind === 'image' && item.picture ? item.picture.src : item.address,
   });
   const table = demo.table<MediaAsset>(
     'media-asset',
@@ -39,7 +41,6 @@ export function createDemoMediaAssetSource(
     begin: (draft, id) => ({
       status: 'processing',
       address: draft.picture?.src ?? '',
-      bytes: draft.picture?.src.length ?? 0,
       uploadedAt: demo.at(0),
       ...draft,
       id,

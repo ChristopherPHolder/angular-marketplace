@@ -36,6 +36,8 @@ export function toMediaAsset(shopFile: ShopFile): MediaAsset {
     kind: ourWord(KIND_WORDS, shopFile.content_type, 'image'),
     picture:
       shopFile.preview === null ? undefined : fromImage(shopFile.preview),
+    original:
+      shopFile.original === null ? undefined : fromImage(shopFile.original),
     address: shopFile.url,
     alt: shopFile.alt ?? undefined,
     credit: shopFile.credit ?? undefined,
@@ -43,6 +45,8 @@ export function toMediaAsset(shopFile: ShopFile): MediaAsset {
     tags: shopFile.tags,
     bytes: shopFile.size,
     seconds: shopFile.seconds ?? undefined,
+    clipStart: shopFile.clip_start ?? undefined,
+    clipEnd: shopFile.clip_end ?? undefined,
     ownerId: fromOwnId(shopFile.uploaded_by),
     ownerName: shopFile.uploaded_by_name,
     uploadedAt: shopFile.created_at,
@@ -56,10 +60,15 @@ export function fromMediaAsset(mediaAsset: MediaAssetDraft): ShopFileInput {
     content_type: KIND_WORDS[mediaAsset.kind],
     preview:
       mediaAsset.picture === undefined ? null : toImage(mediaAsset.picture),
+    original:
+      mediaAsset.original === undefined ? null : toImage(mediaAsset.original),
     alt: mediaAsset.alt ?? null,
     credit: mediaAsset.credit ?? null,
     folder: mediaAsset.folder,
     tags: mediaAsset.tags,
+    size: mediaAsset.bytes,
+    clip_start: mediaAsset.clipStart ?? null,
+    clip_end: mediaAsset.clipEnd ?? null,
     uploaded_by: toOwnId(mediaAsset.ownerId),
   };
 }

@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { MediaAssetDraft } from '@marketplace/entities/media-asset/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoMediaAssetSource } from './create-demo-media-asset-source';
 
@@ -23,6 +24,7 @@ const harbour = mergeConfiguration({
   },
 });
 const draft: MediaAssetDraft = {
+  bytes: 48000,
   name: 'pier.jpg',
   kind: 'image',
   folder: 'Banners',

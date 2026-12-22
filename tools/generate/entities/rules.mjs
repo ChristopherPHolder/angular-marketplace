@@ -148,7 +148,7 @@ export function metricMood(metric: Metric): 'good' | 'bad' | 'neutral' {
   },
 
   'media-asset': {
-    exports: ['fileSizeOf', 'isMediaAssetUsable'],
+    exports: ['clippedAddress', 'fileSizeOf', 'isMediaAssetUsable'],
     code: `
 const UNITS = ['byte', 'kilobyte', 'megabyte', 'gigabyte'] as const;
 
@@ -161,6 +161,17 @@ export function fileSizeOf({ bytes }: Pick<MediaAsset, 'bytes'>): {
   return { value: Math.round((bytes / 1000 ** step) * 10) / 10, unit: UNITS[step] };
 }
 
+/** Where the part of a video or a sound is that people should get. Browsers know this ending. */
+export function clippedAddress({
+  address,
+  clipStart = 0,
+  clipEnd,
+}: Pick<MediaAsset, 'address' | 'clipStart' | 'clipEnd'>): string {
+  if (!clipStart && clipEnd === undefined) return address;
+  const [file] = address.split('#');
+  return \`\${file}#t=\${clipStart}\${clipEnd === undefined ? '' : \`,\${clipEnd}\`}\`;
+}
+
 /** An image without a description can't be shown to everybody. */
 export function isMediaAssetUsable({ status, kind, alt }: MediaAsset): boolean {
   return status === 'ready' && (kind !== 'image' || Boolean(alt?.trim()));
@@ -169,6 +180,14 @@ export function isMediaAssetUsable({ status, kind, alt }: MediaAsset): boolean {
   it('picks a unit people would use', () => {
     expect(fileSizeOf({ bytes: 420 })).toEqual({ value: 420, unit: 'byte' });
     expect(fileSizeOf({ bytes: 2_450_000 })).toEqual({ value: 2.5, unit: 'megabyte' });
+  });
+
+  it('starts and stops a video where somebody cut it', () => {
+    const address = '/tour.mp4';
+
+    expect(clippedAddress({ address })).toBe('/tour.mp4');
+    expect(clippedAddress({ address, clipStart: 2.5 })).toBe('/tour.mp4#t=2.5');
+    expect(clippedAddress({ address, clipStart: 0, clipEnd: 8 })).toBe('/tour.mp4#t=0,8');
   });
 
   it('wants a description for an image', () => {

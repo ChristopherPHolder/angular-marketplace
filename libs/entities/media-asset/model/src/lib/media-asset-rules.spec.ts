@@ -1,6 +1,7 @@
 import type { MediaAsset } from './media-asset';
 import {
   canMediaAssetBecome,
+  clippedAddress,
   fileSizeOf,
   isMediaAssetOpen,
   isMediaAssetUsable,
@@ -45,6 +46,16 @@ describe('the rules of a file', () => {
       value: 2.5,
       unit: 'megabyte',
     });
+  });
+
+  it('starts and stops a video where somebody cut it', () => {
+    const address = '/tour.mp4';
+
+    expect(clippedAddress({ address })).toBe('/tour.mp4');
+    expect(clippedAddress({ address, clipStart: 2.5 })).toBe('/tour.mp4#t=2.5');
+    expect(clippedAddress({ address, clipStart: 0, clipEnd: 8 })).toBe(
+      '/tour.mp4#t=0,8',
+    );
   });
 
   it('wants a description for an image', () => {

@@ -274,6 +274,8 @@ const DESCRIPTIONS = {
         model: '3D model',
       }),
       picture('picture', 'Preview', optional),
+      // Kept when somebody edits a picture, so that nothing is lost.
+      picture('original', 'As it was before', optional),
       text('address', 'Address', { ...system, examples: ['/media/front.jpg'] }),
       text('alt', 'Description', {
         ...optional,
@@ -288,7 +290,6 @@ const DESCRIPTIONS = {
         examples: ['front', 'detail', 'outdoor', 'team'],
       }),
       number('bytes', 'Size', {
-        ...system,
         range: [20000, 6000000],
         unit: 'byte',
       }),
@@ -298,6 +299,9 @@ const DESCRIPTIONS = {
         range: [5, 300],
         unit: 'second',
       }),
+      // A video keeps all of its film. Players start and stop here.
+      number('clipStart', 'Starts at', { ...optional, unit: 'second' }),
+      number('clipEnd', 'Stops at', { ...optional, unit: 'second' }),
       reference('ownerId', 'Uploaded by', 'user'),
       date('uploadedAt', 'Uploaded', { ...system, ...past(400) }),
     ],
