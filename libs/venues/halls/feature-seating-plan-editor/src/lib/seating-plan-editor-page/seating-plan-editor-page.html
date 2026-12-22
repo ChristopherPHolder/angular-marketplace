@@ -26,16 +26,17 @@
           (added)="add($event)"
         />
         @if ((draft.plan().floors?.length ?? 0) > 1) {
-          <ds-chip-group [label]="'Floor' | text">
+          <ds-segmented-control
+            [label]="'Floor' | text"
+            [value]="draft.floor() ?? ''"
+            (valueChange)="draft.floor.set($event)"
+          >
             @for (floor of draft.plan().floors; track floor) {
-              <ds-chip
-                selectable
-                [selected]="draft.floor() === floor"
-                (selectedChange)="draft.floor.set(floor)"
-                >{{ floor }}</ds-chip
-              >
+              <ds-segmented-option [value]="floor">{{
+                floor
+              }}</ds-segmented-option>
             }
-          </ds-chip-group>
+          </ds-segmented-control>
         }
         <div class="desk">
           <div class="plan">

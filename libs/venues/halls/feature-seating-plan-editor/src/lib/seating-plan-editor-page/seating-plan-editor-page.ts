@@ -19,7 +19,10 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { AccordionItem } from '@marketplace/design-system/accordion';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
-import { Chip, ChipGroup } from '@marketplace/design-system/chip';
+import {
+  SegmentedControl,
+  SegmentedOption,
+} from '@marketplace/design-system/segmented-control';
 import { Skeleton } from '@marketplace/design-system/skeleton';
 import { HallPlan } from '@marketplace/toolkit/hall-plan';
 import { HallsStore, PlanDraft } from '@marketplace/venues/halls/data-access';
@@ -41,8 +44,6 @@ import { SeatMarker } from '../seat-marker/seat-marker';
     AccordionItem,
     Alert,
     Button,
-    Chip,
-    ChipGroup,
     ChosenPanel,
     HallNumbers,
     HallSize,
@@ -56,6 +57,8 @@ import { SeatMarker } from '../seat-marker/seat-marker';
     PlanStarter,
     PlanToolbar,
     SeatMarker,
+    SegmentedControl,
+    SegmentedOption,
     Skeleton,
     Slot,
     TextPipe,
