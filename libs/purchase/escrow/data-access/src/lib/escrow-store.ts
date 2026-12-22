@@ -33,13 +33,14 @@ export class EscrowStore {
   private readonly payments = inject(PaymentsStore);
   private readonly version = signal(0);
 
-  /** Payments, a page at a time. Loads again when something changed here. */
+  /** Payments, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Payment> | undefined> {
     return this.paymentsLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -92,7 +93,7 @@ export class EscrowStore {
   }
 
   orders(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Order> | undefined> {
     return this.ordersLoader.list(request);
   }

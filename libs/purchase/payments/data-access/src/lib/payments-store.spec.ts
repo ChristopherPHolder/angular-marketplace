@@ -34,6 +34,23 @@ describe(PaymentsStore, () => {
     await expect.poll(count).toBe(4);
   });
 
+  it('sends what somebody filled in', async () => {
+    const { store, api } = createStore();
+
+    await store.send('payment-form', { note: 'Tuesday, please' }, 'demo:7');
+
+    expect(api.writes).toMatchObject([
+      {
+        path: 'markets/wheels/requests',
+        body: {
+          kind: 'purchase/payments/payment-form',
+          about: 'demo:7',
+          answers: { note: 'Tuesday, please' },
+        },
+      },
+    ]);
+  });
+
   it('reads and keeps what belongs to a page', async () => {
     const { store, api } = createStore();
     const path = 'markets/wheels/settings/purchase/payments/payment-methods';
