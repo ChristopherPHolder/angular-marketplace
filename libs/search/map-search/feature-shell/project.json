@@ -1,0 +1,31 @@
+{
+  "name": "search-map-search-feature-shell",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/search/map-search/feature-shell/src",
+  "prefix": "search",
+  "projectType": "library",
+  "tags": ["layer:area", "type:shell", "scope:search", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/search/map-search/feature-shell/ng-package.json",
+        "tsConfig": "libs/search/map-search/feature-shell/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/search/map-search/feature-shell/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
