@@ -12,6 +12,7 @@ describe('routes of studio/catalog', () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
       '': 'studio-listing-types-page',
       'listing-type': 'studio-listing-type-page',
+      'listing-page': 'studio-listing-page-page',
       attributes: 'studio-attributes-page',
       categories: 'studio-categories-page',
     });

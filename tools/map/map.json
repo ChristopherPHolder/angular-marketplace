@@ -3571,11 +3571,12 @@
           "pages": [
             "listing types",
             "listing type",
+            "listing page",
             "attributes",
             "categories"
           ],
-          "widgets": ["kind preview", "catalog gaps"],
-          "uses": ["markets"],
+          "widgets": ["kind preview", "listing page preview", "catalog gaps"],
+          "uses": ["markets", "layouts"],
           "needs": [
             "catalog",
             "configuration",
@@ -3584,7 +3585,7 @@
             "layout",
             "localization"
           ],
-          "shows": ["markets"],
+          "shows": ["markets", "layouts"],
           "entities": ["category", "listing"]
         },
         {
