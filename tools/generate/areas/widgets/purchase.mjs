@@ -22,7 +22,6 @@ const PRICED = (rowDoc, offers) => (at) => {
     base: {
       ...base,
       inputs: [],
-      mount: { ...base.mount, providers: ['provideApiClientFake()'] },
     },
     rowDoc,
     members: `  protected readonly plans = computed((): readonly ${at.name}Plan[] => {
