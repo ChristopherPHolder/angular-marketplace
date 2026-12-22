@@ -41,6 +41,7 @@ const CHECKS: Record<keyof MarketConfiguration, (value: unknown) => boolean> = {
   currency: (value) => isText(value) && /^[A-Z]{3}$/.test(String(value)),
   theme: isObject,
   texts: isObject,
+  translations: isObject,
   modules: isList,
   catalog: isObject,
   navigation: isList,

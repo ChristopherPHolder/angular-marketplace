@@ -10,6 +10,12 @@ export interface MarketConfiguration {
   readonly theme: Readonly<Record<string, string>>;
   /** Replacements for the app's own texts, by the English text. */
   readonly texts: Readonly<Record<string, string>>;
+  /**
+   * What the market wrote itself, such as its menu, in other languages: by
+   * language, then by the words in its own. A browser never gets all of them,
+   * it asks for the texts of one language.
+   */
+  readonly translations?: Translations;
   /** Domains this market switched on, such as `purchase/bag`. */
   readonly modules: readonly string[];
   /** Listing types and what can be said about them. */
@@ -25,6 +31,10 @@ export interface MarketConfiguration {
   readonly notifications: readonly NotificationRule[];
   readonly experiments: Readonly<Record<string, string>>;
 }
+
+export type Translations = Readonly<
+  Record<string, Readonly<Record<string, string>>>
+>;
 
 /** What stands where, by the name of the slot. */
 export type Slots = Readonly<Record<string, readonly Section[]>>;
