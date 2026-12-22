@@ -40,6 +40,9 @@ import { DocumentsTimeline } from '../documents-timeline/documents-timeline';
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !rows().length))`,
+  },
 })
 export class DocumentsWidget {
   private readonly widget = injectWidget<DocumentsOptions>();

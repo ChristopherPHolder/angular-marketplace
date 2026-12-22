@@ -2,11 +2,13 @@
 export interface DocumentsOptions {
   readonly title: string;
   readonly attribute: string;
+  readonly whenEmpty: 'hide' | 'say';
 }
 
 export const DOCUMENTS_DEFAULTS: DocumentsOptions = {
   title: 'Documents',
   attribute: 'documents',
+  whenEmpty: 'hide',
 };
 
 /** Fills the gaps. */

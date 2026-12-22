@@ -13,7 +13,6 @@
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/design-system/chip": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
-    "@marketplace/design-system/icon": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/listing/details/data-access": "0.0.1"
   },

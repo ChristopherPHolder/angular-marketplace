@@ -45,6 +45,9 @@ import { ReviewListWithPhotos } from '../review-list-with-photos/review-list-wit
       margin-block-start: calc(var(--space) * 4);
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && ((reviews.hasValue() && !reviews.value().items.length))`,
+  },
 })
 export class ReviewListWidget {
   private readonly widget = injectWidget<ReviewListOptions>();

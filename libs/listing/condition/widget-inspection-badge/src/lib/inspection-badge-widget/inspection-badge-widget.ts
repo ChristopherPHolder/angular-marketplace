@@ -43,6 +43,9 @@ import { InspectionBadgeSkeleton } from '../inspection-badge-skeleton/inspection
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !checks().length))`,
+  },
 })
 export class InspectionBadgeWidget {
   private readonly widget = injectWidget<InspectionBadgeOptions>();

@@ -41,6 +41,9 @@ import { ViewingReminderWay } from '../viewing-reminder-way/viewing-reminder-way
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && ((bookings.hasValue() && !bookings.value().items.length))`,
+  },
 })
 export class ViewingReminderWidget {
   private readonly widget = injectWidget<ViewingReminderOptions>();

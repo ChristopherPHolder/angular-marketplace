@@ -37,6 +37,9 @@ import { DescriptionTabs } from '../description-tabs/description-tabs';
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !listing.value().description))`,
+  },
 })
 export class DescriptionWidget {
   private readonly widget = injectWidget<DescriptionOptions>();

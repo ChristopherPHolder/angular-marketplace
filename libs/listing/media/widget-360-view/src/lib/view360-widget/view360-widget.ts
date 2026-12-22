@@ -39,6 +39,9 @@ import { View360Slider } from '../view360-slider/view360-slider';
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !pictures().length))`,
+  },
 })
 export class View360Widget {
   private readonly widget = injectWidget<View360Options>();

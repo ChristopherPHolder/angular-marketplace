@@ -1,12 +1,22 @@
 import { Component, computed, input, output } from '@angular/core';
 import { SchemaForm } from '@marketplace/core/forms/ui';
-import { FormSchema, FormValues } from '@marketplace/core/forms/util';
+import {
+  FormSchema,
+  FormValues,
+  toOptions,
+} from '@marketplace/core/forms/util';
 import { KeyFactsOptions, readKeyFactsOptions } from '../key-facts-options';
 
 const SCHEMA: FormSchema = {
   fields: [
     { name: 'title', label: 'Heading for screen readers', type: 'text' },
     { name: 'count', label: 'How many facts', type: 'number', min: 2, max: 12 },
+    {
+      name: 'whenEmpty',
+      label: 'When there is nothing to show',
+      type: 'choice',
+      options: toOptions(['hide', 'say']),
+    },
   ],
 };
 

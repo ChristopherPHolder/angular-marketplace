@@ -41,6 +41,9 @@ import { QuestionsAndAnswersTable } from '../questions-and-answers-table/questio
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && ((questions.hasValue() && !questions.value().items.length))`,
+  },
 })
 export class QuestionsAndAnswersWidget {
   private readonly widget = injectWidget<QuestionsAndAnswersOptions>();

@@ -25,14 +25,29 @@ describe(MoreFromThisSellerWidget, () => {
     expect(screen.queryByText(listingMother.list(3)[2].title)).toBeNull();
   });
 
-  it('says so when there is nothing to show', async () => {
+  it('disappears when there is nothing to show', async () => {
     mountMoreFromThisSeller({
       seed: { listings: listingMother.list(4).slice(3) },
     });
 
-    expect(
-      await screen.findByText('This seller has nothing else at the moment'),
-    ).toBeInstanceOf(HTMLElement);
+    const words = await screen.findByText(
+      'This seller has nothing else at the moment',
+    );
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountMoreFromThisSeller({
+      seed: { listings: listingMother.list(4).slice(3) },
+      options: { whenEmpty: 'say' },
+    });
+
+    const words = await screen.findByText(
+      'This seller has nothing else at the moment',
+    );
+    expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('needs a page that is about one', async () => {

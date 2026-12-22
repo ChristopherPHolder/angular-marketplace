@@ -2,11 +2,13 @@
 export interface MoreFromThisSellerOptions {
   readonly title: string;
   readonly count: number;
+  readonly whenEmpty: 'hide' | 'say';
 }
 
 export const MORE_FROM_THIS_SELLER_DEFAULTS: MoreFromThisSellerOptions = {
   title: 'More from this seller',
   count: 6,
+  whenEmpty: 'hide',
 };
 
 /** Fills the gaps, and keeps numbers within what makes sense. */

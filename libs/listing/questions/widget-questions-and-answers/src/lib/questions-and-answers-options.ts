@@ -2,11 +2,13 @@
 export interface QuestionsAndAnswersOptions {
   readonly title: string;
   readonly count: number;
+  readonly whenEmpty: 'hide' | 'say';
 }
 
 export const QUESTIONS_AND_ANSWERS_DEFAULTS: QuestionsAndAnswersOptions = {
   title: 'Questions and answers',
   count: 5,
+  whenEmpty: 'say',
 };
 
 /** Fills the gaps, and keeps numbers within what makes sense. */

@@ -1,12 +1,22 @@
 import { Component, computed, input, output } from '@angular/core';
 import { SchemaForm } from '@marketplace/core/forms/ui';
-import { FormSchema, FormValues } from '@marketplace/core/forms/util';
+import {
+  FormSchema,
+  FormValues,
+  toOptions,
+} from '@marketplace/core/forms/util';
 import { DocumentsOptions, readDocumentsOptions } from '../documents-options';
 
 const SCHEMA: FormSchema = {
   fields: [
     { name: 'title', label: 'Heading', type: 'text' },
     { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
+    {
+      name: 'whenEmpty',
+      label: 'When there is nothing to show',
+      type: 'choice',
+      options: toOptions(['hide', 'say']),
+    },
   ],
 };
 

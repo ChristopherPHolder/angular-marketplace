@@ -52,6 +52,9 @@ import { readVariant } from '../variant-picker-variant';
       color: var(--color-text-muted);
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !variants().length))`,
+  },
 })
 export class VariantPickerWidget {
   private readonly widget = injectWidget<VariantPickerOptions>();

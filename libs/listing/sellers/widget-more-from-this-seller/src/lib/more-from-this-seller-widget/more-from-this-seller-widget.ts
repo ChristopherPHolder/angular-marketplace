@@ -41,6 +41,9 @@ import { MoreFromThisSellerTable } from '../more-from-this-seller-table/more-fro
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!subject || (listings.hasValue() && !others().length))`,
+  },
 })
 export class MoreFromThisSellerWidget {
   private readonly widget = injectWidget<MoreFromThisSellerOptions>();

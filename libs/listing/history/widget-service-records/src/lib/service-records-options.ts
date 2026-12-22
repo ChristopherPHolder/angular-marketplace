@@ -2,11 +2,13 @@
 export interface ServiceRecordsOptions {
   readonly title: string;
   readonly attribute: string;
+  readonly whenEmpty: 'hide' | 'say';
 }
 
 export const SERVICE_RECORDS_DEFAULTS: ServiceRecordsOptions = {
   title: 'Service history',
   attribute: 'service-history',
+  whenEmpty: 'hide',
 };
 
 /** Fills the gaps. */

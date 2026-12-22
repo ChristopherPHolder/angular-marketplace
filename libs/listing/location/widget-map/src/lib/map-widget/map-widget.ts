@@ -40,6 +40,7 @@ import { MapSkeleton } from '../map-skeleton/map-skeleton';
       text-wrap: balance;
     }
   `,
+  host: { '[hidden]': `options.whenEmpty === 'hide' && (!listingId)` },
 })
 export class MapWidget {
   private readonly widget = injectWidget<MapOptions>();

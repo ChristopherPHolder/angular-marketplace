@@ -26,12 +26,23 @@ describe(QuestionsAndAnswersWidget, () => {
     expect(screen.queryByText(questionMother.list(3)[2].text)).toBeNull();
   });
 
-  it('says so when there is nothing to show', async () => {
+  it('disappears when there is nothing to show', async () => {
+    mountQuestionsAndAnswers({
+      seed: { questions: [] },
+      options: { whenEmpty: 'hide' },
+    });
+
+    const words = await screen.findByText('Nobody has asked anything yet');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
     mountQuestionsAndAnswers({ seed: { questions: [] } });
 
-    expect(
-      await screen.findByText('Nobody has asked anything yet'),
-    ).toBeInstanceOf(HTMLElement);
+    const words = await screen.findByText('Nobody has asked anything yet');
+    expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('can be tried again when loading failed', async () => {

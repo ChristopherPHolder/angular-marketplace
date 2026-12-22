@@ -45,6 +45,7 @@ import { PriceAlertSteps } from '../price-alert-steps/price-alert-steps';
       text-wrap: balance;
     }
   `,
+  host: { '[hidden]': `options.whenEmpty === 'hide' && (!listingId)` },
 })
 export class PriceAlertWidget {
   private readonly widget = injectWidget<PriceAlertOptions>();

@@ -45,6 +45,9 @@ const TONES = ['danger', 'warning', 'success'] as const;
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !standing()))`,
+  },
 })
 export class ConditionSummaryWidget {
   private readonly widget = injectWidget<ConditionSummaryOptions>();

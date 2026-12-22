@@ -71,6 +71,7 @@ import { AvailabilityCalendarTwoMonths } from '../availability-calendar-two-mont
       );
     }
   `,
+  host: { '[hidden]': `options.whenEmpty === 'hide' && (!listingId)` },
 })
 export class AvailabilityCalendarWidget {
   private readonly widget = injectWidget<AvailabilityCalendarOptions>();

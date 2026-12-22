@@ -49,6 +49,9 @@ const TONES = ['success', 'warning', 'danger'] as const;
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !standing()))`,
+  },
 })
 export class PriceRatingWidget {
   private readonly widget = injectWidget<PriceRatingOptions>();

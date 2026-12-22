@@ -46,6 +46,7 @@ import { AskAQuestionSteps } from '../ask-a-question-steps/ask-a-question-steps'
       text-wrap: balance;
     }
   `,
+  host: { '[hidden]': `options.whenEmpty === 'hide' && (!listingId)` },
 })
 export class AskAQuestionWidget {
   private readonly widget = injectWidget<AskAQuestionOptions>();

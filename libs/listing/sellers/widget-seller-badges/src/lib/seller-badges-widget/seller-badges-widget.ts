@@ -42,6 +42,9 @@ import { SellerBadgesTag } from '../seller-badges-tag';
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!subject || (seller.hasValue() && !tags().length))`,
+  },
 })
 export class SellerBadgesWidget {
   private readonly widget = injectWidget<SellerBadgesOptions>();

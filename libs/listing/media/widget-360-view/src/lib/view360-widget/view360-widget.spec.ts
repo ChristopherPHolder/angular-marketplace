@@ -39,12 +39,27 @@ describe(View360Widget, () => {
     expect(await screen.findByText('Side 3 of 3')).toBeInstanceOf(HTMLElement);
   });
 
-  it('says so when there is nothing to show', async () => {
+  it('disappears when there is nothing to show', async () => {
     mountView360({ seed: { listings: [{ ...listing, pictures: [] }] } });
 
-    expect(
-      await screen.findByText('There are no pictures from all sides yet'),
-    ).toBeInstanceOf(HTMLElement);
+    const words = await screen.findByText(
+      'There are no pictures from all sides yet',
+    );
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountView360({
+      seed: { listings: [{ ...listing, pictures: [] }] },
+      options: { whenEmpty: 'say' },
+    });
+
+    const words = await screen.findByText(
+      'There are no pictures from all sides yet',
+    );
+    expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('needs a page that is about one', async () => {

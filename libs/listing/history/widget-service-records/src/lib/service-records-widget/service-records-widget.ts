@@ -44,6 +44,9 @@ import { ServiceRecordsTimeline } from '../service-records-timeline/service-reco
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !rows().length))`,
+  },
 })
 export class ServiceRecordsWidget {
   private readonly widget = injectWidget<ServiceRecordsOptions>();

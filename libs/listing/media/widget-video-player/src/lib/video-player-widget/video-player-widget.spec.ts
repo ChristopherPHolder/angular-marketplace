@@ -45,14 +45,25 @@ describe(VideoPlayerWidget, () => {
     expect(choices[0].getAttribute('aria-current')).toBe('true');
   });
 
-  it('says so when there is nothing to show', async () => {
+  it('disappears when there is nothing to show', async () => {
     mountVideoPlayer({
       seed: { listings: [{ ...listing, videoAddress: undefined }] },
     });
 
-    expect(await screen.findByText('There is no video yet')).toBeInstanceOf(
-      HTMLElement,
-    );
+    const words = await screen.findByText('There is no video yet');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountVideoPlayer({
+      seed: { listings: [{ ...listing, videoAddress: undefined }] },
+      options: { whenEmpty: 'say' },
+    });
+
+    const words = await screen.findByText('There is no video yet');
+    expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('needs a page that is about one', async () => {

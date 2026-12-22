@@ -9,6 +9,7 @@ export interface PriceRatingLevel {
 export interface PriceRatingOptions {
   readonly title: string;
   readonly levels: readonly PriceRatingLevel[];
+  readonly whenEmpty: 'hide' | 'say';
 }
 
 export const PRICE_RATING_DEFAULTS: PriceRatingOptions = {
@@ -35,6 +36,7 @@ export const PRICE_RATING_DEFAULTS: PriceRatingOptions = {
       from: 108,
     },
   ],
+  whenEmpty: 'hide',
 };
 
 /** Fills the gaps. */

@@ -45,6 +45,9 @@ import { PriceHistoryTable } from '../price-history-table/price-history-table';
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !rows().length))`,
+  },
 })
 export class PriceHistoryWidget {
   private readonly widget = injectWidget<PriceHistoryOptions>();

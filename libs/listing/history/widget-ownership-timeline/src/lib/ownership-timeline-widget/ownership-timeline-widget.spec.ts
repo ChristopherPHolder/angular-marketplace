@@ -39,14 +39,29 @@ describe(OwnershipTimelineWidget, () => {
     await expect.poll(() => screen.getAllByRole('listitem').length).toBe(3);
   });
 
-  it('says so when there is nothing to show', async () => {
+  it('disappears when there is nothing to show', async () => {
     mountOwnershipTimeline({
       seed: { listings: [{ ...listing, attributes: {} }] },
     });
 
-    expect(
-      await screen.findByText('The seller hasn’t said who had it before'),
-    ).toBeInstanceOf(HTMLElement);
+    const words = await screen.findByText(
+      'The seller hasn’t said who had it before',
+    );
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountOwnershipTimeline({
+      seed: { listings: [{ ...listing, attributes: {} }] },
+      options: { whenEmpty: 'say' },
+    });
+
+    const words = await screen.findByText(
+      'The seller hasn’t said who had it before',
+    );
+    expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('needs a page that is about one', async () => {

@@ -8,6 +8,7 @@ export interface RatingSummaryTopic {
 export interface RatingSummaryOptions {
   readonly title: string;
   readonly topics: readonly RatingSummaryTopic[];
+  readonly whenEmpty: 'hide' | 'say';
 }
 
 export const RATING_SUMMARY_DEFAULTS: RatingSummaryOptions = {
@@ -26,6 +27,7 @@ export const RATING_SUMMARY_DEFAULTS: RatingSummaryOptions = {
       words: ['price', 'cheap', 'expensive', 'worth'],
     },
   ],
+  whenEmpty: 'hide',
 };
 
 /** Fills the gaps. */

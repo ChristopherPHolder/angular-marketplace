@@ -42,6 +42,9 @@ import { VideoPlayerTrack } from '../video-player-track';
       text-wrap: balance;
     }
   `,
+  host: {
+    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !tracks().length))`,
+  },
 })
 export class VideoPlayerWidget {
   private readonly widget = injectWidget<VideoPlayerOptions>();

@@ -15,6 +15,12 @@ const SCHEMA: FormSchema = {
       type: 'choice',
       options: toOptions(['4 / 3', '1', '16 / 9', '3 / 4']),
     },
+    {
+      name: 'whenEmpty',
+      label: 'When there is nothing to show',
+      type: 'choice',
+      options: toOptions(['hide', 'say']),
+    },
   ],
 };
 

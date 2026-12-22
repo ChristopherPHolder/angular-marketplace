@@ -9,6 +9,7 @@ export interface StockLevelLevel {
 export interface StockLevelOptions {
   readonly title: string;
   readonly levels: readonly StockLevelLevel[];
+  readonly whenEmpty: 'hide' | 'say';
 }
 
 export const STOCK_LEVEL_DEFAULTS: StockLevelOptions = {
@@ -35,6 +36,7 @@ export const STOCK_LEVEL_DEFAULTS: StockLevelOptions = {
       from: 25,
     },
   ],
+  whenEmpty: 'hide',
 };
 
 /** Fills the gaps. */

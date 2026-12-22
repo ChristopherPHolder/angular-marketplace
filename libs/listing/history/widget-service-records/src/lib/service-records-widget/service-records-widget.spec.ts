@@ -40,14 +40,25 @@ describe(ServiceRecordsWidget, () => {
     await expect.poll(() => screen.getAllByRole('listitem').length).toBe(4);
   });
 
-  it('says so when there is nothing to show', async () => {
+  it('disappears when there is nothing to show', async () => {
     mountServiceRecords({
       seed: { listings: [{ ...listing, attributes: {} }] },
     });
 
-    expect(
-      await screen.findByText('There is no service history'),
-    ).toBeInstanceOf(HTMLElement);
+    const words = await screen.findByText('There is no service history');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountServiceRecords({
+      seed: { listings: [{ ...listing, attributes: {} }] },
+      options: { whenEmpty: 'say' },
+    });
+
+    const words = await screen.findByText('There is no service history');
+    expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('needs a page that is about one', async () => {
