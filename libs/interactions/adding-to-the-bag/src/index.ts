@@ -1,3 +1,3 @@
-export * from './lib/adding';
-export * from './lib/adding-directive';
-export * from './lib/fly-to-bag';
+export * from './lib/adding-to-the-bag';
+export * from './lib/adding/adding';
+export { BagTarget } from './lib/bag-target/bag-target';

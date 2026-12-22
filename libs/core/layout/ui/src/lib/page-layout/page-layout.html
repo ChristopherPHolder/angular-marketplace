@@ -1,16 +1,17 @@
 @for (slot of filled(); track slot.name) {
-<ng-template [coreLayoutPart]="slot.name">
-  @for (fixed of slot.fixed; track fixed) {
-  <ng-container [ngTemplateOutlet]="fixed.template" />
-  } @for (section of slot.sections; track section.name) {
-  <core-section
-    [name]="section.name"
-    [section]="section.plan"
-    [context]="context()"
-    [screen]="screen()"
-  />
-  }
-</ng-template>
+  <ng-template [coreLayoutPart]="slot.name">
+    @for (fixed of slot.fixed; track fixed) {
+      <ng-container [ngTemplateOutlet]="fixed.template" />
+    }
+    @for (section of slot.sections; track section.name) {
+      <core-section
+        [name]="section.name"
+        [section]="section.plan"
+        [context]="context()"
+        [coreOnly]="section.only"
+      />
+    }
+  </ng-template>
 }
 
 <core-layout-outlet

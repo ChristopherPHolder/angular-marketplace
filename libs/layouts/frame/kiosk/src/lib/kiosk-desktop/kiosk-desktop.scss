@@ -5,10 +5,9 @@
   color: var(--color-text);
   font-family: var(--font-body);
   display: grid;
-  grid-template: 'top top' auto 'nav stage' minmax(
-      0,
-      1fr
-    ) 'nav aside' auto / minmax(0, auto) minmax(0, 1fr);
+  grid-template:
+    'top top' auto 'nav stage' minmax(0, 1fr)
+    'nav aside' auto / minmax(0, auto) minmax(0, 1fr);
   block-size: 100dvh;
   overflow: hidden;
   font-size: 1.25rem;

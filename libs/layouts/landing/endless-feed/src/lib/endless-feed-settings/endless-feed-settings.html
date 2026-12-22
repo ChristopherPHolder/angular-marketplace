@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>{{ 'Endless feed' | text }}</legend>
+  <label
+    >{{ 'Width of the feed' | text }}
+    <select #width (change)="change({ width: width.value })">
+      <option value="narrow" [selected]="settings().width === 'narrow'">
+        {{ 'Narrow' | text }}
+      </option>
+      <option value="wide" [selected]="settings().width === 'wide'">
+        {{ 'Wide' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #backToTop
+      type="checkbox"
+      [checked]="settings().backToTop"
+      (change)="change({ backToTop: backToTop.checked })"
+    />
+    {{ 'Offer a way back to the top' | text }}</label
+  >
+</fieldset>

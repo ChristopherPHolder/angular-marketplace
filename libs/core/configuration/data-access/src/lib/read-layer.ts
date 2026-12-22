@@ -27,7 +27,7 @@ const CHECKS: Record<keyof MarketConfiguration, (value: unknown) => boolean> = {
   modules: isList,
   catalog: isObject,
   navigation: isList,
-  frame: (value) => isText(value) || isObject(value),
+  frame: isText,
   pages: isObject,
   interactions: isObject,
   notifications: isList,

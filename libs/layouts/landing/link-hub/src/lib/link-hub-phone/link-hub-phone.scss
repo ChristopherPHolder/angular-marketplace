@@ -1,0 +1,35 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 6);
+  min-block-size: var(--frame-height, 100dvh);
+  max-inline-size: 480px;
+  margin-inline: auto;
+  padding: calc(var(--space) * 10) calc(var(--space) * 5)
+    calc(
+      (var(--space) * 6) + var(--frame-safe-bottom, env(safe-area-inset-bottom))
+    );
+}
+
+:host([data-backdrop='glow']) {
+  background: linear-gradient(
+    color-mix(in srgb, var(--color-primary) 24%, transparent),
+    transparent 420px
+  );
+}
+
+.who {
+  text-align: center;
+  font-size: 1.125rem;
+}
+
+footer {
+  margin-block-start: auto;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}

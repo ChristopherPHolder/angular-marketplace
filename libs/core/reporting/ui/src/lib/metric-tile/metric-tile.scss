@@ -1,0 +1,32 @@
+:host {
+  display: grid;
+  gap: var(--space, 4px);
+  padding: calc(var(--space, 4px) * 4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h3,
+p {
+  margin: 0;
+}
+
+h3,
+.muted {
+  color: var(--color-text-muted);
+  font-size: 0.875em;
+  font-weight: 400;
+}
+
+.value {
+  font-size: 1.75em;
+  font-weight: 600;
+}
+
+/* As high as the trend, so nothing moves once it is there. */
+.room {
+  block-size: 40px;
+}

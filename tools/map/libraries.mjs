@@ -101,6 +101,7 @@ export function planLibraries() {
       'ui',
       [
         core('catalog', 'util'),
+        core('configuration', 'util'),
         core('localization', 'util'),
         core('localization', 'ui'),
       ],
@@ -120,14 +121,23 @@ export function planLibraries() {
           core('motion', 'ui'),
           core('localization', 'ui'),
         ],
-        ['phone', 'desktop', 'skeleton', 'settings'],
+        ['layout', 'skeleton', 'settings'],
       );
     }
   }
   for (const { name } of map.interactions) {
-    add(`interactions/${slug(name)}`, 'core', 'util', [
-      core('interactions', 'util'),
-    ]);
+    add(
+      `interactions/${slug(name)}`,
+      'core',
+      'ui',
+      [
+        core('interactions', 'util'),
+        core('configuration', 'util'),
+        core('motion', 'ui'),
+        core('motion', 'util'),
+      ],
+      ['directive'],
+    );
   }
 
   const entityHas = (name, library) =>
@@ -135,24 +145,41 @@ export function planLibraries() {
   for (const { name, uses, views = [] } of map.entities) {
     const at = (entity, library) => `entities/${entity}/${library}`;
     const imports = {
-      model: uses.map((used) => at(used, 'model')),
-      contract: [at(name, 'model')],
+      model: [
+        ...uses.map((used) => at(used, 'model')),
+        core('api', 'util'),
+        core('search', 'util'),
+        core('media', 'util'),
+        ...(name === 'listing' ? [core('catalog', 'util')] : []),
+      ],
+      contract: [at(name, 'model'), core('api', 'util')],
       'data-access': [
         at(name, 'model'),
         at(name, 'contract'),
-        core('api', 'data-access'),
+        core('api', 'util'),
+        core('configuration', 'util'),
       ],
       ui: [
         at(name, 'model'),
         core('localization', 'ui'),
         ...uses.map((used) => at(used, 'ui')),
-        ...(name === 'listing' ? [core('catalog', 'ui')] : []),
+        ...uses.map((used) => at(used, 'model')),
+        core('localization', 'util'),
+        ...(name === 'listing'
+          ? [
+              core('catalog', 'ui'),
+              core('configuration', 'util'),
+              'interactions/opening-a-listing',
+              'interactions/pointing-at-a-card',
+            ]
+          : []),
       ],
       testing: [
         at(name, 'model'),
         ...(entityHas(name, 'contract')
-          ? [at(name, 'contract'), at(name, 'data-access')]
+          ? [at(name, 'contract'), at(name, 'data-access'), core('api', 'util')]
           : []),
+        core('media', 'util'),
       ],
     };
     const types = { model: 'util' };
@@ -171,13 +198,23 @@ export function planLibraries() {
 
   for (const { name, provides } of map.sources) {
     const connection = `sources/${name}/connection`;
-    add(connection, 'sources', 'source', [core('sources', 'util')]);
+    const translating = [
+      core('sources', 'util'),
+      core('api', 'util'),
+      core('configuration', 'util'),
+      core('media', 'util'),
+      core('catalog', 'util'),
+    ];
+    add(connection, 'sources', 'source', translating);
     for (const provided of provides) {
       const thing = provided.split('/')[1];
       add(`sources/${name}/${thing}`, 'sources', 'source', [
         connection,
         `${provided}/contract`,
-        ...(provided.startsWith('entities/') ? [`${provided}/model`] : []),
+        ...(provided.startsWith('entities/')
+          ? [`${provided}/model`]
+          : [`${provided}/util`]),
+        ...translating,
       ]);
     }
   }
@@ -242,7 +279,7 @@ export function planLibraries() {
             ...entities('model'),
             core('localization', 'ui'),
             core('widgets', 'util'),
-            core('actions', 'data-access'),
+            core('actions', 'util'),
             ...area.core.map((name) => core(name, 'ui')),
           ],
           [
@@ -263,14 +300,15 @@ export function planLibraries() {
         ...entities('data-access'),
         ...entities('model'),
         ...domain.uses.map((used) => `${area.name}/${used}/data-access`),
-        core('api', 'data-access'),
+        core('api', 'util'),
+        core('configuration', 'util'),
         ...[...area.core, ...(domain.core ?? [])].map((name) =>
           core(name, 'data-access'),
         ),
         ...(sends('topic', 'from') || sends('topic', 'to')
-          ? [core('notifications', 'data-access')]
+          ? [core('notifications', 'util')]
           : []),
-        ...(sends('action', 'to') ? [core('actions', 'data-access')] : []),
+        ...(sends('action', 'to') ? [core('actions', 'util')] : []),
       ]);
       add(at('testing'), 'area', 'testing', [
         at('data-access'),
@@ -332,6 +370,8 @@ export function findProblems(libraries) {
       if (
         onlyUsedBy &&
         other.type !== 'contract' &&
+        // Sources sign people in, so they speak its language.
+        !(layer === 'sources' && other.type === 'util') &&
         ![...onlyUsedBy, `core/${mechanism}`].some((allowed) =>
           path.startsWith(`${allowed}/`),
         )

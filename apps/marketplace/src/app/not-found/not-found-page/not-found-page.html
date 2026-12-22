@@ -1,0 +1,15 @@
+<p class="code" aria-hidden="true">404</p>
+<h1>{{ "This page doesn't exist" | text }}</h1>
+<p>
+  {{ 'It may have been sold, moved or never been here.' | text }}
+</p>
+<div class="ways">
+  @if (market().market) {
+    <a dsButton coreMarketLink="">{{ 'Back to the start' | text }}</a>
+    <a dsButton variant="secondary" coreMarketLink="search/results">{{
+      'Search' | text
+    }}</a>
+  } @else {
+    <a dsButton routerLink="/">{{ 'See all demo markets' | text }}</a>
+  }
+</div>

@@ -1,1 +1,1 @@
-export {};
+export * from './lib/media-source';

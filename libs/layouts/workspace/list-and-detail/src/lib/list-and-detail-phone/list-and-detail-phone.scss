@@ -1,0 +1,60 @@
+@use '../shared';
+
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-block-size: var(--frame-height, 100dvh);
+  overflow-x: clip;
+}
+
+nav {
+  padding: calc(var(--space) * 2) calc(var(--space) * 4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.toolbar,
+.back {
+  position: sticky;
+  inset-block-start: var(--frame-top, 0px);
+  z-index: 2;
+  padding: calc(var(--space) * 2) calc(var(--space) * 4);
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.back {
+  padding-inline: var(--space);
+}
+
+button {
+  border-color: transparent;
+  background: none;
+  color: var(--color-primary);
+}
+
+.list {
+  flex: 1;
+  padding: calc(var(--space) * 2) calc(var(--space) * 2) calc(var(--space) * 8);
+}
+
+[hidden] {
+  display: none;
+}
+
+.detail {
+  flex: 1;
+  padding: calc(var(--space) * 4);
+  background: var(--color-background);
+  transition: translate var(--motion) ease;
+}
+
+.away {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  translate: 100% 0;
+  overflow: hidden;
+}

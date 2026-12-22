@@ -1,0 +1,76 @@
+@use '../shared';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  block-size: var(--frame-height, 100dvh);
+  --list: 380px;
+}
+
+:host([data-list-width='narrow']) {
+  --list: 300px;
+}
+
+:host([data-list-width='wide']) {
+  --list: 520px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 2) calc(var(--space) * 4);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.tools {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+button {
+  border-color: transparent;
+  background: none;
+  &:hover {
+    background: var(--color-surface);
+  }
+}
+
+.panes {
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+}
+
+nav,
+.list,
+.detail {
+  overflow-y: auto;
+}
+
+nav {
+  flex: 0 0 200px;
+  padding: calc(var(--space) * 3);
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-background));
+}
+
+nav[hidden] {
+  display: none;
+}
+
+.list {
+  flex: 0 1 var(--list);
+  padding: calc(var(--space) * 2);
+  border-inline-end: 1px solid var(--color-border);
+}
+
+.list:last-child {
+  flex: 1;
+}
+
+.detail {
+  flex: 1;
+  min-inline-size: 0;
+  padding: calc(var(--space) * 8);
+  background: var(--color-surface);
+}

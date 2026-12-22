@@ -1,0 +1,80 @@
+:host {
+  display: block;
+  color: var(--color-text);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding-inline: calc(var(--_level) * var(--space) * 5) calc(var(--space) * 2);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--motion);
+}
+
+.row:hover {
+  background: var(--color-surface);
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+.row[aria-selected='true'] {
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 12%,
+    var(--color-background)
+  );
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: stretch;
+  width: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--motion);
+}
+
+svg:dir(rtl) {
+  scale: -1 1;
+}
+
+[aria-expanded='true'] svg {
+  rotate: 90deg;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (pointer: coarse) {
+  .row {
+    min-height: 44px;
+  }
+
+  .toggle {
+    width: 44px;
+  }
+}

@@ -1,0 +1,115 @@
+:host {
+  display: block;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 16px/1.6 var(--font-body);
+}
+
+.tools,
+.link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space, 4px);
+  padding: var(--space, 4px);
+  border-block-end: 1px solid var(--color-border);
+}
+
+button,
+select,
+input {
+  box-sizing: border-box;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: calc(var(--space, 4px) * 3);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+    color: var(--color-primary);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+select,
+input {
+  border-color: var(--color-border);
+}
+
+.link input {
+  flex: 1 1 180px;
+}
+
+.link p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--color-danger);
+}
+
+:is(button, select, input, .paper):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.paper {
+  position: relative;
+  min-block-size: 160px;
+  padding: calc(var(--space, 4px) * 4);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+
+  &[data-placeholder]::before {
+    content: attr(data-placeholder);
+    position: absolute;
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  /* Drawn by hand, so Angular doesn't know these elements. */
+  ::ng-deep {
+    > * {
+      margin: 0 0 calc(var(--space, 4px) * 3);
+    }
+
+    h3,
+    h4 {
+      font-family: var(--font-heading);
+      line-height: 1.25;
+    }
+
+    ul,
+    ol {
+      padding-inline-start: 1.5em;
+    }
+
+    blockquote {
+      padding-inline-start: calc(var(--space, 4px) * 4);
+      border-inline-start: 3px solid var(--color-primary);
+    }
+
+    a {
+      color: var(--color-primary);
+    }
+
+    img {
+      display: block;
+      max-inline-size: 100%;
+      block-size: auto;
+      border-radius: var(--radius);
+    }
+  }
+}

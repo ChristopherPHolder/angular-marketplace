@@ -39,10 +39,21 @@ Components use these CSS variables and never a fixed color. A market sets them i
 
 ## Phone and desktop
 
-- **Small parts adapt by themselves**, with container queries, to the space they get.
-- **Frames, page templates and arrangements have two versions**, `phone` and `desktop`, in separate files that load separately. They aren't the same thing squeezed: a phone gets bottom sheets, sticky bars and swiping, a desktop gets columns, hover and keyboard shortcuts.
-- The phone version works from 320px wide, with touch targets of at least 44px and nothing that needs hovering.
-- The server guesses the screen from the request, and the browser corrects it.
+**One component and one HTML for every screen. CSS does the switching.** The server never guesses the device, so what it sends is right for everyone, can be cached for everyone and needs no correction in the browser.
+
+- Phone and desktop still get designs of their own: a menu is a bar at the bottom on a phone and a column beside the page on a desktop, a filter panel is a sheet or a sidebar. It is the same element, placed and styled differently.
+- Frames and page templates follow the window: `@media (width < 48rem)`. Everything smaller follows the space it gets: `@container (width < 40rem)`.
+- Every slot and every widget is in the page **once**. Never draw something twice and hide one.
+- Never choose markup in TypeScript by screen size: no `isMobile`, no `matchMedia` around an `@if`, no reading of the user agent. Resizing or turning a phone may not rebuild anything.
+- When only the _behavior_ differs, such as whether a panel is modal, ask `matchMedia` at the moment it happens, in the event handler.
+- Hover effects go in `@media (hover: hover)`, larger touch targets (44px) in `@media (pointer: coarse)`. It works from 320px wide.
+
+## Directives and functions
+
+- **Something that happens on an element is a directive**: listening, animating, observing, setting classes or attributes. Not a function that is handed an element. Combine them with `hostDirectives`.
+- **Something shown differently is a pipe.** Something with state or that reaches outside is a service.
+- **Reading an input is a `transform`:** `options = input(DEFAULTS, { transform: readOptions })`, so nobody has to remember to call it.
+- A plain function takes data and returns data. Export it only when another library needs it.
 
 ## Text
 

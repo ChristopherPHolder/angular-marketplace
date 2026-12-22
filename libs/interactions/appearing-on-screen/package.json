@@ -1,6 +1,12 @@
 {
   "name": "@marketplace/interactions/appearing-on-screen",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/interactions/util": "0.0.1",
+    "@marketplace/core/motion/ui": "0.0.1",
+    "@marketplace/core/motion/util": "0.0.1"
+  },
   "sideEffects": false,
   "private": true
 }

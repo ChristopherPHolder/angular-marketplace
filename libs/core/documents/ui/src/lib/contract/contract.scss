@@ -1,0 +1,23 @@
+ol {
+  display: grid;
+  gap: 4mm;
+  margin: 0;
+  padding-inline-start: 6mm;
+}
+
+li::marker {
+  font-weight: 700;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1em;
+  break-after: avoid;
+}
+
+p {
+  margin: 0;
+  orphans: 3;
+  widows: 3;
+  white-space: pre-line;
+}

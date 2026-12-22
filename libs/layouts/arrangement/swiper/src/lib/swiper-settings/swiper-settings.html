@@ -1,0 +1,37 @@
+<fieldset>
+  <legend>{{ 'Swiper' | text }}</legend>
+  <label>
+    {{ 'Distance between widgets' | text }}
+    <select #gap [value]="settings().gap" (change)="change('gap', gap.value)">
+      <option value="none">{{ 'None' | text }}</option>
+      <option value="small">{{ 'Small' | text }}</option>
+      <option value="medium">{{ 'Medium' | text }}</option>
+      <option value="large">{{ 'Large' | text }}</option>
+    </select>
+  </label>
+  @for (one of screens; track one.screen) {
+    <label>
+      {{ one.label | text }}
+      <input
+        #field
+        type="number"
+        min="1"
+        max="8"
+        step="0.1"
+        [value]="perView(one.screen)"
+        (change)="changePerView(one.screen, field.valueAsNumber)"
+      />
+    </label>
+  }
+  <label>
+    {{ 'Seconds until it moves by itself (0 is never)' | text }}
+    <input
+      #everySeconds
+      type="number"
+      min="0"
+      max="30"
+      [value]="settings().everySeconds"
+      (change)="change('everySeconds', everySeconds.valueAsNumber)"
+    />
+  </label>
+</fieldset>

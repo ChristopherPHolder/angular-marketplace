@@ -1,12 +1,12 @@
 @if (listings().length > 1) {
-<label class="toggle">
-  <input
-    type="checkbox"
-    [checked]="onlyDifferences()"
-    (change)="onlyDifferences.set(!onlyDifferences())"
-  />
-  {{ 'Only show differences' | text }}
-</label>
+  <label class="toggle">
+    <input
+      type="checkbox"
+      [checked]="onlyDifferences()"
+      (change)="onlyDifferences.set(!onlyDifferences())"
+    />
+    {{ 'Only show differences' | text }}
+  </label>
 }
 <!-- It scrolls sideways, so the keyboard has to be able to reach it. -->
 <div
@@ -20,35 +20,35 @@
       <tr>
         <td></td>
         @for (listing of listings(); track listing.id) {
-        <th scope="col">{{ listing.title }}</th>
+          <th scope="col">{{ listing.title }}</th>
         }
       </tr>
     </thead>
     <tbody>
       @for (row of rows(); track row.attribute.name) {
-      <tr [class.differs]="row.differs">
-        <th scope="row">{{ row.attribute.label | text }}</th>
-        @for (listing of listings(); track listing.id) { @let value =
-        row.values[$index];
-        <td>
-          @if (hasValue(value)) {
-          <core-field
-            surface="comparison-cell"
-            [attribute]="row.attribute"
-            [value]="value"
-          />
-          } @else {
-          <span [attr.aria-label]="'Not given' | text" role="img">–</span>
+        <tr [class.differs]="row.differs">
+          <th scope="row">{{ row.attribute.label | text }}</th>
+          @for (listing of listings(); track listing.id) {
+            @let value = row.values[$index];
+            <td>
+              @if (hasValue(value)) {
+                <core-field
+                  surface="comparison-cell"
+                  [attribute]="row.attribute"
+                  [value]="value"
+                />
+              } @else {
+                <span [attr.aria-label]="'Not given' | text" role="img">–</span>
+              }
+            </td>
           }
-        </td>
-        }
-      </tr>
+        </tr>
       } @empty {
-      <tr>
-        <td [attr.colspan]="listings().length + 1">
-          {{ 'There is nothing to compare' | text }}
-        </td>
-      </tr>
+        <tr>
+          <td [attr.colspan]="listings().length + 1">
+            {{ 'There is nothing to compare' | text }}
+          </td>
+        </tr>
       }
     </tbody>
   </table>

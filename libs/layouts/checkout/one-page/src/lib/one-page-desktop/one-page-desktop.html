@@ -1,0 +1,22 @@
+<div class="fill">
+  <div class="measure">
+    @if (slots()['progress']; as progress) {
+      <section class="progress" [attr.aria-label]="'Progress' | text">
+        <ng-container [ngTemplateOutlet]="progress" />
+      </section>
+    }
+    @if (slots()['main']; as main) {
+      <section><ng-container [ngTemplateOutlet]="main" /></section>
+    }
+    @if (slots()['trust']; as trust) {
+      <section class="trust">
+        <ng-container [ngTemplateOutlet]="trust" />
+      </section>
+    }
+  </div>
+</div>
+@if (slots()['summary']; as summary) {
+  <aside [attr.aria-label]="'Your order' | text">
+    <div class="order"><ng-container [ngTemplateOutlet]="summary" /></div>
+  </aside>
+}

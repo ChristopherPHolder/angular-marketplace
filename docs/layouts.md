@@ -55,7 +55,7 @@ flowchart TB
       { "arrange": "stack", "widgets": ["listing.gallery", "listing.key-facts"] },
       {
         "arrange": "swiper",
-        "options": { "perView": { "small": 1.2, "large": 4 }, "gap": "medium" },
+        "options": { "perView": { "phone": 1.2, "desktop": 4 }, "gap": "medium" },
         "widgets": ["discovery.similar-listings"]
       }
     ],
@@ -126,9 +126,19 @@ Few people want to make a hundred choices. A preset fills in all of them, and ca
 
 ## Screen sizes
 
-- **Arrangements adapt with CSS**, by the space they have and not by the device. A widget in a narrow column gets its narrow form, even on a large screen.
-- **A market can set options per size**, such as how many cards a swiper shows.
-- **Swapping a whole design per device is possible but costs more.** The server has to guess the device before rendering, and a wrong guess makes the page jump. We use it only for the frame, for example bottom tabs on phones.
+Every layout has a phone design and a desktop design, and both are **the same component and the same HTML**. CSS switches between them, so the server can send one page to everyone and nothing jumps when it arrives or when a phone is turned. [Decision 19](decisions/0019-one-html-for-every-screen.md) says why.
+
+| Example         | On a phone                         | On a desktop                       |
+| --------------- | ---------------------------------- | ---------------------------------- |
+| Bottom tabs     | The menu is a bar at the bottom    | The same menu is beside the page   |
+| Filters beside  | A sheet that slides up             | A column that stays in view        |
+| Resizable panes | Panes you swipe between            | Panes with a handle between them   |
+| Bento           | One column with a large first tile | A grid with tiles of several sizes |
+| Data table      | Each row is a card                 | A table                            |
+
+- **Frames and page templates** follow the window. **Arrangements and widgets** follow the space they get, so a widget in a narrow column gets its narrow form even on a large screen.
+- A market sets options for small space where it matters, such as `onPhone: swiper` or how many cards a swiper shows.
+- `only: phone` or `only: desktop` hides a widget on the other one. It is still in the page, so use it rarely.
 
 ## What keeps this working
 

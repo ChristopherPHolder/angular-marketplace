@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>{{ 'Link hub' | text }}</legend>
+  <label class="switch"
+    ><input
+      #extraFirst
+      type="checkbox"
+      [checked]="settings().extraFirst"
+      (change)="change({ extraFirst: extraFirst.checked })"
+    />
+    {{ 'Put the extra part above the links' | text }}</label
+  >
+  <label
+    >{{ 'Background' | text }}
+    <select #backdrop (change)="change({ backdrop: backdrop.value })">
+      <option value="glow" [selected]="settings().backdrop === 'glow'">
+        {{ 'Glow' | text }}
+      </option>
+      <option value="plain" [selected]="settings().backdrop === 'plain'">
+        {{ 'Plain' | text }}
+      </option>
+    </select></label
+  >
+</fieldset>

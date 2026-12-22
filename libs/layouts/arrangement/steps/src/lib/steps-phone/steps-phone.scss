@@ -1,0 +1,62 @@
+:host {
+  display: block;
+}
+
+.bar {
+  display: flex;
+  gap: var(--space);
+  margin-block-end: calc(var(--space) * 4);
+
+  span {
+    flex: 1;
+    block-size: 4px;
+    border-radius: 2px;
+    background: var(--color-border);
+    transition: background var(--motion);
+  }
+
+  .reached {
+    background: var(--color-primary);
+  }
+}
+
+.count {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.heading {
+  margin-block-end: calc(var(--space) * 4);
+  font: 600 1.375rem/1.2 var(--font-heading);
+  outline-offset: var(--space);
+}
+
+.buttons {
+  position: sticky;
+  z-index: 1;
+  inset-block-end: 0;
+  display: flex;
+  gap: calc(var(--space) * 2);
+  padding-block: calc(var(--space) * 3)
+    max(calc(var(--space) * 3), env(safe-area-inset-bottom));
+  background: var(--color-background);
+}
+
+button {
+  flex: 1;
+  min-block-size: 52px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+}
+
+.next {
+  flex: 2;
+  border-color: transparent;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}

@@ -1,0 +1,28 @@
+core-document-page {
+  gap: 2mm;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font: 400 14pt/1.2 var(--font-heading);
+}
+
+p {
+  margin: 0;
+}
+
+.value {
+  color: var(--color-primary);
+  font: 800 34pt/1.1 var(--font-heading);
+}
+
+blockquote {
+  margin: 0;
+  font-style: italic;
+  white-space: pre-line;
+}
+
+core-document-barcode {
+  margin-block-start: auto;
+}

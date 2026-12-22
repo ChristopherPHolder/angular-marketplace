@@ -1,0 +1,38 @@
+img {
+  inline-size: 100%;
+  max-block-size: 120mm;
+  object-fit: cover;
+}
+
+h1 {
+  margin: 0;
+  font: 800 28pt/1.15 var(--font-heading);
+}
+
+p {
+  margin: 0;
+  font-size: 13pt;
+}
+
+.price {
+  font: 800 34pt/1 var(--font-heading);
+}
+
+.facts {
+  font-size: 15pt;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6mm;
+  margin-block-start: auto;
+  padding-block-start: 4mm;
+  border-block-start: 0.3mm solid var(--color-border);
+}
+
+footer core-document-barcode {
+  flex: 0 1 80mm;
+  margin-inline: 0;
+}

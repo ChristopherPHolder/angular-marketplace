@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { LayoutSlots } from '@marketplace/core/layout/util';
+
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { readImmersiveOptions } from '../immersive-options';
 
@@ -23,6 +24,7 @@ let count = 0;
   styleUrl: './immersive-phone.scss',
   host: {
     '(window:scroll)': 'scrolled.set(isScrolled())',
+    '[attr.data-header]': 'settings().header',
     '(click)': 'closeAfterChoice($event)',
   },
 })

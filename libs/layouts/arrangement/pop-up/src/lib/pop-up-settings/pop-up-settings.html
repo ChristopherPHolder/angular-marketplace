@@ -1,0 +1,46 @@
+<fieldset>
+  <legend>{{ 'Pop-up' | text }}</legend>
+  <label>
+    {{ 'Text on the button (empty takes the name of the first widget)' | text }}
+    <input
+      #label
+      type="text"
+      [value]="settings().label"
+      (change)="change('label', label.value)"
+    />
+  </label>
+  <label>
+    {{ 'How it opens' | text }}
+    <select
+      #opens
+      [value]="settings().opens"
+      (change)="change('opens', opens.value)"
+    >
+      <option value="by-button">{{ 'With a button' | text }}</option>
+      <option value="by-itself">{{ 'By itself' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Seconds before it opens by itself' | text }}
+    <input
+      #delay
+      type="number"
+      min="0"
+      max="60"
+      [value]="settings().delay"
+      (change)="change('delay', delay.valueAsNumber)"
+    />
+  </label>
+  <label>
+    {{ 'Size on a desktop' | text }}
+    <select
+      #size
+      [value]="settings().size"
+      (change)="change('size', size.value)"
+    >
+      <option value="small">{{ 'Small' | text }}</option>
+      <option value="medium">{{ 'Medium' | text }}</option>
+      <option value="large">{{ 'Large' | text }}</option>
+    </select>
+  </label>
+</fieldset>

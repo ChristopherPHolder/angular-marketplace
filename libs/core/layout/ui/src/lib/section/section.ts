@@ -5,7 +5,7 @@ import {
   input,
   viewChildren,
 } from '@angular/core';
-import { Screen, WidgetPlacement } from '@marketplace/core/configuration/util';
+import { WidgetPlacement } from '@marketplace/core/configuration/util';
 import {
   LayoutItem,
   LayoutRegistry,
@@ -25,11 +25,7 @@ import { LayoutPart } from '../layout-outlet/layout-part';
   template: `
     @for (placement of placements(); track placement) {
       <ng-template [coreLayoutPart]="placement">
-        <core-widget-host
-          [placement]="placement"
-          [context]="context()"
-          [screen]="screen()"
-        />
+        <core-widget-host [placement]="placement" [context]="context()" />
       </ng-template>
     }
     <core-layout-outlet
@@ -50,7 +46,6 @@ export class Section {
   readonly name = input.required<string>();
   readonly section = input.required<SectionPlan>();
   readonly context = input.required<PageContext>();
-  readonly screen = input.required<Screen>();
 
   private readonly parts =
     viewChildren<LayoutPart<WidgetPlacement>>(LayoutPart);
@@ -59,7 +54,7 @@ export class Section {
     this.section().widgets.filter(({ widget }) => this.widgets.find(widget)),
   );
   protected readonly arrangement = computed(() =>
-    this.layouts.find('arrangement', this.section().arrangement, this.screen()),
+    this.layouts.find('arrangement', this.section().arrangement),
   );
   protected readonly inputs = computed(() => ({
     items: this.items(),
@@ -73,6 +68,7 @@ export class Section {
         id: `${this.name()}-${widgets.indexOf(placement)}`,
         label: this.texts.text(labelOf(placement)),
         content: template,
+        only: placement.only,
       };
     });
   });

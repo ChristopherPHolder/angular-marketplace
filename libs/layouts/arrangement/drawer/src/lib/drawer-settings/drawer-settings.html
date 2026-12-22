@@ -1,0 +1,46 @@
+<fieldset>
+  <legend>{{ 'Drawer' | text }}</legend>
+  <label>
+    {{ 'Text on the button (empty takes the name of the first widget)' | text }}
+    <input
+      #label
+      type="text"
+      [value]="settings().label"
+      (change)="change('label', label.value)"
+    />
+  </label>
+  <label>
+    {{ 'Side on a desktop' | text }}
+    <select
+      #side
+      [value]="settings().side"
+      (change)="change('side', side.value)"
+    >
+      <option value="start">{{ 'Start' | text }}</option>
+      <option value="end">{{ 'End' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Width on a desktop' | text }}
+    <select
+      #width
+      [value]="settings().width"
+      (change)="change('width', width.value)"
+    >
+      <option value="narrow">{{ 'Narrow' | text }}</option>
+      <option value="medium">{{ 'Medium' | text }}</option>
+      <option value="wide">{{ 'Wide' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Height on a phone' | text }}
+    <select
+      #phoneHeight
+      [value]="settings().phoneHeight"
+      (change)="change('phoneHeight', phoneHeight.value)"
+    >
+      <option value="half">{{ 'Half of the screen' | text }}</option>
+      <option value="most">{{ 'Most of the screen' | text }}</option>
+    </select>
+  </label>
+</fieldset>

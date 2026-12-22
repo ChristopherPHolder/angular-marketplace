@@ -1,0 +1,20 @@
+<div
+  [class]="['parts', options().side, options().width]"
+  [style.--gap]="gaps[options().gap]"
+>
+  <div class="main">
+    @if (items()[0]; as main) {
+    <ng-container [ngTemplateOutlet]="main.content" />
+    }
+  </div>
+  @if (beside().length) {
+  <div class="aside" [class.sticky]="options().sticky">
+    @for (item of beside(); track item.id) {
+    <details [open]="options().openOnPhone">
+      <summary>{{ item.label }}</summary>
+      <ng-container [ngTemplateOutlet]="item.content" />
+    </details>
+    }
+  </div>
+  }
+</div>

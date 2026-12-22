@@ -1,42 +1,44 @@
 @if (look() === 'field') {
-<input
-  #field
-  type="time"
-  class="field"
-  [name]="name()"
-  [value]="value()"
-  [min]="min() ?? ''"
-  [max]="max() ?? ''"
-  [step]="step() * 60"
-  [disabled]="disabled()"
-  [readOnly]="readonly()"
-  [required]="required()"
-  [attr.aria-label]="label()"
-  [attr.aria-invalid]="invalid() || null"
-  (input)="value.set(field.value)"
-  (blur)="touch.emit()"
-/>
+  <input
+    #field
+    type="time"
+    class="field"
+    [name]="name()"
+    [value]="value()"
+    [min]="min() ?? ''"
+    [max]="max() ?? ''"
+    [step]="step() * 60"
+    [disabled]="disabled()"
+    [readOnly]="readonly()"
+    [required]="required()"
+    [attr.aria-label]="label()"
+    [attr.aria-invalid]="invalid() || null"
+    (input)="value.set(field.value)"
+    (blur)="touch.emit()"
+  />
 } @else {
-<div
-  class="slots"
-  role="radiogroup"
-  [attr.aria-label]="label()"
-  [attr.aria-invalid]="invalid() || null"
-  [attr.aria-required]="required() || null"
-  (focusout)="leave($event)"
->
-  @for (slot of slots(); track slot.time) {
-  <label>
-    <input
-      type="radio"
-      [name]="name()"
-      [value]="slot.time"
-      [checked]="slot.time === value()"
-      [disabled]="disabled() || slot.taken || (readonly() && slot.time !== value())"
-      (change)="value.set(slot.time)"
-    />
-    {{ slot.text }}
-  </label>
-  }
-</div>
+  <div
+    class="slots"
+    role="radiogroup"
+    [attr.aria-label]="label()"
+    [attr.aria-invalid]="invalid() || null"
+    [attr.aria-required]="required() || null"
+    (focusout)="leave($event)"
+  >
+    @for (slot of slots(); track slot.time) {
+      <label>
+        <input
+          type="radio"
+          [name]="name()"
+          [value]="slot.time"
+          [checked]="slot.time === value()"
+          [disabled]="
+            disabled() || slot.taken || (readonly() && slot.time !== value())
+          "
+          (change)="value.set(slot.time)"
+        />
+        {{ slot.text }}
+      </label>
+    }
+  </div>
 }

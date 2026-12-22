@@ -2,7 +2,7 @@ import { Component, inputBinding, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { Screen, WidgetPlacement } from '@marketplace/core/configuration/util';
+import { WidgetPlacement } from '@marketplace/core/configuration/util';
 import { ErrorReporter, messageOf } from '@marketplace/core/errors/util';
 import {
   TrackerFake,
@@ -18,10 +18,10 @@ import { WidgetHost } from './widget-host';
 describe(WidgetHost, () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('gives the widget its design for this screen and what the page is about', async () => {
+  it('gives the widget its design and what the page is about', async () => {
     mountHost({
       widget: 'listing/details/gallery',
-      design: { phone: 'swiper', desktop: 'grid' },
+      design: 'grid',
     });
 
     await expect.poll(readPage).toBe('grid of demo:1, opened 0 times');
@@ -38,26 +38,20 @@ describe(WidgetHost, () => {
   });
 
   it('keeps the widget when nothing really changed', async () => {
-    const { context, size } = mountHost({ widget: 'listing/details/gallery' });
+    const { context } = mountHost({ widget: 'listing/details/gallery' });
     await userEvent.click(await screen.findByRole('button'));
 
     context.set({ listingId: 'demo:1' });
-    size.set('phone');
 
     await userEvent.click(await screen.findByRole('button'));
     await expect.poll(readPage).toContain('demo:1, opened 2 times');
   });
 
-  it('leaves out a widget meant for the other screen', async () => {
-    const { size } = mountHost({
-      widget: 'listing/details/gallery',
-      only: 'phone',
-    });
-    expect(readPage()).toBe('');
-
-    size.set('phone');
+  it('says which screen it is for, for the CSS to hide it on the other one', async () => {
+    mountHost({ widget: 'listing/details/gallery', only: 'phone' });
 
     await expect.poll(readPage).toContain('demo:1');
+    expect(screen.getByTestId('page').className).toBe('core-only-phone');
   });
 
   it('reports a widget that breaks and shows nothing instead', async () => {
@@ -110,16 +104,14 @@ describe(WidgetHost, () => {
       'listing/details/broken': Broken,
     });
     const context = signal<PageContext>({ listingId: 'demo:1' });
-    const size = signal<Screen>('desktop');
     const { nativeElement } = TestBed.createComponent(WidgetHost, {
       bindings: [
         inputBinding('placement', () => placement),
         inputBinding('context', context),
-        inputBinding('screen', size),
       ],
     });
     nativeElement.dataset['testid'] = 'page';
-    return { context, size, reported };
+    return { context, reported };
   }
 
   /** jsdom has no layout, so the test says when something is visible. */

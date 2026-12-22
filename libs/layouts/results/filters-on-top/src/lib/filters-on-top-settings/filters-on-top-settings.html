@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>{{ 'Filters on top' | text }}</legend>
+  <label
+    >{{ 'Start with' | text }}
+    <select #startWith (change)="change({ startWith: startWith.value })">
+      <option value="list" [selected]="settings().startWith === 'list'">
+        {{ 'List' | text }}
+      </option>
+      <option value="map" [selected]="settings().startWith === 'map'">
+        {{ 'Map' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #stickyFilters
+      type="checkbox"
+      [checked]="settings().stickyFilters"
+      (change)="change({ stickyFilters: stickyFilters.checked })"
+    />
+    {{ 'Keep the filters in view' | text }}</label
+  >
+</fieldset>

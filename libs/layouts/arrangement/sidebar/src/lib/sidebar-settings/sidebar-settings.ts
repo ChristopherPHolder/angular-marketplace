@@ -1,12 +1,14 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Checkbox } from '@marketplace/design-system/checkbox';
+import { Select } from '@marketplace/design-system/select';
 import { SidebarOptions, readSidebarOptions } from '../sidebar-options';
 
 /** The studio's form for a main part with a sidebar. */
 @Component({
   selector: 'layout-sidebar-settings',
-  imports: [TextPipe],
+  imports: [Checkbox, Select, TextPipe],
   templateUrl: './sidebar-settings.html',
   styleUrl: './sidebar-settings.scss',
 })

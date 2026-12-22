@@ -136,6 +136,16 @@ const eslintConfig = [
           depConstraints,
         },
       ],
+      // docs/decisions/0019-one-html-for-every-screen.md
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'MemberExpression[property.name=/^(userAgent|userAgentData)$/]',
+          message:
+            'Never guess the device. One HTML for every screen, and CSS switches.',
+        },
+      ],
     },
   },
 ];

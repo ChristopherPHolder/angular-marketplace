@@ -1,0 +1,42 @@
+<img
+  #picture
+  draggable="false"
+  [src]="src()"
+  [alt]="alt()"
+  (load)="measure()"
+/>
+<div
+  class="frame"
+  [class.pulling]="pulling()"
+  [style.left.%]="current().x * 100"
+  [style.top.%]="current().y * 100"
+  [style.width.%]="current().width * 100"
+  [style.height.%]="current().height * 100"
+>
+  <button
+    type="button"
+    class="move"
+    [attr.aria-label]="moveLabel()"
+    [attr.aria-describedby]="placeId"
+    (pointerdown)="grab($event)"
+    (keydown)="press($event)"
+  ></button>
+  <!-- The keyboard needs only one corner, together with moving. -->
+  @for (corner of corners; track $index) {
+    <span
+      class="corner"
+      [class.right]="corner.right"
+      [class.bottom]="corner.bottom"
+      (pointerdown)="grab($event, corner)"
+    ></span>
+  }
+  <button
+    type="button"
+    class="corner right bottom"
+    [attr.aria-label]="resizeLabel()"
+    [attr.aria-describedby]="placeId"
+    (pointerdown)="grab($event, bottomRight)"
+    (keydown)="press($event, bottomRight)"
+  ></button>
+</div>
+<p class="hidden" aria-live="polite" [id]="placeId">{{ place() }}</p>

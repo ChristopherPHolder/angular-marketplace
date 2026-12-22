@@ -1,8 +1,6 @@
 import { globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-
-const IMPORT =
-  /(?:from|import\()\s*['"]([^.'"][^'"]*)['"]|import\s+['"]([^.'"][^'"]*)['"]/g;
+import ts from 'typescript';
 
 /** The packages a library's code imports. Tests are left out: they aren't published. */
 export function findImports(src) {
@@ -10,10 +8,11 @@ export function findImports(src) {
   const files = globSync('**/*.ts', { cwd: src });
   for (const file of files) {
     if (/\.(spec|test)\.ts$/.test(file)) continue;
-    for (const [, from, bare] of readFileSync(join(src, file), 'utf8').matchAll(
-      IMPORT,
-    )) {
-      published.add(packageOf(from ?? bare));
+    const { importedFiles } = ts.preProcessFile(
+      readFileSync(join(src, file), 'utf8'),
+    );
+    for (const { fileName } of importedFiles) {
+      if (!fileName.startsWith('.')) published.add(packageOf(fileName));
     }
   }
   return {

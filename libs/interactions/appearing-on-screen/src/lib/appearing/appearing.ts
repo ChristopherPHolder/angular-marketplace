@@ -1,0 +1,72 @@
+import {
+  DOCUMENT,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  afterNextRender,
+  inject,
+  input,
+} from '@angular/core';
+import { Interactions } from '@marketplace/core/interactions/util';
+import { Movement } from '@marketplace/core/motion/ui';
+import { planEntrance } from '@marketplace/core/motion/util';
+import { AppearingChoice, appearingOnScreen } from '../appearing-on-screen';
+
+/**
+ * Lets something move into place the first time it is scrolled to, the way the
+ * market chose. With `one-after-another` its children do, so put it on the list
+ * and not on each card:
+ *
+ * ```html
+ * <ul interactionAppearing>
+ *   <li>…</li>
+ * </ul>
+ * ```
+ *
+ * What is on screen from the start doesn't move: people are reading it already.
+ * Use `coreReveal` for a movement that doesn't depend on the market.
+ */
+@Directive({
+  selector: '[interactionAppearing]',
+  hostDirectives: [Movement],
+})
+export class Appearing {
+  private readonly interactions = inject(Interactions);
+  private readonly movement = inject(Movement, { self: true });
+  private readonly element =
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
+  /** Overrules what the market chose, for this element only. */
+  readonly interactionAppearing = input<AppearingChoice | ''>('');
+
+  constructor() {
+    const view = inject(DOCUMENT).defaultView;
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      if (!view?.IntersectionObserver) return;
+      let isWaiting = false;
+      const observer = new view.IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) {
+          isWaiting = true;
+          return;
+        }
+        observer.disconnect();
+        if (isWaiting) this.play();
+      });
+      observer.observe(this.element);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
+
+  private play(): void {
+    const choice =
+      this.interactionAppearing() ||
+      this.interactions.choice(appearingOnScreen);
+    if (choice !== 'one-after-another') return this.movement.enter(choice);
+    const duration = this.movement.duration();
+    Array.from(this.element.children).forEach((child, index) => {
+      const plan = planEntrance(choice, duration, { index });
+      if (plan) child.animate?.(plan.keyframes, plan.timing);
+    });
+  }
+}

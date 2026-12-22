@@ -1,2 +1,3 @@
-export * from './lib/pointing';
-export * from './lib/pointing-directive';
+export * from './lib/pointing-at-a-card';
+export * from './lib/pointing/pointing';
+export * from './lib/video-while-pointing/video-while-pointing';

@@ -50,3 +50,19 @@ h3 {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
+
+/* The menu of a market, which has one place and another form there on a large screen. */
+@media (width >= 48rem) {
+  /* The attribute twice, to win from what the menu says about itself. */
+  .mkt-menu[data-when-wide][data-when-wide][data-arrange] ul {
+    flex-direction: var(--menu-direction);
+  }
+
+  .mkt-menu[data-when-wide='row'] {
+    --menu-direction: row;
+  }
+
+  .mkt-menu[data-when-wide='rail'] {
+    --menu-direction: column;
+  }
+}

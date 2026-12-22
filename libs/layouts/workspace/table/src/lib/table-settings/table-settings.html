@@ -1,0 +1,26 @@
+<fieldset>
+  <legend>{{ 'Table' | text }}</legend>
+  <label
+    >{{ 'Spacing' | text }}
+    <select #density (change)="change({ density: density.value })">
+      <option
+        value="comfortable"
+        [selected]="settings().density === 'comfortable'"
+      >
+        {{ 'Comfortable' | text }}
+      </option>
+      <option value="compact" [selected]="settings().density === 'compact'">
+        {{ 'Compact' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #detailOpen
+      type="checkbox"
+      [checked]="settings().detailOpen"
+      (change)="change({ detailOpen: detailOpen.checked })"
+    />
+    {{ 'Start with the details open' | text }}</label
+  >
+</fieldset>

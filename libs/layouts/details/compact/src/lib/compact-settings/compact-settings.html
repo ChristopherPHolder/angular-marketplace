@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>{{ 'Compact' | text }}</legend>
+  <label class="switch"
+    ><input
+      #unfolded
+      type="checkbox"
+      [checked]="settings().unfolded"
+      (change)="change({ unfolded: unfolded.checked })"
+    />
+    {{ 'Start with everything unfolded on phones' | text }}</label
+  >
+  <label
+    >{{ 'Size of the pictures' | text }}
+    <select #thumbnail (change)="change({ thumbnail: thumbnail.value })">
+      <option value="small" [selected]="settings().thumbnail === 'small'">
+        {{ 'Small' | text }}
+      </option>
+      <option value="medium" [selected]="settings().thumbnail === 'medium'">
+        {{ 'Medium' | text }}
+      </option>
+    </select></label
+  >
+</fieldset>

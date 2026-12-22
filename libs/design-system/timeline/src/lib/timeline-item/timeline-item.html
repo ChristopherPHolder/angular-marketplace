@@ -1,0 +1,19 @@
+<span class="marker" aria-hidden="true">
+  <ng-content select="[slot=icon]">
+    @if (state() === 'done') {
+      <svg viewBox="0 0 16 16"><path d="m4.5 8.5 2.5 2.5 4.5-5.5" /></svg>
+    }
+  </ng-content>
+</span>
+<div class="body">
+  <p class="heading">
+    {{ heading() }}
+    @if (stateLabel()) {
+      <span class="visually-hidden">{{ stateLabel() }}</span>
+    }
+  </p>
+  @if (time()) {
+    <time [attr.datetime]="dateTime()">{{ time() }}</time>
+  }
+  <ng-content />
+</div>

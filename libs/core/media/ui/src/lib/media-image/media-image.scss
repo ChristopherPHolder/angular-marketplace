@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-border) 40%, transparent);
+}
+
+img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+:host(.whole) img {
+  object-fit: contain;
+}
+
+span {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  block-size: 100%;
+  padding: calc(var(--space, 4px) * 3);
+  color: var(--color-text-muted);
+  text-align: center;
+}

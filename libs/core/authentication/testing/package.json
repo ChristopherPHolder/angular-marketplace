@@ -1,6 +1,11 @@
 {
   "name": "@marketplace/core/authentication/testing",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/authentication/data-access": "0.0.1",
+    "@marketplace/core/authentication/util": "0.0.1"
+  },
   "sideEffects": false,
   "private": true
 }

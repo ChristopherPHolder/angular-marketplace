@@ -86,6 +86,16 @@ button {
   inset: calc(var(--space) * 6) calc(var(--space) * 10) auto auto;
 }
 
+header ~ main {
+  padding-block-start: 88px;
+}
+
+/* Page templates that begin with a picture pull it up under a clear header. */
+
+:host([data-header='clear']) header ~ main {
+  --frame-over: 88px;
+}
+
 main {
   min-block-size: 100dvh;
   outline: none;

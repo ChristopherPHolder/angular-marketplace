@@ -1,5 +1,4 @@
 import { InjectionToken, Service, Type, inject, signal } from '@angular/core';
-import { Screen } from '@marketplace/core/configuration/util';
 import {
   LayoutDefinition,
   LayoutKind,
@@ -29,31 +28,22 @@ export class LazyLayoutRegistry extends LayoutRegistry {
     return this.definitions.has(`${kind}/${name}`);
   }
 
-  load(kind: LayoutKind, name: string, screen: Screen): Promise<Type<unknown>> {
-    const key = `${kind}/${name}/${screen}`;
-    const loading = this.loading.get(key) ?? this.fetch(kind, name, screen);
+  load(kind: LayoutKind, name: string): Promise<Type<unknown>> {
+    const key = `${kind}/${name}`;
+    const loading = this.loading.get(key) ?? this.fetch(key);
     this.loading.set(key, loading);
     return loading;
   }
 
-  find(
-    kind: LayoutKind,
-    name: string,
-    screen: Screen,
-  ): Type<unknown> | undefined {
-    return this.loaded().get(`${kind}/${name}/${screen}`);
+  find(kind: LayoutKind, name: string): Type<unknown> | undefined {
+    return this.loaded().get(`${kind}/${name}`);
   }
 
-  private async fetch(
-    kind: LayoutKind,
-    name: string,
-    screen: Screen,
-  ): Promise<Type<unknown>> {
-    const key = `${kind}/${name}/${screen}`;
-    const definition = this.definitions.get(`${kind}/${name}`);
-    if (!definition) throw new Error(`There is no layout "${kind}/${name}"`);
+  private async fetch(key: string): Promise<Type<unknown>> {
+    const definition = this.definitions.get(key);
+    if (!definition) throw new Error(`There is no layout "${key}"`);
     try {
-      const layout = await definition.load[screen]();
+      const layout = await definition.load();
       this.loaded.update((loaded) => new Map(loaded).set(key, layout));
       return layout;
     } catch (error) {

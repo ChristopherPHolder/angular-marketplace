@@ -1,0 +1,58 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  min-block-size: var(--frame-height, 100dvh);
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-background));
+}
+
+.top {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 6) calc(var(--space) * 8) 0;
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.toolbar {
+  min-inline-size: 0;
+}
+
+nav {
+  padding-block-end: calc(var(--space) * 2);
+}
+
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(var(--space) * 6);
+  padding: calc(var(--space) * 6) calc(var(--space) * 8);
+}
+
+.main {
+  flex: 1 1 60%;
+  min-inline-size: 0;
+}
+
+aside,
+.below {
+  padding: calc(var(--space) * 6);
+  border-radius: calc(var(--radius) * 2);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+aside {
+  position: sticky;
+  inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 6));
+  flex: 0 0 320px;
+  max-block-size: calc(var(--frame-height, 100dvh) - (var(--space) * 12));
+  overflow-y: auto;
+}
+
+.below {
+  flex: 1 0 100%;
+}

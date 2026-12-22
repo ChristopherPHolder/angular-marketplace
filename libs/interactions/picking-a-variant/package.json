@@ -1,6 +1,9 @@
 {
   "name": "@marketplace/interactions/picking-a-variant",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/interactions/util": "0.0.1"
+  },
   "sideEffects": false,
   "private": true
 }

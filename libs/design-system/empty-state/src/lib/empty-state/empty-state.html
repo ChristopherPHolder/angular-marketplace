@@ -1,7 +1,7 @@
 <div class="content">
   <ng-content select="[slot=picture]">
     @if (icon(); as name) {
-    <span class="icon"><ds-icon [name]="name" [size]="28" /></span>
+      <span class="icon"><ds-icon [name]="name" [size]="28" /></span>
     }
   </ng-content>
   <p class="heading" role="heading" [attr.aria-level]="level()">

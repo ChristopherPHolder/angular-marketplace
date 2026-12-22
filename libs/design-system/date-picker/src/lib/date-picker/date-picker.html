@@ -21,16 +21,16 @@
     (input)="type($event)"
   />
   @if (open()) {
-  <ds-calendar
-    [(value)]="value"
-    [min]="min()"
-    [max]="max()"
-    [unavailable]="unavailable()"
-    [language]="language()"
-    [weekStart]="weekStart()"
-    [previousLabel]="previousLabel()"
-    [nextLabel]="nextLabel()"
-    (picked)="popup.close()"
-  />
+    <ds-calendar
+      [(value)]="value"
+      [min]="min()"
+      [max]="max()"
+      [unavailable]="unavailable()"
+      [language]="language()"
+      [weekStart]="weekStart()"
+      [previousLabel]="previousLabel()"
+      [nextLabel]="nextLabel()"
+      (picked)="popup.close()"
+    />
   }
 </ds-picker-popup>

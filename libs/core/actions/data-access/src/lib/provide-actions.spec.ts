@@ -13,7 +13,6 @@ import {
   TrackerFake,
   provideTrackerFake,
 } from '@marketplace/core/tracking/testing';
-import { resumePendingAction } from './pending-action';
 import { provideActions } from './provide-actions';
 
 describe(provideActions, () => {
@@ -66,7 +65,6 @@ describe(provideActions, () => {
       .toEqual(['saved.add demo:1 on /homes/search?rooms=3']);
     await router.navigateByUrl('/homes');
     await router.navigateByUrl('/homes/search?rooms=3');
-    TestBed.runInInjectionContext(resumePendingAction);
     expect(handled).toHaveLength(1);
   });
 

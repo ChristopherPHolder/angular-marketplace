@@ -1,0 +1,120 @@
+:host {
+  position: relative;
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  touch-action: none;
+  user-select: none;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+/* The shadow darkens what is cut off. */
+.frame {
+  position: absolute;
+  outline: 2px solid var(--color-background);
+  outline-offset: -2px;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 55%);
+}
+
+/* Thirds, to compose the picture by. */
+.pulling::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --line: color-mix(in srgb, var(--color-background) 60%, transparent);
+  background:
+    linear-gradient(var(--line) 0 0) 33.3% 0 / 1px 100%,
+    linear-gradient(var(--line) 0 0) 66.6% 0 / 1px 100%,
+    linear-gradient(var(--line) 0 0) 0 33.3% / 100% 1px,
+    linear-gradient(var(--line) 0 0) 0 66.6% / 100% 1px;
+  background-repeat: no-repeat;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.move {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  cursor: move;
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 4px var(--color-focus);
+  }
+}
+
+/* Large enough for a finger. Only the bracket inside is drawn. */
+.corner {
+  --size: 32px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  inline-size: var(--size);
+  block-size: var(--size);
+  max-inline-size: 50%;
+  max-block-size: 50%;
+  cursor: nwse-resize;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    inline-size: 18px;
+    block-size: 18px;
+    border: solid var(--color-background);
+    border-width: 5px 0 0 5px;
+  }
+
+  &.right {
+    left: auto;
+    right: 0;
+    rotate: 90deg;
+    cursor: nesw-resize;
+  }
+
+  &.bottom {
+    top: auto;
+    bottom: 0;
+    rotate: -90deg;
+    cursor: nesw-resize;
+  }
+
+  &.right.bottom {
+    rotate: 180deg;
+    cursor: nwse-resize;
+  }
+
+  &:focus-visible::after {
+    border-color: var(--color-focus);
+  }
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (pointer: coarse) {
+  .corner {
+    --size: 44px;
+  }
+}

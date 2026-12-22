@@ -1,0 +1,61 @@
+:host {
+  display: block;
+}
+
+.part {
+  border-block-end: 1px solid var(--color-border);
+}
+
+.heading {
+  background: var(--color-background);
+}
+
+.open {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  min-block-size: 56px;
+  padding: 0 var(--space);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+
+  // A plus that turns into a minus.
+  &::after {
+    content: '';
+    flex: none;
+    inline-size: 16px;
+    block-size: 16px;
+    background:
+      linear-gradient(currentcolor 0 0) center / 100% 2px no-repeat,
+      linear-gradient(currentcolor 0 0) center / 2px 100% no-repeat;
+    transition: background-size var(--motion);
+  }
+
+  &[aria-expanded='true']::after {
+    background-size:
+      100% 2px,
+      2px 0;
+  }
+}
+
+.content {
+  padding-block: var(--space) calc(var(--space) * 5);
+}
+
+:host(.cards) .part {
+  margin-block-end: calc(var(--space) * 2);
+  padding-inline: calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) * 1.5);
+}

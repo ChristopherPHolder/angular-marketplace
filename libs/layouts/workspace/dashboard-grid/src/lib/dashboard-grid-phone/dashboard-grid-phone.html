@@ -1,0 +1,29 @@
+@if (slots()['toolbar']; as toolbar) {
+  <section class="toolbar">
+    <ng-container [ngTemplateOutlet]="toolbar" />
+  </section>
+}
+@if (slots()['navigation']; as navigation) {
+  <nav [attr.aria-label]="'Workspace' | text">
+    <ng-container [ngTemplateOutlet]="navigation" />
+  </nav>
+}
+<div class="cards">
+  @if (settings().detailFirst) {
+    @if (slots()['detail']; as detail) {
+      <section class="card" [attr.aria-label]="'Details' | text">
+        <ng-container [ngTemplateOutlet]="detail" />
+      </section>
+    }
+  }
+  @if (slots()['main']; as main) {
+    <section><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+  @if (!settings().detailFirst) {
+    @if (slots()['detail']; as detail) {
+      <section class="card" [attr.aria-label]="'Details' | text">
+        <ng-container [ngTemplateOutlet]="detail" />
+      </section>
+    }
+  }
+</div>

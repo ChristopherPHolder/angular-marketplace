@@ -1,0 +1,21 @@
+<fieldset>
+  <legend>{{ 'Full screen feed' | text }}</legend>
+  <label class="switch"
+    ><input
+      #controls
+      type="checkbox"
+      [checked]="settings().controls"
+      (change)="change({ controls: controls.checked })"
+    />
+    {{ 'Buttons for the next and previous result' | text }}</label
+  >
+  <label class="switch"
+    ><input
+      #dim
+      type="checkbox"
+      [checked]="settings().dim"
+      (change)="change({ dim: dim.checked })"
+    />
+    {{ 'Shade behind the text over the pictures' | text }}</label
+  >
+</fieldset>

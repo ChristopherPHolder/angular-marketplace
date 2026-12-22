@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.shape {
+  min-block-size: 48px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-text) 9%, var(--color-background));
+  animation: pulse calc(var(--motion) * 5) ease-in-out infinite alternate;
+}
+
+// Closed at first, so only its button is there.
+.shape {
+  inline-size: 160px;
+
+  & + .shape {
+    display: none;
+  }
+}
+
+.phone .shape {
+  inline-size: 100%;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}

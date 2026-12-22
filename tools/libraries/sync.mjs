@@ -12,6 +12,7 @@ import {
   globSync,
   mkdirSync,
   readFileSync,
+  rmSync,
   writeFileSync,
 } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -21,11 +22,14 @@ import { purposeOf } from '../map/purpose.mjs';
 import { planLibraries } from '../map/libraries.mjs';
 import { VERSION, configFiles, importPathOf } from './config-files.mjs';
 import { findImports } from './imports.mjs';
+import { REGISTRY_FOLDERS, registryFiles } from './registry.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const args = process.argv.slice(2);
 const checkOnly = args.includes('--check');
-const wanted = args.filter((arg) => !arg.startsWith('--'));
+// The generator runs this too, with arguments of its own.
+const isMain = process.argv[1]?.endsWith('sync.mjs');
+const wanted = isMain ? args.filter((arg) => !arg.startsWith('--')) : [];
 
 const plan = planLibraries();
 const packages = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
@@ -77,6 +81,7 @@ for (const path of paths) {
 }
 
 await writePaths();
+await writeRegistry();
 
 for (const problem of problems) console.error(problem);
 if (checkOnly)
@@ -100,7 +105,7 @@ function versionOf(name) {
 }
 
 async function write(file, content) {
-  const formatted = /\.(json|md)$/.test(file)
+  const formatted = /\.(json|md|ts)$/.test(file)
     ? await format(content, { ...prettier, filepath: file })
     : content;
   if (existsSync(file) && readFileSync(file, 'utf8') === formatted) return;
@@ -129,4 +134,20 @@ async function writePaths() {
       ]),
   );
   await write(file, JSON.stringify(config));
+}
+
+/** What the app loads by name. Also takes away what is no longer in the plan. */
+async function writeRegistry() {
+  const registry = registryFiles(root);
+  problems.push(...registry.problems);
+  for (const [file, content] of Object.entries(registry.files)) {
+    await write(join(root, file), content);
+  }
+  for (const folder of REGISTRY_FOLDERS) {
+    for (const file of globSync(`${folder}/**/*.ts`, { cwd: root })) {
+      if (registry.files[file]) continue;
+      if (checkOnly) outOfStep.push(file);
+      else rmSync(join(root, file));
+    }
+  }
 }

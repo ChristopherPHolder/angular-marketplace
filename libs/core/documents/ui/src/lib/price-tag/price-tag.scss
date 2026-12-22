@@ -1,0 +1,29 @@
+core-document-page {
+  gap: 1.5mm;
+}
+
+h1 {
+  margin: 0;
+  font: 700 11pt/1.2 var(--font-heading);
+}
+
+p {
+  margin: 0;
+  font-size: 8pt;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2mm;
+  margin-block-start: auto;
+
+  strong {
+    font: 800 22pt/1 var(--font-heading);
+  }
+}
+
+core-document-barcode {
+  --barcode-height: 8mm;
+}

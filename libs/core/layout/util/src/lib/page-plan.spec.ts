@@ -1,56 +1,30 @@
-import { labelOf, planPage, readTemplate } from './page-plan';
+import { labelOf, planPage } from './page-plan';
 
 describe(planPage, () => {
-  it('takes the version of each screen', () => {
-    const page = {
-      template: { phone: 'compact', desktop: 'two-columns' },
-      slots: {
-        main: [
-          {
-            arrange: { phone: 'swiper', desktop: 'columns' },
-            widgets: [{ widget: 'listing/details/gallery' }],
-          },
-        ],
-      },
-    };
-
-    expect(planPage(page, 'phone')).toMatchObject({
-      template: { name: 'compact' },
-      slots: { main: [{ arrangement: 'swiper' }] },
-    });
-    expect(planPage(page, 'desktop')).toMatchObject({
-      template: { name: 'two-columns' },
-      slots: { main: [{ arrangement: 'columns' }] },
-    });
-  });
-
-  it('leaves out what is meant for the other screen, and slots without anything', () => {
-    const share = { widget: 'listing/details/share-menu' };
+  it('leaves out sections and slots with nothing in them', () => {
     const map = { widget: 'listing/location/map', only: 'desktop' } as const;
 
-    const { slots } = planPage(
-      {
+    expect(
+      planPage({
         template: 'compact',
         slots: {
-          main: [{ arrange: 'stack', widgets: [map, share] }],
-          side: [{ arrange: 'stack', widgets: [map] }],
+          main: [
+            { arrange: 'stack', widgets: [] },
+            { arrange: 'swiper', widgets: [map] },
+          ],
+          side: [{ arrange: 'stack', widgets: [] }],
         },
-      },
-      'phone',
-    );
-
-    expect(slots).toEqual({
-      main: [{ arrangement: 'stack', options: {}, widgets: [share] }],
+      }),
+    ).toMatchObject({
+      template: { name: 'compact' },
+      slots: { main: [{ arrangement: 'swiper', options: {}, widgets: [map] }] },
     });
   });
-});
 
-describe(readTemplate, () => {
   it('lets a page say which kind of template it means', () => {
-    expect(readTemplate('personal/tabs')).toEqual({
-      kinds: ['personal'],
-      name: 'tabs',
-    });
+    const { template } = planPage({ template: 'personal/tabs', slots: {} });
+
+    expect(template).toEqual({ kinds: ['personal'], name: 'tabs' });
   });
 });
 

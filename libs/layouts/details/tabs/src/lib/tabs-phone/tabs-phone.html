@@ -1,0 +1,50 @@
+@if (slots()['media']; as media) {
+  <section><ng-container [ngTemplateOutlet]="media" /></section>
+}
+@if (slots()['summary']; as summary) {
+  <section class="summary">
+    <ng-container [ngTemplateOutlet]="summary" />
+  </section>
+}
+@if (tabs().length > 1) {
+  <div role="tablist" [attr.aria-label]="'About this' | text">
+    @for (tab of tabs(); track tab.slot) {
+      <button
+        #tabButton
+        type="button"
+        role="tab"
+        [id]="id + tab.slot"
+        [attr.aria-controls]="id + tab.slot + '-panel'"
+        [attr.aria-selected]="tab.slot === open()"
+        [tabindex]="tab.slot === open() ? 0 : -1"
+        (click)="chosen.set(tab.slot)"
+        (keydown.arrowright)="move(1)"
+        (keydown.arrowleft)="move(-1)"
+      >
+        {{ tab.label | text }}
+      </button>
+    }
+  </div>
+}
+<div
+  class="panels"
+  coreSwipeArea
+  (swipeLeft)="move(1, false)"
+  (swipeRight)="move(-1, false)"
+>
+  @for (tab of tabs(); track tab.slot) {
+    <div
+      role="tabpanel"
+      [id]="id + tab.slot + '-panel'"
+      [attr.aria-labelledby]="tabs().length > 1 ? id + tab.slot : null"
+      [hidden]="tab.slot !== open()"
+    >
+      <ng-container [ngTemplateOutlet]="slots()[tab.slot] ?? null" />
+    </div>
+  }
+</div>
+@if (slots()['actions']; as actions) {
+  <div class="actions" role="group" [attr.aria-label]="'Actions' | text">
+    <ng-container [ngTemplateOutlet]="actions" />
+  </div>
+}

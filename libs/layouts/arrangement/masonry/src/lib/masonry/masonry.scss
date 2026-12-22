@@ -1,0 +1,62 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.wall {
+  --distance: calc(var(--space) * var(--gap));
+
+  columns: var(--column-width);
+  column-gap: var(--distance);
+}
+
+.brick {
+  min-inline-size: 0;
+  margin-block-end: var(--distance);
+  break-inside: avoid;
+}
+
+@container (width < 40rem) {
+  .wall {
+    --distance: calc(var(--space) * var(--gap) / 2);
+
+    columns: 2;
+  }
+
+  .stack {
+    columns: 1;
+  }
+
+  .lead-first .brick:first-child {
+    column-span: all;
+  }
+}
+
+@supports (display: grid-lanes) {
+  .wall {
+    display: grid-lanes;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, var(--column-width)), 1fr)
+    );
+    gap: var(--distance);
+  }
+
+  .brick {
+    margin: 0;
+  }
+
+  @container (width < 40rem) {
+    .wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stack {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lead-first .brick:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}

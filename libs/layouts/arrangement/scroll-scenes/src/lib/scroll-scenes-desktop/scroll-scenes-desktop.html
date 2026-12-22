@@ -1,0 +1,29 @@
+<div class="story">
+  @if (settings().guide) {
+    <nav [attr.aria-label]="'Chapters' | text">
+      @for (item of items(); track item.id; let index = $index) {
+        <button
+          type="button"
+          [attr.aria-current]="index === current() ? 'true' : null"
+          (click)="go(index)"
+        >
+          {{ item.label }}
+        </button>
+      }
+    </nav>
+  }
+  <div class="scenes">
+    @for (item of items(); track item.id; let index = $index) {
+      <section
+        #scene
+        tabindex="-1"
+        [attr.aria-label]="item.label"
+        (layoutSceneInView)="current.set(index)"
+      >
+        <div class="content" [class]="settings().effect">
+          <ng-container [ngTemplateOutlet]="item.content" />
+        </div>
+      </section>
+    }
+  </div>
+</div>

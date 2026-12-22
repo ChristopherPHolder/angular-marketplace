@@ -1,0 +1,66 @@
+@if (slots()['map']; as map) {
+  <section class="map" [attr.aria-label]="'Map' | text">
+    <ng-container [ngTemplateOutlet]="map" />
+  </section>
+}
+@if (slots()['filters']; as filters) {
+  <button type="button" class="filter" [attr.popovertarget]="filtersId">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h16M7 12h10M10 17h4" />
+    </svg>
+    {{ 'Filters' | text }}
+  </button>
+  <div
+    popover
+    role="dialog"
+    class="filters"
+    [id]="filtersId"
+    [attr.aria-label]="'Filters' | text"
+  >
+    <ng-container [ngTemplateOutlet]="filters" />
+  </div>
+}
+<div class="sheet">
+  @if (slots()['map']) {
+    <div
+      class="handle"
+      coreSwipeArea="vertical"
+      (swipeUp)="pull(true)"
+      (swipeDown)="pull(false)"
+    >
+      <button
+        type="button"
+        [disabled]="sheet() === 'peek'"
+        [attr.aria-label]="'More of the map' | text"
+        (click)="pull(false)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        [disabled]="sheet() === 'full'"
+        [attr.aria-label]="'More of the list' | text"
+        (click)="pull(true)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 15l6-6 6 6" />
+        </svg>
+      </button>
+    </div>
+  }
+  @if (slots()['summary']; as summary) {
+    <section class="summary">
+      <ng-container [ngTemplateOutlet]="summary" />
+    </section>
+  }
+  <div class="list">
+    @if (slots()['main']; as main) {
+      <section><ng-container [ngTemplateOutlet]="main" /></section>
+    }
+    @if (slots()['footer']; as footer) {
+      <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+    }
+  </div>
+</div>

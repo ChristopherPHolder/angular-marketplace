@@ -1,2 +1,2 @@
 export * from './lib/applying-filters';
-export * from './lib/filter-draft';
+export * from './lib/filter-draft/filter-draft';

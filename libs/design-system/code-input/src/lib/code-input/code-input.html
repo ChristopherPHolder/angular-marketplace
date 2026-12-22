@@ -1,0 +1,26 @@
+<div class="boxes" aria-hidden="true" [class.disabled]="disabled()">
+  @for (box of boxes(); track $index) {
+    <span [class.active]="box.active" [class.invalid]="invalid()">{{
+      box.character
+    }}</span>
+  }
+</div>
+<input
+  #field
+  type="text"
+  autocomplete="one-time-code"
+  autocapitalize="characters"
+  spellcheck="false"
+  [attr.inputmode]="characters() === 'digits' ? 'numeric' : 'text'"
+  [name]="name()"
+  [value]="value()"
+  [disabled]="disabled()"
+  [required]="required()"
+  [attr.aria-label]="label() || null"
+  [attr.aria-invalid]="invalid() || null"
+  (input)="type()"
+  (focus)="followCaret()"
+  (click)="followCaret()"
+  (keyup)="followCaret()"
+  (blur)="leave()"
+/>

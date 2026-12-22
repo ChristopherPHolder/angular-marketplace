@@ -1,0 +1,89 @@
+:host {
+  display: block;
+  width: fit-content;
+  color: var(--color-text);
+  font: 0.9375rem / 1.4 var(--font-body);
+}
+
+label {
+  display: flex;
+  gap: calc(var(--space) * 2.5);
+  padding: calc(var(--space) * 1.5) 0;
+  cursor: pointer;
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @media (pointer: coarse) {
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 11px 0;
+  }
+}
+
+/* The native box, drawn in our colors. The marks are masks, so they take one too. */
+input {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--color-text-muted);
+  border-radius: min(var(--radius), 6px);
+  appearance: none;
+  background: var(--color-background);
+  cursor: inherit;
+  transition: var(--motion);
+  transition-property: background-color, border-color;
+
+  &::before {
+    width: 14px;
+    height: 14px;
+    background: var(--color-on-primary);
+    scale: 0;
+    clip-path: polygon(14% 47%, 5% 57%, 39% 88%, 95% 24%, 84% 14%, 38% 68%);
+    transition: scale var(--motion);
+    content: '';
+  }
+
+  &:checked,
+  &:indeterminate {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+
+    &::before {
+      scale: 1;
+    }
+  }
+
+  &:indeterminate::before {
+    clip-path: inset(43% 12%);
+  }
+
+  &[aria-invalid] {
+    border-color: var(--color-danger);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    appearance: auto;
+  }
+}
+
+.text {
+  display: grid;
+}
+
+small {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}

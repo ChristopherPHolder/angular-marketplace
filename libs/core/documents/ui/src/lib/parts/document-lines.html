@@ -1,0 +1,54 @@
+<table>
+  <thead>
+    <tr>
+      <th scope="col">{{ 'Item' | text }}</th>
+      <th scope="col" class="number">{{ 'Quantity' | text }}</th>
+      <th scope="col" class="number detail">{{ 'Price' | text }}</th>
+      <th scope="col" class="number detail">{{ 'Tax' | text }}</th>
+      <th scope="col" class="number">{{ 'Amount' | text }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (line of lines(); track $index) {
+      <tr>
+        <td>
+          {{ line.label }}
+          @if (line.details) {
+            <small>{{ line.details }}</small>
+          }
+        </td>
+        <td class="number">{{ line.quantity | number }}</td>
+        <td class="number detail">{{ line.price | money }}</td>
+        <td class="number detail">{{ line.taxRate | number }}%</td>
+        <td class="number">{{ line.amount | money }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<dl>
+  <div>
+    <dt>{{ 'Before tax' | text }}</dt>
+    <dd>{{ totals().net | money }}</dd>
+  </div>
+  @for (tax of totals().taxes; track tax.rate) {
+    <div>
+      <dt>{{ 'Tax {rate}%' | text: { rate: tax.rate } }}</dt>
+      <dd>{{ tax.amount | money }}</dd>
+    </div>
+  }
+  <div class="total">
+    <dt>{{ 'Total' | text }}</dt>
+    <dd>{{ totals().total | money }}</dd>
+  </div>
+  @if (document().paid; as paid) {
+    <div>
+      <dt>{{ 'Paid' | text }}</dt>
+      <dd>{{ paid | money }}</dd>
+    </div>
+    <div class="total">
+      <dt>{{ 'Still to pay' | text }}</dt>
+      <dd>{{ totals().due | money }}</dd>
+    </div>
+  }
+</dl>

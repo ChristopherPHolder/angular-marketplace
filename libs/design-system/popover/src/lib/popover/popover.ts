@@ -45,7 +45,8 @@ export class Popover {
   readonly label = input.required<string>();
   /** Where it goes if there is room. */
   readonly side = input<'below' | 'above'>('below');
-  readonly align = input<'start' | 'center' | 'end'>('start');
+  /** Not `align`: browsers still give that attribute a meaning of its own. */
+  readonly alignment = input<'start' | 'center' | 'end'>('start');
 
   /** @internal */
   readonly panelId = `ds-popover-${nextId++}`;
@@ -128,7 +129,7 @@ export class Popover {
       },
       {
         side: this.side(),
-        align: this.align(),
+        align: this.alignment(),
         isRightToLeft: window.getComputedStyle(trigger).direction === 'rtl',
       },
     );

@@ -3636,7 +3636,7 @@
       "group": "market",
       "purpose": "Language, currency, units and formats",
       "libraries": ["contract", "ui", "data-access", "util"],
-      "uses": ["configuration"]
+      "uses": ["configuration", "api"]
     },
     {
       "name": "experiments",
@@ -3650,14 +3650,14 @@
       "group": "market",
       "purpose": "Knows listing types and their attributes; draws specifications, filters and forms from them",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["configuration", "forms"]
+      "uses": ["configuration", "forms", "errors"]
     },
     {
       "name": "processes",
       "group": "market",
       "purpose": "Runs the steps of a sale, booking or claim, in the order the market chose",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["configuration", "permissions"]
+      "uses": ["configuration", "permissions", "api"]
     },
     {
       "name": "navigation",
@@ -3714,7 +3714,7 @@
       "group": "page",
       "purpose": "Form fields and validation, drawn from a schema",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": []
+      "uses": ["storage"]
     },
     {
       "name": "search",
@@ -3804,7 +3804,7 @@
       "group": "page",
       "purpose": "Printable pages, such as invoices, tickets and labels",
       "libraries": ["ui", "data-access", "util"],
-      "uses": ["localization"],
+      "uses": ["localization", "api"],
       "components": [
         "invoice",
         "receipt",

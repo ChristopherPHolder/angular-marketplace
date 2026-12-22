@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>{{ 'Long story' | text }}</legend>
+  <label class="switch"
+    ><input
+      #chapters
+      type="checkbox"
+      [checked]="settings().chapters"
+      (change)="change({ chapters: chapters.checked })"
+    />
+    {{ 'Show the chapters' | text }}</label
+  >
+  <label
+    >{{ 'Length of a line' | text }}
+    <select #measure (change)="change({ measure: measure.value })">
+      <option value="narrow" [selected]="settings().measure === 'narrow'">
+        {{ 'Narrow' | text }}
+      </option>
+      <option value="medium" [selected]="settings().measure === 'medium'">
+        {{ 'Medium' | text }}
+      </option>
+    </select></label
+  >
+</fieldset>

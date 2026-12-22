@@ -1,0 +1,21 @@
+@if (slots()['header']; as header) {
+  <section class="header"><ng-container [ngTemplateOutlet]="header" /></section>
+}
+@if (settings().mainFirst) {
+  @if (slots()['main']; as main) {
+    <section class="tile"><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+}
+@if (slots()['navigation']; as navigation) {
+  <nav class="tile" [attr.aria-label]="'Your account' | text">
+    <ng-container [ngTemplateOutlet]="navigation" />
+  </nav>
+}
+@if (slots()['side']; as side) {
+  <aside class="tile"><ng-container [ngTemplateOutlet]="side" /></aside>
+}
+@if (!settings().mainFirst) {
+  @if (slots()['main']; as main) {
+    <section class="tile"><ng-container [ngTemplateOutlet]="main" /></section>
+  }
+}

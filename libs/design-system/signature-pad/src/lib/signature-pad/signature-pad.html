@@ -1,8 +1,8 @@
 <div class="paper">
   @if (background(); as picture) {
-  <div class="picture" [style.mask-image]="picture"></div>
+    <div class="picture" [style.mask-image]="picture"></div>
   } @else if (!strokes().length) {
-  <span class="hint">{{ hint() }}</span>
+    <span class="hint">{{ hint() }}</span>
   }
   <!-- For the pointer only. The keyboard and screen readers have the name below. -->
   <svg
@@ -18,7 +18,7 @@
     <path [attr.d]="path()" />
   </svg>
   @if (value() && !disabled()) {
-  <button type="button" (click)="clear()">{{ clearLabel() }}</button>
+    <button type="button" (click)="clear()">{{ clearLabel() }}</button>
   }
 </div>
 <label>

@@ -1,0 +1,43 @@
+@let one = document();
+<core-document-page>
+  <core-document-head name="Inspection" [document]="one" />
+  <p>
+    <strong>{{ one.subject }}</strong>
+  </p>
+  @for (group of one.groups; track $index) {
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ group.title }}</th>
+          @for (result of results; track result.value) {
+            <th scope="col" class="number">{{ result.name | text }}</th>
+          }
+          <th scope="col" class="note">{{ 'Note' | text }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (point of group.points; track $index) {
+          <tr>
+            <th scope="row">{{ point.label }}</th>
+            @for (result of results; track result.value) {
+              @let isIt = point.result === result.value;
+              <td class="number">
+                <span
+                  role="img"
+                  [attr.aria-label]="(isIt ? 'Yes' : 'No') | text"
+                >
+                  {{ isIt ? '☒' : '☐' }}
+                </span>
+              </td>
+            }
+            <td class="note">{{ point.note }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+  @if (one.note) {
+    <p>{{ one.note }}</p>
+  }
+  <core-document-signatures [roles]="one.signatures" />
+</core-document-page>

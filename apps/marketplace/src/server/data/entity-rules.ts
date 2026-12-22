@@ -1,0 +1,269 @@
+/**
+ * Who may see and change what. The systems behind us decide more, such as
+ * whether an order can still be cancelled; this keeps people out of each
+ * other's things before anything is asked.
+ */
+export interface EntityRules {
+  /** In addresses, such as `abuse-reports`. */
+  readonly plural: string;
+  /**
+   * - `anyone`: everything in `publicStatuses`
+   * - `theirs`: only who it belongs to
+   * - otherwise the permissions of which one is enough
+   */
+  readonly read: 'anyone' | 'theirs' | readonly string[];
+  readonly create: 'anyone' | 'signed-in' | readonly string[];
+  /** Sees and changes everything of this kind. */
+  readonly staff: readonly string[];
+  readonly publicStatuses?: readonly string[];
+  /** Fields with the id of a person it belongs to. The first one made it. */
+  readonly people?: readonly string[];
+  /** The field with the seller it belongs to. */
+  readonly seller?: string;
+  /** Belongs to whoever the order belongs to. */
+  readonly throughOrder?: boolean;
+  /** Fields nobody sees or sets who isn't staff or the owner. */
+  readonly privateFields?: readonly string[];
+  /** Fields only staff can set. */
+  readonly staffFields?: readonly string[];
+  /** The seller's answer, which the other side can't give for them. */
+  readonly sellerStatuses?: readonly string[];
+}
+
+const STUDIO = ['studio.content.manage'];
+
+export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
+  user: {
+    plural: 'users',
+    read: 'anyone',
+    create: 'anyone',
+    staff: ['operations.people.manage'],
+    publicStatuses: ['active'],
+    people: ['id'],
+    privateFields: ['email', 'phone', 'lastSeenAt', 'purchases'],
+    staffFields: ['role', 'status', 'verified'],
+  },
+  address: {
+    plural: 'addresses',
+    read: 'theirs',
+    create: 'signed-in',
+    staff: ['operations.order-admin.manage'],
+    people: ['userId'],
+  },
+  metric: {
+    plural: 'metrics',
+    read: ['insights.summary.view', 'analytics.health.view'],
+    create: ['analytics.dashboards.manage'],
+    staff: ['analytics.dashboards.manage'],
+  },
+  'media-asset': {
+    plural: 'media-assets',
+    read: 'anyone',
+    create: 'signed-in',
+    staff: ['studio.media-library.manage'],
+    publicStatuses: ['ready'],
+    people: ['ownerId'],
+  },
+  client: {
+    plural: 'clients',
+    read: ['platform.clients.view'],
+    create: ['platform.clients.manage'],
+    staff: ['platform.clients.manage'],
+  },
+  market: {
+    plural: 'markets',
+    read: ['studio.markets.view'],
+    create: ['studio.markets.manage'],
+    staff: ['studio.markets.manage'],
+  },
+  category: {
+    plural: 'categories',
+    read: 'anyone',
+    create: ['studio.catalog.manage'],
+    staff: ['studio.catalog.manage'],
+    publicStatuses: ['visible'],
+  },
+  seller: {
+    plural: 'sellers',
+    read: 'anyone',
+    create: 'signed-in',
+    staff: ['operations.seller-admin.manage'],
+    publicStatuses: ['active', 'away'],
+    people: ['userId'],
+    seller: 'id',
+    staffFields: ['status'],
+  },
+  listing: {
+    plural: 'listings',
+    read: 'anyone',
+    create: ['selling.editor.manage'],
+    staff: ['operations.moderation.manage'],
+    publicStatuses: ['live', 'reserved', 'sold'],
+    seller: 'sellerId',
+  },
+  collection: {
+    plural: 'collections',
+    read: 'anyone',
+    create: STUDIO,
+    staff: STUDIO,
+    publicStatuses: ['published'],
+  },
+  guide: {
+    plural: 'guides',
+    read: 'anyone',
+    create: STUDIO,
+    staff: STUDIO,
+    publicStatuses: ['published'],
+  },
+  review: {
+    plural: 'reviews',
+    read: 'anyone',
+    create: 'signed-in',
+    staff: ['operations.moderation.manage'],
+    publicStatuses: ['published'],
+    people: ['authorId'],
+    seller: 'sellerId',
+    staffFields: ['status'],
+  },
+  question: {
+    plural: 'questions',
+    read: 'anyone',
+    create: 'signed-in',
+    staff: ['operations.moderation.manage'],
+    publicStatuses: ['open', 'answered'],
+    people: ['askedById'],
+  },
+  booking: {
+    plural: 'bookings',
+    read: 'theirs',
+    create: 'signed-in',
+    staff: ['selling.sales.manage', 'operations.order-admin.manage'],
+    people: ['guestId'],
+  },
+  offer: {
+    plural: 'offers',
+    read: 'theirs',
+    create: 'signed-in',
+    staff: ['operations.order-admin.manage'],
+    people: ['buyerId'],
+    seller: 'sellerId',
+    sellerStatuses: ['accepted', 'countered', 'declined'],
+  },
+  bid: {
+    plural: 'bids',
+    read: 'anyone',
+    create: 'signed-in',
+    staff: ['operations.fraud.manage'],
+    people: ['bidderId'],
+    privateFields: ['maximum'],
+    staffFields: ['status'],
+  },
+  order: {
+    plural: 'orders',
+    read: 'theirs',
+    create: 'anyone',
+    staff: ['operations.order-admin.manage'],
+    people: ['buyerId'],
+    seller: 'sellerId',
+  },
+  shipment: {
+    plural: 'shipments',
+    read: 'theirs',
+    create: ['selling.shipping.manage'],
+    staff: ['operations.order-admin.manage'],
+    throughOrder: true,
+  },
+  payment: {
+    plural: 'payments',
+    read: 'theirs',
+    create: 'anyone',
+    staff: ['operations.payment-admin.manage'],
+    people: ['payerId'],
+    throughOrder: true,
+  },
+  payout: {
+    plural: 'payouts',
+    read: 'theirs',
+    create: ['earnings.payouts.manage'],
+    staff: ['operations.payment-admin.manage'],
+    seller: 'sellerId',
+    staffFields: ['status'],
+  },
+  invoice: {
+    plural: 'invoices',
+    read: 'theirs',
+    create: ['earnings.statements.manage'],
+    staff: ['operations.order-admin.manage'],
+    throughOrder: true,
+  },
+  claim: {
+    plural: 'claims',
+    read: 'theirs',
+    create: 'signed-in',
+    staff: ['operations.disputes.manage'],
+    people: ['openedById'],
+    throughOrder: true,
+  },
+  promotion: {
+    plural: 'promotions',
+    read: 'anyone',
+    create: ['selling.promotions.manage'],
+    staff: ['selling.promotions.manage'],
+    publicStatuses: ['active'],
+  },
+  campaign: {
+    plural: 'campaigns',
+    read: 'theirs',
+    create: ['advertising.campaigns.manage'],
+    staff: ['operations.moderation.manage'],
+    seller: 'advertiserId',
+  },
+  conversation: {
+    plural: 'conversations',
+    read: 'theirs',
+    create: 'signed-in',
+    staff: ['operations.support-access.manage'],
+    people: ['startedById', 'withId'],
+  },
+  notification: {
+    plural: 'notifications',
+    read: 'theirs',
+    create: ['studio.broadcasts.manage'],
+    staff: ['studio.broadcasts.manage'],
+    people: ['recipientId'],
+  },
+  'abuse-report': {
+    plural: 'abuse-reports',
+    read: 'theirs',
+    create: 'anyone',
+    staff: ['operations.reported.manage'],
+    people: ['reportedById'],
+    staffFields: ['decision', 'handledById', 'priority', 'status'],
+  },
+  case: {
+    plural: 'cases',
+    read: 'theirs',
+    create: 'signed-in',
+    staff: ['operations.support-desk.manage'],
+    people: ['openedById'],
+    staffFields: ['assigneeId'],
+  },
+  'source-connection': {
+    plural: 'source-connections',
+    read: ['studio.sources.view'],
+    create: ['studio.sources.manage'],
+    staff: ['studio.sources.manage'],
+  },
+  quote: {
+    plural: 'quotes',
+    read: 'theirs',
+    create: 'anyone',
+    staff: ['operations.order-admin.manage'],
+    people: ['customerId'],
+  },
+};
+
+/** `listings` → `listing` */
+export const KIND_BY_PLURAL: ReadonlyMap<string, string> = new Map(
+  Object.entries(ENTITY_RULES).map(([kind, { plural }]) => [plural, kind]),
+);

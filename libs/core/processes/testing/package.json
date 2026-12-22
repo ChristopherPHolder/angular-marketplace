@@ -1,6 +1,9 @@
 {
   "name": "@marketplace/core/processes/testing",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/processes/util": "0.0.1"
+  },
   "sideEffects": false,
   "private": true
 }

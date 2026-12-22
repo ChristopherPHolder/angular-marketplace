@@ -1,0 +1,18 @@
+<div class="all" role="presentation" [style.height.px]="totalHeight()">
+  <div role="presentation" [style.translate]="'0 ' + offset() + 'px'">
+    @for (row of rows(); track row.key) {
+      <div
+        class="row"
+        role="listitem"
+        [style.height.px]="itemHeight()"
+        [attr.aria-posinset]="row.index + 1"
+        [attr.aria-setsize]="items().length"
+      >
+        <ng-container
+          [ngTemplateOutlet]="template()"
+          [ngTemplateOutletContext]="{ $implicit: row.item, index: row.index }"
+        />
+      </div>
+    }
+  </div>
+</div>

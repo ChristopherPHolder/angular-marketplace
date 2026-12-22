@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/entities/shipment/testing",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/entities/shipment/data-access": "0.0.1",
+    "@marketplace/entities/shipment/model": "0.0.1",
+    "@marketplace/toolkit/money": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

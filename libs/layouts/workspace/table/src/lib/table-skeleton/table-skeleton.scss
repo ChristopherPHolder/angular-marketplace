@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  background: var(--color-background);
+}
+
+div {
+  display: grid;
+  gap: var(--space);
+  min-block-size: 100dvh;
+}
+
+.phone {
+  grid-template:
+    'toolbar' 52px
+    'table' 1fr / 100%;
+}
+
+.desktop {
+  grid-template:
+    'toolbar' 52px
+    'table' 1fr
+    'detail' 28dvh / 100%;
+}
+
+span {
+  border-radius: var(--radius);
+  background: var(--color-border);
+  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
+}
+
+.toolbar {
+  border-radius: 0;
+}
+
+.table {
+  background: repeating-linear-gradient(
+    var(--color-border) 0 43px,
+    var(--color-background) 43px 48px
+  );
+}
+
+.detail {
+  border-radius: 0;
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.8;
+  }
+}

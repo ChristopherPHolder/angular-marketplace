@@ -4,6 +4,7 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@marketplace/core/interactions/util": "0.0.1",
+    "@marketplace/core/motion/ui": "0.0.1",
     "@marketplace/toolkit/geometry": "0.0.1"
   },
   "sideEffects": false,

@@ -1,6 +1,9 @@
 {
   "name": "@marketplace/core/authentication/contract",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/authentication/util": "0.0.1"
+  },
   "sideEffects": false,
   "private": true
 }

@@ -1,40 +1,27 @@
 :host {
   display: block;
+  container-type: inline-size;
 }
 
 .shape {
-  min-block-size: 96px;
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--color-text) 9%, var(--color-background));
-  animation: pulse calc(var(--motion) * 5) ease-in-out infinite alternate;
+  --height: 60px;
 }
 
 .shapes {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
   gap: calc(var(--space) * 4) calc(var(--space) * 6);
 }
 
 .shape:first-child {
-  grid-row: span 20;
-  min-block-size: 360px;
+  --height: 300px;
 }
 
-.phone {
-  grid-template-columns: 1fr;
+@container (width >= 40rem) {
+  .shapes {
+    grid-template-columns: minmax(0, 1fr) min(300px, 45%);
+  }
 
   .shape:first-child {
-    grid-row: auto;
-    min-block-size: 280px;
-  }
-
-  .shape {
-    min-block-size: 52px;
-  }
-}
-
-@keyframes pulse {
-  to {
-    opacity: 0.45;
+    grid-row: span 20;
   }
 }

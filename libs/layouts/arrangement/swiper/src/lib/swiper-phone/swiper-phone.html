@@ -1,0 +1,51 @@
+<div
+  #track="layoutSwiperTrack"
+  class="track"
+  layoutSwiperTrack
+  role="group"
+  [attr.aria-label]="'{count} items' | text: { count: items().length }"
+  [count]="items().length"
+  [perView]="perView()"
+  [everySeconds]="settings().everySeconds"
+>
+  @for (item of items(); track item.id) {
+    <div class="slide" role="group" [attr.aria-label]="item.label">
+      <ng-container [ngTemplateOutlet]="item.content" />
+    </div>
+  }
+</div>
+@if (track.last() > 0) {
+  <div class="controls">
+    <button
+      type="button"
+      [attr.aria-label]="'Previous' | text"
+      [disabled]="track.current() === 0"
+      (click)="track.go(track.current() - 1)"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m15 5-7 7 7 7" />
+      </svg>
+    </button>
+    <span class="count">
+      {{
+        '{number} of {count}'
+          | text: { number: track.current() + 1, count: track.last() + 1 }
+      }}
+    </span>
+    @if (track.movesByItself()) {
+      <button type="button" (click)="track.playing.set(!track.playing())">
+        {{ (track.playing() ? 'Pause' : 'Play') | text }}
+      </button>
+    }
+    <button
+      type="button"
+      [attr.aria-label]="'Next' | text"
+      [disabled]="track.current() === track.last()"
+      (click)="track.go(track.current() + 1)"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m9 5 7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+}

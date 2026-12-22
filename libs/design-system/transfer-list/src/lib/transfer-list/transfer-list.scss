@@ -1,0 +1,177 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  container: ds-transfer-list / inline-size;
+  color: var(--color-text);
+}
+
+.search {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: inherit;
+  font: inherit;
+}
+
+/* Below each other, with the buttons in between. */
+.lists {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+.list {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+
+.chosen {
+  order: 2;
+}
+
+.actions {
+  display: flex;
+  order: 1;
+  justify-content: center;
+  gap: calc(var(--space) * 2);
+}
+
+.invalid .chosen {
+  border-color: var(--color-danger);
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2.5);
+  min-height: 36px;
+  padding-inline: calc(var(--space) * 3);
+  cursor: pointer;
+}
+
+label:has(:disabled) {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+label span:not(.count) {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+li label:hover {
+  background: var(--color-surface);
+}
+
+.head {
+  min-height: 44px;
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-weight: 600;
+}
+
+.count {
+  margin-inline-start: auto;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='checkbox'] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: inherit;
+}
+
+ul {
+  height: 220px;
+  margin: 0;
+  padding: var(--space) 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.empty {
+  padding: calc(var(--space) * 8) calc(var(--space) * 3);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background-color var(--motion),
+    color var(--motion);
+}
+
+button[aria-disabled='false'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+button[aria-disabled='true'] {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  rotate: 90deg;
+}
+
+@container ds-transfer-list (width >= 520px) {
+  .lists {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  svg {
+    rotate: none;
+  }
+
+  svg:dir(rtl) {
+    scale: -1 1;
+  }
+}
+
+@media (pointer: coarse) {
+  label,
+  .search {
+    min-height: 44px;
+  }
+
+  .search {
+    /* Safari on phones zooms in on anything smaller. */
+    font-size: max(16px, 1em);
+  }
+}

@@ -1,0 +1,88 @@
+@let spots = drawing().spots;
+<div class="chart">
+  <svg
+    role="img"
+    [attr.aria-label]="label()"
+    [attr.viewBox]="viewBox()"
+    [attr.tabindex]="spots.length ? 0 : null"
+    [style.height.px]="canvas().height"
+    (keydown)="move($event)"
+    (blur)="pointAt(undefined)"
+    (pointerleave)="leave($event)"
+  >
+    @for (axis of drawing().axes; track axis.side) {
+      <g [coreChartAxis]="axis" />
+    }
+    @for (mark of drawing().marks; track $index) {
+      <path
+        [class]="mark.look ?? 'fill'"
+        [attr.d]="mark.path"
+        [style.color]="mark.color"
+      />
+    }
+    @for (annotation of drawing().annotations; track $index) {
+      <g [coreChartAnnotation]="annotation" />
+    }
+    @for (text of drawing().labels; track $index) {
+      <text
+        [class]="text.tone ?? 'text'"
+        [attr.x]="text.x"
+        [attr.y]="text.y"
+        [attr.text-anchor]="text.anchor ?? 'start'"
+      >
+        {{ text.text }}
+      </text>
+    }
+    @for (one of spots; track $index) {
+      <path
+        class="spot"
+        [class.active]="one === spot()"
+        [attr.d]="one.area"
+        (pointerenter)="pointAt($index)"
+        (pointerdown)="pointAt($index)"
+      />
+    }
+  </svg>
+  @if (spot(); as spot) {
+    <core-chart-tooltip
+      [spot]="spot"
+      [style.left.%]="(spot.x / canvas().width) * 100"
+      [style.top.px]="spot.y"
+      [isAtEnd]="spot.x > canvas().width / 2"
+    />
+  }
+</div>
+@if (drawing().legend?.length) {
+  <core-chart-legend [entries]="drawing().legend ?? []" />
+}
+<table>
+  <caption>
+    {{
+      label()
+    }}
+  </caption>
+  <thead>
+    <tr>
+      @for (column of drawing().table.columns; track $index) {
+        @if (column) {
+          <th scope="col">{{ column }}</th>
+        } @else {
+          <td></td>
+        }
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of drawing().table.rows; track $index) {
+      <tr>
+        @for (cell of row; track $index) {
+          @if ($first) {
+            <th scope="row">{{ cell }}</th>
+          } @else {
+            <td>{{ cell }}</td>
+          }
+        }
+      </tr>
+    }
+  </tbody>
+</table>

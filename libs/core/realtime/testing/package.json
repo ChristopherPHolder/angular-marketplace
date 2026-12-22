@@ -1,6 +1,11 @@
 {
   "name": "@marketplace/core/realtime/testing",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/realtime/util": "0.0.1",
+    "rxjs": "^7.8.0"
+  },
   "sideEffects": false,
   "private": true
 }

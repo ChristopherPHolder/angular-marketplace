@@ -4,14 +4,14 @@ import { Options } from '@marketplace/core/configuration/util';
 export interface ColumnsOptions {
   /** Distance between the widgets. */
   readonly gap: 'none' | 'small' | 'medium' | 'large';
-  /** How many a desktop shows next to each other. */
+  /** How many are next to each other when there is room. */
   readonly columns: number;
   /** Which column gets twice the room. */
   readonly split: 'equal' | 'first' | 'last';
   /** Draw a line between the columns. */
   readonly dividers: boolean;
-  /** On a phone the last widget comes first, such as a picture beside a story. */
-  readonly lastFirstOnPhone: boolean;
+  /** In a narrow place: below each other, the last on top, or a row to swipe. */
+  readonly onPhone: 'stack' | 'last-first' | 'swiper';
 }
 
 export const COLUMNS_DEFAULTS: ColumnsOptions = {
@@ -19,15 +19,7 @@ export const COLUMNS_DEFAULTS: ColumnsOptions = {
   columns: 2,
   split: 'equal',
   dividers: false,
-  lastFirstOnPhone: false,
-};
-
-/** In units of `--space`. */
-export const GAP_SIZES: Readonly<Record<ColumnsOptions['gap'], number>> = {
-  none: 0,
-  small: 2,
-  medium: 4,
-  large: 8,
+  onPhone: 'stack',
 };
 
 /** Configuration may hold anything. What we can't use becomes the default. */
@@ -39,35 +31,32 @@ export function readColumnsOptions(options: Options): ColumnsOptions {
       ['none', 'small', 'medium', 'large'],
       defaults.gap,
     ),
-    columns: whole(options['columns'], 1, 4, defaults.columns),
+    columns: between(1, options['columns'], 4, defaults.columns),
     split: oneOf(options['split'], ['equal', 'first', 'last'], defaults.split),
     dividers: yesOrNo(options['dividers'], defaults.dividers),
-    lastFirstOnPhone: yesOrNo(
-      options['lastFirstOnPhone'],
-      defaults.lastFirstOnPhone,
+    onPhone: oneOf(
+      options['onPhone'],
+      ['stack', 'last-first', 'swiper'],
+      defaults.onPhone,
     ),
   };
 }
 
-function oneOf<T extends string>(
-  value: unknown,
-  choices: readonly T[],
-  otherwise: T,
-): T {
-  return choices.find((choice) => choice === value) ?? otherwise;
-}
+/** In units of `--space`. */
+export const GAPS: Readonly<Record<ColumnsOptions['gap'], number>> = {
+  none: 0,
+  small: 2,
+  medium: 4,
+  large: 8,
+};
 
-function whole(
-  value: unknown,
-  least: number,
-  most: number,
-  otherwise: number,
-): number {
-  return typeof value === 'number' && Number.isFinite(value)
-    ? Math.min(most, Math.max(least, Math.round(value)))
-    : otherwise;
-}
+const oneOf = <T>(value: unknown, choices: readonly T[], otherwise: T) =>
+  choices.find((choice) => choice === value) ?? otherwise;
 
-function yesOrNo(value: unknown, otherwise: boolean): boolean {
-  return typeof value === 'boolean' ? value : otherwise;
-}
+const between = (least: number, value: unknown, most: number, other: number) =>
+  Number.isFinite(value)
+    ? Math.min(most, Math.max(least, value as number))
+    : other;
+
+const yesOrNo = (value: unknown, otherwise: boolean) =>
+  typeof value === 'boolean' ? value : otherwise;

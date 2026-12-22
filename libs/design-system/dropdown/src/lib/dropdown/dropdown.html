@@ -18,9 +18,9 @@
   </ng-content>
 </button>
 @if (open()) {
-<div #panel [class]="['panel', align()]" [id]="menuId">
-  <ds-menu [label]="label()" (chosen)="close()" (dismissed)="close()">
-    <ng-content />
-  </ds-menu>
-</div>
+  <div #panel [class]="['panel', align()]" [id]="menuId">
+    <ds-menu [label]="label()" (chosen)="close()" (dismissed)="close()">
+      <ng-content />
+    </ds-menu>
+  </div>
 }

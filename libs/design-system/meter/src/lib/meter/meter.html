@@ -1,7 +1,7 @@
 <div class="text" [class.hidden]="hideText()">
   <span [id]="labelId">{{ label() }}</span>
   @if (valueText()) {
-  <span class="value" aria-hidden="true">{{ valueText() }}</span>
+    <span class="value" aria-hidden="true">{{ valueText() }}</span>
   }
 </div>
 <div
@@ -14,6 +14,6 @@
   [attr.aria-valuetext]="valueText()"
 >
   @for (fill of fills(); track $index) {
-  <span class="part"><span [style.inline-size.%]="fill * 100"></span></span>
+    <span class="part"><span [style.inline-size.%]="fill * 100"></span></span>
   }
 </div>

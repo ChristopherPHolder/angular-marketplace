@@ -7,11 +7,7 @@ import {
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
 import { ErrorReporter } from '@marketplace/core/errors/util';
-import {
-  LayoutKind,
-  LayoutRegistry,
-  ScreenSize,
-} from '@marketplace/core/layout/util';
+import { LayoutKind, LayoutRegistry } from '@marketplace/core/layout/util';
 import {
   WidgetRegistryFake,
   provideWidgetRegistryFake,
@@ -20,14 +16,14 @@ import { provideLayouts } from '../registry/provide-layouts';
 import { pageLayout } from './page-layout';
 
 const LISTING_PAGE: ConfigurationLayer = {
-  frame: { phone: 'bottom-tabs', desktop: 'header-and-footer' },
+  frame: 'bottom-tabs',
   pages: {
     'listing-details': {
       template: 'tabs',
       slots: {
         main: [
           {
-            arrange: { phone: 'swiper', desktop: 'columns' },
+            arrange: 'swiper',
             widgets: [
               { widget: 'listing/details/gallery' },
               { widget: 'listing/location/map', only: 'desktop' },
@@ -40,21 +36,21 @@ const LISTING_PAGE: ConfigurationLayer = {
 };
 
 describe(pageLayout, () => {
-  it('loads everything this screen needs before the page opens', async () => {
+  it('loads everything the page needs on any screen before the page opens', async () => {
     const { openPage, downloads, widgets } = setUpPage(LISTING_PAGE);
-    TestBed.inject(ScreenSize).use('phone');
 
     await openPage();
 
     expect(downloads).toEqual([
-      'frame/bottom-tabs/phone',
-      'details/tabs/phone',
-      'arrangement/swiper/phone',
+      'frame/bottom-tabs',
+      'details/tabs',
+      'arrangement/swiper',
     ]);
-    expect(widgets.getPreloaded()).toEqual(['listing/details/gallery']);
-    expect(
-      TestBed.inject(LayoutRegistry).find('details', 'tabs', 'phone'),
-    ).toBe(Layout);
+    expect(widgets.getPreloaded()).toEqual([
+      'listing/details/gallery',
+      'listing/location/map',
+    ]);
+    expect(TestBed.inject(LayoutRegistry).find('details', 'tabs')).toBe(Layout);
   });
 
   it('opens the page without a layout that does not exist, and reports it', async () => {
@@ -72,27 +68,24 @@ describe(pageLayout, () => {
     const { downloads, layouts } = setUpPage({});
 
     await Promise.all([
-      layouts.load('arrangement', 'swiper', 'phone'),
-      layouts.load('arrangement', 'swiper', 'phone'),
+      layouts.load('arrangement', 'swiper'),
+      layouts.load('arrangement', 'swiper'),
     ]);
 
-    expect(downloads).toEqual(['arrangement/swiper/phone']);
+    expect(downloads).toEqual(['arrangement/swiper']);
   });
 
   function setUpPage(market: ConfigurationLayer) {
     const downloads: string[] = [];
     const reported: string[] = [];
-    const define = (kind: LayoutKind, name: string) => {
-      const load = (screen: string) => async (): Promise<Type<unknown>> => {
-        downloads.push(`${kind}/${name}/${screen}`);
+    const define = (kind: LayoutKind, name: string) => ({
+      kind,
+      name,
+      load: async (): Promise<Type<unknown>> => {
+        downloads.push(`${kind}/${name}`);
         return Layout;
-      };
-      return {
-        kind,
-        name,
-        load: { phone: load('phone'), desktop: load('desktop') },
-      };
-    };
+      },
+    });
     TestBed.configureTestingModule({
       providers: [
         provideWidgetRegistryFake(),
@@ -102,7 +95,6 @@ describe(pageLayout, () => {
           define('personal', 'tabs'),
           define('details', 'tabs'),
           define('arrangement', 'swiper'),
-          define('arrangement', 'columns'),
         ]),
         provideRouter([
           {

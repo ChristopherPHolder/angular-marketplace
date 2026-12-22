@@ -1,31 +1,31 @@
 <div class="tabs" [class]="[settings().look, 'at-' + settings().position]">
   <div class="bar" layoutTabKeys [vertical]="settings().position === 'side'">
     @for (item of items(); track item.id; let index = $index) {
-    <button
-      type="button"
-      role="tab"
-      [id]="id + '-tab-' + item.id"
-      [attr.aria-controls]="id + '-panel-' + item.id"
-      [attr.aria-selected]="index === current()"
-      [tabindex]="index === current() ? 0 : -1"
-      (click)="chosen.set(index)"
-      (focus)="settings().activate === 'automatic' && chosen.set(index)"
-    >
-      {{ item.label }}
-    </button>
+      <button
+        type="button"
+        role="tab"
+        [id]="id + '-tab-' + item.id"
+        [attr.aria-controls]="id + '-panel-' + item.id"
+        [attr.aria-selected]="index === current()"
+        [tabindex]="index === current() ? 0 : -1"
+        (click)="chosen.set(index)"
+        (focus)="settings().activate === 'automatic' && chosen.set(index)"
+      >
+        {{ item.label }}
+      </button>
     }
   </div>
   <div class="panels">
     @for (item of items(); track item.id; let index = $index) {
-    <div
-      role="tabpanel"
-      [id]="id + '-panel-' + item.id"
-      [attr.aria-labelledby]="id + '-tab-' + item.id"
-      [attr.hidden]="index === current() ? null : 'until-found'"
-      (beforematch)="chosen.set(index)"
-    >
-      <ng-container [ngTemplateOutlet]="item.content" />
-    </div>
+      <div
+        role="tabpanel"
+        [id]="id + '-panel-' + item.id"
+        [attr.aria-labelledby]="id + '-tab-' + item.id"
+        [attr.hidden]="index === current() ? null : 'until-found'"
+        (beforematch)="chosen.set(index)"
+      >
+        <ng-container [ngTemplateOutlet]="item.content" />
+      </div>
     }
   </div>
 </div>

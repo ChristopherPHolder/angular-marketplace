@@ -1,0 +1,43 @@
+<main>
+  <header>
+    <h1>{{ 'One app, every marketplace' | text }}</h1>
+    <p>
+      {{
+        'The same code, with another configuration. Pick a market and look around: everything in it is made up.'
+          | text
+      }}
+    </p>
+  </header>
+
+  @if (markets.error()) {
+    <core-error-message
+      message="We couldn't load the markets"
+      (retry)="markets.reload()"
+    />
+  } @else if (markets.hasValue()) {
+    <ul>
+      @for (card of cards(); track card.market) {
+        <li [style]="card.style">
+          <a [routerLink]="['/', card.market]" [lang]="card.language">
+            <span class="preset">{{ card.preset | text }}</span>
+            <span class="name">{{ card.name }}</span>
+            <span class="description">{{ card.description }}</span>
+            <span class="go" aria-hidden="true">
+              <ds-icon name="arrow-right" [size]="22" />
+            </span>
+          </a>
+        </li>
+      } @empty {
+        <li class="empty">{{ 'There are no markets yet.' | text }}</li>
+      }
+    </ul>
+  } @else {
+    <ds-skeleton-group [label]="'Loading the markets' | text">
+      <div class="placeholders">
+        @for (one of [1, 2, 3, 4, 5, 6]; track one) {
+          <ds-skeleton shape="block" height="220px" />
+        }
+      </div>
+    </ds-skeleton-group>
+  }
+</main>

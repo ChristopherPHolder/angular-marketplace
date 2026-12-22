@@ -11,6 +11,7 @@
   background: color-mix(in srgb, var(--tone) 14%, var(--color-surface));
   color: color-mix(in srgb, var(--tone) 60%, var(--color-text));
   font: 600 0.8125rem / 1.25 var(--font-body);
+  vertical-align: middle;
   white-space: nowrap;
 }
 

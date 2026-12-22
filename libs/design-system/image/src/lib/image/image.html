@@ -1,22 +1,22 @@
 @if (state() === 'failed') {
-<span
-  class="missing"
-  [attr.role]="alt() ? 'img' : null"
-  [attr.aria-label]="alt() || null"
->
-  <ng-content><ds-icon name="image" [size]="32" /></ng-content>
-</span>
+  <span
+    class="missing"
+    [attr.role]="alt() ? 'img' : null"
+    [attr.aria-label]="alt() || null"
+  >
+    <ng-content><ds-icon name="image" [size]="32" /></ng-content>
+  </span>
 } @else {
-<img
-  #image
-  [attr.loading]="priority() ? 'eager' : 'lazy'"
-  [attr.fetchpriority]="priority() ? 'high' : null"
-  [attr.sizes]="sizes()"
-  [attr.srcset]="srcset()"
-  [src]="src()"
-  [alt]="alt()"
-  decoding="async"
-  (load)="finish('loaded')"
-  (error)="finish('failed')"
-/>
+  <img
+    #image
+    [attr.loading]="priority() ? 'eager' : 'lazy'"
+    [attr.fetchpriority]="priority() ? 'high' : null"
+    [attr.sizes]="sizes()"
+    [attr.srcset]="srcset()"
+    [src]="src()"
+    [alt]="alt()"
+    decoding="async"
+    (load)="finish('loaded')"
+    (error)="finish('failed')"
+  />
 }

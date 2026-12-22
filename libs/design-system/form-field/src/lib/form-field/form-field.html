@@ -1,12 +1,12 @@
 <div class="heading" [class.hidden]="hideLabel()">
   <label [id]="labelId" [attr.for]="controlId()">{{ label() }}</label>
   @if (note()) {
-  <span class="note">{{ note() }}</span>
+    <span class="note">{{ note() }}</span>
   }
   <ng-content select="[slot=action]" />
 </div>
 <div class="control"><ng-content /></div>
 @if (help()) {
-<p class="help" [id]="helpId">{{ help() }}</p>
+  <p class="help" [id]="helpId">{{ help() }}</p>
 }
 <p class="error" aria-live="polite" [id]="errorId">{{ error() }}</p>

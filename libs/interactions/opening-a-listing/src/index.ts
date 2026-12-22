@@ -1,2 +1,2 @@
-export * from './lib/opening';
-export * from './lib/opening-directive';
+export * from './lib/opening-a-listing';
+export * from './lib/opening/opening';

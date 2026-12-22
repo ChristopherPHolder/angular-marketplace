@@ -65,7 +65,7 @@ export const marketMother = {
       changes,
     ),
 
-  /** Making offers instead of using a bag, with different layouts per screen. */
+  /** Making offers instead of using a bag, with other layouts. */
   homes: (changes: ConfigurationLayer = {}): MarketConfiguration =>
     mergeConfiguration(
       {
@@ -99,14 +99,14 @@ export const marketMother = {
           { label: 'Search', path: 'search', icon: 'search' },
           { label: 'My offers', path: 'offers', module: 'purchase/offers' },
         ],
-        frame: { phone: 'bottom-tabs', desktop: 'side-menu' },
+        frame: 'side-menu',
         pages: {
           'listing-details': {
-            template: { phone: 'gallery-first', desktop: 'sticky-summary' },
+            template: 'sticky-summary',
             slots: {
               main: [
                 {
-                  arrange: { phone: 'swiper', desktop: 'even-grid' },
+                  arrange: 'even-grid',
                   widgets: [{ widget: 'listing/details/gallery' }],
                 },
               ],

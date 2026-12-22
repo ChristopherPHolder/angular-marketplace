@@ -1,0 +1,89 @@
+@use '../shared';
+
+.top {
+  position: sticky;
+  inset-block-start: var(--frame-top, 0px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 6);
+  min-block-size: 60px;
+  padding: calc(var(--space) * 2) calc(var(--space) * 8);
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.toolbar {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.halves {
+  display: flex;
+  align-items: flex-start;
+  min-block-size: calc(var(--frame-height, 100dvh) - 60px);
+}
+
+:host([data-preview-side='start']) .halves {
+  flex-direction: row-reverse;
+}
+
+.form {
+  flex: 1;
+  min-inline-size: 0;
+  max-inline-size: 760px;
+  margin-inline: auto;
+  padding: calc(var(--space) * 10);
+}
+
+.preview {
+  position: sticky;
+  inset-block-start: calc(var(--frame-top, 0px) + 60px);
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  flex: 1;
+  justify-items: center;
+  gap: calc(var(--space) * 4);
+  min-inline-size: 0;
+  block-size: calc(var(--frame-height, 100dvh) - 60px);
+  padding: calc(var(--space) * 5);
+  background:
+    radial-gradient(var(--color-border) 1px, transparent 1px) 0 0 / 20px 20px,
+    color-mix(in srgb, var(--color-text) 4%, var(--color-background));
+}
+
+.devices {
+  display: flex;
+  padding: var(--space);
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  &[aria-pressed='true'] {
+    background: var(--color-text);
+    color: var(--color-background);
+  }
+}
+
+.device {
+  inline-size: 100%;
+  overflow: auto;
+  border-radius: calc(var(--radius) * 2);
+  background: var(--color-background);
+  box-shadow: var(--shadow);
+  transition: inline-size var(--motion) ease;
+  container-type: inline-size;
+}
+
+.phone {
+  inline-size: 390px;
+  max-inline-size: 100%;
+  padding: calc(var(--space) * 9) calc(var(--space) * 3);
+  border: calc(var(--space) * 2.5) solid var(--color-text);
+  border-radius: 44px;
+}

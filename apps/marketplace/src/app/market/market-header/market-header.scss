@@ -1,0 +1,56 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 4);
+  container: market-header / inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.brand {
+  flex: 0 1 auto;
+  overflow: hidden;
+  color: inherit;
+  font: 700 1.25rem/1.2 var(--font-heading);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search {
+  display: none;
+  flex: 1 1 240px;
+  max-inline-size: 480px;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  margin-inline-start: auto;
+}
+
+.search-link {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--radius);
+  color: inherit;
+
+  &:hover {
+    background: color-mix(in srgb, currentcolor 8%, transparent);
+  }
+}
+
+/* By the space there is: a side menu is narrow on a large screen too. */
+@container market-header (min-width: 560px) {
+  .search {
+    display: block;
+  }
+
+  .search-link {
+    display: none;
+  }
+}

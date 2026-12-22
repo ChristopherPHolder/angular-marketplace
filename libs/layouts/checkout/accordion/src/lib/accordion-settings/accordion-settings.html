@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>{{ 'Accordion' | text }}</legend>
+  <label
+    >{{ 'Open first' | text }}
+    <select #first (change)="change({ first: first.value })">
+      <option value="main" [selected]="settings().first === 'main'">
+        {{ 'Main' | text }}
+      </option>
+      <option value="summary" [selected]="settings().first === 'summary'">
+        {{ 'Summary' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #numbered
+      type="checkbox"
+      [checked]="settings().numbered"
+      (change)="change({ numbered: numbered.checked })"
+    />
+    {{ 'Number the parts' | text }}</label
+  >
+</fieldset>

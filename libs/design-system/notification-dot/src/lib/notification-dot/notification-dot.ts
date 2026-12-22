@@ -30,13 +30,13 @@ export class NotificationDot {
   /** What there is to know, for screen readers: "3 unread messages". */
   readonly label = input.required<string>();
   readonly tone = input<'danger' | 'primary' | 'success'>('danger');
-  /** Hides the dot without a number to tell. */
-  readonly hidden = input(false, { transform: booleanAttribute });
+  /** For a dot without a number: whether there is something to know. */
+  readonly visible = input(true, { transform: booleanAttribute });
   /** Keeps moving, for what can't wait. */
   readonly pulsing = input(false, { transform: booleanAttribute });
 
   protected readonly isShown = computed(
-    () => !this.hidden() && this.count() !== 0,
+    () => this.visible() && this.count() !== 0,
   );
   protected readonly text = computed(() => {
     const count = this.count();

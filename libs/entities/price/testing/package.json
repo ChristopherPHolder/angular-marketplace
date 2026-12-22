@@ -1,0 +1,10 @@
+{
+  "name": "@marketplace/entities/price/testing",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/entities/price/model": "0.0.1",
+    "@marketplace/toolkit/money": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

@@ -1,0 +1,74 @@
+<section [attr.aria-label]="label()">
+  <div class="stage">
+    <ul #track class="track" (scroll)="follow()">
+      @for (picture of pictures(); track $index) {
+        <li>
+          <button
+            type="button"
+            class="picture"
+            [attr.aria-label]="
+              'Enlarge picture {number}: {alt}'
+                | text: { number: $index + 1, alt: picture.alt }
+            "
+            (click)="opened.emit($index)"
+          >
+            <core-media-image
+              [picture]="picture"
+              [sizes]="sizes()"
+              [ratio]="ratio()"
+              [priority]="$first"
+            />
+          </button>
+        </li>
+      }
+    </ul>
+    @if (last() > 0) {
+      <p class="count">
+        {{
+          '{number} of {count}'
+            | text: { number: current() + 1, count: last() + 1 }
+        }}
+      </p>
+      <button
+        type="button"
+        class="arrow previous"
+        [attr.aria-label]="'Previous picture' | text"
+        [disabled]="current() === 0"
+        (click)="show(current() - 1)"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        class="arrow next"
+        [attr.aria-label]="'Next picture' | text"
+        [disabled]="current() === last()"
+        (click)="show(current() + 1)"
+      >
+        ›
+      </button>
+    }
+  </div>
+  @if (last() > 0) {
+    <ul class="thumbnails">
+      @for (picture of pictures(); track $index) {
+        <li>
+          <button
+            type="button"
+            [attr.aria-label]="
+              'Show picture {number}' | text: { number: $index + 1 }
+            "
+            [attr.aria-current]="$index === current() || null"
+            (click)="show($index)"
+          >
+            <core-media-image
+              ratio="1"
+              [picture]="picture"
+              [sizes]="thumbnail"
+            />
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</section>

@@ -1,0 +1,28 @@
+.service {
+  margin: 0;
+  padding: 2mm;
+  background: #111;
+  color: #fff;
+  font-size: 13pt;
+  font-weight: 700;
+}
+
+core-document-party.receiver {
+  padding-block: 4mm;
+  border-block: 0.3mm solid var(--color-text);
+  font-size: 15pt;
+}
+
+.sender {
+  font-size: 8pt;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+}
+
+core-document-barcode {
+  margin-block-start: auto;
+}

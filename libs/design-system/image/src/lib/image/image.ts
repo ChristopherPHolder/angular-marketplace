@@ -65,6 +65,12 @@ export class Image {
       const image = this.image()?.nativeElement;
       if (this.state() !== 'loading' || !image?.complete) return;
       if (image.naturalWidth > 0) this.finish('loaded');
+      // Some drawings have no size of their own, so this asks if it is broken.
+      else
+        image.decode?.().then(
+          () => this.finish('loaded'),
+          () => image.isConnected && this.finish('failed'),
+        );
     });
   }
 

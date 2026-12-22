@@ -1,0 +1,52 @@
+<div class="panes" [class]="settings().height">
+  @for (item of items(); track item.id; let index = $index) {
+    <section
+      [id]="id + '-pane-' + index"
+      [attr.aria-label]="item.label"
+      [style.--size]="sizes()[index]"
+    >
+      <ng-container [ngTemplateOutlet]="item.content" />
+    </section>
+    @if (!$last) {
+      <div class="line">
+        <div
+          class="handle"
+          role="separator"
+          tabindex="0"
+          aria-orientation="vertical"
+          [attr.aria-label]="'Width of {name}' | text: { name: item.label }"
+          [attr.aria-controls]="id + '-pane-' + index"
+          [attr.aria-valuemin]="settings().smallest"
+          [attr.aria-valuemax]="
+            sizes()[index] + sizes()[index + 1] - settings().smallest
+          "
+          [attr.aria-valuenow]="sizes()[index]"
+          (keydown)="press(index, $event)"
+          (pointerdown)="grab($event)"
+          (pointermove)="drag(index, $event)"
+          (pointerup)="drop()"
+          (pointercancel)="drop()"
+          (dblclick)="reset()"
+        ></div>
+        <div class="buttons">
+          <button
+            type="button"
+            [attr.aria-label]="
+              'Make {name} narrower' | text: { name: item.label }
+            "
+            (click)="move(index, -step)"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            [attr.aria-label]="'Make {name} wider' | text: { name: item.label }"
+            (click)="move(index, step)"
+          >
+            ›
+          </button>
+        </div>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>{{ 'Tiles' | text }}</legend>
+  <label
+    >{{ 'Space between tiles' | text }}
+    <select #size (change)="change({ size: size.value })">
+      <option value="airy" [selected]="settings().size === 'airy'">
+        {{ 'Airy' | text }}
+      </option>
+      <option value="snug" [selected]="settings().size === 'snug'">
+        {{ 'Snug' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #mainFirst
+      type="checkbox"
+      [checked]="settings().mainFirst"
+      (change)="change({ mainFirst: mainFirst.checked })"
+    />
+    {{ 'Put the page above the tiles' | text }}</label
+  >
+</fieldset>
