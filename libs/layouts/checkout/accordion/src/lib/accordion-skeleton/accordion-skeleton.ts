@@ -1,20 +1,21 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-checkout-accordion-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="summary" shape="block" />
-        <ds-skeleton class="main" shape="block" />
-        <ds-skeleton class="trust" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="
+        '. summary .' 68px
+        '. main .' 420px
+        '. trust .' 68px
+        '. . .' 1fr
+        / 1fr minmax(0, 720px) 1fr
+      "
+      phone="'summary' 60px 'main' 1fr 'trust' 60px / 100%"
+      [gap]="3"
+    />
   `,
-  styleUrl: './accordion-skeleton.scss',
 })
 export class AccordionSkeleton {}
