@@ -5791,6 +5791,7 @@
     "files",
     "colors",
     "geometry",
+    "hall-plan",
     "units",
     "testing"
   ],
