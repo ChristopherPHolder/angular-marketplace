@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { ActionsMenu } from '@marketplace/core/actions/ui';
+import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
@@ -11,6 +11,10 @@ import { ListingVisibilityPageHeading } from '../listing-visibility-page-heading
 import { ListingVisibilityPageRelated } from '../listing-visibility-page-related/listing-visibility-page-related';
 import { ListingVisibilityPageSkeleton } from '../listing-visibility-page-skeleton/listing-visibility-page-skeleton';
 import { ListingVisibilityPageStory } from '../listing-visibility-page-story/listing-visibility-page-story';
+
+const ACTIONS: readonly MenuAction[] = [
+  { name: 'boost.start', label: 'Boost it', icon: 'sparkles' },
+];
 
 /** Where this one turns up. */
 @Component({
@@ -37,6 +41,7 @@ export class ListingVisibilityPage {
   protected readonly others = computed(() =>
     this.around.hasValue() ? this.around.value().items : [],
   );
+  protected readonly actions = ACTIONS;
 
   constructor() {
     describePage(() => {

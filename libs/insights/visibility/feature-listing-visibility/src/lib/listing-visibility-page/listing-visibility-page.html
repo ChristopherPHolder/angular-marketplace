@@ -7,7 +7,10 @@
 
     <ng-template coreSlot="summary">
       <insights-listing-visibility-page-heading [metric]="shown">
-        <core-actions-menu [params]="{ metricId: shown.id }" />
+        <core-actions-menu
+          [actions]="actions"
+          [params]="{ metricId: shown.id }"
+        />
       </insights-listing-visibility-page-heading>
     </ng-template>
     <ng-template coreSlot="main">

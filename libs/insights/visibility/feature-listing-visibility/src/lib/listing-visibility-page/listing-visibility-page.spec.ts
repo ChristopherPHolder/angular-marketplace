@@ -7,7 +7,10 @@ import {
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { of } from 'rxjs';
-import { provideActionsFake } from '@marketplace/core/actions/testing';
+import {
+  ActionsFake,
+  provideActionsFake,
+} from '@marketplace/core/actions/testing';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { metricTitle } from '@marketplace/entities/metric/model';
 import {
@@ -47,14 +50,29 @@ describe(ListingVisibilityPage, () => {
     ).toBeGreaterThan(0);
   });
 
+  it('offers only what this market can do', async () => {
+    openPage({ unavailable: [] });
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Boost it' }),
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'More' }));
+
+    expect(TestBed.inject(ActionsFake).ran()).toEqual([
+      { name: 'boost.start', params: { metricId: ONE.id } },
+    ]);
+  });
+
   const ONE = metricMother.build({ id: 'demo:4' });
 
   function openPage({
     id = ONE.id,
     refusal,
+    unavailable = [],
   }: {
     readonly id?: string;
     readonly refusal?: number;
+    readonly unavailable?: readonly string[];
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
@@ -68,6 +86,7 @@ describe(ListingVisibilityPage, () => {
         },
       ],
     });
+    TestBed.inject(ActionsFake).setUnavailable(...unavailable);
     const fake = TestBed.inject(MetricRepositoryFake);
     fake.refuse(refusal);
     TestBed.createComponent(ListingVisibilityPage);
