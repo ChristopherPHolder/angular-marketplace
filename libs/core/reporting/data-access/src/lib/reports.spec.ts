@@ -1,4 +1,4 @@
-import { signal } from '@angular/core';
+import { ApplicationRef, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   ApiClientFake,
@@ -35,6 +35,36 @@ describe(Reports, () => {
     expect(api.reads).toMatchObject([
       { params: { from: '2026-03-08', to: '2026-03-09', seller: 'demo:4' } },
     ]);
+  });
+
+  it('waits for a question', async () => {
+    const { reports, api, range } = createReports();
+    api.onGet('reports/views/by/device', [{ label: 'Phone', value: 3 }]);
+    const by = signal<string | undefined>(undefined);
+    const parts = TestBed.runInInjectionContext(() =>
+      reports.breakdown('views', by, range, () => ({ against: 'last-year' })),
+    );
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(api.reads).toEqual([]);
+
+    by.set('device');
+
+    await expect.poll(parts.value).toEqual([{ label: 'Phone', value: 3 }]);
+    expect(api.reads).toMatchObject([{ params: { against: 'last-year' } }]);
+  });
+
+  it('doesn’t ask the same question again', async () => {
+    const { reports, api, range } = createReports();
+    api.onGet('reports/views', answerMetric('views', { perDay: 10 }));
+    const views = TestBed.runInInjectionContext(() =>
+      reports.metric('views', range),
+    );
+    await expect.poll(() => views.value()?.value).toBe(20);
+
+    range.set({ ...range() });
+    await TestBed.inject(ApplicationRef).whenStable();
+
+    expect(api.reads).toHaveLength(1);
   });
 
   function createReports() {
