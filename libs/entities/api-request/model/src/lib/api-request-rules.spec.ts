@@ -20,7 +20,7 @@ const create = (changes: Partial<ApiRequest> = {}): ApiRequest => ({
 
 describe('the rules of a request', () => {
   it('has a readable title', () => {
-    expect(apiRequestTitle(create())).toBe('GET /v1/listings');
+    expect(apiRequestTitle(create())).toBe('/v1/listings');
   });
 
   it('says whose mistake it was', () => {

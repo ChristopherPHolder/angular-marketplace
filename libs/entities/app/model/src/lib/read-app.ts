@@ -32,7 +32,6 @@ const read = object<App>(
     name: text,
     summary: text,
     description: text,
-    logo: picture,
     pictures: listOf(picture),
     category: oneOf(APP_CATEGORY_OPTIONS),
     developerId: text,
@@ -49,6 +48,7 @@ const read = object<App>(
     updatedAt: moment,
   },
   {
+    logo: picture,
     price: money,
     website: text,
     privacyAddress: text,

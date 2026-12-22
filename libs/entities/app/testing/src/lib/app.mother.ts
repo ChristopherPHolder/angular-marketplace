@@ -66,7 +66,7 @@ function create(n: number): App {
       ],
       n,
     ),
-    logo: drawing(n),
+    logo: n % 4 === 3 ? undefined : drawing(n),
     pictures: Array.from({ length: 2 }, (_, index) => drawing(n + index)),
     category: pick(
       [

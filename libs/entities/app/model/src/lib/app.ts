@@ -17,7 +17,7 @@ export interface App {
   readonly name: string;
   readonly summary: string;
   readonly description: string;
-  readonly logo: Picture;
+  readonly logo?: Picture;
   readonly pictures: readonly Picture[];
   readonly category: AppCategory;
   readonly developerId: string;

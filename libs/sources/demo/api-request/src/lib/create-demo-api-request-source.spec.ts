@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { ApiRequestDraft } from '@marketplace/entities/api-request/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoApiRequestSource } from './create-demo-api-request-source';
 

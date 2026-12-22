@@ -8,7 +8,6 @@ const app: App = {
   name: 'Parcel Pilot',
   summary: 'Labels for every carrier in one go',
   description: 'It prints a label as soon as an order is paid.',
-  logo: { src: '/a.svg', alt: '', width: 4, height: 3 },
   pictures: [],
   category: 'shipping',
   developerId: 'demo:1',
@@ -44,7 +43,7 @@ describe(readApp, () => {
   });
 
   it('leaves out an optional part it does not understand', () => {
-    expect(readApp({ ...app, price: Symbol() })).toEqual(app);
+    expect(readApp({ ...app, logo: Symbol() })).toEqual(app);
   });
 });
 

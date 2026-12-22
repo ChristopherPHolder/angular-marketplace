@@ -13,7 +13,7 @@ describe('the views of a request', () => {
   it('shows a card with a link to it', async () => {
     mount(ApiRequestCard, 'somewhere');
 
-    const link = await screen.findByRole('link', { name: 'Comet Eastmere' });
+    const link = await screen.findByRole('link', { name: 'Comet' });
 
     expect(link.getAttribute('href')).toBe('/orbit/somewhere');
   });
@@ -23,9 +23,7 @@ describe('the views of a request', () => {
     async (_, view) => {
       mount(view);
 
-      expect(
-        (await screen.findAllByText('Comet Eastmere')).length,
-      ).toBeGreaterThan(0);
+      expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
 
       expect(screen.queryByRole('link')).toBeNull();
     },
@@ -34,7 +32,7 @@ describe('the views of a request', () => {
   it('says what it is in a line of text', async () => {
     mount(ApiRequestLabel, 'somewhere');
 
-    expect(await screen.findByText('Comet Eastmere')).toBeTruthy();
+    expect(await screen.findByText('Comet')).toBeTruthy();
   });
 
   it('says once that they are loading', async () => {
@@ -55,7 +53,7 @@ describe('the views of a request', () => {
 
 function mount(view: Type<unknown>, link?: string) {
   const apiRequest = apiRequestMother.build({
-    ...{ id: 'demo:1', method: 'Comet', path: 'Eastmere' },
+    ...{ id: 'demo:1', path: 'Comet' },
 
     at: '2026-03-09T12:00:00Z',
   });

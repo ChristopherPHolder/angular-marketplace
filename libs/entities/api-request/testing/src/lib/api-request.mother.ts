@@ -24,6 +24,10 @@ const daysFromStart = (days: number) =>
 
 const pick = <T>(all: readonly T[], n: number): T => all[n % all.length];
 
+/** Every one gets a name of its own: a second "Comet" is "Comet 2". */
+const numbered = (all: readonly string[], n: number) =>
+  n < all.length ? all[n] : `${pick(all, n)} ${Math.floor(n / all.length) + 1}`;
+
 /** Spread over the whole range, and the same every time. */
 const between = (low: number, high: number, n: number, digits = 0) =>
   Number((low + (high - low) * ((0.37 + n * 0.618) % 1)).toFixed(digits));
@@ -33,7 +37,7 @@ function create(n: number): ApiRequest {
     id: `demo:${n + 1}`,
 
     method: pick(['GET', 'POST', 'PUT', 'DELETE'] as const, n),
-    path: pick(['/v1/listings', '/v1/orders/demo:4', '/v1/orders'], n),
+    path: numbered(['/v1/listings', '/v1/orders/demo:4', '/v1/orders'], n),
     keyId: `demo:${(n % 7) + 1}`,
     keyName: pick(
       ['Price import', 'Nightly backup', 'Our website', 'Trying things out'],

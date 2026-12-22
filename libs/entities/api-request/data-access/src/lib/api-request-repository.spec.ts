@@ -106,13 +106,13 @@ describe(ApiRequestRepository, () => {
     }));
 
     const changed = await repository.change('demo:1', {
-      method: 'Something else',
+      path: 'Something else',
     });
     await repository.remove('demo:1');
 
-    expect(changed.method).toBe('Something else');
+    expect(changed.path).toBe('Something else');
     expect(api.writes).toMatchObject([
-      { method: 'PUT', body: { method: 'Something else' } },
+      { method: 'PUT', body: { path: 'Something else' } },
       { method: 'DELETE', path: 'markets/orbit/api-requests/demo%3A1' },
     ]);
   });

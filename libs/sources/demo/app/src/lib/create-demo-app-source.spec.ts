@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { AppDraft } from '@marketplace/entities/app/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoAppSource } from './create-demo-app-source';
 
