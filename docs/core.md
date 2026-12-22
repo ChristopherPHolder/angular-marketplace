@@ -13,38 +13,39 @@ flowchart TB
   market["<b>Decides what this market is</b><br/>configuration, theming, localization, experiments, catalog"]
   page["<b>Builds the page</b><br/>navigation, layout, widgets, actions, forms, media, charts, maps, reporting, tables, editor, seo"]
   live["<b>Keeps people informed</b><br/>notifications, realtime, offline"]
-  base["<b>Everything relies on</b><br/>session, permissions, tracking, errors, storage, api"]
+  base["<b>Everything relies on</b><br/>authentication, session, permissions, tracking, errors, storage, api"]
   market --> page & live --> base
 ```
 
-| Mechanism       | What it does                                                                                |
-| --------------- | ------------------------------------------------------------------------------------------- |
-| `configuration` | Loads and validates the market: what it sells, looks like and allows                        |
-| `theming`       | Turns theme values into CSS variables                                                       |
-| `localization`  | Language, currency, units and formats                                                       |
-| `experiments`   | Feature flags and test variants                                                             |
-| `catalog`       | Knows listing types and their attributes; draws specifications, filters and forms from them |
-| `navigation`    | Menus and links that work in every market                                                   |
-| `layout`        | Picks a page layout and fills its slots                                                     |
-| `widgets`       | Finds, loads and renders a widget by name                                                   |
-| `actions`       | Runs what a widget asks for by name, such as "add to bag"                                   |
-| `forms`         | Form fields and validation, drawn from a schema                                             |
-| `media`         | Image sizes, uploads and galleries                                                          |
-| `charts`        | Charts for seller and staff pages                                                           |
-| `maps`          | Maps, geocoding and distance                                                                |
-| `reporting`     | Metrics, date ranges, breakdowns and exports                                                |
-| `tables`        | Sorting, paging and bulk selection                                                          |
-| `editor`        | Rich text editing                                                                           |
-| `seo`           | Titles, descriptions and structured data                                                    |
-| `notifications` | Takes messages from anywhere and delivers them where they belong                            |
-| `realtime`      | One live connection to the backend                                                          |
-| `offline`       | Keeps drafts and retries when the connection drops                                          |
-| `session`       | The current user                                                                            |
-| `permissions`   | What the current user may see and do                                                        |
-| `tracking`      | Page views, widget views and clicks                                                         |
-| `errors`        | Error reporting and fallback screens                                                        |
-| `storage`       | Browser storage that also works on the server                                               |
-| `api`           | HTTP client, authentication headers, retries and caching                                    |
+| Mechanism        | What it does                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| `configuration`  | Loads and validates the market: what it sells, looks like and allows                        |
+| `theming`        | Turns theme values into CSS variables                                                       |
+| `localization`   | Language, currency, units and formats                                                       |
+| `experiments`    | Feature flags and test variants                                                             |
+| `catalog`        | Knows listing types and their attributes; draws specifications, filters and forms from them |
+| `navigation`     | Menus and links that work in every market                                                   |
+| `layout`         | Picks a page layout and fills its slots                                                     |
+| `widgets`        | Finds, loads and renders a widget by name                                                   |
+| `actions`        | Runs what a widget asks for by name, such as "add to bag"                                   |
+| `forms`          | Form fields and validation, drawn from a schema                                             |
+| `media`          | Image sizes, uploads and galleries                                                          |
+| `charts`         | Charts for seller and staff pages                                                           |
+| `maps`           | Maps, geocoding and distance                                                                |
+| `reporting`      | Metrics, date ranges, breakdowns and exports                                                |
+| `tables`         | Sorting, paging and bulk selection                                                          |
+| `editor`         | Rich text editing                                                                           |
+| `seo`            | Titles, descriptions and structured data                                                    |
+| `notifications`  | Takes messages from anywhere and delivers them where they belong                            |
+| `realtime`       | One live connection to the backend                                                          |
+| `offline`        | Keeps drafts and retries when the connection drops                                          |
+| `authentication` | Signs people in and out, and confirms it's them before something sensitive                  |
+| `session`        | Knows who is signed in and which company they act for                                       |
+| `permissions`    | Answers whether the current person may see or do something                                  |
+| `tracking`       | Page views, widget views and clicks                                                         |
+| `errors`         | Error reporting and fallback screens                                                        |
+| `storage`        | Browser storage that also works on the server                                               |
+| `api`            | HTTP client, protection against forged requests, retries and caching                        |
 
 <!-- /map -->
 

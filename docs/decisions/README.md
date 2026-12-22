@@ -17,3 +17,4 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [11](0011-one-notification-mechanism.md)        | One notification mechanism                                     | Accepted |
 | [12](0012-areas-domains-and-core.md)            | Areas, domains and a core                                      | Proposed |
 | [13](0013-size.md)                              | Aim for about 1,500 libraries                                  | Accepted |
+| [14](0014-sign-in-and-permissions.md)           | The backend decides access, the core asks                      | Proposed |

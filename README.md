@@ -35,5 +35,6 @@ docs/               How it is structured, and why
 - [The map](docs/map.md): the planned areas, domains, pages and widgets
 - [Connections](docs/connections.md): how the areas work together, and what a change reaches
 - [The core](docs/core.md): how configuration, widgets, the catalog and notifications work
+- [Sign-in and permissions](docs/access.md): who can see and do what, and where it is checked
 - [Builds](docs/builds.md): incremental builds, when they help, and how to build from source
 - [Decisions](docs/decisions/README.md): what we chose, why, and the sources behind it

@@ -20,7 +20,7 @@ flowchart TB
     buyer ~~~ seller ~~~ everyone ~~~ staff
   end
   entities["<b>Entities</b><br/>listing, order, user, seller and 24 more"]
-  core["<b>Core</b><br/>configuration, widgets, notifications and 23 more"]
+  core["<b>Core</b><br/>configuration, widgets, notifications and 24 more"]
   base["<b>Design system</b> and <b>shared</b><br/>buttons, dialogs, money, dates"]
   app --> areas --> entities --> core --> base
 ```
@@ -41,29 +41,29 @@ Arrows are imports. A layer may import any layer below it, never one above. **Ar
 | [`insights`](#insights)             | Sellers  |      13 |      22 |      19 |        93 |
 | [`earnings`](#earnings)             | Sellers  |       6 |      13 |       4 |        41 |
 | [`advertising`](#advertising)       | Sellers  |       7 |      11 |       7 |        45 |
-| [`account`](#account)               | Everyone |      11 |      26 |      15 |        85 |
+| [`account`](#account)               | Everyone |      11 |      30 |      15 |        89 |
 | [`communication`](#communication)   | Everyone |       8 |      15 |      12 |        59 |
 | [`community`](#community)           | Everyone |       5 |      12 |       5 |        37 |
 | [`studio`](#studio)                 | Staff    |      16 |      37 |      11 |       112 |
 | [`analytics`](#analytics)           | Staff    |      13 |      26 |      13 |        91 |
-| [`operations`](#operations)         | Staff    |      13 |      26 |       6 |        84 |
+| [`operations`](#operations)         | Staff    |      14 |      29 |       7 |        92 |
 | [Entities](connections.md#entities) |          |      28 |         |         |       112 |
-| [Core](core.md)                     |          |      26 |         |         |        81 |
+| [Core](core.md)                     |          |      27 |         |         |        84 |
 | Design system                       |          |         |         |         |        59 |
 | Shared                              |          |         |         |         |        12 |
-| **Total**                           |          | **226** | **324** | **236** | **1,507** |
+| **Total**                           |          | **228** | **331** | **237** | **1,522** |
 
-These libraries import each other 4,822 times, before counting the design system and shared code. [Decision 13](decisions/0013-size.md) explains the target.
+These libraries import each other 5,022 times, before counting the design system and shared code. [Decision 13](decisions/0013-size.md) explains the target.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       324 | A page, opened by a route                                  |
-| `widget`      |       236 | A self-contained piece that a layout can place on any page |
-| `ui`          |       275 | Presentational components                                  |
-| `data-access` |       224 | State and API calls                                        |
-| `testing`     |       215 | Fakes and sample data for the tests of other libraries     |
-| `shell`       |       167 | A domain's routes                                          |
-| `util`        |        66 | Types and plain functions                                  |
+| `feature`     |       331 | A page, opened by a route                                  |
+| `widget`      |       237 | A self-contained piece that a layout can place on any page |
+| `ui`          |       276 | Presentational components                                  |
+| `data-access` |       226 | State and API calls                                        |
+| `testing`     |       217 | Fakes and sample data for the tests of other libraries     |
+| `shell`       |       168 | A domain's routes                                          |
+| `util`        |        67 | Types and plain functions                                  |
 
 ## Inside a domain
 
@@ -531,7 +531,7 @@ Who you are and what you prefer. `access` is the sign-in page. The signed-in use
 flowchart LR
   account(["<b>account</b>"])
   account --- account_access["<b>access</b>"]
-  account_access --- account_access_pages["sign in<br/>register<br/>reset password<br/>sign in with a code"]:::pages
+  account_access --- account_access_pages["sign in<br/>register<br/>reset password<br/>sign in with a code<br/>confirm it's you<br/>choose a company"]:::pages
   account_access_pages --- account_access_widgets["account menu<br/>sign in prompt"]:::widgets
   account --- account_profile["<b>profile</b>"]
   account_profile --- account_profile_pages["profile<br/>public profile"]:::pages
@@ -540,7 +540,7 @@ flowchart LR
   account_addresses --- account_addresses_pages["addresses"]:::pages
   account_addresses_pages --- account_addresses_widgets["address picker<br/>address form"]:::widgets
   account --- account_security["<b>security</b>"]
-  account_security --- account_security_pages["password<br/>two-step sign-in<br/>sessions"]:::pages
+  account_security --- account_security_pages["password<br/>two-step sign-in<br/>sessions<br/>passkeys<br/>connected apps"]:::pages
   account_security_pages --- account_security_widgets["security check"]:::widgets
   account --- account_privacy["<b>privacy</b>"]
   account_privacy --- account_privacy_pages["data and consent<br/>download my data<br/>delete account"]:::pages
@@ -766,7 +766,10 @@ flowchart LR
   operations_people --- operations_people_pages["people<br/>person"]:::pages
   operations_people_pages --- operations_people_widgets["person summary"]:::widgets
   operations --- operations_roles["<b>roles</b>"]
-  operations_roles --- operations_roles_pages["roles<br/>role"]:::pages
+  operations_roles --- operations_roles_pages["roles<br/>role<br/>access review"]:::pages
+  operations --- operations_support-access["<b>support-access</b>"]
+  operations_support-access --- operations_support-access_pages["request access to an account<br/>access log"]:::pages
+  operations_support-access_pages --- operations_support-access_widgets["support access banner"]:::widgets
   operations --- operations_seller-admin["<b>seller-admin</b>"]
   operations_seller-admin --- operations_seller-admin_pages["sellers<br/>seller review"]:::pages
   operations --- operations_order-admin["<b>order-admin</b>"]

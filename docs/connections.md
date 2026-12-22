@@ -139,12 +139,12 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 1,507 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 1,522 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,159 |
-| `core/session/data-access`              |            572 |
+| `core/api/data-access`                  |          1,172 |
+| `core/session/data-access`              |            679 |
 | `entities/listing/ui`                   |            481 |
 | `core/reporting/ui`                     |            106 |
 | `entities/order/data-access`            |            199 |
@@ -193,64 +193,74 @@ How many of the 1,507 libraries depend on these, directly or through others. The
 
 ### Actions
 
-| Action          | Started in                | Handled by               |
-| --------------- | ------------------------- | ------------------------ |
-| bag.add         | `listing/details`         | `purchase/bag`           |
-| bag.add         | `discovery/deals`         | `purchase/bag`           |
-| saved.toggle    | `listing/details`         | `discovery/saved`        |
-| saved.toggle    | `search/results`          | `discovery/saved`        |
-| compare.add     | `listing/details`         | `discovery/compare`      |
-| offer.start     | `listing/details`         | `purchase/offers`        |
-| checkout.start  | `purchase/offers`         | `purchase/checkout`      |
-| message.start   | `listing/sellers`         | `communication/messages` |
-| message.start   | `orders/history`          | `communication/messages` |
-| message.start   | `selling/sales`           | `communication/messages` |
-| report.start    | `listing/details`         | `communication/reports`  |
-| report.start    | `community/forums`        | `communication/reports`  |
-| return.start    | `communication/assistant` | `orders/returns`         |
-| sign-in.start   | `purchase/checkout`       | `account/access`         |
-| sign-in.start   | `discovery/saved`         | `account/access`         |
-| boost.start     | `selling/inventory`       | `advertising/boosts`     |
-| review.write    | `orders/history`          | `listing/reviews`        |
-| insurance.quote | `orders/handover`         | `services/insurance`     |
-| transport.quote | `purchase/checkout`       | `services/transport`     |
-| valuation.start | `selling/editor`          | `services/valuation`     |
-| boost.start     | `insights/visibility`     | `advertising/boosts`     |
-| repricing.start | `insights/benchmarks`     | `selling/repricing`      |
+| Action           | Started in                | Handled by               |
+| ---------------- | ------------------------- | ------------------------ |
+| bag.add          | `listing/details`         | `purchase/bag`           |
+| bag.add          | `discovery/deals`         | `purchase/bag`           |
+| saved.toggle     | `listing/details`         | `discovery/saved`        |
+| saved.toggle     | `search/results`          | `discovery/saved`        |
+| compare.add      | `listing/details`         | `discovery/compare`      |
+| offer.start      | `listing/details`         | `purchase/offers`        |
+| checkout.start   | `purchase/offers`         | `purchase/checkout`      |
+| message.start    | `listing/sellers`         | `communication/messages` |
+| message.start    | `orders/history`          | `communication/messages` |
+| message.start    | `selling/sales`           | `communication/messages` |
+| report.start     | `listing/details`         | `communication/reports`  |
+| report.start     | `community/forums`        | `communication/reports`  |
+| return.start     | `communication/assistant` | `orders/returns`         |
+| sign-in.start    | `purchase/checkout`       | `account/access`         |
+| sign-in.start    | `discovery/saved`         | `account/access`         |
+| boost.start      | `selling/inventory`       | `advertising/boosts`     |
+| review.write     | `orders/history`          | `listing/reviews`        |
+| insurance.quote  | `orders/handover`         | `services/insurance`     |
+| transport.quote  | `purchase/checkout`       | `services/transport`     |
+| valuation.start  | `selling/editor`          | `services/valuation`     |
+| boost.start      | `insights/visibility`     | `advertising/boosts`     |
+| repricing.start  | `insights/benchmarks`     | `selling/repricing`      |
+| sign-in.start    | `purchase/offers`         | `account/access`         |
+| sign-in.start    | `listing/questions`       | `account/access`         |
+| identity.confirm | `earnings/payouts`        | `account/access`         |
+| identity.confirm | `account/security`        | `account/access`         |
+| company.switch   | `selling/overview`        | `account/access`         |
 
 ### Topics
 
-| Topic                 | Pushed by                       | Listened to by                  |
-| --------------------- | ------------------------------- | ------------------------------- |
-| bag.item-added        | `purchase/bag`                  | `discovery/recommendations`     |
-| offer.received        | `purchase/offers`               | `selling/offers-received`       |
-| offer.accepted        | `selling/offers-received`       | `purchase/offers`               |
-| auction.outbid        | `purchase/auctions`             | `communication/inbox`           |
-| order.placed          | `purchase/checkout`             | `orders/history`                |
-| order.placed          | `purchase/checkout`             | `selling/sales`                 |
-| order.placed          | `purchase/checkout`             | `account/loyalty`               |
-| order.shipped         | `selling/shipping`              | `orders/delivery`               |
-| order.cancelled       | `orders/cancellations`          | `selling/sales`                 |
-| return.requested      | `orders/returns`                | `selling/returns-received`      |
-| refund.sent           | `selling/returns-received`      | `orders/refunds`                |
-| claim.opened          | `orders/claims`                 | `operations/disputes`           |
-| claim.resolved        | `operations/disputes`           | `orders/claims`                 |
-| payout.sent           | `operations/payment-admin`      | `earnings/payouts`              |
-| listing.published     | `selling/editor`                | `search/saved-searches`         |
-| listing.price-dropped | `selling/repricing`             | `listing/pricing`               |
-| listing.reported      | `communication/reports`         | `operations/reported`           |
-| listing.blocked       | `operations/moderation`         | `selling/inventory`             |
-| case.opened           | `communication/cases`           | `operations/support-desk`       |
-| case.answered         | `operations/support-desk`       | `communication/cases`           |
-| identity.submitted    | `account/verification`          | `operations/verification-queue` |
-| identity.approved     | `operations/verification-queue` | `account/verification`          |
-| review.posted         | `listing/reviews`               | `selling/reputation`            |
-| question.asked        | `listing/questions`             | `communication/inbox`           |
-| market.published      | `studio/publishing`             | `operations/audit`              |
-| market.announcement   | `studio/broadcasts`             | `communication/announcements`   |
-| campaign.budget-spent | `advertising/budgets`           | `communication/inbox`           |
-| insight.triggered     | `insights/alerts`               | `communication/inbox`           |
-| search.new-match      | `search/saved-searches`         | `communication/inbox`           |
-| wanted.posted         | `search/wanted`                 | `selling/overview`              |
+| Topic                    | Pushed by                       | Listened to by                  |
+| ------------------------ | ------------------------------- | ------------------------------- |
+| bag.item-added           | `purchase/bag`                  | `discovery/recommendations`     |
+| offer.received           | `purchase/offers`               | `selling/offers-received`       |
+| offer.accepted           | `selling/offers-received`       | `purchase/offers`               |
+| auction.outbid           | `purchase/auctions`             | `communication/inbox`           |
+| order.placed             | `purchase/checkout`             | `orders/history`                |
+| order.placed             | `purchase/checkout`             | `selling/sales`                 |
+| order.placed             | `purchase/checkout`             | `account/loyalty`               |
+| order.shipped            | `selling/shipping`              | `orders/delivery`               |
+| order.cancelled          | `orders/cancellations`          | `selling/sales`                 |
+| return.requested         | `orders/returns`                | `selling/returns-received`      |
+| refund.sent              | `selling/returns-received`      | `orders/refunds`                |
+| claim.opened             | `orders/claims`                 | `operations/disputes`           |
+| claim.resolved           | `operations/disputes`           | `orders/claims`                 |
+| payout.sent              | `operations/payment-admin`      | `earnings/payouts`              |
+| listing.published        | `selling/editor`                | `search/saved-searches`         |
+| listing.price-dropped    | `selling/repricing`             | `listing/pricing`               |
+| listing.reported         | `communication/reports`         | `operations/reported`           |
+| listing.blocked          | `operations/moderation`         | `selling/inventory`             |
+| case.opened              | `communication/cases`           | `operations/support-desk`       |
+| case.answered            | `operations/support-desk`       | `communication/cases`           |
+| identity.submitted       | `account/verification`          | `operations/verification-queue` |
+| identity.approved        | `operations/verification-queue` | `account/verification`          |
+| review.posted            | `listing/reviews`               | `selling/reputation`            |
+| question.asked           | `listing/questions`             | `communication/inbox`           |
+| market.published         | `studio/publishing`             | `operations/audit`              |
+| market.announcement      | `studio/broadcasts`             | `communication/announcements`   |
+| campaign.budget-spent    | `advertising/budgets`           | `communication/inbox`           |
+| insight.triggered        | `insights/alerts`               | `communication/inbox`           |
+| search.new-match         | `search/saved-searches`         | `communication/inbox`           |
+| wanted.posted            | `search/wanted`                 | `selling/overview`              |
+| session.new-device       | `account/security`              | `communication/inbox`           |
+| role.changed             | `operations/roles`              | `operations/audit`              |
+| role.changed             | `selling/team`                  | `communication/inbox`           |
+| support-access.requested | `operations/support-access`     | `communication/inbox`           |
+| support-access.started   | `operations/support-access`     | `operations/audit`              |
 
 These are examples to build against, not a limit. Layouts can place any widget anywhere.
