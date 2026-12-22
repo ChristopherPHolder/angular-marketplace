@@ -1,0 +1,31 @@
+{
+  "name": "discovery-deals-feature-deals",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/discovery/deals/feature-deals/src",
+  "prefix": "discovery",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:discovery", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/discovery/deals/feature-deals/ng-package.json",
+        "tsConfig": "libs/discovery/deals/feature-deals/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/discovery/deals/feature-deals/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

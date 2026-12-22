@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/insights/customers/feature-repeat-buyers",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/data-access": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/core/tables/ui": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/image": "0.0.1",
+    "@marketplace/design-system/select": "0.0.1",
+    "@marketplace/design-system/table": "0.0.1",
+    "@marketplace/entities/user/model": "0.0.1",
+    "@marketplace/entities/user/ui": "0.0.1",
+    "@marketplace/insights/customers/data-access": "0.0.1",
+    "@marketplace/interactions/applying-filters": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

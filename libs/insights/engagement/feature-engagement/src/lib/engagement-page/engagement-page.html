@@ -1,0 +1,27 @@
+<core-page-layout page="insights/engagement/engagement">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Engagement"
+      intro="Who saves, asks and comes back."
+    >
+      <core-date-range-picker [(range)]="range" />
+    </core-page-heading>
+    <insights-engagement-page-figures
+      [figures]="figures()"
+      [(chosen)]="chosen"
+    />
+    @if (failed()) {
+      <core-error-message message="We couldn’t count this" (retry)="reload()" />
+    } @else if (report(); as shown) {
+      <insights-engagement-page-main-section
+        [label]="chosenOne().label"
+        [report]="shown"
+        [format]="chosenOne().format"
+      />
+    } @else {
+      <ds-skeleton-group [label]="'Loading' | text">
+        <ds-skeleton shape="block" height="18rem" />
+      </ds-skeleton-group>
+    }
+  </ng-template>
+</core-page-layout>

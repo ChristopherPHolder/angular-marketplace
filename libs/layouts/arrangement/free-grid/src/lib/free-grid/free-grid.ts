@@ -1,12 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { placeItems } from '../place-items';
-import { LayoutItem } from '@marketplace/core/layout/util';
-import {
-  GAPS,
-  FREE_GRID_DEFAULTS,
-  readFreeGridOptions,
-} from '../free-grid-options';
+import { DISTANCES, LayoutItem } from '@marketplace/core/layout/util';
+import { FREE_GRID_OPTIONS } from '../free-grid-options';
 
 /**
  * Every widget exactly where the market put it, on a grid of twelve columns.
@@ -18,7 +14,7 @@ import {
   template: `
     <div
       class="grid"
-      [style.--gap]="gaps[options().gap]"
+      [style.--gap]="distances[options().gap]"
       [style.--row-height.px]="options().rowHeight"
     >
       @for (placed of placed(); track placed.item.id) {
@@ -39,11 +35,11 @@ import {
 })
 export class FreeGrid {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(FREE_GRID_DEFAULTS, {
-    transform: readFreeGridOptions,
+  readonly options = input(FREE_GRID_OPTIONS.standard, {
+    transform: FREE_GRID_OPTIONS.read,
   });
 
-  protected readonly gaps = GAPS;
+  protected readonly distances = DISTANCES;
   protected readonly placed = computed(() =>
     placeItems(this.items(), this.options().places),
   );

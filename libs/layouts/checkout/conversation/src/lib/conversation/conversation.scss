@@ -4,6 +4,7 @@
 
 :host {
   display: block;
+  box-sizing: border-box;
   background: color-mix(
     in srgb,
     var(--color-primary) 6%,

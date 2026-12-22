@@ -1,5 +1,11 @@
 import { ListingType } from '@marketplace/core/configuration/util';
-import { cardAttributes, groupAttributes, numberIn } from './attribute-values';
+import {
+  cardAttributes,
+  groupAttributes,
+  numberIn,
+  rowsIn,
+  textsIn,
+} from './attribute-values';
 
 const apartment: ListingType = {
   label: 'Apartment',
@@ -50,5 +56,28 @@ describe(cardAttributes, () => {
 describe(numberIn, () => {
   it('finds the amount of a price', () => {
     expect(numberIn({ amount: 12.5, currency: 'EUR' })).toBe(12.5);
+  });
+});
+
+describe(rowsIn, () => {
+  it('splits every line into its cells', () => {
+    expect(rowsIn(['2024-03-01 | New brakes', '2023-02-11|Oil'])).toEqual([
+      ['2024-03-01', 'New brakes'],
+      ['2023-02-11', 'Oil'],
+    ]);
+  });
+});
+
+describe(textsIn, () => {
+  it('leaves out what says nothing', () => {
+    expect(textsIn(['Oak', ' ', null, 'Steel'])).toEqual(['Oak', 'Steel']);
+  });
+
+  it('takes a single text for a list of one', () => {
+    expect(textsIn('Oak')).toEqual(['Oak']);
+  });
+
+  it('is empty without an answer', () => {
+    expect(textsIn(undefined)).toEqual([]);
   });
 });

@@ -30,7 +30,11 @@ export function overviewParts({ domain, page }) {
     call: entity === domain.main ? 'list' : many(entity),
     link: detailPathFor(domain, entity),
     links: domain.pages.filter((one) => one !== page && !one.needsId),
-    counts: entity === domain.main ? entity.statuses.slice(0, 4) : [],
+    // How many drafts there are is nothing visitors need to know.
+    counts:
+      entity === domain.main && !domain.isOnShow
+        ? entity.statuses.slice(0, 4)
+        : [],
   });
   return [
     homePart(at),
@@ -88,8 +92,8 @@ function reportParts({ domain, page, name, prefix }) {
 @if (failed()) {
   <core-error-message message="We couldn’t count this" (retry)="reload()" />
 } @else if (report(); as shown) {
-  <${prefix}-main-section [label]="chosenOne().label" [report]="shown" [format]="chosenOne().format"${drawsParts ? ' [parts]="parts.value() ?? []"' : ''} />
-  ${usesParts || notes.length ? `<${prefix}-related-section${usesParts ? ` [parts]="parts.value() ?? []" [format]="${drawsParts ? 'firstFormat' : 'firstFormat'}"` : ''} />` : ''}
+  <${prefix}-main-section [label]="chosenOne().label" [report]="shown" [format]="chosenOne().format"${drawsParts ? ' [parts]="parts.hasValue() ? parts.value() : []"' : ''} />
+  ${usesParts || notes.length ? `<${prefix}-related-section${usesParts ? ` [parts]="parts.hasValue() ? parts.value() : []" [format]="${drawsParts ? 'firstFormat' : 'firstFormat'}"` : ''} />` : ''}
 } @else {
   <ds-skeleton-group [label]="'Loading' | text">
     <ds-skeleton shape="block" height="18rem" />
@@ -237,7 +241,7 @@ h2 { margin: 0 0 calc(var(--space) * 4); font-family: var(--font-heading); font-
 
     await userEvent.click(await screen.findByRole('button', { name: /${metrics[1][1]}/ }));
 
-    expect(await screen.findByRole('heading', { name: '${metrics[1][1]}' })).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByRole('heading', { level: 2, name: '${metrics[1][1]}' })).toBeInstanceOf(HTMLElement);
   });`
       : ''
   }
@@ -426,13 +430,29 @@ function homeSpec({ domain, page, name, entity, counts, links, call }) {
   const seed = many(entity);
   const link = links[0];
   const note = page.notes[0];
+  const isKept = Object.keys(page.base).length > 0;
+  const ONE = isKept ? 'ONE' : `${propertyName}Mother.list(5)[0]`;
+  const newest = isKept
+    ? 'ONE'
+    : `${propertyName}Mother.build({ id: 'demo:3' })`;
   return spec(
     name,
-    `describe(${name}, () => {
-  it('shows the newest', async () => {
-    openPage({ ${seed}: [${propertyName}Mother.build({ id: 'demo:3' })] });
+    `${
+      isKept
+        ? `/** One that belongs on this page. */
+const ONE = ${propertyName}Mother.build({ id: 'demo:3', ${Object.entries(
+            page.base,
+          )
+            .map(([key, value]) => `${key}: '${value}'`)
+            .join(', ')} });
 
-    expect((await screen.findAllByText(${propertyName}Title(${propertyName}Mother.build({ id: 'demo:3' })))).length).toBeGreaterThan(0);
+`
+        : ''
+    }describe(${name}, () => {
+  it('shows the newest', async () => {
+    openPage({ ${seed}: [${newest}] });
+
+    expect((await screen.findAllByText(${propertyName}Title(${newest}))).length).toBeGreaterThan(0);
   });
 
   ${
@@ -454,13 +474,13 @@ function homeSpec({ domain, page, name, entity, counts, links, call }) {
   });
 
   it('can be tried again when it fails', async () => {
-    const fake = openPage({}, 503);
+    const fake = openPage({${isKept ? ` ${seed}: [ONE] ` : ''}}, 503);
     const again = await screen.findByRole('button', { name: 'Try again' });
 
     fake.refuse(undefined);
     await userEvent.click(again);
 
-    expect((await screen.findAllByText(${propertyName}Title(${propertyName}Mother.list(5)[0]))).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText(${propertyName}Title(${ONE}))).length).toBeGreaterThan(0);
   });
 
   ${

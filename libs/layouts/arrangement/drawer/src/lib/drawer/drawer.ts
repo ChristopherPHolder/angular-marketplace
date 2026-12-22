@@ -4,11 +4,7 @@ import { LayoutItem } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { SwipeArea } from '@marketplace/core/motion/ui';
 import { Modal } from '@marketplace/design-system/dialog';
-import {
-  DRAWER_DEFAULTS,
-  DRAWER_WIDTHS,
-  readDrawerOptions,
-} from '../drawer-options';
+import { DRAWER_OPTIONS, DRAWER_WIDTHS } from '../drawer-options';
 
 /**
  * A button that opens a panel from the side. On a phone the same panel is a sheet
@@ -23,7 +19,9 @@ import {
 })
 export class Drawer {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(DRAWER_DEFAULTS, { transform: readDrawerOptions });
+  readonly options = input(DRAWER_OPTIONS.standard, {
+    transform: DRAWER_OPTIONS.read,
+  });
 
   protected readonly widths = DRAWER_WIDTHS;
   protected readonly isOpen = signal(false);

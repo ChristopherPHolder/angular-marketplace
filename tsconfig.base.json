@@ -1683,6 +1683,24 @@
       "@marketplace/sources/made-up/world": [
         "./libs/sources/made-up/world/src/index.ts"
       ],
+      "@marketplace/sources/map-provider/address": [
+        "./libs/sources/map-provider/address/src/index.ts"
+      ],
+      "@marketplace/sources/map-provider/connection": [
+        "./libs/sources/map-provider/connection/src/index.ts"
+      ],
+      "@marketplace/sources/map-provider/maps": [
+        "./libs/sources/map-provider/maps/src/index.ts"
+      ],
+      "@marketplace/sources/media-host/connection": [
+        "./libs/sources/media-host/connection/src/index.ts"
+      ],
+      "@marketplace/sources/media-host/media-asset": [
+        "./libs/sources/media-host/media-asset/src/index.ts"
+      ],
+      "@marketplace/sources/media-host/media": [
+        "./libs/sources/media-host/media/src/index.ts"
+      ],
       "@marketplace/sources/message-provider/connection": [
         "./libs/sources/message-provider/connection/src/index.ts"
       ],

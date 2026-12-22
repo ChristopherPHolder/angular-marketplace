@@ -4,11 +4,7 @@ import { LayoutItem } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Modal } from '@marketplace/design-system/dialog';
 import { OpenAfter } from '../open-after';
-import {
-  POP_UP_DEFAULTS,
-  POP_UP_WIDTHS,
-  readPopUpOptions,
-} from '../pop-up-options';
+import { POP_UP_OPTIONS, POP_UP_WIDTHS } from '../pop-up-options';
 
 /**
  * A window in the middle, with the page dimmed behind it. On a phone it fills the
@@ -55,7 +51,9 @@ import {
 })
 export class PopUp {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(POP_UP_DEFAULTS, { transform: readPopUpOptions });
+  readonly options = input(POP_UP_OPTIONS.standard, {
+    transform: POP_UP_OPTIONS.read,
+  });
 
   protected readonly widths = POP_UP_WIDTHS;
   protected readonly isOpen = signal(false);

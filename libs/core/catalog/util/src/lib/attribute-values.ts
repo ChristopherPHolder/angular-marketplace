@@ -94,3 +94,23 @@ function momentIn(text: string): number | undefined {
   const [, hours, minutes] = /^(\d{2}):(\d{2})$/.exec(text) ?? [];
   return hours ? Number(hours) * 60 + Number(minutes) : undefined;
 }
+
+/** What somebody wrote, or nothing when it isn't a text or a number. */
+export function textIn(value: unknown): string | undefined {
+  if (typeof value === 'number') return String(value);
+  return typeof value === 'string' && value.trim() ? value.trim() : undefined;
+}
+
+/** The texts of a list. A single text counts as a list of one. */
+export function textsIn(value: unknown): readonly string[] {
+  const all: readonly unknown[] = Array.isArray(value) ? value : [value];
+  return all.map(textIn).filter((text) => text !== undefined);
+}
+
+/**
+ * A small table, which a listing keeps as one text per row:
+ * `['2024-03-01 | New brakes | 84000']`.
+ */
+export function rowsIn(value: unknown): readonly (readonly string[])[] {
+  return textsIn(value).map((row) => row.split('|').map((cell) => cell.trim()));
+}

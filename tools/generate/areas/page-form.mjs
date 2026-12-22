@@ -357,7 +357,7 @@ function specPart(at) {
 
     await userEvent.click(await screen.findByRole('button', { name: ${JSON.stringify(hasReview ? 'Continue' : said(page.submit))} }));
 
-    await expect.poll(() => document.querySelectorAll('[aria-invalid="true"]').length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('${missingText(firstField)}')).length).toBeGreaterThan(0);
     ${isEntity ? `expect(TestBed.inject(${entity.typeName}RepositoryFake).get${manyName}()).toEqual([]);` : 'expect(api.writes).toEqual([]);'}
   });`);
     }
@@ -368,7 +368,8 @@ function specPart(at) {
 
     await userEvent.click(await screen.findByRole('button', { name: ${JSON.stringify(`Change ${said(steps[0].name)}`)} }));
 
-    expect(await screen.findByText(${JSON.stringify(said(steps[0].name))})).toBeInstanceOf(HTMLElement);
+    await expect.poll(() => screen.queryByRole('button', { name: ${JSON.stringify(`Change ${said(steps[0].name)}`)} })).toBeNull();
+    expect(screen.getByRole('heading', { name: ${JSON.stringify(said(steps[0].name))} })).toBeInstanceOf(HTMLElement);
   });`);
     }
     tests.push(`it('keeps the answers when sending fails', async () => {
@@ -412,3 +413,11 @@ ${isChange ? `\n  const ONE = ${entity.propertyName}Mother.build({ id: 'demo:4' 
 `,
   );
 }
+
+/** What a form says below a question somebody has to answer. */
+const missingText = ({ type }) =>
+  /^yes/.test(type)
+    ? 'Tick this to continue'
+    : /^(single-)?choices?$/.test(type)
+      ? 'Choose an option'
+      : 'Fill this in';

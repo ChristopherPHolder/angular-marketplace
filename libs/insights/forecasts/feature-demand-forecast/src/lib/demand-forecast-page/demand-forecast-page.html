@@ -1,0 +1,28 @@
+<core-page-layout page="insights/forecasts/demand-forecast">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Demand forecast"
+      intro="What people will look for in the coming weeks."
+    >
+      <core-date-range-picker [(range)]="range" />
+    </core-page-heading>
+    <insights-demand-forecast-page-figures
+      [figures]="figures()"
+      [(chosen)]="chosen"
+    />
+    @if (failed()) {
+      <core-error-message message="We couldn’t count this" (retry)="reload()" />
+    } @else if (report(); as shown) {
+      <insights-demand-forecast-page-main-section
+        [label]="chosenOne().label"
+        [report]="shown"
+        [format]="chosenOne().format"
+      />
+      <insights-demand-forecast-page-related-section />
+    } @else {
+      <ds-skeleton-group [label]="'Loading' | text">
+        <ds-skeleton shape="block" height="18rem" />
+      </ds-skeleton-group>
+    }
+  </ng-template>
+</core-page-layout>

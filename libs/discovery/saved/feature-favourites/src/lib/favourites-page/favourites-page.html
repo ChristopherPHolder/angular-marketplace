@@ -1,0 +1,41 @@
+<core-page-layout page="discovery/saved/favourites">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Favourites"
+      intro="What you saved, with the newest price."
+    />
+    @if (items.hasValue()) {
+      @if (shown(); as all) {
+        @if (items.value()?.length) {
+          <discovery-favourites-page-toolbar
+            [count]="all.length"
+            [(words)]="words"
+          />
+          <discovery-favourites-page-cards
+            [items]="all"
+            (letGo)="store.toggle($event)"
+          />
+        } @else {
+          <ds-empty-state icon="heart" [heading]="'Nothing saved yet' | text">
+            <p>
+              {{
+                'Press the heart on anything you like, and it waits for you here.'
+                  | text
+              }}
+            </p>
+            <a dsButton coreMarketLink="search/results">{{
+              'Have a look around' | text
+            }}</a>
+          </ds-empty-state>
+        }
+      }
+    } @else if (items.error()) {
+      <core-error-message
+        message="We couldn’t load what you saved"
+        (retry)="items.reload()"
+      />
+    } @else {
+      <entity-listing-skeleton like="card" [count]="8" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,12 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { LayoutItem } from '@marketplace/core/layout/util';
-import {
-  GAPS,
-  EVEN_GRID_DEFAULTS,
-  readEvenGridOptions,
-} from '../even-grid-options';
+import { DISTANCES, LayoutItem } from '@marketplace/core/layout/util';
+import { EVEN_GRID_OPTIONS } from '../even-grid-options';
 
 /** As many columns as fit, all the same width. */
 @Component({
@@ -16,7 +12,7 @@ import {
     <div
       [class]="['cells', options().onPhone]"
       [class.same-height]="options().sameHeight"
-      [style.--gap]="gaps[options().gap]"
+      [style.--gap]="distances[options().gap]"
       [style.--min-width.px]="options().minWidth"
       [style.--columns]="options().maxColumns"
       [attr.data-previous]="'Previous' | text"
@@ -33,9 +29,9 @@ import {
 })
 export class EvenGrid {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(EVEN_GRID_DEFAULTS, {
-    transform: readEvenGridOptions,
+  readonly options = input(EVEN_GRID_OPTIONS.standard, {
+    transform: EVEN_GRID_OPTIONS.read,
   });
 
-  protected readonly gaps = GAPS;
+  protected readonly distances = DISTANCES;
 }

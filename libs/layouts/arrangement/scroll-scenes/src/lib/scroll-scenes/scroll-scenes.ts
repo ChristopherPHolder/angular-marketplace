@@ -9,11 +9,7 @@ import {
 import { LayoutItem, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { SceneInView } from '../scene-in-view';
-import {
-  SCENE_HEIGHTS,
-  SCROLL_SCENES_DEFAULTS,
-  readScrollScenesOptions,
-} from '../scroll-scenes-options';
+import { SCENE_HEIGHTS, SCROLL_SCENES_OPTIONS } from '../scroll-scenes-options';
 
 /**
  * A list of chapters stays beside the scenes, shows where you are and takes you anywhere.
@@ -27,8 +23,8 @@ import {
 })
 export class ScrollScenes {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(SCROLL_SCENES_DEFAULTS, {
-    transform: readScrollScenesOptions,
+  readonly options = input(SCROLL_SCENES_OPTIONS.standard, {
+    transform: SCROLL_SCENES_OPTIONS.read,
   });
 
   protected readonly heights = SCENE_HEIGHTS;

@@ -1,24 +1,16 @@
-import { Component, computed, input } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton } from '@marketplace/design-system/skeleton';
+import { Component } from '@angular/core';
+import { ItemsSkeleton } from '@marketplace/core/layout/ui';
 
-/** Holds the place of a pop-up while its widgets load. */
 @Component({
   selector: 'layout-pop-up-skeleton',
-  imports: [Skeleton, TextPipe],
+  imports: [ItemsSkeleton],
   template: `
-    <div role="group" aria-busy="true" [attr.aria-label]="'Loading' | text">
-      <div class="shapes" aria-hidden="true">
-        @for (shape of shapes(); track shape) {
-          <ds-skeleton class="shape" shape="block" height="var(--height)" />
-        }
-      </div>
-    </div>
+    <!-- Closed at first, so only its button is there. -->
+    <core-items-skeleton
+      columns="minmax(0, 160px)"
+      [count]="1"
+      [heights]="['48px']"
+    />
   `,
-  styleUrl: './pop-up-skeleton.scss',
 })
-export class PopUpSkeleton {
-  readonly count = input(1);
-
-  protected readonly shapes = computed(() => [...Array(this.count()).keys()]);
-}
+export class PopUpSkeleton {}

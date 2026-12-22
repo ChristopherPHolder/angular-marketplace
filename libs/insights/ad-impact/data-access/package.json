@@ -1,0 +1,18 @@
+{
+  "name": "@marketplace/insights/ad-impact/data-access",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/core/reporting/data-access": "0.0.1",
+    "@marketplace/core/reporting/util": "0.0.1",
+    "@marketplace/entities/campaign/data-access": "0.0.1",
+    "@marketplace/entities/campaign/model": "0.0.1",
+    "@marketplace/entities/metric/data-access": "0.0.1",
+    "@marketplace/entities/metric/model": "0.0.1",
+    "@marketplace/insights/conversion/data-access": "0.0.1",
+    "@marketplace/insights/visibility/data-access": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

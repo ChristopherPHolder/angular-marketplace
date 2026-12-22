@@ -205,15 +205,16 @@ const headerPart = ({ domain, name, entity, page }) => {
   {{ '${titleOf(back).replaceAll("'", '’')}' | text }}
 </a>
 `
-        : `<p class="back">{{ '${titleOf(page).replaceAll("'", '’')}' | text }}</p>
-`
+        : ''
     }<div class="top">
   <entity-${entity.name}-header [${propertyName}]="${variable}()" />
   <div class="actions"><ng-content /></div>
 </div>`,
     styles: `.back { display: inline-flex; align-items: center; gap: calc(var(--space) * 2); margin: 0 0 calc(var(--space) * 4); color: var(--color-text-muted); font-size: 0.875rem; }
 .top, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 3); }
-.top { justify-content: space-between; }`,
+.top { justify-content: space-between; }
+/* It measures itself, so it has no width of its own to give. */
+entity-${entity.name}-header { flex: 1 1 100%; min-inline-size: 0; }`,
     members: `  readonly ${variable} = input.required<${Type}>();`,
   });
 };

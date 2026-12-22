@@ -26,6 +26,65 @@ const ON_A_MAP = [
   'listing/location/feature-listing-map',
 ];
 
+/** Which family of designs a widget belongs to, and what they are. See the file itself. */
+export const families = readFamilies(
+  readFileSync(new URL('./widget-families.txt', import.meta.url), 'utf8'),
+);
+
+function readFamilies(text) {
+  const designs = new Map();
+  const widgets = new Map();
+  for (const line of text.split('\n')) {
+    if (line.startsWith('= ')) {
+      const [name, about, list] = line.slice(2).split(': ');
+      designs.set(name, { name, about, designs: list.split(', ') });
+    } else if (/^[a-z]+\//.test(line)) {
+      const at = line.indexOf(': ');
+      for (const one of line.slice(at + 2).split(', ')) {
+        const [widget, family] = one.split(' = ');
+        widgets.set(`${line.slice(0, at)}/${widget}`, family);
+      }
+    }
+  }
+  return { designs, widgets };
+}
+
+/** @param path such as `listing/history/ownership timeline` */
+export function familyOf(path) {
+  return families.designs.get(families.widgets.get(path));
+}
+
+/** The designs of a widget: its own, or those of its family. */
+export function designsOf(area, domain, widget) {
+  return (
+    domain.designs?.[widget] ?? [
+      ...map.designs.default,
+      ...(familyOf(`${area.name}/${domain.name}/${widget}`)?.designs ?? []),
+    ]
+  );
+}
+
+/** What the designs of a family are drawn with. */
+const FAMILY_NEEDS = {
+  stat: ['charts'],
+  chart: ['charts'],
+  ranking: ['charts'],
+  match: ['charts'],
+  season: ['charts'],
+  map: ['maps'],
+  pictures: ['media'],
+  turn: ['media'],
+  drawing: ['media'],
+  scene: ['media'],
+  spotlight: ['media'],
+};
+const FAMILY_REACTS = {
+  collection: ['opening-a-listing'],
+  pictures: ['viewing-images'],
+  picker: ['opening-menus'],
+  notice: ['appearing-on-screen'],
+};
+
 /** What else a widget needs, going by what it is called. */
 const DRAWS = [
   [
@@ -33,16 +92,28 @@ const DRAWS = [
     /chart|curve|histogram|trend|price (history|index|drops)|payback|figure row|progress block|price ticker|ranking|performance|sources|score|gauge|rate$|views|visitors|benchmark|frequency|torque|vintage|traffic proof|income proof|impressions|metric|what changed|retention|journey|ad contribution|searches|search position|best sellers|top sellers|live activity|tips|buyer map/,
   ],
   [
+    'media',
+    /^gallery|gallery$|photos|image|picture|hero$|samples$|portfolio|look inside|lookbook|before and after|preview$/,
+  ],
+  [
+    'catalog',
+    /^specifications$|^key facts$|equipment list|component list|technical sheet|data sheet|comparison/,
+  ],
+  [
     'maps',
     /\bmaps?\b(?! pin)|locator|route|nearby|neighbourhood|distance|draw an area|points|area|berth|pitch finder|directions|meeting point|location|local tips|commute|delivery area|branch|open house|footer|courier/,
   ],
 ];
-const drawsWith = (widget, area) =>
-  DRAWS.filter(
-    ([name, pattern]) =>
-      pattern.test(widget) ||
-      (name === 'charts' && area.core.includes('reporting')),
-  ).map(([name]) => name);
+const drawsWith = (widget, area, family) => [
+  ...new Set([
+    ...DRAWS.filter(
+      ([name, pattern]) =>
+        pattern.test(widget) ||
+        (name === 'charts' && area.core.includes('reporting')),
+    ).map(([name]) => name),
+    ...(FAMILY_NEEDS[family] ?? []),
+  ]),
+];
 
 /** The ways to react that belong to what a widget is called. */
 const REACTS = [
@@ -57,13 +128,19 @@ const REACTS = [
   ['searching', /^search bar|search hero/],
   ['sharing', /share menu/],
   ['swiping-a-card', /card stack/],
+  ['changing-page', /^gallery$/],
   ['viewing-images', /^gallery|gallery block|photos|close-up viewer/],
   ['waiting', /search chat|result list/],
 ];
-const reactsWith = (widget) =>
-  REACTS.filter(([, pattern]) => pattern.test(widget)).map(
-    ([name]) => `interactions/${name}`,
-  );
+const reactsWith = (widget, family) =>
+  [
+    ...new Set([
+      ...REACTS.filter(([, pattern]) => pattern.test(widget)).map(
+        ([name]) => name,
+      ),
+      ...(FAMILY_REACTS[family] ?? []),
+    ]),
+  ].map((name) => `interactions/${name}`);
 
 /** The entities behind the domains it uses, all the way down. */
 const usedEntities = (area, { uses }) =>
@@ -394,6 +471,9 @@ export function planLibraries() {
         );
       }
       for (const widget of domain.widgets) {
+        const family = domain.designs?.[widget]
+          ? undefined
+          : familyOf(`${area.name}/${domain.name}/${widget}`)?.name;
         add(
           at(`widget-${slug(widget)}`),
           'area',
@@ -411,11 +491,20 @@ export function planLibraries() {
             core('forms', 'ui'),
             core('forms', 'util'),
             ...area.core.map((name) => core(name, 'ui')),
-            ...drawsWith(widget, area).map((name) => core(name, 'ui')),
-            ...reactsWith(widget),
+            ...drawsWith(widget, area, family).flatMap((name) => [
+              core(name, 'ui'),
+              core(name, 'util'),
+            ]),
+            core('configuration', 'util'),
+            core('errors', 'util'),
+            core('session', 'util'),
+            ...(['listing', 'kits'].includes(area.name)
+              ? [core('catalog', 'util')]
+              : []),
+            ...reactsWith(widget, family),
           ],
           [
-            ...(domain.designs?.[widget] ?? map.designs.default),
+            ...designsOf(area, domain, widget),
             ...map.designs.extras,
             ...(area.extras ?? []),
           ],
@@ -554,6 +643,14 @@ export function findProblems(libraries) {
 
   for (const area of map.areas) {
     for (const domain of area.domains) {
+      for (const widget of domain.widgets) {
+        const path = `${area.name}/${domain.name}/${widget}`;
+        if (Boolean(domain.designs?.[widget]) === Boolean(familyOf(path))) {
+          problems.push(
+            `${path} needs either designs of its own or a family in widget-families.txt`,
+          );
+        }
+      }
       for (const widget of Object.keys(domain.designs ?? {})) {
         if (!domain.widgets.includes(widget)) {
           problems.push(`${area.name}/${domain.name} has no "${widget}"`);

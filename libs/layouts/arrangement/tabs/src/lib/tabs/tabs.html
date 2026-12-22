@@ -1,5 +1,9 @@
-<div [class]="['tabs', options().look, 'at-' + options().position]">
-  <div class="bar" layoutTabKeys [vertical]="options().position === 'side'">
+<div
+  #open="coreOpenItem"
+  [class]="['tabs', options().look, 'at-' + options().position]"
+  [coreOpenItem]="items()"
+>
+  <div class="bar" dsTabKeys [vertical]="options().position === 'side'">
     @for (item of items(); track item.id) {
       <button
         #tab
@@ -8,10 +12,10 @@
         [coreOnly]="item.only"
         [id]="item.id + '-tab'"
         [attr.aria-controls]="item.id + '-panel'"
-        [attr.aria-selected]="item === current()"
-        [tabindex]="item === current() ? 0 : -1"
-        (click)="open(item)"
-        (focus)="options().activate === 'automatic' && open(item)"
+        [attr.aria-selected]="item === open.current()"
+        [tabindex]="item === open.current() ? 0 : -1"
+        (click)="show(item)"
+        (focus)="options().activate === 'automatic' && show(item)"
       >
         {{ item.label }}
       </button>
@@ -19,15 +23,14 @@
   </div>
   <div class="panels">
     @for (item of items(); track item.id) {
-      @let phone = item === onPhone();
-      @let desktop = item === onDesktop();
+      @let shown = open.shows(item);
       <div
         role="tabpanel"
-        [coreOnly]="phone === desktop ? undefined : phone ? 'phone' : 'desktop'"
+        [coreOnly]="shown?.only"
         [id]="item.id + '-panel'"
         [attr.aria-labelledby]="item.id + '-tab'"
-        [attr.hidden]="phone || desktop ? null : 'until-found'"
-        (beforematch)="open(item)"
+        [attr.hidden]="shown ? null : 'until-found'"
+        (beforematch)="show(item)"
       >
         <ng-container [ngTemplateOutlet]="item.content" />
       </div>

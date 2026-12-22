@@ -36,6 +36,11 @@ import { SellerHeader } from '@marketplace/entities/seller/ui';
     .top {
       justify-content: space-between;
     }
+    /* It measures itself, so it has no width of its own to give. */
+    entity-seller-header {
+      flex: 1 1 100%;
+      min-inline-size: 0;
+    }
   `,
 })
 export class SellerProfilePageHeader {

@@ -1,0 +1,49 @@
+<ds-table-container [label]="'Insight alerts' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Notification' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Tone' | text }}</th>
+        <th dsSortHeader="sentAt">{{ 'Sent' | text }}</th>
+        <th scope="col">{{ 'Topic' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (notification of items(); track notification.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(notification.id)"
+              [label]="notification | notificationTitle"
+              (checkedChange)="choose(notification.id)"
+            />
+          </td>
+          <th scope="row">
+            <insights-insight-alerts-page-item [notification]="notification" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-notification-label [notification]="notification" />
+          </td>
+          <td [attr.data-label]="'Tone' | text">
+            {{ notification.tone | choice: toneOptions }}
+          </td>
+          <td [attr.data-label]="'Sent' | text">
+            <time [attr.datetime]="notification.sentAt">{{
+              notification.sentAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Topic' | text">{{ notification.topic }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { LayoutItem } from '@marketplace/core/layout/util';
-import { GAPS, MASONRY_DEFAULTS, readMasonryOptions } from '../masonry-options';
+import { DISTANCES, LayoutItem } from '@marketplace/core/layout/util';
+import { MASONRY_OPTIONS } from '../masonry-options';
 
 /**
  * Widgets of different heights without holes between them. Browsers that know
@@ -13,7 +13,7 @@ import { GAPS, MASONRY_DEFAULTS, readMasonryOptions } from '../masonry-options';
   template: `
     <div
       [class]="['wall', options().onPhone]"
-      [style.--gap]="gaps[options().gap]"
+      [style.--gap]="distances[options().gap]"
       [style.--column-width.px]="options().columnWidth"
     >
       @for (item of items(); track item.id) {
@@ -27,7 +27,9 @@ import { GAPS, MASONRY_DEFAULTS, readMasonryOptions } from '../masonry-options';
 })
 export class Masonry {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(MASONRY_DEFAULTS, { transform: readMasonryOptions });
+  readonly options = input(MASONRY_OPTIONS.standard, {
+    transform: MASONRY_OPTIONS.read,
+  });
 
-  protected readonly gaps = GAPS;
+  protected readonly distances = DISTANCES;
 }

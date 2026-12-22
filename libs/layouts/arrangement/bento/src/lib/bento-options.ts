@@ -1,54 +1,17 @@
-import { Options } from '@marketplace/core/configuration/util';
+import {
+  defineOptions,
+  distance,
+  oneOf,
+  wholeNumber,
+  yesNo,
+} from '@marketplace/core/layout/util';
 
-/** What a market can choose about a bento grid. */
-export interface BentoOptions {
-  /** Distance between the widgets. */
-  readonly gap: 'none' | 'small' | 'medium' | 'large';
-  /** Which side the largest tile is on. */
-  readonly lead: 'start' | 'end';
-  /** How high a row is at least, in pixels. */
-  readonly rowHeight: number;
-  /** Give every tile a background and round corners. */
-  readonly framed: boolean;
-}
-
-export const BENTO_DEFAULTS: BentoOptions = {
-  gap: 'medium',
-  lead: 'start',
-  rowHeight: 180,
-  framed: true,
-};
-
-/** Configuration may hold anything. What we can't use becomes the default. */
-export function readBentoOptions(options: Options): BentoOptions {
-  const defaults = BENTO_DEFAULTS;
-  return {
-    gap: oneOf(
-      options['gap'],
-      ['none', 'small', 'medium', 'large'],
-      defaults.gap,
-    ),
-    lead: oneOf(options['lead'], ['start', 'end'], defaults.lead),
-    rowHeight: between(80, options['rowHeight'], 480, defaults.rowHeight),
-    framed: yesOrNo(options['framed'], defaults.framed),
-  };
-}
-
-/** In units of `--space`. */
-export const GAPS: Readonly<Record<BentoOptions['gap'], number>> = {
-  none: 0,
-  small: 2,
-  medium: 4,
-  large: 8,
-};
-
-const oneOf = <T>(value: unknown, choices: readonly T[], otherwise: T) =>
-  choices.find((choice) => choice === value) ?? otherwise;
-
-const between = (least: number, value: unknown, most: number, other: number) =>
-  Number.isFinite(value)
-    ? Math.min(most, Math.max(least, value as number))
-    : other;
-
-const yesOrNo = (value: unknown, otherwise: boolean) =>
-  typeof value === 'boolean' ? value : otherwise;
+export const BENTO_OPTIONS = defineOptions({
+  gap: distance(),
+  lead: oneOf(['start', 'end'], 'Side of the largest tile'),
+  rowHeight: wholeNumber(
+    { standard: 180, min: 80, max: 480 },
+    'Height of a row, in pixels',
+  ),
+  framed: yesNo(true, 'Give every tile a background'),
+});

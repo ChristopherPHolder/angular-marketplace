@@ -23,7 +23,7 @@ const NOT_FOUND = 404;
   selector: 'core-load-failure',
   imports: [EmptyState, ErrorMessage, TextPipe],
   template: `@if (isGone()) {
-      <ds-empty-state [heading]="'This isn’t here any more' | text">
+      <ds-empty-state [heading]="'This isn’t here any more' | text" [level]="1">
         <p>
           {{
             'It may have been removed, or the address has a mistake in it.'

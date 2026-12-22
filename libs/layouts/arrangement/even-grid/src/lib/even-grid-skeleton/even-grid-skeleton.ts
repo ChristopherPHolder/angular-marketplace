@@ -1,24 +1,18 @@
-import { Component, computed, input } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton } from '@marketplace/design-system/skeleton';
+import { Component, input } from '@angular/core';
+import { ItemsSkeleton } from '@marketplace/core/layout/ui';
 
-/** Holds the place of an even grid while its widgets load. */
 @Component({
   selector: 'layout-even-grid-skeleton',
-  imports: [Skeleton, TextPipe],
+  imports: [ItemsSkeleton],
   template: `
-    <div role="group" aria-busy="true" [attr.aria-label]="'Loading' | text">
-      <div class="shapes" aria-hidden="true">
-        @for (shape of shapes(); track shape) {
-          <ds-skeleton class="shape" shape="block" height="var(--height)" />
-        }
-      </div>
-    </div>
+    <core-items-skeleton
+      [count]="count()"
+      columns="repeat(auto-fill, minmax(min(220px, 45%), 1fr))"
+      [gap]="3"
+      [heights]="['160px']"
+    />
   `,
-  styleUrl: './even-grid-skeleton.scss',
 })
 export class EvenGridSkeleton {
   readonly count = input(8);
-
-  protected readonly shapes = computed(() => [...Array(this.count()).keys()]);
 }

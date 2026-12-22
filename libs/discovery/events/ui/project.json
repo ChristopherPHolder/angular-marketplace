@@ -1,0 +1,31 @@
+{
+  "name": "discovery-events-ui",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/discovery/events/ui/src",
+  "prefix": "discovery",
+  "projectType": "library",
+  "tags": ["layer:area", "type:ui", "scope:discovery", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/discovery/events/ui/ng-package.json",
+        "tsConfig": "libs/discovery/events/ui/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/discovery/events/ui/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

@@ -30,7 +30,7 @@ export interface ${typeName}Source extends DataSource<${typeName}, ${typeName}Dr
 }
 
 export function dataAccessFiles(entity) {
-  const { typeName, name, plural, propertyName: item, variable: it, title } = entity;
+  const { typeName, name, plural, variable: it, title } = entity;
   const titleField = title.match(/^\w+$/) ? title : title.match(/\w+/)[0];
   const isDraftField = entity.fields.some((one) => one.name === titleField && !one.system && !one.nameField);
   const changed = isDraftField
@@ -351,7 +351,7 @@ const drawing = (n: number): Picture => ({
 const HELPER_NEEDS = { daysFromStart: ['START'], numbered: ['pick'], START: [] };
 
 export function testingFiles(entity, { plan }) {
-  const { typeName, name, propertyName: item, variable: it, statuses, plural } = entity;
+  const { typeName, name, propertyName: item, statuses, plural } = entity;
   const hasRepository = !plan.libraries || plan.libraries.includes('data-access');
   const fields = motherFields(entity.fields, entity);
   const status = statuses

@@ -322,7 +322,7 @@ function highlight(entity, look) {
     extra,
     declares,
     styles: `:host { display: block; }
-.highlight { display: grid; gap: calc(var(--space) * 2); }
+.highlight { display: grid; gap: calc(var(--space) * 2); }${/<ds-badge/.test(template) ? '\nds-badge { justify-self: start; }' : ''}
 ${[...LINE_STYLES.split('\n')].filter((line) => new RegExp(`["' ]${line.slice(1, line.indexOf(' '))}["' ]`).test(template)).join('\n')}
 ${styles}`,
   };

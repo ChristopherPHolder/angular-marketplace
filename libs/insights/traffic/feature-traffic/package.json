@@ -1,0 +1,20 @@
+{
+  "name": "@marketplace/insights/traffic/feature-traffic",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/charts/ui": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/reporting/ui": "0.0.1",
+    "@marketplace/core/reporting/util": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/design-system/card": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/insights/traffic/data-access": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

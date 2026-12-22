@@ -1,46 +1,27 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, oneOf, yesNo } from '@marketplace/core/layout/util';
 
-/** What a market can choose about scroll scenes. */
-export interface ScrollScenesOptions {
-  /** How a scene appears while it scrolls into view. */
-  readonly effect: 'none' | 'fade' | 'slide' | 'scale';
-  /** How much of the screen a scene fills at least. */
-  readonly height: 'content' | 'most' | 'full';
-  /** Show which scene is in view, with a way to the others. */
-  readonly guide: boolean;
-}
-
-export const SCROLL_SCENES_DEFAULTS: ScrollScenesOptions = {
-  effect: 'fade',
-  height: 'most',
-  guide: true,
-};
-
-/** Configuration may hold anything. What we can't use becomes the default. */
-export function readScrollScenesOptions(options: Options): ScrollScenesOptions {
-  const defaults = SCROLL_SCENES_DEFAULTS;
-  return {
-    effect: oneOf(
-      options['effect'],
-      ['none', 'fade', 'slide', 'scale'],
-      defaults.effect,
-    ),
-    height: oneOf(
-      options['height'],
-      ['content', 'most', 'full'],
-      defaults.height,
-    ),
-    guide: yesOrNo(options['guide'], defaults.guide),
-  };
-}
+export const SCROLL_SCENES_OPTIONS = defineOptions({
+  effect: oneOf(
+    {
+      none: 'Without movement',
+      fade: 'Fade in',
+      slide: 'Slide up',
+      scale: 'Grow',
+    },
+    'How a scene appears',
+    'fade',
+  ),
+  height: oneOf(
+    {
+      content: 'As high as its widget',
+      most: 'Most of the screen',
+      full: 'The full screen',
+    },
+    'Height of a scene',
+    'most',
+  ),
+  guide: yesNo(true, 'Show where you are'),
+});
 
 /** As a share of the screen. */
-export const SCENE_HEIGHTS: Readonly<
-  Record<ScrollScenesOptions['height'], number>
-> = { content: 0, most: 75, full: 100 };
-
-const oneOf = <T>(value: unknown, choices: readonly T[], otherwise: T) =>
-  choices.find((choice) => choice === value) ?? otherwise;
-
-const yesOrNo = (value: unknown, otherwise: boolean) =>
-  typeof value === 'boolean' ? value : otherwise;
+export const SCENE_HEIGHTS = { content: 0, most: 75, full: 100 } as const;

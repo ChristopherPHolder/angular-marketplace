@@ -58,7 +58,7 @@ export const things: Readonly<Record<string, string>> = {
   Maintenance: 'Wartung',
   Archived: 'Archiviert',
   Decided: 'Entschieden',
-  'Waiting for the seller': 'Wartet auf den Verkäufer',
+  'Waiting for the seller': 'Wartet auf den Anbieter',
   'Waiting for the buyer': 'Wartet auf den Käufer',
   'We are looking into it': 'Wir sehen es uns an',
   'Being looked at': 'Wird geprüft',
@@ -350,11 +350,11 @@ export const things: Readonly<Record<string, string>> = {
   'What comes next': 'Wie es weitergeht',
   'Have a look at it': 'Ansehen',
   'The seller has your request. We tell you once it is confirmed.':
-    'Ihre Anfrage ist beim Verkäufer. Wir melden uns, sobald sie bestätigt ist.',
+    'Ihre Anfrage ist beim Anbieter. Wir melden uns, sobald sie bestätigt ist.',
   Confirm: 'Bestätigen',
-  'No sellers yet': 'Noch keine Verkäufer',
+  'No sellers yet': 'Noch keine Anbieter',
   'New sellers show up here by themselves.':
-    'Neue Verkäufer erscheinen hier von selbst.',
+    'Neue Anbieter erscheinen hier von selbst.',
   'Thank you. It appears as soon as we have read it.':
     'Danke. Der Text erscheint, sobald wir ihn gelesen haben.',
   'Post the review': 'Bewertung abschicken',

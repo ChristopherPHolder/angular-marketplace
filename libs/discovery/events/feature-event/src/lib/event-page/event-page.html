@@ -1,0 +1,28 @@
+<core-page-layout page="discovery/events/event" [context]="{ guideId: id() }">
+  <ng-template coreSlot="main">
+    @if (guide.hasValue()) {
+      @let shown = guide.value();
+      <discovery-event-page-header [guide]="shown">
+        <core-actions-menu [params]="{ guideId: shown.id }" />
+      </discovery-event-page-header>
+
+      <div class="columns">
+        <div>
+          <discovery-event-page-main-section [guide]="shown" />
+          <section>
+            <h2>{{ 'What happened when' | text }}</h2>
+            <core-moments [moments]="moments()" />
+          </section>
+        </div>
+        <aside>
+          <discovery-event-page-summary [guide]="shown" />
+        </aside>
+      </div>
+      <discovery-event-page-related-section [items]="others()" />
+    } @else if (guide.error()) {
+      <core-load-failure [error]="guide.error()" (retry)="guide.reload()" />
+    } @else {
+      <discovery-event-page-skeleton />
+    }
+  </ng-template>
+</core-page-layout>

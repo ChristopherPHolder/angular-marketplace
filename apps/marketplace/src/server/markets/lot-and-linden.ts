@@ -152,4 +152,6 @@ export const lotAndLinden: MarketDefinition = {
       { topic: 'order.shipped', show: 'toast' },
     ],
   },
+  // Whoever is outbid has to know before the hammer falls.
+  sources: { notifications: [{ use: 'message-provider' }] },
 };

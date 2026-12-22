@@ -1,0 +1,40 @@
+<core-page-layout page="purchase/bag/bag">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Bag"
+      intro="What you are about to buy. Prices can change until you pay."
+    />
+    @if (listings.hasValue()) {
+      @if (items().length) {
+        <div class="columns">
+          <purchase-bag-page-main-section
+            [items]="items()"
+            (changed)="store.changeQuantity($event.listingId, $event.quantity)"
+            (asideForLater)="store.moveToLater($event)"
+          />
+          <aside><purchase-bag-page-figures [items]="items()" /></aside>
+        </div>
+      } @else {
+        <ds-empty-state icon="bag" [heading]="'Your bag is empty' | text">
+          <p>{{ 'What you add waits here until you are ready.' | text }}</p>
+          <a dsButton coreMarketLink="search/results">{{
+            'Have a look around' | text
+          }}</a>
+        </ds-empty-state>
+      }
+    } @else if (listings.error()) {
+      <core-error-message
+        message="We couldn’t load your bag"
+        (retry)="listings.reload()"
+      />
+    } @else {
+      <entity-listing-skeleton like="row" [count]="2" />
+    }
+    @if (later.hasValue()) {
+      <purchase-bag-page-related-section
+        [listings]="later.value()"
+        (back)="store.add($event)"
+      />
+    }
+  </ng-template>
+</core-page-layout>

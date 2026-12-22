@@ -11,6 +11,6 @@ import { Icon, IconName } from '@marketplace/design-system/icon';
 export class EmptyState {
   readonly heading = input.required<string>();
   /** Of the heading, to fit the headings around it. */
-  readonly level = input<2 | 3 | 4>(2);
+  readonly level = input<1 | 2 | 3 | 4>(2);
   readonly icon = input<IconName>();
 }

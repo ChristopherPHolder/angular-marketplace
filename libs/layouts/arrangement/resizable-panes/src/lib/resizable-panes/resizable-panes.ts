@@ -3,10 +3,7 @@ import { Component, computed, input, linkedSignal } from '@angular/core';
 import { LayoutItem, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PaneLine, paneLines } from '../pane-lines';
-import {
-  RESIZABLE_PANES_DEFAULTS,
-  readResizablePanesOptions,
-} from '../resizable-panes-options';
+import { RESIZABLE_PANES_OPTIONS } from '../resizable-panes-options';
 
 /**
  * Panes with lines between them to drag. Each line is the thumb of a native slider,
@@ -21,8 +18,8 @@ import {
 })
 export class ResizablePanes {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(RESIZABLE_PANES_DEFAULTS, {
-    transform: readResizablePanesOptions,
+  readonly options = input(RESIZABLE_PANES_OPTIONS.standard, {
+    transform: RESIZABLE_PANES_OPTIONS.read,
   });
 
   protected readonly smallest = computed(() =>

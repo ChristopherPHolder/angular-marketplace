@@ -58,7 +58,7 @@ function readDomain(path) {
     access,
     isAlwaysOn: isAlwaysOn(area, planned),
     signedInPages: planned.signedInPages ?? [],
-    sends: links('topic', 'from').map((link) => link.name),
+    sends: [...new Set(links('topic', 'from').map((link) => link.name))],
     hears: [...new Set(links('topic', 'to').map((link) => link.name))],
     handles: [...new Set(links('action', 'to').map((link) => link.name))],
     runs: [...new Set(links('action', 'from').map((link) => link.name))],

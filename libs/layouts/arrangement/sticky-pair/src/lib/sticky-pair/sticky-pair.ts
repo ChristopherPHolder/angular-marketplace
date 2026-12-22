@@ -1,12 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, linkedSignal } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { LayoutItem } from '@marketplace/core/layout/util';
-import {
-  GAPS,
-  STICKY_PAIR_DEFAULTS,
-  readStickyPairOptions,
-} from '../sticky-pair-options';
+import { DISTANCES, LayoutItem } from '@marketplace/core/layout/util';
+import { STICKY_PAIR_OPTIONS } from '../sticky-pair-options';
 
 /**
  * One widget stays in view while the others scroll past: beside them, or pinned to
@@ -20,11 +16,11 @@ import {
 })
 export class StickyPair {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(STICKY_PAIR_DEFAULTS, {
-    transform: readStickyPairOptions,
+  readonly options = input(STICKY_PAIR_OPTIONS.standard, {
+    transform: STICKY_PAIR_OPTIONS.read,
   });
 
-  protected readonly gaps = GAPS;
+  protected readonly distances = DISTANCES;
   protected readonly pinned = linkedSignal(() => this.options().pinOnPhone);
   /** In the order of the page, which is also the order of the columns. */
   protected readonly parts = computed(() => {

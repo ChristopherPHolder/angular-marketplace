@@ -1,0 +1,81 @@
+import {
+  ResourceRef,
+  Service,
+  Signal,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { ListRequest, Page } from '@marketplace/core/api/util';
+import { CollectionLoader } from '@marketplace/entities/collection/data-access';
+import { Collection } from '@marketplace/entities/collection/model';
+import {
+  ListingLoader,
+  ListingRepository,
+} from '@marketplace/entities/listing/data-access';
+import { Listing, ListingDraft } from '@marketplace/entities/listing/model';
+
+/** What people see first in a market. */
+@Service()
+export class LandingStore {
+  private readonly listingsLoader = inject(ListingLoader);
+  private readonly collectionsLoader = inject(CollectionLoader);
+  private readonly repository = inject(ListingRepository);
+  private readonly version = signal(0);
+
+  /** Listings, a page at a time. Loads again when something changed here. */
+  list(
+    request: () => ListRequest = () => ({}),
+  ): ResourceRef<Page<Listing> | undefined> {
+    return this.listingsLoader.list(() => {
+      this.version();
+      return { ...request() };
+    });
+  }
+
+  one(id: () => string | undefined): ResourceRef<Listing | undefined> {
+    return this.listingsLoader.one(id);
+  }
+
+  /** How many there are, such as `count({ status: 'draft' })`. */
+  count(
+    filters: Readonly<Record<string, string>> = {},
+  ): Signal<number | undefined> {
+    const page = this.list(() => ({ filters, pageSize: 1 }));
+    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
+  }
+
+  async publish(draft: ListingDraft): Promise<Listing> {
+    const listing = await this.repository.create(draft);
+    this.refresh();
+    return listing;
+  }
+
+  async change(id: string, changes: Partial<ListingDraft>): Promise<Listing> {
+    const listing = await this.repository.change(id, changes);
+    this.refresh();
+    return listing;
+  }
+
+  async remove(ids: Iterable<string>): Promise<void> {
+    await Promise.all([...ids].map((id) => this.repository.remove(id)));
+    this.refresh();
+  }
+
+  /** Lists that are open load again. */
+  refresh(): void {
+    this.version.update((version) => version + 1);
+  }
+
+  collections(
+    request: () => ListRequest = () => ({}),
+  ): ResourceRef<Page<Collection> | undefined> {
+    return this.collectionsLoader.list(request);
+  }
+
+  collection(
+    id: () => string | undefined,
+  ): ResourceRef<Collection | undefined> {
+    return this.collectionsLoader.one(id);
+  }
+}
