@@ -1,6 +1,7 @@
 import { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import {
   BreakdownPart,
+  ComparedWith,
   DateRange,
   MetricReport,
   countDays,
@@ -11,6 +12,7 @@ import { STEPS, Subject, count, countParts } from './count';
 import { audienceOf } from './report-access';
 
 const LONGEST_RANGE = 731;
+const COMPARISONS: readonly ComparedWith[] = ['before', 'last-year', 'similar'];
 
 const name = { type: 'string', pattern: '^[a-z][a-z0-9-]{0,60}$' } as const;
 const day = { type: 'string', format: 'date' } as const;
@@ -24,7 +26,7 @@ const querystring = {
     to: day,
     /** Who asks, such as `analytics/sales`. */
     module: { type: 'string', pattern: '^[a-z-]+/[a-z-]+$' },
-    against: { type: 'string', enum: ['before', 'last-year'] },
+    against: { type: 'string', enum: COMPARISONS },
     listing: sourceId,
     category: sourceId,
     seller: sourceId,
@@ -34,6 +36,8 @@ const querystring = {
   additionalProperties: false,
 } as const;
 
+/** Nothing was measured on days to come. */
+const numberOrNothing = { type: ['number', 'null'] };
 const report = {
   type: 'object',
   required: ['metric', 'range', 'days', 'value', 'before'],
@@ -43,8 +47,8 @@ const report = {
       type: 'object',
       properties: { from: { type: 'string' }, to: { type: 'string' } },
     },
-    days: { type: 'array', items: number },
-    daysBefore: { type: 'array', items: number },
+    days: { type: 'array', items: numberOrNothing },
+    daysBefore: { type: 'array', items: numberOrNothing },
     about: { type: 'string' },
     value: number,
     before: number,
@@ -69,7 +73,9 @@ const SCOPES = ['listing', 'category', 'seller', 'channel'] as const;
 
 type Query = DateRange &
   Readonly<
-    Partial<Record<'module' | 'against' | (typeof SCOPES)[number], string>>
+    Partial<Record<'module' | (typeof SCOPES)[number], string>> & {
+      against?: ComparedWith;
+    }
   >;
 type Asked<Params> = FastifyRequest<{ Params: Params; Querystring: Query }>;
 
@@ -127,13 +133,16 @@ function subjectOf(
   if (days <= 0 || days > LONGEST_RANGE) {
     throw new HttpError(400, 'Choose another period');
   }
+  if (query.against === 'similar' && !audience.sellerId) {
+    throw new HttpError(400, 'A market has no others like it');
+  }
   const by = SCOPES.find((scope) => query[scope] !== undefined);
   return {
     metric,
     market,
     audience,
     range,
-    against: query.against === 'last-year' ? 'last-year' : 'before',
+    against: query.against ?? 'before',
     ...(by ? { only: { by, id: query[by] ?? '' } } : {}),
   };
 }

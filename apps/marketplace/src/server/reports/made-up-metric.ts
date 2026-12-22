@@ -87,9 +87,13 @@ export function onDay(
 }
 
 /** Many days as one number. */
-export function together(name: string, days: readonly number[]): number {
-  const sum = days.reduce((total, one) => total + one, 0);
-  return isAverageOf(name) && days.length ? toTenths(sum / days.length) : sum;
+export function together(
+  name: string,
+  days: readonly (number | null)[],
+): number {
+  const known = days.filter((one) => one !== null);
+  const sum = known.reduce((total, one) => total + one, 0);
+  return isAverageOf(name) && known.length ? toTenths(sum / known.length) : sum;
 }
 
 /** The part of a whole, or what a part has on average. */

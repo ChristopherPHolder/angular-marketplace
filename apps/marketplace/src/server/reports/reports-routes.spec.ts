@@ -33,6 +33,34 @@ describe('reportRoutes', () => {
     expect(lastYear.before).toBe(weekLastYear.value);
   });
 
+  it('compares a shop with others like it, on the same days', async () => {
+    const server = await createTestServer();
+    const ben = await server.signedIn('ben');
+    const gita = await server.signedIn('gita');
+    const url = `/api/reports/orders?${WEEK}&against=similar`;
+
+    const { days, daysBefore } = (await ben.get(url)).json();
+    const market = await gita.get(`${url}&module=analytics/sales`);
+
+    expect(daysBefore).toHaveLength(7);
+    expect(daysBefore).not.toEqual(days);
+    expect(market.statusCode).toBe(400);
+  });
+
+  it('knows nothing about days to come, except in a forecast', async () => {
+    const ben = await (await createTestServer()).signedIn('ben');
+    const days = async (metric: string) =>
+      (
+        await ben.get(`/api/reports/${metric}?from=2150-01-01&to=2150-01-02`)
+      ).json().days;
+
+    expect(await days('views')).toEqual([null, null]);
+    expect(await days('demand')).toEqual([
+      expect.any(Number),
+      expect.any(Number),
+    ]);
+  });
+
   it('splits a number into parts, the largest first', async () => {
     const ben = await (await createTestServer()).signedIn('ben');
 

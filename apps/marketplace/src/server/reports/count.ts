@@ -5,6 +5,7 @@ import {
   MetricReport,
   comparedRange,
   daysIn,
+  toDay,
 } from '@marketplace/core/reporting/util';
 import { HttpError } from '@marketplace/server/http';
 import { OpenMarket } from '../markets/open-market';
@@ -17,6 +18,9 @@ import { findPart, partsBy } from './report-parts';
 const HOW_MANY = 8;
 /** Everybody together sells more than one of them. */
 const WHOLE_MARKET = 45;
+
+/** Everything else is unknown until it happened. */
+const FORECASTS = ['demand', 'supply'];
 
 /** What a number is about. */
 export interface Subject {
@@ -42,13 +46,21 @@ export const STEPS = [
 export async function count(subject: Subject): Promise<MetricReport> {
   const { metric, range, against } = subject;
   const only = await findOnly(subject);
-  const daysOf = (days: DateRange) =>
+  const today = toDay(new Date());
+  const daysOf = (days: DateRange, about: Subject) =>
     daysIn(days).map((day) => {
-      const whole = wholeOn(subject, metric, day);
+      if (day > today && !FORECASTS.includes(metric)) return null;
+      const whole = wholeOn(about, metric, day);
       return only ? partOf(metric, whole, only.share) : whole;
     });
-  const days = daysOf(range);
-  const daysBefore = daysOf(comparedRange(range, against));
+  const days = daysOf(range, subject);
+  const daysBefore = daysOf(
+    comparedRange(range, against),
+    // What shops like this one have on average. Nobody hears which they are.
+    against === 'similar'
+      ? { ...subject, audience: { sellerId: 'similar' } }
+      : subject,
+  );
   return {
     metric,
     range,
