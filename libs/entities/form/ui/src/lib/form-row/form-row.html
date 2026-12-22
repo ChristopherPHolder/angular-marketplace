@@ -1,0 +1,36 @@
+<span class="mark icon"><ds-icon name="edit" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ form() | formTitle }}</a>
+  } @else {
+    <span>{{ form() | formTitle }}</span>
+  }
+  <span class="subtitle">{{ form().ownerName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Answers' | text }}</dt>
+    <dd>{{ form().answers | number }}</dd>
+  </div>
+  @let closesAtValue = form().closesAt;
+  @if (closesAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Closes' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="closesAtValue">{{ closesAtValue | date }}</time>
+      </dd>
+    </div>
+  }
+</dl>
+<div class="end">
+  <entity-form-label [form]="form()" />
+</div>
+<ng-content select="[slot=actions]" />

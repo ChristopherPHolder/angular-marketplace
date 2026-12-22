@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/sources/demo/form",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/entities/form/contract": "0.0.1",
+    "@marketplace/entities/form/model": "0.0.1",
+    "@marketplace/sources/demo/connection": "0.0.1",
+    "@marketplace/sources/made-up/world": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
