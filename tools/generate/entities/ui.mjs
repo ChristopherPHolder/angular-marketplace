@@ -112,6 +112,7 @@ function componentFile(entity, view, part, slug) {
 ${pipes.length ? `import { ${pipes.sort().join(', ')} } from '@marketplace/core/localization/ui';` : ''}
 ${[...groups].map(([from, names]) => `import { ${names.join(', ')} } from '@marketplace/design-system/${from}';`).join('\n')}
 ${model.length ? `import { ${model.sort().join(', ')} } from '@marketplace/entities/${name}/model';` : ''}
+${/UniqueIds/.test(code) ? `import { UniqueIds } from '@marketplace/toolkit/ids';` : ''}
 ${/coreMarketLink/.test(template) ? `import { MarketLink } from '@marketplace/core/navigation/ui';` : ''}
 ${opens ? `import { OpenedHere, Opening } from '@marketplace/interactions/opening-a-listing';` : ''}
 ${extra}
@@ -460,7 +461,7 @@ ds-icon { flex: none; color: var(--color-text-muted); }`,
       about: `Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away.`,
       own: ['highlight', 'label'],
       core: ['DestroyRef', 'inject', 'signal'],
-      before: `\nlet nextId = 0;\n\n/** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */\nconst DELAY = 250;\n`,
+      before: `\n/** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */\nconst DELAY = 250;\n`,
       host: `{
     '(pointerenter)': 'point($event)',
     '(pointerleave)': 'close()',
@@ -470,7 +471,7 @@ ds-icon { flex: none; color: var(--color-text-muted); }`,
   }`,
       ...join(status, {
         uses: [],
-        code: `protected readonly panelId = \`entity-${entity.name}-hover-card-\${nextId++}\`;
+        code: `protected readonly panelId = inject(UniqueIds).next('entity-${entity.name}-hover-card');
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 
