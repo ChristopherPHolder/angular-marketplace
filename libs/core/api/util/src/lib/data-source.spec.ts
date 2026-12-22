@@ -22,6 +22,11 @@ describe(fromQueryParams, () => {
     expect(fromQueryParams({ pageSize: '5000' }).pageSize).toBe(100);
   });
 
+  it('knows on which side of a sale somebody asks', () => {
+    expect(fromQueryParams({ side: 'selling' }).side).toBe('selling');
+    expect(fromQueryParams({ side: 'left' })).not.toHaveProperty('side');
+  });
+
   it('ignores a page that makes no sense', () => {
     expect(fromQueryParams({ page: '-1' }).page).toBeUndefined();
   });

@@ -8,7 +8,14 @@ export interface ListRequest {
   readonly pageSize?: number;
   /** Only the ones with exactly these values. */
   readonly filters?: Readonly<Record<string, string>>;
+  /**
+   * Only what the person who asks bought, or only what they sell. Our server
+   * knows which that is. Somebody can do both, and see both without it.
+   */
+  readonly side?: Side;
 }
+
+export type Side = 'buying' | 'selling';
 
 export interface Page<T> {
   readonly items: readonly T[];
@@ -35,8 +42,9 @@ export interface DataSource<T, Draft> {
 export function toQueryParams(
   request: ListRequest,
 ): Record<string, string | number | undefined> {
-  const { text, sort, page, pageSize, filters } = request;
+  const { text, sort, page, pageSize, filters, side } = request;
   return {
+    side,
     text: text || undefined,
     sort: sort || undefined,
     page,
@@ -63,7 +71,9 @@ export function fromQueryParams(
       ? Math.min(number, max)
       : undefined;
   };
+  const side = params['side'];
   return {
+    ...(side === 'buying' || side === 'selling' ? { side } : {}),
     text: text(params['text']),
     sort: text(params['sort']),
     page: whole(params['page'], Number.MAX_SAFE_INTEGER),
