@@ -22,6 +22,16 @@ export interface LayoutDefinition {
  * Inputs of every frame and page template:
  * `slots = input.required<LayoutSlots>()` and `options = input<Options>({})`.
  * A slot nobody filled is missing.
+ *
+ * On a screen where nothing in a slot is shown, its wrapper disappears by itself.
+ * A title or button beside it does too with these two classes:
+ *
+ * ```html
+ * <aside class="core-around-slot">
+ *   <h2>…</h2>
+ *   <div class="core-slot"><ng-container [ngTemplateOutlet]="slot" /></div>
+ * </aside>
+ * ```
  */
 export type LayoutSlots = Readonly<
   Record<string, TemplateRef<unknown> | undefined>

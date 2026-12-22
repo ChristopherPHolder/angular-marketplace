@@ -4,10 +4,11 @@ core-page-layout {
 }
 
 /*
- * What a market wants on one kind of screen only. On the other one three things
- * disappear: whatever says so itself, whatever an arrangement put around such
- * widgets alone, and a slot with nothing but such sections. Important, because
- * the arrangement decides how its own elements are displayed.
+ * What a market wants on one kind of screen only. On the other one this
+ * disappears: whatever says so itself, whatever an arrangement put around such
+ * widgets alone, and a slot with nothing but such sections, together with what
+ * the template marked as belonging to it. Important, because templates and
+ * arrangements decide how their own elements are displayed.
  */
 @media (width < 48rem) {
   core-page-layout .core-only-desktop,
@@ -18,6 +19,10 @@ core-page-layout {
   core-page-layout
     :has(> core-section.core-only-desktop):not(
       :has(> :not(core-section.core-only-desktop))
+    ),
+  core-page-layout
+    .core-around-slot:has(core-section.core-only-desktop):not(
+      :has(.core-slot > :not(core-section.core-only-desktop))
     ) {
     display: none !important;
   }
@@ -32,6 +37,10 @@ core-page-layout {
   core-page-layout
     :has(> core-section.core-only-phone):not(
       :has(> :not(core-section.core-only-phone))
+    ),
+  core-page-layout
+    .core-around-slot:has(core-section.core-only-phone):not(
+      :has(.core-slot > :not(core-section.core-only-phone))
     ) {
     display: none !important;
   }
