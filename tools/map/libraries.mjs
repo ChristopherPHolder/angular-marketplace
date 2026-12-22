@@ -102,7 +102,7 @@ const FAMILY_REACTS = {
 const DRAWS = [
   [
     'charts',
-    /chart|curve|histogram|trend|price (history|index|drops)|payback|figure row|progress block|price ticker|ranking|performance|sources|score|gauge|rate$|views|visitors|benchmark|frequency|torque|vintage|traffic proof|income proof|impressions|metric|what changed|retention|journey|ad contribution|searches|search position|best sellers|top sellers|live activity|tips|buyer map/,
+    /chart|curve|^versus$|histogram|trend|price (history|index|drops)|payback|figure row|progress block|price ticker|ranking|performance|sources|score|gauge|rate$|views|visitors|benchmark|frequency|torque|vintage|traffic proof|income proof|impressions|metric|what changed|retention|journey|ad contribution|searches|search position|best sellers|top sellers|live activity|tips|buyer map/,
   ],
   [
     'media',
@@ -114,7 +114,7 @@ const DRAWS = [
   ],
   [
     'maps',
-    /\bmaps?\b(?! pin)|locator|route|nearby|neighbourhood|distance|draw an area|points|area|berth|pitch finder|directions|meeting point|location|local tips|commute|delivery area|branch|open house|footer|courier|^seller card$/,
+    /^search hero$|\bmaps?\b(?! pin)|map pin ad|locator|route|nearby|neighbourhood|distance|draw an area|points|area|berth|pitch finder|directions|meeting point|location|local tips|commute|delivery area|branch|open house|footer|courier|^seller card$/,
   ],
 ];
 const drawsWith = (widget, area, family) => [
@@ -135,7 +135,10 @@ const REACTS = [
     /buy box|shoppable|bought together|complete the look|bundle offer/,
   ],
   ['applying-filters', /filter panel|quick filters/],
-  ['loading-more', /result list|result grid|result gallery|mixed feed/],
+  [
+    'loading-more',
+    /result list|result grid|result gallery|mixed feed|^listing grid$/,
+  ],
   ['opening-menus', /category menu|account menu|notification bell|mega menu/],
   ['picking-a-variant', /variant picker/],
   ['searching', /^search bar|search hero/],
@@ -563,6 +566,11 @@ export function planLibraries() {
               ? [core('reporting', 'util')]
               : []),
             ...(area.name === 'blocks' ? BLOCKS_NEED : []),
+            // The ground to draw places on.
+            ...(area.name === 'blocks' &&
+            drawsWith(widget, area, family).includes('maps')
+              ? [core('maps', 'data-access')]
+              : []),
             ...reactsWith(widget, family),
             ...needs('ui', 'util'),
             ...shows('ui', 'data-access'),
