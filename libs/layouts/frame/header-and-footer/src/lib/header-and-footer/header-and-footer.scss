@@ -98,6 +98,10 @@ footer {
     column-gap: calc(var(--space) * 8);
     min-block-size: 72px;
   }
+  /* A menu that doesn't fit next to the name gets a row of its own. */
+  .brand {
+    flex-basis: 300px;
+  }
   .sticky ~ .body {
     --frame-top: 73px;
   }
