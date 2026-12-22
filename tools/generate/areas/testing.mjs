@@ -31,7 +31,7 @@ export function testingFiles(at) {
   const [first] = domain.main ? [domain.main] : own;
   const provide = `provide${typeName}Fakes`;
   const parts = [];
-  if (entities.length) {
+  if (own.length) {
     parts.push(
       plain(
         `provide-${domain.name}-fakes`,
@@ -64,7 +64,10 @@ export function ${provide}(${own.length ? `seed: ${typeName}Seed = {}` : ''}): E
         `provide-${domain.name}-fakes`,
         `describe(${provide}, () => {
   ${
-    domain.main && !['discovery/saved', 'purchase/bag', 'discovery/compare'].includes(domain.path)
+    domain.main &&
+    !['discovery/saved', 'purchase/bag', 'discovery/compare'].includes(
+      domain.path,
+    )
       ? `it('starts with a few ${nameMany(domain.main)}', async () => {
     TestBed.configureTestingModule({ providers: [${provide}()] });
 
@@ -103,6 +106,7 @@ export function ${provide}(market: ConfigurationLayer = {}): EnvironmentProvider
     provideMarket({ market: 'wheels', name: 'Wheels', ...market }),
     ${signIn(domain)}
     ${aroundPages(domain)}
+    ${entities.map((entity) => `provide${entity.typeName}RepositoryFake(),`).join('\n    ')}
   ]);
 }
 `,
@@ -127,5 +131,14 @@ export function ${provide}(market: ConfigurationLayer = {}): EnvironmentProvider
     );
   }
   if (domain.areaName === 'kits') parts.push(...kitMotherParts(domain));
-  return library({ plan: at.plan, path: at.path, prefix: at.prefix, parts, testing: ['core/configuration/util', ...entities.map(({ name }) => `entities/${name}/data-access`)] });
+  return library({
+    plan: at.plan,
+    path: at.path,
+    prefix: at.prefix,
+    parts,
+    testing: [
+      'core/configuration/util',
+      ...entities.map(({ name }) => `entities/${name}/data-access`),
+    ],
+  });
 }
