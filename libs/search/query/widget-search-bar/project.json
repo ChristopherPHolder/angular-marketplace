@@ -1,0 +1,31 @@
+{
+  "name": "search-query-widget-search-bar",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/search/query/widget-search-bar/src",
+  "prefix": "search",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:search", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/search/query/widget-search-bar/ng-package.json",
+        "tsConfig": "libs/search/query/widget-search-bar/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/search/query/widget-search-bar/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
