@@ -12,7 +12,6 @@ import {
 import { CategorySkeleton } from '@marketplace/entities/category/ui';
 import { FiltersStore } from '@marketplace/search/filters/data-access';
 import { AllFiltersPageCards } from '../all-filters-page-cards/all-filters-page-cards';
-import { AllFiltersPageFilterBar } from '../all-filters-page-filter-bar/all-filters-page-filter-bar';
 
 const ORDERS: readonly ListOrder[] = [
   { value: 'position', label: 'Position: lowest first' },
@@ -25,7 +24,6 @@ const ORDERS: readonly ListOrder[] = [
   selector: 'search-all-filters-page',
   imports: [
     AllFiltersPageCards,
-    AllFiltersPageFilterBar,
     CategorySkeleton,
     ErrorMessage,
     ListEmpty,
@@ -42,7 +40,6 @@ export class AllFiltersPage {
 
   protected readonly address = injectListAddress({
     sort: 'position',
-    filters: ['status'],
     pageSize: 24,
   });
   protected readonly list = this.store.list(this.address.request);

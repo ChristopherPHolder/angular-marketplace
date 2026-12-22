@@ -71,24 +71,6 @@ describe(AllFiltersPage, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('starts with the filters from the address', async () => {
-    const [first, second] = categoryMother.list(2);
-    await openPage(
-      {
-        categories: [
-          { ...first, status: 'visible' },
-          { ...second, status: 'hidden' },
-        ],
-      },
-      '?status=hidden',
-    );
-
-    expect(
-      (await screen.findAllByText(categoryTitle(second))).length,
-    ).toBeGreaterThan(0);
-    expect(screen.queryAllByText(categoryTitle(first))).toEqual([]);
-  });
-
   async function openPage(seed: FiltersSeed, query = '', refusal?: number) {
     TestBed.configureTestingModule({
       providers: [
