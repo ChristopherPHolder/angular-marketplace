@@ -7,6 +7,7 @@ import {
   OPENS,
   OPERATIONS,
   REPORTS,
+  MORE_SPLITS,
   SPLITS,
   TOPICS,
   createVerb,
@@ -206,6 +207,13 @@ export const ${constantOf(domain.name)}_METRICS = [
   }`
       : ''
   }`);
+    const more = MORE_SPLITS[domain.path];
+    if (more) {
+      methods.push(`/** ${more.doc} */
+  ${more.call}(range: () => DateRange): ResourceRef<readonly BreakdownPart[] | undefined> {
+    return this.reports.breakdown('${more.metric}', '${more.by}', range);
+  }`);
+    }
   }
   if (asks) {
     before.push(`/** What became of a form somebody sent. */

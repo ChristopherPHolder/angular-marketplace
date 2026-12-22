@@ -393,6 +393,16 @@ export const SPLITS = {
   'analytics/service-quality': 'reason',
 };
 
+/** Other numbers a domain splits: the method that does it, and what it is for. */
+export const MORE_SPLITS = {
+  'insights/search-terms': {
+    call: 'missed',
+    metric: 'missed-searches',
+    by: 'term',
+    doc: 'What people searched for without finding anything.',
+  },
+};
+
 /** What a new one is called where it is made: people ask a question and book a viewing. */
 const CREATING = {
   question: 'ask',
