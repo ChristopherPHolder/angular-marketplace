@@ -1,0 +1,72 @@
+<core-page-layout page="studio/layouts/layout-history">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Layout history"
+      intro="Go back to any earlier version. It becomes a draft, so you can look at it first."
+    />
+    @if (restored(); as number) {
+      <ds-alert tone="success">
+        {{ 'Version {number} is your draft now.' | text: { number } }}
+        <a coreMarketLink="studio/publishing">{{ 'Look at it' | text }}</a>
+      </ds-alert>
+    }
+    @if (restoring.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (rows(); as rows) {
+      <ol>
+        @for (version of rows; track version.number) {
+          <li>
+            <div>
+              <h2>
+                {{ 'Version {number}' | text: { number: version.number } }}
+                @if (version.isLive) {
+                  <ds-badge size="small" tone="success">{{
+                    'What people see now' | text
+                  }}</ds-badge>
+                }
+              </h2>
+              <p>
+                {{ version.note ?? ('No note' | text) }}
+              </p>
+              <small>
+                {{ version.date }} ·
+                {{ version.by ?? ('How the market started' | text) }}
+              </small>
+            </div>
+            @if (canManage() && !version.isLive) {
+              <button
+                dsButton
+                type="button"
+                variant="secondary"
+                size="small"
+                [disabled]="restoring.isBusy()"
+                [attr.aria-label]="
+                  'Go back to version {number}'
+                    | text: { number: version.number }
+                "
+                (click)="restore(version.number)"
+              >
+                {{ 'Go back to this' | text }}
+              </button>
+            }
+          </li>
+        } @empty {
+          <li>
+            <ds-empty-state
+              [heading]="'No layout was ever published' | text"
+              icon="clock"
+            />
+          </li>
+        }
+      </ol>
+    } @else if (versions.error()) {
+      <core-error-message
+        message="We couldn’t load the history"
+        (retry)="versions.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="320px" />
+    }
+  </ng-template>
+</core-page-layout>
