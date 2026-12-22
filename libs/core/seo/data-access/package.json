@@ -5,7 +5,9 @@
     "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
     "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/localization/util": "0.0.1",
     "@marketplace/core/seo/util": "0.0.1"
   },
   "sideEffects": false,
