@@ -9,6 +9,7 @@ import {
 } from '@marketplace/core/reporting/util';
 import { HttpError } from '../http/http-error';
 import { requireSignedIn } from '../session/visitor';
+import { onDay, partOf, together } from './made-up-metric';
 import { madeUpNumber } from './made-up-number';
 
 const LONGEST_RANGE = 731;
@@ -83,11 +84,17 @@ export const reportRoutes: FastifyPluginAsync = async (app) => {
     async (request): Promise<MetricReport> => {
       const { metric } = request.params;
       const { range, about } = read(request);
-      const days = daysIn(range).map((one) => perDay(metric, about, one));
+      const days = daysIn(range).map((one) => onDay(metric, about, one));
       const before = daysIn(previousRange(range)).map((one) =>
-        perDay(metric, about, one),
+        onDay(metric, about, one),
       );
-      return { metric, range, days, value: sum(days), before: sum(before) };
+      return {
+        metric,
+        range,
+        days,
+        value: together(metric, days),
+        before: together(metric, before),
+      };
     },
   );
 
@@ -103,15 +110,18 @@ export const reportRoutes: FastifyPluginAsync = async (app) => {
     async (request): Promise<BreakdownPart[]> => {
       const { metric, part } = request.params;
       const { range, about } = read(request);
-      const total = sum(daysIn(range).map((one) => perDay(metric, about, one)));
+      const whole = together(
+        metric,
+        daysIn(range).map((one) => onDay(metric, about, one)),
+      );
       const labels = Object.hasOwn(PARTS, part) ? PARTS[part] : OTHER_PARTS;
       return labels.map((label, index) => {
         const share = 0.45 * 0.6 ** index;
         const change = madeUpNumber(`${metric} ${label} ${about}`, 0.8, 1.2);
         return {
           label,
-          value: Math.round(total * share),
-          before: Math.round(total * share * change),
+          value: partOf(metric, whole, share),
+          before: partOf(metric, whole * change, share),
         };
       });
     },
@@ -127,18 +137,4 @@ function read({ query, currentMarket }: Asked<unknown>) {
   }
   const about = `${currentMarket?.configuration.market} ${JSON.stringify(scope)}`;
   return { range, about };
-}
-
-/** A slow wave with quieter weekends, so a chart looks like one. */
-function perDay(metric: string, about: string, day: string): number {
-  const date = new Date(day);
-  const level = madeUpNumber(`${metric} ${about}`, 40, 400);
-  const wave = 1 + 0.2 * Math.sin(date.getTime() / 86_400_000 / 9);
-  const weekend = [0, 6].includes(date.getUTCDay()) ? 0.7 : 1;
-  const noise = madeUpNumber(`${metric} ${about} ${day}`, 0.85, 1.15);
-  return Math.round(level * wave * weekend * noise);
-}
-
-function sum(numbers: readonly number[]): number {
-  return numbers.reduce((total, one) => total + one, 0);
 }
