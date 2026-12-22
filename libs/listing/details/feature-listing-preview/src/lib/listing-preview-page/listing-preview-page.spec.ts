@@ -1,0 +1,96 @@
+import { TestBed } from '@angular/core/testing';
+import { ActivatedRoute, provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { of } from 'rxjs';
+import {
+  ActionsFake,
+  provideActionsFake,
+} from '@marketplace/core/actions/testing';
+import { listingTitle } from '@marketplace/entities/listing/model';
+import {
+  ListingRepositoryFake,
+  listingMother,
+} from '@marketplace/entities/listing/testing';
+import { provideDetailsFakes } from '@marketplace/listing/details/testing';
+import { ListingPreviewPage } from '../listing-preview-page/listing-preview-page';
+
+describe(ListingPreviewPage, () => {
+  it('shows the one from the address', async () => {
+    openPage();
+
+    expect(
+      (await screen.findAllByText(listingTitle(ONE))).length,
+    ).toBeGreaterThan(0);
+    await expect.poll(() => document.title).toContain(listingTitle(ONE));
+  });
+
+  it('says so when it is gone', async () => {
+    openPage({ id: 'demo:404' });
+
+    expect(await screen.findByText('This isn’t here any more')).toBeInstanceOf(
+      HTMLElement,
+    );
+  });
+
+  it('can be tried again when it fails', async () => {
+    const fake = openPage({ refusal: 503 });
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    fake.refuse(undefined);
+    await userEvent.click(again);
+
+    expect(
+      (await screen.findAllByText(listingTitle(ONE))).length,
+    ).toBeGreaterThan(0);
+  });
+
+  it('offers only what this market can do', async () => {
+    openPage({
+      unavailable: [
+        'saved.toggle',
+        'compare.add',
+        'offer.start',
+        'report.start',
+      ],
+    });
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Add to bag' }),
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'More' }));
+
+    expect(TestBed.inject(ActionsFake).ran()).toEqual([
+      { name: 'bag.add', params: { listingId: ONE.id } },
+    ]);
+    expect(
+      screen.queryByRole('menuitem', { name: 'Save it for later' }),
+    ).toBeNull();
+  });
+
+  const ONE = listingMother.build({ id: 'demo:4' });
+
+  function openPage({
+    id = ONE.id,
+    refusal,
+    unavailable = [],
+  }: {
+    readonly id?: string;
+    readonly refusal?: number;
+    readonly unavailable?: readonly string[];
+  } = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideDetailsFakes({ listings: [ONE] }),
+        provideActionsFake(),
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: { params: of({ id }) } },
+      ],
+    });
+    TestBed.inject(ActionsFake).setUnavailable(...unavailable);
+    const fake = TestBed.inject(ListingRepositoryFake);
+    fake.refuse(refusal);
+    TestBed.createComponent(ListingPreviewPage);
+    return fake;
+  }
+});
