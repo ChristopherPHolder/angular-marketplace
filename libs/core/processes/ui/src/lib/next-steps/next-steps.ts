@@ -5,18 +5,10 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { NextStep } from '@marketplace/core/processes/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Confirming } from '@marketplace/interactions/confirming';
-
-export interface NextStep<Value extends string = string> {
-  /** What it becomes, such as `accepted`. */
-  readonly value: Value;
-  /** What the button says: `Accept`. */
-  readonly label: string;
-  /** People may regret it, so it asks before it happens. */
-  readonly isFinal?: boolean;
-}
 
 /** A button for everything that can be done next. The first one stands out. */
 @Component({
