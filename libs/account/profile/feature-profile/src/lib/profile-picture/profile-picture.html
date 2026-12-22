@@ -50,7 +50,7 @@
   @if (chosen(); as address) {
     <account-picture-cut
       [src]="address"
-      (cut)="send($event)"
+      (kept)="send($event)"
       (canceled)="close()"
     />
   }

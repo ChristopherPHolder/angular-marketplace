@@ -42,14 +42,14 @@ export class PictureCut {
   /** Where the browser keeps the chosen file. */
   readonly src = input.required<string>();
 
-  readonly cut = output<Blob>();
+  readonly kept = output<Blob>();
   readonly canceled = output<void>();
 
   private readonly cropper = viewChild.required(ImageCropper);
 
   protected async keep(): Promise<void> {
     const part = await this.cropper().toBlob('image/jpeg', LONGEST);
-    if (part) this.cut.emit(part);
+    if (part) this.kept.emit(part);
     else this.canceled.emit();
   }
 }
