@@ -8,6 +8,8 @@ const CODE_WORKS_FOR = 10 * MINUTE;
 /** Everybody the demo knows, before somebody opened an account. */
 export interface DemoPeople {
   byEmail(email: string): DemoPerson | undefined;
+  /** Somebody new, with a profile like everybody else. */
+  add(newcomer: Pick<NewAccount, 'name' | 'email'>): Promise<DemoPerson>;
 }
 
 /**
@@ -27,7 +29,11 @@ export class DemoAccounts implements AccountSource {
   ) {}
 
   find(email: string): DemoPerson | undefined {
-    return this.opened.get(email) ?? this.people.byEmail(email);
+    const opened = this.opened.get(email);
+    if (opened) return opened;
+    // Everybody who tries the demo is one of the same few people.
+    const known = this.people.byEmail(email);
+    return known && { ...known, isShared: true };
   }
 
   has(personId: string): boolean {
@@ -66,21 +72,17 @@ export class DemoAccounts implements AccountSource {
     return this.find(email) ?? this.open(email);
   }
 
+  /** Nobody can take the people of the demo away from everybody else. */
   async changePassword(personId: string, password: string): Promise<void> {
+    if (!this.has(personId)) return;
     this.passwords.set(personId, await hashOf(personId, password));
   }
 
   private async open(email: string): Promise<DemoPerson | undefined> {
     const account = this.waiting.get(email);
     if (!account) return undefined;
-    const person: DemoPerson = {
-      id: `demo:new-${this.opened.size + 1}`,
-      name: account.name,
-      email,
-      role: 'buyer',
-      permissions: [],
-    };
     this.waiting.delete(email);
+    const person = await this.people.add({ name: account.name, email });
     this.opened.set(email, person);
     await this.changePassword(person.id, account.password);
     return person;

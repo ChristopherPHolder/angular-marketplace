@@ -2,6 +2,7 @@ import type { AuthenticationSource } from '@marketplace/core/authentication/cont
 import type { Credentials } from '@marketplace/core/authentication/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { DemoConnection } from '@marketplace/sources/demo/connection';
+import { createDemoUserSource } from '@marketplace/sources/demo/user';
 import { DemoAccounts } from './demo-accounts';
 import { DemoCompanies } from './demo-companies';
 import { DEMO_PEOPLE, DemoPerson, demoPerson } from './demo-people';
@@ -22,22 +23,24 @@ export function createDemoAuthenticationSource(
   connection: DemoConnection,
 ): DemoAuthenticationSource {
   const { world, now } = connection.market(market);
+  const users = createDemoUserSource(market, connection);
   const accounts = new DemoAccounts(
     {
       byEmail(email) {
         const known = DEMO_PEOPLE.find((one) => one.email === email);
         if (known) return known;
         const other = world.people.find((one) => one.email === email);
-        return (
-          other && {
-            id: other.id,
-            name: other.name,
-            email: other.email,
-            role: 'buyer',
-            permissions: [],
-          }
-        );
+        return other && buyer(other);
       },
+      add: async ({ name, email }) =>
+        buyer(
+          await users.create({
+            name,
+            email,
+            role: 'member',
+            language: market.language,
+          }),
+        ),
     },
     now,
   );
@@ -59,4 +62,12 @@ export function createDemoAuthenticationSource(
     // Nothing is open anywhere else, so there is nothing to end.
     signOut: async () => undefined,
   };
+}
+
+function buyer({
+  id,
+  name,
+  email,
+}: Pick<DemoPerson, 'id' | 'name' | 'email'>): DemoPerson {
+  return { id, name, email, role: 'buyer', permissions: [] };
 }
