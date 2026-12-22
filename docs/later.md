@@ -2,11 +2,11 @@
 
 What the plan has but we don't build for now. Nothing in the app depends on these parts. A market that names one of their widgets or pages just doesn't show it.
 
-An area or domain of [`tools/map/map.json`](../tools/map/map.json) waits when it has `"later": true`, and single parts wait in `laterPages` and `laterWidgets`. The lists below come from there.
+An area, domain or entity of [`tools/map/map.json`](../tools/map/map.json) waits when it has `"later": true`, and single parts wait in `laterPages` and `laterWidgets`. The lists below come from there.
 
 ## How to pick one up
 
-1. Remove `"later": true` from the area or domain in [`tools/map/map.json`](../tools/map/map.json). Start with the domains under "Needs first". If only some domains of an area should come back, mark the others.
+1. Remove `"later": true` from the area or domain in [`tools/map/map.json`](../tools/map/map.json). Start with the domains under "Needs first". If only some domains of an area should come back, mark the others. Remove it from the entities the area needs too, and build those first.
 2. Run `npm run map`. It checks the plan and says what is missing.
 3. Say what its widgets show, in `tools/generate/areas/widgets/<area>.mjs`. [The generator](../tools/generate/README.md) explains how, and `listing.mjs` is a good example. Families, stores and texts work as in the areas that exist.
 4. Run `npm run generate -- services/` (or another area or domain), then `npm run libraries`, which makes the app know the new libraries.
@@ -18,7 +18,347 @@ One domain after the other works best, each with a commit of its own.
 
 <!-- map -->
 
-No area or domain waits at the moment.
+| Area                            | Domains | Pages | Widgets |
+| ------------------------------- | ------: | ----: | ------: |
+| [`warehouse`](#warehouse)       |      10 |    22 |       9 |
+| [`fleet`](#fleet)               |      10 |    22 |       8 |
+| [`stores`](#stores)             |      10 |    21 |       8 |
+| [`purchasing`](#purchasing)     |      10 |    22 |       9 |
+| [`product-data`](#product-data) |      10 |    21 |       7 |
+| [`customers`](#customers)       |      10 |    22 |       7 |
+| [`finance`](#finance)           |      10 |    21 |      10 |
+| [`business`](#business)         |       9 |    17 |       8 |
+| [`compliance`](#compliance)     |      10 |    24 |       8 |
+| [`staff`](#staff)               |      10 |    22 |       8 |
+| [`repairs`](#repairs)           |      10 |    20 |       8 |
+| [`saleroom`](#saleroom)         |      10 |    23 |       8 |
+
+## Warehouse
+
+Keep goods and get them out of the door. The whole area is left out.
+
+| Domain           | Pages                                          | Widgets          | Needs first       |
+| ---------------- | ---------------------------------------------- | ---------------- | ----------------- |
+| `today`          | warehouse today                                | warehouse load   |                   |
+| `receiving`      | expected deliveries, receive a delivery        | arrivals today   | `stock`           |
+| `places`         | storage places, storage place, warehouse plan  | free space       |                   |
+| `stock`          | stock, stock item, correct the stock           | running low      | `places`          |
+| `movements`      | stock movements, move goods                    |                  | `stock`           |
+| `picking`        | pick lists, pick a list                        | waiting picks    | `stock`           |
+| `packing`        | orders to pack, pack an order                  | packed today     |                   |
+| `dispatch`       | loading dock, hand over to a carrier           | next pickups     | `packing`         |
+| `stocktaking`    | stock counts, count a place, count differences | last count       | `places`, `stock` |
+| `returned-goods` | returned parcels, check a returned item        | returns to check | `stock`           |
+
+Works with entities that don't wait: `task`, `order`, `shipment`, `claim`.
+
+Needs entities that wait too: `stock-item`, `purchase-order`, `storage-place`, `stock-movement`.
+
+Connections that wait for it:
+
+- `warehouse/receiving` tells `purchasing/purchase-orders` about `goods.received`
+- `warehouse/packing` tells `orders/delivery` about `order.packed`
+- `purchase/checkout` tells `warehouse/picking` about `order.placed`
+- `warehouse/returned-goods` tells `orders/refunds` about `return.checked`
+- `warehouse/stock` tells `purchasing/reordering` about `stock.low`
+- `compliance/recalls` tells `warehouse/stock` about `recall.started`
+
+## Fleet
+
+Bring it to the customer with vehicles of your own. The whole area is left out.
+
+| Domain              | Pages                                               | Widgets               | Needs first           |
+| ------------------- | --------------------------------------------------- | --------------------- | --------------------- |
+| `today`             | deliveries today                                    | drivers on the road   |                       |
+| `routes`            | routes, route, plan a route                         | late stops            | `drivers`, `vehicles` |
+| `my-tour`           | my tour, stop, proof of delivery                    | next stop             |                       |
+| `drivers`           | drivers, driver                                     |                       |                       |
+| `vehicles`          | vehicles, vehicle, add a vehicle                    | vehicles off the road |                       |
+| `maintenance`       | maintenance plan, report a defect                   | next inspections      | `vehicles`            |
+| `delivery-areas`    | delivery areas, delivery area, draw a delivery area |                       |                       |
+| `time-windows`      | time windows, edit time windows                     | bookable times        | `delivery-areas`      |
+| `failed-deliveries` | failed deliveries, try again                        | failed today          | `routes`              |
+| `costs`             | cost per delivery                                   | delivery cost trend   |                       |
+
+Works with entities that don't wait: `shipment`, `user`, `shift`, `task`, `metric`.
+
+Needs entities that wait too: `route`, `vehicle`, `delivery-area`.
+
+Connections that wait for it:
+
+- `fleet/my-tour` tells `orders/delivery` about `parcel.delivered`
+- `fleet/my-tour` tells `fleet/failed-deliveries` about `delivery.failed`
+- `orders/delivery` shows "next stop" from `fleet/my-tour`
+
+## Stores
+
+Sell across the counter. The whole area is left out.
+
+| Domain            | Pages                                     | Widgets           | Needs first |
+| ----------------- | ----------------------------------------- | ----------------- | ----------- |
+| `today`           | store today                               | store sales       |             |
+| `directory`       | stores, store, edit a store               | store status      |             |
+| `counter`         | counter, take a payment, receipt          | last receipts     | `tills`     |
+| `tills`           | tills, till, close the till               | cash difference   | `directory` |
+| `pickup-desk`     | orders to pick up, hand over an order     | waiting pickups   |             |
+| `counter-returns` | returns at the counter, take back an item |                   | `tills`     |
+| `store-stock`     | stock in this store, ask another store    | stock in stores   | `directory` |
+| `appointments`    | store appointments, store appointment     | next appointments |             |
+| `price-tags`      | price tags, print price tags              |                   |             |
+| `comparison`      | stores compared                           | best stores       | `directory` |
+
+Works with entities that don't wait: `store`, `order`, `payment`, `listing`, `claim`, `booking`, `metric`.
+
+Needs entities that wait too: `till`, `stock-item`.
+
+Connections that wait for it:
+
+- `stores/tills` tells `finance/ledger` about `till.closed`
+- `listing/availability` shows "stock in stores" from `stores/store-stock`
+
+## Purchasing
+
+Buy what gets sold. The whole area is left out.
+
+| Domain             | Pages                                                 | Widgets                  | Needs first       |
+| ------------------ | ----------------------------------------------------- | ------------------------ | ----------------- |
+| `today`            | purchasing today                                      | open purchase orders     |                   |
+| `suppliers`        | suppliers, supplier, add a supplier                   | supplier card            |                   |
+| `supplier-prices`  | supplier prices, compare suppliers                    | price changes            | `suppliers`       |
+| `purchase-orders`  | purchase orders, purchase order, order goods          | late deliveries          | `suppliers`       |
+| `reordering`       | what to reorder, reorder rules                        | reorder suggestions      | `purchase-orders` |
+| `approvals`        | purchases to approve, approve a purchase              | purchases to approve     | `purchase-orders` |
+| `supplier-bills`   | supplier bills, check a supplier bill                 | bills to check           | `purchase-orders` |
+| `complaints`       | complaints to suppliers, complaint, file a complaint  |                          | `suppliers`       |
+| `agreements`       | supply agreements, supply agreement, add an agreement | agreements that end soon | `suppliers`       |
+| `supplier-quality` | supplier quality                                      | supplier score           | `suppliers`       |
+
+Works with entities that don't wait: `task`, `invoice`, `case`, `document`, `metric`.
+
+Needs entities that wait too: `purchase-order`, `supplier`, `supplier-price`, `stock-item`.
+
+Connections that wait for it:
+
+- `warehouse/receiving` tells `purchasing/purchase-orders` about `goods.received`
+- `warehouse/stock` tells `purchasing/reordering` about `stock.low`
+- `purchasing/approvals` tells `purchasing/purchase-orders` about `purchase.approved`
+- `purchasing/supplier-bills` tells `finance/payables` about `bill.checked`
+- `finance/budgets` tells `purchasing/approvals` about `budget.exceeded`
+
+## Product-data
+
+Say the right thing about every product. The whole area is left out.
+
+| Domain            | Pages                                        | Widgets                  | Needs first |
+| ----------------- | -------------------------------------------- | ------------------------ | ----------- |
+| `today`           | product data today                           | completeness of products |             |
+| `items`           | items, item, edit an item                    | recently changed items   |             |
+| `missing-details` | missing details, fill in details             | missing details          | `items`     |
+| `translations`    | items to translate, translate an item        | translation progress     | `items`     |
+| `pictures`        | item pictures, assign pictures               | items without pictures   | `items`     |
+| `item-groups`     | item groups, item group, build an item group |                          | `items`     |
+| `related-items`   | related items, relate items                  |                          | `items`     |
+| `approvals`       | items to approve, approve an item            | items to approve         | `items`     |
+| `duplicates`      | possible duplicates, merge items             |                          | `items`     |
+| `outlets`         | where items appear, outlet rules             | outlet errors            | `items`     |
+
+Works with entities that don't wait: `item`, `task`, `media-asset`, `source-connection`.
+
+Connections that wait for it:
+
+- `product-data/approvals` tells `selling/inventory` about `item.approved`
+
+## Customers
+
+Know customers and look after them. The whole area is left out.
+
+| Domain         | Pages                                   | Widgets             | Needs first |
+| -------------- | --------------------------------------- | ------------------- | ----------- |
+| `today`        | customers today                         | new customers       |             |
+| `timelines`    | customers, customer timeline            | customer summary    |             |
+| `segments`     | segments, segment, build a segment      | segment size        |             |
+| `follow-ups`   | follow-ups, plan a follow-up            | follow-ups due      | `timelines` |
+| `calls`        | call list, log a call                   |                     | `timelines` |
+| `win-back`     | customers at risk, win a customer back  | customers at risk   | `segments`  |
+| `key-accounts` | key accounts, key account, account plan | key account health  |             |
+| `goodwill`     | goodwill, offer goodwill                | goodwill this month | `timelines` |
+| `portfolios`   | my customers, hand over customers       |                     | `timelines` |
+| `letters`      | letters, letter, write a letter         |                     | `timelines` |
+
+Works with entities that don't wait: `user`, `task`, `order`, `conversation`, `segment`, `promotion`, `company`, `document`.
+
+Connections that wait for it:
+
+- `customers/goodwill` tells `communication/inbox` about `goodwill.offered`
+- `customers/timelines` starts `message.start` in `communication/messages`
+
+## Finance
+
+Know what is owed, paid and left. The whole area is left out.
+
+| Domain          | Pages                               | Widgets            | Needs first   |
+| --------------- | ----------------------------------- | ------------------ | ------------- |
+| `today`         | finance today                       | cash position      |               |
+| `ledger`        | ledger, ledger entry, book an entry | latest entries     | `accounts`    |
+| `accounts`      | ledger accounts, ledger account     | account balance    |               |
+| `bank-matching` | bank transactions, match a payment  | unmatched payments | `ledger`      |
+| `receivables`   | open invoices, open invoice         | overdue invoices   |               |
+| `reminders`     | payment reminders, send reminders   | reminders to send  | `receivables` |
+| `payables`      | bills to pay, pay bills             | bills due          | `ledger`      |
+| `month-end`     | closing checklist, close the month  | closing progress   | `ledger`      |
+| `tax-returns`   | tax returns, tax return             | next tax return    | `ledger`      |
+| `budgets`       | budgets, budget, plan a budget      | budget used        |               |
+
+Works with entities that don't wait: `invoice`, `task`, `document`, `metric`.
+
+Needs entities that wait too: `ledger-entry`, `bank-transaction`, `ledger-account`, `supplier`, `budget`.
+
+Connections that wait for it:
+
+- `purchasing/supplier-bills` tells `finance/payables` about `bill.checked`
+- `stores/tills` tells `finance/ledger` about `till.closed`
+- `finance/budgets` tells `purchasing/approvals` about `budget.exceeded`
+- `saleroom/settlement` tells `finance/receivables` about `sale.settled`
+
+## Business
+
+Buy for a company. The whole area is left out.
+
+| Domain          | Pages                                                     | Widgets              | Needs first    |
+| --------------- | --------------------------------------------------------- | -------------------- | -------------- |
+| `today`         | company purchasing                                        | company spending     |                |
+| `requisitions`  | purchase requests, purchase request, ask to buy something | my purchase requests | `cost-centers` |
+| `approvals`     | requests to approve, approval rules                       | requests to approve  | `requisitions` |
+| `team-budgets`  | team budgets, team budget, set a team budget              | budget left          | `cost-centers` |
+| `order-lists`   | order lists, order list, edit an order list               | reorder in one step  |                |
+| `quick-order`   | quick order                                               | quick order          |                |
+| `agreed-prices` | agreed prices                                             | your price           |                |
+| `cost-centers`  | cost centers, edit a cost center                          |                      |                |
+| `spending`      | spending report                                           | spending by team     | `cost-centers` |
+
+Works with entities that don't wait: `company`, `order`, `listing`, `collection`, `price`, `metric`.
+
+Needs entities that wait too: `requisition`, `budget`.
+
+Connections that wait for it:
+
+- `business/approvals` tells `business/requisitions` about `requisition.approved`
+- `business/order-lists` starts `bag.add` in `purchase/bag`
+- `business/quick-order` starts `bag.add` in `purchase/bag`
+- `listing/details` starts `requisition.start` in `business/requisitions`
+- `listing/pricing` shows "your price" from `business/agreed-prices`
+- `product/requests` starts `requisition.start` in `business/requisitions`
+
+## Compliance
+
+Keep the rules, and be able to prove it. The whole area is left out.
+
+| Domain             | Pages                                                 | Widgets              | Needs first |
+| ------------------ | ----------------------------------------------------- | -------------------- | ----------- |
+| `today`            | compliance today                                      | open duties          |             |
+| `recalls`          | recalls, recall, start a recall                       | recall notice        |             |
+| `privacy-requests` | privacy requests, privacy request                     | privacy requests due |             |
+| `records`          | records, record, keep a record                        |                      |             |
+| `retention`        | retention rules, edit a retention rule                | records to delete    | `records`   |
+| `product-safety`   | safety checks, check an item                          | missing certificates | `records`   |
+| `name-checks`      | name checks, name check                               | hits to check        |             |
+| `data-incidents`   | data incidents, data incident, report a data incident |                      |             |
+| `policies`         | policies, policy, confirm a policy                    | policies to confirm  |             |
+| `audits`           | audits, audit, prepare an audit                       | next audit           | `records`   |
+
+Works with entities that don't wait: `task`, `item`, `case`, `user`, `document`.
+
+Needs entities that wait too: `recall`.
+
+Connections that wait for it:
+
+- `compliance/recalls` tells `communication/inbox` about `recall.started`
+- `compliance/recalls` tells `warehouse/stock` about `recall.started`
+- `compliance/audits` starts `task.start` in `staff/tasks`
+- `listing/details` shows "recall notice" from `compliance/recalls`
+
+## Staff
+
+Plan the work and look after the team. The whole area is left out.
+
+| Domain       | Pages                               | Widgets             | Needs first |
+| ------------ | ----------------------------------- | ------------------- | ----------- |
+| `today`      | my work day                         | my next shift       |             |
+| `shifts`     | shift plan, shift, plan a shift     | open shifts         |             |
+| `swaps`      | shifts to swap, offer a shift       |                     | `shifts`    |
+| `time-clock` | my hours, correct my hours          | clock in            | `shifts`    |
+| `absences`   | absences, absence, ask for time off | days off left       |             |
+| `training`   | courses, course                     | training due        |             |
+| `tasks`      | my tasks, task, hand out a task     | my tasks            |             |
+| `handbook`   | handbook, handbook page             |                     |             |
+| `colleagues` | colleagues, colleague               | who is here         | `shifts`    |
+| `first-days` | first days, first days plan         | first days progress | `tasks`     |
+
+Works with entities that don't wait: `shift`, `task`, `user`, `document`.
+
+Needs entities that wait too: `time-entry`, `absence`, `training`.
+
+Connections that wait for it:
+
+- `staff/tasks` tells `communication/inbox` about `task.assigned`
+- `staff/swaps` tells `communication/inbox` about `shift.offered`
+- `compliance/audits` starts `task.start` in `staff/tasks`
+- `account/profile` shows "my next shift" from `staff/today`
+
+## Repairs
+
+Fix it, grade it and sell it again. The whole area is left out.
+
+| Domain         | Pages                                     | Widgets              | Needs first |
+| -------------- | ----------------------------------------- | -------------------- | ----------- |
+| `today`        | workshop today                            | workshop load        |             |
+| `intake`       | items taken in, take in an item           | waiting items        |             |
+| `grading`      | items to grade, grade an item             | grades this month    | `intake`    |
+| `jobs`         | repairs, repair, work on a repair         | repair status        |             |
+| `estimates`    | repair estimates, estimate a repair       | estimates to approve | `jobs`      |
+| `spare-parts`  | spare parts, order a spare part           | missing parts        | `jobs`      |
+| `final-checks` | items to check, final check               |                      | `jobs`      |
+| `resale`       | ready to sell, put it up for sale         | resale value         | `grading`   |
+| `trade-in`     | trade in an item, my trade-ins            | trade-in value       |             |
+| `recycling`    | items to recycle, hand over for recycling |                      | `grading`   |
+
+Works with entities that don't wait: `task`, `listing`, `quote`.
+
+Needs entities that wait too: `repair`, `stock-item`.
+
+Connections that wait for it:
+
+- `repairs/jobs` tells `communication/inbox` about `repair.finished`
+- `listing/details` starts `trade-in.start` in `repairs/trade-in`
+
+## Saleroom
+
+Run auctions in a room and online. The whole area is left out.
+
+| Domain          | Pages                                            | Widgets                | Needs first             |
+| --------------- | ------------------------------------------------ | ---------------------- | ----------------------- |
+| `today`         | saleroom today                                   | next sale              |                         |
+| `sales`         | auction sales, auction sale, plan a sale         | sale countdown         |                         |
+| `consignments`  | consignments, consignment, take in a consignment | consignments to answer |                         |
+| `lots`          | lots, lot, describe a lot                        | lots without pictures  | `sales`, `consignments` |
+| `catalogs`      | sale catalogs, sale catalog                      | catalog preview        | `sales`                 |
+| `bidders`       | bidders, bidder, register to bid                 | bidders to approve     |                         |
+| `live`          | live saleroom, auctioneer desk                   | live sale              | `lots`, `bidders`       |
+| `absentee-bids` | absentee bids, leave a bid                       |                        | `lots`, `bidders`       |
+| `settlement`    | sale results, settle a lot                       | sale total             | `lots`                  |
+| `unsold`        | unsold lots, offer after the sale                |                        | `lots`                  |
+
+Works with entities that don't wait: `user`, `listing`, `bid`, `invoice`, `offer`.
+
+Needs entities that wait too: `auction-sale`, `lot`, `consignment`, `bidder`.
+
+Connections that wait for it:
+
+- `saleroom/live` tells `saleroom/settlement` about `lot.sold`
+- `saleroom/settlement` tells `finance/receivables` about `sale.settled`
+- `selling/onboarding` starts `consignment.start` in `saleroom/consignments`
+- `purchase/auctions` starts `absentee-bid.start` in `saleroom/absentee-bids`
+- `purchase/auctions` shows "live sale" from `saleroom/live`
 
 ## Parts of domains that exist
 
