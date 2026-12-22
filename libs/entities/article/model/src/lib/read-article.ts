@@ -5,7 +5,6 @@ import type {
   ArticleText,
   ArticleTranslation,
 } from './article';
-import { cleanBlocks } from '@marketplace/core/editor/util';
 import {
   ARTICLE_KIND_OPTIONS,
   ARTICLE_STAGE_OPTIONS,
@@ -21,6 +20,7 @@ import {
   picture,
   text,
 } from './readers';
+import { cleanBlocks } from '@marketplace/core/editor/util';
 
 const readArticleText = object<ArticleText>(
   {

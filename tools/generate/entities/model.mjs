@@ -11,7 +11,6 @@ import {
   nestedOptionsName,
   optionsName,
   quote,
-  shapesIn,
   typeImports,
   typeOf,
   withNames,
@@ -224,14 +223,13 @@ const readerName = (type) => `read${type}`;
 function readerOf(entity, field, owner) {
   if (field.kind === 'choice')
     return `oneOf(${owner === entity.typeName ? optionsName(entity, field) : nestedOptionsName(owner, field)})`;
-  if (field.kind === 'shape') {
+  if (field.kind === 'format') {
     // Several of them read as none when they are missing, which isn't the same.
     return field.many ? `(value) => (Array.isArray(value) ? ${field.read}(value) : undefined)` : field.read;
   }
   if (field.kind === 'list') return 'listOf(text)';
   if (field.kind === 'pictures') return 'listOf(picture)';
   if (field.kind === 'object') return readerName(field.type);
-  if (field.kind === 'format') return field.read;
   if (field.kind === 'items') return `listOf(${readerName(field.type)})`;
   return READER[field.kind];
 }
@@ -287,15 +285,12 @@ export function read${typeName}(value: unknown): ${typeName} | undefined {
   );
   const constants = [...code.matchAll(/oneOf\((\w+)\)/g)].map(([, one]) => one);
   return `import type { ${[typeName, ...nested.map(({ type }) => type)].sort().join(', ')} } from './${name}';
-${shapesIn(fields)
-  .map(({ read, from }) => importLine([read], from))
-  .filter((line, at, all) => all.indexOf(line) === at)
-  .join('\n')}
 ${importLine(constants, `./${name}-options`)}
 ${importLine(readers, './readers')}
 ${everyField(fields)
   .filter(({ kind }) => kind === 'format')
   .map(({ read, from }) => importLine([read], from))
+  .filter((line, at, lines) => lines.indexOf(line) === at)
   .join('\n')}
 
 ${code}`;
@@ -423,7 +418,7 @@ function selectFile(entity) {
         .map((own) => `...${it}.${one}.map((one) => one.${own.name})`)
         .join(', ');
     if (field?.kind === 'list') return `...${it}.${one}`;
-    if (field?.kind === 'shape') return `${field.words}(${it}.${one})`;
+    if (field?.kind === 'format') return `${field.words}(${it}.${one})`;
     return `${it}.${one}`;
   };
   const values =
@@ -435,7 +430,7 @@ import { askedFilters, searchWithin } from '@marketplace/core/search/util';
 import type { ${typeName} } from './${name}';
 ${search
   .map((one) => all.find((other) => other.name === one))
-  .filter((field) => field?.kind === 'shape')
+  .filter((field) => field?.kind === 'format')
   .map(({ words, from }) => importLine([words], from))
   .join('\n')}
 
@@ -496,8 +491,6 @@ export function sampleJson(entity, changes = {}) {
         return { color: 'Red' };
       case 'coordinates':
         return { latitude: 40, longitude: -30 };
-      case 'shape':
-        return field.json;
       case 'object':
         return record(field.fields);
       case 'format':

@@ -15,12 +15,12 @@
  *                 list (of texts), reference, picture, pictures, attributes, coordinates,
  *                 object (one nested thing), items (several) or
  *                 format (a type written by hand in another library)
- *                 shape (something another library describes, such as the blocks of an article)
  *   optional      may be missing
  *   system        set by whoever answers, so it isn't part of a draft
  *   options       of a choice: [{ value, label, tone }]
  *   entity        of a reference: which one. `nameField` is the property that holds its name
  *   type, from, read, sample   of a format: its interface, the library with it and its reader, and one
+ *   many, words   of a format: there are several, and what gives the words in it for a search
  *   type, fields  of an object or items: the name of its interface, and its own fields
  *   examples, range, days   believable values. `days` are from now, `range` includes both ends
  */
@@ -35,6 +35,7 @@ import {
   COUNTRIES,
   date,
   flag,
+  format,
   future,
   items,
   list,
@@ -50,7 +51,6 @@ import {
   pictures,
   rating,
   reference,
-  shape,
   status,
   system,
   text,
@@ -656,7 +656,7 @@ const DESCRIPTIONS = {
         }),
       ]),
       // Blocks instead of sections, for those that somebody wrote in the editor.
-      shape('body', 'Content', { ...BLOCKS, ...optional }),
+      format('body', 'Content', { ...BLOCKS, ...optional }),
       picture('cover', 'Cover picture', optional),
       text('topic', 'Topic', {
         examples: ['Buying', 'Selling', 'Safety', 'Events'],

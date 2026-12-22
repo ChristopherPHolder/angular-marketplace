@@ -44,10 +44,7 @@ function create(n: number): FormAnswer {
       n % 4 === 3
         ? undefined
         : pick(['Ada Field', 'Milo Brandt', 'Noor Vale'], n),
-    values: {
-      how: n % 11,
-      why: pick(['Quick and friendly', 'The parcel was late'], n),
-    },
+    values: { how: 7, why: 'Quick and friendly' },
     place: pick(['page', 'email', 'store'] as const, n),
     seconds: between(20, 400, n),
     note: n % 4 === 3 ? undefined : pick(['Called back, all good.'], n),

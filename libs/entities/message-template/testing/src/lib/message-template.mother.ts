@@ -46,18 +46,13 @@ function create(n: number): MessageTemplate {
     subject: pick(['Thank you, {firstName}', 'Your parcel is on its way'], n),
     preview: n % 4 === 3 ? undefined : pick(['We are packing it now.'], n),
     blocks: [
-      {
-        id: 'b1',
-        kind: 'heading' as const,
-        title: pick(['Before you start', 'What we found'], n),
-        level: 2 as const,
-      },
+      { id: 'b1', kind: 'heading', title: 'Before you start', level: 2 },
       {
         id: 'b2',
-        kind: 'notice' as const,
-        tone: 'info' as const,
+        kind: 'notice',
+        tone: 'info',
         title: '',
-        text: pick(['Take your time.', 'Ask us anything.'], n),
+        text: 'Take your time.',
       },
     ],
     look: {

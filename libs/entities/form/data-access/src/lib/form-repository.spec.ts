@@ -16,7 +16,10 @@ const form: Form = {
   status: 'draft',
   name: 'Ask for a visit',
   kind: 'form',
-  questions: [{ name: 'why', label: 'Why?', type: 'long-text' }],
+  questions: [
+    { name: 'how', label: 'How was it?', type: 'scale', min: 0, max: 10 },
+    { name: 'why', label: 'Why?', type: 'long-text' },
+  ],
   button: 'Send',
   thanks: 'Thank you! We read every answer.',
   language: 'en',

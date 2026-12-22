@@ -48,8 +48,6 @@ export function typeOf(field, owner) {
       return 'Coordinates';
     case 'object':
     case 'format':
-      return field.type;
-    case 'shape':
       return field.many ? `readonly ${field.type}[]` : field.type;
     case 'items':
       return `readonly ${field.type}[]`;
@@ -80,10 +78,6 @@ export const withNames = (fields) =>
 export const everyField = (fields) =>
   fields.flatMap((field) => [field, ...everyField(field.fields ?? [])]);
 
-/** What has a type and a reader in another library, see `shape()`. */
-export const shapesIn = (fields) =>
-  everyField(fields).filter(({ kind }) => kind === 'shape');
-
 const TYPE_SOURCES = {
   Money: '@marketplace/toolkit/money',
   Picture: '@marketplace/core/media/util',
@@ -99,7 +93,7 @@ export function typeImports(fields) {
     ),
   );
   const own = everyField(fields)
-    .filter(({ kind }) => kind === 'format' || kind === 'shape')
+    .filter(({ kind }) => kind === 'format')
     .map(({ type, from }) => [type, from]);
   return Object.entries({ ...TYPE_SOURCES, ...Object.fromEntries(own) })
     .filter(([type]) => used.has(type))

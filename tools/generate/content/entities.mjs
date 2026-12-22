@@ -3,6 +3,7 @@ import {
   choice,
   date,
   flag,
+  format,
   items,
   list,
   long,
@@ -14,7 +15,6 @@ import {
   percentage,
   picture,
   reference,
-  shape,
   status,
   system,
   text,
@@ -29,29 +29,26 @@ export const BLOCKS = {
   from: '@marketplace/core/editor/util',
   read: 'cleanBlocks',
   words: 'wordsOfBlocks',
-  sample: `[
-    { id: 'b1', kind: 'heading' as const, title: pick(['Before you start', 'What we found'], n), level: 2 as const },
-    { id: 'b2', kind: 'notice' as const, tone: 'info' as const, title: '', text: pick(['Take your time.', 'Ask us anything.'], n) },
-  ]`,
-  json: [{ id: 'b1', kind: 'heading', title: 'Before you start', level: 2 }],
+  sample: [
+    { id: 'b1', kind: 'heading', title: 'Before you start', level: 2 },
+    { id: 'b2', kind: 'notice', tone: 'info', title: '', text: 'Take your time.' },
+  ],
 };
 const QUESTIONS = {
   type: 'FormQuestion',
   many: true,
   from: '@marketplace/core/forms/util',
   read: 'cleanQuestions',
-  sample: `[
-    { name: 'how', label: pick(['How was it?', 'How did you find us?'], n), type: 'scale' as const, min: 0, max: 10 },
-    { name: 'why', label: 'Why?', type: 'long-text' as const },
-  ]`,
-  json: [{ name: 'why', label: 'Why?', type: 'long-text' }],
+  sample: [
+    { name: 'how', label: 'How was it?', type: 'scale', min: 0, max: 10 },
+    { name: 'why', label: 'Why?', type: 'long-text' },
+  ],
 };
 const ANSWERS = {
   type: 'FormValues',
   from: '@marketplace/core/forms/util',
   read: 'cleanAnswers',
-  sample: `{ how: n % 11, why: pick(['Quick and friendly', 'The parcel was late'], n) }`,
-  json: { how: 7 },
+  sample: { how: 7, why: 'Quick and friendly' },
 };
 
 export const CONTENT_ENTITIES = {
@@ -91,7 +88,7 @@ export const CONTENT_ENTITIES = {
         ],
       }),
       picture('picture', 'Picture', optional),
-      shape('body', 'Text', BLOCKS),
+      format('body', 'Text', BLOCKS),
       text('topic', 'Topic', { examples: ['Buying', 'Care', 'Company'] }),
       list('tags', 'Tags', {
         examples: ['winter', 'beginners', 'delivery', 'stores'],
@@ -116,7 +113,7 @@ export const CONTENT_ENTITIES = {
             examples: ['Ten minutes that save you a cold morning.'],
           }),
           picture('picture', 'Picture', optional),
-          shape('body', 'Text', BLOCKS),
+          format('body', 'Text', BLOCKS),
         ],
         optional,
       ),
@@ -131,7 +128,7 @@ export const CONTENT_ENTITIES = {
             'Diez minutos bien usados.',
           ],
         }),
-        shape('body', 'Text', BLOCKS),
+        format('body', 'Text', BLOCKS),
         text('basedOn', 'Made from', { examples: ['1f3a'] }),
         flag('checked', 'Checked'),
       ]),
@@ -214,7 +211,7 @@ export const CONTENT_ENTITIES = {
         ...optional,
         examples: ['We are packing it now.'],
       }),
-      shape('blocks', 'Content', BLOCKS),
+      format('blocks', 'Content', BLOCKS),
       object('look', 'Look', 'MessageLook', [
         number('width', 'Width', { range: [480, 680], unit: 'pixel' }),
         text('background', 'Background', { examples: ['#f3f1ec'] }),
@@ -267,7 +264,7 @@ export const CONTENT_ENTITIES = {
         ...optional,
         examples: ['It takes two minutes.', 'We answer within a day.'],
       }),
-      shape('questions', 'Questions', QUESTIONS),
+      format('questions', 'Questions', QUESTIONS),
       text('button', 'Button', { examples: ['Send', 'Send my answers'] }),
       long('thanks', 'After sending', {
         examples: ['Thank you! We read every answer.'],
@@ -303,7 +300,7 @@ export const CONTENT_ENTITIES = {
       reference('formId', 'Form', 'form'),
       text('from', 'From', { examples: ['Ada Field', 'Somebody'] }),
       reference('personId', 'Account', 'user', optional),
-      shape('values', 'Answers', ANSWERS),
+      format('values', 'Answers', ANSWERS),
       choice('place', 'Where', {
         page: 'On a page',
         email: 'From an email',

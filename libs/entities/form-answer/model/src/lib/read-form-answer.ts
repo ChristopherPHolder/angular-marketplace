@@ -1,10 +1,10 @@
 import type { FormAnswer } from './form-answer';
-import { cleanAnswers } from '@marketplace/core/forms/util';
 import {
   FORM_ANSWER_PLACE_OPTIONS,
   FORM_ANSWER_STATUSES,
 } from './form-answer-options';
 import { moment, number, object, oneOf, text } from './readers';
+import { cleanAnswers } from '@marketplace/core/forms/util';
 
 const read = object<FormAnswer>(
   {

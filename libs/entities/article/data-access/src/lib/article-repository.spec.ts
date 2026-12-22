@@ -18,7 +18,16 @@ const article: Article = {
   title: 'What to check before winter',
   slug: 'before-winter',
   summary: 'Ten minutes that save you a lot of trouble.',
-  body: [{ id: 'b1', kind: 'heading', title: 'Before you start', level: 2 }],
+  body: [
+    { id: 'b1', kind: 'heading', title: 'Before you start', level: 2 },
+    {
+      id: 'b2',
+      kind: 'notice',
+      tone: 'info',
+      title: '',
+      text: 'Take your time.',
+    },
+  ],
   topic: 'Buying',
   tags: ['winter'],
   language: 'en',
@@ -32,6 +41,13 @@ const article: Article = {
       summary: 'Zehn Minuten, die sich lohnen.',
       body: [
         { id: 'b1', kind: 'heading', title: 'Before you start', level: 2 },
+        {
+          id: 'b2',
+          kind: 'notice',
+          tone: 'info',
+          title: '',
+          text: 'Take your time.',
+        },
       ],
       basedOn: '1f3a',
       checked: false,

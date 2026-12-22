@@ -1,11 +1,11 @@
 import type { MessageLook, MessageTemplate } from './message-template';
-import { cleanBlocks } from '@marketplace/core/editor/util';
 import {
   MESSAGE_TEMPLATE_CHANNEL_OPTIONS,
   MESSAGE_TEMPLATE_PURPOSE_OPTIONS,
   MESSAGE_TEMPLATE_STATUSES,
 } from './message-template-options';
 import { flag, moment, number, object, oneOf, text } from './readers';
+import { cleanBlocks } from '@marketplace/core/editor/util';
 
 const readMessageLook = object<MessageLook>(
   {

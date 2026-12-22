@@ -16,7 +16,16 @@ const messageTemplate: MessageTemplate = {
   channel: 'email',
   topic: 'order.paid',
   subject: 'Thank you, {firstName}',
-  blocks: [{ id: 'b1', kind: 'heading', title: 'Before you start', level: 2 }],
+  blocks: [
+    { id: 'b1', kind: 'heading', title: 'Before you start', level: 2 },
+    {
+      id: 'b2',
+      kind: 'notice',
+      tone: 'info',
+      title: '',
+      text: 'Take your time.',
+    },
+  ],
   look: {
     width: 480,
     background: '#f3f1ec',

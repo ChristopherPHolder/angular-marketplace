@@ -11,7 +11,7 @@ const formAnswer: FormAnswer = {
   formId: 'demo:1',
   formName: 'Somebody',
   from: 'Ada Field',
-  values: { how: 7 },
+  values: { how: 7, why: 'Quick and friendly' },
   place: 'page',
   seconds: 20,
   sentAt: '2026-03-09T12:00:00Z',

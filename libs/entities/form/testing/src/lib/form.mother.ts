@@ -37,14 +37,8 @@ function create(n: number): Form {
         ? undefined
         : pick(['It takes two minutes.', 'We answer within a day.'], n),
     questions: [
-      {
-        name: 'how',
-        label: pick(['How was it?', 'How did you find us?'], n),
-        type: 'scale' as const,
-        min: 0,
-        max: 10,
-      },
-      { name: 'why', label: 'Why?', type: 'long-text' as const },
+      { name: 'how', label: 'How was it?', type: 'scale', min: 0, max: 10 },
+      { name: 'why', label: 'Why?', type: 'long-text' },
     ],
     button: pick(['Send', 'Send my answers'], n),
     thanks: pick(['Thank you! We read every answer.'], n),

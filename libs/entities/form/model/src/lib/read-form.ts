@@ -1,7 +1,7 @@
 import type { Form } from './form';
-import { cleanQuestions } from '@marketplace/core/forms/util';
 import { FORM_KIND_OPTIONS, FORM_STATUSES } from './form-options';
 import { flag, moment, number, object, oneOf, text } from './readers';
+import { cleanQuestions } from '@marketplace/core/forms/util';
 
 const read = object<Form>(
   {

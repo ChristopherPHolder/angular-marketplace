@@ -1,5 +1,4 @@
 import type { Guide, GuideSection } from './guide';
-import { cleanBlocks } from '@marketplace/core/editor/util';
 import { GUIDE_KIND_OPTIONS, GUIDE_STATUSES } from './guide-options';
 import {
   listOf,
@@ -10,6 +9,7 @@ import {
   picture,
   text,
 } from './readers';
+import { cleanBlocks } from '@marketplace/core/editor/util';
 
 const readGuideSection = object<GuideSection>(
   {

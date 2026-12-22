@@ -16,6 +16,7 @@ export const coordinates = field('coordinates');
 /**
  * Something with a type and a reader of its own, written by hand in a library:
  * `{ type: 'HallPlan', from: '@marketplace/toolkit/hall-plan', read: 'readHallPlan', sample }`.
+ * With `many` there are several of them, and `words` names what makes text of them for a search.
  */
 export const format = field('format');
 const options = (all) =>
@@ -45,17 +46,6 @@ export const object = (name, label, type, fields, more) => ({
   kind: 'object',
   type,
   fields,
-  ...more,
-});
-/**
- * Something with a type and a reader of its own in another library, such as the blocks of
- * an article: `{ type, from, read, sample, words?, many? }`. `sample` is code for tests.
- */
-export const shape = (name, label, about, more) => ({
-  name,
-  label,
-  kind: 'shape',
-  ...about,
   ...more,
 });
 export const items = (name, label, type, fields, more) => ({
