@@ -16,6 +16,9 @@ const STANDARD = new RegExp(
   String.raw`(?<![.\w])(?:heading|text)\(\s*(${STRING})`,
   'g',
 );
+/** `heading="Bag"`: components of ours translate what they get this way. */
+const PASSED_ON =
+  /(?<![[\w.-])(?:heading|intro|message|submitLabel|busyLabel)="([^"{}]+)"/g;
 
 /**
  * The English texts in some files of ours, each with the first file it is in.
@@ -76,6 +79,9 @@ export function textsIn(source: string): readonly string[] {
       .map(([, text]) => valueOf(text))
       // Such as the name of a field or an icon.
       .filter((text) => !/^[a-z\d_-][\w-]*$/.test(text)),
+    ...[...code.matchAll(PASSED_ON)].map(([, text]) =>
+      text.replaceAll(/\s+/g, ' '),
+    ),
   ];
   return [...new Set(texts)].filter(hasWords);
 }

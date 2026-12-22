@@ -19,6 +19,11 @@ describe(textsIn, () => {
     [`{ name: 'size', label: 'Shoe size', icon: 'ruler' }`, ['Shoe size']],
     [`heading('Its class'), text('More', 'Title')`, ['Its class', 'More']],
     [`text('made-of', 'Field'), text('', 'Name')`, []],
+    [
+      `<core-page-heading heading="Your bag" intro="Still\n  there" />`,
+      ['Your bag', 'Still there'],
+    ],
+    [`<ds-card [heading]="title()" />`, []],
     [`{ title: 'home' }`, []],
     [`// 'Not this' | text`, []],
     [`{ title: answers.text('title') }`, []],
