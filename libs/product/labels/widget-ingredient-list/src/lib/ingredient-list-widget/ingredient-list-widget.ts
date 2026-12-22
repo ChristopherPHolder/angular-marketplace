@@ -1,29 +1,29 @@
-import { NgTemplateOutlet } from "@angular/common";
-import { Component, computed, inject } from "@angular/core";
-import { TextPipe } from "@marketplace/core/localization/ui";
-import { Texts } from "@marketplace/core/localization/util";
-import { injectWidget } from "@marketplace/core/widgets/util";
-import { Alert } from "@marketplace/design-system/alert";
-import { Chip, ChipGroup } from "@marketplace/design-system/chip";
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, inject } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Texts } from '@marketplace/core/localization/util';
+import { injectWidget } from '@marketplace/core/widgets/util';
+import { Alert } from '@marketplace/design-system/alert';
+import { Chip, ChipGroup } from '@marketplace/design-system/chip';
 import {
   injectListing,
   readWords,
   rememberedHere,
-} from "@marketplace/product/basics/data-access";
-import { Frame } from "@marketplace/product/basics/ui";
-import { INGREDIENT_LIST } from "../ingredient-list-options";
-import { Piece, avoidedIn, piecesOf } from "../what-is-in-it";
+} from '@marketplace/product/basics/data-access';
+import { Frame } from '@marketplace/product/basics/ui';
+import { INGREDIENT_LIST } from '../ingredient-list-options';
+import { Piece, avoidedIn, piecesOf } from '../what-is-in-it';
 
 /**
  * Everything in it, with what some people avoid in bold. Somebody can say what
  * they avoid. It stays in their browser and counts for everything they look at.
  */
 @Component({
-  selector: "product-ingredient-list-widget",
+  selector: 'product-ingredient-list-widget',
   imports: [Alert, Chip, ChipGroup, Frame, NgTemplateOutlet, TextPipe],
-  templateUrl: "./ingredient-list-widget.html",
-  styleUrl: "./ingredient-list-widget.scss",
-  host: { "[hidden]": "listing.isHidden()" },
+  templateUrl: './ingredient-list-widget.html',
+  styleUrl: './ingredient-list-widget.scss',
+  host: { '[hidden]': 'listing.isHidden()' },
 })
 export class IngredientListWidget {
   private readonly texts = inject(Texts);
@@ -32,7 +32,7 @@ export class IngredientListWidget {
     this.options.whenEmpty,
     () => this.pieces().length > 0,
   );
-  private readonly avoids = rememberedHere("avoids", readWords);
+  private readonly avoids = rememberedHere('avoids', readWords);
 
   protected readonly pieces = computed(() => this.read(this.options.field));
   protected readonly traces = computed(() => this.read(this.options.traces));
@@ -47,22 +47,22 @@ export class IngredientListWidget {
     const inside = this.wordsFor(mine, this.pieces());
     if (inside) {
       return {
-        tone: "danger" as const,
-        text: this.texts.text("Contains {names}", { names: inside }),
+        tone: 'danger' as const,
+        text: this.texts.text('Contains {names}', { names: inside }),
       };
     }
     const traces = this.wordsFor(mine, this.traces());
     if (traces) {
       return {
-        tone: "warning" as const,
-        text: this.texts.text("May contain traces of {names}", {
+        tone: 'warning' as const,
+        text: this.texts.text('May contain traces of {names}', {
           names: traces,
         }),
       };
     }
     return {
-      tone: "success" as const,
-      text: this.texts.text("The seller names nothing you avoid"),
+      tone: 'success' as const,
+      text: this.texts.text('The seller names nothing you avoid'),
     };
   });
 
@@ -72,7 +72,7 @@ export class IngredientListWidget {
   }
 
   private read(field: string): readonly Piece[] {
-    const text = this.listing.texts(field).join(", ");
+    const text = this.listing.texts(field).join(', ');
     return text ? piecesOf(text, this.options.avoided) : [];
   }
 
@@ -80,6 +80,6 @@ export class IngredientListWidget {
     return avoidedIn(pieces)
       .filter((name) => mine.includes(name))
       .map((name) => this.texts.text(name))
-      .join(", ");
+      .join(', ');
   }
 }

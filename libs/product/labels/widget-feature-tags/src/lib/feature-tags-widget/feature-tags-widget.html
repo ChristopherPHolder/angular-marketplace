@@ -1,37 +1,40 @@
 <product-frame [of]="listing" [heading]="options.title">
   <ng-template>
     @for (group of groups(); track group.name) {
-    <section>
-      @if (groups().length > 1) {
-      <h3>{{ group.name || 'More' | text }}</h3>
-      }
-      <ul>
-        @for (feature of group.features; track feature.name) {
-        <li [class.missing]="!feature.isThere">
-          @if (feature.means) {
-          <button
-            type="button"
-            [attr.aria-expanded]="explained() === feature"
-            (click)="toggle(feature.name)"
-          >
-            {{ feature.name | text }}
-            <ds-icon name="info" />
-          </button>
-          } @else {
-          <span>{{ feature.name | text }}</span>
-          } @if (!feature.isThere) {
-          <small>{{ 'Not here' | text }}</small>
-          }
-        </li>
+      <section>
+        @if (groups().length > 1) {
+          <h3>{{ group.name || 'More' | text }}</h3>
         }
-      </ul>
-      @if (explained(); as feature) { @if (feature.group === group.name) {
-      <p>
-        <strong>{{ feature.name | text }}</strong>
-        {{ feature.means | text }}
-      </p>
-      } }
-    </section>
+        <ul>
+          @for (feature of group.features; track feature.name) {
+            <li [class.missing]="!feature.isThere">
+              @if (feature.means) {
+                <button
+                  type="button"
+                  [attr.aria-expanded]="explained() === feature"
+                  (click)="toggle(feature.name)"
+                >
+                  {{ feature.name | text }}
+                  <ds-icon name="info" />
+                </button>
+              } @else {
+                <span>{{ feature.name | text }}</span>
+              }
+              @if (!feature.isThere) {
+                <small>{{ 'Not here' | text }}</small>
+              }
+            </li>
+          }
+        </ul>
+        @if (explained(); as feature) {
+          @if (feature.group === group.name) {
+            <p>
+              <strong>{{ feature.name | text }}</strong>
+              {{ feature.means | text }}
+            </p>
+          }
+        }
+      </section>
     }
   </ng-template>
 </product-frame>

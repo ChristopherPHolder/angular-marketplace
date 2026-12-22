@@ -1,13 +1,13 @@
-import { Component, computed } from "@angular/core";
-import { Field } from "@marketplace/core/catalog/ui";
-import { AttributeDefinition } from "@marketplace/core/configuration/util";
-import { TextPipe } from "@marketplace/core/localization/ui";
-import { injectWidget } from "@marketplace/core/widgets/util";
-import { Icon } from "@marketplace/design-system/icon";
-import { injectListing } from "@marketplace/product/basics/data-access";
-import { Frame } from "@marketplace/product/basics/ui";
-import { SUITED_FOR } from "../suited-for-options";
-import { keepsRule } from "../suits";
+import { Component, computed } from '@angular/core';
+import { Field } from '@marketplace/core/catalog/ui';
+import { AttributeDefinition } from '@marketplace/core/configuration/util';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { injectWidget } from '@marketplace/core/widgets/util';
+import { Icon } from '@marketplace/design-system/icon';
+import { injectListing } from '@marketplace/product/basics/data-access';
+import { Frame } from '@marketplace/product/basics/ui';
+import { SUITED_FOR } from '../suited-for-options';
+import { keepsRule } from '../suits';
 
 /** What decided: the field, and what the listing says there. */
 interface Reason {
@@ -17,11 +17,11 @@ interface Reason {
 
 /** Who and what it suits, worked out from its facts, each with the reason. */
 @Component({
-  selector: "product-suited-for-widget",
+  selector: 'product-suited-for-widget',
   imports: [Field, Frame, Icon, TextPipe],
-  templateUrl: "./suited-for-widget.html",
-  styleUrl: "./suited-for-widget.scss",
-  host: { "[hidden]": "listing.isHidden()" },
+  templateUrl: './suited-for-widget.html',
+  styleUrl: './suited-for-widget.scss',
+  host: { '[hidden]': 'listing.isHidden()' },
 })
 export class SuitedForWidget {
   protected readonly options = SUITED_FOR.read(injectWidget().options);

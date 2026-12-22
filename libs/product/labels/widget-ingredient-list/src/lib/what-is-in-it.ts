@@ -1,4 +1,4 @@
-import { Avoided } from "./ingredient-list-options";
+import { Avoided } from './ingredient-list-options';
 
 /** A piece of the text, and what people avoid that it stands for. */
 export interface Piece {
@@ -25,10 +25,10 @@ export function piecesOf(
   // The longest first: `peanut butter` before `butter`.
   const words = [...names.keys()]
     .sort((a, b) => b.length - a.length)
-    .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const found = new RegExp(
-    `(?<![\\p{L}\\d])(${words.join("|")})(?=(?:e?s)?(?![\\p{L}\\d]))`,
-    "giu",
+    `(?<![\\p{L}\\d])(${words.join('|')})(?=(?:e?s)?(?![\\p{L}\\d]))`,
+    'giu',
   );
   return text
     .split(found)

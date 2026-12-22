@@ -38,7 +38,7 @@ button {
   cursor: pointer;
 }
 
-button[aria-expanded="true"] {
+button[aria-expanded='true'] {
   border-color: var(--color-primary);
 }
 

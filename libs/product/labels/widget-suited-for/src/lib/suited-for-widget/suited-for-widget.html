@@ -2,23 +2,26 @@
   <ng-template>
     <ul>
       @for (use of uses(); track use.name) {
-      <li [class.good]="use.isGood">
-        <ds-icon
-          [name]="use.isGood ? 'check' : 'close'"
-          [label]="(use.isGood ? 'Yes' : 'No') | text"
-        />
-        <strong>{{ use.name | text }}</strong>
-        @if (use.reasons.length) {
-        <small>
-          @for (reason of use.reasons; track reason.attribute.name) {
-          <span>
-            {{ reason.attribute.label | text }}:
-            <core-field [attribute]="reason.attribute" [value]="reason.value" />
-          </span>
+        <li [class.good]="use.isGood">
+          <ds-icon
+            [name]="use.isGood ? 'check' : 'close'"
+            [label]="(use.isGood ? 'Yes' : 'No') | text"
+          />
+          <strong>{{ use.name | text }}</strong>
+          @if (use.reasons.length) {
+            <small>
+              @for (reason of use.reasons; track reason.attribute.name) {
+                <span>
+                  {{ reason.attribute.label | text }}:
+                  <core-field
+                    [attribute]="reason.attribute"
+                    [value]="reason.value"
+                  />
+                </span>
+              }
+            </small>
           }
-        </small>
-        }
-      </li>
+        </li>
       }
     </ul>
   </ng-template>
