@@ -69,16 +69,16 @@ export class ViewingsStore {
     return moved;
   }
 
-  async create(draft: BookingDraft): Promise<Booking> {
-    const created = await this.repository.create(draft);
+  async book(draft: BookingDraft): Promise<Booking> {
+    const booking = await this.repository.create(draft);
     this.refresh();
-    return created;
+    return booking;
   }
 
   async change(id: string, changes: Partial<BookingDraft>): Promise<Booking> {
-    const changed = await this.repository.change(id, changes);
+    const booking = await this.repository.change(id, changes);
     this.refresh();
-    return changed;
+    return booking;
   }
 
   async remove(ids: Iterable<string>): Promise<void> {

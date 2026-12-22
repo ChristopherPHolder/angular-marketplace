@@ -1,4 +1,4 @@
-import { FormValues } from '@marketplace/core/forms/util';
+import { Answers, FormValues } from '@marketplace/core/forms/util';
 import { BookingDraft } from '@marketplace/entities/booking/model';
 
 /** What the page knows without asking. */
@@ -11,14 +11,15 @@ export interface BookingStart {
 
 /** Turns the answers into something the backend takes. */
 export function bookingDraftFrom(
-  answers: FormValues,
+  values: FormValues,
   from: BookingStart,
 ): BookingDraft {
+  const answers = new Answers(values);
   return {
-    startsAt: dayIn(answers['startsAt']),
-    people: numberIn(answers['people']),
-    place: textIn(answers['place']),
-    note: answers['note'] ? textIn(answers['note']) : undefined,
+    startsAt: answers.day('startsAt'),
+    people: answers.number('people'),
+    place: answers.text('place'),
+    note: answers.has('note') ? answers.text('note') : undefined,
     listingId: from.listingId,
     guestId: from.personId,
     kind: 'viewing',
@@ -26,11 +27,5 @@ export function bookingDraftFrom(
   };
 }
 
-const textIn = (value: unknown) =>
-  typeof value === 'string' ? value.trim() : '';
-const numberIn = (value: unknown) => Number(value) || 0;
-/** Days come without a time. Without a day, it is today. */
-const dayIn = (value: unknown) =>
-  textIn(value) || new Date().toISOString().slice(0, 10);
 const inDays = (days: number) =>
   new Date(Date.now() + days * 86_400_000).toISOString();

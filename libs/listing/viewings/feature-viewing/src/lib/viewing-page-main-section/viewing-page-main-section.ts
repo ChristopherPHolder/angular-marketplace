@@ -15,7 +15,7 @@ import { ViewingsProgress } from '@marketplace/listing/viewings/ui';
         <h2>{{ 'Note' | text }}</h2>
         <p>{{ note }}</p>
       </section>
-    }`,
+    } `,
   styles: `
     :host {
       display: grid;

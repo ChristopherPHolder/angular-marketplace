@@ -1,14 +1,9 @@
-import { FormSchema } from '@marketplace/core/forms/util';
+import { FormStep } from '@marketplace/core/forms/util';
 
-export interface BookAViewingStep {
-  readonly name: string;
-  readonly schema: FormSchema;
-}
-
-/** What “Book a viewing” asks, in the order it asks it. */
-export const STEPS: readonly BookAViewingStep[] = [
+/** What “Book a viewing” asks. */
+export const STEPS: readonly FormStep[] = [
   {
-    name: 'In a few words',
+    name: 'Book a viewing',
     schema: {
       fields: [
         { name: 'startsAt', label: 'Starts', type: 'date', required: true },

@@ -4,51 +4,33 @@
 >
   <ng-template coreSlot="main">
     @if (booking.hasValue()) {
-      @if (booking.value(); as shown) {
-        <listing-viewing-page-header [booking]="shown">
-          <listing-viewings-next-steps
-            [statuses]="steps()"
-            [busy]="busy()"
-            (chosen)="move($event)"
-          />
-          <listing-viewing-page-actions-menu [booking]="shown" />
-        </listing-viewing-page-header>
-        @if (problem()) {
-          <ds-alert tone="danger">{{
-            'That didn’t work. Load the page again, and have another look.'
-              | text
-          }}</ds-alert>
-        }
-        <div class="columns">
-          <div>
-            <listing-viewing-page-main-section [booking]="shown" />
-            <listing-viewing-page-history [booking]="shown" />
-          </div>
-          <aside>
-            <listing-viewing-page-summary [booking]="shown" />
-          </aside>
-        </div>
-        <listing-viewing-page-related-section [items]="others()" />
-      }
-    } @else if (booking.error()) {
-      @if (isGone()) {
-        <ds-empty-state
-          icon="calendar"
-          [heading]="'This isn’t here any more' | text"
-        >
-          <p>
-            {{
-              'It may have been removed, or the address has a mistake in it.'
-                | text
-            }}
-          </p>
-        </ds-empty-state>
-      } @else {
-        <core-error-message
-          message="We couldn’t load this page"
-          (retry)="booking.reload()"
+      @let shown = booking.value();
+      <listing-viewing-page-header [booking]="shown">
+        <listing-viewings-next-steps
+          [statuses]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
         />
+        <core-actions-menu [params]="{ bookingId: shown.id }" />
+      </listing-viewing-page-header>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
       }
+      <div class="columns">
+        <div>
+          <listing-viewing-page-main-section [booking]="shown" />
+          <section>
+            <h2>{{ 'What happened when' | text }}</h2>
+            <core-moments [moments]="moments()" />
+          </section>
+        </div>
+        <aside>
+          <listing-viewing-page-summary [booking]="shown" />
+        </aside>
+      </div>
+      <listing-viewing-page-related-section [items]="others()" />
+    } @else if (booking.error()) {
+      <core-load-failure [error]="booking.error()" (retry)="booking.reload()" />
     } @else {
       <listing-viewing-page-skeleton />
     }

@@ -1,61 +1,63 @@
 import { Component, inject, input, signal } from '@angular/core';
-import { ApiError } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { SchemaForm } from '@marketplace/core/forms/ui';
-import { FormSchema, FormValues } from '@marketplace/core/forms/util';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import { injectFormFlow } from '@marketplace/core/forms/data-access';
+import { FormFlowView, FormSuccess } from '@marketplace/core/forms/ui';
+import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { Seo } from '@marketplace/core/seo/data-access';
+import { MarketLink } from '@marketplace/core/navigation/ui';
+import { describePage } from '@marketplace/core/seo/data-access';
 import { Session } from '@marketplace/core/session/util';
-import { Alert } from '@marketplace/design-system/alert';
+import { Button } from '@marketplace/design-system/button';
 import { ViewingsStore } from '@marketplace/listing/viewings/data-access';
-import { BookAViewingPageSuccess } from '../book-a-viewing-page-success/book-a-viewing-page-success';
 import { STEPS } from '../book-a-viewing-steps';
 import { bookingDraftFrom } from '../booking-draft';
 
-/** Book a viewing: Pick a time that suits you both. */
+/** Pick a time that suits you both. */
 @Component({
   selector: 'listing-book-a-viewing-page',
   imports: [
-    Alert,
-    BookAViewingPageSuccess,
+    Button,
+    FormFlowView,
+    FormSuccess,
+    MarketLink,
+    PageHeading,
     PageLayout,
-    SchemaForm,
     Slot,
     TextPipe,
   ],
-  templateUrl: './book-a-viewing-page.html',
+  template: `<core-page-layout
+    page="listing/viewings/book-a-viewing"
+    [context]="{ listingId: listingId() ?? '' }"
+  >
+    <ng-template coreSlot="main">
+      <core-page-heading
+        heading="Book a viewing"
+        intro="Pick a time that suits you both."
+      />
+      @if (flow.isDone()) {
+        <core-form-success
+          heading="The seller has your request. We tell you once it is confirmed."
+          (again)="flow.startAgain()"
+        >
+          <a
+            dsButton
+            [coreMarketLink]="'listing/viewings/viewing/' + createdId()"
+            >{{ 'Have a look at it' | text }}</a
+          >
+        </core-form-success>
+      } @else {
+        <core-form-flow
+          [flow]="flow"
+          submitLabel="Ask for this time"
+          (sent)="send()"
+        />
+      }
+    </ng-template>
+  </core-page-layout>`,
   styles: `
-    .intro {
-      display: grid;
-      gap: calc(var(--space) * 2);
-      margin-block-end: calc(var(--space) * 6);
-    }
-    h1,
-    .intro p {
-      margin: 0;
-    }
-    h1 {
-      font-family: var(--font-heading);
-      font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.25rem);
-      line-height: 1.15;
-    }
-    .intro p {
-      max-inline-size: 65ch;
-      color: var(--color-text-muted);
-    }
-    .form {
-      display: grid;
-      gap: calc(var(--space) * 5);
+    core-form-flow {
+      display: block;
       max-inline-size: 42rem;
-    }
-    h2 {
-      margin: 0;
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-    }
-    .form > button {
-      justify-self: start;
     }
   `,
 })
@@ -67,49 +69,28 @@ export class BookAViewingPage {
   /** What it is about, from the address: `?listingId=demo:4`. */
   readonly listingId = input<string>();
 
-  protected readonly schema: FormSchema = {
-    fields: STEPS.flatMap(({ schema }) => schema.fields),
-  };
-  protected readonly answers = signal<FormValues>({});
-  protected readonly busy = signal(false);
-  protected readonly isDone = signal(false);
-  protected readonly problem = signal('');
-  protected readonly createdLink = signal('');
+  protected readonly flow = injectFormFlow(
+    'listing/viewings/book-a-viewing',
+    STEPS,
+  );
+  protected readonly createdId = signal('');
 
   constructor() {
-    inject(Seo).describe({
+    describePage(() => ({
       title: 'Book a viewing',
       description: 'Pick a time that suits you both.',
+    }));
+  }
+
+  protected send(): Promise<boolean> {
+    return this.flow.send(async () => {
+      const draft = bookingDraftFrom(this.flow.answers(), {
+        listingId: this.listingId() ?? '',
+        personId: this.session.user()?.id ?? '',
+        currency: this.market.configuration().currency,
+      });
+      const { id } = await this.store.book(draft);
+      this.createdId.set(id);
     });
-  }
-
-  protected startAgain(): void {
-    this.answers.set({});
-    this.isDone.set(false);
-  }
-
-  protected async send(answers: FormValues): Promise<void> {
-    this.busy.set(true);
-    this.problem.set('');
-    this.isDone.set(false);
-    try {
-      const created = await this.store.create(
-        bookingDraftFrom(answers, {
-          listingId: this.listingId() ?? '',
-          personId: this.session.user()?.id ?? '',
-          currency: this.market.configuration().currency,
-        }),
-      );
-      this.createdLink.set(`listing/viewings/viewing/${created.id}`);
-      this.isDone.set(true);
-    } catch (error) {
-      this.problem.set(
-        error instanceof ApiError && error.status === 409
-          ? 'Somebody changed this in the meantime. Load the page again, and have another look.'
-          : 'That didn’t work. Your answers are still here, so try it again.',
-      );
-    } finally {
-      this.busy.set(false);
-    }
   }
 }
