@@ -7,16 +7,3 @@ export const applyingFilters = defineInteraction({
 });
 
 export type ApplyingChoice = (typeof applyingFilters.choices)[number];
-
-/**
- * On a phone the filters cover the results, so nobody would see that something
- * changed. A button with the number of results tells them.
- */
-export function choiceFor(
-  screen: 'phone' | 'desktop',
-  choice: ApplyingChoice,
-): ApplyingChoice {
-  return screen === 'phone' && choice === 'at-once'
-    ? 'with-a-result-count'
-    : choice;
-}

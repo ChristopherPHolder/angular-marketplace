@@ -4,7 +4,7 @@
   "sourceRoot": "libs/interactions/applying-filters/src",
   "prefix": "interaction",
   "projectType": "library",
-  "tags": ["layer:core", "type:util"],
+  "tags": ["layer:core", "type:ui"],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",
