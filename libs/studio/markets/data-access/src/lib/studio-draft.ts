@@ -33,7 +33,16 @@ export interface Version {
   readonly sections: readonly SectionName[];
 }
 
+/** What becomes visible by itself, at a moment somebody chose. */
+export interface PublishingPlan {
+  readonly at: string;
+  readonly by: string;
+  readonly note?: string;
+  readonly sections: readonly SectionName[];
+}
+
 interface SavedDraft {
+  readonly plan?: PublishingPlan;
   readonly revision: number;
   readonly published: MarketConfiguration;
   readonly changes: Changes;
@@ -89,6 +98,9 @@ export class StudioDraft {
   readonly changedAt = computed(() => this.draft()?.changedAt);
   readonly changedBy = computed(() => this.draft()?.by);
 
+  /** What was planned, exactly as the draft was then. */
+  readonly plan = computed(() => this.draft()?.plan);
+
   reload(): void {
     this.loading.reload();
   }
@@ -140,6 +152,47 @@ export class StudioDraft {
     this.versionsRead.update((times) => times + 1);
     await this.startAfresh();
     return version;
+  }
+
+  /**
+   * What is saved now becomes visible at that moment, whatever is changed until
+   * then. It replaces an earlier plan.
+   */
+  async schedule(at: Date, note?: string): Promise<void> {
+    const plan = await this.api.put<PublishingPlan>(this.path('plan'), {
+      revision: this.draft()?.revision,
+      at: at.toISOString(),
+      note: note || undefined,
+    });
+    this.loading.update((draft) => draft && { ...draft, plan });
+  }
+
+  /** What was changed stays in the draft. */
+  async cancelPlan(): Promise<void> {
+    await this.api.delete(this.path('plan'));
+    this.loading.update((draft) => draft && { ...draft, plan: undefined });
+  }
+
+  /** Everybody sees again what they saw before the latest version. */
+  async takeBack(): Promise<Version> {
+    const [, before] = await this.api.get<readonly Version[]>(
+      this.path('versions'),
+    );
+    if (!before) throw new Error('This is the first version');
+    // Only the draft goes back here, and it holds nothing else right after publishing.
+    await this.restore(before.number);
+    return this.publish(`Back to version ${before.number}`);
+  }
+
+  /** What people saw with a version. Call it where `inject()` works. */
+  configurationOf(
+    version: () => number | undefined,
+  ): ResourceRef<MarketConfiguration | undefined> {
+    return resource({
+      params: version,
+      loader: ({ params }) =>
+        this.api.get<MarketConfiguration>(this.path(`versions/${params}`)),
+    });
   }
 
   /** Makes a draft of an earlier version, to look at before it is published. */

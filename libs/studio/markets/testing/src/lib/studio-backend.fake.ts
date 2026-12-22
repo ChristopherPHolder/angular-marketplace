@@ -5,6 +5,7 @@ import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Changes,
   DraftProblem,
+  PublishingPlan,
   SectionName,
   Version,
 } from '@marketplace/studio/markets/data-access';
@@ -18,6 +19,7 @@ export class StudioBackendFake {
   private readonly api = inject(ApiClientFake);
   private revision = 1;
   private changes: Changes = {};
+  private plan?: PublishingPlan;
   private problems: readonly DraftProblem[] = [];
   private kept: { version: Version; configuration: MarketConfiguration }[] = [];
 
@@ -48,11 +50,21 @@ export class StudioBackendFake {
       .onPost(`${at}/draft`, (request) => this.save(request))
       .onGet(`${at}/versions`, () => this.kept.map(({ version }) => version))
       .onPost(`${at}/versions`, (request) => this.publish(request))
-      .onPost(`${at}/versions/1/restore`, () => {
-        this.changes = this.kept.at(-1)?.configuration ?? {};
-        this.revision++;
-        return this.draft();
+      .onPut(`${at}/plan`, ({ body }) => {
+        const { at, note } = body as { at: string; note?: string };
+        const sections = Object.keys(this.changes) as SectionName[];
+        this.plan = { at, note, sections, by: 'Ada Field' };
+        return this.plan;
+      })
+      .onDelete(`${at}/plan`, () => {
+        this.plan = undefined;
       });
+    this.listen(1);
+  }
+
+  /** What becomes visible later. */
+  get planned(): PublishingPlan | undefined {
+    return this.plan;
   }
 
   /** Somebody else saved something, and doesn't tell this window. */
@@ -68,6 +80,7 @@ export class StudioBackendFake {
   private draft() {
     return {
       revision: this.revision,
+      plan: this.plan,
       published: this.published,
       changes: this.changes,
       changedAt: this.revision > 1 ? '2026-03-08T10:00:00Z' : undefined,
@@ -103,9 +116,22 @@ export class StudioBackendFake {
     };
     const configuration = { ...this.published, ...this.changes };
     this.kept.unshift({ version, configuration });
+    this.listen(version.number);
     this.changes = {};
     this.revision++;
     return version;
+  }
+
+  /** An earlier version can be read, and brought back as a draft. */
+  private listen(number: number): void {
+    const at = `markets/${this.published.market}/versions/${number}`;
+    const find = () =>
+      this.kept.find(({ version }) => version.number === number)?.configuration;
+    this.api.onGet(at, find).onPost(`${at}/restore`, () => {
+      this.changes = find() ?? {};
+      this.revision++;
+      return this.draft();
+    });
   }
 
   private expect(revision: number): void {
