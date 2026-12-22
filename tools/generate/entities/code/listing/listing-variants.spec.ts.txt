@@ -51,6 +51,15 @@ describe(chosenVariant, () => {
     );
   });
 
+  it('is the first one where all are sold out', () => {
+    const attributes = { variants: ['Size=M | 0', 'Size=L | 0'] };
+
+    expect(chosenVariant({ ...LISTING, attributes })).toMatchObject({
+      id: 'm',
+      isAvailable: false,
+    });
+  });
+
   it("doesn't mind an old link", () => {
     expect(chosenVariant(LISTING, { Colour: 'Pink' })?.id).toBe('moss-l');
   });
