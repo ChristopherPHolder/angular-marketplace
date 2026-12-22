@@ -1,0 +1,34 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 4);
+  min-inline-size: 0;
+}
+
+.market {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  min-inline-size: 0;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+mkt-staff-sections {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.page {
+  min-block-size: 100%;
+  border-radius: inherit;
+  background: var(--color-background);
+}

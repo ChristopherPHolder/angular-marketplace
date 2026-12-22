@@ -1,5 +1,9 @@
-import { inject } from '@angular/core';
-import { Routes } from '@angular/router';
+import {
+  EnvironmentInjector,
+  inject,
+  runInInjectionContext,
+} from '@angular/core';
+import { CanActivateFn, Routes } from '@angular/router';
 import {
   NOT_FOUND_PATH,
   marketGuard,
@@ -14,6 +18,8 @@ import { MarketFrame } from './market/market-frame/market-frame';
 import { frameLayoutWithTools } from './market/market-tools';
 import { NotFoundPage } from './not-found/not-found-page/not-found-page';
 import { areas } from './registry/areas';
+import { isStaffArea } from './staff/staff-areas';
+import { StaffLook } from './staff/staff-look';
 
 /** A market's own address shows its landing page. */
 const landing = mountAt('', ['discovery', 'landing'], areas);
@@ -21,6 +27,15 @@ const landing = mountAt('', ['discovery', 'landing'], areas);
 const access = areas.some(
   ({ path, domains }) => path === 'account' && domains.includes('access'),
 );
+
+/** Whoever comes back from working on a market sees it like everybody else. */
+const showMarket: CanActivateFn = async (...route) => {
+  const look = inject(StaffLook);
+  const injector = inject(EnvironmentInjector);
+  await look.leave();
+  await runInInjectionContext(injector, () => restoreLanguage(...route));
+  return true;
+};
 
 export const appRoutes: Routes = [
   {
@@ -35,22 +50,33 @@ export const appRoutes: Routes = [
   {
     path: ':market',
     canMatch: [marketGuard],
-    canActivate: [restoreLanguage],
-    resolve: { frame: frameLayoutWithTools },
-    component: MarketFrame,
     children: [
-      ...landing,
-      access
-        ? { path: 'sign-in', redirectTo: 'account/access' }
-        : {
-            path: 'sign-in',
-            loadComponent: () =>
-              import('./sign-in/sign-in-page/sign-in-page').then(
-                (m) => m.SignInPage,
-              ),
-          },
-      ...areas.map(mountArea),
-      { path: '**', component: NotFoundPage },
+      {
+        path: '',
+        canMatch: [(_route, [area]) => isStaffArea(area?.path)],
+        loadChildren: () =>
+          import('./staff/staff.routes').then((m) => m.staffRoutes),
+      },
+      {
+        path: '',
+        canActivate: [showMarket],
+        resolve: { frame: frameLayoutWithTools },
+        component: MarketFrame,
+        children: [
+          ...landing,
+          access
+            ? { path: 'sign-in', redirectTo: 'account/access' }
+            : {
+                path: 'sign-in',
+                loadComponent: () =>
+                  import('./sign-in/sign-in-page/sign-in-page').then(
+                    (m) => m.SignInPage,
+                  ),
+              },
+          ...areas.filter(({ path }) => !isStaffArea(path)).map(mountArea),
+          { path: '**', component: NotFoundPage },
+        ],
+      },
     ],
   },
   { path: '**', component: NotFoundPage },
