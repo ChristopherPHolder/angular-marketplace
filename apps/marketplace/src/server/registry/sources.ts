@@ -62,6 +62,10 @@ import { createFinanceProviderPayoutSource } from '@marketplace/sources/finance-
 import { createSearchEngineSearchSource } from '@marketplace/sources/search-engine/search';
 import { createIdentityProviderUserSource } from '@marketplace/sources/identity-provider/user';
 import { createIdentityProviderAuthenticationSource } from '@marketplace/sources/identity-provider/authentication';
+import { createMapProviderAddressSource } from '@marketplace/sources/map-provider/address';
+import { createMapProviderMapsSource } from '@marketplace/sources/map-provider/maps';
+import { createMediaHostMediaAssetSource } from '@marketplace/sources/media-host/media-asset';
+import { createMediaHostMediaSource } from '@marketplace/sources/media-host/media';
 import { createMessageProviderNotificationsSource } from '@marketplace/sources/message-provider/notifications';
 import { createContentSystemGuideSource } from '@marketplace/sources/content-system/guide';
 import { createContentSystemCollectionSource } from '@marketplace/sources/content-system/collection';
@@ -80,6 +84,8 @@ import { createShippingProviderConnection } from '@marketplace/sources/shipping-
 import { createFinanceProviderConnection } from '@marketplace/sources/finance-provider/connection';
 import { createSearchEngineConnection } from '@marketplace/sources/search-engine/connection';
 import { createIdentityProviderConnection } from '@marketplace/sources/identity-provider/connection';
+import { createMapProviderConnection } from '@marketplace/sources/map-provider/connection';
+import { createMediaHostConnection } from '@marketplace/sources/media-host/connection';
 import { createMessageProviderConnection } from '@marketplace/sources/message-provider/connection';
 import { createContentSystemConnection } from '@marketplace/sources/content-system/connection';
 import { createReviewProviderConnection } from '@marketplace/sources/review-provider/connection';
@@ -286,6 +292,18 @@ export const sources: readonly PlannedSource[] = [
     create: createIdentityProviderAuthenticationSource,
   },
   {
+    source: 'map-provider',
+    kind: 'address',
+    create: createMapProviderAddressSource,
+  },
+  { source: 'map-provider', kind: 'maps', create: createMapProviderMapsSource },
+  {
+    source: 'media-host',
+    kind: 'media-asset',
+    create: createMediaHostMediaAssetSource,
+  },
+  { source: 'media-host', kind: 'media', create: createMediaHostMediaSource },
+  {
     source: 'message-provider',
     kind: 'notifications',
     create: createMessageProviderNotificationsSource,
@@ -339,6 +357,8 @@ export const connections: Readonly<Record<string, () => unknown>> = {
   'finance-provider': createFinanceProviderConnection,
   'search-engine': createSearchEngineConnection,
   'identity-provider': createIdentityProviderConnection,
+  'map-provider': createMapProviderConnection,
+  'media-host': createMediaHostConnection,
   'message-provider': createMessageProviderConnection,
   'content-system': createContentSystemConnection,
   'review-provider': createReviewProviderConnection,
