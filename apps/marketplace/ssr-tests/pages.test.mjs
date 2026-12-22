@@ -70,6 +70,16 @@ test('a page has its content, language and colors before any script runs', async
   assert.match(html, /--color-primary:\s*#0c5a69/);
 });
 
-test('a market that does not exist is not found', async () => {
-  assert.equal((await get('/nowhere')).status, 404);
-});
+for (const [what, path] of [
+  ['a market that does not exist', '/nowhere'],
+  ['a domain the market has switched off', '/solestead/listing/history'],
+  ['a page its domain does not have', '/solestead/listing/details/a/b/c'],
+  ['an area that does not exist', '/solestead/nothing/here'],
+]) {
+  test(`${what} is not found`, async () => {
+    const { status, html } = await get(path);
+
+    assert.equal(status, 404);
+    assert.match(html, /<h1/);
+  });
+}
