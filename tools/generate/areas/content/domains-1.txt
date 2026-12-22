@@ -1,0 +1,373 @@
+# discovery/landing | listing | | What people see first in a market.
+landing | New today, close to you, and worth a look.
+  * How it works: Search or look around, ask what you want to know, then buy, book or bid. We keep your payment until all is well.
+# discovery/categories | category | | The way a market sorts what it has.
+category index | All categories, from the broadest to the most particular.
+category | What belongs here, and what is close to it.
+# discovery/collections | collection | | Listings somebody put together with care.
+collection index status=published | Put together by people who know what they like.
+collection | Everything in this collection.
+# discovery/recommendations | listing | | What might suit somebody, from what they looked at.
+picked for you | Chosen from what you looked at and saved. Hide what doesn't fit, and it gets better.
+  * Why these: We compare what you opened this month with what others liked. We never use your messages.
+# discovery/guides | guide | | Advice that helps people choose.
+guide index status=published | Advice from people who have bought a lot, and sent some of it back.
+guide | Read it now, or keep it for later.
+guide topic | All advice about one subject.
+# discovery/saved | listing | | What somebody wants to find again.
+favourites | What you saved, with the newest price.
+saved sellers @seller | The sellers you follow. We tell you when they add something.
+# discovery/compare | listing | | A few listings side by side.
+compare | Side by side, with what differs on top.
+  * What to look at: Start with what you can't change later: size, age and place. Then the price.
+# discovery/deals | listing | | What costs less than it did.
+deals | Prices that really dropped, checked against the last thirty days.
+# discovery/trends | category | | What people look for right now.
+trends | The categories that grew the most this week.
+# discovery/events | guide | | What happens where people meet.
+event calendar kind=event | Fairs, open days and workshops in the coming weeks.
+  * Add your own: Anyone who sells here can announce an event. We look at each before it appears.
+event | When, where, and what to expect.
+# search/results | listing | | What was found.
+results | Everything that matches your search.
+# search/query | category | | What somebody asks for.
+advanced search | ask | Show the results | Here is what we found. | Say exactly what you want, and leave out what doesn't matter.
+  What: All of these words; None of these words; Exact phrase
+  Where and how much: Place; Within how many kilometres~number 1-500; Lowest price~number 0-1000000; Highest price~number 0-1000000
+  Details: Only with pictures~yes; Added within~choice Today/This week/This month/Any time
+# search/filters | category | | How a search gets narrower.
+all filters | Everything you can narrow a search down by.
+# search/map-search | listing | | Searching by place.
+search on a map | Move the map, and the list follows.
+  * Only this part: Draw around the streets you like. You only see what lies inside.
+# search/photo-search | listing | | Searching with a picture.
+search by photo | ask | Find something like this | These look most like your photo. | Take a photo of what you like. We look for the same shape and colour.
+  Your photo: Link to the photo!~link; What it shows; What matters most~choice Shape/Colour/Material/All of it
+# search/voice-search | - | | Searching by talking.
+# search/chat-search | conversation | | Searching in a conversation.
+describe what you want | ask | Look for it | We are looking. Here is what comes closest. | Write it the way you would say it to a friend. We turn it into a search.
+  In your words: What are you looking for?!~long; What is it for?; What should it cost at most?~number 0-1000000
+# search/guided-search | listing | | A few questions instead of a search field.
+help me choose | ask | Show what fits | These fit best. | Five questions, and you have a shortlist.
+  What for: Who is it for?!~choice Me/A present/My company; How often will you use it?~choice Every day/Every week/Now and then
+  What matters: What matters most?!~choice Price/Quality/Close by/Quick to get; New or used?~choice New/Used/Both
+  Money: What do you want to spend at most?~number 1-1000000
+# search/number-search | listing | | Finding one thing by its number.
+look up by number | ask | Look it up | We found it. | For a part number, a licence plate, an ISBN or an article number.
+  Number: Kind of number!~choice Article number/Part number/Licence plate/ISBN; The number!
+# search/saved-searches | notification | read,archived | Searches that go on by themselves.
+saved searches | We tell you when something new fits.
+search alert | settings | Keep the alert | We let you know. | Choose how soon you want to hear about new matches.
+  When: How often~choice Right away/Once a day/Once a week; Quiet at night~yes
+  How: By e-mail~yes; On this device~yes; Only below this price~number 1-1000000
+# search/wanted | listing | paused,live | What people are looking for themselves.
+wanted ads saleMode=contact | People looking for something. Maybe you have it in the attic.
+wanted ad | What somebody is looking for, and what they would pay.
+post a wanted ad | ask | Post it | Your ad is out there. We tell you when somebody answers. | Say what you want, and let sellers come to you.
+  What: What are you looking for?!; Describe it~long; Condition~choice New/As new/Used/Doesn't matter
+  Terms: What would you pay?~number 1-1000000; Where are you?; Until when?~date
+# listing/details | listing | paused,live | One listing, with everything that helps to decide.
+listing details | Everything about it, from the seller and from us.
+listing preview | This is how it looks once it is published.
+# listing/history | listing | | What happened to a listing before today.
+listing history status=sold | Earlier listings like this one, and what they went for.
+# listing/questions | question | answered,hidden | What buyers ask before they buy.
+all questions | Asked by buyers, answered by the seller.
+# listing/reviews | review | published,hidden | What buyers say afterwards.
+all reviews status=published | From people who really bought it.
+write a review | +review | Post the review | Thank you. It appears as soon as we have read it. | Tell others what you would have liked to know.
+# listing/sellers | seller | | Who is behind a listing.
+seller profile | Who they are, and how others found them.
+seller directory status=active | Everyone who sells here, with the best rated first.
+# listing/pricing | listing | | Whether a price is a good one.
+price guide | What things like this cost right now.
+  * How we compare: We look at what was really paid in the last ninety days, not at what was asked.
+  * What moves a price: Age and condition first, then the season. Two owners more cost about five percent.
+# listing/viewings | booking | confirmed,declined,cancelled | Seeing it before buying it.
+book a viewing | +booking | Ask for this time | The seller has your request. We tell you once it is confirmed. | Pick a time that suits you both.
+viewing | When, where, and who you will meet.
+# listing/media | media-asset | | Pictures, videos and all-round views.
+full-screen gallery | Every picture and video, as large as your screen.
+# listing/condition | listing | | What shape it is in.
+condition report | What our inspector saw, tested and measured.
+# listing/availability | booking | | How many are left, and when it is free.
+# listing/variants | listing | | The sizes, colours and versions of one thing.
+# listing/location | address | | Where it is.
+listing map | Where it is, and what is around it. The exact address comes after you agree.
+# purchase/bag | listing | | What somebody is about to buy.
+bag | What you are about to buy. Prices can change until you pay.
+  * Good to know: Things in your bag are not reserved. Whoever pays first gets them.
+# purchase/offers | offer | countered,accepted,declined,withdrawn | Agreeing on a price.
+make an offer | +offer | Send the offer | Your offer is on its way. The seller has two days to answer. | A fair offer gets an answer sooner.
+offer | Where you two stand.
+my offers | The offers you made, and what came back.
+# purchase/auctions | bid | withdrawn | Bidding until the time is up.
+auction | Who leads, and how long it still takes.
+my bids | Where you lead, and where somebody was quicker.
+# purchase/checkout | order | paid,cancelled | From a full bag to a paid order.
+checkout | ask | Pay now | Thank you. Your order is in, and the seller knows. | Three short steps, and it is yours.
+  Address: Full name!; Street and number!; Postal code!; City!; Phone~phone
+  Delivery: How should it come?!~choice Parcel/Freight/Pickup; Note for the driver~long
+  Payment: How do you want to pay?!~choice Card/Bank transfer/Wallet/Installments; I agree to the terms!~yes
+guest checkout | ask | Pay as a guest | Thank you. We sent the confirmation to your e-mail address. | No account needed. We only use your e-mail address for this order.
+  You: E-mail!~email; Full name!; Phone~phone
+  Address: Street and number!; Postal code!; City!
+  Payment: How do you want to pay?!~choice Card/Bank transfer/Wallet; I agree to the terms!~yes
+confirmation | We have your order, and this is what happens next.
+# purchase/payments | payment | | How somebody pays.
+payment methods | rows Name; Ends with; Expires; Used first~yes | The cards and accounts you can pay with.
+  Family card | 4421 | 08/28 | yes
+  Company card | 9034 | 01/27 | no
+  Orrin Bank account | 7712 | – | no
+add a payment method | settings | Save it | Saved. You can pay with it from now on. | We never see the full number. Our payment partner keeps it.
+  Method: Kind!~choice Card/Bank account/Wallet; Name on it!; What do you call it?
+  Use: Use it first~yes; Also for deposits~yes
+# purchase/vouchers | promotion | | Codes that make something cheaper.
+vouchers status=active | The codes you can use right now.
+# purchase/gift-cards | payment | | Money to give away.
+buy a gift card | ask | Buy the gift card | It is on its way, wrapped as you like it. | Arrives by e-mail within minutes, or on the day you choose.
+  Amount: Amount!~number 10-500; Picture~choice Confetti/Flowers/Stars/Plain
+  For whom: Their name!; Their e-mail!~email; Your message~long; Send it on~date
+redeem a gift card | ask | Add the amount | Added to your balance. | The code is on the back of the card, or in the e-mail.
+  Code: Code!; Remind me before it runs out~yes
+# purchase/reservations | booking | cancelled,confirmed | Holding something for a while.
+reserve | +booking | Reserve it | It is held for you. We told the seller. | The seller holds it for you, and nobody else can buy it.
+my reservations kind=reservation | What is held for you, and until when.
+# purchase/subscriptions | order | cancelled | What comes again by itself.
+subscriptions | What comes by itself, and when the next one is due.
+subscription | When it comes, what it costs, and how to pause it.
+# purchase/escrow | payment | refunded,disputed | Money that waits until both sides are happy.
+escrow status | Money we hold until both sides are happy.
+# purchase/contracts | order | | What both sides put in writing.
+sales contract | What you both agreed on, in plain words.
+sign a contract | ask | Sign the contract | Signed. Both of you get a copy by e-mail. | Read it once more. Your name counts as a signature.
+  Check: I have read the contract!~yes; Something that should be added~long
+  Sign: Your full name!; Place!; Day!~date
+# purchase/taxes | - | | What the state gets.
+# orders/overview | order | cancelled | Everything somebody bought, at a glance.
+my purchases | What is on its way, and what needs you.
+# orders/protection | order | | What happens when something goes wrong.
+buyer protection | We hold your payment until you have what you ordered.
+  * What is covered: It didn't arrive, it is damaged, or it isn't what the listing said.
+  * What isn't: You paid outside this market, or you changed your mind after fourteen days.
+  * How long: Thirty days from the day it arrived. For vehicles and machines, fourteen.
+# orders/history | order | paid,cancelled | What somebody ordered so far.
+orders | Everything you ordered, with the newest on top.
+order | What you ordered, where it is, and what you paid.
+buy again | ask | Put it in my bag | It is in your bag. | The same things, at today's prices.
+  Again: Everything in the same amount~yes; What should be different?~long
+# orders/delivery | shipment | | Where a parcel is.
+track delivery | Where it is now, and when it will be with you.
+delivery preferences | settings | Save | Saved for all your deliveries. | Where the driver may leave it when you are out.
+  At home: Leave it with~choice A neighbour/The shop around the corner/Nobody; A safe place; Ring the bell~yes
+  Times: Best day~choice Weekdays/Saturday/Any day; Not before~time
+# orders/pickup | shipment | | Picking it up instead.
+arrange a pickup | ask | Book the pickup | Booked. Bring the code from the e-mail. | Choose a place and a time. Your order waits there for seven days.
+  Where: Place!~choice Harbour Street 12/Station Square/Mill Lane depot; Somebody else picks it up~yes; Their name
+  When: Day!~date; Time!~time
+# orders/returns | order | returned | Sending something back.
+start a return | ask | Ask for the return | The seller knows. The label is in your e-mail. | You have fourteen days, and don't have to say why. It helps the seller if you do.
+  What: Reason!~choice Doesn't fit/Damaged/Not as described/Changed my mind; What happened?~long; Opened or used~yes
+  How: How does it go back?!~choice Drop it at a shop/Have it picked up; What do you want instead?!~choice My money/Another one/Store credit
+return | How far your return is.
+return label | Print it, or show the code at the counter.
+# orders/refunds | payment | | Getting money back.
+refunds | What comes back to you, and when.
+refund | How much, where to, and when it arrives.
+# orders/claims | claim | withdrawn,escalated | When buyer and seller can't agree.
+claims | What you reported, and where it stands.
+open a claim | +claim | Send the claim | We told the seller. They have three days to answer. | Tell us what went wrong. We read both sides before we decide.
+claim | What both sides said, and what we decided.
+# orders/cancellations | order | cancelled | Stopping an order in time.
+cancel an order | ask | Cancel the order | Cancelled. You get your money back within five days. | You can cancel until the seller has sent it.
+  Why: Reason!~choice Ordered by mistake/Found it cheaper/It takes too long/Another reason; Anything the seller should know?~long
+# orders/invoices | invoice | | What belongs in the books.
+invoices | For your books. Download them one by one, or all together.
+invoice | What was bought, with the tax shown.
+# orders/handover | order | delivered | Handing over something large in person.
+handover checklist | ask | We agree | Both of you have a copy. The payment goes to the seller now. | Go through it together, before the keys change hands.
+  Look at it: It is what the listing said!~yes; It works as it should!~yes; Marks or damage~long
+  Papers: All papers are here!~yes; Number of keys~number 0-10; Meter reading~number 0-10000000
+transfer of ownership | ask | Send the transfer | Sent. The office needs about three days. | We tell the registration office, so you don't have to stand in line.
+  New owner: Full name!; Date of birth!~date; Address!
+  Handover: Day of the handover!~date; Registration number!
+# orders/warranties | order | | What is still covered.
+warranties status=delivered | What is still covered, and for how long.
+warranty claim | ask | Send the claim | We passed it on. You hear from the maker within five days. | Have the receipt at hand. Ours counts.
+  What broke: What doesn't work?!~long; Since when?!~date; Has anybody tried to repair it?~yes
+  What next: What would you like?~choice Repair/Another one/My money
+# selling/overview | order | preparing,ready,shipped | A seller's day.
+seller home | What needs you today, and how it is going.
+  * This week: Listings with six pictures or more sell twice as fast. Yours have four on average.
+# selling/onboarding | seller | | Becoming a seller.
+start selling | +seller | Open my shop | Welcome. You can add your first listing now. | It takes about four minutes. You can change all of it later.
+business details | settings | Save | Saved. We check it within a day. | What the law wants on your invoices.
+  Company: Legal name!; Legal form~choice Sole trader/Partnership/Limited company; Registration number; Tax number!
+  Contact: Person in charge!; E-mail!~email; Phone~phone
+# selling/editor | listing | review,draft | Writing listings.
+create a listing | +listing | Send it for review | Sent. Most listings are live within an hour. | Three steps. We save as you go.
+edit a listing | =listing | Save the changes | Saved. Buyers see it right away. | Change what you like. A lower price tells everyone who saved it.
+drafts status=draft | Started and not finished yet.
+import listings | ask | Start the import | We are reading your file. You get a message when it is done. | Bring your listings from a file or another shop.
+  From: Where from!~choice A file/Another shop/A feed address; Address of the file!~link; How often~choice Once/Every night
+  How: Change listings that are here already~yes; Publish right away~yes; Raise all prices by percent~number 0-100
+# selling/inventory | listing | paused,live,sold | What a seller has.
+my listings | Everything you have listed, whatever state it is in.
+bulk edit | ask | Change them all | Done. It takes a minute until all of them show it. | One change for many listings.
+  Which: Listings!~choice All that are live/All that are paused/All without a sale in 90 days; Only in this category
+  What: Change the price by percent~number -90-100; Set the state to~choice Live/Paused; Add this to every description~long
+archived listings status=sold | Sold or over. Bring one back with a click.
+# selling/sales | order | preparing,ready,shipped,cancelled | What a seller sold.
+sales | Everything you sold. The oldest open one comes first.
+sale | What to send, to whom, and what you earn.
+# selling/repricing | listing | | Prices that follow the market.
+pricing rules | rows Name; Applies to; What it does; Active~yes | Rules change your prices so you don't have to.
+  Summer clearance | Garden | 3% less each week, down to 60% | yes
+  Match the neighbours | Tools | 1% below the lowest similar price | yes
+  Weekend | All | 5% more on Saturday and Sunday | no
+price suggestions status=live | What similar listings go for, and what we would ask.
+# selling/promotions | promotion | active,paused,ended | Selling more for less.
+promotions | What you offer, and what it brought.
+create a promotion | +promotion | Start the promotion | It is planned. We tell people who saved your listings. | A clear end date works better than a large discount.
+# selling/shopfront | seller | away,active | What a shop looks like.
+edit shopfront | =seller | Save the shopfront | Saved. Have a look at how it turned out. | A name, a face and a story sell better than a logo.
+shopfront preview | How buyers see your shop.
+# selling/reputation | review | | What buyers think of a seller.
+reputation | How buyers rate you, and what they mention most.
+  * What helps: Answer every review, the bad ones first. Buyers read your answer more often than the review.
+reviews received | Read them, and answer the ones that ask for it.
+# selling/shipping | shipment | sent,cancelled | Getting things on their way.
+shipping profiles | rows Name; Carrier; Up to kilograms~number; Price~number; Days~number | What sending costs, so you don't have to work it out each time.
+  Small parcel | Kestrel Post | 2 | 4.5 | 2
+  Large parcel | Kestrel Post | 20 | 11 | 3
+  Pallet | Orrin Freight | 600 | 79 | 5
+shipping labels status=preparing | Labels that wait for your printer.
+# selling/returns-received | order | returned | What comes back to a seller.
+returns to handle | What buyers want to send back. Answer within two days.
+return decision | ask | Send the decision | The buyer knows. | Look at the pictures first. Most buyers are right.
+  Decision: What do you decide?!~choice Take it back/Part of the money/Decline; Part of the money to pay back~number 1-100000
+  Why: What should the buyer know?!~long
+# selling/offers-received | offer | accepted,countered,declined | What buyers would pay.
+offers received | Answer within two days. After that they run out.
+answer an offer | ask | Send the answer | The buyer has your answer. | Say yes, say no, or meet in the middle.
+  Answer: Your answer!~choice Accept/Decline/Ask for more; Your price~number 1-1000000; A few words~long
+# selling/team | user | blocked,active | Who works in a shop.
+team role=staff | Who can do what in your shop.
+team roles | rows Role; Can sell~yes; Can see money~yes; Can change the shop~yes; People~number | What each role may do.
+  Owner | yes | yes | yes | 1
+  Sales | yes | no | no | 3
+  Bookkeeping | no | yes | no | 1
+# selling/plans | seller | | What selling costs.
+seller plans | rows Plan; Listings~number; Fee per sale; Per month~number | What each plan gives you.
+  Starter | 20 | 9% | 0
+  Regular | 200 | 7% | 29
+  Large | 5000 | 5% | 149
+change plan | settings | Change my plan | Changed. It starts with the next month. | You can go back at any time.
+  Plan: Plan!~choice Starter/Regular/Large; Pay~choice Every month/Once a year; I agree to the new fees!~yes
+# insights/summary | metric | | How a seller is doing, in one page.
+insights home | How your shop did, and what changed most.
+# insights/visibility | metric | | How often listings are seen.
+visibility | How often your listings turn up, and where.
+  * To be seen more: Fill in every detail buyers filter by. A listing without a size is left out of every search for a size.
+listing visibility | Where this one turns up.
+# insights/search-terms | metric | | What people typed before they came.
+search terms | What people typed before they found you.
+search term | How you do for this one.
+# insights/traffic | metric | | Who comes by.
+traffic | How many people came by, and when.
+traffic sources | rows Source; Visits~number; Share; Bought~number | Where your visitors come from.
+  Search on this market | 4120 | 52% | 88
+  Collections | 1310 | 17% | 31
+  Links from elsewhere | 960 | 12% | 9
+  Ads | 740 | 9% | 21
+# insights/engagement | metric | | What people do on a listing.
+engagement | Who saves, asks and comes back.
+# insights/conversion | metric | | How many visitors buy.
+sales funnel | From the first look to the paid order.
+drop-off | Where people stop, and what you can do there.
+  * At the price: Say what sending costs in the listing itself. Every second buyer who leaves here had just seen it for the first time.
+# insights/revenue | metric | | What comes in.
+revenue | What you earned, after what went back.
+revenue by listing | Which listings carry your shop.
+# insights/customers | metric | | Who buys.
+customers @user role=member | Who bought from you.
+repeat buyers @user role=member | They came back. Say thank you.
+# insights/benchmarks | metric | | How a seller compares.
+compare with similar sellers | You and thirty shops like yours.
+price position | Whether you are cheap, fair or dear.
+# insights/ad-impact | metric | | What ads bring.
+ad impact | What your ads brought, and what would have come anyway.
+# insights/forecasts | metric | | What people will want next.
+demand forecast | What people will look for in the coming weeks.
+  * How sure we are: Quite sure for two weeks, a good guess for six. Weather and holidays are in it.
+# insights/alerts | notification | read,archived | Being told when a number moves.
+insight alerts | We watch your numbers, so you don't have to.
+create an alert | settings | Watch this | We are watching. | Tell us which number matters, and when to speak up.
+  Watch: Which number!~choice Views/Sales/Revenue/Rating/Answers in time; When it!~choice Falls/Rises/Does either; By how many percent!~number 1-100
+  Tell me: By e-mail~yes; On my phone~yes
+# insights/exports | metric | | Numbers to take away.
+exports | rows File; Made~date; Rows~number; Size | Files you made. We keep them for thirty days.
+  sales-march.csv | 2026-03-08 | 412 | 88 kB
+  views-winter.csv | 2026-03-01 | 9120 | 1.2 MB
+scheduled exports | rows Name; Every; Next~date; Goes to | Files that come by themselves.
+  Monthly sales | Month | 2026-04-01 | books@harbour.example
+  Weekly views | Week | 2026-03-16 | team@harbour.example
+# earnings/balance | payment | | What a seller has in their account.
+balance | What is yours, what is on hold, and what comes next.
+  * Why some of it waits: We hold a payment until the buyer has had two days to look at what arrived.
+transactions | Every payment in and out.
+# earnings/payouts | payout | cancelled,scheduled | Money on its way to the bank.
+payouts | What went to your bank, and what is next.
+payout | Which sales are in it, and what the fees were.
+payout account | settings | Save the account | Saved. We send one cent to check it. | Where your money goes.
+  Account: Name of the owner!; Account number!; Bank
+  When: How often~choice Every day/Every week/Every month; Not below~number 1-1000
+# earnings/fees | - | | What selling here costs.
+fees | rows What; When; Share; At least~number | What we take, and for what.
+  Selling fee | When something is sold | 7% | 0.5
+  Payment fee | For each payment | 1.4% | 0.25
+  Boost | While it runs | – | 1
+fee calculator | ask | Work it out | This is what you keep. | Try a price, and see what is left.
+  Sale: Price!~number 1-1000000; Category~choice Vehicles/Homes/Fashion/Everything else; Plan~choice Starter/Regular/Large
+  Extras: Boosted~yes; Paid in installments~yes
+# earnings/statements | invoice | | What the bookkeeper needs.
+statements | One for each month.
+statement | Every sale, fee and refund of the month.
+# earnings/tax-reports | invoice | | What the tax office needs.
+tax reports kind=fees | A report for each quarter.
+tax details | settings | Save | Saved. It is on every report from now on. | We put it on your reports and invoices.
+  You: Tax number!; Country!~choice Austria/France/Germany/Italy/Netherlands; I am a small business~yes
+  Office: Tax office; Reports go to!~email
+# earnings/seller-credit | payout | | Money before the sale.
+seller credit | Buy stock now, and pay it back with your sales.
+  * What it costs: One fixed fee, known before you take it. No interest, no due date. We keep a tenth of each sale until it is paid back.
+credit application | ask | Ask for the credit | We answer within a day. | You see the full price before you say yes.
+  How much: Amount!~number 500-50000; What for!~choice Stock/Equipment/Ads/Something else
+  Back: Share of each sale in percent!~number 5-30; I am allowed to sign for the shop!~yes
+# advertising/campaigns | campaign | running,paused,ended | Being seen for money.
+ad campaigns | What runs, what it costs, and what it brings.
+ad campaign | How this one is doing.
+create a campaign | +campaign | Send it for review | Sent. We look at it within a day. | You only pay when somebody clicks.
+# advertising/boosts | campaign | paused,running | A push for one listing.
+boost a listing | ask | Boost it | It moves up within the hour. | Moves your listing to the top of matching searches.
+  How: For how many days!~number 1-30; Spend per day!~number 1-500
+  Where: Where!~choice Search/Similar listings/Both; Stop when it is sold~yes
+# advertising/audiences | campaign | | Who should see an ad.
+audiences | rows Name; People~number; Who they are; Updated~date | Groups you can show your ads to.
+  Weekend cooks | 18200 | Looked at kitchens twice this month | 2026-03-08
+  Came back | 960 | Bought from you before | 2026-03-09
+  Close by | 41000 | Within twenty kilometres | 2026-03-02
+audience | Who they are, and what they answered to.
+# advertising/creatives | campaign | | What an ad looks like.
+ad creatives | Pictures and words, with how they did.
+creative editor | settings | Save the ad | Saved as a draft. | One picture, one sentence, one button.
+  Words: Headline!; Text~long; Button~choice Have a look/Buy now/Ask the seller
+  Picture: Address of the picture!~link; What it shows!
+# advertising/budgets | campaign | | What ads may cost.
+budgets | How much is left, and how long it lasts.
+# advertising/reports | campaign | | Whether ads were worth it.
+ad report | What you spent, and what came back.
+report builder | settings | Save the report | Saved. You find it under your reports. | Choose the numbers and the days.
+  Report: Name!; Numbers!~choices Views/Clicks/Sales/Cost; Split by~choice Day/Campaign/Place
+  Send: Send it every~choice Week/Month/Never; To~email
+# advertising/display | campaign | | Ads that are pictures.
