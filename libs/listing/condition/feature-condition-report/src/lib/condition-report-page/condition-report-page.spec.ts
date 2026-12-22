@@ -1,8 +1,13 @@
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRoute, provideRouter } from '@angular/router';
+import {
+  ActivatedRoute,
+  convertToParamMap,
+  provideRouter,
+} from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { of } from 'rxjs';
+import { provideActionsFake } from '@marketplace/core/actions/testing';
 import { listingTitle } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
@@ -62,8 +67,12 @@ describe(ConditionReportPage, () => {
     TestBed.configureTestingModule({
       providers: [
         provideConditionFakes({ listings: [ONE] }),
+        provideActionsFake(),
         provideRouter([]),
-        { provide: ActivatedRoute, useValue: { params: of({ id }) } },
+        {
+          provide: ActivatedRoute,
+          useValue: { paramMap: of(convertToParamMap({ id })) },
+        },
       ],
     });
     const fake = TestBed.inject(ListingRepositoryFake);

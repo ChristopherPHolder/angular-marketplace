@@ -1,11 +1,12 @@
 import { Component, input } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-import { Listing, listingTitle } from '@marketplace/entities/listing/model';
+import { Listing } from '@marketplace/entities/listing/model';
+import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 
 /** How many listings there are, and which came last. Fits in a corner. */
 @Component({
   selector: 'listing-condition-digest',
-  imports: [NumberPipe, TextPipe],
+  imports: [ListingTitlePipe, NumberPipe, TextPipe],
   template: `<p class="total">
       <strong>{{ total() | number }}</strong>
       {{ 'listings' | text }}
@@ -13,7 +14,7 @@ import { Listing, listingTitle } from '@marketplace/entities/listing/model';
     @if (newest().length) {
       <ul>
         @for (listing of newest(); track listing.id) {
-          <li>{{ titleOf(listing) }}</li>
+          <li>{{ listing | listingTitle }}</li>
         }
       </ul>
     }`,
@@ -47,6 +48,4 @@ import { Listing, listingTitle } from '@marketplace/entities/listing/model';
 export class ConditionDigest {
   readonly total = input.required<number>();
   readonly newest = input<readonly Listing[]>([]);
-
-  protected readonly titleOf = listingTitle;
 }
