@@ -238,6 +238,7 @@ export const shared: Words = {
   Damage: 'Schaden',
   Damaged: 'Beschädigt',
   Date: 'Datum',
+  Dates: 'Termine',
   Day: 'Tag',
   Days: 'Tage',
   Decided: 'Entschieden',
@@ -1204,6 +1205,7 @@ export const shared: Words = {
   'Yes, go on': 'Ja, weiter',
   'You are offline.': 'Sie sind offline.',
   'You are signed in as {name}.': 'Sie sind als {name} angemeldet.',
+  'You can add up to {count}': 'Sie können höchstens {count} hinzufügen',
   'You can keep looking at what is already here.':
     'Was schon da ist, können Sie weiter ansehen.',
   "You can't do this here. Ask whoever manages your account for access.":
@@ -1221,6 +1223,7 @@ export const shared: Words = {
   'Your last {count} changes are sent when you are back.':
     'Ihre letzten {count} Änderungen werden gesendet, sobald Sie wieder da sind.',
   'Your order': 'Ihre Bestellung',
+  'Your photos': 'Ihre Fotos',
   'Zoom in': 'Vergrößern',
   'Zoom out': 'Verkleinern',
   'any category': 'jeder Kategorie',
@@ -1295,10 +1298,12 @@ export const shared: Words = {
   '{hours} hours and {minutes} minutes left':
     'Noch {hours} Stunden und {minutes} Minuten',
   '{minutes} min on foot': '{minutes} Min. zu Fuß',
+  '{name} didn’t arrive': '{name} ist nicht angekommen',
   '{name} is empty': '{name} ist leer',
   '{name} is larger than {max} MB': '{name} ist größer als {max} MB',
   '{name} is not a kind of file we can use':
     'Mit einer Datei wie {name} können wir nichts anfangen',
+  '{name} is on its way': '{name} ist unterwegs',
   '{name} {own}, on a scale from {best} to {worst}':
     '{name} {own}, auf einer Skala von {best} bis {worst}',
   '{name}, {place} of {total}': '{name}, {place} von {total}',
@@ -1313,10 +1318,6 @@ export const shared: Words = {
   '{tax} tax included': 'inkl. {tax} Steuer',
   '{value} left': 'Noch {value}',
   '“{name}” is gone.': '„{name}“ ist weg.',
-  'Your photos': 'Ihre Fotos',
-  '{name} didn’t arrive': '{name} ist nicht angekommen',
-  '{name} is on its way': '{name} ist unterwegs',
-  'You can add up to {count}': 'Sie können höchstens {count} hinzufügen',
   'Find a page': 'Eine Seite finden',
   'Go to another part': 'Zu einem anderen Bereich',
   Parts: 'Bereiche',
