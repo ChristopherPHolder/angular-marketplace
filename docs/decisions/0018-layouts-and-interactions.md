@@ -1,6 +1,6 @@
 # 18. Layout and behavior are configured in separate layers
 
-Status: proposed
+Status: accepted
 
 ## Context
 

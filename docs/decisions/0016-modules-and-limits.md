@@ -1,6 +1,6 @@
 # 16. Features are modules, and not everything is configurable
 
-Status: proposed
+Status: accepted
 
 ## Context
 

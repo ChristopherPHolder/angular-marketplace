@@ -1,6 +1,6 @@
 # 14. The backend decides access, the core asks
 
-Status: proposed
+Status: accepted
 
 ## Context
 

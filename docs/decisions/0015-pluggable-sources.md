@@ -1,6 +1,6 @@
 # 15. Every kind of data has a contract, and sources plug into it
 
-Status: proposed
+Status: accepted
 
 ## Context
 
