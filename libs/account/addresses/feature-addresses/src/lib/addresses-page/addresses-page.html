@@ -1,0 +1,56 @@
+<core-page-layout page="account/addresses/addresses">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Addresses"
+      intro="Where we send things, and where the invoice goes."
+    />
+    @if (addresses.hasValue()) {
+      @if (addresses.value().items.length) {
+        <button type="button" dsButton class="add" (click)="open()">
+          <ds-icon name="plus" /> {{ 'Add an address' | text }}
+        </button>
+        <account-addresses-page-list
+          [addresses]="addresses.value().items"
+          (edited)="open($event)"
+          (removed)="remove($event)"
+          (preferred)="prefer($event)"
+        />
+      } @else {
+        <ds-empty-state icon="map-pin" [heading]="'No addresses yet' | text">
+          <p>{{ 'Add one, and you never have to type it again.' | text }}</p>
+          <button type="button" dsButton (click)="open()">
+            {{ 'Add an address' | text }}
+          </button>
+        </ds-empty-state>
+      }
+      @if (working.problem(); as problem) {
+        @if (!isOpen()) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+      }
+    } @else if (addresses.error()) {
+      <core-error-message
+        message="We couldn’t load your addresses"
+        (retry)="addresses.reload()"
+      />
+    } @else {
+      <entity-address-skeleton like="card" [count]="3" />
+    }
+    <ds-drawer
+      [(open)]="isOpen"
+      [heading]="(edited() ? 'Change this address' : 'Add an address') | text"
+      [closeLabel]="'Close' | text"
+    >
+      @if (isOpen()) {
+        @if (working.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <account-address-form
+          [address]="edited()"
+          [busy]="working.isBusy()"
+          (saved)="save($event)"
+        />
+      }
+    </ds-drawer>
+  </ng-template>
+</core-page-layout>
