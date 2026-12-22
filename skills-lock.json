@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "angular-developer": {
+      "commit": "6b2c5ca70190a8109e2c391251634eed2a521959",
+      "computedHash": "c9e2962f544a1866b60af1d5d8d0cb6ae29d976be0f72d0cf0351a52f513d862",
+      "skillPath": "angular-developer/SKILL.md",
+      "source": "angular/skills",
+      "sourceType": "github"
+    },
+    "angular-testing": {
+      "commit": "528edfba43cfec8d874547ac1161560925555e01",
+      "computedHash": "8834f1fa15778161449cbc8920e75ac660625968ff635d3c4c4b1b6ca508bc04",
+      "skillPath": "skills/angular-testing/SKILL.md",
+      "source": "marmicode/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
