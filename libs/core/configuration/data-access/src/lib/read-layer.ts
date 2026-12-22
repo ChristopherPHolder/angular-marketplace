@@ -18,6 +18,10 @@ const isLanguage = (value: unknown) => {
   }
 };
 
+/** Half an answer to this one is none: it decides what may be remembered. */
+const isConsent = (value: unknown) =>
+  isObject(value) &&
+  (value['purposes'] === undefined || isList(value['purposes']));
 const isListingType = (value: unknown): value is ListingType =>
   isObject(value) && isText(value['label']) && isList(value['attributes']);
 const isSlots = (value: unknown) =>
@@ -68,6 +72,7 @@ const CHECKS: Record<keyof MarketConfiguration, (value: unknown) => boolean> = {
   interactions: isObject,
   notifications: isList,
   experiments: isObject,
+  consent: isConsent,
 };
 
 /**
