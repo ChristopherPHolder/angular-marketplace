@@ -7,15 +7,15 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Where                              | Components | How it is counted                                                                                |
 | ---------------------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
 | Pages                              |      4,929 | 650 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs                     |        601 | 97 of the 489 widgets have several designs to choose from, the others have one                   |
-| Widget loading states and settings |        978 | One of each per widget                                                                           |
+| Widget designs                     |        598 | 96 of the 487 widgets have several designs to choose from, the others have one                   |
+| Widget loading states and settings |        974 | One of each per widget                                                                           |
 | Shared parts of domains            |        996 | 3 per domain                                                                                     |
 | Fields                             |        238 | 34 types, shown in 7 places                                                                      |
 | Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                            |
 | Entities                           |        236 | 3 views each, and more where a page shows them                                                   |
 | Design system                      |        246 | 82 components with 2 inner parts each                                                            |
 | Core                               |        107 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**                          |  **8,469** |                                                                                                  |
+| **Total**                          |  **8,462** |                                                                                                  |
 
 <!-- /map -->
 
@@ -152,7 +152,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 
 ## Blocks
 
-Sections that fit on any page: 15 groups, 57 blocks and 42 designs.
+Sections that fit on any page: 15 groups, 55 blocks and 40 designs.
 
 | Widget                      | From                  | Designs                       |
 | --------------------------- | --------------------- | ----------------------------- |
@@ -166,7 +166,6 @@ Sections that fit on any page: 15 groups, 57 blocks and 42 designs.
 | lookbook                    | `blocks/showcases`    | hotspots, collage             |
 | video reel                  | `blocks/showcases`    | vertical, horizontal          |
 | gallery block               | `blocks/media`        | mosaic, strip                 |
-| video block                 | `blocks/media`        | player, background            |
 | testimonials                | `blocks/social-proof` | wall, single                  |
 | quote                       | `blocks/text`         | large, with portrait          |
 | questions and answers block | `blocks/text`         | accordion, two columns        |

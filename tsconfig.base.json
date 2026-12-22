@@ -33,6 +33,15 @@
       "@marketplace/blocks/banners/widget-promo-tile": [
         "./libs/blocks/banners/widget-promo-tile/src/index.ts"
       ],
+      "@marketplace/blocks/calls-to-action/widget-button-row": [
+        "./libs/blocks/calls-to-action/widget-button-row/src/index.ts"
+      ],
+      "@marketplace/blocks/calls-to-action/widget-contact-card": [
+        "./libs/blocks/calls-to-action/widget-contact-card/src/index.ts"
+      ],
+      "@marketplace/blocks/calls-to-action/widget-download-card": [
+        "./libs/blocks/calls-to-action/widget-download-card/src/index.ts"
+      ],
       "@marketplace/blocks/heroes/data-access": [
         "./libs/blocks/heroes/data-access/src/index.ts"
       ],
@@ -69,6 +78,24 @@
       ],
       "@marketplace/blocks/listings/widget-listing-grid": [
         "./libs/blocks/listings/widget-listing-grid/src/index.ts"
+      ],
+      "@marketplace/blocks/media/data-access": [
+        "./libs/blocks/media/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/media/testing": [
+        "./libs/blocks/media/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/media/widget-audio-block": [
+        "./libs/blocks/media/widget-audio-block/src/index.ts"
+      ],
+      "@marketplace/blocks/media/widget-gallery-block": [
+        "./libs/blocks/media/widget-gallery-block/src/index.ts"
+      ],
+      "@marketplace/blocks/media/widget-image-block": [
+        "./libs/blocks/media/widget-image-block/src/index.ts"
+      ],
+      "@marketplace/blocks/media/widget-video-block": [
+        "./libs/blocks/media/widget-video-block/src/index.ts"
       ],
       "@marketplace/blocks/parts/ui": ["./libs/blocks/parts/ui/src/index.ts"],
       "@marketplace/blocks/showcases/data-access": [
