@@ -30,7 +30,7 @@ describe('fields/percentage', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['half', null, [40], Infinity])(
+  it.each([['half'], [null], [[40]], [Infinity]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(PercentageDisplay, 40);

@@ -31,10 +31,10 @@ describe('fields/unit-price', () => {
   });
 
   it.each([
-    3.5,
-    { amount: 3.5, currency: 'EUR' },
-    { amount: 3.5, currency: '€', per: 'kg' },
-    null,
+    [3.5],
+    [{ amount: 3.5, currency: 'EUR' }],
+    [{ amount: 3.5, currency: '€', per: 'kg' }],
+    [null],
   ])('shows nothing instead of %j', async (wrong) => {
     const { read, value } = show(UnitPriceDisplay, {
       amount: 3.5,

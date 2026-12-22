@@ -2,7 +2,7 @@
 
 const MODULES = {
   '@angular/core':
-    'Component Pipe PipeTransform afterNextRender computed effect inject input linkedSignal output signal untracked',
+    'Component DestroyRef Pipe PipeTransform afterNextRender computed effect inject input linkedSignal output signal untracked',
   '@marketplace/core/catalog/util': 'AttributeDefinition RangeFilter',
   '@marketplace/core/configuration/util': 'MarketStore',
   '@marketplace/core/localization/util': 'Texts',
@@ -153,7 +153,7 @@ export function importsFor(code, own, parts = []) {
     .replace(/^\s*\/\/.*$/gm, '')
     .replace(/'(?:[^'\\\n]|\\.)*'/g, "''");
   const uses = (name) =>
-    new RegExp(`(?<![.\\w])${name}\\b(?!:)`).test(bare) &&
+    new RegExp(`(?<![\\w-]|[^.]\\.)${name}\\b(?!:)`).test(bare) &&
     !new RegExp(`(?:function|interface|type|class) ${name}\\b`).test(bare);
   const found = new Map();
   const add = (module, name) =>

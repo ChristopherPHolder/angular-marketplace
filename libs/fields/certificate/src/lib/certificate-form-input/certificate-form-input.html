@@ -1,0 +1,52 @@
+@for (certificate of drafts(); track $index) {
+  <fieldset>
+    <legend>{{ certificate.name || 'New certificate' | text }}</legend>
+    <ds-form-field [label]="'Name' | text">
+      <input
+        dsInput
+        autocomplete="off"
+        [attr.list]="attribute().options ? listId : null"
+        [value]="certificate.name"
+        (valueChange)="change($index, { name: $event })"
+      />
+    </ds-form-field>
+    <ds-form-field [label]="'Issued by' | text">
+      <input
+        dsInput
+        autocomplete="off"
+        [value]="certificate.issuer ?? ''"
+        (valueChange)="change($index, { issuer: $event })"
+      />
+    </ds-form-field>
+    <ds-form-field [label]="'Number' | text">
+      <input
+        dsInput
+        autocomplete="off"
+        spellcheck="false"
+        [value]="certificate.number ?? ''"
+        (valueChange)="change($index, { number: $event })"
+      />
+    </ds-form-field>
+    <ds-form-field [label]="'Valid until' | text">
+      <input
+        dsInput
+        type="date"
+        [value]="certificate.validUntil ?? ''"
+        (valueChange)="change($index, { validUntil: $event })"
+      />
+    </ds-form-field>
+    <button dsButton type="button" variant="ghost" (click)="remove($index)">
+      {{ 'Remove' | text }}
+    </button>
+  </fieldset>
+}
+<button dsButton type="button" variant="secondary" (click)="add()">
+  {{ 'Add a certificate' | text }}
+</button>
+@if (attribute().options; as options) {
+  <datalist [id]="listId">
+    @for (option of options; track option) {
+      <option [value]="option"></option>
+    }
+  </datalist>
+}

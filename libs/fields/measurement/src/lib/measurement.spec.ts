@@ -28,7 +28,7 @@ describe('fields/measurement', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['82 m²', { value: '82', unit: 'm²' }, { unit: 'm²' }, null])(
+  it.each([['82 m²'], [{ value: '82', unit: 'm²' }], [{ unit: 'm²' }], [null]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(MeasurementDisplay, 82, { unit: 'm²' });

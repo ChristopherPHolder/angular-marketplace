@@ -1,0 +1,69 @@
+import {
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Texts } from '@marketplace/core/localization/util';
+import { Button } from '@marketplace/design-system/button';
+import { FilePicker } from '@marketplace/design-system/file-picker';
+import { Icon } from '@marketplace/design-system/icon';
+import { typeOf } from '@marketplace/toolkit/files';
+import { FileValue, readFile } from '../file';
+import { FileSizePipe } from '../file-size-pipe';
+
+/** File in the sell form. */
+@Component({
+  selector: 'field-file-form-input',
+  imports: [Button, FilePicker, FileSizePipe, Icon, TextPipe],
+  templateUrl: './file-form-input.html',
+  styles: `
+    :host {
+      display: grid;
+      gap: calc(var(--space) * 3);
+    }
+    .chosen {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(var(--space) * 2);
+      overflow-wrap: anywhere;
+    }
+    p {
+      margin: 0;
+      color: var(--color-danger);
+    }
+  `,
+})
+export class FileFormInput {
+  readonly attribute = input.required<AttributeDefinition>();
+  readonly value = input<FileValue | undefined, unknown>(undefined, {
+    transform: readFile,
+  });
+  readonly valueChange = output<FileValue | undefined>();
+
+  private readonly texts = inject(Texts);
+
+  protected readonly maxSize = 20 * 1_000_000;
+  protected readonly language = computed(() => this.texts.language());
+  protected readonly problem = signal('');
+  protected readonly removeLabel = (file: File) =>
+    this.texts.text('Remove {name}', { name: file.name });
+
+  protected choose(file: File | undefined): void {
+    this.problem.set('');
+    if (file)
+      this.valueChange.emit({
+        name: file.name,
+        url: '',
+        size: file.size,
+        type: typeOf(file),
+        file,
+      });
+  }
+}

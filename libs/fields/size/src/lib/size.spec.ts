@@ -27,7 +27,7 @@ describe('fields/size', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['', null, ['M'], { size: 'M' }])(
+  it.each([[''], [null], [['M']], [{ size: 'M' }]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(SizeDisplay, 'M');

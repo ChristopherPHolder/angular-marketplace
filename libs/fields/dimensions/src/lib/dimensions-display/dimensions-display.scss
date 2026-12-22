@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 4);
+}
+svg {
+  inline-size: 72px;
+  block-size: 72px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-text-muted);
+}
+dl {
+  margin: 0;
+}
+dl > div {
+  display: flex;
+  gap: calc(var(--space) * 2);
+}
+dt {
+  min-inline-size: 4em;
+  color: var(--color-text-muted);
+}
+dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}

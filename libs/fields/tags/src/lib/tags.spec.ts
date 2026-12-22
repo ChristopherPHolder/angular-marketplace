@@ -27,7 +27,7 @@ describe('fields/tags', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each([[], '', 12, [' ', '#'], null])(
+  it.each([[[]], [''], [12], [[' ', '#']], [null]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(TagsDisplay, ['vintage', 'handmade']);

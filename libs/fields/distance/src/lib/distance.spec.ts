@@ -28,7 +28,7 @@ describe('fields/distance', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each([-1, 'around the corner', { value: 3, unit: 'l' }, null])(
+  it.each([[-1], ['around the corner'], [{ value: 3, unit: 'l' }], [null]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(DistanceDisplay, { value: 350, unit: 'm' });

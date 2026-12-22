@@ -28,7 +28,7 @@ describe('fields/country', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['XX', 'Austria', '', 43, null])(
+  it.each([['XX'], ['Austria'], [''], [43], [null]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(CountryDisplay, 'AT');

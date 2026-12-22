@@ -1,0 +1,40 @@
+@if (value(); as table) {
+  <table dsTable compact>
+    <caption>
+      {{
+        'Nutrition per {amount}' | text: { amount: table.per }
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" data-numeric>{{ 'Amount' | text }}</th>
+        <th scope="col" data-numeric>
+          <abbr [title]="'Of what an adult needs in a day' | text">{{
+            'Daily' | text
+          }}</abbr>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Energy' | text }}</th>
+        <td data-numeric>{{ table.energy | energy }}</td>
+        <td data-numeric>{{ table.energy | dailyShare: 'energy' }}</td>
+      </tr>
+      @for (nutrient of nutrients; track nutrient.name) {
+        @if (table[nutrient.name] !== undefined) {
+          <tr>
+            <th scope="row" [class.within]="nutrient.within">
+              {{ nutrient.label | text }}
+            </th>
+            <td data-numeric>{{ table[nutrient.name] | grams }}</td>
+            <td data-numeric>
+              {{ table[nutrient.name] | dailyShare: nutrient.name }}
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+}

@@ -27,7 +27,7 @@ describe('fields/brand', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['', { logo: '/logo.svg' }, 12, null, ['Nordlicht']])(
+  it.each([[''], [{ logo: '/logo.svg' }], [12], [null], [['Nordlicht']]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(BrandDisplay, 'Nordlicht');

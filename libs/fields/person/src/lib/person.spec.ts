@@ -27,7 +27,7 @@ describe('fields/person', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['', { role: 'Author' }, 12, null, []])(
+  it.each([[''], [{ role: 'Author' }], [12], [null], [[]]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(PersonDisplay, {

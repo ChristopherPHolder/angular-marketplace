@@ -28,7 +28,7 @@ describe('fields/weight', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each([-2, '3 kg', { value: 3, unit: 'stone' }, null])(
+  it.each([[-2], ['3 kg'], [{ value: 3, unit: 'stone' }], [null]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(WeightDisplay, { value: 1.2, unit: 'kg' });

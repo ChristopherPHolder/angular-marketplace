@@ -27,7 +27,7 @@ describe('fields/long-text', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['', ' \n ', 12, null, ['One']])(
+  it.each([[''], [' \n '], [12], [null], [['One']]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(LongTextDisplay, 'One line');

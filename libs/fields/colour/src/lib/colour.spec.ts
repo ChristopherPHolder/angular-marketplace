@@ -30,7 +30,7 @@ describe('fields/colour', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['', [], 12, null, { name: 'Navy' }])(
+  it.each([[''], [[]], [12], [null], [{ name: 'Navy' }]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(ColourDisplay, 'Navy');

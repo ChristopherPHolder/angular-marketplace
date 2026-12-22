@@ -40,10 +40,10 @@ describe('fields/address', () => {
   });
 
   it.each([
-    'Ringstraße 1, Graz',
-    { street: 'Ringstraße 1', town: 'Graz' },
-    { town: 'Graz', country: 'AT' },
-    null,
+    ['Ringstraße 1, Graz'],
+    [{ street: 'Ringstraße 1', town: 'Graz' }],
+    [{ town: 'Graz', country: 'AT' }],
+    [null],
   ])('shows nothing instead of %j', async (wrong) => {
     const { read, value } = show(AddressDisplay, {
       street: 'Ringstraße 1',

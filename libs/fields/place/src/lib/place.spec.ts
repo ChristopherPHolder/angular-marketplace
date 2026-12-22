@@ -31,7 +31,7 @@ describe('fields/place', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['', { region: 'Styria' }, 8010, null, []])(
+  it.each([[''], [{ region: 'Styria' }], [8010], [null], [[]]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(PlaceDisplay, 'Graz');

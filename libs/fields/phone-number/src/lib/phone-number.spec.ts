@@ -27,7 +27,7 @@ describe('fields/phone-number', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['0660 1234567', '+43 12', 'call me', 436601234567, null])(
+  it.each([['0660 1234567'], ['+43 12'], ['call me'], [436601234567], [null]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(PhoneNumberDisplay, '+436601234567');

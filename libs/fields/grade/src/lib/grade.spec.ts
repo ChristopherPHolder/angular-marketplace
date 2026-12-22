@@ -28,7 +28,7 @@ describe('fields/grade', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['', null, ['New'], {}])(
+  it.each([[''], [null], [['New']], [{}]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(GradeDisplay, 'New');

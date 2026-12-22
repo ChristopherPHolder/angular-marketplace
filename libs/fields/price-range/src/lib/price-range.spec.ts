@@ -29,21 +29,23 @@ describe('fields/price-range', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each([20, { to: 40, currency: 'EUR' }, { amount: 20, to: 40 }, null])(
-    'shows nothing instead of %j',
-    async (wrong) => {
-      const { read, value } = show(PriceRangeDisplay, {
-        amount: 20,
-        to: 40,
-        currency: 'EUR',
-      });
-      await expect.poll(read).toBe('€20 – €40');
+  it.each([
+    [20],
+    [{ to: 40, currency: 'EUR' }],
+    [{ amount: 20, to: 40 }],
+    [null],
+  ])('shows nothing instead of %j', async (wrong) => {
+    const { read, value } = show(PriceRangeDisplay, {
+      amount: 20,
+      to: 40,
+      currency: 'EUR',
+    });
+    await expect.poll(read).toBe('€20 – €40');
 
-      value.set(wrong);
+    value.set(wrong);
 
-      await expect.poll(read).toBe('');
-    },
-  );
+    await expect.poll(read).toBe('');
+  });
 
   it.each([
     [

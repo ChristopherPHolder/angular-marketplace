@@ -29,7 +29,7 @@ describe('fields/yes-or-no', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['maybe', '', 2, null, []])(
+  it.each([['maybe'], [''], [2], [null], [[]]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(YesOrNoDisplay, true);

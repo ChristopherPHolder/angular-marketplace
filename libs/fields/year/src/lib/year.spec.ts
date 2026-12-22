@@ -40,7 +40,7 @@ describe('fields/year', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['soon', 19, 20190, 2019.5, null])(
+  it.each([['soon'], [19], [20190], [2019.5], [null]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(YearDisplay, 2019);

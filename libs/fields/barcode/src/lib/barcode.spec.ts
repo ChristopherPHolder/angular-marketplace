@@ -29,17 +29,20 @@ describe('fields/barcode', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['12345', 'EAN 4006381333931', '', null, ['4006381333931']])(
-    'shows nothing instead of %j',
-    async (wrong) => {
-      const { read, value } = show(BarcodeDisplay, '4006381333931');
-      await expect.poll(read).toBe('4006381333931EAN-13');
+  it.each([
+    ['12345'],
+    ['EAN 4006381333931'],
+    [''],
+    [null],
+    [['4006381333931']],
+  ])('shows nothing instead of %j', async (wrong) => {
+    const { read, value } = show(BarcodeDisplay, '4006381333931');
+    await expect.poll(read).toBe('4006381333931EAN-13');
 
-      value.set(wrong);
+    value.set(wrong);
 
-      await expect.poll(read).toBe('');
-    },
-  );
+    await expect.poll(read).toBe('');
+  });
 
   it.each([
     ['card label', BarcodeCardLabel, '4006381333931', '4006381333931'],

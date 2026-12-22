@@ -28,7 +28,7 @@ describe('fields/volume', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each([-1, 'a lot', { value: 3, unit: 'kg' }, null])(
+  it.each([[-1], ['a lot'], [{ value: 3, unit: 'kg' }], [null]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(VolumeDisplay, { value: 0.75, unit: 'l' });

@@ -28,7 +28,7 @@ describe('fields/rating', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each([11, -1, 'great', { count: 12 }, null])(
+  it.each([[11], [-1], ['great'], [{ count: 12 }], [null]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(RatingDisplay, { value: 4.6, count: 1280 });

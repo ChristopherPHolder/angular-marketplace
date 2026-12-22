@@ -27,7 +27,7 @@ describe('fields/serial-number', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['', '???', null, ['A1']])(
+  it.each([[''], ['???'], [null], [['A1']]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(SerialNumberDisplay, 'ab 12-3456');

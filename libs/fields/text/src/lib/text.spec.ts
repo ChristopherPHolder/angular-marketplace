@@ -28,7 +28,7 @@ describe('fields/text', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['', '   ', null, ['Oak'], { text: 'Oak' }, true])(
+  it.each([[''], ['   '], [null], [['Oak']], [{ text: 'Oak' }], [true]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(TextDisplay, 'Solid oak');

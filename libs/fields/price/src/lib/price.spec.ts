@@ -31,12 +31,12 @@ describe('fields/price', () => {
   });
 
   it.each([
-    12,
-    { amount: 12 },
-    { amount: '12', currency: 'EUR' },
-    { amount: 12, currency: 'euros' },
-    { amount: -1, currency: 'EUR' },
-    null,
+    [12],
+    [{ amount: 12 }],
+    [{ amount: '12', currency: 'EUR' }],
+    [{ amount: 12, currency: 'euros' }],
+    [{ amount: -1, currency: 'EUR' }],
+    [null],
   ])('shows nothing instead of %j', async (wrong) => {
     const { read, value } = show(PriceDisplay, {
       amount: 1200,

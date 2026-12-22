@@ -29,7 +29,7 @@ describe('fields/single-choice', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['', '  ', null, { label: 'Gas' }, ['Gas']])(
+  it.each([[''], ['  '], [null], [{ label: 'Gas' }], [['Gas']]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(SingleChoiceDisplay, 'Heat pump');

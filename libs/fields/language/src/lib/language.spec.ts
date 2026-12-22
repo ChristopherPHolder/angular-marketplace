@@ -27,7 +27,7 @@ describe('fields/language', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['', 'German', 49, [], null])(
+  it.each([[''], ['German'], [49], [[]], [null]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(LanguageDisplay, 'de');

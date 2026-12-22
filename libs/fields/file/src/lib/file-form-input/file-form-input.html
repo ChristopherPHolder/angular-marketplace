@@ -1,0 +1,38 @@
+@if (value(); as chosen) {
+  <div class="chosen">
+    <span
+      ><ds-icon name="file" /> {{ chosen.name }}
+      {{ chosen.size | fileSize }}</span
+    >
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      (click)="valueChange.emit(undefined)"
+    >
+      {{ 'Remove' | text }}
+    </button>
+  </div>
+} @else {
+  <ds-file-picker
+    icon="file"
+    accept=".pdf,.doc,.docx,.xlsx,.txt,.csv,.zip"
+    [maxSize]="maxSize"
+    [language]="language()"
+    [required]="attribute().required ?? false"
+    [removeLabel]="removeLabel"
+    (valueChange)="choose($event[0])"
+    (rejected)="problem.set($event[0].reason)"
+    >{{ 'Choose a file or drop it here' | text }}</ds-file-picker
+  >
+}
+@if (problem(); as reason) {
+  <p role="alert">
+    {{
+      (reason === 'size'
+        ? 'This file is larger than {size}'
+        : 'This kind of file does not work here'
+      ) | text: { size: (maxSize | fileSize) }
+    }}
+  </p>
+}

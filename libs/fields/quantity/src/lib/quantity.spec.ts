@@ -28,7 +28,7 @@ describe('fields/quantity', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each([2.5, -1, '12', null])(
+  it.each([[2.5], [-1], ['12'], [null]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(QuantityDisplay, 12);

@@ -1,0 +1,29 @@
+.bar {
+  display: flex;
+  gap: 2px;
+  block-size: 10px;
+  margin-block-end: calc(var(--space) * 2);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.bar span {
+  flex-basis: 0;
+}
+.bar span,
+.key {
+  background: var(--color-primary);
+}
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space) calc(var(--space) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.key {
+  display: inline-block;
+  inline-size: 0.75em;
+  block-size: 0.75em;
+  border-radius: 2px;
+}

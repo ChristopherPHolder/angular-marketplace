@@ -1,0 +1,36 @@
+@if (isClock()) {
+  <label>
+    <input
+      dsInput
+      type="text"
+      inputmode="numeric"
+      autocomplete="off"
+      maxlength="4"
+      [value]="draft().hours"
+      (valueChange)="type({ hours: $event })"
+    />
+    {{ 'hours' | text }}
+  </label>
+  <label>
+    <input
+      dsInput
+      type="text"
+      inputmode="numeric"
+      autocomplete="off"
+      maxlength="4"
+      [value]="draft().minutes"
+      (valueChange)="type({ minutes: $event })"
+    />
+    {{ 'minutes' | text }}
+  </label>
+} @else {
+  <ds-number-input
+    [label]="attribute().label | text"
+    [decreaseLabel]="'Less' | text"
+    [increaseLabel]="'More' | text"
+    [min]="0"
+    [required]="attribute().required ?? false"
+    [value]="value() ?? null"
+    (valueChange)="valueChange.emit(read($event))"
+  />
+}

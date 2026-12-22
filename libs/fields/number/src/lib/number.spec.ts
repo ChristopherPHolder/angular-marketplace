@@ -30,7 +30,7 @@ describe('fields/number', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['many', '12 or so', null, NaN, { value: 3 }])(
+  it.each([['many'], ['12 or so'], [null], [NaN], [{ value: 3 }]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(NumberDisplay, 1250);

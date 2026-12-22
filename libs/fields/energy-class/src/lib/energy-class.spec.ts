@@ -27,7 +27,7 @@ describe('fields/energy-class', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['good', 'Z', 1, null, ['A']])(
+  it.each([['good'], ['Z'], [1], [null], [['A']]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(EnergyClassDisplay, 'B');

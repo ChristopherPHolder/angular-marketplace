@@ -29,12 +29,12 @@ describe('fields/email-address', () => {
   });
 
   it.each([
-    'shop',
-    'shop@example',
-    'a b@example.com',
-    '',
-    null,
-    ['shop@example.com'],
+    ['shop'],
+    ['shop@example'],
+    ['a b@example.com'],
+    [''],
+    [null],
+    [['shop@example.com']],
   ])('shows nothing instead of %j', async (wrong) => {
     const { read, value } = show(EmailAddressDisplay, 'shop@example.com');
     await expect.poll(read).toBe('shop@example.com');

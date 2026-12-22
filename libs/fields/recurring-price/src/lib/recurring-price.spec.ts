@@ -31,10 +31,10 @@ describe('fields/recurring-price', () => {
   });
 
   it.each([
-    12,
-    { amount: 12, currency: 'EUR' },
-    { amount: 12, currency: 'EUR', every: 'moon' },
-    null,
+    [12],
+    [{ amount: 12, currency: 'EUR' }],
+    [{ amount: 12, currency: 'EUR', every: 'moon' }],
+    [null],
   ])('shows nothing instead of %j', async (wrong) => {
     const { read, value } = show(RecurringPriceDisplay, {
       amount: 12,

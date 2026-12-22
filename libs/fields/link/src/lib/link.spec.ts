@@ -27,20 +27,23 @@ describe('fields/link', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each(['javascript:alert(1)', 'shop', '', { label: 'Manual' }, null])(
-    'shows nothing instead of %j',
-    async (wrong) => {
-      const { read, value } = show(
-        LinkDisplay,
-        'https://www.example.com/shop?a=1',
-      );
-      await expect.poll(read).toBe('example.com');
+  it.each([
+    ['javascript:alert(1)'],
+    ['shop'],
+    [''],
+    [{ label: 'Manual' }],
+    [null],
+  ])('shows nothing instead of %j', async (wrong) => {
+    const { read, value } = show(
+      LinkDisplay,
+      'https://www.example.com/shop?a=1',
+    );
+    await expect.poll(read).toBe('example.com');
 
-      value.set(wrong);
+    value.set(wrong);
 
-      await expect.poll(read).toBe('');
-    },
-  );
+    await expect.poll(read).toBe('');
+  });
 
   it.each([
     ['card label', LinkCardLabel, 'https://example.com', 'example.com'],

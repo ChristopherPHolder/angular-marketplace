@@ -92,7 +92,7 @@ it.each([${rows.join(',\n')}])('writes %j as %j', async (value, text${changes ? 
 
 function hidesTest([value, text, changes], hides) {
   return `
-it.each([${hides.map(js).join(', ')}])('shows nothing instead of %j', async (wrong) => {
+it.each([${hides.map((value) => row([value])).join(', ')}])('shows nothing instead of %j', async (wrong) => {
   const { read, value } = show($Display, ${js(value)}${changes ? `, ${js(changes)}` : ''});
   await expect.poll(read).toBe(${js(text)});
 

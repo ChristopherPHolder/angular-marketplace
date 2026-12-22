@@ -28,7 +28,7 @@ describe('fields/multiple-choice', () => {
     await expect.poll(read).toBe(text);
   });
 
-  it.each([[], '', [null], { lift: true }])(
+  it.each([[[]], [''], [[null]], [{ lift: true }]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(MultipleChoiceDisplay, ['Lift', 'Garden']);
