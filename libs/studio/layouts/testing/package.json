@@ -1,0 +1,11 @@
+{
+  "name": "@marketplace/studio/layouts/testing",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/studio/markets/testing": "0.0.1",
+    "@marketplace/studio/widget-library/testing": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
