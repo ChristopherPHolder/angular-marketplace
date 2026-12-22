@@ -677,286 +677,16 @@ const weekdayFilter = {
   ],
 };
 
-const openingHours = {
-  type: 'readonly OpeningHours[]',
-  model: `${weekdayModel}
-
-/** One entry for each time it opens, so a day with a break has two. */
-export function readOpeningHours(
-  value: unknown,
-): readonly OpeningHours[] | undefined {
-  if (!Array.isArray(value)) return undefined;
-  const hours = value.flatMap((one): OpeningHours[] => {
-    const { weekday, opens, closes } = partsOf(one);
-    const day = readWeekday(weekday);
-    const start = readClock(opens);
-    const end = readClock(closes === '24:00' ? '00:00' : closes);
-    return day && start && end
-      ? [{ weekday: day, opens: start, closes: end }]
-      : [];
-  });
-  return hours.length ? hours.sort(byTime) : undefined;
-}
-
-function byTime(one: OpeningHours, other: OpeningHours): number {
-  return (
-    one.weekday - other.weekday || (one.opens < other.opens ? -1 : 1)
-  );
-}
-
-/** Every day of the week with its hours, and days without any. */
-export function weekOf(
-  hours: readonly OpeningHours[],
-): { weekday: number; hours: OpeningHours[] }[] {
-  return WEEKDAYS.map((weekday) => ({
-    weekday,
-    hours: hours.filter((one) => one.weekday === weekday),
-  }));
-}
-
-/** Two times on one day that run into each other. */
-export function hasOverlap(hours: readonly OpeningHours[]): boolean {
-  return hours.some((one, index) =>
-    hours.slice(index + 1).some((other) => openingHoursOverlap(one, other)),
-  );
-}`,
-  pipes: weekdayPipes,
-  display: {
-    doc: 'On the page of a listing: the whole week, with the current day standing out.',
-    template: `
-@if (value()) {
-  <table dsTable compact>
-    <caption class="visually-hidden">{{ attribute().label | text }}</caption>
-    <tbody>
-      @for (day of week(); track day.weekday) {
-        <tr [attr.aria-current]="day.weekday === today() ? 'date' : null">
-          <th scope="row">{{ day.weekday | weekday }}</th>
-          <td>
-            @for (time of day.hours; track $index) {
-              <div>
-                @if (time.opens === time.closes) {
-                  {{ 'Open all day' | text }}
-                } @else {
-                  {{ time.opens | clock }} – {{ time.closes | clock }}
-                }
-              </div>
-            } @empty {
-              <span class="closed">{{ 'Closed' | text }}</span>
-            }
-          </td>
-        </tr>
-      }
-    </tbody>
-  </table>
-}`,
-    styles: `
-table { inline-size: auto; max-inline-size: 100%; font-variant-numeric: tabular-nums; }
-th[scope='row'] { font-weight: inherit; text-align: start; }
-tr[aria-current] { font-weight: 600; }
-.closed { color: var(--color-text-muted); }
-.visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }`,
-    members: `
-  protected readonly week = computed(() => weekOf(this.value() ?? []));
-  /** Only in the browser: the server doesn't know which day it is for the visitor. */
-  protected readonly today = signal<number | undefined>(undefined);
-
-  constructor() {
-    afterNextRender(() => this.today.set(new Date().getDay() || 7));
-  }`,
-  },
-  cardLabel: {
-    doc: 'On a card, which only has room for the days.',
-    template: `
-@if (value(); as hours) {
-  <ds-icon name="clock" /> {{ hours | weekdays }}
-}`,
-  },
-  filter: weekdayFilter,
-  formInput: {
-    template: `
-@for (day of week(); track day.weekday) {
-  <div class="day" role="group" [attr.aria-label]="day.weekday | weekday">
-    <ds-switch [checked]="day.hours.length > 0" (checkedChange)="toggle(day.weekday)">{{ day.weekday | weekday }}</ds-switch>
-    <div class="times">
-      @for (time of day.hours; track $index) {
-        <div class="time">
-          <ds-time-picker [label]="'Opens' | text" [locale]="language()" [step]="1" [value]="time.opens" (valueChange)="change(time, { opens: $event })" />
-          <span aria-hidden="true">–</span>
-          <ds-time-picker [label]="'Closes' | text" [locale]="language()" [step]="1" [value]="time.closes" (valueChange)="change(time, { closes: $event })" />
-        </div>
-      }
-      @if (day.hours.length > 1) {
-        <button dsButton type="button" variant="ghost" (click)="closeBreak(day.hours)">{{ 'No break' | text }}</button>
-      } @else if (hasRoomForBreak(day.hours)) {
-        <button dsButton type="button" variant="ghost" (click)="addBreak(day.hours[0])">{{ 'Add a break' | text }}</button>
-      }
-      @if (day.weekday === 1 && day.hours.length) {
-        <button dsButton type="button" variant="ghost" (click)="copyMonday()">{{ 'The same until Friday' | text }}</button>
-      }
-    </div>
-  </div>
-}
-@if (isMixedUp()) {
-  <p role="alert">{{ 'Some of these times overlap' | text }}</p>
-}`,
-    styles: `
-:host { display: grid; gap: calc(var(--space) * 3); container-type: inline-size; }
-.day { display: grid; gap: calc(var(--space) * 2); }
-.times { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); }
-.time { display: flex; flex: 0 1 17em; align-items: center; gap: calc(var(--space) * 2); }
-/* A picker takes the room it gets, and none without being told. */
-ds-time-picker { flex: 1; }
-p { margin: 0; color: var(--color-danger); }
-
-@container (min-width: 480px) {
-  .day { grid-template-columns: 11em 1fr; align-items: center; }
-}`,
-    members: `
-  protected readonly language = computed(() => this.texts.language());
-  protected readonly week = computed(() => weekOf(this.value() ?? []));
-  protected readonly isMixedUp = computed(() =>
-    hasOverlap(this.value() ?? []),
-  );
-
-  protected toggle(weekday: number): void {
-    const others = this.except(weekday);
-    const isOpen = others.length < (this.value()?.length ?? 0);
-    this.emit(isOpen ? others : [...others, { weekday, ...USUAL }]);
-  }
-
-  /** An emptied field is about to get another time, so it changes nothing yet. */
-  protected change(time: OpeningHours, changes: Partial<OpeningHours>): void {
-    if (Object.values(changes).includes('')) return;
-    const hours = this.value() ?? [];
-    this.emit(
-      hours.map((one) => (one === time ? { ...one, ...changes } : one)),
-    );
-  }
-
-  protected hasRoomForBreak([time]: readonly OpeningHours[]): boolean {
-    return time?.opens < BREAK.closes && time.closes > BREAK.opens;
-  }
-
-  protected addBreak(time: OpeningHours): void {
-    this.emit([
-      ...this.except(time.weekday),
-      { ...time, closes: BREAK.closes },
-      { ...time, opens: BREAK.opens },
-    ]);
-  }
-
-  protected closeBreak(hours: readonly OpeningHours[]): void {
-    const { closes } = hours[hours.length - 1];
-    this.emit([...this.except(hours[0].weekday), { ...hours[0], closes }]);
-  }
-
-  protected copyMonday(): void {
-    const hours = this.value() ?? [];
-    const monday = hours.filter(({ weekday }) => weekday === 1);
-    const weekend = hours.filter(({ weekday }) => weekday > 5);
-    const week = [1, 2, 3, 4, 5].flatMap((weekday) =>
-      monday.map((time) => ({ ...time, weekday })),
-    );
-    this.emit([...week, ...weekend]);
-  }
-
-  private except(day: number): OpeningHours[] {
-    return (this.value() ?? []).filter(({ weekday }) => weekday !== day);
-  }
-
-  private emit(hours: readonly OpeningHours[]): void {
-    this.valueChange.emit(readOpeningHours(hours));
-  }`,
-    helpers: `
-/** What a day starts with, as most shops are open then. */
-const USUAL = { opens: '09:00', closes: '18:00' };
-/** It closes for the break, and opens again after it. */
-const BREAK = { closes: '12:00', opens: '13:00' };`,
-  },
-  comparisonCell: 'value() | weekdays',
-  tableCell: 'value() | weekdays',
-  settings: settings({ filter: 'list' }),
-  shows: [
-    [
-      [
-        { weekday: 1, opens: '13:00', closes: '18:00' },
-        { weekday: 1, opens: '09:00', closes: '12:00' },
-        { weekday: 6, opens: '00:00', closes: '24:00' },
-      ],
-      'Opening hours Monday 9:00 AM – 12:00 PM 1:00 PM – 6:00 PM TuesdayClosedWednesdayClosedThursdayClosedFridayClosedSaturday Open all day SundayClosed',
-    ],
-  ],
-  hides: [
-    [],
-    'Mon-Fri',
-    [{ weekday: 8, opens: '09:00', closes: '12:00' }],
-    [{ weekday: 1, opens: '9', closes: '12' }],
-    null,
-  ],
-  short: [
-    [
-      'CardLabel',
-      `=[1, 2, 3, 6].map((weekday) => ({ weekday, opens: '09:00', closes: '12:00' }))`,
-      'Mon–Wed, Sat',
-    ],
-    ['TableCell', [{ weekday: 7, opens: '09:00', closes: '12:00' }], 'Sun'],
-    [
-      'ComparisonCell',
-      [{ weekday: 7, opens: '09:00', closes: '12:00' }],
-      'Sun',
-    ],
-  ],
-  now: '2026-03-10T12:00:00Z',
-  tests: [
-    [
-      'points out the current day',
-      `
-  show($Display, [{ weekday: 2, opens: '09:00', closes: '12:00' }]);
-
-  await expect
-    .poll(() => screen.queryByRole('row', { current: 'date' })?.textContent)
-    .toContain('Tuesday');`,
-    ],
-    [
-      'fills the week from what Monday looks like',
-      `
-  const changed = edit($FormInput);
-
-  await userEvent.click(await screen.findByRole('switch', { name: 'Monday' }));
-  await userEvent.click(await screen.findByRole('button', { name: 'Add a break' }));
-  expect(changed).toHaveBeenLastCalledWith([
-    { weekday: 1, opens: '09:00', closes: '12:00' },
-    { weekday: 1, opens: '13:00', closes: '18:00' },
-  ]);
-  await userEvent.click(await screen.findByRole('button', { name: 'The same until Friday' }));
-
-  expect(changed.mock.lastCall?.[0]).toHaveLength(10);
-  await expect
-    .poll(() => screen.getAllByRole('switch', { checked: true }).length)
-    .toBe(5);`,
-    ],
-    [
-      'finds times that overlap',
-      `
-  edit($FormInput, [
-    { weekday: 1, opens: '09:00', closes: '12:00' },
-    { weekday: 1, opens: '13:00', closes: '18:00' },
-  ]);
-  const monday = await screen.findByRole('group', { name: 'Monday' });
-  const [closes] = await within(monday).findAllByLabelText('Closes');
-  expect(screen.queryByRole('alert')).toBeNull();
-
-  fireEvent.input(closes, { target: { value: '14:00' } });
-
-  await screen.findByRole('alert');`,
-    ],
-  ],
-};
+const OPENING = { settings: { opening: true } };
+const isOpening = `
+  protected readonly isOpening = computed(() =>
+    showsOpening(this.attribute().settings),
+  );`;
 
 const schedule = {
   type: 'readonly ScheduleEntry[]',
   model: `
-/** Something that takes place every week, such as a course. */
+/** Something that takes place every week, such as a course, or when a shop is open. */
 export interface ScheduleEntry {
   /** From 1 for Monday to 7 for Sunday. */
   readonly weekday: number;
@@ -968,16 +698,23 @@ export interface ScheduleEntry {
 }
 ${weekdayModel}
 
+/** Whether it says when a place is open, and not what takes place there. */
+export function showsOpening(settings: unknown): boolean {
+  return partsOf(settings)['opening'] === true;
+}
+
+/** Opening hours also come as \`opens\` and \`closes\`. A day with a break has two entries. */
 export function readSchedule(
   value: unknown,
 ): readonly ScheduleEntry[] | undefined {
   if (!Array.isArray(value)) return undefined;
   const entries = value.flatMap((one): ScheduleEntry[] => {
-    const { weekday, starts, ends, title } = partsOf(one);
+    const { weekday, opens, closes, starts = opens, ends = closes, title } =
+      partsOf(one);
     const day = readWeekday(weekday);
     const start = readClock(starts);
     if (!day || !start) return [];
-    const end = readClock(ends);
+    const end = readClock(ends === '24:00' ? '00:00' : ends);
     const name = textIn(title);
     return [
       {
@@ -995,18 +732,230 @@ export function readSchedule(
 export function byDay(
   entries: readonly ScheduleEntry[],
 ): { weekday: number; entries: ScheduleEntry[] }[] {
-  return weekdaysOf(entries).map((weekday) => ({
+  return weekOf(entries).filter((day) => day.entries.length);
+}
+
+/** Every day of the week, also the ones on which there is nothing. */
+export function weekOf(
+  entries: readonly ScheduleEntry[],
+): { weekday: number; entries: ScheduleEntry[] }[] {
+  return WEEKDAYS.map((weekday) => ({
     weekday,
     entries: entries
       .filter((one) => one.weekday === weekday)
       .sort((one, other) => (one.starts < other.starts ? -1 : 1)),
   }));
+}
+
+/** Two times on one day that run into each other. */
+export function hasOverlap(entries: readonly ScheduleEntry[]): boolean {
+  const hours = entries.map(({ weekday, starts, ends = starts }) => ({
+    weekday,
+    opens: starts,
+    closes: ends,
+  }));
+  return hours.some((one, index) =>
+    hours.slice(index + 1).some((other) => openingHoursOverlap(one, other)),
+  );
 }`,
   pipes: weekdayPipes,
+  parts: {
+    'field-opening-week': ['OpeningWeek', '../opening-week/opening-week'],
+    'field-opening-week-input': [
+      'OpeningWeekInput',
+      '../opening-week-input/opening-week-input',
+    ],
+  },
+  extra: {
+    'opening-week/opening-week.html': `
+  <table dsTable compact>
+    <caption class="visually-hidden">{{ label() | text }}</caption>
+    <tbody>
+      @for (day of week(); track day.weekday) {
+        <tr [attr.aria-current]="day.weekday === today() ? 'date' : null">
+          <th scope="row">{{ day.weekday | weekday }}</th>
+          <td>
+            @for (time of day.entries; track $index) {
+              <div>
+                @if (time.starts === time.ends) {
+                  {{ 'Open all day' | text }}
+                } @else {
+                  {{ time.starts | clock }}
+                  @if (time.ends; as ends) {
+                    – {{ ends | clock }}
+                  }
+                }
+              </div>
+            } @empty {
+              <span class="closed">{{ 'Closed' | text }}</span>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>`,
+    'opening-week/opening-week.ts': `
+import { Component, afterNextRender, computed, input, signal } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Table } from '@marketplace/design-system/table';
+import { ClockPipe } from '../clock-pipe';
+import { ScheduleEntry, weekOf } from '../schedule';
+import { WeekdayPipe } from '../weekday-pipe';
+
+/** The whole week with its opening hours, with the current day standing out. */
+@Component({
+  selector: 'field-opening-week',
+  imports: [ClockPipe, Table, TextPipe, WeekdayPipe],
+  templateUrl: './opening-week.html',
+  styles: \`
+table { inline-size: auto; max-inline-size: 100%; font-variant-numeric: tabular-nums; }
+th[scope='row'] { font-weight: inherit; text-align: start; }
+tr[aria-current] { font-weight: 600; }
+.closed { color: var(--color-text-muted); }
+.visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }\`,
+})
+export class OpeningWeek {
+  readonly label = input.required<string>();
+  readonly hours = input.required<readonly ScheduleEntry[]>();
+
+  protected readonly week = computed(() => weekOf(this.hours()));
+  /** Only in the browser: the server doesn't know which day it is for the visitor. */
+  protected readonly today = signal<number | undefined>(undefined);
+
+  constructor() {
+    afterNextRender(() => this.today.set(new Date().getDay() || 7));
+  }
+}`,
+    'opening-week-input/opening-week-input.html': `
+@for (day of week(); track day.weekday) {
+  <div class="day" role="group" [attr.aria-label]="day.weekday | weekday">
+    <ds-switch [checked]="day.entries.length > 0" (checkedChange)="toggle(day.weekday)">{{ day.weekday | weekday }}</ds-switch>
+    <div class="times">
+      @for (time of day.entries; track $index) {
+        <div class="time">
+          <ds-time-picker [label]="'Opens' | text" [locale]="language()" [step]="1" [value]="time.starts" (valueChange)="change(time, { starts: $event })" />
+          <span aria-hidden="true">–</span>
+          <ds-time-picker [label]="'Closes' | text" [locale]="language()" [step]="1" [value]="time.ends ?? ''" (valueChange)="change(time, { ends: $event })" />
+        </div>
+      }
+      @if (day.entries.length > 1) {
+        <button dsButton type="button" variant="ghost" (click)="closeBreak(day.entries)">{{ 'No break' | text }}</button>
+      } @else if (hasRoomForBreak(day.entries)) {
+        <button dsButton type="button" variant="ghost" (click)="addBreak(day.entries[0])">{{ 'Add a break' | text }}</button>
+      }
+      @if (day.weekday === 1 && day.entries.length) {
+        <button dsButton type="button" variant="ghost" (click)="copyMonday()">{{ 'The same until Friday' | text }}</button>
+      }
+    </div>
+  </div>
+}
+@if (isMixedUp()) {
+  <p role="alert">{{ 'Some of these times overlap' | text }}</p>
+}`,
+    'opening-week-input/opening-week-input.scss': `
+:host { display: grid; gap: calc(var(--space) * 3); container-type: inline-size; }
+.day { display: grid; gap: calc(var(--space) * 2); }
+.times { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); }
+.time { display: flex; flex: 0 1 17em; align-items: center; gap: calc(var(--space) * 2); }
+/* A picker takes the room it gets, and none without being told. */
+ds-time-picker { flex: 1; }
+p { margin: 0; color: var(--color-danger); }
+
+@container (min-width: 480px) {
+  .day { grid-template-columns: 11em 1fr; align-items: center; }
+}`,
+    'opening-week-input/opening-week-input.ts': `
+import { Component, computed, inject, input, output } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Texts } from '@marketplace/core/localization/util';
+import { Button } from '@marketplace/design-system/button';
+import { Switch } from '@marketplace/design-system/switch';
+import { TimePicker } from '@marketplace/design-system/time-picker';
+import { ScheduleEntry, hasOverlap, weekOf } from '../schedule';
+import { WeekdayPipe } from '../weekday-pipe';
+
+/** Asks when a place is open, day by day: usually the same from Monday to Friday. */
+@Component({
+  selector: 'field-opening-week-input',
+  imports: [Button, Switch, TextPipe, TimePicker, WeekdayPipe],
+  templateUrl: './opening-week-input.html',
+  styleUrl: './opening-week-input.scss',
+})
+export class OpeningWeekInput {
+  readonly hours = input.required<readonly ScheduleEntry[]>();
+  readonly hoursChange = output<readonly ScheduleEntry[]>();
+
+  private readonly texts = inject(Texts);
+
+  protected readonly language = computed(() => this.texts.language());
+  protected readonly week = computed(() => weekOf(this.hours()));
+  protected readonly isMixedUp = computed(() =>
+    hasOverlap(this.hours()),
+  );
+
+  protected toggle(weekday: number): void {
+    const others = this.except(weekday);
+    const isOpen = others.length < (this.hours().length);
+    this.emit(isOpen ? others : [...others, { weekday, ...USUAL }]);
+  }
+
+  /** An emptied field is about to get another time, so it changes nothing yet. */
+  protected change(time: ScheduleEntry, changes: Partial<ScheduleEntry>): void {
+    if (Object.values(changes).includes('')) return;
+    const hours = this.hours();
+    this.emit(
+      hours.map((one) => (one === time ? { ...one, ...changes } : one)),
+    );
+  }
+
+  protected hasRoomForBreak([time]: readonly ScheduleEntry[]): boolean {
+    return time?.starts < BREAK.ends && (time.ends ?? '') > BREAK.starts;
+  }
+
+  protected addBreak(time: ScheduleEntry): void {
+    this.emit([
+      ...this.except(time.weekday),
+      { ...time, ends: BREAK.ends },
+      { ...time, starts: BREAK.starts },
+    ]);
+  }
+
+  protected closeBreak(hours: readonly ScheduleEntry[]): void {
+    const { ends } = hours[hours.length - 1];
+    this.emit([...this.except(hours[0].weekday), { ...hours[0], ends }]);
+  }
+
+  protected copyMonday(): void {
+    const hours = this.hours();
+    const monday = hours.filter(({ weekday }) => weekday === 1);
+    const weekend = hours.filter(({ weekday }) => weekday > 5);
+    const week = [1, 2, 3, 4, 5].flatMap((weekday) =>
+      monday.map((time) => ({ ...time, weekday })),
+    );
+    this.emit([...week, ...weekend]);
+  }
+
+  private except(day: number): ScheduleEntry[] {
+    return (this.hours()).filter(({ weekday }) => weekday !== day);
+  }
+
+  private emit(hours: readonly ScheduleEntry[]): void {
+    this.hoursChange.emit(hours);
+  }
+}
+
+/** What a day starts with, as most shops are open then. */
+const USUAL = { starts: '09:00', ends: '18:00' };
+/** It closes for the break, and opens again after it. */
+const BREAK = { ends: '12:00', starts: '13:00' };`,
+  },
   display: {
-    doc: 'On the page of a listing: what takes place, day by day.',
+    doc: 'On the page of a listing: what takes place, day by day, or the whole week with its opening hours.',
     template: `
-@if (value()) {
+@if (value(); as entries) {
+  @if (isOpening()) {
+    <field-opening-week [label]="attribute().label | text" [hours]="entries" />
+  } @else {
   <dl>
     @for (day of days(); track day.weekday) {
       <div>
@@ -1027,6 +976,7 @@ export function byDay(
       </div>
     }
   </dl>
+  }
 }`,
     styles: `
 dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13em), 1fr)); gap: calc(var(--space) * 3); margin: 0; }
@@ -1034,18 +984,22 @@ dl > div { padding-block-start: calc(var(--space) * 2); border-block-start: 2px 
 dt { font-weight: 600; }
 dd { display: flex; flex-wrap: wrap; column-gap: calc(var(--space) * 2); margin: var(--space) 0 0; }
 .time { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }`,
-    members: `
+    members: `${isOpening}
   protected readonly days = computed(() => byDay(this.value() ?? []));`,
   },
   cardLabel: {
     template: `
 @if (value(); as entries) {
-  <ds-icon name="calendar" /> {{ entries | weekdays }}
+  <ds-icon [name]="isOpening() ? 'clock' : 'calendar'" /> {{ entries | weekdays }}
 }`,
+    members: isOpening,
   },
   filter: weekdayFilter,
   formInput: {
     template: `
+@if (isOpening()) {
+  <field-opening-week-input [hours]="value() ?? []" (hoursChange)="valueChange.emit($event.length ? $event : undefined)" />
+} @else {
 @for (entry of value(); track $index) {
   <div class="entry" role="group" [attr.aria-label]="entry.weekday | weekday">
     <select dsSelect [attr.aria-label]="'Day' | text" [options]="weekdays()" [value]="entry.weekday.toString()" (valueChange)="change($index, { weekday: +$event })"></select>
@@ -1058,7 +1012,8 @@ dd { display: flex; flex-wrap: wrap; column-gap: calc(var(--space) * 2); margin:
     <button dsButton type="button" variant="ghost" (click)="remove($index)">{{ 'Remove' | text }}</button>
   </div>
 }
-<button dsButton type="button" variant="secondary" (click)="add()">{{ 'Add a time' | text }}</button>`,
+<button dsButton type="button" variant="secondary" (click)="add()">{{ 'Add a time' | text }}</button>
+}`,
     styles: `
 :host { display: grid; justify-items: start; gap: calc(var(--space) * 4); container-type: inline-size; }
 .entry { display: grid; gap: calc(var(--space) * 2); inline-size: 100%; }
@@ -1068,8 +1023,9 @@ ds-time-picker { flex: 1; }
 
 @container (min-width: 640px) {
   .entry { grid-template-columns: 9em 16em 1fr auto; align-items: center; }
-}`,
-    members: `
+}
+field-opening-week-input { inline-size: 100%; }`,
+    members: `${isOpening}
   protected readonly language = computed(() => this.texts.language());
   protected readonly weekdays = computed<SelectOption[]>(() =>
     WEEKDAYS.map((day) => ({
@@ -1106,7 +1062,29 @@ ds-time-picker { flex: 1; }
   },
   comparisonCell: 'value() | weekdays',
   tableCell: 'value() | weekdays',
-  settings: settings({ filter: 'list' }),
+  settings: settings({
+    filter: 'list',
+    template: `
+<ds-switch labelFirst [checked]="isOpening()" (checkedChange)="setOwn({ opening: $event || undefined })">
+  {{ 'These are opening hours' | text }}
+</ds-switch>`,
+    members: `
+  protected readonly isOpening = computed(() =>
+    showsOpening(this.settings().settings),
+  );
+`,
+    tests: [
+      [
+        'lets the market ask for opening hours',
+        `
+  const changed = edit($Settings);
+
+  await userEvent.click(await screen.findByLabelText('These are opening hours'));
+
+  expect(changed).toHaveBeenLastCalledWith({ ...attribute, ...${JSON.stringify(OPENING)} });`,
+      ],
+    ],
+  }),
   shows: [
     [
       [
@@ -1116,15 +1094,31 @@ ds-time-picker { flex: 1; }
       ],
       'Monday 5:30 PM Beginners 7:00 PM – 8:30 PM AdvancedWednesday 6:00 PM',
     ],
+    [
+      [
+        { weekday: 1, opens: '13:00', closes: '18:00' },
+        { weekday: 1, opens: '09:00', closes: '12:00' },
+        { weekday: 6, starts: '00:00', ends: '24:00' },
+      ],
+      'Schedule Monday 9:00 AM – 12:00 PM 1:00 PM – 6:00 PM TuesdayClosedWednesdayClosedThursdayClosedFridayClosedSaturday Open all day SundayClosed',
+      OPENING,
+    ],
   ],
   hides: [
     [],
     'Mondays',
     [{ weekday: 0, starts: '18:00' }],
     [{ weekday: 1 }],
+    [{ weekday: 1, opens: '9', closes: '12' }],
     null,
   ],
   short: [
+    [
+      'CardLabel',
+      `=[1, 2, 3, 6].map((weekday) => ({ weekday, starts: '09:00' }))`,
+      'Mon–Wed, Sat',
+      OPENING,
+    ],
     [
       'CardLabel',
       [
@@ -1150,7 +1144,50 @@ ds-time-picker { flex: 1; }
       'Sat, Sun',
     ],
   ],
+  now: '2026-03-10T12:00:00Z',
   tests: [
+    [
+      'points out the current day',
+      `
+  show($Display, [{ weekday: 2, starts: '09:00', ends: '12:00' }], ${JSON.stringify(OPENING)});
+
+  await expect
+    .poll(() => screen.queryByRole('row', { current: 'date' })?.textContent)
+    .toContain('Tuesday');`,
+    ],
+    [
+      'fills the week from what Monday looks like',
+      `
+  const changed = edit($FormInput, undefined, ${JSON.stringify(OPENING)});
+
+  await userEvent.click(await screen.findByRole('switch', { name: 'Monday' }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Add a break' }));
+  expect(changed).toHaveBeenLastCalledWith([
+    { weekday: 1, starts: '09:00', ends: '12:00' },
+    { weekday: 1, starts: '13:00', ends: '18:00' },
+  ]);
+  await userEvent.click(await screen.findByRole('button', { name: 'The same until Friday' }));
+
+  expect(changed.mock.lastCall?.[0]).toHaveLength(10);
+  await expect
+    .poll(() => screen.getAllByRole('switch', { checked: true }).length)
+    .toBe(5);`,
+    ],
+    [
+      'finds times that overlap',
+      `
+  edit($FormInput, [
+    { weekday: 1, starts: '09:00', ends: '12:00' },
+    { weekday: 1, starts: '13:00', ends: '18:00' },
+  ], ${JSON.stringify(OPENING)});
+  const monday = await screen.findByRole('group', { name: 'Monday' });
+  const [closes] = await within(monday).findAllByLabelText('Closes');
+  expect(screen.queryByRole('alert')).toBeNull();
+
+  fireEvent.input(closes, { target: { value: '14:00' } });
+
+  await screen.findByRole('alert');`,
+    ],
     [
       'adds the next time at the same hour a day later',
       `
@@ -1187,6 +1224,5 @@ export const dates = {
   'date range': dateRange,
   time,
   duration,
-  'opening hours': openingHours,
   schedule,
 };

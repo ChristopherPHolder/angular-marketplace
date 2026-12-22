@@ -20,6 +20,7 @@ const MEASURED = {
 };
 /** Types that have become a setting of another one. */
 const MEANT = {
+  'opening-hours': { type: 'schedule', settings: { opening: true } },
   'age-range': { type: 'number-range', unit: 'years' },
   'energy-class': { type: 'grade', settings: { coloured: true } },
   tags: { type: 'multiple-choice', settings: { own: true } },

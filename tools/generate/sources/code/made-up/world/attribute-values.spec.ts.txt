@@ -58,7 +58,7 @@ const SHAPES: readonly (readonly [string, Partial<AttributeDefinition>, unknown]
   ['date', {}, day],
   ['date-range', {}, { from: day, to: day }],
   ['time', {}, clock],
-  ['opening-hours', {}, expect.arrayContaining([{ weekday: 1, opens: '09:00', closes: '18:00' }])],
+  ['schedule', { settings: { opening: true } }, expect.arrayContaining([{ weekday: 1, starts: '09:00', ends: '18:00' }])],
   ['schedule', {}, expect.arrayContaining([{ weekday: number, starts: clock, ends: clock }])],
   ['person', {}, { name: word, role: 'Something' }],
   ['company', {}, { name: word }],
