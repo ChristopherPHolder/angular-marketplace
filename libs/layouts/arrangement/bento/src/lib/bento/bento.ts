@@ -1,8 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { bentoTiles } from '../bento-tiles';
-import { LayoutItem } from '@marketplace/core/layout/util';
-import { GAPS, BENTO_DEFAULTS, readBentoOptions } from '../bento-options';
+import { DISTANCES, LayoutItem } from '@marketplace/core/layout/util';
+import { BENTO_OPTIONS } from '../bento-options';
 
 /**
  * Tiles of different sizes that together fill a rectangle, with the first as the largest.
@@ -16,7 +16,7 @@ import { GAPS, BENTO_DEFAULTS, readBentoOptions } from '../bento-options';
       class="tiles"
       [class.framed]="options().framed"
       [class.lead-at-end]="options().lead === 'end'"
-      [style.--gap]="gaps[options().gap]"
+      [style.--gap]="distances[options().gap]"
       [style.--row-height.px]="options().rowHeight"
     >
       @for (item of items(); track item.id) {
@@ -34,8 +34,10 @@ import { GAPS, BENTO_DEFAULTS, readBentoOptions } from '../bento-options';
 })
 export class Bento {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(BENTO_DEFAULTS, { transform: readBentoOptions });
+  readonly options = input(BENTO_OPTIONS.standard, {
+    transform: BENTO_OPTIONS.read,
+  });
 
-  protected readonly gaps = GAPS;
+  protected readonly distances = DISTANCES;
   protected readonly tiles = computed(() => bentoTiles(this.items().length));
 }
