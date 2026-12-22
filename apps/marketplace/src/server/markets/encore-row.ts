@@ -148,4 +148,9 @@ export const encoreRow: MarketDefinition = {
       { topic: 'order.placed', show: 'toast' },
     ],
   },
+  // Refunds and questions before a concert go to people who answer at night.
+  sources: {
+    payment: [{ use: 'payment-provider' }],
+    case: [{ use: 'support-tool' }],
+  },
 };

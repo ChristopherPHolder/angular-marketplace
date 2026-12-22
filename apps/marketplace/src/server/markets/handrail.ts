@@ -147,4 +147,11 @@ export const handrail: MarketDefinition = {
       { topic: 'offer.received', show: 'toast' },
     ],
   },
+  // Reviews are what people choose by, and problems go to a team of its own.
+  sources: {
+    review: [{ use: 'review-provider' }],
+    question: [{ use: 'review-provider' }],
+    case: [{ use: 'support-tool' }],
+    conversation: [{ use: 'support-tool' }],
+  },
 };
