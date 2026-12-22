@@ -1,0 +1,118 @@
+:host {
+  container-type: inline-size;
+  display: block;
+}
+
+.stage {
+  position: relative;
+}
+
+ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--radius);
+
+  > li {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    scroll-behavior: smooth;
+  }
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: -3px;
+  }
+}
+
+.picture {
+  display: block;
+  inline-size: 100%;
+}
+
+.count {
+  position: absolute;
+  inset-block-end: calc(var(--space, 4px) * 3);
+  inset-inline-end: calc(var(--space, 4px) * 3);
+  margin: 0;
+  padding: var(--space, 4px) calc(var(--space, 4px) * 3);
+  border-radius: 99px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 13px var(--font-body);
+  pointer-events: none;
+}
+
+.arrow,
+.thumbnails {
+  display: none;
+}
+
+@container (min-width: 600px) {
+  .arrow {
+    position: absolute;
+    inset-block-start: calc(50% - 22px);
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+    color: var(--color-text);
+    font-size: 24px;
+
+    &:disabled {
+      visibility: hidden;
+    }
+  }
+
+  .previous {
+    inset-inline-start: calc(var(--space, 4px) * 3);
+  }
+
+  .next {
+    inset-inline-end: calc(var(--space, 4px) * 3);
+  }
+
+  .thumbnails {
+    display: flex;
+    gap: calc(var(--space, 4px) * 2);
+    overflow-x: auto;
+    padding-block: calc(var(--space, 4px) * 2);
+
+    button {
+      display: block;
+      overflow: hidden;
+      inline-size: 72px;
+      border-radius: var(--radius);
+      opacity: 0.7;
+    }
+
+    [aria-current] {
+      outline: 2px solid var(--color-primary);
+      outline-offset: -2px;
+      opacity: 1;
+    }
+  }
+}

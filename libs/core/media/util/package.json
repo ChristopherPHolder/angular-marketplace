@@ -1,6 +1,10 @@
 {
   "name": "@marketplace/core/media/util",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/toolkit/files": "0.0.1"
+  },
   "sideEffects": false,
   "private": true
 }
