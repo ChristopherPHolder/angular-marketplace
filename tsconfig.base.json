@@ -1605,6 +1605,9 @@
       "@marketplace/sources/demo/user": [
         "./libs/sources/demo/user/src/index.ts"
       ],
+      "@marketplace/sources/made-up/world": [
+        "./libs/sources/made-up/world/src/index.ts"
+      ],
       "@marketplace/toolkit/collections": [
         "./libs/toolkit/collections/src/index.ts"
       ],
