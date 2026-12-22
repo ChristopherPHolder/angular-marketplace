@@ -13,6 +13,8 @@
     "@marketplace/core/navigation/ui": "0.0.1",
     "@marketplace/core/widgets/ui": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/dialog": "0.0.1",
     "@marketplace/design-system/drag-list": "0.0.1",
     "@marketplace/design-system/dropdown": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",

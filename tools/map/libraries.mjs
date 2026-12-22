@@ -667,6 +667,10 @@ export function planLibraries() {
           ...(domain.arranged ? [arrangedPage, arrangedStart] : []),
           core('layout', 'data-access'),
           core('layout', 'util'),
+          // Asks before somebody leaves what they didn't save.
+          ...((domain.needs ?? []).includes('editor')
+            ? [core('editor', 'util')]
+            : []),
           ...(isAlwaysOn(area, domain) ? [] : [core('modules', 'data-access')]),
           ...(guarded
             ? [
