@@ -43,7 +43,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        90 |        225 |
 | [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        77 |        197 |
 | [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        287 |
-| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        91 |        219 |
+| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        92 |        219 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |        120 |
 | [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        34 |         74 |
 | [`services`](#services)                                     | For everyone         |       8 |      19 |       9 |        67 |        180 |
@@ -85,9 +85,10 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        85 |        255 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
-| **Total**                                                   |                      | **616** | **870** | **534** | **4,005** |  **9,571** |
+| Server                                                      |                      |         |         |         |         5 |            |
+| **Total**                                                   |                      | **616** | **870** | **534** | **4,010** |  **9,571** |
 
-These libraries import each other 44,909 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 44,945 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
@@ -95,9 +96,10 @@ These libraries import each other 44,909 times, before counting the design syste
 | `widget`      |       534 | A self-contained piece that a layout can place on any page |
 | `ui`          |       729 | Presentational components                                  |
 | `data-access` |       551 | State and API calls                                        |
-| `testing`     |       543 | Fakes and sample data for the tests of other libraries     |
+| `testing`     |       544 | Fakes and sample data for the tests of other libraries     |
 | `shell`       |       420 | A domain's routes                                          |
 | `util`        |       136 | Types and plain functions                                  |
+| `server`      |         4 | The server's own parts, and what an area does there        |
 | `source`      |       139 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        83 | What the app needs from a source, as an interface          |
 

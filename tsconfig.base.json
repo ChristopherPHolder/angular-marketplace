@@ -1708,6 +1708,7 @@
       "@marketplace/insights/search-terms/widget-top-search-terms": [
         "./libs/insights/search-terms/widget-top-search-terms/src/index.ts"
       ],
+      "@marketplace/insights/server": ["./libs/insights/server/src/index.ts"],
       "@marketplace/insights/summary/data-access": [
         "./libs/insights/summary/data-access/src/index.ts"
       ],
@@ -2822,6 +2823,10 @@
       "@marketplace/search/wanted/widget-wanted-card": [
         "./libs/search/wanted/widget-wanted-card/src/index.ts"
       ],
+      "@marketplace/server/http": ["./libs/server/http/src/index.ts"],
+      "@marketplace/server/plugins": ["./libs/server/plugins/src/index.ts"],
+      "@marketplace/server/session": ["./libs/server/session/src/index.ts"],
+      "@marketplace/server/testing": ["./libs/server/testing/src/index.ts"],
       "@marketplace/services/finance/data-access": [
         "./libs/services/finance/data-access/src/index.ts"
       ],
