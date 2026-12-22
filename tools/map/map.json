@@ -497,7 +497,9 @@
           "pages": ["orders", "order", "buy again"],
           "widgets": ["latest order"],
           "uses": [],
-          "entities": ["order"]
+          "entities": ["order", "listing"],
+          "util": true,
+          "needs": ["modules", "actions", "localization"]
         },
         {
           "name": "delivery",
