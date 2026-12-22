@@ -1,0 +1,82 @@
+<core-page-layout page="studio/modules/module-settings"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      [heading]="found()?.block?.label ?? 'Module settings'"
+      intro="What it brings, and what it needs."
+    /><studio-draft-editor
+      [editing]="editing"
+      [ready]="store.modules() !== undefined"
+      ><ng-template>
+        @if (found(); as module) {
+          <studio-module-row
+            [name]="module.block.name"
+            [label]="module.block.label"
+            [about]="module.block.about"
+            [isOn]="module.isOn"
+            [isAlwaysOn]="module.block.isAlwaysOn"
+            [isChanged]="module.isChanged"
+            [neededBy]="neededBy()"
+            [locked]="!editing.canManage()"
+            (switched)="store.switch(module.block.name, $event)"
+          />
+          @if (needs().length) {
+            <section>
+              <h2>{{ 'Needs' | text }}</h2>
+              <ul>
+                @for (one of needs(); track one.block.name) {
+                  <li>
+                    <a
+                      coreMarketLink="studio/modules/module-settings"
+                      [marketLinkParams]="{ module: one.block.name }"
+                      >{{ one.block.label | text }}</a
+                    >
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+          <section>
+            <h2>{{ 'Pages' | text }}</h2>
+            <ul>
+              @for (page of parts().pages; track page.name) {
+                <li>
+                  <a
+                    coreMarketLink="studio/layouts/layout-editor"
+                    [marketLinkParams]="{ pageName: page.name }"
+                    >{{ page.label | text }}</a
+                  >
+                </li>
+              } @empty {
+                <li>{{ 'It has no pages of its own.' | text }}</li>
+              }
+            </ul>
+          </section>
+          <section>
+            <h2>{{ 'Widgets' | text }}</h2>
+            <ul>
+              @for (widget of parts().widgets; track widget.name) {
+                <li>
+                  <a
+                    coreMarketLink="studio/widget-library/widget-options"
+                    [marketLinkParams]="{ widget: widget.name }"
+                    >{{ widget.label | text }}</a
+                  >
+                </li>
+              } @empty {
+                <li>{{ 'It has no widgets.' | text }}</li>
+              }
+            </ul>
+          </section>
+        } @else {
+          <ds-empty-state
+            icon="search"
+            [heading]="'There is no module like that' | text"
+          />
+        }
+        <p>
+          <a coreMarketLink="studio/modules">{{ 'All modules' | text }}</a>
+        </p>
+      </ng-template></studio-draft-editor
+    ></ng-template
+  ></core-page-layout
+>

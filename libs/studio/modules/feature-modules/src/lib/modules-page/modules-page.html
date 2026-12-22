@@ -1,0 +1,45 @@
+<core-page-layout page="studio/modules/modules"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Modules"
+      intro="Switch parts of the business on and off. Nothing gets lost: what is off waits until you need it."
+    /><studio-draft-editor
+      [editing]="editing"
+      [ready]="store.modules() !== undefined"
+      ><ng-template>
+        <ds-search-field
+          [label]="'Search for a module' | text"
+          [clearLabel]="'Clear' | text"
+          [placeholder]="'Auctions, reviews, bookings…' | text"
+          [(value)]="wanted"
+        />
+        @for (group of groups(); track group.area) {
+          <section>
+            <h2>
+              {{ group.label | text }}
+              <small>{{
+                '{on} of {all}'
+                  | text: { on: group.on, all: group.modules.length }
+              }}</small>
+            </h2>
+            @for (module of group.modules; track module.block.name) {
+              <studio-module-row
+                [name]="module.block.name"
+                [label]="module.block.label"
+                [about]="module.block.about"
+                [isOn]="module.isOn"
+                [isAlwaysOn]="module.block.isAlwaysOn"
+                [isChanged]="module.isChanged"
+                [neededBy]="module.neededBy"
+                [locked]="!editing.canManage()"
+                (switched)="store.switch(module.block.name, $event)"
+              />
+            }
+          </section>
+        } @empty {
+          <p>{{ 'There is no module like that.' | text }}</p>
+        }
+      </ng-template></studio-draft-editor
+    ></ng-template
+  ></core-page-layout
+>
