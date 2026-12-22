@@ -1,0 +1,22 @@
+<core-page-layout
+  page="purchase/checkout/checkout"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Checkout"
+      intro="Three short steps, and it is yours."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Thank you. Your order is in, and the seller knows."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Pay now" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

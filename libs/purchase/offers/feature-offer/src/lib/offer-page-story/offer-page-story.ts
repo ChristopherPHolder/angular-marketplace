@@ -1,13 +1,23 @@
 import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { Offer } from '@marketplace/entities/offer/model';
-import { OffersProgress } from '@marketplace/purchase/offers/ui';
+import { StatusWay } from '@marketplace/core/processes/ui';
+import {
+  OFFER_STATUSES,
+  Offer,
+  OfferStatus,
+} from '@marketplace/entities/offer/model';
+
+const WAY: readonly OfferStatus[] = ['open', 'countered', 'accepted', 'paid'];
 
 /** What there is to know about this offer. */
 @Component({
   selector: 'purchase-offer-page-story',
-  imports: [OffersProgress, TextPipe],
-  template: `<purchase-offers-progress [status]="offer().status" />
+  imports: [StatusWay, TextPipe],
+  template: `<core-status-way
+      [status]="offer().status"
+      [statuses]="statuses"
+      [way]="way"
+    />
     @if (offer().message; as message) {
       <section>
         <h2>{{ 'Message' | text }}</h2>
@@ -34,4 +44,7 @@ import { OffersProgress } from '@marketplace/purchase/offers/ui';
 })
 export class OfferPageStory {
   readonly offer = input.required<Offer>();
+
+  protected readonly statuses = OFFER_STATUSES;
+  protected readonly way = WAY;
 }

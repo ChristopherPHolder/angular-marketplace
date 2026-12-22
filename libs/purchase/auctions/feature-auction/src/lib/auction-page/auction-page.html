@@ -3,14 +3,20 @@
     @let shown = bid.value();
 
     <ng-template coreSlot="summary">
-      <purchase-auction-page-heading [bid]="shown">
-        <purchase-auctions-next-steps
-          [statuses]="steps()"
+      <core-record-heading
+        [heading]="shown | bidTitle"
+        back="purchase/auctions/my-bids"
+        backLabel="My bids"
+      >
+        <entity-bid-label state [bid]="shown" />
+        <entity-bid-highlight summary [bid]="shown" />
+        <core-next-steps
+          [steps]="steps()"
           [busy]="moving.isBusy()"
           (chosen)="move($event)"
         />
         <core-actions-menu [actions]="actions" [params]="{ bidId: shown.id }" />
-      </purchase-auction-page-heading>
+      </core-record-heading>
       @if (moving.problem(); as problem) {
         <ds-alert tone="danger">{{ problem | text }}</ds-alert>
       }
@@ -26,7 +32,19 @@
       <purchase-auction-page-facts [bid]="shown" />
     </ng-template>
     <ng-template coreSlot="related" use="default">
-      <purchase-auction-page-related [items]="others()" />
+      @if (others().length) {
+        <h2>{{ 'Listings' | text }}</h2>
+        <core-card-grid small [row]="4">
+          @for (listing of others(); track listing.id) {
+            <li>
+              <entity-listing-minimal-card
+                [listing]="listing"
+                [link]="'listing/details/' + listing.id"
+              />
+            </li>
+          }
+        </core-card-grid>
+      }
     </ng-template>
   } @else if (bid.error()) {
     <ng-template coreSlot="main" use="alone">
@@ -34,7 +52,7 @@
     </ng-template>
   } @else {
     <ng-template coreSlot="summary">
-      <purchase-auction-page-skeleton />
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
     </ng-template>
   }
 </core-page-layout>

@@ -28,7 +28,7 @@
         (retry)="listings.reload()"
       />
     } @else {
-      <entity-listing-skeleton like="row" [count]="2" />
+      <ds-loading-state like="row" [count]="2" [label]="'Loading' | text" />
     }
     @if (later.hasValue()) {
       <purchase-bag-page-related-section

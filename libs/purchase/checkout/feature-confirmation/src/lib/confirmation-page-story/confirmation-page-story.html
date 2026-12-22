@@ -1,4 +1,4 @@
-<purchase-checkout-progress [status]="order().status" />
+<core-status-way [status]="order().status" [statuses]="statuses" [way]="way" />
 @if (order().note; as note) {
   <section>
     <h2>{{ 'Note' | text }}</h2>

@@ -56,25 +56,6 @@ describe(EscrowStatusPage, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('does the same with several at once', async () => {
-    await openPage({ payments: paymentMother.list(2, { status: 'paid' }) });
-
-    await userEvent.click(
-      await screen.findByRole('checkbox', { name: 'Choose all on this page' }),
-    );
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Pay it back (2)' }),
-    );
-
-    await expect
-      .poll(() =>
-        TestBed.inject(PaymentRepositoryFake)
-          .getPayments()
-          .map(({ status }) => status),
-      )
-      .toEqual(['refunded', 'refunded']);
-  });
-
   it('starts with the filters from the address', async () => {
     const [first, second] = paymentMother.list(2);
     await openPage(

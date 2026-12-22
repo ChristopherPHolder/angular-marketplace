@@ -6,7 +6,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
-import { ListingSkeleton } from '@marketplace/entities/listing/ui';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { BagStore, bagItems } from '@marketplace/purchase/bag/data-access';
 import { BagPageFigures } from '../bag-page-figures/bag-page-figures';
 import { BagPageMainSection } from '../bag-page-main-section/bag-page-main-section';
@@ -22,7 +22,7 @@ import { BagPageRelatedSection } from '../bag-page-related-section/bag-page-rela
     Button,
     EmptyState,
     ErrorMessage,
-    ListingSkeleton,
+    LoadingState,
     MarketLink,
     PageHeading,
     PageLayout,

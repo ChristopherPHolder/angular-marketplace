@@ -6,7 +6,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
+import { NextStep } from '@marketplace/core/processes/util';
 import {
   BookingLoader,
   BookingRepository,
@@ -22,7 +23,10 @@ import { Listing } from '@marketplace/entities/listing/model';
 import { PaymentsStore } from '@marketplace/purchase/payments/data-access';
 
 /** What can be done here. Others may do more elsewhere. */
-const ALLOWED: readonly BookingStatus[] = ['cancelled', 'confirmed'];
+const STEPS: readonly NextStep<BookingStatus>[] = [
+  { value: 'cancelled', label: 'Cancel', isFinal: true },
+  { value: 'confirmed', label: 'Confirm' },
+];
 
 /** Holding something for a while. */
 @Service()
@@ -37,11 +41,8 @@ export class ReservationsStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Booking> | undefined> {
-    return this.bookingsLoader.list(() => {
-      this.version();
-      const asked = request();
-      return asked && { ...asked };
-    });
+    const found = this.bookingsLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Booking | undefined> {
@@ -57,10 +58,9 @@ export class ReservationsStore {
   }
 
   /** What can be done with this one now. */
-  steps(booking: Booking): readonly BookingStatus[] {
-    return nextBookingStatuses(booking).filter((status) =>
-      ALLOWED.includes(status),
-    );
+  steps(booking: Booking): readonly NextStep<BookingStatus>[] {
+    const next = nextBookingStatuses(booking);
+    return STEPS.filter(({ value }) => next.includes(value));
   }
 
   async move(booking: Booking, status: BookingStatus): Promise<Booking> {

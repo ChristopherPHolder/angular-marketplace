@@ -6,9 +6,12 @@
     @let shown = order.value();
 
     <ng-template coreSlot="summary">
-      <purchase-sales-contract-page-heading [order]="shown">
+      <core-record-heading [heading]="shown | orderTitle">
+        <entity-order-label state [order]="shown" />
+        <p summary class="amount">{{ shown.total | money }}</p>
+
         <core-actions-menu [params]="{ orderId: shown.id }" />
-      </purchase-sales-contract-page-heading>
+      </core-record-heading>
     </ng-template>
     <ng-template coreSlot="main">
       <purchase-sales-contract-page-story [order]="shown" />
@@ -21,7 +24,19 @@
       <purchase-sales-contract-page-facts [order]="shown" />
     </ng-template>
     <ng-template coreSlot="related" use="default">
-      <purchase-sales-contract-page-related [items]="others()" />
+      @if (others().length) {
+        <h2>{{ 'More orders' | text }}</h2>
+        <core-card-grid [row]="4">
+          @for (order of others(); track order.id) {
+            <li>
+              <entity-order-tile
+                [order]="order"
+                [link]="'purchase/contracts/' + order.id"
+              />
+            </li>
+          }
+        </core-card-grid>
+      }
     </ng-template>
   } @else if (order.error()) {
     <ng-template coreSlot="main" use="alone">
@@ -29,7 +44,7 @@
     </ng-template>
   } @else {
     <ng-template coreSlot="summary">
-      <purchase-sales-contract-page-skeleton />
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
     </ng-template>
   }
 </core-page-layout>

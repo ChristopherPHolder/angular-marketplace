@@ -1327,4 +1327,6 @@ export const shared: Words = {
   'Checkout assistant': 'Hilfe beim Bezahlen',
   'In this issue': 'In dieser Ausgabe',
   'More stories': 'Weitere Geschichten',
+  to: 'bis',
+  '{name}: any': '{name}: egal',
 };

@@ -2,19 +2,27 @@ import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import {
+  CardGrid,
+  PageLayout,
+  RecordHeading,
+  Slot,
+} from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
-import { Moment, Moments } from '@marketplace/core/processes/ui';
+import { Moment, Moments, NextSteps } from '@marketplace/core/processes/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { BidStatus, bidTitle } from '@marketplace/entities/bid/model';
+import {
+  BidHighlight,
+  BidLabel,
+  BidTitlePipe,
+} from '@marketplace/entities/bid/ui';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 import { AuctionsStore } from '@marketplace/purchase/auctions/data-access';
-import { AuctionsNextSteps } from '@marketplace/purchase/auctions/ui';
 import { AuctionPageFacts } from '../auction-page-facts/auction-page-facts';
-import { AuctionPageHeading } from '../auction-page-heading/auction-page-heading';
-import { AuctionPageRelated } from '../auction-page-related/auction-page-related';
-import { AuctionPageSkeleton } from '../auction-page-skeleton/auction-page-skeleton';
 import { AuctionPageStory } from '../auction-page-story/auction-page-story';
 
 const ACTIONS: readonly MenuAction[] = [
@@ -33,14 +41,18 @@ const ACTIONS: readonly MenuAction[] = [
     ActionsMenu,
     Alert,
     AuctionPageFacts,
-    AuctionPageHeading,
-    AuctionPageRelated,
-    AuctionPageSkeleton,
     AuctionPageStory,
-    AuctionsNextSteps,
+    BidHighlight,
+    BidLabel,
+    BidTitlePipe,
+    CardGrid,
+    ListingMinimalCard,
     LoadFailure,
+    LoadingState,
     Moments,
+    NextSteps,
     PageLayout,
+    RecordHeading,
     Slot,
     TextPipe,
   ],
@@ -67,6 +79,7 @@ export class AuctionPage {
   protected readonly others = computed(() =>
     this.around.hasValue() ? this.around.value().items : [],
   );
+
   protected readonly actions = ACTIONS;
   protected readonly moments = computed((): readonly Moment[] => {
     const bid = this.bid.hasValue() ? this.bid.value() : undefined;

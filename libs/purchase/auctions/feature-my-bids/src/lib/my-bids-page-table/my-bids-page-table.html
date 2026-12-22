@@ -2,14 +2,6 @@
   <table dsTable stacked [(coreSortedBy)]="sort">
     <thead>
       <tr>
-        <th scope="col">
-          <ds-checkbox
-            [checked]="state() === 'all'"
-            [indeterminate]="state() === 'some'"
-            [label]="'Choose all on this page' | text"
-            (checkedChange)="chooseAll()"
-          />
-        </th>
         <th scope="col">{{ 'Bid' | text }}</th>
         <th scope="col">{{ 'Status' | text }}</th>
         <th dsSortHeader="amount" data-numeric>{{ 'Bid' | text }}</th>
@@ -20,13 +12,6 @@
     <tbody>
       @for (bid of items(); track bid.id) {
         <tr>
-          <td>
-            <ds-checkbox
-              [checked]="chosen().has(bid.id)"
-              [label]="bid | bidTitle"
-              (checkedChange)="choose(bid.id)"
-            />
-          </td>
           <th scope="row"><purchase-my-bids-page-item [bid]="bid" /></th>
           <td [attr.data-label]="'Status' | text">
             <entity-bid-label [bid]="bid" />

@@ -6,7 +6,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
+import { NextStep } from '@marketplace/core/processes/util';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
@@ -22,7 +23,9 @@ import {
 import { PaymentsStore } from '@marketplace/purchase/payments/data-access';
 
 /** What can be done here. Others may do more elsewhere. */
-const ALLOWED: readonly OrderStatus[] = ['cancelled'];
+const STEPS: readonly NextStep<OrderStatus>[] = [
+  { value: 'cancelled', label: 'Cancel', isFinal: true },
+];
 
 /** What comes again by itself. */
 @Service()
@@ -37,11 +40,11 @@ export class SubscriptionsStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Order> | undefined> {
-    return this.ordersLoader.list(() => {
-      this.version();
+    const found = this.ordersLoader.list(() => {
       const asked = request();
-      return asked && { ...asked };
+      return asked && { side: 'buying', ...asked };
     });
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Order | undefined> {
@@ -57,10 +60,9 @@ export class SubscriptionsStore {
   }
 
   /** What can be done with this one now. */
-  steps(order: Order): readonly OrderStatus[] {
-    return nextOrderStatuses(order).filter((status) =>
-      ALLOWED.includes(status),
-    );
+  steps(order: Order): readonly NextStep<OrderStatus>[] {
+    const next = nextOrderStatuses(order);
+    return STEPS.filter(({ value }) => next.includes(value));
   }
 
   async move(order: Order, status: OrderStatus): Promise<Order> {
@@ -79,11 +81,6 @@ export class SubscriptionsStore {
     const order = await this.repository.change(id, changes);
     this.refresh();
     return order;
-  }
-
-  async remove(ids: Iterable<string>): Promise<void> {
-    await Promise.all([...ids].map((id) => this.repository.remove(id)));
-    this.refresh();
   }
 
   /** Lists that are open load again, also where this one leaves traces. */

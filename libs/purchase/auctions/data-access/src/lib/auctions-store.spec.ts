@@ -26,9 +26,11 @@ describe(AuctionsStore, () => {
   it('offers only the steps that make sense now', () => {
     const { store } = createStore();
 
-    expect(store.steps(bidMother.build({ status: 'leading' }))).toContain(
-      'withdrawn',
-    );
+    expect(store.steps(bidMother.build({ status: 'leading' }))).toContainEqual({
+      value: 'withdrawn',
+      label: 'Withdraw',
+      isFinal: true,
+    });
     expect(store.steps(bidMother.build({ status: 'won' }))).toEqual([]);
   });
 

@@ -56,25 +56,6 @@ describe(SubscriptionsPage, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('does the same with several at once', async () => {
-    await openPage({ orders: orderMother.list(2, { status: 'placed' }) });
-
-    await userEvent.click(
-      await screen.findByRole('checkbox', { name: 'Choose all on this page' }),
-    );
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Cancel (2)' }),
-    );
-
-    await expect
-      .poll(() =>
-        TestBed.inject(OrderRepositoryFake)
-          .getOrders()
-          .map(({ status }) => status),
-      )
-      .toEqual(['cancelled', 'cancelled']);
-  });
-
   it('starts with the filters from the address', async () => {
     const [first, second] = orderMother.list(2);
     await openPage(

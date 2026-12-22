@@ -1,0 +1,23 @@
+<core-page-layout page="purchase/gift-cards/redeem-a-gift-card">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Redeem a gift card"
+      intro="The code is on the back of the card, or in the e-mail."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Added to your balance."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Add the amount"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

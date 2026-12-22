@@ -10,27 +10,7 @@ import { STEPS } from '../buy-a-gift-card-steps';
 @Component({
   selector: 'purchase-buy-a-gift-card-page',
   imports: [FormFlowView, FormSuccess, PageHeading, PageLayout, Slot],
-  template: `<core-page-layout page="purchase/gift-cards/buy-a-gift-card">
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Buy a gift card"
-        intro="Arrives by e-mail within minutes, or on the day you choose."
-      />
-      @if (flow.isDone()) {
-        <core-form-success
-          heading="It is on its way, wrapped as you like it."
-          (again)="flow.startAgain()"
-        >
-        </core-form-success>
-      } @else {
-        <core-form-flow
-          [flow]="flow"
-          submitLabel="Buy the gift card"
-          (sent)="send()"
-        />
-      }
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './buy-a-gift-card-page.html',
 })
 export class BuyAGiftCardPage {
   private readonly store = inject(GiftCardsStore);

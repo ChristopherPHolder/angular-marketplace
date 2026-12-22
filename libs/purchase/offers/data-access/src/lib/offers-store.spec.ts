@@ -26,9 +26,10 @@ describe(OffersStore, () => {
   it('offers only the steps that make sense now', () => {
     const { store } = createStore();
 
-    expect(store.steps(offerMother.build({ status: 'open' }))).toContain(
-      'countered',
-    );
+    expect(store.steps(offerMother.build({ status: 'open' }))).toContainEqual({
+      value: 'countered',
+      label: 'Ask for more',
+    });
     expect(store.steps(offerMother.build({ status: 'accepted' }))).toEqual([]);
   });
 

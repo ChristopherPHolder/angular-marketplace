@@ -10,13 +10,12 @@ import { Attempt } from '@marketplace/core/errors/util';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
-import { ListEmpty } from '@marketplace/core/tables/ui';
+import { ListEmpty, ListToolbar } from '@marketplace/core/tables/ui';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { PaymentsStore } from '@marketplace/purchase/payments/data-access';
 import { PaymentMethodsPageTable } from '../payment-methods-page-table/payment-methods-page-table';
-import { PaymentMethodsPageToolbar } from '../payment-methods-page-toolbar/payment-methods-page-toolbar';
 import {
   PaymentMethodsRow,
   readPaymentMethodsRows,
@@ -30,12 +29,11 @@ import {
     Button,
     ErrorMessage,
     ListEmpty,
+    ListToolbar,
+    LoadingState,
     PageHeading,
     PageLayout,
     PaymentMethodsPageTable,
-    PaymentMethodsPageToolbar,
-    Skeleton,
-    SkeletonGroup,
     Slot,
     TextPipe,
   ],

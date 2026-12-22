@@ -2,14 +2,6 @@
   <table dsTable stacked [(coreSortedBy)]="sort">
     <thead>
       <tr>
-        <th scope="col">
-          <ds-checkbox
-            [checked]="state() === 'all'"
-            [indeterminate]="state() === 'some'"
-            [label]="'Choose all on this page' | text"
-            (checkedChange)="chooseAll()"
-          />
-        </th>
         <th scope="col">{{ 'Booking' | text }}</th>
         <th scope="col">{{ 'Status' | text }}</th>
         <th dsSortHeader="total" data-numeric>{{ 'Total' | text }}</th>
@@ -20,13 +12,6 @@
     <tbody>
       @for (booking of items(); track booking.id) {
         <tr>
-          <td>
-            <ds-checkbox
-              [checked]="chosen().has(booking.id)"
-              [label]="booking | bookingTitle"
-              (checkedChange)="choose(booking.id)"
-            />
-          </td>
           <th scope="row">
             <purchase-my-reservations-page-item [booking]="booking" />
           </th>

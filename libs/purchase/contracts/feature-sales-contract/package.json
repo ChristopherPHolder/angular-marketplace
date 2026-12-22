@@ -16,8 +16,7 @@
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/entities/order/model": "0.0.1",
     "@marketplace/entities/order/ui": "0.0.1",
-    "@marketplace/purchase/contracts/data-access": "0.0.1",
-    "@marketplace/purchase/contracts/ui": "0.0.1"
+    "@marketplace/purchase/contracts/data-access": "0.0.1"
   },
   "sideEffects": false,
   "private": true
