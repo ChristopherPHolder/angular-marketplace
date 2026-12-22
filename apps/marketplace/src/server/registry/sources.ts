@@ -36,7 +36,15 @@ import { createDemoMediaSource } from '@marketplace/sources/demo/media';
 import { createDemoMapsSource } from '@marketplace/sources/demo/maps';
 import { createDemoNotificationsSource } from '@marketplace/sources/demo/notifications';
 import { createDemoAuthenticationSource } from '@marketplace/sources/demo/authentication';
+import { createCommercePlatformListingSource } from '@marketplace/sources/commerce-platform/listing';
+import { createCommercePlatformCategorySource } from '@marketplace/sources/commerce-platform/category';
+import { createCommercePlatformCollectionSource } from '@marketplace/sources/commerce-platform/collection';
+import { createCommercePlatformMediaAssetSource } from '@marketplace/sources/commerce-platform/media-asset';
+import { createCommercePlatformOrderSource } from '@marketplace/sources/commerce-platform/order';
+import { createCommercePlatformPromotionSource } from '@marketplace/sources/commerce-platform/promotion';
+import { createCommercePlatformUserSource } from '@marketplace/sources/commerce-platform/user';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
+import { createCommercePlatformConnection } from '@marketplace/sources/commerce-platform/connection';
 
 export interface PlannedSource {
   readonly source: string;
@@ -107,9 +115,45 @@ export const sources: readonly PlannedSource[] = [
     kind: 'authentication',
     create: createDemoAuthenticationSource,
   },
+  {
+    source: 'commerce-platform',
+    kind: 'listing',
+    create: createCommercePlatformListingSource,
+  },
+  {
+    source: 'commerce-platform',
+    kind: 'category',
+    create: createCommercePlatformCategorySource,
+  },
+  {
+    source: 'commerce-platform',
+    kind: 'collection',
+    create: createCommercePlatformCollectionSource,
+  },
+  {
+    source: 'commerce-platform',
+    kind: 'media-asset',
+    create: createCommercePlatformMediaAssetSource,
+  },
+  {
+    source: 'commerce-platform',
+    kind: 'order',
+    create: createCommercePlatformOrderSource,
+  },
+  {
+    source: 'commerce-platform',
+    kind: 'promotion',
+    create: createCommercePlatformPromotionSource,
+  },
+  {
+    source: 'commerce-platform',
+    kind: 'user',
+    create: createCommercePlatformUserSource,
+  },
 ];
 
 /** How to reach each of them. Once per server is enough. */
 export const connections: Readonly<Record<string, () => unknown>> = {
   demo: createDemoConnection,
+  'commerce-platform': createCommercePlatformConnection,
 };
