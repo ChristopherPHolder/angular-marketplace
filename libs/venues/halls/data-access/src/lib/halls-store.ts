@@ -40,17 +40,13 @@ export class HallsStore {
   ): ResourceRef<Page<VenueEvent> | undefined> {
     return this.eventLoader.list(() => {
       const id = venueId();
-      return id === undefined
-        ? undefined
-        : {
-            filters: {
-              venueId: id,
-              status: 'draft,announced,on-sale,paused',
-            },
-            sort: 'startsAt',
-            pageSize: 50,
-          };
+      return id === undefined ? undefined : stillToCome({ venueId: id });
     });
+  }
+
+  /** The same for every hall, to show what each has next. */
+  upcoming(): ResourceRef<Page<VenueEvent> | undefined> {
+    return this.eventLoader.list(() => stillToCome());
   }
 
   /** Places somebody has a ticket for, or that are held, in everything still to come. */
@@ -79,4 +75,12 @@ export class HallsStore {
     this.version.update((version) => version + 1);
     return done;
   }
+}
+
+function stillToCome(filters: Readonly<Record<string, string>> = {}) {
+  return {
+    filters: { ...filters, status: 'draft,announced,on-sale,paused' },
+    sort: 'startsAt',
+    pageSize: 50,
+  };
 }
