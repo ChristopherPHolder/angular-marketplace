@@ -1,0 +1,14 @@
+<div class="highlight">
+  <span class="line">
+    <strong class="figure">{{
+      webhook().successRate / 100
+        | number: { style: 'percent', maximumFractionDigits: 1 }
+    }}</strong>
+    <span class="muted">{{ 'of all messages arrived' | text }}</span>
+  </span>
+  <span class="line">
+    @for (one of webhook().topics; track one) {
+      <ds-badge size="small" variant="outline">{{ one }}</ds-badge>
+    }
+  </span>
+</div>

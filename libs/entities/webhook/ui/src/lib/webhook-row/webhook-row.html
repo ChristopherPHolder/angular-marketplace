@@ -1,0 +1,37 @@
+<span class="mark icon"><ds-icon name="webhook" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ webhook() | webhookTitle }}</a>
+  } @else {
+    <span>{{ webhook() | webhookTitle }}</span>
+  }
+  <span class="subtitle">{{ webhook().address }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Delivered' | text }}</dt>
+    <dd>
+      {{
+        webhook().successRate / 100
+          | number: { style: 'percent', maximumFractionDigits: 1 }
+      }}
+    </dd>
+  </div>
+  @let lastDeliveryAtValue = webhook().lastDeliveryAt;
+  @if (lastDeliveryAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Last message' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="lastDeliveryAtValue">{{
+          lastDeliveryAtValue | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>
+<div class="end">
+  @if (webhook().status !== 'active') {
+    <entity-webhook-label [webhook]="webhook()" />
+  }
+</div>
+<ng-content select="[slot=actions]" />
