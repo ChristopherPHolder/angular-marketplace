@@ -1214,13 +1214,15 @@
     {
       "name": "blocks",
       "purpose": "Fill any page with ready-made sections",
+      "parts": ["heading", "search field"],
       "core": [],
       "domains": [
         {
           "name": "banners",
           "pages": [],
           "uses": [],
-          "entities": ["promotion", "listing", "category"],
+          "entities": ["promotion", "listing"],
+          "parts": ["offer", "code"],
           "widgets": ["image banner", "promo tile", "app download"],
           "designs": {
             "image banner": ["full width", "split", "overlay"]
@@ -1230,7 +1232,8 @@
           "name": "heroes",
           "pages": [],
           "uses": [],
-          "entities": ["listing", "category", "guide"],
+          "entities": ["listing", "guide"],
+          "parts": ["day"],
           "widgets": [
             "search hero",
             "video hero",
@@ -1273,6 +1276,7 @@
           "pages": [],
           "uses": [],
           "entities": ["campaign", "listing"],
+          "parts": ["ad label"],
           "widgets": [
             "display ad",
             "native ad",
@@ -1340,6 +1344,7 @@
           "pages": [],
           "uses": [],
           "entities": [],
+          "asks": true,
           "widgets": ["survey", "poll", "enquiry"]
         },
         {
@@ -2387,7 +2392,7 @@
       "purpose": "Animations and gestures that respect what people have switched off",
       "libraries": ["ui", "util"],
       "uses": ["configuration"],
-      "components": ["reveal", "swipe area", "page transition"]
+      "components": ["reveal", "swipe area", "page transition", "turns"]
     },
     {
       "name": "widgets",

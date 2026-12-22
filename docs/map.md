@@ -49,7 +49,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |        153 |
 | [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        123 |
 | [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |         79 |
-| [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      57 |       102 |        240 |
+| [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      57 |        89 |        201 |
 | [`product`](#product)                                       | For everyone         |      25 |      31 |      91 |       217 |        504 |
 | [`studio`](#studio)                                         | Running a market     |      23 |      54 |      17 |       163 |        314 |
 | [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |        209 |
