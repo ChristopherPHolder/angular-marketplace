@@ -36,6 +36,7 @@ docs/               How it is structured, and why
 - [Architecture](docs/architecture.md): library types, domains, the lint rules that enforce them, and how to add a library
 - [The map](docs/map.md): the planned areas, domains, pages and widgets
 - [Connections](docs/connections.md): how the areas work together, and what a change reaches
+- [Layouts and interactions](docs/layouts.md): what a market can arrange and how it behaves
 - [Components](docs/components.md): every widget design, block and product kit
 - [The core](docs/core.md): how configuration, widgets, the catalog and notifications work
 - [White label](docs/white-label.md): what a client can change, switchable features and pluggable data sources

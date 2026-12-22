@@ -6,16 +6,17 @@
 
 | Where                              | Components | How it is counted                                                                        |
 | ---------------------------------- | ---------: | ---------------------------------------------------------------------------------------- |
-| Pages                              |      3,816 | 491 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
-| Widget designs                     |      1,925 | 593 named below, and a full and a compact one for each of the other 666 widgets          |
-| Widget loading states and settings |      1,690 | One of each per widget                                                                   |
+| Pages                              |      3,852 | 496 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
+| Widget designs                     |      1,909 | 571 named below, and a full and a compact one for each of the other 669 widgets          |
+| Widget loading states and settings |      1,682 | One of each per widget                                                                   |
 | Seller forms                       |        455 | One per kit widget, to enter what it shows                                               |
-| Shared parts of domains            |      1,113 | 3 per domain, 6 per kit                                                                  |
+| Shared parts of domains            |      1,116 | 3 per domain, 6 per kit                                                                  |
 | Fields                             |        364 | 52 types, shown in 7 places                                                              |
+| Layouts                            |        180 | 60 frames, page templates and arrangements, each with a loading state and settings       |
 | Entities                           |        301 | 9 views each, and 22 more listing cards                                                  |
 | Design system                      |        243 | 81 components with 2 inner parts each                                                    |
-| Core                               |         96 | 32 chart parts, 16 printed documents and others                                          |
-| **Total**                          | **10,003** |                                                                                          |
+| Core                               |         99 | 32 chart parts, 16 printed documents and others                                          |
+| **Total**                          | **10,201** |                                                                                          |
 
 <!-- /map -->
 
@@ -121,7 +122,7 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 
 ## Blocks
 
-Sections that fit on any page: 20 groups, 138 blocks and 439 designs.
+Sections that fit on any page: 19 groups, 131 blocks and 417 designs.
 
 | Widget                      | From                     | Designs                                                              |
 | --------------------------- | ------------------------ | -------------------------------------------------------------------- |
@@ -246,13 +247,6 @@ Sections that fit on any page: 20 groups, 138 blocks and 439 designs.
 | room planner                | `blocks/tools`           | floor, wall                                                          |
 | colour picker block         | `blocks/tools`           | swatches, from a photo, palette                                      |
 | reveal game                 | `blocks/tools`           | scratch, flip, advent calendar                                       |
-| section                     | `blocks/containers`      | plain, boxed, full width, split background                           |
-| columns                     | `blocks/containers`      | two, three, uneven, sticky side                                      |
-| tabs block                  | `blocks/containers`      | top, side, pills                                                     |
-| accordion block             | `blocks/containers`      | single, multiple                                                     |
-| drawer block                | `blocks/containers`      | left, right, bottom                                                  |
-| pop-up                      | `blocks/containers`      | centre, corner, exit                                                 |
-| scroll scene                | `blocks/containers`      | pinned, reveal, horizontal                                           |
 | shop header                 | `blocks/shopfronts`      | cover photo, video, logo only                                        |
 | about the shop              | `blocks/shopfronts`      | story, facts, team                                                   |
 | shop collections            | `blocks/shopfronts`      | tabs, tiles, shelves                                                 |

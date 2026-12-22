@@ -22,13 +22,14 @@ Clients never see each other's data. The backend adds the client and market to e
 
 ## What can be changed
 
-|               | What                                      | Where in the studio                        |
-| ------------- | ----------------------------------------- | ------------------------------------------ |
-| **Look**      | Colors, fonts, spacing, logo              | themes                                     |
-| **Words**     | Every text, in every language             | texts, content, legal                      |
-| **Structure** | Menus, page layouts, which features exist | navigation, layouts, modules               |
-| **Business**  | What is sold, how it is sold, fees, roles | catalog, selling-rules, notification-rules |
-| **Data**      | Where each kind of data comes from        | sources, imports                           |
+|               | What                                              | Where in the studio                        |
+| ------------- | ------------------------------------------------- | ------------------------------------------ |
+| **Look**      | Colors, fonts, spacing, logo                      | themes                                     |
+| **Words**     | Every text, in every language                     | texts, content, legal                      |
+| **Structure** | Menus, page layouts, which features exist         | navigation, layouts, modules               |
+| **Behavior**  | What happens on a click, a swipe or while loading | interactions, presets                      |
+| **Business**  | What is sold, how it is sold, fees, roles         | catalog, selling-rules, notification-rules |
+| **Data**      | Where each kind of data comes from                | sources, imports                           |
 
 Settings are applied in layers, and a later one wins:
 
@@ -49,7 +50,7 @@ Switching one off removes its routes, menu links, widgets and actions together. 
 
 <!-- map -->
 
-219 of the 288 domains can be switched off:
+218 of the 289 domains can be switched off:
 
 | Area            | Always on                                       | Can be switched off                                                                                                                                                                                                                                                                                                      |
 | --------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -66,7 +67,7 @@ Switching one off removes its routes, menu links, widgets and actions together. 
 | `account`       | access, profile, security, privacy, preferences | addresses, loyalty, verification, activity, organizations, referrals (needs loyalty)                                                                                                                                                                                                                                     |
 | `communication` | inbox                                           | messages, announcements, help, cases (needs help), assistant (needs help, cases), abuse-reports, feedback                                                                                                                                                                                                                |
 | `community`     |                                                 | forums (needs members), groups (needs members), stories (needs members), members, experts (needs members)                                                                                                                                                                                                                |
-| `blocks`        |                                                 | each of the 20                                                                                                                                                                                                                                                                                                           |
+| `blocks`        |                                                 | each of the 19                                                                                                                                                                                                                                                                                                           |
 | `kits`          |                                                 | each of the 83                                                                                                                                                                                                                                                                                                           |
 | `studio`        | all                                             |                                                                                                                                                                                                                                                                                                                          |
 | `analytics`     | all                                             |                                                                                                                                                                                                                                                                                                                          |

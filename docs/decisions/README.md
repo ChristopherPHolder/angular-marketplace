@@ -21,3 +21,4 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [15](0015-pluggable-sources.md)                 | Every kind of data has a contract, and sources plug into it    | Proposed |
 | [16](0016-modules-and-limits.md)                | Features are modules, and not everything is configurable       | Proposed |
 | [17](0017-designs-kits-and-fields.md)           | Grow through designs, kits and fields                          | Proposed |
+| [18](0018-layouts-and-interactions.md)          | Layout and behavior are configured in separate layers          | Proposed |

@@ -11,7 +11,7 @@ It isn't one thing but a set of mechanisms:
 ```mermaid
 flowchart TB
   market["<b>Decides what this market is</b><br/>configuration, modules, theming, localization, experiments, catalog, processes"]
-  page["<b>Builds the page</b><br/>navigation, layout, widgets, actions, forms, search, media, charts, maps, reporting, tables, editor, documents, seo"]
+  page["<b>Builds the page</b><br/>navigation, layout, interactions, motion, widgets, actions, forms, search, media, charts, maps, reporting, tables, editor, documents, seo"]
   live["<b>Keeps people informed</b><br/>notifications, realtime, offline"]
   base["<b>Everything relies on</b><br/>authentication, session, permissions, tracking, errors, storage, api, sources"]
   market --> page & live --> base
@@ -27,7 +27,9 @@ flowchart TB
 | `catalog`        | Knows listing types and their attributes; draws specifications, filters and forms from them |
 | `processes`      | Runs the steps of a sale, booking or claim, in the order the market chose                   |
 | `navigation`     | Menus and links that work in every market                                                   |
-| `layout`         | Picks a page layout and fills its slots                                                     |
+| `layout`         | Picks the frame, page template and arrangements, and fills their slots                      |
+| `interactions`   | Decides how things respond, such as what a click on a card does                             |
+| `motion`         | Animations and gestures that respect what people have switched off                          |
 | `widgets`        | Finds, loads and renders a widget by name                                                   |
 | `actions`        | Runs what a widget asks for by name, such as "add to bag"                                   |
 | `forms`          | Form fields and validation, drawn from a schema                                             |
@@ -157,6 +159,8 @@ flowchart LR
 ### Not every page is free-form
 
 Checkout and the listing editor are flows with rules. Their steps stay in code, and the layout only fills the slots around them.
+
+A layout is more than a list of slots: a market also chooses its frame, page templates, arrangements and interactions. [Layouts and interactions](layouts.md) covers those.
 
 ## Actions: how widgets ask for things
 

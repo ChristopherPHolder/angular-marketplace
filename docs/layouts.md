@@ -1,0 +1,153 @@
+# Layouts and interactions
+
+**Status: proposed.** Nothing here is built yet. The lists come from [`tools/map/map.json`](../tools/map/map.json).
+
+A market can change how it is arranged and how it behaves, not only its colors. There are six separate choices, from the outside in:
+
+```mermaid
+flowchart LR
+  frame["<b>Frame</b><br/>side menu"] --> template["<b>Page template</b><br/>sticky summary"] --> arrangement["<b>Arrangement</b><br/>swiper"] --> widget["<b>Widget and design</b><br/>listing carousel,<br/>coverflow"]
+  theme["<b>Theme</b><br/>colors, type, spacing"] -.-> frame & template & arrangement & widget
+  interactions["<b>Interactions</b><br/>card opens a side panel"] -.-> widget
+```
+
+They are independent. Any arrangement can hold any widget that fits, and a change in one doesn't undo the others.
+
+## Layouts
+
+<!-- layouts -->
+
+| Kind        | What it is                                   | Options                                                                                                                                                                         |
+| ----------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Frame       | What stays around every page                 | header and footer, side menu, bottom tabs, split screen, dashboard, distraction-free, immersive, magazine, embedded, kiosk                                                      |
+| Landing     | Page template for landing and campaign pages | shop window, magazine, search first, single product, endless feed, link hub                                                                                                     |
+| Results     | Page template for search and categories      | filters beside, filters on top, split map, full-screen feed, table                                                                                                              |
+| Details     | Page template for one listing                | two columns, gallery first, sticky summary, long story, tabs, split screen, compact                                                                                             |
+| Checkout    | Page template for paying                     | one page, steps, accordion, side sheet, conversation                                                                                                                            |
+| Workspace   | Page template for sellers and staff          | list and detail, dashboard grid, board, table, form with preview                                                                                                                |
+| Personal    | Page template for account and orders         | side menu, tiles, tabs, timeline                                                                                                                                                |
+| Arrangement | How a section places its widgets             | stack, columns, sidebar, even grid, masonry, bento, free grid, swiper, tabs, accordion, steps, overlap, sticky pair, scroll scenes, resizable panes, drawer, pop-up, sticky bar |
+
+<!-- /layouts -->
+
+A page is a **template** with slots. A slot holds **sections**. Each section picks an **arrangement** for its widgets:
+
+```mermaid
+flowchart TB
+  subgraph template["Template: sticky summary"]
+    direction LR
+    subgraph main["Slot: main"]
+      direction TB
+      s1["Section, <b>stack</b><br/>gallery, key facts"] ~~~ s2["Section, <b>tabs</b><br/>description, specifications, reviews"] ~~~ s3["Section, <b>swiper</b><br/>similar listings, sponsored listings"]
+    end
+    subgraph side["Slot: side, stays in view"]
+      s4["Section, <b>stack</b><br/>price, buy box, seller card"]
+    end
+  end
+```
+
+```json
+{
+  "page": "listing-details",
+  "template": "sticky-summary",
+  "slots": {
+    "main": [
+      { "arrange": "stack", "widgets": ["listing.gallery", "listing.key-facts"] },
+      {
+        "arrange": "swiper",
+        "options": { "perView": { "small": 1.2, "large": 4 }, "gap": "medium" },
+        "widgets": ["discovery.similar-listings"]
+      }
+    ],
+    "side": [{ "arrange": "stack", "widgets": ["purchase.buy-box"] }]
+  },
+  "interactions": { "opening-a-listing": "side-panel" }
+}
+```
+
+## Interactions
+
+The same card can open a page in one market and a side panel in another. The card doesn't know which: it says "opened", and `core/interactions` looks up what that means here.
+
+<!-- interactions -->
+
+| When                | Options                                                                      |
+| ------------------- | ---------------------------------------------------------------------------- |
+| Opening a listing   | go to the page, quick view, side panel, expand in place, new tab             |
+| Pointing at a card  | nothing, lift, second image, play video, show buttons                        |
+| Swiping a card      | nothing, next image, save or skip, show actions                              |
+| Adding to the bag   | message, open the bag, fly to the bag, go to checkout, count on the button   |
+| Loading more        | pages, button, endless                                                       |
+| Applying filters    | at once, with a button, with a result count                                  |
+| Viewing images      | zoom on hover, magnifier, lightbox, pinch, swipe down to close               |
+| Moving a carousel   | drag, arrows, dots, thumbnails, automatic, wheel                             |
+| Opening menus       | click, hover, press and hold                                                 |
+| Appearing on screen | nothing, fade, slide, scale, one after another                               |
+| Scrolling           | normal, snap, pinned sections, shrinking header, hide header on the way down |
+| Changing page       | nothing, fade, slide, picture grows into the next page                       |
+| Showing feedback    | toast, inline, banner, dialog                                                |
+| Confirming          | ask first, undo afterwards, hold to confirm                                  |
+| Waiting             | skeleton, spinner, progress bar, blurred preview                             |
+| Sharing             | system menu, own menu, copy link                                             |
+| Searching           | as you type, on enter, full-screen                                           |
+| Picking a variant   | update in place, slide to the image, open a sheet                            |
+
+<!-- /interactions -->
+
+## Who decides what
+
+The most specific setting wins:
+
+```mermaid
+flowchart LR
+  preset["Preset"] --> market["Market"] --> type["Page type<br/>all listing pages"] --> category["Category<br/>only tickets"] --> page["One page<br/>summer sale"] --> section["Section or widget"]
+```
+
+So a market can open listings in a side panel everywhere except for apartments, which get their own page. The studio always shows where a setting comes from, and can reset it.
+
+## Presets
+
+Few people want to make a hundred choices. A preset fills in all of them, and can be changed from there:
+
+<!-- presets -->
+
+| Preset            | Feels like                                  |
+| ----------------- | ------------------------------------------- |
+| Clean shop        | Lots of white space, few choices per screen |
+| Dense marketplace | Many listings, tables, quick filters        |
+| Magazine          | Stories first, large pictures               |
+| Luxury            | Full-screen pictures, slow movement         |
+| App-like          | Bottom tabs, sheets and swiping             |
+| Map first         | Places before products                      |
+| Auction house     | Live updates and countdowns                 |
+| Trade counter     | Tables, bulk orders, keyboard use           |
+
+<!-- /presets -->
+
+## Screen sizes
+
+- **Arrangements adapt with CSS**, by the space they have and not by the device. A widget in a narrow column gets its narrow form, even on a large screen.
+- **A market can set options per size**, such as how many cards a swiper shows.
+- **Swapping a whole design per device is possible but costs more.** The server has to guess the device before rendering, and a wrong guess makes the page jump. We use it only for the frame, for example bottom tabs on phones.
+
+## What keeps this working
+
+Not every combination makes sense, so each part says what it accepts:
+
+- **Fit:** a widget declares the widths it works in. The studio only offers slots where it fits.
+- **Limits:** one pop-up at a time, one sticky bar per edge, and a warning when a page gets slow to load.
+- **Checkout:** the look and template can change. The order and the required steps can't.
+- **Accessibility isn't optional:**
+  - anything that moves by itself for more than five seconds can be paused
+  - people who ask their device for less motion get it, whatever the market chose
+  - everything that can be dragged or swiped also has buttons
+  - whatever opens on hover also opens with a click and the keyboard
+
+"Fully customizable" ends at a client's own code or CSS. Shopify does allow custom CSS per section, but here it would depend on markup that changes with every update. If something is missing, it is added as a new option that every market can use.
+
+## Sources
+
+- [Shopify: JSON templates](https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates) and [sections](https://shopify.dev/docs/storefronts/themes/architecture/sections): templates, sections and settings as data
+- [Airbnb's server-driven UI](https://www.infoq.com/news/2021/07/airbnb-server-driven-ui): layouts and their slots chosen by the backend
+- [MDN: container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries): adapting to the space available
+- WCAG on [moving content](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), [animation](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) and [dragging](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)

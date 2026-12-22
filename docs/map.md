@@ -21,7 +21,7 @@ flowchart TB
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ platform
   end
   entities["<b>Entities</b><br/>listing, order, user, seller and 27 more"]
-  core["<b>Core</b><br/>configuration, widgets, notifications and 29 more"]
+  core["<b>Core</b><br/>configuration, widgets, notifications and 31 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
   app --> areas --> entities --> core --> base
@@ -49,31 +49,33 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |        326 |
 | [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        191 |
 | [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |        129 |
-| [`blocks`](#blocks)                                         | For everyone         |      20 |       0 |     138 |       198 |        775 |
+| [`blocks`](#blocks)                                         | For everyone         |      19 |       0 |     131 |       188 |        736 |
 | [`kits`](#kits)                                             | For everyone         |      83 |     132 |     455 |       919 |      3,783 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      49 |      14 |       147 |        499 |
+| [`studio`](#studio)                                         | Running a market     |      23 |      54 |      17 |       163 |        553 |
 | [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |        297 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |        92 |        300 |
 | [`platform`](#platform)                                     | Running the platform |       8 |      17 |       8 |        57 |        190 |
 | [Entities](connections.md#entities)                         |                      |      31 |         |         |       153 |        301 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        91 |            |
-| [Core](core.md)                                             |                      |      32 |         |         |       106 |         96 |
+| [Core](core.md)                                             |                      |      34 |         |         |       111 |         99 |
 | [Fields](components.md#fields)                              |                      |      52 |         |         |        52 |        364 |
+| [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        180 |
+| [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        81 |        243 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **419** | **491** | **845** | **2,958** | **10,003** |
+| **Total**                                                   |                      | **430** | **496** | **841** | **3,047** | **10,201** |
 
-These libraries import each other 9,589 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 9,767 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       491 | A page, opened by a route                                  |
-| `widget`      |       845 | A self-contained piece that a layout can place on any page |
-| `ui`          |       470 | Presentational components                                  |
-| `data-access` |       348 | State and API calls                                        |
-| `testing`     |       339 | Fakes and sample data for the tests of other libraries     |
-| `shell`       |       263 | A domain's routes                                          |
-| `util`        |        75 | Types and plain functions                                  |
+| `feature`     |       496 | A page, opened by a route                                  |
+| `widget`      |       841 | A self-contained piece that a layout can place on any page |
+| `ui`          |       532 | Presentational components                                  |
+| `data-access` |       350 | State and API calls                                        |
+| `testing`     |       341 | Fakes and sample data for the tests of other libraries     |
+| `shell`       |       265 | A domain's routes                                          |
+| `util`        |        95 | Types and plain functions                                  |
 | `source`      |        91 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        36 | What the app needs from a source, as an interface          |
 
@@ -645,7 +647,7 @@ Solid boxes are pages, dashed ones are widgets.
 
 ## Blocks
 
-Fill any page with ready-made sections. 20 domains and 138 widgets, listed in [Components](components.md#blocks).
+Fill any page with ready-made sections. 19 domains and 131 widgets, listed in [Components](components.md#blocks).
 
 ## Kits
 
@@ -665,8 +667,8 @@ flowchart LR
   studio_themes --- studio_themes_pages["theme editor<br/>theme gallery"]:::pages
   studio_themes_pages --- studio_themes_widgets["theme preview"]:::widgets
   studio --- studio_layouts["<b>layouts</b>"]
-  studio_layouts --- studio_layouts_pages["pages<br/>layout editor<br/>layout history"]:::pages
-  studio_layouts_pages --- studio_layouts_widgets["layout preview"]:::widgets
+  studio_layouts --- studio_layouts_pages["pages<br/>layout editor<br/>layout history<br/>choose a frame<br/>choose a page template"]:::pages
+  studio_layouts_pages --- studio_layouts_widgets["layout preview<br/>screen size preview"]:::widgets
   studio --- studio_widget-library["<b>widget-library</b>"]
   studio_widget-library --- studio_widget-library_pages["widgets<br/>widget options"]:::pages
   studio_widget-library_pages --- studio_widget-library_widgets["widget picker"]:::widgets
@@ -714,6 +716,12 @@ flowchart LR
   studio_legal --- studio_legal_pages["terms by country<br/>required notices"]:::pages
   studio --- studio_web-addresses["<b>web-addresses</b>"]
   studio_web-addresses --- studio_web-addresses_pages["web addresses"]:::pages
+  studio --- studio_presets["<b>presets</b>"]
+  studio_presets --- studio_presets_pages["presets<br/>preset editor"]:::pages
+  studio_presets_pages --- studio_presets_widgets["preset preview"]:::widgets
+  studio --- studio_interactions["<b>interactions</b>"]
+  studio_interactions --- studio_interactions_pages["interaction settings"]:::pages
+  studio_interactions_pages --- studio_interactions_widgets["interaction preview"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
