@@ -23,5 +23,5 @@
     (retry)="report.reload()"
   />
 } @else {
-  <insights-views-chart-skeleton />
+  <ds-loading-state like="chart" [label]="'Loading' | text" />
 }

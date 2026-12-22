@@ -12,6 +12,7 @@ import {
   toDay,
 } from '@marketplace/core/reporting/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Stat, StatGroup } from '@marketplace/design-system/stat';
 import {
   VISIBILITY_METRICS,
@@ -21,15 +22,14 @@ import {
   ImpressionsChartOptions,
   readImpressionsChartOptions,
 } from '../impressions-chart-options';
-import { ImpressionsChartSkeleton } from '../impressions-chart-skeleton/impressions-chart-skeleton';
 
 /** How often listings were shown to somebody, or how high up they stood. */
 @Component({
   selector: 'insights-impressions-chart-widget',
   imports: [
     ErrorMessage,
-    ImpressionsChartSkeleton,
     LineChart,
+    LoadingState,
     NumberPipe,
     Stat,
     StatGroup,

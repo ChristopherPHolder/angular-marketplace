@@ -12,6 +12,7 @@ import {
   toDay,
 } from '@marketplace/core/reporting/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Stat, StatGroup } from '@marketplace/design-system/stat';
 import {
   AD_IMPACT_METRICS,
@@ -21,15 +22,14 @@ import {
   AdContributionOptions,
   readAdContributionOptions,
 } from '../ad-contribution-options';
-import { AdContributionSkeleton } from '../ad-contribution-skeleton/ad-contribution-skeleton';
 
 /** What came in because of ads, and what they cost. */
 @Component({
   selector: 'insights-ad-contribution-widget',
   imports: [
-    AdContributionSkeleton,
     ErrorMessage,
     LineChart,
+    LoadingState,
     NumberPipe,
     Stat,
     StatGroup,

@@ -12,6 +12,7 @@ import {
   toDay,
 } from '@marketplace/core/reporting/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Stat, StatGroup } from '@marketplace/design-system/stat';
 import {
   TRAFFIC_METRICS,
@@ -21,7 +22,6 @@ import {
   ViewsChartOptions,
   readViewsChartOptions,
 } from '../views-chart-options';
-import { ViewsChartSkeleton } from '../views-chart-skeleton/views-chart-skeleton';
 
 /** How many people looked, and for how long. */
 @Component({
@@ -29,11 +29,11 @@ import { ViewsChartSkeleton } from '../views-chart-skeleton/views-chart-skeleton
   imports: [
     ErrorMessage,
     LineChart,
+    LoadingState,
     NumberPipe,
     Stat,
     StatGroup,
     TextPipe,
-    ViewsChartSkeleton,
   ],
   templateUrl: './views-chart-widget.html',
   styles: `

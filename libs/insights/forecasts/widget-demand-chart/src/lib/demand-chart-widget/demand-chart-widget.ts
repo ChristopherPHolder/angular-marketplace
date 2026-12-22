@@ -12,6 +12,7 @@ import {
   toDay,
 } from '@marketplace/core/reporting/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Stat, StatGroup } from '@marketplace/design-system/stat';
 import {
   FORECASTS_METRICS,
@@ -21,15 +22,14 @@ import {
   DemandChartOptions,
   readDemandChartOptions,
 } from '../demand-chart-options';
-import { DemandChartSkeleton } from '../demand-chart-skeleton/demand-chart-skeleton';
 
 /** What people are expected to look for, and how much of it there will be. */
 @Component({
   selector: 'insights-demand-chart-widget',
   imports: [
-    DemandChartSkeleton,
     ErrorMessage,
     LineChart,
+    LoadingState,
     NumberPipe,
     Stat,
     StatGroup,

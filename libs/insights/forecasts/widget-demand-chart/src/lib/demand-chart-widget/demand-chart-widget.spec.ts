@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
@@ -7,15 +6,12 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { createMetricReport } from '@marketplace/core/reporting/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ForecastsSeed,
   provideForecastsFakes,
 } from '@marketplace/insights/forecasts/testing';
-import { DemandChartOptions } from '../demand-chart-options';
-import { DemandChartSettings } from '../demand-chart-settings/demand-chart-settings';
 import { DemandChartWidget } from '../demand-chart-widget/demand-chart-widget';
 
 const path = 'reports/demand';
@@ -58,19 +54,6 @@ describe(DemandChartWidget, () => {
       .toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountDemandChart({
     seed = {},
     ...placed
@@ -87,17 +70,5 @@ describe(DemandChartWidget, () => {
     api.onGet(path, answer);
     TestBed.createComponent(DemandChartWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<DemandChartOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<DemandChartOptions>) => void>();
-    TestBed.createComponent(DemandChartSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

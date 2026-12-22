@@ -12,6 +12,7 @@ import {
   toDay,
 } from '@marketplace/core/reporting/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Stat, StatGroup } from '@marketplace/design-system/stat';
 import {
   CONVERSION_METRICS,
@@ -21,15 +22,14 @@ import {
   ConversionChartOptions,
   readConversionChartOptions,
 } from '../conversion-chart-options';
-import { ConversionChartSkeleton } from '../conversion-chart-skeleton/conversion-chart-skeleton';
 
 /** How many of those who look also buy. */
 @Component({
   selector: 'insights-conversion-chart-widget',
   imports: [
-    ConversionChartSkeleton,
     ErrorMessage,
     LineChart,
+    LoadingState,
     NumberPipe,
     Stat,
     StatGroup,

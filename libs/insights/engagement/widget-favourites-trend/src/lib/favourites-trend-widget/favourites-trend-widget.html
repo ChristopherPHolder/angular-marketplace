@@ -23,5 +23,5 @@
     (retry)="report.reload()"
   />
 } @else {
-  <insights-favourites-trend-skeleton />
+  <ds-loading-state like="chart" [label]="'Loading' | text" />
 }

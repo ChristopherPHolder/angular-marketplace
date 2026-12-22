@@ -7,23 +7,17 @@ import { BreakdownTable } from '@marketplace/core/reporting/ui';
 import { metricFormat, rangeOf, toDay } from '@marketplace/core/reporting/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SearchTermsStore } from '@marketplace/insights/search-terms/data-access';
 import {
   TopSearchTermsOptions,
   readTopSearchTermsOptions,
 } from '../top-search-terms-options';
-import { TopSearchTermsSkeleton } from '../top-search-terms-skeleton/top-search-terms-skeleton';
 
 /** The words that led people to somebody’s listings. */
 @Component({
   selector: 'insights-top-search-terms-widget',
-  imports: [
-    BreakdownTable,
-    EmptyState,
-    ErrorMessage,
-    TextPipe,
-    TopSearchTermsSkeleton,
-  ],
+  imports: [BreakdownTable, EmptyState, ErrorMessage, LoadingState, TextPipe],
   template: `@if (parts.hasValue()) {
       @if (!entries().length) {
         <ds-empty-state
@@ -49,7 +43,7 @@ import { TopSearchTermsSkeleton } from '../top-search-terms-skeleton/top-search-
         (retry)="parts.reload()"
       />
     } @else {
-      <insights-top-search-terms-skeleton />
+      <ds-loading-state like="list" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

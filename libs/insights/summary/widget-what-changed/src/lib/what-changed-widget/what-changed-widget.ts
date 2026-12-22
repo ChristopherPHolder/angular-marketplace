@@ -1,20 +1,21 @@
 import { Component, computed, inject } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { MetricTile } from '@marketplace/core/reporting/ui';
 import { metricFormat, rangeOf, toDay } from '@marketplace/core/reporting/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SummaryStore } from '@marketplace/insights/summary/data-access';
 import {
   WhatChangedOptions,
   readWhatChangedOptions,
 } from '../what-changed-options';
-import { WhatChangedSkeleton } from '../what-changed-skeleton/what-changed-skeleton';
 
 /** What came in lately, and whether that is more than before. */
 @Component({
   selector: 'insights-what-changed-widget',
-  imports: [ErrorMessage, MetricTile, WhatChangedSkeleton],
+  imports: [ErrorMessage, LoadingState, MetricTile, TextPipe],
   template: `@if (report.hasValue()) {
       <core-metric-tile
         [label]="options.title"
@@ -27,7 +28,7 @@ import { WhatChangedSkeleton } from '../what-changed-skeleton/what-changed-skele
         (retry)="report.reload()"
       />
     } @else {
-      <insights-what-changed-skeleton />
+      <ds-loading-state like="chart" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

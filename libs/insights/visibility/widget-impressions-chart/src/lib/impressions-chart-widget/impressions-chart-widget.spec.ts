@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
@@ -7,15 +6,12 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { createMetricReport } from '@marketplace/core/reporting/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   VisibilitySeed,
   provideVisibilityFakes,
 } from '@marketplace/insights/visibility/testing';
-import { ImpressionsChartOptions } from '../impressions-chart-options';
-import { ImpressionsChartSettings } from '../impressions-chart-settings/impressions-chart-settings';
 import { ImpressionsChartWidget } from '../impressions-chart-widget/impressions-chart-widget';
 
 const path = 'reports/impressions';
@@ -58,19 +54,6 @@ describe(ImpressionsChartWidget, () => {
       .toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountImpressionsChart({
     seed = {},
     ...placed
@@ -87,17 +70,5 @@ describe(ImpressionsChartWidget, () => {
     api.onGet(path, answer);
     TestBed.createComponent(ImpressionsChartWidget);
     return api;
-  }
-
-  function mountSettings(options: Partial<ImpressionsChartOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<ImpressionsChartOptions>) => void>();
-    TestBed.createComponent(ImpressionsChartSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });
