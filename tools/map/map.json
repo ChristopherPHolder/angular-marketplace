@@ -883,13 +883,22 @@
       "core": [],
       "domains": [
         {
+          "name": "overview",
+          "pages": ["my services", "service offer"],
+          "widgets": ["open service offers"],
+          "uses": [],
+          "entities": ["quote", "booking", "listing"],
+          "signedInPages": ["my services", "service offer"]
+        },
+        {
           "name": "finance",
           "util": true,
-          "pages": ["finance calculator", "finance application", "my finance"],
+          "pages": ["finance calculator", "finance application", "my loan"],
           "widgets": ["monthly cost", "affordable price"],
           "uses": [],
           "entities": ["listing", "quote"],
-          "signedInPages": ["finance application", "my finance"]
+          "signedInPages": ["finance application", "my loan"],
+          "needs": ["charts"]
         },
         {
           "name": "insurance",

@@ -1,3 +1,6 @@
+# services/overview | quote | accepted,declined | Everything around what you buy.
+my services | What you asked for, what we offer, and what comes next.
+service offer | What is in it, what it costs, and until when it holds.
 # services/finance | quote | accepted,declined | Paying over time.
 finance calculator | ask | Work it out | This is what it costs each month. | See what it costs a month before you decide.
   Loan: Price!~number 100-1000000; Down payment~number 0-1000000; Months!~number 6-420
@@ -5,7 +8,7 @@ finance application | ask | Send the application | We ask three banks and answer
   You: Full name!; Date of birth!~date; Address!; Living there since~date
   Income: Work!~choice Employed/Self-employed/Retired/Studying; Income each month!~number 0-100000; Rent or mortgage~number 0-100000
   Loan: Amount!~number 500-1000000; Months!~number 6-420; You may ask the credit office!~yes
-my finance kind=loan | What you asked for, and what the banks said.
+my loan | What is paid, what is left, and what paying more would change.
 # services/insurance | quote | accepted,declined | Covering what somebody buys.
 insurance quote | ask | Show the price | Here is your price. It holds for thirty days. | Four questions, no phone call.
   Cover: What do you want to cover?!~choice A vehicle/A home/A device/A trip; What is it worth?!~number 50-5000000; Claims in the last three years~number 0-20; What you pay yourself each time~number 0-5000
