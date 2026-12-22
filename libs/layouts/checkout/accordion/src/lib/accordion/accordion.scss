@@ -1,0 +1,123 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  counter-reset: part;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 600;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+  gap: calc(var(--space) * 3);
+  min-block-size: 60px;
+  padding-inline: calc(var(--space) * 5);
+  list-style: none;
+  &::after {
+    content: '+';
+    margin-inline-start: auto;
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+}
+
+:host(.numbered) summary::before {
+  counter-increment: part;
+  content: counter(part);
+  inline-size: 28px;
+  border-radius: 50%;
+  background: var(--color-border);
+  font-size: 0.875rem;
+  line-height: 28px;
+  text-align: center;
+}
+
+[open] summary {
+  color: var(--color-primary);
+  &::after {
+    content: '–';
+  }
+}
+
+:host(.numbered) [open] summary::before {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.core-slot,
+.only {
+  padding: calc(var(--space) * 2) calc(var(--space) * 5) calc(var(--space) * 6);
+}
+
+@media (width < 48rem) {
+  :host {
+    padding-block-end: var(--frame-safe-bottom, env(safe-area-inset-bottom));
+  }
+  .progress {
+    padding: calc(var(--space) * 4);
+  }
+  details {
+    border-block-end: 1px solid var(--color-border);
+  }
+  summary {
+    position: sticky;
+    inset-block-start: var(--frame-top, 0px);
+    z-index: 1;
+    background: var(--color-background);
+  }
+}
+
+@media (width >= 48rem) {
+  :host {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(calc(var(--space) * 6), 4vw, calc(var(--space) * 12));
+    padding: calc(var(--space) * 12) calc(var(--space) * 8);
+  }
+  .progress {
+    position: sticky;
+    inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 12));
+    flex: 0 0 clamp(140px, 18vw, 180px);
+  }
+  .cards {
+    display: grid;
+    flex: 0 1 720px;
+    gap: calc(var(--space) * 3);
+    min-inline-size: 0;
+  }
+  details,
+  .only {
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) * 2);
+    background: var(--color-surface);
+    transition: box-shadow var(--motion);
+  }
+  [open] {
+    border-color: transparent;
+    box-shadow: var(--shadow);
+  }
+  summary {
+    padding-inline: calc(var(--space) * 7);
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+  }
+  .core-slot,
+  .only {
+    padding-inline: calc(var(--space) * 7);
+  }
+}
+
+@media (hover: hover) {
+  summary:hover {
+    color: var(--color-primary);
+  }
+}

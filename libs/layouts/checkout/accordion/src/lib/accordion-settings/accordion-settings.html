@@ -1,23 +1,17 @@
-<fieldset>
-  <legend>{{ 'Accordion' | text }}</legend>
-  <label
-    >{{ 'Open first' | text }}
-    <select #first (change)="change({ first: first.value })">
-      <option value="main" [selected]="settings().first === 'main'">
-        {{ 'Main' | text }}
-      </option>
-      <option value="summary" [selected]="settings().first === 'summary'">
-        {{ 'Summary' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Open first' | text">
+  <select
+    dsSelect
+    [value]="options().first"
+    (valueChange)="change({ first: $event })"
   >
-  <label class="switch"
-    ><input
-      #numbered
-      type="checkbox"
-      [checked]="settings().numbered"
-      (change)="change({ numbered: numbered.checked })"
-    />
-    {{ 'Number the parts' | text }}</label
-  >
-</fieldset>
+    <option value="main">{{ 'Main' | text }}</option>
+    <option value="summary">{{ 'Summary' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().numbered"
+  (checkedChange)="change({ numbered: $event })"
+>
+  {{ 'Number the parts' | text }}
+</ds-switch>

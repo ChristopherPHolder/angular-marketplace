@@ -1,69 +1,58 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { AccordionDesktop } from './accordion-desktop/accordion-desktop';
-import { readAccordionOptions } from './accordion-options';
-import { AccordionPhone } from './accordion-phone/accordion-phone';
 import { AccordionSettings } from './accordion-settings/accordion-settings';
 import { AccordionSkeleton } from './accordion-skeleton/accordion-skeleton';
+import { Accordion } from './accordion/accordion';
 
-describe.each([
-  ['phone', AccordionPhone],
-  ['desktop', AccordionDesktop],
-])('accordion on a %s', (_, layout) => {
+describe(Accordion, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual(['the main', 'the progress', 'the summary', 'the trust']);
+    await expect.poll(readSlots).toBe('progress summary main trust');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('accordion options', () => {
   it('opens the order first', async () => {
-    mountLayout(AccordionPhone, { first: 'summary' });
+    mountPage({ first: 'summary' });
+    await screen.findByText('the main');
 
-    const parts = await screen.findAllByRole<HTMLDetailsElement>('group');
-    expect(parts.map((part) => part.open)).toEqual([true, false, false]);
-  });
-
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readAccordionOptions({ first: 'nonsense', numbered: 'nonsense' }),
-    ).toEqual({ first: 'main', numbered: true });
+    await expect
+      .poll(() =>
+        screen
+          .getAllByRole<HTMLDetailsElement>('group')
+          .map((part) => part.open),
+      )
+      .toEqual([true, false, false]);
   });
 });
 
 describe(AccordionSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(AccordionSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          first: 'nonsense',
+          numbered: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
-    await userEvent.click(await screen.findByLabelText('Number the parts'));
+    await userEvent.click(
+      await screen.findByRole('switch', { name: 'Number the parts' }),
+    );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
+      first: 'main',
       numbered: false,
     });
   });
@@ -71,57 +60,45 @@ describe(AccordionSettings, () => {
 
 describe(AccordionSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(AccordionSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(AccordionSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [Accordion],
   template: `
     <ng-template #progress><p>the progress</p></ng-template>
     <ng-template #main><p>the main</p></ng-template>
     <ng-template #summary><p>the summary</p></ng-template>
     <ng-template #trust><p>the trust</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full() ? { progress, main, summary, trust } : { main },
-        }
-      "
+    <layout-checkout-accordion
+      [options]="options()"
+      [slots]="full() ? { progress, main, summary, trust } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }
