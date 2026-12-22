@@ -1,0 +1,130 @@
+<core-page-layout page="services/overview/my-services">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="My services"
+      intro="What you asked for, what we offer, and what comes next."
+    />
+    @if (offers.error()) {
+      <core-load-failure
+        [error]="offers.error()"
+        message="We couldn’t load your services"
+        (retry)="offers.reload()"
+      />
+    } @else if (offers.hasValue()) {
+      @if (kinds().length > 1) {
+        <ds-chip-group [label]="'Only these' | text">
+          @for (one of kinds(); track one.value) {
+            <ds-chip
+              selectable
+              [selected]="kind() === one.value"
+              (selectedChange)="choose(one.value)"
+              >{{ one.label | text }} ({{ one.count }})</ds-chip
+            >
+          }
+        </ds-chip-group>
+      }
+      <div class="sections">
+        @if (sorted(); as sorted) {
+          @if (sorted.toAnswer.length) {
+            <core-page-section heading="Waiting for your answer" name="answer">
+              <ds-list>
+                @for (offer of sorted.toAnswer; track offer.id) {
+                  <ds-list-item>
+                    <services-offer-line
+                      [offer]="offer"
+                      [daysLeft]="daysLeft(offer)"
+                    />
+                  </ds-list-item>
+                }
+              </ds-list>
+            </core-page-section>
+          }
+        } @else {
+          <ds-empty-state
+            icon="receipt"
+            [level]="2"
+            [heading]="'You haven’t asked for anything yet' | text"
+          >
+            {{
+              'Whatever you ask for here has its answer on this page.' | text
+            }}
+          </ds-empty-state>
+        }
+        @if (planned().length) {
+          <core-page-section heading="In your calendar" name="planned">
+            <ds-list>
+              @for (one of planned(); track one.id) {
+                <ds-list-item>
+                  <div class="day">
+                    <ds-icon name="calendar" [size]="24" />
+                    <time [attr.datetime]="one.startsAt">{{
+                      one.startsAt | date
+                    }}</time>
+                    <span>{{ one.listingName }} · {{ one.place }}</span>
+                  </div>
+                </ds-list-item>
+              }
+            </ds-list>
+          </core-page-section>
+        }
+        @if (sorted(); as sorted) {
+          @if (sorted.asked.length) {
+            <core-page-section heading="We are asking" name="asked">
+              <ds-list>
+                @for (offer of sorted.asked; track offer.id) {
+                  <ds-list-item>
+                    <services-offer-line [offer]="offer" />
+                  </ds-list-item>
+                }
+              </ds-list>
+            </core-page-section>
+          }
+          @if (sorted.agreed.length) {
+            <core-page-section heading="What you have" name="agreed">
+              <ds-list>
+                @for (offer of sorted.agreed; track offer.id) {
+                  <ds-list-item>
+                    <services-offer-line [offer]="offer" />
+                  </ds-list-item>
+                }
+              </ds-list>
+            </core-page-section>
+          }
+          @if (sorted.over.length) {
+            <ds-accordion>
+              <ds-accordion-item
+                [heading]="'What didn’t come about' | text"
+                [hint]="sorted.over.length + ''"
+              >
+                <ds-list>
+                  @for (offer of sorted.over; track offer.id) {
+                    <ds-list-item>
+                      <services-offer-line [offer]="offer" />
+                    </ds-list-item>
+                  }
+                </ds-list>
+              </ds-accordion-item>
+            </ds-accordion>
+          }
+        }
+        @if (starts().length) {
+          <core-page-section heading="What we can do for you" name="more">
+            <div class="starts">
+              @for (start of starts(); track start.module) {
+                <ds-card>
+                  <ds-icon [name]="start.icon" [size]="24" />
+                  <a dsCardLink [coreMarketLink]="start.path">{{
+                    start.label | text
+                  }}</a>
+                  <span>{{ start.text | text }}</span>
+                </ds-card>
+              }
+            </div>
+          </core-page-section>
+        }
+      </div>
+    } @else {
+      <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
