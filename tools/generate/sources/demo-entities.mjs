@@ -8,6 +8,7 @@
  *             empty list are there already. Knows `draft` and `number`
  *   settle    computed again after every change, from `item`
  *   refuses   what is checked before there is a new one
+ *   problem   why it can't be like this: code that knows `after`, `before` and `table`, and gives a text or nothing
  *   made      what else happens when there is a new one
  *   top, helpers   more code, above the function that makes the source and inside it
  *   uses      names from the model, `from` names from the connection
