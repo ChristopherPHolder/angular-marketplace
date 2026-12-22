@@ -1,24 +1,20 @@
-import { Component, computed, input } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton } from '@marketplace/design-system/skeleton';
+import { Component, input } from '@angular/core';
+import { ItemsSkeleton } from '@marketplace/core/layout/ui';
 
-/** Holds the place of a swiper while its widgets load. */
 @Component({
   selector: 'layout-swiper-skeleton',
-  imports: [Skeleton, TextPipe],
+  imports: [ItemsSkeleton],
   template: `
-    <div role="group" aria-busy="true" [attr.aria-label]="'Loading' | text">
-      <div class="shapes" aria-hidden="true">
-        @for (shape of shapes(); track shape) {
-          <ds-skeleton class="shape" shape="block" height="var(--height)" />
-        }
-      </div>
-    </div>
+    <core-items-skeleton
+      [count]="count()"
+      [columns]="'repeat(' + count() + ', 80%)'"
+      [heights]="['240px']"
+      [wideColumns]="
+        'repeat(' + count() + ', calc((100% - var(--space) * 12) / 4))'
+      "
+    />
   `,
-  styleUrl: './swiper-skeleton.scss',
 })
 export class SwiperSkeleton {
   readonly count = input(5);
-
-  protected readonly shapes = computed(() => [...Array(this.count()).keys()]);
 }

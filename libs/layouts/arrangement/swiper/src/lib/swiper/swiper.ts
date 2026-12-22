@@ -5,8 +5,8 @@ import {
   Swiper as DesignSystemSwiper,
   SwiperSlide,
 } from '@marketplace/design-system/swiper';
-import { LayoutItem } from '@marketplace/core/layout/util';
-import { GAPS, SWIPER_DEFAULTS, readSwiperOptions } from '../swiper-options';
+import { DISTANCES, LayoutItem } from '@marketplace/core/layout/util';
+import { SWIPER_OPTIONS } from '../swiper-options';
 
 /** A row to swipe through, or to go through with its buttons. */
 @Component({
@@ -21,7 +21,7 @@ import { GAPS, SWIPER_DEFAULTS, readSwiperOptions } from '../swiper-options';
       [playLabel]="'Play' | text"
       [itemsPerView]="options().perViewOnPhone"
       [itemsPerViewWide]="options().perView"
-      [gap]="'calc(var(--space) * ' + gaps[options().gap] + ')'"
+      [gap]="'calc(var(--space) * ' + distances[options().gap] + ')'"
       [dots]="options().dots"
       [autoplay]="options().everySeconds * 1000"
     >
@@ -36,7 +36,9 @@ import { GAPS, SWIPER_DEFAULTS, readSwiperOptions } from '../swiper-options';
 })
 export class Swiper {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(SWIPER_DEFAULTS, { transform: readSwiperOptions });
+  readonly options = input(SWIPER_OPTIONS.standard, {
+    transform: SWIPER_OPTIONS.read,
+  });
 
-  protected readonly gaps = GAPS;
+  protected readonly distances = DISTANCES;
 }
