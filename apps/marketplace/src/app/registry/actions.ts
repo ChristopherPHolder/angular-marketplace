@@ -43,6 +43,15 @@ export const actions: readonly ActionDefinition[] = [
       ),
   },
   {
+    name: 'return.start',
+    module: 'orders/returns',
+    signedIn: true,
+    load: () =>
+      import('@marketplace/orders/returns/data-access').then(
+        (m) => m.returnStart,
+      ),
+  },
+  {
     name: 'review.write',
     module: 'listing/reviews',
     load: () =>

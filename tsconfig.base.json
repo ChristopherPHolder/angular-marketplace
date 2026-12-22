@@ -2344,6 +2344,31 @@
       "@marketplace/listing/viewings/widget-viewing-slots": [
         "./libs/listing/viewings/widget-viewing-slots/src/index.ts"
       ],
+      "@marketplace/orders/claims/data-access": [
+        "./libs/orders/claims/data-access/src/index.ts"
+      ],
+      "@marketplace/orders/claims/feature-claim": [
+        "./libs/orders/claims/feature-claim/src/index.ts"
+      ],
+      "@marketplace/orders/claims/feature-claims": [
+        "./libs/orders/claims/feature-claims/src/index.ts"
+      ],
+      "@marketplace/orders/claims/feature-open-a-claim": [
+        "./libs/orders/claims/feature-open-a-claim/src/index.ts"
+      ],
+      "@marketplace/orders/claims/feature-shell": [
+        "./libs/orders/claims/feature-shell/src/index.ts"
+      ],
+      "@marketplace/orders/claims/testing": [
+        "./libs/orders/claims/testing/src/index.ts"
+      ],
+      "@marketplace/orders/claims/ui": ["./libs/orders/claims/ui/src/index.ts"],
+      "@marketplace/orders/claims/util": [
+        "./libs/orders/claims/util/src/index.ts"
+      ],
+      "@marketplace/orders/claims/widget-claim-status": [
+        "./libs/orders/claims/widget-claim-status/src/index.ts"
+      ],
       "@marketplace/orders/history/data-access": [
         "./libs/orders/history/data-access/src/index.ts"
       ],
@@ -2370,6 +2395,27 @@
       ],
       "@marketplace/orders/history/widget-latest-order": [
         "./libs/orders/history/widget-latest-order/src/index.ts"
+      ],
+      "@marketplace/orders/returns/data-access": [
+        "./libs/orders/returns/data-access/src/index.ts"
+      ],
+      "@marketplace/orders/returns/feature-return-label": [
+        "./libs/orders/returns/feature-return-label/src/index.ts"
+      ],
+      "@marketplace/orders/returns/feature-shell": [
+        "./libs/orders/returns/feature-shell/src/index.ts"
+      ],
+      "@marketplace/orders/returns/feature-start-a-return": [
+        "./libs/orders/returns/feature-start-a-return/src/index.ts"
+      ],
+      "@marketplace/orders/returns/testing": [
+        "./libs/orders/returns/testing/src/index.ts"
+      ],
+      "@marketplace/orders/returns/util": [
+        "./libs/orders/returns/util/src/index.ts"
+      ],
+      "@marketplace/orders/returns/widget-return-eligibility": [
+        "./libs/orders/returns/widget-return-eligibility/src/index.ts"
       ],
       "@marketplace/purchase/auctions/data-access": [
         "./libs/purchase/auctions/data-access/src/index.ts"

@@ -9,4 +9,16 @@ export const domains: Routes = [
     loadChildren: () =>
       import('@marketplace/orders/history/feature-shell').then((m) => m.routes),
   },
+  {
+    path: 'returns',
+    canMatch: [moduleGuard('orders/returns')],
+    loadChildren: () =>
+      import('@marketplace/orders/returns/feature-shell').then((m) => m.routes),
+  },
+  {
+    path: 'claims',
+    canMatch: [moduleGuard('orders/claims')],
+    loadChildren: () =>
+      import('@marketplace/orders/claims/feature-shell').then((m) => m.routes),
+  },
 ];
