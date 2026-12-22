@@ -39,10 +39,13 @@ export class EntityAccess {
   }
 
   checkCreate(): void {
-    const { create } = this.rules;
+    const { create, seller } = this.rules;
     if (create === 'anyone') return;
     requireSignedIn(this.visitor);
-    if (create !== 'signed-in' && !this.hasOneOf(create)) refuse();
+    if (create === 'signed-in') return;
+    if (!this.hasOneOf(create)) refuse();
+    // Without a seller it would look as if the market itself had made it.
+    if (seller && !this.visitor.sellerId && !this.isStaff) refuse();
   }
 
   async canSee(item: Item): Promise<boolean> {

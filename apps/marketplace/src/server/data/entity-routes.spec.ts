@@ -6,6 +6,7 @@ import { listingMother } from '@marketplace/entities/listing/testing';
 import { offerMother } from '@marketplace/entities/offer/testing';
 import { orderMother } from '@marketplace/entities/order/testing';
 import { paymentMother } from '@marketplace/entities/payment/testing';
+import { promotionMother } from '@marketplace/entities/promotion/testing';
 import { reviewMother } from '@marketplace/entities/review/testing';
 import {
   TestServerOptions,
@@ -154,6 +155,57 @@ describe('entityRoutes', () => {
     expect((await ben.put(url, { amount: {} })).statusCode).toBe(403);
     expect((await ben.put(url, { status: 'accepted' })).statusCode).toBe(200);
     expect((await ada.get(url)).json()).toMatchObject({ status: 'accepted' });
+  });
+
+  it("keeps sellers out of each other's promotions, and out of the market's own", async () => {
+    const promotion = [
+      promotionMother.build({
+        id: 'demo:1',
+        status: 'planned',
+        sellerId: 'demo:kicks',
+      }),
+      promotionMother.build({
+        id: 'demo:2',
+        status: 'active',
+        sellerId: 'demo:other',
+      }),
+      promotionMother.build({
+        id: 'demo:3',
+        status: 'active',
+        sellerId: undefined,
+      }),
+    ];
+    const server = await setup({ promotion });
+    const [ben, cleo] = [
+      await server.signedIn('ben'),
+      await server.signedIn('cleo'),
+    ];
+    const nameIt = async (client: Client, id: string) =>
+      (await client.put(`${MARKET}/promotions/${id}`, { name: 'Mine' }))
+        .statusCode;
+
+    const mine = await ben.get(`${MARKET}/promotions?side=selling`);
+
+    expect(mine.json()).toMatchObject({ total: 1, items: [{ id: 'demo:1' }] });
+    // Planned, so only its own seller knows about it.
+    expect(await nameIt(cleo, 'demo:1')).toBe(404);
+    expect(await nameIt(ben, 'demo:1')).toBe(200);
+    expect(await nameIt(ben, 'demo:2')).toBe(403);
+    expect(await nameIt(ben, 'demo:3')).toBe(403);
+  });
+
+  it('signs a promotion with the seller who makes it, and needs one', async () => {
+    const server = await setup({ promotion: [] });
+    const make = async (name: 'ben' | 'hana') =>
+      (await server.signedIn(name)).post(`${MARKET}/promotions`, {
+        name: 'Two for one',
+        sellerId: 'demo:other',
+      });
+
+    expect((await make('ben')).json()).toMatchObject({
+      sellerId: 'demo:kicks',
+    });
+    expect((await make('hana')).statusCode).toBe(403);
   });
 
   it('lets a seller answer a review, but not improve it', async () => {

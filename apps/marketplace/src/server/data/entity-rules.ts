@@ -244,9 +244,11 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     plural: 'promotions',
     read: 'anyone',
     create: ['selling.promotions.manage'],
-    // Promotions don't say whose they are, so a seller can't change them yet.
     staff: ['studio.selling-rules.manage'],
     publicStatuses: ['active'],
+    // One without a seller is from the market itself, and only staff changes it.
+    seller: 'sellerId',
+    hiddenWithSeller: true,
   },
   campaign: {
     plural: 'campaigns',
