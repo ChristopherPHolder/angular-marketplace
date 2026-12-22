@@ -153,13 +153,15 @@ export class BagStore {
     this.changeQuantity(id, 0);
   }
 
-  /** Keeps the listing. Which version it was is chosen again when it comes back. */
+  /**
+   * Keeps the listing, also one that was never in the bag. Which version it was
+   * is chosen again when it comes back.
+   */
   moveToLater(id: string): void {
     const line = this.lines().find((one) => lineId(one) === id);
-    if (!line) return;
     this.keep({
       lines: this.linesWith(id, 0),
-      later: [...new Set([...this.later(), line.listingId])],
+      later: [...new Set([...this.later(), line?.listingId ?? id])],
     });
   }
 
@@ -249,9 +251,10 @@ export const bagAdd: ActionHandler = ({ listingId, quantity, variant }) => {
 
     store.changeQuantity('demo:1', 0);
     store.moveToLater('demo:2');
+    store.moveToLater('demo:3');
 
     expect(store.lines()).toEqual([]);
-    expect(store.later()).toEqual(['demo:2']);
+    expect(store.later()).toEqual(['demo:2', 'demo:3']);
   });
 
   it('finds its bag again on the next visit', async () => {

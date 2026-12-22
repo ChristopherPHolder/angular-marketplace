@@ -80,9 +80,10 @@ describe(BagStore, () => {
 
     store.changeQuantity('demo:1', 0);
     store.moveToLater('demo:2');
+    store.moveToLater('demo:3');
 
     expect(store.lines()).toEqual([]);
-    expect(store.later()).toEqual(['demo:2']);
+    expect(store.later()).toEqual(['demo:2', 'demo:3']);
   });
 
   it('finds its bag again on the next visit', async () => {
