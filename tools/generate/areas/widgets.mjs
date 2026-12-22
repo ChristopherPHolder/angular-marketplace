@@ -3,10 +3,11 @@ import { pascal, slug } from '../names.mjs';
 import { designsOf, map } from '../../map/libraries.mjs';
 import { KITS } from './kits/index.mjs';
 import { widgetLibrary } from './widget.mjs';
+import { BLOCKS } from './widgets/blocks.mjs';
 import { LISTING } from './widgets/listing.mjs';
 
 /** By area, then by `<domain>/<widget>`: a function that says how it looks and works. */
-const AREAS = { listing: LISTING, kits: KITS };
+const AREAS = { listing: LISTING, kits: KITS, blocks: BLOCKS };
 
 export function widgetFiles({ plan, path, prefix, area, domain, name }) {
   const [, domainName] = domain.split('/');
