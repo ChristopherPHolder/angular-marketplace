@@ -28,6 +28,9 @@ export const blocks: Words = {
   'Find your next favourite': 'Encuentra tu próximo favorito',
   'For Android': 'Para Android',
   'For iPhone and iPad': 'Para iPhone y iPad',
+  'from the {count} newest of {total} reviews':
+    'de las {count} más recientes de {total} reseñas',
+  'from {total} reviews': 'de {total} reseñas',
   'Get help': 'Pedir ayuda',
   'Good things deserve a second look.': 'Lo bueno merece una segunda mirada.',
   'Have a closer look': 'Verlo de cerca',
@@ -35,10 +38,14 @@ export const blocks: Words = {
   Highlights: 'Destacados',
   'How do I find something again?': '¿Cómo vuelvo a encontrar algo?',
   'How it works here': 'Así funciona',
+  'In their words': 'Con sus palabras',
+  'Just now': 'Ahora mismo',
   'Listen in': 'Escucha un poco',
   'Looks good together': 'Queda bien junto',
   'Made to be used': 'Hecho para usarse',
   'Names you know': 'Nombres que conoces',
+  'New from {city}': 'Nuevo desde {city}',
+  'Nobody wrote a review yet': 'Nadie ha escrito una reseña todavía',
   'Nothing for sale right now': 'Ahora mismo no hay nada a la venta',
   'Nothing planned right now': 'Ahora mismo no hay nada previsto',
   'Nothing to read yet': 'Todavía no hay nada que leer',
@@ -71,6 +78,8 @@ export const blocks: Words = {
   'Take your time. What you save is easy to find again.':
     'Tómate tu tiempo. Lo que guardas es fácil de volver a encontrar.',
   'Talk to us': 'Habla con nosotros',
+  'The newest with {stars} stars or more':
+    'Las más recientes con {stars} estrellas o más',
   'The Reader': 'La revista',
   'There are no promotions right now': 'Ahora mismo no hay promociones',
   'There are no sellers yet': 'Todavía no hay vendedores',
@@ -82,6 +91,7 @@ export const blocks: Words = {
   'What people save most': 'Lo que más se guarda',
   'What you saved | Behind the heart in the menu':
     'Lo que guardaste | Detrás del corazón del menú',
+  'What {name} wrote': 'Lo que escribió {name}',
   'Where to find what': 'Dónde está cada cosa',
   'Where to next?': '¿Adónde ahora?',
   'Who am I dealing with?': '¿Con quién trato?',
@@ -98,5 +108,9 @@ export const blocks: Words = {
   'You want to know': 'Quieres saber',
   '{amount} off': '{amount} de descuento',
   '{count} min': '{count} min',
+  '{name} about {thing}': '{name} sobre {thing}',
+  '{name} gave {stars} stars': '{name} dio {stars} estrellas',
   '{share} off': '{share} de descuento',
+  '{stars} of 5': '{stars} de 5',
+  '{stars} of 5 stars': '{stars} de 5 estrellas',
 };
