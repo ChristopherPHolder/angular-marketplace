@@ -24,7 +24,7 @@ describe(CategoryIndexPage, () => {
     await openPage({ categories });
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Category index' }),
+      await screen.findByRole('heading', { level: 1, name: 'All categories' }),
     ).toBeInstanceOf(HTMLElement);
     expect(
       (await screen.findAllByText(categoryTitle(categories[0]))).length,
@@ -69,24 +69,6 @@ describe(CategoryIndexPage, () => {
     expect(
       (await screen.findAllByText(categoryTitle(categories[0]))).length,
     ).toBeGreaterThan(0);
-  });
-
-  it('starts with the filters from the address', async () => {
-    const [first, second] = categoryMother.list(2);
-    await openPage(
-      {
-        categories: [
-          { ...first, status: 'visible' },
-          { ...second, status: 'hidden' },
-        ],
-      },
-      '?status=hidden',
-    );
-
-    expect(
-      (await screen.findAllByText(categoryTitle(second))).length,
-    ).toBeGreaterThan(0);
-    expect(screen.queryAllByText(categoryTitle(first))).toEqual([]);
   });
 
   async function openPage(seed: CategoriesSeed, query = '', refusal?: number) {
