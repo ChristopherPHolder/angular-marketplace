@@ -2,7 +2,9 @@
   "name": "@angular-marketplace/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "map": "node tools/map/write-docs.mjs"
+  },
   "private": true,
   "dependencies": {
     "@angular/common": "~22.3.0",

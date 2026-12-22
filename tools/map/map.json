@@ -1,0 +1,2277 @@
+{
+  "areas": [
+    {
+      "name": "discovery",
+      "audience": "buyer",
+      "purpose": "Find something worth looking at",
+      "core": [],
+      "domains": [
+        {
+          "name": "landing",
+          "pages": ["landing"],
+          "widgets": [
+            "hero",
+            "banner",
+            "trust strip",
+            "market highlights",
+            "newsletter signup"
+          ],
+          "uses": ["collections", "recommendations"],
+          "entities": ["listing", "collection"]
+        },
+        {
+          "name": "categories",
+          "pages": ["category index", "category"],
+          "widgets": ["category menu", "category grid", "breadcrumbs"],
+          "uses": [],
+          "entities": ["category"]
+        },
+        {
+          "name": "collections",
+          "pages": ["collection index", "collection"],
+          "widgets": ["collection carousel", "collection grid"],
+          "uses": [],
+          "entities": ["collection", "listing"]
+        },
+        {
+          "name": "recommendations",
+          "pages": ["picked for you"],
+          "widgets": ["similar listings", "recently viewed", "bought together"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "guides",
+          "pages": ["guide index", "guide", "guide topic"],
+          "widgets": ["guide teaser", "related guides"],
+          "uses": [],
+          "entities": ["guide"]
+        },
+        {
+          "name": "saved",
+          "pages": ["favourites", "saved sellers"],
+          "widgets": ["favourites strip"],
+          "uses": [],
+          "entities": ["listing", "seller"]
+        },
+        {
+          "name": "compare",
+          "pages": ["compare"],
+          "widgets": ["compare tray"],
+          "uses": ["saved"],
+          "entities": ["listing"]
+        },
+        {
+          "name": "deals",
+          "pages": ["deals"],
+          "widgets": ["deal of the day", "deal countdown"],
+          "uses": [],
+          "entities": ["listing", "promotion"]
+        },
+        {
+          "name": "trends",
+          "pages": ["trends"],
+          "widgets": ["trending now", "price index"],
+          "uses": ["categories"],
+          "entities": ["category", "price"]
+        },
+        {
+          "name": "events",
+          "pages": ["event calendar", "event"],
+          "widgets": ["upcoming events"],
+          "uses": [],
+          "entities": ["guide"]
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "audience": "buyer",
+      "purpose": "Look for something specific, in whichever way suits",
+      "core": [],
+      "domains": [
+        {
+          "name": "results",
+          "pages": ["results"],
+          "widgets": [
+            "result list",
+            "result map",
+            "result gallery",
+            "sort menu"
+          ],
+          "uses": ["query", "filters"],
+          "entities": ["listing"]
+        },
+        {
+          "name": "query",
+          "pages": ["advanced search"],
+          "widgets": [
+            "search bar",
+            "suggestions",
+            "recent searches",
+            "spelling correction"
+          ],
+          "uses": [],
+          "entities": ["category"]
+        },
+        {
+          "name": "filters",
+          "pages": ["all filters"],
+          "widgets": [
+            "filter panel",
+            "active filters",
+            "quick filters",
+            "price histogram"
+          ],
+          "uses": [],
+          "entities": ["category", "price"]
+        },
+        {
+          "name": "map-search",
+          "pages": ["search on a map"],
+          "widgets": ["draw an area", "nearby listings", "location picker"],
+          "uses": ["filters"],
+          "entities": ["listing", "address"]
+        },
+        {
+          "name": "photo-search",
+          "pages": ["search by photo"],
+          "widgets": ["photo search button"],
+          "uses": ["query"],
+          "entities": ["media-asset", "listing"]
+        },
+        {
+          "name": "voice-search",
+          "pages": [],
+          "widgets": ["voice search button"],
+          "uses": ["query"],
+          "entities": []
+        },
+        {
+          "name": "chat-search",
+          "pages": ["describe what you want"],
+          "widgets": ["search chat"],
+          "uses": ["query", "filters"],
+          "entities": ["conversation", "listing"]
+        },
+        {
+          "name": "guided-search",
+          "pages": ["help me choose"],
+          "widgets": ["finder teaser"],
+          "uses": ["filters"],
+          "entities": ["listing", "category"]
+        },
+        {
+          "name": "number-search",
+          "pages": ["look up by number"],
+          "widgets": ["number field"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "saved-searches",
+          "pages": ["saved searches", "search alert"],
+          "widgets": ["save this search", "new matches"],
+          "uses": ["query", "filters"],
+          "entities": ["listing", "notification"]
+        },
+        {
+          "name": "wanted",
+          "pages": ["wanted ads", "wanted ad", "post a wanted ad"],
+          "widgets": ["wanted card"],
+          "uses": [],
+          "entities": ["listing", "user"]
+        }
+      ]
+    },
+    {
+      "name": "listing",
+      "audience": "buyer",
+      "purpose": "Decide whether this is the one",
+      "core": [],
+      "domains": [
+        {
+          "name": "details",
+          "pages": ["listing details", "listing preview"],
+          "widgets": [
+            "gallery",
+            "key facts",
+            "description",
+            "specifications",
+            "documents",
+            "share menu"
+          ],
+          "uses": ["media", "variants"],
+          "entities": ["listing", "seller"]
+        },
+        {
+          "name": "history",
+          "pages": ["listing history"],
+          "widgets": ["ownership timeline", "service records"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "lineage",
+          "pages": ["full lineage"],
+          "widgets": ["pedigree"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "questions",
+          "pages": ["all questions"],
+          "widgets": ["questions and answers", "ask a question"],
+          "uses": [],
+          "entities": ["question"]
+        },
+        {
+          "name": "reviews",
+          "pages": ["all reviews", "write a review"],
+          "widgets": ["rating summary", "review list", "review photos"],
+          "uses": [],
+          "entities": ["review"]
+        },
+        {
+          "name": "sellers",
+          "pages": ["seller profile", "seller directory"],
+          "widgets": ["seller card", "more from this seller", "seller badges"],
+          "uses": ["reviews"],
+          "entities": ["seller", "listing"]
+        },
+        {
+          "name": "pricing",
+          "pages": ["price guide"],
+          "widgets": ["price rating", "price history", "price alert"],
+          "uses": [],
+          "entities": ["price", "listing"]
+        },
+        {
+          "name": "viewings",
+          "pages": ["book a viewing", "viewing"],
+          "widgets": ["viewing slots", "viewing reminder"],
+          "uses": ["availability"],
+          "entities": ["booking"]
+        },
+        {
+          "name": "media",
+          "pages": ["full-screen gallery"],
+          "widgets": ["video player", "360 view"],
+          "uses": [],
+          "entities": ["media-asset"]
+        },
+        {
+          "name": "condition",
+          "pages": ["condition report"],
+          "widgets": ["condition summary", "inspection badge"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "availability",
+          "pages": [],
+          "widgets": ["stock level", "availability calendar"],
+          "uses": [],
+          "entities": ["listing", "booking"]
+        },
+        {
+          "name": "variants",
+          "pages": [],
+          "widgets": ["variant picker"],
+          "uses": ["availability"],
+          "entities": ["listing"]
+        },
+        {
+          "name": "location",
+          "pages": ["listing map"],
+          "widgets": ["map", "distance"],
+          "uses": [],
+          "entities": ["address", "listing"]
+        }
+      ]
+    },
+    {
+      "name": "purchase",
+      "audience": "buyer",
+      "purpose": "Commit and pay",
+      "core": [],
+      "domains": [
+        {
+          "name": "bag",
+          "pages": ["bag"],
+          "widgets": [
+            "buy box",
+            "bag summary",
+            "bag button",
+            "saved for later"
+          ],
+          "uses": ["vouchers"],
+          "entities": ["listing", "price"]
+        },
+        {
+          "name": "offers",
+          "pages": ["make an offer", "offer", "my offers"],
+          "widgets": ["offer button", "offer status"],
+          "uses": [],
+          "entities": ["offer"]
+        },
+        {
+          "name": "auctions",
+          "pages": ["auction", "my bids"],
+          "widgets": ["bid box", "countdown", "bid history"],
+          "uses": [],
+          "entities": ["bid", "listing"]
+        },
+        {
+          "name": "checkout",
+          "pages": ["checkout", "guest checkout", "confirmation"],
+          "widgets": [
+            "order summary",
+            "address step",
+            "delivery step",
+            "payment step",
+            "express checkout"
+          ],
+          "uses": ["bag", "payments", "taxes", "vouchers"],
+          "entities": ["order", "address"]
+        },
+        {
+          "name": "payments",
+          "pages": ["payment methods", "add a payment method"],
+          "widgets": [
+            "payment form",
+            "deposit",
+            "wallet buttons",
+            "installment picker"
+          ],
+          "uses": [],
+          "entities": ["payment"]
+        },
+        {
+          "name": "vouchers",
+          "pages": ["vouchers"],
+          "widgets": ["voucher field", "voucher banner"],
+          "uses": [],
+          "entities": ["promotion"]
+        },
+        {
+          "name": "gift-cards",
+          "pages": ["buy a gift card", "redeem a gift card"],
+          "widgets": ["gift card balance"],
+          "uses": ["payments"],
+          "entities": ["payment"]
+        },
+        {
+          "name": "reservations",
+          "pages": ["reserve", "my reservations"],
+          "widgets": ["reserve button"],
+          "uses": ["payments"],
+          "entities": ["booking", "listing"]
+        },
+        {
+          "name": "subscriptions",
+          "pages": ["subscriptions", "subscription"],
+          "widgets": ["subscribe and save"],
+          "uses": ["payments"],
+          "entities": ["order"]
+        },
+        {
+          "name": "escrow",
+          "pages": ["escrow status"],
+          "widgets": ["escrow explainer"],
+          "uses": ["payments"],
+          "entities": ["payment", "order"]
+        },
+        {
+          "name": "contracts",
+          "pages": ["sales contract", "sign a contract"],
+          "widgets": ["contract status"],
+          "uses": ["offers"],
+          "entities": ["order", "offer"]
+        },
+        {
+          "name": "taxes",
+          "pages": [],
+          "widgets": ["tax estimate", "import duties"],
+          "uses": [],
+          "entities": ["price"]
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "audience": "buyer",
+      "purpose": "Everything after paying",
+      "core": [],
+      "domains": [
+        {
+          "name": "overview",
+          "pages": ["my purchases"],
+          "widgets": ["waiting for you", "spending summary"],
+          "uses": ["history", "delivery"],
+          "entities": ["order"]
+        },
+        {
+          "name": "protection",
+          "pages": ["buyer protection"],
+          "widgets": ["protection badge"],
+          "uses": [],
+          "entities": ["order"]
+        },
+        {
+          "name": "history",
+          "pages": ["orders", "order", "buy again"],
+          "widgets": ["latest order", "order status"],
+          "uses": [],
+          "entities": ["order"]
+        },
+        {
+          "name": "delivery",
+          "pages": ["track delivery", "delivery preferences"],
+          "widgets": ["delivery estimate", "tracking map"],
+          "uses": ["history"],
+          "entities": ["shipment"]
+        },
+        {
+          "name": "pickup",
+          "pages": ["arrange a pickup"],
+          "widgets": ["pickup points"],
+          "uses": ["history"],
+          "entities": ["shipment", "address"]
+        },
+        {
+          "name": "returns",
+          "pages": ["start a return", "return", "return label"],
+          "widgets": ["return eligibility"],
+          "uses": ["history", "refunds"],
+          "entities": ["order", "shipment"]
+        },
+        {
+          "name": "refunds",
+          "pages": ["refunds", "refund"],
+          "widgets": ["refund status"],
+          "uses": [],
+          "entities": ["payment", "order"]
+        },
+        {
+          "name": "claims",
+          "pages": ["claims", "open a claim", "claim"],
+          "widgets": ["claim status"],
+          "uses": ["history", "refunds"],
+          "entities": ["claim", "order"]
+        },
+        {
+          "name": "cancellations",
+          "pages": ["cancel an order"],
+          "widgets": ["cancel button"],
+          "uses": ["history", "refunds"],
+          "entities": ["order"]
+        },
+        {
+          "name": "invoices",
+          "pages": ["invoices", "invoice"],
+          "widgets": [],
+          "uses": ["history"],
+          "entities": ["invoice"]
+        },
+        {
+          "name": "handover",
+          "pages": ["handover checklist", "transfer of ownership"],
+          "widgets": ["handover status"],
+          "uses": ["history"],
+          "entities": ["order"]
+        },
+        {
+          "name": "warranties",
+          "pages": ["warranties", "warranty claim"],
+          "widgets": ["warranty status"],
+          "uses": ["history"],
+          "entities": ["order"]
+        }
+      ]
+    },
+    {
+      "name": "services",
+      "audience": "buyer",
+      "purpose": "Finance, insure, inspect and move it",
+      "core": [],
+      "domains": [
+        {
+          "name": "finance",
+          "pages": ["finance calculator", "finance application", "my finance"],
+          "widgets": ["monthly cost", "prequalify"],
+          "uses": [],
+          "entities": ["price"]
+        },
+        {
+          "name": "insurance",
+          "pages": ["insurance quote", "compare cover", "my policies"],
+          "widgets": ["insurance offer"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "inspections",
+          "pages": ["book an inspection", "inspection report"],
+          "widgets": ["inspection offer"],
+          "uses": ["providers"],
+          "entities": ["booking", "listing"]
+        },
+        {
+          "name": "transport",
+          "pages": ["transport quote", "book transport"],
+          "widgets": ["transport estimate"],
+          "uses": ["providers"],
+          "entities": ["shipment", "address"]
+        },
+        {
+          "name": "valuation",
+          "pages": ["value my item", "valuation"],
+          "widgets": ["valuation teaser"],
+          "uses": [],
+          "entities": ["price", "listing"]
+        },
+        {
+          "name": "paperwork",
+          "pages": ["paperwork help", "paperwork order"],
+          "widgets": ["paperwork checklist"],
+          "uses": [],
+          "entities": ["order"]
+        },
+        {
+          "name": "rentals",
+          "pages": ["rentals", "rental booking"],
+          "widgets": ["rental offer"],
+          "uses": [],
+          "entities": ["booking", "listing"]
+        },
+        {
+          "name": "providers",
+          "pages": ["provider directory", "provider"],
+          "widgets": ["provider card"],
+          "uses": [],
+          "entities": ["seller", "review"]
+        }
+      ]
+    },
+    {
+      "name": "selling",
+      "audience": "seller",
+      "purpose": "Run a business on the marketplace",
+      "core": [],
+      "domains": [
+        {
+          "name": "overview",
+          "pages": ["seller home"],
+          "widgets": ["sales today", "to-do list", "seller news"],
+          "uses": ["sales", "inventory"],
+          "entities": ["order", "listing"]
+        },
+        {
+          "name": "onboarding",
+          "pages": ["start selling", "business details"],
+          "widgets": ["setup checklist"],
+          "uses": ["plans"],
+          "entities": ["seller"]
+        },
+        {
+          "name": "editor",
+          "pages": [
+            "create a listing",
+            "edit a listing",
+            "drafts",
+            "import listings"
+          ],
+          "widgets": ["listing quality", "photo tips"],
+          "uses": ["inventory"],
+          "entities": ["listing", "category", "media-asset"]
+        },
+        {
+          "name": "inventory",
+          "pages": ["my listings", "bulk edit", "archived listings"],
+          "widgets": ["stock alerts", "expiring listings"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "sales",
+          "pages": ["sales", "sale"],
+          "widgets": ["open sales", "sales chart"],
+          "uses": [],
+          "entities": ["order"]
+        },
+        {
+          "name": "repricing",
+          "pages": ["pricing rules", "price suggestions"],
+          "widgets": ["price suggestion"],
+          "uses": ["inventory"],
+          "entities": ["price", "listing"]
+        },
+        {
+          "name": "promotions",
+          "pages": ["promotions", "create a promotion"],
+          "widgets": ["promotion status"],
+          "uses": ["inventory"],
+          "entities": ["promotion"]
+        },
+        {
+          "name": "shopfront",
+          "pages": ["edit shopfront", "shopfront preview"],
+          "widgets": ["shopfront status"],
+          "uses": [],
+          "entities": ["seller", "collection"]
+        },
+        {
+          "name": "reputation",
+          "pages": ["reputation", "reviews received"],
+          "widgets": ["reputation score"],
+          "uses": [],
+          "entities": ["review", "seller"]
+        },
+        {
+          "name": "shipping",
+          "pages": ["shipping profiles", "shipping labels"],
+          "widgets": ["labels to print"],
+          "uses": ["sales"],
+          "entities": ["shipment"]
+        },
+        {
+          "name": "returns-received",
+          "pages": ["returns to handle", "return decision"],
+          "widgets": ["open returns"],
+          "uses": ["sales"],
+          "entities": ["order", "claim"]
+        },
+        {
+          "name": "offers-received",
+          "pages": ["offers received", "answer an offer"],
+          "widgets": ["new offers"],
+          "uses": ["inventory"],
+          "entities": ["offer"]
+        },
+        {
+          "name": "team",
+          "pages": ["team", "team roles"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["user"]
+        },
+        {
+          "name": "plans",
+          "pages": ["seller plans", "change plan"],
+          "widgets": ["plan usage"],
+          "uses": [],
+          "entities": ["seller"]
+        }
+      ]
+    },
+    {
+      "name": "insights",
+      "audience": "seller",
+      "purpose": "Understand how visible you are and what sells",
+      "core": ["reporting"],
+      "domains": [
+        {
+          "name": "summary",
+          "pages": ["insights home"],
+          "widgets": ["performance score", "what changed"],
+          "uses": ["visibility", "traffic", "revenue"],
+          "entities": ["metric"]
+        },
+        {
+          "name": "visibility",
+          "pages": ["visibility", "listing visibility"],
+          "widgets": [
+            "impressions chart",
+            "search position",
+            "visibility tips"
+          ],
+          "uses": [],
+          "entities": ["metric", "listing"]
+        },
+        {
+          "name": "search-terms",
+          "pages": ["search terms", "search term"],
+          "widgets": ["top search terms", "missed searches"],
+          "uses": ["visibility"],
+          "entities": ["metric", "listing"]
+        },
+        {
+          "name": "traffic",
+          "pages": ["traffic", "traffic sources"],
+          "widgets": ["views chart", "live visitors"],
+          "uses": [],
+          "entities": ["metric", "listing"]
+        },
+        {
+          "name": "engagement",
+          "pages": ["engagement"],
+          "widgets": ["favourites trend", "questions trend"],
+          "uses": [],
+          "entities": ["metric", "listing"]
+        },
+        {
+          "name": "conversion",
+          "pages": ["sales funnel", "drop-off"],
+          "widgets": ["conversion chart"],
+          "uses": ["traffic"],
+          "entities": ["metric", "listing"]
+        },
+        {
+          "name": "revenue",
+          "pages": ["revenue", "revenue by listing"],
+          "widgets": ["revenue chart", "best sellers"],
+          "uses": [],
+          "entities": ["metric", "order"]
+        },
+        {
+          "name": "customers",
+          "pages": ["customers", "repeat buyers"],
+          "widgets": ["buyer map"],
+          "uses": [],
+          "entities": ["metric", "user"]
+        },
+        {
+          "name": "benchmarks",
+          "pages": ["compare with similar sellers", "price position"],
+          "widgets": ["benchmark card"],
+          "uses": ["visibility", "revenue"],
+          "entities": ["metric", "price"]
+        },
+        {
+          "name": "ad-impact",
+          "pages": ["ad impact"],
+          "widgets": ["ad contribution"],
+          "uses": ["visibility", "conversion"],
+          "entities": ["metric", "campaign"]
+        },
+        {
+          "name": "forecasts",
+          "pages": ["demand forecast"],
+          "widgets": ["demand chart"],
+          "uses": ["revenue"],
+          "entities": ["metric", "category"]
+        },
+        {
+          "name": "alerts",
+          "pages": ["insight alerts", "create an alert"],
+          "widgets": ["latest insight alerts"],
+          "uses": ["visibility", "traffic"],
+          "entities": ["metric", "notification"]
+        },
+        {
+          "name": "exports",
+          "pages": ["exports", "scheduled exports"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["metric"]
+        }
+      ]
+    },
+    {
+      "name": "earnings",
+      "audience": "seller",
+      "purpose": "Get paid and stay in the books",
+      "core": [],
+      "domains": [
+        {
+          "name": "balance",
+          "pages": ["balance", "transactions"],
+          "widgets": ["balance card"],
+          "uses": [],
+          "entities": ["payment"]
+        },
+        {
+          "name": "payouts",
+          "pages": ["payouts", "payout", "payout account"],
+          "widgets": ["next payout"],
+          "uses": ["balance"],
+          "entities": ["payout"]
+        },
+        {
+          "name": "fees",
+          "pages": ["fees", "fee calculator"],
+          "widgets": ["fee estimate"],
+          "uses": [],
+          "entities": ["price"]
+        },
+        {
+          "name": "statements",
+          "pages": ["statements", "statement"],
+          "widgets": [],
+          "uses": ["balance"],
+          "entities": ["invoice"]
+        },
+        {
+          "name": "tax-reports",
+          "pages": ["tax reports", "tax details"],
+          "widgets": [],
+          "uses": ["statements"],
+          "entities": ["invoice"]
+        },
+        {
+          "name": "seller-credit",
+          "pages": ["seller credit", "credit application"],
+          "widgets": ["credit offer"],
+          "uses": ["balance"],
+          "entities": ["payout"]
+        }
+      ]
+    },
+    {
+      "name": "advertising",
+      "audience": "seller",
+      "purpose": "Pay to be seen",
+      "core": [],
+      "domains": [
+        {
+          "name": "campaigns",
+          "pages": ["ad campaigns", "ad campaign", "create a campaign"],
+          "widgets": ["campaign status"],
+          "uses": ["budgets", "creatives"],
+          "entities": ["campaign"]
+        },
+        {
+          "name": "boosts",
+          "pages": ["boost a listing"],
+          "widgets": ["sponsored listings", "sponsored sellers"],
+          "uses": ["campaigns"],
+          "entities": ["campaign", "listing"]
+        },
+        {
+          "name": "audiences",
+          "pages": ["audiences", "audience"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["campaign"]
+        },
+        {
+          "name": "creatives",
+          "pages": ["ad creatives", "creative editor"],
+          "widgets": ["ad preview"],
+          "uses": [],
+          "entities": ["campaign", "media-asset"]
+        },
+        {
+          "name": "budgets",
+          "pages": ["budgets"],
+          "widgets": ["budget left"],
+          "uses": [],
+          "entities": ["campaign"]
+        },
+        {
+          "name": "reports",
+          "pages": ["ad report", "report builder"],
+          "widgets": ["ad performance"],
+          "uses": ["campaigns"],
+          "entities": ["campaign"]
+        },
+        {
+          "name": "display",
+          "pages": [],
+          "widgets": ["display banner"],
+          "uses": [],
+          "entities": ["campaign"]
+        }
+      ]
+    },
+    {
+      "name": "account",
+      "audience": "everyone",
+      "purpose": "Who you are and what you prefer",
+      "core": [],
+      "domains": [
+        {
+          "name": "access",
+          "pages": [
+            "sign in",
+            "register",
+            "reset password",
+            "sign in with a code"
+          ],
+          "widgets": ["account menu", "sign in prompt"],
+          "uses": [],
+          "entities": ["user"]
+        },
+        {
+          "name": "profile",
+          "pages": ["profile", "public profile"],
+          "widgets": ["profile completeness"],
+          "uses": [],
+          "entities": ["user", "media-asset"]
+        },
+        {
+          "name": "addresses",
+          "pages": ["addresses"],
+          "widgets": ["address picker", "address form"],
+          "uses": [],
+          "entities": ["address"]
+        },
+        {
+          "name": "security",
+          "pages": ["password", "two-step sign-in", "sessions"],
+          "widgets": ["security check"],
+          "uses": [],
+          "entities": ["user"]
+        },
+        {
+          "name": "privacy",
+          "pages": ["data and consent", "download my data", "delete account"],
+          "widgets": ["consent banner"],
+          "uses": [],
+          "entities": ["user"]
+        },
+        {
+          "name": "preferences",
+          "pages": [
+            "notification settings",
+            "language and currency",
+            "accessibility"
+          ],
+          "widgets": ["language picker", "currency picker"],
+          "uses": [],
+          "entities": ["user", "notification"]
+        },
+        {
+          "name": "loyalty",
+          "pages": ["membership", "rewards", "points history"],
+          "widgets": ["points balance", "reward offer"],
+          "uses": [],
+          "entities": ["promotion", "user"]
+        },
+        {
+          "name": "verification",
+          "pages": ["identity check", "business check"],
+          "widgets": ["verified badge"],
+          "uses": ["profile"],
+          "entities": ["user"]
+        },
+        {
+          "name": "activity",
+          "pages": ["my activity"],
+          "widgets": ["recent activity"],
+          "uses": [],
+          "entities": ["user"]
+        },
+        {
+          "name": "organizations",
+          "pages": ["company account", "company members", "approvals"],
+          "widgets": ["company switcher"],
+          "uses": ["profile"],
+          "entities": ["user", "order"]
+        },
+        {
+          "name": "referrals",
+          "pages": ["invite friends"],
+          "widgets": ["referral banner"],
+          "uses": ["loyalty"],
+          "entities": ["user"]
+        }
+      ]
+    },
+    {
+      "name": "communication",
+      "audience": "everyone",
+      "purpose": "Talk to people and get help",
+      "core": [],
+      "domains": [
+        {
+          "name": "messages",
+          "pages": ["conversations", "conversation", "blocked people"],
+          "widgets": ["contact seller", "unread messages", "quick replies"],
+          "uses": [],
+          "entities": ["conversation"]
+        },
+        {
+          "name": "inbox",
+          "pages": ["notifications"],
+          "widgets": ["notification bell", "latest notifications"],
+          "uses": [],
+          "entities": ["notification"]
+        },
+        {
+          "name": "announcements",
+          "pages": ["announcements"],
+          "widgets": ["announcement bar"],
+          "uses": [],
+          "entities": ["notification"]
+        },
+        {
+          "name": "help",
+          "pages": ["help home", "help topic", "help article"],
+          "widgets": ["help search", "suggested articles"],
+          "uses": [],
+          "entities": ["guide"]
+        },
+        {
+          "name": "cases",
+          "pages": ["contact us", "my cases", "case"],
+          "widgets": ["case status"],
+          "uses": ["help"],
+          "entities": ["case"]
+        },
+        {
+          "name": "assistant",
+          "pages": ["assistant"],
+          "widgets": ["chat button"],
+          "uses": ["help", "cases"],
+          "entities": ["conversation"]
+        },
+        {
+          "name": "reports",
+          "pages": ["report a listing", "report a person"],
+          "widgets": ["report button"],
+          "uses": [],
+          "entities": ["report"]
+        },
+        {
+          "name": "feedback",
+          "pages": ["give feedback"],
+          "widgets": ["feedback prompt"],
+          "uses": [],
+          "entities": ["user"]
+        }
+      ]
+    },
+    {
+      "name": "community",
+      "audience": "everyone",
+      "purpose": "Meet others with the same interest",
+      "core": [],
+      "domains": [
+        {
+          "name": "forums",
+          "pages": ["forums", "thread", "start a thread"],
+          "widgets": ["latest threads"],
+          "uses": ["members"],
+          "entities": ["conversation"]
+        },
+        {
+          "name": "groups",
+          "pages": ["groups", "group"],
+          "widgets": ["group card"],
+          "uses": ["members"],
+          "entities": ["user"]
+        },
+        {
+          "name": "stories",
+          "pages": ["stories", "story", "write a story"],
+          "widgets": ["story strip"],
+          "uses": ["members"],
+          "entities": ["guide", "media-asset"]
+        },
+        {
+          "name": "members",
+          "pages": ["member", "member directory"],
+          "widgets": ["member card"],
+          "uses": [],
+          "entities": ["user"]
+        },
+        {
+          "name": "experts",
+          "pages": ["ask an expert", "expert"],
+          "widgets": ["expert answer"],
+          "uses": ["members"],
+          "entities": ["question"]
+        }
+      ]
+    },
+    {
+      "name": "studio",
+      "audience": "staff",
+      "purpose": "Configure the markets",
+      "core": [],
+      "domains": [
+        {
+          "name": "markets",
+          "pages": ["markets", "market settings", "create a market"],
+          "widgets": ["market switcher"],
+          "uses": [],
+          "entities": ["market"]
+        },
+        {
+          "name": "themes",
+          "pages": ["theme editor", "theme gallery"],
+          "widgets": ["theme preview"],
+          "uses": ["markets"],
+          "entities": ["market"]
+        },
+        {
+          "name": "layouts",
+          "pages": ["pages", "layout editor", "layout history"],
+          "widgets": ["layout preview"],
+          "uses": ["markets", "widget-library"],
+          "entities": ["market"]
+        },
+        {
+          "name": "widget-library",
+          "pages": ["widgets", "widget options"],
+          "widgets": ["widget picker"],
+          "uses": [],
+          "entities": ["market"]
+        },
+        {
+          "name": "catalog",
+          "pages": ["listing types", "attributes", "categories"],
+          "widgets": ["attribute preview"],
+          "uses": ["markets"],
+          "entities": ["category"]
+        },
+        {
+          "name": "navigation",
+          "pages": ["menus", "menu editor"],
+          "widgets": [],
+          "uses": ["markets"],
+          "entities": ["market", "category"]
+        },
+        {
+          "name": "content",
+          "pages": ["guides", "guide editor", "banners"],
+          "widgets": [],
+          "uses": ["media-library"],
+          "entities": ["guide"]
+        },
+        {
+          "name": "texts",
+          "pages": ["texts", "translations"],
+          "widgets": ["missing translations"],
+          "uses": ["markets"],
+          "entities": ["market"]
+        },
+        {
+          "name": "media-library",
+          "pages": ["media", "media details"],
+          "widgets": ["media picker"],
+          "uses": [],
+          "entities": ["media-asset"]
+        },
+        {
+          "name": "broadcasts",
+          "pages": ["broadcasts", "create a broadcast"],
+          "widgets": ["broadcast status"],
+          "uses": ["audience-rules"],
+          "entities": ["notification"]
+        },
+        {
+          "name": "notification-rules",
+          "pages": ["notification rules", "rule editor"],
+          "widgets": [],
+          "uses": ["markets"],
+          "entities": ["notification"]
+        },
+        {
+          "name": "audience-rules",
+          "pages": ["audience rules", "audience rule"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["user"]
+        },
+        {
+          "name": "experiments",
+          "pages": ["experiments", "experiment", "feature flags"],
+          "widgets": ["experiment result"],
+          "uses": ["audience-rules"],
+          "entities": ["market"]
+        },
+        {
+          "name": "selling-rules",
+          "pages": ["ways to sell", "fees and limits"],
+          "widgets": [],
+          "uses": ["markets"],
+          "entities": ["market", "price"]
+        },
+        {
+          "name": "search-tuning",
+          "pages": ["ranking", "synonyms"],
+          "widgets": ["ranking preview"],
+          "uses": ["catalog"],
+          "entities": ["listing", "category"]
+        },
+        {
+          "name": "publishing",
+          "pages": ["changes", "publish"],
+          "widgets": ["unpublished changes"],
+          "uses": ["markets"],
+          "entities": ["market"]
+        }
+      ]
+    },
+    {
+      "name": "analytics",
+      "audience": "staff",
+      "purpose": "Understand how the whole market is doing",
+      "core": ["reporting"],
+      "domains": [
+        {
+          "name": "health",
+          "pages": ["market health"],
+          "widgets": ["metric tile", "live activity"],
+          "uses": ["sales", "supply"],
+          "entities": ["metric", "market"]
+        },
+        {
+          "name": "sales",
+          "pages": ["market sales", "sales by category"],
+          "widgets": ["market sales chart"],
+          "uses": [],
+          "entities": ["metric", "order"]
+        },
+        {
+          "name": "acquisition",
+          "pages": ["acquisition", "acquisition channel"],
+          "widgets": ["channel chart"],
+          "uses": [],
+          "entities": ["metric"]
+        },
+        {
+          "name": "funnels",
+          "pages": ["funnels", "funnel"],
+          "widgets": ["funnel chart"],
+          "uses": [],
+          "entities": ["metric"]
+        },
+        {
+          "name": "journeys",
+          "pages": ["buyer journeys", "journey"],
+          "widgets": ["journey map"],
+          "uses": ["funnels"],
+          "entities": ["metric"]
+        },
+        {
+          "name": "search-quality",
+          "pages": ["search quality", "searches without results"],
+          "widgets": ["zero-result rate"],
+          "uses": [],
+          "entities": ["metric", "category"]
+        },
+        {
+          "name": "supply",
+          "pages": ["supply and demand", "category gaps"],
+          "widgets": ["supply gauge"],
+          "uses": [],
+          "entities": ["metric", "category"]
+        },
+        {
+          "name": "cohorts",
+          "pages": ["cohorts", "segment"],
+          "widgets": ["retention grid"],
+          "uses": [],
+          "entities": ["metric", "user"]
+        },
+        {
+          "name": "seller-performance",
+          "pages": ["seller performance", "compare sellers"],
+          "widgets": ["top sellers"],
+          "uses": ["sales"],
+          "entities": ["metric", "seller"]
+        },
+        {
+          "name": "widget-performance",
+          "pages": ["widget performance", "compare layouts"],
+          "widgets": ["widget score"],
+          "uses": ["funnels"],
+          "entities": ["metric", "market"]
+        },
+        {
+          "name": "service-quality",
+          "pages": ["quality of service"],
+          "widgets": ["complaint rate"],
+          "uses": [],
+          "entities": ["metric", "claim"]
+        },
+        {
+          "name": "dashboards",
+          "pages": ["dashboards", "dashboard", "dashboard editor"],
+          "widgets": ["dashboard card"],
+          "uses": [],
+          "entities": ["metric"]
+        },
+        {
+          "name": "reports",
+          "pages": ["reports", "report builder", "scheduled reports"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["metric"]
+        }
+      ]
+    },
+    {
+      "name": "operations",
+      "audience": "staff",
+      "purpose": "Keep the markets safe and running",
+      "core": [],
+      "domains": [
+        {
+          "name": "moderation",
+          "pages": ["review queue", "listing review"],
+          "widgets": ["queue size"],
+          "uses": [],
+          "entities": ["listing", "report"]
+        },
+        {
+          "name": "reported",
+          "pages": ["reports", "report"],
+          "widgets": [],
+          "uses": ["moderation"],
+          "entities": ["report"]
+        },
+        {
+          "name": "disputes",
+          "pages": ["disputes", "dispute"],
+          "widgets": ["open disputes"],
+          "uses": [],
+          "entities": ["claim", "order"]
+        },
+        {
+          "name": "fraud",
+          "pages": ["fraud alerts", "fraud case"],
+          "widgets": ["risk score"],
+          "uses": ["people"],
+          "entities": ["user", "payment"]
+        },
+        {
+          "name": "support-desk",
+          "pages": ["case queue", "answer a case", "reply templates"],
+          "widgets": ["open cases"],
+          "uses": ["people"],
+          "entities": ["case", "conversation"]
+        },
+        {
+          "name": "people",
+          "pages": ["people", "person"],
+          "widgets": ["person summary"],
+          "uses": [],
+          "entities": ["user"]
+        },
+        {
+          "name": "roles",
+          "pages": ["roles", "role"],
+          "widgets": [],
+          "uses": ["people"],
+          "entities": ["user"]
+        },
+        {
+          "name": "seller-admin",
+          "pages": ["sellers", "seller review"],
+          "widgets": [],
+          "uses": ["people"],
+          "entities": ["seller"]
+        },
+        {
+          "name": "order-admin",
+          "pages": ["order lookup", "order record"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["order", "shipment"]
+        },
+        {
+          "name": "payment-admin",
+          "pages": ["payment lookup", "refunds to approve"],
+          "widgets": [],
+          "uses": ["order-admin"],
+          "entities": ["payment", "payout"]
+        },
+        {
+          "name": "verification-queue",
+          "pages": ["identity queue", "identity review"],
+          "widgets": [],
+          "uses": ["people"],
+          "entities": ["user"]
+        },
+        {
+          "name": "audit",
+          "pages": ["audit log"],
+          "widgets": [],
+          "uses": ["people"],
+          "entities": ["user"]
+        },
+        {
+          "name": "system",
+          "pages": ["service status", "background jobs"],
+          "widgets": ["health light"],
+          "uses": [],
+          "entities": ["market"]
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "name": "user",
+      "uses": []
+    },
+    {
+      "name": "address",
+      "uses": []
+    },
+    {
+      "name": "price",
+      "uses": []
+    },
+    {
+      "name": "metric",
+      "uses": []
+    },
+    {
+      "name": "media-asset",
+      "uses": []
+    },
+    {
+      "name": "market",
+      "uses": []
+    },
+    {
+      "name": "category",
+      "uses": ["market"]
+    },
+    {
+      "name": "seller",
+      "uses": ["user", "address"]
+    },
+    {
+      "name": "listing",
+      "uses": ["category", "price", "seller", "media-asset"]
+    },
+    {
+      "name": "collection",
+      "uses": ["listing"]
+    },
+    {
+      "name": "guide",
+      "uses": ["media-asset"]
+    },
+    {
+      "name": "review",
+      "uses": ["user", "media-asset"]
+    },
+    {
+      "name": "question",
+      "uses": ["user"]
+    },
+    {
+      "name": "booking",
+      "uses": ["user", "listing"]
+    },
+    {
+      "name": "offer",
+      "uses": ["listing", "user", "price"]
+    },
+    {
+      "name": "bid",
+      "uses": ["listing", "user", "price"]
+    },
+    {
+      "name": "order",
+      "uses": ["listing", "user", "address", "price"]
+    },
+    {
+      "name": "shipment",
+      "uses": ["order", "address"]
+    },
+    {
+      "name": "payment",
+      "uses": ["order", "price"]
+    },
+    {
+      "name": "payout",
+      "uses": ["seller", "price"]
+    },
+    {
+      "name": "invoice",
+      "uses": ["order", "price"]
+    },
+    {
+      "name": "claim",
+      "uses": ["order", "user"]
+    },
+    {
+      "name": "promotion",
+      "uses": ["price"]
+    },
+    {
+      "name": "campaign",
+      "uses": ["listing", "promotion"]
+    },
+    {
+      "name": "conversation",
+      "uses": ["user"]
+    },
+    {
+      "name": "notification",
+      "uses": ["user"]
+    },
+    {
+      "name": "report",
+      "uses": ["user", "listing"]
+    },
+    {
+      "name": "case",
+      "uses": ["user", "conversation"]
+    }
+  ],
+  "core": [
+    {
+      "name": "configuration",
+      "group": "market",
+      "purpose": "Loads and validates the market: what it sells, looks like and allows",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["api"]
+    },
+    {
+      "name": "theming",
+      "group": "market",
+      "purpose": "Turns theme values into CSS variables",
+      "libraries": ["data-access", "util"],
+      "uses": ["configuration"]
+    },
+    {
+      "name": "localization",
+      "group": "market",
+      "purpose": "Language, currency, units and formats",
+      "libraries": ["ui", "data-access", "util"],
+      "uses": ["configuration"]
+    },
+    {
+      "name": "experiments",
+      "group": "market",
+      "purpose": "Feature flags and test variants",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["configuration"]
+    },
+    {
+      "name": "catalog",
+      "group": "market",
+      "purpose": "Knows listing types and their attributes; draws specifications, filters and forms from them",
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": ["configuration", "forms"]
+    },
+    {
+      "name": "navigation",
+      "group": "page",
+      "purpose": "Menus and links that work in every market",
+      "libraries": ["ui", "data-access", "util"],
+      "uses": ["configuration", "permissions"]
+    },
+    {
+      "name": "layout",
+      "group": "page",
+      "purpose": "Picks a page layout and fills its slots",
+      "libraries": ["ui", "data-access", "util"],
+      "uses": ["configuration", "widgets"]
+    },
+    {
+      "name": "widgets",
+      "group": "page",
+      "purpose": "Finds, loads and renders a widget by name",
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": ["errors", "tracking"]
+    },
+    {
+      "name": "actions",
+      "group": "page",
+      "purpose": "Runs what a widget asks for by name, such as \"add to bag\"",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["permissions", "tracking"]
+    },
+    {
+      "name": "forms",
+      "group": "page",
+      "purpose": "Form fields and validation, drawn from a schema",
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": []
+    },
+    {
+      "name": "media",
+      "group": "page",
+      "purpose": "Image sizes, uploads and galleries",
+      "libraries": ["ui", "data-access", "util"],
+      "uses": ["api"]
+    },
+    {
+      "name": "charts",
+      "group": "page",
+      "purpose": "Charts for seller and staff pages",
+      "libraries": ["ui", "util"],
+      "uses": ["localization"]
+    },
+    {
+      "name": "maps",
+      "group": "page",
+      "purpose": "Maps, geocoding and distance",
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": ["api"]
+    },
+    {
+      "name": "reporting",
+      "group": "page",
+      "purpose": "Metrics, date ranges, breakdowns and exports",
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": ["api", "charts"]
+    },
+    {
+      "name": "tables",
+      "group": "page",
+      "purpose": "Sorting, paging and bulk selection",
+      "libraries": ["ui", "data-access", "util"],
+      "uses": []
+    },
+    {
+      "name": "editor",
+      "group": "page",
+      "purpose": "Rich text editing",
+      "libraries": ["ui", "util"],
+      "uses": ["media"]
+    },
+    {
+      "name": "seo",
+      "group": "page",
+      "purpose": "Titles, descriptions and structured data",
+      "libraries": ["data-access", "util"],
+      "uses": ["configuration"]
+    },
+    {
+      "name": "notifications",
+      "group": "live",
+      "purpose": "Takes messages from anywhere and delivers them where they belong",
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": ["realtime", "session", "configuration"]
+    },
+    {
+      "name": "realtime",
+      "group": "live",
+      "purpose": "One live connection to the backend",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["api", "session"]
+    },
+    {
+      "name": "offline",
+      "group": "live",
+      "purpose": "Keeps drafts and retries when the connection drops",
+      "libraries": ["ui", "data-access", "util"],
+      "uses": ["api"]
+    },
+    {
+      "name": "session",
+      "group": "base",
+      "purpose": "The current user",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["api"]
+    },
+    {
+      "name": "permissions",
+      "group": "base",
+      "purpose": "What the current user may see and do",
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": ["session"]
+    },
+    {
+      "name": "tracking",
+      "group": "base",
+      "purpose": "Page views, widget views and clicks",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["session"]
+    },
+    {
+      "name": "errors",
+      "group": "base",
+      "purpose": "Error reporting and fallback screens",
+      "libraries": ["ui", "data-access", "util"],
+      "uses": []
+    },
+    {
+      "name": "storage",
+      "group": "base",
+      "purpose": "Browser storage that also works on the server",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": []
+    },
+    {
+      "name": "api",
+      "group": "base",
+      "purpose": "HTTP client, authentication headers, retries and caching",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["errors", "storage"]
+    }
+  ],
+  "designSystem": [
+    "accordion",
+    "alert",
+    "avatar",
+    "badge",
+    "banner",
+    "bottom-sheet",
+    "breadcrumb",
+    "button",
+    "button-group",
+    "calendar",
+    "card",
+    "carousel",
+    "checkbox",
+    "chip",
+    "combobox",
+    "command-menu",
+    "date-picker",
+    "date-range-picker",
+    "dialog",
+    "divider",
+    "drawer",
+    "dropdown",
+    "empty-state",
+    "file-picker",
+    "form-field",
+    "icon",
+    "image",
+    "input",
+    "link",
+    "list",
+    "menu",
+    "meter",
+    "number-input",
+    "pagination",
+    "popover",
+    "progress",
+    "radio",
+    "range-slider",
+    "rating",
+    "search-field",
+    "segmented-control",
+    "select",
+    "skeleton",
+    "slider",
+    "spinner",
+    "stat",
+    "stepper",
+    "switch",
+    "table",
+    "tabs",
+    "tag-input",
+    "textarea",
+    "time-picker",
+    "timeline",
+    "toast",
+    "toolbar",
+    "tooltip",
+    "tree",
+    "video"
+  ],
+  "shared": [
+    "money",
+    "dates",
+    "text",
+    "urls",
+    "collections",
+    "validation",
+    "ids",
+    "files",
+    "colors",
+    "geometry",
+    "units",
+    "testing"
+  ],
+  "links": [
+    {
+      "via": "action",
+      "name": "bag.add",
+      "from": "listing/details",
+      "to": "purchase/bag"
+    },
+    {
+      "via": "action",
+      "name": "bag.add",
+      "from": "discovery/deals",
+      "to": "purchase/bag"
+    },
+    {
+      "via": "action",
+      "name": "saved.toggle",
+      "from": "listing/details",
+      "to": "discovery/saved"
+    },
+    {
+      "via": "action",
+      "name": "saved.toggle",
+      "from": "search/results",
+      "to": "discovery/saved"
+    },
+    {
+      "via": "action",
+      "name": "compare.add",
+      "from": "listing/details",
+      "to": "discovery/compare"
+    },
+    {
+      "via": "action",
+      "name": "offer.start",
+      "from": "listing/details",
+      "to": "purchase/offers"
+    },
+    {
+      "via": "action",
+      "name": "checkout.start",
+      "from": "purchase/offers",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "action",
+      "name": "message.start",
+      "from": "listing/sellers",
+      "to": "communication/messages"
+    },
+    {
+      "via": "action",
+      "name": "message.start",
+      "from": "orders/history",
+      "to": "communication/messages"
+    },
+    {
+      "via": "action",
+      "name": "message.start",
+      "from": "selling/sales",
+      "to": "communication/messages"
+    },
+    {
+      "via": "action",
+      "name": "report.start",
+      "from": "listing/details",
+      "to": "communication/reports"
+    },
+    {
+      "via": "action",
+      "name": "report.start",
+      "from": "community/forums",
+      "to": "communication/reports"
+    },
+    {
+      "via": "action",
+      "name": "return.start",
+      "from": "communication/assistant",
+      "to": "orders/returns"
+    },
+    {
+      "via": "action",
+      "name": "sign-in.start",
+      "from": "purchase/checkout",
+      "to": "account/access"
+    },
+    {
+      "via": "action",
+      "name": "sign-in.start",
+      "from": "discovery/saved",
+      "to": "account/access"
+    },
+    {
+      "via": "action",
+      "name": "boost.start",
+      "from": "selling/inventory",
+      "to": "advertising/boosts"
+    },
+    {
+      "via": "action",
+      "name": "review.write",
+      "from": "orders/history",
+      "to": "listing/reviews"
+    },
+    {
+      "via": "action",
+      "name": "insurance.quote",
+      "from": "orders/handover",
+      "to": "services/insurance"
+    },
+    {
+      "via": "action",
+      "name": "transport.quote",
+      "from": "purchase/checkout",
+      "to": "services/transport"
+    },
+    {
+      "via": "action",
+      "name": "valuation.start",
+      "from": "selling/editor",
+      "to": "services/valuation"
+    },
+    {
+      "via": "topic",
+      "name": "bag.item-added",
+      "from": "purchase/bag",
+      "to": "discovery/recommendations"
+    },
+    {
+      "via": "topic",
+      "name": "offer.received",
+      "from": "purchase/offers",
+      "to": "selling/offers-received"
+    },
+    {
+      "via": "topic",
+      "name": "offer.accepted",
+      "from": "selling/offers-received",
+      "to": "purchase/offers"
+    },
+    {
+      "via": "topic",
+      "name": "auction.outbid",
+      "from": "purchase/auctions",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "order.placed",
+      "from": "purchase/checkout",
+      "to": "orders/history"
+    },
+    {
+      "via": "topic",
+      "name": "order.placed",
+      "from": "purchase/checkout",
+      "to": "selling/sales"
+    },
+    {
+      "via": "topic",
+      "name": "order.placed",
+      "from": "purchase/checkout",
+      "to": "account/loyalty"
+    },
+    {
+      "via": "topic",
+      "name": "order.shipped",
+      "from": "selling/shipping",
+      "to": "orders/delivery"
+    },
+    {
+      "via": "topic",
+      "name": "order.cancelled",
+      "from": "orders/cancellations",
+      "to": "selling/sales"
+    },
+    {
+      "via": "topic",
+      "name": "return.requested",
+      "from": "orders/returns",
+      "to": "selling/returns-received"
+    },
+    {
+      "via": "topic",
+      "name": "refund.sent",
+      "from": "selling/returns-received",
+      "to": "orders/refunds"
+    },
+    {
+      "via": "topic",
+      "name": "claim.opened",
+      "from": "orders/claims",
+      "to": "operations/disputes"
+    },
+    {
+      "via": "topic",
+      "name": "claim.resolved",
+      "from": "operations/disputes",
+      "to": "orders/claims"
+    },
+    {
+      "via": "topic",
+      "name": "payout.sent",
+      "from": "operations/payment-admin",
+      "to": "earnings/payouts"
+    },
+    {
+      "via": "topic",
+      "name": "listing.published",
+      "from": "selling/editor",
+      "to": "search/saved-searches"
+    },
+    {
+      "via": "topic",
+      "name": "listing.price-dropped",
+      "from": "selling/repricing",
+      "to": "listing/pricing"
+    },
+    {
+      "via": "topic",
+      "name": "listing.reported",
+      "from": "communication/reports",
+      "to": "operations/reported"
+    },
+    {
+      "via": "topic",
+      "name": "listing.blocked",
+      "from": "operations/moderation",
+      "to": "selling/inventory"
+    },
+    {
+      "via": "topic",
+      "name": "case.opened",
+      "from": "communication/cases",
+      "to": "operations/support-desk"
+    },
+    {
+      "via": "topic",
+      "name": "case.answered",
+      "from": "operations/support-desk",
+      "to": "communication/cases"
+    },
+    {
+      "via": "topic",
+      "name": "identity.submitted",
+      "from": "account/verification",
+      "to": "operations/verification-queue"
+    },
+    {
+      "via": "topic",
+      "name": "identity.approved",
+      "from": "operations/verification-queue",
+      "to": "account/verification"
+    },
+    {
+      "via": "topic",
+      "name": "review.posted",
+      "from": "listing/reviews",
+      "to": "selling/reputation"
+    },
+    {
+      "via": "topic",
+      "name": "question.asked",
+      "from": "listing/questions",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "market.published",
+      "from": "studio/publishing",
+      "to": "operations/audit"
+    },
+    {
+      "via": "topic",
+      "name": "market.announcement",
+      "from": "studio/broadcasts",
+      "to": "communication/announcements"
+    },
+    {
+      "via": "topic",
+      "name": "campaign.budget-spent",
+      "from": "advertising/budgets",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "widget",
+      "name": "sponsored listings",
+      "from": "advertising/boosts",
+      "to": "search/results"
+    },
+    {
+      "via": "widget",
+      "name": "display banner",
+      "from": "advertising/display",
+      "to": "discovery/landing"
+    },
+    {
+      "via": "widget",
+      "name": "similar listings",
+      "from": "discovery/recommendations",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "offer button",
+      "from": "purchase/offers",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "buy box",
+      "from": "purchase/bag",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "bid box",
+      "from": "purchase/auctions",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "deposit",
+      "from": "purchase/payments",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "contact seller",
+      "from": "communication/messages",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "monthly cost",
+      "from": "services/finance",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "insurance offer",
+      "from": "services/insurance",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "widget",
+      "name": "transport estimate",
+      "from": "services/transport",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "address picker",
+      "from": "account/addresses",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "widget",
+      "name": "points balance",
+      "from": "account/loyalty",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "widget",
+      "name": "suggested articles",
+      "from": "communication/help",
+      "to": "orders/claims"
+    },
+    {
+      "via": "widget",
+      "name": "next payout",
+      "from": "earnings/payouts",
+      "to": "selling/overview"
+    },
+    {
+      "via": "widget",
+      "name": "fee estimate",
+      "from": "earnings/fees",
+      "to": "selling/editor"
+    },
+    {
+      "via": "widget",
+      "name": "campaign status",
+      "from": "advertising/campaigns",
+      "to": "selling/overview"
+    },
+    {
+      "via": "widget",
+      "name": "valuation teaser",
+      "from": "services/valuation",
+      "to": "selling/editor"
+    },
+    {
+      "via": "widget",
+      "name": "verified badge",
+      "from": "account/verification",
+      "to": "listing/sellers"
+    },
+    {
+      "via": "widget",
+      "name": "story strip",
+      "from": "community/stories",
+      "to": "discovery/landing"
+    },
+    {
+      "via": "widget",
+      "name": "expert answer",
+      "from": "community/experts",
+      "to": "listing/questions"
+    },
+    {
+      "via": "widget",
+      "name": "risk score",
+      "from": "operations/fraud",
+      "to": "operations/order-admin"
+    },
+    {
+      "via": "widget",
+      "name": "metric tile",
+      "from": "analytics/health",
+      "to": "studio/markets"
+    },
+    {
+      "via": "widget",
+      "name": "widget score",
+      "from": "analytics/widget-performance",
+      "to": "studio/layouts"
+    },
+    {
+      "via": "widget",
+      "name": "zero-result rate",
+      "from": "analytics/search-quality",
+      "to": "studio/search-tuning"
+    },
+    {
+      "via": "widget",
+      "name": "complaint rate",
+      "from": "analytics/service-quality",
+      "to": "operations/disputes"
+    },
+    {
+      "via": "widget",
+      "name": "what changed",
+      "from": "insights/summary",
+      "to": "selling/overview"
+    },
+    {
+      "via": "widget",
+      "name": "search position",
+      "from": "insights/visibility",
+      "to": "selling/inventory"
+    },
+    {
+      "via": "widget",
+      "name": "missed searches",
+      "from": "insights/search-terms",
+      "to": "selling/editor"
+    },
+    {
+      "via": "widget",
+      "name": "ad contribution",
+      "from": "insights/ad-impact",
+      "to": "advertising/reports"
+    },
+    {
+      "via": "widget",
+      "name": "search bar",
+      "from": "search/query",
+      "to": "discovery/landing"
+    },
+    {
+      "via": "widget",
+      "name": "new matches",
+      "from": "search/saved-searches",
+      "to": "discovery/landing"
+    },
+    {
+      "via": "action",
+      "name": "boost.start",
+      "from": "insights/visibility",
+      "to": "advertising/boosts"
+    },
+    {
+      "via": "action",
+      "name": "repricing.start",
+      "from": "insights/benchmarks",
+      "to": "selling/repricing"
+    },
+    {
+      "via": "topic",
+      "name": "insight.triggered",
+      "from": "insights/alerts",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "search.new-match",
+      "from": "search/saved-searches",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "wanted.posted",
+      "from": "search/wanted",
+      "to": "selling/overview"
+    }
+  ]
+}
