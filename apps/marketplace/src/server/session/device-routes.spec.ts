@@ -1,0 +1,82 @@
+// @vitest-environment node
+import { createTestServer } from '../testing/create-test-server';
+import { readDevice } from './device';
+
+const DEVICES = '/api/session/devices';
+
+describe('deviceRoutes', () => {
+  it('shows only their own, and which one this is', async () => {
+    const { server, here } = await createTwo();
+    await server.signedIn('ben');
+
+    const devices = (await here.get(DEVICES)).json();
+
+    expect(devices).toHaveLength(2);
+    expect(
+      devices.filter(({ isThisOne }: { isThisOne: boolean }) => isThisOne),
+    ).toHaveLength(1);
+    // With the id of a session, somebody could take it over.
+    expect(JSON.stringify(devices)).not.toContain(here.cookies['session']);
+  });
+
+  it('ends one from somewhere else', async () => {
+    const { here, there } = await createTwo();
+    const other = (await here.get(DEVICES))
+      .json()
+      .find(({ isThisOne }: { isThisOne: boolean }) => !isThisOne);
+
+    await here.delete(`${DEVICES}/${other.id}`);
+
+    expect((await there.get('/api/session')).json()).toBeNull();
+    expect((await here.get('/api/session')).json()).not.toBeNull();
+  });
+
+  it('ends all the others at once', async () => {
+    const { here, there } = await createTwo();
+
+    await here.delete(DEVICES);
+
+    expect((await there.get('/api/session')).json()).toBeNull();
+    expect((await here.get(DEVICES)).json()).toHaveLength(1);
+  });
+
+  it("can't end what belongs to somebody else", async () => {
+    const { server, here } = await createTwo();
+    const ben = await server.signedIn('ben');
+    const [his] = (await ben.get(DEVICES)).json();
+
+    const answer = await here.delete(`${DEVICES}/${his.id}`);
+
+    expect(answer.statusCode).toBe(404);
+    expect((await ben.get('/api/session')).json()).not.toBeNull();
+  });
+
+  async function createTwo() {
+    const server = await createTestServer();
+    const here = await server.signedIn('ada');
+    const there = await server.signedIn('ada');
+    return { server, here, there };
+  }
+});
+
+describe(readDevice, () => {
+  const APPLE = 'AppleWebKit/605.1.15 (KHTML, like Gecko)';
+
+  it.each([
+    [
+      `Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) ${APPLE} Version/19.0 Mobile/15E148 Safari/604.1`,
+      { browser: 'Safari', system: 'iPhone', kind: 'phone' },
+    ],
+    [
+      `Mozilla/5.0 (Windows NT 10.0; Win64; x64) ${APPLE} Chrome/140.0 Safari/537.36 Edg/140.0`,
+      { browser: 'Edge', system: 'Windows', kind: 'computer' },
+    ],
+    [
+      `Mozilla/5.0 (Linux; Android 16; Pixel) ${APPLE} Chrome/140.0 Mobile Safari/537.36`,
+      { browser: 'Chrome', system: 'Android', kind: 'phone' },
+    ],
+    ['curl/8', { browser: '', system: '', kind: 'computer' }],
+  ])('recognizes %s', (userAgent, device) => {
+    expect(readDevice(userAgent)).toEqual(device);
+  });
+});
