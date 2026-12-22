@@ -120,14 +120,23 @@ export function planLibraries() {
           core('motion', 'ui'),
           core('localization', 'ui'),
         ],
-        ['phone', 'desktop', 'skeleton', 'settings'],
+        ['layout', 'skeleton', 'settings'],
       );
     }
   }
   for (const { name } of map.interactions) {
-    add(`interactions/${slug(name)}`, 'core', 'util', [
-      core('interactions', 'util'),
-    ]);
+    add(
+      `interactions/${slug(name)}`,
+      'core',
+      'ui',
+      [
+        core('interactions', 'util'),
+        core('configuration', 'util'),
+        core('motion', 'ui'),
+        core('motion', 'util'),
+      ],
+      ['directive'],
+    );
   }
 
   const entityHas = (name, library) =>

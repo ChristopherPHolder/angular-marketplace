@@ -59,23 +59,23 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        91 |            |
 | [Core](core.md)                                             |                      |      34 |         |         |       111 |         99 |
 | [Fields](components.md#fields)                              |                      |      52 |         |         |        52 |        364 |
-| [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        240 |
+| [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        180 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        81 |        243 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **430** | **496** | **841** | **3,047** | **10,261** |
+| **Total**                                                   |                      | **430** | **496** | **841** | **3,047** | **10,219** |
 
-These libraries import each other 16,187 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 16,241 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
 | `feature`     |       496 | A page, opened by a route                                  |
 | `widget`      |       841 | A self-contained piece that a layout can place on any page |
-| `ui`          |       532 | Presentational components                                  |
+| `ui`          |       550 | Presentational components                                  |
 | `data-access` |       350 | State and API calls                                        |
 | `testing`     |       341 | Fakes and sample data for the tests of other libraries     |
 | `shell`       |       265 | A domain's routes                                          |
-| `util`        |        95 | Types and plain functions                                  |
+| `util`        |        77 | Types and plain functions                                  |
 | `source`      |        91 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        36 | What the app needs from a source, as an interface          |
 
