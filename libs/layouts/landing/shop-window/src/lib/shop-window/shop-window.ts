@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { Reveal } from '@marketplace/core/motion/ui';
-import { DEFAULTS, readOptions } from '../shop-window-options';
+import { SHOP_WINDOW_OPTIONS } from '../shop-window-options';
 
 /**
  * A wide window onto the street, and a counter that reaches into it. On a phone
@@ -20,5 +20,7 @@ import { DEFAULTS, readOptions } from '../shop-window-options';
 })
 export class ShopWindow {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(SHOP_WINDOW_OPTIONS.standard, {
+    transform: SHOP_WINDOW_OPTIONS.read,
+  });
 }
