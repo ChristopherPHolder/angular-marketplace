@@ -53,6 +53,8 @@ export interface EntityRules {
    * `{ review: ['running'] }`. Nobody else begins with one of them either.
    */
   readonly approvals?: Readonly<Record<string, readonly string[]>>;
+  /** Those that are up to the maker after all, by the status it has now. */
+  readonly makerAnswers?: Readonly<Record<string, readonly string[]>>;
 }
 
 const STUDIO = ['studio.content.manage'];
@@ -198,6 +200,8 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     fixedFields: ['listingId', 'askingPrice'],
     sellerFields: ['status', 'counterAmount'],
     sellerStatuses: ['accepted', 'countered', 'declined'],
+    // Whoever gets a counter-offer answers it.
+    makerAnswers: { countered: ['accepted', 'declined'] },
   },
   bid: {
     plural: 'bids',

@@ -95,7 +95,7 @@ export class EntityAccess {
     this.checkApproval(String(item['status']), changes);
     // Nobody gives themselves a role, or lets their own payment through.
     if (this.partFields.some((name) => name in changes)) refuse();
-    const { sellerFields, sellerStatuses = [] } = this.rules;
+    const { sellerFields, sellerStatuses = [], makerAnswers = {} } = this.rules;
     if (!sellerFields || (isMaker && isSeller)) return;
     const isAllowed = Object.keys(changes).every((name) =>
       isSeller
@@ -103,7 +103,10 @@ export class EntityAccess {
         : name === 'status' || !sellerFields.includes(name),
     );
     if (!isAllowed) refuse();
-    if (isMaker && sellerStatuses.includes(String(changes['status']))) {
+    if (isSeller) return;
+    const answers = makerAnswers[String(item['status'])] ?? [];
+    const status = String(changes['status']);
+    if (sellerStatuses.includes(status) && !answers.includes(status)) {
       throw new HttpError(403, 'That is up to the seller');
     }
   }

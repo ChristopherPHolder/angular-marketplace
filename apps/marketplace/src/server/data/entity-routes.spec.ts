@@ -135,6 +135,24 @@ describe('entityRoutes', () => {
     expect(made.json()).not.toHaveProperty('status');
   });
 
+  it('lets a buyer answer the counter-offer they got', async () => {
+    const offer = offerMother.build({
+      id: 'demo:1',
+      status: 'countered',
+      buyerId: 'demo:ada',
+      sellerId: 'demo:kicks',
+    });
+    const server = await setup({ offer: [offer] });
+    const url = `${MARKET}/offers/demo:1`;
+    const ada = await server.signedIn('ada');
+
+    const again = await ada.put(url, { status: 'countered' });
+    const accepted = await ada.put(url, { status: 'accepted' });
+
+    expect(again.statusCode).toBe(403);
+    expect(accepted.json()).toMatchObject({ status: 'accepted' });
+  });
+
   it('keeps a buyer from accepting their own offer, and shows it to both', async () => {
     const offer = offerMother.build({
       id: 'demo:1',
