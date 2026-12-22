@@ -30,4 +30,11 @@ export class BannersStore {
   listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
     return this.listingsLoader.one(id);
   }
+
+  /** These ones, in this order. */
+  chosenListings(
+    ids: () => readonly string[],
+  ): ResourceRef<readonly Listing[] | undefined> {
+    return this.listingsLoader.many(ids);
+  }
 }

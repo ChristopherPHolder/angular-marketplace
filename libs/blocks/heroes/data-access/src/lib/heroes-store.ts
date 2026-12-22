@@ -21,6 +21,13 @@ export class HeroesStore {
     return this.listingsLoader.one(id);
   }
 
+  /** These ones, in this order. */
+  chosenListings(
+    ids: () => readonly string[],
+  ): ResourceRef<readonly Listing[] | undefined> {
+    return this.listingsLoader.many(ids);
+  }
+
   guides(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Guide> | undefined> {
