@@ -2603,6 +2603,881 @@
       "group": "company"
     },
     {
+      "name": "content",
+      "purpose": "Create, translate and publish what people read and see",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": ["content home"],
+          "widgets": ["waiting for me"],
+          "uses": [],
+          "entities": ["article", "task"]
+        },
+        {
+          "name": "articles",
+          "pages": ["articles", "article editor", "compare versions"],
+          "widgets": [],
+          "uses": ["media"],
+          "entities": ["article", "media-asset"]
+        },
+        {
+          "name": "page-builder",
+          "pages": ["content pages", "page builder", "page preview"],
+          "widgets": [],
+          "uses": ["media"],
+          "entities": ["article", "media-asset"]
+        },
+        {
+          "name": "emails",
+          "pages": ["email templates", "email editor", "test an email"],
+          "widgets": [],
+          "uses": ["media"],
+          "entities": ["message-template"]
+        },
+        {
+          "name": "forms",
+          "pages": ["forms", "form builder", "form answers"],
+          "widgets": ["form answers today"],
+          "uses": [],
+          "entities": ["form"]
+        },
+        {
+          "name": "surveys",
+          "pages": ["surveys", "survey builder", "survey results"],
+          "widgets": [],
+          "uses": ["forms"],
+          "entities": ["form"]
+        },
+        {
+          "name": "media",
+          "pages": [
+            "media",
+            "media details",
+            "picture editor",
+            "video trimmer"
+          ],
+          "widgets": ["media picker"],
+          "uses": [],
+          "entities": ["media-asset"]
+        },
+        {
+          "name": "social-posts",
+          "pages": ["social posts", "write a social post"],
+          "widgets": ["next posts"],
+          "uses": ["media"],
+          "entities": ["article", "media-asset"]
+        },
+        {
+          "name": "calendar",
+          "pages": ["content calendar"],
+          "widgets": ["published this week"],
+          "uses": [],
+          "entities": ["article"]
+        },
+        {
+          "name": "approvals",
+          "pages": ["content to approve", "review content"],
+          "widgets": ["content to approve"],
+          "uses": ["articles"],
+          "entities": ["article", "task"]
+        },
+        {
+          "name": "translation-desk",
+          "pages": [
+            "content to translate",
+            "translate side by side",
+            "glossary"
+          ],
+          "widgets": [],
+          "uses": ["articles"],
+          "entities": ["article"]
+        },
+        {
+          "name": "search-engines",
+          "pages": ["search engine check", "page titles", "redirects"],
+          "widgets": ["search engine score"],
+          "uses": ["articles"],
+          "entities": ["article"]
+        },
+        {
+          "name": "content-types",
+          "pages": ["content types", "content type editor"],
+          "widgets": [],
+          "uses": ["forms"],
+          "entities": ["form"]
+        },
+        {
+          "name": "print",
+          "pages": ["print layouts", "print editor"],
+          "widgets": [],
+          "uses": ["media"],
+          "entities": ["document", "media-asset"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "marketing",
+      "purpose": "Win customers and bring them back",
+      "core": [],
+      "domains": [
+        {
+          "name": "plan",
+          "pages": ["marketing calendar", "marketing budget"],
+          "widgets": ["running campaigns"],
+          "uses": [],
+          "entities": ["marketing-campaign"]
+        },
+        {
+          "name": "campaigns",
+          "pages": ["campaigns", "campaign", "campaign planner"],
+          "widgets": ["campaign result"],
+          "uses": [],
+          "entities": ["marketing-campaign", "segment"]
+        },
+        {
+          "name": "landing-pages",
+          "pages": ["landing pages", "landing page", "landing page editor"],
+          "widgets": [],
+          "uses": ["campaigns"],
+          "entities": ["marketing-campaign", "article"]
+        },
+        {
+          "name": "newsletters",
+          "pages": ["newsletters", "newsletter", "write a newsletter"],
+          "widgets": ["newsletter result"],
+          "uses": ["campaigns"],
+          "entities": ["message-template", "segment"]
+        },
+        {
+          "name": "customer-journeys",
+          "pages": ["customer journeys", "journey canvas", "journey result"],
+          "widgets": [],
+          "uses": ["campaigns"],
+          "entities": ["marketing-campaign", "segment"]
+        },
+        {
+          "name": "coupons",
+          "pages": ["coupon codes", "coupon", "create coupons"],
+          "widgets": ["coupons used"],
+          "uses": [],
+          "entities": ["promotion"]
+        },
+        {
+          "name": "contests",
+          "pages": ["contests", "contest", "set up a contest", "take part"],
+          "widgets": ["running contest"],
+          "uses": [],
+          "entities": ["marketing-campaign", "user"],
+          "signedInPages": ["take part"]
+        },
+        {
+          "name": "launches",
+          "pages": ["product launches", "launch room", "plan a launch"],
+          "widgets": ["launch countdown"],
+          "uses": [],
+          "entities": ["marketing-campaign", "item"]
+        },
+        {
+          "name": "partners",
+          "pages": [
+            "partner program",
+            "partners",
+            "partner",
+            "become a partner"
+          ],
+          "widgets": ["partner link"],
+          "uses": [],
+          "entities": ["partner"],
+          "access": "signed-in"
+        },
+        {
+          "name": "creators",
+          "pages": ["creators", "creator", "creator brief"],
+          "widgets": [],
+          "uses": ["partners"],
+          "entities": ["partner", "media-asset"]
+        },
+        {
+          "name": "recommendations",
+          "pages": ["recommendation rules", "recommendation editor"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["listing", "segment"]
+        },
+        {
+          "name": "spin-and-win",
+          "pages": ["games", "game editor"],
+          "widgets": ["wheel of offers", "scratch card", "advent calendar"],
+          "uses": [],
+          "entities": ["promotion"]
+        },
+        {
+          "name": "price-comparison",
+          "pages": ["product feeds", "feed editor", "feed errors"],
+          "widgets": ["feed health"],
+          "uses": [],
+          "entities": ["listing", "source-connection"]
+        },
+        {
+          "name": "brand-kit",
+          "pages": ["brand kit", "brand guidelines"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["media-asset"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "company-site",
+      "purpose": "Tell the world who the company is",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": ["company home"],
+          "widgets": ["company in numbers"],
+          "uses": [],
+          "entities": ["article"]
+        },
+        {
+          "name": "about",
+          "pages": ["about us", "our history", "leadership"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["article"]
+        },
+        {
+          "name": "press",
+          "pages": ["press room", "press release", "press pictures"],
+          "widgets": ["latest press releases"],
+          "uses": [],
+          "entities": ["article", "media-asset"]
+        },
+        {
+          "name": "careers",
+          "pages": ["open jobs", "job", "apply", "life at the company"],
+          "widgets": ["jobs near you"],
+          "uses": [],
+          "entities": ["job"]
+        },
+        {
+          "name": "applications",
+          "pages": ["applicants", "applicant", "hiring board"],
+          "widgets": ["new applicants"],
+          "uses": ["careers"],
+          "entities": ["job", "user"],
+          "access": "permission"
+        },
+        {
+          "name": "investors",
+          "pages": ["investors", "financial reports", "share price"],
+          "widgets": ["share price"],
+          "uses": [],
+          "entities": ["document", "metric"]
+        },
+        {
+          "name": "responsibility",
+          "pages": ["responsibility", "footprint calculator"],
+          "widgets": ["climate progress"],
+          "uses": [],
+          "entities": ["metric", "article"]
+        },
+        {
+          "name": "product-tour",
+          "pages": ["product tour", "features", "feature"],
+          "widgets": ["feature finder"],
+          "uses": [],
+          "entities": ["article"]
+        },
+        {
+          "name": "pricing",
+          "pages": ["pricing", "price calculator"],
+          "widgets": ["plan advice"],
+          "uses": [],
+          "entities": ["price"]
+        },
+        {
+          "name": "customers-stories",
+          "pages": ["customer stories", "customer story"],
+          "widgets": ["story of the week"],
+          "uses": [],
+          "entities": ["article"]
+        },
+        {
+          "name": "partners",
+          "pages": ["find a partner", "partner profile"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["partner"]
+        },
+        {
+          "name": "trust",
+          "pages": ["trust center", "security questions"],
+          "widgets": ["service status now"],
+          "uses": [],
+          "entities": ["document"]
+        },
+        {
+          "name": "locations",
+          "pages": ["offices", "office"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["store"]
+        },
+        {
+          "name": "contact",
+          "pages": ["contact", "talk to sales", "book a demo"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["booking"]
+        }
+      ],
+      "access": "anyone",
+      "group": "everyone"
+    },
+    {
+      "name": "developers",
+      "purpose": "Build on top of the platform",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": ["developer home"],
+          "widgets": ["requests today"],
+          "uses": [],
+          "entities": ["app"]
+        },
+        {
+          "name": "docs",
+          "pages": ["developer guides", "developer guide", "changelog"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["article"],
+          "access": "anyone"
+        },
+        {
+          "name": "api-explorer",
+          "pages": ["api explorer", "endpoint"],
+          "widgets": ["try a request"],
+          "uses": [],
+          "entities": ["app"]
+        },
+        {
+          "name": "api-keys",
+          "pages": ["api keys", "create an api key"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["app"]
+        },
+        {
+          "name": "webhooks",
+          "pages": ["webhooks", "webhook", "add a webhook"],
+          "widgets": ["failed webhooks"],
+          "uses": [],
+          "entities": ["app"]
+        },
+        {
+          "name": "request-log",
+          "pages": ["request log", "request details"],
+          "widgets": ["error rate"],
+          "uses": [],
+          "entities": ["app"]
+        },
+        {
+          "name": "my-apps",
+          "pages": ["my apps", "app details", "submit an app"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["app"]
+        },
+        {
+          "name": "app-store",
+          "pages": ["app store", "app page", "install an app"],
+          "widgets": ["featured apps"],
+          "uses": [],
+          "entities": ["app"]
+        },
+        {
+          "name": "installed-apps",
+          "pages": ["installed apps", "app settings"],
+          "widgets": ["app updates"],
+          "uses": ["app-store"],
+          "entities": ["app"]
+        },
+        {
+          "name": "app-review",
+          "pages": ["apps to review", "app review"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["app"],
+          "access": "permission"
+        },
+        {
+          "name": "sandbox",
+          "pages": ["sandbox", "test data"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["app"]
+        },
+        {
+          "name": "widgets-for-websites",
+          "pages": ["website widgets", "website widget builder"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["app", "listing"]
+        }
+      ],
+      "access": "signed-in",
+      "group": "platform"
+    },
+    {
+      "name": "automation",
+      "purpose": "Let routine work happen by itself",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": ["automation home"],
+          "widgets": ["time saved"],
+          "uses": [],
+          "entities": ["workflow"]
+        },
+        {
+          "name": "workflows",
+          "pages": ["workflows", "workflow editor", "workflow versions"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["workflow"]
+        },
+        {
+          "name": "templates",
+          "pages": ["workflow templates", "workflow template"],
+          "widgets": [],
+          "uses": ["workflows"],
+          "entities": ["workflow"]
+        },
+        {
+          "name": "runs",
+          "pages": ["runs", "run"],
+          "widgets": ["failed runs"],
+          "uses": ["workflows"],
+          "entities": ["workflow-run"]
+        },
+        {
+          "name": "approvals",
+          "pages": ["approval chains", "approval chain editor", "my approvals"],
+          "widgets": ["my approvals"],
+          "uses": ["workflows"],
+          "entities": ["workflow", "task"]
+        },
+        {
+          "name": "schedules",
+          "pages": ["schedules", "schedule editor"],
+          "widgets": ["next runs"],
+          "uses": ["workflows"],
+          "entities": ["workflow"]
+        },
+        {
+          "name": "decision-tables",
+          "pages": ["decision tables", "decision table editor"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["workflow"]
+        },
+        {
+          "name": "connectors",
+          "pages": ["connectors", "connector", "connect an account"],
+          "widgets": ["connector health"],
+          "uses": [],
+          "entities": ["source-connection"]
+        },
+        {
+          "name": "data-flows",
+          "pages": ["data flows", "data flow editor"],
+          "widgets": [],
+          "uses": ["connectors"],
+          "entities": ["workflow", "source-connection"]
+        },
+        {
+          "name": "robots",
+          "pages": [
+            "assistants at work",
+            "assistant setup",
+            "try the assistant"
+          ],
+          "widgets": [],
+          "uses": [],
+          "entities": ["workflow"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "learning",
+      "purpose": "Teach sellers, staff and customers",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": ["learning home"],
+          "widgets": ["continue learning"],
+          "uses": [],
+          "entities": ["course", "course-progress"]
+        },
+        {
+          "name": "catalog",
+          "pages": ["all courses", "course page"],
+          "widgets": ["course tip"],
+          "uses": [],
+          "entities": ["course"]
+        },
+        {
+          "name": "lessons",
+          "pages": ["lesson"],
+          "widgets": [],
+          "uses": ["catalog"],
+          "entities": ["course", "course-progress"]
+        },
+        {
+          "name": "exercises",
+          "pages": ["exercise", "exercise result"],
+          "widgets": ["question of the day"],
+          "uses": ["lessons"],
+          "entities": ["course", "course-progress"]
+        },
+        {
+          "name": "exams",
+          "pages": ["exam", "exam result"],
+          "widgets": [],
+          "uses": ["lessons"],
+          "entities": ["course-progress"]
+        },
+        {
+          "name": "certificates",
+          "pages": ["my certificates", "certificate check"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["course-progress"]
+        },
+        {
+          "name": "paths",
+          "pages": ["learning paths", "learning path"],
+          "widgets": ["path progress"],
+          "uses": ["catalog"],
+          "entities": ["course", "course-progress"]
+        },
+        {
+          "name": "webinars",
+          "pages": ["webinars", "webinar", "webinar room"],
+          "widgets": ["next webinar"],
+          "uses": [],
+          "entities": ["course", "booking"]
+        },
+        {
+          "name": "course-editor",
+          "pages": ["course editor", "lesson editor", "question editor"],
+          "widgets": [],
+          "uses": ["catalog"],
+          "entities": ["course", "media-asset"],
+          "access": "permission"
+        },
+        {
+          "name": "groups",
+          "pages": ["learning groups", "learning group", "assign a course"],
+          "widgets": ["overdue courses"],
+          "uses": [],
+          "entities": ["course-progress", "user"],
+          "access": "permission"
+        }
+      ],
+      "access": "signed-in",
+      "group": "everyone"
+    },
+    {
+      "name": "documents",
+      "purpose": "Write, sign and keep contracts and papers",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": ["documents home"],
+          "widgets": ["papers to sign"],
+          "uses": [],
+          "entities": ["document"]
+        },
+        {
+          "name": "library",
+          "pages": ["documents", "document viewer", "compare documents"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["document"]
+        },
+        {
+          "name": "contracts",
+          "pages": ["contracts", "contract", "contract editor"],
+          "widgets": ["contracts that end soon"],
+          "uses": ["library"],
+          "entities": ["document", "company"]
+        },
+        {
+          "name": "clauses",
+          "pages": ["clauses", "clause editor"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["document"]
+        },
+        {
+          "name": "templates",
+          "pages": [
+            "document templates",
+            "template editor",
+            "fill in a template"
+          ],
+          "widgets": [],
+          "uses": ["clauses"],
+          "entities": ["document"]
+        },
+        {
+          "name": "signing",
+          "pages": ["sign", "signing order", "signing status"],
+          "widgets": ["waiting for signature"],
+          "uses": ["library"],
+          "entities": ["document", "user"]
+        },
+        {
+          "name": "negotiation",
+          "pages": ["negotiation", "suggest a change"],
+          "widgets": [],
+          "uses": ["contracts"],
+          "entities": ["document", "conversation"]
+        },
+        {
+          "name": "data-rooms",
+          "pages": ["data rooms", "data room", "set up a data room"],
+          "widgets": [],
+          "uses": ["library"],
+          "entities": ["document", "user"]
+        },
+        {
+          "name": "scanning",
+          "pages": ["scan papers", "sort papers"],
+          "widgets": [],
+          "uses": ["library"],
+          "entities": ["document"]
+        },
+        {
+          "name": "labels",
+          "pages": ["label layouts", "label designer"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["document"]
+        }
+      ],
+      "access": "signed-in",
+      "group": "company"
+    },
+    {
+      "name": "live",
+      "purpose": "Sell and entertain in live shows",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": ["live now"],
+          "widgets": ["live now"],
+          "uses": [],
+          "entities": ["live-show"]
+        },
+        {
+          "name": "shows",
+          "pages": ["shows", "show"],
+          "widgets": ["next show"],
+          "uses": [],
+          "entities": ["live-show"]
+        },
+        {
+          "name": "room",
+          "pages": ["watch a show"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["live-show", "listing"]
+        },
+        {
+          "name": "replays",
+          "pages": ["replays", "replay"],
+          "widgets": ["best moments"],
+          "uses": [],
+          "entities": ["live-show"]
+        },
+        {
+          "name": "planning",
+          "pages": ["my shows", "plan a show", "show script"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["live-show", "listing"],
+          "access": "permission"
+        },
+        {
+          "name": "control-room",
+          "pages": ["control room", "camera check"],
+          "widgets": [],
+          "uses": ["planning"],
+          "entities": ["live-show", "listing"],
+          "access": "permission"
+        },
+        {
+          "name": "audience",
+          "pages": ["audience questions", "audience vote"],
+          "widgets": ["live vote"],
+          "uses": [],
+          "entities": ["live-show", "question"]
+        },
+        {
+          "name": "moderation",
+          "pages": ["show moderation"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["live-show", "abuse-report"],
+          "access": "permission"
+        },
+        {
+          "name": "results",
+          "pages": ["show results"],
+          "widgets": ["show sales"],
+          "uses": [],
+          "entities": ["live-show", "metric"],
+          "access": "permission"
+        },
+        {
+          "name": "hosts",
+          "pages": ["hosts", "host", "become a host"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["user", "live-show"]
+        }
+      ],
+      "access": "anyone",
+      "group": "everyone"
+    },
+    {
+      "name": "venues",
+      "purpose": "Plan events, sell places and let people in",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": ["events today"],
+          "widgets": ["tickets sold"],
+          "uses": [],
+          "entities": ["venue-event"]
+        },
+        {
+          "name": "events",
+          "pages": ["events", "event page", "plan an event"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["venue-event", "venue"]
+        },
+        {
+          "name": "halls",
+          "pages": ["halls", "hall", "seating plan editor"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["venue"]
+        },
+        {
+          "name": "price-plans",
+          "pages": ["price plans", "price plan editor"],
+          "widgets": ["places left"],
+          "uses": ["halls", "events"],
+          "entities": ["venue-event"]
+        },
+        {
+          "name": "holds",
+          "pages": ["held places", "hold places"],
+          "widgets": [],
+          "uses": ["events"],
+          "entities": ["venue-event"]
+        },
+        {
+          "name": "guest-lists",
+          "pages": ["guest list", "invite guests"],
+          "widgets": [],
+          "uses": ["events"],
+          "entities": ["venue-event", "user"]
+        },
+        {
+          "name": "box-office",
+          "pages": ["box office", "sell at the door"],
+          "widgets": [],
+          "uses": ["events"],
+          "entities": ["ticket", "payment"]
+        },
+        {
+          "name": "entry",
+          "pages": ["ticket check", "entry gates"],
+          "widgets": ["people inside"],
+          "uses": ["events"],
+          "entities": ["ticket"]
+        },
+        {
+          "name": "programs",
+          "pages": ["program", "program editor"],
+          "widgets": ["program today"],
+          "uses": ["events"],
+          "entities": ["venue-event"]
+        },
+        {
+          "name": "speakers",
+          "pages": ["speakers", "speaker", "call for talks"],
+          "widgets": [],
+          "uses": ["events"],
+          "entities": ["user", "venue-event"]
+        },
+        {
+          "name": "crew",
+          "pages": ["crew plan", "crew briefing"],
+          "widgets": [],
+          "uses": ["events"],
+          "entities": ["shift", "task"]
+        },
+        {
+          "name": "exhibitors",
+          "pages": ["exhibitors", "exhibitor", "stand planner"],
+          "widgets": [],
+          "uses": ["halls"],
+          "entities": ["company", "venue-event"]
+        },
+        {
+          "name": "seasons",
+          "pages": [
+            "season tickets",
+            "season ticket",
+            "set up a season ticket"
+          ],
+          "widgets": [],
+          "uses": ["events"],
+          "entities": ["ticket"]
+        },
+        {
+          "name": "resale",
+          "pages": ["tickets for resale", "offer my ticket"],
+          "widgets": [],
+          "uses": ["events"],
+          "entities": ["ticket", "price"],
+          "access": "signed-in"
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
       "name": "studio",
       "purpose": "Configure the markets",
       "core": [],
@@ -2674,13 +3549,6 @@
           "entities": ["market", "category"]
         },
         {
-          "name": "content",
-          "pages": ["guides", "guide editor", "banners"],
-          "widgets": [],
-          "uses": ["media-library"],
-          "entities": ["guide"]
-        },
-        {
           "name": "texts",
           "pages": ["texts", "translations"],
           "widgets": ["missing translations"],
@@ -2688,13 +3556,6 @@
           "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market"]
-        },
-        {
-          "name": "media-library",
-          "pages": ["media", "media details"],
-          "widgets": ["media picker"],
-          "uses": [],
-          "entities": ["media-asset"]
         },
         {
           "name": "broadcasts",
@@ -3372,6 +4233,81 @@
     {
       "name": "bidder",
       "uses": ["user", "auction-sale"],
+      "views": ["row"]
+    },
+    {
+      "name": "article",
+      "uses": ["user", "media-asset"],
+      "views": ["row", "tile"]
+    },
+    {
+      "name": "message-template",
+      "uses": ["media-asset"],
+      "views": ["row"]
+    },
+    {
+      "name": "form",
+      "uses": [],
+      "views": ["row"]
+    },
+    {
+      "name": "marketing-campaign",
+      "uses": ["segment", "media-asset"],
+      "views": ["row"]
+    },
+    {
+      "name": "partner",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "job",
+      "uses": ["address"],
+      "views": ["row"]
+    },
+    {
+      "name": "app",
+      "uses": ["user", "media-asset"],
+      "views": ["row", "tile"]
+    },
+    {
+      "name": "workflow",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "workflow-run",
+      "uses": ["workflow"],
+      "views": ["row"]
+    },
+    {
+      "name": "course",
+      "uses": ["user", "media-asset"],
+      "views": ["row", "tile"]
+    },
+    {
+      "name": "course-progress",
+      "uses": ["course", "user"],
+      "views": ["row"]
+    },
+    {
+      "name": "live-show",
+      "uses": ["user", "media-asset"],
+      "views": ["row", "tile"]
+    },
+    {
+      "name": "venue",
+      "uses": ["address"],
+      "views": ["row"]
+    },
+    {
+      "name": "venue-event",
+      "uses": ["venue", "media-asset"],
+      "views": ["row", "tile"]
+    },
+    {
+      "name": "ticket",
+      "uses": ["venue-event", "user", "price"],
       "views": ["row"]
     }
   ],
@@ -4700,6 +5636,126 @@
       "name": "requisition.start",
       "from": "product/requests",
       "to": "business/requisitions"
+    },
+    {
+      "via": "topic",
+      "name": "article.published",
+      "from": "content/articles",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "content.approved",
+      "from": "content/approvals",
+      "to": "content/articles"
+    },
+    {
+      "via": "topic",
+      "name": "form.answered",
+      "from": "content/forms",
+      "to": "automation/workflows"
+    },
+    {
+      "via": "topic",
+      "name": "campaign.started",
+      "from": "marketing/campaigns",
+      "to": "discovery/deals"
+    },
+    {
+      "via": "topic",
+      "name": "contest.won",
+      "from": "marketing/contests",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "application.received",
+      "from": "company-site/careers",
+      "to": "company-site/applications"
+    },
+    {
+      "via": "topic",
+      "name": "webhook.failed",
+      "from": "developers/webhooks",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "approval.requested",
+      "from": "automation/approvals",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "order.placed",
+      "from": "purchase/checkout",
+      "to": "automation/workflows"
+    },
+    {
+      "via": "topic",
+      "name": "course.finished",
+      "from": "learning/exams",
+      "to": "learning/certificates"
+    },
+    {
+      "via": "topic",
+      "name": "document.signed",
+      "from": "documents/signing",
+      "to": "documents/contracts"
+    },
+    {
+      "via": "topic",
+      "name": "show.started",
+      "from": "live/control-room",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "order.placed",
+      "from": "purchase/checkout",
+      "to": "venues/entry"
+    },
+    {
+      "via": "action",
+      "name": "bag.add",
+      "from": "live/room",
+      "to": "purchase/bag"
+    },
+    {
+      "via": "action",
+      "name": "media.pick",
+      "from": "marketing/campaigns",
+      "to": "content/media"
+    },
+    {
+      "via": "action",
+      "name": "sign.start",
+      "from": "purchase/contracts",
+      "to": "documents/signing"
+    },
+    {
+      "via": "widget",
+      "name": "live now",
+      "from": "live/home",
+      "to": "discovery/landing"
+    },
+    {
+      "via": "widget",
+      "name": "running contest",
+      "from": "marketing/contests",
+      "to": "discovery/landing"
+    },
+    {
+      "via": "widget",
+      "name": "continue learning",
+      "from": "learning/home",
+      "to": "selling/overview"
+    },
+    {
+      "via": "widget",
+      "name": "papers to sign",
+      "from": "documents/home",
+      "to": "account/profile"
     }
   ],
   "toolkit": [
@@ -4787,7 +5843,22 @@
         "entities/auction-sale",
         "entities/consignment",
         "entities/lot",
-        "entities/bidder"
+        "entities/bidder",
+        "entities/article",
+        "entities/message-template",
+        "entities/form",
+        "entities/marketing-campaign",
+        "entities/partner",
+        "entities/job",
+        "entities/app",
+        "entities/workflow",
+        "entities/workflow-run",
+        "entities/course",
+        "entities/course-progress",
+        "entities/live-show",
+        "entities/venue",
+        "entities/venue-event",
+        "entities/ticket"
       ]
     },
     {

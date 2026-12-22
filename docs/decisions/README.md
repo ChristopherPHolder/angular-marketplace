@@ -26,4 +26,4 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [20](0020-fastify.md)                           | Fastify instead of Express                                     | Accepted |
 | [22](0022-by-what-it-does.md)                   | Name product widgets by what they do                           | Accepted |
 | [23](0023-nothing-twice.md)                     | Nothing twice                                                  | Accepted |
-| [25](0025-the-company-behind-the-shop.md)       | The company behind the shop is part of the app                 | Accepted |
+| [25](0025-the-most-complete-platform.md)        | The most complete platform we can build                        | Accepted |

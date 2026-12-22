@@ -182,7 +182,7 @@ product/guidance: step guide = steps, care advice = explainer, rules and conditi
 product/progress: goal progress = goal, stage tracker = progress, lead time = steps
 product/sets: goes well with = collection, substitutes = collection, missing from my set = checklist
 
-studio/media-library: media picker = picker
+content/media: media picker = picker
 studio/broadcasts: broadcast status = progress
 studio/experiments: experiment result = ranking
 studio/search-tuning: ranking preview = ranking
