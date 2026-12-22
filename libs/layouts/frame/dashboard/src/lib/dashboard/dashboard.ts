@@ -3,7 +3,7 @@ import { Component, input } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { SkipLink } from '@marketplace/design-system/link';
-import { DEFAULTS, readOptions } from '../dashboard-options';
+import { DASHBOARD_OPTIONS } from '../dashboard-options';
 
 /**
  * Separate panes that fill the window, and only the page scrolls. On a phone the
@@ -18,5 +18,7 @@ import { DEFAULTS, readOptions } from '../dashboard-options';
 })
 export class Dashboard {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(DASHBOARD_OPTIONS.standard, {
+    transform: DASHBOARD_OPTIONS.read,
+  });
 }
