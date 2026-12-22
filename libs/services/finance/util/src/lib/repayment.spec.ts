@@ -1,4 +1,4 @@
-import { byYear, costOf, repay } from './repayment';
+import { byYear, costOf, effectOfExtra, repay } from './repayment';
 
 const LOAN = { amount: 12_000, months: 12, interest: 6 };
 
@@ -75,5 +75,23 @@ describe(byYear, () => {
       [1, 1200, 600, 12],
       [2, 600, 0, 6],
     ]);
+  });
+});
+
+describe(effectOfExtra, () => {
+  it('says how much sooner it is done, and what that saves', () => {
+    const loan = { amount: 12_000, months: 48, interest: 6 };
+
+    expect(effectOfExtra(loan, { way: 'equal', extra: 100 })).toEqual({
+      monthsLess: 13,
+      saved: 439.65,
+    });
+  });
+
+  it('changes nothing without a little more', () => {
+    expect(effectOfExtra(LOAN, { way: 'falling', extra: 0 })).toEqual({
+      monthsLess: 0,
+      saved: 0,
+    });
   });
 });

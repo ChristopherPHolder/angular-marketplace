@@ -92,6 +92,26 @@ export function byYear(
   });
 }
 
+/** What paying more changes. */
+export interface EffectOfExtra {
+  /** How many months less somebody pays. */
+  readonly monthsLess: number;
+  /** Interest nobody has to pay then. */
+  readonly saved: number;
+}
+
+export function effectOfExtra(
+  loan: Loan,
+  { way, extra }: Required<RepaymentWish>,
+): EffectOfExtra {
+  const usual = repay(loan, { way });
+  const faster = repay(loan, { way, extra });
+  return {
+    monthsLess: usual.length - faster.length,
+    saved: (toCents(costOf(usual).cost) - toCents(costOf(faster).cost)) / 100,
+  };
+}
+
 /**
  * What 1 a month is worth today: money that comes later is worth less. Without
  * interest it is simply all of it.
