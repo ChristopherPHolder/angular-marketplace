@@ -1,0 +1,35 @@
+<span class="mark icon"><ds-icon name="users" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ segment() | segmentTitle }}</a>
+  } @else {
+    <span>{{ segment() | segmentTitle }}</span>
+  }
+  <span class="subtitle">{{ segment().ownerName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Who belongs to it' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="matchOption().tone">{{
+        matchOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'People in it' | text }}</dt>
+    <dd>{{ segment().size | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Updated' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="segment().updatedAt">{{
+        segment().updatedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-segment-label [segment]="segment()" />
+</div>
+<ng-content select="[slot=actions]" />
