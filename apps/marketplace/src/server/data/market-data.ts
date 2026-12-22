@@ -6,7 +6,11 @@ import {
   combine,
 } from '@marketplace/core/sources/data-access';
 import { ErrorReporter } from '@marketplace/core/errors/util';
-import { SourceFacts, SourceRoutes } from '@marketplace/core/sources/util';
+import {
+  SourceFacts,
+  SourceRoutes,
+  chooseSource,
+} from '@marketplace/core/sources/util';
 import { HttpError } from '../http/http-error';
 import { Body } from '../http/schemas';
 import { Item } from './entity-access';
@@ -62,9 +66,20 @@ export class MarketData {
       },
     );
     this.remember(kind, answer);
+    const items = await this.withoutForeign(kind, answer.items, facts);
     return request.sort && this.sourcesOf(kind, facts).length > 1
-      ? sortItems(answer.items, request.sort)
-      : answer.items;
+      ? sortItems(items, request.sort)
+      : items;
+  }
+
+  /**
+   * The entry in the market's catalog that a category is about, such as
+   * `tractor`. That is how a market names it when it takes it from another source.
+   */
+  async catalogNameOf(categoryId: unknown): Promise<string | undefined> {
+    if (typeof categoryId !== 'string') return undefined;
+    const [category] = await this.find('category', [categoryId]);
+    return category && catalogName(category);
   }
 
   /** In the order asked for. What doesn't exist, or nobody answers for, is left out. */
@@ -131,6 +146,31 @@ export class MarketData {
     return [...new Set(first.map(({ use }) => use))];
   }
 
+  /**
+   * A system can know more than it is asked for here. If tractors come from
+   * the dealers, their trailers and other people's tractors stay out.
+   */
+  private async withoutForeign(
+    kind: string,
+    items: readonly Item[],
+    facts: SourceFacts,
+  ): Promise<readonly Item[]> {
+    const routes = this.routes[kind] ?? [];
+    if (facts.category || !routes.some((route) => route.for?.category)) {
+      return items;
+    }
+    const names = new Map(
+      (await this.all('category')).map((one) => [one.id, catalogName(one)]),
+    );
+    return items.filter((item) => {
+      const category = names.get(item['categoryId'] as string);
+      // Nobody can say where it belongs, so it isn't in the wrong place either.
+      if (!category) return true;
+      const source = chooseSource(routes, { ...facts, category });
+      return item.id.startsWith(`${source}:`);
+    });
+  }
+
   private canAnswerFor(kind: string, id: string): boolean {
     const source = id.slice(0, id.indexOf(':'));
     return (this.routes[kind] ?? []).some(({ use }) => use === source);
@@ -169,6 +209,11 @@ export class MarketData {
       .map(([, item]) => item);
     return known.length ? known : undefined;
   }
+}
+
+/** Nothing for a category that mixes several of them. */
+function catalogName({ types }: Item): string | undefined {
+  return Array.isArray(types) && types.length === 1 ? types[0] : undefined;
 }
 
 /** By a field, or by `-field` for the highest first. */
