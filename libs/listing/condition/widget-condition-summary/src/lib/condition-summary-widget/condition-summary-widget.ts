@@ -5,10 +5,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { ConditionStore } from '@marketplace/listing/condition/data-access';
-import { ConditionSummaryBadge } from '../condition-summary-badge/condition-summary-badge';
-import { ConditionSummaryCompact } from '../condition-summary-compact/condition-summary-compact';
 import { ConditionSummaryDial } from '../condition-summary-dial/condition-summary-dial';
-import { ConditionSummaryFull } from '../condition-summary-full/condition-summary-full';
 import {
   ConditionSummaryOptions,
   readConditionSummaryOptions,
@@ -23,10 +20,7 @@ const TONES = ['danger', 'warning', 'success'] as const;
 @Component({
   selector: 'listing-condition-summary-widget',
   imports: [
-    ConditionSummaryBadge,
-    ConditionSummaryCompact,
     ConditionSummaryDial,
-    ConditionSummaryFull,
     ConditionSummarySkeleton,
     ConditionSummarySteps,
     EmptyState,
@@ -54,7 +48,7 @@ export class ConditionSummaryWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(ConditionStore);
   protected readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
+  protected readonly design = this.widget.design ?? 'steps';
   protected readonly options = readConditionSummaryOptions(this.widget.options);
   protected readonly listing = this.store.one(() => this.listingId);
   protected readonly value = computed(() =>

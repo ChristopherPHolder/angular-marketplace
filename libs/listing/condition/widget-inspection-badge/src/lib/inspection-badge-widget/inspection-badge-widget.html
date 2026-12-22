@@ -7,48 +7,26 @@
       [level]="3"
     />
   } @else {
-    @if (design !== 'compact' && design !== 'seal' && design !== 'line') {
-      @if (!label) {
-        <h2>{{ options.title | text }}</h2>
-      }
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
     }
-    @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-inspection-badge-compact [checks]="checks()" />
-        } @placeholder {
-          <listing-inspection-badge-skeleton />
-        }
+    <ul>
+      @for (check of checks(); track check.name) {
+        <li>
+          <ds-icon name="shield" [size]="28" />
+          <div>
+            <strong>{{ check.name }}</strong>
+            <p>{{ check.text }}</p>
+            <small
+              >{{ check.by }} ·
+              <time [attr.datetime]="check.day">{{
+                check.day | date
+              }}</time></small
+            >
+          </div>
+        </li>
       }
-      @case ('seal') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-inspection-badge-seal [checks]="checks()" />
-        } @placeholder {
-          <listing-inspection-badge-skeleton />
-        }
-      }
-      @case ('line') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-inspection-badge-line [checks]="checks()" />
-        } @placeholder {
-          <listing-inspection-badge-skeleton />
-        }
-      }
-      @case ('card') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-inspection-badge-card [checks]="checks()" />
-        } @placeholder {
-          <listing-inspection-badge-skeleton />
-        }
-      }
-      @default {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-inspection-badge-full [checks]="checks()" />
-        } @placeholder {
-          <listing-inspection-badge-skeleton />
-        }
-      }
-    }
+    </ul>
   }
 } @else if (listing.error()) {
   <core-error-message

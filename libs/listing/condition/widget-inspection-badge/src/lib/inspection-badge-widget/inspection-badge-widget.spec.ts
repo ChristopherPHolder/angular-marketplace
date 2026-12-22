@@ -29,6 +29,12 @@ const listing = listingMother.build({
 });
 
 describe(InspectionBadgeWidget, () => {
+  it('names everything that was checked', async () => {
+    mountInspectionBadge();
+
+    expect(await screen.findAllByRole('listitem')).toHaveLength(3);
+  });
+
   it('explains what a promise means', async () => {
     mountInspectionBadge();
 
@@ -78,16 +84,13 @@ describe(InspectionBadgeWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'seal', 'line', 'card'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountInspectionBadge({ design });
+  it('says what matters', async () => {
+    mountInspectionBadge();
 
-      expect(
-        (await screen.findAllByText('Inspected on 42 points')).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText('Inspected on 42 points')).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -114,7 +117,7 @@ describe(InspectionBadgeWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideConditionFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);
