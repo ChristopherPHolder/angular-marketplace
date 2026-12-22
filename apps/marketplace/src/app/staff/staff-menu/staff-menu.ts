@@ -1,40 +1,34 @@
 import { Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router } from '@angular/router';
 import { Navigation } from '@marketplace/core/navigation/data-access';
-import { MenuList } from '@marketplace/core/navigation/ui';
-import { filter, map } from 'rxjs';
+import { AreaMenu, PlaceFinder } from '@marketplace/core/navigation/ui';
+import { StaffPlace } from '../staff-place';
 
-/** The pages of the part somebody works in: a strip on a phone, a column on a large screen. */
+/** The parts of the back office, and a search for people who know where they want to go. */
 @Component({
   selector: 'mkt-staff-menu',
-  imports: [MenuList],
-  template: `<core-menu-list
-    class="mkt-menu"
-    arrange="row"
-    data-when-wide="rail"
-    [items]="items()"
-  />`,
+  imports: [AreaMenu, PlaceFinder],
+  template: `
+    <core-area-menu [areas]="place.areas()" [current]="place.area()?.path" />
+    <core-place-finder [places]="places()" (chosen)="navigation.open($event)" />
+  `,
+  styles: `
+    :host {
+      display: flex;
+      align-items: center;
+      gap: var(--space);
+      min-inline-size: 0;
+    }
+  `,
 })
 export class StaffMenu {
-  private readonly navigation = inject(Navigation);
-  private readonly router = inject(Router);
-  private readonly url = toSignal(
-    this.router.events.pipe(
-      filter((event) => event instanceof NavigationEnd),
-      map(({ urlAfterRedirects }) => urlAfterRedirects),
+  protected readonly navigation = inject(Navigation);
+  protected readonly place = inject(StaffPlace);
+  protected readonly places = computed(() =>
+    this.place.areas().flatMap((area) =>
+      this.place
+        .places()
+        .filter(({ path }) => path.startsWith(`${area.path}/`))
+        .map(({ path, label }) => ({ path, label, area: area.label })),
     ),
-    {
-      initialValue:
-        this.router.currentNavigation()?.finalUrl?.toString() ??
-        this.router.url,
-    },
   );
-
-  protected readonly items = computed(() => {
-    const [, , area] = this.url().split(/[/?#]/);
-    return this.navigation
-      .items()
-      .filter(({ path }) => path.startsWith(`${area}/`));
-  });
 }
