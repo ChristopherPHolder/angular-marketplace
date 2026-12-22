@@ -147,6 +147,8 @@ export const meridianVale: MarketDefinition = {
                 title: 'Time, taken seriously',
                 text: 'Mechanical watches with their papers. A watchmaker opens and checks each one before you see it.',
                 label: 'See the watches',
+                // No film, only the newest watch.
+                video: '',
               }),
             ]),
           ],
