@@ -80,9 +80,9 @@ export function designsOf(area, domain, widget) {
 
 /** What the designs of a family are drawn with. */
 const FAMILY_NEEDS = {
-  stat: ['charts'],
+  stat: ['charts', 'reporting'],
   chart: ['charts'],
-  ranking: ['charts'],
+  ranking: ['charts', 'reporting'],
   match: ['charts'],
   season: ['charts'],
   scale: ['charts'],
@@ -416,7 +416,25 @@ export function planLibraries() {
   }
 
   for (const area of map.areas) {
+    /** Blocks share their parts across the whole area, so only some groups have more. */
+    const isBlocks = area.name === 'blocks';
+    const shared = area.parts ? [`${area.name}/parts/ui`] : [];
+    for (const path of shared) {
+      add(
+        path,
+        'area',
+        'ui',
+        [
+          core('configuration', 'util'),
+          core('localization', 'ui'),
+          core('navigation', 'util'),
+        ],
+        area.parts,
+      );
+    }
     for (const domain of area.domains) {
+      const hasUi = !isBlocks || Boolean(domain.parts);
+      const hasStore = !isBlocks || domain.entities.length > 0 || domain.asks;
       const at = (library) => `${area.name}/${domain.name}/${library}`;
       const entities = (library) =>
         domain.entities
@@ -546,8 +564,9 @@ export function planLibraries() {
           'area',
           'widget',
           [
-            at('ui'),
-            at('data-access'),
+            ...shared,
+            ...(hasUi ? [at('ui')] : []),
+            ...(hasStore ? [at('data-access')] : []),
             ...entities('ui'),
             ...entities('model'),
             core('localization', 'ui'),
@@ -585,9 +604,9 @@ export function planLibraries() {
             ...(area.core.includes('reporting')
               ? [core('reporting', 'util')]
               : []),
-            ...(area.name === 'blocks' ? BLOCKS_NEED : []),
+            ...(isBlocks ? BLOCKS_NEED : []),
             // The ground to draw places on, or how far they are.
-            ...((area.name === 'blocks' &&
+            ...((isBlocks &&
               drawsWith(widget, area, family).includes('maps')) ||
             widget === 'grouped results'
               ? [core('maps', 'data-access')]
@@ -599,35 +618,32 @@ export function planLibraries() {
           [...designs, ...map.designs.extras],
         );
       }
-      add(
-        at('ui'),
-        'area',
-        'ui',
-        [
-          ...entities('ui'),
-          ...entities('model'),
-          core('localization', 'ui'),
-          core('navigation', 'ui'),
-          core('processes', 'ui'),
-          // These show and ask for what a kind of thing has.
-          ...(area.name === 'product'
-            ? ['catalog', 'forms'].flatMap((name) => [
-                core(name, 'ui'),
-                core(name, 'util'),
-              ])
-            : []),
-          // Some blocks have a field to search from, or write a day their own way.
-          ...(area.name === 'blocks'
-            ? [
-                core('configuration', 'util'),
-                core('localization', 'util'),
-                core('navigation', 'util'),
-              ]
-            : []),
-          ...needs('ui', 'util'),
-        ],
-        partsOf(domain),
-      );
+      if (hasUi) {
+        add(
+          at('ui'),
+          'area',
+          'ui',
+          [
+            ...entities('ui'),
+            ...entities('model'),
+            core('localization', 'ui'),
+            core('navigation', 'ui'),
+            core('processes', 'ui'),
+            // These show and ask for what a kind of thing has.
+            ...(area.name === 'product'
+              ? ['catalog', 'forms'].flatMap((name) => [
+                  core(name, 'ui'),
+                  core(name, 'util'),
+                ])
+              : []),
+            // Some blocks write a day their own way.
+            ...(isBlocks ? [core('localization', 'util')] : []),
+            ...needs('ui', 'util'),
+          ],
+          domain.parts ?? partsOf(domain),
+        );
+      }
+      if (!hasStore) continue;
       add(at('data-access'), 'area', 'data-access', [
         ...entities('data-access'),
         ...entities('model'),

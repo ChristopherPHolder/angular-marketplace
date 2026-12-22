@@ -74,23 +74,30 @@ export const stockroom: MarketDefinition = {
             filter: 'list',
             onCard: true,
           }),
-          attribute('per-kilo', 'Price per kilogram', 'unit-price', {
-            unit: 'kg',
+          attribute('per-kilo', 'Price per kilogram', 'price', {
+            settings: { per: ['kg'] },
             onCard: true,
           }),
-          attribute('case-size', 'In one case', 'quantity', {
+          attribute('case-size', 'In one case', 'number', {
+            settings: { format: 'count' },
             filter: 'range',
             onCard: true,
           }),
-          attribute('minimum-order', 'Smallest order', 'quantity', {
+          attribute('minimum-order', 'Smallest order', 'number', {
+            settings: { format: 'count' },
             group: 'Ordering',
           }),
           attribute('lead-time', 'Days until it arrives', 'number', {
             group: 'Ordering',
           }),
           attribute('barcode', 'Barcode', 'barcode', { group: 'Ordering' }),
-          attribute('case-weight', 'Weight of a case', 'weight', {
+          attribute('case-weight', 'Weight of a case', 'measurement', {
             unit: 'kg',
+            settings: {
+              note: 'Takes two people to carry',
+              noteFrom: 25,
+              noteTo: 100,
+            },
             group: 'Ordering',
           }),
           attribute('best-before', 'Best before', 'date', { filter: 'range' }),
@@ -107,7 +114,7 @@ export const stockroom: MarketDefinition = {
             filter: 'yes-no',
             group: 'What is in it',
           }),
-          attribute('volume', 'Volume', 'volume', { unit: 'l' }),
+          attribute('volume', 'Volume', 'measurement', { unit: 'l' }),
           attribute('certificates', 'Certificates', 'certificate', {
             options: ['Food safety', 'Organic farming'],
           }),

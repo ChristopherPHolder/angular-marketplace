@@ -7,6 +7,7 @@ import {
   OPENS,
   OPERATIONS,
   REPORTS,
+  MORE_SPLITS,
   SPLITS,
   TOPICS,
   createVerb,
@@ -187,6 +188,13 @@ const ALLOWED: readonly ${typeName}Status[] = [${allowed.map((one) => `'${one}'`
   ${entity.variable}(id: () => string | undefined): ResourceRef<${entity.typeName} | undefined> {
     return this.${many(entity)}Loader.one(id);
   }`);
+    // A market may choose what a block shows, one by one.
+    if (domain.areaName === 'blocks' && entity.name === 'listing') {
+      methods.push(`/** These ones, in this order. */
+  chosenListings(ids: () => readonly string[]): ResourceRef<readonly Listing[] | undefined> {
+    return this.listingsLoader.many(ids);
+  }`);
+    }
   }
   if (reports) {
     before.push(`/** The numbers this is about, the most telling one first. */
@@ -206,6 +214,13 @@ export const ${constantOf(domain.name)}_METRICS = [
   }`
       : ''
   }`);
+    const more = MORE_SPLITS[domain.path];
+    if (more) {
+      methods.push(`/** ${more.doc} */
+  ${more.call}(range: () => DateRange): ResourceRef<readonly BreakdownPart[] | undefined> {
+    return this.reports.breakdown('${more.metric}', '${more.by}', range);
+  }`);
+    }
   }
   if (asks) {
     before.push(`/** What became of a form somebody sent. */
@@ -428,6 +443,22 @@ function storeSpec(domain, topics) {
     expect(api.reads).toMatchObject([{ path: 'reports/${first[0]}', params: range }]);
   });`);
   }
+  // It only passes on what others have, so what counts is that it asks them.
+  const [first] = tests.length ? [] : domain.entities;
+  if (first) {
+    const { typeName, variable, propertyName, plural } = first;
+    const manyName = pascal(plural);
+    tests.push(`it('lists what is there, and nothing while there is no request', async () => {
+    const { store, ${variable}Fake } = createStore();
+    ${variable}Fake.set${manyName}(${propertyName}Mother.list(3));
+
+    const page = TestBed.runInInjectionContext(() => store.${nameMany(first)}(() => ({ pageSize: 2 })));
+    const nothing = TestBed.runInInjectionContext(() => store.${nameMany(first)}(() => undefined));
+
+    await expect.poll(() => page.value()?.items.length).toBe(2);
+    expect(nothing.value()).toBeUndefined();
+  });`);
+  }
   const usesApi =
     asks || keeps || Boolean(domain.area.core.includes('reporting'));
   return `describe(${storeName}, () => {
@@ -447,7 +478,7 @@ function storeSpec(domain, topics) {
       store: TestBed.inject(${storeName}),
       ${usesApi ? 'api: TestBed.inject(ApiClientFake),' : ''}
       ${fakes
-        .filter((one) => one === main)
+        .filter((one) => one === main || one === first)
         .map(
           ({ typeName, variable }) =>
             `${variable}Fake: TestBed.inject(${typeName}RepositoryFake),`,

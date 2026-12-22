@@ -1,0 +1,30 @@
+<div class="block">
+  @if (squares(); as rows) {
+    <svg
+      role="img"
+      [attr.aria-label]="'Code that leads to the app' | text"
+      [attr.viewBox]="'-2 -2 ' + (rows.length + 4) + ' ' + (rows.length + 4)"
+    >
+      <path [attr.d]="path()" />
+    </svg>
+  }
+  <div class="words">
+    <blocks-block-heading [heading]="options.title" [text]="options.text" />
+    <div class="stores">
+      @if (options.apple; as address) {
+        <a dsButton [coreMarketLink]="address"
+          ><ds-icon name="download" /> {{ 'For iPhone and iPad' | text }}</a
+        >
+      }
+      @if (options.android; as address) {
+        <a dsButton variant="secondary" [coreMarketLink]="address"
+          ><ds-icon name="download" /> {{ 'For Android' | text }}</a
+        >
+      }
+    </div>
+    <p class="how">
+      <ds-icon name="camera" />
+      {{ 'Or point the camera of your phone at the code.' | text }}
+    </p>
+  </div>
+</div>

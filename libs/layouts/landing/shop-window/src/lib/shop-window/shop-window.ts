@@ -5,8 +5,8 @@ import { Reveal } from '@marketplace/core/motion/ui';
 import { SHOP_WINDOW_OPTIONS } from '../shop-window-options';
 
 /**
- * A wide window onto the street, and a counter that reaches into it. On a phone
- * the window stays where it is while the shop slides over it.
+ * A wide window onto the street, and a counter that stands on its sill. The
+ * sill is all the counter covers: nobody knows how tall the window is.
  */
 @Component({
   selector: 'layout-landing-shop-window',

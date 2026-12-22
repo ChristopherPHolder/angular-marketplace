@@ -73,8 +73,4 @@ export const valueAttributes = ({ attribute, example, asks = [] }) =>
 
 /** How a number is written in a template. */
 export const shown = (value, unit) =>
-  unit === 'money'
-    ? `{ amount: ${value}, currency: currency() } | money`
-    : unit
-      ? `'{value} ${unit}' | text: { value: ${value} }`
-      : `${value} | number`;
+  unit ? `${value} | amount: '${unit}'` : `${value} | number`;

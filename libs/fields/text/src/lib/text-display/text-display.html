@@ -1,0 +1,38 @@
+@if (text(); as text) {
+  @switch (format()) {
+    @case ('long') {
+      @for (paragraph of paragraphs(); track $index) {
+        <p>{{ paragraph }}</p>
+      }
+      @if (isLong()) {
+        <button
+          dsButton
+          type="button"
+          variant="ghost"
+          [attr.aria-expanded]="isOpen()"
+          (click)="isOpen.set(!isOpen())"
+        >
+          {{ (isOpen() ? 'Show less' : 'Read more') | text }}
+        </button>
+      }
+    }
+    @case ('code') {
+      <code>{{
+        isOpen() ? text : (text | brief: attribute().settings : 'column')
+      }}</code>
+      <button
+        dsButton
+        type="button"
+        variant="ghost"
+        size="small"
+        [attr.aria-pressed]="isOpen()"
+        (click)="isOpen.set(!isOpen())"
+      >
+        {{ (isOpen() ? 'Hide' : 'Show') | text }}
+      </button>
+    }
+    @default {
+      {{ text | text }}
+    }
+  }
+}

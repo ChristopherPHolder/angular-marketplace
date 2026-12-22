@@ -3,32 +3,17 @@ import { component } from '../code.mjs';
 import { choice } from '../options.mjs';
 import { about } from './about.mjs';
 
-const stage = (more = '') =>
-  `<listing-gallery-stage [picture]="pictures()[index()]" [ratio]="options().ratio" [listingId]="listing().id"${more} (opened)="opened.emit(index())" />`;
-const thumbnails = (along) =>
-  `<listing-gallery-thumbnails along="${along}" [pictures]="pictures()" [(index)]="index" />`;
-const INDEX = '  protected readonly index = signal(0);';
-
 const DESIGNS = {
   'thumbnails beside': {
-    doc: 'The small pictures in a column beside the large one.',
+    doc: 'The small pictures in a column beside the large one, or in a row below it.',
     template: `<div class="gallery">
-  ${thumbnails('column')}
-  ${stage()}
+  <listing-gallery-thumbnails [pictures]="pictures()" [(index)]="index" />
+  <listing-gallery-stage [picture]="pictures()[index()]" [ratio]="options().ratio" [listingId]="listing().id" (opened)="opened.emit(index())" />
 </div>`,
     styles: `.gallery { display: grid; gap: calc(var(--space) * 3); }
 @container (width >= 36rem) { .gallery { grid-template-columns: 5rem minmax(0, 1fr); } }
 @container (width < 36rem) { listing-gallery-stage { order: -1; } }`,
-    members: INDEX,
-  },
-  'thumbnails below': {
-    doc: 'One large picture, with the others in a row below it.',
-    template: `<div class="gallery">
-  ${stage()}
-  ${thumbnails('row')}
-</div>`,
-    styles: `.gallery { display: grid; gap: calc(var(--space) * 3); }`,
-    members: INDEX,
+    members: '  protected readonly index = signal(0);',
   },
   grid: {
     doc: 'The first five pictures at once, and a button for the rest.',
@@ -64,20 +49,6 @@ core-media-image { block-size: 100%; min-block-size: 8rem; transition: scale var
   }
 </ds-swiper>`,
   },
-  zoom: {
-    doc: 'For things people look at closely: a glass follows the pointer over the picture.',
-    template: `<div class="gallery">
-  ${stage(' viewing="magnifier"')}
-  <p>
-    <ds-icon name="zoom-in" />
-    {{ 'Move over the picture to look closer. On a phone, use two fingers.' | text }}
-  </p>
-  ${thumbnails('row')}
-</div>`,
-    styles: `.gallery { display: grid; gap: calc(var(--space) * 3); }
-p { display: flex; align-items: center; gap: calc(var(--space) * 2); margin: 0; color: var(--color-text-muted); font-size: 0.875rem; }`,
-    members: INDEX,
-  },
   'full bleed': {
     doc: 'From one edge of the screen to the other, one picture at a time.',
     template: `<div class="gallery" role="region" tabindex="0" [attr.aria-label]="'Pictures' | text">
@@ -93,37 +64,13 @@ button { position: relative; block-size: min(70svh, 44rem); padding: 0; border: 
 core-media-image { block-size: 100%; }
 .count { position: absolute; inset-block-end: calc(var(--space) * 4); inset-inline-end: calc(var(--space) * 4); padding: calc(var(--space) * 1) calc(var(--space) * 3); border-radius: 99px; background: var(--color-surface); color: var(--color-text); font-variant-numeric: tabular-nums; }`,
   },
-  'video first': {
-    doc: 'Starts with the video, when there is one, and has the pictures below it.',
-    template: `<div class="gallery">
-  @if (listing().videoAddress; as video) {
-    <ds-video [src]="video" [poster]="pictures()[0].src" [label]="listing() | listingTitle" [playLabel]="'Play' | text" />
-  } @else {
-    ${stage()}
-  }
-  <ul>
-    @for (picture of pictures(); track picture.src) {
-      <li>
-        <button type="button" [attr.aria-label]="'Show picture {number} in full screen' | text: { number: $index + 1 }" (click)="opened.emit($index)">
-          <core-media-image ratio="4 / 3" [picture]="picture" [sizes]="{ phone: '33vw', desktop: '14rem' }" />
-        </button>
-      </li>
-    }
-  </ul>
-</div>`,
-    styles: `.gallery { display: grid; gap: calc(var(--space) * 3); }
-ds-video { overflow: hidden; border-radius: var(--radius); }
-ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: calc(var(--space) * 2); margin: 0; padding: 0; list-style: none; }
-button { display: block; inline-size: 100%; overflow: hidden; padding: 0; border: 0; border-radius: var(--radius); background: var(--color-border); cursor: zoom-in; }`,
-    members: INDEX,
-  },
 };
 
 const stagePart = component({
   name: 'GalleryStage',
   doc: 'One large picture. How people look closer is what the market chose.',
   isPrivate: true,
-  template: `<div class="frame" tabindex="0" role="group" [interactionViewing]="viewing()" [interactionSharedPicture]="listingId()" [attr.aria-label]="picture().alt" (opened)="opened.emit()">
+  template: `<div class="frame" tabindex="0" role="group" interactionViewing [interactionSharedPicture]="listingId()" [attr.aria-label]="picture().alt" (opened)="opened.emit()">
   <core-media-image interactionViewedPicture [picture]="picture()" [priority]="true" [ratio]="ratio()" [sizes]="{ phone: '100vw', desktop: '50vw' }" />
   <span [interactionMagnifier]="picture().src"></span>
 </div>
@@ -137,7 +84,6 @@ button { position: absolute; inset-block-end: calc(var(--space) * 3); inset-inli
   readonly ratio = input('4 / 3');
   /** The card somebody came from shows the same picture, which then moves here. */
   readonly listingId = input('');
-  readonly viewing = input<ViewingChoice | ''>('');
   readonly opened = output<void>();`,
 });
 
@@ -158,10 +104,8 @@ const thumbnailsPart = component({
 li { flex: 0 0 4.5rem; }
 button { display: block; inline-size: 100%; overflow: hidden; padding: 0; border: 2px solid transparent; border-radius: var(--radius); background: var(--color-border); cursor: pointer; }
 [aria-current] { border-color: var(--color-primary); }
-@container (width >= 36rem) { :host([data-along='column']) ul { flex-direction: column; max-block-size: 34rem; } }`,
-  host: `{ '[attr.data-along]': 'along()' }`,
+@container (width >= 36rem) { ul { flex-direction: column; max-block-size: 34rem; } }`,
   members: `  readonly pictures = input.required<readonly Picture[]>();
-  readonly along = input<'row' | 'column'>('row');
   readonly index = model(0);`,
 });
 

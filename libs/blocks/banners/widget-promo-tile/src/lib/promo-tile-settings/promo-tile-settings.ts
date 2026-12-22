@@ -9,13 +9,6 @@ import { PromoTileOptions, readPromoTileOptions } from '../promo-tile-options';
 
 const SCHEMA: FormSchema = {
   fields: [
-    {
-      name: 'count',
-      label: 'How many in the stack',
-      type: 'number',
-      min: 2,
-      max: 6,
-    },
     { name: 'label', label: 'Text of the button', type: 'text' },
     { name: 'link', label: 'Where the button leads', type: 'text' },
     {

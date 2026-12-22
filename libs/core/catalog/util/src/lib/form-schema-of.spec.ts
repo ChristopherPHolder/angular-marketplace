@@ -23,6 +23,13 @@ describe(formSchemaOf, () => {
     expect(fieldFor({ type: 'measurement', unit: 'm²' }).unit).toBeUndefined();
   });
 
+  it('asks for paragraphs and percent where the settings say so', () => {
+    expect(fieldFor({ settings: { format: 'long' } }).type).toBe('long-text');
+    expect(
+      fieldFor({ type: 'number', settings: { format: 'percent' } }),
+    ).toMatchObject({ type: 'number', unit: '%' });
+  });
+
   it('accepts "no" as an answer to a required question', () => {
     expect(fieldFor({ type: 'yes-or-no', required: true })).toMatchObject({
       type: 'yes-no',

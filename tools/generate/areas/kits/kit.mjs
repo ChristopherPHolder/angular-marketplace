@@ -18,6 +18,20 @@ const MEASURED = {
   volume: ['l', 'ml'],
   weight: ['g', 'kg', 't'],
 };
+/** Types that have become a setting of another one. */
+const MEANT = {
+  'long-text': { type: 'text', settings: { format: 'long' } },
+  'serial-number': { type: 'text', settings: { format: 'code' } },
+  'price-range': { type: 'price', settings: { range: true } },
+  'unit-price': { type: 'price', settings: { per: ['kg'] } },
+  'recurring-price': { type: 'price', settings: { per: ['month'] } },
+  percentage: { type: 'number', settings: { format: 'percent' } },
+  year: { type: 'number', settings: { format: 'year' } },
+  quantity: { type: 'number', settings: { format: 'count' } },
+  weight: { type: 'measurement' },
+  volume: { type: 'measurement' },
+  distance: { type: 'measurement', settings: { away: true } },
+};
 const typeOf = (short, unit) =>
   (short === 'number' &&
     Object.keys(MEASURED).find((type) => MEASURED[type].includes(unit))) ||
@@ -86,7 +100,7 @@ const FILTERS = {
  * - `*` puts it on cards, where only the most important ones have room.
  * - `choice`, `choices` and `yes` are short for the fields with longer names.
  * - `money` is a price in the currency of the market.
- * - `number km` is a measurement, `number kg` a weight, and `number people` just a number.
+ * - `number km` is a measurement, and `number people` just a number.
  * - A choice lists all it can be. The first one is the example.
  * - `choices` name what one listing may have after a `>`: `Lift; Garden > Lift, Garden; Garden`.
  */
@@ -113,7 +127,7 @@ export function readFacts(text) {
       return {
         name: slug(label),
         label,
-        type,
+        ...(MEANT[type] ?? { type }),
         ...(unit.length && { unit: unit.join(' ') }),
         ...(isChoice && { options: all }),
         example,

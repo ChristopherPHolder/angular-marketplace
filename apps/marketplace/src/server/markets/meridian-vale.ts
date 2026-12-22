@@ -68,8 +68,14 @@ export const meridianVale: MarketDefinition = {
             filter: 'list',
             onCard: true,
           }),
-          attribute('reference', 'Reference', 'serial-number'),
-          attribute('year', 'Year', 'year', { filter: 'range', onCard: true }),
+          attribute('reference', 'Reference', 'text', {
+            settings: { format: 'code' },
+          }),
+          attribute('year', 'Year', 'number', {
+            settings: { format: 'year' },
+            filter: 'range',
+            onCard: true,
+          }),
           attribute('diameter', 'Diameter', 'measurement', {
             unit: 'mm',
             filter: 'range',
@@ -143,6 +149,8 @@ export const meridianVale: MarketDefinition = {
                 title: 'Time, taken seriously',
                 text: 'Mechanical watches with their papers. A watchmaker opens and checks each one before you see it.',
                 label: 'See the watches',
+                // No film, only the newest watch.
+                video: '',
               }),
             ]),
           ],

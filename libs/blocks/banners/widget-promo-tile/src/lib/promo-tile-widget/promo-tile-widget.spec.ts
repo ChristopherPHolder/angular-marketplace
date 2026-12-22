@@ -7,7 +7,6 @@ import {
   BannersSeed,
   provideBannersFakes,
 } from '@marketplace/blocks/banners/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
@@ -25,21 +24,10 @@ describe(PromoTileWidget, () => {
       code: undefined,
       endsAt: '2026-04-20T12:00:00Z',
     });
-    mountPromoTile({ design: 'wide', seed: { promotions: [promotion] } });
+    mountPromoTile({ seed: { promotions: [promotion] } });
 
     expect(await screen.findByText(/Until .*20/)).toBeInstanceOf(HTMLElement);
     expect(screen.queryByRole('button')).toBeNull();
-  });
-
-  it('leaves out what doesn’t run', async () => {
-    const [first, second] = promotionMother.list(2, { status: 'active' });
-    mountPromoTile({
-      design: 'stacked',
-      seed: { promotions: [first, { ...second, status: 'paused' }] },
-    });
-
-    await screen.findByText(first.name);
-    expect(screen.queryByText(second.name)).toBeNull();
   });
 
   it('disappears when there is nothing to show', async () => {
@@ -70,16 +58,13 @@ describe(PromoTileWidget, () => {
       .toBeNull();
   });
 
-  it.each(['square', 'wide', 'tall', 'stacked'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountPromoTile({ design });
+  it('says what matters', async () => {
+    mountPromoTile();
 
-      expect(
-        (await screen.findAllByText(promotionMother.list(1)[0].name)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText(promotionMother.list(1)[0].name)).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -111,8 +96,7 @@ describe(PromoTileWidget, () => {
       providers: [
         provideWidget(placed),
         provideBannersFakes(seed),
-        provideRouter([]),
-        provideApiClientFake(),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(PromotionRepositoryFake);

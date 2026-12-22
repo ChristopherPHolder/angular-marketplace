@@ -5,62 +5,282 @@ import {
   typedInput,
 } from '../surfaces.mjs';
 
-/** A number input that writes decimals the way the market does. */
-const numberInput = (attributes) => `
-<ds-number-input [label]="attribute().label | text" [decreaseLabel]="'Less' | text" [increaseLabel]="'More' | text" [required]="attribute().required ?? false" [decimalSeparator]="separator()" ${attributes} (valueChange)="valueChange.emit($event ?? undefined)">`;
-const separator = `
-  protected readonly separator = computed(() =>
-    this.texts.number(0.5).includes(',') ? ',' : '.',
+const range = rangeFilter({ unit: 'attribute().unit | text', test: [2, 4] });
+const YEAR = { settings: { format: 'year' } };
+const PERCENT = { settings: { format: 'percent' } };
+const COUNT = { settings: { format: 'count' } };
+const yearInput = typedInput({
+  type: 'number',
+  attributes: 'inputmode="numeric" maxlength="4" autocomplete="off"',
+  read: `readAs(text, 'year')`,
+  write: 'String(value)',
+  problem: 'Write a year with four digits',
+  styles: 'input { max-inline-size: 8em; }',
+});
+const formatOption = `
+  protected readonly format = computed(() =>
+    formatOf(this.attribute().settings),
   );`;
 
 const number = {
   type: 'number',
   numeric: true,
   model: `
+/**
+ * What kind of number a market asks for: \`percent\` is 40 for 40%, \`year\` has four
+ * digits and nothing between them, and \`count\` is how many of something there are.
+ */
+export const NUMBER_FORMATS = ['plain', 'percent', 'year', 'count'] as const;
+export type NumberFormat = (typeof NUMBER_FORMATS)[number];
+
+/** @param settings what the market wrote down for the attribute */
+export function formatOf(settings: unknown): NumberFormat {
+  const { format } = partsOf(settings);
+  return NUMBER_FORMATS.find((one) => one === format) ?? 'plain';
+}
+
 /** Some sources send numbers as text. */
 export function readNumber(value: unknown): number | undefined {
   const isWritten =
-    typeof value === 'string' && /^-?\\d+(\\.\\d+)?$/.test(value.trim());
-  const number = isWritten ? Number(value) : value;
+    typeof value === 'string' && /^-?\\d+(\\.\\d+)?\\s*%?$/.test(value.trim());
+  const number = isWritten ? parseFloat(value) : value;
   return typeof number === 'number' && Number.isFinite(number)
     ? number
     : undefined;
 }
+
+/** Nothing when it can't be one: nobody has half a chair, and the year 20 is a typing mistake. */
+export function readAs(
+  value: unknown,
+  format: NumberFormat,
+): number | undefined {
+  const number = readNumber(value);
+  if (number === undefined) return undefined;
+  if (format === 'count') {
+    return Number.isInteger(number) && number >= 0 ? number : undefined;
+  }
+  if (format === 'year') {
+    return Number.isInteger(number) && number >= 1000 && number <= 9999
+      ? number
+      : undefined;
+  }
+  return number;
+}
 `,
   pipes: {
-    numberWithUnit: {
-      doc: 'Such as "1,250 pages". The unit is a word the market wrote.',
-      takes: 'unit?: string',
+    writtenNumber: {
+      doc: 'Such as "1,250 pages", "40%", "2019" or "None". The unit is a word the market wrote.',
+      takes: `{ unit, settings }: Pick<AttributeDefinition, 'unit' | 'settings'>, as?: 'bare'`,
       code: `
-    const number = this.texts.number(value, { maximumFractionDigits: 3 });
-    return unit ? \`\${number}\\u00a0\${this.texts.text(unit)}\` : number;`,
+    const format = formatOf(settings);
+    const number = readAs(value, format);
+    if (number === undefined) return '';
+    if (format === 'year') return String(number);
+    if (format === 'percent') {
+      return this.texts.number(number / 100, {
+        style: 'percent',
+        maximumFractionDigits: 1,
+      });
+    }
+    if (format === 'count' && !number) return this.texts.text('None');
+    const text = this.texts.number(number, { maximumFractionDigits: 3 });
+    return unit && as !== 'bare'
+      ? \`\${text}\\u00a0\${this.texts.text(unit)}\`
+      : text;`,
+    },
+    yearsAgo: {
+      doc: 'How far a year is from this one: "7 years ago", "last year" or "next year".',
+      code: `
+    return new Intl.RelativeTimeFormat(this.texts.language(), {
+      numeric: 'auto',
+    }).format(value - new Date().getUTCFullYear(), 'year');`,
     },
   },
-  display: 'value() | numberWithUnit: attribute().unit',
+  display: {
+    template: `
+{{ value() | writtenNumber: attribute() }}
+@if (year(); as year) {
+  <span class="ago">({{ year | yearsAgo }})</span>
+} @else if (share() !== undefined) {
+  <span class="bar" aria-hidden="true"><span [style.inline-size.%]="share()"></span></span>
+}`,
+    styles: `
+.ago { color: var(--color-text-muted); }
+.bar { display: block; max-inline-size: 240px; block-size: 6px; margin-block-start: var(--space); border-radius: 3px; background: var(--color-border); overflow: hidden; }
+.bar span { display: block; block-size: 100%; background: var(--color-primary); }`,
+    members: `
+  private readonly format = computed(() =>
+    formatOf(this.attribute().settings),
+  );
+  protected readonly year = computed(() =>
+    this.format() === 'year' ? readAs(this.value(), 'year') : undefined,
+  );
+  /** Growth can be more than 100% or less than nothing. A bar can't. */
+  protected readonly share = computed(() => {
+    const share = this.value();
+    return this.format() === 'percent' &&
+      share !== undefined &&
+      share >= 0 &&
+      share <= 100
+      ? share
+      : undefined;
+  });`,
+  },
   cardLabel: {
     doc: 'A bare number says little on a card, so its name goes along.',
     template: `
-@if (value() !== undefined && !attribute().unit) {
-  <!-- The card reads the name out already. -->
-  <span aria-hidden="true">{{ attribute().label | text }}</span>
-}
-{{ value() | numberWithUnit: attribute().unit }}`,
+@if (value() | writtenNumber: attribute(); as number) {
+  @if (format() === 'plain' && !attribute().unit) {
+    <!-- The card reads the name out already. -->
+    <span aria-hidden="true">{{ attribute().label | text }}</span>
+  }
+  @if (format() === 'count') {
+    {{ value() | writtenNumber: attribute() : 'bare' }}@if (value()) {&nbsp;×}
+  } @else {
+    {{ number }}
+  }
+}`,
+    members: formatOption,
   },
-  filter: rangeFilter({ unit: 'attribute().unit | text', test: [2, 4] }),
+  filter: {
+    reads: 'range',
+    template: `
+@switch (format()) {
+  @case ('percent') {
+    <ds-slider showValue [label]="attribute().label | text" [min]="0" [max]="100" [step]="5" [format]="write" [value]="least() ?? 0" (committed)="choose($event)" />
+  }
+  @case ('count') {
+    <span class="unit" aria-hidden="true">{{ 'At least' | text }}</span>
+    <ds-number-input [label]="'At least' | text" [decreaseLabel]="'Fewer' | text" [increaseLabel]="'More' | text" [min]="0" [value]="least()" (valueChange)="choose($event)">
+      <span slot="end">{{ attribute().unit | text }}</span>
+    </ds-number-input>
+  }
+  @case ('year') {
+    <label>
+      {{ 'From' | text }}
+      <input dsInput inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1990" value="{{ value().min }}" (valueChange)="limitYear('min', $event)" />
+    </label>
+    <label>
+      {{ 'To' | text }}
+      <input dsInput inputmode="numeric" maxlength="4" autocomplete="off" placeholder="{{ thisYear }}" value="{{ value().max }}" (valueChange)="limitYear('max', $event)" />
+    </label>
+  }
+  @default {
+    ${range.template.trim()}
+  }
+}`,
+    styles: `${range.styles}
+ds-slider { flex: 1; }`,
+    members: `${formatOption}
+  protected readonly thisYear = new Date().getUTCFullYear();
+  protected readonly least = computed(() => this.value().min ?? null);
+  protected readonly write = (least: number): string =>
+    least
+      ? this.texts.text('At least {share}', {
+          share: this.texts.number(least / 100, { style: 'percent' }),
+        })
+      : this.texts.text('Any');
+${range.members}
+
+  /** The least it has to be. */
+  protected choose(least: number | null): void {
+    this.valueChange.emit(least ? { min: least } : undefined);
+  }
+
+  /** Waits for the fourth digit: nobody means the year 20. */
+  protected limitYear(end: keyof RangeFilter, text: string): void {
+    if (!text || readAs(text, 'year')) this.limit(end, text);
+  }`,
+    tests: [
+      ...range.tests,
+      [
+        'filters by the least share it has to be',
+        `
+  const changed = edit($Filter, undefined, ${JSON.stringify(PERCENT)});
+  const slider = await screen.findByRole('slider', { name: 'Number' });
+  expect(slider.getAttribute('aria-valuetext')).toBe('Any');
+
+  fireEvent.input(slider, { target: { value: '40' } });
+  fireEvent.change(slider);
+  expect(changed).toHaveBeenLastCalledWith({ min: 40 });
+  await expect
+    .poll(() => slider.getAttribute('aria-valuetext'))
+    .toBe('At least 40%');
+
+  fireEvent.input(slider, { target: { value: '0' } });
+  fireEvent.change(slider);
+  expect(changed).toHaveBeenLastCalledWith(undefined);`,
+      ],
+      [
+        'filters by how many somebody needs',
+        `
+  const changed = edit($Filter, { min: 11 }, ${JSON.stringify(COUNT)});
+
+  await userEvent.click(await screen.findByRole('button', { name: 'More' }));
+  expect(changed).toHaveBeenLastCalledWith({ min: 12 });
+
+  await userEvent.clear(screen.getByRole('spinbutton'));
+  expect(changed).toHaveBeenLastCalledWith(undefined);`,
+      ],
+      [
+        'filters by years once they are complete',
+        `
+  const changed = edit($Filter, undefined, ${JSON.stringify(YEAR)});
+  const from = await screen.findByLabelText('From');
+
+  await userEvent.type(from, '201');
+  expect(changed).not.toHaveBeenCalled();
+  await userEvent.type(from, '5');
+  expect(changed).toHaveBeenLastCalledWith({ min: 2015 });
+
+  await userEvent.clear(from);
+  expect(changed).toHaveBeenLastCalledWith(undefined);`,
+      ],
+    ],
+  },
   formInput: {
-    template: `${numberInput('[value]="value() ?? null"')}
-  <span slot="end">{{ attribute().unit | text }}</span>
-</ds-number-input>`,
-    members: separator,
+    template: `
+@if (format() === 'year') {
+  ${yearInput.template.trim()}
+} @else {
+<ds-number-input [label]="attribute().label | text" [decreaseLabel]="'Less' | text" [increaseLabel]="'More' | text" [min]="format() === 'count' ? 0 : undefined" [required]="attribute().required ?? false" [decimalSeparator]="separator()" [value]="value() ?? null" (valueChange)="change($event)">
+  <span slot="end">{{ format() === 'percent' ? '%' : (attribute().unit | text) }}</span>
+</ds-number-input>
+}`,
+    styles: yearInput.styles,
+    members: `${formatOption}
+  protected readonly separator = computed(() =>
+    this.texts.number(0.5).includes(',') ? ',' : '.',
+  );
+${yearInput.members}
+
+  /** Half a piece is a typing mistake that isn't finished yet. */
+  protected change(number: number | null): void {
+    this.valueChange.emit(readAs(number, this.format()));
+  }`,
   },
-  comparisonCell: 'value() | numberWithUnit: attribute().unit',
-  tableCell: 'value() | numberWithUnit',
+  comparisonCell: 'value() | writtenNumber: attribute()',
+  tableCell: "value() | writtenNumber: attribute() : 'bare'",
   settings: settings({
     filter: 'range',
     template: `
-<ds-form-field [label]="'Unit' | text" [help]="'Written after the number, such as pages' | text">
-  <input dsInput autocomplete="off" [value]="settings().unit ?? ''" (valueChange)="change({ unit: $event.trim() || undefined })" />
-</ds-form-field>`,
+<ds-form-field [label]="'What kind of number' | text">
+  <select dsSelect [options]="formats()" [value]="format()" (valueChange)="setOwn({ format: $event === 'plain' ? undefined : $event })"></select>
+</ds-form-field>
+@if (format() === 'plain' || format() === 'count') {
+  <ds-form-field [label]="'Unit' | text" [help]="'Written after the number, such as pages' | text">
+    <input dsInput autocomplete="off" [value]="settings().unit ?? ''" (valueChange)="change({ unit: $event.trim() || undefined })" />
+  </ds-form-field>
+}`,
+    members: `
+  protected readonly format = computed(() => formatOf(this.settings().settings));
+  protected readonly formats = computed<readonly SelectOption[]>(() => [
+    { value: 'plain', label: this.texts.text('Any number') },
+    { value: 'count', label: this.texts.text('How many there are') },
+    { value: 'percent', label: this.texts.text('Percent') },
+    { value: 'year', label: this.texts.text('A year') },
+  ]);
+`,
     tests: [
       [
         'lets the market name what is counted',
@@ -76,19 +296,44 @@ export function readNumber(value: unknown): number | undefined {
     filter: 'range',
   });`,
       ],
+      [
+        'lets the market say what kind of number it is',
+        `
+  const changed = edit($Settings);
+
+  await userEvent.selectOptions(await screen.findByLabelText('What kind of number'), 'year');
+
+  expect(changed).toHaveBeenLastCalledWith({ ...attribute, ...${JSON.stringify(YEAR)} });
+  await expect.poll(() => screen.queryByLabelText('Unit')).toBeNull();`,
+      ],
     ],
   }),
+  now: '2026-06-15T12:00:00Z',
   shows: [
     [1250, '1,250'],
     [0, '0'],
     ['12.5', '12.5'],
     [320, '320 pages', { unit: 'pages' }],
+    [40, '40%', PERCENT],
+    ['80 %', '80%', PERCENT],
+    [-3, '-3%', PERCENT],
+    [2019, '2019 (7 years ago)', YEAR],
+    ['1984', '1984 (42 years ago)', YEAR],
+    [2027, '2027 (next year)', YEAR],
+    [1200, '1,200 pieces', { unit: 'pieces', ...COUNT }],
+    [0, 'None', { unit: 'pieces', ...COUNT }],
   ],
   hides: ['many', '12 or so', null, '=NaN', { value: 3 }],
   short: [
     ['CardLabel', 3, 'Number 3'],
+    ['CardLabel', 40, '40%', PERCENT],
+    ['CardLabel', 2019, '2019', YEAR],
+    ['CardLabel', 6, '6 ×', COUNT],
     ['TableCell', 1250.5, '1,250.5'],
+    ['TableCell', 1984, '1984', YEAR],
+    ['TableCell', 99.94, '99.9%', PERCENT],
     ['ComparisonCell', 1250.5, '1,250.5'],
+    ['ComparisonCell', 0, 'None', COUNT],
   ],
   tests: [
     [
@@ -117,227 +362,20 @@ export function readNumber(value: unknown): number | undefined {
 
   expect(changed).toHaveBeenLastCalledWith(undefined);`,
     ],
-  ],
-};
-
-const percentage = {
-  type: 'number',
-  numeric: true,
-  model: `
-/** In percent: 40 is 40%, not 0.4. */
-export function readPercentage(value: unknown): number | undefined {
-  const number =
-    typeof value === 'string' && /^-?\\d+(\\.\\d+)?\\s*%?$/.test(value.trim())
-      ? parseFloat(value)
-      : value;
-  return typeof number === 'number' && Number.isFinite(number)
-    ? number
-    : undefined;
-}
-`,
-  pipes: {
-    percentage: {
-      code: `
-    return this.texts.number(value / 100, {
-      style: 'percent',
-      maximumFractionDigits: 1,
-    });`,
-    },
-  },
-  display: {
-    template: `
-{{ value() | percentage }}
-@if (share() !== undefined) {
-  <span class="bar" aria-hidden="true"><span [style.inline-size.%]="share()"></span></span>
-}`,
-    styles: `
-.bar { display: block; max-inline-size: 240px; block-size: 6px; margin-block-start: var(--space); border-radius: 3px; background: var(--color-border); overflow: hidden; }
-.bar span { display: block; block-size: 100%; background: var(--color-primary); }`,
-    members: `
-  /** Growth can be more than 100% or less than nothing. A bar can't. */
-  protected readonly share = computed(() => {
-    const share = this.value();
-    return share !== undefined && share >= 0 && share <= 100
-      ? share
-      : undefined;
-  });`,
-  },
-  cardLabel: 'value() | percentage',
-  filter: {
-    reads: 'range',
-    template: `
-<ds-slider showValue [label]="attribute().label | text" [min]="0" [max]="100" [step]="5" [format]="write" [value]="least()" (committed)="choose($event)" />`,
-    styles: `
-:host { display: block; }`,
-    members: `
-  protected readonly least = computed(() => this.value().min ?? 0);
-  protected readonly write = (least: number): string =>
-    least
-      ? this.texts.text('At least {share}', {
-          share: this.texts.number(least / 100, { style: 'percent' }),
-        })
-      : this.texts.text('Any');
-
-  protected choose(least: number): void {
-    this.valueChange.emit(least ? { min: least } : undefined);
-  }`,
-    tests: [
-      [
-        'filters by the least it has to be',
-        `
-  const changed = edit($Filter);
-  const slider = await screen.findByRole('slider', { name: 'Percentage' });
-  expect(slider.getAttribute('aria-valuetext')).toBe('Any');
-
-  fireEvent.input(slider, { target: { value: '40' } });
-  fireEvent.change(slider);
-  expect(changed).toHaveBeenLastCalledWith({ min: 40 });
-  await expect
-    .poll(() => slider.getAttribute('aria-valuetext'))
-    .toBe('At least 40%');
-
-  fireEvent.input(slider, { target: { value: '0' } });
-  fireEvent.change(slider);
-  expect(changed).toHaveBeenLastCalledWith(undefined);`,
-      ],
-    ],
-  },
-  formInput: {
-    template: `${numberInput('[value]="value() ?? null"')}
-  <span slot="end">%</span>
-</ds-number-input>`,
-    members: separator,
-  },
-  comparisonCell: 'value() | percentage',
-  tableCell: 'value() | percentage',
-  settings: settings({ filter: 'range' }),
-  shows: [
-    [40, '40%'],
-    [12.5, '12.5%'],
-    ['80 %', '80%'],
-    [0, '0%'],
-    [-3, '-3%'],
-  ],
-  hides: ['half', null, [40], '=Infinity'],
-  short: [
-    ['CardLabel', 40, '40%'],
-    ['TableCell', 99.94, '99.9%'],
-    ['ComparisonCell', 40, '40%'],
-  ],
-  tests: [
     [
       'takes percent, not a fraction',
       `
-  const changed = edit($FormInput);
+  const changed = edit($FormInput, undefined, ${JSON.stringify(PERCENT)});
 
   await userEvent.type(await screen.findByRole('spinbutton'), '12.5');
 
-  expect(changed).toHaveBeenLastCalledWith(12.5);`,
+  expect(changed).toHaveBeenLastCalledWith(12.5);
+  screen.getByText('%');`,
     ],
-  ],
-};
-
-const quantity = {
-  type: 'number',
-  numeric: true,
-  model: `
-/** Nobody has half a chair or minus two of them. */
-export function readQuantity(value: unknown): number | undefined {
-  return typeof value === 'number' && Number.isInteger(value) && value >= 0
-    ? value
-    : undefined;
-}
-`,
-  pipes: {
-    quantity: {
-      doc: 'Such as "12 pieces". The unit is what is counted.',
-      takes: 'unit?: string',
-      code: `
-    if (value === 0) return this.texts.text('None');
-    const number = this.texts.number(value);
-    return unit ? \`\${number}\\u00a0\${this.texts.text(unit)}\` : number;`,
-    },
-  },
-  display: 'value() | quantity: attribute().unit',
-  cardLabel: {
-    template: `{{ value() | quantity }}@if (value()) {&nbsp;×}`,
-  },
-  filter: {
-    reads: 'range',
-    template: `
-<span aria-hidden="true">{{ 'At least' | text }}</span>
-<ds-number-input [label]="'At least' | text" [decreaseLabel]="'Fewer' | text" [increaseLabel]="'More' | text" [min]="0" [value]="least()" (valueChange)="choose($event)">
-  <span slot="end">{{ attribute().unit | text }}</span>
-</ds-number-input>`,
-    styles: `
-:host { display: flex; align-items: center; gap: calc(var(--space) * 3); }`,
-    members: `
-  protected readonly least = computed(() => this.value().min ?? null);
-
-  protected choose(least: number | null): void {
-    this.valueChange.emit(least ? { min: least } : undefined);
-  }`,
-    tests: [
-      [
-        'filters by how many somebody needs',
-        `
-  const changed = edit($Filter, { min: 11 });
-
-  await userEvent.click(await screen.findByRole('button', { name: 'More' }));
-  expect(changed).toHaveBeenLastCalledWith({ min: 12 });
-
-  await userEvent.clear(screen.getByRole('spinbutton'));
-  expect(changed).toHaveBeenLastCalledWith(undefined);`,
-      ],
-    ],
-  },
-  formInput: {
-    template: `
-<ds-number-input [label]="attribute().label | text" [decreaseLabel]="'One less' | text" [increaseLabel]="'One more' | text" [min]="0" [required]="attribute().required ?? false" [value]="value() ?? null" (valueChange)="count($event)">
-  <span slot="end">{{ attribute().unit | text }}</span>
-</ds-number-input>`,
-    members: `
-  /** Half a piece is a typing mistake that isn't finished yet. */
-  protected count(quantity: number | null): void {
-    this.valueChange.emit(readQuantity(quantity));
-  }`,
-  },
-  comparisonCell: 'value() | quantity: attribute().unit',
-  tableCell: 'value() | number',
-  settings: settings({
-    filter: 'range',
-    template: `
-<ds-form-field [label]="'What is counted' | text" [help]="'Such as pieces or pairs' | text">
-  <input dsInput autocomplete="off" [value]="settings().unit ?? ''" (valueChange)="change({ unit: $event.trim() || undefined })" />
-</ds-form-field>`,
-    tests: [
-      [
-        'lets the market say what is counted',
-        `
-  const changed = edit($Settings);
-
-  await userEvent.type(await screen.findByLabelText('What is counted'), 'pairs');
-
-  expect(changed).toHaveBeenLastCalledWith({ ...attribute, unit: 'pairs' });`,
-      ],
-    ],
-  }),
-  shows: [
-    [12, '12'],
-    [1200, '1,200 pieces', { unit: 'pieces' }],
-    [0, 'None', { unit: 'pieces' }],
-  ],
-  hides: [2.5, -1, '12', null],
-  short: [
-    ['CardLabel', 6, '6 ×'],
-    ['TableCell', 1200, '1,200'],
-    ['ComparisonCell', 0, 'None'],
-  ],
-  tests: [
     [
       'counts with the arrow keys and never goes below nothing',
       `
-  const changed = edit($FormInput, 1);
+  const changed = edit($FormInput, 1, ${JSON.stringify(COUNT)});
   const field = await screen.findByRole('spinbutton');
 
   await userEvent.type(field, '{ArrowUp}');
@@ -345,6 +383,45 @@ export function readQuantity(value: unknown): number | undefined {
 
   await userEvent.type(field, '{ArrowDown}{ArrowDown}{ArrowDown}');
   expect(changed).toHaveBeenLastCalledWith(0);`,
+    ],
+    [
+      'shows neither half a piece nor a year of two digits',
+      `
+  const pieces = show($Display, 2, ${JSON.stringify(COUNT)});
+  const year = show($Display, 2019, ${JSON.stringify(YEAR)});
+  await expect.poll(pieces.read).toBe('2');
+
+  pieces.value.set(2.5);
+  year.value.set(19);
+
+  await expect.poll(pieces.read).toBe('');
+  await expect.poll(year.read).toBe('');`,
+    ],
+    [
+      'counts years in the language of the market',
+      `
+  useMarket({ language: 'de' });
+  const { read, value } = show($Display, 2019, ${JSON.stringify(YEAR)});
+  await expect.poll(read).toBe('2019 (vor 7 Jahren)');
+
+  value.set(2026);
+
+  await expect.poll(read).toBe('2026 (dieses Jahr)');`,
+    ],
+    [
+      'points out a year that is not finished, but only after leaving the field',
+      `
+  const changed = edit($FormInput, undefined, ${JSON.stringify(YEAR)});
+  const field = await screen.findByLabelText('Number');
+
+  await userEvent.type(field, '198');
+  expect(screen.queryByRole('alert')).toBeNull();
+  await userEvent.tab();
+  await screen.findByRole('alert');
+
+  await userEvent.type(field, '4');
+  expect(changed).toHaveBeenLastCalledWith(1984);
+  await expect.poll(() => screen.queryByRole('alert')).toBeNull();`,
     ],
   ],
 };
@@ -518,136 +595,4 @@ ds-icon { color: var(--color-warning); }`,
   ],
 };
 
-const year = {
-  type: 'number',
-  numeric: true,
-  model: `
-/** Four digits. A year has no thousands separator, so it isn't written as a number. */
-export function readYear(value: unknown): number | undefined {
-  const year =
-    typeof value === 'string' && /^\\d{4}$/.test(value.trim())
-      ? Number(value)
-      : value;
-  return typeof year === 'number' &&
-    Number.isInteger(year) &&
-    year >= 1000 &&
-    year <= 9999
-    ? year
-    : undefined;
-}
-`,
-  pipes: {
-    yearsAgo: {
-      doc: 'How far a year is from this one: "7 years ago", "last year" or "next year".',
-      code: `
-    return new Intl.RelativeTimeFormat(this.texts.language(), {
-      numeric: 'auto',
-    }).format(value - new Date().getUTCFullYear(), 'year');`,
-    },
-  },
-  display: {
-    template: `
-@if (value(); as year) {
-  {{ year }} <span class="ago">({{ year | yearsAgo }})</span>
-}`,
-    styles: `
-.ago { color: var(--color-text-muted); }`,
-  },
-  cardLabel: 'value()',
-  filter: {
-    reads: 'range',
-    template: `
-<label>
-  {{ 'From' | text }}
-  <input dsInput inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1990" value="{{ value().min }}" (valueChange)="limit('min', $event)" />
-</label>
-<label>
-  {{ 'To' | text }}
-  <input dsInput inputmode="numeric" maxlength="4" autocomplete="off" placeholder="{{ thisYear }}" value="{{ value().max }}" (valueChange)="limit('max', $event)" />
-</label>`,
-    styles: `
-:host { display: flex; gap: calc(var(--space) * 2); }
-label { flex: 1; min-inline-size: 0; color: var(--color-text-muted); font-size: 0.875em; }
-`,
-    members: `
-  protected readonly thisYear = new Date().getUTCFullYear();
-
-  /** Waits for the fourth digit: nobody means the year 20. */
-  protected limit(end: keyof RangeFilter, text: string): void {
-    const limit = readYear(text);
-    if (text && !limit) return;
-    const range = { ...this.value(), [end]: limit };
-    const isSet = range.min !== undefined || range.max !== undefined;
-    this.valueChange.emit(isSet ? range : undefined);
-  }`,
-    tests: [
-      [
-        'filters once a year is complete',
-        `
-  const changed = edit($Filter);
-  const from = await screen.findByLabelText('From');
-
-  await userEvent.type(from, '201');
-  expect(changed).not.toHaveBeenCalled();
-  await userEvent.type(from, '5');
-  expect(changed).toHaveBeenLastCalledWith({ min: 2015 });
-
-  await userEvent.clear(from);
-  expect(changed).toHaveBeenLastCalledWith(undefined);`,
-      ],
-    ],
-  },
-  formInput: typedInput({
-    type: 'number',
-    attributes: 'inputmode="numeric" maxlength="4" autocomplete="off"',
-    read: 'readYear(text)',
-    write: 'String(value)',
-    problem: 'Write a year with four digits',
-    styles: 'input { max-inline-size: 8em; }',
-  }),
-  comparisonCell: 'value()',
-  tableCell: 'value()',
-  settings: settings({ filter: 'range' }),
-  hides: ['soon', 19, 20190, 2019.5, null],
-  shows: [
-    [2019, '2019 (7 years ago)'],
-    ['1984', '1984 (42 years ago)'],
-    [2027, '2027 (next year)'],
-  ],
-  short: [
-    ['CardLabel', 2019, '2019'],
-    ['TableCell', 1984, '1984'],
-    ['ComparisonCell', 2019, '2019'],
-  ],
-  now: '2026-06-15T12:00:00Z',
-  tests: [
-    [
-      'counts years in the language of the market',
-      `
-  useMarket({ language: 'de' });
-  const { read, value } = show($Display, 2019);
-  await expect.poll(read).toBe('2019 (vor 7 Jahren)');
-
-  value.set(2026);
-
-  await expect.poll(read).toBe('2026 (dieses Jahr)');`,
-    ],
-    [
-      'points out a year that is not finished, but only after leaving the field',
-      `
-  const changed = edit($FormInput);
-  const field = await screen.findByLabelText('Year');
-
-  await userEvent.type(field, '198');
-  expect(screen.queryByRole('alert')).toBeNull();
-  await userEvent.tab();
-  await screen.findByRole('alert');
-
-  await userEvent.type(field, '4');
-  expect(changed).toHaveBeenLastCalledWith(1984);
-  await expect.poll(() => screen.queryByRole('alert')).toBeNull();`,
-    ],
-  ],
-};
-
-export const numbers = { number, percentage, quantity, rating, year };
+export const numbers = { number, rating };

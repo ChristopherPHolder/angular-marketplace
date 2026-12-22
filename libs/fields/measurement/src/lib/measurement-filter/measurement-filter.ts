@@ -1,16 +1,20 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import {
   AttributeDefinition,
   FilterValue,
   RangeFilter,
 } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Texts } from '@marketplace/core/localization/util';
 import { Input } from '@marketplace/design-system/input';
+import { Radio, RadioOption } from '@marketplace/design-system/radio';
+import { formatQuantity } from '@marketplace/toolkit/units';
+import { knownUnit, readMeasurementOptions } from '../measurement';
 
 /** Measurement beside the search results. */
 @Component({
   selector: 'field-measurement-filter',
-  imports: [Input, TextPipe],
+  imports: [Input, Radio, RadioOption, TextPipe],
   templateUrl: './measurement-filter.html',
   styles: `
     :host {
@@ -34,6 +38,38 @@ export class MeasurementFilter {
   readonly attribute = input.required<AttributeDefinition>();
   readonly value = input<RangeFilter, unknown>({}, { transform: readRange });
   readonly valueChange = output<FilterValue | undefined>();
+
+  private readonly texts = inject(Texts);
+
+  protected readonly isAway = computed(
+    () => readMeasurementOptions(this.attribute().settings).isAway,
+  );
+
+  protected readonly limits = computed<
+    readonly { label: string; range: RangeFilter }[]
+  >(() =>
+    [1, 5, 10, 25, 50, 100].map((max) => ({
+      label: this.texts.text('Within {distance}', {
+        distance: formatQuantity(
+          { value: max, unit: knownUnit(this.attribute().unit) ?? 'km' },
+          this.texts.language(),
+        ),
+      }),
+      range: { max },
+    })),
+  );
+  protected readonly chosen = computed(() => {
+    const { min, max } = this.value();
+    const limit = this.limits().find(
+      ({ range }) => range.min === min && range.max === max,
+    );
+    return limit?.label ?? '';
+  });
+
+  protected choose(label: string): void {
+    const limit = this.limits().find((one) => one.label === label);
+    this.valueChange.emit(limit?.range);
+  }
 
   protected readonly isReversed = computed(() => {
     const { min = -Infinity, max = Infinity } = this.value();

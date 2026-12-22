@@ -7,7 +7,6 @@ import {
   HeroesSeed,
   provideHeroesFakes,
 } from '@marketplace/blocks/heroes/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
@@ -17,23 +16,34 @@ import { VideoHeroWidget } from '../video-hero-widget/video-hero-widget';
 
 describe(VideoHeroWidget, () => {
   it('has a button to play it with, and one can stop what moves by itself', async () => {
-    mountVideoHero({ design: 'framed' });
+    mountVideoHero();
 
     expect(
       await screen.findByRole('button', { name: 'Play: Made to be used' }),
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it.each(['background', 'framed', 'loop-with-text'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountVideoHero({ design });
+  it('shows only the picture without a video', async () => {
+    mountVideoHero({
+      options: {
+        video: '',
+        pictures: [{ address: '/orchard.webp', shows: 'An orchard' }],
+      },
+    });
 
-      expect(
-        (await screen.findAllByText(/^Made to be used$/)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      await screen.findByRole('img', { name: 'An orchard' }),
+    ).toBeInstanceOf(HTMLElement);
+    expect(screen.queryByRole('button', { name: /Play/ })).toBeNull();
+  });
+
+  it('says what matters', async () => {
+    mountVideoHero();
+
+    expect(
+      (await screen.findAllByText(/^Made to be used$/)).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -62,7 +72,6 @@ describe(VideoHeroWidget, () => {
         provideWidget(placed),
         provideHeroesFakes(seed),
         provideRouter([{ path: '**', children: [] }]),
-        provideApiClientFake(),
       ],
     });
     TestBed.createComponent(VideoHeroWidget);

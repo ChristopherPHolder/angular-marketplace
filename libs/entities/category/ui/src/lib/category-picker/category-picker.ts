@@ -38,7 +38,6 @@ export class CategoryPicker implements FormValueControl<string> {
     this.categories().map((category) => ({
       value: category.id,
       label: categoryTitle(category),
-      hint: category.path,
     })),
   );
 }

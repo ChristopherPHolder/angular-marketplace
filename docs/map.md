@@ -39,17 +39,17 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      20 |        76 |        187 |
 | [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        168 |
 | [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        212 |
-| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      27 |        95 |        202 |
+| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        90 |        184 |
 | [`orders`](#orders)                                         | Buying               |      12 |      23 |      14 |        85 |        158 |
 | [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        204 |
-| [`insights`](#insights)                                     | Selling              |      13 |      22 |      19 |        93 |        214 |
+| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        91 |        208 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |         81 |
 | [`advertising`](#advertising)                               | Selling              |       6 |      11 |       6 |        41 |         77 |
 | [`services`](#services)                                     | For everyone         |       8 |      18 |       9 |        59 |        114 |
 | [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |        153 |
 | [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        123 |
 | [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |         79 |
-| [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      57 |       102 |        240 |
+| [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      57 |        89 |        201 |
 | [`product`](#product)                                       | For everyone         |      25 |      31 |      91 |       217 |        504 |
 | [`studio`](#studio)                                         | Running a market     |      23 |      54 |      17 |       163 |        314 |
 | [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |        209 |
@@ -57,23 +57,23 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`platform`](#platform)                                     | Running the platform |       8 |      17 |       8 |        57 |        121 |
 | [Entities](connections.md#entities)                         |                      |      31 |         |         |       153 |        110 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        92 |            |
-| [Core](core.md)                                             |                      |      34 |         |         |       113 |        107 |
-| [Fields](components.md#fields)                              |                      |      56 |         |         |        56 |        392 |
+| [Core](core.md)                                             |                      |      34 |         |         |       113 |        108 |
+| [Fields](components.md#fields)                              |                      |      45 |         |         |        45 |        315 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
-| Design system                                               |                      |         |         |         |        81 |        243 |
+| Design system                                               |                      |         |         |         |        82 |        246 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **371** | **395** | **400** | **2,260** |  **4,550** |
+| **Total**                                                   |                      | **360** | **395** | **393** | **2,230** |  **4,414** |
 
-These libraries import each other 24,295 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 24,210 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
 | `feature`     |       395 | A page, opened by a route                                  |
-| `widget`      |       400 | A self-contained piece that a layout can place on any page |
-| `ui`          |       492 | Presentational components                                  |
-| `data-access` |       287 | State and API calls                                        |
-| `testing`     |       279 | Fakes and sample data for the tests of other libraries     |
+| `widget`      |       393 | A self-contained piece that a layout can place on any page |
+| `ui`          |       471 | Presentational components                                  |
+| `data-access` |       286 | State and API calls                                        |
+| `testing`     |       278 | Fakes and sample data for the tests of other libraries     |
 | `shell`       |       202 | A domain's routes                                          |
 | `util`        |        77 | Types and plain functions                                  |
 | `source`      |        92 | Fulfils one contract for one outside system, on the server |
@@ -253,10 +253,10 @@ flowchart LR
   purchase_auctions_pages --- purchase_auctions_widgets["bid box<br/>countdown<br/>bid history"]:::widgets
   purchase --- purchase_checkout["<b>checkout</b>"]
   purchase_checkout --- purchase_checkout_pages["checkout<br/>guest checkout<br/>confirmation"]:::pages
-  purchase_checkout_pages --- purchase_checkout_widgets["order summary<br/>address step<br/>delivery step<br/>payment step<br/>express checkout"]:::widgets
+  purchase_checkout_pages --- purchase_checkout_widgets["order summary<br/>express checkout"]:::widgets
   purchase --- purchase_payments["<b>payments</b>"]
   purchase_payments --- purchase_payments_pages["payment methods<br/>add a payment method"]:::pages
-  purchase_payments_pages --- purchase_payments_widgets["payment form<br/>deposit<br/>wallet buttons<br/>installment picker"]:::widgets
+  purchase_payments_pages --- purchase_payments_widgets["deposit<br/>installment picker"]:::widgets
   purchase --- purchase_vouchers["<b>vouchers</b>"]
   purchase_vouchers --- purchase_vouchers_pages["vouchers"]:::pages
   purchase_vouchers_pages --- purchase_vouchers_widgets["voucher field<br/>voucher banner"]:::widgets
@@ -403,10 +403,10 @@ flowchart LR
   insights_search-terms_pages --- insights_search-terms_widgets["top search terms<br/>missed searches"]:::widgets
   insights --- insights_traffic["<b>traffic</b>"]
   insights_traffic --- insights_traffic_pages["traffic<br/>traffic sources"]:::pages
-  insights_traffic_pages --- insights_traffic_widgets["views chart<br/>live visitors"]:::widgets
+  insights_traffic_pages --- insights_traffic_widgets["views chart"]:::widgets
   insights --- insights_engagement["<b>engagement</b>"]
   insights_engagement --- insights_engagement_pages["engagement"]:::pages
-  insights_engagement_pages --- insights_engagement_widgets["favourites trend<br/>questions trend"]:::widgets
+  insights_engagement_pages --- insights_engagement_widgets["favourites trend"]:::widgets
   insights --- insights_conversion["<b>conversion</b>"]
   insights_conversion --- insights_conversion_pages["sales funnel<br/>drop-off"]:::pages
   insights_conversion_pages --- insights_conversion_widgets["conversion chart"]:::widgets

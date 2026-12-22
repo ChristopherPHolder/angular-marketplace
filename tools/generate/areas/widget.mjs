@@ -29,6 +29,7 @@ export const HEADING = '<h2>{{ options.title | text }}</h2>';
  *   outputs     what a design can ask for: [{ name, type, call }]
  *   members     more of the widget's class
  *   designs     { [design]: { doc, template, styles, members, before } }
+ *   usual       the design to start with, the first one unless said otherwise
  *   skeleton    the template of the placeholder, or its shape
  *   parts       more parts, such as calculations and the tests of them
  *   proof       a text every design shows, or `{ by: 'AltText', text, designs }`, where only
@@ -45,10 +46,10 @@ export const HEADING = '<h2>{{ options.title | text }}</h2>';
  */
 export function widgetLibrary(at, make) {
   const { name } = at;
-  // Where the plan names none, there is one: the first the family has.
-  const designs = at.designs?.length
-    ? at.designs
-    : Object.keys(make.designs).slice(0, 1);
+  // Where the plan names none, there is one: the usual one of the content.
+  const { usual = Object.keys(make.designs)[0] } = make;
+  const designs = at.designs?.length ? at.designs : [usual];
+  const first = designs.includes(usual) ? usual : designs[0];
   const nothing = nothingToShow(make);
   const options = [
     ...make.options,
@@ -175,7 +176,7 @@ ${failure}`;
         `  protected readonly ${make.about.member} = ${make.about.value ?? `this.widget.context['${make.about.id}']`};`,
       [
         hasChoice &&
-          `  protected readonly design = this.widget.design ?? '${slug(designs[0])}';`,
+          `  protected readonly design = this.widget.design ?? '${slug(first)}';`,
         usesOptions &&
           `  protected readonly options = read${optionsName}(this.widget.options);`,
       ]

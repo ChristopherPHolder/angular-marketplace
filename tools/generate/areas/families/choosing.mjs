@@ -77,29 +77,17 @@ export const calculator = family((at, say) => {
       .map(([name, value]) => `${name}: expect.closeTo(${value}, 1)`)
       .join(', ')} }`;
   const other = { ...start, ...say.other };
+  /** A number that changes the result when somebody moves it. */
+  const moved = fields.find(({ name, value, min, max }) => {
+    const end = value < max ? max : min;
+    return run({ ...start, [name]: end })[main.name] !== run(start)[main.name];
+  });
   const { from } = say;
   const base = from
     ? about(at, 'listing', { with: from.with })
     : alone(at, say);
   const amount = (value, unit) => `{{ ${shown(value, unit)} }}`;
   const FIELDS = `${constant(at.name)}_FIELDS`;
-  const slider = `<ds-slider [label]="field.label | text" [min]="field.min" [max]="field.max" [step]="field.step" [value]="numbers()[field.name]" (valueChange)="changed.emit({ name: field.name, value: $event })" />`;
-  const said = `@switch (field.unit) {
-        @case ('money') { {{ { amount: numbers()[field.name], currency: currency() } | money }} }
-        @default { {{ numbers()[field.name] | number }} {{ field.unit | text }} }
-      }`;
-  const input = `<ds-number-input [label]="field.label | text" [min]="field.min" [max]="field.max" [step]="field.step" [value]="numbers()[field.name]" [decreaseLabel]="'Less' | text" [increaseLabel]="'More' | text" (valueChange)="changed.emit({ name: field.name, value: $event ?? field.min })" />`;
-  const controls = `@for (field of fields; track field.name) {
-    <div class="field">
-      <span class="name">{{ field.label | text }}</span>
-      <output>${said}</output>
-      ${slider}
-    </div>
-  }`;
-  const FIELD_STYLES = `.field { display: grid; grid-template-columns: 1fr auto; gap: 0 calc(var(--space) * 3); margin-block-end: calc(var(--space) * 4); }
-.field ds-slider { grid-column: 1 / -1; }
-output { font-weight: 600; font-variant-numeric: tabular-nums; }`;
-  const MEMBER = `  protected readonly fields = ${FIELDS};`;
   const rest = others.length
     ? `<dl>
     ${others
@@ -117,13 +105,11 @@ dl div { display: flex; justify-content: space-between; gap: calc(var(--space) *
 dt { ${MUTED} }
 dd { margin: 0; font-weight: 600; }`;
   const hint = say.hint ? `<p class="hint">{{ '${say.hint}' | text }}</p>` : '';
-  const HINT = `.hint { margin: calc(var(--space) * 3) 0 0; ${MUTED} font-size: 0.8125rem; }`;
   return dress(
     at,
     say,
     { base: { ...base, inputs: [] } },
     {
-      headless: ['one line'],
       skeleton: 'form',
       options: fields.map((field) =>
         number(
@@ -141,20 +127,14 @@ dd { margin: 0; font-weight: 600; }`;
 ${fields.map(({ name }) => `  readonly ${name}: number;`).join('\n')}
 }
 
-/** One number somebody changed. */
-export interface ${at.name}Change {
-  readonly name: keyof ${at.name}Numbers;
-  readonly value: number;
-}
-
 export interface ${at.name}Result {
 ${results.map(({ name, label }) => `  /** ${label}. */\n  readonly ${name}: number;`).join('\n')}
 }
 
 /** What people can change, and how far. */
-export const ${FIELDS} = [
+export const ${FIELDS}: readonly PlayedNumber<keyof ${at.name}Numbers>[] = [
   ${fields.map(({ name, label, unit, min, max, step }) => `{ name: '${name}', label: ${quote(label)}, unit: '${unit}', min: ${min}, max: ${max}, step: ${step} }`).join(',\n  ')},
-] as const;
+];
 
 /** ${say.how ?? 'Works out what the numbers come to.'} */
 export function ${workOut}({ ${fieldNames.join(', ')} }: ${at.name}Numbers): ${at.name}Result {
@@ -185,7 +165,7 @@ export function ${workOut}({ ${fieldNames.join(', ')} }: ${at.name}Numbers): ${a
       outputs: [
         {
           name: 'changed',
-          type: `${at.name}Change`,
+          type: `{ readonly name: keyof ${at.name}Numbers; readonly value: number }`,
           call: 'change($event)',
         },
       ],
@@ -202,16 +182,14 @@ export function ${workOut}({ ${fieldNames.join(', ')} }: ${at.name}Numbers): ${a
   });
   protected readonly result = computed(() => ${workOut}(this.numbers()));
 
-  protected change({ name, value }: ${at.name}Change): void {
+  protected change({ name, value }: { readonly name: keyof ${at.name}Numbers; readonly value: number }): void {
     this.typed.update((typed) => ({ ...typed, [name]: value }));
   }`,
       designs: {
-        full: {
-          doc: 'Everything to change on one side, what it comes to on the other.',
+        one: {
+          doc: 'What people can change on one side, what it comes to on the other.',
           template: `<div class="both">
-  <div>
-    ${controls}
-  </div>
+  <core-number-play [fields]="fields" [values]="numbers()" (changed)="changed.emit($event)" />
   <div class="result" aria-live="polite">
     <span>{{ '${main.label}' | text }}</span>
     <strong>${amount(`result().${main.name}`, main.unit)}</strong>
@@ -221,111 +199,22 @@ export function ${workOut}({ ${fieldNames.join(', ')} }: ${at.name}Numbers): ${a
 </div>`,
           styles: `.both { display: grid; gap: calc(var(--space) * 6); }
 @container (width >= 44rem) { .both { grid-template-columns: 3fr 2fr; } }
-${FIELD_STYLES}
 .result { align-self: start; ${BOX} }
 .result strong { display: block; margin-block-end: calc(var(--space) * 3); font: 700 2rem / 1.2 var(--font-heading); }
-${REST}
-${HINT}`,
-          members: MEMBER,
-        },
-        compact: {
-          doc: 'The result, and the numbers behind it when somebody wants to change them.',
-          template: `<p>
-  {{ '${main.label}' | text }}
-  <strong aria-live="polite">${amount(`result().${main.name}`, main.unit)}</strong>
-  <button type="button" dsButton variant="ghost" size="small" [attr.aria-expanded]="isOpen()" (click)="isOpen.set(!isOpen())">{{ 'Change the numbers' | text }}</button>
-</p>
-@if (isOpen()) {
-  @for (field of fields; track field.name) {
-    <div class="field">
-      <span>{{ field.label | text }}</span>
-      ${input}
-    </div>
-  }
-}`,
-          styles: `p { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--space) * 2); margin: 0; }
-strong { font: 600 1.25rem var(--font-heading); }
-.field { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: calc(var(--space) * 2); padding-block: calc(var(--space) * 1); }`,
-          members: `${MEMBER}
-  protected readonly isOpen = signal(false);`,
-        },
-        sliders: {
-          doc: 'The result large on top, with sliders below it to play with.',
-          template: `<p class="large" aria-live="polite"><strong>${amount(`result().${main.name}`, main.unit)}</strong> {{ '${main.label}' | text }}</p>
-<div class="fields">
-  ${controls}
-</div>
-${hint}`,
-          styles: `.large { display: grid; margin: 0 0 calc(var(--space) * 5); text-align: center; }
-.large strong { color: var(--color-primary); font: 700 clamp(2rem, 10cqi, 3.5rem) / 1.1 var(--font-heading); }
-.fields { max-inline-size: 34rem; margin-inline: auto; }
-${FIELD_STYLES}
-${HINT}`,
-          members: MEMBER,
-        },
-        breakdown: {
-          doc: 'A bill: every number on a line of its own, the result below them.',
-          template: `<table>
-  <tbody>
-    @for (field of fields; track field.name) {
-      <tr>
-        <th scope="row">{{ field.label | text }}</th>
-        <td>${said}</td>
-      </tr>
-    }
-  </tbody>
-  <tfoot>
-    ${[...others, main]
-      .map(
-        ({
-          name,
-          label,
-          unit,
-        }) => `<tr${name === main.name ? ' class="main"' : ''}>
-      <th scope="row">{{ '${label}' | text }}</th>
-      <td>${amount(`result().${name}`, unit)}</td>
-    </tr>`,
-      )
-      .join('\n    ')}
-  </tfoot>
-</table>
-${hint}`,
-          styles: `table { inline-size: 100%; max-inline-size: 34rem; border-collapse: collapse; }
-th { font-weight: 400; text-align: start; }
-td { text-align: end; font-variant-numeric: tabular-nums; }
-th, td { padding-block: calc(var(--space) * 2); border-block-end: 1px dashed var(--color-border); }
-tfoot tr:first-child > * { border-block-start: 2px solid var(--color-text); }
-.main > * { border: 0; font: 700 1.25rem var(--font-heading); }
-${HINT}`,
-          members: MEMBER,
-        },
-        'one line': {
-          doc: 'The result in a strip, with the most important number to change.',
-          template: `<div class="strip">
-  @let field = fields[0];
-  <span>{{ options().title | text }}</span>
-  ${input}
-  <strong aria-live="polite">${amount(`result().${main.name}`, main.unit)}</strong>
-</div>`,
-          styles: `.strip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: calc(var(--space) * 3); padding: calc(var(--space) * 3) calc(var(--space) * 4); border-radius: var(--radius); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); }
-strong { font: 600 1.375rem var(--font-heading); }`,
-          members: MEMBER,
+${others.length ? REST : ''}
+${hint && `.hint { margin: calc(var(--space) * 3) 0 0; ${MUTED} font-size: 0.8125rem; }`}`,
+          members: `  protected readonly fields = ${FIELDS};`,
         },
       },
       proof: undefined,
       tests: [
-        `  it.each(${literal(['full', 'compact', 'sliders', 'breakdown'])})('says what it comes to as “%s”', async (design) => {
-    mount${at.name}({ design });
-
-    expect((await screen.findAllByText(${quote(main.label)}, { exact: false })).length).toBeGreaterThan(0);
-  });`,
         `  it('works it out again when somebody changes a number', async () => {
-    mount${at.name}({ design: 'one-line' });
-    const more = await screen.findByRole('button', { name: 'More' });
-    const result = () => document.querySelector('strong')?.textContent;
+    mount${at.name}();
+    const slider = await screen.findByRole('slider', { name: ${quote(moved.label)} });
+    const result = () => screen.getByText(${quote(main.label)}).nextElementSibling?.textContent;
     const before = result();
 
-    await userEvent.click(more);
+    fireEvent.input(slider, { target: { value: '${moved.value < moved.max ? moved.max : moved.min}' } });
 
     await expect.poll(result).not.toBe(before);
   });`,
@@ -349,11 +238,6 @@ export const finder = family((at, say) => {
   });
   const advice = say.advice.map(cells);
   const type = `${at.name}Answers`;
-  const answer = `<ds-radio appearance="card" [label]="question.text | text" [value]="answers()[index()] ?? ''" (valueChange)="answer($event)">
-    @for (one of question.answers; track one) {
-      <ds-radio-option [value]="one">{{ one | text }}</ds-radio-option>
-    }
-  </ds-radio>`;
   const link = say.path
     ? `<a dsButton [coreMarketLink]="'${say.path}'">{{ '${say.linkLabel}' | text }}</a>`
     : '';
@@ -382,7 +266,6 @@ export const finder = family((at, say) => {
     say,
     { base: alone(at, say) },
     {
-      headless: ['short'],
       skeleton: 'form',
       options: [
         items(
@@ -433,110 +316,37 @@ export type ${type} = readonly string[];`,
     return advice[Math.round(share * (advice.length - 1))];
   });`,
       designs: {
-        full: {
-          doc: 'All questions below each other, and the advice once all are answered.',
-          template: `@for (question of options().questions; track question.text) {
-  <fieldset>
-    <legend>{{ question.text | text }}</legend>
-    <ds-segmented-control [label]="question.text | text" [value]="answers()[$index] ?? ''" (valueChange)="answer($index, $event)">
-      @for (one of question.answers; track one) {
-        <ds-segmented-option [value]="one">{{ one | text }}</ds-segmented-option>
-      }
-    </ds-segmented-control>
-  </fieldset>
-}
-${result}`,
-          styles: `fieldset { min-inline-size: 0; margin: 0 0 calc(var(--space) * 5); padding: 0; border: 0; }
-legend { padding: 0; margin-block-end: calc(var(--space) * 2); font-weight: 600; }
-${ADVICE}`,
-          members: `  protected answer(index: number, answer: string): void {
-    const answers = this.options().questions.map((_, at) => (at === index ? answer : (this.answers()[at] ?? '')));
-    this.answered.emit(answers);
-  }`,
-        },
-        compact: {
-          doc: 'Folded away behind one question.',
-          template: `<details>
-  <summary>{{ options().questions[0].text | text }}</summary>
-  @if (options().questions[index()]; as question) {
-    <p>{{ question.text | text }}</p>
-    <div class="answers">
-      @for (one of question.answers; track one) {
-        <button type="button" dsButton variant="secondary" size="small" (click)="answer(one)">{{ one | text }}</button>
-      }
-    </div>
-  }
-  ${result}
-</details>`,
-          styles: `summary { cursor: pointer; font-weight: 600; }
-.answers { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); }
-${ADVICE}`,
-          members: ONE_BY_ONE,
-        },
-        'one at a time': {
+        one: {
           doc: 'One question on the screen, the next one follows by itself.',
           template: `@if (options().questions[index()]; as question) {
   <ds-progress [label]="options().title | text" [value]="index()" [max]="options().questions.length" />
-  <h3>{{ question.text | text }}</h3>
-  ${answer}
-}
-${result}`,
-          styles: `:host { display: block; max-inline-size: 34rem; }
-h3 { margin: calc(var(--space) * 4) 0; font: 600 1.25rem var(--font-heading); }
-${ADVICE}`,
-          members: ONE_BY_ONE,
-        },
-        cards: {
-          doc: 'Large answers to press, for a page people come to for this.',
-          template: `@if (options().questions[index()]; as question) {
-  <h3>{{ question.text | text }}</h3>
-  <div class="answers">
+  <h3 [id]="id">{{ question.text | text }}</h3>
+  <div class="answers" role="group" [attr.aria-labelledby]="id">
     @for (one of question.answers; track one) {
-      <button type="button" (click)="answer(one)">{{ one | text }}</button>
+      <button type="button" dsButton variant="secondary" (click)="answer(one)">{{ one | text }}</button>
     }
   </div>
 }
 ${result}`,
-          styles: `h3 { margin: 0 0 calc(var(--space) * 5); font: 600 clamp(1.25rem, 5cqi, 1.75rem) var(--font-heading); text-align: center; }
-.answers { ${boxes('10rem')} }
-.answers button { min-block-size: 7rem; padding: calc(var(--space) * 4); border: 2px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); color: inherit; font: 600 1.0625rem var(--font-body); cursor: pointer; transition: border-color var(--motion); }
-@media (hover: hover) { .answers button:hover { border-color: var(--color-primary); } }
+          styles: `:host { display: block; max-inline-size: 34rem; }
+h3 { margin: calc(var(--space) * 4) 0; font: 600 1.25rem var(--font-heading); }
+.answers { display: grid; gap: calc(var(--space) * 2); }
 ${ADVICE}`,
-          members: ONE_BY_ONE,
-        },
-        short: {
-          doc: 'Lists to choose from on one line, for above a list of results.',
-          template: `<div class="line">
-  @for (question of options().questions; track question.text) {
-    <select dsSelect [attr.aria-label]="question.text | text" [value]="answers()[$index] ?? ''" (valueChange)="answer($index, $event)">
-      <option value="">{{ question.text | text }}</option>
-      @for (one of question.answers; track one) {
-        <option [value]="one">{{ one | text }}</option>
-      }
-    </select>
-  }
-</div>
-${result}`,
-          styles: `.line { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); margin-block-end: calc(var(--space) * 3); }
-select { flex: 1 1 10rem; }
-${ADVICE}`,
-          members: `  protected answer(index: number, answer: string): void {
-    const answers = this.options().questions.map((_, at) => (at === index ? answer : (this.answers()[at] ?? '')));
-    this.answered.emit(answers);
-  }`,
+          members: `  protected readonly id = inject(UniqueIds).next('${at.prefix}-question');
+${ONE_BY_ONE}`,
         },
       },
-      proof: `${quote(questions[0][0])}, { selector: 'legend, summary, h3, option' }`,
+      proof: `${quote(questions[0][0])}, { selector: 'h3' }`,
       tests: [
         `  it('ends with advice', async () => {
-    mount${at.name}({ design: 'cards' });
+    mount${at.name}();
 
     ${first.map((one) => `await userEvent.click(await screen.findByRole('button', { name: ${quote(one)} }));`).join('\n    ')}
 
     expect((await screen.findByRole('status')).textContent).toContain(${quote(advice[0][0])});
   });`,
         `  it('advises something else to who answers otherwise', async () => {
-    mount${at.name}({ design: 'cards' });
+    mount${at.name}();
 
     ${questions.map(([, answers]) => `await userEvent.click(await screen.findByRole('button', { name: ${quote(answers.at(-1))} }));`).join('\n    ')}
 
@@ -574,8 +384,7 @@ export const builder = family(
     const sum = (all) =>
       all.reduce((total, [, , price]) => total + Number(price), 0);
     const plainNumber = (value) => new Intl.NumberFormat('en').format(value);
-    const price = (value) =>
-      `{{ { amount: ${value}, currency: currency() } | money }}`;
+    const price = (value) => `{{ ${value} | amount: 'money' }}`;
     const total = `<strong class="total" aria-live="polite">${price('total()')}</strong>`;
     const { send = {} } = say;
     const button = `<button type="button" dsButton [loading]="busy()" (click)="ordered.emit()">{{ '${send.label ?? 'Ask for this'}' | text }}</button>`;
@@ -640,7 +449,7 @@ export interface ${type} {
   <ds-alert tone="danger">{{ problem | text }}</ds-alert>
 }`,
       designs: {
-        full: {
+        one: {
           doc: 'Every kind with all there is, and the total beside them.',
           template: `<div class="both">
   <div>
@@ -666,90 +475,6 @@ aside { display: grid; align-self: start; gap: calc(var(--space) * 2); ${BOX} }
 small { ${MUTED} }
 ${PICKED}`,
         },
-        compact: {
-          doc: 'A list to choose from for each kind.',
-          template: `@for (group of groups(); track group.name) {
-  <label>
-    {{ group.name${translate} }}
-    <select dsSelect [value]="group.chosen.name" (valueChange)="${pick('group.name', '$event')}">
-      @for (part of group.parts; track part.name) {
-        <option [value]="part.name">{{ part.name${translate} }}</option>
-      }
-    </select>
-  </label>
-}
-<div class="end">${total} ${button}</div>`,
-          styles: `:host { display: grid; gap: calc(var(--space) * 3); max-inline-size: 26rem; }
-label { display: grid; gap: var(--space); font-weight: 600; }
-.end { display: flex; justify-content: space-between; align-items: center; }
-${PICKED}`,
-        },
-        steps: {
-          doc: 'One kind after the other, with the total always in sight.',
-          template: `@let group = groups()[index()];
-<ds-progress [label]="options().title | text" [value]="index() + 1" [max]="groups().length" />
-<h3>{{ index() + 1 }}. {{ group.name${translate} }}</h3>
-<div class="tiles">
-  @for (part of group.parts; track part.name) {
-    <button type="button" [attr.aria-pressed]="part === group.chosen" (click)="${pick('group.name', 'part.name')}">{{ part.name${translate} }} <small>${price('part.price')}</small></button>
-  }
-</div>
-<div class="end">
-  <button type="button" dsButton variant="secondary" [disabled]="index() === 0" (click)="index.set(index() - 1)">{{ 'Back' | text }}</button>
-  ${total}
-  @if (index() < groups().length - 1) {
-    <button type="button" dsButton (click)="index.set(index() + 1)">{{ 'Next' | text }}</button>
-  } @else {
-    ${button}
-  }
-</div>`,
-          styles: `h3 { margin: calc(var(--space) * 4) 0 calc(var(--space) * 3); font: 600 1.25rem var(--font-heading); }
-.tiles { ${boxes('10rem')} }
-.tiles button { display: grid; gap: var(--space); padding: calc(var(--space) * 4); border: 2px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); color: inherit; font: inherit; text-align: start; cursor: pointer; }
-.tiles [aria-pressed='true'] { border-color: var(--color-primary); }
-small { ${MUTED} }
-.end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: calc(var(--space) * 3); margin-block-start: calc(var(--space) * 5); }
-${PICKED}`,
-          members: '  protected readonly index = signal(0);',
-        },
-        tiles: {
-          doc: 'Everything at once as tiles, chosen ones filled.',
-          template: `@for (group of groups(); track group.name) {
-  <h3>{{ group.name${translate} }}</h3>
-  <ds-chip-group [label]="group.name${translate}">
-    @for (part of group.parts; track part.name) {
-      <ds-chip selectable [selected]="part === group.chosen" (selectedChange)="${pick('group.name', 'part.name')}">{{ part.name${translate} }} · ${price('part.price')}</ds-chip>
-    }
-  </ds-chip-group>
-}
-<div class="end">${total} ${button}</div>`,
-          styles: `h3 { margin: calc(var(--space) * 4) 0 calc(var(--space) * 2); font: 600 1rem var(--font-heading); }
-.end { display: flex; justify-content: space-between; align-items: center; margin-block-start: calc(var(--space) * 5); padding-block-start: calc(var(--space) * 4); border-block-start: 1px solid var(--color-border); }
-${PICKED}`,
-        },
-        receipt: {
-          doc: 'Like a receipt: what is chosen line by line, each with a list to change it.',
-          template: `<div class="receipt">
-  @for (group of groups(); track group.name) {
-    <div>
-      <span>{{ group.name${translate} }}</span>
-      <select [attr.aria-label]="group.name${translate}" (change)="${pick('group.name', '$any($event.target).value')}">
-        @for (part of group.parts; track part.name) {
-          <option [value]="part.name" [selected]="part === group.chosen">{{ part.name${translate} }}</option>
-        }
-      </select>
-      <span>${price('group.chosen.price')}</span>
-    </div>
-  }
-  <div class="sum"><span>{{ 'Together' | text }}</span> ${total}</div>
-  ${button}
-</div>`,
-          styles: `.receipt { display: grid; gap: calc(var(--space) * 2); max-inline-size: 28rem; padding: calc(var(--space) * 5); background: var(--color-surface); box-shadow: var(--shadow); font-variant-numeric: tabular-nums; }
-.receipt > div { display: grid; grid-template-columns: 1fr auto; padding-block-end: calc(var(--space) * 2); border-block-end: 1px dashed var(--color-border); }
-select { grid-column: 1; grid-row: 2; justify-self: start; min-block-size: 44px; padding: 0; border: 0; background: none; color: inherit; font: 600 1rem var(--font-body); }
-.sum { align-items: center; }
-${PICKED}`,
-        },
       },
       mount: {
         ...feed.base.mount,
@@ -761,9 +486,9 @@ ${PICKED}`,
       tests: [
         changed &&
           `  it('adds up what somebody chooses', async () => {
-    mount${at.name}({ design: 'tiles' });
+    mount${at.name}();
 
-    await userEvent.click(await screen.findByRole('button', { name: /^${changed[1].replace(/[()+.?]/g, '\\$&')}/ }));
+    await userEvent.click(await screen.findByRole('radio', { name: /^${changed[1].replace(/[()+.?]/g, '\\$&')}/ }));
 
     expect((await screen.findAllByText(/${plainNumber(sum([changed, ...firsts.slice(1)]))}/)).length).toBeGreaterThan(0);
   });`,
@@ -803,10 +528,11 @@ export const plans = family(
     const translate = say.attribute ? '' : ' | text';
     const rows = say.rows.map(cells);
     const [, second] = rows;
-    const price = `{{ { amount: plan.price, currency: currency() } | money }}`;
+    const partsOf = (plan) => plan[3].split(';').map((one) => one.trim());
+    const partOf = (plan) => partsOf(plan)[0].replace(/[()+.?/]/g, '\\$&');
+    const price = `{{ plan.price | amount: 'money' }}`;
     const per = `<small>{{ '${say.per}' | text }}</small>`;
-    const go = (looks) =>
-      `<a dsButton ${looks} coreMarketLink="${say.path}" [marketLinkParams]="{ plan: plan.name }">{{ '${say.choose}' | text }}</a>`;
+    const go = `<a dsButton wide [variant]="$index === ${say.best} ? 'primary' : 'secondary'" coreMarketLink="${say.path}" [marketLinkParams]="{ plan: plan.name }">{{ '${say.choose}' | text }}</a>`;
     const included = `<ul>
         @for (one of partsOf(plan); track one) {
           <li><ds-icon name="check" /> {{ one${translate} }}</li>
@@ -823,7 +549,7 @@ li ds-icon { flex: none; color: var(--color-success); }`;
     return dress(at, say, feed, {
       skeleton: 'grid',
       designs: {
-        full: {
+        columns: {
           doc: 'A box for each, the one most people take a little larger.',
           template: `<div class="plans">
   @for (plan of plans(); track plan.name) {
@@ -835,7 +561,7 @@ li ds-icon { flex: none; color: var(--color-success); }`;
       <p>{{ plan.text${translate} }}</p>
       <p class="price">${price} ${per}</p>
       ${included}
-      ${go(`wide [variant]="$index === ${say.best} ? 'primary' : 'secondary'"`)}
+      ${go}
     </article>
   }
 </div>`,
@@ -848,36 +574,6 @@ h3 { margin: calc(var(--space) * 2) 0 0; font: 600 1.25rem var(--font-heading); 
 p { margin: 0; ${MUTED} }
 ${PRICE}
 ul { margin-block-end: calc(var(--space) * 4); }`,
-          members: PARTS_OF,
-        },
-        compact: {
-          doc: 'Name and price on a line each.',
-          template: `<ul>
-  @for (plan of plans(); track plan.name) {
-    <li><strong>{{ plan.name${translate} }}</strong> <span>${price} ${per}</span> ${go('size="small" variant="ghost"')}</li>
-  }
-</ul>`,
-          styles: `${PLAIN_LIST}
-li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: calc(var(--space) * 3); border-block-end: 1px solid var(--color-border); }
-small { ${MUTED} }`,
-        },
-        columns: {
-          doc: 'Without boxes: only columns with a line between them.',
-          template: `<div class="columns">
-  @for (plan of plans(); track plan.name) {
-    <section>
-      <h3>{{ plan.name${translate} }}</h3>
-      <p class="price">${price} ${per}</p>
-      ${included}
-      ${go('variant="ghost"')}
-    </section>
-  }
-</div>`,
-          styles: `${LIST}
-.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); row-gap: calc(var(--space) * 6); }
-section { padding-inline: calc(var(--space) * 5); border-inline-start: 1px solid var(--color-border); }
-h3 { margin: 0; font: 600 1.0625rem var(--font-heading); }
-${PRICE}`,
           members: PARTS_OF,
         },
         table: {
@@ -902,6 +598,14 @@ ${PRICE}`,
         </tr>
       }
     </tbody>
+    <tfoot>
+      <tr>
+        <td></td>
+        @for (plan of plans(); track plan.name) {
+          <td>${go}</td>
+        }
+      </tr>
+    </tfoot>
   </table>
 </ds-table-container>`,
           styles: `tbody th { font-weight: 400; text-align: start; }
@@ -913,28 +617,6 @@ small { ${MUTED} font-weight: 400; }`,
     const parts = this.plans().map((plan) => this.partsOf(plan));
     return [...new Set(parts.flat())].map((part) => ({ part, has: parts.map((all) => all.includes(part)) }));
   });`,
-        },
-        picker: {
-          doc: 'One at a time, switched above it, for narrow places.',
-          template: `<ds-segmented-control stretched [label]="options().title | text" [(value)]="chosen">
-  @for (plan of plans(); track plan.name) {
-    <ds-segmented-option [value]="plan.name">{{ plan.name${translate} }}</ds-segmented-option>
-  }
-</ds-segmented-control>
-@if (plan(); as plan) {
-  <p class="price">${price} ${per}</p>
-  <p>{{ plan.text${translate} }}</p>
-  ${included}
-  ${go('wide')}
-}`,
-          styles: `${LIST}
-:host { display: block; max-inline-size: 26rem; ${BOX} }
-${PRICE}
-ul { margin-block: calc(var(--space) * 3); }`,
-          members: `${PARTS_OF}
-
-  protected readonly chosen = linkedSignal(() => (this.plans()[${say.best}] ?? this.plans()[0]).name);
-  protected readonly plan = computed(() => this.plans().find(({ name }) => name === this.chosen()));`,
         },
       },
       mount: {
@@ -950,12 +632,11 @@ ul { margin-block: calc(var(--space) * 3); }`,
     expect(links).toHaveLength(${rows.length});
     await expect.poll(() => new URL(links[1].getAttribute('href') ?? '', 'https://market.example').searchParams.get('plan')).toBe(${quote(second[0])});
   });`,
-        `  it('switches between them where there is little room', async () => {
-    mount${at.name}({ design: 'picker' });
+        `  it('ticks off what is in which one', async () => {
+    mount${at.name}({ design: 'table' });
 
-    await userEvent.click(await screen.findByRole('radio', { name: ${quote(rows[0][0])} }));
-
-    expect(await screen.findByText(${quote(rows[0][2])})).toBeInstanceOf(HTMLElement);
+    const row = await screen.findByRole('row', { name: /^${partOf(second)}/ });
+    expect([...row.querySelectorAll('ds-icon')].map((icon) => icon.getAttribute('aria-label') ?? icon.querySelector('[aria-label]')?.getAttribute('aria-label'))).toEqual(${literal(rows.map((plan) => (partsOf(plan).includes(partsOf(second)[0]) ? 'Yes' : 'No')))});
   });`,
       ],
     });
@@ -1037,60 +718,13 @@ export interface ${type} {
     ${say.choose ?? ''}
   }`,
         designs: {
-          full: {
+          list: {
             doc: 'All of them with what there is to say about each.',
             template: `<ds-radio appearance="card" [label]="options().title | text" [value]="chosen()" (valueChange)="picked.emit($event)">
   @for (choice of choices(); track choice.id) {
     <ds-radio-option [value]="choice.id" [description]="choice.text${translate}">{{ choice.name${translate} }}</ds-radio-option>
   }
 </ds-radio>`,
-          },
-          compact: {
-            doc: 'A list that opens on pressing it.',
-            template: `<select dsSelect [attr.aria-label]="options().title | text" [value]="chosen()" (valueChange)="picked.emit($event)">
-  @for (choice of choices(); track choice.id) {
-    <option [value]="choice.id">{{ choice.name${translate} }}</option>
-  }
-</select>`,
-            styles: 'select { max-inline-size: 22rem; }',
-          },
-          menu: {
-            doc: 'A button with the chosen one, which opens a menu.',
-            template: `<div class="menu">
-  <button type="button" dsButton variant="secondary" interactionOpeningMenu [menu]="menu" [(open)]="isOpen">
-    {{ name() }} <ds-icon name="chevron-down" />
-  </button>
-  <ds-menu #menu class="list" [hidden]="!isOpen()" [label]="options().title | text" (dismissed)="isOpen.set(false)" (chosen)="isOpen.set(false)">
-    @for (choice of choices(); track choice.id) {
-      <button type="button" dsMenuItem [checked]="${isChosen}" (click)="picked.emit(choice.id)">{{ choice.name${translate} }}</button>
-    }
-  </ds-menu>
-</div>`,
-            styles: `.menu { position: relative; inline-size: fit-content; }
-.list { position: absolute; inset-block-start: 100%; z-index: 2; min-inline-size: 100%; }
-[hidden] { display: none; }`,
-            members: `  protected readonly isOpen = signal(false);
-  protected readonly name = computed(() => this.choices().find(({ id }) => id === this.chosen())?.name ?? '');`,
-          },
-          list: {
-            doc: 'Lines to press, with a mark at the chosen one.',
-            template: `<ul>
-  @for (choice of choices(); track choice.id) {
-    <li>
-      <button type="button" [attr.aria-pressed]="${isChosen}" (click)="picked.emit(choice.id)">
-        <span><strong>{{ choice.name${translate} }}</strong> <small>{{ choice.text${translate} }}</small></span>
-        @if (${isChosen}) {
-          <ds-icon name="${say.icon}" />
-        }
-      </button>
-    </li>
-  }
-</ul>`,
-            styles: `${PLAIN_LIST}
-button { display: flex; justify-content: space-between; align-items: center; inline-size: 100%; min-block-size: 44px; padding: calc(var(--space) * 3) 0; border: 0; border-block-end: 1px solid var(--color-border); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
-strong, small { display: block; }
-[aria-pressed='true'] strong { color: var(--color-primary); }
-small { ${MUTED} }`,
           },
           tiles: {
             doc: 'Large tiles beside each other.',
@@ -1126,16 +760,13 @@ small { ${MUTED} }`,
 
     await expect.poll(() => other.getAttribute('aria-pressed')).toBe('true');${say.testChosen ? `\n    ${say.testChosen}` : ''}
   });`,
-          `  it('closes the menu after a choice', async () => {
-    mount${at.name}({ design: 'menu' });
-    const button = await screen.findByRole('button', { name: ${quote(first)} });
-    await userEvent.click(button);
-    await expect.poll(() => button.getAttribute('aria-expanded')).toBe('true');
+          `  it('says about each what there is to say', async () => {
+    mount${at.name}({ design: 'list' });
 
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: ${quote(second)} }));
+    await userEvent.click(await screen.findByRole('radio', { name: /^${second.replace(/[()+.?/]/g, '\\$&')}/ }));
 
-    await expect.poll(() => button.getAttribute('aria-expanded')).toBe('false');
-    expect(button.textContent).toContain(${quote(second)});
+    await expect.poll(() => screen.getAllByRole('radio').map((one) => one.getAttribute('aria-checked') ?? String((one as HTMLInputElement).checked)).filter((is) => is === 'true')).toHaveLength(1);
+    expect(screen.getAllByRole('radio')).toHaveLength(${say.of ? say.of.names.length : say.rows.length});
   });`,
           ...(say.path
             ? [
@@ -1200,8 +831,7 @@ export const slots = family(
       return { day, times: times.split(';').map((time) => time.trim()) };
     });
     const day = `<time [attr.datetime]="one.day">{{ one.day | date }}</time>`;
-    const button = (looks) =>
-      `<button type="button" dsButton size="small" ${looks} [variant]="isPicked(one.day, time) ? 'primary' : 'secondary'" [attr.aria-pressed]="isPicked(one.day, time)" (click)="picked.emit({ day: one.day, time })">{{ time }}</button>`;
+    const button = `<button type="button" dsButton size="small" [variant]="isPicked(one.day, time) ? 'primary' : 'secondary'" [attr.aria-pressed]="isPicked(one.day, time)" (click)="picked.emit({ day: one.day, time })">{{ time }}</button>`;
     const IS_PICKED = `  protected isPicked(day: string, time: string): boolean {
     const moment = this.moment();
     return moment?.day === day && moment.time === time;
@@ -1253,14 +883,14 @@ export interface ${at.name}Moment {
   </p>
 }`,
       designs: {
-        full: {
+        one: {
           doc: 'A column for each day with its free times.',
           template: `<ol>
   @for (one of days(); track one.day) {
     <li>
       ${day}
       @for (time of one.times; track time) {
-        ${button('')}
+        ${button}
       } @empty {
         <small>{{ 'Nothing free' | text }}</small>
       }
@@ -1274,97 +904,25 @@ time { font-weight: 600; text-align: center; }
 small { ${MUTED} text-align: center; }`,
           members: IS_PICKED,
         },
-        compact: {
-          doc: 'Two lists: first the day, then the time.',
-          template: `<div class="lists">
-  <select dsSelect [attr.aria-label]="'Day' | text" [(value)]="day">
-    @for (one of days(); track one.day) {
-      <option [value]="one.day">{{ one.day | date }}</option>
-    }
-  </select>
-  <select dsSelect [attr.aria-label]="'Time' | text" [value]="moment()?.time ?? ''" (valueChange)="picked.emit({ day: day(), time: $event })">
-    <option value="" disabled>{{ 'Time' | text }}</option>
-    @for (time of times(); track time) {
-      <option [value]="time">{{ time }}</option>
-    }
-  </select>
-</div>`,
-          styles: `.lists { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); }
-select { flex: 1 1 8rem; }`,
-          members: `  protected readonly day = linkedSignal(() => this.days()[0].day);
-  protected readonly times = computed(() => this.days().find(({ day }) => day === this.day())?.times ?? []);`,
-        },
-        week: {
-          doc: 'The days as tabs, for many times on few days.',
-          template: `<ds-tabs look="boxed" [label]="options().title | text">
-  @for (one of days(); track one.day) {
-    <ds-tab [value]="one.day" [label]="one.day | date" [badge]="one.times.length">
-      <div class="times">
-        @for (time of one.times; track time) {
-          ${button('')}
-        }
-      </div>
-    </ds-tab>
-  }
-</ds-tabs>`,
-          styles: `.times { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: calc(var(--space) * 2); padding-block: calc(var(--space) * 4); }`,
-          members: IS_PICKED,
-        },
-        list: {
-          doc: 'One line for each day.',
-          template: `<ul>
-  @for (one of days(); track one.day) {
-    <li>
-      ${day}
-      <div>
-        @for (time of one.times; track time) {
-          ${button('')}
-        }
-      </div>
-    </li>
-  }
-</ul>`,
-          styles: `${PLAIN_LIST}
-li { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; gap: calc(var(--space) * 3); padding-block: calc(var(--space) * 3); border-block-end: 1px solid var(--color-border); }
-div { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); }
-time { font-weight: 600; }`,
-          members: IS_PICKED,
-        },
-        'next free': {
-          doc: 'Only the first free time, for who is in a hurry.',
-          template: `@if (next(); as one) {
-  <p>
-    <ds-icon name="clock" />
-    <span>{{ 'Next free' | text }} <strong>{{ one.day | date }}, {{ one.time }}</strong></span>
-    <button type="button" dsButton variant="secondary" (click)="picked.emit(one)">{{ 'That suits me' | text }}</button>
-  </p>
-}`,
-          styles: `p { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 3); margin: 0; ${BOX} }
-span { flex: 1 1 10rem; }
-strong { display: block; font: 600 1.25rem var(--font-heading); }
-ds-icon { color: var(--color-primary); }`,
-          members: `  protected readonly next = computed(() => {
-    const free = this.days().find(({ times }) => times.length);
-    return free && { day: free.day, time: free.times[0] };
-  });`,
-        },
       },
       proof: undefined,
       tests: [
-        `  it.each(['full', 'list'])('goes on with the time somebody takes as “%s”', async (design) => {
-    mount${at.name}({ design });
+        `  it('goes on with the time somebody takes', async () => {
+    mount${at.name}();
+    const time = (await screen.findAllByRole('button', { name: '${second.times[0]}' }))[0];
 
-    await userEvent.click((await screen.findAllByRole('button', { name: '${second.times[0]}' }))[0]);
+    await userEvent.click(time);
 
     expect(await screen.findByRole('status')).toBeInstanceOf(HTMLElement);
+    expect(time.getAttribute('aria-pressed')).toBe('true');
     await expect.poll(() => screen.getByRole('link', { name: ${quote(say.choose)} }).getAttribute('href')).toContain('/wheels/${say.path}?');
   });`,
-        `  it('offers the first free time to who is in a hurry', async () => {
-    mount${at.name}({ design: 'next-free' });
+        `  it('has a column for each day', async () => {
+    mount${at.name}();
 
-    await userEvent.click(await screen.findByRole('button', { name: 'That suits me' }));
-
-    await expect.poll(() => screen.getByRole('link', { name: ${quote(say.choose)} }).getAttribute('href')).toContain('day=${first.day}');
+    const days = await screen.findAllByRole('listitem');
+    expect(days).toHaveLength(${say.rows.length});
+    expect(days[0].querySelectorAll('button')).toHaveLength(${first.times.filter(Boolean).length});
   });`,
       ],
     });
@@ -1388,8 +946,7 @@ export const days = family(
     const type = `${at.name}Stay`;
     const [taken] = say.rows.map(cells);
     const labels = `[previousLabel]="'Previous month' | text" [nextLabel]="'Next month' | text"`;
-    const calendar = (more = '') =>
-      `<ds-calendar [language]="language()" [min]="today()" [range]="stay()" [unavailable]="isTaken()" ${labels} (picked)="picked.emit($event)"${more} />`;
+    const calendar = `<ds-calendar [language]="language()" [min]="today()" [range]="stay()" [unavailable]="isTaken()" ${labels} (picked)="picked.emit($event)" />`;
     return dress(
       at,
       say,
@@ -1458,10 +1015,10 @@ export type ${type} = DayRange;`,
   </p>
 }`,
         designs: {
-          full: {
+          one: {
             doc: 'A calendar, with what the colours mean beside it.',
             template: `<div class="both">
-  ${calendar()}
+  ${calendar}
   <ul>
     <li>{{ 'Press the first day, then the last' | text }}</li>
     <li class="taken">{{ 'Taken' | text }}</li>
@@ -1476,44 +1033,6 @@ ul { flex: 1 1 12rem; }
 li { padding-block: calc(var(--space) / 2); }
 .taken { ${MUTED} text-decoration: line-through; }
 small { ${MUTED} }`,
-          },
-          compact: {
-            doc: 'From when on it is free, and the calendar on asking.',
-            template: `<details>
-  <summary><ds-icon name="calendar" /> {{ (isTaken()(today()) ? 'Taken today' : 'Free today') | text }}</summary>
-  ${calendar()}
-</details>`,
-            styles: `summary { display: flex; align-items: center; gap: calc(var(--space) * 2); min-block-size: 44px; cursor: pointer; font-weight: 600; }`,
-          },
-          'two months': {
-            doc: 'This month and the next beside each other.',
-            template: `<div class="months">
-  ${calendar()}
-  ${calendar(' [value]="nextMonth()"').replace('[min]="today()"', '[min]="nextMonth()"')}
-</div>`,
-            styles: `.months { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: calc(var(--space) * 6); }`,
-            members: `  protected readonly nextMonth = computed(() => \`\${addMonths(this.today(), 1).slice(0, 7)}-01\`);`,
-          },
-          field: {
-            doc: 'A field that opens a calendar, for a form or a search.',
-            template: `<ds-date-range-picker [language]="language()" [earliest]="today()" [unavailable]="isTaken()" [label]="options().title | text" [fromLabel]="'From' | text" [toLabel]="'Until' | text" [openLabel]="'Open the calendar' | text" ${labels} [value]="stay()" (valueChange)="choose($event)" />`,
-            members: `  protected choose(stay: DayRange | null): void {
-    if (!stay) return;
-    this.picked.emit(stay.from);
-    if (stay.to) this.picked.emit(stay.to);
-  }`,
-          },
-          list: {
-            doc: 'What is taken, in words, for who plans far ahead.',
-            template: `<ul>
-  @for (one of taken(); track one.from) {
-    <li><ds-badge tone="warning">{{ 'Taken' | text }}</ds-badge> {{ one.from | date }} – {{ one.to | date }}</li>
-  } @empty {
-    <li>{{ 'Free on all days' | text }}</li>
-  }
-</ul>`,
-            styles: `${PLAIN_LIST}
-li { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); padding-block: calc(var(--space) * 2); border-block-end: 1px solid var(--color-border); }`,
           },
         },
         mount: {
@@ -1538,9 +1057,10 @@ afterEach(() => vi.useRealTimers());
     expect((await screen.findByRole('status')).textContent).toContain('2 nights');
   });`,
           `  it('says which days are taken', async () => {
-    mount${at.name}({ design: 'list' });
+    mount${at.name}();
 
-    expect(await screen.findAllByText('Taken')).toHaveLength(${say.rows.length});
+    await screen.findByText('Taken');
+    expect(screen.getAllByText(/ – /)).toHaveLength(${say.rows.length});
   });`,
         ],
       },

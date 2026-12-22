@@ -8,6 +8,7 @@ const LONG = 24;
 const READS = {
   range: ['RangeFilter', '{}', 'readRange'],
   chosen: ['readonly string[]', '[]', 'readChosen'],
+  chosenOrFlag: ['readonly string[] | true', '[]', 'readChosenOrFlag'],
   flag: ['boolean', 'false', '(value) => value === true'],
   answer: [
     'boolean | undefined',
@@ -107,6 +108,7 @@ export function pipeOf(field, name) {
     code,
     doc,
     from = `${field.type} | undefined`,
+    helpers = '',
   } = field.pipes[name];
   const body =
     withHelpers(`/** ${doc ?? `\`{{ value() | ${name} }}\`, and nothing without a value.`} */
@@ -118,7 +120,8 @@ export class ${pipeClass(name)} implements PipeTransform {
     if (value === undefined) return '';
     ${code}
   }
-}`);
+}
+${helpers}`);
   return `${importsFor(body, { [`./${field.slug}`]: field.exports })}\n\n${body}`;
 }
 

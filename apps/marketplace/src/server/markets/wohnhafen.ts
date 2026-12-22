@@ -75,12 +75,14 @@ export const wohnhafen: MarketDefinition = {
           }),
           attribute('floor', 'Etage', 'number', { filter: 'range' }),
           attribute('address', 'Adresse', 'address', { group: 'Lage' }),
-          attribute('station', 'Weg zum Bahnhof', 'distance', {
+          attribute('station', 'Weg zum Bahnhof', 'measurement', {
             unit: 'km',
+            settings: { away: true },
             group: 'Lage',
           }),
           attribute('available', 'Frei ab', 'date', { onCard: true }),
-          attribute('built', 'Baujahr', 'year', {
+          attribute('built', 'Baujahr', 'number', {
+            settings: { format: 'year' },
             filter: 'range',
             group: 'Gebäude',
           }),
@@ -113,7 +115,10 @@ export const wohnhafen: MarketDefinition = {
             ],
             filter: 'list',
           }),
-          attribute('fee', 'Hausgeld', 'recurring-price', { group: 'Kosten' }),
+          attribute('fee', 'Hausgeld', 'price', {
+            settings: { per: ['month'] },
+            group: 'Kosten',
+          }),
           attribute('floor-plan', 'Grundriss', 'image', {
             group: 'Unterlagen',
           }),
@@ -145,7 +150,8 @@ export const wohnhafen: MarketDefinition = {
             filter: 'list',
           }),
           attribute('address', 'Adresse', 'address', { group: 'Lage' }),
-          attribute('built', 'Baujahr', 'year', {
+          attribute('built', 'Baujahr', 'number', {
+            settings: { format: 'year' },
             filter: 'range',
             group: 'Gebäude',
           }),

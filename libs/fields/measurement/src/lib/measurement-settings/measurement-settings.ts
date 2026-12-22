@@ -1,9 +1,17 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
+import {
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  output,
+} from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Input } from '@marketplace/design-system/input';
 import { Switch } from '@marketplace/design-system/switch';
+import { readMeasurementOptions } from '../measurement';
 
 /** Measurement in the studio, where a market sets up its catalog. */
 @Component({
@@ -31,9 +39,23 @@ export class MeasurementSettings {
     ...this.value(),
   }));
 
+  protected readonly Infinity = Infinity;
+  protected readonly options = computed(() =>
+    readMeasurementOptions(this.settings().settings),
+  );
+
+  protected numberIn(text: string): number | undefined {
+    return text ? Number(text) : undefined;
+  }
+
   protected change(changes: Partial<AttributeDefinition>): void {
     this.settings.update((settings) => ({ ...settings, ...changes }));
     this.valueChange.emit(this.settings());
+  }
+
+  /** For what only this type of field knows. */
+  protected setOwn(changes: Options): void {
+    this.change({ settings: { ...this.settings().settings, ...changes } });
   }
 }
 

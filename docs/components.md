@@ -7,15 +7,15 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Where                              | Components | How it is counted                                                                        |
 | ---------------------------------- | ---------: | ---------------------------------------------------------------------------------------- |
 | Pages                              |      1,567 | 395 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
-| Widget designs                     |        515 | 100 of the 400 widgets have several designs to choose from, the others have one          |
-| Widget loading states and settings |        800 | One of each per widget                                                                   |
-| Shared parts of domains            |        678 | 3 per domain                                                                             |
-| Fields                             |        392 | 56 types, shown in 7 places                                                              |
+| Widget designs                     |        505 | 97 of the 393 widgets have several designs to choose from, the others have one           |
+| Widget loading states and settings |        786 | One of each per widget                                                                   |
+| Shared parts of domains            |        639 | 3 per domain                                                                             |
+| Fields                             |        315 | 45 types, shown in 7 places                                                              |
 | Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                    |
 | Entities                           |        110 | 3 views each, and more where a page shows them                                           |
-| Design system                      |        243 | 81 components with 2 inner parts each                                                    |
-| Core                               |        107 | 32 chart parts, 16 printed documents and others                                          |
-| **Total**                          |  **4,550** |                                                                                          |
+| Design system                      |        246 | 82 components with 2 inner parts each                                                    |
+| Core                               |        108 | 32 chart parts, 16 printed documents and others                                          |
+| **Total**                          |  **4,414** |                                                                                          |
 
 <!-- /map -->
 
@@ -115,14 +115,14 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | collection | several things of one kind                    | rows, carousel         |      28 |
 | spotlight  | one thing worth a closer look                 | one                    |      11 |
 | progress   | something of your own, and how far it is      | one                    |      19 |
-| stat       | a number, and how it moves                    | one                    |      13 |
-| chart      | numbers over time                             | one                    |      17 |
+| stat       | a number, and how it moves                    | one                    |      12 |
+| chart      | numbers over time                             | one                    |      16 |
 | ranking    | who or what comes first                       | one                    |      13 |
 | counter    | how much waits for somebody                   | one                    |       4 |
 | goal       | how far it is to the end                      | one                    |       7 |
 | match      | a score, and what it is made of               | one                    |       5 |
 | scale      | where something stands on a scale             | steps, dial            |      11 |
-| form       | a question to somebody, or a wish             | one                    |      16 |
+| form       | a question to somebody, or a wish             | one                    |      15 |
 | check      | type something in, and get an answer          | one                    |      11 |
 | calculator | numbers to play with, and what they come to   | one                    |      11 |
 | finder     | a few questions that end in advice            | one                    |       3 |
@@ -144,8 +144,8 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | turn       | something seen from all sides                 | one                    |       3 |
 | player     | something to hear or to watch                 | one                    |       2 |
 | map        | places, and what is there                     | one                    |      10 |
-| picker     | one of several to choose                      | list, tiles            |      14 |
-| action     | one thing to do                               | one                    |      12 |
+| picker     | one of several to choose                      | list, tiles            |      11 |
+| action     | one thing to do                               | one                    |      11 |
 | notice     | something to know right now                   | one                    |       9 |
 | badge      | a promise somebody checked                    | one                    |       7 |
 | trail      | the way back up                               | one                    |       1 |
@@ -177,8 +177,8 @@ Sections that fit on any page: 15 groups, 57 blocks and 42 designs.
 
 ## Fields
 
-The catalog describes a product with fields. Each of the 56 types has a component for each of 7 places: display, card label, filter, form input, comparison cell, table cell, settings.
+The catalog describes a product with fields. Each of the 45 types has a component for each of 7 places: display, card label, filter, form input, comparison cell, table cell, settings.
 
-text, number, measurement, dimensions, price, yes or no, single choice, multiple choice, colour, size, date, date range, time, duration, schedule, number range, rating, grade, country, language, place, address, phone number, email address, link, file, image, video, audio, certificate, person or company, barcode, composition, table, long text, weight, volume, price range, percentage, opening hours, year, distance, model file, person, company, brand, serial number, age range, energy class, material mix, nutrition table, tags, quantity, unit price, recurring price, coordinates.
+text, number, measurement, dimensions, price, yes or no, single choice, multiple choice, colour, size, date, date range, time, duration, schedule, number range, rating, grade, country, language, place, address, phone number, email address, link, file, image, video, audio, certificate, person or company, barcode, composition, table, opening hours, model file, person, company, brand, age range, energy class, material mix, nutrition table, tags, coordinates.
 
 <!-- /lists -->

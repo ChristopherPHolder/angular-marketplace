@@ -75,7 +75,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   shown["<b>Widgets it shows</b><br/>similar listings, from discovery/recommendations<br/>offer button, from purchase/offers<br/>buy box, from purchase/bag<br/>bid box, from purchase/auctions<br/>deposit, from purchase/payments<br/>contact seller, from communication/messages<br/>monthly cost, from services/finance<br/>transport estimate, from services/transport<br/>variant picker, from listing/variants<br/>size table, from product/sizes<br/>floor plan, from product/drawings<br/>seat map, from product/seating<br/>share of a day, from product/facts"]
-  started["<b>Actions it starts</b><br/>bag.add, in purchase/bag<br/>saved.toggle, in discovery/saved<br/>compare.add, in discovery/compare<br/>offer.start, in purchase/offers<br/>report.start, in communication/abuse-reports"]
+  started["<b>Actions it starts</b><br/>bag.add, in purchase/bag<br/>saved.toggle, in discovery/saved<br/>compare.add, in discovery/compare<br/>offer.start, in purchase/offers<br/>message.start, in communication/messages<br/>report.start, in communication/abuse-reports"]
   shown --> page["<b>listing/details</b>"] --> started
 ```
 
@@ -144,15 +144,15 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 2,260 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 2,230 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,005 |
-| `core/session/data-access`              |            881 |
-| `entities/listing/ui`                   |            716 |
-| `core/reporting/ui`                     |            106 |
-| `entities/order/data-access`            |            199 |
+| `core/api/data-access`                  |            999 |
+| `core/session/data-access`              |            877 |
+| `entities/listing/ui`                   |            699 |
+| `core/reporting/ui`                     |            114 |
+| `entities/order/data-access`            |            196 |
 | `purchase/bag/data-access`              |              7 |
 | `listing/reviews/ui`                    |              6 |
 | `listing/reviews/widget-rating-summary` |              0 |
@@ -220,12 +220,14 @@ How many of the 2,260 libraries depend on these, directly or through others. The
 | compare.add      | `listing/details`         | `discovery/compare`           |
 | offer.start      | `listing/details`         | `purchase/offers`             |
 | checkout.start   | `purchase/offers`         | `purchase/checkout`           |
+| message.start    | `listing/details`         | `communication/messages`      |
 | message.start    | `listing/sellers`         | `communication/messages`      |
 | message.start    | `orders/history`          | `communication/messages`      |
 | message.start    | `selling/sales`           | `communication/messages`      |
 | report.start     | `listing/details`         | `communication/abuse-reports` |
 | report.start     | `community/forums`        | `communication/abuse-reports` |
 | return.start     | `communication/assistant` | `orders/returns`              |
+| sign-in.start    | `purchase/auctions`       | `account/access`              |
 | sign-in.start    | `purchase/checkout`       | `account/access`              |
 | sign-in.start    | `discovery/saved`         | `account/access`              |
 | boost.start      | `selling/inventory`       | `advertising/boosts`          |

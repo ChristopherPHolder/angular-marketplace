@@ -12,12 +12,14 @@ import { Texts } from '@marketplace/core/localization/util';
 import { NumberInput } from '@marketplace/design-system/number-input';
 import { Select, SelectOption } from '@marketplace/design-system/select';
 import {
-  MEASUREMENT_UNITS,
   Measurement,
+  isAmount,
   readMeasurement,
+  readMeasurementOptions,
+  unitsFor,
 } from '../measurement';
 
-/** Everybody uses the unit the market chose. Without one, sellers choose. */
+/** Everybody uses the unit the market chose. Sellers choose where there is none, and between grams and kilograms. */
 @Component({
   selector: 'field-measurement-form-input',
   imports: [NumberInput, Select, TextPipe],
@@ -26,20 +28,21 @@ import {
       [label]="attribute().label | text"
       [decreaseLabel]="'Less' | text"
       [increaseLabel]="'More' | text"
+      [min]="min()"
       [decimalSeparator]="separator()"
       [required]="attribute().required ?? false"
       [value]="value()?.value ?? null"
       (valueChange)="change($event, unit())"
     >
-      @if (attribute().unit) {
+      @if (!units().length) {
         <span slot="end">{{ attribute().unit }}</span>
       }
     </ds-number-input>
-    @if (!attribute().unit) {
+    @if (units().length) {
       <select
         dsSelect
         [attr.aria-label]="'Unit' | text"
-        [options]="units"
+        [options]="units()"
         [value]="unit()"
         (valueChange)="pick($event)"
       ></select>
@@ -68,18 +71,27 @@ export class MeasurementFormInput {
 
   private readonly texts = inject(Texts);
 
-  protected readonly units: readonly SelectOption[] = MEASUREMENT_UNITS.map(
-    (unit) => ({
+  private readonly options = computed(() =>
+    readMeasurementOptions(this.attribute().settings),
+  );
+  protected readonly units = computed<readonly SelectOption[]>(() =>
+    unitsFor(this.attribute().unit, this.options()).map((unit) => ({
       value: unit,
       label: unit.replace('2', '²').replace('3', '³'),
-    }),
+    })),
+  );
+  protected readonly min = computed(() =>
+    this.options().isAway || isAmount(this.unit()) ? 0 : undefined,
   );
   protected readonly separator = computed(() =>
     this.texts.number(0.5).includes(',') ? ',' : '.',
   );
   /** Somebody can pick the unit before there is a number. */
   protected readonly unit = linkedSignal<string>(
-    () => this.value()?.unit ?? this.attribute().unit ?? 'm',
+    () =>
+      this.value()?.unit ??
+      this.attribute().unit ??
+      (this.options().isAway ? 'km' : 'm'),
   );
 
   /** The number stays: people who pick another unit had the wrong one before. */

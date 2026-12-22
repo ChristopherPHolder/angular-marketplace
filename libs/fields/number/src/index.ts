@@ -5,3 +5,4 @@ export * from './lib/number-form-input/number-form-input';
 export * from './lib/number-comparison-cell/number-comparison-cell';
 export * from './lib/number-table-cell/number-table-cell';
 export * from './lib/number-settings/number-settings';
+export type { NumberFormat } from './lib/number';

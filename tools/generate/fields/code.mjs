@@ -4,7 +4,7 @@ const MODULES = {
   '@angular/core':
     'Component DestroyRef Pipe PipeTransform afterNextRender computed effect inject input linkedSignal output signal untracked',
   '@marketplace/core/catalog/util': 'AttributeDefinition RangeFilter',
-  '@marketplace/core/configuration/util': 'MarketStore',
+  '@marketplace/core/configuration/util': 'MarketStore Options',
   '@marketplace/core/localization/util': 'Texts',
   '@marketplace/design-system/color-picker': 'ColorSwatch',
   '@marketplace/design-system/combobox': 'ComboboxOption',
@@ -24,7 +24,7 @@ const MODULES = {
   '@marketplace/toolkit/text':
     'initialsOf joinWords maskAllButLast matchesSearch shorten',
   '@marketplace/toolkit/units':
-    'LengthUnit Quantity Unit UnitSystem VolumeUnit WeightUnit convert formatQuantity kindOfUnit toReadable',
+    'LengthUnit Quantity Unit UnitKind UnitSystem VolumeUnit WeightUnit convert formatQuantity kindOfUnit toReadable',
   '@marketplace/toolkit/urls': 'buildQuery safeWebsite siteName',
   '@marketplace/toolkit/validation': 'checkEmail checkPhone checkPostcode',
 };
@@ -80,6 +80,10 @@ function readRange(value: unknown): RangeFilter {
     max: typeof max === 'number' ? max : undefined,
   };
 }`,
+  readChosenOrFlag: `
+function readChosenOrFlag(value: unknown): readonly string[] | true {
+  return value === true || readChosen(value);
+}`,
   readChosen: `
 /** Filters come from an address, where anybody can write anything. */
 function readChosen(value: unknown): readonly string[] {
@@ -127,12 +131,15 @@ export function partsIn(template) {
 
 /** Adds the small functions that the code calls but doesn't have. */
 export function withHelpers(code) {
-  const missing = Object.entries(HELPERS).filter(
-    ([name]) =>
-      new RegExp(`\\b${name}\\b`).test(code) &&
-      !code.includes(`function ${name}(`),
+  // One can call another that stands below it in the list.
+  return Object.entries(HELPERS).reduce(
+    (all, [name, helper]) =>
+      new RegExp(`\\b${name}\\b`).test(all) &&
+      !all.includes(`function ${name}(`)
+        ? `${all}\n${helper}`
+        : all,
+    code.trim(),
   );
-  return [code.trim(), ...missing.map(([, helper]) => helper)].join('\n');
 }
 
 export function exportsOf(code) {
@@ -145,7 +152,7 @@ export function exportsOf(code) {
 /**
  * The import lines for some code.
  *
- * @param own names by the file they come from, such as `../weight`
+ * @param own names by the file they come from, such as `../price`
  * @param parts what the template uses
  */
 export function importsFor(code, own, parts = []) {

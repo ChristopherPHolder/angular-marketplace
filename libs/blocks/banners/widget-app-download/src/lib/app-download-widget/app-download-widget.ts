@@ -1,56 +1,33 @@
-import { Component, computed, inject } from '@angular/core';
-import { BannersStore } from '@marketplace/blocks/banners/data-access';
+import { Component, computed } from '@angular/core';
+import { BlockHeading } from '@marketplace/blocks/parts/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { Button } from '@marketplace/design-system/button';
+import { Icon } from '@marketplace/design-system/icon';
+import { drawCode } from '../app-download-code';
 import {
   AppDownloadOptions,
   readAppDownloadOptions,
 } from '../app-download-options';
-import { AppDownloadPhonePreview } from '../app-download-phone-preview/app-download-phone-preview';
-import { AppDownloadScanACode } from '../app-download-scan-a-code/app-download-scan-a-code';
-import { AppDownloadStoreButtons } from '../app-download-store-buttons/app-download-store-buttons';
 
 /** Where to get the app of the market. */
 @Component({
   selector: 'blocks-app-download-widget',
-  imports: [
-    AppDownloadPhonePreview,
-    AppDownloadScanACode,
-    AppDownloadStoreButtons,
-  ],
-  template: `@switch (design) {
-    @case ('scan-a-code') {
-      <blocks-app-download-scan-a-code [options]="options" />
-    }
-    @case ('phone-preview') {
-      <blocks-app-download-phone-preview
-        [options]="options"
-        [listings]="listings()"
-      />
-    }
-    @default {
-      <blocks-app-download-store-buttons [options]="options" />
-    }
-  }`,
-  styles: `
-    :host {
-      display: block;
-      container-type: inline-size;
-    }
-  `,
+  imports: [BlockHeading, Button, Icon, MarketLink, TextPipe],
+  templateUrl: './app-download-widget.html',
+  styleUrl: './app-download-widget.scss',
 })
 export class AppDownloadWidget {
   private readonly widget = injectWidget<AppDownloadOptions>();
-  private readonly store = inject(BannersStore);
-  protected readonly design = this.widget.design ?? 'store-buttons';
   protected readonly options = readAppDownloadOptions(this.widget.options);
-  private readonly listingsPage = this.store.listings(() =>
-    this.design === 'phone-preview'
-      ? { filters: { status: 'live' }, sort: '-publishedAt', pageSize: 4 }
-      : undefined,
-  );
-  protected readonly listings = computed(() =>
-    this.listingsPage.hasValue()
-      ? (this.listingsPage.value()?.items ?? [])
-      : [],
+  protected readonly squares = computed(() => drawCode(this.options.code));
+  /** Every dark square, as one line to draw. */
+  protected readonly path = computed(() =>
+    (this.squares() ?? [])
+      .flatMap((row, y) =>
+        row.map((isDark, x) => (isDark ? `M${x} ${y}h1v1h-1z` : '')),
+      )
+      .join(''),
   );
 }

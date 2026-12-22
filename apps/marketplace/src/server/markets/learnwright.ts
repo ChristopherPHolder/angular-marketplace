@@ -89,7 +89,9 @@ export const learnwright: MarketDefinition = {
           attribute('starts', 'Starts on', 'date', { filter: 'range' }),
           attribute('hours', 'Class hours', 'schedule'),
           attribute('language', 'Taught in', 'language', { filter: 'list' }),
-          attribute('group-size', 'People in a group', 'quantity'),
+          attribute('group-size', 'People in a group', 'number', {
+            settings: { format: 'count' },
+          }),
           attribute('certificate', 'Certificate', 'certificate', {
             group: 'What you get',
             options: ['Course certificate'],
@@ -101,7 +103,9 @@ export const learnwright: MarketDefinition = {
           attribute('skills', 'Skills', 'tags', {
             options: ['Measuring', 'Planning', 'Tool care', 'Finishing'],
           }),
-          attribute('before', 'What you need to know', 'long-text'),
+          attribute('before', 'What you need to know', 'text', {
+            settings: { format: 'long' },
+          }),
           attribute('rating', 'Rated by students', 'rating'),
         ],
       },

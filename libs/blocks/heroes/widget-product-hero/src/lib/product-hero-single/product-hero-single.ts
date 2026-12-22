@@ -32,7 +32,7 @@ import { ProductHeroOptions } from '../product-hero-options';
         }
       </div>
       <div class="words">
-        <h2>{{ one | listingTitle }}</h2>
+        <h1>{{ one | listingTitle }}</h1>
         <p class="price">{{ one.price | money }}</p>
         <a
           dsButton
@@ -84,7 +84,7 @@ import { ProductHeroOptions } from '../product-hero-options';
       padding-block-start: calc(var(--space) * 6);
       text-align: center;
     }
-    h2 {
+    h1 {
       margin: 0;
       font: 600 1.5rem / 1.2 var(--font-heading);
     }
@@ -104,7 +104,7 @@ import { ProductHeroOptions } from '../product-hero-options';
         inline-size: min(100%, 44rem);
         text-align: start;
       }
-      h2 {
+      h1 {
         flex: 1;
       }
     }

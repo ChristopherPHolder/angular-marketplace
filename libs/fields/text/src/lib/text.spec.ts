@@ -19,11 +19,15 @@ const attribute: AttributeDefinition = {
 
 describe('fields/text', () => {
   it.each([
-    ['Solid oak', 'Solid oak'],
-    ['  Solid \n oak ', 'Solid oak'],
-    [500, '500'],
-  ])('writes %j as %j', async (value, text) => {
-    const { read } = show(TextDisplay, value);
+    ['Solid oak', 'Solid oak', {}],
+    ['  Solid \n oak ', 'Solid oak', {}],
+    [500, '500', {}],
+    ['One line', 'One line', { settings: { format: 'long' } }],
+    ['One\r\n\r\n\r\nTwo', 'OneTwo', { settings: { format: 'long' } }],
+    ['ab 12-3456', '•••• 3456 Show', { settings: { format: 'code' } }],
+    [20260412, '•••• 0412 Show', { settings: { format: 'code' } }],
+  ])('writes %j as %j', async (value, text, changes) => {
+    const { read } = show(TextDisplay, value, changes);
 
     await expect.poll(read).toBe(text);
   });
@@ -46,13 +50,49 @@ describe('fields/text', () => {
       TextCardLabel,
       'Made by hand in a small workshop',
       'Made by hand in a small…',
+      {},
     ],
-    ['table cell', TextTableCell, 'Solid oak', 'Solid oak'],
-    ['comparison cell', TextComparisonCell, 'Solid oak', 'Solid oak'],
+    [
+      'card label',
+      TextCardLabel,
+      'One\n\nTwo',
+      'One Two',
+      { settings: { format: 'long' } },
+    ],
+    [
+      'card label',
+      TextCardLabel,
+      'AB12-3456',
+      '•••• 3456',
+      { settings: { format: 'code' } },
+    ],
+    ['table cell', TextTableCell, 'Solid oak', 'Solid oak', {}],
+    [
+      'table cell',
+      TextTableCell,
+      'A chair that was made by hand in a small workshop by the sea',
+      'A chair that was made by hand in a small workshop…',
+      { settings: { format: 'long' } },
+    ],
+    [
+      'table cell',
+      TextTableCell,
+      'AB12-3456',
+      '•••• 3456',
+      { settings: { format: 'code' } },
+    ],
+    ['comparison cell', TextComparisonCell, 'Solid oak', 'Solid oak', {}],
+    [
+      'comparison cell',
+      TextComparisonCell,
+      'AB12-3456',
+      '•••• 3456',
+      { settings: { format: 'code' } },
+    ],
   ])(
     'fits into a %s, and leaves it empty without a value',
-    async (_, component, start, text) => {
-      const { read, value } = show(component, start);
+    async (_, component, start, text, changes) => {
+      const { read, value } = show(component, start, changes);
       await expect.poll(read).toBe(text);
 
       value.set({ unexpected: true });
@@ -80,6 +120,56 @@ describe('fields/text', () => {
       .toEqual(['Oak', 'Walnut']);
   });
 
+  it('folds a very long text until somebody wants to read it', async () => {
+    const { read } = show(TextDisplay, `${'word '.repeat(200)}\n\nThe end`, {
+      settings: { format: 'long' },
+    });
+    const more = await screen.findByRole('button', { name: 'Read more' });
+    expect(read()).not.toContain('The end');
+
+    await userEvent.click(more);
+
+    await expect.poll(read).toContain('The end');
+  });
+
+  it('keeps the paragraphs of the seller', async () => {
+    const changed = edit(TextFormInput, undefined, {
+      settings: { format: 'long' },
+    });
+
+    await userEvent.type(
+      await screen.findByRole('textbox'),
+      'One{Enter}{Enter}Two{Enter}',
+    );
+
+    expect(changed).toHaveBeenLastCalledWith('One\n\nTwo');
+  });
+
+  it('shows a whole code when somebody asks', async () => {
+    const { read } = show(TextDisplay, 'AB12-3456', {
+      settings: { format: 'code' },
+    });
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Show' }));
+
+    await expect.poll(read).toBe('AB12-3456 Hide');
+  });
+
+  it('cleans up a code while people type, and says what cannot be in it', async () => {
+    const changed = edit(TextFormInput, undefined, {
+      settings: { format: 'code' },
+    });
+    const field = await screen.findByRole('textbox');
+
+    await userEvent.type(field, 'ab 12');
+    expect(changed).toHaveBeenLastCalledWith('AB12');
+
+    await userEvent.type(field, '#');
+    await userEvent.tab();
+    await screen.findByRole('alert');
+    expect(changed).toHaveBeenLastCalledWith(undefined);
+  });
+
   it('filters by some of the options', async () => {
     const changed = edit(TextFilter, undefined, {
       options: ['Oak', 'Walnut', 'Pine'],
@@ -102,7 +192,37 @@ describe('fields/text', () => {
     expect(changed).toHaveBeenLastCalledWith(['Oak']);
   });
 
-  it('lets the market write the list', async () => {
+  it('finds the exact one, however it was typed', async () => {
+    const changed = edit(TextFilter, undefined, {
+      settings: { format: 'code' },
+    });
+
+    await userEvent.type(await screen.findByRole('searchbox'), 'ab 12-34');
+    await userEvent.tab();
+    expect(changed).toHaveBeenLastCalledWith(['AB12-34']);
+
+    await userEvent.clear(screen.getByRole('searchbox'));
+    await userEvent.tab();
+    expect(changed).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it('filters out listings without a long text', async () => {
+    const changed = edit(TextFilter, undefined, {
+      settings: { format: 'long' },
+    });
+
+    await userEvent.click(
+      await screen.findByRole('switch', { name: 'Only with a description' }),
+    );
+    expect(changed).toHaveBeenLastCalledWith(true);
+
+    await userEvent.click(
+      screen.getByRole('switch', { name: 'Only with a description' }),
+    );
+    expect(changed).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it('lets the market write suggestions', async () => {
     const changed = edit(TextSettings, undefined, { options: ['Oak'] });
 
     await userEvent.type(
@@ -113,6 +233,23 @@ describe('fields/text', () => {
     expect(changed).toHaveBeenLastCalledWith(
       expect.objectContaining({ options: ['Oak', 'Walnut'] }),
     );
+  });
+
+  it('lets the market say what kind of text it is, and filters fitting to it', async () => {
+    const changed = edit(TextSettings);
+
+    await userEvent.selectOptions(
+      await screen.findByLabelText('What kind of text'),
+      'long',
+    );
+    await expect.poll(() => screen.queryByLabelText('Suggestions')).toBeNull();
+    await userEvent.click(screen.getByLabelText('Let people filter by it'));
+
+    expect(changed).toHaveBeenLastCalledWith({
+      ...attribute,
+      ...{ settings: { format: 'long' } },
+      filter: 'yes-no',
+    });
   });
 
   function show(

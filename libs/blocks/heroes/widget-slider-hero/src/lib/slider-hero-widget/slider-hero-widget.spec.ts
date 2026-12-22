@@ -7,7 +7,6 @@ import {
   HeroesSeed,
   provideHeroesFakes,
 } from '@marketplace/blocks/heroes/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
@@ -17,7 +16,7 @@ import { SliderHeroWidget } from '../slider-hero-widget/slider-hero-widget';
 
 describe(SliderHeroWidget, () => {
   it('shows the next one when somebody asks for it', async () => {
-    mountSliderHero({ design: 'fade', options: { seconds: 0 } });
+    mountSliderHero({ options: { seconds: 0 } });
     const [first, second] = listingMother.list(2);
     const isShown = (name: string) =>
       !screen.getByText(name).closest('[inert]');
@@ -49,14 +48,8 @@ describe(SliderHeroWidget, () => {
     expect(screen.queryByText(listingMother.list(1)[0].title)).toBeNull();
   });
 
-  it.each([
-    'fade',
-    'slide',
-    'stacked-cards',
-    'with-thumbnails',
-    'with-progress',
-  ])('says what matters as “%s”', async (design) => {
-    mountSliderHero({ design });
+  it('says what matters', async () => {
+    mountSliderHero();
 
     expect(
       (await screen.findAllByText(listingMother.list(1)[0].title)).length,
@@ -87,7 +80,6 @@ describe(SliderHeroWidget, () => {
         provideWidget(placed),
         provideHeroesFakes(seed),
         provideRouter([{ path: '**', children: [] }]),
-        provideApiClientFake(),
       ],
     });
     TestBed.createComponent(SliderHeroWidget);

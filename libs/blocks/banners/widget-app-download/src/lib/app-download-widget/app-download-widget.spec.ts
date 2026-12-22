@@ -7,10 +7,8 @@ import {
   BannersSeed,
   provideBannersFakes,
 } from '@marketplace/blocks/banners/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import { listingMother } from '@marketplace/entities/listing/testing';
 import { AppDownloadOptions } from '../app-download-options';
 import { AppDownloadSettings } from '../app-download-settings/app-download-settings';
 import { AppDownloadWidget } from '../app-download-widget/app-download-widget';
@@ -26,26 +24,23 @@ describe(AppDownloadWidget, () => {
   });
 
   it('has a link beside the code, for the phone somebody holds already', async () => {
-    mountAppDownload({ design: 'scan-a-code' });
+    mountAppDownload();
 
     expect(
-      await screen.findByRole('link', { name: 'Get the app' }),
-    ).toHaveProperty('href', 'https://example.com/app');
+      await screen.findByRole('link', { name: 'For Android' }),
+    ).toHaveProperty('href', 'https://example.com/app/android');
     expect(
       screen.getByRole('img', { name: 'Code that leads to the app' }),
     ).toBeInstanceOf(Element);
   });
 
-  it.each(['store-buttons', 'scan-a-code', 'phone-preview'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountAppDownload({ design });
+  it('says what matters', async () => {
+    mountAppDownload();
 
-      expect(
-        (await screen.findAllByText('Take the market with you')).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText('Take the market with you')).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -61,15 +56,14 @@ describe(AppDownloadWidget, () => {
   });
 
   function mountAppDownload({
-    seed = { listings: listingMother.list(4) },
+    seed = {},
     ...placed
   }: Partial<PlacedWidget> & { readonly seed?: BannersSeed } = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
         provideBannersFakes(seed),
-        provideRouter([]),
-        provideApiClientFake(),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     TestBed.createComponent(AppDownloadWidget);

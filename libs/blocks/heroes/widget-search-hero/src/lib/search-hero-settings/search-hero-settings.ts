@@ -15,13 +15,6 @@ const SCHEMA: FormSchema = {
       label: 'What the field says while it is empty',
       type: 'text',
     },
-    {
-      name: 'count',
-      label: 'How many categories',
-      type: 'number',
-      min: 3,
-      max: 12,
-    },
   ],
 };
 

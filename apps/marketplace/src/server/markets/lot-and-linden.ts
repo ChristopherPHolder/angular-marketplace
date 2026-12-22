@@ -76,14 +76,18 @@ export const lotAndLinden: MarketDefinition = {
             onCard: true,
             required: true,
           }),
-          attribute('made', 'Made in', 'year', { filter: 'range' }),
+          attribute('made', 'Made in', 'number', {
+            settings: { format: 'year' },
+            filter: 'range',
+          }),
           attribute('dimensions', 'Dimensions', 'dimensions', { unit: 'cm' }),
           attribute('technique', 'Technique', 'multiple-choice', {
             options: ['Oil', 'Watercolour', 'Etching', 'Bronze', 'Charcoal'],
             filter: 'list',
           }),
           attribute('signed', 'Signed', 'yes-or-no', { filter: 'yes-no' }),
-          attribute('estimate', 'Estimate', 'price-range', {
+          attribute('estimate', 'Estimate', 'price', {
+            settings: { range: true },
             onCard: true,
             group: 'The sale',
           }),
@@ -98,7 +102,8 @@ export const lotAndLinden: MarketDefinition = {
             filter: 'yes-no',
             group: 'Condition',
           }),
-          attribute('provenance', 'Provenance', 'long-text', {
+          attribute('provenance', 'Provenance', 'text', {
+            settings: { format: 'long' },
             group: 'Papers',
           }),
           attribute('certificate', 'Certificate', 'certificate', {

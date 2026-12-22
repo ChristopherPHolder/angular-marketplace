@@ -44,8 +44,14 @@ export function detailParts({ domain, page }) {
   const entity = page.entity ? entityOf(page.entity) : domain.main;
   const isMain = entity === domain.main;
   const actions = domain.runs
-    .filter((name) => ACTIONS[name])
-    .map((name) => ({ name, label: ACTIONS[name][0], icon: ACTIONS[name][1] }));
+    // What nobody can see yet, nobody can buy.
+    .filter((name) => ACTIONS[name] && page.slug !== 'listing-preview')
+    .map((name) => ({ name, label: ACTIONS[name][0], icon: ACTIONS[name][1] }))
+    // The menu shows the first one a market has as a button.
+    .sort(
+      (one, other) =>
+        Number(BUYING.includes(other.name)) - Number(BUYING.includes(one.name)),
+    );
   const related = isMain
     ? (domain.others.find(({ name }) => name === 'listing') ?? entity)
     : entity;
@@ -109,7 +115,31 @@ const pictureField = (entity) =>
   entity.fields.find(({ kind }) => kind === 'picture' || kind === 'pictures');
 
 /** What a page about a listing is there for. The first one a market has stands out. */
-const BUYING = ['bag.add', 'offer.start', 'checkout.start'];
+const BUYING = ['bag.add', 'offer.start', 'message.start', 'checkout.start'];
+
+/** On the page of a listing, how it is sold decides about these. */
+const BY_SALE_MODE = `/** How something is sold for these to make sense, and the widget that does the same. */
+const BUYING: Readonly<Record<string, { readonly modes: readonly ListingSaleMode[]; readonly widget?: string }>> = {
+  'bag.add': { modes: ['fixed-price', 'offers'], widget: 'purchase/bag/buy-box' },
+  'offer.start': { modes: ['offers'], widget: 'purchase/offers/offer-button' },
+  'message.start': { modes: ['rental', 'booking', 'contact'] },
+};`;
+const fittingActions = (
+  page,
+) => `  /** Only what fits how it is sold, and what no widget on the page does already. */
+  protected readonly actions = computed(() => {
+    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    const page = this.market.configuration().pages['${page}'];
+    const placed = Object.values(page?.slots ?? {})
+      .flat()
+      .flatMap(({ widgets }) => widgets.map(({ widget }) => widget));
+    return ACTIONS.filter(({ name }) => {
+      const buying = BUYING[name];
+      if (!buying) return true;
+      const isFor = listing && isListingAvailable(listing) && buying.modes.includes(listing.saleMode);
+      return isFor && !placed.includes(buying.widget ?? '');
+    });
+  });`;
 
 function pagePart({
   domain,
@@ -142,15 +172,18 @@ function pagePart({
   const relatedCall = related === domain.main ? 'list' : many(related);
   const picture = pictureField(entity);
   const isPublic = !isPrivate(domain);
+  // Where the catalog may add what belongs to that kind of listing.
+  const showsItsKind = domain.path === 'listing/details';
+  const isSold = isListing && actions.some(({ name }) => name === 'bag.add');
   return component({
     name,
     doc: page.intro,
     before: actions.length
-      ? `const ACTIONS: readonly MenuAction[] = [
+      ? `${isSold ? `${BY_SALE_MODE}\n\n` : ''}const ACTIONS: readonly MenuAction[] = [
   ${actions.map(({ name: action, label, icon }) => `{ name: '${action}', label: '${label}', icon: '${icon}'${BUYING.includes(action) ? ', isMain: true' : ''} }`).join(',\n  ')},
 ];`
       : '',
-    template: `<core-page-layout page="${page.configName}" [context]="{ ${contextKey}: id() }">
+    template: `<core-page-layout page="${page.configName}" [context]="{ ${contextKey}: id() }"${showsItsKind ? ` [listingType]="${variable}.hasValue() ? ${variable}.value().type : undefined"` : ''}>
   @if (${variable}.hasValue()) {
     @let shown = ${variable}.value();
     ${
@@ -163,7 +196,7 @@ function pagePart({
     <ng-template coreSlot="summary">
       <${prefix}-heading [${variable}]="shown">
         ${steps ? `<${domain.areaName}-${kebabOf(steps)} [statuses]="steps()" [busy]="moving.isBusy()" (chosen)="move($event)" />` : ''}
-        <core-actions-menu ${actions.length ? '[actions]="actions" ' : ''}[params]="{ ${contextKey}: shown.id }" />
+        <core-actions-menu ${actions.length ? `[actions]="actions${isSold ? '()' : ''}" ` : ''}[params]="{ ${contextKey}: shown.id }" />
       </${prefix}-heading>
       ${
         steps
@@ -215,6 +248,7 @@ h2 { margin: 0 0 calc(var(--space) * 4); font: 600 1.25rem / 1.3 var(--font-head
       : '',
     members: `  private readonly store = inject(${domain.storeName});
 ${permission && steps ? '  private readonly permissions = inject(Permissions);' : ''}
+${isSold ? '  private readonly market = inject(MarketStore);' : ''}
 
   protected readonly id = injectRouteId();
   protected readonly ${variable} = ${call};
@@ -222,7 +256,7 @@ ${permission && steps ? '  private readonly permissions = inject(Permissions);' 
   protected readonly others = computed(() =>
     this.around.hasValue() ? this.around.value().items${related === entity ? '.filter(({ id }) => id !== this.id())' : ''} : [],
   );
-${actions.length ? '  protected readonly actions = ACTIONS;' : ''}
+${isSold ? fittingActions(page.configName) : actions.length ? '  protected readonly actions = ACTIONS;' : ''}
 ${
   dates.length
     ? `  protected readonly moments = computed((): readonly Moment[] => {
@@ -558,6 +592,7 @@ const skeletonPart = ({ name }) =>
 function specPart(at) {
   const { domain, page, entity, name, steps, actions, dates } = at;
   const { typeName: Type, propertyName, contextKey } = entity;
+  const isSold = actions.some(({ name }) => name === 'bag.add');
   const seed = many(entity);
   const manyName = pascal(entity.plural);
   const title = `${propertyName}Title(ONE)`;
@@ -644,6 +679,32 @@ function specPart(at) {
     expect(TestBed.inject(ActionsFake).ran()).toEqual([{ name: '${action.name}', params: { ${contextKey}: ONE.id } }]);
     ${actions[1] ? `expect(screen.queryByRole('menuitem', { name: '${actions[1].label}' })).toBeNull();` : ''}
   });`);
+    if (isSold) {
+      tests.push(
+        `it('asks people to write where a price tag isn’t enough', async () => {
+    openPage({ listing: { ...ONE, saleMode: 'contact' } });
+
+    expect(await screen.findByRole('button', { name: 'Write a message' })).toBeInstanceOf(HTMLElement);
+    expect(screen.queryByRole('button', { name: 'Add to bag' })).toBeNull();
+  });`,
+        `it('leaves buying to the widget that does it', async () => {
+    openPage();
+    await screen.findByRole('button', { name: 'Add to bag' });
+
+    useMarket({
+      market: 'wheels',
+      pages: {
+        '${page.configName}': {
+          template: 'listing/classic',
+          slots: { summary: [{ arrange: 'stack', widgets: [{ widget: 'purchase/bag/buy-box' }] }] },
+        },
+      },
+    });
+
+    await expect.poll(() => screen.queryByRole('button', { name: 'Add to bag' })).toBeNull();
+  });`,
+      );
+    }
   } else if (dates.length) {
     tests.push(`it('says what happened when', async () => {
     openPage();
@@ -657,17 +718,18 @@ function specPart(at) {
     `describe(${name}, () => {
   ${tests.join('\n\n  ')}
 
-  const ONE = ${propertyName}Mother.build({ id: 'demo:4' });
+  const ONE = ${propertyName}Mother.build({ id: 'demo:4'${isSold ? ", status: 'live', quantity: 1, saleMode: 'offers'" : ''} });
 
-  function openPage({ id = ONE.id, refusal${start ? ', status = ONE.status' : ''}${actions.length ? ', unavailable = []' : ''} }: {
+  function openPage({ id = ONE.id, refusal${isSold ? ', listing = ONE' : ''}${start ? ', status = ONE.status' : ''}${actions.length ? ', unavailable = []' : ''} }: {
     readonly id?: string;
     readonly refusal?: number;
+    ${isSold ? 'readonly listing?: Listing;' : ''}
     ${start ? `readonly status?: ${Type}Status;` : ''}
     ${actions.length ? 'readonly unavailable?: readonly string[];' : ''}
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
-        provide${domain.typeName}Fakes({ ${seed}: [${start ? '{ ...ONE, status }' : 'ONE'}] }),
+        provide${domain.typeName}Fakes({ ${seed}: [${start ? '{ ...ONE, status }' : isSold ? 'listing' : 'ONE'}] }),
         ${needsApi(domain) ? 'provideApiClientFake(),' : ''}
         provideActionsFake(),
         provideRouter([]),

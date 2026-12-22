@@ -4,30 +4,49 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
-import { EditorialHeroIndex } from '../editorial-hero-index/editorial-hero-index';
 import { EditorialHeroMagazine } from '../editorial-hero-magazine/editorial-hero-magazine';
 import {
   EditorialHeroOptions,
   readEditorialHeroOptions,
 } from '../editorial-hero-options';
 import { EditorialHeroPortrait } from '../editorial-hero-portrait/editorial-hero-portrait';
-import { EditorialHeroQuote } from '../editorial-hero-quote/editorial-hero-quote';
 import { EditorialHeroSkeleton } from '../editorial-hero-skeleton/editorial-hero-skeleton';
 
 /** The newest story of the market, told like the front of a magazine. */
 @Component({
   selector: 'blocks-editorial-hero-widget',
   imports: [
-    EditorialHeroIndex,
     EditorialHeroMagazine,
     EditorialHeroPortrait,
-    EditorialHeroQuote,
     EditorialHeroSkeleton,
     EmptyState,
     ErrorMessage,
     TextPipe,
   ],
-  templateUrl: './editorial-hero-widget.html',
+  template: `@if (guides.hasValue()) {
+      @if (!guides.value().items.length) {
+        <ds-empty-state [heading]="'Nothing to read yet' | text" [level]="3" />
+      } @else {
+        @switch (design) {
+          @case ('portrait') {
+            <blocks-editorial-hero-portrait [guides]="guides.value().items" />
+          }
+          @default {
+            <blocks-editorial-hero-magazine
+              [options]="options"
+              [guides]="guides.value().items"
+            />
+          }
+        }
+      }
+    } @else if (guides.error()) {
+      <core-error-message
+        message="We couldn’t load the guides"
+        (retry)="guides.reload()"
+      />
+    } @else {
+      <blocks-editorial-hero-skeleton />
+    }`,
   styles: `
     :host {
       display: block;

@@ -24,26 +24,14 @@
       "@marketplace/blocks/banners/ui": [
         "./libs/blocks/banners/ui/src/index.ts"
       ],
-      "@marketplace/blocks/banners/widget-announcement-strip": [
-        "./libs/blocks/banners/widget-announcement-strip/src/index.ts"
-      ],
       "@marketplace/blocks/banners/widget-app-download": [
         "./libs/blocks/banners/widget-app-download/src/index.ts"
-      ],
-      "@marketplace/blocks/banners/widget-category-banner": [
-        "./libs/blocks/banners/widget-category-banner/src/index.ts"
       ],
       "@marketplace/blocks/banners/widget-image-banner": [
         "./libs/blocks/banners/widget-image-banner/src/index.ts"
       ],
       "@marketplace/blocks/banners/widget-promo-tile": [
         "./libs/blocks/banners/widget-promo-tile/src/index.ts"
-      ],
-      "@marketplace/blocks/banners/widget-sign-in-nudge": [
-        "./libs/blocks/banners/widget-sign-in-nudge/src/index.ts"
-      ],
-      "@marketplace/blocks/banners/widget-sticky-banner": [
-        "./libs/blocks/banners/widget-sticky-banner/src/index.ts"
       ],
       "@marketplace/blocks/heroes/data-access": [
         "./libs/blocks/heroes/data-access/src/index.ts"
@@ -70,6 +58,7 @@
       "@marketplace/blocks/heroes/widget-video-hero": [
         "./libs/blocks/heroes/widget-video-hero/src/index.ts"
       ],
+      "@marketplace/blocks/parts/ui": ["./libs/blocks/parts/ui/src/index.ts"],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"
       ],
@@ -1311,7 +1300,6 @@
       "@marketplace/fields/dimensions": [
         "./libs/fields/dimensions/src/index.ts"
       ],
-      "@marketplace/fields/distance": ["./libs/fields/distance/src/index.ts"],
       "@marketplace/fields/duration": ["./libs/fields/duration/src/index.ts"],
       "@marketplace/fields/email-address": [
         "./libs/fields/email-address/src/index.ts"
@@ -1324,7 +1312,6 @@
       "@marketplace/fields/image": ["./libs/fields/image/src/index.ts"],
       "@marketplace/fields/language": ["./libs/fields/language/src/index.ts"],
       "@marketplace/fields/link": ["./libs/fields/link/src/index.ts"],
-      "@marketplace/fields/long-text": ["./libs/fields/long-text/src/index.ts"],
       "@marketplace/fields/material-mix": [
         "./libs/fields/material-mix/src/index.ts"
       ],
@@ -1344,27 +1331,14 @@
       "@marketplace/fields/opening-hours": [
         "./libs/fields/opening-hours/src/index.ts"
       ],
-      "@marketplace/fields/percentage": [
-        "./libs/fields/percentage/src/index.ts"
-      ],
       "@marketplace/fields/person": ["./libs/fields/person/src/index.ts"],
       "@marketplace/fields/phone-number": [
         "./libs/fields/phone-number/src/index.ts"
       ],
       "@marketplace/fields/place": ["./libs/fields/place/src/index.ts"],
-      "@marketplace/fields/price-range": [
-        "./libs/fields/price-range/src/index.ts"
-      ],
       "@marketplace/fields/price": ["./libs/fields/price/src/index.ts"],
-      "@marketplace/fields/quantity": ["./libs/fields/quantity/src/index.ts"],
       "@marketplace/fields/rating": ["./libs/fields/rating/src/index.ts"],
-      "@marketplace/fields/recurring-price": [
-        "./libs/fields/recurring-price/src/index.ts"
-      ],
       "@marketplace/fields/schedule": ["./libs/fields/schedule/src/index.ts"],
-      "@marketplace/fields/serial-number": [
-        "./libs/fields/serial-number/src/index.ts"
-      ],
       "@marketplace/fields/single-choice": [
         "./libs/fields/single-choice/src/index.ts"
       ],
@@ -1372,13 +1346,7 @@
       "@marketplace/fields/tags": ["./libs/fields/tags/src/index.ts"],
       "@marketplace/fields/text": ["./libs/fields/text/src/index.ts"],
       "@marketplace/fields/time": ["./libs/fields/time/src/index.ts"],
-      "@marketplace/fields/unit-price": [
-        "./libs/fields/unit-price/src/index.ts"
-      ],
       "@marketplace/fields/video": ["./libs/fields/video/src/index.ts"],
-      "@marketplace/fields/volume": ["./libs/fields/volume/src/index.ts"],
-      "@marketplace/fields/weight": ["./libs/fields/weight/src/index.ts"],
-      "@marketplace/fields/year": ["./libs/fields/year/src/index.ts"],
       "@marketplace/fields/yes-or-no": ["./libs/fields/yes-or-no/src/index.ts"],
       "@marketplace/insights/ad-impact/data-access": [
         "./libs/insights/ad-impact/data-access/src/index.ts"
@@ -2803,6 +2771,52 @@
       ],
       "@marketplace/studio/modules/widget-module-status": [
         "./libs/studio/modules/widget-module-status/src/index.ts"
+      ],
+      "@marketplace/studio/navigation/data-access": [
+        "./libs/studio/navigation/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/navigation/feature-menu-editor": [
+        "./libs/studio/navigation/feature-menu-editor/src/index.ts"
+      ],
+      "@marketplace/studio/navigation/feature-menus": [
+        "./libs/studio/navigation/feature-menus/src/index.ts"
+      ],
+      "@marketplace/studio/navigation/feature-shell": [
+        "./libs/studio/navigation/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/publishing/data-access": [
+        "./libs/studio/publishing/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/publishing/feature-changes": [
+        "./libs/studio/publishing/feature-changes/src/index.ts"
+      ],
+      "@marketplace/studio/publishing/feature-publish": [
+        "./libs/studio/publishing/feature-publish/src/index.ts"
+      ],
+      "@marketplace/studio/publishing/feature-shell": [
+        "./libs/studio/publishing/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/publishing/ui": [
+        "./libs/studio/publishing/ui/src/index.ts"
+      ],
+      "@marketplace/studio/publishing/widget-unpublished-changes": [
+        "./libs/studio/publishing/widget-unpublished-changes/src/index.ts"
+      ],
+      "@marketplace/studio/texts/data-access": [
+        "./libs/studio/texts/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/texts/feature-shell": [
+        "./libs/studio/texts/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/texts/feature-texts": [
+        "./libs/studio/texts/feature-texts/src/index.ts"
+      ],
+      "@marketplace/studio/texts/feature-translations": [
+        "./libs/studio/texts/feature-translations/src/index.ts"
+      ],
+      "@marketplace/studio/texts/ui": ["./libs/studio/texts/ui/src/index.ts"],
+      "@marketplace/studio/texts/widget-missing-translations": [
+        "./libs/studio/texts/widget-missing-translations/src/index.ts"
       ],
       "@marketplace/studio/themes/data-access": [
         "./libs/studio/themes/data-access/src/index.ts"

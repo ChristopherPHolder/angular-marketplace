@@ -6,17 +6,14 @@ import { SEARCH_FIRST_OPTIONS } from '../search-first-options';
 
 /**
  * One question in the middle of an empty page, and / goes back to it from
- * anywhere. On a phone the search never leaves the screen.
+ * anywhere. On a phone it comes first, and scrolls away like the rest.
  */
 @Component({
   selector: 'layout-landing-search-first',
   imports: [NgTemplateOutlet, Only, TextPipe],
   templateUrl: './search-first.html',
   styleUrl: './search-first.scss',
-  host: {
-    '(document:keydown./)': 'search($event)',
-    '[attr.data-search-at]': 'options().searchAt',
-  },
+  host: { '(document:keydown./)': 'search($event)' },
 })
 export class SearchFirst {
   readonly slots = input.required<LayoutSlots>();

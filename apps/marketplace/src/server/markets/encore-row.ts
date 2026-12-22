@@ -83,7 +83,8 @@ export const encoreRow: MarketDefinition = {
             onCard: true,
           }),
           attribute('row', 'Row', 'number', { group: 'The seat' }),
-          attribute('together', 'Seats together', 'quantity', {
+          attribute('together', 'Seats together', 'number', {
+            settings: { format: 'count' },
             filter: 'range',
             group: 'The seat',
           }),

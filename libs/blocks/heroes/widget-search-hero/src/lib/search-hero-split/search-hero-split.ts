@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { HeroesHeading, HeroesSearch } from '@marketplace/blocks/heroes/ui';
+import { BlockHeading, BlockSearch } from '@marketplace/blocks/parts/ui';
 import { MoneyPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -14,8 +14,8 @@ import { SearchHeroOptions } from '../search-hero-options';
 @Component({
   selector: 'blocks-search-hero-split',
   imports: [
-    HeroesHeading,
-    HeroesSearch,
+    BlockHeading,
+    BlockSearch,
     ListingTitlePipe,
     MarketLink,
     MediaImage,
@@ -73,7 +73,10 @@ import { SearchHeroOptions } from '../search-hero-options';
     @container (width >= 40rem) {
       .hero {
         grid-template-columns: 1.1fr 1fr;
-        min-block-size: clamp(24rem, 44cqi, 34rem);
+        min-block-size: max(
+          var(--hero-height, 0px),
+          clamp(24rem, 44cqi, 34rem)
+        );
       }
     }
   `,

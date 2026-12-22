@@ -36,6 +36,19 @@ export function compare(
       ];
     case 'texts':
       return namedValues([before.texts, after.texts], (text) => text);
+    case 'translations':
+      return differentNames([
+        before.translations ?? {},
+        after.translations ?? {},
+      ]).flatMap((language) =>
+        namedValues(
+          [
+            before.translations?.[language] ?? {},
+            after.translations?.[language] ?? {},
+          ],
+          (text) => text,
+        ),
+      );
     case 'modules':
       return names([before.modules, after.modules], labelOf);
     case 'navigation':

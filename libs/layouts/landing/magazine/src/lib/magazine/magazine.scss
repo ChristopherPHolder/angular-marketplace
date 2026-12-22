@@ -49,20 +49,30 @@ footer {
     padding: calc(var(--space) * 8);
   }
   .spread {
-    display: flex;
-    gap: calc(var(--space) * 8);
-  }
-  :host([data-lead='end']) .spread {
-    flex-direction: row-reverse;
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) auto;
   }
   .cover {
-    flex: 2 1 0;
-    min-inline-size: 0;
-    min-block-size: min(72dvh, 760px);
+    --hero-height: min(72dvh, 760px);
   }
   .stories {
-    flex: 1 1 0;
-    min-inline-size: 0;
+    grid-area: 1 / 2 / span 2;
+    align-self: start;
+    inline-size: clamp(15rem, 27vw, 24rem);
+    margin-inline-start: calc(var(--space) * 8);
+  }
+  :host([data-lead='end']) {
+    .spread {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .cover,
+    .main {
+      grid-column: 2;
+    }
+    .stories {
+      grid-column: 1;
+      margin-inline: 0 calc(var(--space) * 8);
+    }
   }
   h2 {
     padding-block-start: calc(var(--space) * 3);

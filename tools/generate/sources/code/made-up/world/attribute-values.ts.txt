@@ -34,6 +34,7 @@ const NUMBERS: readonly (readonly [RegExp, number, number, number?])[] = [
   [/land|plot|garden/, 120, 2_400, 20],
   [/area|size|space|m²/, 24, 240],
   [/hours?\b/, 20, 9_000, 10],
+  [/radius/, 5, 60, 5],
   [/battery/, 74, 100],
   [/storage|memory|\bgb\b/, 64, 1_024, 64],
   [/age/, 1, 12],
@@ -66,10 +67,18 @@ function numberFor(chance: Chance, { name, label, unit = '' }: AttributeDefiniti
   ];
   return Math.round(chance.between(from, to) / step) * step;
 }
-const measured: Maker = (chance, attribute) => ({
-  value: numberFor(chance, attribute),
-  ...(attribute.unit && { unit: attribute.unit }),
-});
+/** Weighs as much as a hundred of the other things. */
+const HEAVY: readonly Motif[] = ['boat', 'car', 'plane', 'truck'];
+const measured: Maker = (chance, attribute, { motif }) => {
+  const { unit, settings } = attribute;
+  // A few kilometers to the station, not as many as a car has driven.
+  if (settings?.['away']) return { value: chance.between(1, 40), unit: unit ?? 'km' };
+  const size = numberFor(chance, attribute);
+  return {
+    value: unit === 'kg' && HEAVY.includes(motif) ? size * 100 : size,
+    ...(unit && { unit }),
+  };
+};
 const barcode: Maker = (chance) => {
   const digits = `20${chance.between(1_000_000_000, 9_999_999_999)}`;
   const sum = [...digits].reduce((all, digit, at) => all + Number(digit) * (at % 2 ? 3 : 1), 0);
@@ -84,23 +93,29 @@ const OPEN_ON = [1, 2, 3, 4, 5];
 
 /** One for each library in `fields/`, in the shape it reads. Any other shape shows nothing. */
 const MAKERS: Readonly<Record<string, Maker>> = {
-  text: (chance, _, { language }) => chance.pick(WORDS[language].short),
-  'long-text': (chance, _, { language }) => chance.pick(WORDS[language].long),
-  number: (chance, attribute) => numberFor(chance, attribute),
-  quantity: (chance) => chance.between(1, 20),
-  percentage: (chance) => chance.between(2, 95),
-  year: (chance, _, { today }) => today.getUTCFullYear() - chance.between(0, 24),
+  text: (chance, { settings }, { language }) => {
+    if (settings?.['format'] === 'code')
+      return `${chance.pick(['KX', 'VR', 'TM'])}-${chance.between(100_000, 999_999)}`;
+    const { short, long } = WORDS[language];
+    return chance.pick(settings?.['format'] === 'long' ? long : short);
+  },
+  number: (chance, attribute, { today }) => {
+    const format = attribute.settings?.['format'];
+    if (format === 'percent') return chance.between(2, 95);
+    if (format === 'year') return today.getUTCFullYear() - chance.between(0, 24);
+    return format === 'count' ? chance.between(1, 20) : numberFor(chance, attribute);
+  },
   measurement: measured,
-  weight: (chance, { unit = 'kg' }) => ({ value: chance.between(1, 60), unit }),
-  volume: (chance, { unit = 'l' }) => ({ value: chance.between(2, 480), unit }),
-  distance: (chance, { unit = 'km' }) => ({ value: chance.between(1, 40), unit }),
-  price: (_, attribute, about) => amount(about),
-  'price-range': (_, attribute, about) => ({ ...amount(about, 0.9), to: amount(about, 1.2).amount }),
-  'unit-price': (_, { unit = 'piece' }, about) => ({ ...amount(about), per: unit }),
-  'recurring-price': (chance, attribute, about) => ({
-    ...amount(about, monthlyShare(chance, attribute, about)),
-    every: 'month',
-  }),
+  price: (chance, attribute, about) => {
+    const { range, per } = attribute.settings ?? {};
+    const [what] = Array.isArray(per) ? per.map(String) : [];
+    if (what === 'month') return { ...amount(about, monthlyShare(chance, attribute, about)), per: what };
+    return {
+      ...amount(about, range ? 0.9 : 1),
+      ...(range === true && { to: amount(about, 1.2).amount }),
+      ...(what && { per: what }),
+    };
+  },
   rating: (chance) => ({ value: chance.between(32, 50) / 10, count: chance.between(3, 240) }),
   'yes-or-no': (chance) => chance.happens(0.6),
   'single-choice': (chance, attribute, { language }) => chance.pick(optionsOf(attribute, WORDS[language].short)),
@@ -126,7 +141,6 @@ const MAKERS: Readonly<Record<string, Maker>> = {
   'phone-number': (chance) => `+447700900${chance.between(100, 999)}`,
   'email-address': (chance) => `hello${chance.between(1, 80)}@mail.invalid`,
   link: (_, { label }) => ({ url: 'https://more.invalid/', label }),
-  'serial-number': (chance) => `${chance.pick(['KX', 'VR', 'TM'])}-${chance.between(100_000, 999_999)}`,
   barcode,
   date: (chance, _, { today }) => isoDate(today, chance.between(5, 90)),
   'date-range': (chance, _, { today }) => {

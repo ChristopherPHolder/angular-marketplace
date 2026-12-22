@@ -13,12 +13,10 @@ const SCHEMA: FormSchema = {
     { name: 'text', label: 'Text below it', type: 'text' },
     { name: 'label', label: 'Text of the button', type: 'text' },
     { name: 'link', label: 'Where the button leads', type: 'text' },
-    { name: 'video', label: 'Address of the video', type: 'text' },
     {
-      name: 'lines',
-      label: 'Lines that take turns with the title',
-      type: 'long-text',
-      help: 'One per line',
+      name: 'video',
+      label: 'Address of the video, or empty for only the picture',
+      type: 'text',
     },
     {
       name: 'pictures',
@@ -56,7 +54,6 @@ export class VideoHeroSettings {
     const options = readVideoHeroOptions(this.options());
     return {
       ...options,
-      lines: options.lines.join('\n'),
       pictures: options.pictures
         .map((item) => [item.address, item.shows].join(' | '))
         .join('\n'),
@@ -66,7 +63,6 @@ export class VideoHeroSettings {
   protected save(values: FormValues): void {
     this.optionsChange.emit({
       ...values,
-      lines: linesOf(values['lines']),
       pictures: linesOf(values['pictures']).map((line): VideoHeroPicture => {
         const [address = '', shows = ''] = splitLine(line);
         return { address, shows };

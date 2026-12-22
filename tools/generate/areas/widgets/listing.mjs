@@ -77,8 +77,7 @@ export const LISTING = {
     sort: '-helpful',
     with: 'helpful: 3',
     count: 5,
-    views: { full: 'card', compact: 'row' },
-    arrangements: { full: 'list' },
+    as: 'list',
   }),
   'questions/ask-a-question': form({
     doc: 'A question to the seller, which others can read with its answer.',

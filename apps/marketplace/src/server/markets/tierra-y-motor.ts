@@ -68,7 +68,8 @@ export const tierraYMotor: MarketDefinition = {
             filter: 'list',
             onCard: true,
           }),
-          attribute('year', 'Año', 'year', {
+          attribute('year', 'Año', 'number', {
+            settings: { format: 'year' },
             filter: 'range',
             onCard: true,
             required: true,
@@ -92,10 +93,11 @@ export const tierraYMotor: MarketDefinition = {
             options: ['Manual', 'Automático', 'Continuo'],
             filter: 'list',
           }),
-          attribute('fuel-tank', 'Depósito', 'volume', { unit: 'l' }),
-          attribute('weight', 'Peso', 'weight', { unit: 'kg' }),
+          attribute('fuel-tank', 'Depósito', 'measurement', { unit: 'l' }),
+          attribute('weight', 'Peso', 'measurement', { unit: 'kg' }),
           attribute('dimensions', 'Medidas', 'dimensions', { unit: 'cm' }),
-          attribute('tyres', 'Estado de los neumáticos', 'percentage', {
+          attribute('tyres', 'Estado de los neumáticos', 'number', {
+            settings: { format: 'percent' },
             group: 'Estado',
           }),
           attribute('condition', 'Estado general', 'grade', {
@@ -106,7 +108,8 @@ export const tierraYMotor: MarketDefinition = {
           attribute('last-service', 'Última revisión', 'date', {
             group: 'Estado',
           }),
-          attribute('serial', 'Número de serie', 'serial-number', {
+          attribute('serial', 'Número de serie', 'text', {
+            settings: { format: 'code' },
             group: 'Papeles',
           }),
           attribute('certificates', 'Certificados', 'certificate', {
@@ -139,8 +142,11 @@ export const tierraYMotor: MarketDefinition = {
             options: ['Tres puntos', 'Arrastrado', 'Frontal'],
             filter: 'list',
           }),
-          attribute('year', 'Año', 'year', { filter: 'range' }),
-          attribute('weight', 'Peso', 'weight', { unit: 'kg' }),
+          attribute('year', 'Año', 'number', {
+            settings: { format: 'year' },
+            filter: 'range',
+          }),
+          attribute('weight', 'Peso', 'measurement', { unit: 'kg' }),
           attribute('condition', 'Estado general', 'grade', {
             options: ['Nuevo', 'Muy bueno', 'Bueno', 'Para reparar'],
             filter: 'list',

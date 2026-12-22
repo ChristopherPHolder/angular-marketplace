@@ -7,13 +7,13 @@ import { PageSkeleton } from '@marketplace/core/layout/ui';
   template: `
     <core-page-skeleton
       desktop="
-        '. . .' 20dvh
-        '. search .' 64px
-        '. . .' 16dvh
-        'main main main' 1fr
-        / 1fr minmax(0, 760px) 1fr
+        '. . .' 32px
+        '. search .' 52dvh
+        '. . .' 64px
+        '. main .' 1fr
+        / 1fr minmax(0, 1120px) 1fr
       "
-      phone="'main' 1fr 'search' 96px / 100%"
+      phone="'search' 45dvh 'main' 1fr / 100%"
       [looks]="{ main: 'cards' }"
     />
   `,

@@ -5,12 +5,6 @@ import {
   provideEnvironmentInitializer,
 } from '@angular/core';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { Category } from '@marketplace/entities/category/model';
-import {
-  CategoryRepositoryFake,
-  categoryMother,
-  provideCategoryRepositoryFake,
-} from '@marketplace/entities/category/testing';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
@@ -28,7 +22,6 @@ import {
 export interface BannersSeed {
   readonly promotions?: readonly Promotion[];
   readonly listings?: readonly Listing[];
-  readonly categories?: readonly Category[];
 }
 
 /**
@@ -43,16 +36,12 @@ export function provideBannersFakes(
     provideMarket({ market: 'wheels', name: 'Wheels' }),
     providePromotionRepositoryFake(),
     provideListingRepositoryFake(),
-    provideCategoryRepositoryFake(),
     provideEnvironmentInitializer(() => {
       inject(PromotionRepositoryFake).setPromotions(
         seed.promotions ?? promotionMother.list(5),
       );
       inject(ListingRepositoryFake).setListings(
         seed.listings ?? listingMother.list(5),
-      );
-      inject(CategoryRepositoryFake).setCategories(
-        seed.categories ?? categoryMother.list(5),
       );
     }),
   ]);

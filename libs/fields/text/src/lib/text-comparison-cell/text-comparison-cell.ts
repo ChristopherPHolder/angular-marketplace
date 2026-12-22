@@ -1,13 +1,22 @@
 import { Component, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { BriefPipe } from '../brief-pipe';
 import { readText } from '../text';
 
 /** Text next to other listings. */
 @Component({
   selector: 'field-text-comparison-cell',
-  imports: [TextPipe],
-  template: ` {{ value() | text }} `,
+  imports: [BriefPipe],
+  template: `
+    <p [title]="value() ?? ''">
+      {{ value() | brief: attribute().settings : 'column' }}
+    </p>
+  `,
+  styles: `
+    p {
+      margin: 0;
+    }
+  `,
 })
 export class TextComparisonCell {
   readonly attribute = input.required<AttributeDefinition>();

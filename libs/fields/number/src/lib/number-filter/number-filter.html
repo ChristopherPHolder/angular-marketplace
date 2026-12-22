@@ -1,27 +1,82 @@
-<label>
-  {{ 'From' | text }}
-  <input
-    dsInput
-    #from
-    type="number"
-    step="any"
-    inputmode="decimal"
-    value="{{ value().min }}"
-    [invalid]="isReversed()"
-    (change)="limit('min', from.value())"
-  />
-</label>
-<label>
-  {{ 'To' | text }}
-  <input
-    dsInput
-    #to
-    type="number"
-    step="any"
-    inputmode="decimal"
-    value="{{ value().max }}"
-    [invalid]="isReversed()"
-    (change)="limit('max', to.value())"
-  />
-</label>
-<span class="unit">{{ attribute().unit | text }}</span>
+@switch (format()) {
+  @case ('percent') {
+    <ds-slider
+      showValue
+      [label]="attribute().label | text"
+      [min]="0"
+      [max]="100"
+      [step]="5"
+      [format]="write"
+      [value]="least() ?? 0"
+      (committed)="choose($event)"
+    />
+  }
+  @case ('count') {
+    <span class="unit" aria-hidden="true">{{ 'At least' | text }}</span>
+    <ds-number-input
+      [label]="'At least' | text"
+      [decreaseLabel]="'Fewer' | text"
+      [increaseLabel]="'More' | text"
+      [min]="0"
+      [value]="least()"
+      (valueChange)="choose($event)"
+    >
+      <span slot="end">{{ attribute().unit | text }}</span>
+    </ds-number-input>
+  }
+  @case ('year') {
+    <label>
+      {{ 'From' | text }}
+      <input
+        dsInput
+        inputmode="numeric"
+        maxlength="4"
+        autocomplete="off"
+        placeholder="1990"
+        value="{{ value().min }}"
+        (valueChange)="limitYear('min', $event)"
+      />
+    </label>
+    <label>
+      {{ 'To' | text }}
+      <input
+        dsInput
+        inputmode="numeric"
+        maxlength="4"
+        autocomplete="off"
+        placeholder="{{ thisYear }}"
+        value="{{ value().max }}"
+        (valueChange)="limitYear('max', $event)"
+      />
+    </label>
+  }
+  @default {
+    <label>
+      {{ 'From' | text }}
+      <input
+        dsInput
+        #from
+        type="number"
+        step="any"
+        inputmode="decimal"
+        value="{{ value().min }}"
+        [invalid]="isReversed()"
+        (change)="limit('min', from.value())"
+      />
+    </label>
+    <label>
+      {{ 'To' | text }}
+      <input
+        dsInput
+        #to
+        type="number"
+        step="any"
+        inputmode="decimal"
+        value="{{ value().max }}"
+        [invalid]="isReversed()"
+        (change)="limit('max', to.value())"
+      />
+    </label>
+    <span class="unit">{{ attribute().unit | text }}</span>
+  }
+}

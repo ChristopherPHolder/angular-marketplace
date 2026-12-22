@@ -98,6 +98,11 @@ export class BagStore {
     return this.loader.many(() => this.lines().map(({ listingId }) => listingId));
   }
 
+  /** Any other one, such as the one somebody is looking at. */
+  listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
+    return this.loader.one(id);
+  }
+
   savedForLater(): ResourceRef<readonly Listing[] | undefined> {
     return this.loader.many(this.later);
   }

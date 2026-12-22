@@ -7,7 +7,6 @@ import {
   HeroesSeed,
   provideHeroesFakes,
 } from '@marketplace/blocks/heroes/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
@@ -25,7 +24,6 @@ describe(EventHeroWidget, () => {
       kind: 'event',
     });
     mountEventHero({
-      design: 'line-up',
       seed: {
         guides: [
           { ...first, startsAt: '2020-01-01T10:00:00Z' },
@@ -66,16 +64,13 @@ describe(EventHeroWidget, () => {
       .toBeNull();
   });
 
-  it.each(['countdown', 'line-up', 'poster'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountEventHero({ design });
+  it('says what matters', async () => {
+    mountEventHero();
 
-      expect(
-        (await screen.findAllByText(guideMother.list(1)[0].title)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText(guideMother.list(1)[0].title)).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -110,7 +105,6 @@ describe(EventHeroWidget, () => {
         provideWidget(placed),
         provideHeroesFakes(seed),
         provideRouter([{ path: '**', children: [] }]),
-        provideApiClientFake(),
       ],
     });
     const repository = TestBed.inject(GuideRepositoryFake);

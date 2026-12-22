@@ -4,8 +4,6 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
-import { ProductHeroExplodedView } from '../product-hero-exploded-view/product-hero-exploded-view';
-import { ProductHeroHotspots } from '../product-hero-hotspots/product-hero-hotspots';
 import {
   ProductHeroOptions,
   readProductHeroOptions,
@@ -20,14 +18,41 @@ import { ProductHeroTrio } from '../product-hero-trio/product-hero-trio';
   imports: [
     EmptyState,
     ErrorMessage,
-    ProductHeroExplodedView,
-    ProductHeroHotspots,
     ProductHeroSingle,
     ProductHeroSkeleton,
     ProductHeroTrio,
     TextPipe,
   ],
-  templateUrl: './product-hero-widget.html',
+  template: `@if (listings.hasValue()) {
+      @if (!listings.value().items.length) {
+        <ds-empty-state
+          [heading]="'Nothing for sale right now' | text"
+          [level]="3"
+        />
+      } @else {
+        @switch (design) {
+          @case ('trio') {
+            <blocks-product-hero-trio
+              [options]="options"
+              [listings]="listings.value().items"
+            />
+          }
+          @default {
+            <blocks-product-hero-single
+              [options]="options"
+              [listings]="listings.value().items"
+            />
+          }
+        }
+      }
+    } @else if (listings.error()) {
+      <core-error-message
+        message="We couldn’t load the listings"
+        (retry)="listings.reload()"
+      />
+    } @else {
+      <blocks-product-hero-skeleton />
+    }`,
   styles: `
     :host {
       display: block;

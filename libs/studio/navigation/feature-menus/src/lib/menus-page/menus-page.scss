@@ -1,0 +1,22 @@
+ds-drag-list {
+  margin-block-end: calc(var(--space) * 6);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+}
+
+a {
+  color: inherit;
+  font-weight: 600;
+}
+
+small {
+  flex: 1;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -6,6 +6,8 @@
  * beside it), an `overlay` (text on the picture), a `picture`, a `mini` (small
  * picture and a name) or `text`.
  */
+import { fullRows } from './grids.mjs';
+
 const LIST = `.items { display: grid; gap: calc(var(--space) * 4); margin: 0; padding: 0; list-style: none; }`;
 const columns = (least) =>
   `.items { grid-template-columns: repeat(auto-fill, minmax(min(100%, ${least}), 1fr)); }`;
@@ -519,22 +521,29 @@ a { color: inherit; text-decoration-thickness: 1px; }`;
  * @param of.label what they are together, in quotes for the template
  * @param of.group the property to group by, and `type` of a thing
  * @param of.pairs whether a small one of them fits twice on a phone
+ * @param of.isCounted true for a certain number of them, which then leave nobody alone in the last row
  * @param of.pick what a thing is called, for the buttons that choose it
  */
 export function arrange(design, of) {
   const planned = LOOKS[design];
   if (!planned) throw new Error(`There is no look "${design}"`);
-  const look =
-    of.pairs && planned.isPaired
-      ? {
-          ...planned,
-          cell: planned.cell === 'card' ? 'small' : planned.cell,
-          styles: planned.styles.replace(
-            'min(100%,',
-            'min(calc(50% - var(--space) * 2),',
-          ),
-        }
-      : planned;
+  const isSmall = Boolean(of.pairs && planned.isPaired);
+  const look = isSmall
+    ? {
+        ...planned,
+        cell: planned.cell === 'card' ? 'small' : planned.cell,
+        styles: planned.styles.replace(
+          'min(100%,',
+          'min(calc(50% - var(--space) * 2),',
+        ),
+      }
+    : planned;
+  const placed = of.isCounted
+    ? look.styles.replace(
+        /\.items \{ grid-template-columns: repeat\(auto-fill, .*\}/,
+        fullRows(isSmall),
+      )
+    : look.styles;
   const { items, cell, track = 'item', label, type, group, pick } = of;
   const inside = cell(look.cell);
   const each = `@for (item of ${items}(); track ${track})`;
@@ -542,7 +551,7 @@ export function arrange(design, of) {
     ':host { display: block; }',
     of.ownCells ? '' : CELL_STYLES[look.cell],
     of.styles ?? '',
-    look.styles,
+    placed,
   ]
     .filter(Boolean)
     .join('\n');

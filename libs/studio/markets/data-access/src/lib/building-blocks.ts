@@ -82,6 +82,9 @@ export interface Blocks {
  * the studio has no list of widgets or layouts of its own.
  */
 export abstract class BuildingBlocks {
+  /** The languages the app speaks, such as `de`, in their own words. */
+  abstract readonly languages: readonly Choice[];
+
   /** Loaded once. */
   abstract all(): Promise<Blocks>;
 

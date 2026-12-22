@@ -23,6 +23,28 @@ export const domains: Routes = [
       ),
   },
   {
+    path: 'navigation',
+    data: { domainPermission: 'studio.navigation.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/navigation/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'texts',
+    data: { domainPermission: 'studio.texts.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/texts/feature-shell').then((m) => m.routes),
+  },
+  {
+    path: 'publishing',
+    data: { domainPermission: 'studio.publishing.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/publishing/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
     path: 'modules',
     data: { domainPermission: 'studio.modules.view' },
     loadChildren: () =>

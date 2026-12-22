@@ -5,4 +5,4 @@ export * from './lib/price-form-input/price-form-input';
 export * from './lib/price-comparison-cell/price-comparison-cell';
 export * from './lib/price-table-cell/price-table-cell';
 export * from './lib/price-settings/price-settings';
-export type { Price } from './lib/price';
+export type { Price, PriceOptions } from './lib/price';

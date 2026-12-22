@@ -32,23 +32,32 @@ const SHAPES: readonly (readonly [
   unknown,
 ])[] = [
   ['text', {}, word],
-  ['long-text', {}, word],
+  ['text', { settings: { format: 'long' } }, word],
+  [
+    'text',
+    { settings: { format: 'code' } },
+    expect.stringMatching(/^[A-Z]{2}-\d{6}$/),
+  ],
   ['number', {}, number],
-  ['quantity', {}, number],
-  ['percentage', {}, number],
-  ['year', {}, number],
+  ['number', { settings: { format: 'percent' } }, number],
   ['duration', { unit: 'h' }, number],
   ['measurement', { unit: 'kW' }, { value: number, unit: 'kW' }],
-  ['weight', { unit: 'g' }, { value: number, unit: 'g' }],
-  ['volume', { unit: 'ml' }, { value: number, unit: 'ml' }],
-  ['distance', {}, { value: number, unit: 'km' }],
+  ['measurement', { settings: { away: true } }, { value: number, unit: 'km' }],
   ['price', {}, { amount: 480, currency: 'EUR' }],
-  ['price-range', {}, { amount: 432, to: 576, currency: 'EUR' }],
-  ['unit-price', { unit: 'kg' }, { amount: 480, currency: 'EUR', per: 'kg' }],
   [
-    'recurring-price',
-    { label: 'Rent' },
-    { amount: 480, currency: 'EUR', every: 'month' },
+    'price',
+    { settings: { range: true } },
+    { amount: 432, to: 576, currency: 'EUR' },
+  ],
+  [
+    'price',
+    { settings: { per: ['kg'] } },
+    { amount: 480, currency: 'EUR', per: 'kg' },
+  ],
+  [
+    'price',
+    { label: 'Rent', settings: { per: ['month'] } },
+    { amount: 480, currency: 'EUR', per: 'month' },
   ],
   ['rating', {}, { value: number, count: number }],
   ['yes-or-no', {}, expect.any(Boolean)],
@@ -75,7 +84,6 @@ const SHAPES: readonly (readonly [
   ['phone-number', {}, expect.stringMatching(/^\+447700900\d{3}$/)],
   ['email-address', {}, expect.stringMatching(/^\S+@mail\.invalid$/)],
   ['link', {}, { url: 'https://more.invalid/', label: 'Something' }],
-  ['serial-number', {}, expect.stringMatching(/^[A-Z]{2}-\d{6}$/)],
   ['barcode', {}, expect.stringMatching(/^20\d{11}$/)],
   ['date', {}, day],
   ['date-range', {}, { from: day, to: day }],
@@ -153,6 +161,20 @@ describe(attributeValue, () => {
     },
   );
 
+  it('says a year as somebody would write it', () => {
+    const attribute = {
+      name: 'made',
+      label: 'Made',
+      type: 'number',
+      settings: { format: 'year' },
+    };
+
+    const year = attributeValue(new Chance('test'), attribute, about);
+
+    expect(year).toBeGreaterThan(2000);
+    expect(year).toBeLessThanOrEqual(now().getUTCFullYear());
+  });
+
   it('gives a barcode the check digit scanners expect', () => {
     const attribute = { name: 'code', label: 'Barcode', type: 'barcode' };
 
@@ -170,7 +192,8 @@ describe(attributeValue, () => {
     const attribute = {
       name: 'fee',
       label: 'Service charge',
-      type: 'recurring-price',
+      type: 'price',
+      settings: { per: ['month'] },
     };
     const flat = { ...about, price: { amount: 200_000, currency: 'EUR' } };
 

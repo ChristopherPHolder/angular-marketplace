@@ -89,13 +89,23 @@ export const secondSitting: MarketDefinition = {
             unit: 'cm',
             onCard: true,
           }),
-          attribute('weight', 'Weight', 'weight', { unit: 'kg' }),
+          attribute('weight', 'Weight', 'measurement', {
+            unit: 'kg',
+            settings: {
+              note: 'Takes two people to carry',
+              noteFrom: 25,
+              noteTo: 100,
+            },
+          }),
           attribute('material', 'Material', 'multiple-choice', {
             options: ['Oak', 'Walnut', 'Pine', 'Steel', 'Leather', 'Wool'],
             filter: 'list',
           }),
           attribute('colour', 'Colour', 'colour', { filter: 'list' }),
-          attribute('made', 'Made around', 'year', { filter: 'range' }),
+          attribute('made', 'Made around', 'number', {
+            settings: { format: 'year' },
+            filter: 'range',
+          }),
           attribute('maker', 'Maker', 'brand', { filter: 'list' }),
           attribute('apart', 'Comes apart', 'yes-or-no', {
             filter: 'yes-no',
@@ -138,7 +148,9 @@ export const secondSitting: MarketDefinition = {
             onCard: true,
           }),
           attribute('pickup', 'Pick up in', 'place', { onCard: true }),
-          attribute('story', 'Its story', 'long-text'),
+          attribute('story', 'Its story', 'text', {
+            settings: { format: 'long' },
+          }),
         ],
       },
     },

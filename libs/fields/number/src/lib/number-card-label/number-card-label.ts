@@ -1,19 +1,28 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { readNumber } from '../number';
-import { NumberWithUnitPipe } from '../number-with-unit-pipe';
+import { formatOf, readNumber } from '../number';
+import { WrittenNumberPipe } from '../written-number-pipe';
 
 /** A bare number says little on a card, so its name goes along. */
 @Component({
   selector: 'field-number-card-label',
-  imports: [NumberWithUnitPipe, TextPipe],
+  imports: [TextPipe, WrittenNumberPipe],
   template: `
-    @if (value() !== undefined && !attribute().unit) {
-      <!-- The card reads the name out already. -->
-      <span aria-hidden="true">{{ attribute().label | text }}</span>
+    @if (value() | writtenNumber: attribute(); as number) {
+      @if (format() === 'plain' && !attribute().unit) {
+        <!-- The card reads the name out already. -->
+        <span aria-hidden="true">{{ attribute().label | text }}</span>
+      }
+      @if (format() === 'count') {
+        {{ value() | writtenNumber: attribute() : 'bare' }}
+        @if (value()) {
+          &nbsp;×
+        }
+      } @else {
+        {{ number }}
+      }
     }
-    {{ value() | numberWithUnit: attribute().unit }}
   `,
 })
 export class NumberCardLabel {
@@ -21,4 +30,8 @@ export class NumberCardLabel {
   readonly value = input<number | undefined, unknown>(undefined, {
     transform: readNumber,
   });
+
+  protected readonly format = computed(() =>
+    formatOf(this.attribute().settings),
+  );
 }

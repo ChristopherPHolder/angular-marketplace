@@ -379,7 +379,7 @@
           "pages": ["make an offer", "offer", "my offers"],
           "widgets": ["offer button", "offer status"],
           "uses": [],
-          "entities": ["offer"],
+          "entities": ["offer", "listing"],
           "access": "signed-in",
           "core": ["processes"]
         },
@@ -398,13 +398,7 @@
         {
           "name": "checkout",
           "pages": ["checkout", "guest checkout", "confirmation"],
-          "widgets": [
-            "order summary",
-            "address step",
-            "delivery step",
-            "payment step",
-            "express checkout"
-          ],
+          "widgets": ["order summary", "express checkout"],
           "uses": ["payments", "taxes"],
           "entities": ["order", "address"],
           "core": ["processes"]
@@ -412,14 +406,9 @@
         {
           "name": "payments",
           "pages": ["payment methods", "add a payment method"],
-          "widgets": [
-            "payment form",
-            "deposit",
-            "wallet buttons",
-            "installment picker"
-          ],
+          "widgets": ["deposit", "installment picker"],
           "uses": [],
-          "entities": ["payment"],
+          "entities": ["payment", "listing"],
           "access": "signed-in"
         },
         {
@@ -452,7 +441,7 @@
           "pages": ["subscriptions", "subscription"],
           "widgets": ["subscribe and save"],
           "uses": ["payments"],
-          "entities": ["order"],
+          "entities": ["order", "listing"],
           "access": "signed-in"
         },
         {
@@ -725,14 +714,14 @@
         {
           "name": "traffic",
           "pages": ["traffic", "traffic sources"],
-          "widgets": ["views chart", "live visitors"],
+          "widgets": ["views chart"],
           "uses": [],
           "entities": ["metric", "listing"]
         },
         {
           "name": "engagement",
           "pages": ["engagement"],
-          "widgets": ["favourites trend", "questions trend"],
+          "widgets": ["favourites trend"],
           "uses": [],
           "entities": ["metric", "listing"]
         },
@@ -1214,13 +1203,15 @@
     {
       "name": "blocks",
       "purpose": "Fill any page with ready-made sections",
+      "parts": ["heading", "search field"],
       "core": [],
       "domains": [
         {
           "name": "banners",
           "pages": [],
           "uses": [],
-          "entities": ["promotion", "listing", "category"],
+          "entities": ["promotion", "listing"],
+          "parts": ["offer", "code"],
           "widgets": ["image banner", "promo tile", "app download"],
           "designs": {
             "image banner": ["full width", "split", "overlay"]
@@ -1230,7 +1221,8 @@
           "name": "heroes",
           "pages": [],
           "uses": [],
-          "entities": ["listing", "category", "guide"],
+          "entities": ["listing", "guide"],
+          "parts": ["day"],
           "widgets": [
             "search hero",
             "video hero",
@@ -1273,6 +1265,7 @@
           "pages": [],
           "uses": [],
           "entities": ["campaign", "listing"],
+          "parts": ["ad label"],
           "widgets": [
             "display ad",
             "native ad",
@@ -1340,6 +1333,7 @@
           "pages": [],
           "uses": [],
           "entities": [],
+          "asks": true,
           "widgets": ["survey", "poll", "enquiry"]
         },
         {
@@ -2387,7 +2381,7 @@
       "purpose": "Animations and gestures that respect what people have switched off",
       "libraries": ["ui", "util"],
       "uses": ["configuration"],
-      "components": ["reveal", "swipe area", "page transition"]
+      "components": ["reveal", "swipe area", "page transition", "turns"]
     },
     {
       "name": "widgets",
@@ -2752,6 +2746,12 @@
     {
       "via": "action",
       "name": "message.start",
+      "from": "listing/details",
+      "to": "communication/messages"
+    },
+    {
+      "via": "action",
+      "name": "message.start",
       "from": "listing/sellers",
       "to": "communication/messages"
     },
@@ -2784,6 +2784,12 @@
       "name": "return.start",
       "from": "communication/assistant",
       "to": "orders/returns"
+    },
+    {
+      "via": "action",
+      "name": "sign-in.start",
+      "from": "purchase/auctions",
+      "to": "account/access"
     },
     {
       "via": "action",
@@ -3596,27 +3602,16 @@
       "barcode",
       "composition",
       "table",
-      "long text",
-      "weight",
-      "volume",
-      "price range",
-      "percentage",
       "opening hours",
-      "year",
-      "distance",
       "model file",
       "person",
       "company",
       "brand",
-      "serial number",
       "age range",
       "energy class",
       "material mix",
       "nutrition table",
       "tags",
-      "quantity",
-      "unit price",
-      "recurring price",
       "coordinates"
     ]
   },

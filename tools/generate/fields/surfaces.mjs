@@ -249,9 +249,11 @@ export const exactFilter = ({ inputmode, clean, typed, found, hint }) => ({
  * cards and a filter; what is special about one comes first.
  *
  * @param filter the kind of filter this type has
+ * @param filterIs an expression for it, when the settings decide which kind it is
  */
 export const settings = ({
   filter,
+  filterIs = `'${filter}'`,
   template = '',
   members = '',
   styles = '',
@@ -267,7 +269,7 @@ ${template}
 <ds-switch labelFirst [checked]="settings().onCard ?? false" (checkedChange)="change({ onCard: $event })">
   {{ 'Show it on cards' | text }}
 </ds-switch>
-<ds-switch labelFirst [checked]="!!settings().filter" (checkedChange)="change({ filter: $event ? '${filter}' : undefined })">
+<ds-switch labelFirst [checked]="!!settings().filter" (checkedChange)="change({ filter: $event ? (${filterIs}) : undefined })">
   {{ 'Let people filter by it' | text }}
 </ds-switch>`,
   styles: `
@@ -283,7 +285,16 @@ ${members}
   protected change(changes: Partial<AttributeDefinition>): void {
     this.settings.update((settings) => ({ ...settings, ...changes }));
     this.valueChange.emit(this.settings());
-  }`,
+  }
+${
+  /\bsetOwn\(/.test(template + members)
+    ? `
+  /** For what only this type of field knows. */
+  protected setOwn(changes: Options): void {
+    this.change({ settings: { ...this.settings().settings, ...changes } });
+  }`
+    : ''
+}`,
   helpers,
   tests: tests.length
     ? tests

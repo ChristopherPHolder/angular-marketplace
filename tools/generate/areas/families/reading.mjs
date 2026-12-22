@@ -8,8 +8,10 @@ import {
   dress,
   family,
 } from './dress.mjs';
+import { quote } from '../options.mjs';
 import { attributesOf, rowsFrom } from './rows.mjs';
 
+const cells = (row) => row.split('|').map((cell) => cell.trim());
 const label = (table, name) => `{{ '${table.label(name)}' | text }}`;
 
 /** What happened to a thing, or what comes with it, row by row. */
@@ -23,52 +25,11 @@ export const records = family((at, say) => {
   const small = rest
     .map((name) => `<span>${table.show(name)}</span>`)
     .join('\n          ');
-  const muted = [when && `<span>${table.show(when)}</span>`, small]
-    .filter(Boolean)
-    .join('\n          ');
   const count = say.rows.length;
   return dress(at, say, feed, {
     skeleton: 'table',
+    usual: isDated ? 'timeline' : 'table',
     designs: {
-      full: {
-        doc: 'The first one large, because it says the most, and the others below it.',
-        template: `<ol>
-  @for (row of rows(); track $index) {
-    <li [class.first]="$first">
-      <strong>${table.show(title)}</strong>
-      <p>
-          ${muted}
-      </p>
-    </li>
-  }
-</ol>`,
-        styles: `${PLAIN_LIST}
-li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(var(--space) * 1) calc(var(--space) * 5); padding-block: calc(var(--space) * 3); border-block-end: 1px solid var(--color-border); }
-.first { display: block; ${BOX} }
-.first strong { font: 600 1.25rem var(--font-heading); }
-p { display: flex; flex-wrap: wrap; column-gap: calc(var(--space) * 4); margin: 0; ${MUTED} }`,
-      },
-      compact: {
-        doc: 'The first two, and the others when somebody asks.',
-        template: `<ul>
-  @for (row of shown(); track $index) {
-    <li>
-      <strong>${table.show(title)}</strong>
-      ${when ? table.show(when) : rest[0] ? `<span>${table.show(rest[0])}</span>` : ''}
-    </li>
-  }
-</ul>
-@if (rows().length > FEW) {
-  <button type="button" dsButton variant="ghost" size="small" [attr.aria-expanded]="isOpen()" (click)="isOpen.set(!isOpen())">
-    {{ (isOpen() ? 'Show less' : 'Show all {count}') | text: { count: rows().length } }}
-  </button>
-}`,
-        styles: `${PLAIN_LIST}
-li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: calc(var(--space) * 4); padding-block: var(--space); }`,
-        members: `  protected readonly FEW = 2;
-  protected readonly isOpen = signal(false);
-  protected readonly shown = computed(() => (this.isOpen() ? this.rows() : this.rows().slice(0, this.FEW)));`,
-      },
       timeline: {
         doc: 'Along a line, in the order it happened.',
         template: `<ds-timeline [label]="options().title | text">
@@ -99,49 +60,22 @@ li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap:
   </table>
 </ds-table-container>`,
       },
-      cards: {
-        doc: 'A box for each, beside each other where they fit.',
-        template: `<ul>
-  @for (row of rows(); track $index) {
-    <li>
-      <h3>${table.show(title)}</h3>
-      <dl>
-        ${names
-          .filter((name) => name !== title)
-          .map(
-            (name) => `<div>
-          <dt>${label(table, name)}</dt>
-          <dd>${table.show(name)}</dd>
-        </div>`,
-          )
-          .join('\n        ')}
-      </dl>
-    </li>
-  }
-</ul>`,
-        styles: `${PLAIN_LIST}
-ul { ${boxes()} }
-li { ${BOX} }
-${SMALL_HEADING}
-dl { display: grid; gap: calc(var(--space) * 2); margin: 0; }
-dl div { display: flex; justify-content: space-between; gap: calc(var(--space) * 3); }
-dt { ${MUTED} }
-dd { margin: 0; text-align: end; }`,
-      },
     },
     tests: [
-      count > 2
-        ? `  it('shows the rest when somebody asks for it', async () => {
-    mount${at.name}({ design: 'compact' });
-    const all = await screen.findByRole('button', { name: 'Show all ${count}' });
-    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+      `  it('has a point on the line for each, in the order of the seller', async () => {
+    mount${at.name}({ design: 'timeline' });
 
-    await userEvent.click(all);
+    const points = await screen.findAllByRole('listitem');
+    expect(points).toHaveLength(${count});
+    expect(points[${count - 1}].textContent).toContain(${quote(cells(say.rows.at(-1))[names.indexOf(title)])});
+  });`,
+      `  it('has a row for each, below one that names the columns', async () => {
+    mount${at.name}({ design: 'table' });
 
-    await expect.poll(() => screen.getAllByRole('listitem').length).toBe(${count});
-  });`
-        : undefined,
-    ].filter(Boolean),
+    expect(await screen.findAllByRole('columnheader')).toHaveLength(${names.length});
+    expect(screen.getAllByRole('row')).toHaveLength(${count + 1});
+  });`,
+    ],
   });
 }, attributesOf);
 
@@ -151,107 +85,31 @@ export const steps = family(
     const say = { columns: 'title:Step|text:What happens', ...given };
     const feed = rowsFrom(at, say, 'steps', 'Step');
     const { table } = feed;
-    const when = table.has('when')
-      ? `<small>${table.show('when', 'step')}</small>`
-      : '';
+    const translate = say.attribute ? '' : ' | text';
     const count = say.rows.length;
     return dress(at, say, feed, {
       skeleton: 'list',
       designs: {
-        full: {
-          doc: 'Beside each other with large numbers, so it looks as easy as it is.',
-          template: `<ol>
+        one: {
+          doc: 'Along a line, each with its number. Side by side where there is room.',
+          template: `<ds-timeline [label]="options().title | text" orientation="horizontal">
   @for (step of steps(); track $index) {
-    <li>
-      <span aria-hidden="true">{{ $index + 1 }}</span>
-      <h3>${table.show('title', 'step')}</h3>
-      <p>${table.show('text', 'step')}</p>
-      ${when}
-    </li>
-  }
-</ol>`,
-          styles: `${PLAIN_LIST}
-ol { ${boxes('13rem')} }
-span { font: 700 2.5rem / 1 var(--font-heading); color: var(--color-primary); }
-h3 { margin: calc(var(--space) * 2) 0; font: 600 1.0625rem var(--font-heading); }
-p { margin: 0; ${MUTED} }
-small { display: block; margin-block-start: calc(var(--space) * 2); font-weight: 600; }`,
-        },
-        compact: {
-          doc: 'One step at a time, for while somebody is doing it.',
-          template: `<p class="count">{{ 'Step {number} of {count}' | text: { number: index() + 1, count: steps().length } }}</p>
-@let step = steps()[index()];
-<div aria-live="polite">
-  <h3>${table.show('title', 'step')}</h3>
-  <p>${table.show('text', 'step')}</p>
-</div>
-<div class="buttons">
-  <button type="button" dsButton size="small" variant="secondary" [disabled]="index() === 0" (click)="index.set(index() - 1)">
-    {{ 'Back' | text }}
-  </button>
-  <button type="button" dsButton size="small" [disabled]="index() === steps().length - 1" (click)="index.set(index() + 1)">
-    {{ 'Next' | text }}
-  </button>
-</div>`,
-          styles: `:host { display: block; ${BOX} }
-.count { margin: 0 0 var(--space); ${MUTED} font-size: 0.875rem; }
-${SMALL_HEADING}
-p { margin: 0; }
-.buttons { display: flex; gap: calc(var(--space) * 2); margin-block-start: calc(var(--space) * 4); }`,
-          members: '  protected readonly index = signal(0);',
-        },
-        numbered: {
-          doc: 'Below each other, each with its number at the side.',
-          template: `<ol>
-  @for (step of steps(); track $index) {
-    <li>
-      <h3>${table.show('title', 'step')}</h3>
-      <p>${table.show('text', 'step')}</p>
-      ${when}
-    </li>
-  }
-</ol>`,
-          styles: `ol { display: grid; gap: calc(var(--space) * 5); max-inline-size: 46rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
-li { position: relative; padding-inline-start: calc(var(--space) * 12); counter-increment: step; }
-li::before { content: counter(step); position: absolute; inset-inline-start: 0; display: grid; place-items: center; inline-size: calc(var(--space) * 8); aspect-ratio: 1; border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); font-weight: 600; }
-${SMALL_HEADING}
-p { margin: 0; ${MUTED} }
-small { font-weight: 600; }`,
-        },
-        timeline: {
-          doc: 'Along a line, for what takes days or weeks.',
-          template: `<ds-timeline [label]="options().title | text">
-  @for (step of steps(); track $index) {
-    <ds-timeline-item [heading]="step.title${say.attribute ? '' : ' | text'}" [state]="$first ? 'current' : 'upcoming'"${table.has('when') ? ` [time]="step.when${say.attribute ? '' : ' | text'}"` : ''}>
+    <ds-timeline-item state="upcoming" [heading]="step.title${translate}"${table.has('when') ? ` [time]="step.when${translate}"` : ''}>
+      <b slot="icon">{{ $index + 1 }}</b>
       ${table.show('text', 'step')}
     </ds-timeline-item>
   }
 </ds-timeline>`,
-        },
-        tabs: {
-          doc: 'A tab for each step, to jump back to one.',
-          template: `<ds-tabs look="pills" [label]="options().title | text">
-  @for (step of steps(); track $index) {
-    <ds-tab [value]="'step-' + $index" [label]="$index + 1 + '. ' + (step.title${say.attribute ? '' : ' | text'})">
-      <p>${table.show('text', 'step')}</p>
-      ${when}
-    </ds-tab>
-  }
-</ds-tabs>`,
-          styles: `p { max-inline-size: 60ch; margin: calc(var(--space) * 4) 0 calc(var(--space) * 2); font-size: 1.0625rem; }
-small { ${MUTED} }`,
+          styles: 'b { color: var(--color-primary); font-size: 0.875rem; }',
         },
       },
-      // A tab has the number in front.
-      proof: `${feed.proof}, { exact: false }`,
       tests: [
-        `  it('goes through the steps one by one', async () => {
-    mount${at.name}({ design: 'compact' });
-    await screen.findByText('Step 1 of ${count}');
+        `  it('numbers the steps in their order', async () => {
+    mount${at.name}();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-
-    expect(await screen.findByText('Step 2 of ${count}')).toBeInstanceOf(HTMLElement);
+    const steps = await screen.findAllByRole('listitem');
+    expect(steps).toHaveLength(${count});
+    expect(steps[1].textContent).toMatch(/^\\s*2\\s*${cells(say.rows[1])[0].replace(/[()+.?]/g, '\\$&')}/);
   });`,
       ],
     });
@@ -271,37 +129,10 @@ export const explainer = family(
       table.show('title', 'topic'),
       table.show('text', 'topic'),
     ];
-    const last = say.rows.at(-1).split('|')[0].trim();
+    const [, second] = say.rows.map(cells);
     return dress(at, say, feed, {
       skeleton: 'text',
       designs: {
-        full: {
-          doc: 'Headings with their texts, in two columns where there is room.',
-          template: `<div class="topics">
-  @for (topic of topics(); track $index) {
-    <section>
-      <h3>${title}</h3>
-      <p>${body}</p>
-    </section>
-  }
-</div>`,
-          styles: `${SMALL_HEADING}
-p { margin: 0; text-wrap: pretty; }
-section { break-inside: avoid; padding-block-end: calc(var(--space) * 5); }
-@container (width >= 44rem) { .topics { columns: 2; column-gap: calc(var(--space) * 10); } }`,
-        },
-        compact: {
-          doc: 'The first text, and the others when somebody wants to read on.',
-          template: `@for (topic of isOpen() ? topics() : topics().slice(0, 1); track $index) {
-  <p><strong>${title}</strong> ${body}</p>
-}
-<button type="button" dsButton variant="ghost" size="small" [attr.aria-expanded]="isOpen()" (click)="isOpen.set(!isOpen())">
-  {{ (isOpen() ? 'Read less' : 'Read more') | text }}
-</button>`,
-          styles: `p { margin: 0 0 calc(var(--space) * 2); }
-button { margin-inline-start: calc(var(--space) * -3); }`,
-          members: '  protected readonly isOpen = signal(false);',
-        },
         accordion: {
           doc: 'Only the headings, which open one by one.',
           template: `<ds-accordion single>
@@ -329,28 +160,22 @@ li { ${BOX} border-block-start: 4px solid var(--color-primary); }
 ${SMALL_HEADING}
 p { margin: 0; ${MUTED} }`,
         },
-        tabs: {
-          doc: 'One text at a time, with the headings beside each other.',
-          template: `<ds-tabs [label]="options().title | text">
-  @for (topic of topics(); track $index) {
-    <ds-tab [value]="'topic-' + $index" [label]="topic.title${translate}">
-      <p>${body}</p>
-    </ds-tab>
-  }
-</ds-tabs>`,
-          styles:
-            'p { max-inline-size: 65ch; margin: calc(var(--space) * 4) 0 0; }',
-        },
       },
       tests: [
-        `  it('keeps the rest for who wants to read on', async () => {
-    mount${at.name}({ design: 'compact' });
-    const more = await screen.findByRole('button', { name: 'Read more' });
-    expect(screen.queryByText(${JSON.stringify(last)})).toBeNull();
+        `  it('opens what somebody wants to read', async () => {
+    mount${at.name}({ design: 'accordion' });
+    const heading = await screen.findByText(${quote(second[0])});
+    expect(heading.closest('details')?.open).toBe(false);
 
-    await userEvent.click(more);
+    await userEvent.click(heading);
 
-    expect(await screen.findByText(${JSON.stringify(last)})).toBeInstanceOf(HTMLElement);
+    await expect.poll(() => heading.closest('details')?.open).toBe(true);
+  });`,
+        `  it('has a heading for each text', async () => {
+    mount${at.name}({ design: 'boxes' });
+
+    expect(await screen.findByRole('heading', { name: ${quote(second[0])}, level: 3 })).toBeInstanceOf(HTMLElement);
+    expect(screen.getByText(${quote(second[1])})).toBeInstanceOf(HTMLElement);
   });`,
       ],
     });
@@ -371,38 +196,10 @@ export const tags = family(
     );
     const { table } = feed;
     const name = table.show('name', 'tag');
-    const icon = say.icon ?? 'check';
     const count = say.rows.length;
     return dress(at, say, feed, {
       skeleton: 'bar',
       designs: {
-        full: {
-          doc: 'Every word with a mark in front, spread over the width.',
-          template: `<ul>
-  @for (tag of tags(); track tag.name) {
-    <li><ds-icon name="${icon}" /> ${name}</li>
-  }
-</ul>`,
-          styles: `${PLAIN_LIST}
-ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: calc(var(--space) * 3); }
-li { display: flex; align-items: center; gap: calc(var(--space) * 2); }
-ds-icon { flex: none; color: var(--color-primary); }`,
-        },
-        compact: {
-          doc: 'The first few, and how many more there are.',
-          template: `<ds-chip-group [label]="options().title | text">
-  @for (tag of isOpen() ? tags() : tags().slice(0, FEW); track tag.name) {
-    <ds-chip>${name}</ds-chip>
-  }
-</ds-chip-group>
-@if (!isOpen() && tags().length > FEW) {
-  <button type="button" dsButton variant="ghost" size="small" (click)="isOpen.set(true)">
-    {{ '{count} more' | text: { count: tags().length - FEW } }}
-  </button>
-}`,
-          members: `  protected readonly FEW = 3;
-  protected readonly isOpen = signal(false);`,
-        },
         chips: {
           doc: 'All of them, one chip each.',
           template: `<ds-chip-group [label]="options().title | text">
@@ -422,28 +219,20 @@ ds-icon { flex: none; color: var(--color-primary); }`,
 li { break-inside: avoid; padding-block: calc(var(--space) / 2); }
 li::marker { color: var(--color-primary); }`,
         },
-        sentence: {
-          doc: 'Written out, for a quiet page.',
-          template: `<p>
-  @for (tag of tags(); track tag.name) {
-    <span>${name}</span>
-  }
-</p>`,
-          styles: `p { margin: 0; line-height: 1.7; }
-span:not(:last-child)::after { content: ' ·'; ${MUTED} }`,
-        },
       },
       tests: [
-        count > 3
-          ? `  it('names the rest when somebody asks for it', async () => {
-    mount${at.name}({ design: 'compact' });
+        `  it('names them all', async () => {
+    mount${at.name}({ design: 'chips' });
 
-    await userEvent.click(await screen.findByRole('button', { name: '${count - 3} more' }));
+    const all = await screen.findByRole('group', { name: ${quote(say.title)} });
+    expect(all.querySelectorAll('ds-chip')).toHaveLength(${count});
+  });`,
+        `  it('is a list where a market wants columns', async () => {
+    mount${at.name}({ design: 'columns' });
 
-    expect(await screen.findByText(${JSON.stringify(say.rows.at(-1).split('|')[0].trim())})).toBeInstanceOf(HTMLElement);
-  });`
-          : undefined,
-      ].filter(Boolean),
+    expect(await screen.findAllByRole('listitem')).toHaveLength(${count});
+  });`,
+      ],
     });
   },
   (say) => attributesOf({ columns: TAGS, ...say }),
@@ -474,10 +263,6 @@ export const checklist = family(
     const note = table.has('text')
       ? `<small>${table.show('text', 'thing')}</small>`
       : '';
-    const COUNT = `{{ '{done} of {total}' | text: { done: done().length, total: things().length } }}`;
-    const done = `  protected readonly done = computed(() => this.things().filter(({ there }) => there));`;
-    const MARK = `ds-icon { color: var(--color-text-muted); }
-.there ds-icon { color: var(--color-success); }`;
     return dress(at, say, feed, {
       skeleton: 'list',
       parts: feed.parts,
@@ -506,97 +291,30 @@ export const checklist = family(
   }`
         : '',
       designs: {
-        full: {
-          doc: 'What is there first, then what isn’t, so nobody has to look for it.',
-          template: `@for (part of parts(); track part.title) {
-  @if (part.things.length) {
-    <section>
-      <h3>{{ part.title | text }} <small>{{ part.things.length }}</small></h3>
-      <ul>
-        @for (thing of part.things; track thing.name) {
-          <li [class.there]="thing.there">${mark}${note}</li>
-        }
-      </ul>
-    </section>
-  }
-}`,
-          styles: `${PLAIN_LIST}
-:host { ${boxes('18rem')} }
-${SMALL_HEADING}
-h3 small { ${MUTED} }
-li { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); padding-block: calc(var(--space) * 2); border-block-end: 1px solid var(--color-border); }
-li small { flex-basis: 100%; ${MUTED} }
-${MARK}`,
-          members: `  protected readonly parts = computed(() => [
-    { title: '${ticks ? 'Still to do' : there}', things: this.things().filter(({ there }) => ${ticks ? '!there' : 'there'}) },
-    { title: '${ticks ? 'Done' : missing}', things: this.things().filter(({ there }) => ${ticks ? 'there' : '!there'}) },
-  ]);`,
-        },
-        compact: {
-          doc: 'How many are there, and the names of what isn’t.',
-          template: `<p class="count"><strong>${COUNT}</strong> {{ '${ticks ? 'done' : there.toLowerCase()}' | text }}</p>
-<ul>
-  @for (thing of open(); track thing.name) {
-    <li>${mark}</li>
-  }
-</ul>`,
-          styles: `${PLAIN_LIST}
-.count { margin: 0 0 calc(var(--space) * 2); }
-strong { font: 600 1.5rem var(--font-heading); }
-ul { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 1) calc(var(--space) * 4); }
-li { display: flex; align-items: center; gap: var(--space); }
-${MARK}`,
-          members: `${done}
-  protected readonly open = computed(() => this.things().filter(({ there }) => !there));`,
-        },
-        columns: {
-          doc: 'Everything in columns, with a mark in front.',
-          template: `<ul>
-  @for (thing of things(); track thing.name) {
-    <li [class.there]="thing.there">${mark}</li>
-  }
-</ul>`,
-          styles: `ul { margin: 0; padding: 0; columns: 13rem; list-style: none; }
-li { display: flex; align-items: center; gap: calc(var(--space) * 2); break-inside: avoid; padding-block: var(--space); }
-${MARK}`,
-        },
-        progress: {
-          doc: 'A bar that fills up, with the list below it.',
-          template: `<ds-progress [label]="options().title | text" [value]="done().length" [max]="things().length" [valueText]="'{done} of {total}' | text: { done: done().length, total: things().length }" />
-<p>${COUNT}</p>
+        one: {
+          doc: 'How many are there, and all of them with a mark in front.',
+          template: `<div class="count">
+  <ds-progress [label]="options().title | text" [value]="done()" [max]="things().length" />
+  <span>{{ '{done} of {total}' | text: { done: done(), total: things().length } }}</span>
+</div>
 <ul>
   @for (thing of things(); track thing.name) {
-    <li [class.there]="thing.there">${mark}</li>
+    <li [class.there]="thing.there">${mark}${note}</li>
   }
 </ul>`,
-          styles: `${PLAIN_LIST}
-p { margin: calc(var(--space) * 2) 0; ${MUTED} }
-li { display: flex; align-items: center; gap: calc(var(--space) * 2); padding-block: var(--space); }
-${MARK}`,
-          members: done,
-        },
-        'one by one': {
-          doc: 'One thing at a time, to go through it in the hallway.',
-          template: `<p>{{ '{number} of {count}' | text: { number: index() + 1, count: things().length } }}</p>
-@let thing = things()[index()];
-<div class="one" aria-live="polite" [class.there]="thing.there">${mark}${note}</div>
-<div class="buttons">
-  <button type="button" dsButton size="small" variant="secondary" [disabled]="index() === 0" (click)="index.set(index() - 1)">{{ 'Back' | text }}</button>
-  <button type="button" dsButton size="small" [disabled]="index() === things().length - 1" (click)="index.set(index() + 1)">{{ 'Next' | text }}</button>
-</div>`,
-          styles: `:host { display: block; ${BOX} text-align: center; }
-p { margin: 0; ${MUTED} }
-.one { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: calc(var(--space) * 2); min-block-size: 5rem; font-size: 1.25rem; }
-small { flex-basis: 100%; ${MUTED} font-size: 0.875rem; }
-.buttons { display: flex; justify-content: center; gap: calc(var(--space) * 2); }
-${MARK}`,
-          members: '  protected readonly index = signal(0);',
+          styles: `.count { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: calc(var(--space) * 3); max-inline-size: 26rem; margin-block-end: calc(var(--space) * 3); }
+ul { margin: 0; padding: 0; columns: 16rem; column-gap: calc(var(--space) * 8); list-style: none; }
+li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 calc(var(--space) * 2); break-inside: avoid; padding-block: calc(var(--space) * 1.5); }
+small { flex-basis: 100%; padding-inline-start: calc(var(--space) * 6); ${MUTED} }
+ds-icon { flex: none; color: var(--color-text-muted); }
+.there ds-icon { color: var(--color-success); }`,
+          members: `  protected readonly done = computed(() => this.things().filter(({ there }) => there).length);`,
         },
       },
       tests: [
         ticks
           ? `  it('counts what somebody ticks off', async () => {
-    mount${at.name}({ design: 'compact' });
+    mount${at.name}();
     await screen.findByText('0 of ${total}');
 
     await userEvent.click(screen.getByRole('checkbox', { name: ${feed.proof} }));
@@ -604,7 +322,7 @@ ${MARK}`,
     expect(await screen.findByText('1 of ${total}')).toBeInstanceOf(HTMLElement);
   });`
           : `  it('counts what is there', async () => {
-    mount${at.name}({ design: 'compact' });
+    mount${at.name}();
 
     expect(await screen.findByText('${present} of ${total}')).toBeInstanceOf(HTMLElement);
   });`,
@@ -636,39 +354,12 @@ export const facts = family(
     const note = table.has('note')
       ? `<small>${table.show('note', 'fact')}</small>`
       : '';
+    /** A cell without the braces around it. */
+    const bare = (cell) =>
+      table.show(cell, 'fact').replace(/^\{\{ | \}\}$/g, '');
     return dress(at, say, feed, {
       skeleton: 'table',
       designs: {
-        full: {
-          doc: 'Name and value on one line, in two columns where there is room.',
-          template: `<dl>
-  @for (fact of facts(); track fact.name) {
-    <div>
-      <dt>${name}</dt>
-      <dd>${value}${note}</dd>
-    </div>
-  }
-</dl>`,
-          styles: `dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); column-gap: calc(var(--space) * 10); margin: 0; }
-div { display: flex; justify-content: space-between; gap: calc(var(--space) * 4); padding-block: calc(var(--space) * 2); border-block-end: 1px solid var(--color-border); }
-dt { ${MUTED} }
-dd { margin: 0; text-align: end; font-weight: 600; }
-small { display: block; ${MUTED} font-weight: 400; }`,
-        },
-        compact: {
-          doc: 'The three that matter most, close together.',
-          template: `<dl>
-  @for (fact of facts().slice(0, 3); track fact.name) {
-    <div>
-      <dt>${name}</dt>
-      <dd>${value}</dd>
-    </div>
-  }
-</dl>`,
-          styles: `dl { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2) calc(var(--space) * 6); margin: 0; }
-dt { ${MUTED} font-size: 0.8125rem; }
-dd { margin: 0; font-weight: 600; }`,
-        },
         table: {
           doc: 'A table with lines, like the back of a brochure.',
           template: `<ds-table-container [label]="options().title | text">
@@ -688,37 +379,23 @@ small { display: block; ${MUTED} }`,
         },
         tiles: {
           doc: 'Large values in boxes, for what people compare.',
-          template: `<dl>
+          template: `<ds-stat-group>
   @for (fact of facts(); track fact.name) {
-    <div>
-      <dt>${name}</dt>
-      <dd>${value}</dd>
-      ${note}
-    </div>
+    <ds-stat [label]="${bare('name')}" [value]="${bare('value')}"${table.has('note') ? ` [changeNote]="${bare('note')}"` : ''} />
   }
-</dl>`,
-          styles: `dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: calc(var(--space) * 3); margin: 0; }
-div { display: grid; align-content: start; padding: calc(var(--space) * 4); border-radius: var(--radius); background: var(--color-surface); box-shadow: var(--shadow); }
-dd { order: -1; margin: 0; font: 600 1.375rem / 1.3 var(--font-heading); }
-dt, small { ${MUTED} font-size: 0.8125rem; }`,
-        },
-        sentence: {
-          doc: 'On one line, like people say it.',
-          template: `<p>
-  @for (fact of facts(); track fact.name) {
-    <span>${name} <strong>${value}</strong></span>
-  }
-</p>`,
-          styles: `p { margin: 0; line-height: 1.8; }
-span:not(:last-child)::after { content: ' ·'; ${MUTED} }`,
+</ds-stat-group>`,
         },
       },
       tests: [
-        `  it('has room for three in a corner', async () => {
-    mount${at.name}({ design: 'compact' });
+        `  it('names every fact', async () => {
+    mount${at.name}({ design: 'table' });
 
-    await screen.findByText(${feed.proof});
-    expect(screen.getAllByRole('definition')).toHaveLength(${Math.min(3, say.rows.length)});
+    expect(await screen.findAllByRole('rowheader')).toHaveLength(${say.rows.length});
+  });`,
+        `  it('puts each value below its name', async () => {
+    mount${at.name}({ design: 'tiles' });
+
+    expect((await screen.findByText(${feed.proof})).closest('ds-stat')?.textContent).toContain(${quote(table.values(say.rows[0])[1])});
   });`,
       ],
     });

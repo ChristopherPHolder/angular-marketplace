@@ -1,21 +1,8 @@
 <div class="highlight">
-  <ol class="parts">
-    @for (section of guide().sections.slice(0, 3); track $index) {
-      <li>{{ section.heading }}</li>
-    }
-  </ol>
   @if (guide().startsAt; as startsAt) {
     <span class="line good"
       ><ds-icon name="calendar" [size]="18" /> {{ startsAt | date }} ·
       {{ guide().place }}</span
-    >
-  } @else {
-    <span class="line muted"
-      ><ds-icon name="clock" [size]="16" />
-      {{
-        guide().minutes
-          | number: { style: 'unit', unit: 'minute', unitDisplay: 'long' }
-      }}</span
     >
   }
 </div>

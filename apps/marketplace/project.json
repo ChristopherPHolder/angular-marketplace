@@ -93,6 +93,13 @@
         "command": "node --test apps/marketplace/ssr-tests/pages.test.mjs"
       }
     },
+    "test-browser": {
+      "dependsOn": ["build"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --test apps/marketplace/browser-tests/start-pages.test.mjs"
+      }
+    },
     "watch-libs": {
       "continuous": true,
       "executor": "nx:run-commands",

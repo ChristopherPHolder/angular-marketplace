@@ -7,7 +7,6 @@ import {
   BannersSeed,
   provideBannersFakes,
 } from '@marketplace/blocks/banners/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
@@ -37,7 +36,7 @@ describe(ImageBannerWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it.each(['full-width', 'split', 'overlay', 'framed', 'two-images'])(
+  it.each(['full-width', 'split', 'overlay'])(
     'says what matters as “%s”',
     async (design) => {
       mountImageBanner({ design });
@@ -74,8 +73,7 @@ describe(ImageBannerWidget, () => {
       providers: [
         provideWidget(placed),
         provideBannersFakes(seed),
-        provideRouter([]),
-        provideApiClientFake(),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     TestBed.createComponent(ImageBannerWidget);

@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { HeroesHeading, HeroesSearch } from '@marketplace/blocks/heroes/ui';
+import { BlockHeading, BlockSearch } from '@marketplace/blocks/parts/ui';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
 import { Maps } from '@marketplace/core/maps/data-access';
@@ -15,8 +15,8 @@ import { SearchHeroOptions } from '../search-hero-options';
 @Component({
   selector: 'blocks-search-hero-with-map',
   imports: [
-    HeroesHeading,
-    HeroesSearch,
+    BlockHeading,
+    BlockSearch,
     ListingTitlePipe,
     MarketLink,
     MediaImage,

@@ -2,7 +2,7 @@
 import { pascal } from '../names.mjs';
 import { component, library, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
-import { blockUiParts } from './families/block-ui.mjs';
+import { blockUiParts, sharedBlockParts } from './families/block-ui.mjs';
 import { nameMany } from './stores.mjs';
 import { titleOf } from './titles.mjs';
 import { FINAL, VERBS } from './topics.mjs';
@@ -68,10 +68,19 @@ export function happyPath({ statuses }) {
 }
 
 export function uiFiles(at) {
+  if (at.domain === 'blocks/parts') {
+    return library({
+      plan: at.plan,
+      path: at.path,
+      prefix: at.prefix,
+      parts: sharedBlockParts(),
+      testing: ['core/configuration/testing'],
+    });
+  }
   const domain = domainOf(at.domain);
   const parts =
     domain.areaName === 'blocks'
-      ? blockUiParts(domain, at)
+      ? blockUiParts(domain)
       : domain.main
         ? entityParts(domain, at)
         : plainParts(domain, at);

@@ -98,7 +98,10 @@ export const solestead: MarketDefinition = {
             filter: 'list',
             onCard: true,
           }),
-          attribute('released', 'Released', 'year', { filter: 'range' }),
+          attribute('released', 'Released', 'number', {
+            settings: { format: 'year' },
+            filter: 'range',
+          }),
           attribute('retail-price', 'Price when new', 'price'),
           attribute('upper', 'Upper', 'material-mix', { group: 'Made of' }),
           attribute('sole', 'Sole', 'single-choice', {
@@ -106,7 +109,7 @@ export const solestead: MarketDefinition = {
             group: 'Made of',
             filter: 'list',
           }),
-          attribute('weight', 'Weight of one shoe', 'weight', {
+          attribute('weight', 'Weight of one shoe', 'measurement', {
             unit: 'g',
             group: 'Made of',
           }),
@@ -117,7 +120,8 @@ export const solestead: MarketDefinition = {
           attribute('laces', 'Spare laces', 'yes-or-no', {
             group: 'What comes with it',
           }),
-          attribute('style-code', 'Style code', 'serial-number', {
+          attribute('style-code', 'Style code', 'text', {
+            settings: { format: 'code' },
             group: 'Proof',
           }),
           attribute('checked', 'Checked by', 'certificate', { group: 'Proof' }),

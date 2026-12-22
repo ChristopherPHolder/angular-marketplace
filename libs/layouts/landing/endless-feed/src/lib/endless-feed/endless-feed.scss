@@ -56,12 +56,23 @@ footer {
 @media (width >= 48rem) {
   :host {
     display: grid;
+    grid-template-columns: minmax(0, 1000px);
+    justify-content: center;
+    row-gap: calc(var(--space) * 6);
+    padding: calc(var(--space) * 6) calc(var(--space) * 8);
+  }
+  .opener {
+    display: none;
+  }
+}
+
+/* Only here is there room for something at both sides. */
+@media (width >= 75rem) {
+  :host {
     grid-template:
       '. hero .' auto 'extra feed end' 1fr / minmax(150px, 1fr)
       minmax(0, 620px) minmax(150px, 1fr);
-    justify-content: center;
-    column-gap: calc(var(--space) * 8);
-    padding: calc(var(--space) * 6) calc(var(--space) * 8);
+    gap: 0 calc(var(--space) * 8);
   }
   :host([data-width='wide']) {
     grid-template-columns: minmax(150px, 220px) minmax(0, 1000px) minmax(
@@ -94,8 +105,5 @@ footer {
     grid-area: end;
     justify-items: start;
     gap: calc(var(--space) * 4);
-  }
-  .opener {
-    display: none;
   }
 }

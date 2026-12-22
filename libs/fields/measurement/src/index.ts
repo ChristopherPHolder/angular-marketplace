@@ -5,4 +5,4 @@ export * from './lib/measurement-form-input/measurement-form-input';
 export * from './lib/measurement-comparison-cell/measurement-comparison-cell';
 export * from './lib/measurement-table-cell/measurement-table-cell';
 export * from './lib/measurement-settings/measurement-settings';
-export type { Measurement } from './lib/measurement';
+export type { Measurement, MeasurementOptions } from './lib/measurement';

@@ -5,6 +5,8 @@
 :host {
   display: block;
   --hero: 68;
+  /* How much of the window's sill the shop covers. */
+  --reach: calc(var(--space) * 8);
 }
 
 :host([data-hero-height='medium']) {
@@ -17,9 +19,13 @@
 
 .hero {
   display: grid;
-  block-size: calc(var(--frame-height, 100dvh) * var(--hero) / 100);
-  margin-block-start: calc(var(--frame-over, 0px) * -1);
-  overflow: hidden;
+  margin-block: calc(var(--frame-over, 0px) * -1) calc(var(--reach) * -1);
+  padding-block-end: calc(var(--reach) + var(--sill, 0px));
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 14%,
+    var(--color-background)
+  );
 }
 
 .shop {
@@ -32,11 +38,6 @@ footer {
 }
 
 @media (width < 48rem) {
-  .hero {
-    position: sticky;
-    inset-block-start: 0;
-    margin-block-end: calc(var(--space) * -8);
-  }
   .shop {
     padding: calc(var(--space) * 6) calc(var(--space) * 4)
       calc(var(--space) * 10);
@@ -57,8 +58,14 @@ footer {
 }
 
 @media (width >= 48rem) {
+  :host {
+    --reach: calc(var(--space) * 24);
+    --sill: calc(var(--space) * 8);
+  }
   .hero {
-    margin-block-end: calc(var(--space) * -24);
+    --hero-height: calc(
+      (var(--frame-height, 100dvh) * var(--hero) / 100) - var(--sill)
+    );
   }
   .shop {
     display: flex;

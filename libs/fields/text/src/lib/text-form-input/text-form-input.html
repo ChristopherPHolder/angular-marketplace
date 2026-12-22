@@ -1,0 +1,55 @@
+@switch (format()) {
+  @case ('long') {
+    <textarea
+      dsTextarea
+      #text="dsTextarea"
+      rows="5"
+      [maxLength]="2000"
+      [attr.aria-label]="attribute().label | text"
+      [required]="attribute().required ?? false"
+      [value]="typed()"
+      (valueChange)="type($event)"
+    ></textarea>
+    <ds-textarea-count [for]="text" />
+  }
+  @case ('code') {
+    <input
+      dsInput
+      class="code"
+      autocomplete="off"
+      autocapitalize="characters"
+      spellcheck="false"
+      enterkeyhint="done"
+      [attr.aria-label]="attribute().label | text"
+      [required]="attribute().required ?? false"
+      [invalid]="isWrong()"
+      [value]="typed()"
+      (valueChange)="type($event)"
+      (blur)="left.set(true)"
+    />
+    @if (isWrong()) {
+      <p role="alert">
+        {{ 'Only letters, numbers, dots, slashes and dashes' | text }}
+      </p>
+    }
+    <p>{{ 'Buyers only see the last characters until they ask' | text }}</p>
+  }
+  @default {
+    <input
+      dsInput
+      [attr.list]="attribute().options ? listId : null"
+      maxlength="120"
+      [attr.aria-label]="attribute().label | text"
+      [required]="attribute().required ?? false"
+      [value]="typed()"
+      (valueChange)="type($event)"
+    />
+    @if (attribute().options; as options) {
+      <datalist [id]="listId">
+        @for (option of options; track option) {
+          <option [value]="option | text"></option>
+        }
+      </datalist>
+    }
+  }
+}

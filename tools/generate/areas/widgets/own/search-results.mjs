@@ -4,7 +4,7 @@ import { arrange } from '../../looks.mjs';
 import { number, text } from '../../options.mjs';
 import { injectStore, seedOf } from '../../families/about.mjs';
 import { tableLook, viewOf } from '../../families/collection.mjs';
-import { BOX, MUTED, PLAIN_LIST } from '../../families/dress.mjs';
+import { MUTED, PLAIN_LIST } from '../../families/dress.mjs';
 
 const LISTING_PAGE = "'listing/details/' + listing.id";
 const HOST = ':host { display: block; container-type: inline-size; }';
@@ -144,11 +144,8 @@ export function resultList(at) {
     skeleton: 'list',
     designs: drawn(at, {
       rows: { view: 'horizontal-card' },
-      'compact rows': { view: 'row' },
       'detailed rows': { view: 'detailed-card' },
-      table: {
-        look: 'table',
-      },
+      table: {},
     }),
     tests: [counted(at), more(at), hidden(at), retried(at)],
   };
@@ -164,9 +161,6 @@ export function resultGrid(at) {
       'small tiles': { view: 'minimal-card' },
       'large tiles': { view: 'card' },
       masonry: { view: 'hover-card' },
-      mosaic: { view: 'overlay-card' },
-      'featured first': { view: 'overlay-card' },
-      'images only': { view: 'tile' },
     }),
     proof: { text: '/Harbour loft/' },
     tests: [counted(at), more(at), hidden(at), retried(at)],
@@ -181,32 +175,10 @@ export function resultGallery(at) {
     doc: 'What a search found, for people who decide with their eyes.',
     options: [],
     skeleton: 'picture',
-    designs: {
-      ...drawn(at, {
-        'swipe deck': { view: 'overlay-card' },
-        wall: { view: 'hover-card' },
-      }),
-      'full-screen feed': {
-        doc: 'One thing fills the screen. A flick shows the next.',
-        template: `<ul tabindex="0" [attr.aria-label]="'What we found' | text">
-  @for (listing of listings(); track listing.id) {
-    <li><entity-listing-overlay-card [listing]="listing" [link]="${LISTING_PAGE}" /></li>
-  }
-</ul>`,
-        styles: `${PLAIN_LIST}
-ul { block-size: min(82svh, 56rem); overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; border-radius: var(--radius); }
-li { display: grid; block-size: 100%; scroll-snap-align: start; }
-li + li { margin-block-start: calc(var(--space) * 2); }`,
-      },
-      'video reel': {
-        doc: 'Tall and beside each other, with the seller’s video where there is one.',
-        template: `<ds-swiper [label]="'What we found' | text" [previousLabel]="'Previous' | text" [nextLabel]="'Next' | text" [itemsPerView]="1.4" [itemsPerViewWide]="4" [dots]="false">
-  @for (listing of listings(); track listing.id) {
-    <ds-swiper-slide><entity-listing-video-card [listing]="listing" [link]="${LISTING_PAGE}" /></ds-swiper-slide>
-  }
-</ds-swiper>`,
-      },
-    },
+    designs: drawn(at, {
+      'swipe deck': { view: 'overlay-card' },
+      wall: { view: 'hover-card' },
+    }),
     proof: { text: '/Harbour loft/' },
     tests: [
       counted(at),
@@ -227,9 +199,10 @@ li + li { margin-block-start: calc(var(--space) * 2); }`,
 /** Results where they are. */
 export function resultMap(at) {
   const base = searching(at);
-  const map = (more = '') =>
-    `<core-map [label]="'What there is, on a map' | text" [places]="places()" [(selected)]="selected"${more} />`;
-  const members = `  protected readonly selected = signal<string | undefined>(undefined);
+  const map = `<core-map [label]="'What there is, on a map' | text" [places]="places()" [(selected)]="selected" />`;
+  const SELECTED =
+    '  protected readonly selected = signal<string | undefined>(undefined);';
+  const members = `${SELECTED}
   protected readonly chosen = computed(() => this.listings().find(({ id }) => id === this.selected()));`;
   const row = `<entity-listing-row [listing]="listing" [link]="${LISTING_PAGE}" />`;
   return {
@@ -262,7 +235,7 @@ export function resultMap(at) {
       <li [class.chosen]="listing.id === selected()" (mouseenter)="selected.set(listing.id)" (focusin)="selected.set(listing.id)">${row}</li>
     }
   </ul>
-  ${map()}
+  ${map}
 </div>`,
         styles: `${PLAIN_LIST}
 .split { display: grid; gap: calc(var(--space) * 5); }
@@ -271,13 +244,12 @@ li { padding: calc(var(--space) * 2); border-radius: var(--radius); }
 .chosen { background: var(--color-surface); box-shadow: inset 3px 0 var(--color-primary); }
 @container (width < 48rem) { core-map { order: -1; } }
 @container (width >= 48rem) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } core-map { position: sticky; inset-block-start: calc(var(--frame-top, 0px) + var(--space) * 4); } }`,
-        members:
-          '  protected readonly selected = signal<string | undefined>(undefined);',
+        members: SELECTED,
       },
       'full screen': {
         doc: 'Nearly nothing but the map. A pin brings up its listing at the bottom.',
         template: `<div class="stage">
-  ${map()}
+  ${map}
   @if (chosen(); as listing) {
     <div class="card" aria-live="polite">${row}</div>
   }
@@ -287,83 +259,22 @@ core-map { display: block; block-size: min(78svh, 52rem); }
 .card { position: absolute; inset: auto calc(var(--space) * 3) calc(var(--space) * 3); z-index: 1; max-inline-size: 30rem; padding: calc(var(--space) * 3); border-radius: var(--radius); background: var(--color-surface); box-shadow: var(--shadow-large, 0 8px 24px rgb(0 0 0 / 0.2)); }`,
         members,
       },
-      clusters: {
-        doc: 'How much there is in each town. One press shows what.',
-        template: `<div class="towns">
-  <core-map [label]="'Towns with something in them' | text" [places]="towns()" [(selected)]="town" />
-  <ds-chip-group scrolling [label]="'Towns' | text">
-    @for (one of towns(); track one.id) {
-      <ds-chip selectable [selected]="one.id === town()" (selectedChange)="town.set($event ? one.id : undefined)">{{ one.label }} <small>{{ one.text }}</small></ds-chip>
-    }
-  </ds-chip-group>
-</div>
-<ul>
-  @for (listing of there(); track listing.id) {
-    <li><entity-listing-minimal-card [listing]="listing" [link]="${LISTING_PAGE}" /></li>
-  }
-</ul>`,
-        styles: `${PLAIN_LIST}
-.towns { display: grid; gap: calc(var(--space) * 3); margin-block-end: calc(var(--space) * 5); }
-core-map { display: block; block-size: 24rem; }
-small { ${MUTED} }
-ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 12rem), 1fr)); gap: calc(var(--space) * 4); }`,
-        members: `  protected readonly town = signal<string | undefined>(undefined);
-  protected readonly towns = computed((): readonly MapPlace[] =>
-    [...groupBy(this.listings(), ({ location }) => location.city)].map(([city, found]) => ({
-      id: city,
-      label: city,
-      coordinates: found[0].location.coordinates,
-      text: String(found.length),
-    })),
-  );
-  /** All of them, until somebody chooses a town. */
-  protected readonly there = computed(() =>
-    this.listings().filter(({ location }) => !this.town() || location.city === this.town()),
-  );`,
-      },
-      'list on top': {
-        doc: 'A strip of cards over the map, to go through with a thumb.',
-        template: `<ul class="strip" tabindex="0" [attr.aria-label]="'What we found' | text">
-  @for (listing of listings(); track listing.id) {
-    <li (focusin)="selected.set(listing.id)" (mouseenter)="selected.set(listing.id)">${row}</li>
-  }
-</ul>
-${map()}`,
-        styles: `${PLAIN_LIST}
-.strip { display: flex; gap: calc(var(--space) * 3); margin-block-end: calc(var(--space) * 4); padding-block-end: calc(var(--space) * 2); overflow-x: auto; scroll-snap-type: x proximity; }
-.strip li { flex: 0 0 min(85%, 20rem); scroll-snap-align: start; }
-core-map { display: block; block-size: min(60svh, 34rem); }`,
-        members:
-          '  protected readonly selected = signal<string | undefined>(undefined);',
-      },
     },
     proof: undefined,
     tests: [
-      `  it.each(['split', 'clusters', 'list-on-top'])('says in words what is on the map as “%s”', async (design) => {
-    mountResultMap({ design });
+      `  it('says in words what is on the map', async () => {
+    mountResultMap({ design: 'split' });
 
     expect((await screen.findAllByText(/Harbour loft/)).length).toBeGreaterThan(0);
     expect(screen.getByText('3 found')).toBeInstanceOf(HTMLElement);
   });`,
       `  it('brings up what somebody chose on the map', async () => {
-    mountResultMap({ design: 'full-screen' });
+    const api = mountResultMap({ design: 'full-screen' });
+    api.onGet('markets/wheels/search', createSearchResult(listings.slice(0, 1)));
 
     await userEvent.click(await screen.findByRole('button', { name: /Harbour loft/ }));
 
     expect(await screen.findByRole('link', { name: /Harbour loft/ })).toBeInstanceOf(HTMLElement);
-  });`,
-      `  it('shows only what is in the town somebody chose', async () => {
-    const api = mountResultMap({ design: 'clusters' });
-    api.onGet('markets/wheels/search', createSearchResult([
-      listingMother.build({ id: 'demo:1', title: 'Harbour loft' }),
-      { ...listingMother.list(2)[1], id: 'demo:2', title: 'Blue tandem' },
-    ]));
-    await screen.findByText(/Blue tandem/);
-
-    await userEvent.click(screen.getByRole('button', { name: /^Eastmere/ }));
-
-    await expect.poll(() => screen.queryByText(/Blue tandem/)).toBeNull();
-    expect(screen.getByText(/Harbour loft/)).toBeInstanceOf(HTMLElement);
   });`,
       hidden(at),
       retried(at),
@@ -440,45 +351,6 @@ li + li { margin-block-start: calc(var(--space) * 3); }
     () => this.days().find(({ day }) => day === this.chosen())?.listings ?? [],
   );`,
       },
-      week: {
-        doc: 'Seven days beside each other, from the first day with something on it.',
-        template: `<div class="turn">
-  <button type="button" dsButton variant="secondary" size="small" [disabled]="from() <= first()" (click)="move(-7)">{{ 'Earlier' | text }}</button>
-  <button type="button" dsButton variant="secondary" size="small" [disabled]="to() >= last()" (click)="move(7)">{{ 'Later' | text }}</button>
-</div>
-<ol>
-  @for (one of week(); track one.day) {
-    <li [class.free]="!one.listings.length">
-      <h3>{{ one.day | date: 'medium' }}</h3>
-      @for (listing of one.listings; track listing.id) {
-        <entity-listing-minimal-card [listing]="listing" [link]="${LISTING_PAGE}" />
-      }
-    </li>
-  }
-</ol>`,
-        styles: `${PLAIN_LIST}
-.turn { display: flex; justify-content: space-between; margin-block-end: calc(var(--space) * 3); }
-ol { display: grid; gap: calc(var(--space) * 3); }
-li { display: grid; align-content: start; gap: calc(var(--space) * 3); min-inline-size: 0; padding: calc(var(--space) * 3); border-radius: var(--radius); background: var(--color-surface); }
-.free { opacity: 0.6; }
-h3 { margin: 0; font: 600 0.875rem / 1.3 var(--font-heading); }
-@container (width >= 60rem) { ol { grid-template-columns: repeat(7, minmax(0, 1fr)); } }`,
-        members: `  private readonly moved = signal(0);
-  protected readonly first = computed(() => this.days()[0]?.day ?? '');
-  protected readonly last = computed(() => this.days().at(-1)?.day ?? '');
-  protected readonly from = computed(() => addDays(this.first(), this.moved()));
-  protected readonly to = computed(() => addDays(this.from(), 6));
-  protected readonly week = computed(() =>
-    daysIn({ from: this.from(), to: this.to() }).map((day) => ({
-      day,
-      listings: this.days().find((one) => one.day === day)?.listings ?? [],
-    })),
-  );
-
-  protected move(days: number): void {
-    this.moved.update((moved) => moved + days);
-  }`,
-      },
       agenda: {
         doc: 'Day after day, only those with something on them.',
         template: `<ol>
@@ -523,7 +395,7 @@ ul { display: grid; gap: calc(var(--space) * 3); }
     ]));
 
     await screen.findByText(/Night train/);
-    expect(screen.getByRole('listitem', { name: '' }).querySelector('time')?.dateTime).toBe('2026-05-04');
+    expect(document.querySelector('time')?.dateTime).toBe('2026-05-04');
   });`,
       hidden(at),
       retried(at),
@@ -567,24 +439,6 @@ h2 { margin: 0 0 calc(var(--space) * 4); font: 600 1.375rem / 1.3 var(--font-hea
 ul { display: flex; gap: calc(var(--space) * 4); overflow-x: auto; }
 li { flex: 1 0 min(70%, 15rem); }`,
       },
-      matrix: {
-        doc: 'One attribute per line, for people who want to know exactly.',
-        template: `<div class="table" tabindex="0" role="region" [attr.aria-label]="'Comparison' | text">
-  <core-comparison-table [type]="type()" [listings]="compared()" />
-</div>
-<ul>
-  @for (listing of listings(); track listing.id) {
-    <li><a dsLink [coreMarketLink]="${LISTING_PAGE}">{{ listing | listingTitle }}</a> <strong>{{ listing.price | money }}</strong></li>
-  }
-</ul>`,
-        styles: `${PLAIN_LIST}
-.table { overflow-x: auto; }
-ul { display: grid; gap: calc(var(--space) * 2); margin-block-start: calc(var(--space) * 4); }
-li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(var(--space) * 2); }`,
-        members: `  protected readonly compared = computed((): readonly ComparedListing[] =>
-    this.listings().map(({ id, title, attributes: values }) => ({ id, title, values })),
-  );`,
-      },
     },
     proof: { text: '/Harbour loft/' },
     tests: [
@@ -614,24 +468,6 @@ li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(v
 /** Results sorted into a few heaps. */
 export function groupedResults(at) {
   const base = searching(at);
-  const strip = `${PLAIN_LIST}
-section { margin-block-end: calc(var(--space) * 8); }
-h3 { margin: 0; font: 600 1.25rem / 1.3 var(--font-heading); }
-header { display: flex; align-items: baseline; justify-content: space-between; gap: calc(var(--space) * 4); margin-block-end: calc(var(--space) * 3); }
-small { ${MUTED} }`;
-  const cards = `<ul>
-      @for (listing of group.items; track listing.id) {
-        <li><entity-listing-minimal-card [listing]="listing" [link]="${LISTING_PAGE}" /></li>
-      }
-    </ul>`;
-  const rows = `<ul>
-      @for (listing of group.items; track listing.id) {
-        <li><entity-listing-row [listing]="listing" [link]="${LISTING_PAGE}" /></li>
-      }
-    </ul>`;
-  const groupsBy = (key) => `  protected readonly groups = computed(() =>
-    [...groupBy(this.listings(), ({ ${key} }) => ${key})].map(([id, items]) => ({ id, items, first: items[0] })),
-  );`;
   return {
     ...base,
     doc: 'What a search found, sorted into a few heaps, for people who only half know what they want.',
@@ -647,101 +483,22 @@ small { ${MUTED} }`;
       <h3>{{ group.first.categoryName | text }}</h3>
       <a dsLink [coreMarketLink]="'discovery/categories/category/' + group.id">{{ 'See all' | text }}</a>
     </header>
-    ${cards}
+    <ul>
+      @for (listing of group.items; track listing.id) {
+        <li><entity-listing-minimal-card [listing]="listing" [link]="${LISTING_PAGE}" /></li>
+      }
+    </ul>
   </section>
 }`,
-        styles: `${strip}
+        styles: `${PLAIN_LIST}
+section { margin-block-end: calc(var(--space) * 8); }
+h3 { margin: 0; font: 600 1.25rem / 1.3 var(--font-heading); }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: calc(var(--space) * 4); margin-block-end: calc(var(--space) * 3); }
 ul { display: grid; grid-auto-flow: column; grid-auto-columns: min(42%, 13rem); gap: calc(var(--space) * 4); overflow-x: auto; scroll-snap-type: x proximity; }
 li { scroll-snap-align: start; }`,
-        members: groupsBy('categoryId'),
-      },
-      'by price': {
-        doc: 'From little to much, in three steps that fit what was found.',
-        template: `@for (group of groups(); track group.from) {
-  <section>
-    <header>
-      <h3>{{ '{from} to {to}' | text: { from: (amount(group.from) | money), to: (amount(group.to) | money) } }}</h3>
-      <small>{{ group.items.length | number }}</small>
-    </header>
-    ${cards}
-  </section>
-}`,
-        styles: `${strip}
-ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 11rem), 1fr)); gap: calc(var(--space) * 4); }`,
-        members: `  protected readonly groups = computed(() => {
-    const sorted = [...this.listings()].sort((one, other) => one.price.amount - other.price.amount);
-    return chunk(sorted, Math.ceil(sorted.length / STEPS)).map((items) => ({
-      items,
-      from: items[0].price.amount,
-      to: items[items.length - 1].price.amount,
-    }));
-  });
-
-  protected amount(amount: number): Money {
-    return { ...this.listings()[0].price, amount };
-  }`,
-        before: 'const STEPS = 3;',
-      },
-      'by distance': {
-        doc: 'What is close comes first, once somebody said where they are.',
-        template: `@if (position.coordinates()) {
-  @for (group of groups(); track group.within) {
-    <section>
-      <header><h3>{{ (group.within ? 'Within {count} km' : 'Further away') | text: { count: group.within } }}</h3></header>
-      ${rows}
-    </section>
-  }
-} @else {
-  <div class="ask">
-    <p>{{ (position.state() === 'refused' ? 'We don’t know where you are, so here is everything.' : 'Say where you are, and what is close comes first.') | text }}</p>
-    <button type="button" dsButton variant="secondary" [loading]="position.state() === 'asking'" (click)="position.ask()">
-      <ds-icon name="map-pin" /> {{ 'Use where I am' | text }}
-    </button>
-  </div>
-  <ul>
-    @for (listing of listings(); track listing.id) {
-      <li><entity-listing-row [listing]="listing" [link]="${LISTING_PAGE}" /></li>
-    }
-  </ul>
-}`,
-        styles: `${strip}
-.ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--space) * 3); margin-block-end: calc(var(--space) * 4); ${BOX} }
-.ask p { margin: 0; }
-ul { display: grid; gap: calc(var(--space) * 3); }`,
-        before: `/** Kilometres. What is further than the last has no number. */
-const RINGS = [5, 25, 100];`,
-        members: `  protected readonly position = inject(OwnPosition);
-  protected readonly groups = computed(() => {
-    const here = this.position.coordinates();
-    if (!here) return [];
-    const near = this.listings()
-      .map((listing) => ({ listing, away: distanceBetween(here, listing.location.coordinates) / 1000 }))
-      .sort((one, other) => one.away - other.away);
-    const rings = groupBy(near, ({ away }) => RINGS.find((ring) => away <= ring) ?? 0);
-    return [...rings].map(([within, found]) => ({ within, items: found.map(({ listing }) => listing) }));
-  });`,
-      },
-      'by seller': {
-        doc: 'What each seller has, to put things into one parcel.',
-        template: `<div class="sellers">
-  @for (group of groups(); track group.id) {
-    <section>
-      <header>
-        <ds-avatar [name]="group.first.sellerName" />
-        <h3><a dsLink look="quiet" [coreMarketLink]="'listing/sellers/seller-profile/' + group.id">{{ group.first.sellerName }}</a></h3>
-        <small>{{ '{count} here' | text: { count: group.items.length } }}</small>
-      </header>
-      ${rows}
-    </section>
-  }
-</div>`,
-        styles: `${strip}
-.sellers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: calc(var(--space) * 5); align-items: start; }
-section { margin: 0; ${BOX} }
-header { justify-content: start; align-items: center; }
-small { margin-inline-start: auto; }
-ul { display: grid; gap: calc(var(--space) * 3); }`,
-        members: groupsBy('sellerId'),
+        members: `  protected readonly groups = computed(() =>
+    [...groupBy(this.listings(), ({ categoryId }) => categoryId)].map(([id, items]) => ({ id, items, first: items[0] })),
+  );`,
       },
     },
     proof: { text: '/Harbour loft/' },
@@ -759,22 +516,6 @@ ul { display: grid; gap: calc(var(--space) * 3); }`,
       '/wheels/discovery/categories/category/demo:1',
       '/wheels/discovery/categories/category/demo:2',
     ]);
-  });`,
-      `  it('goes from little to much', async () => {
-    const api = mountGroupedResults({ design: 'by-price' });
-    api.onGet('markets/wheels/search', answerSearch([...listings].reverse()));
-
-    const steps = await screen.findAllByRole('heading', { name: / to / });
-    expect(steps[0].textContent).toContain('80');
-    expect(steps[2].textContent).toContain('950');
-  });`,
-      `  it('shows everything as it is when nobody says where they are', async () => {
-    mountGroupedResults({ design: 'by-distance' });
-
-    await userEvent.click(await screen.findByRole('button', { name: 'Use where I am' }));
-
-    expect(await screen.findByText('We don’t know where you are, so here is everything.')).toBeInstanceOf(HTMLElement);
-    expect(screen.getByText(/Harbour loft/)).toBeInstanceOf(HTMLElement);
   });`,
       hidden(at),
       retried(at),
@@ -820,8 +561,8 @@ export function noResults(at) {
 
   /** One filter less, everything else stays. */
   protected clear(name: string): void {
-    const { [name]: _gone, ...filters } = this.search.query().filters;
-    void this.search.filter(filters);
+    const { filters } = this.search.query();
+    void this.search.filter(Object.fromEntries(Object.entries(filters).filter(([one]) => one !== name)));
   }
 
   protected async restart(): Promise<void> {
@@ -845,11 +586,22 @@ export function noResults(at) {
     </ds-chip-group>
   }
   <button type="button" dsButton (click)="restarted.emit()">{{ 'Show everything' | text }}</button>
-</div>`,
-        styles: `.box { display: grid; justify-items: center; gap: calc(var(--space) * 4); padding: calc(var(--space) * 12) calc(var(--space) * 4); text-align: center; }
+</div>
+@if (listings().length) {
+  <h3>{{ 'New these days' | text }}</h3>
+  <ul>
+    @for (listing of listings(); track listing.id) {
+      <li><entity-listing-minimal-card [listing]="listing" [link]="${LISTING_PAGE}" /></li>
+    }
+  </ul>
+}`,
+        styles: `${PLAIN_LIST}
+.box { display: grid; justify-items: center; gap: calc(var(--space) * 4); padding: calc(var(--space) * 12) calc(var(--space) * 4); text-align: center; }
 h2, p { margin: 0; }
 h2 { font: 600 1.5rem / 1.3 var(--font-heading); }
-p { max-inline-size: 46ch; ${MUTED} }`,
+p { max-inline-size: 46ch; ${MUTED} }
+h3 { margin: 0 0 calc(var(--space) * 4); font: 600 1.25rem / 1.3 var(--font-heading); }
+ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(calc(50% - var(--space) * 2), 12rem), 1fr)); gap: calc(var(--space) * 4); }`,
         members: `  private readonly catalog = inject(MarketStore).configuration().catalog;
   protected readonly names = computed(() =>
     Object.entries(this.query().filters).filter(([, value]) => isFilterSet(value)).map(([name]) => name),
@@ -860,37 +612,6 @@ p { max-inline-size: 46ch; ${MUTED} }`,
     return attributes.find((attribute) => attribute.name === name)?.label ?? sentence(name);
   }`,
         before: `const sentence = (name: string) => \`\${name[0].toUpperCase()}\${name.slice(1)}\`;`,
-      },
-      similar: {
-        doc: 'The newest things there are, so nobody ends in an empty room.',
-        template: `<h2>{{ options().title | text }}</h2>
-<p>{{ 'These came in lately. Maybe one of them does it.' | text }}</p>
-<ul>
-  @for (listing of listings(); track listing.id) {
-    <li><entity-listing-card [listing]="listing" [link]="${LISTING_PAGE}" /></li>
-  }
-</ul>
-<button type="button" dsButton variant="secondary" (click)="restarted.emit()">{{ 'Show everything' | text }}</button>`,
-        styles: `h2 { margin: 0; font: 600 1.5rem / 1.3 var(--font-heading); }
-p { margin: var(--space) 0 calc(var(--space) * 5); ${MUTED} }
-${PLAIN_LIST}
-ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 13rem), 1fr)); gap: calc(var(--space) * 4); margin-block-end: calc(var(--space) * 5); }`,
-      },
-      'set an alert': {
-        doc: 'Offers to say when something comes in that fits.',
-        template: `<div class="alert">
-  <ds-icon name="bell" [size]="28" />
-  <div>
-    <h2>{{ options().title | text }}</h2>
-    <p>{{ (query().text ? 'We can tell you as soon as somebody offers “{what}”.' : 'We can tell you as soon as something fits.') | text: { what: query().text } }}</p>
-  </div>
-  <a dsButton coreMarketLink="search/saved-searches/saved-searches" [marketLinkParams]="{ q: query().text }">{{ 'Tell me about it' | text }}</a>
-  <button type="button" dsButton variant="ghost" (click)="restarted.emit()">{{ 'Show everything' | text }}</button>
-</div>`,
-        styles: `.alert { display: grid; gap: calc(var(--space) * 4); ${BOX} }
-h2, p { margin: 0; }
-h2 { font: 600 1.25rem / 1.3 var(--font-heading); }
-@container (width >= 48rem) { .alert { grid-template-columns: auto 1fr auto auto; align-items: center; } }`,
       },
     },
     mount: {
@@ -928,7 +649,7 @@ h2 { font: 600 1.25rem / 1.3 var(--font-heading); }
     await expect.poll(() => TestBed.inject(Router).url).toBe('/?q=bike');
   });`,
       `  it('shows what came in lately', async () => {
-    mountNoResults({ design: 'similar' });
+    mountNoResults();
 
     expect(await screen.findByText(/Fresh arrival/)).toBeInstanceOf(HTMLElement);
   });`,
@@ -940,14 +661,13 @@ const ORDERS = `/** One way to put results in order. */
 export interface ResultOrder {
   readonly value: string;
   readonly label: string;
-  readonly icon: IconName;
 }
 
 const ORDERS: readonly ResultOrder[] = [
-  { value: '', label: 'Best match', icon: 'sparkles' },
-  { value: '-publishedAt', label: 'Newest first', icon: 'clock' },
-  { value: 'price', label: 'Cheapest first', icon: 'trend-down' },
-  { value: '-price', label: 'Most expensive first', icon: 'trend-up' },
+  { value: '', label: 'Best match' },
+  { value: '-publishedAt', label: 'Newest first' },
+  { value: 'price', label: 'Cheapest first' },
+  { value: '-price', label: 'Most expensive first' },
 ];`;
 
 /** In which order results come. */
@@ -984,43 +704,6 @@ export function sortMenu(at) {
         styles: `label { display: inline-flex; align-items: center; gap: calc(var(--space) * 2); }
 span { ${MUTED} }`,
       },
-      chips: {
-        doc: 'Every order in sight, one press away.',
-        template: `<ds-chip-group scrolling [label]="options().label | text">
-  @for (order of orders(); track order.value) {
-    <ds-chip selectable [selected]="order.value === sort()" (selectedChange)="sorted.emit(order.value)">{{ order.label | text }}</ds-chip>
-  }
-</ds-chip-group>`,
-      },
-      sheet: {
-        doc: 'A small button that opens large ones, for thumbs.',
-        template: `<button type="button" dsButton variant="secondary" aria-haspopup="dialog" (click)="isOpen.set(true)">
-  <ds-icon name="sort" /> {{ current().label | text }}
-</button>
-<ds-bottom-sheet [(open)]="isOpen" [heading]="options().label | text" [closeLabel]="'Close' | text">
-  <ul>
-    @for (order of orders(); track order.value) {
-      <li>
-        <button type="button" [attr.aria-pressed]="order.value === sort()" (click)="choose(order.value)">
-          <ds-icon [name]="order.icon" /> {{ order.label | text }}
-        </button>
-      </li>
-    }
-  </ul>
-</ds-bottom-sheet>`,
-        styles: `${PLAIN_LIST}
-li button { display: flex; align-items: center; gap: calc(var(--space) * 3); inline-size: 100%; min-block-size: 52px; border: 0; border-block-end: 1px solid var(--color-border); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
-[aria-pressed='true'] { color: var(--color-primary); font-weight: 600; }`,
-        members: `  protected readonly isOpen = signal(false);
-  protected readonly current = computed(
-    () => this.orders().find(({ value }) => value === this.sort()) ?? this.orders()[0],
-  );
-
-  protected choose(sort: string): void {
-    this.isOpen.set(false);
-    this.sorted.emit(sort);
-  }`,
-      },
     },
     proof: { text: "'Newest first'" },
     tests: [
@@ -1032,20 +715,11 @@ li button { display: flex; align-items: center; gap: calc(var(--space) * 3); inl
     await expect.poll(() => TestBed.inject(Router).url).toBe('/?sort=price');
   });`,
       `  it('shows which one it is', async () => {
-    mountSortMenu({ design: 'chips' });
+    mountSortMenu();
     await TestBed.inject(Router).navigateByUrl('/?sort=-price');
 
-    const chosen = () => screen.getByRole('button', { name: 'Most expensive first' }).getAttribute('aria-pressed');
-    await expect.poll(chosen).toBe('true');
-  });`,
-      `  it('closes the sheet after a choice', async () => {
-    mountSortMenu({ design: 'sheet' });
-    await userEvent.click(await screen.findByRole('button', { name: 'Best match' }));
-
-    await userEvent.click((await screen.findAllByRole('button', { name: 'Newest first' }))[0]);
-
-    expect(await screen.findByRole('button', { name: 'Newest first', expanded: undefined })).toBeInstanceOf(HTMLElement);
-    await expect.poll(() => TestBed.inject(Router).url).toBe('/?sort=-publishedAt');
+    const menu = await screen.findByRole<HTMLSelectElement>('combobox', { name: 'Order' });
+    await expect.poll(() => menu.selectedOptions[0].textContent?.trim()).toBe('Most expensive first');
   });`,
     ],
   };

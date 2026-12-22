@@ -11,7 +11,6 @@ export interface VideoHeroOptions {
   readonly label: string;
   readonly link: string;
   readonly video: string;
-  readonly lines: readonly string[];
   readonly pictures: readonly VideoHeroPicture[];
 }
 
@@ -21,7 +20,6 @@ export const VIDEO_HERO_DEFAULTS: VideoHeroOptions = {
   label: 'Start looking',
   link: 'search/results',
   video: '/demo/tour.mp4',
-  lines: ['Find it.', 'Love it.', 'Pass it on.'],
   pictures: [],
 };
 

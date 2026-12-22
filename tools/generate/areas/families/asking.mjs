@@ -3,10 +3,8 @@ import { plain } from '../code.mjs';
 import { items, literal, quote, text } from '../options.mjs';
 import { domainOf } from '../domain.mjs';
 import { about, injectStore, seedOf } from './about.mjs';
-import { MUTED, dress, family } from './dress.mjs';
+import { dress, family } from './dress.mjs';
 import { attributesOf, rowsFrom } from './rows.mjs';
-
-const cells = (row) => row.split('|').map((cell) => cell.trim());
 
 /** `text:Your question:long-text!` as a field of a form. The `!` makes it required. */
 export function fieldOf(told) {
@@ -77,7 +75,6 @@ export const form = family(
       say,
       { base },
       {
-        headless: ['compact', 'one line'],
         skeleton: 'form',
         injects: [base.injects, say.injects].filter(Boolean).join('\n'),
         resources: [],
@@ -119,7 +116,7 @@ export const ${questions}: FormSchema = {
   }
 }`,
         designs: {
-          full: {
+          one: {
             doc: 'What it is for on one side, the questions on the other.',
             template: `<p>{{ options().text | text }}</p>
 ${whole}`,
@@ -127,53 +124,6 @@ ${whole}`,
 p { margin: 0; text-wrap: pretty; }
 @container (width >= 44rem) { :host { grid-template-columns: 2fr 3fr; } }`,
             members: FIELD,
-          },
-          compact: {
-            doc: 'A button, which opens the questions on top of the page.',
-            template: `<button type="button" dsButton variant="secondary" (click)="isOpen.set(true)">{{ options().title | text }}</button>
-<ds-dialog [heading]="options().title | text" [closeLabel]="'Close' | text" [(open)]="isOpen">
-  <p>{{ options().text | text }}</p>
-  ${whole}
-</ds-dialog>`,
-            styles: 'p { margin: 0 0 calc(var(--space) * 4); }',
-            members: `${FIELD}
-  protected readonly isOpen = signal(false);`,
-          },
-          panel: {
-            doc: 'In a box of its own, to stand beside something else.',
-            template: `<ds-card variant="raised">
-  <p>{{ options().text | text }}</p>
-  ${whole}
-</ds-card>`,
-            styles: `:host { display: block; max-inline-size: 30rem; }
-p { margin: 0 0 calc(var(--space) * 4); ${MUTED} }`,
-            members: FIELD,
-          },
-          steps: {
-            doc: 'One question at a time, and all answers once more before it is sent.',
-            template: `<core-form-flow [flow]="flow" [submitLabel]="options().submit" (sent)="submitted.emit(flow.answers())" />`,
-            styles: ':host { display: block; max-inline-size: 34rem; }',
-            members: `  protected readonly flow = new FormFlow(
-    ${questions}.fields.map((field) => ({ name: field.label, schema: { fields: [field] } })),
-  );`,
-          },
-          'one line': {
-            doc: 'The first question beside its button. The others follow once somebody starts.',
-            template: `<div class="line">
-  <strong>{{ options().title | text }}</strong>
-  <core-schema-form [schema]="shown()" [submitLabel]="(isStarted() ? options().submit : 'Go on')" [value]="answers()" [busy]="busy()" (submitted)="answer($event)" />
-</div>`,
-            styles: `.line { display: grid; gap: calc(var(--space) * 3); padding: calc(var(--space) * 4); border-block: 1px solid var(--color-border); }
-@container (width >= 40rem) { .line { grid-template-columns: 1fr 2fr; } }`,
-            members: `  protected readonly isStarted = signal(${questions}.fields.length < 2);
-  protected readonly answers = signal<FormValues>({});
-  protected readonly shown = computed(() => (this.isStarted() ? ${questions} : { fields: ${questions}.fields.slice(0, 1) }));
-
-  protected answer(answers: FormValues): void {
-    if (this.isStarted()) return this.submitted.emit(answers);
-    this.answers.set(answers);
-    this.isStarted.set(true);
-  }`,
           },
         },
         proof: undefined,
@@ -194,22 +144,24 @@ p { margin: 0 0 calc(var(--space) * 4); ${MUTED} }`,
             .join('\n    '),
         },
         tests: [
-          `  it.each(['full', 'panel'])('sends the answers as “%s”', async (design) => {
-    mount${at.name}({ design });
+          `  it('sends the answers, and thanks for them', async () => {
+    mount${at.name}();
     await screen.findByLabelText(/^${first.label.replace(/[?()]/g, '\\$&')}/);
 
     ${fill}
 
     expect(await screen.findByText(${quote(say.done)})).toBeInstanceOf(HTMLElement);${say.testSent ? `\n    ${say.testSent}` : ''}
   });`,
-          `  it('asks in a dialog where there is little room', async () => {
-    mount${at.name}({ design: 'compact' });
+          required.length &&
+            `  it('sends nothing before it has what it needs', async () => {
+    mount${at.name}();
 
-    await userEvent.click(await screen.findByRole('button', { name: ${quote(say.title)} }));
+    await userEvent.click(await screen.findByRole('button', { name: ${quote(say.submit)} }));
 
-    expect(await screen.findByRole('dialog', { name: ${quote(say.title)} })).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByLabelText(/^${first.label.replace(/[?()]/g, '\\$&')}/, { selector: '[aria-invalid="true"]' })).toBeInstanceOf(HTMLElement);
+    expect(screen.queryByText(${quote(say.done)})).toBeNull();
   });`,
-        ],
+        ].filter(Boolean),
       },
     );
   },
@@ -245,24 +197,8 @@ export const check = family(
       : rowsFrom(at, { rowsLabel: 'What fits', ...say }, 'known', 'Known');
     const { bad = 'zzz' } = say;
     const { submit = 'Check' } = say;
-    const type = `${at.name}Answer`;
     const [example] = say.examples;
-    const result = `@if (answer(); as found) {
-  <p class="answer" role="status" [class.good]="found.isGood">
-    <ds-icon [name]="found.isGood ? 'success' : 'warning'" />
-    <span><strong>{{ found.text | text: { answer: found.asked } }}</strong> {{ found.note${say.answer ? ' | text' : ''} }}</span>
-  </p>
-}`;
-    const ANSWER = `.answer { display: flex; gap: calc(var(--space) * 2); margin: calc(var(--space) * 3) 0 0; }
-.answer ds-icon { flex: none; color: var(--color-warning); }
-.good ds-icon { color: var(--color-success); }`;
-    const input = `<input dsInput autocomplete="off" [attr.id]="id" #field [value]="answer()?.asked ?? ''" />`;
-    const label = `<label [attr.for]="id">{{ options().question | text }}</label>`;
-    const button = `<button dsButton>{{ '${submit}' | text }}</button>`;
-    const ID = `  protected readonly id = inject(UniqueIds).next('${at.prefix}-${at.widget.replaceAll(' ', '-')}');`;
-    const submitting = `(submit)="$event.preventDefault(); asked.emit(field.value())"`;
     return dress(at, say, feed, {
-      headless: ['one line'],
       skeleton: 'bar',
       options: [
         text('question', 'What it asks', say.ask),
@@ -278,27 +214,13 @@ export const check = family(
         ),
       ],
       before: say.answer
-        ? `const answerTo: (asked: string) => Pick<${type}, 'isGood' | 'note'> | undefined = ${say.answer};`
+        ? `const answerTo: (asked: string) => Pick<CheckAnswer, 'isGood' | 'note'> | undefined = ${say.answer};`
         : undefined,
-      parts: [
-        ...(feed.parts ?? []),
-        plain(
-          type,
-          `/** What we say to what somebody typed in. */
-export interface ${type} {
-  readonly asked: string;
-  readonly isGood: boolean;
-  readonly text: string;
-  readonly note: string;
-}`,
-          { isPrivate: true },
-        ),
-      ],
       inputs: [
-        { name: 'answer', type: `${type} | undefined`, value: 'answer()' },
+        { name: 'answer', type: 'CheckAnswer | undefined', value: 'answer()' },
       ],
       outputs: [{ name: 'asked', type: 'string', call: 'check($event)' }],
-      members: `  protected readonly answer = signal<${type} | undefined>(undefined);
+      members: `  protected readonly answer = signal<CheckAnswer | undefined>(undefined);
 
 ${
   say.answer
@@ -323,93 +245,34 @@ ${
   }`
 }`,
       designs: {
-        full: {
-          doc: 'A question with a wide field, and the answer below it.',
-          template: `<form ${submitting}>
-  ${label}
-  <div class="line">${input}${button}</div>
-</form>
-${result}`,
-          styles: `label { display: block; margin-block-end: calc(var(--space) * 2); }
-.line { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); }
-input { flex: 1 1 14rem; }
-${ANSWER}`,
-          members: ID,
-        },
-        compact: {
-          doc: 'Folded away until somebody wants to know.',
-          template: `<details>
-  <summary>{{ options().question | text }}</summary>
-  <form ${submitting}>
-    ${input.replace('<input', `<input [attr.aria-label]="options().question | text"`)}${button}
-  </form>
-  ${result}
-</details>`,
-          styles: `summary { cursor: pointer; font-weight: 600; }
-form { display: flex; gap: calc(var(--space) * 2); margin-block-start: calc(var(--space) * 3); }
-${ANSWER}`,
-          members: ID,
-        },
-        panel: {
-          doc: 'A coloured box, for what people should check before they buy.',
-          template: `<form ${submitting}>
-  <ds-icon name="help" [size]="28" />
-  ${label}
-  ${input}
-  ${button}
-</form>
-${result}`,
-          styles: `:host { display: block; padding: calc(var(--space) * 6); border-radius: var(--radius); background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface)); }
-form { display: grid; justify-items: start; gap: calc(var(--space) * 3); }
-form ds-icon { color: var(--color-primary); }
-label { font: 600 1.125rem var(--font-heading); }
-input { inline-size: 100%; }
-${ANSWER}`,
-          members: ID,
-        },
-        'one line': {
-          doc: 'Question, field and button beside each other.',
-          template: `<form ${submitting}>
-  ${label}
-  ${input}
-  <button dsButton iconOnly variant="ghost" [attr.aria-label]="'${submit}' | text"><ds-icon name="arrow-right" /></button>
-</form>
-${result}`,
-          styles: `form { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); padding-block: calc(var(--space) * 2); border-block: 1px solid var(--color-border); }
-label { font-weight: 600; }
-input { flex: 1 1 10rem; border: 0; background: none; }
-${ANSWER}`,
-          members: ID,
-        },
-        examples: {
-          doc: 'With a few examples below the field, for who doesn’t know what to type.',
-          template: `<form ${submitting}>
-  ${label}
-  <div class="line">${input}${button}</div>
-</form>
-<p class="examples">
-  {{ 'For example' | text }}
-  @for (example of options().examples; track example.text) {
-    <button type="button" (click)="asked.emit(example.text)">{{ example.text }}</button>
-  }
-</p>
-${result}`,
-          styles: `label { display: block; margin-block-end: calc(var(--space) * 2); }
-.line { display: flex; gap: calc(var(--space) * 2); }
-input { flex: 1; min-inline-size: 0; }
-.examples { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); margin: calc(var(--space) * 2) 0 0; ${MUTED} }
-.examples button { padding: 0; border: 0; background: none; color: var(--color-primary); font: inherit; text-decoration: underline; cursor: pointer; }
-${ANSWER}`,
-          members: ID,
+        one: {
+          doc: 'One field, the answer below it, and examples for who doesn’t know what to type.',
+          template: `<core-quick-check
+  [question]="options().question | text"
+  [submitLabel]="'${submit}' | text"
+  [examples]="examples()"
+  [answer]="answer()"
+  (asked)="asked.emit($event)"
+/>`,
+          styles: ':host { display: block; max-inline-size: 40rem; }',
+          members: `  protected readonly examples = computed(() => this.options().examples.map((one) => one.text));`,
         },
       },
       proof: undefined,
       tests: [
-        `  it.each(${literal(['full', 'panel', 'one-line', 'examples'])})('answers what somebody typed in as “%s”', async (design) => {
-    mount${at.name}({ design });
+        `  it('answers what somebody typed in', async () => {
+    mount${at.name}();
 
     await userEvent.type(await screen.findByRole('textbox'), ${quote(`${example}{Enter}`)});
 
+    expect((await screen.findByRole('status')).textContent).toContain(${quote((say.expected ?? say.fits).replace('{answer}', example))});
+  });`,
+        `  it('answers an example somebody picks', async () => {
+    mount${at.name}();
+
+    await userEvent.click(await screen.findByRole('button', { name: ${quote(example)} }));
+
+    expect((await screen.findByRole('textbox') as HTMLInputElement).value).toBe(${quote(example)});
     expect((await screen.findByRole('status')).textContent).toContain(${quote((say.expected ?? say.fits).replace('{answer}', example))});
   });`,
         `  it('also says when it knows nothing like it', async () => {

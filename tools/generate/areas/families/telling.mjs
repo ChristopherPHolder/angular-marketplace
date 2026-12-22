@@ -3,9 +3,9 @@ import { entityOf } from '../about.mjs';
 import { detailPathFor, domainOf } from '../domain.mjs';
 import { optionsConstant } from '../fields-view.mjs';
 import { plain } from '../code.mjs';
-import { flag, quote, text } from '../options.mjs';
+import { flag, literal, quote, text } from '../options.mjs';
 import { injectStore, namesOf, seedOf, several } from './about.mjs';
-import { BOX, MUTED, PLAIN_LIST, boxes, dress, family } from './dress.mjs';
+import { MUTED, PLAIN_LIST, boxes, dress, family } from './dress.mjs';
 import { attributesOf, rowsFrom } from './rows.mjs';
 
 const cells = (row) => row.split('|').map((cell) => cell.trim());
@@ -33,6 +33,7 @@ const aboutId = (id) => ({
  * @param say.run code of its own instead, with `say.injects`, and `say.done`
  *   for what the button says afterwards
  * @param say.when code: whether it can be done at all
+ * @param say.quiet true for a small button among others, without the word about it
  * @param say.about the id it needs, `listingId` unless said otherwise. Or `null`.
  */
 export const action = family((at, say) => {
@@ -45,8 +46,7 @@ export const action = family((at, say) => {
       ? `<a dsButton ${looks} coreMarketLink="${say.path}" [marketLinkParams]="params()">${content}</a>`
       : `<button type="button" dsButton ${looks} [loading]="busy()" (click)="pressed.emit()">${content}</button>`;
   const label = '{{ label() | text }}';
-  const whole = (looks) => button(looks, `<ds-icon name="${icon}" /> ${label}`);
-  const why = '{{ options().text | text }}';
+  const content = `<ds-icon name="${icon}" /> ${label}`;
   return dress(
     at,
     { title: say.label, ...say },
@@ -67,7 +67,7 @@ export const action = family((at, say) => {
       ]
         .filter(Boolean)
         .join('\n'),
-      options: [text('text', 'Why one would', say.text)],
+      options: say.quiet ? [] : [text('text', 'Why one would', say.text)],
       inputs: [
         { name: 'label', type: 'string', value: 'label()' },
         ...(isLink
@@ -98,45 +98,19 @@ ${kind === 'action' || say.when ? `  protected readonly isAvailable = computed((
     this.isDone.set(isDone);
   }`,
       designs: {
-        full: {
-          doc: 'A large button with a word about it below.',
-          template: `${whole('size="large" wide')}
-<p>${why}</p>`,
-          styles: `:host { display: block; max-inline-size: 28rem; }
+        one: say.quiet
+          ? {
+              doc: 'A small button, for among others.',
+              template: button('variant="secondary" size="small"', content),
+              styles: ':host { display: inline-block; }',
+            }
+          : {
+              doc: 'A large button with a word about it below.',
+              template: `${button('size="large" wide', content)}
+<p>{{ options().text | text }}</p>`,
+              styles: `:host { display: block; max-inline-size: 28rem; }
 p { margin: calc(var(--space) * 2) 0 0; ${MUTED} font-size: 0.875rem; text-align: center; }`,
-        },
-        compact: {
-          doc: 'A quiet button, to stand among others.',
-          template: whole('variant="secondary" size="small"'),
-        },
-        icon: {
-          doc: 'Only the sign. What it does shows on pointing at it.',
-          template: button(
-            'variant="ghost" iconOnly [attr.aria-label]="label() | text" [dsTooltip]="label() | text"',
-            `<ds-icon name="${icon}" />`,
-          ),
-        },
-        bar: {
-          doc: 'Stays at the bottom edge while somebody reads the page.',
-          template: `<div class="bar">
-  <p>${why}</p>
-  ${whole('')}
-</div>`,
-          styles: `:host { position: sticky; inset-block-end: 0; z-index: 1; display: block; }
-.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: calc(var(--space) * 3); padding: calc(var(--space) * 3) calc(var(--space) * 4); border-block-start: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow); }
-p { flex: 1 1 12rem; margin: 0; }`,
-        },
-        card: {
-          doc: 'A box that explains it first.',
-          template: `<ds-icon name="${icon}" [size]="32" />
-<h3>${label}</h3>
-<p>${why}</p>
-${whole('')}`,
-          styles: `:host { display: grid; justify-items: start; gap: calc(var(--space) * 2); max-inline-size: 24rem; ${BOX} }
-:host > ds-icon { color: var(--color-primary); }
-h3 { margin: 0; font: 600 1.25rem var(--font-heading); }
-p { margin: 0 0 calc(var(--space) * 2); ${MUTED} }`,
-        },
+            },
       },
       mount: {
         context: about ? `{ ${about}: 'demo:1' }` : undefined,
@@ -203,14 +177,11 @@ p { margin: 0 0 calc(var(--space) * 2); ${MUTED} }`,
  * @param say.testWhen `{ name, arrange, … }` a test of when it doesn't show
  */
 export const notice = family((at, say) => {
-  const { icon = 'info', tone = 'info', link } = say;
-  const way = (looks) =>
-    link
-      ? `<a ${looks} [coreMarketLink]="options().path">{{ options().link | text }}</a>`
-      : '';
-  const close = `<button type="button" dsButton variant="ghost" size="small" iconOnly [attr.aria-label]="'Close' | text" (click)="closed.emit()"><ds-icon name="close" /></button>`;
+  const { tone = 'info', link } = say;
+  const way = link
+    ? `<a dsLink [coreMarketLink]="options().path">{{ options().link | text }}</a>`
+    : '';
   const words = '{{ options().text | text }}';
-  const title = '{{ options().title | text }}';
   const arrange = say.arrange;
   return dress(
     at,
@@ -244,52 +215,18 @@ export const notice = family((at, say) => {
   ${inside}
 }`,
       designs: {
-        full: {
+        alert: {
           doc: 'A box among the rest of the page, with a heading.',
           template: `<ds-alert tone="${tone}" [heading]="options().title | text" [closeLabel]="options().canClose ? ('Close' | text) : ''" (closed)="closed.emit()">
   ${words}
-  ${way('dsLink')}
+  ${way}
 </ds-alert>`,
-        },
-        compact: {
-          doc: 'One line, without a frame.',
-          template: `<p><ds-icon name="${icon}" /> <span>${words}</span> ${way('dsLink')}</p>`,
-          styles: `p { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); margin: 0; font-size: 0.9375rem; }
-ds-icon { color: var(--color-primary); }`,
         },
         bar: {
           doc: 'A strip from edge to edge, on top of everything.',
           template: `<ds-banner [label]="options().title | text" [closeLabel]="options().canClose ? ('Close' | text) : ''" (openChange)="closed.emit()">
-  <strong>${title}</strong> ${words} ${way('dsLink')}
+  <strong>{{ options().title | text }}</strong> ${words} ${way}
 </ds-banner>`,
-        },
-        card: {
-          doc: 'Large and in the middle, for a page that is about it.',
-          template: `<div class="card">
-  <ds-icon name="${icon}" [size]="40" />
-  <h2>${title}</h2>
-  <p>${words}</p>
-  ${way('dsButton')}
-</div>`,
-          styles: `.card { display: grid; justify-items: center; gap: calc(var(--space) * 3); padding: calc(var(--space) * 8) calc(var(--space) * 5); border-radius: var(--radius); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); text-align: center; }
-ds-icon { color: var(--color-primary); }
-h2 { margin: 0; font: 600 clamp(1.25rem, 5cqi, 1.75rem) / 1.25 var(--font-heading); text-wrap: balance; }
-p { max-inline-size: 48ch; margin: 0; }`,
-        },
-        corner: {
-          doc: 'Small, in the lower corner, until somebody closes it.',
-          template: `<div class="corner" role="status">
-  <strong>${title}</strong>
-  <p>${words}</p>
-  ${way('dsButton size="small"')}
-  @if (options().canClose) {
-    ${close}
-  }
-</div>`,
-          styles: `.corner { position: fixed; inset-block-end: calc(var(--space) * 4); inset-inline-end: calc(var(--space) * 4); z-index: 2; inline-size: min(22rem, 100vw - 2rem); padding: calc(var(--space) * 4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); box-shadow: var(--shadow); }
-p { margin: var(--space) 0 calc(var(--space) * 3); }
-strong { display: block; padding-inline-end: calc(var(--space) * 10); }
-.corner > button { position: absolute; inset-block-start: calc(var(--space) * 1); inset-inline-end: calc(var(--space) * 1); }`,
         },
       },
       mount: {
@@ -300,15 +237,15 @@ strong { display: block; padding-inline-end: calc(var(--space) * 10); }
       proof: `${quote(say.text)}, { exact: false }`,
       tests: [
         `  it('is gone once somebody closed it', async () => {
-    mount${at.name}({ design: 'corner' });
+    mount${at.name}();
 
     await userEvent.click(await screen.findByRole('button', { name: 'Close' }));
 
-    await expect.poll(() => screen.queryByRole('status')).toBeNull();
+    await expect.poll(() => screen.queryByText(${quote(say.text)}, { exact: false })).toBeNull();
   });`,
         link &&
           `  it('leads on', async () => {
-    mount${at.name}({ design: 'card' });
+    mount${at.name}();
 
     const link = await screen.findByRole('link', { name: ${quote(link.label)} });
     await expect.poll(() => link.getAttribute('href')).toBe('/wheels/${link.path}');
@@ -332,18 +269,15 @@ export const badge = family(
       'Check',
     );
     const { table } = feed;
-    const translate = say.attribute ? '' : ' | text';
     const cell = (name, row = 'check') => table.show(name, row);
     const when = table.has('day') ? cell('day') : '';
     const by = table.has('by') ? cell('by') : '';
     const small = [by, when].filter(Boolean).join(' · ');
     const [first] = say.rows.map(cells);
-    const FIRST = '@let check = checks()[0];';
     return dress(at, say, feed, {
-      headless: ['compact', 'seal', 'line'],
       skeleton: 'row',
       designs: {
-        full: {
+        one: {
           doc: 'Everything that was checked, with who did it and what it means.',
           template: `<ul>
   @for (check of checks(); track check.name) {
@@ -364,52 +298,13 @@ ds-icon { color: var(--color-success); }
 p { margin: 0; }
 small { ${MUTED} }`,
         },
-        compact: {
-          doc: 'A small label for each, which explains itself on pointing at it.',
-          template: `<div class="labels">
-  @for (check of checks(); track check.name) {
-    <ds-badge tone="success" tabindex="0" [dsTooltip]="check.text${translate}"><ds-icon name="check" [size]="14" /> ${cell('name')}</ds-badge>
-  }
-</div>`,
-          styles:
-            '.labels { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); }',
-        },
-        seal: {
-          doc: 'Round, like a stamp on a certificate.',
-          template: `${FIRST}
-<div class="seal">
-  <ds-icon name="${icon}" [size]="36" />
-  <strong>${cell('name')}</strong>
-  ${when ? `<small>${when}</small>` : ''}
-</div>`,
-          styles: `.seal { display: grid; place-content: center; justify-items: center; gap: var(--space); inline-size: 10rem; aspect-ratio: 1; padding: calc(var(--space) * 4); border: 3px double var(--color-success); border-radius: 50%; color: var(--color-success); text-align: center; rotate: -6deg; }
-strong { font-size: 0.875rem; line-height: 1.2; }`,
-        },
-        line: {
-          doc: 'One line under a price or a title.',
-          template: `${FIRST}
-<p><ds-icon name="${icon}" /> <strong>${cell('name')}</strong> <span>${small || cell('text')}</span></p>`,
-          styles: `p { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); margin: 0; }
-ds-icon { color: var(--color-success); }
-span { ${MUTED} }`,
-        },
-        card: {
-          doc: 'The most important one, explained in a box.',
-          template: `${FIRST}
-<div class="card">
-  <ds-icon name="${icon}" [size]="44" />
-  <h3>${cell('name')}</h3>
-  <p>${cell('text')}</p>
-  ${small ? `<small>${small}</small>` : ''}
-</div>`,
-          styles: `.card { display: grid; gap: calc(var(--space) * 2); max-inline-size: 26rem; ${BOX} border-block-start: 4px solid var(--color-success); }
-ds-icon { color: var(--color-success); }
-h3, p { margin: 0; }
-h3 { font: 600 1.25rem var(--font-heading); }
-small { ${MUTED} }`,
-        },
       },
       tests: [
+        `  it('names everything that was checked', async () => {
+    mount${at.name}();
+
+    expect(await screen.findAllByRole('listitem')).toHaveLength(${say.rows.length});
+  });`,
         `  it('explains what a promise means', async () => {
     mount${at.name}();
 
@@ -431,10 +326,7 @@ export const counter = family((at, say) => {
   const type = `${at.name}Count`;
   const { counts, expected } = say;
   const total = expected.counts.reduce((sum, one) => sum + one, 0);
-  const [icon] = counts.map((one) => one.icon);
   const TOTAL = `  protected readonly total = computed(() => this.counts().reduce((sum, { count }) => sum + count, 0));`;
-  const link = (looks, content) =>
-    `<a ${looks} [coreMarketLink]="one.path">${content}</a>`;
   return dress(
     at,
     say,
@@ -448,7 +340,8 @@ export const counter = family((at, say) => {
       },
     },
     {
-      headless: ['compact', 'icon', 'bar'],
+      headless: ['button'],
+      usual: counts.length > 1 ? 'list' : 'button',
       skeleton: 'bar',
       parts: [
         plain(
@@ -476,56 +369,24 @@ export interface ${type} {
     ${counts.map((one) => `{ name: ${quote(one.label)}, icon: '${one.icon}', path: '${one.path}', count: ${one.signal ?? `this.${one.name}() ?? 0`} }`).join(',\n    ')},
   ]);`,
       designs: {
-        full: {
-          doc: 'A box for each, with its number large.',
-          template: `<div class="boxes">
-  @for (one of counts(); track one.name) {
-    ${link('', `<ds-icon [name]="one.icon" /> <strong>{{ one.count | number }}</strong> <span>{{ one.name | text }}</span>`)}
-  }
-</div>`,
-          styles: `.boxes { ${boxes('9rem')} }
-a { display: grid; ${BOX} color: inherit; text-decoration: none; }
-strong { font: 600 2rem / 1.2 var(--font-heading); }
-span { ${MUTED} }
-@media (hover: hover) { a:hover { border-color: var(--color-primary); } }`,
-        },
-        compact: {
-          doc: 'A sign with a word, and the number on it.',
+        button: {
+          doc: 'A button with a sign and a word, and the number on it.',
           template: `@let one = counts()[0];
-${link(
-  'dsButton variant="secondary" size="small"',
-  `<ds-icon [name]="one.icon" /> {{ one.name | text }} <ds-notification-dot [count]="total()" [label]="'{count} waiting' | text: { count: total() }" [visible]="total() > 0" />`,
-)}`,
+<a dsButton variant="secondary" size="small" [coreMarketLink]="one.path">
+  <ds-icon [name]="one.icon" /> {{ one.name | text }}
+  <ds-notification-dot [count]="total()" [label]="'{count} waiting' | text: { count: total() }" [visible]="total() > 0" />
+</a>`,
           members: TOTAL,
-        },
-        icon: {
-          doc: 'Only the sign, for a header.',
-          template: `@let one = counts()[0];
-${link(
-  `dsButton variant="ghost" iconOnly [attr.aria-label]="'{name}: {count}' | text: { name: one.name | text, count: total() }"`,
-  `<ds-icon [name]="one.icon" /> <ds-notification-dot [count]="total()" [label]="'{count} waiting' | text: { count: total() }" [visible]="total() > 0" />`,
-)}`,
-          styles:
-            'a { position: relative; }\nds-notification-dot { position: absolute; inset-block-start: 2px; inset-inline-end: 2px; }',
-          members: TOTAL,
-        },
-        bar: {
-          doc: 'All of them beside each other, along the bottom edge.',
-          template: `<nav [attr.aria-label]="options().title | text">
-  @for (one of counts(); track one.name) {
-    ${link('', `<ds-icon [name]="one.icon" /> {{ one.name | text }} <b>{{ one.count | number }}</b>`)}
-  }
-</nav>`,
-          styles: `:host { position: sticky; inset-block-end: 0; z-index: 1; display: block; }
-nav { display: flex; justify-content: space-around; gap: calc(var(--space) * 2); padding: calc(var(--space) * 2); border-block-start: 1px solid var(--color-border); background: var(--color-surface); }
-a { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space); min-block-size: 44px; color: inherit; font-size: 0.875rem; text-decoration: none; }
-b { min-inline-size: 1.5rem; padding-inline: var(--space); border-radius: 99px; background: var(--color-primary); color: var(--color-on-primary); text-align: center; }`,
         },
         list: {
           doc: 'One line each, with the number at the end.',
           template: `<ul>
   @for (one of counts(); track one.name) {
-    <li>${link('', `<ds-icon [name]="one.icon" /> <span>{{ one.name | text }}</span> <strong>{{ one.count | number }}</strong> <ds-icon name="chevron-right" />`)}</li>
+    <li>
+      <a [coreMarketLink]="one.path">
+        <ds-icon [name]="one.icon" /> <span>{{ one.name | text }}</span> <strong>{{ one.count | number }}</strong> <ds-icon name="chevron-right" />
+      </a>
+    </li>
   }
 </ul>`,
           styles: `${PLAIN_LIST}
@@ -547,12 +408,20 @@ a { display: grid; grid-template-columns: auto 1fr auto auto; align-items: cente
     await expect.poll(() => first.textContent).toContain('${expected.counts[0]}');
     await expect.poll(() => first.getAttribute('href')).toBe('/wheels/${counts[0].path}');
   });`,
-        `  it('adds them up where there is room for one number', async () => {
-    mount${at.name}({ design: 'icon' });
+        counts.length > 1 &&
+          `  it('has a line for each, with its number', async () => {
+    mount${at.name}();
 
-    expect(await screen.findByRole('link', { name: '${counts[0].label}: ${total}' })).toBeInstanceOf(HTMLElement);
+    expect(await screen.findAllByRole('listitem')).toHaveLength(${counts.length});
+    await expect.poll(() => screen.getByRole('link', { name: /${counts.at(-1).label}/ }).textContent).toContain('${expected.counts.at(-1)}');
   });`,
-      ],
+        counts.length === 1 &&
+          `  it('says how many wait to who can’t see the dot', async () => {
+    mount${at.name}();
+
+    expect(await screen.findByRole('link', { name: /${total} waiting/ })).toBeInstanceOf(HTMLElement);
+  });`,
+      ].filter(Boolean),
     },
   );
 });
@@ -573,8 +442,6 @@ export const trail = family((at, say) => {
   const [first, ...others] = say.expected;
   const last = others.at(-1) ?? first;
   const before = say.expected.at(-2);
-  const linkTo = (looks, content) =>
-    `<a ${looks} [coreMarketLink]="step.path">${content}</a>`;
   return dress(
     at,
     say,
@@ -621,53 +488,12 @@ export interface ${at.name}Step {
     return ${variable} ? ${say.steps} : [];
   });`,
       designs: {
-        full: {
+        one: {
           doc: 'All steps, with the ones in the middle folded when there are many.',
           template: `<ds-breadcrumb [label]="options().title | text" [moreLabel]="'Show the steps in between' | text" [items]="items()" />`,
           members: `  protected readonly items = computed((): BreadcrumbItem[] =>
     this.steps().map(({ label, path }, index, all) => (index === all.length - 1 ? { label } : { label, link: marketUrl(this.market(), path) })),
   );`,
-        },
-        compact: {
-          doc: 'Small, with only a line between the steps.',
-          template: `<nav [attr.aria-label]="options().title | text">
-  @for (step of steps(); track step.path) {
-    @if ($last) {
-      <span aria-current="page">{{ step.label | text }}</span>
-    } @else {
-      ${linkTo('dsLink look="quiet"', '{{ step.label | text }}')}
-    }
-  }
-</nav>`,
-          styles: `nav { display: flex; flex-wrap: wrap; font-size: 0.8125rem; }
-nav > :not(:last-child)::after { content: '/'; margin-inline: calc(var(--space) * 2); ${MUTED} }
-span { ${MUTED} }`,
-        },
-        chips: {
-          doc: 'A chip for each step, easy to hit with a thumb.',
-          template: `<nav [attr.aria-label]="options().title | text">
-  @for (step of steps(); track step.path) {
-    ${linkTo('dsButton size="small" [variant]="$last ? \'primary\' : \'secondary\'" [attr.aria-current]="$last ? \'page\' : null"', '{{ step.label | text }}')}
-  }
-</nav>`,
-          styles:
-            'nav { display: flex; gap: calc(var(--space) * 2); overflow-x: auto; }\na { flex: none; }',
-        },
-        'back link': {
-          doc: 'Only the step before this one.',
-          template: `@if (steps().at(-2); as step) {
-  ${linkTo('dsLink look="standalone"', `<ds-icon name="arrow-left" /> {{ 'Back to {name}' | text: { name: step.label | text } }}`)}
-}`,
-          styles:
-            'a { display: inline-flex; align-items: center; gap: calc(var(--space) * 2); min-block-size: 44px; }',
-        },
-        menu: {
-          doc: 'Where you are, and the way up in a menu.',
-          template: `<ds-dropdown [label]="steps().at(-1)?.label ?? '' | text">
-  @for (step of steps().slice(0, -1); track step.path) {
-    ${linkTo('dsMenuItem', '{{ step.label | text }}')}
-  }
-</ds-dropdown>`,
         },
       },
       mount: {
@@ -679,15 +505,16 @@ span { ${MUTED} }`,
       proof: undefined,
       tests: [
         `  it('leads up from where somebody is', async () => {
-    mount${at.name}({ design: 'compact' });
+    mount${at.name}();
 
     expect(await screen.findByRole('link', { name: ${quote(before)} })).toBeInstanceOf(HTMLElement);
     expect(screen.getByText(${quote(last)}).getAttribute('aria-current')).toBe('page');
   });`,
-        `  it('goes one step back', async () => {
-    mount${at.name}({ design: 'back-link' });
+        `  it('has a link for every step but the one somebody is at', async () => {
+    mount${at.name}();
 
-    expect(await screen.findByRole('link', { name: ${quote(`Back to ${before}`)} })).toBeInstanceOf(HTMLElement);
+    await screen.findByRole('link', { name: ${quote(before)} });
+    expect(screen.getAllByRole('link').map((link) => link.textContent?.trim())).toEqual(${literal(say.expected.slice(0, -1))});
   });`,
       ],
     },
@@ -734,12 +561,10 @@ export const progress = family((at, say) => {
     (detailPathFor(domainOf(at.domain), entity)
       ? `${detailPathFor(domainOf(at.domain), entity)}/`
       : undefined);
-  const link = (looks) =>
-    path
-      ? `<a ${looks} [coreMarketLink]="'${path}'${path.endsWith('/') ? ' + one().id' : ''}">{{ '${say.linkLabel ?? 'See everything'}' | text }}</a>`
-      : '';
+  const link = path
+    ? `<a dsLink [coreMarketLink]="'${path}'${path.endsWith('/') ? ' + one().id' : ''}">{{ '${say.linkLabel ?? 'See everything'}' | text }}</a>`
+    : '';
   const name = `{{ one() | ${propertyName}Title }}`;
-  const label = `<entity-${entity.name}-label [${propertyName}]="one()" />`;
   const way = say.way ?? wayOf(entity);
   const status = entity.statuses.find(({ value }) => value === say.status);
   const next = say.next ?? {};
@@ -765,15 +590,14 @@ const NEXT: Readonly<Partial<Record<${typeName}Status, string>>> = {
     say,
     { base: { ...base, inputs: [] } },
     {
-      headless: ['compact', 'one line'],
       skeleton: 'card',
       inputs: [
         { name: 'one', type: typeName, value: `${plural}.value().items[0]` },
       ],
       designs: {
-        full: {
+        one: {
           doc: 'Every state on its way, when it got there, and what happens next.',
-          template: `<div class="head"><strong>${name}</strong> ${link('dsLink')}</div>
+          template: `<div class="head"><strong>${name}</strong> ${link}</div>
 <core-status-way [status]="one().status" [statuses]="statuses" [way]="way" />
 ${hint}
 ${moments.length ? '<core-moments [moments]="moments()" />' : ''}`,
@@ -790,61 +614,21 @@ ${
     : ''
 }`,
         },
-        compact: {
-          doc: 'What it is and where it stands.',
-          template: `<div class="line"><strong>${name}</strong> ${label}</div>
-${link('dsLink look="quiet"')}`,
-          styles: `.line { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); }`,
-        },
-        card: {
-          doc: 'A box with its state on top, for a dashboard.',
-          template: `<ds-card variant="raised">
-  ${label}
-  <h3>${name}</h3>
-  ${hint}
-  ${say.note ? `<p class="note">${say.note}</p>` : ''}
-  ${link('dsButton variant="secondary" size="small"')}
-</ds-card>`,
-          styles: `:host { display: block; max-inline-size: 26rem; }
-h3 { margin: calc(var(--space) * 2) 0; font: 600 1.25rem var(--font-heading); }
-p { margin: 0 0 calc(var(--space) * 3); }
-.note { ${MUTED} }`,
-          before: NEXT,
-          members: NEXT_MEMBER,
-        },
-        way: {
-          doc: 'Only the way, as a bar that fills up.',
-          template: `<div class="line"><strong>${name}</strong> ${label}</div>
-<ds-progress [label]="options().title | text" [value]="place()" [max]="way.length" [valueText]="'Step {number} of {count}' | text: { number: place(), count: way.length }" />
-<small>{{ 'Step {number} of {count}' | text: { number: place(), count: way.length } }}</small>`,
-          styles: `.line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(var(--space) * 2); margin-block-end: calc(var(--space) * 2); }
-small { ${MUTED} }`,
-          members: `${WAY.split('\n').slice(1).join('\n')}
-  protected readonly place = computed(() => this.way.indexOf(this.one().status) + 1);`,
-        },
-        'one line': {
-          doc: 'A strip across the page, for as long as it is on its way.',
-          template: `<div class="strip">${label} <span>${name}</span> ${link('dsLink')}</div>`,
-          styles: `.strip { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: calc(var(--space) * 3); padding: calc(var(--space) * 2) calc(var(--space) * 4); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); }`,
-        },
       },
       proof: `${propertyName}Title(${variable})`,
       tests: [
         `  it('says how far it is', async () => {
-    mount${at.name}({ design: 'way' });
+    mount${at.name}();
 
-    expect(await screen.findByText('Step ${way.indexOf(say.status) + 1} of ${way.length}')).toBeInstanceOf(HTMLElement);
+    const way = within(await screen.findByRole('list', { name: 'Progress' }));
+    const now = way.getByRole('listitem', { current: 'step' });
+    expect(now.textContent).toContain(${quote(status.label)});
   });`,
         next[say.status] &&
           `  it('says what happens next', async () => {
     mount${at.name}();
 
     expect(await screen.findByText(${quote(next[say.status])})).toBeInstanceOf(HTMLElement);
-  });`,
-        `  it.each(['compact', 'card', 'one-line'])('names its state as “%s”', async (design) => {
-    mount${at.name}({ design });
-
-    expect(await screen.findByText(${quote(status.label)})).toBeInstanceOf(HTMLElement);
   });`,
       ].filter(Boolean),
     },
@@ -872,36 +656,35 @@ export const spotlight = family((at, say) => {
     ? `'${say.path}'`
     : `'${detailPathFor(domainOf(at.domain), entity)}/' + one().id`;
   const name = `{{ one() | ${propertyName}Title }}`;
-  const go = (looks) =>
-    `<a ${looks} [coreMarketLink]="${path}">{{ options().link | text }}</a>`;
   const { small, words, mark } = say;
-  const picture = (ratio) =>
-    say.picture
-      ? `<ds-image class="picture" ratio="${ratio}" [src]="${say.picture}" alt="" />`
-      : `<span class="picture mark"><ds-icon name="${entity.icon}" [size]="40" /></span>`;
-  const MARK = `.mark { display: grid; place-content: center; min-block-size: 5rem; background: color-mix(in srgb, var(--color-primary) 12%, transparent); color: var(--color-primary); }`;
+  const picture = say.picture
+    ? `<ds-image class="picture" ratio="4 / 3" [src]="${say.picture}" alt="" />`
+    : `<span class="picture mark"><ds-icon name="${entity.icon}" [size]="40" /></span>`;
+  const MARK = say.picture
+    ? ''
+    : `.mark { display: grid; place-content: center; min-block-size: 5rem; background: color-mix(in srgb, var(--color-primary) 12%, transparent); color: var(--color-primary); }`;
   return dress(
     at,
     say,
     { base: { ...base, inputs: [] } },
     {
-      headless: ['full', 'banner', 'one line'],
+      headless: ['one'],
       skeleton: 'card',
       options: [text('link', 'Text of the link', say.linkLabel)],
       inputs: [
         { name: 'one', type: typeName, value: `${plural}.value().items[0]` },
       ],
       designs: {
-        full: {
+        one: {
           doc: 'Picture and words beside each other, with a lot of room.',
           template: `<div class="wide">
-  ${picture('4 / 3')}
+  ${picture}
   <div class="words">
     <p class="over">{{ options().title | text }}</p>
     <h2>${name}</h2>
     ${words ? `<p>${words}</p>` : ''}
     ${small ? `<p class="small">${small}</p>` : ''}
-    ${go('dsButton size="large"')}
+    <a dsButton size="large" [coreMarketLink]="${path}">{{ options().link | text }}</a>
   </div>
 </div>`,
           styles: `.wide { display: grid; gap: calc(var(--space) * 6); }
@@ -912,60 +695,6 @@ ${MARK}
 h2 { margin: calc(var(--space) * 2) 0; font: 700 clamp(1.5rem, 6cqi, 2.5rem) / 1.15 var(--font-heading); text-wrap: balance; }
 p { max-inline-size: 55ch; }
 .small { ${MUTED} }`,
-        },
-        compact: {
-          doc: 'A small picture beside its name.',
-          template: `<div class="row">
-  ${picture('1')}
-  <div>
-    <strong>${name}</strong>
-    ${small ? `<small>${small}</small>` : ''}
-    ${go('dsLink')}
-  </div>
-</div>`,
-          styles: `.row { display: grid; grid-template-columns: 5rem 1fr; gap: calc(var(--space) * 3); align-items: center; }
-.row > div { display: grid; justify-items: start; }
-.picture { overflow: hidden; border-radius: var(--radius); }
-${MARK}
-small { ${MUTED} }`,
-        },
-        card: {
-          doc: 'A card with its picture on top.',
-          template: `<ds-card variant="raised">
-  <div slot="media">${picture('16 / 9')}</div>
-  <h3>${name}</h3>
-  ${words ? `<p>${words}</p>` : ''}
-  ${small ? `<p class="small">${small}</p>` : ''}
-  ${go('dsButton variant="secondary"')}
-</ds-card>`,
-          styles: `:host { display: block; max-inline-size: 26rem; }
-h3 { margin: 0 0 calc(var(--space) * 2); font: 600 1.25rem var(--font-heading); }
-p { margin: 0 0 calc(var(--space) * 3); }
-${MARK}
-.small { ${MUTED} }`,
-        },
-        banner: {
-          doc: 'The words on top of the picture, across the whole width.',
-          template: `<div class="banner">
-  ${picture('21 / 9')}
-  <div class="words">
-    <h2>${name}</h2>
-    ${words ? `<p>${words}</p>` : ''}
-    ${go('dsButton')}
-  </div>
-</div>`,
-          styles: `.banner { display: grid; overflow: hidden; border-radius: var(--radius); }
-.banner > * { grid-area: 1 / 1; }
-.picture { block-size: 100%; min-block-size: 16rem; }
-${MARK}
-.words { z-index: 1; align-self: end; padding: calc(var(--space) * 6); background: linear-gradient(transparent, color-mix(in srgb, var(--color-text) 80%, transparent)); color: var(--color-background); }
-h2 { margin: 0; font: 700 clamp(1.25rem, 5cqi, 2rem) / 1.2 var(--font-heading); }
-p { max-inline-size: 55ch; margin: calc(var(--space) * 2) 0 calc(var(--space) * 4); }`,
-        },
-        'one line': {
-          doc: 'A line of text with a link, between two paragraphs.',
-          template: `<p><b>{{ options().title | text }}</b> <span>${name}</span> ${go('dsLink')}</p>`,
-          styles: `p { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--space) * 1) calc(var(--space) * 3); margin: 0; padding-block: calc(var(--space) * 3); border-block: 1px solid var(--color-border); }`,
         },
       },
       proof: `${propertyName}Title(${variable})`,

@@ -53,15 +53,16 @@ export const said = (value) =>
   `{{ ${text(value.replaceAll("'", '’'))} | text }}`;
 
 /** The frame every page has, with room for widgets around it. */
-export const framed = (
-  page,
-  content,
-  context = '',
-) => `<core-page-layout page="${page.configName}"${context ? ` [context]="${context}"` : ''}>
+export const framed = (page, content, context = '') => {
+  // A hero a market chose has the title of its first page in it.
+  const title = page.configName === LANDING ? headingOf(page) : '';
+  return `<core-page-layout page="${page.configName}"${context ? ` [context]="${context}"` : ''}>
+  ${title ? `<ng-template coreSlot="hero" use="default">${title}</ng-template>` : ''}
   <ng-template coreSlot="main">
-    ${content}
+    ${title ? content.replace(title, '') : content}
   </ng-template>
 </core-page-layout>`;
+};
 
 export const headingOf = (page) =>
   page.configName === LANDING

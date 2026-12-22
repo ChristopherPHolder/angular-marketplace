@@ -55,7 +55,8 @@ describe(Field, () => {
 
   it.each([
     [82, { unit: 'm²' }, '82 m²'],
-    [2024, { type: 'year' }, '2024'],
+    [2024, { settings: { format: 'year' } }, '2024'],
+    [40, { settings: { format: 'percent' } }, '40%'],
     [['Lift', 'Garden'], {}, 'Lift, Garden'],
     [false, {}, 'No'],
     ['2026-03-09', {}, 'Mar 9, 2026'],

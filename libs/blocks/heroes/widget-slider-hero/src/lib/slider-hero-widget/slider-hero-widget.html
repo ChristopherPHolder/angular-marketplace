@@ -1,46 +1,67 @@
-@switch (design) {
-  @case ('slide') {
-    @defer (on immediate; hydrate on viewport) {
-      <blocks-slider-hero-slide [slides]="slides()" />
-    } @placeholder {
-      <blocks-slider-hero-skeleton />
-    }
+<div
+  class="hero"
+  coreTurns
+  #turns="turns"
+  [count]="slides().length"
+  [seconds]="options.seconds"
+  role="region"
+  [attr.aria-label]="'Highlights' | text"
+>
+  @for (slide of slides(); track slide.id) {
+    <a
+      [class.on]="$index === turns.at()"
+      [coreMarketLink]="slide.link"
+      [attr.inert]="$index === turns.at() ? null : ''"
+    >
+      @if (slide.picture; as picture) {
+        <core-media-image
+          ratio="auto"
+          [picture]="picture"
+          [sizes]="{ phone: '100vw', desktop: '100vw' }"
+        />
+      }
+      <div class="words">
+        @if ($first) {
+          <h1>{{ slide.title | text }}</h1>
+        } @else {
+          <h2>{{ slide.title | text }}</h2>
+        }
+        <span>
+          @if (slide.price; as price) {
+            {{ price | money }}
+          } @else {
+            {{ slide.text | text }}
+          }
+        </span>
+      </div>
+    </a>
   }
-  @case ('stacked-cards') {
-    @defer (on immediate; hydrate on viewport) {
-      <blocks-slider-hero-stacked-cards
-        [options]="options"
-        [slides]="slides()"
-      />
-    } @placeholder {
-      <blocks-slider-hero-skeleton />
+  <div class="buttons">
+    <button
+      type="button"
+      class="round"
+      [attr.aria-label]="'Previous' | text"
+      (click)="turns.previous()"
+    >
+      <ds-icon name="chevron-left" />
+    </button>
+    <button
+      type="button"
+      class="round"
+      [attr.aria-label]="'Next' | text"
+      (click)="turns.next()"
+    >
+      <ds-icon name="chevron-right" />
+    </button>
+    @if (options.seconds) {
+      <button
+        type="button"
+        class="round"
+        (click)="turns.toggle()"
+        [attr.aria-label]="(turns.isPlaying() ? 'Pause' : 'Play') | text"
+      >
+        <ds-icon [name]="turns.isPlaying() ? 'pause' : 'play'" />
+      </button>
     }
-  }
-  @case ('with-thumbnails') {
-    @defer (on immediate; hydrate on viewport) {
-      <blocks-slider-hero-with-thumbnails
-        [options]="options"
-        [slides]="slides()"
-      />
-    } @placeholder {
-      <blocks-slider-hero-skeleton />
-    }
-  }
-  @case ('with-progress') {
-    @defer (on immediate; hydrate on viewport) {
-      <blocks-slider-hero-with-progress
-        [options]="options"
-        [slides]="slides()"
-      />
-    } @placeholder {
-      <blocks-slider-hero-skeleton />
-    }
-  }
-  @default {
-    @defer (on immediate; hydrate on viewport) {
-      <blocks-slider-hero-fade [options]="options" [slides]="slides()" />
-    } @placeholder {
-      <blocks-slider-hero-skeleton />
-    }
-  }
-}
+  </div>
+</div>

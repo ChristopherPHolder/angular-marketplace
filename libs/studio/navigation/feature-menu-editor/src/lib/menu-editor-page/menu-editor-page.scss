@@ -1,0 +1,35 @@
+.icons {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.icons div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+  gap: calc(var(--space) * 1);
+  max-block-size: 16rem;
+  margin-block-start: calc(var(--space) * 2);
+  overflow-y: auto;
+}
+
+.icons button {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.icons button[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+}

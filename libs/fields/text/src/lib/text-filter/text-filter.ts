@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import {
   AttributeDefinition,
   FilterValue,
@@ -6,33 +6,15 @@ import {
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Checkbox } from '@marketplace/design-system/checkbox';
 import { Input } from '@marketplace/design-system/input';
+import { Switch } from '@marketplace/design-system/switch';
 import { toggleItem } from '@marketplace/toolkit/collections';
+import { formatOf, readAs } from '../text';
 
 /** Text beside the search results. */
 @Component({
   selector: 'field-text-filter',
-  imports: [Checkbox, Input, TextPipe],
-  template: `
-    @for (option of attribute().options; track option) {
-      <ds-checkbox
-        [checked]="value().includes(option)"
-        (checkedChange)="toggle(option)"
-        >{{ option | text }}</ds-checkbox
-      >
-    } @empty {
-      <input
-        dsInput
-        #name
-        type="search"
-        enterkeyhint="search"
-        autocomplete="off"
-        [attr.aria-label]="attribute().label | text"
-        [placeholder]="'Exactly as it is written' | text"
-        value="{{ value()[0] }}"
-        (change)="search(name.value())"
-      />
-    }
-  `,
+  imports: [Checkbox, Input, Switch, TextPipe],
+  templateUrl: './text-filter.html',
   styles: `
     :host {
       display: grid;
@@ -42,19 +24,36 @@ import { toggleItem } from '@marketplace/toolkit/collections';
 })
 export class TextFilter {
   readonly attribute = input.required<AttributeDefinition>();
-  readonly value = input<readonly string[], unknown>([], {
-    transform: readChosen,
+  readonly value = input<readonly string[] | true, unknown>([], {
+    transform: readChosenOrFlag,
   });
   readonly valueChange = output<FilterValue | undefined>();
 
+  protected readonly format = computed(() =>
+    formatOf(this.attribute().settings),
+  );
+  protected readonly chosen = computed(() => {
+    const value = this.value();
+    return value === true ? [] : value;
+  });
+
   protected toggle(option: string): void {
-    const chosen = toggleItem(this.value(), option);
+    const chosen = toggleItem(this.chosen(), option);
     this.valueChange.emit(chosen.length ? chosen : undefined);
   }
 
   protected search(name: string): void {
     this.valueChange.emit(name.trim() ? [name.trim()] : undefined);
   }
+
+  /** Something people copy from somewhere, so only the whole of it counts. */
+  protected searchCode(typed: string): void {
+    this.search(readAs(typed, 'code') ?? '');
+  }
+}
+
+function readChosenOrFlag(value: unknown): readonly string[] | true {
+  return value === true || readChosen(value);
 }
 
 /** Filters come from an address, where anybody can write anything. */
