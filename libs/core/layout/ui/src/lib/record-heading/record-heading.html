@@ -1,0 +1,24 @@
+@if (back(); as path) {
+  <a class="back" [coreMarketLink]="path">
+    <ds-icon name="arrow-left" [size]="16" />
+    {{ backLabel() | text }}
+  </a>
+}
+@if (cover(); as picture) {
+  <ds-image
+    class="cover"
+    ratio="3 / 1"
+    [priority]="true"
+    [src]="picture.src"
+    [alt]="picture.alt ?? ''"
+  />
+}
+<div class="names">
+  @if (mark(); as picture) {
+    <ds-image class="mark" ratio="1" [src]="picture.src" alt="" />
+  }
+  <h1>{{ heading() }}</h1>
+  <ng-content select="[state]" />
+</div>
+<ng-content select="[summary]" />
+<div class="actions"><ng-content /></div>
