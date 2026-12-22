@@ -1721,6 +1721,12 @@
       "@marketplace/listing/availability/ui": [
         "./libs/listing/availability/ui/src/index.ts"
       ],
+      "@marketplace/listing/availability/widget-availability-calendar": [
+        "./libs/listing/availability/widget-availability-calendar/src/index.ts"
+      ],
+      "@marketplace/listing/availability/widget-stock-level": [
+        "./libs/listing/availability/widget-stock-level/src/index.ts"
+      ],
       "@marketplace/listing/condition/data-access": [
         "./libs/listing/condition/data-access/src/index.ts"
       ],
@@ -1735,6 +1741,12 @@
       ],
       "@marketplace/listing/condition/ui": [
         "./libs/listing/condition/ui/src/index.ts"
+      ],
+      "@marketplace/listing/condition/widget-condition-summary": [
+        "./libs/listing/condition/widget-condition-summary/src/index.ts"
+      ],
+      "@marketplace/listing/condition/widget-inspection-badge": [
+        "./libs/listing/condition/widget-inspection-badge/src/index.ts"
       ],
       "@marketplace/listing/details/data-access": [
         "./libs/listing/details/data-access/src/index.ts"
@@ -1754,6 +1766,24 @@
       "@marketplace/listing/details/ui": [
         "./libs/listing/details/ui/src/index.ts"
       ],
+      "@marketplace/listing/details/widget-description": [
+        "./libs/listing/details/widget-description/src/index.ts"
+      ],
+      "@marketplace/listing/details/widget-documents": [
+        "./libs/listing/details/widget-documents/src/index.ts"
+      ],
+      "@marketplace/listing/details/widget-gallery": [
+        "./libs/listing/details/widget-gallery/src/index.ts"
+      ],
+      "@marketplace/listing/details/widget-key-facts": [
+        "./libs/listing/details/widget-key-facts/src/index.ts"
+      ],
+      "@marketplace/listing/details/widget-share-menu": [
+        "./libs/listing/details/widget-share-menu/src/index.ts"
+      ],
+      "@marketplace/listing/details/widget-specifications": [
+        "./libs/listing/details/widget-specifications/src/index.ts"
+      ],
       "@marketplace/listing/history/data-access": [
         "./libs/listing/history/data-access/src/index.ts"
       ],
@@ -1768,6 +1798,12 @@
       ],
       "@marketplace/listing/history/ui": [
         "./libs/listing/history/ui/src/index.ts"
+      ],
+      "@marketplace/listing/history/widget-ownership-timeline": [
+        "./libs/listing/history/widget-ownership-timeline/src/index.ts"
+      ],
+      "@marketplace/listing/history/widget-service-records": [
+        "./libs/listing/history/widget-service-records/src/index.ts"
       ],
       "@marketplace/listing/location/data-access": [
         "./libs/listing/location/data-access/src/index.ts"
@@ -1784,6 +1820,12 @@
       "@marketplace/listing/location/ui": [
         "./libs/listing/location/ui/src/index.ts"
       ],
+      "@marketplace/listing/location/widget-distance": [
+        "./libs/listing/location/widget-distance/src/index.ts"
+      ],
+      "@marketplace/listing/location/widget-map": [
+        "./libs/listing/location/widget-map/src/index.ts"
+      ],
       "@marketplace/listing/media/data-access": [
         "./libs/listing/media/data-access/src/index.ts"
       ],
@@ -1797,6 +1839,12 @@
         "./libs/listing/media/testing/src/index.ts"
       ],
       "@marketplace/listing/media/ui": ["./libs/listing/media/ui/src/index.ts"],
+      "@marketplace/listing/media/widget-360-view": [
+        "./libs/listing/media/widget-360-view/src/index.ts"
+      ],
+      "@marketplace/listing/media/widget-video-player": [
+        "./libs/listing/media/widget-video-player/src/index.ts"
+      ],
       "@marketplace/listing/pricing/data-access": [
         "./libs/listing/pricing/data-access/src/index.ts"
       ],
@@ -1812,6 +1860,15 @@
       "@marketplace/listing/pricing/ui": [
         "./libs/listing/pricing/ui/src/index.ts"
       ],
+      "@marketplace/listing/pricing/widget-price-alert": [
+        "./libs/listing/pricing/widget-price-alert/src/index.ts"
+      ],
+      "@marketplace/listing/pricing/widget-price-history": [
+        "./libs/listing/pricing/widget-price-history/src/index.ts"
+      ],
+      "@marketplace/listing/pricing/widget-price-rating": [
+        "./libs/listing/pricing/widget-price-rating/src/index.ts"
+      ],
       "@marketplace/listing/questions/data-access": [
         "./libs/listing/questions/data-access/src/index.ts"
       ],
@@ -1826,6 +1883,12 @@
       ],
       "@marketplace/listing/questions/ui": [
         "./libs/listing/questions/ui/src/index.ts"
+      ],
+      "@marketplace/listing/questions/widget-ask-a-question": [
+        "./libs/listing/questions/widget-ask-a-question/src/index.ts"
+      ],
+      "@marketplace/listing/questions/widget-questions-and-answers": [
+        "./libs/listing/questions/widget-questions-and-answers/src/index.ts"
       ],
       "@marketplace/listing/reviews/data-access": [
         "./libs/listing/reviews/data-access/src/index.ts"
@@ -1845,6 +1908,15 @@
       "@marketplace/listing/reviews/ui": [
         "./libs/listing/reviews/ui/src/index.ts"
       ],
+      "@marketplace/listing/reviews/widget-rating-summary": [
+        "./libs/listing/reviews/widget-rating-summary/src/index.ts"
+      ],
+      "@marketplace/listing/reviews/widget-review-list": [
+        "./libs/listing/reviews/widget-review-list/src/index.ts"
+      ],
+      "@marketplace/listing/reviews/widget-review-photos": [
+        "./libs/listing/reviews/widget-review-photos/src/index.ts"
+      ],
       "@marketplace/listing/sellers/data-access": [
         "./libs/listing/sellers/data-access/src/index.ts"
       ],
@@ -1863,6 +1935,15 @@
       "@marketplace/listing/sellers/ui": [
         "./libs/listing/sellers/ui/src/index.ts"
       ],
+      "@marketplace/listing/sellers/widget-more-from-this-seller": [
+        "./libs/listing/sellers/widget-more-from-this-seller/src/index.ts"
+      ],
+      "@marketplace/listing/sellers/widget-seller-badges": [
+        "./libs/listing/sellers/widget-seller-badges/src/index.ts"
+      ],
+      "@marketplace/listing/sellers/widget-seller-card": [
+        "./libs/listing/sellers/widget-seller-card/src/index.ts"
+      ],
       "@marketplace/listing/variants/data-access": [
         "./libs/listing/variants/data-access/src/index.ts"
       ],
@@ -1871,6 +1952,9 @@
       ],
       "@marketplace/listing/variants/ui": [
         "./libs/listing/variants/ui/src/index.ts"
+      ],
+      "@marketplace/listing/variants/widget-variant-picker": [
+        "./libs/listing/variants/widget-variant-picker/src/index.ts"
       ],
       "@marketplace/listing/viewings/data-access": [
         "./libs/listing/viewings/data-access/src/index.ts"
@@ -1889,6 +1973,12 @@
       ],
       "@marketplace/listing/viewings/ui": [
         "./libs/listing/viewings/ui/src/index.ts"
+      ],
+      "@marketplace/listing/viewings/widget-viewing-reminder": [
+        "./libs/listing/viewings/widget-viewing-reminder/src/index.ts"
+      ],
+      "@marketplace/listing/viewings/widget-viewing-slots": [
+        "./libs/listing/viewings/widget-viewing-slots/src/index.ts"
       ],
       "@marketplace/purchase/auctions/data-access": [
         "./libs/purchase/auctions/data-access/src/index.ts"
