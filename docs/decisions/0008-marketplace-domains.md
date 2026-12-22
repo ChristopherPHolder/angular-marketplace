@@ -1,6 +1,6 @@
 # 8. The marketplace's domains
 
-Status: proposed
+Status: replaced by [9](0009-markets-are-configuration.md) and [12](0012-areas-domains-and-core.md)
 
 ## Context
 
@@ -24,7 +24,7 @@ Take the domains from the marketplaces and the layering from Uber:
 2. **Capabilities** hold what any marketplace needs, and never depend on a marketplace or on each other.
 3. **Foundation** holds sign-in and shared code.
 
-The full list is in the [domain map](../domains.md).
+[The map](../map.md) has the current split.
 
 Left out for now: customer service, loyalty, video and warehouse fulfillment. They would add size without showing a new pattern.
 

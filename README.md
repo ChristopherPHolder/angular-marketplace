@@ -31,6 +31,7 @@ docs/               How it is structured, and why
 ## Docs
 
 - [Architecture](docs/architecture.md): library types, domains, the lint rules that enforce them, and how to add a library
-- [Domain map](docs/domains.md): the planned domains and pages, and how they work together
+- [The map](docs/map.md): the planned areas, domains, pages and widgets
+- [The core](docs/core.md): how configuration, widgets, the catalog and notifications work
 - [Builds](docs/builds.md): incremental builds, when they help, and how to build from source
 - [Decisions](docs/decisions/README.md): what we chose, why, and the sources behind it

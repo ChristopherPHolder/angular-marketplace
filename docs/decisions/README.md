@@ -11,4 +11,9 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [5](0005-server-rendering.md)                   | Render every page on the server                                | Accepted |
 | [6](0006-testing.md)                            | Test through the DOM, with real collaborators                  | Accepted |
 | [7](0007-angular-style-guide-and-skills.md)     | Follow the Angular style guide, and give agents the same rules | Accepted |
-| [8](0008-marketplace-domains.md)                | The marketplace's domains                                      | Proposed |
+| [8](0008-marketplace-domains.md)                | The marketplace's domains                                      | Replaced |
+| [9](0009-markets-are-configuration.md)          | A market is configuration, not code                            | Accepted |
+| [10](0010-pages-are-built-from-widgets.md)      | Pages are built from widgets                                   | Accepted |
+| [11](0011-one-notification-mechanism.md)        | One notification mechanism                                     | Accepted |
+| [12](0012-areas-domains-and-core.md)            | Areas, domains and a core                                      | Proposed |
+| [13](0013-size.md)                              | Aim for about 430 real libraries                               | Proposed |
