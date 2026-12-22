@@ -201,4 +201,48 @@ export const numbers: Readonly<Record<string, string>> = {
   'We couldn’t load the questions': 'No pudimos cargar las preguntas',
   'We couldn’t load the guides': 'No pudimos cargar las guías',
   'We couldn’t load the collections': 'No pudimos cargar las colecciones',
+  'A look at the price guide takes a minute.':
+    'Echar un vistazo a la guía de precios lleva un minuto.',
+  'All alerts': 'Todos los avisos',
+  'Answer quickly': 'Responde rápido',
+  'Average place in results': 'Puesto medio en los resultados',
+  'Be seen more often': 'Que te vean más',
+  'Everybody found something': 'Todo el mundo ha encontrado algo',
+  'Fill in the details': 'Rellena los detalles',
+  'From looking to buying': 'De mirar a comprar',
+  'How often people see you': 'Cuántas veces te ven',
+  'Keep prices close to others': 'Precios parecidos a los demás',
+  'Listings with six pictures or more are opened twice as often.':
+    'Los anuncios con seis fotos o más se abren el doble de veces.',
+  'Nobody has bought anything on these days':
+    'Nadie ha comprado nada en estos días',
+  'Nobody has found you by searching yet':
+    'Nadie te ha encontrado todavía buscando',
+  'Nothing unusual. We tell you when something is':
+    'Nada fuera de lo normal. Te avisamos si algo cambia',
+  'Nothing was sold on these days': 'No se ha vendido nada en estos días',
+  'People read the first five words of a title. Colours and praise can wait.':
+    'La gente lee las cinco primeras palabras de un título. Los colores y los elogios pueden esperar.',
+  'Say what it is first': 'Di primero qué es',
+  'Sellers who answer within a few hours stand higher up.':
+    'Quien responde en pocas horas aparece más arriba.',
+  'Set a goal for one of your numbers, and see here how close you are':
+    'Ponte una meta para uno de tus números y mira aquí lo cerca que estás',
+  'Show it from every side': 'Enséñalo por todos los lados',
+  'Something changed': 'Algo ha cambiado',
+  'There is room to grow': 'Hay margen para crecer',
+  'Visits to your listings': 'Visitas a tus anuncios',
+  'What people didn’t find': 'Lo que la gente no encontró',
+  'What people do with your listings': 'Lo que la gente hace con tus anuncios',
+  'What people searched to find you': 'Qué buscaban quienes te encontraron',
+  'What people will look for': 'Lo que la gente buscará',
+  'What sells best': 'Lo que más se vende',
+  'What your ads bring in': 'Lo que aportan tus anuncios de pago',
+  'Where your buyers are': 'De dónde son tus compradores',
+  'Whoever filters by size only finds you when you say the size.':
+    'Quien filtra por tamaño solo te encuentra si indicas el tamaño.',
+  'You are doing very well': 'Lo estás haciendo muy bien',
+  'You are on a good way': 'Vas por buen camino',
+  'Your prices, when 100 is usual': 'Tus precios, si 100 es lo habitual',
+  'Your score': 'Tu puntuación',
 };

@@ -1,4 +1,5 @@
 import { answers } from './answers.es';
+import { buying } from './buying.es';
 import { facts } from './facts.es';
 import { listing } from './listing.es';
 import { looking } from './looking.es';
@@ -15,6 +16,7 @@ export const es: Readonly<Record<string, string>> = {
   ...numbers,
   ...things,
   ...shopping,
+  ...buying,
   // Around every page
   Close: 'Cerrar',
   More: 'Más',

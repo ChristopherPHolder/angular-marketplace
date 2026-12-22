@@ -205,4 +205,48 @@ export const numbers: Readonly<Record<string, string>> = {
   'We couldn’t load the questions': 'Die Fragen ließen sich nicht laden',
   'We couldn’t load the guides': 'Die Ratgeber ließen sich nicht laden',
   'We couldn’t load the collections': 'Die Sammlungen ließen sich nicht laden',
+  'A look at the price guide takes a minute.':
+    'Ein Blick in den Preisspiegel dauert eine Minute.',
+  'All alerts': 'Alle Hinweise',
+  'Answer quickly': 'Schnell antworten',
+  'Average place in results': 'Durchschnittlicher Platz in den Ergebnissen',
+  'Be seen more often': 'Öfter gesehen werden',
+  'Everybody found something': 'Alle haben etwas gefunden',
+  'Fill in the details': 'Details ausfüllen',
+  'From looking to buying': 'Vom Ansehen zum Kaufen',
+  'How often people see you': 'Wie oft man Sie sieht',
+  'Keep prices close to others': 'Preise nah an denen der anderen',
+  'Listings with six pictures or more are opened twice as often.':
+    'Angebote mit sechs oder mehr Bildern werden doppelt so oft geöffnet.',
+  'Nobody has bought anything on these days':
+    'An diesen Tagen hat niemand etwas gekauft',
+  'Nobody has found you by searching yet':
+    'Über die Suche hat Sie noch niemand gefunden',
+  'Nothing unusual. We tell you when something is':
+    'Nichts Ungewöhnliches. Wir sagen Bescheid, wenn sich das ändert',
+  'Nothing was sold on these days': 'An diesen Tagen wurde nichts verkauft',
+  'People read the first five words of a title. Colours and praise can wait.':
+    'Gelesen werden die ersten fünf Wörter eines Titels. Farben und Lob können warten.',
+  'Say what it is first': 'Zuerst sagen, was es ist',
+  'Sellers who answer within a few hours stand higher up.':
+    'Wer innerhalb weniger Stunden antwortet, steht weiter oben.',
+  'Set a goal for one of your numbers, and see here how close you are':
+    'Setzen Sie sich ein Ziel für eine Ihrer Zahlen, und sehen Sie hier, wie nah Sie sind',
+  'Show it from every side': 'Von allen Seiten zeigen',
+  'Something changed': 'Etwas hat sich geändert',
+  'There is room to grow': 'Da ist noch Luft nach oben',
+  'Visits to your listings': 'Besuche Ihrer Angebote',
+  'What people didn’t find': 'Was nicht gefunden wurde',
+  'What people do with your listings': 'Was Leute mit Ihren Angeboten machen',
+  'What people searched to find you': 'Womit man Sie gefunden hat',
+  'What people will look for': 'Wonach gesucht werden wird',
+  'What sells best': 'Was sich am besten verkauft',
+  'What your ads bring in': 'Was Ihre Anzeigen einbringen',
+  'Where your buyers are': 'Woher Ihre Käufer kommen',
+  'Whoever filters by size only finds you when you say the size.':
+    'Wer nach Größe filtert, findet Sie nur, wenn die Größe dabeisteht.',
+  'You are doing very well': 'Sie machen das sehr gut',
+  'You are on a good way': 'Sie sind auf einem guten Weg',
+  'Your prices, when 100 is usual': 'Ihre Preise, wenn 100 üblich ist',
+  'Your score': 'Ihr Ergebnis',
 };
