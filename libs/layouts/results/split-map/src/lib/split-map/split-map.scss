@@ -20,6 +20,14 @@
   padding: calc(var(--space) * 2) calc(var(--space) * 4) calc(var(--space) * 3);
 }
 
+.around {
+  display: contents;
+}
+
+.map {
+  display: grid;
+}
+
 .summary {
   flex: 1;
   min-inline-size: 0;
@@ -39,7 +47,7 @@ footer {
     overflow: hidden;
   }
   :host([data-sheet='peek']) {
-    --pulled: 136px;
+    --pulled: 88px;
   }
   :host([data-sheet='full']) {
     --pulled: 100%;
@@ -47,22 +55,26 @@ footer {
   // The list takes the room of a map that isn't there.
   .map {
     flex: 9999 1 0;
-    order: -1;
+    order: -2;
     min-block-size: 0;
     margin-block-end: calc(var(--space) * -6);
   }
   .list {
     z-index: 1;
-    flex: 1 0 var(--pulled);
+    flex: 1 1 var(--pulled);
     min-block-size: 0;
-    max-block-size: 100%;
-    border-radius: calc(var(--radius) * 3) calc(var(--radius) * 3) 0 0;
-    box-shadow: var(--shadow);
     transition: flex-basis var(--motion) ease;
   }
   .handle {
     position: relative;
+    z-index: 1;
+    order: -1;
+    flex: none;
     display: flex;
+    border-radius: calc(var(--radius) * 3) calc(var(--radius) * 3) 0 0;
+    background: var(--color-background);
+    box-shadow: var(--shadow);
+    clip-path: inset(calc(var(--space) * -10) 0 0);
     justify-content: space-between;
     padding: var(--space) calc(var(--space) * 3);
     &::before {

@@ -1,35 +1,4 @@
 <div class="list">
-  @if (slots()['map']) {
-    <div
-      class="handle"
-      coreSwipeArea="vertical"
-      (swipeUp)="pull(true)"
-      (swipeDown)="pull(false)"
-    >
-      <button
-        dsButton
-        iconOnly
-        type="button"
-        variant="ghost"
-        [disabled]="sheet() === 'peek'"
-        [attr.aria-label]="'More of the map' | text"
-        (click)="pull(false)"
-      >
-        <ds-icon name="chevron-down" [size]="20" />
-      </button>
-      <button
-        dsButton
-        iconOnly
-        type="button"
-        variant="ghost"
-        [disabled]="sheet() === 'full'"
-        [attr.aria-label]="'More of the list' | text"
-        (click)="pull(true)"
-      >
-        <ds-icon name="chevron-up" [size]="20" />
-      </button>
-    </div>
-  }
   <div class="top">
     @if (slots()['summary']; as summary) {
       <section class="summary">
@@ -71,7 +40,38 @@
   </div>
 </div>
 @if (slots()['map']; as map) {
-  <section class="map" [attr.aria-label]="'Map' | text">
-    <ng-container [ngTemplateOutlet]="map" />
-  </section>
+  <div class="around core-around-slot">
+    <div
+      class="handle"
+      coreSwipeArea="vertical"
+      (swipeUp)="pull(true)"
+      (swipeDown)="pull(false)"
+    >
+      <button
+        dsButton
+        iconOnly
+        type="button"
+        variant="ghost"
+        [disabled]="sheet() === 'peek'"
+        [attr.aria-label]="'More of the map' | text"
+        (click)="pull(false)"
+      >
+        <ds-icon name="chevron-down" [size]="20" />
+      </button>
+      <button
+        dsButton
+        iconOnly
+        type="button"
+        variant="ghost"
+        [disabled]="sheet() === 'full'"
+        [attr.aria-label]="'More of the list' | text"
+        (click)="pull(true)"
+      >
+        <ds-icon name="chevron-up" [size]="20" />
+      </button>
+    </div>
+    <section class="map core-slot" [attr.aria-label]="'Map' | text">
+      <ng-container [ngTemplateOutlet]="map" />
+    </section>
+  </div>
 }
