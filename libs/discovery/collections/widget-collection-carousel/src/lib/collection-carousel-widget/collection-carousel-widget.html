@@ -1,0 +1,39 @@
+@if (collections.hasValue()) {
+  @if (!collections.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nobody has put anything together yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('covers') {
+        <discovery-collection-carousel-covers
+          [options]="options"
+          [collections]="collections.value().items"
+        />
+      }
+      @case ('stacked') {
+        <discovery-collection-carousel-stacked
+          [options]="options"
+          [collections]="collections.value().items"
+        />
+      }
+      @default {
+        <discovery-collection-carousel-cards
+          [options]="options"
+          [collections]="collections.value().items"
+        />
+      }
+    }
+  }
+} @else if (collections.error()) {
+  <core-error-message
+    message="We couldn’t load the collections"
+    (retry)="collections.reload()"
+  />
+} @else {
+  <discovery-collection-carousel-skeleton />
+}

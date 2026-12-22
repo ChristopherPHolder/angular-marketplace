@@ -1,0 +1,45 @@
+@if (collections.hasValue()) {
+  @if (!collections.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nobody has put anything together yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('mosaic') {
+        <discovery-collection-grid-mosaic
+          [options]="options"
+          [collections]="collections.value().items"
+        />
+      }
+      @case ('rows') {
+        <discovery-collection-grid-rows
+          [options]="options"
+          [collections]="collections.value().items"
+        />
+      }
+      @default {
+        <discovery-collection-grid-covers
+          [options]="options"
+          [collections]="collections.value().items"
+        />
+      }
+    }
+    <a
+      dsLink
+      look="standalone"
+      coreMarketLink="discovery/collections/collection-index"
+      >{{ 'All collections' | text }}</a
+    >
+  }
+} @else if (collections.error()) {
+  <core-error-message
+    message="We couldn’t load the collections"
+    (retry)="collections.reload()"
+  />
+} @else {
+  <discovery-collection-grid-skeleton />
+}
