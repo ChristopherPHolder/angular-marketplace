@@ -32,7 +32,7 @@ describe(readGuide, () => {
   });
 
   it('leaves out an optional part it does not understand', () => {
-    expect(readGuide({ ...guide, cover: Symbol() })).toEqual(guide);
+    expect(readGuide({ ...guide, body: Symbol() })).toEqual(guide);
   });
 });
 

@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { GuideDraft } from '@marketplace/entities/guide/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoGuideSource } from './create-demo-guide-source';
 

@@ -1,4 +1,5 @@
 import type { Guide, GuideSection } from './guide';
+import { cleanBlocks } from '@marketplace/core/editor/util';
 import { GUIDE_KIND_OPTIONS, GUIDE_STATUSES } from './guide-options';
 import {
   listOf,
@@ -32,6 +33,7 @@ const read = object<Guide>(
     views: number,
   },
   {
+    body: (value) => (Array.isArray(value) ? cleanBlocks(value) : undefined),
     cover: picture,
     startsAt: moment,
     place: text,

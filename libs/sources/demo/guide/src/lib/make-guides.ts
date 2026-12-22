@@ -3,6 +3,7 @@ import {
   type Chance,
   draw,
   guideAbout,
+  guideBlocks,
   personName,
 } from '@marketplace/sources/made-up/world';
 import type { Guide } from '@marketplace/entities/guide/model';
@@ -19,16 +20,18 @@ export function makeGuides(demo: DemoStart, chance: Chance): readonly Guide[] {
     );
     const isEvent = guide.kind === 'event';
     const status = chance.weighted({ published: 8, draft: 1, archived: 1 });
+    const cover = draw({
+      motif: goods.motif,
+      hue: (number * 41) % 360,
+      view: number % 2,
+      alt: guide.title,
+    });
     return {
       ...guide,
       id: `demo:${number}`,
       status,
-      cover: draw({
-        motif: goods.motif,
-        hue: (number * 41) % 360,
-        view: number % 2,
-        alt: guide.title,
-      }),
+      cover,
+      body: guideBlocks(guide, cover),
       authorName: personName(chance.pick([3, 27, 54])),
       minutes: chance.between(2, 14),
       startsAt: isEvent ? demo.at(chance.between(2, 80)) : undefined,
