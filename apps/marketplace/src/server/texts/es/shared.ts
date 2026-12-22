@@ -34,7 +34,9 @@ export const shared: Words = {
   'Add a line': 'Añadir una línea',
   'Add a tag': 'Añadir una etiqueta',
   'Add a time': 'Añadir una hora',
+  'Add another': 'Añadir otro',
   'Add one': 'Añadir uno',
+  'Add {min} or more': 'Añade {min} o más',
   Address: 'Dirección',
   'Address of a picture': 'Dirección de una foto',
   'Address of the link': 'Dirección del enlace',
@@ -267,6 +269,7 @@ export const shared: Words = {
   'Enter {max} or less': 'Escribe {max} o menos',
   'Enter {min} or more': 'Escribe {min} o más',
   Enterprise: 'Empresa',
+  'Entry {number}': 'Entrada {number}',
   Evening: 'Noche',
   Event: 'Evento',
   'Every hour': 'Cada hora',
@@ -401,6 +404,7 @@ export const shared: Words = {
   'Keep it': 'Dejarla',
   'Keep the note': 'Guardar la nota',
   'Keep to {max} lines or fewer': 'Como mucho {max} líneas',
+  'Keep to {max} or fewer': 'Como máximo {max}',
   'Keep what you like': 'Quédate con lo que te gusta',
   'Keep {name} in view': 'Mantener {name} a la vista',
   Key: 'Clave',
@@ -530,6 +534,7 @@ export const shared: Words = {
   'Move the words': 'Mover el texto',
   'Move with the arrow keys, zoom with plus and minus':
     'Muévete con las flechas y acércate con más y menos',
+  'Move {name}': 'Mover {name}',
   'My account': 'Mi cuenta',
   'My purchases': 'Mis compras',
   Name: 'Nombre',
@@ -710,6 +715,8 @@ export const shared: Words = {
   Preferred: 'Preferido',
   'Press / to search from anywhere':
     'Pulsa / para buscar desde cualquier sitio',
+  'Press Space, move it with the arrow keys, and press Space again.':
+    'Pulsa Espacio, muévelo con las flechas y vuelve a pulsar Espacio.',
   Preview: 'Vista previa',
   Previous: 'Anterior',
   'Previous month': 'Mes anterior',
@@ -1235,6 +1242,7 @@ export const shared: Words = {
     'No podemos usar un archivo como {name}',
   '{name} {own}, on a scale from {best} to {worst}':
     '{name} {own}, en una escala de {best} a {worst}',
+  '{name}, {place} of {total}': '{name}, {place} de {total}',
   '{number} of {count}': '{number} de {count}',
   '{percentage} less than asked': '{percentage} menos de lo pedido',
   '{percent}% are missing': 'Falta un {percent} %',
