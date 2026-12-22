@@ -1,4 +1,4 @@
-import type { FlowLink, FlowStep, FlowStepType } from './flow';
+import type { FlowLink, FlowStep, FlowStepType } from '../flow';
 
 /** For the specs in here. Others take a workflow from its own mother. */
 export const step = (

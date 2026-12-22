@@ -12,7 +12,7 @@ import {
   removeStep,
 } from './edit-flow';
 import { Flow, stepAfter, stepOf } from './flow';
-import { largeOrders, link } from './flow.mother';
+import { largeOrders, link } from './testing/flow.mother';
 import { valuesAbout } from './flow-values';
 
 const after = (flow: Flow, from: string, port = 'next') =>

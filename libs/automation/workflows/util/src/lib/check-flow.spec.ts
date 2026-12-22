@@ -1,6 +1,6 @@
 import { Flow, FlowStep } from './flow';
 import { checkFlow, isFlowReady, valuesAt } from './check-flow';
-import { largeOrders, link, step } from './flow.mother';
+import { largeOrders, link, step } from './testing/flow.mother';
 
 const textsOf = (flow: Flow, around = {}) =>
   checkFlow(flow, around).map(({ stepId = '-', text }) => `${stepId}: ${text}`);

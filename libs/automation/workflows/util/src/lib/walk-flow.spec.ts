@@ -1,7 +1,7 @@
 import { FlowStep, readFlow, stepOf } from './flow';
 import { exampleValues, fillIn, readValues, valuesAbout } from './flow-values';
 import { areMet, isMet } from './conditions';
-import { largeOrders, link, step } from './flow.mother';
+import { largeOrders, link, step } from './testing/flow.mother';
 import { tryFlow } from './walk-flow';
 
 const wayOf = (values: Parameters<typeof tryFlow>[1], options = {}) =>
