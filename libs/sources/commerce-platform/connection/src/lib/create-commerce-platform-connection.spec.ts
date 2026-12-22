@@ -127,6 +127,32 @@ describe(createCommercePlatformConnection, () => {
 
     await expect(account.all('products')).rejects.toMatchObject({ status: 0 });
   });
+
+  it('has the same in it, whatever somebody asks for first', async () => {
+    const lists = [
+      'products',
+      'collections',
+      'lookbooks',
+      'files',
+      'orders',
+      'discounts',
+      'customers',
+    ] as const;
+    const read = async (order: readonly (typeof lists)[number][]) => {
+      const clock = fixedClock();
+      const account = createCommercePlatformConnection({
+        now: clock.now,
+      }).account(harbour);
+      const found = new Map<string, readonly object[]>();
+      for (const list of order) {
+        found.set(list, await account.all(list));
+        clock.advance({ minutes: 50 });
+      }
+      return lists.map((list) => found.get(list));
+    };
+
+    expect(await read(lists.toReversed())).toEqual(await read(lists));
+  });
 });
 
 /** Answers in this order, whatever is asked. */
