@@ -430,13 +430,13 @@ Tell the world who the company is. 7 of its 14 domains are left out, the others 
 
 | Domain              | Pages                                     | Widgets            | Needs first |
 | ------------------- | ----------------------------------------- | ------------------ | ----------- |
-| `investors`         | investors, financial reports, share price | share price        |             |
-| `responsibility`    | responsibility, footprint calculator      | climate progress   |             |
-| `product-tour`      | product tour, features, feature           | feature finder     |             |
-| `customers-stories` | customer stories, customer story          | story of the week  |             |
-| `partners`          | find a partner, partner profile           |                    |             |
-| `trust`             | trust center, security questions          | service status now |             |
-| `locations`         | offices, office                           |                    |             |
+| `investors`         | investors, financial reports, share price | share price        | `home`      |
+| `responsibility`    | responsibility, footprint calculator      | climate progress   | `home`      |
+| `product-tour`      | product tour, features, feature           | feature finder     | `home`      |
+| `customers-stories` | customer stories, customer story          | story of the week  | `home`      |
+| `partners`          | find a partner, partner profile           |                    | `home`      |
+| `trust`             | trust center, security questions          | service status now | `home`      |
+| `locations`         | offices, office                           |                    | `home`      |
 
 Works with entities that don't wait: `metric`, `article`, `store`.
 

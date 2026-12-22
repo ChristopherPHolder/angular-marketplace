@@ -173,6 +173,51 @@
       "@marketplace/blocks/text/widget-text-table": [
         "./libs/blocks/text/widget-text-table/src/index.ts"
       ],
+      "@marketplace/company-site/about/feature-shell": [
+        "./libs/company-site/about/feature-shell/src/index.ts"
+      ],
+      "@marketplace/company-site/about/util": [
+        "./libs/company-site/about/util/src/index.ts"
+      ],
+      "@marketplace/company-site/about/widget-leadership-team": [
+        "./libs/company-site/about/widget-leadership-team/src/index.ts"
+      ],
+      "@marketplace/company-site/about/widget-milestones": [
+        "./libs/company-site/about/widget-milestones/src/index.ts"
+      ],
+      "@marketplace/company-site/about/widget-principles": [
+        "./libs/company-site/about/widget-principles/src/index.ts"
+      ],
+      "@marketplace/company-site/about/widget-where-the-money-goes": [
+        "./libs/company-site/about/widget-where-the-money-goes/src/index.ts"
+      ],
+      "@marketplace/company-site/about/widget-who-decides-what": [
+        "./libs/company-site/about/widget-who-decides-what/src/index.ts"
+      ],
+      "@marketplace/company-site/home/feature-shell": [
+        "./libs/company-site/home/feature-shell/src/index.ts"
+      ],
+      "@marketplace/company-site/home/widget-company-in-numbers": [
+        "./libs/company-site/home/widget-company-in-numbers/src/index.ts"
+      ],
+      "@marketplace/company-site/home/widget-opening": [
+        "./libs/company-site/home/widget-opening/src/index.ts"
+      ],
+      "@marketplace/company-site/home/widget-ways-on": [
+        "./libs/company-site/home/widget-ways-on/src/index.ts"
+      ],
+      "@marketplace/company-site/home/widget-what-we-do": [
+        "./libs/company-site/home/widget-what-we-do/src/index.ts"
+      ],
+      "@marketplace/company-site/parts/feature-page": [
+        "./libs/company-site/parts/feature-page/src/index.ts"
+      ],
+      "@marketplace/company-site/parts/ui": [
+        "./libs/company-site/parts/ui/src/index.ts"
+      ],
+      "@marketplace/company-site/parts/util": [
+        "./libs/company-site/parts/util/src/index.ts"
+      ],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"
       ],
@@ -2024,6 +2069,9 @@
       ],
       "@marketplace/layouts/landing/single-product": [
         "./libs/layouts/landing/single-product/src/index.ts"
+      ],
+      "@marketplace/layouts/landing/story": [
+        "./libs/layouts/landing/story/src/index.ts"
       ],
       "@marketplace/layouts/personal/side-menu": [
         "./libs/layouts/personal/side-menu/src/index.ts"

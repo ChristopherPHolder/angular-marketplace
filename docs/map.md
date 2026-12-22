@@ -54,7 +54,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`product`](#product)                                       | For everyone         |      25 |      31 |      90 |       150 |        345 |
 | [`content`](#content)                                       | Running the company  |      10 |      26 |       6 |        73 |        233 |
 | [`marketing`](#marketing)                                   | Running the company  |       8 |      22 |       5 |        59 |        196 |
-| [`company-site`](#company-site)                             | For everyone         |       7 |      19 |       5 |        52 |        166 |
+| [`company-site`](#company-site)                             | For everyone         |       7 |      19 |      13 |        49 |        131 |
 | [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        56 |        176 |
 | [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        42 |        130 |
 | [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        53 |        161 |
@@ -66,24 +66,24 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       109 |            |
 | [Core](core.md)                                             |                      |      36 |         |         |       119 |        116 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
-| [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
+| [Layouts](layouts.md)                                       |                      |       8 |         |         |        61 |        122 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        88 |        264 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |         6 |            |
-| **Total**                                                   |                      | **404** | **473** | **406** | **2,502** |  **5,560** |
+| **Total**                                                   |                      | **404** | **473** | **414** | **2,500** |  **5,527** |
 
-These libraries import each other 28,471 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 28,989 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       453 | A page opened by a route, or a few that always change together                   |
-| `widget`      |       406 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       496 | Presentational components                                                        |
-| `data-access` |       318 | State and API calls                                                              |
-| `testing`     |       310 | Fakes and sample data for the tests of other libraries                           |
+| `feature`     |       450 | A page opened by a route, or a few that always change together                   |
+| `widget`      |       414 | A self-contained piece that a layout can place on any page                       |
+| `ui`          |       491 | Presentational components                                                        |
+| `data-access` |       316 | State and API calls                                                              |
+| `testing`     |       308 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
-| `util`        |       114 | Types and plain functions                                                        |
+| `util`        |       116 | Types and plain functions                                                        |
 | `server`      |       114 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        53 | What the app needs from a source, as an interface                                |
 
@@ -804,9 +804,10 @@ flowchart LR
   company-site(["<b>company-site</b>"])
   company-site --- company-site_home["<b>home</b>"]
   company-site_home --- company-site_home_pages["company home"]:::pages
-  company-site_home_pages --- company-site_home_widgets["company in numbers"]:::widgets
+  company-site_home_pages --- company-site_home_widgets["opening<br/>what we do<br/>company in numbers<br/>ways on"]:::widgets
   company-site --- company-site_about["<b>about</b>"]
   company-site_about --- company-site_about_pages["about us<br/>our history<br/>leadership"]:::pages
+  company-site_about_pages --- company-site_about_widgets["principles<br/>where the money goes<br/>milestones<br/>leadership team<br/>who decides what"]:::widgets
   company-site --- company-site_press["<b>press</b>"]
   company-site_press --- company-site_press_pages["press room<br/>press release<br/>press pictures"]:::pages
   company-site_press_pages --- company-site_press_widgets["latest press releases"]:::widgets
