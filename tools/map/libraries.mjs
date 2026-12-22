@@ -20,6 +20,11 @@ const OVERVIEW_PARTS = [
 /** Domains that keep something in this browser. */
 const REMEMBERS = ['purchase/bag', 'discovery/saved', 'discovery/compare'];
 
+/** Pages that ask the search engine, with the filters of the market's catalog. */
+const ON_SEARCH = [
+  'search/results/feature-results',
+  'discovery/deals/feature-deals',
+];
 /** Pages that are a map more than anything else. */
 const ON_A_MAP = [
   'search/map-search/feature-search-on-a-map',
@@ -440,6 +445,14 @@ export function planLibraries() {
             core('configuration', 'util'),
             ...(ON_A_MAP.includes(page)
               ? [core('maps', 'ui'), core('maps', 'util')]
+              : []),
+            ...(ON_SEARCH.includes(page)
+              ? [
+                  core('search', 'data-access'),
+                  core('search', 'util'),
+                  core('catalog', 'ui'),
+                  core('catalog', 'util'),
+                ]
               : []),
             ...(kinds.get(page) === 'list'
               ? [
