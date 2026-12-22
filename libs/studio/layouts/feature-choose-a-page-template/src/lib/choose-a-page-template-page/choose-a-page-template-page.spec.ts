@@ -47,7 +47,7 @@ describe(ChooseAPageTemplatePage, () => {
       providers: [provideLayoutsFakes(), provideRouter([])],
     });
     TestBed.createComponent(ChooseAPageTemplatePage, {
-      bindings: [inputBinding('page', () => PAGE)],
+      bindings: [inputBinding('pageName', () => PAGE)],
     });
     const chosen = await screen.findByRole('radio', { name: 'Two columns' });
     expect(chosen).toHaveProperty('checked', true);

@@ -15,7 +15,7 @@
         <strong>{{ store.page()?.block?.label ?? '' | text }}</strong>
         <a
           coreMarketLink="studio/layouts/layout-editor"
-          [marketLinkParams]="{ page: store.page()?.block?.name }"
+          [marketLinkParams]="{ pageName: store.page()?.block?.name }"
           >{{ 'What goes where' | text }}</a
         >
         <a coreMarketLink="studio/layouts">{{ 'Another page' | text }}</a>

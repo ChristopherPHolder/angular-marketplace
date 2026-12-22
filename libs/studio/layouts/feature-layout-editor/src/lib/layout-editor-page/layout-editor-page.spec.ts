@@ -103,7 +103,7 @@ describe(LayoutEditorPage, () => {
       providers: [provideLayoutsFakes({ permissions }), provideRouter([])],
     });
     TestBed.createComponent(LayoutEditorPage, {
-      bindings: [inputBinding('page', () => PAGE)],
+      bindings: [inputBinding('pageName', () => PAGE)],
     });
     await screen.findByRole('heading', { name: 'Listing details' });
   }

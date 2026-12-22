@@ -55,8 +55,8 @@ const KINDS: readonly LayoutKind[] = [
   styleUrl: './choose-a-page-template-page.scss',
 })
 export class ChooseAPageTemplatePage {
-  /** From the address, such as `?page=search/results/results`. */
-  readonly page = input<string>();
+  /** From the address, such as `?pageName=search/results/results`. */
+  readonly pageName = input<string>();
 
   protected readonly store = inject(LayoutsStore);
   private readonly permissions = inject(Permissions);
@@ -96,7 +96,7 @@ export class ChooseAPageTemplatePage {
       description: 'Where the widgets of a page can go.',
       isPrivate: true,
     }));
-    effect(() => this.store.open(this.page()));
+    effect(() => this.store.open(this.pageName()));
   }
 
   protected choose(kind: LayoutKind, name: string | undefined): void {

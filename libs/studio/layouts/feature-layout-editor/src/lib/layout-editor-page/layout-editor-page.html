@@ -27,7 +27,7 @@
             @if (canManage()) {
               <a
                 coreMarketLink="studio/layouts/choose-a-page-template"
-                [marketLinkParams]="{ page: store.page()?.block?.name }"
+                [marketLinkParams]="{ pageName: store.page()?.block?.name }"
                 >{{ 'Choose another template' | text }}</a
               >
             }

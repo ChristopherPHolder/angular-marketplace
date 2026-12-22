@@ -48,8 +48,8 @@ import { WidgetDrawer } from '../widget-drawer/widget-drawer';
   styleUrl: './layout-editor-page.scss',
 })
 export class LayoutEditorPage {
-  /** From the address, such as `?page=search/results/results`. */
-  readonly page = input<string>();
+  /** From the address, such as `?pageName=search/results/results`. */
+  readonly pageName = input<string>();
 
   protected readonly store = inject(LayoutsStore);
   private readonly permissions = inject(Permissions);
@@ -69,7 +69,7 @@ export class LayoutEditorPage {
       isPrivate: true,
     }));
     effect(() => {
-      this.store.open(this.page());
+      this.store.open(this.pageName());
       this.spot.set(undefined);
     });
   }
