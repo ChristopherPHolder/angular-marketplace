@@ -1,0 +1,27 @@
+@if (report.hasValue()) {
+  @if (!label) {
+    <h2>{{ options.title | text }}</h2>
+  }
+  <core-line-chart
+    [label]="metric.label | text"
+    [categories]="labels()"
+    [series]="series()"
+    [format]="format()"
+  />
+  <ds-stat-group>
+    @for (figure of figures(); track figure.name) {
+      <ds-stat
+        [label]="figure.name | text"
+        [value]="figure.value | number: format()"
+        [changeNote]="figure.label"
+      />
+    }
+  </ds-stat-group>
+} @else if (report.error()) {
+  <core-error-message
+    message="We couldn’t count this"
+    (retry)="report.reload()"
+  />
+} @else {
+  <insights-favourites-trend-skeleton />
+}
