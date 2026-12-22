@@ -83,24 +83,6 @@ describe(WantedAdsPage, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('starts with the filters from the address', async () => {
-    const [first, second] = listingMother.list(2, { saleMode: 'contact' });
-    await openPage(
-      {
-        listings: [
-          { ...first, status: 'draft' },
-          { ...second, status: 'review' },
-        ],
-      },
-      '?status=review',
-    );
-
-    expect(
-      (await screen.findAllByText(listingTitle(second))).length,
-    ).toBeGreaterThan(0);
-    expect(screen.queryAllByText(listingTitle(first))).toEqual([]);
-  });
-
   async function openPage(seed: WantedSeed, query = '', refusal?: number) {
     TestBed.configureTestingModule({
       providers: [

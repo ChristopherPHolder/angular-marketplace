@@ -13,10 +13,7 @@
       (textChange)="address.show({ text: $event })"
       (sortChange)="address.show({ sort: $event })"
     />
-    <search-wanted-ads-page-filter-bar
-      [filters]="address.filters()"
-      (filtersChange)="address.show($event)"
-    />
+
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
