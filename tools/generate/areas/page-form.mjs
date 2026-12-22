@@ -357,7 +357,7 @@ function specPart(at) {
 
     await userEvent.click(await screen.findByRole('button', { name: ${JSON.stringify(hasReview ? 'Continue' : said(page.submit))} }));
 
-    await expect.poll(() => document.querySelectorAll('[aria-invalid="true"]').length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('${missingText(firstField)}')).length).toBeGreaterThan(0);
     ${isEntity ? `expect(TestBed.inject(${entity.typeName}RepositoryFake).get${manyName}()).toEqual([]);` : 'expect(api.writes).toEqual([]);'}
   });`);
     }
@@ -413,3 +413,11 @@ ${isChange ? `\n  const ONE = ${entity.propertyName}Mother.build({ id: 'demo:4' 
 `,
   );
 }
+
+/** What a form says below a question somebody has to answer. */
+const missingText = ({ type }) =>
+  type === 'yes-no'
+    ? 'Tick this to continue'
+    : /^(single-)?choices?$/.test(type)
+      ? 'Choose an option'
+      : 'Fill this in';
