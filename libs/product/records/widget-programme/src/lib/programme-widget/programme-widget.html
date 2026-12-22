@@ -1,0 +1,54 @@
+<ng-template #list let-items>
+  <ol>
+    @for (item of items; track $index) {
+      <li>
+        <span class="what">
+          @if (item.startsAt !== undefined) {
+            <time>{{ clock(item.startsAt) }}</time>
+          }
+          <strong>{{ item.what }}</strong>
+          @if (item.minutes !== undefined) {
+            <span class="length">{{ length(item.minutes) }}</span>
+          }
+        </span>
+        @for (note of item.notes; track note.column.name) {
+          <small>{{ note.cell | cell: note.column }}</small>
+        }
+      </li>
+    }
+  </ol>
+</ng-template>
+<product-frame [of]="listing" [heading]="options.title" like="list">
+  <ng-template>
+    @if (minutes()) {
+      <p>
+        {{ '{count} items' | text: { count: count() } }} ·
+        {{ length(minutes()) }}
+      </p>
+    }
+    @for (part of parts(); track $index) {
+      @if (part.name && part.items.length > 1) {
+        <details [open]="$first">
+          <summary>
+            <span>{{ part.name | text }}</span>
+            <small>
+              {{ '{count} items' | text: { count: part.items.length } }}
+              @if (part.minutes) {
+                · {{ length(part.minutes) }}
+              }
+            </small>
+          </summary>
+          <ng-container
+            [ngTemplateOutlet]="list"
+            [ngTemplateOutletContext]="{ $implicit: part.items }"
+          />
+        </details>
+      } @else {
+        <ng-container
+          [ngTemplateOutlet]="list"
+          [ngTemplateOutletContext]="{ $implicit: part.items }"
+        />
+      }
+    }
+  </ng-template>
+</product-frame>
