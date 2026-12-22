@@ -27,6 +27,9 @@ export const SHOPPING = [
   'orders/*',
 ] as const;
 
+/** Who is behind the market. */
+export const COMPANY = ['company-site/home', 'company-site/about'] as const;
+
 /** Everything for people who sell. */
 export const SELLING = ['selling/*', 'insights/*'] as const;
 

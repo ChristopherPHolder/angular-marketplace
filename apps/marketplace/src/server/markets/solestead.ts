@@ -2,6 +2,7 @@ import { attribute } from './catalog-parts';
 import { MarketDefinition } from './market-definition';
 import {
   BROWSING,
+  COMPANY,
   MEMBERS,
   RUNNING,
   SELLING,
@@ -48,6 +49,7 @@ export const solestead: MarketDefinition = {
     },
     modules: [
       ...BROWSING,
+      ...COMPANY,
       ...SHOPPING,
       ...SELLING,
       ...TALKING,
