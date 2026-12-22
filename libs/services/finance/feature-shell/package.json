@@ -1,0 +1,15 @@
+{
+  "name": "@marketplace/services/finance/feature-shell",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/layout/data-access": "0.0.1",
+    "@marketplace/core/modules/data-access": "0.0.1",
+    "@marketplace/core/session/data-access": "0.0.1",
+    "@marketplace/services/finance/feature-finance-application": "0.0.1",
+    "@marketplace/services/finance/feature-finance-calculator": "0.0.1",
+    "@marketplace/services/finance/feature-my-loan": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
