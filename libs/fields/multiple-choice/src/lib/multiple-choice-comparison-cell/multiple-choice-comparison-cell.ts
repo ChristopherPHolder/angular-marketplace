@@ -1,8 +1,8 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Icon } from '@marketplace/design-system/icon';
-import { readMultipleChoice } from '../multiple-choice';
+import { readMultipleChoice, takesOwnWords } from '../multiple-choice';
 
 /** Next to other listings, with everything there could be: what is missing counts too. */
 @Component({
@@ -11,13 +11,15 @@ import { readMultipleChoice } from '../multiple-choice';
   template: `
     @if (value(); as chosen) {
       <ul>
-        @for (option of attribute().options ?? chosen; track option) {
+        @for (option of options() ?? chosen; track option) {
           @let has = chosen.includes(option);
           <li [class.missing]="!has">
-            <ds-icon
-              [name]="has ? 'check' : 'close'"
-              [label]="(has ? 'Yes' : 'No') | text"
-            />
+            @if (options()) {
+              <ds-icon
+                [name]="has ? 'check' : 'close'"
+                [label]="(has ? 'Yes' : 'No') | text"
+              />
+            }
             {{ option | text }}
           </li>
         }
@@ -39,5 +41,11 @@ export class MultipleChoiceComparisonCell {
   readonly attribute = input.required<AttributeDefinition>();
   readonly value = input<readonly string[] | undefined, unknown>(undefined, {
     transform: readMultipleChoice,
+  });
+
+  /** Nothing where people write what they like: nobody could have all of it. */
+  protected readonly options = computed(() => {
+    const { settings, options } = this.attribute();
+    return takesOwnWords(settings) ? undefined : options;
   });
 }

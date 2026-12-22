@@ -2141,7 +2141,6 @@ export const blocks: Blocks = {
     { value: 'energy-class', label: 'Energy class' },
     { value: 'material-mix', label: 'Material mix' },
     { value: 'nutrition-table', label: 'Nutrition table' },
-    { value: 'tags', label: 'Tags' },
     { value: 'coordinates', label: 'Coordinates' },
   ],
 };

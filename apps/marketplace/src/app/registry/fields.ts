@@ -954,25 +954,6 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'tags',
-    load: {
-      display: () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsCardLabel),
-      filter: () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsFilter),
-      'form-input': () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsComparisonCell),
-      'table-cell': () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsTableCell),
-      settings: () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsSettings),
-    },
-  },
-  {
     type: 'coordinates',
     load: {
       display: () =>

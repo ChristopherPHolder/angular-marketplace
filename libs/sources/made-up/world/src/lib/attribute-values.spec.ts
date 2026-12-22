@@ -66,7 +66,6 @@ const SHAPES: readonly (readonly [
   ['grade', { options: ['A', 'B'] }, from('A', 'B')],
   ['energy-class', { options: ['A+', 'B'] }, from('A\\+', 'B')],
   ['multiple-choice', { options: ['Lift'] }, ['Lift']],
-  ['tags', { options: ['Rare'] }, ['Rare']],
   ['colour', { options: ['Navy'] }, 'Navy'],
   [
     'language',

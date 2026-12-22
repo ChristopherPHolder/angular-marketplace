@@ -100,7 +100,8 @@ export const learnwright: MarketDefinition = {
             filter: 'yes-no',
             group: 'What you get',
           }),
-          attribute('skills', 'Skills', 'tags', {
+          attribute('skills', 'Skills', 'multiple-choice', {
+            settings: { own: true },
             options: ['Measuring', 'Planning', 'Tool care', 'Finishing'],
           }),
           attribute('before', 'What you need to know', 'text', {

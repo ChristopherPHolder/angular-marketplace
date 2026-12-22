@@ -13,9 +13,10 @@ describe(formSchemaOf, () => {
   });
 
   it('leaves what a plain input cannot ask to the field itself', () => {
-    expect(fieldFor({ type: 'opening-hours' })).toMatchObject({
-      type: 'custom',
-    });
+    expect(fieldFor({ type: 'schedule' }).type).toBe('custom');
+    expect(
+      fieldFor({ type: 'multiple-choice', settings: { own: true } }).type,
+    ).toBe('custom');
   });
 
   it('shows a unit once', () => {

@@ -19,16 +19,18 @@ const attribute: AttributeDefinition = {
 
 describe('fields/multiple-choice', () => {
   it.each([
-    [['Lift', 'Garden'], 'Lift Garden'],
-    [['Lift', 'Lift', 3], 'Lift'],
-    ['Lift', 'Lift'],
-  ])('writes %j as %j', async (value, text) => {
-    const { read } = show(MultipleChoiceDisplay, value);
+    [['Lift', 'Garden'], 'Lift Garden', {}],
+    [['Lift', 'Lift', 3], 'Lift', {}],
+    ['Lift', 'Lift', {}],
+    [['vintage', 'handmade'], 'vintagehandmade', { settings: { own: true } }],
+    ['#Vintage, vintage, rare', 'Vintagerare', { settings: { own: true } }],
+  ])('writes %j as %j', async (value, text, changes) => {
+    const { read } = show(MultipleChoiceDisplay, value, changes);
 
     await expect.poll(read).toBe(text);
   });
 
-  it.each([[[]], [''], [[null]], [{ lift: true }]])(
+  it.each([[[]], [''], [12], [[null]], [[' ', '#']], [{ lift: true }]])(
     'shows nothing instead of %j',
     async (wrong) => {
       const { read, value } = show(MultipleChoiceDisplay, ['Lift', 'Garden']);
@@ -46,18 +48,27 @@ describe('fields/multiple-choice', () => {
       MultipleChoiceCardLabel,
       ['Lift', 'Garden', 'Sauna', 'Pool'],
       'Lift, Garden +2',
+      {},
     ],
     [
       'table cell',
       MultipleChoiceTableCell,
       ['Lift', 'Garden', 'Sauna', 'Pool'],
       'Lift, Garden, Sauna +1',
+      {},
     ],
-    ['comparison cell', MultipleChoiceComparisonCell, ['Lift'], 'Lift'],
+    ['comparison cell', MultipleChoiceComparisonCell, ['Lift'], 'Lift', {}],
+    [
+      'comparison cell',
+      MultipleChoiceComparisonCell,
+      ['vintage'],
+      'vintage',
+      { options: ['handmade'], settings: { own: true } },
+    ],
   ])(
     'fits into a %s, and leaves it empty without a value',
-    async (_, component, start, text) => {
-      const { read, value } = show(component, start);
+    async (_, component, start, text, changes) => {
+      const { read, value } = show(component, start, changes);
       await expect.poll(read).toBe(text);
 
       value.set({ unexpected: true });
@@ -91,6 +102,19 @@ describe('fields/multiple-choice', () => {
       .toEqual(['Yes', 'No']);
   });
 
+  it('adds a word with Enter and takes it back with Backspace', async () => {
+    const changed = edit(MultipleChoiceFormInput, ['vintage'], {
+      settings: { own: true },
+    });
+    const field = await screen.findByRole('textbox');
+
+    await userEvent.type(field, '#Rare{Enter}');
+    expect(changed).toHaveBeenLastCalledWith(['vintage', 'Rare']);
+
+    await userEvent.type(field, '{Backspace}');
+    expect(changed).toHaveBeenLastCalledWith(['vintage']);
+  });
+
   it('filters by everything that is pressed', async () => {
     const changed = edit(MultipleChoiceFilter, undefined, {
       options: ['Lift', 'Garden'],
@@ -102,6 +126,21 @@ describe('fields/multiple-choice', () => {
     expect(changed).toHaveBeenLastCalledWith(['Garden']);
 
     await userEvent.click(screen.getByRole('button', { name: 'Garden' }));
+    expect(changed).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it('filters by words people type', async () => {
+    const changed = edit(MultipleChoiceFilter, undefined, {
+      settings: { own: true },
+    });
+
+    await userEvent.type(
+      await screen.findByRole('textbox'),
+      'vintage,handmade{Enter}',
+    );
+    expect(changed).toHaveBeenLastCalledWith(['vintage', 'handmade']);
+
+    await userEvent.type(screen.getByRole('textbox'), '{Backspace}{Backspace}');
     expect(changed).toHaveBeenLastCalledWith(undefined);
   });
 
@@ -118,6 +157,19 @@ describe('fields/multiple-choice', () => {
     expect(changed).toHaveBeenLastCalledWith(
       expect.objectContaining({ options: ['Lift', 'Garden'] }),
     );
+  });
+
+  it('lets people add words of their own', async () => {
+    const changed = edit(MultipleChoiceSettings);
+
+    await userEvent.click(
+      await screen.findByLabelText('People can add words of their own'),
+    );
+
+    expect(changed).toHaveBeenLastCalledWith({
+      ...attribute,
+      ...{ settings: { own: true } },
+    });
   });
 
   function show(

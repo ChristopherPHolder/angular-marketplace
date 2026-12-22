@@ -1373,7 +1373,6 @@
         "./libs/fields/single-choice/src/index.ts"
       ],
       "@marketplace/fields/size": ["./libs/fields/size/src/index.ts"],
-      "@marketplace/fields/tags": ["./libs/fields/tags/src/index.ts"],
       "@marketplace/fields/text": ["./libs/fields/text/src/index.ts"],
       "@marketplace/fields/time": ["./libs/fields/time/src/index.ts"],
       "@marketplace/fields/video": ["./libs/fields/video/src/index.ts"],

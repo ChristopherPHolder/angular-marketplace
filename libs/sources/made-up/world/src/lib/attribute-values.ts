@@ -168,11 +168,6 @@ const MAKERS: Readonly<Record<string, Maker>> = {
       optionsOf(attribute, WORDS[language].tags),
       chance.between(1, 4),
     ),
-  tags: (chance, attribute, { language }) =>
-    chance.some(
-      optionsOf(attribute, WORDS[language].tags),
-      chance.between(1, 3),
-    ),
   colour: (chance, attribute, { language }) =>
     chance.pick(optionsOf(attribute, WORDS[language].colors)),
   size: (chance, attribute) =>
