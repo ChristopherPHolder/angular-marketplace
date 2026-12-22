@@ -3664,7 +3664,8 @@
             "layout",
             "widgets",
             "errors",
-            "permissions"
+            "permissions",
+            "consent"
           ],
           "entities": ["market"]
         },

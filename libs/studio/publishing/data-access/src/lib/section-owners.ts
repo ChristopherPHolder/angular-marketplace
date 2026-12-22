@@ -32,4 +32,5 @@ export const SECTION_OWNERS: Readonly<Record<SectionName, SectionOwner>> = {
   interactions: owner('What happens when', 'interactions'),
   notifications: owner('Notifications', 'notification-rules'),
   experiments: owner('Experiments', 'experiments'),
+  consent: owner('What visitors are asked', 'markets', '/market-settings'),
 };

@@ -13,8 +13,9 @@ import {
   StudioDraft,
 } from '@marketplace/studio/markets/data-access';
 import { DraftEditor } from '@marketplace/studio/markets/ui';
+import { VisitorQuestions } from '../visitor-questions/visitor-questions';
 
-/** What a market is called, and which language and money it uses. */
+/** What a market is called, which language and money it uses, and what it asks its visitors. */
 @Component({
   selector: 'studio-market-settings-page',
   imports: [
@@ -27,6 +28,7 @@ import { DraftEditor } from '@marketplace/studio/markets/ui';
     Select,
     Slot,
     TextPipe,
+    VisitorQuestions,
   ],
   templateUrl: './market-settings-page.html',
   styleUrl: './market-settings-page.scss',
@@ -37,6 +39,7 @@ export class MarketSettingsPage {
     'name',
     'language',
     'currency',
+    'consent',
   );
   protected readonly draft = inject(StudioDraft);
   protected readonly languages = inject(BuildingBlocks).languages;

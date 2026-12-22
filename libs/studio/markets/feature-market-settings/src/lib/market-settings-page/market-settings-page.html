@@ -49,6 +49,11 @@
             }
           </select>
         </ds-form-field>
+        <studio-visitor-questions
+          [rules]="market()?.consent"
+          [disabled]="!editing.canManage()"
+          (changed)="draft.edit({ consent: $event })"
+        />
         <p>
           <a [routerLink]="['/', draft.market()]">{{
             'Look at the market' | text
