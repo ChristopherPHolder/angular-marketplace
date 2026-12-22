@@ -188,6 +188,13 @@ const ALLOWED: readonly ${typeName}Status[] = [${allowed.map((one) => `'${one}'`
   ${entity.variable}(id: () => string | undefined): ResourceRef<${entity.typeName} | undefined> {
     return this.${many(entity)}Loader.one(id);
   }`);
+    // A market may choose what a block shows, one by one.
+    if (domain.areaName === 'blocks' && entity.name === 'listing') {
+      methods.push(`/** These ones, in this order. */
+  chosenListings(ids: () => readonly string[]): ResourceRef<readonly Listing[] | undefined> {
+    return this.listingsLoader.many(ids);
+  }`);
+    }
   }
   if (reports) {
     before.push(`/** The numbers this is about, the most telling one first. */
