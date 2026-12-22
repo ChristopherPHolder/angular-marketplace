@@ -1,0 +1,77 @@
+<ds-table-container [label]="'Offers side by side' | text">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        @for (column of columns(); track column.offer.id) {
+          <th scope="col" [class.current]="column.offer.id === current()">
+            @if (column.offer.id === current()) {
+              {{ column.offer.provider }}
+              <small>{{ 'This one' | text }}</small>
+            } @else {
+              <a
+                [coreMarketLink]="
+                  'services/overview/service-offer/' + column.offer.id
+                "
+                >{{ column.offer.provider }}</a
+              >
+            }
+            @if (column.offer.id === cheapest()) {
+              <ds-badge tone="success" size="small">{{
+                'Costs least' | text
+              }}</ds-badge>
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Price' | text }}</th>
+        @for (column of columns(); track column.offer.id) {
+          <td [class.current]="column.offer.id === current()">
+            <strong>{{
+              column.offer.monthly ?? column.offer.total | money
+            }}</strong>
+            @if (column.offer.monthly) {
+              <small>{{ 'a month' | text }}</small>
+            }
+          </td>
+        }
+      </tr>
+      @if (hasExtra()) {
+        <tr>
+          <th scope="row">{{ 'What it costs on top' | text }}</th>
+          @for (column of columns(); track column.offer.id) {
+            <td [class.current]="column.offer.id === current()">
+              {{ column.extra ?? 0 | amount: 'money' }}
+            </td>
+          }
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Holds until' | text }}</th>
+        @for (column of columns(); track column.offer.id) {
+          <td [class.current]="column.offer.id === current()">
+            {{ column.offer.validUntil | date }}
+          </td>
+        }
+      </tr>
+      @for (part of parts(); track part.name) {
+        <tr>
+          <th scope="row">{{ part.name | text }}</th>
+          @for (has of part.has; track $index) {
+            <td [class.current]="offers()[$index].id === current()">
+              @if (has) {
+                <ds-icon name="check" [label]="'Yes' | text" />
+              } @else {
+                <span class="no" aria-hidden="true">–</span>
+                <span class="hidden">{{ 'No' | text }}</span>
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>
