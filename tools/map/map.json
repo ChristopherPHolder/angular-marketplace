@@ -1454,7 +1454,8 @@
           "entities": ["listing"],
           "designs": {
             "dated log": ["timeline", "table"]
-          }
+          },
+          "needs": ["documents", "reporting"]
         },
         {
           "name": "scales",

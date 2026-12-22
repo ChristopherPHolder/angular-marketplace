@@ -702,6 +702,7 @@ export function planLibraries() {
               : []),
             ...(sends('action', 'from') ? [core('actions', 'util')] : []),
             ...needs('ui', 'data-access', 'util'),
+            ...(area.basics ? [core('localization', 'util')] : []),
             ...shows('ui', 'data-access'),
           ],
           kinds.flatMap((kind) => map.pageParts[kind] ?? OVERVIEW_PARTS),
@@ -882,16 +883,17 @@ function addBasics({ name }, add) {
     'ui',
     [
       at('util'),
-      ...core('catalog/ui', 'catalog/util', 'errors/ui', 'localization/ui'),
+      ...core('catalog/ui', 'catalog/util', 'errors/ui', 'forms/util'),
+      ...core('localization/ui', 'localization/util'),
     ],
-    ['frame', 'amount'],
+    ['frame', 'cell', 'lines table'],
   );
   add(at('data-access'), 'area', 'data-access', [
     at('util'),
     listing('data-access'),
     listing('model'),
     ...core('catalog/util', 'configuration/util', 'localization/util'),
-    ...core('storage/util', 'widgets/util'),
+    ...core('navigation/data-access', 'storage/util', 'widgets/util'),
   ]);
   add(at('testing'), 'area', 'testing', [
     at('data-access'),
@@ -899,6 +901,7 @@ function addBasics({ name }, add) {
     listing('testing'),
     ...core('configuration/testing', 'configuration/util', 'widgets/util'),
     ...core('catalog/testing', 'storage/testing', 'storage/util'),
+    ...core('layout/util', 'tracking/testing', 'widgets/testing'),
   ]);
   return ['util', 'ui', 'data-access'].map(at);
 }
