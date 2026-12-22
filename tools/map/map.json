@@ -3,7 +3,7 @@
     {
       "name": "discovery",
       "purpose": "Find something worth looking at",
-      "core": ["editor"],
+      "core": [],
       "domains": [
         {
           "name": "landing",
@@ -49,6 +49,7 @@
         },
         {
           "name": "guides",
+          "needs": ["editor"],
           "pages": ["guide index", "guide", "guide topic"],
           "widgets": ["guide teaser", "related guides"],
           "uses": [],
