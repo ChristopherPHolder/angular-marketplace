@@ -1647,6 +1647,7 @@
     },
     {
       "name": "warehouse",
+      "later": true,
       "purpose": "Keep goods and get them out of the door",
       "core": [],
       "domains": [
@@ -1726,6 +1727,7 @@
     },
     {
       "name": "fleet",
+      "later": true,
       "purpose": "Bring it to the customer with vehicles of your own",
       "core": [],
       "domains": [
@@ -1805,6 +1807,7 @@
     },
     {
       "name": "stores",
+      "later": true,
       "purpose": "Sell across the counter",
       "core": [],
       "domains": [
@@ -1884,6 +1887,7 @@
     },
     {
       "name": "purchasing",
+      "later": true,
       "purpose": "Buy what gets sold",
       "core": [],
       "domains": [
@@ -1967,6 +1971,7 @@
     },
     {
       "name": "product-data",
+      "later": true,
       "purpose": "Say the right thing about every product",
       "core": [],
       "domains": [
@@ -2046,6 +2051,7 @@
     },
     {
       "name": "customers",
+      "later": true,
       "purpose": "Know customers and look after them",
       "core": [],
       "domains": [
@@ -2125,6 +2131,7 @@
     },
     {
       "name": "finance",
+      "later": true,
       "purpose": "Know what is owed, paid and left",
       "core": [],
       "domains": [
@@ -2204,6 +2211,7 @@
     },
     {
       "name": "business",
+      "later": true,
       "purpose": "Buy for a company",
       "core": [],
       "domains": [
@@ -2280,6 +2288,7 @@
     },
     {
       "name": "compliance",
+      "later": true,
       "purpose": "Keep the rules, and be able to prove it",
       "core": [],
       "domains": [
@@ -2363,6 +2372,7 @@
     },
     {
       "name": "staff",
+      "later": true,
       "purpose": "Plan the work and look after the team",
       "core": [],
       "domains": [
@@ -2442,6 +2452,7 @@
     },
     {
       "name": "repairs",
+      "later": true,
       "purpose": "Fix it, grade it and sell it again",
       "core": [],
       "domains": [
@@ -2522,6 +2533,7 @@
     },
     {
       "name": "saleroom",
+      "later": true,
       "purpose": "Run auctions in a room and online",
       "core": [],
       "domains": [
@@ -4114,6 +4126,7 @@
     },
     {
       "name": "budget",
+      "later": true,
       "uses": ["company", "price"],
       "views": ["row"]
     },
@@ -4129,46 +4142,55 @@
     },
     {
       "name": "supplier",
+      "later": true,
       "uses": ["address"],
       "views": ["row"]
     },
     {
       "name": "supplier-price",
+      "later": true,
       "uses": ["supplier", "item", "price"],
       "views": ["row"]
     },
     {
       "name": "purchase-order",
+      "later": true,
       "uses": ["supplier", "price"],
       "views": ["row"]
     },
     {
       "name": "storage-place",
+      "later": true,
       "uses": [],
       "views": ["row"]
     },
     {
       "name": "stock-item",
+      "later": true,
       "uses": ["item", "storage-place"],
       "views": ["row"]
     },
     {
       "name": "stock-movement",
+      "later": true,
       "uses": ["stock-item", "user"],
       "views": ["row"]
     },
     {
       "name": "vehicle",
+      "later": true,
       "uses": [],
       "views": ["row"]
     },
     {
       "name": "route",
+      "later": true,
       "uses": ["vehicle", "user"],
       "views": ["row"]
     },
     {
       "name": "delivery-area",
+      "later": true,
       "uses": [],
       "views": ["row"]
     },
@@ -4179,6 +4201,7 @@
     },
     {
       "name": "till",
+      "later": true,
       "uses": ["store", "user"],
       "views": ["row"]
     },
@@ -4189,66 +4212,79 @@
     },
     {
       "name": "time-entry",
+      "later": true,
       "uses": ["user"],
       "views": ["row"]
     },
     {
       "name": "absence",
+      "later": true,
       "uses": ["user"],
       "views": ["row"]
     },
     {
       "name": "training",
+      "later": true,
       "uses": ["media-asset"],
       "views": ["row"]
     },
     {
       "name": "ledger-account",
+      "later": true,
       "uses": [],
       "views": ["row"]
     },
     {
       "name": "ledger-entry",
+      "later": true,
       "uses": ["ledger-account", "price"],
       "views": ["row"]
     },
     {
       "name": "bank-transaction",
+      "later": true,
       "uses": ["price"],
       "views": ["row"]
     },
     {
       "name": "requisition",
+      "later": true,
       "uses": ["user", "company", "listing", "price"],
       "views": ["row"]
     },
     {
       "name": "recall",
+      "later": true,
       "uses": ["item"],
       "views": ["row"]
     },
     {
       "name": "repair",
+      "later": true,
       "uses": ["user", "item", "price"],
       "views": ["row"]
     },
     {
       "name": "auction-sale",
+      "later": true,
       "uses": ["media-asset"],
       "views": ["row"]
     },
     {
       "name": "consignment",
+      "later": true,
       "uses": ["user", "price"],
       "views": ["row"]
     },
     {
       "name": "lot",
+      "later": true,
       "uses": ["auction-sale", "listing", "price"],
       "views": ["row", "tile"]
     },
     {
       "name": "bidder",
+      "later": true,
       "uses": ["user", "auction-sale"],
       "views": ["row"]
     },
