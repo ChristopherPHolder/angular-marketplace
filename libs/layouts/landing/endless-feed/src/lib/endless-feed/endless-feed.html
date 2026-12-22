@@ -1,0 +1,40 @@
+@if (slots()['hero']; as hero) {
+  <section class="hero"><ng-container [ngTemplateOutlet]="hero" /></section>
+}
+@if (slots()['extra']; as extra) {
+  <aside class="extra"><ng-container [ngTemplateOutlet]="extra" /></aside>
+}
+@if (slots()['main']; as main) {
+  <section class="feed"><ng-container [ngTemplateOutlet]="main" /></section>
+}
+@if (slots()['footer'] || options().backToTop) {
+  <div class="end">
+    @if (slots()['footer']; as footer) {
+      <div class="group core-around-slot">
+        <button
+          dsButton
+          class="opener"
+          type="button"
+          variant="secondary"
+          [attr.popovertarget]="aboutId"
+        >
+          {{ 'About' | text }}
+        </button>
+        <footer
+          dsPhoneSheet="bottom"
+          [id]="aboutId"
+          [closeLabel]="'Close' | text"
+        >
+          <div class="core-slot">
+            <ng-container [ngTemplateOutlet]="footer" />
+          </div>
+        </footer>
+      </div>
+    }
+    @if (isDeep() && options().backToTop) {
+      <button dsButton class="up" type="button" (click)="goUp()">
+        <ds-icon name="arrow-up" [size]="20" /> {{ 'Back to the top' | text }}
+      </button>
+    }
+  </div>
+}

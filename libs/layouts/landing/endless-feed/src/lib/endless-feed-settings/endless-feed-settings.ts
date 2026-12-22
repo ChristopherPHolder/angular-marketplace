@@ -1,22 +1,21 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { readEndlessFeedOptions } from '../endless-feed-options';
+import { FormField } from '@marketplace/design-system/form-field';
+import { Select } from '@marketplace/design-system/select';
+import { Switch } from '@marketplace/design-system/switch';
+import { DEFAULTS, readOptions } from '../endless-feed-options';
 
 /** Edits the options of this layout in the studio. */
 @Component({
   selector: 'layout-landing-endless-feed-settings',
-  imports: [TextPipe],
+  imports: [FormField, Select, Switch, TextPipe],
   templateUrl: './endless-feed-settings.html',
-  styleUrl: './endless-feed-settings.scss',
+  styles: ':host { display: grid; gap: calc(var(--space) * 4); }',
 })
 export class EndlessFeedSettings {
-  readonly options = input<Options>({});
+  readonly options = input(DEFAULTS, { transform: readOptions });
   readonly optionsChange = output<Options>();
-
-  protected readonly settings = computed(() =>
-    readEndlessFeedOptions(this.options()),
-  );
 
   protected change(changed: Options): void {
     this.optionsChange.emit({ ...this.options(), ...changed });

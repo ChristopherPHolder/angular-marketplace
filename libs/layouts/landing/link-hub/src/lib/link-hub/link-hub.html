@@ -1,0 +1,18 @@
+<div class="card">
+  @if (slots()['hero']; as hero) {
+    <section class="who"><ng-container [ngTemplateOutlet]="hero" /></section>
+  }
+  <div class="links">
+    @if (slots()['main']; as main) {
+      <section><ng-container [ngTemplateOutlet]="main" /></section>
+    }
+    @if (slots()['extra']; as extra) {
+      <section class="extra">
+        <ng-container [ngTemplateOutlet]="extra" />
+      </section>
+    }
+  </div>
+  @if (slots()['footer']; as footer) {
+    <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  }
+</div>

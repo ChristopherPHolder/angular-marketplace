@@ -5,54 +5,36 @@
 
 div {
   display: grid;
-  gap: calc(var(--space) * 4);
-  min-block-size: 100dvh;
-}
-
-.phone {
-  grid-template:
-    '. main .' 1fr
-    'search search search' 96px / calc(var(--space) * 2) 1fr calc(
-      var(--space) * 2
-    );
-}
-
-.desktop {
   grid-template:
     '. . .' 20dvh
     '. search .' 64px
     '. . .' 16dvh
     'main main main' 1fr / 1fr minmax(0, 760px) 1fr;
+  gap: calc(var(--space) * 4);
+  min-block-size: 100dvh;
 }
 
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
+@each $part in (search, main) {
+  .#{$part} {
+    grid-area: $part;
+  }
 }
 
 .main {
-  background:
-    repeating-linear-gradient(
-      transparent 0 160px,
-      var(--color-background) 160px 176px
-    ),
+  mask:
+    repeating-linear-gradient(black 0 160px, transparent 160px 176px),
     repeating-linear-gradient(
       90deg,
-      var(--color-border) 0 calc(50% - 8px),
-      var(--color-background) calc(50% - 8px) calc(50% + 8px)
+      black 0 calc(50% - 8px),
+      transparent calc(50% - 8px) calc(50% + 8px)
     );
+  mask-composite: intersect;
 }
 
-.search {
-  border-radius: 999px;
-}
-
-@keyframes breathe {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 0.8;
+@media (width < 48rem) {
+  div {
+    grid-template:
+      'main' 1fr
+      'search' 96px / 100%;
   }
 }

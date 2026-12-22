@@ -1,25 +1,20 @@
-<fieldset>
-  <legend>{{ 'Single product' | text }}</legend>
-  <label
-    >{{ 'Details on phones' | text }}
-    <select #details (change)="change({ details: details.value })">
-      <option value="open" [selected]="settings().details === 'open'">
-        {{ 'Open' | text }}
-      </option>
-      <option value="closed" [selected]="settings().details === 'closed'">
-        {{ 'Closed' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Details' | text">
+  <select
+    dsSelect
+    [value]="options().details"
+    (valueChange)="change({ details: $event })"
   >
-  <label
-    >{{ 'Side of the product on large screens' | text }}
-    <select #productSide (change)="change({ productSide: productSide.value })">
-      <option value="start" [selected]="settings().productSide === 'start'">
-        {{ 'Start' | text }}
-      </option>
-      <option value="end" [selected]="settings().productSide === 'end'">
-        {{ 'End' | text }}
-      </option>
-    </select></label
+    <option value="open">{{ 'Open' | text }}</option>
+    <option value="closed">{{ 'Closed' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-form-field [label]="'Side of the product on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().productSide"
+    (valueChange)="change({ productSide: $event })"
   >
-</fieldset>
+    <option value="start">{{ 'Start' | text }}</option>
+    <option value="end">{{ 'End' | text }}</option>
+  </select>
+</ds-form-field>

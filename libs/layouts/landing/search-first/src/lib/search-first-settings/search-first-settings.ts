@@ -1,22 +1,21 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { readSearchFirstOptions } from '../search-first-options';
+import { FormField } from '@marketplace/design-system/form-field';
+import { Select } from '@marketplace/design-system/select';
+import { Switch } from '@marketplace/design-system/switch';
+import { DEFAULTS, readOptions } from '../search-first-options';
 
 /** Edits the options of this layout in the studio. */
 @Component({
   selector: 'layout-landing-search-first-settings',
-  imports: [TextPipe],
+  imports: [FormField, Select, Switch, TextPipe],
   templateUrl: './search-first-settings.html',
-  styleUrl: './search-first-settings.scss',
+  styles: ':host { display: grid; gap: calc(var(--space) * 4); }',
 })
 export class SearchFirstSettings {
-  readonly options = input<Options>({});
+  readonly options = input(DEFAULTS, { transform: readOptions });
   readonly optionsChange = output<Options>();
-
-  protected readonly settings = computed(() =>
-    readSearchFirstOptions(this.options()),
-  );
 
   protected change(changed: Options): void {
     this.optionsChange.emit({ ...this.options(), ...changed });

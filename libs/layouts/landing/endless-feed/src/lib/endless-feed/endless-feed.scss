@@ -1,0 +1,97 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+.group {
+  display: contents;
+}
+
+footer {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+@media (width < 48rem) {
+  .extra {
+    padding: calc(var(--space) * 3) calc(var(--space) * 4);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .feed {
+    min-block-size: var(--frame-height, 100dvh);
+  }
+  .end {
+    position: sticky;
+    inset-block-end: calc(
+      var(--frame-bottom, 0px) + (var(--space) * 3) +
+        var(--frame-safe-bottom, env(safe-area-inset-bottom))
+    );
+    z-index: 2;
+    display: flex;
+    flex-direction: row-reverse;
+    gap: calc(var(--space) * 2);
+    padding-inline: calc(var(--space) * 3);
+    pointer-events: none;
+  }
+  .end > *,
+  .group > * {
+    pointer-events: auto;
+  }
+  .opener,
+  .up {
+    box-shadow: var(--shadow);
+  }
+}
+
+@media (width >= 48rem) {
+  :host {
+    display: grid;
+    grid-template:
+      '. hero .' auto 'extra feed end' 1fr / minmax(150px, 1fr)
+      minmax(0, 620px) minmax(150px, 1fr);
+    justify-content: center;
+    column-gap: calc(var(--space) * 8);
+    padding: calc(var(--space) * 6) calc(var(--space) * 8);
+  }
+  :host([data-width='wide']) {
+    grid-template-columns: minmax(150px, 220px) minmax(0, 1000px) minmax(
+        150px,
+        220px
+      );
+  }
+  .hero {
+    grid-area: hero;
+    padding-block-end: calc(var(--space) * 6);
+  }
+  .feed {
+    grid-area: feed;
+  }
+  .extra,
+  .end {
+    position: sticky;
+    inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 6));
+    align-self: start;
+    max-inline-size: 280px;
+    max-block-size: calc(var(--frame-height, 100dvh) - (var(--space) * 12));
+    overflow-y: auto;
+  }
+  .extra {
+    grid-area: extra;
+    justify-self: end;
+  }
+  .end {
+    display: grid;
+    grid-area: end;
+    justify-items: start;
+    gap: calc(var(--space) * 4);
+  }
+  .opener {
+    display: none;
+  }
+}

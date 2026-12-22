@@ -1,23 +1,17 @@
-<fieldset>
-  <legend>{{ 'Endless feed' | text }}</legend>
-  <label
-    >{{ 'Width of the feed' | text }}
-    <select #width (change)="change({ width: width.value })">
-      <option value="narrow" [selected]="settings().width === 'narrow'">
-        {{ 'Narrow' | text }}
-      </option>
-      <option value="wide" [selected]="settings().width === 'wide'">
-        {{ 'Wide' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Width of the feed on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().width"
+    (valueChange)="change({ width: $event })"
   >
-  <label class="switch"
-    ><input
-      #backToTop
-      type="checkbox"
-      [checked]="settings().backToTop"
-      (change)="change({ backToTop: backToTop.checked })"
-    />
-    {{ 'Offer a way back to the top' | text }}</label
-  >
-</fieldset>
+    <option value="narrow">{{ 'Narrow' | text }}</option>
+    <option value="wide">{{ 'Wide' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().backToTop"
+  (checkedChange)="change({ backToTop: $event })"
+>
+  {{ 'Offer a way back to the top' | text }}
+</ds-switch>

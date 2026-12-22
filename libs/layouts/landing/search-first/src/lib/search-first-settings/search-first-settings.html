@@ -1,23 +1,17 @@
-<fieldset>
-  <legend>{{ 'Search first' | text }}</legend>
-  <label
-    >{{ 'Where the search is on phones' | text }}
-    <select #searchAt (change)="change({ searchAt: searchAt.value })">
-      <option value="top" [selected]="settings().searchAt === 'top'">
-        {{ 'Top' | text }}
-      </option>
-      <option value="bottom" [selected]="settings().searchAt === 'bottom'">
-        {{ 'Bottom' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Where the search is on phones' | text">
+  <select
+    dsSelect
+    [value]="options().searchAt"
+    (valueChange)="change({ searchAt: $event })"
   >
-  <label class="switch"
-    ><input
-      #shortcut
-      type="checkbox"
-      [checked]="settings().shortcut"
-      (change)="change({ shortcut: shortcut.checked })"
-    />
-    {{ 'Press / to search on large screens' | text }}</label
-  >
-</fieldset>
+    <option value="top">{{ 'Top' | text }}</option>
+    <option value="bottom">{{ 'Bottom' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().shortcut"
+  (checkedChange)="change({ shortcut: $event })"
+>
+  {{ 'Press / to search on large screens' | text }}
+</ds-switch>

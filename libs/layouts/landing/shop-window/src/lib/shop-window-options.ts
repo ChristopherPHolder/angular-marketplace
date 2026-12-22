@@ -8,21 +8,16 @@ export interface ShopWindowOptions {
   readonly extra: (typeof EXTRAS)[number];
 }
 
-export const SHOP_WINDOW_DEFAULTS: ShopWindowOptions = {
+export const DEFAULTS: ShopWindowOptions = {
   heroHeight: 'tall',
   extra: 'below',
 };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readShopWindowOptions({
-  heroHeight,
-  extra,
-}: Options): ShopWindowOptions {
+export function readOptions({ heroHeight, extra }: Options): ShopWindowOptions {
   return {
     heroHeight:
-      HERO_HEIGHTS.find((known) => known === heroHeight) ??
-      SHOP_WINDOW_DEFAULTS.heroHeight,
-    extra:
-      EXTRAS.find((known) => known === extra) ?? SHOP_WINDOW_DEFAULTS.extra,
+      HERO_HEIGHTS.find((known) => known === heroHeight) ?? DEFAULTS.heroHeight,
+    extra: EXTRAS.find((known) => known === extra) ?? DEFAULTS.extra,
   };
 }

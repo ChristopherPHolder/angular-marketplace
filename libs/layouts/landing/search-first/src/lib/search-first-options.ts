@@ -8,21 +8,19 @@ export interface SearchFirstOptions {
   readonly shortcut: boolean;
 }
 
-export const SEARCH_FIRST_DEFAULTS: SearchFirstOptions = {
+export const DEFAULTS: SearchFirstOptions = {
   searchAt: 'bottom',
   shortcut: true,
 };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readSearchFirstOptions({
+export function readOptions({
   searchAt,
   shortcut,
 }: Options): SearchFirstOptions {
   return {
     searchAt:
-      SEARCH_ATS.find((known) => known === searchAt) ??
-      SEARCH_FIRST_DEFAULTS.searchAt,
-    shortcut:
-      typeof shortcut === 'boolean' ? shortcut : SEARCH_FIRST_DEFAULTS.shortcut,
+      SEARCH_ATS.find((known) => known === searchAt) ?? DEFAULTS.searchAt,
+    shortcut: typeof shortcut === 'boolean' ? shortcut : DEFAULTS.shortcut,
   };
 }
