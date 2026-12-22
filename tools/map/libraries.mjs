@@ -80,9 +80,9 @@ export function designsOf(area, domain, widget) {
 
 /** What the designs of a family are drawn with. */
 const FAMILY_NEEDS = {
-  stat: ['charts'],
+  stat: ['charts', 'reporting'],
   chart: ['charts'],
-  ranking: ['charts'],
+  ranking: ['charts', 'reporting'],
   match: ['charts'],
   season: ['charts'],
   scale: ['charts'],
