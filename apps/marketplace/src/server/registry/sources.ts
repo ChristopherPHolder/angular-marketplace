@@ -36,6 +36,10 @@ import { createDemoMediaSource } from '@marketplace/sources/demo/media';
 import { createDemoMapsSource } from '@marketplace/sources/demo/maps';
 import { createDemoNotificationsSource } from '@marketplace/sources/demo/notifications';
 import { createDemoAuthenticationSource } from '@marketplace/sources/demo/authentication';
+import { createDemoTaskSource } from '@marketplace/sources/demo/task';
+import { createDemoItemSource } from '@marketplace/sources/demo/item';
+import { createDemoSegmentSource } from '@marketplace/sources/demo/segment';
+import { createDemoStoreSource } from '@marketplace/sources/demo/store';
 import { createDemoArticleSource } from '@marketplace/sources/demo/article';
 import { createDemoMessageTemplateSource } from '@marketplace/sources/demo/message-template';
 import { createDemoFormSource } from '@marketplace/sources/demo/form';
@@ -169,6 +173,10 @@ export const sources: readonly PlannedSource[] = [
     kind: 'authentication',
     create: createDemoAuthenticationSource,
   },
+  { source: 'demo', kind: 'task', create: createDemoTaskSource },
+  { source: 'demo', kind: 'item', create: createDemoItemSource },
+  { source: 'demo', kind: 'segment', create: createDemoSegmentSource },
+  { source: 'demo', kind: 'store', create: createDemoStoreSource },
   { source: 'demo', kind: 'article', create: createDemoArticleSource },
   {
     source: 'demo',
