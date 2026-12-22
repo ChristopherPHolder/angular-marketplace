@@ -1,19 +1,14 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-checkout-side-sheet-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="main" shape="block" />
-        <ds-skeleton class="summary" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="'. main' 1fr '. summary' 140px / 1fr min(560px, 60%)"
+      phone="'.' 18dvh 'main' 1fr 'summary' 100px / 100%"
+    />
   `,
-  styleUrl: './side-sheet-skeleton.scss',
 })
 export class SideSheetSkeleton {}

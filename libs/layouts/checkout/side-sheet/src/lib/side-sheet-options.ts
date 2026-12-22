@@ -1,30 +1,7 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, oneOf, yesNo } from '@marketplace/core/layout/util';
 
-const SIDES = ['start', 'end'] as const;
-const BACKDROPS = ['dim', 'blur', 'plain'] as const;
-
-export interface SideSheetOptions {
-  readonly side: (typeof SIDES)[number];
-  readonly backdrop: (typeof BACKDROPS)[number];
-  readonly tall: boolean;
-}
-
-export const DEFAULTS: SideSheetOptions = {
-  side: 'end',
-  backdrop: 'blur',
-  tall: false,
-};
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({
-  side,
-  backdrop,
-  tall,
-}: Options): SideSheetOptions {
-  return {
-    side: SIDES.find((known) => known === side) ?? DEFAULTS.side,
-    backdrop:
-      BACKDROPS.find((known) => known === backdrop) ?? DEFAULTS.backdrop,
-    tall: typeof tall === 'boolean' ? tall : DEFAULTS.tall,
-  };
-}
+export const SIDE_SHEET_OPTIONS = defineOptions({
+  side: oneOf(['start', 'end'], 'Side of the sheet on large screens', 'end'),
+  backdrop: oneOf(['dim', 'blur', 'plain'], 'What is behind it', 'blur'),
+  tall: yesNo(false, 'Start with the full height on phones'),
+});
