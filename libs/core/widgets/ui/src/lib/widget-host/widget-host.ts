@@ -27,7 +27,8 @@ interface Placed {
 /**
  * Draws one widget by name, at once, so it has to be loaded before. Draws
  * nothing when the widget is missing, switched off or breaks. A widget for one
- * kind of screen is always there, and hidden with CSS on the other one.
+ * kind of screen is always there, and hidden with CSS on the other one. One with
+ * nothing to show puts `hidden` on itself, and the page closes the gap.
  */
 @Component({
   selector: 'core-widget-host',
@@ -92,10 +93,11 @@ export class WidgetHost {
     const placed = this.placed();
     if (!placed) return [];
     const { component, placement, context } = placed;
-    const { widget: name, design, options } = placement;
+    const { widget: name, design, label } = placement;
+    const options = { ...(label && SPOKEN_FOR), ...placement.options };
     const injector = Injector.create({
       parent: this.injector,
-      providers: [provideWidget({ design, options: options ?? {}, context })],
+      providers: [provideWidget({ design, options, context })],
     });
     return [{ name, component, injector }];
   });
@@ -118,6 +120,12 @@ export class WidgetHost {
     });
   }
 }
+
+/**
+ * A widget with a label has a tab or a title around it, which must not lead to
+ * nothing. Others may hide while they have nothing to show.
+ */
+const SPOKEN_FOR = { whenEmpty: 'say' };
 
 /** Pages often make a new context with the same values, which isn't a change. */
 function isSameWidget(a: Placed | undefined, b: Placed | undefined): boolean {

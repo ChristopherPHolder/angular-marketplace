@@ -54,6 +54,12 @@ describe(WidgetHost, () => {
     expect(screen.getByTestId('page').className).toBe('core-only-phone');
   });
 
+  it('lets a widget say that it has nothing to show where a label announces it', async () => {
+    mountHost({ widget: 'listing/details/documents', label: 'Papers' });
+
+    await expect.poll(readPage).toBe('No papers');
+  });
+
   it('reports a widget that breaks and shows nothing instead', async () => {
     const { reported } = mountHost({ widget: 'listing/details/broken' });
 
@@ -102,6 +108,7 @@ describe(WidgetHost, () => {
     TestBed.inject(WidgetRegistryFake).setWidgets({
       'listing/details/gallery': Gallery,
       'listing/details/broken': Broken,
+      'listing/details/documents': Documents,
     });
     const context = signal<PageContext>({ listingId: 'demo:1' });
     const { nativeElement } = TestBed.createComponent(WidgetHost, {
@@ -151,4 +158,12 @@ class Broken {
   constructor() {
     throw new Error('No pictures');
   }
+}
+
+@Component({
+  selector: 'core-documents',
+  template: `{{ options['whenEmpty'] === 'say' ? 'No papers' : '' }}`,
+})
+class Documents {
+  protected readonly options = injectWidget().options;
 }
