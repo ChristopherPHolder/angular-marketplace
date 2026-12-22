@@ -288,7 +288,7 @@ function withImports(code, file, context, from = {}, declared = [], own) {
       ).test(bare)) ||
     // A method of the same name is no call.
     new RegExp(
-      `(?<![\\w$])(?<!(?<!\\.\\.)\\.)(?<!\\b(?:protected|private|async|override) )${name}(?:<[^;()]*>)?(?:\\(|\\.required)`,
+      `(?<![\\w$])(?<!(?<!\\.\\.)\\.)(?<!\\b(?:protected|private|async|override) )${name}(?:<(?:\\{[^{}()]*\\}|[^;(){}])*>)?(?:\\(|\\.required)`,
     ).test(bare);
 
   for (const name of names) {
