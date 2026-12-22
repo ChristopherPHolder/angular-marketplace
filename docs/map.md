@@ -21,7 +21,7 @@ flowchart TB
     platform["<b>Running the platform</b><br/>developers<br/>platform"]
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ company ~~~ platform
   end
-  entities["<b>Entities</b><br/>listing, order, user, seller and 50 more"]
+  entities["<b>Entities</b><br/>listing, order, user, seller and 51 more"]
   core["<b>Core</b><br/>configuration, widgets, notifications and 33 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
@@ -52,7 +52,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |        114 |
 | [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      55 |        85 |         84 |
 | [`product`](#product)                                       | For everyone         |      25 |      31 |      90 |       216 |        425 |
-| [`content`](#content)                                       | Running the company  |      14 |      35 |       7 |        98 |        313 |
+| [`content`](#content)                                       | Running the company  |      14 |      35 |       7 |        99 |        313 |
 | [`marketing`](#marketing)                                   | Running the company  |      14 |      40 |      11 |       107 |        356 |
 | [`company-site`](#company-site)                             | For everyone         |      14 |      35 |      10 |       101 |        314 |
 | [`developers`](#developers)                                 | Running the platform |      12 |      27 |       6 |        81 |        249 |
@@ -65,31 +65,31 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        72 |        164 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        90 |        264 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        40 |        103 |
-| [Entities](connections.md#entities)                         |                      |      54 |         |         |       268 |        213 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       115 |            |
+| [Entities](connections.md#entities)                         |                      |      55 |         |         |       273 |        217 |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       116 |            |
 | [Core](core.md)                                             |                      |      36 |         |         |       118 |        110 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
-| Design system                                               |                      |         |         |         |        85 |        255 |
+| Design system                                               |                      |         |         |         |        86 |        258 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |         5 |            |
-| **Total**                                                   |                      | **473** | **613** | **436** | **3,035** |  **7,074** |
+| **Total**                                                   |                      | **474** | **613** | **436** | **3,043** |  **7,081** |
 
-These libraries import each other 33,631 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 33,759 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
 | `feature`     |       613 | A page, opened by a route                                  |
 | `widget`      |       436 | A self-contained piece that a layout can place on any page |
-| `ui`          |       586 | Presentational components                                  |
-| `data-access` |       408 | State and API calls                                        |
-| `testing`     |       401 | Fakes and sample data for the tests of other libraries     |
+| `ui`          |       588 | Presentational components                                  |
+| `data-access` |       409 | State and API calls                                        |
+| `testing`     |       402 | Fakes and sample data for the tests of other libraries     |
 | `shell`       |       301 | A domain's routes                                          |
-| `util`        |       112 | Types and plain functions                                  |
+| `util`        |       114 | Types and plain functions                                  |
 | `server`      |         4 | The server's own parts, and what an area does there        |
-| `source`      |       115 | Fulfils one contract for one outside system, on the server |
-| `contract`    |        59 | What the app needs from a source, as an interface          |
+| `source`      |       116 | Fulfils one contract for one outside system, on the server |
+| `contract`    |        60 | What the app needs from a source, as an interface          |
 
 ## Inside a domain
 

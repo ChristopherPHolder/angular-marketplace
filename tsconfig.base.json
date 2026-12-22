@@ -518,6 +518,9 @@
       "@marketplace/design-system/dialog": [
         "./libs/design-system/dialog/src/index.ts"
       ],
+      "@marketplace/design-system/diff-view": [
+        "./libs/design-system/diff-view/src/index.ts"
+      ],
       "@marketplace/design-system/divider": [
         "./libs/design-system/divider/src/index.ts"
       ],
@@ -965,6 +968,21 @@
       "@marketplace/entities/address/ui": [
         "./libs/entities/address/ui/src/index.ts"
       ],
+      "@marketplace/entities/article/contract": [
+        "./libs/entities/article/contract/src/index.ts"
+      ],
+      "@marketplace/entities/article/data-access": [
+        "./libs/entities/article/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/article/model": [
+        "./libs/entities/article/model/src/index.ts"
+      ],
+      "@marketplace/entities/article/testing": [
+        "./libs/entities/article/testing/src/index.ts"
+      ],
+      "@marketplace/entities/article/ui": [
+        "./libs/entities/article/ui/src/index.ts"
+      ],
       "@marketplace/entities/bid/contract": [
         "./libs/entities/bid/contract/src/index.ts"
       ],
@@ -1096,6 +1114,34 @@
       "@marketplace/entities/conversation/ui": [
         "./libs/entities/conversation/ui/src/index.ts"
       ],
+      "@marketplace/entities/form-answer/contract": [
+        "./libs/entities/form-answer/contract/src/index.ts"
+      ],
+      "@marketplace/entities/form-answer/data-access": [
+        "./libs/entities/form-answer/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/form-answer/model": [
+        "./libs/entities/form-answer/model/src/index.ts"
+      ],
+      "@marketplace/entities/form-answer/testing": [
+        "./libs/entities/form-answer/testing/src/index.ts"
+      ],
+      "@marketplace/entities/form-answer/ui": [
+        "./libs/entities/form-answer/ui/src/index.ts"
+      ],
+      "@marketplace/entities/form/contract": [
+        "./libs/entities/form/contract/src/index.ts"
+      ],
+      "@marketplace/entities/form/data-access": [
+        "./libs/entities/form/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/form/model": [
+        "./libs/entities/form/model/src/index.ts"
+      ],
+      "@marketplace/entities/form/testing": [
+        "./libs/entities/form/testing/src/index.ts"
+      ],
+      "@marketplace/entities/form/ui": ["./libs/entities/form/ui/src/index.ts"],
       "@marketplace/entities/guide/contract": [
         "./libs/entities/guide/contract/src/index.ts"
       ],
@@ -1170,6 +1216,21 @@
       ],
       "@marketplace/entities/media-asset/ui": [
         "./libs/entities/media-asset/ui/src/index.ts"
+      ],
+      "@marketplace/entities/message-template/contract": [
+        "./libs/entities/message-template/contract/src/index.ts"
+      ],
+      "@marketplace/entities/message-template/data-access": [
+        "./libs/entities/message-template/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/message-template/model": [
+        "./libs/entities/message-template/model/src/index.ts"
+      ],
+      "@marketplace/entities/message-template/testing": [
+        "./libs/entities/message-template/testing/src/index.ts"
+      ],
+      "@marketplace/entities/message-template/ui": [
+        "./libs/entities/message-template/ui/src/index.ts"
       ],
       "@marketplace/entities/metric/contract": [
         "./libs/entities/metric/contract/src/index.ts"
@@ -2935,6 +2996,9 @@
       "@marketplace/sources/demo/address": [
         "./libs/sources/demo/address/src/index.ts"
       ],
+      "@marketplace/sources/demo/article": [
+        "./libs/sources/demo/article/src/index.ts"
+      ],
       "@marketplace/sources/demo/authentication": [
         "./libs/sources/demo/authentication/src/index.ts"
       ],
@@ -2966,6 +3030,12 @@
       "@marketplace/sources/demo/conversation": [
         "./libs/sources/demo/conversation/src/index.ts"
       ],
+      "@marketplace/sources/demo/form-answer": [
+        "./libs/sources/demo/form-answer/src/index.ts"
+      ],
+      "@marketplace/sources/demo/form": [
+        "./libs/sources/demo/form/src/index.ts"
+      ],
       "@marketplace/sources/demo/guide": [
         "./libs/sources/demo/guide/src/index.ts"
       ],
@@ -2989,6 +3059,9 @@
       ],
       "@marketplace/sources/demo/media": [
         "./libs/sources/demo/media/src/index.ts"
+      ],
+      "@marketplace/sources/demo/message-template": [
+        "./libs/sources/demo/message-template/src/index.ts"
       ],
       "@marketplace/sources/demo/metric": [
         "./libs/sources/demo/metric/src/index.ts"

@@ -106,6 +106,7 @@ flowchart LR
   source-connection --> market
   item --> category
   shift --> store
+  form-answer --> form
   marketing-campaign --> segment
   workflow-run --> workflow
   course-progress --> course
@@ -161,6 +162,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `article`            | content, marketing, company-site, developers                                                                                                             |
 | `message-template`   | content, marketing                                                                                                                                       |
 | `form`               | content                                                                                                                                                  |
+| `form-answer`        |                                                                                                                                                          |
 | `marketing-campaign` | marketing                                                                                                                                                |
 | `partner`            | marketing, company-site                                                                                                                                  |
 | `job`                | company-site                                                                                                                                             |
@@ -177,7 +179,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 3,035 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 3,043 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
