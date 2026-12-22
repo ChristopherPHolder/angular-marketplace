@@ -121,6 +121,9 @@ footer {
   header {
     padding-inline-start: calc(var(--space) * 10);
   }
+  main {
+    --frame-edge: calc(var(--space) * 10);
+  }
   .opener {
     inset: 12px calc(var(--space) * 8) auto auto;
   }

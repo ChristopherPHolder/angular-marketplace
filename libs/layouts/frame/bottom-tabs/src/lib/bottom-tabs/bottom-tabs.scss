@@ -124,6 +124,7 @@ footer {
   main {
     flex: 1;
     min-inline-size: 0;
+    --frame-edge: calc(var(--space) * 8);
   }
   aside {
     position: sticky;

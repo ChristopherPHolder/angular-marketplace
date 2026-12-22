@@ -53,6 +53,14 @@ header {
   inline-size: 100%;
   max-inline-size: var(--measure);
   margin-inline: auto;
+  --frame-edge: max(
+    0px,
+    calc((var(--space) * 4) - max(0px, ((100vw - var(--measure)) / 2)))
+  );
+}
+
+:host([data-width='full']) .body {
+  --frame-edge: calc(var(--space) * 4);
 }
 
 main {

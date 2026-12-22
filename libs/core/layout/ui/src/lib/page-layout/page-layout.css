@@ -37,3 +37,13 @@ core-page-layout {
     display: none !important;
   }
 }
+
+/*
+ * Templates bring their own space. Without one the parts are simply below each
+ * other, and a frame says with `--frame-edge` how much room lines them up with
+ * its header.
+ */
+core-page-layout:has(> core-layout-outlet > .part) {
+  padding: calc(var(--space, 4px) * 6)
+    var(--frame-edge, calc(var(--space, 4px) * 4)) calc(var(--space, 4px) * 8);
+}
