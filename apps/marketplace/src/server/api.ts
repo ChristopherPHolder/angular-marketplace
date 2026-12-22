@@ -31,12 +31,32 @@ declare module 'fastify' {
 export interface ApiOptions {
   readonly markets: readonly MarketDefinition[];
   readonly sourcesFor: SourcesFor;
+  /** Who a demo can be tried as. Nobody, where real people sign in. */
+  readonly demoPeople?: readonly DemoPerson[];
 }
+
+export interface DemoPerson {
+  readonly name: string;
+  readonly email: string;
+  readonly password: string;
+  readonly role: string;
+}
+
+/** Whatever else a source knows about them stays here. */
+const demoPerson = {
+  type: 'object',
+  properties: Object.fromEntries(
+    ['name', 'email', 'password', 'role'].map((name) => [
+      name,
+      { type: 'string' },
+    ]),
+  ),
+} as const;
 
 /** The backend for this one frontend: everything under `/api`. */
 export const api: FastifyPluginAsync<ApiOptions> = async (
   app,
-  { markets, sourcesFor },
+  { markets, sourcesFor, demoPeople = [] },
 ) => {
   const open = new Map(
     markets.map((one) => [
@@ -95,6 +115,14 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
     async (_request, reply) => {
       reply.header('Cache-Control', 'public, max-age=60');
       return summaries;
+    },
+  );
+  app.get(
+    '/demo-people',
+    { schema: { response: { 200: { type: 'array', items: demoPerson } } } },
+    async (_request, reply) => {
+      reply.header('Cache-Control', 'public, max-age=60');
+      return demoPeople;
     },
   );
   await app.register(marketRoutes, {
