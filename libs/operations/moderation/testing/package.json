@@ -5,6 +5,7 @@
     "@angular/core": "^22.3.0",
     "@marketplace/core/activity/testing": "0.0.1",
     "@marketplace/core/api/testing": "0.0.1",
+    "@marketplace/core/catalog/testing": "0.0.1",
     "@marketplace/core/configuration/testing": "0.0.1",
     "@marketplace/core/layout/testing": "0.0.1",
     "@marketplace/core/session/testing": "0.0.1",

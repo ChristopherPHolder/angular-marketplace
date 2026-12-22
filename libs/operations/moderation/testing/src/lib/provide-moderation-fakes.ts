@@ -9,6 +9,7 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
+import { provideFieldRegistryFake } from '@marketplace/core/catalog/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
@@ -69,6 +70,7 @@ export function provideModerationFakes({
     provideTrackerFake(),
     provideWidgetRegistryFake(),
     provideNoLayouts(),
+    provideFieldRegistryFake(),
     provideApiClientFake(),
     provideRecordHistoriesFake(),
     provideListingRepositoryFake(),

@@ -1,0 +1,51 @@
+@if (entries().length) {
+  <ul>
+    @for (one of entries(); track one.id) {
+      <li>
+        <div class="about">
+          <p>
+            <a
+              dsLink
+              [coreMarketLink]="'listing/details/listing-details/' + one.id"
+              >{{ one.listing | listingTitle }}</a
+            >
+            <span class="whose">{{
+              one.isSameSeller
+                ? ('Of the same seller' | text)
+                : one.listing.sellerName
+            }}</span>
+          </p>
+          <ds-badge [tone]="one.isSameSeller ? 'neutral' : 'danger'">{{
+            (one.hasSamePicture
+              ? 'Same picture: {share}'
+              : 'Same words: {share}'
+            ) | text: { share: one.share }
+          }}</ds-badge>
+        </div>
+        @if (one.mine && one.theirs) {
+          <button
+            dsButton
+            type="button"
+            variant="secondary"
+            size="small"
+            [attr.aria-expanded]="compared() === one.id"
+            (click)="compare(one.id)"
+          >
+            {{ 'Compare the pictures' | text }}
+          </button>
+          @if (compared() === one.id) {
+            <operations-picture-comparison
+              [mine]="one.mine"
+              [theirs]="one.theirs"
+              [theirsLabel]="one.listing.sellerName"
+            />
+          }
+        }
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="none">
+    {{ 'Nothing here looks like it.' | text }}
+  </p>
+}
