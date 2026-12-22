@@ -29,7 +29,11 @@ const reached = ({ value, target = 0, goodWhen }: Metric) =>
       });
       base.resources[0].isEmpty = '!parts().length';
       return {
-        base: { ...base, inputs: [] },
+        base: {
+          ...base,
+          inputs: [],
+          mount: { ...base.mount, providers: ['provideApiClientFake()'] },
+        },
         rowDoc: 'One of the numbers a seller has a goal for.',
         members: `  protected readonly parts = computed((): readonly ${at.name}Part[] => {
     const metrics = this.metrics.hasValue() ? (this.metrics.value()?.items ?? []) : [];

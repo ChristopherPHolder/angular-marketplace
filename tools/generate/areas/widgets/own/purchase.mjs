@@ -160,7 +160,7 @@ strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space:
       `  it('says when somebody else was quicker', async () => {
     mountBuyBox({ seed: { listings: [{ ...listing, status: 'sold' }] } });
 
-    expect((await screen.findByRole('status')).textContent).toContain('Somebody was quicker');
+    expect(await screen.findByText('Somebody was quicker, this one is gone')).toBeInstanceOf(HTMLElement);
     expect(screen.queryByRole('button', { name: 'Put it in the bag' })).toBeNull();
   });`,
       `  it('leaves auctions to the box for bids', async () => {
@@ -295,14 +295,14 @@ ${TOTAL}`,
       `  it('adds up what is in it', async () => {
     mountBagSummary({ design: 'panel' });
 
-    expect(await screen.findByText('€1,060.00')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('€1,060')).toBeInstanceOf(HTMLElement);
   });`,
       `  it('adds up again when somebody takes something out', async () => {
     mountBagSummary({ design: 'panel' });
 
     await userEvent.click(await screen.findByRole('button', { name: 'Take Road bike out' }));
 
-    expect(await screen.findByText('€160.00')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('€160')).toBeInstanceOf(HTMLElement);
     expect(TestBed.inject(BagStore).lines()).toEqual([{ listingId: 'demo:2', quantity: 2 }]);
   });`,
       `  it('slides in when somebody opens it', async () => {
@@ -479,14 +479,14 @@ li:first-child { color: var(--color-success); }
     mountBidBox({ design: 'simple', seed: { listings: [listing], bids: [] } });
 
     expect((await screen.findByLabelText('Your bid') as HTMLInputElement).value).toBe('210');
-    expect(screen.getByText('At least €210.00')).toBeInstanceOf(HTMLElement);
+    expect(screen.getByText('At least €210')).toBeInstanceOf(HTMLElement);
   });`,
       `  it('hands in the bid of whoever is signed in', async () => {
     mountBidBox({ design: 'simple', seed: { listings: [listing], bids: [] } });
 
     await userEvent.click(await screen.findByRole('button', { name: 'Place your bid' }));
 
-    expect(await screen.findByText('Your bid of €210.00 is in')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('Your bid of €210 is in')).toBeInstanceOf(HTMLElement);
     expect(TestBed.inject(BidRepositoryFake).getBids()).toMatchObject([
       { listingId: 'demo:1', bidderId: 'demo:9', amount: { amount: 210 } },
     ]);
@@ -501,9 +501,9 @@ li:first-child { color: var(--color-success); }
       `  it('has the next bids ready where it has to be quick', async () => {
     mountBidBox({ design: 'live', seed: { listings: [listing], bids: [] } });
 
-    await userEvent.click(await screen.findByRole('button', { name: '€230.00' }));
+    await userEvent.click(await screen.findByRole('button', { name: '€230' }));
 
-    expect(await screen.findByText('Your bid of €230.00 is in')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('Your bid of €230 is in')).toBeInstanceOf(HTMLElement);
   });`,
       `  it('says nothing about others while bids are secret', async () => {
     mountBidBox({ design: 'sealed' });
@@ -516,7 +516,7 @@ li:first-child { color: var(--color-success); }
       seed: { listings: [{ ...listing, endsAt: '2020-01-01T00:00:00Z' }], bids: [] },
     });
 
-    expect(await screen.findByText('This auction is over. It ended at €200.00')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('This auction is over. It ended at €200')).toBeInstanceOf(HTMLElement);
   });`,
     ],
   };
@@ -619,13 +619,13 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
     mountOrderSummary();
     const total = await screen.findByText('Total');
 
-    expect(total.nextElementSibling?.textContent).toBe('€90.00');
+    expect(total.nextElementSibling?.textContent.trim()).toBe('€90');
     expect(screen.getByText('12 Harbour Street')).toBeInstanceOf(HTMLElement);
   });`,
       `  it('says so when delivery is free', async () => {
     mountOrderSummary();
 
-    expect((await screen.findByText('Delivery')).nextElementSibling?.textContent).toBe('Free');
+    expect((await screen.findByText('Delivery')).nextElementSibling?.textContent.trim()).toBe('Free');
   });`,
     ],
   };

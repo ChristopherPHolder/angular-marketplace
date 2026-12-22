@@ -14,21 +14,25 @@ import {
 } from './own/purchase.mjs';
 
 /** Offers whose price comes from the listing the page is about. */
-const PRICED = (rowDoc, offers) => (at) => ({
-  base: {
-    ...about(at, 'listing', {
-      with: "price: { amount: 900, currency: 'EUR' }",
-    }),
-    inputs: [],
-  },
-  rowDoc,
-  members: `  protected readonly plans = computed((): readonly ${at.name}Plan[] => {
+const PRICED = (rowDoc, offers) => (at) => {
+  const base = about(at, 'listing', {
+    with: "price: { amount: 900, currency: 'EUR' }",
+  });
+  return {
+    base: {
+      ...base,
+      inputs: [],
+      mount: { ...base.mount, providers: ['provideApiClientFake()'] },
+    },
+    rowDoc,
+    members: `  protected readonly plans = computed((): readonly ${at.name}Plan[] => {
     const amount = this.listing.hasValue() ? (this.listing.value()?.price.amount ?? 0) : 0;
     return [
       ${offers.join(',\n      ')},
     ];
   });`,
-});
+  };
+};
 
 export const PURCHASE = {
   'bag/buy-box': buyBox,
@@ -62,7 +66,7 @@ export const PURCHASE = {
     kept: {
       call: 'this.store.savedForLater()',
       arrange: `const kept = TestBed.inject(BagStore);
-    ['demo:4', 'demo:3', 'demo:2', 'demo:1'].forEach((id) => kept.moveToLater(id));`,
+    ['demo:1', 'demo:2', 'demo:3', 'demo:4'].forEach((id) => kept.moveToLater(id));`,
     },
   }),
 

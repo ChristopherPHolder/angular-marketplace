@@ -608,7 +608,7 @@ function reportStat(at, say) {
         `  it('says how much it changed', async () => {
     mount${at.name}();
 
-    expect(await screen.findByText(/100/)).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText(/100\\s?%/)).toBeInstanceOf(HTMLElement);
   });`,
       ],
     },
