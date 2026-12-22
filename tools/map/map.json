@@ -3037,7 +3037,7 @@
             "screen size preview": ["beside each other", "one at a time"]
           },
           "uses": ["markets", "widget-library"],
-          "needs": ["configuration", "layout", "widgets"],
+          "needs": ["configuration", "layout", "widgets", "localization"],
           "shows": ["markets", "widget-library"],
           "entities": ["market"]
         },
