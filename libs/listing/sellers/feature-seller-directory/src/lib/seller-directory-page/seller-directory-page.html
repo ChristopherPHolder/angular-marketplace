@@ -1,0 +1,47 @@
+<core-page-layout page="listing/sellers/seller-directory">
+  <ng-template coreSlot="main">
+    <header class="intro">
+      <h1>{{ 'Seller directory' | text }}</h1>
+      <p>{{ 'Everyone who sells here, with the best rated first.' | text }}</p>
+    </header>
+    <listing-seller-directory-page-toolbar
+      [query]="q()"
+      [sort]="sort()"
+      [total]="shown()?.total"
+      (queryChange)="show({ q: $event })"
+      (sortChange)="show({ sort: $event })"
+    />
+    <listing-seller-directory-page-filter-bar
+      [filters]="filters()"
+      (filtersChange)="show($event)"
+    />
+    @if (list.hasValue()) {
+      @if (shown()?.items; as items) {
+        @if (items.length) {
+          <listing-seller-directory-page-cards [items]="items" />
+          <ds-pagination
+            [pageCount]="pageCount()"
+            [page]="p()"
+            (pageChange)="show({ p: $event })"
+            [label]="'Pages' | text"
+            [previousLabel]="'Previous page' | text"
+            [nextLabel]="'Next page' | text"
+            [pageLabel]="'Page' | text"
+          />
+        } @else {
+          <listing-seller-directory-page-empty
+            [isNarrowed]="isNarrowed()"
+            (cleared)="clear()"
+          />
+        }
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this list"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <listing-seller-directory-page-skeleton />
+    }
+  </ng-template>
+</core-page-layout>

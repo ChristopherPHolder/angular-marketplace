@@ -8,3 +8,4 @@ export * from './lib/claim-row/claim-row';
 export * from './lib/claim-skeleton/claim-skeleton';
 export * from './lib/claim-summary/claim-summary';
 export * from './lib/claim-tile/claim-tile';
+export * from './lib/claim-title-pipe';

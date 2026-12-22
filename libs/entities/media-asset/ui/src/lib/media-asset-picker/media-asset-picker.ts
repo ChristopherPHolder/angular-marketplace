@@ -14,13 +14,12 @@ import {
 } from '@marketplace/entities/media-asset/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { MediaAssetLabel } from '../media-asset-label/media-asset-label';
 
 /** Chooses one of several files by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-media-asset-picker',
-  imports: [Combobox, MediaAssetLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './media-asset-picker.html',
   styleUrl: './media-asset-picker.scss',
 })
@@ -44,8 +43,5 @@ export class MediaAssetPicker implements FormValueControl<string> {
       label: mediaAssetTitle(mediaAsset),
       hint: mediaAsset.folder,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.mediaAssets().find(({ id }) => id === this.value()),
   );
 }

@@ -77,7 +77,17 @@ describe(FiltersOnTopSkeleton, () => {
     <ng-template #footer><p>the footer</p></ng-template>
     <layout-results-filters-on-top
       [options]="options()"
-      [slots]="full() ? { summary, filters, main, map, footer } : { main }"
+      [slots]="
+        full()
+          ? {
+              summary: { content: summary },
+              filters: { content: filters },
+              main: { content: main },
+              map: { content: map },
+              footer: { content: footer },
+            }
+          : { main: { content: main } }
+      "
     />
   `,
 })

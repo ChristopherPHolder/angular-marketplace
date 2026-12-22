@@ -2,11 +2,11 @@
   <div class="top">
     @if (slots()['summary']; as summary) {
       <section class="summary">
-        <ng-container [ngTemplateOutlet]="summary" />
+        <ng-container [ngTemplateOutlet]="summary.content" />
       </section>
     }
     @if (slots()['filters']; as filters) {
-      <div class="core-around-slot">
+      <div [coreOnly]="filters.only">
         <button
           dsButton
           class="opener"
@@ -23,24 +23,22 @@
           [closeLabel]="'Show results' | text"
           [attr.aria-label]="'Filters' | text"
         >
-          <div class="core-slot">
-            <ng-container [ngTemplateOutlet]="filters" />
-          </div>
+          <ng-container [ngTemplateOutlet]="filters.content" />
         </section>
       </div>
     }
   </div>
   <div class="scroll">
     @if (slots()['main']; as main) {
-      <section><ng-container [ngTemplateOutlet]="main" /></section>
+      <section><ng-container [ngTemplateOutlet]="main.content" /></section>
     }
     @if (slots()['footer']; as footer) {
-      <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+      <footer><ng-container [ngTemplateOutlet]="footer.content" /></footer>
     }
   </div>
 </div>
 @if (slots()['map']; as map) {
-  <div class="around core-around-slot">
+  <div class="around" [coreOnly]="map.only">
     <div
       class="handle"
       coreSwipeArea="vertical"
@@ -70,8 +68,8 @@
         <ds-icon name="chevron-up" [size]="20" />
       </button>
     </div>
-    <section class="map core-slot" [attr.aria-label]="'Map' | text">
-      <ng-container [ngTemplateOutlet]="map" />
+    <section class="map" [attr.aria-label]="'Map' | text">
+      <ng-container [ngTemplateOutlet]="map.content" />
     </section>
   </div>
 }

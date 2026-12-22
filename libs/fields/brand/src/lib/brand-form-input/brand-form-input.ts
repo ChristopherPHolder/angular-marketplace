@@ -1,7 +1,8 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Input } from '@marketplace/design-system/input';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { Brand, readBrand } from '../brand';
 
 /** Brand in the sell form. */
@@ -36,7 +37,7 @@ export class BrandFormInput {
   });
   readonly valueChange = output<Brand | undefined>();
 
-  protected readonly listId = `field-brand-${nextId++}`;
+  protected readonly listId = inject(UniqueIds).next('field-brand');
   protected readonly read = readBrand;
   protected readonly name = signal('');
 
@@ -48,5 +49,3 @@ export class BrandFormInput {
     if (known && known !== this.name()) this.valueChange.emit({ name: known });
   }
 }
-
-let nextId = 0;

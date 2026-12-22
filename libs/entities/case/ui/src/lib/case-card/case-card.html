@@ -3,13 +3,13 @@
     <span class="mark icon"><ds-icon name="help" [size]="24" /></span>
     <div class="names">
       @if (link(); as path) {
-        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+        <a dsCardLink [coreMarketLink]="path">{{ case() | caseTitle }}</a>
       } @else {
-        <span>{{ title() }}</span>
+        <span>{{ case() | caseTitle }}</span>
       }
       <span class="subtitle">{{ case().openedByName }}</span>
     </div>
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-case-label [case]="case()" />
   </div>
   <entity-case-highlight [case]="case()" />
   <p class="text">{{ case().text }}</p>

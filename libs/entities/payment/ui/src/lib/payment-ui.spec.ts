@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { PaymentCard } from './payment-card/payment-card';
 import { PaymentHeader } from './payment-header/payment-header';
 import { PaymentHoverCard } from './payment-hover-card/payment-hover-card';
+import { PaymentLabel } from './payment-label/payment-label';
 import { PaymentPicker } from './payment-picker/payment-picker';
 import { PaymentRow } from './payment-row/payment-row';
 import { PaymentSkeleton } from './payment-skeleton/payment-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a payment', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(PaymentLabel);
+
+    expect(await screen.findByText('In progress')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

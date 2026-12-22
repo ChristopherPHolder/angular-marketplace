@@ -7,7 +7,9 @@ import {
   model,
   signal,
   viewChild,
+  inject,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { Corner, Crop, largestCrop, moveCrop, resizeCrop } from './crop';
 
 /** For an arrow key, and with Shift. Shares of the picture. */
@@ -27,8 +29,6 @@ interface Pull {
   readonly x: number;
   readonly y: number;
 }
-
-let nextId = 0;
 
 /**
  * Chooses the part of a picture to keep, by dragging or with the arrow keys.
@@ -55,7 +55,7 @@ export class ImageCropper {
   readonly moveLabel = input.required<string>();
   readonly resizeLabel = input.required<string>();
 
-  protected readonly placeId = `ds-image-cropper-${nextId++}`;
+  protected readonly placeId = inject(UniqueIds).next('ds-image-cropper');
   protected readonly corners: readonly Corner[] = [
     { right: false, bottom: false },
     { right: true, bottom: false },

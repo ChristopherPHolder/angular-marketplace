@@ -8,10 +8,8 @@
     @if (listing().sponsored) {
       <ds-badge size="small">{{ 'Sponsored' | text }}</ds-badge>
     }
-    @if (status(); as state) {
-      <ds-badge size="small" variant="solid" [tone]="state.tone">{{
-        state.label | text
-      }}</ds-badge>
+    @if (listing().status !== 'live') {
+      <entity-listing-label [listing]="listing()" />
     }
   </span>
 }

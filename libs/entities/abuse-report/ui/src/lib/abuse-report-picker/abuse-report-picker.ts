@@ -14,13 +14,12 @@ import {
 } from '@marketplace/entities/abuse-report/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { AbuseReportLabel } from '../abuse-report-label/abuse-report-label';
 
 /** Chooses one of several reports by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-abuse-report-picker',
-  imports: [AbuseReportLabel, Combobox, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './abuse-report-picker.html',
   styleUrl: './abuse-report-picker.scss',
 })
@@ -44,8 +43,5 @@ export class AbuseReportPicker implements FormValueControl<string> {
       label: abuseReportTitle(abuseReport),
       hint: abuseReport.reportedByName,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.abuseReports().find(({ id }) => id === this.value()),
   );
 }

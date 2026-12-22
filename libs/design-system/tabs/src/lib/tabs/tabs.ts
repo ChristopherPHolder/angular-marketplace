@@ -8,11 +8,13 @@ import {
   model,
   viewChildren,
 } from '@angular/core';
+import { TabKeys } from '../tab-keys/tab-keys';
 import { TAB_SELECTION, Tab, TabSelection } from '../tab/tab';
 
 /** Content in the same place, one piece at a time. */
 @Component({
   selector: 'ds-tabs',
+  imports: [TabKeys],
   templateUrl: './tabs.html',
   styleUrl: './tabs.scss',
   providers: [{ provide: TAB_SELECTION, useExisting: Tabs }],
@@ -43,20 +45,5 @@ export class Tabs implements TabSelection {
     const button = this.buttons()[this.tabs().indexOf(tab)].nativeElement;
     button.focus();
     button.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
-  }
-
-  protected onKey(event: KeyboardEvent, tab: Tab): void {
-    const enabled = this.tabs().filter((other) => !other.disabled());
-    const position = enabled.indexOf(tab);
-    const targets: Record<string, number> = {
-      ArrowRight: (position + 1) % enabled.length,
-      ArrowLeft: position - 1,
-      Home: 0,
-      End: -1,
-    };
-    const target = enabled.at(targets[event.key]);
-    if (!(event.key in targets) || !target) return;
-    event.preventDefault();
-    this.select(target);
   }
 }

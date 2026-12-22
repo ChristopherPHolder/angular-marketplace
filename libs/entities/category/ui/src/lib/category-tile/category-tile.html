@@ -5,9 +5,9 @@
 />
 <div class="caption">
   @if (link(); as path) {
-    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+    <a dsCardLink [coreMarketLink]="path">{{ category() | categoryTitle }}</a>
   } @else {
-    <span>{{ title() }}</span>
+    <span>{{ category() | categoryTitle }}</span>
   }
   <span class="main">{{ category().listings | number }}</span>
 </div>

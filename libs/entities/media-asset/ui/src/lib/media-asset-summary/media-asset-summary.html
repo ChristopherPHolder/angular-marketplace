@@ -1,11 +1,7 @@
 <dl>
   <div>
     <dt>{{ 'Status' | text }}</dt>
-    <dd>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
-    </dd>
+    <dd><entity-media-asset-label [mediaAsset]="mediaAsset()" /></dd>
   </div>
   <div>
     <dt>{{ 'File name' | text }}</dt>

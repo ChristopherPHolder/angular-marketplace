@@ -8,3 +8,4 @@ export * from './lib/user-row/user-row';
 export * from './lib/user-skeleton/user-skeleton';
 export * from './lib/user-summary/user-summary';
 export * from './lib/user-tile/user-tile';
+export * from './lib/user-title-pipe';

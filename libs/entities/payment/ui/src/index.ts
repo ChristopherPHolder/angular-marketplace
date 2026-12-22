@@ -8,3 +8,4 @@ export * from './lib/payment-row/payment-row';
 export * from './lib/payment-skeleton/payment-skeleton';
 export * from './lib/payment-summary/payment-summary';
 export * from './lib/payment-tile/payment-tile';
+export * from './lib/payment-title-pipe';

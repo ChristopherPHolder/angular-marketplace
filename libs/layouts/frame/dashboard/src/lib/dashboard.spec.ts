@@ -74,7 +74,17 @@ describe(DashboardSkeleton, () => {
     <ng-template #footer><p>the footer</p></ng-template>
     <layout-frame-dashboard
       [options]="options()"
-      [slots]="full() ? { header, navigation, main, aside, footer } : { main }"
+      [slots]="
+        full()
+          ? {
+              header: { content: header },
+              navigation: { content: navigation },
+              main: { content: main },
+              aside: { content: aside },
+              footer: { content: footer },
+            }
+          : { main: { content: main } }
+      "
     />
   `,
 })

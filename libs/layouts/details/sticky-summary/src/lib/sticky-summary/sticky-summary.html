@@ -1,10 +1,10 @@
 <div class="columns">
   <div class="travel">
     @if (slots()['summary'] || slots()['actions']) {
-      <div class="card">
+      <div class="card" [coreOnly]="[slots()['summary'], slots()['actions']]">
         @if (slots()['summary']; as summary) {
           <section class="summary">
-            <ng-container [ngTemplateOutlet]="summary" />
+            <ng-container [ngTemplateOutlet]="summary.content" />
           </section>
         }
         @if (slots()['actions']; as actions) {
@@ -13,28 +13,30 @@
             role="group"
             [attr.aria-label]="'Actions' | text"
           >
-            <ng-container [ngTemplateOutlet]="actions" />
+            <ng-container [ngTemplateOutlet]="actions.content" />
           </div>
         }
       </div>
     }
     @if (slots()['side']; as side) {
-      <aside><ng-container [ngTemplateOutlet]="side" /></aside>
+      <aside><ng-container [ngTemplateOutlet]="side.content" /></aside>
     }
   </div>
   <div class="long">
     @if (slots()['media']; as media) {
       <section class="media">
-        <ng-container [ngTemplateOutlet]="media" />
+        <ng-container [ngTemplateOutlet]="media.content" />
       </section>
     }
     @if (slots()['main']; as main) {
-      <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+      <section class="main">
+        <ng-container [ngTemplateOutlet]="main.content" />
+      </section>
     }
   </div>
 </div>
 @if (slots()['related']; as related) {
   <section class="related">
-    <ng-container [ngTemplateOutlet]="related" />
+    <ng-container [ngTemplateOutlet]="related.content" />
   </section>
 }

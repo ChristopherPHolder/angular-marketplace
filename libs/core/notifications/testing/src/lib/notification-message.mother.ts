@@ -1,4 +1,5 @@
 import { NotificationMessage } from '@marketplace/core/notifications/util';
+import { randomId } from '@marketplace/toolkit/ids';
 
 /** Messages the way our backend sends them. Every one has its own id. */
 export const notificationMessageMother = {
@@ -25,8 +26,6 @@ export const notificationMessageMother = {
     build({ topic: 'market.announcement', text }),
 };
 
-let lastId = 0;
-
 function build(message: Omit<NotificationMessage, 'id'>): NotificationMessage {
-  return { id: `message-${++lastId}`, ...message };
+  return { id: `message-${randomId()}`, ...message };
 }

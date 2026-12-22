@@ -1,23 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  PAYOUT_STATUSES,
-  Payout,
-  payoutOption,
-} from '@marketplace/entities/payout/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { Payout } from '@marketplace/entities/payout/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { PayoutHighlight } from '../payout-highlight/payout-highlight';
 import { PayoutLabel } from '../payout-label/payout-label';
-
-let nextId = 0;
+import { PayoutTitlePipe } from '../payout-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -25,7 +15,7 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-payout-hover-card',
-  imports: [Badge, PayoutHighlight, PayoutLabel, TextPipe],
+  imports: [Icon, MarketLink, PayoutHighlight, PayoutLabel, PayoutTitlePipe],
   templateUrl: './payout-hover-card.html',
   styleUrl: './payout-hover-card.scss',
   host: {
@@ -41,10 +31,9 @@ export class PayoutHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    payoutOption(PAYOUT_STATUSES, this.payout().status),
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-payout-hover-card',
   );
-  protected readonly panelId = `entity-payout-hover-card-${nextId++}`;
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

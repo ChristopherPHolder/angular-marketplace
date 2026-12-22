@@ -97,6 +97,8 @@ describe(PageLayout, () => {
       .toBe('Comet [Gallery (desktop): demo:1] [What it costs: demo:1 price]');
     expect(namesOf('main')).toEqual(['', 'core-only-desktop', '']);
     expect(namesOf('side')).toEqual(['core-only-phone', 'core-only-phone']);
+    expect(screen.getByTestId('main').dataset['only']).toBeUndefined();
+    expect(screen.getByTestId('side').dataset['only']).toBe('phone');
   });
 
   it('is the same page on every device, from the server to a resized window', async () => {
@@ -241,8 +243,8 @@ class ListingPage {}
   template: `
     @for (name of ['main', 'side']; track name) {
       @if (slots()[name]; as slot) {
-        <div [attr.data-testid]="name">
-          <ng-container [ngTemplateOutlet]="slot" />
+        <div [attr.data-testid]="name" [attr.data-only]="slot.only">
+          <ng-container [ngTemplateOutlet]="slot.content" />
         </div>
       }
     }
@@ -257,7 +259,7 @@ class TwoColumns {
   selector: 'core-frame',
   imports: [NgTemplateOutlet],
   template: `Frame:
-    <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />`,
+    <ng-container [ngTemplateOutlet]="slots()['main']?.content" />`,
 })
 class Frame {
   readonly slots = input.required<LayoutSlots>();

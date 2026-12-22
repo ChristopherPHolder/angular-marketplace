@@ -1,0 +1,41 @@
+@if (people().length) {
+  <section aria-labelledby="demo-people">
+    <h2 id="demo-people">{{ 'Look around as somebody' | text }}</h2>
+    <p>
+      {{
+        'Visitors see most of a market. These three see the rest, in every market.'
+          | text
+      }}
+    </p>
+    <ul>
+      @for (person of people(); track person.email) {
+        <li>
+          <strong>{{ person.name }}</strong>
+          <span>{{ person.purpose | text }}</span>
+          <button
+            dsButton
+            variant="secondary"
+            type="button"
+            [attr.aria-label]="
+              'Sign in as {name}' | text: { name: person.name }
+            "
+            [disabled]="user()?.name === person.name"
+            [loading]="signingIn() === person.email"
+            (click)="signIn(person)"
+          >
+            {{
+              user()?.name === person.name
+                ? ('Signed in' | text)
+                : ('Sign in' | text)
+            }}
+          </button>
+        </li>
+      }
+    </ul>
+    @if (hasFailed()) {
+      <p class="problem" role="alert">
+        {{ "We couldn't reach our server. Try again." | text }}
+      </p>
+    }
+  </section>
+}

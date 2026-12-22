@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { MediaAssetCard } from './media-asset-card/media-asset-card';
 import { MediaAssetHeader } from './media-asset-header/media-asset-header';
 import { MediaAssetHoverCard } from './media-asset-hover-card/media-asset-hover-card';
+import { MediaAssetLabel } from './media-asset-label/media-asset-label';
 import { MediaAssetPicker } from './media-asset-picker/media-asset-picker';
 import { MediaAssetRow } from './media-asset-row/media-asset-row';
 import { MediaAssetSkeleton } from './media-asset-skeleton/media-asset-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a file', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(MediaAssetLabel);
+
+    expect(await screen.findByText('Processing')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

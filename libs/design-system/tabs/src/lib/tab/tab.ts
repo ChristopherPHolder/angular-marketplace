@@ -11,6 +11,7 @@ import {
   input,
   linkedSignal,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 /** What a tab needs to know about the tabs it is one of. */
 export interface TabSelection {
@@ -18,8 +19,6 @@ export interface TabSelection {
 }
 
 export const TAB_SELECTION = new InjectionToken<TabSelection>('TAB_SELECTION');
-
-let created = 0;
 
 /**
  * One tab and what it shows. Put the content in an `<ng-template>` to create it
@@ -53,7 +52,7 @@ export class Tab {
   readonly badge = input<string | number>();
   readonly disabled = input(false, { transform: booleanAttribute });
 
-  readonly id = `ds-tab-${created++}`;
+  readonly id = inject(UniqueIds).next('ds-tab');
   readonly panelId = `${this.id}-panel`;
 
   protected readonly lazy = contentChild(TemplateRef, { descendants: false });

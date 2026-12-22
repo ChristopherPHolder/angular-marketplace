@@ -1,9 +1,9 @@
 <span class="mark icon"><ds-icon name="star" [size]="24" /></span>
 <div class="names">
   @if (link(); as path) {
-    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+    <a dsCardLink [coreMarketLink]="path">{{ review() | reviewTitle }}</a>
   } @else {
-    <span>{{ title() }}</span>
+    <span>{{ review() | reviewTitle }}</span>
   }
   <span class="subtitle">{{ review().authorName }}</span>
 </div>
@@ -28,6 +28,6 @@
   </div>
 </dl>
 <div class="end">
-  <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+  <entity-review-label [review]="review()" />
 </div>
 <ng-content select="[slot=actions]" />

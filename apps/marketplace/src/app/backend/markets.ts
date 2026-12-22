@@ -12,11 +12,23 @@ export interface MarketSummary {
   readonly theme: Readonly<Record<string, string>>;
 }
 
+/** Somebody to try the demo as. */
+export interface DemoPerson {
+  readonly name: string;
+  readonly email: string;
+  readonly password: string;
+  readonly role: string;
+}
+
 @Service()
 export class Markets {
   private readonly api = inject(ApiClient);
 
   list(): Promise<readonly MarketSummary[]> {
     return this.api.get('markets');
+  }
+
+  demoPeople(): Promise<readonly DemoPerson[]> {
+    return this.api.get('demo-people');
   }
 }

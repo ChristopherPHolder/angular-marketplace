@@ -1,14 +1,14 @@
 <ds-avatar
   class="mark"
-  [name]="title()"
+  [name]="seller() | sellerTitle"
   [image]="seller().logo?.src ?? ''"
   size="large"
   shape="square"
 />
 @if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  <a dsCardLink [coreMarketLink]="path">{{ seller() | sellerTitle }}</a>
 } @else {
-  <span>{{ title() }}</span>
+  <span>{{ seller() | sellerTitle }}</span>
 }
 <span class="main"
   ><ds-rating

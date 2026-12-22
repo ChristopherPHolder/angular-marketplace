@@ -3,13 +3,15 @@
     <span class="mark icon"><ds-icon name="flag" [size]="24" /></span>
     <div class="names">
       @if (link(); as path) {
-        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+        <a dsCardLink [coreMarketLink]="path">{{
+          abuseReport() | abuseReportTitle
+        }}</a>
       } @else {
-        <span>{{ title() }}</span>
+        <span>{{ abuseReport() | abuseReportTitle }}</span>
       }
       <span class="subtitle">{{ abuseReport().reportedByName }}</span>
     </div>
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-abuse-report-label [abuseReport]="abuseReport()" />
   </div>
   <entity-abuse-report-highlight [abuseReport]="abuseReport()" />
   <p class="text">{{ abuseReport().description }}</p>

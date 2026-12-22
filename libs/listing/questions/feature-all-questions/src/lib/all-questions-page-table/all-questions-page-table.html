@@ -1,0 +1,36 @@
+<ds-table-container [label]="'All questions' | text">
+  <table dsTable stacked [sort]="tableSort()" (sortChange)="sortBy($event)">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Question' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="askedAt">{{ 'Asked' | text }}</th>
+        <th dsSortHeader="helpful" data-numeric>
+          {{ 'Found helpful' | text }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (question of items(); track question.id) {
+        <tr>
+          <th scope="row">
+            <listing-all-questions-page-item [question]="question" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <ds-badge [tone]="statusOf(question).tone">{{
+              statusOf(question).label | text
+            }}</ds-badge>
+          </td>
+          <td [attr.data-label]="'Asked' | text">
+            <time [attr.datetime]="question.askedAt">{{
+              question.askedAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Found helpful' | text" data-numeric>
+            {{ question.helpful | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

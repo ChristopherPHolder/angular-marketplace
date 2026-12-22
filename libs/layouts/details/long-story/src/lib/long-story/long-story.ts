@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { DEFAULTS, readOptions } from '../long-story-options';
@@ -11,7 +11,7 @@ import { DEFAULTS, readOptions } from '../long-story-options';
  */
 @Component({
   selector: 'layout-details-long-story',
-  imports: [Button, NgTemplateOutlet, TextPipe],
+  imports: [Button, NgTemplateOutlet, Only, TextPipe],
   templateUrl: './long-story.html',
   styleUrl: './long-story.scss',
   host: { '[attr.data-measure]': 'options().measure' },

@@ -1,16 +1,14 @@
 <header>
   <ds-avatar
     class="mark"
-    [name]="title()"
+    [name]="user() | userTitle"
     [image]="user().picture?.src ?? ''"
     size="huge"
   />
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
+      <h1>{{ user() | userTitle }}</h1>
+      <entity-user-label [user]="user()" />
     </div>
     @let aboutValue = user().about;
     @if (aboutValue !== undefined) {

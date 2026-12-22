@@ -1,0 +1,52 @@
+@if (flow().problem(); as problem) {
+  <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+}
+@if (hasSteps()) {
+  <ds-progress
+    [label]="'Progress' | text"
+    [value]="flow().step() + 1"
+    [max]="flow().steps.length + 1"
+    [valueText]="
+      'Step {step} of {count}'
+        | text: { step: flow().step() + 1, count: flow().steps.length + 1 }
+    "
+  />
+}
+@if (flow().current(); as step) {
+  @if (hasSteps()) {
+    <h2>{{ step.name | text }}</h2>
+  }
+  <core-schema-form
+    [schema]="step.schema"
+    [value]="flow().answers()"
+    [submitLabel]="hasSteps() ? 'Continue' : submitLabel()"
+    [busy]="flow().isBusy()"
+    (submitted)="submit($event)"
+  />
+  @if (flow().step() > 0) {
+    <button
+      type="button"
+      dsButton
+      variant="ghost"
+      (click)="flow().goTo(flow().step() - 1)"
+    >
+      {{ 'Back' | text }}
+    </button>
+  }
+} @else {
+  <h2>{{ 'Is everything right?' | text }}</h2>
+  <core-form-review
+    [steps]="flow().steps"
+    [answers]="flow().answers()"
+    (changed)="flow().goTo($event)"
+  />
+  <button
+    type="button"
+    dsButton
+    size="large"
+    [loading]="flow().isBusy()"
+    (click)="sent.emit()"
+  >
+    {{ submitLabel() | text }}
+  </button>
+}

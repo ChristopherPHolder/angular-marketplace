@@ -1,13 +1,13 @@
 @if (slots()['toolbar'] || slots()['navigation']) {
-  <div class="top">
+  <div class="top" [coreOnly]="[slots()['toolbar'], slots()['navigation']]">
     @if (slots()['toolbar']; as toolbar) {
       <section class="toolbar">
-        <ng-container [ngTemplateOutlet]="toolbar" />
+        <ng-container [ngTemplateOutlet]="toolbar.content" />
       </section>
     }
     @if (slots()['navigation']; as navigation) {
       <nav [attr.aria-label]="'Workspace' | text">
-        <ng-container [ngTemplateOutlet]="navigation" />
+        <ng-container [ngTemplateOutlet]="navigation.content" />
       </nav>
     }
   </div>
@@ -20,7 +20,7 @@
       tabindex="0"
       [attr.aria-label]="'Board' | text"
     >
-      <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
+      <ng-container [ngTemplateOutlet]="slots()['main']?.content" />
     </section>
     @if (options().arrows) {
       <div class="arrows">
@@ -48,7 +48,7 @@
     }
   </div>
   @if (slots()['detail']; as detail) {
-    <aside class="core-around-slot" [attr.aria-label]="'Details' | text">
+    <aside [coreOnly]="detail.only" [attr.aria-label]="'Details' | text">
       <button
         type="button"
         class="grip"
@@ -60,8 +60,8 @@
       >
         {{ 'Details' | text }} <ds-icon name="chevron-up" [size]="20" />
       </button>
-      <div class="detail core-slot" [attr.inert]="detailOpen() ? null : ''">
-        <ng-container [ngTemplateOutlet]="detail" />
+      <div class="detail" [attr.inert]="detailOpen() ? null : ''">
+        <ng-container [ngTemplateOutlet]="detail.content" />
       </div>
     </aside>
   }

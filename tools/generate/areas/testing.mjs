@@ -1,0 +1,131 @@
+/** `<area>/<domain>/testing`: everything a test of the domain's pages and widgets needs around it. */
+import { pascal } from '../names.mjs';
+import { library, plain, spec } from './code.mjs';
+import { domainOf } from './domain.mjs';
+import { kitMotherParts } from './kits.mjs';
+import { allEntities, many, nameMany } from './stores.mjs';
+
+/** Somebody who may do everything here. Pages for anyone are tested as anyone. */
+const signIn = ({ access, areaName, name }) =>
+  access === 'anyone'
+    ? ''
+    : `provideSignedInUser({ id: 'demo:1', name: 'Ada Buyer', permissions: [${access === 'permission' ? `'${areaName}.${name}.view', '${areaName}.${name}.manage'` : ''}] }),`;
+
+/** What a page asks for around its own content. */
+const aroundPages = ({ pages }) =>
+  pages.length
+    ? `provideTrackerFake(),
+    provideWidgetRegistryFake(),
+    {
+      // Nobody arranged these pages, so they show only their own content.
+      provide: LayoutRegistry,
+      useValue: { find: () => undefined, load: () => Promise.reject(new Error('No layouts here')) } satisfies LayoutRegistry,
+    },`
+    : '';
+
+export function testingFiles(at) {
+  const domain = domainOf(at.domain);
+  const { typeName, storeName } = domain;
+  const entities = allEntities(domain);
+  const own = domain.entities;
+  const [first] = domain.main ? [domain.main] : own;
+  const provide = `provide${typeName}Fakes`;
+  const parts = [];
+  if (entities.length) {
+    parts.push(
+      plain(
+        `provide-${domain.name}-fakes`,
+        `/** What there is. A few believable ones of each, unless a test says otherwise. */
+export interface ${typeName}Seed {
+  ${own.map((entity) => `readonly ${many(entity)}?: readonly ${entity.typeName}[];`).join('\n  ')}
+}
+
+/**
+ * A market with a backend that lives in memory:
+ * \`providers: [${provide}(${first ? `{ ${many(first)}: [] }` : ''})]\`. Ask the fakes for more, such as
+ * \`TestBed.inject(${entities[0].typeName}RepositoryFake).refuse(500)\`.
+ */
+export function ${provide}(${own.length ? `seed: ${typeName}Seed = {}` : ''}): EnvironmentProviders {
+  return makeEnvironmentProviders([
+    provideMarket({ market: 'wheels', name: 'Wheels' }),
+    ${signIn(domain)}
+    ${aroundPages(domain)}
+    ${entities.map((entity) => `provide${entity.typeName}RepositoryFake(),`).join('\n    ')}
+    provideEnvironmentInitializer(() => {
+      ${own.map((entity) => `inject(${entity.typeName}RepositoryFake).set${pascal(entity.plural)}(seed.${many(entity)} ?? ${entity.propertyName}Mother.list(5));`).join('\n      ')}
+    }),
+  ]);
+}
+`,
+      ),
+    );
+    parts.push(
+      spec(
+        `provide-${domain.name}-fakes`,
+        `describe(${provide}, () => {
+  ${
+    domain.main && !['discovery/saved', 'purchase/bag', 'discovery/compare'].includes(domain.path)
+      ? `it('starts with a few ${nameMany(domain.main)}', async () => {
+    TestBed.configureTestingModule({ providers: [${provide}()] });
+
+    const page = TestBed.runInInjectionContext(() => TestBed.inject(${storeName}).list());
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
+  `
+      : ''
+  }it('knows only what the test told it', () => {
+    TestBed.configureTestingModule({
+      providers: [${provide}({ ${many(first)}: [${first.propertyName}Mother.build({ id: 'demo:9' })] })],
+    });
+
+    expect(TestBed.inject(${first.typeName}RepositoryFake).get${pascal(first.plural)}()).toMatchObject([{ id: 'demo:9' }]);
+  });
+
+  it('can be told to fail', async () => {
+    TestBed.configureTestingModule({ providers: [${provide}()] });
+    TestBed.inject(${first.typeName}RepositoryFake).refuse(503);
+
+    await expect(TestBed.inject(${first.typeName}Repository).get('demo:1')).rejects.toMatchObject({ status: 503 });
+  });
+});
+`,
+      ),
+    );
+  } else {
+    parts.push(
+      plain(
+        `provide-${domain.name}-fakes`,
+        `/** A market to test in: \`providers: [${provide}({ language: 'de' })]\`. */
+export function ${provide}(market: ConfigurationLayer = {}): EnvironmentProviders {
+  return makeEnvironmentProviders([
+    provideMarket({ market: 'wheels', name: 'Wheels', ...market }),
+    ${signIn(domain)}
+    ${aroundPages(domain)}
+  ]);
+}
+`,
+      ),
+      spec(
+        `provide-${domain.name}-fakes`,
+        `describe(${provide}, () => {
+  it('is a market of its own', () => {
+    TestBed.configureTestingModule({ providers: [${provide}()] });
+
+    expect(TestBed.inject(MarketStore).configuration()).toMatchObject({ market: 'wheels', name: 'Wheels' });
+  });
+
+  it('can speak another language', () => {
+    TestBed.configureTestingModule({ providers: [${provide}({ language: 'de' })] });
+
+    expect(TestBed.inject(MarketStore).configuration().language).toBe('de');
+  });
+});
+`,
+      ),
+    );
+  }
+  if (domain.areaName === 'kits') parts.push(...kitMotherParts(domain));
+  return library({ plan: at.plan, path: at.path, prefix: at.prefix, parts, testing: ['core/configuration/util', ...entities.map(({ name }) => `entities/${name}/data-access`)] });
+}

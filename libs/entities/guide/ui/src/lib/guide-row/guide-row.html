@@ -1,9 +1,9 @@
 <ds-image class="mark" ratio="1" alt="" [src]="guide().cover?.src" />
 <div class="names">
   @if (link(); as path) {
-    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+    <a dsCardLink [coreMarketLink]="path">{{ guide() | guideTitle }}</a>
   } @else {
-    <span>{{ title() }}</span>
+    <span>{{ guide() | guideTitle }}</span>
   }
   <span class="subtitle">{{ guide().topic }}</span>
 </div>
@@ -31,6 +31,6 @@
   </div>
 </dl>
 <div class="end">
-  <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+  <entity-guide-label [guide]="guide()" />
 </div>
 <ng-content select="[slot=actions]" />

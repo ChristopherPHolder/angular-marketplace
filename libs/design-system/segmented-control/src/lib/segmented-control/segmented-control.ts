@@ -8,9 +8,8 @@ import {
   model,
   output,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import type { FormValueControl } from '@angular/forms/signals';
-
-let nextId = 0;
 
 /**
  * Switches between two to five short options, such as list and map.
@@ -45,7 +44,7 @@ export class SegmentedControl implements FormValueControl<string> {
   /** @internal The browser moves between radios that share a name. */
   readonly groupName = computed(() => this.name() || this.id);
 
-  private readonly id = `ds-segmented-control-${nextId++}`;
+  private readonly id = inject(UniqueIds).next('ds-segmented-control');
   private readonly element =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 

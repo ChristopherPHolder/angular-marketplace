@@ -12,7 +12,8 @@
     "@marketplace/design-system/icon": "0.0.1",
     "@marketplace/design-system/rating": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
-    "@marketplace/entities/case/model": "0.0.1"
+    "@marketplace/entities/case/model": "0.0.1",
+    "@marketplace/toolkit/ids": "0.0.1"
   },
   "sideEffects": false,
   "private": true

@@ -1,8 +1,7 @@
-import { Component, input, model } from '@angular/core';
+import { Component, input, model, inject } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { Modal } from '@marketplace/design-system/dialog';
 import { Icon } from '@marketplace/design-system/icon';
-
-let nextId = 0;
 
 /** A panel that slides in from a side, over the page. The slot `actions` stays at its bottom. */
 @Component({
@@ -19,5 +18,5 @@ export class Drawer {
   /** Any CSS size. It never gets wider than the screen. */
   readonly width = input('26rem');
 
-  protected readonly headingId = `ds-drawer-${nextId++}`;
+  protected readonly headingId = inject(UniqueIds).next('ds-drawer');
 }

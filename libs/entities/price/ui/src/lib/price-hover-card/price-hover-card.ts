@@ -1,11 +1,10 @@
 import { Component, DestroyRef, inject, input, signal } from '@angular/core';
 
 import { Price } from '@marketplace/entities/price/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 import { PriceHighlight } from '../price-highlight/price-highlight';
 import { PriceLabel } from '../price-label/price-label';
-
-let nextId = 0;
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -27,7 +26,9 @@ const DELAY = 250;
 export class PriceHoverCard {
   readonly price = input.required<Price>();
 
-  protected readonly panelId = `entity-price-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-price-hover-card',
+  );
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

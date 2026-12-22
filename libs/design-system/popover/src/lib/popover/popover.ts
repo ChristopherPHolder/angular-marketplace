@@ -8,9 +8,8 @@ import {
   model,
   viewChild,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { placePanel } from '../place-panel';
-
-let nextId = 0;
 
 /**
  * Shows a little more next to a button, without covering the page.
@@ -49,7 +48,7 @@ export class Popover {
   readonly alignment = input<'start' | 'center' | 'end'>('start');
 
   /** @internal */
-  readonly panelId = `ds-popover-${nextId++}`;
+  readonly panelId = inject(UniqueIds).next('ds-popover');
 
   private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
   private readonly element =

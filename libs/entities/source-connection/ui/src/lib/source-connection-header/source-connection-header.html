@@ -2,10 +2,8 @@
   <span class="mark icon"><ds-icon name="link" [size]="24" /></span>
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
+      <h1>{{ sourceConnection() | sourceConnectionTitle }}</h1>
+      <entity-source-connection-label [sourceConnection]="sourceConnection()" />
     </div>
 
     <entity-source-connection-highlight

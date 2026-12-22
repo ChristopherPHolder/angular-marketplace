@@ -6,22 +6,21 @@ import {
   ADDRESS_USE_OPTIONS,
   Address,
   addressOption,
-  addressTitle,
 } from '@marketplace/entities/address/model';
 
 import { AddressHighlight } from '../address-highlight/address-highlight';
+import { AddressTitlePipe } from '../address-title-pipe';
 
 /** The top of a page about one address. The slot `actions` is for buttons. */
 @Component({
   selector: 'entity-address-header',
-  imports: [AddressHighlight, Badge, Icon, TextPipe],
+  imports: [AddressHighlight, AddressTitlePipe, Badge, Icon, TextPipe],
   templateUrl: './address-header.html',
   styleUrl: './address-header.scss',
 })
 export class AddressHeader {
   readonly address = input.required<Address>();
 
-  protected readonly title = computed(() => addressTitle(this.address()));
   protected readonly useOption = computed(() =>
     addressOption(ADDRESS_USE_OPTIONS, this.address().use),
   );

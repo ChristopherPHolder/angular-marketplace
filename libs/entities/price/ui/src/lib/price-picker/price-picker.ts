@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Price, priceTitle } from '@marketplace/entities/price/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { PriceLabel } from '../price-label/price-label';
 
 /** Chooses one of several prices by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-price-picker',
-  imports: [Combobox, PriceLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './price-picker.html',
   styleUrl: './price-picker.scss',
 })
@@ -40,8 +39,5 @@ export class PricePicker implements FormValueControl<string> {
       value: price.id,
       label: priceTitle(price),
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.prices().find(({ id }) => id === this.value()),
   );
 }

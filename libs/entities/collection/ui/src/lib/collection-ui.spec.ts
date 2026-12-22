@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { CollectionCard } from './collection-card/collection-card';
 import { CollectionHeader } from './collection-header/collection-header';
 import { CollectionHoverCard } from './collection-hover-card/collection-hover-card';
+import { CollectionLabel } from './collection-label/collection-label';
 import { CollectionPicker } from './collection-picker/collection-picker';
 import { CollectionRow } from './collection-row/collection-row';
 import { CollectionSkeleton } from './collection-skeleton/collection-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a collection', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(CollectionLabel);
+
+    expect(await screen.findByText('Draft')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

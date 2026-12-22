@@ -17,6 +17,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import {
   SLIDE_POSITIONS,
   SlidePositions,
@@ -25,8 +26,6 @@ import {
 
 /** With more pages than this, dots become too small to aim at and turn into a count. */
 const MOST_DOTS = 8;
-
-let created = 0;
 
 /**
  * Slides next to each other, moved by the browser's own scrolling.
@@ -86,7 +85,7 @@ export class Swiper implements SlidePositions {
   private readonly viewport =
     viewChild.required<ElementRef<HTMLElement>>('viewport');
 
-  protected readonly id = `ds-swiper-${created++}`;
+  protected readonly id = inject(UniqueIds).next('ds-swiper');
   protected readonly hovered = signal(false);
   protected readonly focused = signal(false);
   protected readonly stopped = signal(false);

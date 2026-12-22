@@ -2,10 +2,8 @@
   <span class="mark icon"><ds-icon name="gift" [size]="24" /></span>
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
+      <h1>{{ promotion() | promotionTitle }}</h1>
+      <entity-promotion-label [promotion]="promotion()" />
     </div>
     @let termsValue = promotion().terms;
     @if (termsValue !== undefined) {

@@ -1,14 +1,14 @@
 <ds-avatar
   class="mark"
-  [name]="title()"
+  [name]="user() | userTitle"
   [image]="user().picture?.src ?? ''"
   size="medium"
 />
 <div class="names">
   @if (link(); as path) {
-    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+    <a dsCardLink [coreMarketLink]="path">{{ user() | userTitle }}</a>
   } @else {
-    <span>{{ title() }}</span>
+    <span>{{ user() | userTitle }}</span>
   }
   @let cityValue = user().city;
   @if (cityValue !== undefined) {
@@ -38,6 +38,6 @@
   </div>
 </dl>
 <div class="end">
-  <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+  <entity-user-label [user]="user()" />
 </div>
 <ng-content select="[slot=actions]" />

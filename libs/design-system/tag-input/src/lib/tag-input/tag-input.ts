@@ -7,12 +7,12 @@ import {
   model,
   output,
   viewChild,
+  inject,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import type { FormValueControl } from '@angular/forms/signals';
 
 const SEPARATORS = /[,;\n\t]/;
-
-let created = 0;
 
 /** A list of short words someone types: Enter or a comma adds one, Backspace takes it back. */
 @Component({
@@ -38,7 +38,7 @@ export class TagInput implements FormValueControl<readonly string[]> {
   private readonly field =
     viewChild.required<ElementRef<HTMLInputElement>>('field');
 
-  protected readonly listId = `ds-tag-input-${created++}`;
+  protected readonly listId = inject(UniqueIds).next('ds-tag-input');
   protected readonly full = computed(
     () => this.value().length >= (this.maxLength() ?? Infinity),
   );

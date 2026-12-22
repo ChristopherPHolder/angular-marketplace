@@ -1,3 +1,4 @@
+export * from './lib/choice-pipe';
 export * from './lib/date-pipe';
 export * from './lib/money-pipe';
 export * from './lib/number-pipe';

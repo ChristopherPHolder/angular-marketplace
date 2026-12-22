@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Bid, bidTitle } from '@marketplace/entities/bid/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { BidLabel } from '../bid-label/bid-label';
 
 /** Chooses one of several bids by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-bid-picker',
-  imports: [BidLabel, Combobox, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './bid-picker.html',
   styleUrl: './bid-picker.scss',
 })
@@ -41,8 +40,5 @@ export class BidPicker implements FormValueControl<string> {
       label: bidTitle(bid),
       hint: bid.bidderName,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.bids().find(({ id }) => id === this.value()),
   );
 }

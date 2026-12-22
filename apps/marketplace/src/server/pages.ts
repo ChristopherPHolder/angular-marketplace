@@ -55,8 +55,17 @@ export function servePages(
     }
     // Angular writes to Node's own response, so Fastify has to let go of it.
     reply.hijack();
-    const isDrawn = await draw(request.raw, response);
-    if (!isDrawn) response.writeHead(404).end();
+    try {
+      const isDrawn = await draw(request.raw, response);
+      if (!isDrawn) response.writeHead(404).end();
+    } catch (error) {
+      // Nobody else ends this response anymore.
+      request.log.error(error, `page ${request.url}`);
+      if (!response.headersSent) {
+        response.writeHead(500, { 'Cache-Control': 'no-store' });
+      }
+      response.end();
+    }
     return reply;
   });
 }

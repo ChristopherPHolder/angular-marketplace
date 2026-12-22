@@ -8,13 +8,15 @@
   <div slot="header" class="head">
     <div class="names">
       @if (link(); as path) {
-        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+        <a dsCardLink [coreMarketLink]="path">{{
+          mediaAsset() | mediaAssetTitle
+        }}</a>
       } @else {
-        <span>{{ title() }}</span>
+        <span>{{ mediaAsset() | mediaAssetTitle }}</span>
       }
       <span class="subtitle">{{ mediaAsset().folder }}</span>
     </div>
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-media-asset-label [mediaAsset]="mediaAsset()" />
   </div>
   <entity-media-asset-highlight [mediaAsset]="mediaAsset()" />
   @let altValue = mediaAsset().alt;

@@ -3,11 +3,18 @@
   [attr.tabindex]="link() ? null : 0"
   [attr.aria-describedby]="isOpen() ? panelId : null"
 >
-  <entity-question-label [question]="question()" [link]="link()" />
+  <span class="name">
+    <ds-icon name="help" [size]="16" />
+    @if (link(); as path) {
+      <a [coreMarketLink]="path">{{ question() | questionTitle }}</a>
+    } @else {
+      <span>{{ question() | questionTitle }}</span>
+    }
+  </span>
 </span>
 @if (isOpen()) {
   <div class="panel" role="tooltip" [id]="panelId">
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-question-label [question]="question()" />
     <entity-question-highlight [question]="question()" />
   </div>
 }

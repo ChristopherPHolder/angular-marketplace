@@ -3,11 +3,18 @@
   [attr.tabindex]="link() ? null : 0"
   [attr.aria-describedby]="isOpen() ? panelId : null"
 >
-  <entity-claim-label [claim]="claim()" [link]="link()" />
+  <span class="name">
+    <ds-icon name="shield" [size]="16" />
+    @if (link(); as path) {
+      <a [coreMarketLink]="path">{{ claim() | claimTitle }}</a>
+    } @else {
+      <span>{{ claim() | claimTitle }}</span>
+    }
+  </span>
 </span>
 @if (isOpen()) {
   <div class="panel" role="tooltip" [id]="panelId">
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-claim-label [claim]="claim()" />
     <entity-claim-highlight [claim]="claim()" />
     <p>{{ claim().description }}</p>
   </div>

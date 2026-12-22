@@ -1,6 +1,7 @@
 import {
   Component,
   computed,
+  inject,
   input,
   linkedSignal,
   output,
@@ -10,6 +11,7 @@ import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { Input } from '@marketplace/design-system/input';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { Material, readMaterialMix, sumOf } from '../material-mix';
 
 /** Material mix in the sell form. */
@@ -46,7 +48,7 @@ export class MaterialMixFormInput {
   });
   readonly valueChange = output<readonly Material[] | undefined>();
 
-  protected readonly listId = `field-material-mix-${nextId++}`;
+  protected readonly listId = inject(UniqueIds).next('field-material-mix');
   /** Also the ones without a name or a share yet. */
   protected readonly rows = linkedSignal<
     readonly Material[] | undefined,
@@ -93,8 +95,6 @@ interface Row {
   readonly name: string;
   readonly share: string;
 }
-
-let nextId = 0;
 
 function readRows(rows: readonly Row[]): readonly Material[] | undefined {
   return readMaterialMix(

@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Client, clientTitle } from '@marketplace/entities/client/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { ClientLabel } from '../client-label/client-label';
 
 /** Chooses one of several clients by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-client-picker',
-  imports: [ClientLabel, Combobox, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './client-picker.html',
   styleUrl: './client-picker.scss',
 })
@@ -41,8 +40,5 @@ export class ClientPicker implements FormValueControl<string> {
       label: clientTitle(client),
       hint: client.contactName,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.clients().find(({ id }) => id === this.value()),
   );
 }

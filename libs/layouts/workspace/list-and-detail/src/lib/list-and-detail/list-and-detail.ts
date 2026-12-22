@@ -10,7 +10,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
@@ -22,7 +22,7 @@ import { DEFAULTS, readOptions } from '../list-and-detail-options';
  */
 @Component({
   selector: 'layout-workspace-list-and-detail',
-  imports: [Button, Icon, NgTemplateOutlet, TextPipe],
+  imports: [Button, Icon, NgTemplateOutlet, Only, TextPipe],
   templateUrl: './list-and-detail.html',
   styleUrl: './list-and-detail.scss',
   host: {

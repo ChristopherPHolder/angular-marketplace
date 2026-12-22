@@ -1,23 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  CATEGORY_STATUSES,
-  Category,
-  categoryOption,
-} from '@marketplace/entities/category/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { Category } from '@marketplace/entities/category/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { CategoryHighlight } from '../category-highlight/category-highlight';
 import { CategoryLabel } from '../category-label/category-label';
-
-let nextId = 0;
+import { CategoryTitlePipe } from '../category-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -25,7 +15,13 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-category-hover-card',
-  imports: [Badge, CategoryHighlight, CategoryLabel, TextPipe],
+  imports: [
+    CategoryHighlight,
+    CategoryLabel,
+    CategoryTitlePipe,
+    Icon,
+    MarketLink,
+  ],
   templateUrl: './category-hover-card.html',
   styleUrl: './category-hover-card.scss',
   host: {
@@ -41,10 +37,9 @@ export class CategoryHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    categoryOption(CATEGORY_STATUSES, this.category().status),
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-category-hover-card',
   );
-  protected readonly panelId = `entity-category-hover-card-${nextId++}`;
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

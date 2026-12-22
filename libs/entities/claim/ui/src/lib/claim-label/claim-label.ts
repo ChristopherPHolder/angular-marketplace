@@ -1,20 +1,23 @@
 import { Component, computed, input } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Badge } from '@marketplace/design-system/badge';
+import {
+  CLAIM_STATUSES,
+  Claim,
+  claimOption,
+} from '@marketplace/entities/claim/model';
 
-import { Icon } from '@marketplace/design-system/icon';
-import { Claim, claimTitle } from '@marketplace/entities/claim/model';
-import { MarketLink } from '@marketplace/core/navigation/ui';
-
-/** Its name in a line of text, with a small icon. */
+/** Where it stands, in a word and a color: open, waiting for the seller, waiting for the buyer, we are looking into it, decided, withdrawn. */
 @Component({
   selector: 'entity-claim-label',
-  imports: [Icon, MarketLink],
+  imports: [Badge, TextPipe],
   templateUrl: './claim-label.html',
   styleUrl: './claim-label.scss',
 })
 export class ClaimLabel {
   readonly claim = input.required<Claim>();
-  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
-  readonly link = input<string>();
 
-  protected readonly title = computed(() => claimTitle(this.claim()));
+  protected readonly status = computed(() =>
+    claimOption(CLAIM_STATUSES, this.claim().status),
+  );
 }

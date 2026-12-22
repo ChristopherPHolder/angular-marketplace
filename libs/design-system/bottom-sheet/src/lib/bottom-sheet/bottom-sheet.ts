@@ -6,10 +6,10 @@ import {
   model,
   signal,
   viewChild,
+  inject,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { Modal } from '@marketplace/design-system/dialog';
-
-let nextId = 0;
 
 /** Comes up from the edge a thumb reaches. Pull it down to send it away. */
 @Component({
@@ -27,7 +27,7 @@ export class BottomSheet {
   /** Without it, only the content can close the sheet. */
   readonly dismissible = input(true, { transform: booleanAttribute });
 
-  protected readonly headingId = `ds-bottom-sheet-${nextId++}`;
+  protected readonly headingId = inject(UniqueIds).next('ds-bottom-sheet');
   protected readonly pulled = signal(0);
   protected readonly pulling = signal(false);
 

@@ -1,7 +1,7 @@
 @if (slots()['media']; as media) {
-  <section class="media core-around-slot" [class.large]="large()">
-    <div class="picture core-slot">
-      <ng-container [ngTemplateOutlet]="media" />
+  <section class="media" [coreOnly]="media.only" [class.large]="large()">
+    <div class="picture">
+      <ng-container [ngTemplateOutlet]="media.content" />
     </div>
     <button
       dsButton
@@ -19,21 +19,21 @@
 <div class="half">
   <div class="text">
     @if (slots()['summary']; as summary) {
-      <section><ng-container [ngTemplateOutlet]="summary" /></section>
+      <section><ng-container [ngTemplateOutlet]="summary.content" /></section>
     }
     @if (slots()['main']; as main) {
-      <section><ng-container [ngTemplateOutlet]="main" /></section>
+      <section><ng-container [ngTemplateOutlet]="main.content" /></section>
     }
     @if (slots()['side']; as side) {
-      <section><ng-container [ngTemplateOutlet]="side" /></section>
+      <section><ng-container [ngTemplateOutlet]="side.content" /></section>
     }
     @if (slots()['related']; as related) {
-      <section><ng-container [ngTemplateOutlet]="related" /></section>
+      <section><ng-container [ngTemplateOutlet]="related.content" /></section>
     }
   </div>
   @if (slots()['actions']; as actions) {
     <div class="actions" role="group" [attr.aria-label]="'Actions' | text">
-      <ng-container [ngTemplateOutlet]="actions" />
+      <ng-container [ngTemplateOutlet]="actions.content" />
     </div>
   }
 </div>

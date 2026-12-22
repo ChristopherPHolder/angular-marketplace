@@ -1,23 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  CASE_STATUSES,
-  Case,
-  caseOption,
-} from '@marketplace/entities/case/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { Case } from '@marketplace/entities/case/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { CaseHighlight } from '../case-highlight/case-highlight';
 import { CaseLabel } from '../case-label/case-label';
-
-let nextId = 0;
+import { CaseTitlePipe } from '../case-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -25,7 +15,7 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-case-hover-card',
-  imports: [Badge, CaseHighlight, CaseLabel, TextPipe],
+  imports: [CaseHighlight, CaseLabel, CaseTitlePipe, Icon, MarketLink],
   templateUrl: './case-hover-card.html',
   styleUrl: './case-hover-card.scss',
   host: {
@@ -41,10 +31,7 @@ export class CaseHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    caseOption(CASE_STATUSES, this.case().status),
-  );
-  protected readonly panelId = `entity-case-hover-card-${nextId++}`;
+  protected readonly panelId = inject(UniqueIds).next('entity-case-hover-card');
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

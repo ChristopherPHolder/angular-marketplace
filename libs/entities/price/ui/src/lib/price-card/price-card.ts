@@ -6,11 +6,12 @@ import {
   PRICE_PER_OPTIONS,
   Price,
   priceOption,
-  priceTitle,
 } from '@marketplace/entities/price/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { PriceHighlight } from '../price-highlight/price-highlight';
+import { PriceTitlePipe } from '../price-title-pipe';
 
 /** Price for a grid or a page. The slot `actions` is for buttons. */
 @Component({
@@ -22,6 +23,7 @@ import { PriceHighlight } from '../price-highlight/price-highlight';
     Icon,
     MarketLink,
     PriceHighlight,
+    PriceTitlePipe,
     TextPipe,
   ],
   templateUrl: './price-card.html',
@@ -32,7 +34,6 @@ export class PriceCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly title = computed(() => priceTitle(this.price()));
   protected readonly perOption = computed(() =>
     priceOption(PRICE_PER_OPTIONS, this.price().per),
   );

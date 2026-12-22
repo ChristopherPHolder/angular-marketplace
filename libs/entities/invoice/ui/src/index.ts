@@ -8,3 +8,4 @@ export * from './lib/invoice-row/invoice-row';
 export * from './lib/invoice-skeleton/invoice-skeleton';
 export * from './lib/invoice-summary/invoice-summary';
 export * from './lib/invoice-tile/invoice-tile';
+export * from './lib/invoice-title-pipe';

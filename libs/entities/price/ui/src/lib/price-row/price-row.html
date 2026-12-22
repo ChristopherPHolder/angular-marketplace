@@ -1,9 +1,9 @@
 <span class="mark icon"><ds-icon name="tag" [size]="24" /></span>
 <div class="names">
   @if (link(); as path) {
-    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+    <a dsCardLink [coreMarketLink]="path">{{ price() | priceTitle }}</a>
   } @else {
-    <span>{{ title() }}</span>
+    <span>{{ price() | priceTitle }}</span>
   }
 </div>
 <dl>

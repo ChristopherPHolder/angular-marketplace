@@ -8,10 +8,8 @@
   />
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
+      <h1>{{ category() | categoryTitle }}</h1>
+      <entity-category-label [category]="category()" />
     </div>
     @let descriptionValue = category().description;
     @if (descriptionValue !== undefined) {

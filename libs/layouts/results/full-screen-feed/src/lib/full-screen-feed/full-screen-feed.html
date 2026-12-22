@@ -7,11 +7,14 @@
   <div class="side">
     @if (slots()['summary']; as summary) {
       <section class="summary">
-        <ng-container [ngTemplateOutlet]="summary" />
+        <ng-container [ngTemplateOutlet]="summary.content" />
       </section>
     }
     @if (slots()['filters'] || slots()['map'] || slots()['footer']) {
-      <div class="group core-around-slot">
+      <div
+        class="group"
+        [coreOnly]="[slots()['filters'], slots()['map'], slots()['footer']]"
+      >
         <button
           dsButton
           iconOnly
@@ -32,18 +35,18 @@
           [attr.aria-label]="'Filters and more' | text"
         >
           @if (slots()['filters']; as filters) {
-            <section class="core-slot">
-              <ng-container [ngTemplateOutlet]="filters" />
+            <section>
+              <ng-container [ngTemplateOutlet]="filters.content" />
             </section>
           }
           @if (slots()['map']; as map) {
-            <section class="map core-slot">
-              <ng-container [ngTemplateOutlet]="map" />
+            <section class="map">
+              <ng-container [ngTemplateOutlet]="map.content" />
             </section>
           }
           @if (slots()['footer']; as footer) {
-            <footer class="core-slot">
-              <ng-container [ngTemplateOutlet]="footer" />
+            <footer>
+              <ng-container [ngTemplateOutlet]="footer.content" />
             </footer>
           }
         </div>
@@ -60,7 +63,7 @@
     (keydown.arrowdown)="move(feed, 1, $event)"
     (keydown.arrowup)="move(feed, -1, $event)"
   >
-    <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
+    <ng-container [ngTemplateOutlet]="slots()['main']?.content" />
   </section>
   @if (options().controls) {
     <div class="rail">

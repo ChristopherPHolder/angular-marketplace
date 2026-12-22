@@ -1,6 +1,8 @@
 <div class="behind">
   @if (slots()['trust']; as trust) {
-    <section class="trust"><ng-container [ngTemplateOutlet]="trust" /></section>
+    <section class="trust">
+      <ng-container [ngTemplateOutlet]="trust.content" />
+    </section>
   }
 </div>
 <div class="sheet">
@@ -16,15 +18,17 @@
   ></button>
   @if (slots()['progress']; as progress) {
     <section class="progress" [attr.aria-label]="'Progress' | text">
-      <ng-container [ngTemplateOutlet]="progress" />
+      <ng-container [ngTemplateOutlet]="progress.content" />
     </section>
   }
   @if (slots()['main']; as main) {
-    <section class="main"><ng-container [ngTemplateOutlet]="main" /></section>
+    <section class="main">
+      <ng-container [ngTemplateOutlet]="main.content" />
+    </section>
   }
   @if (slots()['summary']; as summary) {
     <section class="summary" [attr.aria-label]="'Your order' | text">
-      <ng-container [ngTemplateOutlet]="summary" />
+      <ng-container [ngTemplateOutlet]="summary.content" />
     </section>
   }
 </div>

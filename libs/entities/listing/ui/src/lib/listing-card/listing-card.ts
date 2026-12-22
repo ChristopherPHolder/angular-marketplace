@@ -1,20 +1,9 @@
-import {
-  Component,
-  booleanAttribute,
-  computed,
-  input,
-  output,
-} from '@angular/core';
+import { Component, booleanAttribute, input, output } from '@angular/core';
 import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
 import { Card, CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
-import {
-  LISTING_STATUSES,
-  Listing,
-  listingOption,
-  listingTitle,
-} from '@marketplace/entities/listing/model';
+import { Listing } from '@marketplace/entities/listing/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
   OpenedHere,
@@ -22,17 +11,20 @@ import {
 } from '@marketplace/interactions/opening-a-listing';
 
 import { ListingHighlight } from '../listing-highlight/listing-highlight';
+import { ListingLabel } from '../listing-label/listing-label';
+import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** Listing for a grid or a page. The slot `actions` is for buttons. */
 @Component({
   selector: 'entity-listing-card',
   imports: [
-    Badge,
     Card,
     CardLink,
     DatePipe,
     Image,
     ListingHighlight,
+    ListingLabel,
+    ListingTitlePipe,
     MarketLink,
     Opening,
     TextPipe,
@@ -48,9 +40,4 @@ export class ListingCard {
   readonly openHere = input(false, { transform: booleanAttribute });
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
-
-  protected readonly title = computed(() => listingTitle(this.listing()));
-  protected readonly status = computed(() =>
-    listingOption(LISTING_STATUSES, this.listing().status),
-  );
 }

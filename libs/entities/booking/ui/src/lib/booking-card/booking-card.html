@@ -3,13 +3,13 @@
     <span class="mark icon"><ds-icon name="calendar" [size]="24" /></span>
     <div class="names">
       @if (link(); as path) {
-        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+        <a dsCardLink [coreMarketLink]="path">{{ booking() | bookingTitle }}</a>
       } @else {
-        <span>{{ title() }}</span>
+        <span>{{ booking() | bookingTitle }}</span>
       }
       <span class="subtitle">{{ booking().guestName }}</span>
     </div>
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-booking-label [booking]="booking()" />
   </div>
   <entity-booking-highlight [booking]="booking()" />
   @let noteValue = booking().note;

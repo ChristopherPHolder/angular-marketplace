@@ -1,0 +1,31 @@
+{
+  "name": "listing-viewings-feature-book-a-viewing",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/listing/viewings/feature-book-a-viewing/src",
+  "prefix": "listing",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:listing", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/listing/viewings/feature-book-a-viewing/ng-package.json",
+        "tsConfig": "libs/listing/viewings/feature-book-a-viewing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/listing/viewings/feature-book-a-viewing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

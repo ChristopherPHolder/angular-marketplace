@@ -1,0 +1,46 @@
+<core-page-layout
+  page="listing/condition/condition-report"
+  [context]="{ listingId: id() }"
+>
+  <ng-template coreSlot="main">
+    @if (listing.hasValue()) {
+      @if (listing.value(); as shown) {
+        <listing-condition-report-page-header [listing]="shown">
+          <listing-condition-report-page-actions-menu [listing]="shown" />
+        </listing-condition-report-page-header>
+
+        <div class="columns">
+          <div>
+            <listing-condition-report-page-main-section [listing]="shown" />
+            <listing-condition-report-page-history [listing]="shown" />
+          </div>
+          <aside>
+            <listing-condition-report-page-summary [listing]="shown" />
+          </aside>
+        </div>
+        <listing-condition-report-page-related-section [items]="others()" />
+      }
+    } @else if (listing.error()) {
+      @if (isGone()) {
+        <ds-empty-state
+          icon="tag"
+          [heading]="'This isn’t here any more' | text"
+        >
+          <p>
+            {{
+              'It may have been removed, or the address has a mistake in it.'
+                | text
+            }}
+          </p>
+        </ds-empty-state>
+      } @else {
+        <core-error-message
+          message="We couldn’t load this page"
+          (retry)="listing.reload()"
+        />
+      }
+    } @else {
+      <listing-condition-report-page-skeleton />
+    }
+  </ng-template>
+</core-page-layout>

@@ -2,7 +2,9 @@
   class="strip"
   tabindex="0"
   role="group"
-  [attr.aria-label]="'Pictures of {title}' | text: { title: title() }"
+  [attr.aria-label]="
+    'Pictures of {title}' | text: { title: (listing() | listingTitle) }
+  "
 >
   @for (picture of listing().pictures; track $index) {
     <ds-image ratio="4 / 3" [src]="picture.src" [alt]="picture.alt" />
@@ -21,10 +23,10 @@
         [coreMarketLink]="path"
         [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
         (opened)="opened.emit($event)"
-        >{{ title() }}</a
+        >{{ listing() | listingTitle }}</a
       >
     } @else {
-      <span>{{ title() }}</span>
+      <span>{{ listing() | listingTitle }}</span>
     }
   </div>
   <entity-price-label class="price" [price]="price()" />

@@ -38,7 +38,7 @@ footer {
   .group .opener {
     inset-inline: calc(var(--space) * 4) auto;
   }
-  .map .core-slot {
+  .map .content {
     block-size: 60dvh;
   }
   footer {
@@ -87,7 +87,7 @@ footer {
     flex: 1;
     min-inline-size: 0;
   }
-  .map .core-slot {
+  .map .content {
     block-size: 220px;
     margin-block-end: calc(var(--space) * 6);
     overflow: hidden;

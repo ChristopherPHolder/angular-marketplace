@@ -1,7 +1,6 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, inject } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { Level, levelOf } from './level-of';
-
-let nextId = 0;
 
 /** How much there is of something with known limits, such as stock or password strength. */
 @Component({
@@ -26,7 +25,7 @@ export class Meter {
   /** Draws this many separate parts instead of one bar. */
   readonly parts = input(1);
 
-  protected readonly labelId = `ds-meter-${nextId++}`;
+  protected readonly labelId = inject(UniqueIds).next('ds-meter');
   protected readonly shown = computed(() =>
     Math.min(this.max(), Math.max(this.min(), this.value())),
   );

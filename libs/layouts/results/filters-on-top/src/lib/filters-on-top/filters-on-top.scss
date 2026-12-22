@@ -50,7 +50,7 @@ footer {
   border-block-end: 1px solid var(--color-border);
 }
 
-.map .core-slot {
+.map .content {
   block-size: 44dvh;
 }
 
@@ -76,7 +76,7 @@ footer {
     scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
-  .map .core-slot {
+  .map .content {
     block-size: calc(var(--frame-height, 100dvh) - 200px);
   }
 }

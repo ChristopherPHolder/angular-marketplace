@@ -9,12 +9,14 @@ import { Badge } from '@marketplace/design-system/badge';
 import { CardLink } from '@marketplace/design-system/card';
 import {
   USER_ROLE_OPTIONS,
-  USER_STATUSES,
   User,
   userOption,
-  userTitle,
 } from '@marketplace/entities/user/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
+
+import { UserLabel } from '../user-label/user-label';
+import { UserTitlePipe } from '../user-title-pipe';
 
 /** One line in a list. Facts leave from the right when there is less room. */
 @Component({
@@ -27,6 +29,8 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
     MarketLink,
     NumberPipe,
     TextPipe,
+    UserLabel,
+    UserTitlePipe,
   ],
   templateUrl: './user-row.html',
   styleUrl: './user-row.scss',
@@ -36,10 +40,6 @@ export class UserRow {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly title = computed(() => userTitle(this.user()));
-  protected readonly status = computed(() =>
-    userOption(USER_STATUSES, this.user().status),
-  );
   protected readonly roleOption = computed(() =>
     userOption(USER_ROLE_OPTIONS, this.user().role),
   );

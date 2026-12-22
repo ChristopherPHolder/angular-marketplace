@@ -8,12 +8,11 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 /** What a `<label>` can point at. Anything else gets its name from `aria-labelledby`. */
 const LABELABLE = 'input, select, textarea, button, meter, output, progress';
 const GROUP = 'fieldset, [role=radiogroup], [role=group], [role=slider]';
-
-let nextId = 0;
 
 /** A label, a control and what to say about it. Put any one control inside. */
 @Component({
@@ -31,7 +30,7 @@ export class FormField implements AfterViewInit {
   /** What is wrong. The control counts as invalid as long as there is one. */
   readonly error = input<string>();
 
-  private readonly id = `ds-form-field-${nextId++}`;
+  private readonly id = inject(UniqueIds).next('ds-form-field');
   protected readonly labelId = `${this.id}-label`;
   protected readonly helpId = `${this.id}-help`;
   protected readonly errorId = `${this.id}-error`;

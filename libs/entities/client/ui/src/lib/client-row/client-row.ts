@@ -10,12 +10,14 @@ import { Badge } from '@marketplace/design-system/badge';
 import { CardLink } from '@marketplace/design-system/card';
 import {
   CLIENT_PACKAGE_OPTIONS,
-  CLIENT_STATUSES,
   Client,
   clientOption,
-  clientTitle,
 } from '@marketplace/entities/client/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
+
+import { ClientLabel } from '../client-label/client-label';
+import { ClientTitlePipe } from '../client-title-pipe';
 
 /** One line in a list. Facts leave from the right when there is less room. */
 @Component({
@@ -24,6 +26,8 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
     Avatar,
     Badge,
     CardLink,
+    ClientLabel,
+    ClientTitlePipe,
     DatePipe,
     MarketLink,
     MoneyPipe,
@@ -38,10 +42,6 @@ export class ClientRow {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly title = computed(() => clientTitle(this.client()));
-  protected readonly status = computed(() =>
-    clientOption(CLIENT_STATUSES, this.client().status),
-  );
   protected readonly packageOption = computed(() =>
     clientOption(CLIENT_PACKAGE_OPTIONS, this.client().package),
   );

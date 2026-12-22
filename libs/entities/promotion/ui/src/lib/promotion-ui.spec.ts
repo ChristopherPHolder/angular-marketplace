@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { PromotionCard } from './promotion-card/promotion-card';
 import { PromotionHeader } from './promotion-header/promotion-header';
 import { PromotionHoverCard } from './promotion-hover-card/promotion-hover-card';
+import { PromotionLabel } from './promotion-label/promotion-label';
 import { PromotionPicker } from './promotion-picker/promotion-picker';
 import { PromotionRow } from './promotion-row/promotion-row';
 import { PromotionSkeleton } from './promotion-skeleton/promotion-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a promotion', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(PromotionLabel);
+
+    expect(await screen.findByText('Draft')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

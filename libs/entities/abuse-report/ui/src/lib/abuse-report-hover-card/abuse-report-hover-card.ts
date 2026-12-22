@@ -1,23 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  ABUSE_REPORT_STATUSES,
-  AbuseReport,
-  abuseReportOption,
-} from '@marketplace/entities/abuse-report/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { AbuseReport } from '@marketplace/entities/abuse-report/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { AbuseReportHighlight } from '../abuse-report-highlight/abuse-report-highlight';
 import { AbuseReportLabel } from '../abuse-report-label/abuse-report-label';
-
-let nextId = 0;
+import { AbuseReportTitlePipe } from '../abuse-report-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -25,7 +15,13 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-abuse-report-hover-card',
-  imports: [AbuseReportHighlight, AbuseReportLabel, Badge, TextPipe],
+  imports: [
+    AbuseReportHighlight,
+    AbuseReportLabel,
+    AbuseReportTitlePipe,
+    Icon,
+    MarketLink,
+  ],
   templateUrl: './abuse-report-hover-card.html',
   styleUrl: './abuse-report-hover-card.scss',
   host: {
@@ -41,10 +37,9 @@ export class AbuseReportHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    abuseReportOption(ABUSE_REPORT_STATUSES, this.abuseReport().status),
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-abuse-report-hover-card',
   );
-  protected readonly panelId = `entity-abuse-report-hover-card-${nextId++}`;
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

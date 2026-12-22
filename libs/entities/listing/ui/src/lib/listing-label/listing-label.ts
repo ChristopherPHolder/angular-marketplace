@@ -1,20 +1,23 @@
 import { Component, computed, input } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Badge } from '@marketplace/design-system/badge';
+import {
+  LISTING_STATUSES,
+  Listing,
+  listingOption,
+} from '@marketplace/entities/listing/model';
 
-import { Icon } from '@marketplace/design-system/icon';
-import { Listing, listingTitle } from '@marketplace/entities/listing/model';
-import { MarketLink } from '@marketplace/core/navigation/ui';
-
-/** Its name in a line of text, with a small icon. */
+/** Where it stands, in a word and a color: draft, in review, live, reserved, paused, sold, expired, rejected. */
 @Component({
   selector: 'entity-listing-label',
-  imports: [Icon, MarketLink],
+  imports: [Badge, TextPipe],
   templateUrl: './listing-label.html',
   styleUrl: './listing-label.scss',
 })
 export class ListingLabel {
   readonly listing = input.required<Listing>();
-  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
-  readonly link = input<string>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
+  protected readonly status = computed(() =>
+    listingOption(LISTING_STATUSES, this.listing().status),
+  );
 }

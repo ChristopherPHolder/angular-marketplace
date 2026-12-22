@@ -1,6 +1,5 @@
-import { Component, input } from '@angular/core';
-
-let nextId = 0;
+import { Component, input, inject } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 /** Items that belong together, under a small heading. */
 @Component({
@@ -15,5 +14,5 @@ let nextId = 0;
 export class MenuGroup {
   readonly label = input.required<string>();
 
-  protected readonly labelId = `ds-menu-group-${nextId++}`;
+  protected readonly labelId = inject(UniqueIds).next('ds-menu-group');
 }

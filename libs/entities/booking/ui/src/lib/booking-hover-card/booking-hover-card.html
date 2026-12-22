@@ -3,11 +3,18 @@
   [attr.tabindex]="link() ? null : 0"
   [attr.aria-describedby]="isOpen() ? panelId : null"
 >
-  <entity-booking-label [booking]="booking()" [link]="link()" />
+  <span class="name">
+    <ds-icon name="calendar" [size]="16" />
+    @if (link(); as path) {
+      <a [coreMarketLink]="path">{{ booking() | bookingTitle }}</a>
+    } @else {
+      <span>{{ booking() | bookingTitle }}</span>
+    }
+  </span>
 </span>
 @if (isOpen()) {
   <div class="panel" role="tooltip" [id]="panelId">
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-booking-label [booking]="booking()" />
     <entity-booking-highlight [booking]="booking()" />
     @let noteValue = booking().note;
     @if (noteValue !== undefined) {

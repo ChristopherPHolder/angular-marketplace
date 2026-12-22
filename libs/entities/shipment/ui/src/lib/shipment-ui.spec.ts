@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { ShipmentCard } from './shipment-card/shipment-card';
 import { ShipmentHeader } from './shipment-header/shipment-header';
 import { ShipmentHoverCard } from './shipment-hover-card/shipment-hover-card';
+import { ShipmentLabel } from './shipment-label/shipment-label';
 import { ShipmentPicker } from './shipment-picker/shipment-picker';
 import { ShipmentRow } from './shipment-row/shipment-row';
 import { ShipmentSkeleton } from './shipment-skeleton/shipment-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a delivery', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(ShipmentLabel);
+
+    expect(await screen.findByText('Being prepared')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

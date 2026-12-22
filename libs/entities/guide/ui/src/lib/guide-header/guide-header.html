@@ -8,10 +8,8 @@
   />
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
+      <h1>{{ guide() | guideTitle }}</h1>
+      <entity-guide-label [guide]="guide()" />
     </div>
     <p>{{ guide().summary }}</p>
     <entity-guide-highlight [guide]="guide()" />

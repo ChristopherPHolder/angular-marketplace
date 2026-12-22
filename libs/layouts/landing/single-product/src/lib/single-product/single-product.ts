@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { DEFAULTS, readOptions } from '../single-product-options';
 
@@ -10,7 +10,7 @@ import { DEFAULTS, readOptions } from '../single-product-options';
  */
 @Component({
   selector: 'layout-landing-single-product',
-  imports: [NgTemplateOutlet, TextPipe],
+  imports: [NgTemplateOutlet, Only, TextPipe],
   templateUrl: './single-product.html',
   styleUrl: './single-product.scss',
   host: { '[attr.data-product-side]': 'options().productSide' },

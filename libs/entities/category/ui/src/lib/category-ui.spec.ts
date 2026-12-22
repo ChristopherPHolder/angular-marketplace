@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { CategoryCard } from './category-card/category-card';
 import { CategoryHeader } from './category-header/category-header';
 import { CategoryHoverCard } from './category-hover-card/category-hover-card';
+import { CategoryLabel } from './category-label/category-label';
 import { CategoryPicker } from './category-picker/category-picker';
 import { CategoryRow } from './category-row/category-row';
 import { CategorySkeleton } from './category-skeleton/category-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a category', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(CategoryLabel);
+
+    expect(await screen.findByText('Visible')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

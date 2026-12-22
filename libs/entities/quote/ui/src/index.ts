@@ -8,3 +8,4 @@ export * from './lib/quote-row/quote-row';
 export * from './lib/quote-skeleton/quote-skeleton';
 export * from './lib/quote-summary/quote-summary';
 export * from './lib/quote-tile/quote-tile';
+export * from './lib/quote-title-pipe';

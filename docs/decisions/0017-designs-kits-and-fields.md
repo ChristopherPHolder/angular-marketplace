@@ -1,6 +1,6 @@
 # 17. Grow through designs, kits and fields
 
-Status: proposed
+Status: accepted
 
 ## Context
 

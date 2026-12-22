@@ -2,9 +2,7 @@
   <div>
     <dt>{{ 'Status' | text }}</dt>
     <dd>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
+      <entity-source-connection-label [sourceConnection]="sourceConnection()" />
     </dd>
   </div>
   <div>

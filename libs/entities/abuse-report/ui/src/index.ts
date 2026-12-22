@@ -8,3 +8,4 @@ export * from './lib/abuse-report-row/abuse-report-row';
 export * from './lib/abuse-report-skeleton/abuse-report-skeleton';
 export * from './lib/abuse-report-summary/abuse-report-summary';
 export * from './lib/abuse-report-tile/abuse-report-tile';
+export * from './lib/abuse-report-title-pipe';

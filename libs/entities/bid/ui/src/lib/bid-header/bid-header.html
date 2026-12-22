@@ -2,10 +2,8 @@
   <span class="mark icon"><ds-icon name="gavel" [size]="24" /></span>
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
+      <h1>{{ bid() | bidTitle }}</h1>
+      <entity-bid-label [bid]="bid()" />
     </div>
 
     <entity-bid-highlight [bid]="bid()" />

@@ -40,7 +40,7 @@ export function readText(value: unknown): string | undefined {
   </datalist>
 }`,
     members: `
-  protected readonly listId = \`field-text-\${nextId++}\`;
+  protected readonly listId = inject(UniqueIds).next('field-text');
   /** Keeps the space at the end, or nobody could type a second word. */
   protected readonly typed = linkedSignal<string | undefined, string>({
     source: this.value,
@@ -54,8 +54,6 @@ export function readText(value: unknown): string | undefined {
     this.typed.set(text);
     this.valueChange.emit(readText(text));
   }`,
-    helpers: `
-let nextId = 0;`,
   },
   comparisonCell: 'value() | text',
   tableCell: {
@@ -76,7 +74,11 @@ let nextId = 0;`,
   ],
   hides: ['', '   ', null, ['Oak'], { text: 'Oak' }, true],
   short: [
-    ['CardLabel', 'Made by hand in a small workshop', 'Made by hand in a small…'],
+    [
+      'CardLabel',
+      'Made by hand in a small workshop',
+      'Made by hand in a small…',
+    ],
     ['TableCell', 'Solid oak', 'Solid oak'],
     ['ComparisonCell', 'Solid oak', 'Solid oak'],
   ],
@@ -198,7 +200,11 @@ p { margin: 0; min-inline-size: 16em; }`,
   hides: ['', ' \n ', 12, null, ['One']],
   short: [
     ['CardLabel', 'One\n\nTwo', 'One Two'],
-    ['TableCell', 'A chair that was made by hand in a small workshop by the sea', 'A chair that was made by hand in a small workshop…'],
+    [
+      'TableCell',
+      'A chair that was made by hand in a small workshop by the sea',
+      'A chair that was made by hand in a small workshop…',
+    ],
     ['ComparisonCell', 'One line', 'One line'],
   ],
   tests: [

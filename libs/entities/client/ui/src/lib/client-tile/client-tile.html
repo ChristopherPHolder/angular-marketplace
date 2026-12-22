@@ -1,13 +1,13 @@
 <ds-avatar
   class="mark"
-  [name]="title()"
+  [name]="client() | clientTitle"
   [image]="client().logo?.src ?? ''"
   size="large"
   shape="square"
 />
 @if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  <a dsCardLink [coreMarketLink]="path">{{ client() | clientTitle }}</a>
 } @else {
-  <span>{{ title() }}</span>
+  <span>{{ client() | clientTitle }}</span>
 }
 <span class="main">{{ client().monthlyFee | money }}</span>

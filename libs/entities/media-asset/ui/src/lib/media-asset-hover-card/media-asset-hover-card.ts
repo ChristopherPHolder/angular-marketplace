@@ -1,23 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  MEDIA_ASSET_STATUSES,
-  MediaAsset,
-  mediaAssetOption,
-} from '@marketplace/entities/media-asset/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { MediaAsset } from '@marketplace/entities/media-asset/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { MediaAssetHighlight } from '../media-asset-highlight/media-asset-highlight';
 import { MediaAssetLabel } from '../media-asset-label/media-asset-label';
-
-let nextId = 0;
+import { MediaAssetTitlePipe } from '../media-asset-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -25,7 +15,13 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-media-asset-hover-card',
-  imports: [Badge, MediaAssetHighlight, MediaAssetLabel, TextPipe],
+  imports: [
+    Icon,
+    MarketLink,
+    MediaAssetHighlight,
+    MediaAssetLabel,
+    MediaAssetTitlePipe,
+  ],
   templateUrl: './media-asset-hover-card.html',
   styleUrl: './media-asset-hover-card.scss',
   host: {
@@ -41,10 +37,9 @@ export class MediaAssetHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    mediaAssetOption(MEDIA_ASSET_STATUSES, this.mediaAsset().status),
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-media-asset-hover-card',
   );
-  protected readonly panelId = `entity-media-asset-hover-card-${nextId++}`;
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

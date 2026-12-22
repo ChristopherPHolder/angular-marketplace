@@ -24,10 +24,6 @@ const DISCOUNT = {
   code: `protected readonly discount = computed(() => discountOf(this.price()));`,
   from: `import { discountOf } from '@marketplace/entities/price/model';`,
 };
-const STATUS = {
-  code: `protected readonly status = computed(() => listingOption(LISTING_STATUSES, this.listing().status));`,
-  uses: ['listingOption', 'LISTING_STATUSES'],
-};
 const PER = {
   code: `protected readonly per = computed(() => listingOption(LISTING_PER_OPTIONS, this.listing().per));`,
   uses: ['listingOption', 'LISTING_PER_OPTIONS'],
@@ -127,14 +123,14 @@ entity-listing-picture { overflow: clip; border-radius: var(--radius); }
   },
   'detailed card': {
     about: 'Everything somebody needs to decide without opening it.',
-    parts: [PRICE, TYPE, STATUS],
-    own: ['picture'],
+    parts: [PRICE, TYPE],
+    own: ['label', 'picture'],
     shows: 'Draft',
     template: `${PICTURE('ratio="16 / 9"')}
 <div class="body">
   <div class="top">
     TITLE
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-listing-label [listing]="$$" />
   </div>
   ${PRICE_LABEL()}
   ${ATTRIBUTES(8)}
@@ -212,11 +208,11 @@ ${PICTURE('ratio="4 / 3"')}
     shows: '€120',
     template: `<div class="stage">
   @if (isPlaying() && $$.videoAddress; as address) {
-    <video controls autoplay playsinline [src]="address" [attr.aria-label]="title()" (ended)="isPlaying.set(false)"></video>
+    <video controls autoplay playsinline [src]="address" [attr.aria-label]="$$ | listingTitle" (ended)="isPlaying.set(false)"></video>
   } @else {
     ${PICTURE('ratio="9 / 12"')}
     @if ($$.videoAddress) {
-      <button type="button" [attr.aria-label]="'Play the video of {title}' | text: { title: title() }" (click)="isPlaying.set(true)">
+      <button type="button" [attr.aria-label]="'Play the video of {title}' | text: { title: ($$ | listingTitle) }" (click)="isPlaying.set(true)">
         <ds-icon name="play" [size]="28" [filled]="true" />
       </button>
     }
@@ -238,7 +234,7 @@ button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2p
     parts: [PRICE],
     own: [],
     shows: '3 pictures',
-    template: `<div class="strip" tabindex="0" role="group" [attr.aria-label]="'Pictures of {title}' | text: { title: title() }">
+    template: `<div class="strip" tabindex="0" role="group" [attr.aria-label]="'Pictures of {title}' | text: { title: ($$ | listingTitle) }">
   @for (picture of $$.pictures; track $index) {
     <ds-image ratio="4 / 3" [src]="picture.src" [alt]="picture.alt" />
   } @empty {
@@ -621,21 +617,17 @@ const PICTURE_VIEW = {
   about: 'The first picture, with what people have to know before they open it.',
   code: `readonly ratio = input('4 / 3');
   /** Without anything written on it. */
-  readonly plain = input(false, { transform: booleanAttribute });
-  protected readonly status = computed(() => {
-    const { status } = this.listing();
-    return status === 'live' ? undefined : listingOption(LISTING_STATUSES, status);
-  });`,
+  readonly plain = input(false, { transform: booleanAttribute });`,
   core: ['booleanAttribute'],
-  uses: ['listingOption', 'LISTING_STATUSES'],
+  own: ['label'],
   template: `<ds-image [ratio]="ratio()" [src]="$$.pictures[0]?.src" [alt]="$$.pictures[0]?.alt ?? ''" />
 @if (!plain()) {
   <span class="notes">
     @if ($$.sponsored) {
       <ds-badge size="small">{{ 'Sponsored' | text }}</ds-badge>
     }
-    @if (status(); as state) {
-      <ds-badge size="small" variant="solid" [tone]="state.tone">{{ state.label | text }}</ds-badge>
+    @if ($$.status !== 'live') {
+      <entity-listing-label [listing]="$$" />
     }
   </span>
 }`,
@@ -651,9 +643,9 @@ const DRAWN_BY = {
 };
 
 /** In the shape `ui.mjs` works with. */
-export function listingViews({ titleLink, title }) {
+export function listingViews({ titleLink }) {
   const views = Object.entries(VIEWS).map(([name, view]) => {
-    const parts = [title, ...view.parts, { code: view.code ?? '', core: view.core }];
+    const parts = [...view.parts, { code: view.code ?? '', core: view.core }];
     const isDrawn = (one) => view.template.includes(DRAWN_BY[one]);
     const all = (key) => [...new Set(parts.flatMap((part) => part[key] ?? []))];
     // Some designs read a price or type without drawing it the usual way.
@@ -669,7 +661,7 @@ export function listingViews({ titleLink, title }) {
         uses: all('uses'),
         extra: [...new Set(imported)].join('\n'),
         declares: all('declares').filter(isDrawn),
-        template: view.template.replace('TITLE', name === 'map pin' ? titleLink : `<div class="title">${titleLink}</div>`),
+        template: view.template.replace('TITLE', () => (name === 'map pin' ? titleLink : `<div class="title">${titleLink}</div>`)),
       },
     ];
   });

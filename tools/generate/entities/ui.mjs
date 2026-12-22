@@ -49,7 +49,7 @@ export function uiFiles(entity, { views }) {
       Object.entries(COMMON).map(([view, write]) => [view, write(entity, look)]),
     ),
     ...(entity.name === 'listing'
-      ? listingViews({ titleLink: titleLink(entity), title: titleCode(entity) })
+      ? listingViews({ titleLink: titleLink(entity) })
       : {}),
   };
   const missing = views.filter((view) => !parts[view]);
@@ -63,6 +63,7 @@ export function uiFiles(entity, { views }) {
     files[`${folder}.html`] = part.template.replaceAll('$$', `${entity.propertyName}()`);
     files[`${folder}.scss`] = part.styles;
   }
+  files[`lib/${entity.name}-title-pipe.ts`] = titlePipeFile(entity);
   files[`lib/${entity.name}-ui.spec.ts`] = specFile(entity, look);
   files['index.ts'] = Object.keys(files)
     .filter((name) => /^lib.*\.ts$/.test(name) && !/spec/.test(name))
@@ -71,6 +72,18 @@ export function uiFiles(entity, { views }) {
     .join('\n');
   return files;
 }
+
+const titlePipeFile = ({ typeName, name, propertyName: item, variable }) => `import { Pipe, PipeTransform } from '@angular/core';
+import { ${typeName}, ${item}Title } from '@marketplace/entities/${name}/model';
+
+/** What it is called: \`{{ ${item} | ${item}Title }}\`. Nothing while there is none. */
+@Pipe({ name: '${item}Title' })
+export class ${typeName}TitlePipe implements PipeTransform {
+  transform(${variable}: ${typeName} | null | undefined): string {
+    return ${variable} ? ${item}Title(${variable}) : '';
+  }
+}
+`;
 
 /**
  * A view is `{ about, template, styles, code?, core?, uses?, own?, extra?, declares?, link? }`.
@@ -84,6 +97,8 @@ function componentFile(entity, view, part, slug) {
   const pipes = PIPES.filter(([pipe]) => pipe.test(template)).map(([, one]) => one);
   const ownNames = own.map((one) => `${typeName}${pascal(one)}`);
     const inputs = part.inputs ?? `readonly ${propertyName} = input.required<${typeName}>();`;
+  const usesTitle = new RegExp(`\\| ${propertyName}Title\\b`).test(template);
+  if (usesTitle) declares.push(`${typeName}TitlePipe`);
   const hasLink = /\blink\(\)/.test(template);
   const opens = /interactionOpening/.test(template);
   const link = hasLink
@@ -112,10 +127,12 @@ function componentFile(entity, view, part, slug) {
 ${pipes.length ? `import { ${pipes.sort().join(', ')} } from '@marketplace/core/localization/ui';` : ''}
 ${[...groups].map(([from, names]) => `import { ${names.join(', ')} } from '@marketplace/design-system/${from}';`).join('\n')}
 ${model.length ? `import { ${model.sort().join(', ')} } from '@marketplace/entities/${name}/model';` : ''}
+${/UniqueIds/.test(code) ? `import { UniqueIds } from '@marketplace/toolkit/ids';` : ''}
 ${/coreMarketLink/.test(template) ? `import { MarketLink } from '@marketplace/core/navigation/ui';` : ''}
 ${opens ? `import { OpenedHere, Opening } from '@marketplace/interactions/opening-a-listing';` : ''}
 ${extra}
 ${own.map((one) => `import { ${typeName}${pascal(one)} } from '../${name}-${one.replaceAll(' ', '-')}/${name}-${one.replaceAll(' ', '-')}';`).join('\n')}
+${usesTitle ? `import { ${typeName}TitlePipe } from '../${name}-title-pipe';` : ''}
 ${part.before ?? ''}
 /** ${about} */
 @Component({
@@ -215,25 +232,13 @@ function optionCode(entity, fields) {
   };
 }
 
-const titleCode = ({ propertyName: item }) => ({
-  code: `protected readonly title = computed(() => ${item}Title(this.${item}()));`,
-  uses: [`${item}Title`],
-});
+/** Its name, for a template. */
+const titleOf = ({ propertyName: item }) => `$$ | ${item}Title`;
 
-function statusCode(entity) {
-  const { statuses, propertyName: item, name } = entity;
-  if (!statuses) return { code: '', uses: [], template: '' };
-  return {
-    code: `protected readonly status = computed(() => ${item}Option(${constant(name)}_STATUSES, this.${item}().status));`,
-    uses: [`${item}Option`, `${constant(name)}_STATUSES`],
-    template: `<ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>`,
-  };
-}
-
-const join = (...parts) => ({
-  code: parts.map(({ code }) => code).filter(Boolean).join('\n'),
-  uses: [...new Set(parts.flatMap(({ uses }) => uses))],
-});
+/** Where it stands. The label is the only view that knows the words and the colors. */
+const statusOf = ({ statuses, propertyName: item, name }) =>
+  statuses ? `<entity-${name}-label [${item}]="$$" />` : '';
+const ownLabel = ({ statuses }) => (statuses ? ['label'] : []);
 
 /**
  * Wraps something optional, so nothing is written around a gap. `write` gets
@@ -245,14 +250,14 @@ const when = (field, write) =>
     : write(`$$.${field.name}`);
 
 /** Its name. With a link, that covers the whole card. */
-const titleLink = ({ name }) => `@if (link(); as path) {
+const titleLink = (entity) => `@if (link(); as path) {
   <a dsCardLink [coreMarketLink]="path"${
-    name === 'listing'
+    entity.name === 'listing'
       ? ` [interactionOpening]="openHere() ? '' : 'go-to-the-page'" (opened)="opened.emit($event)"`
       : ''
-  }>{{ title() }}</a>
+  }>{{ ${titleOf(entity)} }}</a>
 } @else {
-  <span>{{ title() }}</span>
+  <span>{{ ${titleOf(entity)} }}</span>
 }`;
 
 /** The first picture, whether there is one or several. */
@@ -260,10 +265,25 @@ const imagePath = (field) => (field.kind === 'pictures' ? `$$.${field.name}[0]` 
 
 const mark = (entity, { avatar, image }, size) =>
   avatar
-    ? `<ds-avatar class="mark" [name]="title()" [image]="$$.${avatar.name}?.src ?? ''" size="${size}"${entity.name === 'user' ? '' : ' shape="square"'} />`
+    ? `<ds-avatar class="mark" [name]="${titleOf(entity)}" [image]="$$.${avatar.name}?.src ?? ''" size="${size}"${entity.name === 'user' ? '' : ' shape="square"'} />`
     : image
       ? `<ds-image class="mark" ratio="1" alt="" [src]="${imagePath(image)}?.src" />`
       : `<span class="mark icon"><ds-icon name="${entity.icon}" [size]="${size === 'small' ? 18 : 24}" /></span>`;
+
+/** Its name in a line of text. The parts that need it have room for a small picture. */
+const nameLine = (entity, look) => `<span class="name">
+  ${look.avatar ? mark(entity, look, 'small') : `<ds-icon name="${entity.icon}" [size]="16" />`}
+  @if (link(); as path) {
+    <a [coreMarketLink]="path">{{ ${titleOf(entity)} }}</a>
+  } @else {
+    <span>{{ ${titleOf(entity)} }}</span>
+  }
+</span>`;
+const NAME_LINE_STYLES = `.name { display: inline-flex; align-items: center; gap: calc(var(--space) * 1.5); max-inline-size: 100%; }
+.name > a, .name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a { border-radius: 2px; color: var(--color-primary); }
+a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.name > ds-icon { flex: none; color: var(--color-text-muted); }`;
 
 const factList = (entity, facts, compact) =>
   facts
@@ -310,13 +330,10 @@ ${styles}`,
 
 const COMMON = {
   card(entity, look) {
-    const status = statusCode(entity);
-    const parts = join(titleCode(entity), status);
     const { image, subtitle, text, moment } = look;
     return {
-      ...parts,
       about: `${entity.label} for a grid or a page. The slot \`actions\` is for buttons.`,
-      own: ['highlight'],
+      own: ['highlight', ...ownLabel(entity)],
       template: `<ds-card>
   ${image ? `<ds-image slot="media" ratio="4 / 3" [src]="${imagePath(image)}?.src" [alt]="${imagePath(image)}?.alt ?? ''" />` : ''}
   <div slot="header" class="head">
@@ -325,7 +342,7 @@ const COMMON = {
       ${titleLink(entity)}
       ${subtitle ? when(subtitle, (path) => `<span class="subtitle">${present(entity, subtitle, path).replace(/<ds-badge[^>]*>|<\/ds-badge>/g, '')}</span>`) : ''}
     </div>
-    ${status.template}
+    ${statusOf(entity)}
   </div>
   <entity-${entity.name}-highlight [${entity.propertyName}]="$$" />
   ${text ? when(text, (path) => `<p class="text">{{ ${path} }}</p>`) : ''}
@@ -334,7 +351,7 @@ const COMMON = {
     ${ACTIONS}
   </div>
 </ds-card>`,
-      ...(subtitle?.kind === 'choice' ? join(parts, optionCode(entity, [subtitle])) : {}),
+      ...(subtitle?.kind === 'choice' ? optionCode(entity, [subtitle]) : {}),
       styles: `:host { display: block; }
 ds-card { block-size: 100%; }
 .head { display: flex; flex-wrap: wrap; align-items: start; gap: calc(var(--space) * 2) calc(var(--space) * 3); }
@@ -347,11 +364,11 @@ ${image ? '' : MARK_STYLES}
   },
 
   row(entity, look) {
-    const status = statusCode(entity);
     const facts = look.facts.filter((one) => one !== look.amount).slice(0, 3);
     return {
-      ...join(titleCode(entity), status, optionCode(entity, facts)),
+      ...optionCode(entity, facts),
       about: `One line in a list. Facts leave from the right when there is less room.`,
+      own: ownLabel(entity),
       template: `${mark(entity, look, 'medium')}
 <div class="names">
   ${titleLink(entity)}
@@ -362,7 +379,7 @@ ${image ? '' : MARK_STYLES}
 </dl>
 <div class="end">
   ${look.amount ? when(look.amount, (path) => `<strong>${present(entity, look.amount, path)}</strong>`) : ''}
-  ${status.template}
+  ${statusOf(entity)}
 </div>
 ${ACTIONS}`,
       before: '',
@@ -388,7 +405,7 @@ dl { display: none; flex: 3 1 0; grid-auto-columns: minmax(0, 1fr); grid-auto-fl
   tile(entity, look) {
     const main = look.amount ?? look.facts.find((one) => ['number', 'rating', 'percentage'].includes(one.kind)) ?? look.facts[0];
     return {
-      ...join(titleCode(entity), optionCode(entity, [main])),
+      ...optionCode(entity, [main]),
       about: `A small square for a shelf or a dashboard: ${look.image ? 'the picture with its name on it' : 'what it is and one number'}.`,
       template: look.image
         ? `<ds-image ratio="1" [src]="${imagePath(look.image)}?.src" [alt]="${imagePath(look.image)}?.alt ?? ''" />
@@ -436,31 +453,31 @@ strong { font-weight: inherit; }
 .per, del { color: var(--color-text-muted); font-size: max(0.75em, 0.8125rem); font-weight: 400; }`,
       };
     }
+    if (!entity.statuses) {
+      return {
+        about: `Its name in a line of text, with a small ${look.avatar ? 'picture' : 'icon'}.`,
+        template: nameLine(entity, look),
+        styles: `:host { display: inline-block; max-inline-size: 100%; color: var(--color-text); font: inherit; vertical-align: middle; }
+${NAME_LINE_STYLES}`,
+      };
+    }
+    const { propertyName: item, name, statuses } = entity;
     return {
-      ...titleCode(entity),
-      about: `Its name in a line of text, with a small ${look.avatar ? 'picture' : 'icon'}.`,
-      template: `${look.avatar ? mark(entity, look, 'small') : `<ds-icon name="${entity.icon}" [size]="16" />`}
-@if (link(); as path) {
-  <a [coreMarketLink]="path">{{ title() }}</a>
-} @else {
-  <span>{{ title() }}</span>
-}`,
-      styles: `:host { display: inline-flex; align-items: center; gap: calc(var(--space) * 1.5); max-inline-size: 100%; color: var(--color-text); font: inherit; vertical-align: middle; }
-a, span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-a { border-radius: 2px; color: var(--color-primary); }
-a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-ds-icon { flex: none; color: var(--color-text-muted); }`,
+      about: `Where it stands, in a word and a color: ${statuses.map(({ label }) => label.toLowerCase()).join(', ')}.`,
+      code: `protected readonly status = computed(() => ${item}Option(${constant(name)}_STATUSES, this.${item}().status));`,
+      uses: [`${item}Option`, `${constant(name)}_STATUSES`],
+      template: `<ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>`,
+      styles: `:host { display: inline-flex; vertical-align: middle; }`,
     };
   },
 
   'hover card'(entity, look) {
-    const status = statusCode(entity);
     const isPrice = entity.name === 'price';
     return {
       about: `Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away.`,
-      own: ['highlight', 'label'],
+      own: ['highlight', ...(isPrice ? ['label'] : ownLabel(entity))],
       core: ['DestroyRef', 'inject', 'signal'],
-      before: `\nlet nextId = 0;\n\n/** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */\nconst DELAY = 250;\n`,
+      before: `\n/** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */\nconst DELAY = 250;\n`,
       host: `{
     '(pointerenter)': 'point($event)',
     '(pointerleave)': 'close()',
@@ -468,9 +485,7 @@ ds-icon { flex: none; color: var(--color-text-muted); }`,
     '(focusout)': 'close()',
     '(keydown.escape)': 'close()',
   }`,
-      ...join(status, {
-        uses: [],
-        code: `protected readonly panelId = \`entity-${entity.name}-hover-card-\${nextId++}\`;
+      code: `protected readonly panelId = inject(UniqueIds).next('entity-${entity.name}-hover-card');
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 
@@ -489,13 +504,12 @@ ds-icon { flex: none; color: var(--color-text-muted); }`,
     clearTimeout(this.timer);
     this.isOpen.set(false);
   }`,
-      }),
       template: `<span class="trigger" [attr.tabindex]="${isPrice ? '0' : 'link() ? null : 0'}" [attr.aria-describedby]="isOpen() ? panelId : null">
-  <entity-${entity.name}-label [${entity.propertyName}]="$$"${isPrice ? '' : ' [link]="link()"'} />
+  ${isPrice ? `<entity-price-label [price]="$$" />` : nameLine(entity, look)}
 </span>
 @if (isOpen()) {
   <div class="panel" role="tooltip" [id]="panelId">
-    ${status.template}
+    ${statusOf(entity)}
     <entity-${entity.name}-highlight [${entity.propertyName}]="$$" />
     ${look.text ? when(look.text, (path) => `<p>{{ ${path} }}</p>`) : ''}
   </div>
@@ -506,7 +520,7 @@ ds-icon { flex: none; color: var(--color-text-muted); }`,
 /* It touches the name, so the mouse can move into it. */
 .panel { position: absolute; z-index: 10; inset-block-start: 100%; inset-inline-start: 0; display: grid; justify-items: start; gap: calc(var(--space) * 3); box-sizing: border-box; inline-size: min(20rem, 90vw); padding: calc(var(--space) * 4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); box-shadow: var(--shadow); color: var(--color-text); font-family: var(--font-body); animation: appear var(--motion) ease-out; }
 .panel entity-${entity.name}-highlight { inline-size: 100%; }
-p { margin: 0; }
+p { margin: 0; }${isPrice ? '' : `\n${NAME_LINE_STYLES}`}
 @keyframes appear { from { opacity: 0; } }`,
     };
   },
@@ -520,7 +534,6 @@ p { margin: 0; }
       implements: 'FormValueControl<string>',
       extra: `import type { FormValueControl } from '@angular/forms/signals';`,
       core: ['booleanAttribute', 'model', 'output'],
-      own: ['label'],
       inputs: `readonly ${many} = input.required<readonly ${entity.typeName}[]>();
   /** The id of the chosen one. */
   readonly value = model('');
@@ -540,9 +553,7 @@ p { margin: 0; }
       ${hint ? `hint: ${entity.variable}.${hint.name},` : ''}
     })),
   );
-  protected readonly chosen = computed(() =>
-    this.${many}().find(({ id }) => id === this.value()),
-  );`,
+`,
       uses: [`${entity.propertyName}Title`],
       template: `<ds-combobox
   [(value)]="value"
@@ -557,28 +568,23 @@ p { margin: 0; }
   [invalid]="invalid()"
   (searched)="searched.emit($event)"
   (touch)="touch.emit()"
-/>
-@if (chosen(); as one) {
-  <entity-${entity.name}-label [${entity.propertyName}]="one" />
-}`,
-      styles: `:host { display: grid; gap: calc(var(--space) * 2); }
-entity-${entity.name}-label { justify-self: start; font-size: 0.875rem; }`,
+/>`,
+      styles: `:host { display: grid; }`,
     };
   },
 
   header(entity, look) {
-    const status = statusCode(entity);
     const facts = look.facts;
     return {
-      ...join(titleCode(entity), status, optionCode(entity, facts)),
+      ...optionCode(entity, facts),
       about: `The top of a page about one ${entity.label.toLowerCase()}. The slot \`actions\` is for buttons.`,
-      own: ['highlight'],
+      own: ['highlight', ...ownLabel(entity)],
       template: `<header>
   ${look.image ? `<ds-image class="cover" ratio="16 / 9" [priority]="true" [src]="${imagePath(look.image)}?.src" [alt]="${imagePath(look.image)}?.alt ?? ''" />` : mark(entity, look, 'huge')}
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
-      ${status.template}
+      <h1>{{ ${titleOf(entity)} }}</h1>
+      ${statusOf(entity)}
     </div>
     ${look.text ? when(look.text, (path) => `<p>{{ ${path} }}</p>`) : ''}
     <entity-${entity.name}-highlight [${entity.propertyName}]="$$" />
@@ -611,10 +617,11 @@ dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); 
     );
     const wide = (one) => ['long-text', 'items', 'pictures', 'object'].includes(one.kind) && one.kind !== 'object';
     return {
-      ...join(statusCode(entity), optionCode(entity, fields)),
+      ...optionCode(entity, fields),
+      own: ownLabel(entity),
       about: `Everything known about it, for a details page or a print. Leaves out what isn't filled in.`,
       template: `<dl>
-  ${entity.statuses ? `<div><dt>{{ 'Status' | text }}</dt><dd>${statusCode(entity).template}</dd></div>` : ''}
+  ${entity.statuses ? `<div><dt>{{ 'Status' | text }}</dt><dd>${statusOf(entity)}</dd></div>` : ''}
   ${fields
     .map((field) =>
       when(
@@ -706,7 +713,7 @@ function specFile(entity, look) {
   const label = (n) => (title.includes('{') ? title.replace(/\{(\w+)\}/g, (_, one) => (one === main ? n : 'Eastmere')) : n);
   const changes = (n, id) => `{ id: 'demo:${id}', ${main}: '${n}'${title.includes('{city}') ? ", city: 'Eastmere'" : ''}${statuses ? `, status: '${statuses[0].value}'` : ''} }`;
   const shown = look.amount && !look.amount.optional ? look.amount : undefined;
-  const views = ['Card', 'Header', 'HoverCard', 'Picker', 'Row', 'Skeleton', 'Summary', 'Tile'];
+  const views = ['Card', 'Header', 'HoverCard', ...(statuses ? ['Label'] : []), 'Picker', 'Row', 'Skeleton', 'Summary', 'Tile'];
   const text = look.all.find((one) => !one.optional && one.kind === 'date');
   return `import { Binding, Type, inputBinding, signal, twoWayBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
@@ -745,7 +752,17 @@ describe('the views of ${a(entity.label)}', () => {
     expect(await screen.findByRole('heading', { level: 1, name: '${label('Comet')}' })).toBeTruthy();
   });
 
-  it('lists everything known, and leaves out the rest', async () => {
+${
+    statuses
+      ? `  it('says where it stands', async () => {
+    mount(${typeName}Label);
+
+    expect(await screen.findByText('${statuses[0].label}')).toBeTruthy();
+  });
+
+`
+      : ''
+  }  it('lists everything known, and leaves out the rest', async () => {
     mount(${typeName}Summary);
 
     ${text ? `expect((await screen.findAllByText('${text.label}')).length).toBeGreaterThan(0);\n    expect(screen.getAllByText('Mar 9, 2026').length).toBeGreaterThan(0);` : `expect(await screen.findAllByText('Comet')).toBeTruthy();`}

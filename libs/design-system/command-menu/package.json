@@ -4,6 +4,7 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@marketplace/design-system/dialog": "0.0.1",
+    "@marketplace/toolkit/ids": "0.0.1",
     "@marketplace/toolkit/text": "0.0.1"
   },
   "sideEffects": false,

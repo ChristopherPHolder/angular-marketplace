@@ -1,16 +1,22 @@
 @if (slots()['hero']; as hero) {
-  <section class="hero"><ng-container [ngTemplateOutlet]="hero" /></section>
+  <section class="hero">
+    <ng-container [ngTemplateOutlet]="hero.content" />
+  </section>
 }
 @if (slots()['extra']; as extra) {
-  <aside class="extra"><ng-container [ngTemplateOutlet]="extra" /></aside>
+  <aside class="extra">
+    <ng-container [ngTemplateOutlet]="extra.content" />
+  </aside>
 }
 @if (slots()['main']; as main) {
-  <section class="feed"><ng-container [ngTemplateOutlet]="main" /></section>
+  <section class="feed">
+    <ng-container [ngTemplateOutlet]="main.content" />
+  </section>
 }
 @if (slots()['footer'] || options().backToTop) {
   <div class="end">
     @if (slots()['footer']; as footer) {
-      <div class="group core-around-slot">
+      <div class="group" [coreOnly]="footer.only">
         <button
           dsButton
           class="opener"
@@ -25,9 +31,7 @@
           [id]="aboutId"
           [closeLabel]="'Close' | text"
         >
-          <div class="core-slot">
-            <ng-container [ngTemplateOutlet]="footer" />
-          </div>
+          <ng-container [ngTemplateOutlet]="footer.content" />
         </footer>
       </div>
     }

@@ -504,7 +504,14 @@ ${helpers}`,
  * @param chosen an expression for what is chosen, in the template
  * @param emit an expression that hands on `next`
  */
-export const severalPicker = ({ options, pipe, chosen, emit, label, empty }) => ({
+export const severalPicker = ({
+  options,
+  pipe,
+  chosen,
+  emit,
+  label,
+  empty,
+}) => ({
   template: `
 @for (one of ${chosen}; track one) {
   <ds-chip [removeLabel]="'Remove {name}' | text: { name: (one | ${pipe}) }" (removed)="toggle(one)">{{ one | ${pipe} }}</ds-chip>

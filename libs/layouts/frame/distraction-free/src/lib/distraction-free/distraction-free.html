@@ -2,7 +2,9 @@
   <button [dsSkipLink]="content">{{ 'Skip to content' | text }}</button>
 }
 @if (slots()['header']; as header) {
-  <header class="quiet"><ng-container [ngTemplateOutlet]="header" /></header>
+  <header class="quiet">
+    <ng-container [ngTemplateOutlet]="header.content" />
+  </header>
 }
 @if (options().menu === 'corner') {
   @if (slots()['navigation']; as navigation) {
@@ -25,15 +27,17 @@
       [closeLabel]="'Close' | text"
       [attr.aria-label]="'Main menu' | text"
     >
-      <ng-container [ngTemplateOutlet]="navigation" />
+      <ng-container [ngTemplateOutlet]="navigation.content" />
     </nav>
   }
 }
 <main #content id="content" tabindex="-1">
-  <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
+  <ng-container [ngTemplateOutlet]="slots()['main']?.content" />
 </main>
 @if (slots()['aside']; as aside) {
-  <aside class="quiet"><ng-container [ngTemplateOutlet]="aside" /></aside>
+  <aside class="quiet">
+    <ng-container [ngTemplateOutlet]="aside.content" />
+  </aside>
 }
 @if (
   slots()['footer'] || (slots()['navigation'] && options().menu === 'footer')
@@ -42,10 +46,10 @@
     @if (options().menu === 'footer') {
       @if (slots()['navigation']; as navigation) {
         <nav [attr.aria-label]="'Main menu' | text">
-          <ng-container [ngTemplateOutlet]="navigation" />
+          <ng-container [ngTemplateOutlet]="navigation.content" />
         </nav>
       }
     }
-    <ng-container [ngTemplateOutlet]="slots()['footer'] ?? null" />
+    <ng-container [ngTemplateOutlet]="slots()['footer']?.content" />
   </footer>
 }

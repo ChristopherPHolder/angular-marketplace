@@ -8,9 +8,8 @@ import {
   model,
   output,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import type { FormValueControl } from '@angular/forms/signals';
-
-let nextId = 0;
 
 /** One choice out of a few, all in sight. Put `ds-radio-option` elements inside. */
 @Component({
@@ -50,7 +49,7 @@ export class Radio implements FormValueControl<string> {
   /** @internal */
   readonly looksInvalid = computed(() => this.invalid() && this.touched());
 
-  private readonly id = `ds-radio-${nextId++}`;
+  private readonly id = inject(UniqueIds).next('ds-radio');
   private readonly element =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 

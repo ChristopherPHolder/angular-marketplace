@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Case, caseTitle } from '@marketplace/entities/case/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { CaseLabel } from '../case-label/case-label';
 
 /** Chooses one of several cases by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-case-picker',
-  imports: [CaseLabel, Combobox, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './case-picker.html',
   styleUrl: './case-picker.scss',
 })
@@ -41,8 +40,5 @@ export class CasePicker implements FormValueControl<string> {
       label: caseTitle(supportCase),
       hint: supportCase.openedByName,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.cases().find(({ id }) => id === this.value()),
   );
 }

@@ -37,7 +37,7 @@
   }
 }
 
-.map .core-slot {
+.map .content {
   block-size: 100%;
 }
 
@@ -59,7 +59,7 @@ footer {
     order: 1;
     max-inline-size: 100%;
   }
-  .map .core-slot {
+  .map .content {
     block-size: 60dvh;
   }
   footer {
@@ -89,7 +89,7 @@ footer {
   :host([data-filters='row']) .filters {
     flex: 0 0 auto;
   }
-  :host([data-filters='row']) .filters .core-slot {
+  :host([data-filters='row']) .filters .content {
     padding: var(--pad);
     border-radius: var(--radius);
     background: var(--color-surface);

@@ -1,0 +1,27 @@
+<form
+  role="search"
+  (submit)="$event.preventDefault(); queryChange.emit(words())"
+>
+  <ds-search-field
+    [value]="words()"
+    (valueChange)="words.set($event); $event || queryChange.emit('')"
+    [label]="'Search in questions' | text"
+    [placeholder]="'Search in questions' | text"
+    [clearLabel]="'Clear' | text"
+  />
+</form>
+<p role="status">
+  @if (total(); as count) {
+    {{ '{count} found' | text: { count } }}
+  }
+</p>
+<select
+  dsSelect
+  [attr.aria-label]="'Order' | text"
+  [value]="sort()"
+  (valueChange)="sortChange.emit($event)"
+>
+  @for (order of orders; track order.value) {
+    <option [value]="order.value">{{ order.label | text }}</option>
+  }
+</select>

@@ -8,11 +8,8 @@ import {
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
-import {
-  Listing,
-  listingPrice,
-  listingTitle,
-} from '@marketplace/entities/listing/model';
+import { Listing, listingPrice } from '@marketplace/entities/listing/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
   OpenedHere,
@@ -20,10 +17,20 @@ import {
 } from '@marketplace/interactions/opening-a-listing';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 
+import { ListingTitlePipe } from '../listing-title-pipe';
+
 /** All pictures side by side: a finger or the keyboard moves through them. */
 @Component({
   selector: 'entity-listing-swipeable-card',
-  imports: [CardLink, Image, MarketLink, Opening, PriceLabel, TextPipe],
+  imports: [
+    CardLink,
+    Image,
+    ListingTitlePipe,
+    MarketLink,
+    Opening,
+    PriceLabel,
+    TextPipe,
+  ],
   templateUrl: './listing-swipeable-card.html',
   styleUrl: './listing-swipeable-card.scss',
 })
@@ -36,6 +43,5 @@ export class ListingSwipeableCard {
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
   protected readonly price = computed(() => listingPrice(this.listing()));
 }

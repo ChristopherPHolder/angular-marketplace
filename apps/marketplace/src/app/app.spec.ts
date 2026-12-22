@@ -6,6 +6,8 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
+import { ErrorReporter } from '@marketplace/core/errors/util';
+import { provideSession } from '@marketplace/core/session/data-access';
 import { appRoutes } from './app.routes';
 
 describe('routes', () => {
@@ -26,7 +28,12 @@ describe('routes', () => {
 
 async function setup(address: string) {
   TestBed.configureTestingModule({
-    providers: [provideRouter(appRoutes), provideApiClientFake()],
+    providers: [
+      provideRouter(appRoutes),
+      provideApiClientFake(),
+      { provide: ErrorReporter, useValue: { report: vi.fn() } },
+      provideSession(),
+    ],
   });
   TestBed.inject(ApiClientFake).onGet('markets', [
     {

@@ -8,3 +8,4 @@ export * from './lib/metric-row/metric-row';
 export * from './lib/metric-skeleton/metric-skeleton';
 export * from './lib/metric-summary/metric-summary';
 export * from './lib/metric-tile/metric-tile';
+export * from './lib/metric-title-pipe';

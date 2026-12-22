@@ -17,13 +17,15 @@ import {
   LISTING_PER_OPTIONS,
   Listing,
   listingOption,
-  listingTitle,
 } from '@marketplace/entities/listing/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
+
+import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** Who does it, how good they are and what an hour costs. */
 @Component({
@@ -31,6 +33,7 @@ import {
   imports: [
     Avatar,
     CardLink,
+    ListingTitlePipe,
     MarketLink,
     MoneyPipe,
     NumberPipe,
@@ -50,7 +53,6 @@ export class ListingServiceCard {
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
   protected readonly per = computed(() =>
     listingOption(LISTING_PER_OPTIONS, this.listing().per),
   );

@@ -1,0 +1,51 @@
+<core-page-layout page="listing/questions/all-questions">
+  <ng-template coreSlot="main">
+    <header class="intro">
+      <h1>{{ 'All questions' | text }}</h1>
+      <p>{{ 'Asked by buyers, answered by the seller.' | text }}</p>
+    </header>
+    <listing-all-questions-page-toolbar
+      [query]="q()"
+      [sort]="sort()"
+      [total]="shown()?.total"
+      (queryChange)="show({ q: $event })"
+      (sortChange)="show({ sort: $event })"
+    />
+    <listing-all-questions-page-filter-bar
+      [filters]="filters()"
+      (filtersChange)="show($event)"
+    />
+    @if (list.hasValue()) {
+      @if (shown()?.items; as items) {
+        @if (items.length) {
+          <listing-all-questions-page-table
+            [items]="items"
+            [sort]="sort()"
+            (sortChange)="show({ sort: $event })"
+          />
+          <ds-pagination
+            [pageCount]="pageCount()"
+            [page]="p()"
+            (pageChange)="show({ p: $event })"
+            [label]="'Pages' | text"
+            [previousLabel]="'Previous page' | text"
+            [nextLabel]="'Next page' | text"
+            [pageLabel]="'Page' | text"
+          />
+        } @else {
+          <listing-all-questions-page-empty
+            [isNarrowed]="isNarrowed()"
+            (cleared)="clear()"
+          />
+        }
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this list"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <listing-all-questions-page-skeleton />
+    }
+  </ng-template>
+</core-page-layout>

@@ -17,8 +17,8 @@ import {
   LISTING_PER_OPTIONS,
   Listing,
   listingOption,
-  listingTitle,
 } from '@marketplace/entities/listing/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
   OpenedHere,
@@ -27,6 +27,7 @@ import {
 import { CardAttributes } from '@marketplace/core/catalog/ui';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { ListingPicture } from '../listing-picture/listing-picture';
+import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** What it costs per night or month, and what a guest wants to know first. */
 @Component({
@@ -35,6 +36,7 @@ import { ListingPicture } from '../listing-picture/listing-picture';
     CardAttributes,
     CardLink,
     ListingPicture,
+    ListingTitlePipe,
     MarketLink,
     MoneyPipe,
     NumberPipe,
@@ -54,7 +56,6 @@ export class ListingRentalCard {
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
   private readonly market = inject(MarketStore);
   /** Unknown when the market no longer sells this type. */
   protected readonly type = computed(

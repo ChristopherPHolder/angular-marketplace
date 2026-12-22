@@ -89,7 +89,16 @@ describe(SearchFirstSkeleton, () => {
     <ng-template #footer><p>the footer</p></ng-template>
     <layout-landing-search-first
       [options]="options()"
-      [slots]="full() ? { hero, main, extra, footer } : { main }"
+      [slots]="
+        full()
+          ? {
+              hero: { content: hero },
+              main: { content: main },
+              extra: { content: extra },
+              footer: { content: footer },
+            }
+          : { main: { content: main } }
+      "
     />
   `,
 })

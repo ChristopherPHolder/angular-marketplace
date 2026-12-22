@@ -8,3 +8,4 @@ export * from './lib/address-row/address-row';
 export * from './lib/address-skeleton/address-skeleton';
 export * from './lib/address-summary/address-summary';
 export * from './lib/address-tile/address-tile';
+export * from './lib/address-title-pipe';

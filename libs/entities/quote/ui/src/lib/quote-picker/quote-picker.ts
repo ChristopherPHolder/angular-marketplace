@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Quote, quoteTitle } from '@marketplace/entities/quote/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { QuoteLabel } from '../quote-label/quote-label';
 
 /** Chooses one of several quotes by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-quote-picker',
-  imports: [Combobox, QuoteLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './quote-picker.html',
   styleUrl: './quote-picker.scss',
 })
@@ -41,8 +40,5 @@ export class QuotePicker implements FormValueControl<string> {
       label: quoteTitle(quote),
       hint: quote.provider,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.quotes().find(({ id }) => id === this.value()),
   );
 }

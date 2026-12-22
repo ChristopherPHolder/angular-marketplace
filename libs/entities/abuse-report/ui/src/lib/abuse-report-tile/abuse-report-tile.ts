@@ -7,14 +7,16 @@ import {
   ABUSE_REPORT_REASON_OPTIONS,
   AbuseReport,
   abuseReportOption,
-  abuseReportTitle,
 } from '@marketplace/entities/abuse-report/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
+
+import { AbuseReportTitlePipe } from '../abuse-report-title-pipe';
 
 /** A small square for a shelf or a dashboard: what it is and one number. */
 @Component({
   selector: 'entity-abuse-report-tile',
-  imports: [Badge, CardLink, Icon, MarketLink, TextPipe],
+  imports: [AbuseReportTitlePipe, Badge, CardLink, Icon, MarketLink, TextPipe],
   templateUrl: './abuse-report-tile.html',
   styleUrl: './abuse-report-tile.scss',
 })
@@ -23,9 +25,6 @@ export class AbuseReportTile {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly title = computed(() =>
-    abuseReportTitle(this.abuseReport()),
-  );
   protected readonly reasonOption = computed(() =>
     abuseReportOption(ABUSE_REPORT_REASON_OPTIONS, this.abuseReport().reason),
   );

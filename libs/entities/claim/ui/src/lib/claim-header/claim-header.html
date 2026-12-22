@@ -2,10 +2,8 @@
   <span class="mark icon"><ds-icon name="shield" [size]="24" /></span>
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
+      <h1>{{ claim() | claimTitle }}</h1>
+      <entity-claim-label [claim]="claim()" />
     </div>
     <p>{{ claim().description }}</p>
     <entity-claim-highlight [claim]="claim()" />

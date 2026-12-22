@@ -3,16 +3,18 @@
     <span class="mark icon"><ds-icon name="gift" [size]="24" /></span>
     <div class="names">
       @if (link(); as path) {
-        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+        <a dsCardLink [coreMarketLink]="path">{{
+          promotion() | promotionTitle
+        }}</a>
       } @else {
-        <span>{{ title() }}</span>
+        <span>{{ promotion() | promotionTitle }}</span>
       }
       @let codeValue = promotion().code;
       @if (codeValue !== undefined) {
         <span class="subtitle">{{ codeValue }}</span>
       }
     </div>
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-promotion-label [promotion]="promotion()" />
   </div>
   <entity-promotion-highlight [promotion]="promotion()" />
   @let termsValue = promotion().terms;

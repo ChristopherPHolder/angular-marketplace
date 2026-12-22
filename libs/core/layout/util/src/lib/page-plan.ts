@@ -4,6 +4,7 @@ import {
   WidgetPlacement,
 } from '@marketplace/core/configuration/util';
 import { LayoutKind } from './layout-definition';
+import { toWords } from './options/option-fields';
 
 /** What a page needs, in a form that is easy to draw. */
 export interface PagePlan {
@@ -73,6 +74,5 @@ function readTemplate(template: string): TemplateName {
 /** `Key facts` for `listing/details/key-facts`, when the market gave no label. */
 export function labelOf({ label, widget }: WidgetPlacement): string {
   if (label) return label;
-  const words = widget.slice(widget.lastIndexOf('/') + 1).replaceAll('-', ' ');
-  return words.charAt(0).toUpperCase() + words.slice(1);
+  return toWords(widget.slice(widget.lastIndexOf('/') + 1));
 }

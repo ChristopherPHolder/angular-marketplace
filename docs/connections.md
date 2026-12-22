@@ -1,6 +1,6 @@
 # Connections
 
-**Status: proposed.** Written by `npm run map` from [`tools/map/map.json`](../tools/map/map.json).
+Written by `npm run map` from [`tools/map/map.json`](../tools/map/map.json).
 
 Areas can't import each other, but they still have to work together. They do so in four ways:
 
@@ -144,12 +144,12 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 3,047 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 3,048 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |            990 |
-| `core/session/data-access`              |            379 |
+| `core/api/data-access`                  |          1,228 |
+| `core/session/data-access`              |            653 |
 | `entities/listing/ui`                   |          1,317 |
 | `core/reporting/ui`                     |            106 |
 | `entities/order/data-access`            |            199 |

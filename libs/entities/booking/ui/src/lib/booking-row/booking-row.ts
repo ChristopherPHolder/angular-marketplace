@@ -10,18 +10,22 @@ import { CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
 import {
   BOOKING_KIND_OPTIONS,
-  BOOKING_STATUSES,
   Booking,
   bookingOption,
-  bookingTitle,
 } from '@marketplace/entities/booking/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
+
+import { BookingLabel } from '../booking-label/booking-label';
+import { BookingTitlePipe } from '../booking-title-pipe';
 
 /** One line in a list. Facts leave from the right when there is less room. */
 @Component({
   selector: 'entity-booking-row',
   imports: [
     Badge,
+    BookingLabel,
+    BookingTitlePipe,
     CardLink,
     DatePipe,
     Icon,
@@ -38,10 +42,6 @@ export class BookingRow {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly title = computed(() => bookingTitle(this.booking()));
-  protected readonly status = computed(() =>
-    bookingOption(BOOKING_STATUSES, this.booking().status),
-  );
   protected readonly kindOption = computed(() =>
     bookingOption(BOOKING_KIND_OPTIONS, this.booking().kind),
   );

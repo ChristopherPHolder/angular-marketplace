@@ -1,7 +1,5 @@
 # White label
 
-**Status: proposed.** Nothing here is built yet.
-
 This app is meant to be sold to many clients, each running their own marketplaces on it. This page says what a client can change without a release, where their data comes from, and what stays fixed.
 
 ## Who is who

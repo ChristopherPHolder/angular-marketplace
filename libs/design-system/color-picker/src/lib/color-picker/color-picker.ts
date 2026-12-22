@@ -9,6 +9,7 @@ import {
   model,
   output,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { FormValueControl } from '@angular/forms/signals';
 import { parseHex, readableTextOn, toHex } from '@marketplace/toolkit/colors';
 
@@ -17,8 +18,6 @@ export interface ColorSwatch {
   readonly color: string;
   readonly label: string;
 }
-
-let nextId = 0;
 
 /** One of a few given colors, or any other from the browser's own picker. */
 @Component({
@@ -48,7 +47,7 @@ export class ColorPicker implements FormValueControl<string> {
 
   private readonly host =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  protected readonly groupName = `ds-color-picker-${nextId++}`;
+  protected readonly groupName = inject(UniqueIds).next('ds-color-picker');
   protected readonly choices = computed(() =>
     this.swatches().map(({ color, label }) => {
       const hex = normalize(color) ?? color;

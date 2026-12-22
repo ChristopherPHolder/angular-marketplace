@@ -14,6 +14,16 @@ describe(PhoneSheet, () => {
     await expect.poll(() => filters.dataset['from']).toBe('end');
   });
 
+  it('has an id for the button that opens it', async () => {
+    mountFilters();
+    const filters = await screen.findByRole('complementary');
+
+    const button = screen.getByRole('button', { name: 'Filters' });
+
+    await expect.poll(() => filters.id).toMatch(/^ds-phone-sheet-/);
+    expect(button.getAttribute('popovertarget')).toBe(filters.id);
+  });
+
   it('closes with its button', async () => {
     const { togglePopover } = mountFilters();
 
@@ -81,7 +91,9 @@ function mountFilters({ everywhere = false } = {}) {
 @Component({
   imports: [PhoneSheet],
   template: `
+    <button type="button" [attr.popovertarget]="filters.id()">Filters</button>
     <aside
+      #filters="dsPhoneSheet"
       dsPhoneSheet="end"
       closeLabel="Show results"
       [everywhere]="everywhere()"

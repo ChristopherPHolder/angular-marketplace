@@ -15,6 +15,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { form, submit } from '@angular/forms/signals';
 import {
   FieldProblem,
@@ -28,8 +29,6 @@ import {
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { CustomField, CustomFieldContext } from '../custom-field/custom-field';
 import { SchemaFormField } from '../schema-form-field/schema-form-field';
-
-let lastId = 0;
 
 /**
  * A whole form, drawn from its schema:
@@ -84,7 +83,7 @@ export class SchemaForm {
     schemaRules(this.schema, this.unsolved),
   );
 
-  private readonly id = `core-form-${++lastId}`;
+  private readonly id = inject(UniqueIds).next('core-form');
   protected readonly fields = computed(() =>
     this.schema()
       .fields.filter(({ name }) => name in this.model())

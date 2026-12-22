@@ -14,8 +14,10 @@ import {
 } from '@marketplace/core/configuration/util';
 import {
   LayoutRegistry,
+  LayoutSlot,
   LayoutSlots,
   Only,
+  onlyOf,
   planPage,
 } from '@marketplace/core/layout/util';
 import { PageContext, WidgetRegistry } from '@marketplace/core/widgets/util';
@@ -23,6 +25,8 @@ import { LayoutOutlet } from '../layout-outlet/layout-outlet';
 import { LayoutPart } from '../layout-outlet/layout-part';
 import { Section } from '../section/section';
 import { Slot } from '../slot/slot';
+
+type FilledSlot = Pick<LayoutSlot, 'only'> & { readonly name: string };
 
 /**
  * A page the way the market arranged it, around what the code itself brings:
@@ -55,7 +59,7 @@ export class PageLayout {
   readonly context = input<PageContext>({});
 
   private readonly fixed = contentChildren(Slot);
-  private readonly parts = viewChildren<LayoutPart<string>>(LayoutPart);
+  private readonly parts = viewChildren<LayoutPart<FilledSlot>>(LayoutPart);
 
   private readonly plan = computed(() => {
     const page = this.market.configuration().pages[this.page()];
@@ -90,12 +94,20 @@ export class PageLayout {
           .filter(({ widgets }) => widgets.length)
           .map((section) => ({ ...section, only: onlyOf(section.widgets) })),
       }))
-      .filter(({ fixed, sections }) => fixed.length || sections.length);
+      .filter(({ fixed, sections }) => fixed.length || sections.length)
+      .map((slot) => ({
+        ...slot,
+        // What the code itself brings is there on every screen.
+        only: slot.fixed.length ? undefined : onlyOf(slot.sections),
+      }));
   });
 
   protected readonly inputs = computed(() => ({
     slots: Object.fromEntries(
-      this.parts().map((part) => [part.coreLayoutPart(), part.template]),
+      this.parts().map(({ coreLayoutPart, template }) => {
+        const { name, only } = coreLayoutPart();
+        return [name, { content: template, only }];
+      }),
     ) satisfies LayoutSlots,
     options: this.plan().options,
   }));
@@ -106,11 +118,4 @@ export class PageLayout {
   private exists({ widget }: WidgetPlacement): boolean {
     return this.widgets.find(widget) !== undefined;
   }
-}
-
-/** The one screen all of them are for, if there is one. */
-function onlyOf([first, ...others]: readonly WidgetPlacement[]) {
-  return others.every(({ only }) => only === first?.only)
-    ? first?.only
-    : undefined;
 }

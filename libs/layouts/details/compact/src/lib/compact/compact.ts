@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { DEFAULTS, readOptions } from '../compact-options';
 
@@ -10,7 +10,7 @@ import { DEFAULTS, readOptions } from '../compact-options';
  */
 @Component({
   selector: 'layout-details-compact',
-  imports: [NgTemplateOutlet, TextPipe],
+  imports: [NgTemplateOutlet, Only, TextPipe],
   templateUrl: './compact.html',
   styleUrl: './compact.scss',
   host: { '[attr.data-thumbnail]': 'options().thumbnail' },

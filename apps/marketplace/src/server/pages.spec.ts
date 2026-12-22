@@ -56,6 +56,15 @@ describe('servePages', () => {
 
     expect([missing.statusCode, written.statusCode]).toEqual([404, 404]);
   });
+
+  it('answers when a page breaks, and nobody keeps that', async () => {
+    const app = await setup();
+
+    const { statusCode, headers } = await app.inject('/broken');
+
+    expect(statusCode).toBe(500);
+    expect(headers['cache-control']).toBe('no-store');
+  });
 });
 
 async function setup() {
@@ -70,6 +79,7 @@ async function setup() {
       files,
       draw: async ({ url }, response) => {
         if (url === '/nowhere') return false;
+        if (url === '/broken') throw new Error('This page broke');
         response.end(`Page ${url}`);
         return true;
       },

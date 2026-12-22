@@ -1,10 +1,11 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import {
   AttributeDefinition,
   FilterValue,
 } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { classesOf } from '../energy-class';
 import { EnergyLetter } from '../energy-letter/energy-letter';
 
@@ -26,15 +27,13 @@ export class EnergyClassFilter {
   protected readonly worst = computed(() =>
     this.scale().findLast((letter) => this.value().includes(letter)),
   );
-  protected readonly name = `field-energy-class-${nextId++}`;
+  protected readonly name = inject(UniqueIds).next('field-energy-class');
 
   protected choose(letter: string): void {
     const scale = this.scale();
     this.valueChange.emit(scale.slice(0, scale.indexOf(letter) + 1));
   }
 }
-
-let nextId = 0;
 
 /** Filters come from an address, where anybody can write anything. */
 function readChosen(value: unknown): readonly string[] {

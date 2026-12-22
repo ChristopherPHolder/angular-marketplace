@@ -1,19 +1,21 @@
 <div class="spread">
   @if (slots()['hero']; as hero) {
-    <section class="cover"><ng-container [ngTemplateOutlet]="hero" /></section>
+    <section class="cover">
+      <ng-container [ngTemplateOutlet]="hero.content" />
+    </section>
   }
   @if (slots()['extra']; as extra) {
-    <section class="stories core-around-slot">
+    <section class="stories" [coreOnly]="extra.only">
       <h2>{{ options().extraTitle | text }}</h2>
-      <div class="core-slot"><ng-container [ngTemplateOutlet]="extra" /></div>
+      <ng-container [ngTemplateOutlet]="extra.content" />
     </section>
   }
 </div>
 @if (slots()['main']; as main) {
   <section class="main" coreReveal="fade">
-    <ng-container [ngTemplateOutlet]="main" />
+    <ng-container [ngTemplateOutlet]="main.content" />
   </section>
 }
 @if (slots()['footer']; as footer) {
-  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  <footer><ng-container [ngTemplateOutlet]="footer.content" /></footer>
 }

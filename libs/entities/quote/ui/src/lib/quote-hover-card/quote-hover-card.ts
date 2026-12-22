@@ -1,23 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  QUOTE_STATUSES,
-  Quote,
-  quoteOption,
-} from '@marketplace/entities/quote/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { Quote } from '@marketplace/entities/quote/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { QuoteHighlight } from '../quote-highlight/quote-highlight';
 import { QuoteLabel } from '../quote-label/quote-label';
-
-let nextId = 0;
+import { QuoteTitlePipe } from '../quote-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -25,7 +15,7 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-quote-hover-card',
-  imports: [Badge, QuoteHighlight, QuoteLabel, TextPipe],
+  imports: [Icon, MarketLink, QuoteHighlight, QuoteLabel, QuoteTitlePipe],
   templateUrl: './quote-hover-card.html',
   styleUrl: './quote-hover-card.scss',
   host: {
@@ -41,10 +31,9 @@ export class QuoteHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    quoteOption(QUOTE_STATUSES, this.quote().status),
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-quote-hover-card',
   );
-  protected readonly panelId = `entity-quote-hover-card-${nextId++}`;
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

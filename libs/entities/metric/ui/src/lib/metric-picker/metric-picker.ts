@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Metric, metricTitle } from '@marketplace/entities/metric/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { MetricLabel } from '../metric-label/metric-label';
 
 /** Chooses one of several numbers by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-metric-picker',
-  imports: [Combobox, MetricLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './metric-picker.html',
   styleUrl: './metric-picker.scss',
 })
@@ -41,8 +40,5 @@ export class MetricPicker implements FormValueControl<string> {
       label: metricTitle(metric),
       hint: metric.explanation,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.metrics().find(({ id }) => id === this.value()),
   );
 }

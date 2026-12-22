@@ -12,6 +12,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 
 export interface TourStep {
   readonly heading: string;
@@ -29,8 +30,6 @@ interface Box {
 
 /** Around what is lit, and between that and the card. */
 const GAP = 8;
-
-let created = 0;
 
 /** Shows people around a page, one part at a time. */
 @Component({
@@ -61,7 +60,7 @@ export class Tour {
     viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly card = viewChild<ElementRef<HTMLElement>>('card');
 
-  protected readonly headingId = `ds-tour-${created++}`;
+  protected readonly headingId = inject(UniqueIds).next('ds-tour');
   protected readonly step = computed(() =>
     this.open() ? this.steps().at(this.current()) : undefined,
   );

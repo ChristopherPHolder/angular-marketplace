@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { AbuseReportCard } from './abuse-report-card/abuse-report-card';
 import { AbuseReportHeader } from './abuse-report-header/abuse-report-header';
 import { AbuseReportHoverCard } from './abuse-report-hover-card/abuse-report-hover-card';
+import { AbuseReportLabel } from './abuse-report-label/abuse-report-label';
 import { AbuseReportPicker } from './abuse-report-picker/abuse-report-picker';
 import { AbuseReportRow } from './abuse-report-row/abuse-report-row';
 import { AbuseReportSkeleton } from './abuse-report-skeleton/abuse-report-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a report', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(AbuseReportLabel);
+
+    expect(await screen.findByText('Open')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

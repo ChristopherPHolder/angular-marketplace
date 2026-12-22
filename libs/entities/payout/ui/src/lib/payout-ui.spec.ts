@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { PayoutCard } from './payout-card/payout-card';
 import { PayoutHeader } from './payout-header/payout-header';
 import { PayoutHoverCard } from './payout-hover-card/payout-hover-card';
+import { PayoutLabel } from './payout-label/payout-label';
 import { PayoutPicker } from './payout-picker/payout-picker';
 import { PayoutRow } from './payout-row/payout-row';
 import { PayoutSkeleton } from './payout-skeleton/payout-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a payout', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(PayoutLabel);
+
+    expect(await screen.findByText('Planned')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

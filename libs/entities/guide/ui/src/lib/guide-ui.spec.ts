@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { GuideCard } from './guide-card/guide-card';
 import { GuideHeader } from './guide-header/guide-header';
 import { GuideHoverCard } from './guide-hover-card/guide-hover-card';
+import { GuideLabel } from './guide-label/guide-label';
 import { GuidePicker } from './guide-picker/guide-picker';
 import { GuideRow } from './guide-row/guide-row';
 import { GuideSkeleton } from './guide-skeleton/guide-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a guide', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(GuideLabel);
+
+    expect(await screen.findByText('Draft')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

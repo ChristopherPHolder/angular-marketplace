@@ -68,7 +68,16 @@ describe(TimelineSkeleton, () => {
     <ng-template #side><p>the side</p></ng-template>
     <layout-personal-timeline
       [options]="options()"
-      [slots]="full() ? { header, navigation, main, side } : { main }"
+      [slots]="
+        full()
+          ? {
+              header: { content: header },
+              navigation: { content: navigation },
+              main: { content: main },
+              side: { content: side },
+            }
+          : { main: { content: main } }
+      "
     />
   `,
 })

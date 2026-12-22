@@ -2,7 +2,7 @@
   <span class="mark icon"><ds-icon name="chart" [size]="24" /></span>
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
+      <h1>{{ metric() | metricTitle }}</h1>
     </div>
     <p>{{ metric().explanation }}</p>
     <entity-metric-highlight [metric]="metric()" />

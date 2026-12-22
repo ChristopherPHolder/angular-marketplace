@@ -4,6 +4,10 @@ import {
   isMainModule,
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
+import {
+  DEMO_PASSWORD,
+  DEMO_PEOPLE,
+} from '@marketplace/sources/demo/authentication';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './server/create-server';
@@ -15,6 +19,10 @@ const angularApp = new AngularNodeAppEngine();
 const app = createServer({
   markets,
   sourcesFor: plannedSources(),
+  demoPeople: DEMO_PEOPLE.map((person) => ({
+    ...person,
+    password: DEMO_PASSWORD,
+  })),
   logger: { level: process.env['LOG_LEVEL'] ?? 'warn' },
   pages: {
     files: resolve(dirname(fileURLToPath(import.meta.url)), '../browser'),

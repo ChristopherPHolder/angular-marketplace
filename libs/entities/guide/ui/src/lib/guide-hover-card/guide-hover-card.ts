@@ -1,23 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  GUIDE_STATUSES,
-  Guide,
-  guideOption,
-} from '@marketplace/entities/guide/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { Guide } from '@marketplace/entities/guide/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { GuideHighlight } from '../guide-highlight/guide-highlight';
 import { GuideLabel } from '../guide-label/guide-label';
-
-let nextId = 0;
+import { GuideTitlePipe } from '../guide-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -25,7 +15,7 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-guide-hover-card',
-  imports: [Badge, GuideHighlight, GuideLabel, TextPipe],
+  imports: [GuideHighlight, GuideLabel, GuideTitlePipe, Icon, MarketLink],
   templateUrl: './guide-hover-card.html',
   styleUrl: './guide-hover-card.scss',
   host: {
@@ -41,10 +31,9 @@ export class GuideHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    guideOption(GUIDE_STATUSES, this.guide().status),
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-guide-hover-card',
   );
-  protected readonly panelId = `entity-guide-hover-card-${nextId++}`;
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

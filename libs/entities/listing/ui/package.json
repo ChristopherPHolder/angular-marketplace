@@ -22,7 +22,8 @@
     "@marketplace/entities/listing/model": "0.0.1",
     "@marketplace/entities/price/model": "0.0.1",
     "@marketplace/entities/price/ui": "0.0.1",
-    "@marketplace/interactions/opening-a-listing": "0.0.1"
+    "@marketplace/interactions/opening-a-listing": "0.0.1",
+    "@marketplace/toolkit/ids": "0.0.1"
   },
   "sideEffects": false,
   "private": true

@@ -9,10 +9,9 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import type { FormValueControl } from '@angular/forms/signals';
 import { RatingStar } from '@marketplace/design-system/rating';
-
-let nextId = 0;
 
 /** Lets people rate with stars. They are radio buttons underneath. */
 @Component({
@@ -59,7 +58,7 @@ export class RatingInput implements FormValueControl<number> {
   );
   protected readonly groupName = computed(() => this.name() || this.id);
 
-  private readonly id = `ds-rating-input-${nextId++}`;
+  private readonly id = inject(UniqueIds).next('ds-rating-input');
   private readonly element =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 

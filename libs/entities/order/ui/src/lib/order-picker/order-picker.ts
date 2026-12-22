@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Order, orderTitle } from '@marketplace/entities/order/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { OrderLabel } from '../order-label/order-label';
 
 /** Chooses one of several orders by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-order-picker',
-  imports: [Combobox, OrderLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './order-picker.html',
   styleUrl: './order-picker.scss',
 })
@@ -41,8 +40,5 @@ export class OrderPicker implements FormValueControl<string> {
       label: orderTitle(order),
       hint: order.sellerName,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.orders().find(({ id }) => id === this.value()),
   );
 }

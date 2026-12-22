@@ -8,3 +8,4 @@ export * from './lib/bid-row/bid-row';
 export * from './lib/bid-skeleton/bid-skeleton';
 export * from './lib/bid-summary/bid-summary';
 export * from './lib/bid-tile/bid-tile';
+export * from './lib/bid-title-pipe';

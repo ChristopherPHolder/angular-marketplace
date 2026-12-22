@@ -8,3 +8,4 @@ export * from './lib/campaign-row/campaign-row';
 export * from './lib/campaign-skeleton/campaign-skeleton';
 export * from './lib/campaign-summary/campaign-summary';
 export * from './lib/campaign-tile/campaign-tile';
+export * from './lib/campaign-title-pipe';

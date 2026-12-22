@@ -32,6 +32,25 @@ describe('api', () => {
     expect(answer.headers['set-cookie']).toBeUndefined();
   });
 
+  it('sends a market with all texts of its language', async () => {
+    const server = await createTestServer({
+      services: {
+        localization: {
+          translation: async () => ({
+            language: 'en',
+            texts: { Active: 'Here', Bag: 'Bag' },
+          }),
+        },
+      },
+    });
+
+    const answer = await server
+      .visitor()
+      .get('/api/markets/sneakers/configuration');
+
+    expect(answer.json().texts).toEqual({ Active: 'Here', Bag: 'Basket' });
+  });
+
   it("gives a market's own words only in its own language", async () => {
     const client = (await createTestServer()).visitor();
     const textsIn = async (language: string) =>

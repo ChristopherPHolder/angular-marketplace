@@ -244,8 +244,7 @@ export const DEMO_ENTITIES = {
   },
   listing: {
     make: `return demo.world.listings.map((listing, index) => {
-      const { id, type, title, price, per, saleMode, sellerId, categoryId, attributes, pictures, city, publishedAt } = listing;
-      const status = chance.weighted({ live: 40, reserved: 2, paused: 2, sold: 4, draft: 2, review: 2, expired: 1, rejected: 1 });
+      const { id, status, type, title, price, per, saleMode, sellerId, categoryId, attributes, pictures, city, publishedAt } = listing;
       const isAuction = saleMode === 'auction';
       const isReduced = !isAuction && chance.happens(0.2);
       return {

@@ -1,23 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  SOURCE_CONNECTION_STATUSES,
-  SourceConnection,
-  sourceConnectionOption,
-} from '@marketplace/entities/source-connection/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { SourceConnection } from '@marketplace/entities/source-connection/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { SourceConnectionHighlight } from '../source-connection-highlight/source-connection-highlight';
 import { SourceConnectionLabel } from '../source-connection-label/source-connection-label';
-
-let nextId = 0;
+import { SourceConnectionTitlePipe } from '../source-connection-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -25,7 +15,13 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-source-connection-hover-card',
-  imports: [Badge, SourceConnectionHighlight, SourceConnectionLabel, TextPipe],
+  imports: [
+    Icon,
+    MarketLink,
+    SourceConnectionHighlight,
+    SourceConnectionLabel,
+    SourceConnectionTitlePipe,
+  ],
   templateUrl: './source-connection-hover-card.html',
   styleUrl: './source-connection-hover-card.scss',
   host: {
@@ -41,13 +37,9 @@ export class SourceConnectionHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    sourceConnectionOption(
-      SOURCE_CONNECTION_STATUSES,
-      this.sourceConnection().status,
-    ),
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-source-connection-hover-card',
   );
-  protected readonly panelId = `entity-source-connection-hover-card-${nextId++}`;
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

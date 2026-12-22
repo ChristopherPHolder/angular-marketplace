@@ -1,15 +1,17 @@
 <div class="top">
   @if (slots()['media']; as media) {
-    <section class="media"><ng-container [ngTemplateOutlet]="media" /></section>
+    <section class="media">
+      <ng-container [ngTemplateOutlet]="media.content" />
+    </section>
   }
   @if (slots()['summary']; as summary) {
     <section class="summary">
-      <ng-container [ngTemplateOutlet]="summary" />
+      <ng-container [ngTemplateOutlet]="summary.content" />
     </section>
   }
   @if (slots()['actions']; as actions) {
     <div class="actions" role="group" [attr.aria-label]="'Actions' | text">
-      <ng-container [ngTemplateOutlet]="actions" />
+      <ng-container [ngTemplateOutlet]="actions.content" />
     </div>
   }
 </div>
@@ -47,7 +49,7 @@
         [attr.aria-labelledby]="tabs().length > 1 ? id + tab.slot : null"
         [hidden]="tab.slot !== open()"
       >
-        <ng-container [ngTemplateOutlet]="slots()[tab.slot] ?? null" />
+        <ng-container [ngTemplateOutlet]="slots()[tab.slot]?.content" />
       </div>
     }
   </div>

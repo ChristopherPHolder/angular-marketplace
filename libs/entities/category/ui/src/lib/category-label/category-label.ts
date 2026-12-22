@@ -1,20 +1,23 @@
 import { Component, computed, input } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Badge } from '@marketplace/design-system/badge';
+import {
+  CATEGORY_STATUSES,
+  Category,
+  categoryOption,
+} from '@marketplace/entities/category/model';
 
-import { Icon } from '@marketplace/design-system/icon';
-import { Category, categoryTitle } from '@marketplace/entities/category/model';
-import { MarketLink } from '@marketplace/core/navigation/ui';
-
-/** Its name in a line of text, with a small icon. */
+/** Where it stands, in a word and a color: visible, hidden. */
 @Component({
   selector: 'entity-category-label',
-  imports: [Icon, MarketLink],
+  imports: [Badge, TextPipe],
   templateUrl: './category-label.html',
   styleUrl: './category-label.scss',
 })
 export class CategoryLabel {
   readonly category = input.required<Category>();
-  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
-  readonly link = input<string>();
 
-  protected readonly title = computed(() => categoryTitle(this.category()));
+  protected readonly status = computed(() =>
+    categoryOption(CATEGORY_STATUSES, this.category().status),
+  );
 }

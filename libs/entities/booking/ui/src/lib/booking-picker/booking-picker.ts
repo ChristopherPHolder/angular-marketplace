@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Booking, bookingTitle } from '@marketplace/entities/booking/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { BookingLabel } from '../booking-label/booking-label';
 
 /** Chooses one of several bookings by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-booking-picker',
-  imports: [BookingLabel, Combobox, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './booking-picker.html',
   styleUrl: './booking-picker.scss',
 })
@@ -41,8 +40,5 @@ export class BookingPicker implements FormValueControl<string> {
       label: bookingTitle(booking),
       hint: booking.guestName,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.bookings().find(({ id }) => id === this.value()),
   );
 }

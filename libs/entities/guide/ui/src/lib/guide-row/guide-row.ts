@@ -5,17 +5,28 @@ import { CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
 import {
   GUIDE_KIND_OPTIONS,
-  GUIDE_STATUSES,
   Guide,
   guideOption,
-  guideTitle,
 } from '@marketplace/entities/guide/model';
+
 import { MarketLink } from '@marketplace/core/navigation/ui';
+
+import { GuideLabel } from '../guide-label/guide-label';
+import { GuideTitlePipe } from '../guide-title-pipe';
 
 /** One line in a list. Facts leave from the right when there is less room. */
 @Component({
   selector: 'entity-guide-row',
-  imports: [Badge, CardLink, Image, MarketLink, NumberPipe, TextPipe],
+  imports: [
+    Badge,
+    CardLink,
+    GuideLabel,
+    GuideTitlePipe,
+    Image,
+    MarketLink,
+    NumberPipe,
+    TextPipe,
+  ],
   templateUrl: './guide-row.html',
   styleUrl: './guide-row.scss',
 })
@@ -24,10 +35,6 @@ export class GuideRow {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly title = computed(() => guideTitle(this.guide()));
-  protected readonly status = computed(() =>
-    guideOption(GUIDE_STATUSES, this.guide().status),
-  );
   protected readonly kindOption = computed(() =>
     guideOption(GUIDE_KIND_OPTIONS, this.guide().kind),
   );

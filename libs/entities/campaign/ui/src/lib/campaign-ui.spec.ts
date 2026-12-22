@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { CampaignCard } from './campaign-card/campaign-card';
 import { CampaignHeader } from './campaign-header/campaign-header';
 import { CampaignHoverCard } from './campaign-hover-card/campaign-hover-card';
+import { CampaignLabel } from './campaign-label/campaign-label';
 import { CampaignPicker } from './campaign-picker/campaign-picker';
 import { CampaignRow } from './campaign-row/campaign-row';
 import { CampaignSkeleton } from './campaign-skeleton/campaign-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a campaign', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(CampaignLabel);
+
+    expect(await screen.findByText('Draft')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

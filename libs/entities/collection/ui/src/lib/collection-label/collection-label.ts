@@ -1,23 +1,23 @@
 import { Component, computed, input } from '@angular/core';
-
-import { Icon } from '@marketplace/design-system/icon';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Badge } from '@marketplace/design-system/badge';
 import {
+  COLLECTION_STATUSES,
   Collection,
-  collectionTitle,
+  collectionOption,
 } from '@marketplace/entities/collection/model';
-import { MarketLink } from '@marketplace/core/navigation/ui';
 
-/** Its name in a line of text, with a small icon. */
+/** Where it stands, in a word and a color: draft, published, archived. */
 @Component({
   selector: 'entity-collection-label',
-  imports: [Icon, MarketLink],
+  imports: [Badge, TextPipe],
   templateUrl: './collection-label.html',
   styleUrl: './collection-label.scss',
 })
 export class CollectionLabel {
   readonly collection = input.required<Collection>();
-  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
-  readonly link = input<string>();
 
-  protected readonly title = computed(() => collectionTitle(this.collection()));
+  protected readonly status = computed(() =>
+    collectionOption(COLLECTION_STATUSES, this.collection().status),
+  );
 }

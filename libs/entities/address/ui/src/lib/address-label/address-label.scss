@@ -1,14 +1,18 @@
 :host {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--space) * 1.5);
+  display: inline-block;
   max-inline-size: 100%;
   color: var(--color-text);
   font: inherit;
   vertical-align: middle;
 }
-a,
-span {
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  max-inline-size: 100%;
+}
+.name > a,
+.name > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -21,7 +25,7 @@ a:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
-ds-icon {
+.name > ds-icon {
   flex: none;
   color: var(--color-text-muted);
 }

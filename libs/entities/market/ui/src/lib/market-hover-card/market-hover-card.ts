@@ -1,23 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  MARKET_STATUSES,
-  Market,
-  marketOption,
-} from '@marketplace/entities/market/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Avatar } from '@marketplace/design-system/avatar';
+import { Market } from '@marketplace/entities/market/model';
+import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { MarketHighlight } from '../market-highlight/market-highlight';
 import { MarketLabel } from '../market-label/market-label';
-
-let nextId = 0;
+import { MarketTitlePipe } from '../market-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -25,7 +15,7 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-market-hover-card',
-  imports: [Badge, MarketHighlight, MarketLabel, TextPipe],
+  imports: [Avatar, MarketHighlight, MarketLabel, MarketLink, MarketTitlePipe],
   templateUrl: './market-hover-card.html',
   styleUrl: './market-hover-card.scss',
   host: {
@@ -41,10 +31,9 @@ export class MarketHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    marketOption(MARKET_STATUSES, this.market().status),
+  protected readonly panelId = inject(UniqueIds).next(
+    'entity-market-hover-card',
   );
-  protected readonly panelId = `entity-market-hover-card-${nextId++}`;
   protected readonly isOpen = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

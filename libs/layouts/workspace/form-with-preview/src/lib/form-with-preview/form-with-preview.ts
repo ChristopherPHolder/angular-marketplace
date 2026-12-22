@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input, linkedSignal, signal } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { DEFAULTS, readOptions } from '../form-with-preview-options';
@@ -11,7 +11,7 @@ import { DEFAULTS, readOptions } from '../form-with-preview-options';
  */
 @Component({
   selector: 'layout-workspace-form-with-preview',
-  imports: [Button, NgTemplateOutlet, TextPipe],
+  imports: [Button, NgTemplateOutlet, Only, TextPipe],
   templateUrl: './form-with-preview.html',
   styleUrl: './form-with-preview.scss',
   host: {

@@ -1,9 +1,10 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
+import { Component, inject, input, linkedSignal, output } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Input } from '@marketplace/design-system/input';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { Certificate, readCertificate } from '../certificate';
 
 /** Certificate in the sell form. */
@@ -42,7 +43,7 @@ export class CertificateFormInput {
   );
   readonly valueChange = output<readonly Certificate[] | undefined>();
 
-  protected readonly listId = `field-certificate-${nextId++}`;
+  protected readonly listId = inject(UniqueIds).next('field-certificate');
   /** Also the ones that have no name yet, which don't count until then. */
   protected readonly drafts = linkedSignal<
     readonly Certificate[] | undefined,
@@ -77,5 +78,3 @@ export class CertificateFormInput {
     this.valueChange.emit(readCertificate(drafts));
   }
 }
-
-let nextId = 0;

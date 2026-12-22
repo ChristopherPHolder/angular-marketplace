@@ -8,3 +8,4 @@ export * from './lib/media-asset-row/media-asset-row';
 export * from './lib/media-asset-skeleton/media-asset-skeleton';
 export * from './lib/media-asset-summary/media-asset-summary';
 export * from './lib/media-asset-tile/media-asset-tile';
+export * from './lib/media-asset-title-pipe';

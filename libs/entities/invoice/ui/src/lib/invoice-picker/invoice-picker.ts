@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Invoice, invoiceTitle } from '@marketplace/entities/invoice/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { InvoiceLabel } from '../invoice-label/invoice-label';
 
 /** Chooses one of several invoices by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-invoice-picker',
-  imports: [Combobox, InvoiceLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './invoice-picker.html',
   styleUrl: './invoice-picker.scss',
 })
@@ -41,8 +40,5 @@ export class InvoicePicker implements FormValueControl<string> {
       label: invoiceTitle(invoice),
       hint: invoice.recipient,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.invoices().find(({ id }) => id === this.value()),
   );
 }

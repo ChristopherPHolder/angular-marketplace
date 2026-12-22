@@ -15,12 +15,12 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [9](0009-markets-are-configuration.md)          | A market is configuration, not code                            | Accepted |
 | [10](0010-pages-are-built-from-widgets.md)      | Pages are built from widgets                                   | Accepted |
 | [11](0011-one-notification-mechanism.md)        | One notification mechanism                                     | Accepted |
-| [12](0012-areas-domains-and-core.md)            | Areas, domains and a core                                      | Proposed |
+| [12](0012-areas-domains-and-core.md)            | Areas, domains and a core                                      | Accepted |
 | [13](0013-size.md)                              | Aim for well over 1,000 libraries                              | Accepted |
-| [14](0014-sign-in-and-permissions.md)           | The backend decides access, the core asks                      | Proposed |
-| [15](0015-pluggable-sources.md)                 | Every kind of data has a contract, and sources plug into it    | Proposed |
-| [16](0016-modules-and-limits.md)                | Features are modules, and not everything is configurable       | Proposed |
-| [17](0017-designs-kits-and-fields.md)           | Grow through designs, kits and fields                          | Proposed |
-| [18](0018-layouts-and-interactions.md)          | Layout and behavior are configured in separate layers          | Proposed |
+| [14](0014-sign-in-and-permissions.md)           | The backend decides access, the core asks                      | Accepted |
+| [15](0015-pluggable-sources.md)                 | Every kind of data has a contract, and sources plug into it    | Accepted |
+| [16](0016-modules-and-limits.md)                | Features are modules, and not everything is configurable       | Accepted |
+| [17](0017-designs-kits-and-fields.md)           | Grow through designs, kits and fields                          | Accepted |
+| [18](0018-layouts-and-interactions.md)          | Layout and behavior are configured in separate layers          | Accepted |
 | [19](0019-one-html-for-every-screen.md)         | One HTML for every screen                                      | Accepted |
 | [20](0020-fastify.md)                           | Fastify instead of Express                                     | Accepted |

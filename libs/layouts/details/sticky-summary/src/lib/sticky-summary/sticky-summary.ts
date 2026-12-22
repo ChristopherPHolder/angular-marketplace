@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { DEFAULTS, readOptions } from '../sticky-summary-options';
 
@@ -10,7 +10,7 @@ import { DEFAULTS, readOptions } from '../sticky-summary-options';
  */
 @Component({
   selector: 'layout-details-sticky-summary',
-  imports: [NgTemplateOutlet, TextPipe],
+  imports: [NgTemplateOutlet, Only, TextPipe],
   templateUrl: './sticky-summary.html',
   styleUrl: './sticky-summary.scss',
   host: {

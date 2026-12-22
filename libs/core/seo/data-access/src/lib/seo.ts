@@ -1,11 +1,12 @@
 import { PlatformLocation } from '@angular/common';
-import { DOCUMENT, Service, inject } from '@angular/core';
+import { DOCUMENT, Service, effect, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { MarketStore } from '@marketplace/core/configuration/util';
+import { Texts } from '@marketplace/core/localization/util';
 import { StructuredData, toScriptText } from '@marketplace/core/seo/util';
 
 export interface PageDescription {
-  /** Without the market's name, which is added. */
+  /** In English: it goes through the market's texts. Its name is added. */
   readonly title: string;
   readonly description?: string;
   /** For when somebody shares the page. */
@@ -25,18 +26,21 @@ export class Seo {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
   private readonly market = inject(MarketStore);
+  private readonly texts = inject(Texts);
 
   /** Replaces everything the previous page said. */
   describe(page: PageDescription): void {
     const { name } = this.market.configuration();
     const address = this.addressOf(page);
     const image = page.image && new URL(page.image, address).href;
+    const title = this.texts.text(page.title);
+    const description = page.description && this.texts.text(page.description);
 
-    this.title.setTitle(name ? `${page.title} · ${name}` : page.title);
-    this.setMeta('name', 'description', page.description);
+    this.title.setTitle(name ? `${title} · ${name}` : title);
+    this.setMeta('name', 'description', description);
     this.setMeta('name', 'robots', page.isPrivate ? 'noindex' : undefined);
-    this.setMeta('property', 'og:title', page.title);
-    this.setMeta('property', 'og:description', page.description);
+    this.setMeta('property', 'og:title', title);
+    this.setMeta('property', 'og:description', description);
     this.setMeta('property', 'og:site_name', name);
     this.setMeta('property', 'og:url', address);
     this.setMeta('property', 'og:image', image);
@@ -78,4 +82,14 @@ export class Seo {
     element.setAttribute(attribute, value);
     return head.appendChild(element);
   }
+}
+
+/**
+ * Describes a page, and again whenever something it says changes, such as the
+ * language or what was loaded. Call it where `inject()` works:
+ * `describePage(() => ({ title: this.order()?.number ?? 'Your order' }))`
+ */
+export function describePage(page: () => PageDescription): void {
+  const seo = inject(Seo);
+  effect(() => seo.describe(page()));
 }

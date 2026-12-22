@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { ConversationCard } from './conversation-card/conversation-card';
 import { ConversationHeader } from './conversation-header/conversation-header';
 import { ConversationHoverCard } from './conversation-hover-card/conversation-hover-card';
+import { ConversationLabel } from './conversation-label/conversation-label';
 import { ConversationPicker } from './conversation-picker/conversation-picker';
 import { ConversationRow } from './conversation-row/conversation-row';
 import { ConversationSkeleton } from './conversation-skeleton/conversation-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a conversation', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(ConversationLabel);
+
+    expect(await screen.findByText('Open')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

@@ -1,6 +1,6 @@
 # 12. Areas, domains and a core
 
-Status: proposed
+Status: accepted
 
 ## Context
 

@@ -7,10 +7,10 @@
         [coreMarketLink]="path"
         [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
         (opened)="opened.emit($event)"
-        >{{ title() }}</a
+        >{{ listing() | listingTitle }}</a
       >
     } @else {
-      <span>{{ title() }}</span>
+      <span>{{ listing() | listingTitle }}</span>
     }
   </div>
   <dl>

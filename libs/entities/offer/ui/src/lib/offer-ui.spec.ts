@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { OfferCard } from './offer-card/offer-card';
 import { OfferHeader } from './offer-header/offer-header';
 import { OfferHoverCard } from './offer-hover-card/offer-hover-card';
+import { OfferLabel } from './offer-label/offer-label';
 import { OfferPicker } from './offer-picker/offer-picker';
 import { OfferRow } from './offer-row/offer-row';
 import { OfferSkeleton } from './offer-skeleton/offer-skeleton';
@@ -50,6 +51,12 @@ describe('the views of an offer', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(OfferLabel);
+
+    expect(await screen.findByText('Waiting for an answer')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {
