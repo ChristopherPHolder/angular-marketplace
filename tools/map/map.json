@@ -521,7 +521,7 @@
           "entities": ["claim", "order", "shipment"],
           "core": ["documents"],
           "util": true,
-          "needs": ["media", "modules"]
+          "needs": ["media", "documents"]
         },
         {
           "name": "refunds",

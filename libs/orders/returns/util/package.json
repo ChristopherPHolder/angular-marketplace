@@ -1,0 +1,12 @@
+{
+  "name": "@marketplace/orders/returns/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/entities/claim/model": "0.0.1",
+    "@marketplace/entities/order/model": "0.0.1",
+    "@marketplace/toolkit/dates": "0.0.1",
+    "@marketplace/toolkit/money": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
