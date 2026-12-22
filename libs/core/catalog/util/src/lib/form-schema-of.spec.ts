@@ -31,6 +31,16 @@ describe(formSchemaOf, () => {
     ).toMatchObject({ type: 'number', unit: '%' });
   });
 
+  it('asks for the lines of a table', () => {
+    const settings = { columns: [{ label: 'Day', type: 'date' }], most: 3 };
+
+    expect(fieldFor({ type: 'table', settings })).toMatchObject({
+      type: 'rows',
+      columns: [{ name: 'day', label: 'Day', type: 'date' }],
+      most: 3,
+    });
+  });
+
   it('accepts "no" as an answer to a required question', () => {
     expect(fieldFor({ type: 'yes-or-no', required: true })).toMatchObject({
       type: 'yes-no',
