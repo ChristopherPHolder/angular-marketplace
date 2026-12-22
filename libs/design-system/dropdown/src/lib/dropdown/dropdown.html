@@ -1,0 +1,26 @@
+<button
+  #trigger
+  type="button"
+  aria-haspopup="menu"
+  [attr.aria-label]="label()"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="open() ? menuId : null"
+  [disabled]="disabled()"
+  (click)="toggle()"
+  (keydown.arrowDown)="openWithKey($event, false)"
+  (keydown.arrowUp)="openWithKey($event, true)"
+>
+  <ng-content select="[slot=trigger]">
+    <span class="label">
+      {{ label() }}
+      <ds-icon name="chevron-down" [size]="18" />
+    </span>
+  </ng-content>
+</button>
+@if (open()) {
+<div #panel [class]="['panel', align()]" [id]="menuId">
+  <ds-menu [label]="label()" (chosen)="close()" (dismissed)="close()">
+    <ng-content />
+  </ds-menu>
+</div>
+}

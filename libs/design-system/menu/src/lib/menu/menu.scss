@@ -1,0 +1,7 @@
+:host {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 12rem;
+  padding: calc(var(--space) * 1.5);
+  outline: none;
+}
