@@ -10,10 +10,7 @@ import {
 import { LayoutItem } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PlaceOnPage } from '../place-on-page';
-import {
-  STICKY_BAR_DEFAULTS,
-  readStickyBarOptions,
-} from '../sticky-bar-options';
+import { STICKY_BAR_OPTIONS } from '../sticky-bar-options';
 
 /**
  * A low bar over the full width, with all widgets in one row. A phone has room for one
@@ -28,8 +25,8 @@ import {
 })
 export class StickyBar {
   readonly items = input.required<readonly LayoutItem[]>();
-  readonly options = input(STICKY_BAR_DEFAULTS, {
-    transform: readStickyBarOptions,
+  readonly options = input(STICKY_BAR_OPTIONS.standard, {
+    transform: STICKY_BAR_OPTIONS.read,
   });
 
   protected readonly isOpen = signal(false);

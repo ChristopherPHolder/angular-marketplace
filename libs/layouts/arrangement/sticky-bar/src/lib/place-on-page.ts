@@ -8,7 +8,10 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { StickyBarOptions } from './sticky-bar-options';
+import { OptionsOf } from '@marketplace/core/layout/util';
+import { STICKY_BAR_OPTIONS } from './sticky-bar-options';
+
+type Edge = OptionsOf<typeof STICKY_BAR_OPTIONS>['edge'];
 
 /**
  * Goes around the bar and keeps its place on the page free. While that place is out of
@@ -20,7 +23,7 @@ import { StickyBarOptions } from './sticky-bar-options';
   host: { '[style.min-block-size.px]': 'isStuck() ? height() : null' },
 })
 export class PlaceOnPage {
-  readonly edge = input.required<StickyBarOptions['edge']>({
+  readonly edge = input.required<Edge>({
     alias: 'layoutPlaceOnPage',
   });
 
