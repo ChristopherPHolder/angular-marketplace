@@ -1364,6 +1364,9 @@
       "@marketplace/sources/demo/listing": [
         "./libs/sources/demo/listing/src/index.ts"
       ],
+      "@marketplace/sources/demo/localization": [
+        "./libs/sources/demo/localization/src/index.ts"
+      ],
       "@marketplace/sources/demo/market": [
         "./libs/sources/demo/market/src/index.ts"
       ],
@@ -1399,6 +1402,9 @@
       ],
       "@marketplace/sources/demo/review": [
         "./libs/sources/demo/review/src/index.ts"
+      ],
+      "@marketplace/sources/demo/search": [
+        "./libs/sources/demo/search/src/index.ts"
       ],
       "@marketplace/sources/demo/seller": [
         "./libs/sources/demo/seller/src/index.ts"
