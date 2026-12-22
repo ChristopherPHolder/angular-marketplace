@@ -12,8 +12,9 @@ const FINDABLE = ['live', 'reserved'];
 
 export interface DemoSearchSource extends SearchSource {
   /**
-   * Adds listings of other sources, or newer versions of them. The demo's own
-   * are always there.
+   * From now on, exactly these can be found. A market that takes listings from
+   * somewhere else brings all of them, the demo's included. Without a call, the
+   * index holds what is in the demo.
    */
   feed(listings: readonly ListingFacts[]): void;
 }
@@ -24,12 +25,12 @@ export function createDemoSearchSource(
   connection: DemoConnection,
 ): DemoSearchSource {
   const demo = connection.market(market);
-  const fed = new Map<string, ListingFacts>();
+  let fed: readonly ListingFacts[] | undefined;
 
   const listings = (): readonly ListingFacts[] => {
     const own: readonly ListingFacts[] =
       demo.opened<ListingFacts>('listing')?.all() ?? demo.world.listings;
-    return [...own, ...fed.values()].filter(({ status = 'live' }) =>
+    return (fed ?? own).filter(({ status = 'live' }) =>
       FINDABLE.includes(status),
     );
   };
@@ -52,8 +53,8 @@ export function createDemoSearchSource(
     ].join(' ');
 
   return {
-    feed(newer) {
-      for (const listing of newer) fed.set(listing.id, listing);
+    feed(all) {
+      fed = all;
     },
     async search({ pageSize, facets, ...query }) {
       const found = searchWithin(listings(), query, {

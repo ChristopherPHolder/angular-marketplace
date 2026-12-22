@@ -60,7 +60,17 @@ describe(createDemoSearchSource, () => {
 
   it('leaves out what costs more, cheapest first', async () => {
     const source = setup();
-    source.feed([{ ...boat, price: { amount: 1, currency: 'EUR' } }]);
+    const oars = {
+      ...boat,
+      id: 'dealer-feed:10',
+      price: { amount: 30, currency: 'EUR' },
+    };
+    const yacht = {
+      ...boat,
+      id: 'dealer-feed:11',
+      price: { amount: 90_000, currency: 'EUR' },
+    };
+    source.feed([boat, yacht, oars]);
 
     const { items, total } = await source.search({
       ...request,
@@ -68,8 +78,22 @@ describe(createDemoSearchSource, () => {
       filters: { price: { max: 600 } },
     });
 
-    expect(items[0]).toBe('dealer-feed:9');
-    expect(total).toBeLessThan(181);
+    expect(items).toEqual(['dealer-feed:10', 'dealer-feed:9']);
+    expect(total).toBe(2);
+  });
+
+  it('forgets the demo’s own listings once it is fed', async () => {
+    const source = setup();
+
+    source.feed([boat]);
+
+    expect(await source.search(request)).toMatchObject({
+      items: ['dealer-feed:9'],
+      total: 1,
+    });
+    expect(
+      await source.suggest({ market: 'harbour', text: 'comet', limit: 5 }),
+    ).toEqual([]);
   });
 
   it('finds what another source brought, until it is sold', async () => {
