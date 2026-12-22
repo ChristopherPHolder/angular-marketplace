@@ -495,6 +495,10 @@ export function planLibraries() {
           : [`${provided}/util`]),
         // A ticket is only sold at a price of its event.
         ...uses.map((used) => `entities/${used}/model`),
+        // Whoever opens an account becomes one of the people.
+        ...(thing === 'authentication' && provides.includes('entities/user')
+          ? [`sources/${name}/user`]
+          : []),
         ...translating,
       ]);
     }

@@ -1067,7 +1067,7 @@
           "entities": ["user"],
           "access": "anyone",
           "core": ["authentication", "session", "forms"],
-          "parts": ["access card", "code step"],
+          "parts": ["access card", "code step", "confirm first"],
           "alwaysOn": true
         },
         {
@@ -1075,8 +1075,10 @@
           "pages": ["profile"],
           "widgets": ["profile completeness"],
           "uses": [],
-          "entities": ["user", "media-asset"],
-          "alwaysOn": true
+          "entities": ["user"],
+          "alwaysOn": true,
+          "core": ["session"],
+          "needs": ["media", "localization"]
         },
         {
           "name": "addresses",
@@ -1091,9 +1093,11 @@
           "name": "security",
           "pages": ["password", "two-step sign-in", "sessions"],
           "widgets": ["security check"],
-          "uses": [],
+          "uses": ["access"],
+          "shows": ["access"],
           "entities": ["user"],
           "core": ["authentication"],
+          "needs": ["documents"],
           "alwaysOn": true
         },
         {
@@ -4610,7 +4614,7 @@
       "name": "localization",
       "group": "market",
       "purpose": "Language, currency, units and formats",
-      "libraries": ["contract", "ui", "data-access", "util"],
+      "libraries": ["contract", "ui", "data-access", "util", "testing"],
       "uses": ["configuration", "api"]
     },
     {
@@ -4794,7 +4798,7 @@
       "group": "page",
       "purpose": "Metrics, date ranges, breakdowns and exports",
       "libraries": ["feature", "ui", "data-access", "util", "testing"],
-      "uses": ["api", "charts", "navigation"],
+      "uses": ["api", "charts", "navigation", "documents"],
       "pageUses": [
         "layout",
         "seo",
@@ -4978,6 +4982,7 @@
     "canvas",
     "card",
     "checkbox",
+    "checklist",
     "chip",
     "code-input",
     "color-picker",
@@ -5577,12 +5582,6 @@
       "via": "action",
       "name": "identity.confirm",
       "from": "earnings/payouts",
-      "to": "account/access"
-    },
-    {
-      "via": "action",
-      "name": "identity.confirm",
-      "from": "account/security",
       "to": "account/access"
     },
     {
