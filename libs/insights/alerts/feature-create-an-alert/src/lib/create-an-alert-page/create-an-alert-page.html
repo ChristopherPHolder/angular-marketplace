@@ -1,0 +1,24 @@
+<core-page-layout page="insights/alerts/create-an-alert">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create an alert"
+      intro="Tell us which number matters, and when to speak up."
+    />
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{ 'We are watching.' | text }}</ds-alert>
+      }
+      <core-form-flow [flow]="flow" submitLabel="Watch this" (sent)="send()" />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-skeleton-group [label]="'Loading' | text">
+        <ds-skeleton shape="block" height="25rem" />
+      </ds-skeleton-group>
+    }
+  </ng-template>
+</core-page-layout>
