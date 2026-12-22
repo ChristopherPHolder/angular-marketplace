@@ -58,20 +58,20 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Entities](connections.md#entities)                         |                      |      31 |         |         |       153 |        110 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        92 |            |
 | [Core](core.md)                                             |                      |      34 |         |         |       113 |        107 |
-| [Fields](components.md#fields)                              |                      |      43 |         |         |        43 |        301 |
+| [Fields](components.md#fields)                              |                      |      35 |         |         |        35 |        245 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        82 |        246 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **358** | **394** | **393** | **2,227** |  **4,398** |
+| **Total**                                                   |                      | **350** | **394** | **393** | **2,219** |  **4,342** |
 
-These libraries import each other 24,179 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 24,147 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
 | `feature`     |       394 | A page, opened by a route                                  |
 | `widget`      |       393 | A self-contained piece that a layout can place on any page |
-| `ui`          |       469 | Presentational components                                  |
+| `ui`          |       461 | Presentational components                                  |
 | `data-access` |       286 | State and API calls                                        |
 | `testing`     |       278 | Fakes and sample data for the tests of other libraries     |
 | `shell`       |       202 | A domain's routes                                          |
