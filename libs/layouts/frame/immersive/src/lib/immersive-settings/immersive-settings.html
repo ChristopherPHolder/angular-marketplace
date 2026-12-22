@@ -1,0 +1,23 @@
+<fieldset>
+  <legend>{{ 'Immersive' | text }}</legend>
+  <label
+    >{{ 'Header over the page' | text }}
+    <select #header (change)="change({ header: header.value })">
+      <option value="clear" [selected]="settings().header === 'clear'">
+        {{ 'Clear' | text }}
+      </option>
+      <option value="solid" [selected]="settings().header === 'solid'">
+        {{ 'Solid' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #asideOpen
+      type="checkbox"
+      [checked]="settings().asideOpen"
+      (change)="change({ asideOpen: asideOpen.checked })"
+    />
+    {{ 'Start with the extra panel open' | text }}</label
+  >
+</fieldset>

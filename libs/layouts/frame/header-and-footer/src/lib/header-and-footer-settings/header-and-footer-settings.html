@@ -1,0 +1,37 @@
+<fieldset>
+  <legend>{{ 'Header and footer' | text }}</legend>
+  <label
+    >{{ 'Page width' | text }}
+    <select #width (change)="change({ width: width.value })">
+      <option value="narrow" [selected]="settings().width === 'narrow'">
+        {{ 'Narrow' | text }}
+      </option>
+      <option value="wide" [selected]="settings().width === 'wide'">
+        {{ 'Wide' | text }}
+      </option>
+      <option value="full" [selected]="settings().width === 'full'">
+        {{ 'Full' | text }}
+      </option>
+    </select></label
+  >
+  <label
+    >{{ 'Menu on large screens' | text }}
+    <select #navigation (change)="change({ navigation: navigation.value })">
+      <option value="beside" [selected]="settings().navigation === 'beside'">
+        {{ 'Beside' | text }}
+      </option>
+      <option value="below" [selected]="settings().navigation === 'below'">
+        {{ 'Below' | text }}
+      </option>
+    </select></label
+  >
+  <label class="switch"
+    ><input
+      #stickyHeader
+      type="checkbox"
+      [checked]="settings().stickyHeader"
+      (change)="change({ stickyHeader: stickyHeader.checked })"
+    />
+    {{ 'Keep the header in view' | text }}</label
+  >
+</fieldset>

@@ -1,0 +1,78 @@
+@use '../shared';
+
+:host {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  display: flex;
+  min-block-size: 100dvh;
+}
+
+:host([data-rail='end']) {
+  flex-direction: row-reverse;
+}
+
+nav {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 0 0 96px;
+  block-size: 100dvh;
+  padding: calc(var(--space) * 4) calc(var(--space) * 2);
+  overflow-y: auto;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+  min-block-size: 64px;
+  padding: calc(var(--space) * 3) calc(var(--space) * 8);
+  background: color-mix(in srgb, var(--color-background) 85%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+header ~ .body {
+  --frame-top: 64px;
+  --frame-height: calc(100dvh - 64px);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+}
+
+main {
+  flex: 1;
+  min-inline-size: 0;
+  outline: none;
+}
+
+aside {
+  position: sticky;
+  inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 4));
+  flex: 0 0 288px;
+  margin: calc(var(--space) * 4) calc(var(--space) * 6) calc(var(--space) * 4) 0;
+  padding: calc(var(--space) * 5);
+  border-radius: calc(var(--radius) * 2);
+  background: var(--color-surface);
+}
+
+footer {
+  padding: calc(var(--space) * 8);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}

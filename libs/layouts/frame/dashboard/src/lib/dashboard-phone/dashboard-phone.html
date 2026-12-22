@@ -1,0 +1,30 @@
+@if (slots()['header'] || slots()['navigation']) {
+  <a
+    class="skip"
+    href="#content"
+    (click)="$event.preventDefault(); content.focus()"
+    >{{ 'Skip to content' | text }}</a
+  >
+}
+@if (slots()['header']; as header) {
+  <header><ng-container [ngTemplateOutlet]="header" /></header>
+}
+@if (slots()['navigation']; as navigation) {
+  <nav [attr.aria-label]="'Main menu' | text">
+    <ng-container [ngTemplateOutlet]="navigation" />
+  </nav>
+}
+@if (slots()['aside']; as aside) {
+  <aside>
+    <details [open]="settings().asideOpen">
+      <summary>{{ 'Overview' | text }}</summary>
+      <ng-container [ngTemplateOutlet]="aside" />
+    </details>
+  </aside>
+}
+<main #content id="content" tabindex="-1">
+  <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
+</main>
+@if (slots()['footer']; as footer) {
+  <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+}

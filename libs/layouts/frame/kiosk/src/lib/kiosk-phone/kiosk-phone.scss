@@ -1,0 +1,77 @@
+@use '../shared';
+
+:host {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  block-size: 100dvh;
+  overflow: hidden;
+  font-size: 1.125rem;
+  user-select: none;
+  --touch: 64px;
+}
+
+:host([data-size='huge']) {
+  font-size: 1.375rem;
+  --touch: 80px;
+}
+
+header {
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+  text-align: center;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.pane {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  --frame-height: 60dvh;
+  --frame-safe-bottom: 0px;
+}
+
+main {
+  outline: none;
+}
+
+aside {
+  margin: calc(var(--space) * 4);
+  padding: calc(var(--space) * 4);
+  border: 2px solid var(--color-primary);
+  border-radius: calc(var(--radius) * 2);
+}
+
+footer {
+  padding: calc(var(--space) * 4);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.scroll {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 2) calc(var(--space) * 4);
+}
+
+button {
+  min-block-size: var(--touch);
+  border-width: 2px;
+  &:active {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+}
+
+nav {
+  max-block-size: 34dvh;
+  padding: calc(var(--space) * 3) calc(var(--space) * 4)
+    calc((var(--space) * 3) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border-block-start: 2px solid var(--color-border);
+  background: var(--color-surface);
+}

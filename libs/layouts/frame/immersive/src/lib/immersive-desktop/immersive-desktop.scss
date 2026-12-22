@@ -1,0 +1,129 @@
+@use '../shared';
+
+:host {
+  display: block;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  min-block-size: 100dvh;
+}
+
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  min-block-size: 88px;
+  padding: calc(var(--space) * 4) calc(var(--space) * 10);
+  transition:
+    background var(--motion),
+    min-block-size var(--motion);
+}
+
+.solid {
+  min-block-size: 64px;
+  background: color-mix(in srgb, var(--color-background) 78%, transparent);
+  backdrop-filter: blur(24px) saturate(1.5);
+}
+
+.brand {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+button {
+  border-radius: 999px;
+}
+
+.open {
+  margin-inline-start: auto;
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: calc(var(--space) * 5) calc(var(--space) * 4)
+    calc((var(--space) * 5) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+  translate: 0 -100%;
+  transition:
+    translate var(--motion) ease,
+    display var(--motion) allow-discrete,
+    overlay var(--motion) allow-discrete;
+  display: none;
+  grid-template-columns: minmax(0, 1100px);
+  place-content: center;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  &:popover-open {
+    display: grid;
+  }
+  &:popover-open {
+    translate: 0 0;
+    @starting-style {
+      translate: 0 -100%;
+    }
+  }
+  &::backdrop {
+    background: color-mix(in srgb, var(--color-text) 45%, transparent);
+  }
+}
+
+.close {
+  position: absolute;
+  inset: calc(var(--space) * 6) calc(var(--space) * 10) auto auto;
+}
+
+main {
+  min-block-size: 100dvh;
+  outline: none;
+  --frame-top: 64px;
+  --frame-height: 100dvh;
+}
+
+footer {
+  padding: calc(var(--space) * 24) calc(var(--space) * 10);
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+aside {
+  position: fixed;
+  inset: auto calc(var(--space) * 8) calc(var(--space) * 8) auto;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(var(--space) * 3);
+  max-inline-size: 380px;
+  svg {
+    transition: rotate var(--motion);
+  }
+  &.open svg {
+    rotate: 180deg;
+  }
+  div:not([hidden]) {
+    max-block-size: 60dvh;
+    padding: calc(var(--space) * 5);
+    overflow-y: auto;
+    border-radius: calc(var(--radius) * 2);
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(24px);
+  }
+  div[hidden] {
+    display: none;
+  }
+}

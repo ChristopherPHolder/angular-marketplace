@@ -1,0 +1,27 @@
+<fieldset>
+  <legend>{{ 'Split screen' | text }}</legend>
+  <label
+    >{{ 'Share of the page, in percent' | text }}
+    <span class="range"
+      ><input
+        #share
+        type="range"
+        min="30"
+        max="70"
+        step="5"
+        [value]="settings().share"
+        (change)="change({ share: share.valueAsNumber })"
+      />
+      <output>{{ settings().share }}</output></span
+    ></label
+  >
+  <label class="switch"
+    ><input
+      #asideFirst
+      type="checkbox"
+      [checked]="settings().asideFirst"
+      (change)="change({ asideFirst: asideFirst.checked })"
+    />
+    {{ 'Put the second half first' | text }}</label
+  >
+</fieldset>
