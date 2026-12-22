@@ -1,0 +1,86 @@
+:host {
+  position: relative;
+  display: block;
+  color: var(--color-text);
+  font: 12px var(--font-body);
+}
+
+.chart {
+  position: relative;
+}
+
+svg {
+  display: block;
+  inline-size: 100%;
+  overflow: visible;
+  border-radius: var(--radius);
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+}
+
+.fill {
+  fill: currentColor;
+}
+
+.wash {
+  fill: currentColor;
+  fill-opacity: 0.14;
+}
+
+.line,
+.thin-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.thin-line {
+  stroke-width: 1;
+}
+
+text {
+  dominant-baseline: central;
+  fill: var(--color-text);
+  pointer-events: none;
+
+  &.muted {
+    fill: var(--color-text-muted);
+  }
+
+  &.on-color {
+    fill: var(--color-surface);
+  }
+
+  &.big {
+    font-size: 22px;
+    font-weight: 600;
+  }
+}
+
+.spot {
+  fill: transparent;
+
+  &.active {
+    fill: color-mix(in srgb, var(--color-text) 10%, transparent);
+  }
+}
+
+core-chart-legend {
+  margin-block-start: calc(var(--space, 4px) * 2);
+}
+
+// Only for screen readers.
+table {
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

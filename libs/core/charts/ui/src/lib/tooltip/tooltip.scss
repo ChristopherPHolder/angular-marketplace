@@ -1,0 +1,42 @@
+:host {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: var(--space, 4px);
+  inline-size: max-content;
+  max-inline-size: 240px;
+  margin-inline: calc(var(--space, 4px) * 3);
+  padding: calc(var(--space, 4px) * 2) calc(var(--space, 4px) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  color: var(--color-text);
+  pointer-events: none;
+}
+
+:host(.at-end) {
+  transform: translateX(calc(-100% - var(--space, 4px) * 6));
+}
+
+p {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space, 4px) * 2);
+  margin: 0;
+}
+
+i {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 2px;
+}
+
+span {
+  color: var(--color-text-muted);
+}
+
+b {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
