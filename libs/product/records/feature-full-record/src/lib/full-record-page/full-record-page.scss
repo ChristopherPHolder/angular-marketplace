@@ -1,0 +1,52 @@
+article {
+  display: grid;
+  gap: calc(var(--space) * 6);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+small {
+  color: var(--color-text-muted);
+  font: 400 1rem / 1 var(--font-body, inherit);
+}
+
+.tools,
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+}
+
+.tools ds-search-field {
+  flex: 1 1 14rem;
+}
+
+.tools select {
+  flex: 0 1 10rem;
+}
+
+.heading {
+  justify-content: space-between;
+  margin-block: calc(var(--space) * 8) calc(var(--space) * 2);
+}
+
+@media print {
+  .tools,
+  .heading button {
+    display: none;
+  }
+
+  section {
+    break-inside: avoid-page;
+  }
+}
