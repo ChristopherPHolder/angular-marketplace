@@ -1,2 +1,2 @@
-export * from './lib/appearing';
-export * from './lib/appearing-directive';
+export * from './lib/appearing-on-screen';
+export * from './lib/appearing/appearing';
