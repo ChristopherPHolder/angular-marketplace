@@ -1,6 +1,16 @@
 {
   "name": "@marketplace/studio/widget-library/feature-widgets",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/navigation/data-access": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/studio/widget-library/data-access": "0.0.1",
+    "@marketplace/studio/widget-library/ui": "0.0.1"
+  },
   "sideEffects": false,
   "private": true
 }

@@ -46,8 +46,6 @@ export class WidgetLibraryStore {
     const uses = usesIn(this.draft.configuration()?.pages ?? {});
     return groupBy(uses, ({ placement }) => placement.widget);
   });
-  readonly isEdited = computed(() => this.draft.isEdited('pages'));
-  readonly isWaiting = computed(() => this.draft.waiting().includes('pages'));
 
   find(name: string): WidgetBlock | undefined {
     return this.widgets()?.find((widget) => widget.name === name);
@@ -87,12 +85,8 @@ export class WidgetLibraryStore {
     this.draft.edit({ pages: { ...pages, [use.page]: { ...page, slots } } });
   }
 
-  save(): Promise<void> {
-    return this.draft.save('pages');
-  }
-
-  undo(): void {
-    this.draft.undo('pages');
+  reload(): void {
+    this.all.reload();
   }
 }
 
