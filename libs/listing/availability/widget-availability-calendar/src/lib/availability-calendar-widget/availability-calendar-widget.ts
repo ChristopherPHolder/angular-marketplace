@@ -6,6 +6,7 @@ import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
+import { Calendar } from '@marketplace/design-system/calendar';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { AvailabilityStore } from '@marketplace/listing/availability/data-access';
 import {
@@ -15,29 +16,20 @@ import {
   rangesOverlap,
   toDay,
 } from '@marketplace/toolkit/dates';
-import { AvailabilityCalendarCompact } from '../availability-calendar-compact/availability-calendar-compact';
-import { AvailabilityCalendarField } from '../availability-calendar-field/availability-calendar-field';
-import { AvailabilityCalendarFull } from '../availability-calendar-full/availability-calendar-full';
-import { AvailabilityCalendarList } from '../availability-calendar-list/availability-calendar-list';
 import {
   AvailabilityCalendarOptions,
   readAvailabilityCalendarOptions,
 } from '../availability-calendar-options';
 import { AvailabilityCalendarSkeleton } from '../availability-calendar-skeleton/availability-calendar-skeleton';
 import { AvailabilityCalendarStay } from '../availability-calendar-stay';
-import { AvailabilityCalendarTwoMonths } from '../availability-calendar-two-months/availability-calendar-two-months';
 
 /** When it is free, for things people borrow, rent or book. */
 @Component({
   selector: 'listing-availability-calendar-widget',
   imports: [
-    AvailabilityCalendarCompact,
-    AvailabilityCalendarField,
-    AvailabilityCalendarFull,
-    AvailabilityCalendarList,
     AvailabilityCalendarSkeleton,
-    AvailabilityCalendarTwoMonths,
     Button,
+    Calendar,
     DatePipe,
     EmptyState,
     ErrorMessage,
@@ -70,6 +62,29 @@ import { AvailabilityCalendarTwoMonths } from '../availability-calendar-two-mont
         var(--color-surface)
       );
     }
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .both {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(var(--space) * 6);
+    }
+    ul {
+      flex: 1 1 12rem;
+    }
+    li {
+      padding-block: calc(var(--space) / 2);
+    }
+    .taken {
+      color: var(--color-text-muted);
+      text-decoration: line-through;
+    }
+    small {
+      color: var(--color-text-muted);
+    }
   `,
   host: { '[hidden]': `options.whenEmpty === 'hide' && (!listingId)` },
 })
@@ -79,7 +94,6 @@ export class AvailabilityCalendarWidget {
   private readonly store = inject(AvailabilityStore);
   private readonly market = inject(MarketStore);
   protected readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
   protected readonly options = readAvailabilityCalendarOptions(
     this.widget.options,
   );

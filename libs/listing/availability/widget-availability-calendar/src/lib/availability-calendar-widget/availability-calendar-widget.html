@@ -4,69 +4,26 @@
   @if (!label) {
     <h2>{{ options.title | text }}</h2>
   }
-  @switch (design) {
-    @case ('compact') {
-      @defer (on immediate; hydrate on viewport) {
-        <listing-availability-calendar-compact
-          [stay]="stay()"
-          [isTaken]="isTaken"
-          [today]="today"
-          [language]="language()"
-          (picked)="pick($event)"
-        />
-      } @placeholder {
-        <listing-availability-calendar-skeleton />
+  <div class="both">
+    <ds-calendar
+      [language]="language()"
+      [min]="today"
+      [range]="stay()"
+      [unavailable]="isTaken"
+      [previousLabel]="'Previous month' | text"
+      [nextLabel]="'Next month' | text"
+      (picked)="pick($event)"
+    />
+    <ul>
+      <li>{{ 'Press the first day, then the last' | text }}</li>
+      <li class="taken">{{ 'Taken' | text }}</li>
+      @for (one of taken(); track one.from) {
+        <li>
+          <small>{{ one.from | date }} – {{ one.to | date }}</small>
+        </li>
       }
-    }
-    @case ('two-months') {
-      @defer (on immediate; hydrate on viewport) {
-        <listing-availability-calendar-two-months
-          [stay]="stay()"
-          [isTaken]="isTaken"
-          [today]="today"
-          [language]="language()"
-          (picked)="pick($event)"
-        />
-      } @placeholder {
-        <listing-availability-calendar-skeleton />
-      }
-    }
-    @case ('field') {
-      @defer (on immediate; hydrate on viewport) {
-        <listing-availability-calendar-field
-          [options]="options"
-          [stay]="stay()"
-          [isTaken]="isTaken"
-          [today]="today"
-          [language]="language()"
-          (picked)="pick($event)"
-        />
-      } @placeholder {
-        <listing-availability-calendar-skeleton />
-      }
-    }
-    @case ('list') {
-      @defer (on immediate; hydrate on viewport) {
-        <listing-availability-calendar-list [taken]="taken()" />
-      } @placeholder {
-        <listing-availability-calendar-skeleton />
-      }
-    }
-    @default {
-      @defer (on immediate; hydrate on viewport) {
-        <listing-availability-calendar-full
-          [taken]="taken()"
-          [stay]="stay()"
-          [isTaken]="isTaken"
-          [today]="today"
-          [language]="language()"
-          (picked)="pick($event)"
-        />
-      } @placeholder {
-        <listing-availability-calendar-skeleton />
-      }
-    }
-  }
+    </ul>
+  </div>
   @if (nights() && stay(); as chosen) {
     <p class="chosen" role="status">
       <strong>{{ chosen.from | date }} – {{ chosen.to | date }}</strong>

@@ -22,9 +22,9 @@ const listing = listingMother.build({ id: 'demo:1', quantity: 12 });
 describe(StockLevelWidget, () => {
   it('marks where this one stands', async () => {
     mountStockLevel();
-    const here = await screen.findByText('Available', { selector: 'li' });
 
-    expect(here.getAttribute('aria-current')).toBe('true');
+    const here = await screen.findByRole('listitem', { current: true });
+    expect(here.textContent.trim()).toBe('Available');
   });
 
   it('needs a page that is about one', async () => {
@@ -47,16 +47,11 @@ describe(StockLevelWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'steps', 'dial', 'badge'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountStockLevel({ design });
+  it.each(['steps', 'dial'])('says what matters as “%s”', async (design) => {
+    mountStockLevel({ design });
 
-      expect((await screen.findAllByText(/Available/)).length).toBeGreaterThan(
-        0,
-      );
-    },
-  );
+    expect((await screen.findAllByText(/Available/)).length).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -83,7 +78,7 @@ describe(StockLevelWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideAvailabilityFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

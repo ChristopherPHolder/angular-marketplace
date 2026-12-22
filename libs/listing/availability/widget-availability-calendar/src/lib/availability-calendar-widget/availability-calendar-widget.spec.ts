@@ -43,9 +43,10 @@ describe(AvailabilityCalendarWidget, () => {
   });
 
   it('says which days are taken', async () => {
-    mountAvailabilityCalendar({ design: 'list' });
+    mountAvailabilityCalendar();
 
-    expect(await screen.findAllByText('Taken')).toHaveLength(2);
+    await screen.findByText('Taken');
+    expect(screen.getAllByText(/ – /)).toHaveLength(2);
   });
 
   it('needs a page that is about one', async () => {
@@ -93,7 +94,7 @@ describe(AvailabilityCalendarWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideAvailabilityFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);
