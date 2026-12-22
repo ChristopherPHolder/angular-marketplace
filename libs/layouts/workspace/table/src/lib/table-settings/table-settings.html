@@ -1,26 +1,17 @@
-<fieldset>
-  <legend>{{ 'Table' | text }}</legend>
-  <label
-    >{{ 'Spacing' | text }}
-    <select #density (change)="change({ density: density.value })">
-      <option
-        value="comfortable"
-        [selected]="settings().density === 'comfortable'"
-      >
-        {{ 'Comfortable' | text }}
-      </option>
-      <option value="compact" [selected]="settings().density === 'compact'">
-        {{ 'Compact' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Spacing' | text">
+  <select
+    dsSelect
+    [value]="options().density"
+    (valueChange)="change({ density: $event })"
   >
-  <label class="switch"
-    ><input
-      #detailOpen
-      type="checkbox"
-      [checked]="settings().detailOpen"
-      (change)="change({ detailOpen: detailOpen.checked })"
-    />
-    {{ 'Start with the details open' | text }}</label
-  >
-</fieldset>
+    <option value="comfortable">{{ 'Comfortable' | text }}</option>
+    <option value="compact">{{ 'Compact' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().detailOpen"
+  (checkedChange)="change({ detailOpen: $event })"
+>
+  {{ 'Start with the details open' | text }}
+</ds-switch>

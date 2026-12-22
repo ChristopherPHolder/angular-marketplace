@@ -1,0 +1,23 @@
+@if (slots()['navigation'] || slots()['toolbar']) {
+  <div class="top">
+    @if (slots()['navigation']; as navigation) {
+      <nav [attr.aria-label]="'Workspace' | text">
+        <ng-container [ngTemplateOutlet]="navigation" />
+      </nav>
+    }
+    @if (slots()['toolbar']; as toolbar) {
+      <section class="toolbar">
+        <ng-container [ngTemplateOutlet]="toolbar" />
+      </section>
+    }
+  </div>
+}
+<section class="table" tabindex="0" [attr.aria-label]="'Table' | text">
+  <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
+</section>
+@if (slots()['detail']; as detail) {
+  <details class="core-around-slot" [open]="options().detailOpen">
+    <summary>{{ 'Details' | text }}</summary>
+    <div class="core-slot"><ng-container [ngTemplateOutlet]="detail" /></div>
+  </details>
+}
