@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
-import { DEFAULTS, readOptions } from '../link-hub-options';
+import { LINK_HUB_OPTIONS } from '../link-hub-options';
 
 /**
  * One narrow column that fits a link in a profile: who it is, and where to go. On
@@ -20,5 +20,7 @@ import { DEFAULTS, readOptions } from '../link-hub-options';
 })
 export class LinkHub {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(LINK_HUB_OPTIONS.standard, {
+    transform: LINK_HUB_OPTIONS.read,
+  });
 }
