@@ -1,0 +1,52 @@
+:host {
+  display: grid;
+  grid-template:
+    'choice picture names' auto
+    'price price price' auto
+    'buy buy buy' auto / auto 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  padding-block: calc(var(--space) * 4);
+  border-block-end: 1px solid var(--color-border);
+}
+.names {
+  display: grid;
+  justify-items: start;
+  gap: var(--space);
+  overflow-wrap: anywhere;
+}
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+.less {
+  color: var(--color-success);
+  font-size: 0.875rem;
+}
+.price,
+p {
+  display: flex;
+  grid-area: price;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--space) * 2);
+}
+.buy {
+  display: flex;
+  grid-area: buy;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+}
+@container (width >= 48rem) {
+  :host {
+    grid-template:
+      'choice picture names price buy' auto / auto 4rem minmax(0, 1fr)
+      10rem auto;
+  }
+  .price {
+    display: grid;
+    justify-items: end;
+    text-align: end;
+  }
+}

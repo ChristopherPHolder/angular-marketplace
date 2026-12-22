@@ -1,0 +1,22 @@
+:host {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: calc(var(--space) * 4);
+}
+.names {
+  display: grid;
+  justify-items: start;
+  gap: var(--space);
+}
+.muted {
+  color: var(--color-text-muted);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+  margin-inline-start: calc(var(--space) * -3);
+}
+strong {
+  font-variant-numeric: tabular-nums;
+}

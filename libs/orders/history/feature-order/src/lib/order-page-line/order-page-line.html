@@ -1,0 +1,36 @@
+<ds-image ratio="1" alt="" [src]="line().picture?.src" />
+<div class="names">
+  <a dsLink [coreMarketLink]="'listing/details/' + line().listingId">{{
+    line().listingName
+  }}</a>
+  <span class="muted"
+    >{{ line().quantity | number }} × {{ line().price | money }}</span
+  >
+  <div class="actions">
+    @if (actions.isAvailable('bag.add')) {
+      <button
+        dsButton
+        variant="ghost"
+        size="small"
+        type="button"
+        (click)="run('bag.add')"
+      >
+        <ds-icon name="bag" [size]="16" />
+        {{ 'Buy it again' | text }}
+      </button>
+    }
+    @if (arrived() && actions.isAvailable('review.write')) {
+      <button
+        dsButton
+        variant="ghost"
+        size="small"
+        type="button"
+        (click)="run('review.write')"
+      >
+        <ds-icon name="star" [size]="16" />
+        {{ 'Write a review' | text }}
+      </button>
+    }
+  </div>
+</div>
+<strong>{{ sum() | money }}</strong>

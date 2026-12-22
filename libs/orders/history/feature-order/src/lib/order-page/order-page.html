@@ -1,0 +1,48 @@
+<core-page-layout page="orders/history/order" [context]="{ orderId: id() }">
+  @if (order.hasValue()) {
+    @let shown = order.value();
+
+    <ng-template coreSlot="summary">
+      <orders-order-page-heading [order]="shown" />
+      <section class="now">
+        <orders-history-progress [order]="shown" />
+        <orders-advice
+          [order]="shown"
+          [busy]="confirming.isBusy()"
+          (confirmed)="confirm(shown)"
+        />
+        @if (confirming.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+      </section>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <section>
+        <h2>{{ 'What you bought' | text }}</h2>
+        <ul>
+          @for (line of shown.lines; track $index) {
+            <li>
+              <orders-order-page-line
+                [line]="line"
+                [arrived]="shown.status === 'delivered'"
+              />
+            </li>
+          }
+        </ul>
+      </section>
+      <orders-order-page-help [order]="shown" />
+    </ng-template>
+    <ng-template coreSlot="side">
+      <orders-order-sums [order]="shown" />
+      <orders-order-page-address [order]="shown" />
+    </ng-template>
+  } @else if (order.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="order.error()" (retry)="order.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <orders-order-page-skeleton />
+    </ng-template>
+  }
+</core-page-layout>
