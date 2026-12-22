@@ -833,11 +833,15 @@ export function planLibraries() {
         ...(sends('action', 'to')
           ? [core('actions', 'util'), core('navigation', 'util')]
           : []),
-        ...(REMEMBERS.includes(`${area.name}/${domain.name}`)
+        ...(REMEMBERS.includes(`${area.name}/${domain.name}`) ||
+        domain.asks === 'browser'
           ? [core('storage', 'util')]
           : []),
         ...needs('util'),
+        ...basics.filter((path) => !path.endsWith('/ui')),
       ]);
+      // What only this browser keeps needs no fake of its own: "asks": "browser".
+      if (domain.asks === 'browser') continue;
       add(at('testing'), 'area', 'testing', [
         at('data-access'),
         ...entities('testing'),

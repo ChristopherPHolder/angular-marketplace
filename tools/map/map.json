@@ -1478,10 +1478,11 @@
         {
           "name": "checklists",
           "pages": ["my checklist"],
-          "widgets": ["what is included", "requirements", "completeness"],
+          "widgets": ["what is included", "requirements"],
           "uses": [],
           "entities": ["listing"],
-          "signedInPages": ["my checklist"]
+          "asks": "browser",
+          "needs": ["documents"]
         },
         {
           "name": "compatibility",
