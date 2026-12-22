@@ -1,0 +1,150 @@
+<div class="above">
+  <core-list-toolbar
+    [searchLabel]="searchLabel()"
+    [orders]="orders"
+    [text]="text()"
+    [sort]="sort()"
+    [total]="found().length"
+    (textChange)="text.set($event)"
+    (sortChange)="sort.set($event)"
+  />
+  <ds-segmented-control
+    size="small"
+    [label]="'Which ones' | text"
+    [value]="shown()"
+    (valueChange)="shown.set($event === 'archived' ? 'archived' : 'current')"
+  >
+    <ds-segmented-option value="current" [label]="'In use' | text" />
+    <ds-segmented-option value="archived" [label]="'Archive' | text" />
+  </ds-segmented-control>
+</div>
+<ul>
+  @for (row of found(); track row.workflow.id) {
+    @let workflow = row.workflow;
+    <li [class.off]="workflow.status !== 'on'">
+      @if (workflow.status !== 'archived' && !isAsked()) {
+        <ds-switch
+          [checked]="workflow.status === 'on'"
+          [disabled]="!canManage() || !row.isPublished"
+          [label]="'{name} is on' | text: { name: workflow.name }"
+          (checkedChange)="switched.emit({ workflow, isOn: $event })"
+        />
+      }
+      <div class="names">
+        <h2>
+          <a [coreMarketLink]="page() + '/' + workflow.id">{{
+            workflow.name
+          }}</a>
+        </h2>
+        @if (fact(); as template) {
+          <p>
+            <ng-container
+              *ngTemplateOutlet="template; context: { $implicit: workflow }"
+            />
+          </p>
+        } @else if (workflow.purpose) {
+          <p>{{ workflow.purpose }}</p>
+        }
+        <p class="badges">
+          <ds-badge size="small">{{ row.team | text }}</ds-badge>
+          @if (!row.isPublished) {
+            <ds-badge size="small" tone="neutral">{{
+              'Not published yet' | text
+            }}</ds-badge>
+          } @else if (row.hasChanges) {
+            <ds-badge size="small" tone="warning">{{
+              'Changes not published' | text
+            }}</ds-badge>
+          }
+          @if (row.health === 'bad') {
+            <ds-badge size="small" tone="danger">{{
+              'Fails often' | text
+            }}</ds-badge>
+          }
+        </p>
+      </div>
+      <dl>
+        <div>
+          <dt>{{ 'Looked after by' | text }}</dt>
+          <dd>{{ workflow.ownerName }}</dd>
+        </div>
+        @if (!isAsked()) {
+          <div>
+            <dt>{{ 'Runs so far' | text }}</dt>
+            <dd>
+              {{ workflow.runs | number }}
+              @if (workflow.runs) {
+                <small>{{
+                  '{percent}% worked'
+                    | text: { percent: (workflow.successRate | number) }
+                }}</small>
+              }
+            </dd>
+          </div>
+          <div>
+            <dt>{{ 'Last run' | text }}</dt>
+            <dd>
+              {{
+                workflow.lastRunAt
+                  ? (workflow.lastRunAt | date)
+                  : ('Never' | text)
+              }}
+            </dd>
+          </div>
+        }
+      </dl>
+      <ds-dropdown
+        align="end"
+        [label]="'More about {name}' | text: { name: workflow.name }"
+      >
+        <ds-icon slot="trigger" name="more" />
+        <a dsMenuItem icon="edit" [coreMarketLink]="page() + '/' + workflow.id">
+          {{ 'Open' | text }}
+        </a>
+        <a
+          dsMenuItem
+          icon="clock"
+          [coreMarketLink]="'automation/workflows/' + workflow.id + '/versions'"
+        >
+          {{ 'Versions' | text }}
+        </a>
+        @if (!isAsked()) {
+          <a
+            dsMenuItem
+            icon="activity"
+            [coreMarketLink]="'automation/runs?workflow=' + workflow.id"
+          >
+            {{ 'What it did' | text }}
+          </a>
+        }
+        @if (canManage()) {
+          <button dsMenuItem icon="copy" (click)="copied.emit(workflow)">
+            {{ 'Make a copy' | text }}
+          </button>
+          @if (workflow.status !== 'archived') {
+            <button
+              dsMenuItem
+              icon="trash"
+              [danger]="true"
+              (click)="archived.emit(workflow)"
+            >
+              {{ 'Put in the archive' | text }}
+            </button>
+          }
+        }
+      </ds-dropdown>
+    </li>
+  } @empty {
+    <li class="none">
+      <core-list-empty
+        icon="workflow"
+        [heading]="emptyHeading()"
+        [hint]="emptyHint()"
+        [isNarrowed]="isNarrowed()"
+        (cleared)="clear()"
+      >
+        <ng-content select="[slot=empty]" />
+      </core-list-empty>
+    </li>
+  }
+</ul>

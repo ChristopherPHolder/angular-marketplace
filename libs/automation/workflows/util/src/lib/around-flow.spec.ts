@@ -1,4 +1,4 @@
-import { aroundFlow, decideWith } from './around-flow';
+import { aroundFlow, decideWith, hasUnpublished } from './around-flow';
 
 const table = {
   inputs: [{ name: 'total', label: 'Total', type: 'money', min: 0 }],
@@ -34,6 +34,16 @@ describe(decideWith, () => {
     expect(decide('demo:3', { total: 50 })).toEqual({ box: 'Small' });
     expect(decide('demo:3', { total: 500 })).toBeUndefined();
     expect(decide('demo:4', { total: 50 })).toBeUndefined();
+  });
+});
+
+describe(hasUnpublished, () => {
+  it('tells work that goes on from what runs', () => {
+    const [flow] = workflows;
+
+    expect(hasUnpublished({ ...flow, definition: {} })).toBe(false);
+    expect(hasUnpublished({ ...flow, definition: { steps: [] } })).toBe(true);
+    expect(hasUnpublished({ ...flow, definition: {}, version: 0 })).toBe(false);
   });
 });
 

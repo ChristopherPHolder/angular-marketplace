@@ -1,0 +1,20 @@
+<span class="mark"><ds-icon [name]="icon()" [size]="20" /></span>
+<span class="words">
+  <strong>{{ title() | text }}</strong>
+  @if (summary(); as line) {
+    <small>{{ line | phrase }}</small>
+  }
+</span>
+@if (problems()) {
+  <span class="badge">
+    <ds-icon
+      name="warning"
+      [size]="16"
+      [label]="'{count} to correct' | text: { count: problems() }"
+    />
+  </span>
+} @else if (stateIcon()) {
+  <span class="badge">
+    <ds-icon [name]="stateIcon()!" [size]="16" [label]="stateLabel() | text" />
+  </span>
+}

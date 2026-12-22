@@ -1,0 +1,56 @@
+:host,
+form {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  align-content: start;
+}
+
+h3,
+p {
+  margin: 0;
+}
+
+h3 {
+  font: 600 1rem / 1.3 var(--font-body);
+}
+
+ul {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: start;
+  gap: calc(var(--space) * 2);
+  color: var(--color-text);
+}
+
+li ds-icon {
+  flex: none;
+  margin-block-start: 2px;
+  color: var(--color-text-muted);
+}
+
+.errors ds-icon {
+  color: var(--color-danger);
+}
+
+li button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}

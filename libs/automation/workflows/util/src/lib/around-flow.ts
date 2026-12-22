@@ -62,3 +62,14 @@ function exampleOf({
   if (type === 'choice') return options[0]?.value ?? '';
   return type === 'text' ? '' : min;
 }
+
+/** Whether somebody went on working since, so what they see isn't what runs. */
+export function hasUnpublished(
+  workflow: Pick<Workflow, 'definition' | 'version' | 'versions'>,
+): boolean {
+  const published = publishedDefinition(workflow);
+  return (
+    published !== undefined &&
+    JSON.stringify(published) !== JSON.stringify(workflow.definition)
+  );
+}

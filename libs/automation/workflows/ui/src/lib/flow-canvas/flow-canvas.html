@@ -1,0 +1,84 @@
+<ds-canvas
+  [label]="label()"
+  [width]="frame().width"
+  [height]="frame().height"
+  [grid]="24"
+  [readable]="[0.7, 1]"
+  [minZoom]="0.2"
+  [maxZoom]="2"
+  [labels]="{
+    zoomIn: 'Closer' | text,
+    zoomOut: 'Farther away' | text,
+    fit: 'Back to the start' | text,
+  }"
+  [help]="
+    'Tab goes from step to step. The arrow keys move what has the focus.' | text
+  "
+  (pressed)="chosen.emit(undefined)"
+>
+  <ds-canvas-links>
+    @for (way of ways(); track way.id) {
+      <svg:path
+        fill="none"
+        [attr.d]="way.path"
+        [class.taken]="way.isTaken"
+        [class.open]="!way.to"
+      />
+    }
+    @if (pullPath(); as path) {
+      <svg:path class="pull" fill="none" [attr.d]="path" />
+    }
+  </ds-canvas-links>
+  @for (one of steps(); track one.step.id) {
+    <div
+      class="step"
+      [dsCanvasItem]="one.name"
+      [x]="one.x"
+      [y]="one.y"
+      [step]="8"
+      [locked]="!editable()"
+      [selected]="one.step.id === selected()"
+      (xChange)="move(one.step.id, { x: $event })"
+      (yChange)="move(one.step.id, { y: $event })"
+      (moved)="drop(one.step.id, $event)"
+      (chosen)="chosen.emit(one.step.id)"
+    >
+      <automation-step-card
+        [step]="one.step"
+        [known]="one.known"
+        [state]="one.state"
+        [problems]="one.wrong"
+        [style.block-size.px]="size.height"
+        [style.inline-size.px]="size.width"
+      />
+    </div>
+  }
+  @for (way of ways(); track way.id) {
+    @if (way.isNamed) {
+      <span
+        class="way"
+        aria-hidden="true"
+        [class.taken]="way.isTaken"
+        [style.left.px]="way.start.x"
+        [style.top.px]="way.start.y"
+        >{{ way.label | text }}</span
+      >
+    }
+    @if (editable()) {
+      <button
+        type="button"
+        class="add"
+        [style.left.px]="way.middle.x"
+        [style.top.px]="way.middle.y"
+        [attr.aria-label]="way.addLabel"
+        (pointerdown)="grab($event)"
+        (pointermove)="pullTo($event, way)"
+        (pointerup)="letGo($event, way)"
+        (pointercancel)="letGo($event, way)"
+        (click)="add(way)"
+      >
+        <ds-icon name="plus" [size]="16" />
+      </button>
+    }
+  }
+</ds-canvas>

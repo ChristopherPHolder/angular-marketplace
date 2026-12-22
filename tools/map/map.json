@@ -3211,7 +3211,7 @@
           "entities": ["workflow", "user"],
           "util": true,
           "core": ["session"],
-          "needs": ["api", "forms", "localization"]
+          "needs": ["api", "forms", "localization", "tables"]
         },
         {
           "name": "templates",

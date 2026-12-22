@@ -1,0 +1,105 @@
+:host {
+  --tint: var(--color-primary);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  box-sizing: border-box;
+  min-block-size: 64px;
+  padding: calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+:host([data-type='trigger']) {
+  --tint: var(--color-success);
+}
+
+:host([data-type='condition']),
+:host([data-type='branch']),
+:host([data-type='table']) {
+  --tint: var(--color-warning);
+}
+
+:host([data-type='end']),
+:host([data-type='wait']) {
+  --tint: var(--color-text-muted);
+}
+
+:host([data-state='skipped']) {
+  opacity: 0.45;
+}
+
+:host([data-state='failed']),
+:host(.wrong) {
+  border-color: var(--color-danger);
+}
+
+:host([data-state='done']) {
+  border-color: var(--color-success);
+}
+
+:host([data-state='waiting']) {
+  border-color: var(--color-warning);
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--tint) 14%, transparent);
+  color: color-mix(in srgb, var(--tint) 70%, var(--color-text));
+}
+
+.words {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+strong,
+small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+strong {
+  font: 600 0.9375rem / 1.25 var(--font-body);
+}
+
+small {
+  -webkit-line-clamp: 1;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.badge {
+  position: absolute;
+  inset-block-start: -10px;
+  inset-inline-end: -10px;
+  display: grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  color: var(--color-background);
+}
+
+:host([data-state='done']) .badge {
+  background: var(--color-success);
+}
+
+:host([data-state='failed']) .badge,
+:host(.wrong) .badge {
+  background: var(--color-danger);
+}

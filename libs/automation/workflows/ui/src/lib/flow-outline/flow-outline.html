@@ -1,0 +1,27 @@
+<ol>
+  @for (row of rows(); track row.step.id) {
+    <li>
+      <button
+        type="button"
+        [attr.aria-pressed]="row.step.id === selected()"
+        (click)="chosen.emit(row.step.id)"
+      >
+        <automation-step-card
+          [step]="row.step"
+          [known]="row.known"
+          [state]="row.state"
+        />
+      </button>
+      @if (row.ways.length > 1) {
+        <ul>
+          @for (way of row.ways; track way.name) {
+            <li>
+              <span>{{ way.label | text }}</span>
+              {{ way.next ? (way.next | text) : ('Nothing happens' | text) }}
+            </li>
+          }
+        </ul>
+      }
+    </li>
+  }
+</ol>
