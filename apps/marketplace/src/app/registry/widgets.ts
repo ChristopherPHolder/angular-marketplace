@@ -24,6 +24,43 @@ export const widgets: readonly WidgetDefinition[] = [
     () => import('./widgets/discovery').then((m) => m.loads),
   ),
   ...widgetsOf(
+    'search',
+    {
+      results: [
+        'result-list',
+        'result-map',
+        'result-gallery',
+        'sort-menu',
+        'result-grid',
+        'result-calendar',
+        'result-comparison',
+        'grouped-results',
+        'no-results',
+      ],
+      query: [
+        'search-bar',
+        'suggestions',
+        'recent-searches',
+        'spelling-correction',
+      ],
+      filters: [
+        'filter-panel',
+        'active-filters',
+        'quick-filters',
+        'price-histogram',
+      ],
+      'map-search': ['draw-an-area', 'nearby-listings', 'location-picker'],
+      'photo-search': ['photo-search-button'],
+      'voice-search': ['voice-search-button'],
+      'chat-search': ['search-chat'],
+      'guided-search': ['finder-teaser'],
+      'number-search': ['number-field'],
+      'saved-searches': ['save-this-search', 'new-matches'],
+      wanted: ['wanted-card'],
+    },
+    () => import('./widgets/search').then((m) => m.loads),
+  ),
+  ...widgetsOf(
     'listing',
     {
       details: [
