@@ -63,6 +63,10 @@ export const css = (styles) =>
     .replaceAll('@wide', '@container (width >= 40rem)')
     .replaceAll('@moving', '@media (prefers-reduced-motion: no-preference)');
 
+/** Where the page about something is, without its id. */
+export const pathTo = (at, entity) =>
+  detailPathFor(domainOf(at.domain), entityOf(entity));
+
 /** The parts of `blocks/<domain>/ui`, as tags. */
 function partsOf(at) {
   const start = `${at.prefix}-${at.domain.split('/')[1]}`;
@@ -76,10 +80,8 @@ function partsOf(at) {
     offer: (one) => `<${start}-offer [promotion]="${one}" />`,
     code: (code) => `<${start}-code [code]="${code}" />`,
     /** The address of the page about something, for a link. */
-    to: (entity, one) => {
-      const path = detailPathFor(domainOf(at.domain), entityOf(entity));
-      return `[coreMarketLink]="'${path}/' + ${one}.id"`;
-    },
+    to: (entity, one) =>
+      `[coreMarketLink]="'${pathTo(at, entity)}/' + ${one}.id"`,
   };
 }
 
@@ -233,3 +235,105 @@ export function pictured(at, count, { others = {} } = {}) {
     },
   };
 }
+
+/** A picture that fills the box around it. `phone` and `desktop` say how wide that is. */
+export const image = (picture, phone, desktop, more = '') =>
+  `@if (${picture}; as picture) {
+    <core-media-image ratio="auto" [picture]="picture" [sizes]="{ phone: '${phone}', desktop: '${desktop}' }"${more} />
+  }`;
+
+/** A round button with nothing but an icon. Goes with `ROUND`. */
+export const round = (icon, label, click, more = '') =>
+  `<button type="button" class="round"${label ? ` aria="${label}"` : ''} (click)="${click}"${more}><ds-icon ${icon.startsWith('[') ? icon : `name="${icon}"`} /></button>`;
+
+export const ROUND = `.round { flex: none; display: grid; place-items: center; inline-size: 40px; block-size: 40px; padding: 0; border: 1px solid color-mix(in srgb, currentcolor 35%, transparent); border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: background var(--motion); }
+.round:focus-visible { outline: 2px solid currentcolor; outline-offset: 2px; }
+@media (hover: hover) { .round:hover { background: color-mix(in srgb, currentcolor 15%, transparent); } }
+@media (pointer: coarse) { .round { inline-size: 44px; block-size: 44px; } }`;
+
+/** The buttons of something that takes turns: back, on, and stop. */
+export const turning = (turns = 'turns') =>
+  `${round('chevron-left', 'Previous', `${turns}.previous()`)}
+  ${round('chevron-right', 'Next', `${turns}.next()`)}
+  @if (options().seconds) {
+    ${round(`[name]="${turns}.isPlaying() ? 'pause' : 'play'"`, '', `${turns}.toggle()`, ` [attr.aria-label]="(${turns}.isPlaying() ? 'Pause' : 'Play') | text"`)}
+  }`;
+
+/** A line under a link while somebody points at the thing it is in, and a frame for the keyboard. */
+export const linked = (inside = 'a') =>
+  `${inside}:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }`;
+
+/** What there is to know about a listing, as far as the market asks for it. */
+export const facts = (
+  listing,
+  limit,
+) => `  private readonly market = inject(MarketStore);
+  protected readonly facts = computed(() => {
+    const listing = ${listing};
+    const type = listing && this.market.configuration().catalog[listing.type];
+    return type ? cardAttributes(type, listing.attributes, ${limit}) : [];
+  });`;
+
+/** Listings on a map, with the ground below them. */
+export const onMap = (listings) => `  private readonly maps = inject(Maps);
+  private readonly texts = inject(Texts);
+
+  protected readonly places = computed(() =>
+    ${listings}.map((listing) => ({
+      id: listing.id,
+      label: listingTitle(listing),
+      text: this.texts.money(listing.price),
+      coordinates: listing.location.coordinates,
+    })),
+  );
+  protected readonly area = signal<Bounds | undefined>(undefined);
+  private readonly shapes = this.maps.shapes(this.area);
+  protected readonly ground = computed(() => (this.shapes.hasValue() ? this.shapes.value() : []));`;
+
+/** The two buttons of a rail. */
+export const railButtons = (rail = 'rail') =>
+  `<div class="buttons">
+    ${round('chevron-left', 'Previous', `${rail}.previous()`, ` [attr.aria-disabled]="${rail}.isAtStart()"`)}
+    ${round('chevron-right', 'Next', `${rail}.next()`, ` [attr.aria-disabled]="${rail}.isAtEnd()"`)}
+  </div>`;
+
+/** The attributes of a rail. `label` is a text, and `more` such as ` centred`. */
+export const railOf = (domain, label, more = '') =>
+  `class="rail" blocks${pascal(domain)}Rail #rail="rail" interactionMoving${more} [label]="${label} | text" (moved)="$event === 'next' ? rail.next() : rail.previous()"`;
+
+export const RAIL = `.rail { display: flex; gap: s(4); margin: 0; padding: s(1); overflow-x: auto; overscroll-behavior-x: contain; list-style: none; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rail > * { flex: none; scroll-snap-align: start; }
+.rail:focus-visible { border-radius: var(--radius); outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@moving { .rail { scroll-behavior: smooth; } }
+.buttons { display: flex; gap: s(2); }
+.buttons [aria-disabled='true'] { opacity: 0.4; cursor: default; }
+${ROUND}`;
+
+/** Slides in the design system's swiper, moved the way the market chose. */
+export const swiper = ({
+  label,
+  items,
+  wide = items,
+  gap,
+  more = '',
+  inside,
+}) => `<ds-swiper
+  interactionMoving
+  #moving="interactionMoving"
+  #swiper
+  itemsPerView="${items}"
+  [itemsPerViewWide]="${wide}"${gap ? `\n  gap="${gap}"` : ''}${more}
+  [label]="${label} | text"
+  [previousLabel]="'Previous' | text"
+  [nextLabel]="'Next' | text"
+  [pauseLabel]="'Pause' | text"
+  [playLabel]="'Play' | text"
+  [autoplay]="moving.controls().autoplay"
+  (moved)="$event === 'next' ? swiper.next() : swiper.previous()"
+>
+  ${inside}
+</ds-swiper>`;
+
+/** Hidden, but still there for people who hear the page. */
+export const UNSEEN =
+  'position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%);';
