@@ -1,0 +1,17 @@
+{
+  "name": "@marketplace/purchase/offers/data-access",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/actions/util": "0.0.1",
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/navigation/util": "0.0.1",
+    "@marketplace/core/notifications/util": "0.0.1",
+    "@marketplace/entities/offer/data-access": "0.0.1",
+    "@marketplace/entities/offer/model": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

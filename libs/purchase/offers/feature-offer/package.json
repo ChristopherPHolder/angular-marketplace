@@ -1,0 +1,26 @@
+{
+  "name": "@marketplace/purchase/offers/feature-offer",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/actions/ui": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/data-access": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/processes/ui": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/card": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/entities/offer/model": "0.0.1",
+    "@marketplace/entities/offer/ui": "0.0.1",
+    "@marketplace/purchase/offers/data-access": "0.0.1",
+    "@marketplace/purchase/offers/ui": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
