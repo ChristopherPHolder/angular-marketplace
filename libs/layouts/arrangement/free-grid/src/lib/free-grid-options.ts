@@ -1,70 +1,41 @@
-import { Options } from '@marketplace/core/configuration/util';
+import {
+  OptionsOf,
+  defineOptions,
+  distance,
+  listOf,
+  wholeNumber,
+} from '@marketplace/core/layout/util';
 
-/** What a market can choose about a free grid. */
-export interface FreeGridOptions {
-  /** Distance between the widgets. */
-  readonly gap: 'none' | 'small' | 'medium' | 'large';
-  /** How high a row is at least, in pixels. */
-  readonly rowHeight: number;
-  /** Where each widget goes on a desktop, in the order of the widgets. */
-  readonly places: readonly Place[];
+/** Where a widget goes on a grid of twelve columns, counted from 1. */
+const PLACE = defineOptions({
+  column: wholeNumber({ standard: 1, min: 1, max: 12 }, 'Column'),
+  row: wholeNumber({ standard: 1, min: 1, max: 100 }, 'Row'),
+  width: wholeNumber({ standard: 12, min: 1, max: 12 }, 'Width'),
+  height: wholeNumber({ standard: 2, min: 1, max: 20 }, 'Height'),
+});
+
+export type Place = OptionsOf<typeof PLACE>;
+
+export const FREE_GRID_OPTIONS = defineOptions({
+  gap: distance(),
+  rowHeight: wholeNumber(
+    { standard: 80, min: 20, max: 400 },
+    'Height of a row, in pixels',
+  ),
+  places: listOf(
+    PLACE,
+    'Places',
+    {
+      item: 'Widget {number}',
+      add: 'Place another widget',
+      remove: 'Remove the last place',
+    },
+    placeBelow,
+  ),
+});
+
+/** Where a new widget goes: under all others. */
+export function placeBelow(places: readonly Place[]): Place {
+  const row = Math.max(1, ...places.map(({ row, height }) => row + height));
+  return { column: 1, row, width: 6, height: 2 };
 }
-
-/** A widget's place on a grid of twelve columns, counted from 1. */
-export interface Place {
-  readonly column: number;
-  readonly row: number;
-  readonly width: number;
-  readonly height: number;
-}
-
-export const FREE_GRID_DEFAULTS: FreeGridOptions = {
-  gap: 'medium',
-  rowHeight: 80,
-  places: [],
-};
-
-/** Configuration may hold anything. What we can't use becomes the default. */
-export function readFreeGridOptions(options: Options): FreeGridOptions {
-  const defaults = FREE_GRID_DEFAULTS;
-  return {
-    gap: oneOf(
-      options['gap'],
-      ['none', 'small', 'medium', 'large'],
-      defaults.gap,
-    ),
-    rowHeight: between(20, options['rowHeight'], 400, defaults.rowHeight),
-    places: readPlaces(options['places']),
-  };
-}
-
-/** In units of `--space`. */
-export const GAPS: Readonly<Record<FreeGridOptions['gap'], number>> = {
-  none: 0,
-  small: 2,
-  medium: 4,
-  large: 8,
-};
-
-function readPlaces(value: unknown): readonly Place[] {
-  return Array.isArray(value) ? value.map(readPlace) : [];
-}
-
-/** Never sticks out of the grid: a widget that is too wide becomes narrower. */
-function readPlace(value: Partial<Record<keyof Place, unknown>> | null): Place {
-  const column = between(1, value?.column, 12, 1);
-  return {
-    column,
-    row: between(1, value?.row, 100, 1),
-    width: between(1, value?.width, 13 - column, 13 - column),
-    height: between(1, value?.height, 20, 2),
-  };
-}
-
-const oneOf = <T>(value: unknown, choices: readonly T[], otherwise: T) =>
-  choices.find((choice) => choice === value) ?? otherwise;
-
-const between = (least: number, value: unknown, most: number, other: number) =>
-  Number.isFinite(value)
-    ? Math.min(most, Math.max(least, value as number))
-    : other;

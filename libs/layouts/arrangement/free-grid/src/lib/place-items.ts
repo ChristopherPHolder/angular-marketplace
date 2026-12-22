@@ -19,14 +19,21 @@ export function placeItems(
   return items
     .map((item, index) => ({
       item,
-      place: places[index] ?? {
-        column: 1,
-        row: end + (index - used.length) * 2,
-        width: 12,
-        height: 2,
-      },
+      place: places[index]
+        ? keepInside(places[index])
+        : {
+            column: 1,
+            row: end + (index - used.length) * 2,
+            width: 12,
+            height: 2,
+          },
     }))
     .sort(
       (a, b) => a.place.row - b.place.row || a.place.column - b.place.column,
     );
+}
+
+/** A widget that would stick out of the grid becomes narrower. */
+function keepInside(place: Place): Place {
+  return { ...place, width: Math.min(place.width, 13 - place.column) };
 }
