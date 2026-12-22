@@ -21,6 +21,10 @@ import { GuideTile } from '@marketplace/entities/guide/ui';
     </ul>
   }`,
   styles: `
+    :host {
+      display: block;
+      container-type: inline-size;
+    }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
       font-family: var(--font-heading);
@@ -33,6 +37,11 @@ import { GuideTile } from '@marketplace/entities/guide/ui';
       margin: 0;
       padding: 0;
       list-style: none;
+    }
+    @container (width >= 48rem) {
+      ul {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
   `,
 })
