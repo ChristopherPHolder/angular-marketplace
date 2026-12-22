@@ -1,0 +1,44 @@
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space);
+  margin: calc(var(--space) * -1);
+  padding: var(--space);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover,
+:host([aria-sort]) button {
+  color: var(--color-text);
+}
+
+svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+path {
+  opacity: 0.35;
+  transition: opacity var(--motion);
+}
+
+.ascending .up,
+.descending .down {
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  button {
+    min-height: 44px;
+  }
+}

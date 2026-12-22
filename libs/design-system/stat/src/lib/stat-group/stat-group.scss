@@ -1,0 +1,28 @@
+:host {
+  --_gap: calc(var(--space) * 4);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: var(--_gap);
+}
+
+/* The stats are the consumer's content, so they only match from the outside. */
+:host > ::ng-deep ds-stat {
+  padding: calc(var(--space) * 4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+
+:host(.divided) {
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-border);
+}
+
+:host(.divided) > ::ng-deep ds-stat {
+  border: 0;
+  border-radius: 0;
+}

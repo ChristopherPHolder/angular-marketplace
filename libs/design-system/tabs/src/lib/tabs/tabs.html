@@ -1,0 +1,27 @@
+<div
+  class="list"
+  role="tablist"
+  [class]="look()"
+  [class.stretch]="stretch()"
+  [attr.aria-label]="label()"
+>
+  @for (tab of tabs(); track tab) {
+  <button
+    #button
+    type="button"
+    role="tab"
+    [id]="tab.id"
+    [disabled]="tab.disabled()"
+    [attr.aria-selected]="tab === selectedTab()"
+    [attr.aria-controls]="tab.panelId"
+    [attr.tabindex]="tab === selectedTab() ? 0 : -1"
+    (click)="select(tab)"
+    (keydown)="onKey($event, tab)"
+  >
+    {{ tab.label() }} @if (tab.badge() !== undefined) {
+    <span class="badge">{{ tab.badge() }}</span>
+    }
+  </button>
+  }
+</div>
+<ng-content select="ds-tab" />

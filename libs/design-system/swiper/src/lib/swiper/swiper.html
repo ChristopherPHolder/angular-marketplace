@@ -1,0 +1,77 @@
+<div class="frame">
+  <div
+    #viewport
+    class="viewport"
+    role="region"
+    tabindex="0"
+    [id]="id"
+    [attr.aria-label]="label()"
+    (scroll)="follow()"
+    (keydown)="onKey($event)"
+    (pointerdown)="letGo()"
+    (touchstart)="letGo()"
+    (wheel)="letGo()"
+  >
+    <ng-content select="ds-swiper-slide" />
+  </div>
+
+  @if (arrows() && pages().length > 1) {
+  <button
+    type="button"
+    class="arrow previous"
+    [class.needed]="!dots() || tooManyDots()"
+    [attr.aria-label]="previousLabel()"
+    [attr.aria-controls]="id"
+    [attr.aria-disabled]="atStart() && !loop()"
+    (click)="previous()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m15 5-7 7 7 7" />
+    </svg>
+  </button>
+  <button
+    type="button"
+    class="arrow next"
+    [class.needed]="!dots() || tooManyDots()"
+    [attr.aria-label]="nextLabel()"
+    [attr.aria-controls]="id"
+    [attr.aria-disabled]="atEnd() && !loop()"
+    (click)="next()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m9 5 7 7-7 7" />
+    </svg>
+  </button>
+  }
+</div>
+
+@if (pages().length > 1 && (dots() || autoplay() > 0)) {
+<div class="controls">
+  @if (autoplay() > 0) {
+  <button
+    type="button"
+    class="play"
+    [attr.aria-label]="playing() ? pauseLabel() : playLabel()"
+    (click)="stopped.set(playing())"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      @if (playing()) {
+      <path d="M9 6v12M15 6v12" />
+      } @else {
+      <path d="m8 5 11 7-11 7z" />
+      }
+    </svg>
+  </button>
+  } @if (dots() && tooManyDots()) {
+  <span class="count">{{ currentPage() + 1 }} / {{ pages().length }}</span>
+  } @else if (dots()) { @for (page of pages(); track page) {
+  <button
+    type="button"
+    class="dot"
+    [attr.aria-label]="page + 1 + ' / ' + pages().length"
+    [attr.aria-current]="page === currentPage() ? 'true' : null"
+    (click)="goToPage(page)"
+  ></button>
+  } }
+</div>
+}

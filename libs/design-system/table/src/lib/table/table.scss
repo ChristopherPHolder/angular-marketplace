@@ -1,0 +1,119 @@
+.ds-table {
+  --_inline: calc(var(--space) * 4);
+  --_block: calc(var(--space) * 3);
+
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--color-text);
+  text-align: start;
+}
+
+.ds-table-compact {
+  --_inline: calc(var(--space) * 3);
+  --_block: calc(var(--space) * 1.5);
+
+  font-size: 0.875rem;
+}
+
+.ds-table caption {
+  padding-block-end: calc(var(--space) * 3);
+  color: var(--color-text-muted);
+  text-align: start;
+}
+
+.ds-table :is(th, td) {
+  padding: var(--_block) var(--_inline);
+  border-block-end: 1px solid var(--color-border);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.ds-table thead th {
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ds-table tbody th {
+  font-weight: 600;
+}
+
+.ds-table [data-numeric] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-table tbody tr {
+  transition: background-color var(--motion);
+}
+
+.ds-table-striped tbody tr:nth-child(even) {
+  background: var(--color-surface);
+}
+
+.ds-table tbody tr[aria-selected='true'] {
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 10%,
+    var(--color-background)
+  );
+}
+
+@media (hover: hover) {
+  .ds-table tbody tr:not([aria-selected='true']):hover {
+    background: var(--color-surface);
+  }
+}
+
+.ds-table tfoot :is(th, td) {
+  border-block-end: 0;
+  font-weight: 600;
+}
+
+.ds-table-sticky thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+@container ds-table (width < 560px) {
+  .ds-table-stacked,
+  .ds-table-stacked :is(tbody, tfoot, tr, th, td) {
+    display: block;
+  }
+
+  /* Still there for screen readers, which read a cell with its header. */
+  .ds-table-stacked thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .ds-table-stacked tr {
+    padding-block: calc(var(--space) * 3);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .ds-table-stacked :is(tbody, tfoot) :is(th, td) {
+    display: flex;
+    justify-content: space-between;
+    gap: calc(var(--space) * 4);
+    padding-block: var(--space);
+    border: 0;
+    text-align: end;
+  }
+
+  .ds-table-stacked [data-label]::before {
+    /* The empty text after the slash keeps it from being read twice. */
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    color: var(--color-text-muted);
+    font-weight: 400;
+    text-align: start;
+  }
+}

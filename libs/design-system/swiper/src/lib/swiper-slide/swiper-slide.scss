@@ -1,0 +1,7 @@
+/* `--_basis` comes from the swiper, which knows how many fit next to each other. */
+:host {
+  display: block;
+  flex: 0 0 var(--_basis, 100%);
+  min-width: 0;
+  scroll-snap-align: start;
+}

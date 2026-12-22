@@ -1,0 +1,19 @@
+/* The shadows at the sides show that there is more, and scroll away with it. */
+:host {
+  --_shade: color-mix(in srgb, var(--color-text) 14%, transparent);
+  --_cover: linear-gradient(var(--color-background) 0 100%);
+
+  display: block;
+  container: ds-table / inline-size;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background:
+    var(--_cover) left / 24px 100% no-repeat local,
+    var(--_cover) right / 24px 100% no-repeat local,
+    linear-gradient(to right, var(--_shade), transparent) left / 12px 100%
+      no-repeat scroll,
+    linear-gradient(to left, var(--_shade), transparent) right / 12px 100%
+      no-repeat scroll,
+    var(--color-background);
+}
