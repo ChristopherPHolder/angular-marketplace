@@ -2,6 +2,7 @@ import { Service, computed, inject } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Money, formatMoney } from '@marketplace/toolkit/money';
 import { TextValues, fillIn } from './fill-in';
+import { Phrase } from './phrase';
 
 /** Words, prices, dates and numbers the way this market writes them. */
 @Service()
@@ -16,6 +17,15 @@ export class Texts {
       this.market.configuration().texts[english] ?? english,
       values,
     );
+  }
+
+  /** Also translates the texts it is filled in with. */
+  phrase({ text, values = {} }: Phrase): string {
+    const known = Object.entries(values).map(([name, value]) => [
+      name,
+      typeof value === 'string' ? this.text(value) : value,
+    ]);
+    return this.text(text, Object.fromEntries(known));
   }
 
   money(money: Money): string {
