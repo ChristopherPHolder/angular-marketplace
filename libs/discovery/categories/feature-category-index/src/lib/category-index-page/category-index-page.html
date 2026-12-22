@@ -1,0 +1,47 @@
+<core-page-layout page="discovery/categories/category-index">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Category index"
+      intro="All categories, from the broadest to the most particular."
+    />
+    <core-list-toolbar
+      searchLabel="Search in categories"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <discovery-category-index-page-filter-bar
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        <discovery-category-index-page-cards [items]="found.items" />
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="grid"
+          heading="No categories yet"
+          hint="New categories show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the categories"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <entity-category-skeleton like="card" [count]="8" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,30 @@
+<core-page-layout
+  page="discovery/categories/category"
+  [context]="{ categoryId: id() }"
+>
+  <ng-template coreSlot="main">
+    @if (category.hasValue()) {
+      @let shown = category.value();
+      <discovery-category-page-header [category]="shown">
+        <core-actions-menu [params]="{ categoryId: shown.id }" />
+      </discovery-category-page-header>
+
+      <div class="columns">
+        <div>
+          <discovery-category-page-main-section [category]="shown" />
+        </div>
+        <aside>
+          <discovery-category-page-summary [category]="shown" />
+        </aside>
+      </div>
+      <discovery-category-page-related-section [items]="others()" />
+    } @else if (category.error()) {
+      <core-load-failure
+        [error]="category.error()"
+        (retry)="category.reload()"
+      />
+    } @else {
+      <discovery-category-page-skeleton />
+    }
+  </ng-template>
+</core-page-layout>
