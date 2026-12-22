@@ -43,7 +43,7 @@ function usualAnswer({ dialect, canWrite, canRemove }) {
  * `dialect.answer` replaces the usual answers altogether.
  */
 export function standInFile({ name, what, dialect, resources }, records, importsOf) {
-  const { address, allowed, refusal, page, beforeSignIn = '', routes = '', helpers = '', standInImports = '', standInFields = '', status = 'status', parts } = dialect;
+  const { address, allowed, refusal, page, beforeSignIn = '', routes = '', helpers = '', standInImports = '', standInFields = '', standInMembers = '', status = 'status', parts } = dialect;
   const Name = pascal(name);
   const base = new URL(address).pathname.replace(/\/$/, '');
   const canWrite = records.some(({ cannotMake }) => !cannotMake);
@@ -114,6 +114,7 @@ export class ${Name}InMemory {
     ${answer}
   };
 
+${standInMembers}
   private rowsOf({ book, rows }: Shelf, resource: string, kind: Kind): Map<string, Row> {
     let known = rows.get(resource);
     if (!known) {
