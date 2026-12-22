@@ -55,13 +55,13 @@ const city = (
 
 /** Far out in the Atlantic, so nobody's front door is among them. */
 export const CITIES: readonly City[] = [
-  city('Eastmere', 'AT', '10200', 44.12, -30.21),
+  city('Eastmere', 'AT', '1020', 44.12, -30.21),
   city('Northfield', 'DE', '20311', 44.38, -30.46),
   city('Lindenau', 'DE', '44010', 44.05, -30.77),
   city('Port Alder', 'ES', '30150', 43.81, -30.34),
-  city('Westbrook', 'CH', '80331', 44.2, -31.02),
+  city('Westbrook', 'CH', '8033', 44.2, -31.02),
   city('Rivermouth', 'IT', '51090', 43.88, -30.93),
-  city('Hollowdale', 'AT', '62700', 44.44, -30.86),
+  city('Hollowdale', 'AT', '6270', 44.44, -30.86),
   city('Saint Orla', 'ES', '73400', 43.95, -30.08),
 ];
 

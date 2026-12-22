@@ -21,7 +21,7 @@ export function makeUsers(demo: DemoMarket, chance: Chance): readonly User[] {
       index < 3
         ? 'active'
         : chance.weighted({ active: 20, invited: 1, blocked: 1, closed: 1 }),
-    phone: chance.happens(0.6) ? `+00 555 0${100 + index}` : undefined,
+    phone: chance.happens(0.6) ? `+447700900${100 + index}` : undefined,
     picture: chance.happens(0.7)
       ? draw({ motif: 'person', hue: (index * 47) % 360, alt: name })
       : undefined,

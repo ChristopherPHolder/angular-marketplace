@@ -32,7 +32,7 @@ export function makeAddresses(
       postalCode: city.postalCode,
       city: city.name,
       country: city.country,
-      phone: chance.happens(0.4) ? `+00 555 0${200 + index}` : undefined,
+      phone: chance.happens(0.4) ? `+447700900${200 + index}` : undefined,
       coordinates: near(city.coordinates, chance),
       use:
         label === 'Home'
