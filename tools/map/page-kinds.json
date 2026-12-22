@@ -293,6 +293,7 @@
   "analytics/dashboards/dashboard-editor": "form",
   "operations/moderation/review-queue": "list",
   "operations/moderation/listing-review": "detail",
+  "operations/moderation/house-rules": "form",
   "operations/reported/reports": "list",
   "operations/reported/report": "detail",
   "operations/disputes/disputes": "list",

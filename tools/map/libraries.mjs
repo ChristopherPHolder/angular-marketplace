@@ -279,7 +279,9 @@ export function planLibraries() {
         // A fake of something that talks to the backend answers in its place.
         for (const used of uses) {
           const { libraries: theirs } = find(map.core, used);
-          if (theirs.includes('testing')) imports.push(core(used, 'testing'));
+          if (theirs.includes('testing')) {
+            imports.push(core(used, 'testing'), core(used, 'util'));
+          }
         }
       }
       if (library === 'ui') {

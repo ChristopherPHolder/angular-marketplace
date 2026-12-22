@@ -3966,14 +3966,23 @@
     {
       "name": "operations",
       "purpose": "Keep the markets safe and running",
+      "server": {},
       "core": [],
       "domains": [
         {
           "name": "moderation",
-          "pages": ["review queue", "listing review"],
+          "pages": ["review queue", "listing review", "house rules"],
           "widgets": ["queue size"],
           "uses": [],
-          "entities": ["listing", "abuse-report"]
+          "entities": ["listing", "abuse-report", "seller"],
+          "util": true,
+          "needs": ["activity", "catalog", "forms", "media", "processes"],
+          "parts": [
+            "listing review",
+            "policy hints",
+            "picture comparison",
+            "look alikes"
+          ]
         },
         {
           "name": "reported",
@@ -4597,7 +4606,13 @@
       "group": "market",
       "purpose": "Runs the steps of a sale, booking or claim, in the order the market chose",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "components": ["process progress", "next steps", "status way", "moments"],
+      "components": [
+        "process progress",
+        "next steps",
+        "status way",
+        "moments",
+        "decision form"
+      ],
       "interactions": ["confirming"],
       "uses": ["configuration", "permissions", "api"]
     },
@@ -4774,9 +4789,11 @@
       "name": "activity",
       "group": "page",
       "purpose": "What happened to a record, and notes about it",
-      "libraries": ["ui", "util"],
+      "libraries": ["feature", "ui", "data-access", "util", "testing"],
       "components": ["activity log", "notes"],
-      "uses": ["localization"]
+      "uses": ["localization", "api", "configuration"],
+      "pageUses": ["errors"],
+      "pageComponents": ["record history"]
     },
     {
       "name": "tables",
@@ -4985,6 +5002,7 @@
     "search-field",
     "segmented-control",
     "select",
+    "shortcuts",
     "signature-pad",
     "skeleton",
     "slider",
