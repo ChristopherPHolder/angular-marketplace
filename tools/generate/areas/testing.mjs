@@ -2,7 +2,6 @@
 import { pascal } from '../names.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
-import { kitMotherParts } from './kits.mjs';
 import { allEntities, hasApiAround, many, nameMany } from './stores.mjs';
 
 /** Somebody who may do everything here. Pages for anyone are tested as anyone. */
@@ -130,7 +129,6 @@ export function ${provide}(market: ConfigurationLayer = {}): EnvironmentProvider
       ),
     );
   }
-  if (domain.areaName === 'kits') parts.push(...kitMotherParts(domain));
   return library({
     plan: at.plan,
     path: at.path,
