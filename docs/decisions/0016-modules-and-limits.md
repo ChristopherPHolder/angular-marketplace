@@ -4,7 +4,7 @@ Status: proposed
 
 ## Context
 
-A client may not want auctions, a community or advertising. Checking the plan for this showed that some features couldn't be switched off: checkout needed vouchers, and seller onboarding needed paid plans.
+A client may not want auctions, a community or advertising. Checking the plan for this showed that some features couldn't be switched off: checkout needed vouchers and a bag, and seller onboarding needed paid plans.
 
 ## Decision
 

@@ -56,7 +56,7 @@ Switching one off removes its routes, menu links, widgets and actions together. 
 | `discovery`     | landing                                         | categories, collections, recommendations, guides, saved, compare, deals, trends (needs categories), events                                                                                                                                                                                                               |
 | `search`        | results, query, filters                         | map-search, photo-search, voice-search, chat-search, guided-search, number-search, saved-searches, wanted                                                                                                                                                                                                                |
 | `listing`       | details, sellers, media                         | history, lineage, questions, reviews, pricing, viewings (needs availability), condition, availability, variants (needs availability), location                                                                                                                                                                           |
-| `purchase`      |                                                 | bag, offers, auctions, checkout (needs bag, payments, taxes), payments, vouchers, gift-cards (needs payments), reservations (needs payments), subscriptions (needs payments), escrow (needs payments), contracts, taxes                                                                                                  |
+| `purchase`      |                                                 | bag, offers, auctions, checkout (needs payments, taxes), payments, vouchers, gift-cards (needs payments), reservations (needs payments), subscriptions (needs payments), escrow (needs payments), contracts, taxes                                                                                                       |
 | `orders`        |                                                 | overview (needs history), protection, history, delivery (needs history), pickup (needs history), returns (needs history, refunds), refunds, claims (needs history, refunds), cancellations (needs history, refunds), invoices (needs history), handover (needs history), warranties (needs history)                      |
 | `selling`       |                                                 | overview (needs sales, inventory), onboarding, editor (needs inventory), inventory, sales, repricing (needs inventory), promotions (needs inventory), shopfront, reputation, shipping (needs sales), returns-received (needs sales), offers-received (needs inventory), team, plans                                      |
 | `insights`      |                                                 | summary (needs visibility, traffic, revenue), visibility, search-terms (needs visibility), traffic, engagement, conversion (needs traffic), revenue, customers, benchmarks (needs visibility, revenue), ad-impact (needs visibility, conversion), forecasts (needs revenue), alerts (needs visibility, traffic), exports |
@@ -173,6 +173,8 @@ flowchart LR
   offer --> declined["Declined"]
   accepted -->|"48 hours"| expired["Expired"]
 ```
+
+Every process pays through the same checkout, which is told what is being paid for. A market without a bag can still take a deposit or settle an auction.
 
 The backend owns the state. `core/processes` shows the current step and what this person can do next.
 

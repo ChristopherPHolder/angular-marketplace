@@ -362,7 +362,7 @@
             "payment step",
             "express checkout"
           ],
-          "uses": ["bag", "payments", "taxes"],
+          "uses": ["payments", "taxes"],
           "entities": ["order", "address"],
           "core": ["processes"]
         },
@@ -2633,6 +2633,24 @@
       "name": "module.switched",
       "from": "studio/modules",
       "to": "operations/audit"
+    },
+    {
+      "via": "action",
+      "name": "checkout.start",
+      "from": "purchase/bag",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "action",
+      "name": "checkout.start",
+      "from": "purchase/auctions",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "action",
+      "name": "checkout.start",
+      "from": "purchase/reservations",
+      "to": "purchase/checkout"
     }
   ],
   "toolkit": [

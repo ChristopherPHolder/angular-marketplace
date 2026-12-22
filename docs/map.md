@@ -60,7 +60,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |         |         |         |        12 |
 | **Total**                                                   |                      | **264** | **360** | **248** | **1,765** |
 
-These libraries import each other 5,769 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target.
+These libraries import each other 5,768 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |

@@ -153,7 +153,7 @@ How many of the 1,765 libraries depend on these, directly or through others. The
 | `entities/listing/ui`                   |            486 |
 | `core/reporting/ui`                     |            106 |
 | `entities/order/data-access`            |            198 |
-| `purchase/bag/data-access`              |             18 |
+| `purchase/bag/data-access`              |              7 |
 | `listing/reviews/ui`                    |              6 |
 | `listing/reviews/widget-rating-summary` |              0 |
 
@@ -233,6 +233,9 @@ How many of the 1,765 libraries depend on these, directly or through others. The
 | identity.confirm | `earnings/payouts`        | `account/access`              |
 | identity.confirm | `account/security`        | `account/access`              |
 | company.switch   | `selling/overview`        | `account/access`              |
+| checkout.start   | `purchase/bag`            | `purchase/checkout`           |
+| checkout.start   | `purchase/auctions`       | `purchase/checkout`           |
+| checkout.start   | `purchase/reservations`   | `purchase/checkout`           |
 
 ### Topics
 
