@@ -1,0 +1,58 @@
+<blocks-block-heading [heading]="options().title" centred />
+<div
+  class="stage"
+  dsTurns
+  #turns="turns"
+  [count]="reviews().length"
+  role="region"
+  [attr.aria-label]="options().title || 'Reviews' | text"
+>
+  @for (review of reviews(); track review.id) {
+    <figure
+      [class.on]="$index === turns.at()"
+      [attr.inert]="$index === turns.at() ? null : ''"
+    >
+      <ds-rating
+        [value]="review.rating"
+        [label]="
+          '{stars} of 5 stars' | text: { stars: (review.rating | number) }
+        "
+      />
+      <blockquote>{{ review.text }}</blockquote>
+      <figcaption>
+        <b>{{ review.authorName }}</b>
+        <a [coreMarketLink]="'listing/details/' + review.listingId">{{
+          review.listingName
+        }}</a>
+      </figcaption>
+    </figure>
+  }
+  @if (reviews().length > 1) {
+    <ul>
+      @for (review of reviews(); track review.id) {
+        <li>
+          <button
+            type="button"
+            [attr.aria-label]="
+              'What {name} wrote' | text: { name: review.authorName }
+            "
+            [attr.aria-current]="$index === turns.at()"
+            (click)="turns.at.set($index)"
+          >
+            <ds-avatar [name]="review.authorName" />
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>
+<div class="note">
+  @if (options().least > 1) {
+    <p class="chosen">
+      {{
+        'The newest with {stars} stars or more'
+          | text: { stars: options().least }
+      }}
+    </p>
+  }
+</div>
