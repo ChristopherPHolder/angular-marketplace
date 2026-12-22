@@ -46,5 +46,5 @@
     (retry)="order.reload()"
   />
 } @else {
-  <purchase-order-summary-skeleton />
+  <ds-loading-state like="card" [label]="'Loading' | text" />
 }

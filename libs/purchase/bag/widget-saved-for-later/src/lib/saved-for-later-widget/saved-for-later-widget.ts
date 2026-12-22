@@ -3,6 +3,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { BagStore } from '@marketplace/purchase/bag/data-access';
 import { SavedForLaterCarousel } from '../saved-for-later-carousel/saved-for-later-carousel';
 import {
@@ -10,7 +11,6 @@ import {
   readSavedForLaterOptions,
 } from '../saved-for-later-options';
 import { SavedForLaterRows } from '../saved-for-later-rows/saved-for-later-rows';
-import { SavedForLaterSkeleton } from '../saved-for-later-skeleton/saved-for-later-skeleton';
 
 /** What somebody took out of the bag to think about. */
 @Component({
@@ -18,9 +18,9 @@ import { SavedForLaterSkeleton } from '../saved-for-later-skeleton/saved-for-lat
   imports: [
     EmptyState,
     ErrorMessage,
+    LoadingState,
     SavedForLaterCarousel,
     SavedForLaterRows,
-    SavedForLaterSkeleton,
     TextPipe,
   ],
   templateUrl: './saved-for-later-widget.html',

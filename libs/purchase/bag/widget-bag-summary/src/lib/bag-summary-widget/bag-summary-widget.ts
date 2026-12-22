@@ -3,6 +3,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   BagStore,
   bagItems,
@@ -14,7 +15,6 @@ import {
   readBagSummaryOptions,
 } from '../bag-summary-options';
 import { BagSummaryPanel } from '../bag-summary-panel/bag-summary-panel';
-import { BagSummarySkeleton } from '../bag-summary-skeleton/bag-summary-skeleton';
 
 /** What is in the bag, what it comes to, and the way to pay. */
 @Component({
@@ -22,9 +22,9 @@ import { BagSummarySkeleton } from '../bag-summary-skeleton/bag-summary-skeleton
   imports: [
     BagSummaryDrawer,
     BagSummaryPanel,
-    BagSummarySkeleton,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './bag-summary-widget.html',

@@ -32,5 +32,5 @@
     (retry)="listings.reload()"
   />
 } @else {
-  <purchase-bag-summary-skeleton />
+  <ds-loading-state like="list" [label]="'Loading' | text" />
 }

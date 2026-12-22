@@ -3,6 +3,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { AuctionsStore } from '@marketplace/purchase/auctions/data-access';
 import { BidHistoryCarousel } from '../bid-history-carousel/bid-history-carousel';
 import {
@@ -10,7 +11,6 @@ import {
   readBidHistoryOptions,
 } from '../bid-history-options';
 import { BidHistoryRows } from '../bid-history-rows/bid-history-rows';
-import { BidHistorySkeleton } from '../bid-history-skeleton/bid-history-skeleton';
 
 /** Who bid what, the highest first. */
 @Component({
@@ -18,9 +18,9 @@ import { BidHistorySkeleton } from '../bid-history-skeleton/bid-history-skeleton
   imports: [
     BidHistoryCarousel,
     BidHistoryRows,
-    BidHistorySkeleton,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './bid-history-widget.html',

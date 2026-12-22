@@ -3,24 +3,18 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { OffersStore } from '@marketplace/purchase/offers/data-access';
 import {
   OfferStatusOptions,
   readOfferStatusOptions,
 } from '../offer-status-options';
-import { OfferStatusSkeleton } from '../offer-status-skeleton/offer-status-skeleton';
 import { OfferStatusView } from '../offer-status-view/offer-status-view';
 
 /** Where somebody’s own offer stands, and whose turn it is. */
 @Component({
   selector: 'purchase-offer-status-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    OfferStatusSkeleton,
-    OfferStatusView,
-    TextPipe,
-  ],
+  imports: [EmptyState, ErrorMessage, LoadingState, OfferStatusView, TextPipe],
   template: `@if (offers.hasValue()) {
       @if (!offers.value().items.length) {
         <ds-empty-state
@@ -39,7 +33,7 @@ import { OfferStatusView } from '../offer-status-view/offer-status-view';
         (retry)="offers.reload()"
       />
     } @else {
-      <purchase-offer-status-skeleton />
+      <ds-loading-state like="card" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

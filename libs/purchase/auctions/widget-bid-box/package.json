@@ -6,7 +6,6 @@
     "@marketplace/core/actions/util": "0.0.1",
     "@marketplace/core/errors/ui": "0.0.1",
     "@marketplace/core/errors/util": "0.0.1",
-    "@marketplace/core/forms/ui": "0.0.1",
     "@marketplace/core/forms/util": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/session/util": "0.0.1",

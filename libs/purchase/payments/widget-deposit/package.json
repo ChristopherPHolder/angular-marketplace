@@ -4,7 +4,6 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@marketplace/core/errors/util": "0.0.1",
-    "@marketplace/core/forms/ui": "0.0.1",
     "@marketplace/core/forms/util": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/session/util": "0.0.1",
@@ -12,7 +11,6 @@
     "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",
-    "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/purchase/payments/data-access": "0.0.1"
   },
   "sideEffects": false,

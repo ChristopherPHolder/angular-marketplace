@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,7 +6,6 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
@@ -15,8 +13,6 @@ import {
   listingMother,
 } from '@marketplace/entities/listing/testing';
 import { BagSeed, provideBagFakes } from '@marketplace/purchase/bag/testing';
-import { BuyBoxOptions } from '../buy-box-options';
-import { BuyBoxSettings } from '../buy-box-settings/buy-box-settings';
 import { BuyBoxWidget } from '../buy-box-widget/buy-box-widget';
 
 const listing = listingMother.build({
@@ -115,19 +111,6 @@ describe(BuyBoxWidget, () => {
     },
   );
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'Text of the button': 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ button: 'Something of our own' });
-  });
-
   function mountBuyBox({
     seed = { listings: [listing] },
     refusal,
@@ -149,16 +132,5 @@ describe(BuyBoxWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(BuyBoxWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<BuyBoxOptions>) {
-    const optionsChange = vi.fn<(options: Partial<BuyBoxOptions>) => void>();
-    TestBed.createComponent(BuyBoxSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

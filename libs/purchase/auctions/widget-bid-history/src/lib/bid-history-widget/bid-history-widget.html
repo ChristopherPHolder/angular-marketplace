@@ -29,5 +29,5 @@
     (retry)="bids.reload()"
   />
 } @else {
-  <purchase-bid-history-skeleton />
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
 }

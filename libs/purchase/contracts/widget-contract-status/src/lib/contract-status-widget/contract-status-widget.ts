@@ -3,22 +3,22 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ContractsStore } from '@marketplace/purchase/contracts/data-access';
 import {
   ContractStatusOptions,
   readContractStatusOptions,
 } from '../contract-status-options';
-import { ContractStatusSkeleton } from '../contract-status-skeleton/contract-status-skeleton';
 import { ContractStatusView } from '../contract-status-view/contract-status-view';
 
 /** How far the contract about somebody’s newest order is. */
 @Component({
   selector: 'purchase-contract-status-widget',
   imports: [
-    ContractStatusSkeleton,
     ContractStatusView,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
   ],
   template: `@if (orders.hasValue()) {
@@ -39,7 +39,7 @@ import { ContractStatusView } from '../contract-status-view/contract-status-view
         (retry)="orders.reload()"
       />
     } @else {
-      <purchase-contract-status-skeleton />
+      <ds-loading-state like="card" [label]="'Loading' | text" />
     }`,
   styles: `
     :host {

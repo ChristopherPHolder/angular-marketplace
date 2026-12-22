@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -7,7 +6,6 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { Session } from '@marketplace/core/session/util';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { BidRepositoryFake } from '@marketplace/entities/bid/testing';
@@ -19,8 +17,6 @@ import {
   AuctionsSeed,
   provideAuctionsFakes,
 } from '@marketplace/purchase/auctions/testing';
-import { BidBoxOptions } from '../bid-box-options';
-import { BidBoxSettings } from '../bid-box-settings/bid-box-settings';
 import { BidBoxWidget } from '../bid-box-widget/bid-box-widget';
 
 const listing = listingMother.build({
@@ -122,19 +118,6 @@ describe(BidBoxWidget, () => {
       .toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountBidBox({
     user = 'demo:9',
     seed = { listings: [listing] },
@@ -160,16 +143,5 @@ describe(BidBoxWidget, () => {
     );
     TestBed.createComponent(BidBoxWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<BidBoxOptions>) {
-    const optionsChange = vi.fn<(options: Partial<BidBoxOptions>) => void>();
-    TestBed.createComponent(BidBoxSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

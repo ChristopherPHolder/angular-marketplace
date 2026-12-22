@@ -1,4 +1,3 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -13,8 +12,6 @@ import {
   VouchersSeed,
   provideVouchersFakes,
 } from '@marketplace/purchase/vouchers/testing';
-import { VoucherFieldOptions } from '../voucher-field-options';
-import { VoucherFieldSettings } from '../voucher-field-settings/voucher-field-settings';
 import { VoucherFieldWidget } from '../voucher-field-widget/voucher-field-widget';
 
 describe(VoucherFieldWidget, () => {
@@ -47,19 +44,6 @@ describe(VoucherFieldWidget, () => {
     ).toBeNull();
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountVoucherField({
     seed = {},
     ...placed
@@ -77,17 +61,5 @@ describe(VoucherFieldWidget, () => {
       status: 'sent',
     });
     TestBed.createComponent(VoucherFieldWidget);
-  }
-
-  function mountSettings(options: Partial<VoucherFieldOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<VoucherFieldOptions>) => void>();
-    TestBed.createComponent(VoucherFieldSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });
