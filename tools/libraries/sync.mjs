@@ -3,7 +3,7 @@
  *
  *   npm run libraries                      refresh the files around every existing library
  *   npm run libraries -- core/ toolkit/    also create the planned ones whose path starts like this
- *   npm run libraries -- --check           change nothing, fail if something is out of step
+ *   npm run libraries -- --check           change nothing, fail if something is out of step or used by nobody
  *
  * It never touches `src` once that exists.
  */
@@ -35,6 +35,7 @@ const plan = planLibraries();
 const packages = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const prettier = await resolveConfig(join(root, 'package.json'));
 const outOfStep = [];
+const imported = new Map();
 const problems = [];
 
 const paths = [...plan.keys()].filter(
@@ -48,6 +49,7 @@ for (const path of paths) {
   const folder = join(root, 'libs', path);
   const generated = isGenerated(folder);
   const imports = findImports(join(folder, 'src'));
+  imported.set(path, imports);
 
   for (const name of imports.published) {
     const target = name.startsWith('@marketplace/') && name.slice(13);
@@ -83,11 +85,41 @@ for (const path of paths) {
 await writePaths();
 await writeRegistry();
 
+if (checkOnly) problems.push(...findUnused());
 for (const problem of problems) console.error(problem);
 if (checkOnly)
   for (const file of outOfStep) console.error(`Out of step: ${file}`);
 console.log(`${paths.length} of ${plan.size} planned libraries exist`);
 if (problems.length || (checkOnly && outOfStep.length)) process.exitCode = 1;
+
+/**
+ * Libraries nobody needs. Being used in a test doesn't count, unless it is a
+ * library for tests. Write what you need, not what somebody might need one day.
+ */
+function findUnused() {
+  const inCode = new Set(findImports(join(root, 'apps')).published);
+  const inTests = new Set();
+  for (const [path, { published, inSpecs }] of imported) {
+    const isForTests = plan.get(path).type === 'testing';
+    for (const name of published) (isForTests ? inTests : inCode).add(name);
+    for (const name of inSpecs) {
+      // Its own tests use it through a relative path, or not at all.
+      if (name !== importPathOf(path)) inTests.add(name);
+    }
+  }
+  return [...imported.keys()]
+    .filter((path) => {
+      const name = importPathOf(path);
+      return plan.get(path).type === 'testing'
+        ? !inTests.has(name)
+        : !inCode.has(name);
+    })
+    .map((path) =>
+      inTests.has(importPathOf(path))
+        ? `${path} is only used by tests`
+        : `${path} is used by nobody`,
+    );
+}
 
 /** Generated libraries say so in their tags. Taking the tag away makes the code yours. */
 function isGenerated(folder) {
