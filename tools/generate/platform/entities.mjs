@@ -242,7 +242,7 @@ export const PLATFORM_ENTITIES = {
           'Every evening it sends the day to your ledger.',
         ],
       }),
-      picture('logo', 'Logo'),
+      picture('logo', 'Logo', optional),
       pictures('pictures', 'Pictures', { count: 2 }),
       choice('category', 'Category', {
         shipping: 'Shipping',
@@ -479,7 +479,7 @@ export const PLATFORM_ENTITIES = {
     label: 'Request',
     labelMany: 'Requests',
     icon: 'terminal',
-    title: '{method} {path}',
+    title: 'path',
     sort: '-at',
     search: ['path', 'keyName', 'problem'],
     fields: [

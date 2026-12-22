@@ -32,10 +32,9 @@ export interface ${typeName}Source extends DataSource<${typeName}, ${typeName}Dr
 export function dataAccessFiles(entity) {
   const { typeName, name, plural, variable: it, title } = entity;
   const titleField = title.match(/^\w+$/) ? title : title.match(/\w+/)[0];
-  const isDraftField = entity.fields.some((one) => one.name === titleField && !one.system && !one.nameField);
-  const changed = isDraftField
-    ? titleField
-    : entity.fields.find((one) => !one.system && ['text', 'long-text', 'reference'].includes(one.kind)).name;
+  const texts = entity.fields.filter((one) => !one.system && ['text', 'long-text', 'reference'].includes(one.kind));
+  const isDraftField = texts.some((one) => one.name === titleField && !one.nameField);
+  const changed = isDraftField ? titleField : texts[0].name;
   return {
     'index.ts': `export * from './lib/${name}-loader';
 export * from './lib/${name}-repository';`,
