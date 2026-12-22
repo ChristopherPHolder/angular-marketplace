@@ -121,7 +121,7 @@ Every library carries tags in its `project.json`, and ESLint checks each import 
 | `layer:`     | `layer:area`       | Only downward                                                                                     |
 | `scope:`     | `scope:listing`    | Areas don't import each other. `scope:server` are the server's own parts, which know no area      |
 | `type:`      | `type:feature`     | The table above                                                                                   |
-| `mechanism:` | `mechanism:media`  | The part of the core. Only `account` may use `authentication`                                     |
+| `mechanism:` | `mechanism:media`  | The part of the core. Only `account` and the server's own parts may use `authentication`          |
 | `origin:`    | `origin:generated` | Nothing. It says [the generator](../tools/generate/README.md) wrote the code and may overwrite it |
 
 The rules are the `depConstraints` in [`eslint.config.mjs`](../eslint.config.mjs). `nx lint` also fails on:
