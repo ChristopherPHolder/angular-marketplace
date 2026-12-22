@@ -1,0 +1,23 @@
+<ul>
+  @for (row of rows(); track $index) {
+    <li>
+      <h3>{{ row.work }}</h3>
+      <dl>
+        <div>
+          <dt>{{ 'Day' | text }}</dt>
+          <dd>
+            <time [attr.datetime]="row.day">{{ row.day | date }}</time>
+          </dd>
+        </div>
+        <div>
+          <dt>{{ 'Done by' | text }}</dt>
+          <dd>{{ row.by }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'Cost' | text }}</dt>
+          <dd>{{ { amount: row.cost, currency: currency() } | money }}</dd>
+        </div>
+      </dl>
+    </li>
+  }
+</ul>
