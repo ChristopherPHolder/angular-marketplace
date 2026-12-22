@@ -117,12 +117,12 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `media-asset`       | search, listing, selling, advertising, account, community, studio                                                |
 | `client`            | platform                                                                                                         |
 | `market`            | studio, analytics, operations, platform                                                                          |
-| `category`          | discovery, search, selling, insights, studio, analytics                                                          |
+| `category`          | discovery, search, selling, insights, blocks, studio, analytics                                                  |
 | `seller`            | discovery, listing, selling, services, blocks, analytics, operations                                             |
 | `listing`           | discovery, search, listing, purchase, selling, insights, advertising, services, blocks, kits, studio, operations |
-| `collection`        | discovery, selling                                                                                               |
-| `guide`             | discovery, communication, community, studio                                                                      |
-| `review`            | listing, selling, services                                                                                       |
+| `collection`        | discovery, selling, blocks                                                                                       |
+| `guide`             | discovery, communication, community, blocks, studio                                                              |
+| `review`            | listing, selling, services, blocks                                                                               |
 | `question`          | listing, community                                                                                               |
 | `booking`           | listing, purchase, services                                                                                      |
 | `offer`             | purchase, selling                                                                                                |
@@ -150,7 +150,7 @@ How many of the 3,050 libraries depend on these, directly or through others. The
 | --------------------------------------- | -------------: |
 | `core/api/data-access`                  |          1,229 |
 | `core/session/data-access`              |          1,108 |
-| `entities/listing/ui`                   |          1,317 |
+| `entities/listing/ui`                   |          1,370 |
 | `core/reporting/ui`                     |            106 |
 | `entities/order/data-access`            |            199 |
 | `purchase/bag/data-access`              |              7 |

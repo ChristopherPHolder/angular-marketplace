@@ -1328,7 +1328,7 @@
             "sign-in nudge"
           ],
           "uses": [],
-          "entities": ["promotion"],
+          "entities": ["promotion", "listing", "category"],
           "designs": {
             "announcement strip": [
               "single line",
@@ -1366,7 +1366,7 @@
             "event hero"
           ],
           "uses": [],
-          "entities": ["listing"],
+          "entities": ["listing", "category", "guide"],
           "designs": {
             "search hero": [
               "centred",
@@ -1404,7 +1404,7 @@
             "tabbed carousel"
           ],
           "uses": [],
-          "entities": ["listing"],
+          "entities": ["listing", "category", "review"],
           "designs": {
             "listing carousel": [
               "peek",
@@ -1438,7 +1438,7 @@
             "seller grid"
           ],
           "uses": [],
-          "entities": ["listing"],
+          "entities": ["listing", "category", "seller"],
           "designs": {
             "listing grid": [
               "even",
@@ -1476,7 +1476,7 @@
             "ad label"
           ],
           "uses": [],
-          "entities": ["campaign"],
+          "entities": ["campaign", "listing"],
           "designs": {
             "leaderboard": ["static", "animated", "expandable"],
             "skyscraper": ["static", "sticky", "double"],
@@ -1538,7 +1538,7 @@
             "awards"
           ],
           "uses": [],
-          "entities": ["listing"],
+          "entities": ["listing", "review", "seller"],
           "designs": {
             "testimonials": ["wall", "single", "video", "quote pairs"],
             "rating bar": ["stars", "score", "breakdown"],
@@ -1594,7 +1594,7 @@
             "join block"
           ],
           "uses": [],
-          "entities": ["listing"],
+          "entities": ["listing", "category"],
           "designs": {
             "button row": ["centred", "split", "with note"],
             "newsletter": ["inline", "pop-up", "side", "with incentive"],
@@ -1619,7 +1619,7 @@
             "gift finder"
           ],
           "uses": [],
-          "entities": ["promotion"],
+          "entities": ["promotion", "listing"],
           "designs": {
             "sale countdown": ["numbers", "flip clock", "bar"],
             "coupon card": ["code", "tear-off", "scratch"],
@@ -1645,7 +1645,7 @@
             "page anchors"
           ],
           "uses": [],
-          "entities": [],
+          "entities": ["category"],
           "designs": {
             "page header": [
               "centred",
@@ -1719,7 +1719,7 @@
             "branch card"
           ],
           "uses": [],
-          "entities": [],
+          "entities": ["listing"],
           "designs": {
             "store locator": ["map and list", "list", "full map"],
             "area map": ["outline", "heat", "pins"],
@@ -1739,7 +1739,7 @@
             "live stream"
           ],
           "uses": [],
-          "entities": ["listing"],
+          "entities": ["listing", "guide", "review"],
           "designs": {
             "activity feed": ["list", "grouped", "compact"],
             "article list": ["cards", "rows", "magazine", "headlines"],
@@ -1759,7 +1759,7 @@
             "price ticker"
           ],
           "uses": [],
-          "entities": [],
+          "entities": ["listing", "category"],
           "designs": {
             "figure row": ["plain", "with trend", "with icon"],
             "chart block": ["line", "bars", "donut", "area"],
@@ -1780,7 +1780,7 @@
             "reveal game"
           ],
           "uses": [],
-          "entities": [],
+          "entities": ["listing"],
           "designs": {
             "calculator": ["sliders", "form", "steps"],
             "product builder": ["steps", "drag and drop", "live preview"],
@@ -1801,7 +1801,7 @@
             "shop hours"
           ],
           "uses": [],
-          "entities": ["seller"],
+          "entities": ["seller", "listing", "collection"],
           "designs": {
             "shop header": ["cover photo", "video", "logo only"],
             "about the shop": ["story", "facts", "team"],
@@ -1821,7 +1821,7 @@
             "country choice"
           ],
           "uses": [],
-          "entities": [],
+          "entities": ["listing"],
           "designs": {
             "not found": ["with search", "with picks", "plain"],
             "maintenance": ["countdown", "message", "status list"],
