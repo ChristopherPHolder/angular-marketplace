@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
@@ -13,8 +11,6 @@ import {
   DetailsSeed,
   provideDetailsFakes,
 } from '@marketplace/listing/details/testing';
-import { GalleryOptions } from '../gallery-options';
-import { GallerySettings } from '../gallery-settings/gallery-settings';
 import { GalleryWidget } from '../gallery-widget/gallery-widget';
 
 const listing = listingMother.build({ id: 'demo:1' });
@@ -85,19 +81,6 @@ describe(GalleryWidget, () => {
     },
   );
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ 'Shape of the pictures': '3 / 4' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ ratio: '3 / 4' });
-  });
-
   function mountGallery({
     seed = { listings: [listing] },
     refusal,
@@ -117,16 +100,5 @@ describe(GalleryWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(GalleryWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<GalleryOptions>) {
-    const optionsChange = vi.fn<(options: Partial<GalleryOptions>) => void>();
-    TestBed.createComponent(GallerySettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });

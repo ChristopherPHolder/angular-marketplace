@@ -6,10 +6,10 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Shared, Sharing } from '@marketplace/interactions/sharing';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { ShareMenuOptions, readShareMenuOptions } from '../share-menu-options';
-import { ShareMenuSkeleton } from '../share-menu-skeleton/share-menu-skeleton';
 
 /** What people call the ways to send something. */
 const NAMES = {
@@ -28,7 +28,7 @@ const NAMES = {
     EmptyState,
     ErrorMessage,
     Icon,
-    ShareMenuSkeleton,
+    LoadingState,
     Sharing,
     TextPipe,
   ],

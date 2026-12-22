@@ -4,10 +4,10 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { DocumentsOptions, readDocumentsOptions } from '../documents-options';
 import { DocumentsRecord } from '../documents-record';
-import { DocumentsSkeleton } from '../documents-skeleton/documents-skeleton';
 import { DocumentsTable } from '../documents-table/documents-table';
 import { DocumentsTimeline } from '../documents-timeline/documents-timeline';
 
@@ -15,11 +15,11 @@ import { DocumentsTimeline } from '../documents-timeline/documents-timeline';
 @Component({
   selector: 'listing-documents-widget',
   imports: [
-    DocumentsSkeleton,
     DocumentsTable,
     DocumentsTimeline,
     EmptyState,
     ErrorMessage,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './documents-widget.html',

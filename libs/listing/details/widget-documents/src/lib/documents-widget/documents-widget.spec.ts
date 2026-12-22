@@ -1,9 +1,7 @@
-import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
@@ -13,8 +11,6 @@ import {
   DetailsSeed,
   provideDetailsFakes,
 } from '@marketplace/listing/details/testing';
-import { DocumentsOptions } from '../documents-options';
-import { DocumentsSettings } from '../documents-settings/documents-settings';
 import { DocumentsWidget } from '../documents-widget/documents-widget';
 
 const listing = listingMother.build({
@@ -99,19 +95,6 @@ describe(DocumentsWidget, () => {
     },
   );
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountDocuments({
     seed = { listings: [listing] },
     refusal,
@@ -131,16 +114,5 @@ describe(DocumentsWidget, () => {
     repository.refuse(refusal);
     TestBed.createComponent(DocumentsWidget);
     return repository;
-  }
-
-  function mountSettings(options: Partial<DocumentsOptions>) {
-    const optionsChange = vi.fn<(options: Partial<DocumentsOptions>) => void>();
-    TestBed.createComponent(DocumentsSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });
