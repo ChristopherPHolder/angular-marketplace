@@ -1,0 +1,59 @@
+<product-frame [of]="listing" [heading]="options.title" like="list">
+  <ng-template>
+    @if (options.showsShare) {
+      @let counted =
+        '{count} of {all} parts'
+          | text: { count: parts().included.length, all: share().all };
+      <div class="share">
+        <ds-progress
+          shape="ring"
+          [tone]="parts().missing.length ? 'primary' : 'success'"
+          [value]="share().percent"
+          [label]="'How complete it is' | text"
+          [valueText]="counted"
+          >{{ share().percent }} %</ds-progress
+        >
+        <p>{{ counted }}</p>
+      </div>
+    }
+    <ul>
+      @for (part of parts().included; track $index) {
+        <li>
+          <ds-icon name="check" [size]="18" />
+          <span>
+            {{ part.name | text }}
+            @for (note of part.notes; track note.label) {
+              <small>{{ note.label | text }}: {{ note.text | text }}</small>
+            }
+          </span>
+        </li>
+      }
+    </ul>
+    @if (parts().missing.length) {
+      <h3>{{ 'Not part of it' | text }}</h3>
+      <ul class="missing">
+        @for (part of parts().missing; track $index) {
+          @let name = part.name | text;
+          <li>
+            <ds-icon name="close" [size]="18" />
+            <span>
+              {{ name }}
+              @for (note of part.notes; track note.label) {
+                <small>{{ note.label | text }}: {{ note.text | text }}</small>
+              }
+            </span>
+            @if (options.offersSearch) {
+              <a
+                dsLink
+                [coreMarketLink]="'search/results/results'"
+                [marketLinkParams]="{ q: name }"
+                [attr.aria-label]="'Find {name}' | text: { name }"
+                >{{ 'Find one' | text }}</a
+              >
+            }
+          </li>
+        }
+      </ul>
+    }
+  </ng-template>
+</product-frame>
