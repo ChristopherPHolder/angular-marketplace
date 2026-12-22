@@ -542,6 +542,7 @@
           "pages": ["claims", "open a claim", "claim"],
           "widgets": ["claim status"],
           "uses": [],
+          "parts": ["claim turn"],
           "entities": ["claim", "order"],
           "util": true,
           "needs": ["media"]
