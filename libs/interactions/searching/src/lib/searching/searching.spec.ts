@@ -9,18 +9,10 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { SearchingChoice, searchFor } from './searching';
-import { SearchingDirective } from './searching-directive';
+import { SearchingChoice } from '../searching';
+import { Searching } from './searching';
 
-describe(searchFor, () => {
-  it('waits for a second letter, except where one is a word', () => {
-    expect(searchFor(' o ')).toBeUndefined();
-    expect(searchFor(' oak   table ')).toBe('oak table');
-    expect(searchFor('茶')).toBe('茶');
-  });
-});
-
-describe(SearchingDirective, () => {
+describe(Searching, () => {
   it('searches after a pause, not for every letter', async () => {
     const { user, searched } = await mountSearch('as-you-type');
 
@@ -29,6 +21,19 @@ describe(SearchingDirective, () => {
 
     await vi.advanceTimersByTimeAsync(250);
     expect(searched.mock.calls).toEqual([['oak']]);
+  });
+
+  it('waits for a second letter, except where one is a word', async () => {
+    const { user, searched } = await mountSearch('as-you-type');
+
+    await user.type(getField(), 'o');
+    await vi.advanceTimersByTimeAsync(250);
+    expect(searched).not.toHaveBeenCalled();
+
+    await user.clear(getField());
+    await user.type(getField(), '茶');
+    await vi.advanceTimersByTimeAsync(250);
+    expect(searched.mock.calls).toEqual([['茶']]);
   });
 
   it('searches at once with enter, and not a second time', async () => {
@@ -115,7 +120,7 @@ describe(SearchingDirective, () => {
 
 @Component({
   selector: 'interaction-search',
-  imports: [SearchingDirective],
+  imports: [Searching],
   template: `<input
     aria-label="Search"
     [interactionSearching]="choice()"

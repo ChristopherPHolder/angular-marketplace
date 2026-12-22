@@ -10,20 +10,29 @@ import {
   output,
 } from '@angular/core';
 import { Interactions } from '@marketplace/core/interactions/util';
-import {
-  SearchingChoice,
-  TYPING_PAUSE,
-  searchFor,
-  searching,
-} from './searching';
+import { SearchingChoice, searching } from '../searching';
+
+/** Milliseconds without a key before we search. */
+const TYPING_PAUSE = 250;
 
 /**
- * For a search field. With `full-screen`, the field in the header only says
- * `opened`; the one in the full-screen search has `inFullScreen` and searches
- * as you type.
+ * For a search field. It says when to search, the way the market chose:
+ *
+ * ```html
+ * <input
+ *   interactionSearching
+ *   [current]="query.text()"
+ *   (searched)="query.search($event)"
+ *   (opened)="fullScreen.open()"
+ * />
+ * ```
+ *
+ * With `full-screen` the field in the header only says `opened`. The one in the
+ * full-screen search has `inFullScreen` and searches as you type.
  */
 @Directive({
   selector: 'input[interactionSearching]',
+  exportAs: 'interactionSearching',
   host: {
     type: 'search',
     enterkeyhint: 'search',
@@ -35,14 +44,12 @@ import {
     '(keydown.enter)': 'enter($event)',
   },
 })
-export class SearchingDirective {
+export class Searching {
   private readonly interactions = inject(Interactions);
   private readonly field = inject<ElementRef<HTMLInputElement>>(ElementRef);
 
   /** Overrules what the market chose, for this field only. */
-  readonly given = input<SearchingChoice | ''>('', {
-    alias: 'interactionSearching',
-  });
+  readonly interactionSearching = input<SearchingChoice | ''>('');
   /** What the results show now, so the same search isn't done twice. */
   readonly current = input('');
   readonly inFullScreen = input(false, { transform: booleanAttribute });
@@ -52,8 +59,8 @@ export class SearchingDirective {
   /** Show the full-screen search. */
   readonly opened = output();
 
-  private readonly choice = computed(
-    () => this.given() || this.interactions.choice(searching),
+  readonly choice = computed(
+    () => this.interactionSearching() || this.interactions.choice(searching),
   );
   protected readonly opensFullScreen = computed(
     () => this.choice() === 'full-screen' && !this.inFullScreen(),
@@ -98,4 +105,14 @@ export class SearchingDirective {
     this.last.set(search);
     this.searched.emit(search);
   }
+}
+
+/**
+ * What to search for while somebody types. `undefined` means not yet: a single
+ * letter finds everything. In Chinese or Japanese one character is a word.
+ */
+function searchFor(text: string): string | undefined {
+  const search = text.trim().replace(/\s+/g, ' ');
+  const isWord = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+  return search.length === 1 && !isWord.test(search) ? undefined : search;
 }
