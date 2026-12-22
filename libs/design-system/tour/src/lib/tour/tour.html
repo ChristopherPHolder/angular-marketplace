@@ -1,0 +1,39 @@
+<dialog #dialog [attr.aria-labelledby]="headingId" (cancel)="skip($event)">
+  @if (step(); as step) { @if (light(); as light) {
+  <div
+    class="light"
+    [style.top.px]="light.top"
+    [style.left.px]="light.left"
+    [style.width.px]="light.width"
+    [style.height.px]="light.height"
+  ></div>
+  }
+  <div
+    #card
+    class="card"
+    tabindex="-1"
+    [class.placed]="cardTop() !== undefined"
+    [style.--_top.px]="cardTop()"
+    [style.--_left.px]="cardLeft()"
+    (keydown.escape)="skip($event)"
+  >
+    <div aria-live="polite">
+      <p class="progress">{{ current() + 1 }} / {{ steps().length }}</p>
+      <h2 [id]="headingId">{{ step.heading }}</h2>
+      <p>{{ step.text }}</p>
+    </div>
+    <div class="actions">
+      @if (!isLast()) {
+      <button type="button" class="skip" (click)="skip()">
+        {{ skipLabel() }}
+      </button>
+      } @if (current() > 0) {
+      <button type="button" (click)="previous()">{{ previousLabel() }}</button>
+      }
+      <button type="button" class="next" (click)="next()">
+        {{ isLast() ? doneLabel() : nextLabel() }}
+      </button>
+    </div>
+  </div>
+  }
+</dialog>

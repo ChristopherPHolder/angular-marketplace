@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  container: ds-timeline / inline-size;
+}
+
+@container ds-timeline (width >= 600px) {
+  :host(.horizontal) .items {
+    display: flex;
+  }
+}

@@ -1,0 +1,129 @@
+:host {
+  --_color: var(--color-primary);
+
+  position: relative;
+  display: flex;
+  gap: calc(var(--space) * 3);
+  color: var(--color-text);
+}
+
+:host(.upcoming) {
+  --_color: var(--color-border);
+}
+
+/* The line to the next item, dashed where it hasn't happened yet. */
+:host(:not(:last-child))::before {
+  content: '';
+  position: absolute;
+  inset-block: 28px 4px;
+  inset-inline-start: 11px;
+  border-inline-start: 2px solid var(--_color);
+}
+
+:host(:is(.current, .upcoming):not(:last-child))::before {
+  border-inline-start: 2px dashed var(--color-border);
+}
+
+.marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--_color);
+  border-radius: 50%;
+  background: var(--color-background);
+  color: var(--color-text-muted);
+}
+
+:host(.done) .marker {
+  background: var(--_color);
+  color: var(--color-on-primary);
+}
+
+:host(.current) .marker {
+  color: var(--color-primary);
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+:host(.current) .marker:empty::before,
+:host(.current) .marker:not(:has(*))::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.body {
+  min-width: 0;
+  padding-block-end: calc(var(--space) * 6);
+}
+
+:host(:last-child) .body {
+  padding-block-end: 0;
+}
+
+.heading {
+  margin: 0;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+:host(.upcoming) .heading {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+time {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@container ds-timeline (width >= 600px) {
+  :host-context(ds-timeline.horizontal) {
+    flex: 1;
+    flex-direction: column;
+    gap: calc(var(--space) * 2);
+    min-width: 0;
+  }
+
+  :host-context(ds-timeline.horizontal):not(:last-child)::before {
+    inset-block: 11px auto;
+    inset-inline: 30px 6px;
+    border-block-start: 2px solid var(--_color);
+    border-inline-start: 0;
+  }
+
+  :host-context(ds-timeline.horizontal):is(.current, .upcoming):not(
+      :last-child
+    )::before {
+    border-block-start: 2px dashed var(--color-border);
+    border-inline-start: 0;
+  }
+
+  :host-context(ds-timeline.horizontal) .body {
+    padding-block-end: 0;
+    padding-inline-end: calc(var(--space) * 4);
+  }
+}

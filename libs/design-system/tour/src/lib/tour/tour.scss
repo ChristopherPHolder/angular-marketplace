@@ -1,0 +1,125 @@
+$shade: color-mix(in srgb, var(--color-text) 55%, transparent);
+
+dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+}
+
+dialog::backdrop {
+  background: transparent;
+}
+
+/* Without something to light, everything is in the shade. */
+dialog:not(:has(.light)) {
+  background: $shade;
+}
+
+/* The light is a hole: its shadow covers the rest of the screen. */
+.light {
+  position: fixed;
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: 0 0 0 200vmax $shade;
+  transition:
+    top var(--motion),
+    left var(--motion),
+    width var(--motion),
+    height var(--motion);
+}
+
+.card {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: grid;
+  gap: calc(var(--space) * 4);
+  box-sizing: border-box;
+  padding: calc(var(--space) * 5);
+  padding-block-end: calc(var(--space) * 5 + env(safe-area-inset-bottom));
+  border-radius: calc(var(--radius) * 1.5) calc(var(--radius) * 1.5) 0 0;
+  outline: none;
+  background: var(--color-background);
+  box-shadow: var(--shadow);
+}
+
+h2,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+}
+
+.progress {
+  margin-block-end: var(--space);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: calc(var(--space) * 2);
+}
+
+button {
+  min-height: 40px;
+  padding: calc(var(--space) * 2) calc(var(--space) * 4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.next {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.skip {
+  margin-inline: calc(var(--space) * -2) auto;
+  padding-inline: calc(var(--space) * 2);
+  border-color: transparent;
+  color: var(--color-text-muted);
+}
+
+/* A sheet at the bottom of a phone, next to what it is about on anything wider. */
+@media (width >= 600px) {
+  .card {
+    inset: 50% auto auto 50%;
+    width: 360px;
+    border-radius: calc(var(--radius) * 1.5);
+    translate: -50% -50%;
+  }
+
+  .card.placed {
+    inset: var(--_top) auto auto var(--_left);
+    translate: none;
+    transition:
+      top var(--motion),
+      left var(--motion);
+  }
+}
+
+@media (pointer: coarse) {
+  button {
+    min-height: 44px;
+  }
+}
