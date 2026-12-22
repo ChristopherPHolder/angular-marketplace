@@ -13,9 +13,9 @@ describe(expandModules, () => {
   });
 
   it('knows whole areas, and ignores what does not exist', () => {
-    const modules = expandModules(['blocks/*', 'kits/spaceships']);
+    const modules = expandModules(['blocks/*', 'product/spaceships']);
 
     expect(modules).toContain('blocks/heroes');
-    expect(modules).not.toContain('kits/spaceships');
+    expect(modules).not.toContain('product/spaceships');
   });
 });

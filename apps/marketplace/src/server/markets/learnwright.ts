@@ -51,7 +51,6 @@ export const learnwright: MarketDefinition = {
       'purchase/gift-cards',
       'community/forums',
       'community/experts',
-      'kits/courses',
     ],
     catalog: {
       course: {
@@ -136,10 +135,6 @@ export const learnwright: MarketDefinition = {
               width: 'reading',
             }),
             section('stack', [
-              'kits/courses/curriculum',
-              'kits/courses/instructor',
-              'kits/courses/skills-gained',
-              'kits/courses/start-dates',
               'listing/details/specifications',
               'listing/reviews/review-list',
             ]),

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { slug } from '../names.mjs';
 
-const lines = ['domains-1', 'domains-2', 'domains-3'].flatMap((name) =>
+const lines = ['domains-1', 'domains-2'].flatMap((name) =>
   readFileSync(new URL(`./content/${name}.txt`, import.meta.url), 'utf8').split(
     '\n',
   ),

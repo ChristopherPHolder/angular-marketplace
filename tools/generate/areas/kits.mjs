@@ -3,6 +3,9 @@ import { attributesOfKit } from './kits/kit.mjs';
 import { CONTENT } from './kits/index.mjs';
 import { LISTING } from './widgets/listing.mjs';
 
+/** Every kind of product somebody described, such as `wine`. */
+export const KITS = Object.keys(CONTENT);
+
 /**
  * Every attribute a listing may carry, with an example of each.
  *

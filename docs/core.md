@@ -110,7 +110,7 @@ A shortened example:
   "selling": { "modes": ["offer", "deposit"] },
   "layouts": {
     "listing-details": {
-      "main": [{ "widget": "listing.gallery" }, { "widget": "listing.key-facts", "options": { "columns": 3 } }, { "widget": "kits.floor-plan" }],
+      "main": [{ "widget": "listing.gallery" }, { "widget": "listing.key-facts", "options": { "columns": 3 } }, { "widget": "product.floor-plan" }],
       "side": [{ "widget": "listing.seller-card" }, { "widget": "purchase.offer-button" }]
     }
   }
@@ -150,8 +150,8 @@ The same page in two markets:
 ```mermaid
 flowchart LR
   code["One page<br/><b>listing/details</b>"]
-  code --> sneakers["<b>/sneakers/listing/42</b><br/>listing.gallery<br/>listing.variant-picker<br/>kits.size-converter<br/>purchase.buy-box<br/>discovery.bought-together"]
-  code --> homes["<b>/homes/listing/42</b><br/>listing.gallery<br/>listing.key-facts<br/>kits.floor-plan<br/>purchase.offer-button<br/>listing.viewing-slots"]
+  code --> sneakers["<b>/sneakers/listing/42</b><br/>listing.gallery<br/>listing.variant-picker<br/>product.size-converter<br/>purchase.buy-box<br/>discovery.bought-together"]
+  code --> homes["<b>/homes/listing/42</b><br/>listing.gallery<br/>listing.key-facts<br/>product.floor-plan<br/>purchase.offer-button<br/>listing.viewing-slots"]
 ```
 
 ### Not every page is free-form

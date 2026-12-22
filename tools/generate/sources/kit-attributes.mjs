@@ -1,9 +1,8 @@
 /** What the kits and the pages about a listing look for in it, so the demo has it. See `areas/kits.mjs`. */
-import { kitAttributes } from '../areas/kits.mjs';
+import { KITS, kitAttributes } from '../areas/kits.mjs';
 
-export async function kitAttributesFile(map) {
-  const kits = map.areas.find(({ name }) => name === 'kits').domains;
-  const known = ['listing', ...kits.map(({ name }) => name)]
+export async function kitAttributesFile() {
+  const known = ['listing', ...KITS]
     .map((name) => [name, kitAttributes(name)])
     .filter(([, attributes]) => attributes.length);
   const lines = known.map(

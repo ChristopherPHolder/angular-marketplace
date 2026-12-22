@@ -31,9 +31,9 @@ Names come from `names.mjs`: `pascal('360 view')` is `View360`.
 - **Requests** go to `/api/markets/:market/<entities>`: `GET` with the parameters of `toQueryParams()` or `?ids=a,b`, `GET /:id`, `POST`, `PUT /:id`, `DELETE /:id`.
 
 - **Forms that aren't about an entity** use two more addresses, whose answers are plain objects with the names of the form's fields:
-  - `POST /api/markets/:market/requests` with `{ kind, about?, answers }` answers `{ id, kind, about?, answers, status: 'sent', sentAt }`. `kind` is where it was asked, such as `kits/cars/test-drive`, and `about` the id of a listing. `GET` on the same address with `?kind=` answers the ones of the current person as a page: `{ items, total, page, pageSize }`.
+  - `POST /api/markets/:market/requests` with `{ kind, about?, answers }` answers `{ id, kind, about?, answers, status: 'sent', sentAt }`. `kind` is where it was asked, such as `product/bookings/time-slots`, and `about` the id of a listing. `GET` on the same address with `?kind=` answers the ones of the current person as a page: `{ items, total, page, pageSize }`.
   - `GET` and `PUT /api/markets/:market/settings/<area>/<domain>/<page>` read and replace settings. `GET` answers `{}` when nothing was saved.
-- **What kits read:** `areas/kits.mjs` exports `kitAttributes(domain)`: the attributes the widgets of a kit look for in `listing.attributes`, as `[{ name, label, type, unit?, options?, example }]`. A table such as a service history is a list of texts with ` | ` between the cells. A widget says so when a listing doesn't have what it shows.
+- **What listings say:** `areas/kits.mjs` exports `kitAttributes(kind)`: the attributes the widgets for a kind of product look for in `listing.attributes`, as `[{ name, label, type, unit?, options?, example }]`. A table such as a service history is a list of texts with ` | ` between the cells. A widget says so when a listing doesn't have what it shows.
 
 ## Kinds of things
 

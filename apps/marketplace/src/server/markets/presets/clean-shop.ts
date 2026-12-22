@@ -10,10 +10,10 @@ export const cleanShop: Preset = {
       [LANDING]: {
         template: 'shop-window',
         slots: {
-          hero: [section('stack', ['discovery/landing/hero'])],
+          hero: [section('stack', ['blocks/heroes/search-hero'])],
           main: [
             section('stack', ['discovery/categories/category-grid']),
-            section('stack', ['blocks/carousels/listing-carousel']),
+            section('stack', ['blocks/listings/listing-carousel']),
             section('stack', ['discovery/collections/collection-grid']),
           ],
           extra: [

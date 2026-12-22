@@ -16,7 +16,7 @@ export async function filesFor({ path }, { map }) {
   const [, source, thing] = path.split('/');
   const files = written(source, thing);
   if (path === 'sources/made-up/world') {
-    files['lib/kit-attributes.ts'] = await kitAttributesFile(map);
+    files['lib/kit-attributes.ts'] = await kitAttributesFile();
     files['lib/accounts.ts'] = peopleFile(map);
   }
   const isEntity = map.entities.some(({ name }) => name === thing);

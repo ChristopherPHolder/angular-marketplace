@@ -52,7 +52,6 @@ export const encoreRow: MarketDefinition = {
       'search/map-search',
       'listing/location',
       'purchase/reservations',
-      'kits/tickets',
     ],
     catalog: {
       ticket: {
@@ -122,7 +121,7 @@ export const encoreRow: MarketDefinition = {
         slots: {
           hero: [section('stack', ['blocks/heroes/event-hero'])],
           main: [
-            section('stack', ['blocks/carousels/listing-carousel']),
+            section('stack', ['blocks/listings/listing-carousel']),
             section('stack', ['discovery/events/upcoming-events']),
             section('stack', ['discovery/trends/trending-now']),
           ],
@@ -131,16 +130,7 @@ export const encoreRow: MarketDefinition = {
       [DETAILS]: {
         template: 'compact',
         slots: {
-          main: [
-            section('stack', [
-              'kits/tickets/line-up',
-              'kits/tickets/seat-map',
-              'kits/tickets/view-from-the-seat',
-              'listing/details/description',
-              'kits/tickets/entry-rules',
-              'kits/tickets/venue-map',
-            ]),
-          ],
+          main: [section('stack', ['listing/details/description'])],
         },
       },
     },

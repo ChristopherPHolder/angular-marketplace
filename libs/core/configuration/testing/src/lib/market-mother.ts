@@ -73,7 +73,7 @@ export const marketMother = {
         name: 'Hearth',
         theme: { 'color-primary': '#6b4226', radius: '12px' },
         texts: { Seller: 'Agent' },
-        modules: ['purchase/offers', 'listing/viewings', 'kits/homes'],
+        modules: ['purchase/offers', 'listing/viewings', 'product/drawings'],
         catalog: {
           apartment: {
             label: 'Apartment',
@@ -134,7 +134,7 @@ export const marketMother = {
         currency: 'CHF',
         theme: { 'color-primary': '#b91c1c', radius: '0' },
         texts: { Search: 'Suche', 'Try again': 'Nochmals versuchen' },
-        modules: ['purchase/offers', 'services/finance', 'kits/cars'],
+        modules: ['purchase/offers', 'services/finance', 'product/scales'],
         catalog: {
           car: {
             label: 'Auto',

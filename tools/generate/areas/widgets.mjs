@@ -1,7 +1,6 @@
 /** `<area>/<domain>/widget-<widget>`: what `widgets/<area>.mjs` says about it, put together. */
 import { pascal, slug } from '../names.mjs';
 import { designsOf, map } from '../../map/libraries.mjs';
-import { KITS } from './kits/index.mjs';
 import { widgetLibrary } from './widget.mjs';
 import { BLOCKS } from './widgets/blocks.mjs';
 import { DISCOVERY } from './widgets/discovery.mjs';
@@ -13,7 +12,6 @@ const AREAS = {
   discovery: DISCOVERY,
   listing: LISTING,
   search: SEARCH,
-  kits: KITS,
   blocks: BLOCKS,
 };
 

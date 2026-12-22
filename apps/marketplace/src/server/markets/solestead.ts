@@ -50,7 +50,6 @@ export const solestead: MarketDefinition = {
       'purchase/offers',
       'purchase/gift-cards',
       'account/loyalty',
-      'kits/shoes',
     ],
     catalog: {
       shoe: {
@@ -146,7 +145,6 @@ export const solestead: MarketDefinition = {
             section('stack', [
               'listing/details/key-facts',
               'listing/variants/variant-picker',
-              'kits/shoes/size-converter',
               'purchase/bag/buy-box',
               'purchase/offers/offer-button',
             ]),
@@ -155,8 +153,6 @@ export const solestead: MarketDefinition = {
             section('accordion', [
               labelled('About this pair', 'listing/details/description'),
               labelled('Details', 'listing/details/specifications'),
-              labelled('Condition', 'kits/shoes/pair-condition'),
-              labelled('Sole', 'kits/shoes/sole-details'),
               labelled('Reviews', 'listing/reviews/review-list'),
             ]),
           ],

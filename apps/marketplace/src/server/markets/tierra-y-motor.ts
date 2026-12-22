@@ -50,7 +50,6 @@ export const tierraYMotor: MarketDefinition = {
       'services/inspections',
       'services/transport',
       'account/organizations',
-      'kits/farm-machinery',
     ],
     catalog: {
       tractor: {
@@ -182,11 +181,6 @@ export const tierraYMotor: MarketDefinition = {
             section('tabs', [
               labelled('Descripción', 'listing/details/description'),
               labelled('Ficha técnica', 'listing/details/specifications'),
-              labelled(
-                'Horas de trabajo',
-                'kits/farm-machinery/operating-hours',
-              ),
-              labelled('Aperos', 'kits/farm-machinery/attachment-fit'),
               labelled('Historial', 'listing/history/service-records'),
             ]),
           ],

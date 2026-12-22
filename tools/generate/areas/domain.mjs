@@ -76,7 +76,7 @@ function readDomain(path) {
           ['form', 'builder'].includes(familyOf(`${path}/${widget}`)?.name),
         )
         .map(slug)[0] ??
-      (['kits', 'blocks'].includes(areaName) ? 'call-back' : undefined),
+      (['product', 'blocks'].includes(areaName) ? 'call-back' : undefined),
     keeps: pages.some(({ does, columns }) => does === 'settings' || columns),
   };
 }

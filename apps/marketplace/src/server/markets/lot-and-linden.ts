@@ -53,7 +53,6 @@ export const lotAndLinden: MarketDefinition = {
       'services/insurance',
       'community/stories',
       'community/members',
-      'kits/art',
     ],
     catalog: {
       art: {
@@ -137,9 +136,6 @@ export const lotAndLinden: MarketDefinition = {
           main: [
             section('tabs', [
               labelled('About this lot', 'listing/details/description'),
-              labelled('The artist', 'kits/art/artist-profile'),
-              labelled('Provenance', 'kits/art/provenance'),
-              labelled('On your wall', 'kits/art/view-on-your-wall'),
               labelled('Details', 'listing/details/specifications'),
               labelled('Bids', 'purchase/auctions/bid-history'),
             ]),

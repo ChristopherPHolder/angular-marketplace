@@ -51,8 +51,6 @@ export const stockroom: MarketDefinition = {
       'purchase/subscriptions',
       'account/organizations',
       'account/loyalty',
-      'kits/groceries',
-      'kits/wholesale',
     ],
     catalog: {
       grocery: {
@@ -111,12 +109,6 @@ export const stockroom: MarketDefinition = {
       { label: 'Overview', path: '', icon: 'home' },
       { label: 'Products', path: 'search/results', icon: 'list' },
       {
-        label: 'Order in bulk',
-        path: 'kits/wholesale',
-        icon: 'package',
-        module: 'kits/wholesale',
-      },
-      {
         label: 'Orders',
         path: 'orders/overview',
         icon: 'receipt',
@@ -135,11 +127,7 @@ export const stockroom: MarketDefinition = {
         slots: {
           main: [
             section('tabs', [
-              labelled('Volume prices', 'kits/wholesale/volume-prices'),
               labelled('Details', 'listing/details/specifications'),
-              labelled('Nutrition', 'kits/groceries/nutrition'),
-              labelled('Allergens', 'kits/groceries/allergens'),
-              labelled('Delivery', 'kits/wholesale/lead-time'),
             ]),
           ],
         },

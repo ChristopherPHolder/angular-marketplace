@@ -54,8 +54,6 @@ export const secondSitting: MarketDefinition = {
       'services/transport',
       'community/stories',
       'community/members',
-      'kits/furniture',
-      'kits/second-hand',
     ],
     catalog: {
       furniture: {
@@ -164,20 +162,7 @@ export const secondSitting: MarketDefinition = {
         slots: {
           main: [
             section('stack', ['listing/details/description']),
-            section(
-              'even-grid',
-              [
-                'kits/second-hand/condition-grade',
-                'kits/second-hand/reason-for-selling',
-                'kits/second-hand/carbon-saved',
-              ],
-              { minWidth: 220 },
-            ),
-            section('stack', [
-              'kits/furniture/dimensions-drawing',
-              'kits/furniture/delivery-access-check',
-              'listing/details/specifications',
-            ]),
+            section('stack', ['listing/details/specifications']),
           ],
         },
       },

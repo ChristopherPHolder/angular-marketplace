@@ -3,7 +3,6 @@ import { pascal } from '../names.mjs';
 import { component, library, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
 import { blockUiParts } from './families/block-ui.mjs';
-import { kitUiParts } from './kit-ui.mjs';
 import { nameMany } from './stores.mjs';
 import { titleOf } from './titles.mjs';
 import { FINAL, VERBS } from './topics.mjs';
@@ -71,13 +70,11 @@ export function happyPath({ statuses }) {
 export function uiFiles(at) {
   const domain = domainOf(at.domain);
   const parts =
-    domain.areaName === 'kits'
-      ? kitUiParts(domain, at)
-      : domain.areaName === 'blocks'
-        ? blockUiParts(domain, at)
-        : domain.main
-          ? entityParts(domain, at)
-          : plainParts(domain, at);
+    domain.areaName === 'blocks'
+      ? blockUiParts(domain, at)
+      : domain.main
+        ? entityParts(domain, at)
+        : plainParts(domain, at);
   return library({
     plan: at.plan,
     path: at.path,

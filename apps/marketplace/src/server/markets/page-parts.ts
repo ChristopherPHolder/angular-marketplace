@@ -11,7 +11,7 @@ export const DETAILS = 'listing/details/listing-details';
 
 type Placed = string | WidgetPlacement;
 
-/** One section: `section('even-grid', ['blocks/grids/seller-grid'], { minWidth: 200 })`. */
+/** One section: `section('even-grid', ['blocks/showcases/seller-grid'], { minWidth: 200 })`. */
 export function section(
   arrange: string,
   widgets: readonly Placed[],

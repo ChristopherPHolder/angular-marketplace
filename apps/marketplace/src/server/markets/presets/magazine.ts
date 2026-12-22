@@ -13,13 +13,13 @@ export const magazine: Preset = {
           hero: [section('stack', ['blocks/heroes/editorial-hero'])],
           main: [
             section('stack', ['discovery/guides/guide-teaser']),
-            section('stack', ['blocks/carousels/listing-carousel']),
+            section('stack', ['blocks/listings/listing-carousel']),
             section('stack', ['blocks/text/quote']),
             section('stack', ['discovery/collections/collection-grid']),
           ],
           extra: [
             section('stack', [
-              'blocks/feeds/article-list',
+              'discovery/guides/related-guides',
               'discovery/landing/newsletter-signup',
             ]),
           ],

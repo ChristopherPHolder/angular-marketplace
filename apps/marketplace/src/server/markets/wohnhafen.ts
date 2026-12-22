@@ -45,7 +45,6 @@ export const wohnhafen: MarketDefinition = {
       'services/finance',
       'services/valuation',
       'services/paperwork',
-      'kits/homes',
     ],
     catalog: {
       apartment: {
@@ -183,7 +182,6 @@ export const wohnhafen: MarketDefinition = {
           summary: [
             section('stack', [
               'listing/details/key-facts',
-              'kits/homes/price-per-area',
               'communication/messages/contact-seller',
               'listing/viewings/viewing-slots',
             ]),
@@ -194,11 +192,7 @@ export const wohnhafen: MarketDefinition = {
             }),
             section('stack', [
               'listing/details/specifications',
-              'kits/homes/floor-plan',
-              'kits/homes/energy-rating',
-              'kits/homes/nearby-schools',
               'listing/location/map',
-              'kits/homes/mortgage',
             ]),
           ],
         },

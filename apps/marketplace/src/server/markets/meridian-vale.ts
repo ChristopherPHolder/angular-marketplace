@@ -52,7 +52,6 @@ export const meridianVale: MarketDefinition = {
       'purchase/escrow',
       'services/insurance',
       'services/valuation',
-      'kits/watches',
     ],
     catalog: {
       watch: {
@@ -141,16 +140,7 @@ export const meridianVale: MarketDefinition = {
             section('stack', ['listing/details/description'], {
               width: 'reading',
             }),
-            section(
-              'columns',
-              ['kits/watches/movement-details', 'kits/watches/box-and-papers'],
-              { columns: 2, gap: 'large' },
-            ),
-            section('stack', [
-              'kits/watches/authenticity-check',
-              'kits/watches/service-interval',
-              'listing/details/specifications',
-            ]),
+            section('stack', ['listing/details/specifications']),
           ],
         },
       },

@@ -11,17 +11,14 @@ export const tradeCounter: Preset = {
       [LANDING]: {
         template: 'search-first',
         slots: {
-          hero: [
-            section('stack', ['discovery/landing/hero']),
-            section('stack', ['search/query/search-bar'], { gap: 'small' }),
-          ],
+          hero: [section('stack', ['blocks/heroes/search-hero'])],
           main: [
-            section('stack', ['blocks/navigation/quick-links']),
+            section('stack', ['discovery/categories/category-menu']),
             section('columns', [
               'discovery/deals/deal-of-the-day',
               'discovery/trends/price-index',
             ]),
-            section('stack', ['blocks/grids/listing-grid']),
+            section('stack', ['blocks/listings/listing-grid']),
           ],
         },
       },

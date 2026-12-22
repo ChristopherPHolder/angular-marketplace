@@ -12,15 +12,17 @@ export const appLike: Preset = {
         options: { width: 'wide' },
         slots: {
           hero: [
-            section('stack', ['blocks/carousels/story-rail'], { gap: 'small' }),
-            section('stack', ['discovery/landing/hero']),
+            section('stack', ['community/stories/story-strip'], {
+              gap: 'small',
+            }),
+            section('stack', ['blocks/heroes/search-hero']),
           ],
           main: [
-            section('stack', ['blocks/carousels/category-rail']),
-            section('stack', ['blocks/grids/listing-grid']),
+            section('stack', ['discovery/categories/category-grid']),
+            section('stack', ['blocks/listings/listing-grid']),
             section('stack', ['discovery/deals/deal-of-the-day']),
           ],
-          extra: [section('stack', ['blocks/calls-to-action/sell-your-item'])],
+          extra: [section('stack', ['blocks/calls-to-action/button-row'])],
         },
       },
       [RESULTS]: {

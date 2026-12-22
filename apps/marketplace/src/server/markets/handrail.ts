@@ -43,7 +43,6 @@ export const handrail: MarketDefinition = {
       'purchase/contracts',
       'community/members',
       'community/experts',
-      'kits/home-services',
     ],
     catalog: {
       service: {
@@ -97,12 +96,6 @@ export const handrail: MarketDefinition = {
       { label: 'Home', path: '', icon: 'home' },
       { label: 'Find somebody', path: 'search/results', icon: 'search' },
       {
-        label: 'Request quotes',
-        path: 'kits/home-services',
-        icon: 'edit',
-        module: 'kits/home-services',
-      },
-      {
         label: 'Advice',
         path: 'discovery/guides',
         icon: 'info',
@@ -122,17 +115,12 @@ export const handrail: MarketDefinition = {
           summary: [
             section('stack', [
               'listing/details/key-facts',
-              'kits/home-services/price-estimate',
-              'kits/home-services/quote-request',
               'communication/messages/contact-seller',
             ]),
           ],
           main: [
             section('stack', [
               'listing/details/description',
-              'kits/home-services/work-examples',
-              'kits/home-services/licence-check',
-              'kits/home-services/service-area',
               'listing/details/specifications',
               'listing/reviews/review-list',
             ]),

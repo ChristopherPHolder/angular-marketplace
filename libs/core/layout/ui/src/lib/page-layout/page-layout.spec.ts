@@ -43,7 +43,7 @@ const GALLERY = { widget: 'listing/details/gallery' };
 const PRICE = { widget: 'listing/pricing/price', label: 'What it costs' };
 const SIMILAR = { widget: 'discovery/recommendations/similar-listings' };
 const NOTHING = { widget: 'listing/details/documents' };
-const GONE = { widget: 'kits/gone/gone' };
+const GONE = { widget: 'product/gone/gone' };
 
 const GONE_ALONE = { arrange: 'tabs', widgets: [GONE] };
 
