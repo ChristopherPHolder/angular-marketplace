@@ -1,13 +1,11 @@
 import {
   Options,
   PageConfiguration,
-  Screen,
   WidgetPlacement,
-  forScreen,
 } from '@marketplace/core/configuration/util';
 import { LayoutKind } from './layout-definition';
 
-/** A page the way one screen shows it. */
+/** What a page needs, in a form that is easy to draw. */
 export interface PagePlan {
   readonly template: TemplateName;
   readonly options: Options;
@@ -36,25 +34,26 @@ const PAGE_KINDS: readonly LayoutKind[] = [
   'personal',
 ];
 
-/** Leaves out what belongs on the other screen, and sections that end up empty. */
-export function planPage(
-  { template, options = {}, slots }: PageConfiguration,
-  screen: Screen,
-): PagePlan {
+/** Leaves out sections and slots with nothing in them. */
+export function planPage({
+  template,
+  options = {},
+  slots,
+}: PageConfiguration): PagePlan {
   const planned = Object.entries(slots)
     .map(([slot, sections]) => {
       const visible = sections
         .map(({ arrange, options = {}, widgets }) => ({
-          arrangement: forScreen(arrange, screen),
+          arrangement: arrange,
           options,
-          widgets: widgets.filter(({ only }) => !only || only === screen),
+          widgets,
         }))
         .filter(({ widgets }) => widgets.length > 0);
       return [slot, visible] as const;
     })
     .filter(([, sections]) => sections.length > 0);
   return {
-    template: readTemplate(forScreen(template, screen)),
+    template: readTemplate(template),
     options,
     slots: Object.fromEntries(planned),
   };

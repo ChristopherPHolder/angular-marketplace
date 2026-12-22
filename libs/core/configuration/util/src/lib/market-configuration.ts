@@ -1,5 +1,3 @@
-import { PerScreen, Screen } from './per-screen';
-
 export type Options = Readonly<Record<string, unknown>>;
 
 /** Everything that makes one market different from another. Data only, never code. */
@@ -17,7 +15,7 @@ export interface MarketConfiguration {
   /** Listing types and what can be said about them. */
   readonly catalog: Readonly<Record<string, ListingType>>;
   readonly navigation: readonly NavigationItem[];
-  readonly frame: PerScreen<string>;
+  readonly frame: string;
   /** By page, such as `listing-details`. */
   readonly pages: Readonly<Record<string, PageConfiguration>>;
   /** What happens when, such as `opening-a-listing: side-panel`. */
@@ -28,7 +26,7 @@ export interface MarketConfiguration {
 
 export interface PageConfiguration {
   /** The page template. */
-  readonly template: PerScreen<string>;
+  readonly template: string;
   readonly options?: Options;
   readonly slots: Readonly<Record<string, readonly Section[]>>;
   /** Wins from the market's own choices on this page. */
@@ -36,7 +34,7 @@ export interface PageConfiguration {
 }
 
 export interface Section {
-  readonly arrange: PerScreen<string>;
+  readonly arrange: string;
   readonly options?: Options;
   readonly widgets: readonly WidgetPlacement[];
 }
@@ -44,12 +42,12 @@ export interface Section {
 export interface WidgetPlacement {
   /** Where it lives: `<area>/<domain>/<widget>`. */
   readonly widget: string;
-  readonly design?: PerScreen<string>;
+  readonly design?: string;
   readonly options?: Options;
   /** Shown next to it by arrangements that need a name, such as tabs. */
   readonly label?: string;
-  /** Leave it out on the other screen. */
-  readonly only?: Screen;
+  /** Hidden on the other screen, with CSS. It still loads, so use it rarely. */
+  readonly only?: 'phone' | 'desktop';
 }
 
 export interface NavigationItem {

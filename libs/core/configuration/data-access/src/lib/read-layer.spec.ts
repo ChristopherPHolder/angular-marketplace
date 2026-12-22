@@ -5,7 +5,7 @@ describe(readLayer, () => {
     const layer = {
       name: 'Sole Trade',
       language: 'pt-BR',
-      frame: { phone: 'bottom-tabs', desktop: 'side-menu' },
+      frame: 'side-menu',
       modules: ['purchase/bag'],
     };
 
@@ -20,6 +20,7 @@ describe(readLayer, () => {
       modules: 'purchase/bag',
       theme: ['#000'],
       pages: null,
+      frame: { phone: 'bottom-tabs' },
     };
 
     expect(readLayer(layer)).toEqual({ name: 'Sole Trade' });
