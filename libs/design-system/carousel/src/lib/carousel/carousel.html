@@ -1,0 +1,48 @@
+<!-- It scrolls, so the keyboard has to reach it. -->
+<div
+  #track
+  class="track"
+  tabindex="0"
+  role="group"
+  [attr.aria-label]="label()"
+  [style.--per-view]="perView()"
+  (scroll)="follow()"
+  (keydown)="move($event)"
+>
+  <ng-content />
+</div>
+@if (last() > 0) {
+<div class="controls">
+  <button
+    type="button"
+    class="arrow"
+    [attr.aria-label]="previousLabel()"
+    [attr.aria-disabled]="current() === 0 || null"
+    (click)="goTo(current() - 1)"
+  >
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5" /></svg>
+  </button>
+  @if (dotLabel(); as nameOf) {
+  <div class="dots">
+    @for (stop of stops(); track stop) {
+    <button
+      type="button"
+      class="dot"
+      [attr.aria-label]="nameOf(stop + 1)"
+      [attr.aria-current]="stop === current() || null"
+      (click)="goTo(stop)"
+    ></button>
+    }
+  </div>
+  }
+  <button
+    type="button"
+    class="arrow"
+    [attr.aria-label]="nextLabel()"
+    [attr.aria-disabled]="current() === last() || null"
+    (click)="goTo(current() + 1)"
+  >
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg>
+  </button>
+</div>
+}

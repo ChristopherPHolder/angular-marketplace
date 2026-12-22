@@ -1,4 +1,6 @@
 import { Component, computed, input, linkedSignal } from '@angular/core';
+import { bucketOf } from '@marketplace/toolkit/ids';
+import { initialsOf } from '@marketplace/toolkit/text';
 
 export type AvatarSize = 'small' | 'medium' | 'large' | 'huge';
 
@@ -35,20 +37,7 @@ export class Avatar {
   );
   protected readonly initials = computed(() => initialsOf(this.name()));
   /** The same name always gets the same color. */
-  protected readonly tint = computed(() => {
-    const sum = [...this.name()].reduce(
-      (total, letter) => total + (letter.codePointAt(0) ?? 0),
-      0,
-    );
-    return `var(--color-${TINTS[sum % TINTS.length]})`;
-  });
-}
-
-function initialsOf(name: string): string {
-  const words = name.trim().split(/\s+/);
-  const picked = words.length > 1 ? [words[0], words[words.length - 1]] : words;
-  return picked
-    .map((word) => [...word][0] ?? '')
-    .join('')
-    .toUpperCase();
+  protected readonly tint = computed(
+    () => `var(--color-${TINTS[bucketOf(this.name(), TINTS.length)]})`,
+  );
 }

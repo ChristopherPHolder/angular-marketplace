@@ -1,0 +1,123 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  color: var(--color-text);
+}
+
+.track {
+  --gap: calc(var(--space) * 4);
+  /* An even share, but never so narrow that nothing can be read. */
+  --ds-carousel-slide-width: max(
+    (100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view),
+    min(78%, 10rem)
+  );
+
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  border-radius: var(--radius);
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space) * 3);
+  margin-top: calc(var(--space) * 3);
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 1px;
+  }
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-background);
+  transition: border-color var(--motion);
+
+  &:dir(rtl) {
+    scale: -1 1;
+  }
+
+  &[aria-disabled] {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  @media (hover: hover) {
+    &:not([aria-disabled]):hover {
+      border-color: var(--color-text-muted);
+    }
+  }
+
+  @media (pointer: coarse) {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Small to look at, big enough to hit. */
+.dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 32px;
+  border-radius: var(--radius);
+
+  &::after {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--color-border);
+    transition: var(--motion);
+    transition-property: width, background-color;
+    content: '';
+  }
+
+  &[aria-current]::after {
+    width: 18px;
+    background: var(--color-primary);
+  }
+}

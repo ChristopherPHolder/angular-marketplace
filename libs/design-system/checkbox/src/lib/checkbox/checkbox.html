@@ -1,0 +1,21 @@
+<label [class.disabled]="disabled()">
+  <input
+    #box
+    type="checkbox"
+    [name]="name()"
+    [checked]="checked()"
+    [indeterminate]="indeterminate()"
+    [disabled]="disabled()"
+    [required]="required()"
+    [attr.aria-label]="label() || null"
+    [attr.aria-invalid]="invalid() || null"
+    (change)="change()"
+    (blur)="touch.emit()"
+  />
+  <span class="text">
+    <ng-content />
+    @if (hint()) {
+    <small>{{ hint() }}</small>
+    }
+  </span>
+</label>

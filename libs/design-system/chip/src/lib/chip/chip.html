@@ -1,0 +1,35 @@
+<ng-template #content><ng-content /></ng-template>
+@if (selectable()) {
+<button
+  type="button"
+  class="content"
+  [attr.aria-pressed]="selected()"
+  [disabled]="disabled()"
+  (click)="selected.set(!selected())"
+  (keydown.delete)="removeByKey($event)"
+  (keydown.backspace)="removeByKey($event)"
+>
+  @if (selected()) {
+  <svg viewBox="0 0 20 20" aria-hidden="true">
+    <path d="m5 10.5 3.5 3.5L15 6.5" />
+  </svg>
+  }
+  <ng-container [ngTemplateOutlet]="content" />
+</button>
+} @else {
+<span class="content"><ng-container [ngTemplateOutlet]="content" /></span>
+} @if (removeLabel()) {
+<button
+  type="button"
+  class="remove"
+  [attr.aria-label]="removeLabel()"
+  [disabled]="disabled()"
+  (click)="removed.emit()"
+  (keydown.delete)="removeByKey($event)"
+  (keydown.backspace)="removeByKey($event)"
+>
+  <svg viewBox="0 0 20 20" aria-hidden="true">
+    <path d="m6 6 8 8m0-8-8 8" />
+  </svg>
+</button>
+}
