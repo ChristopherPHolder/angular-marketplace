@@ -5,10 +5,7 @@
   @if (webhookDelivery().nextAttemptAt; as at) {
     <span class="line"
       ><ds-icon name="clock" [size]="18" />
-      {{
-        'Again on {day}'
-          | text: { day: (at | date: { hour: '2-digit', minute: '2-digit' }) }
-      }}</span
+      {{ 'Again on {day}' | text: { day: (at | date) } }}</span
     >
   }
 </div>
