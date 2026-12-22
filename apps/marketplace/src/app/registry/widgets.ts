@@ -4,6 +4,32 @@ import { widgetsOf } from '../widgets/widgets-of';
 
 export const widgets: readonly WidgetDefinition[] = [
   ...widgetsOf(
+    'discovery',
+    {
+      landing: [
+        'hero',
+        'banner',
+        'trust-strip',
+        'market-highlights',
+        'newsletter-signup',
+      ],
+      categories: ['category-menu', 'category-grid', 'breadcrumbs'],
+      collections: ['collection-carousel', 'collection-grid'],
+      recommendations: [
+        'similar-listings',
+        'recently-viewed',
+        'bought-together',
+      ],
+      guides: ['guide-teaser', 'related-guides'],
+      saved: ['favourites-strip'],
+      compare: ['compare-tray'],
+      deals: ['deal-of-the-day', 'deal-countdown'],
+      trends: ['trending-now', 'price-index'],
+      events: ['upcoming-events'],
+    },
+    () => import('./widgets/discovery').then((m) => m.loads),
+  ),
+  ...widgetsOf(
     'listing',
     {
       details: [
@@ -42,8 +68,5 @@ export const widgets: readonly WidgetDefinition[] = [
       ],
     },
     () => import('./widgets/blocks').then((m) => m.loads),
-  ),
-  ...widgetsOf('studio', { themes: ['theme-preview'] }, () =>
-    import('./widgets/studio').then((m) => m.loads),
   ),
 ];
