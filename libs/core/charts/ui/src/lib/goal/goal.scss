@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+p {
+  margin: 0;
+}
+
+strong {
+  font: 600 1.75rem var(--font-heading);
+}
+
+ds-progress {
+  margin-block: calc(var(--space) * 2);
+}
+
+.rest {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--space) * 4);
+  color: var(--color-text-muted);
+}

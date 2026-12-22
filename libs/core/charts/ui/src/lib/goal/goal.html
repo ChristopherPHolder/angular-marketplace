@@ -1,0 +1,12 @@
+<p class="value">
+  <strong>{{ value() | amount: unit() }}</strong> {{ reached() | text }}
+</p>
+<ds-progress [label]="label()" [value]="value()" [max]="target()" />
+<p class="rest">
+  @if (rest(); as rest) {
+    <span>{{ rest | amount: unit() }} {{ open() | text }}</span>
+  } @else {
+    <span>{{ complete() | text }}</span>
+  }
+  <span>{{ target() | amount: unit() }}</span>
+</p>
