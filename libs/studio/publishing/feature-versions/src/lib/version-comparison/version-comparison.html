@@ -1,0 +1,47 @@
+<ds-form-field [label]="'Compared to' | text">
+  <select dsSelect [value]="otherName()" (valueChange)="other.set(+$event)">
+    @for (one of versions(); track one.number) {
+      @if (one.number !== version()) {
+        <option [value]="one.number">
+          {{
+            (one.number === versions()[0].number
+              ? 'What people see now'
+              : 'Version {number}'
+            ) | text: { number: one.number }
+          }}
+        </option>
+      }
+    }
+  </select>
+</ds-form-field>
+@if (differences(); as differences) {
+  @for (difference of differences; track difference.section) {
+    <section>
+      <h4>{{ difference.label | text }}</h4>
+      <studio-change-list [lines]="difference.lines" />
+    </section>
+  } @empty {
+    <p>{{ 'Nobody would notice a difference.' | text }}</p>
+  }
+  @if (differences.length) {
+    @defer (on viewport) {
+      <studio-before-and-after
+        [market]="draft.market()"
+        [pages]="pages()"
+        [before]="before()"
+        [after]="after()"
+        [beforeLabel]="'Version {number}' | text: { number: version() }"
+        [afterLabel]="'Version {number}' | text: { number: otherNumber() }"
+      />
+    } @placeholder {
+      <ds-skeleton shape="block" height="480px" />
+    }
+  }
+} @else if (mine.error() || others.error()) {
+  <core-error-message
+    message="We couldn’t load this version"
+    (retry)="mine.reload(); others.reload()"
+  />
+} @else {
+  <ds-skeleton shape="block" height="200px" />
+}

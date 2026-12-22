@@ -3,7 +3,7 @@ import { pageLayout } from '@marketplace/core/layout/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * From draft to live.
+ * What is waiting, when it becomes visible, and what was there before.
  * Only for people with `studio.publishing.view`.
  */
 export const routes: Routes = [
@@ -27,6 +27,14 @@ export const routes: Routes = [
         loadComponent: async () =>
           (await import('@marketplace/studio/publishing/feature-publish'))
             .PublishPage,
+      },
+      {
+        path: 'versions',
+        title: 'Versions',
+        resolve: { page: pageLayout('studio/publishing/versions') },
+        loadComponent: async () =>
+          (await import('@marketplace/studio/publishing/feature-versions'))
+            .VersionsPage,
       },
     ],
   },

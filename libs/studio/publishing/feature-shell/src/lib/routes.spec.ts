@@ -12,6 +12,7 @@ describe('routes of studio/publishing', () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
       '': 'studio-changes-page',
       publish: 'studio-publish-page',
+      versions: 'studio-versions-page',
     });
   });
 

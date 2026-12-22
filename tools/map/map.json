@@ -3508,7 +3508,6 @@
           "pages": [
             "pages",
             "layout editor",
-            "layout history",
             "choose a frame",
             "choose a page template"
           ],
@@ -3618,10 +3617,16 @@
         },
         {
           "name": "publishing",
-          "pages": ["changes", "publish"],
+          "pages": ["changes", "publish", "versions"],
           "widgets": ["unpublished changes"],
           "uses": ["markets"],
-          "needs": ["configuration", "layout", "localization"],
+          "needs": [
+            "configuration",
+            "errors",
+            "forms",
+            "layout",
+            "localization"
+          ],
           "shows": ["markets"],
           "entities": ["market"]
         },

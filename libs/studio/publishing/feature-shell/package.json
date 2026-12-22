@@ -6,7 +6,8 @@
     "@marketplace/core/layout/data-access": "0.0.1",
     "@marketplace/core/permissions/data-access": "0.0.1",
     "@marketplace/studio/publishing/feature-changes": "0.0.1",
-    "@marketplace/studio/publishing/feature-publish": "0.0.1"
+    "@marketplace/studio/publishing/feature-publish": "0.0.1",
+    "@marketplace/studio/publishing/feature-versions": "0.0.1"
   },
   "sideEffects": false,
   "private": true
