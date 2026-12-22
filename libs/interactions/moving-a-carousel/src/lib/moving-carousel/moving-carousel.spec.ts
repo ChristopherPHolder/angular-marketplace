@@ -8,35 +8,10 @@ import {
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
-import { MovingChoice, choiceFor, controlsFor } from './moving-a-carousel';
-import { Move, MovingDirective } from './moving-directive';
+import { MovingChoice } from '../moving-a-carousel';
+import { Move, MovingCarousel } from './moving-carousel';
 
-describe(controlsFor, () => {
-  it('always leaves a way to move without dragging or a wheel', () => {
-    expect(controlsFor('drag').arrows).toBe(true);
-    expect(controlsFor('wheel').arrows).toBe(true);
-  });
-
-  it('can be paused, and does not move for people who want less movement', () => {
-    expect(controlsFor('automatic')).toMatchObject({
-      autoplay: 6000,
-      pauseButton: true,
-    });
-    expect(controlsFor('automatic', true)).toMatchObject({
-      autoplay: 0,
-      dots: true,
-    });
-  });
-});
-
-describe(choiceFor, () => {
-  it('shows dots on a phone, which has no wheel', () => {
-    expect(choiceFor('phone', 'wheel')).toBe('dots');
-    expect(choiceFor('desktop', 'wheel')).toBe('wheel');
-  });
-});
-
-describe(MovingDirective, () => {
+describe(MovingCarousel, () => {
   it('moves on after dragging far enough, without opening the slide', async () => {
     const { moved, clicked } = await mountCarousel('drag');
 
@@ -53,6 +28,8 @@ describe(MovingDirective, () => {
 
   it('moves once for one turn of the wheel', async () => {
     const { moved } = await mountCarousel('wheel');
+    // Not everyone has a wheel.
+    expect(screen.getByText('With arrows')).toBeTruthy();
 
     const first = turnWheel(120);
     turnWheel(80);
@@ -68,6 +45,13 @@ describe(MovingDirective, () => {
 
     expect(turnWheel(120).defaultPrevented).toBe(false);
     expect(moved).not.toHaveBeenCalled();
+  });
+
+  it('can be paused when it moves by itself', async () => {
+    await mountCarousel('automatic');
+
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeTruthy();
+    expect(screen.queryByText('With arrows')).toBeNull();
   });
 
   const getSlides = () => screen.getByRole('group');
@@ -106,14 +90,14 @@ describe(MovingDirective, () => {
         outputBinding('clicked', clicked),
       ],
     });
-    await screen.findByText('With arrows');
+    await screen.findByText(`Moves with ${choice}`);
     return { atEnd, moved, clicked };
   }
 });
 
 @Component({
   selector: 'interaction-carousel',
-  imports: [MovingDirective],
+  imports: [MovingCarousel],
   template: `<div
       role="group"
       [interactionMoving]="choice()"
@@ -123,8 +107,12 @@ describe(MovingDirective, () => {
     >
       <a href="#oak-table" (click)="clicked.emit()">Oak table</a>
     </div>
+    <p>Moves with {{ choice() }}</p>
     @if (moving.controls().arrows) {
       <p>With arrows</p>
+    }
+    @if (moving.controls().pauseButton) {
+      <button type="button">Pause</button>
     }
     @if (atEnd()) {
       <p>The end</p>

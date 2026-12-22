@@ -1,9 +1,7 @@
 import {
-  DOCUMENT,
   Directive,
   ElementRef,
   Renderer2,
-  afterNextRender,
   booleanAttribute,
   computed,
   inject,
@@ -13,10 +11,28 @@ import {
 } from '@angular/core';
 import { Interactions } from '@marketplace/core/interactions/util';
 import {
-  controlsFor,
-  movingACarousel,
+  CarouselControls,
   MovingChoice,
-} from './moving-a-carousel';
+  movingACarousel,
+} from '../moving-a-carousel';
+
+const NONE: CarouselControls = {
+  arrows: false,
+  dots: false,
+  thumbnails: false,
+  autoplay: 0,
+  pauseButton: false,
+};
+
+const CONTROLS: Readonly<Record<MovingChoice, CarouselControls>> = {
+  // Dragging and the wheel are extras for a mouse. Everyone else has the arrows.
+  drag: { ...NONE, arrows: true },
+  wheel: { ...NONE, arrows: true },
+  arrows: { ...NONE, arrows: true },
+  dots: { ...NONE, dots: true },
+  thumbnails: { ...NONE, thumbnails: true },
+  automatic: { ...NONE, dots: true, autoplay: 6000, pauseButton: true },
+};
 
 /** Pixels before a press becomes a drag, and a drag moves on to the next slide. */
 const DRAG_STARTS = 6;
@@ -27,8 +43,22 @@ const WHEEL_PAUSE = 450;
 export type Move = 'previous' | 'next';
 
 /**
- * For the part of a carousel that holds the slides. Tells the carousel which
- * controls to show, and turns dragging with a mouse and the wheel into `moved`.
+ * For a carousel. Says which controls it should show, and turns dragging with a
+ * mouse and the wheel into `moved`. Fingers scroll the slides as always.
+ *
+ * ```html
+ * <ds-swiper
+ *   #swiper
+ *   interactionMoving
+ *   #moving="interactionMoving"
+ *   [arrows]="moving.controls().arrows"
+ *   [dots]="moving.controls().dots"
+ *   [autoplay]="moving.controls().autoplay"
+ *   (moved)="$event === 'next' ? swiper.next() : swiper.previous()"
+ * >
+ * ```
+ *
+ * `ds-swiper` doesn't start moving for people who want less of it.
  */
 @Directive({
   selector: '[interactionMoving]',
@@ -44,26 +74,22 @@ export type Move = 'previous' | 'next';
     '(wheel)': 'turn($event)',
   },
 })
-export class MovingDirective {
+export class MovingCarousel {
   private readonly interactions = inject(Interactions);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly view = inject(DOCUMENT).defaultView;
 
   /** Overrules what the market chose, for this carousel only. */
-  readonly given = input<MovingChoice | ''>('', { alias: 'interactionMoving' });
+  readonly interactionMoving = input<MovingChoice | ''>('');
   /** At an end, the wheel scrolls the page again instead of getting stuck. */
   readonly atStart = input(false, { transform: booleanAttribute });
   readonly atEnd = input(false, { transform: booleanAttribute });
 
   readonly moved = output<Move>();
 
-  private readonly wantsLessMotion = signal(false);
-  protected readonly choice = computed(
-    () => this.given() || this.interactions.choice(movingACarousel),
+  readonly choice = computed(
+    () => this.interactionMoving() || this.interactions.choice(movingACarousel),
   );
-  readonly controls = computed(() =>
-    controlsFor(this.choice(), this.wantsLessMotion()),
-  );
+  readonly controls = computed(() => CONTROLS[this.choice()]);
 
   protected readonly offset = signal(0);
   protected readonly dragging = signal(false);
@@ -83,15 +109,11 @@ export class MovingDirective {
       },
       { capture: true },
     );
-    afterNextRender(() => {
-      const query = this.view?.matchMedia?.('(prefers-reduced-motion: reduce)');
-      this.wantsLessMotion.set(query?.matches ?? false);
-    });
   }
 
   protected press(event: PointerEvent): void {
     this.hasDragged = false;
-    // Fingers scroll the slides themselves, which feels better than anything we'd do.
+    // The browser's own scrolling feels better than anything we'd do for a finger.
     if (this.choice() !== 'drag' || event.pointerType !== 'mouse') return;
     if (event.button === 0) this.from = event.clientX;
   }
