@@ -1,4 +1,5 @@
 import {
+  Injector,
   Service,
   TransferState,
   inject,
@@ -26,7 +27,7 @@ export class ListingTypeLoader {
   private readonly market = inject(MarketStore);
   private readonly layouts = inject(LayoutRegistry);
   private readonly widgets = inject(WidgetRegistry);
-  private readonly errors = inject(ErrorReporter);
+  private readonly injector = inject(Injector);
   private readonly transfer = inject(TransferState);
 
   /** Also what doesn't exist or failed: a page doesn't wait for it any longer. */
@@ -68,7 +69,10 @@ export class ListingTypeLoader {
     try {
       await this.layouts.load('arrangement', name);
     } catch (error) {
-      this.errors.report(error, `layout arrangement/${name}`);
+      // Only asked for now: most pages have no use for it.
+      this.injector
+        .get(ErrorReporter)
+        .report(error, `layout arrangement/${name}`);
     }
   }
 }
