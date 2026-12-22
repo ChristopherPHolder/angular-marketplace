@@ -41,7 +41,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        226 |
 | [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        254 |
 | [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        90 |        269 |
-| [`orders`](#orders)                                         | Buying               |      12 |      23 |      12 |        83 |        246 |
+| [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        76 |        221 |
 | [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        323 |
 | [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        91 |        253 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |        128 |
@@ -85,18 +85,18 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        82 |        246 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **614** | **876** | **538** | **4,003** | **10,676** |
+| **Total**                                                   |                      | **613** | **873** | **538** | **3,996** | **10,651** |
 
-These libraries import each other 43,343 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 43,218 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       876 | A page, opened by a route                                  |
+| `feature`     |       873 | A page, opened by a route                                  |
 | `widget`      |       538 | A self-contained piece that a layout can place on any page |
-| `ui`          |       725 | Presentational components                                  |
-| `data-access` |       550 | State and API calls                                        |
-| `testing`     |       542 | Fakes and sample data for the tests of other libraries     |
-| `shell`       |       421 | A domain's routes                                          |
+| `ui`          |       724 | Presentational components                                  |
+| `data-access` |       549 | State and API calls                                        |
+| `testing`     |       541 | Fakes and sample data for the tests of other libraries     |
+| `shell`       |       420 | A domain's routes                                          |
 | `util`        |       131 | Types and plain functions                                  |
 | `source`      |       138 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        82 | What the app needs from a source, as an interface          |
@@ -323,12 +323,9 @@ flowchart LR
   orders_history_pages --- orders_history_widgets["latest order"]:::widgets
   orders --- orders_delivery["<b>delivery</b>"]
   orders_delivery --- orders_delivery_pages["track delivery<br/>delivery preferences"]:::pages
-  orders_delivery_pages --- orders_delivery_widgets["delivery estimate"]:::widgets
-  orders --- orders_pickup["<b>pickup</b>"]
-  orders_pickup --- orders_pickup_pages["arrange a pickup"]:::pages
-  orders_pickup_pages --- orders_pickup_widgets["pickup points"]:::widgets
+  orders_delivery_pages --- orders_delivery_widgets["delivery estimate<br/>pickup points"]:::widgets
   orders --- orders_returns["<b>returns</b>"]
-  orders_returns --- orders_returns_pages["start a return<br/>return<br/>return label"]:::pages
+  orders_returns --- orders_returns_pages["start a return<br/>return label"]:::pages
   orders_returns_pages --- orders_returns_widgets["return eligibility"]:::widgets
   orders --- orders_refunds["<b>refunds</b>"]
   orders_refunds --- orders_refunds_pages["refunds<br/>refund"]:::pages
@@ -345,7 +342,7 @@ flowchart LR
   orders_handover --- orders_handover_pages["handover checklist<br/>transfer of ownership"]:::pages
   orders_handover_pages --- orders_handover_widgets["handover status"]:::widgets
   orders --- orders_warranties["<b>warranties</b>"]
-  orders_warranties --- orders_warranties_pages["warranties<br/>warranty claim"]:::pages
+  orders_warranties --- orders_warranties_pages["warranties"]:::pages
   orders_warranties_pages --- orders_warranties_widgets["warranty status"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
