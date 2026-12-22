@@ -2,29 +2,35 @@ import { Component, computed, inject } from '@angular/core';
 import { BannersStore } from '@marketplace/blocks/banners/data-access';
 import { Picture } from '@marketplace/core/media/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { ImageBannerFramed } from '../image-banner-framed/image-banner-framed';
 import { ImageBannerFullWidth } from '../image-banner-full-width/image-banner-full-width';
 import {
   ImageBannerOptions,
   readImageBannerOptions,
 } from '../image-banner-options';
 import { ImageBannerOverlay } from '../image-banner-overlay/image-banner-overlay';
-import { ImageBannerSkeleton } from '../image-banner-skeleton/image-banner-skeleton';
 import { ImageBannerSplit } from '../image-banner-split/image-banner-split';
-import { ImageBannerTwoImages } from '../image-banner-two-images/image-banner-two-images';
 
 /** A picture with a few words and one button. */
 @Component({
   selector: 'blocks-image-banner-widget',
-  imports: [
-    ImageBannerFramed,
-    ImageBannerFullWidth,
-    ImageBannerOverlay,
-    ImageBannerSkeleton,
-    ImageBannerSplit,
-    ImageBannerTwoImages,
-  ],
-  templateUrl: './image-banner-widget.html',
+  imports: [ImageBannerFullWidth, ImageBannerOverlay, ImageBannerSplit],
+  template: `@switch (design) {
+    @case ('split') {
+      <blocks-image-banner-split [options]="options" [pictures]="pictures()" />
+    }
+    @case ('overlay') {
+      <blocks-image-banner-overlay
+        [options]="options"
+        [pictures]="pictures()"
+      />
+    }
+    @default {
+      <blocks-image-banner-full-width
+        [options]="options"
+        [pictures]="pictures()"
+      />
+    }
+  }`,
   styles: `
     :host {
       display: block;

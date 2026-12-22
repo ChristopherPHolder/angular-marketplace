@@ -1,24 +1,27 @@
 import { Component, input } from '@angular/core';
-import { BannersAction, BannersHeading } from '@marketplace/blocks/banners/ui';
+import { BlockHeading } from '@marketplace/blocks/parts/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { Picture } from '@marketplace/core/media/util';
+import { MarketLink } from '@marketplace/core/navigation/ui';
+import { Button } from '@marketplace/design-system/button';
 import { ImageBannerOptions } from '../image-banner-options';
 
 /** Half color, half picture, with a slanted cut between them. */
 @Component({
   selector: 'blocks-image-banner-split',
-  imports: [BannersAction, BannersHeading, MediaImage],
+  imports: [BlockHeading, Button, MarketLink, MediaImage, TextPipe],
   template: `<div class="banner">
     <div class="words">
-      <blocks-banners-heading
+      <blocks-block-heading
         [heading]="options().title"
         [text]="options().text"
       />
-      <blocks-banners-action
-        variant="secondary"
-        [label]="options().label"
-        [link]="options().link"
-      />
+      @if (options().label && options().link) {
+        <a dsButton variant="secondary" [coreMarketLink]="options().link">{{
+          options().label | text
+        }}</a>
+      }
     </div>
     <div class="picture">
       @if (pictures()[0]; as picture) {

@@ -5,48 +5,31 @@
       [level]="3"
     />
   } @else {
-    @switch (design) {
-      @case ('wide') {
-        @defer (on immediate; hydrate on viewport) {
-          <blocks-promo-tile-wide
-            [options]="options"
-            [promotions]="promotions.value().items"
-          />
-        } @placeholder {
-          <blocks-promo-tile-skeleton />
-        }
-      }
-      @case ('tall') {
-        @defer (on immediate; hydrate on viewport) {
-          <blocks-promo-tile-tall
-            [options]="options"
-            [promotions]="promotions.value().items"
-          />
-        } @placeholder {
-          <blocks-promo-tile-skeleton />
-        }
-      }
-      @case ('stacked') {
-        @defer (on immediate; hydrate on viewport) {
-          <blocks-promo-tile-stacked
-            [options]="options"
-            [promotions]="promotions.value().items"
-          />
-        } @placeholder {
-          <blocks-promo-tile-skeleton />
-        }
-      }
-      @default {
-        @defer (on immediate; hydrate on viewport) {
-          <blocks-promo-tile-square
-            [options]="options"
-            [promotions]="promotions.value().items"
-          />
-        } @placeholder {
-          <blocks-promo-tile-skeleton />
-        }
-      }
-    }
+    @let one = promotions.value().items[0];
+    <div class="ticket">
+      <strong class="stub"><blocks-banners-offer [promotion]="one" /></strong>
+      <div class="rest">
+        <h3>{{ one | promotionTitle }}</h3>
+        <p>
+          <time [attr.datetime]="one.endsAt">{{
+            'Until {day}' | text: { day: (one.endsAt | date) }
+          }}</time>
+          @if (one.terms; as terms) {
+            <span>{{ terms }}</span>
+          }
+        </p>
+        <div class="buttons">
+          @if (one.code; as code) {
+            <blocks-banners-code [code]="code" />
+          }
+          @if (options.label && options.link) {
+            <a dsButton variant="secondary" [coreMarketLink]="options.link">{{
+              options.label | text
+            }}</a>
+          }
+        </div>
+      </div>
+    </div>
   }
 } @else if (promotions.error()) {
   <core-error-message

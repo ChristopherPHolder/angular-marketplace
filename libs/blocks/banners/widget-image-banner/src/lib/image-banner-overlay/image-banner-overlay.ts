@@ -1,13 +1,16 @@
 import { Component, input } from '@angular/core';
-import { BannersAction, BannersHeading } from '@marketplace/blocks/banners/ui';
+import { BlockHeading } from '@marketplace/blocks/parts/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { Picture } from '@marketplace/core/media/util';
+import { MarketLink } from '@marketplace/core/navigation/ui';
+import { Button } from '@marketplace/design-system/button';
 import { ImageBannerOptions } from '../image-banner-options';
 
 /** A card that lies half over the edge of the picture. */
 @Component({
   selector: 'blocks-image-banner-overlay',
-  imports: [BannersAction, BannersHeading, MediaImage],
+  imports: [BlockHeading, Button, MarketLink, MediaImage, TextPipe],
   template: `<div class="banner">
     <div class="picture">
       @if (pictures()[0]; as picture) {
@@ -19,14 +22,15 @@ import { ImageBannerOptions } from '../image-banner-options';
       }
     </div>
     <div class="words">
-      <blocks-banners-heading
+      <blocks-block-heading
         [heading]="options().title"
         [text]="options().text"
       />
-      <blocks-banners-action
-        [label]="options().label"
-        [link]="options().link"
-      />
+      @if (options().label && options().link) {
+        <a dsButton [coreMarketLink]="options().link">{{
+          options().label | text
+        }}</a>
+      }
     </div>
   </div>`,
   styleUrl: './image-banner-overlay.scss',
