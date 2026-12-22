@@ -1529,8 +1529,7 @@
             "quote request",
             "sample request",
             "document request",
-            "made to order",
-            "trade-in"
+            "made to order"
           ],
           "uses": [],
           "entities": ["listing", "quote"],
