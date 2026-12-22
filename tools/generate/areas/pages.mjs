@@ -6,6 +6,7 @@ import { detailParts } from './page-detail.mjs';
 import { formParts } from './page-form.mjs';
 import { listParts } from './page-list.mjs';
 import { overviewParts } from './page-overview.mjs';
+import { titleOf } from './titles.mjs';
 
 const KINDS = {
   list: listParts,
@@ -33,6 +34,9 @@ export function pageFiles(at) {
       'core/forms/testing',
       'core/actions/testing',
       'core/reporting/testing',
+      'core/configuration/testing',
+      'core/catalog/testing',
+      'core/search/testing',
       ...domain.entities.flatMap(({ name }) => [
         `entities/${name}/testing`,
         `entities/${name}/data-access`,
@@ -42,8 +46,6 @@ export function pageFiles(at) {
   });
 }
 
-export const titleOf = (page) =>
-  page.name[0].toUpperCase() + page.name.slice(1);
 export const text = (value) =>
   `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
 /** Text inside a template: `{{ 'It’s' | text }}`, without escapes. */
@@ -62,15 +64,20 @@ export const framed = (
 </core-page-layout>`;
 
 export const headingOf = (page) =>
-  `<core-page-heading heading="${inAttribute(titleOf(page))}" intro="${inAttribute(page.intro)}" />`;
+  page.configName === LANDING
+    ? `<core-page-heading [heading]="market().name" intro="${inAttribute(page.intro)}" />`
+    : `<core-page-heading heading="${inAttribute(titleOf(page))}" intro="${inAttribute(page.intro)}" />`;
 /** Texts in attributes go through the texts of the market inside the component. */
 const inAttribute = (words) => words.replaceAll("'", '’').replaceAll('"', '”');
+
+/** The first page of a market has its name. */
+export const LANDING = 'discovery/landing/landing';
 
 /** Whether search engines may show it. */
 export const isPrivate = ({ access }) => access !== 'anyone';
 
 export const describePage = (domain, page) => `describePage(() => ({
-      title: ${JSON.stringify(titleOf(page))},
+      title: ${page.configName === LANDING ? 'this.market().name' : JSON.stringify(titleOf(page))},
       description: ${JSON.stringify(page.intro)},${isPrivate(domain) ? '\n      isPrivate: true,' : ''}
     }));`;
 
@@ -81,4 +88,4 @@ export const mayManage = (domain) =>
   protected readonly canManage = computed(() => this.permissions.can('${permissionFor(domain.areaName, domain.name, 'manage')}'));`
     : '';
 
-export { component, spec };
+export { component, spec, titleOf };

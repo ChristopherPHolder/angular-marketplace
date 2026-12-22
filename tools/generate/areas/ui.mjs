@@ -4,6 +4,7 @@ import { component, library, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
 import { kitUiParts } from './kit-ui.mjs';
 import { nameMany } from './stores.mjs';
+import { titleOf } from './titles.mjs';
 import { FINAL, VERBS } from './topics.mjs';
 
 /** Where a status leads away from how things usually go. */
@@ -203,7 +204,7 @@ function entityParts(domain, at) {
         name: names.links,
         doc: `The other pages about ${nameMany(main)}, for the side of a page.`,
         before: `const PAGES = [
-  ${links.map((page) => `{ path: '${page.path}', label: ${JSON.stringify(page.name[0].toUpperCase() + page.name.slice(1))}, hint: ${JSON.stringify(page.intro)} }`).join(',\n  ')},
+  ${links.map((page) => `{ path: '${page.path}', label: ${JSON.stringify(titleOf(page))}, hint: ${JSON.stringify(page.intro)} }`).join(',\n  ')},
 ] as const;`,
         template: `<nav [attr.aria-label]="'More about this' | text">
   <ul>
@@ -230,8 +231,8 @@ span { color: var(--color-text-muted); font-size: 0.875rem; }`,
       `it('leads to the other pages, not to this one', async () => {
     mount${names.links}('${links[0].path}');
 
-    expect(await screen.findByRole('link', { name: '${label(links[1])}' })).toHaveProperty('pathname', '/wheels/${links[1].path}');
-    expect(screen.queryByRole('link', { name: '${label(links[0])}' })).toBeNull();
+    expect(await screen.findByRole('link', { name: '${titleOf(links[1])}' })).toHaveProperty('pathname', '/wheels/${links[1].path}');
+    expect(screen.queryByRole('link', { name: '${titleOf(links[0])}' })).toBeNull();
   });`,
       `function mount${names.links}(current: string) {
     TestBed.configureTestingModule({ providers: [provideMarket({ market: 'wheels' }), provideRouter([])] });
@@ -332,8 +333,6 @@ li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }`,
     ),
   ];
 }
-
-const label = (page) => page.name[0].toUpperCase() + page.name.slice(1);
 
 /** For domains about nothing that is kept: what they show is made of these. */
 function plainParts(domain) {
