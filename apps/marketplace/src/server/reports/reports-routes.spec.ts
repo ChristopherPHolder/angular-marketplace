@@ -18,13 +18,19 @@ describe('reportRoutes', () => {
     expect(again).toEqual(report);
   });
 
-  it('has other numbers for another part of the business', async () => {
+  it('compares with the days before, or with the same days last year', async () => {
     const ben = await (await createTestServer()).signedIn('ben');
+    const get = async (query: string) =>
+      (await ben.get(`/api/reports/views?${query}`)).json();
 
-    const all = await ben.get(`/api/reports/views?${WEEK}`);
-    const one = await ben.get(`/api/reports/views?${WEEK}&listing=demo:1`);
+    const before = await get(`${WEEK}&against=before`);
+    const lastYear = await get(`${WEEK}&against=last-year`);
 
-    expect(one.json().value).not.toBe(all.json().value);
+    const weekBefore = await get('from=2026-02-23&to=2026-03-01');
+    const weekLastYear = await get('from=2025-03-03&to=2025-03-09');
+    expect(before.daysBefore).toEqual(weekBefore.days);
+    expect(lastYear.daysBefore).toEqual(weekLastYear.days);
+    expect(lastYear.before).toBe(weekLastYear.value);
   });
 
   it('splits a number into parts, the largest first', async () => {
@@ -47,20 +53,23 @@ describe('reportRoutes', () => {
       items: {
         listing: [
           listingMother.build({
-            id: '1',
+            id: 'demo:1',
             title: 'Runner One, blue',
+            sellerId: 'demo:kicks',
             status: 'live',
             views: 90,
           }),
           listingMother.build({
-            id: '2',
+            id: 'demo:2',
             title: 'Court Classic low',
+            sellerId: 'demo:kicks',
             status: 'live',
             views: 40,
           }),
           listingMother.build({
-            id: '3',
+            id: 'demo:3',
             title: 'Trail Pro',
+            sellerId: 'demo:kicks',
             status: 'sold',
             views: 70,
           }),
@@ -105,5 +114,139 @@ describe('reportRoutes', () => {
     const visitor = await server.visitor().get(url);
 
     expect([ada.statusCode, visitor.statusCode]).toEqual([403, 401]);
+  });
+
+  describe('of a seller', () => {
+    const open = () =>
+      createTestServer({
+        items: {
+          listing: [
+            listingMother.build({
+              id: 'demo:1',
+              title: 'Runner One',
+              sellerId: 'demo:kicks',
+              status: 'live',
+              views: 90,
+            }),
+            listingMother.build({
+              id: 'demo:2',
+              title: 'Trail Pro',
+              sellerId: 'demo:kicks',
+              status: 'sold',
+            }),
+            listingMother.build({
+              id: 'demo:3',
+              title: 'Desk lamp',
+              sellerId: 'demo:other',
+              status: 'live',
+              views: 400,
+            }),
+          ],
+        },
+      });
+
+    it('has nothing of what others sell', async () => {
+      const ben = await (await open()).signedIn('ben');
+
+      const parts = await ben.get(`/api/reports/views/by/listing?${WEEK}`);
+      const sellers = await ben.get(`/api/reports/views/by/seller?${WEEK}`);
+      const other = await ben.get(`/api/reports/views?${WEEK}&listing=demo:3`);
+
+      expect(parts.json()).toEqual([
+        expect.objectContaining({ id: 'demo:1', label: 'Runner One' }),
+      ]);
+      expect(sellers.json()).toEqual([]);
+      expect(other.statusCode).toBe(404);
+    });
+
+    it.each([
+      ['demo:1', 'Runner One'],
+      ['demo:2', 'Trail Pro'],
+    ])('says what a number about %s is about', async (listing, about) => {
+      const ben = await (await open()).signedIn('ben');
+
+      const one = await ben.get(
+        `/api/reports/views?${WEEK}&listing=${listing}`,
+      );
+
+      expect(one.json()).toMatchObject({ about });
+    });
+
+    it('is not the same as what another seller gets', async () => {
+      const server = await open();
+      const url = `/api/reports/views?${WEEK}`;
+
+      const ben = await (await server.signedIn('ben')).get(url);
+      const cleo = await (await server.signedIn('cleo')).get(url);
+
+      expect(ben.json().value).not.toBe(cleo.json().value);
+    });
+
+    it('needs the permission of the page that asks', async () => {
+      const ben = await (await open()).signedIn('ben');
+      const ask = async (module: string) =>
+        (await ben.get(`/api/reports/revenue?${WEEK}&module=${module}`))
+          .statusCode;
+
+      expect(await ask('insights/revenue')).toBe(200);
+      expect(await ask('insights/traffic')).toBe(403);
+      expect(await ask('analytics/sales')).toBe(403);
+      expect(await ask('made/up')).toBe(403);
+    });
+
+    it('needs a shop', async () => {
+      const hana = await (await open()).signedIn('hana');
+
+      expect((await hana.get(`/api/reports/views?${WEEK}`)).statusCode).toBe(
+        403,
+      );
+    });
+  });
+
+  describe('of the whole market', () => {
+    it('is more than one seller has', async () => {
+      const server = await createTestServer();
+      const ben = await server.signedIn('ben');
+      const gita = await server.signedIn('gita');
+
+      const theirs = await ben.get(`/api/reports/revenue?${WEEK}`);
+      const all = await gita.get(
+        `/api/reports/revenue?${WEEK}&module=analytics/sales`,
+      );
+
+      expect(all.json().value).toBeGreaterThan(10 * theirs.json().value);
+    });
+
+    it('is only for the part of the business somebody works with', async () => {
+      const gita = await (await createTestServer()).signedIn('gita');
+      const ask = async (path: string) =>
+        (await gita.get(`/api/reports/${path}`)).statusCode;
+
+      expect(await ask(`orders?${WEEK}&module=analytics/sales`)).toBe(200);
+      // Nothing says for whom, so it would be their own shop. They have none.
+      expect(await ask(`orders?${WEEK}`)).toBe(403);
+      expect(await ask(`orders?${WEEK}&module=analytics/health`)).toBe(403);
+      expect(await ask(`sign-ups?${WEEK}&module=analytics/sales`)).toBe(403);
+      expect(await ask(`orders/by/step?${WEEK}&module=analytics/sales`)).toBe(
+        403,
+      );
+    });
+
+    it('has parts which are as large as they are on their own', async () => {
+      const gita = await (await createTestServer()).signedIn('gita');
+      const sales = `${WEEK}&module=analytics/sales`;
+
+      const [first] = (
+        await gita.get(`/api/reports/revenue/by/channel?${sales}`)
+      ).json();
+      const own = await gita.get(
+        `/api/reports/revenue?${sales}&channel=${first.id}`,
+      );
+
+      const { value, about } = own.json();
+      expect(about).toBe(first.label);
+      // Each day is rounded.
+      expect(Math.abs(value - first.value)).toBeLessThan(8);
+    });
   });
 });
