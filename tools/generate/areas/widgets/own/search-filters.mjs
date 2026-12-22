@@ -30,6 +30,7 @@ const narrowing = (at) => {
     styles: HOST,
     mount: {
       ...base.mount,
+      providers: [...base.mount.providers, 'provideFieldRegistryFake()'],
       arrange: `useMarket({ market: 'wheels', ${CATALOG} });
     const api = TestBed.inject(ApiClientFake);
     api.onGet('markets/wheels/search', answerSearch(listings, { facets: ['heating'] }));`,
@@ -40,15 +41,15 @@ const narrowing = (at) => {
 ];`,
     },
     proof: undefined,
+    testing: [...base.testing, 'core/catalog/testing'],
   };
 };
 
 /** All the questions of the catalog. */
 export function filterPanel(at) {
-  const fields = (more = '') =>
-    `<${at.prefix}-filter-panel-fields [draft]="draft.draft()"${more} (changed)="draft.change($event)" />`;
-  const wrap = (inside, name = '') =>
-    `<form${name} [interactionApplyingFilters]="filters()" #draft="interactionApplyingFilters" (applied)="applied.emit($event)">
+  const fields = `<${at.prefix}-filter-panel-fields [draft]="draft.draft()" (changed)="draft.change($event)" />`;
+  const wrap = (inside) =>
+    `<form [class.open]="isOpen()" [interactionApplyingFilters]="filters()" #draft="interactionApplyingFilters" (applied)="applied.emit($event)">
   ${inside}
 </form>`;
   const apply = `@if (draft.needsButton() && draft.hasChanges()) {
@@ -62,99 +63,48 @@ export function filterPanel(at) {
     ${clear}
   </div>`;
   const BUTTONS = `.buttons { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); }`;
-  const COUNT = `  protected readonly count = computed(() => Object.values(this.filters()).filter(isFilterSet).length);`;
-  const opener = (
-    icon,
-  ) => `<button type="button" dsButton variant="secondary" aria-haspopup="dialog" (click)="isOpen.set(true)">
-  <ds-icon name="${icon}" /> {{ options().title | text }}
+  const COUNT = `  protected readonly isOpen = signal(false);
+  protected readonly count = computed(() => Object.values(this.filters()).filter(isFilterSet).length);`;
+  const toggle = `<button type="button" dsButton variant="secondary" class="toggle" [attr.aria-expanded]="isOpen()" (click)="isOpen.set(!isOpen())">
+  <ds-icon name="filter" /> {{ options().title | text }}
   @if (count()) {
     <ds-badge tone="primary" variant="solid">{{ count() }}</ds-badge>
   }
 </button>`;
-  const done = `<button type="button" dsButton wide (click)="draft.apply(); isOpen.set(false)">{{ 'Show {count} results' | text: { count: total() } }}</button>`;
   return {
     ...narrowing(at),
     doc: 'Everything the market lets people choose by: the type, the price and what its catalog asks.',
     options: [text('title', 'Heading', 'Filters')],
     parts: [filterFields('FilterPanelFields')],
-    inputs: [
-      FILTERS,
-      { name: 'total', type: 'number', value: 'search.result()?.total ?? 0' },
-    ],
     skeleton: 'form',
     designs: {
       sidebar: {
         doc: 'Everything below each other, beside the results.',
-        template: wrap(`<h3>{{ options().title | text }}</h3>
-  ${fields()}
-  ${buttons}`),
+        template: `${toggle}
+${wrap(`<h3>{{ options().title | text }}</h3>
+  ${fields}
+  ${buttons}`)}`,
         styles: `h3 { margin: 0; font: 600 1.125rem / 1.3 var(--font-heading); }
 form { display: grid; gap: calc(var(--space) * 5); }
-${BUTTONS}`,
+${BUTTONS}
+.toggle { display: none; }
+@media (width < 60rem) {
+  :host-context([data-slot='filters']) .toggle { display: inline-flex; }
+  :host-context([data-slot='filters']) form { margin-block-start: calc(var(--space) * 4); &:not(.open) { display: none; } }
+}`,
         members: COUNT,
-      },
-      drawer: {
-        doc: 'A button that opens the filters at the side, so the results keep the page.',
-        template: `${opener('filter')}
-<ds-drawer [(open)]="isOpen" [heading]="options().title | text" [closeLabel]="'Close' | text">
-  ${wrap(`${fields()}
-  ${done}
-  ${clear}`)}
-</ds-drawer>`,
-        styles: `form { display: grid; gap: calc(var(--space) * 5); }`,
-        members: `${COUNT}
-  protected readonly isOpen = signal(false);`,
       },
       'top bar': {
         doc: 'In a row above the results, each question as wide as it needs.',
-        template: wrap(`${fields()}
-  ${buttons}`),
+        template: `${toggle}
+${wrap(`${fields}
+  ${buttons}`)}`,
         styles: `form { display: flex; flex-wrap: wrap; align-items: end; gap: calc(var(--space) * 4); ${BOX} }
 form > :first-child { flex: 1; }
-@container (width >= 48rem) { form > :first-child { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); align-items: start; } }
+@container (width >= 48rem) { form > :first-child { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); align-items: start; } .toggle { display: none; } }
+@container (width < 48rem) { form { margin-block-start: calc(var(--space) * 4); &:not(.open) { display: none; } } }
 ${BUTTONS}`,
         members: COUNT,
-      },
-      'full screen': {
-        doc: 'The filters take the whole screen, for many questions on a small one.',
-        template: `${opener('settings')}
-<ds-dialog size="large" [(open)]="isOpen" [heading]="'What matters to you?' | text" [closeLabel]="'Close' | text">
-  ${wrap(`${fields()}
-  ${done}
-  ${clear}`)}
-</ds-dialog>`,
-        styles: `form { display: grid; gap: calc(var(--space) * 6); }`,
-        members: `${COUNT}
-  protected readonly isOpen = signal(false);`,
-      },
-      'step by step': {
-        doc: 'One question after the other, for people who don’t know what to choose by.',
-        template:
-          wrap(`<p>{{ 'Question {step} of {count}' | text: { step: step() + 1, count: questions.length } }}</p>
-  <h3>{{ questions[step()].title | text }}</h3>
-  ${fields(' [asks]="questions[step()].asks"')}
-  <div class="buttons">
-    @if (step()) {
-      <button type="button" dsButton variant="ghost" (click)="step.set(step() - 1)">{{ 'Back' | text }}</button>
-    }
-    @if (step() < questions.length - 1) {
-      <button type="button" dsButton variant="secondary" (click)="step.set(step() + 1)">{{ 'Next' | text }}</button>
-    } @else {
-      <button type="button" dsButton (click)="draft.apply()">{{ 'Show {count} results' | text: { count: total() } }}</button>
-    }
-  </div>`),
-        styles: `form { display: grid; gap: calc(var(--space) * 4); ${BOX} }
-p, h3 { margin: 0; }
-p { ${MUTED} }
-h3 { font: 600 1.25rem / 1.3 var(--font-heading); }
-.buttons { display: flex; justify-content: end; gap: calc(var(--space) * 2); }`,
-        members: `  protected readonly questions = QUESTIONS;
-  protected readonly step = signal(0);`,
-        before: `const QUESTIONS: readonly { readonly title: string; readonly asks: readonly FilterQuestion[] }[] = [
-  { title: 'What are you after?', asks: ['type'] },
-  { title: 'What may it cost?', asks: ['price'] },
-  { title: 'What else matters?', asks: ['attributes'] },
-];`,
       },
     },
     tests: [
@@ -169,27 +119,20 @@ h3 { font: 600 1.25rem / 1.3 var(--font-heading); }
     mountFilterPanel();
     expect(screen.queryByRole('checkbox', { name: 'Heat pump' })).toBeNull();
 
-    await userEvent.selectOptions(await screen.findByLabelText('What'), 'Home');
+    await userEvent.selectOptions(await screen.findByLabelText('What'), 'home');
 
     await userEvent.click(await screen.findByRole('checkbox', { name: 'Heat pump' }));
     await expect.poll(() => TestBed.inject(Router).url).toContain('f.heating=Heat%20pump');
   });`,
-      `  it.each(['drawer', 'full-screen'])('opens on request as “%s”', async (design) => {
-    mountFilterPanel({ design });
+      `  it('waits behind a button on a phone, and says how much is chosen', async () => {
+    mountFilterPanel();
+    await TestBed.inject(Router).navigateByUrl('/?f.price=..500');
+    const toggle = await screen.findByRole('button', { name: 'Filters 1', hidden: true });
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Filters' }));
+    toggle.click();
 
-    expect(await screen.findByLabelText('Lowest price')).toBeInstanceOf(HTMLElement);
-    expect(await screen.findByRole('button', { name: 'Show 3 results' })).toBeInstanceOf(HTMLElement);
-  });`,
-      `  it('asks one question after the other', async () => {
-    mountFilterPanel({ design: 'step-by-step' });
-    expect(await screen.findByLabelText('What')).toBeInstanceOf(HTMLElement);
-
-    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-
-    expect(await screen.findByLabelText('Highest price')).toBeInstanceOf(HTMLElement);
-    expect(screen.queryByLabelText('What')).toBeNull();
+    await expect.poll(() => toggle.getAttribute('aria-expanded')).toBe('true');
   });`,
       `  it('clears everything at once', async () => {
     mountFilterPanel();
@@ -224,7 +167,6 @@ export function activeFilters(at) {
     injects: '  private readonly market = inject(MarketStore);',
     inputs: [
       { name: 'active', type: 'readonly ActiveFilter[]', value: 'active()' },
-      { name: 'total', type: 'number', value: 'search.result()?.total ?? 0' },
     ],
     outputs: [
       { name: 'removed', type: 'string', call: 'remove($event)' },
@@ -242,8 +184,8 @@ export function activeFilters(at) {
   });
 
   protected remove(name: string): void {
-    const { [name]: _gone, ...filters } = this.search.query().filters;
-    void this.search.filter(filters);
+    const { filters } = this.search.query();
+    void this.search.filter(Object.fromEntries(Object.entries(filters).filter(([one]) => one !== name)));
   }`,
     before: `const NAMES: Readonly<Record<string, string>> = {
   type: 'What',
@@ -318,18 +260,6 @@ export interface ActiveFilter {
 </ds-chip-group>`,
         styles: `small { ${MUTED} }`,
       },
-      summary: {
-        doc: 'One line that says what somebody looks at, and how to see everything again.',
-        template: `<p>
-  <strong>{{ '{count} found' | text: { count: total() } }}</strong>
-  @for (filter of active(); track filter.name) {
-    <span>{{ filter.label | text }}: ${value}</span>
-  }
-  <button type="button" dsButton variant="ghost" size="small" (click)="cleared.emit()">{{ 'Show everything' | text }}</button>
-</p>`,
-        styles: `p { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 1) calc(var(--space) * 4); margin: 0; }
-span { ${MUTED} }`,
-      },
     },
     mount: {
       ...base.mount,
@@ -373,16 +303,6 @@ export function quickFilters(at) {
           {{ one.label | text }}
         }`;
   const small = `<small>{{ one.count | number }}</small>`;
-  const chips = (
-    scrolling,
-    inside,
-  ) => `<ds-chip-group${scrolling} [label]="'Narrow it down' | text">
-  @for (one of choices(); track one.name + one.value) {
-    <ds-chip selectable [selected]="one.isChosen" (selectedChange)="toggled.emit(one)">
-        ${inside}
-    </ds-chip>
-  }
-</ds-chip-group>`;
   return {
     ...base,
     doc: 'What most of the results are, and how many: one press narrows them down.',
@@ -445,44 +365,6 @@ export interface QuickFilter {
     return Array.isArray(chosen) ? (chosen as readonly string[]) : [];
   }`,
     designs: {
-      full: {
-        doc: 'Each with how many there are, in as many lines as it takes.',
-        template: chips(
-          '',
-          `${label}
-        ${small}`,
-        ),
-        styles: `small { ${MUTED} }`,
-      },
-      compact: {
-        doc: 'One line that goes on to the side.',
-        template: chips(' scrolling', label),
-      },
-      menu: {
-        doc: 'A button that says how many are chosen, and opens the rest.',
-        template: `<ds-popover [(open)]="isOpen" [label]="'Narrow it down' | text">
-  <button type="button" dsPopoverTrigger dsButton variant="secondary">
-    <ds-icon name="filter" /> {{ 'Narrow it down' | text }}
-    @if (chosen()) {
-      <ds-badge tone="primary" variant="solid">{{ chosen() }}</ds-badge>
-    }
-  </button>
-  <ul>
-    @for (one of choices(); track one.name + one.value) {
-      <li>
-        <ds-checkbox [checked]="one.isChosen" (checkedChange)="toggled.emit(one)">${label}</ds-checkbox>
-        ${small}
-      </li>
-    }
-  </ul>
-</ds-popover>`,
-        styles: `${PLAIN_LIST}
-ul { min-inline-size: 15rem; }
-li { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--space) * 4); min-block-size: 44px; }
-small { ${MUTED} }`,
-        members: `  protected readonly isOpen = signal(false);
-  protected readonly chosen = computed(() => this.choices().filter(({ isChosen }) => isChosen).length);`,
-      },
       list: {
         doc: 'Below each other, to tick.',
         template: `<ul>
@@ -516,13 +398,14 @@ button { display: grid; gap: var(--space); inline-size: 100%; min-block-size: 72
 strong { font: 700 1.25rem / 1 var(--font-heading); }`,
       },
     },
-    proof: { text: "'Gas'", designs: ['full', 'compact', 'list', 'tiles'] },
+    proof: { text: "'Gas'", designs: ['list', 'tiles'] },
     tests: [
       `  it('says how many there are of each', async () => {
-    mountQuickFilters();
+    mountQuickFilters({ design: 'list' });
 
-    expect(await screen.findByRole('button', { name: 'Gas 2' })).toBeInstanceOf(HTMLElement);
-    expect(screen.getByRole('button', { name: 'Heat pump 1' })).toBeInstanceOf(HTMLElement);
+    const rows = await screen.findAllByRole('listitem');
+    expect(rows[0].textContent).toMatch(/Gas\\s*2/);
+    expect(rows[1].textContent).toMatch(/Heat pump\\s*1/);
   });`,
       `  it('narrows down, and opens up again', async () => {
     mountQuickFilters({ design: 'tiles' });
@@ -607,18 +490,6 @@ ${slider}`,
         members: `${MARKET}
 ${RANGE}`,
       },
-      'simple range': {
-        doc: 'Two fields, for people who know the number.',
-        template: `<form (submit)="$event.preventDefault(); changed.emit({ from: +(from.value() || lowest()), to: +(to.value() || highest()) })">
-  <input #from dsInput type="number" inputmode="decimal" [attr.aria-label]="'Lowest price' | text" [placeholder]="lowest() | number" [value]="'' + (chosen().min ?? '')" />
-  <span aria-hidden="true">–</span>
-  <input #to dsInput type="number" inputmode="decimal" [attr.aria-label]="'Highest price' | text" [placeholder]="highest() | number" [value]="'' + (chosen().max ?? '')" />
-  <button type="submit" dsButton variant="secondary">{{ 'Show these' | text }}</button>
-</form>`,
-        styles: `form { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: calc(var(--space) * 2); }
-button { grid-column: 1 / -1; }
-@container (width >= 28rem) { form { grid-template-columns: 1fr auto 1fr auto; } button { grid-column: auto; } }`,
-      },
     },
     mount: {
       ...base.mount,
@@ -627,9 +498,11 @@ button { grid-column: 1 / -1; }
     proof: { by: 'LabelText', text: "'Highest price'" },
     tests: [
       `  it('shows only what somebody can spend', async () => {
-    mountPriceHistogram({ design: 'simple-range' });
+    mountPriceHistogram();
 
-    await userEvent.type(await screen.findByLabelText('Highest price'), '500{Enter}');
+    const most = await screen.findByLabelText('Highest price');
+    fireEvent.input(most, { target: { value: '500' } });
+    fireEvent.change(most);
 
     await expect.poll(() => TestBed.inject(Router).url).toBe('/?f.price=..500');
   });`,
