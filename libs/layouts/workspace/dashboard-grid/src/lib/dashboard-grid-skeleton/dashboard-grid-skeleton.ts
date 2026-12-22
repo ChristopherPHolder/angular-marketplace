@@ -1,24 +1,27 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-workspace-dashboard-grid-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="toolbar" shape="block" />
-        <ds-skeleton class="one" shape="block" />
-        <ds-skeleton class="two" shape="block" />
-        <ds-skeleton class="three" shape="block" />
-        <ds-skeleton class="detail" shape="block" />
-        <ds-skeleton class="chart" shape="block" />
-        <ds-skeleton class="list" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="
+        'toolbar toolbar toolbar toolbar' 96px
+        'one two three detail' 120px
+        'chart chart chart detail' 280px
+        'list list list detail' 1fr
+        / 1fr 1fr 1fr 320px
+      "
+      phone="
+        'toolbar toolbar' 96px
+        'one two' 100px
+        'chart chart' 220px
+        'list list' 1fr
+        / 1fr 1fr
+      "
+      [looks]="{ toolbar: 'flat', list: 'rows' }"
+    />
   `,
-  styleUrl: './dashboard-grid-skeleton.scss',
 })
 export class DashboardGridSkeleton {}

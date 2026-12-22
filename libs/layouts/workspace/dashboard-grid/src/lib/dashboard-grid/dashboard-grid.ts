@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { DEFAULTS, readOptions } from '../dashboard-grid-options';
+import { DASHBOARD_GRID_OPTIONS } from '../dashboard-grid-options';
 
 /**
  * The figures get the widest part of the window, with what happened lately in a
@@ -20,5 +20,7 @@ import { DEFAULTS, readOptions } from '../dashboard-grid-options';
 })
 export class DashboardGrid {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(DASHBOARD_GRID_OPTIONS.standard, {
+    transform: DASHBOARD_GRID_OPTIONS.read,
+  });
 }

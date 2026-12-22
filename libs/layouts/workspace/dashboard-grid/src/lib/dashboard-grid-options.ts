@@ -1,26 +1,7 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, oneOf, yesNo } from '@marketplace/core/layout/util';
 
-const DETAILS = ['beside', 'below'] as const;
-
-export interface DashboardGridOptions {
-  readonly detail: (typeof DETAILS)[number];
-  /** For markets where what is due matters more than the numbers. */
-  readonly detailFirst: boolean;
-}
-
-export const DEFAULTS: DashboardGridOptions = {
-  detail: 'beside',
-  detailFirst: false,
-};
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({
-  detail,
-  detailFirst,
-}: Options): DashboardGridOptions {
-  return {
-    detail: DETAILS.find((known) => known === detail) ?? DEFAULTS.detail,
-    detailFirst:
-      typeof detailFirst === 'boolean' ? detailFirst : DEFAULTS.detailFirst,
-  };
-}
+export const DASHBOARD_GRID_OPTIONS = defineOptions({
+  detail: oneOf(['beside', 'below'], 'Where the details go on large screens'),
+  // For markets where what is due matters more than the numbers.
+  detailFirst: yesNo(false, 'Put the details above the figures on phones'),
+});
