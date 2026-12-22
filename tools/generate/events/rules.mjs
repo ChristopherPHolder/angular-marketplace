@@ -1,6 +1,15 @@
 /** What is special about each of them, like ../entities/rules.mjs. */
 const MONEY = `import type { Money } from '@marketplace/toolkit/money';`;
 
+/** Written by hand in `code/`, and part of the model like the rest. */
+const codeOf = (entity, ...names) =>
+  Object.fromEntries(
+    names.map((name) => [
+      name,
+      new URL(`./code/${entity}/${name}.txt`, import.meta.url),
+    ]),
+  );
+
 export const EVENTS_RULES = {
   venue: {
     exports: ['venueProblem'],
@@ -27,7 +36,15 @@ export function venueProblem({ status, plan }: Pick<Venue, 'status' | 'plan'>): 
   },
 
   'venue-event': {
-    exports: ['activeHolds', 'cheapestPrice', 'isOnSale', 'placesLeft', 'venueEventProblem', 'zoneAt'],
+    files: codeOf('venue-event', 'places-taken.ts', 'places-taken.spec.ts'),
+    exports: [
+      'activeHolds',
+      'cheapestPrice',
+      'isOnSale',
+      'placesLeft',
+      'venueEventProblem',
+      'zoneAt',
+    ],
     types: ['PlaceHold', 'PriceZone'],
     imports: `${MONEY}\nimport { groupFinder } from '@marketplace/toolkit/hall-plan';`,
     code: `
@@ -132,15 +149,9 @@ export function seasonProblem({ status, eventIds, startsAt, endsAt, discount }: 
   },
 
   ticket: {
-    exports: ['isTicketTaken', 'resaleProblem'],
+    exports: ['resaleProblem'],
     imports: MONEY,
     code: `
-/** Whether nobody else can have this place. A hold counts until it ends. */
-export function isTicketTaken({ status, reservedUntil }: Pick<Ticket, 'status' | 'reservedUntil'>, now: Date): boolean {
-  if (status === 'cancelled') return false;
-  return status !== 'reserved' || (reservedUntil !== undefined && Date.parse(reservedUntil) > now.getTime());
-}
-
 /** Why somebody can't ask for this much. \`limit\` is a share of what the ticket cost, in percent. */
 export function resaleProblem({ price }: Pick<Ticket, 'price'>, asking: Money, limit: number): string | undefined {
   if (asking.currency !== price.currency) return 'Ask for it in the currency it was bought in';
@@ -149,15 +160,6 @@ export function resaleProblem({ price }: Pick<Ticket, 'price'>, asking: Money, l
   return asking.amount > most ? 'That is more than the organizer allows' : undefined;
 }`,
     tests: `
-  it('gives a place back once nobody paid in time', () => {
-    const hold = create({ status: 'reserved', reservedUntil: '2026-03-09T12:10:00Z' });
-
-    expect(isTicketTaken(hold, new Date('2026-03-09T12:09:00Z'))).toBe(true);
-    expect(isTicketTaken(hold, new Date('2026-03-09T12:10:00Z'))).toBe(false);
-    expect(isTicketTaken(create({ status: 'valid' }), new Date())).toBe(true);
-    expect(isTicketTaken(create({ status: 'cancelled' }), new Date())).toBe(false);
-  });
-
   it('keeps the price of a resale within the limit', () => {
     const ticket = create({ price: { amount: 40, currency: 'EUR' } });
 

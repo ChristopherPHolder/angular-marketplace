@@ -17,6 +17,7 @@ import {
 } from './kinds.mjs';
 import { camel, pascal } from '../names.mjs';
 import { RULES } from './rules.mjs';
+import { readFileSync } from 'node:fs';
 
 /** What only one entity knows, written by hand: `code/<entity>/*.ts.txt`. */
 const OWN = fileURLToPath(new URL('./code', import.meta.url));
@@ -42,6 +43,9 @@ export function modelFiles(entity) {
     [`lib/${entity.name}-rules.spec.ts`]: rulesSpec(entity),
     [`lib/read-${entity.name}.spec.ts`]: readSpec(entity),
   };
+  // What is too long for a string in `rules.mjs`.
+  for (const [name, url] of Object.entries(RULES[entity.name]?.files ?? {}))
+    files[`lib/${name}`] = readFileSync(url, 'utf8');
   if (!choices(entity).length && !nestedChoices(entity.fields).length && !entity.statuses)
     delete files[`lib/${entity.name}-options.ts`];
   const index = Object.keys(files)
