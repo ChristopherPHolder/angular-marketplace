@@ -48,6 +48,8 @@ export async function publishWorkflow(
     if (!isTableReady(checkTable(readTable(definition)))) refuseBroken();
   } else if (kind === 'approval') {
     if (!isChainReady(checkChain(readChain(definition)))) refuseBroken();
+  } else {
+    throw new Refusal('This can’t be published here');
   }
   const next: WorkflowVersion = {
     number: Math.max(version, ...versions.map(({ number }) => number)) + 1,
@@ -62,7 +64,8 @@ export async function publishWorkflow(
     versions: [...versions, next].slice(-MOST_VERSIONS),
     ...(kind === 'flow' && { trigger: triggerName(definition) }),
   };
-  const after = await world.items.change('workflow', workflow.id, changes);
+  const { id } = workflow;
+  const after = await world.items.change('workflow', id, changes, person);
   return after as KeptWorkflow;
 }
 
@@ -74,6 +77,27 @@ async function refuseBrokenFlow(
   const others = (await items.all('workflow')) as readonly KeptWorkflow[];
   const problems = checkFlow(flow, aroundFlow(others, id));
   if (!isFlowReady(problems)) refuseBroken();
+}
+
+/**
+ * From now on it works for this person: what it does, it does in their name.
+ * Nobody can put somebody else in charge, only themselves.
+ */
+export async function takeOver(
+  world: AutomationWorld,
+  { id, kind, definition, versions, version }: KeptWorkflow,
+  person: Colleague,
+): Promise<KeptWorkflow> {
+  if (kind === 'flow') {
+    const published = versions.find(({ number }) => number === version);
+    refuseMoreThanTheyMay(
+      readFlow(published?.definition ?? definition),
+      person,
+    );
+  }
+  const changes = { ownerId: person.id };
+  const after = await world.items.change('workflow', id, changes, person);
+  return after as KeptWorkflow;
 }
 
 /** Nobody gets a colleague's workflow to do what they may not do themselves. */

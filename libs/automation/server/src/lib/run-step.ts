@@ -112,8 +112,9 @@ async function perform(
     throw new Refusal('Whoever looks after this workflow may not do that');
   }
   const about = await items.about(run);
+  const by = { ...owner, name: `${workflow.name} (${owner.name})` };
   return inTurn(() =>
-    performAction({ name: uses, settings, about, owner, start }, world),
+    performAction({ name: uses, settings, about, owner, by, start }, world),
   );
 }
 

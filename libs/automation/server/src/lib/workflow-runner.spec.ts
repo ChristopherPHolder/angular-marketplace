@@ -1,5 +1,14 @@
-import type { FlowStep } from '@marketplace/automation/workflows/util';
 import type { WorkflowRun } from '@marketplace/entities/workflow-run/model';
+import {
+  aboveFiveHundred,
+  asksFirst,
+  chain,
+  handOut,
+  order,
+  step,
+  trigger,
+  workflow,
+} from './made-up-workflows';
 import { MadeUpWorld } from './made-up-world';
 import { MOST_IN_A_ROW, WorkflowRunner } from './workflow-runner';
 
@@ -354,107 +363,5 @@ function setUpRunner() {
     world,
     runner,
     runs: () => world.of('workflow-run') as unknown as readonly WorkflowRun[],
-  };
-}
-
-const order = (more: object = {}) => ({
-  number: 'A-1',
-  status: 'placed',
-  buyerId: 'ada',
-  total: { amount: 640 },
-  ...more,
-});
-
-function step(
-  id: string,
-  type: FlowStep['type'],
-  uses?: string,
-  settings: FlowStep['settings'] = {},
-): FlowStep {
-  return { id, type, uses, settings, x: 0, y: 0 };
-}
-const trigger = (topic: string) => step('s1', 'trigger', topic);
-const handOut = (id: string, title = 'Look at {number}') =>
-  step(id, 'action', 'task.start', {
-    title,
-    kind: 'other',
-    priority: 'low',
-    dueInDays: 1,
-  });
-
-/** Its steps one after the other, as long as `ports` doesn't say otherwise. */
-function workflow(
-  steps: readonly FlowStep[],
-  ports: Readonly<Record<string, string>> = {},
-) {
-  const links = steps.slice(1).map(({ id: to }, index) => {
-    const { id: from } = steps[index];
-    return { from, port: ports[from] ?? 'next', to };
-  });
-  const definition = { steps, links };
-  return {
-    name: 'A workflow',
-    kind: 'flow',
-    status: 'on',
-    ownerId: 'noor',
-    limitPerHour: 50,
-    runs: 0,
-    successRate: 0,
-    version: 1,
-    versions: [
-      {
-        number: 1,
-        note: '',
-        publishedById: 'noor',
-        publishedByName: 'Noor',
-        publishedAt: '',
-        definition,
-      },
-    ],
-    definition,
-  };
-}
-
-const aboveFiveHundred = () =>
-  workflow(
-    [
-      trigger('order.placed'),
-      step('s2', 'condition', undefined, {
-        match: 'all',
-        rules: [{ field: 'total', is: 'more', value: 500 }],
-      }),
-      handOut('s3'),
-    ],
-    { s2: 'yes' },
-  );
-
-const asksFirst = () =>
-  workflow(
-    [
-      trigger('order.placed'),
-      step('s2', 'approval', undefined, { chainId: 'workflow-1' }),
-      handOut('s3'),
-    ],
-    { s2: 'approved' },
-  );
-
-function chain() {
-  const levels = [
-    {
-      id: 'l1',
-      name: 'Desk',
-      people: ['noor', 'milo'],
-      need: 'all',
-      hours: 24,
-      silence: 'remind',
-    },
-  ];
-  const definition = { levels, standIns: {}, ownRequests: 'never' };
-  const { versions, ...rest } = workflow([]);
-  return {
-    ...rest,
-    kind: 'approval',
-    definition,
-    versions: [{ ...versions[0], definition }],
   };
 }

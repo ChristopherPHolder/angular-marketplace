@@ -101,7 +101,14 @@ function setUp() {
   world.people.set('noor', owner);
   const act = async (name: string, settings: object, about?: About) =>
     performAction(
-      { name, settings: { ...settings }, about, owner, start: async () => '' },
+      {
+        name,
+        settings: { ...settings },
+        about,
+        owner,
+        by: owner,
+        start: async () => '',
+      },
       world,
     );
   return { world, act };

@@ -1,1 +1,1 @@
-export * from './lib/workflow-runner';
+export * from './lib/automation-server';

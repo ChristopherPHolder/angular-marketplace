@@ -3193,6 +3193,7 @@
     {
       "name": "automation",
       "purpose": "Let routine work happen by itself",
+      "server": { "core": ["notifications"] },
       "core": [],
       "domains": [
         {
@@ -6166,7 +6167,7 @@
       "purpose": "What the server gives to an area that has routes of its own",
       "forAreas": true,
       "uses": ["http", "session"],
-      "core": ["api", "configuration"]
+      "core": ["api", "configuration", "notifications", "session"]
     },
     {
       "name": "texts",

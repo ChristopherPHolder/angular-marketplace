@@ -1,6 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { nextRuns, readSchedule } from '@marketplace/automation/schedules/util';
 import {
+  BY_HAND,
   BY_TIME,
   BY_WORKFLOW,
   FlowStep,
@@ -30,6 +31,7 @@ import { topicOf } from './topics';
 /** One starts another, which starts a third. More than that is most likely going round in circles. */
 export const MOST_IN_A_ROW = 3;
 const HOUR = 3_600_000;
+const TOO_OFTEN = 'It ran more often in an hour than it may';
 
 export interface StartOptions {
   /** A topic, `schedule`, `by-hand` or `workflow`. */
@@ -118,7 +120,7 @@ export class WorkflowRunner {
       depth >= MOST_IN_A_ROW
         ? 'Workflows started each other too often'
         : often > workflow.limitPerHour
-          ? 'It ran more often in an hour than it may'
+          ? TOO_OFTEN
           : undefined;
     const now = this.world.now().toISOString();
     const run = (await this.world.items.create('workflow-run', {
@@ -146,6 +148,25 @@ export class WorkflowRunner {
     }
     const first = triggerIn(flowOfRun(workflow, run));
     return this.turns.do(run.id, () => this.walk(run, workflow, first));
+  }
+
+  /** Because somebody wants it now. */
+  async startByHand(
+    workflow: KeptWorkflow,
+    personId: string,
+  ): Promise<KeptRun> {
+    const isByHand = triggerIn(flowOf(workflow))?.uses === BY_HAND;
+    if (workflow.kind !== 'flow' || workflow.status !== 'on' || !isByHand) {
+      throw new Refusal('This workflow can’t be started by hand');
+    }
+    const run = await this.start(workflow, {
+      startedBy: BY_HAND,
+      startedById: personId,
+    });
+    if (!run || run.status === 'stopped') {
+      throw new Refusal(run?.problem ?? TOO_OFTEN);
+    }
+    return run;
   }
 
   /** Says yes or no. Fails when this person wasn't asked. */
@@ -317,9 +338,7 @@ export class WorkflowRunner {
     const about = await this.items.about(by);
     const run = await this.start(other, { startedBy: BY_WORKFLOW, about });
     if (!run || run.status === 'stopped') {
-      throw new Refusal(
-        run?.problem ?? 'It ran more often in an hour than it may',
-      );
+      throw new Refusal(run?.problem ?? TOO_OFTEN);
     }
     return run.id;
   }

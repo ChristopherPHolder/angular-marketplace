@@ -11,6 +11,8 @@ export interface Colleague {
   readonly id: string;
   readonly name: string;
   readonly permissions?: readonly string[];
+  /** The shop they act for. */
+  readonly sellerId?: string;
 }
 
 /** Something was made or changed. */
@@ -28,8 +30,14 @@ export interface AutomationWorld {
       request?: { readonly filters?: Readonly<Record<string, string>> },
     ): Promise<readonly Thing[]>;
     find(kind: string, ids: readonly string[]): Promise<readonly Thing[]>;
-    create(kind: string, draft: object): Promise<Thing>;
-    change(kind: string, id: string, changes: object): Promise<Thing>;
+    /** By a colleague, or by nobody for what the runner itself keeps. */
+    create(kind: string, draft: object, by?: Colleague): Promise<Thing>;
+    change(
+      kind: string,
+      id: string,
+      changes: object,
+      by?: Colleague,
+    ): Promise<Thing>;
   };
   /** Also when they aren't here right now. Nothing, once they left. */
   person(id: string): Promise<Colleague | undefined>;
