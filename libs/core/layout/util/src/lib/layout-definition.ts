@@ -42,6 +42,19 @@ export interface LayoutSlot {
  */
 export type LayoutSlots = Readonly<Record<string, LayoutSlot | undefined>>;
 
+/** What the slots of each kind are called, in the order people read them. */
+export const SLOT_NAMES: Readonly<
+  Record<Exclude<LayoutKind, 'arrangement'>, readonly string[]>
+> = {
+  frame: ['header', 'navigation', 'main', 'aside', 'footer'],
+  landing: ['hero', 'main', 'extra', 'footer'],
+  results: ['summary', 'filters', 'main', 'map', 'footer'],
+  details: ['media', 'summary', 'main', 'side', 'related', 'actions'],
+  checkout: ['progress', 'main', 'summary', 'trust'],
+  workspace: ['toolbar', 'navigation', 'main', 'detail'],
+  personal: ['header', 'navigation', 'main', 'side'],
+};
+
 /**
  * Inputs of every arrangement:
  * `items = input.required<readonly LayoutItem[]>()` and `options`.

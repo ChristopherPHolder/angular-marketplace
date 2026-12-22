@@ -1,11 +1,12 @@
 import { Component, computed, contentChildren, inject } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { LayoutRegistry, LayoutSlots } from '@marketplace/core/layout/util';
+import {
+  LayoutRegistry,
+  LayoutSlots,
+  SLOT_NAMES,
+} from '@marketplace/core/layout/util';
 import { LayoutOutlet } from '../layout-outlet/layout-outlet';
 import { Slot } from '../slot/slot';
-
-/** What a frame can hold, in reading order. */
-const SLOTS = ['header', 'navigation', 'main', 'aside', 'footer'];
 
 /**
  * The market's frame around every page, one `coreSlot` for each of `header`,
@@ -49,6 +50,6 @@ export class FrameLayout {
     options: {},
   }));
   protected readonly contents = computed(() =>
-    SLOTS.flatMap((name) => this.slots()[name]?.content ?? []),
+    SLOT_NAMES.frame.flatMap((name) => this.slots()[name]?.content ?? []),
   );
 }
