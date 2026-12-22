@@ -1,5 +1,11 @@
 import { Service } from '@angular/core';
-import { LayoutKind, OptionsDeclaration } from '@marketplace/core/layout/util';
+import { Routes } from '@angular/router';
+import { PageLayoutResolver } from '@marketplace/core/layout/data-access';
+import {
+  LayoutKind,
+  OptionsDeclaration,
+  PageStart,
+} from '@marketplace/core/layout/util';
 import { WidgetSettings } from '@marketplace/core/widgets/util';
 import {
   Blocks,
@@ -17,6 +23,19 @@ export class AppBuildingBlocks extends BuildingBlocks {
 
   async all(): Promise<Blocks> {
     return (await import('../registry/studio/blocks')).blocks;
+  }
+
+  /** It stands on the route of the page, which only its own area knows. */
+  async pageStart(page: string): Promise<PageStart | undefined> {
+    const [areaName, domainName] = page.split('/');
+    const { areas } = await import('../registry/areas');
+    const domains = await areas.find(({ path }) => path === areaName)?.load();
+    const domain = domains?.find(({ path }) => path === domainName);
+    const routes = (await domain?.loadChildren?.()) as Routes | undefined;
+    return routes
+      ?.flatMap((route) => [route, ...(route.children ?? [])])
+      .map(({ resolve }) => resolve?.['page'] as PageLayoutResolver | undefined)
+      .find((layout) => layout?.page === page)?.startWith;
   }
 
   async layoutOptions(

@@ -2,6 +2,7 @@ import { Service } from '@angular/core';
 import {
   LayoutKind,
   OptionsDeclaration,
+  PageStart,
   defineOptions,
   wholeNumber,
 } from '@marketplace/core/layout/util';
@@ -116,6 +117,7 @@ export class BuildingBlocksFake extends BuildingBlocks {
     { value: 'es', label: 'Español' },
   ];
   private blocks = BLOCKS;
+  private readonly starts = new Map<string, PageStart>();
   private readonly settings = new Map<string, WidgetSettings>();
 
   setBlocks(changes: Partial<Blocks>): void {
@@ -126,8 +128,16 @@ export class BuildingBlocksFake extends BuildingBlocks {
     this.settings.set(widget, settings);
   }
 
+  setPageStart(page: string, start: PageStart): void {
+    this.starts.set(page, start);
+  }
+
   all(): Promise<Blocks> {
     return Promise.resolve(this.blocks);
+  }
+
+  pageStart(page: string): Promise<PageStart | undefined> {
+    return Promise.resolve(this.starts.get(page));
   }
 
   layoutOptions(

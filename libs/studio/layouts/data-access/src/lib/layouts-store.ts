@@ -46,7 +46,10 @@ export class LayoutsStore {
 
   readonly error = computed(() => this.draft.error() ?? this.all.error());
   readonly isLoaded = computed(
-    () => this.all.hasValue() && Boolean(this.draft.configuration()),
+    () =>
+      this.all.hasValue() &&
+      Boolean(this.draft.configuration()) &&
+      !this.start.isLoading(),
   );
 
   /** Those that buyers and sellers see. */
@@ -68,11 +71,29 @@ export class LayoutsStore {
         };
       });
   });
-  /** The one somebody works on. The preview beside it shows the same one. */
-  readonly page = computed(() => {
+  private readonly openPage = computed(() => {
     const pages = this.pages();
     const name = this.opened();
     return pages.find(({ block }) => block.name === name) ?? pages[0];
+  });
+  private readonly start = resource({
+    params: () => this.openPage()?.block.name,
+    loader: ({ params }) => this.blocks.pageStart(params),
+  });
+  /**
+   * The one somebody works on. The preview beside it shows the same one. One that
+   * nobody arranged is there as it starts, so people change what they see.
+   */
+  readonly page = computed((): ArrangedPage | undefined => {
+    const page = this.openPage();
+    const start = this.start.hasValue() ? this.start.value() : undefined;
+    if (!page || page.configuration || !start) return page;
+    return {
+      ...page,
+      configuration: start,
+      template: findTemplate(this.layouts(), start),
+      widgets: countWidgets(start.slots),
+    };
   });
   readonly configuration = computed(
     () => this.page()?.configuration ?? NOTHING_YET,
