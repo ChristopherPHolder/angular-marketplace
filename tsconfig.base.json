@@ -2698,6 +2698,24 @@
       "@marketplace/services/finance/util": [
         "./libs/services/finance/util/src/index.ts"
       ],
+      "@marketplace/services/inspections/util": [
+        "./libs/services/inspections/util/src/index.ts"
+      ],
+      "@marketplace/services/insurance/util": [
+        "./libs/services/insurance/util/src/index.ts"
+      ],
+      "@marketplace/services/paperwork/util": [
+        "./libs/services/paperwork/util/src/index.ts"
+      ],
+      "@marketplace/services/rentals/util": [
+        "./libs/services/rentals/util/src/index.ts"
+      ],
+      "@marketplace/services/transport/util": [
+        "./libs/services/transport/util/src/index.ts"
+      ],
+      "@marketplace/services/valuation/util": [
+        "./libs/services/valuation/util/src/index.ts"
+      ],
       "@marketplace/sources/commerce-platform/category": [
         "./libs/sources/commerce-platform/category/src/index.ts"
       ],
