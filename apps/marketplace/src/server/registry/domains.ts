@@ -2527,8 +2527,14 @@ export const domains: readonly Domain[] = [
     view: 'studio.catalog.view',
     manage: 'studio.catalog.manage',
     isAlwaysOn: true,
-    uses: ['studio/markets'],
-    pages: ['listing-types', 'listing-type', 'attributes', 'categories'],
+    uses: ['studio/markets', 'studio/layouts'],
+    pages: [
+      'listing-types',
+      'listing-type',
+      'listing-page',
+      'attributes',
+      'categories',
+    ],
   },
   {
     module: 'studio/navigation',

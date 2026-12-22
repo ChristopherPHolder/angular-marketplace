@@ -1414,6 +1414,14 @@ export const blocks: Blocks = {
       isForStaff: true,
     },
     {
+      name: 'studio/catalog/listing-page',
+      label: 'Listing page',
+      module: 'studio/catalog',
+      path: 'studio/catalog/listing-page',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
       name: 'studio/catalog/attributes',
       label: 'Attributes',
       module: 'studio/catalog',
@@ -2760,6 +2768,13 @@ export const blocks: Blocks = {
     {
       name: 'studio/catalog/kind-preview',
       label: 'Kind preview',
+      module: 'studio/catalog',
+      designs: [],
+      isForStaff: true,
+    },
+    {
+      name: 'studio/catalog/listing-page-preview',
+      label: 'Listing page preview',
       module: 'studio/catalog',
       designs: [],
       isForStaff: true,

@@ -551,6 +551,9 @@
       "@marketplace/design-system/divider": [
         "./libs/design-system/divider/src/index.ts"
       ],
+      "@marketplace/design-system/drag-drop": [
+        "./libs/design-system/drag-drop/src/index.ts"
+      ],
       "@marketplace/design-system/drag-list": [
         "./libs/design-system/drag-list/src/index.ts"
       ],
@@ -3301,6 +3304,9 @@
       "@marketplace/studio/catalog/feature-categories": [
         "./libs/studio/catalog/feature-categories/src/index.ts"
       ],
+      "@marketplace/studio/catalog/feature-listing-page": [
+        "./libs/studio/catalog/feature-listing-page/src/index.ts"
+      ],
       "@marketplace/studio/catalog/feature-listing-type": [
         "./libs/studio/catalog/feature-listing-type/src/index.ts"
       ],
@@ -3318,6 +3324,9 @@
       ],
       "@marketplace/studio/catalog/widget-kind-preview": [
         "./libs/studio/catalog/widget-kind-preview/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/widget-listing-page-preview": [
+        "./libs/studio/catalog/widget-listing-page-preview/src/index.ts"
       ],
       "@marketplace/studio/interactions/data-access": [
         "./libs/studio/interactions/data-access/src/index.ts"

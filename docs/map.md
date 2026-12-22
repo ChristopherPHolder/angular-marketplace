@@ -61,7 +61,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`documents`](#documents)                                   | Running the company  |      10 |      24 |       3 |        67 |        212 |
 | [`live`](#live)                                             | For everyone         |      10 |      18 |       5 |        63 |        169 |
 | [`venues`](#venues)                                         | Running the company  |      14 |      32 |       4 |        92 |        285 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      48 |      17 |       149 |        446 |
+| [`studio`](#studio)                                         | Running a market     |      21 |      49 |      18 |       151 |        454 |
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        63 |        100 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        90 |        264 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        40 |        103 |
@@ -71,18 +71,18 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
-| Design system                                               |                      |         |         |         |        87 |        261 |
+| Design system                                               |                      |         |         |         |        88 |        264 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |         5 |            |
-| **Total**                                                   |                      | **474** | **593** | **436** | **3,030** |  **6,939** |
+| **Total**                                                   |                      | **474** | **594** | **437** | **3,033** |  **6,950** |
 
-These libraries import each other 33,799 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 33,894 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       593 | A page, opened by a route                                  |
-| `widget`      |       436 | A self-contained piece that a layout can place on any page |
-| `ui`          |       589 | Presentational components                                  |
+| `feature`     |       594 | A page, opened by a route                                  |
+| `widget`      |       437 | A self-contained piece that a layout can place on any page |
+| `ui`          |       590 | Presentational components                                  |
 | `data-access` |       409 | State and API calls                                        |
 | `testing`     |       402 | Fakes and sample data for the tests of other libraries     |
 | `shell`       |       301 | A domain's routes                                          |
@@ -1140,8 +1140,8 @@ flowchart LR
   studio_widget-library --- studio_widget-library_pages["widgets<br/>widget options"]:::pages
   studio_widget-library_pages --- studio_widget-library_widgets["widget picker"]:::widgets
   studio --- studio_catalog["<b>catalog</b>"]
-  studio_catalog --- studio_catalog_pages["listing types<br/>listing type<br/>attributes<br/>categories"]:::pages
-  studio_catalog_pages --- studio_catalog_widgets["kind preview<br/>catalog gaps"]:::widgets
+  studio_catalog --- studio_catalog_pages["listing types<br/>listing type<br/>listing page<br/>attributes<br/>categories"]:::pages
+  studio_catalog_pages --- studio_catalog_widgets["kind preview<br/>listing page preview<br/>catalog gaps"]:::widgets
   studio --- studio_navigation["<b>navigation</b>"]
   studio_navigation --- studio_navigation_pages["menus<br/>menu editor"]:::pages
   studio --- studio_texts["<b>texts</b>"]
