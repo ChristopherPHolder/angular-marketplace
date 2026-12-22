@@ -1,4 +1,5 @@
 import { Service, computed, inject, resource } from '@angular/core';
+import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { toWords } from '@marketplace/core/layout/util';
 import {
   BuildingBlocks,
@@ -10,12 +11,16 @@ import { ChangeLine } from './change-line';
 import { compare } from './compare';
 import { SECTION_OWNERS, SectionOwner } from './section-owners';
 
-/** A part of the market that is about to change. */
-export interface SectionChange extends SectionOwner {
+/** What is different in one part of the market. */
+export interface SectionDifference extends SectionOwner {
   readonly section: SectionName;
+  readonly lines: readonly ChangeLine[];
+}
+
+/** A part of the market that is about to change. */
+export interface SectionChange extends SectionDifference {
   /** Changed in this window only. It has to be saved before it can be published. */
   readonly isUnsaved: boolean;
-  readonly lines: readonly ChangeLine[];
   /** Why it can't be published yet. */
   readonly problems: readonly string[];
 }
@@ -29,26 +34,26 @@ export class PublishingStore {
     loader: () => this.buildingBlocks.all(),
   });
 
-  private readonly labels = computed(() => {
+  private readonly labelOf = computed(() => {
     if (!this.blocks.hasValue()) return undefined;
     const { modules, pages, widgets, interactions, topics } =
       this.blocks.value();
-    return new Map(
+    const labels = new Map(
       [...modules, ...pages, ...widgets, ...interactions, ...topics].map(
         ({ name, label }) => [name, label],
       ),
     );
+    // Names that are gone have no label any more.
+    return (name: string) =>
+      labels.get(name) ?? toWords(name.split('/').at(-1) ?? name);
   });
 
   /** Missing while it loads. */
   readonly changes = computed((): readonly SectionChange[] | undefined => {
     const before = this.draft.published();
     const after = this.draft.configuration();
-    const labels = this.labels();
-    if (!before || !after || !labels) return undefined;
-    // Names that are gone have no label any more.
-    const labelOf = (name: string) =>
-      labels.get(name) ?? toWords(name.split('/').at(-1) ?? name);
+    const labelOf = this.labelOf();
+    if (!before || !after || !labelOf) return undefined;
     const sections = Object.keys(this.draft.changes()) as SectionName[];
     return sections.map((section) => ({
       ...SECTION_OWNERS[section],
@@ -59,6 +64,26 @@ export class PublishingStore {
     }));
   });
   readonly error = computed(() => this.draft.error() ?? this.blocks.error());
+
+  /** What people would notice between two versions, by the part of the market. */
+  difference(
+    before: MarketConfiguration,
+    after: MarketConfiguration,
+  ): readonly SectionDifference[] {
+    const labelOf = this.labelOf();
+    if (!labelOf) return [];
+    const sections = Object.keys(SECTION_OWNERS) as SectionName[];
+    return sections
+      .filter(
+        (section) =>
+          JSON.stringify(before[section]) !== JSON.stringify(after[section]),
+      )
+      .map((section) => ({
+        ...SECTION_OWNERS[section],
+        section,
+        lines: compare(section, before, after, labelOf),
+      }));
+  }
 
   /** Back to what people see now, whether it was saved or not. */
   async discard(section: SectionName): Promise<void> {
