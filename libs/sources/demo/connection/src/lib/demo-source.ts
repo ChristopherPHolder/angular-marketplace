@@ -25,6 +25,8 @@ export interface DemoRules<T extends Raw, Draft, Raw extends Kept> {
   readonly touch?: (item: T) => T;
   /** Throws an `ApiError` when this can't be made. */
   readonly check?: (draft: Draft) => void;
+  /** Why it can't be like this, in words for people. Asked for a new one and after every change. */
+  readonly problem?: (after: T, before?: T) => string | undefined;
   readonly canBecome?: (item: T, status: NonNullable<T['status']>) => boolean;
   /** For what happens somewhere else because of it. */
   readonly made?: (item: T) => void;
@@ -40,6 +42,7 @@ export function demoSource<T extends Raw, Draft, Raw extends Kept>({
   canBecome = () => true,
   touch = (item) => item,
   check,
+  problem = () => undefined,
   made,
 }: DemoRules<T, Draft, Raw>): DataSource<T, Draft> {
   const get = (id: string): T => {
@@ -47,13 +50,18 @@ export function demoSource<T extends Raw, Draft, Raw extends Kept>({
     if (!item) throw new ApiError(404, `There is no ${label} ${id}`);
     return item;
   };
+  const allowed = (after: T, before?: T): T => {
+    const reason = problem(after, before);
+    if (reason) throw new ApiError(409, reason);
+    return after;
+  };
   return {
     list: async (request) => select(table.all(), request),
     find: async (ids) =>
       ids.map((id) => table.get(id)).filter((item) => item !== undefined),
     async create(draft) {
       check?.(draft);
-      const item = table.put(settle(begin(draft, table.nextId())));
+      const item = table.put(allowed(settle(begin(draft, table.nextId()))));
       made?.(item);
       return item;
     },
@@ -69,7 +77,7 @@ export function demoSource<T extends Raw, Draft, Raw extends Kept>({
           `This ${label} is ${before.status} and can't become ${after.status}`,
         );
       }
-      return table.put(settle(touch(after)));
+      return table.put(allowed(settle(touch(after)), before));
     },
     async remove(id) {
       table.delete(get(id).id);
