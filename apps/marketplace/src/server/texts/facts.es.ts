@@ -48,6 +48,7 @@ export const facts: Readonly<Record<string, string>> = {
   '{name} {own}, on a scale from {best} to {worst}':
     '{name} {own}, en una escala de {best} a {worst}',
   'No {thing}': 'Sin {thing}',
+  'These are 3D models': 'Son modelos 3D',
   // Days and times
   'These are opening hours': 'Son horarios de apertura',
   Mon: 'lun',

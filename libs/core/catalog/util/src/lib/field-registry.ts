@@ -16,7 +16,7 @@ export type FieldSurface =
  * `form-input` and `settings` also have an output `valueChange`.
  */
 export interface FieldDefinition {
-  /** The name of its library in `fields/`, such as `opening-hours`. */
+  /** The name of its library in `fields/`, such as `multiple-choice`. */
   readonly type: string;
   readonly load: Readonly<Record<FieldSurface, () => Promise<Type<unknown>>>>;
 }

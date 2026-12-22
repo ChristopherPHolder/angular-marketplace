@@ -24,6 +24,11 @@ describe('fields/file', () => {
       'Manual.pdfPDF 2.4 MB',
     ],
     ['https://example.com/files/size%20chart.xlsx?v=2', 'size chart.xlsxXLSX'],
+    [
+      { name: 'hook.stl', url: '/files/1', size: 2400000 },
+      'hook.stlSTL 2.4 MBFor 3D printers',
+    ],
+    ['/models/chair.GLB?v=2', 'chair.GLBGLB For websites and phones'],
   ])('writes %j as %j', async (value, text) => {
     const { read } = show(FileDisplay, value);
 
@@ -119,6 +124,33 @@ describe('fields/file', () => {
     expect(changed).toHaveBeenLastCalledWith(undefined);
   });
 
+  it('takes models and nothing else', async () => {
+    const changed = edit(FileFormInput, undefined, {
+      settings: { models: true },
+    });
+    const field = await screen.findByLabelText(
+      'Choose a 3D model or drop it here',
+    );
+
+    fireEvent.drop(field, {
+      dataTransfer: { files: [new File(['x'], 'photo.jpg')] },
+    });
+    await screen.findByRole('alert');
+    expect(changed).not.toHaveBeenCalled();
+
+    const hook = new File(['12345'], 'hook.stl');
+    await userEvent.upload(field, hook);
+    expect(changed).toHaveBeenLastCalledWith({
+      name: 'hook.stl',
+      url: '',
+      size: 5,
+      type: 'application/octet-stream',
+      file: hook,
+    });
+    await screen.findByText('For 3D printers');
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
   it('says when a kind of file does not work', async () => {
     const changed = edit(FileFormInput);
 
@@ -131,18 +163,14 @@ describe('fields/file', () => {
     expect(changed).not.toHaveBeenCalled();
   });
 
-  it('sets up how the attribute is used', async () => {
+  it('lets the market ask for 3D models', async () => {
     const changed = edit(FileSettings);
 
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
+    await userEvent.click(await screen.findByLabelText('These are 3D models'));
 
     expect(changed).toHaveBeenLastCalledWith({
       ...attribute,
-      filter: 'yes-no',
-      onCard: true,
+      ...{ settings: { models: true } },
     });
   });
 

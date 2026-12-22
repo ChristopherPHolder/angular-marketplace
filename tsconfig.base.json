@@ -1341,9 +1341,6 @@
       "@marketplace/fields/measurement": [
         "./libs/fields/measurement/src/index.ts"
       ],
-      "@marketplace/fields/model-file": [
-        "./libs/fields/model-file/src/index.ts"
-      ],
       "@marketplace/fields/multiple-choice": [
         "./libs/fields/multiple-choice/src/index.ts"
       ],

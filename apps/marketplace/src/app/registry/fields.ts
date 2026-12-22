@@ -703,37 +703,6 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'model-file',
-    load: {
-      display: () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/model-file').then((m) => m.ModelFileFilter),
-      'form-input': () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileSettings,
-        ),
-    },
-  },
-  {
     type: 'person',
     load: {
       display: () =>

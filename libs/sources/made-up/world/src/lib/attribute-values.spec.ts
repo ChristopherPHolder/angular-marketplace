@@ -116,7 +116,11 @@ const SHAPES: readonly (readonly [
     { url: '/demo/tour.mp4', title: 'Something', poster: '/demo/plan.svg' },
   ],
   ['audio', {}, { url: '/demo/sample.wav', title: 'Something' }],
-  ['model-file', {}, { name: 'bracket.stl', url: '/demo/bracket.stl' }],
+  [
+    'file',
+    { settings: { models: true } },
+    { name: 'bracket.stl', url: '/demo/bracket.stl' },
+  ],
   [
     'certificate',
     {},

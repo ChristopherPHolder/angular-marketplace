@@ -5,11 +5,12 @@ import { Link } from '@marketplace/design-system/link';
 import { FileValue, readFile } from '../file';
 import { FileFormatPipe } from '../file-format-pipe';
 import { FileSizePipe } from '../file-size-pipe';
+import { ModelUsePipe } from '../model-use-pipe';
 
 /** File on the page of a listing. */
 @Component({
   selector: 'field-file-display',
-  imports: [FileFormatPipe, FileSizePipe, Icon, Link],
+  imports: [FileFormatPipe, FileSizePipe, Icon, Link, ModelUsePipe],
   template: `
     @if (value(); as file) {
       @if (file.url) {
@@ -26,6 +27,9 @@ import { FileSizePipe } from '../file-size-pipe';
       <span class="about"
         >{{ file | fileFormat }} {{ file.size | fileSize }}</span
       >
+      @if (file | modelUse; as use) {
+        <div class="about use">{{ use }}</div>
+      }
     }
   `,
   styles: `
@@ -36,6 +40,9 @@ import { FileSizePipe } from '../file-size-pipe';
       margin-inline-start: calc(var(--space) * 2);
       color: var(--color-text-muted);
       font-size: 0.875em;
+    }
+    .use {
+      margin-inline-start: 0;
     }
   `,
 })

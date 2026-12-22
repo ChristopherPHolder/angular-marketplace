@@ -230,18 +230,20 @@ const MAKERS: Readonly<Record<string, Maker>> = {
     width: 960,
     height: 720,
   }),
-  file: (_, { label }) => ({
-    name: `${label}.pdf`,
-    url: '/demo/manual.pdf',
-    type: 'application/pdf',
-  }),
+  file: (_, { label, settings }) =>
+    settings?.['models']
+      ? { name: 'bracket.stl', url: '/demo/bracket.stl' }
+      : {
+          name: `${label}.pdf`,
+          url: '/demo/manual.pdf',
+          type: 'application/pdf',
+        },
   video: (_, { label }) => ({
     url: '/demo/tour.mp4',
     title: label,
     poster: '/demo/plan.svg',
   }),
   audio: (_, { label }) => ({ url: '/demo/sample.wav', title: label }),
-  'model-file': () => ({ name: 'bracket.stl', url: '/demo/bracket.stl' }),
   certificate: (chance, attribute, { today, language }) =>
     chance
       .some(optionsOf(attribute, WORDS[language].certificates), 1)
