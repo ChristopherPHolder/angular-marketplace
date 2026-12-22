@@ -1,0 +1,51 @@
+<core-page-layout page="studio/themes/theme-editor">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Theme editor"
+      intro="Change a color, and see it on a real page."
+    />
+    @if (store.isLoaded()) {
+      @if (!canManage()) {
+        <ds-alert>{{
+          'You can look around here. Changing it takes another permission.'
+            | text
+        }}</ds-alert>
+      }
+      <p>
+        <a coreMarketLink="studio/themes/theme-gallery">{{
+          'Start from a finished theme' | text
+        }}</a>
+      </p>
+      <fieldset [disabled]="!canManage()">
+        <studio-theme-colors
+          [theme]="store.theme()"
+          [locked]="!canManage()"
+          (changed)="store.set($event.name, $event.value)"
+        />
+        <studio-contrast-list [problems]="store.problems()" />
+        <studio-theme-shape
+          [theme]="store.theme()"
+          [locked]="!canManage()"
+          (changed)="store.set($event.name, $event.value)"
+        />
+      </fieldset>
+      @if (canManage()) {
+        <studio-save-bar
+          [unsaved]="store.isEdited()"
+          [waiting]="store.isWaiting()"
+          [busy]="saving.isBusy()"
+          [problem]="saving.problem()"
+          (saved)="save()"
+          (undone)="store.undo()"
+        />
+      }
+    } @else if (store.error()) {
+      <core-error-message
+        message="We couldn’t load the theme"
+        (retry)="store.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="420px" />
+    }
+  </ng-template>
+</core-page-layout>
