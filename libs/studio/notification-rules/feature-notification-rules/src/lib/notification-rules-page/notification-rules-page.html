@@ -1,0 +1,24 @@
+<core-page-layout page="studio/notification-rules/notification-rules"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Notifications"
+      intro="What people see when something happens while they are here. All of it is in their inbox as well, unless you say nothing." /><studio-draft-editor
+      [editing]="editing"
+      [ready]="all.hasValue()"
+      ><ng-template>
+        @for (group of groups(); track group.name) {
+          <section>
+            <h2>{{ group.label | text }}</h2>
+            @for (topic of group.topics; track topic.name) {
+              <studio-choice-row
+                [label]="topic.label"
+                [choices]="places"
+                [value]="topic.show"
+                [isChanged]="topic.isChanged"
+                [locked]="!editing.canManage()"
+                (chosen)="choose(topic.name, $event)"
+              />
+            }
+          </section>
+        }</ng-template></studio-draft-editor></ng-template
+></core-page-layout>
