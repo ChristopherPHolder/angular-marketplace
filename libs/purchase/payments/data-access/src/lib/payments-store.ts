@@ -9,26 +9,19 @@ import {
 } from '@angular/core';
 import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
+import { ListingLoader } from '@marketplace/entities/listing/data-access';
+import { Listing } from '@marketplace/entities/listing/model';
 import {
   PaymentLoader,
   PaymentRepository,
 } from '@marketplace/entities/payment/data-access';
 import { Payment, PaymentDraft } from '@marketplace/entities/payment/model';
 
-/** What became of a form somebody sent. */
-export interface SentForm {
-  readonly id: string;
-  readonly kind: string;
-  readonly about?: string;
-  readonly answers: Readonly<Record<string, unknown>>;
-  readonly status: string;
-  readonly sentAt: string;
-}
-
 /** How somebody pays. */
 @Service()
 export class PaymentsStore {
   private readonly paymentsLoader = inject(PaymentLoader);
+  private readonly listingsLoader = inject(ListingLoader);
   private readonly repository = inject(PaymentRepository);
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
@@ -79,27 +72,14 @@ export class PaymentsStore {
     this.version.update((version) => version + 1);
   }
 
-  /**
-   * Sends what somebody filled in.
-   *
-   * @param what the form, such as `payment-form`
-   * @param about the id of what it is about, if anything
-   */
-  async send(
-    what: string,
-    answers: Readonly<Record<string, unknown>>,
-    about?: string,
-  ): Promise<SentForm> {
-    const sent = await this.api.post<SentForm>(
-      `markets/${this.market.configuration().market}/requests`,
-      {
-        kind: `purchase/payments/${what}`,
-        about,
-        answers,
-      },
-    );
-    this.refresh();
-    return sent;
+  listings(
+    request: () => ListRequest | undefined = () => ({}),
+  ): ResourceRef<Page<Listing> | undefined> {
+    return this.listingsLoader.list(request);
+  }
+
+  listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
+    return this.listingsLoader.one(id);
   }
 
   /** What was kept for a page. An empty object when nobody changed anything. */
