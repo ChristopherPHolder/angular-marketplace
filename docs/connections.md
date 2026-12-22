@@ -143,7 +143,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `market`             | studio, analytics, operations, platform                                                                                                                                                                |
 | `category`           | discovery, search, selling, insights, blocks, studio, analytics                                                                                                                                        |
 | `seller`             | discovery, listing, selling, blocks, analytics, operations                                                                                                                                             |
-| `listing`            | discovery, search, listing, purchase, selling, insights, advertising, services, blocks, product, stores, business, repairs, saleroom, marketing, developers, live, studio, operations                  |
+| `listing`            | discovery, search, listing, purchase, orders, selling, insights, advertising, services, blocks, product, stores, business, repairs, saleroom, marketing, developers, live, studio, operations          |
 | `collection`         | discovery, selling, blocks, business                                                                                                                                                                   |
 | `guide`              | discovery, communication, community, blocks                                                                                                                                                            |
 | `review`             | listing, selling, blocks                                                                                                                                                                               |
@@ -214,11 +214,11 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 3,994 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 3,996 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,906 |
+| `core/api/data-access`                  |          1,907 |
 | `core/session/data-access`              |          1,782 |
 | `entities/listing/ui`                   |            927 |
 | `core/reporting/ui`                     |            101 |

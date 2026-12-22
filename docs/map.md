@@ -41,7 +41,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        170 |
 | [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        194 |
 | [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        90 |        225 |
-| [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        76 |        197 |
+| [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        77 |        197 |
 | [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        287 |
 | [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        91 |        219 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |        120 |
@@ -79,15 +79,15 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        40 |        103 |
 | [Entities](connections.md#entities)                         |                      |      77 |         |         |       383 |        306 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       138 |            |
-| [Core](core.md)                                             |                      |      36 |         |         |       117 |        110 |
+| [Core](core.md)                                             |                      |      36 |         |         |       118 |        110 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        83 |        249 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **615** | **870** | **534** | **3,994** |  **9,562** |
+| **Total**                                                   |                      | **615** | **870** | **534** | **3,996** |  **9,562** |
 
-These libraries import each other 44,592 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 44,683 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
@@ -95,9 +95,9 @@ These libraries import each other 44,592 times, before counting the design syste
 | `widget`      |       534 | A self-contained piece that a layout can place on any page |
 | `ui`          |       726 | Presentational components                                  |
 | `data-access` |       550 | State and API calls                                        |
-| `testing`     |       541 | Fakes and sample data for the tests of other libraries     |
+| `testing`     |       542 | Fakes and sample data for the tests of other libraries     |
 | `shell`       |       420 | A domain's routes                                          |
-| `util`        |       133 | Types and plain functions                                  |
+| `util`        |       134 | Types and plain functions                                  |
 | `source`      |       138 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        82 | What the app needs from a source, as an interface          |
 

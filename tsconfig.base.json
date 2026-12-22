@@ -283,6 +283,9 @@
       "@marketplace/core/media/data-access": [
         "./libs/core/media/data-access/src/index.ts"
       ],
+      "@marketplace/core/media/testing": [
+        "./libs/core/media/testing/src/index.ts"
+      ],
       "@marketplace/core/media/ui": ["./libs/core/media/ui/src/index.ts"],
       "@marketplace/core/media/util": ["./libs/core/media/util/src/index.ts"],
       "@marketplace/core/modules/data-access": [
@@ -2209,6 +2212,33 @@
       ],
       "@marketplace/listing/viewings/widget-viewing-slots": [
         "./libs/listing/viewings/widget-viewing-slots/src/index.ts"
+      ],
+      "@marketplace/orders/history/data-access": [
+        "./libs/orders/history/data-access/src/index.ts"
+      ],
+      "@marketplace/orders/history/feature-buy-again": [
+        "./libs/orders/history/feature-buy-again/src/index.ts"
+      ],
+      "@marketplace/orders/history/feature-order": [
+        "./libs/orders/history/feature-order/src/index.ts"
+      ],
+      "@marketplace/orders/history/feature-orders": [
+        "./libs/orders/history/feature-orders/src/index.ts"
+      ],
+      "@marketplace/orders/history/feature-shell": [
+        "./libs/orders/history/feature-shell/src/index.ts"
+      ],
+      "@marketplace/orders/history/testing": [
+        "./libs/orders/history/testing/src/index.ts"
+      ],
+      "@marketplace/orders/history/ui": [
+        "./libs/orders/history/ui/src/index.ts"
+      ],
+      "@marketplace/orders/history/util": [
+        "./libs/orders/history/util/src/index.ts"
+      ],
+      "@marketplace/orders/history/widget-latest-order": [
+        "./libs/orders/history/widget-latest-order/src/index.ts"
       ],
       "@marketplace/purchase/auctions/data-access": [
         "./libs/purchase/auctions/data-access/src/index.ts"

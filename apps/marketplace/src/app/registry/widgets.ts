@@ -103,6 +103,9 @@ export const widgets: readonly WidgetDefinition[] = [
     },
     () => import('./widgets/purchase').then((m) => m.loads),
   ),
+  ...widgetsOf('orders', { history: ['latest-order'] }, () =>
+    import('./widgets/orders').then((m) => m.loads),
+  ),
   ...widgetsOf(
     'insights',
     {
