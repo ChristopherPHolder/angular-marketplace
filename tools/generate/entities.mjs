@@ -1287,6 +1287,8 @@ const DESCRIPTIONS = {
           'For regulars',
         ],
       }),
+      // Without one, the market itself gives it.
+      reference('sellerId', 'Seller', 'seller', { ...optional }),
       text('code', 'Code', {
         ...optional,
         examples: ['WELCOME10', 'SPRING', 'FREESHIP'],
