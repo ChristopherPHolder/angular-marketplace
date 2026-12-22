@@ -2,6 +2,9 @@ import { Service, inject } from '@angular/core';
 import { ApiClient, ApiError } from '@marketplace/core/api/util';
 import {
   Credentials,
+  NewAccount,
+  SentCode,
+  SignInStep,
   toAuthenticationError,
 } from '@marketplace/core/authentication/util';
 import { SessionLoader } from '@marketplace/core/session/data-access';
@@ -12,6 +15,9 @@ interface Confirmation {
   /** Such as `2026-03-09T10:15:00Z`. */
   readonly until: string;
 }
+
+/** Somebody is in, or the backend wants a code from their app as well. */
+type Admitted = SessionUser | { readonly needs: 'code' };
 
 /**
  * Signs people in and out. Only `account` may use it; everybody else asks
@@ -24,15 +30,27 @@ export class Authentication {
   private confirmedUntil = 0;
 
   /** The backend answers with a cookie that scripts can't read, and who it is. */
-  async signIn(credentials: Credentials): Promise<SessionUser> {
-    try {
-      const user = await this.api.post<SessionUser>('session', credentials);
-      this.confirmedUntil = 0;
-      this.session.use(user);
-      return user;
-    } catch (error) {
-      throw toAuthenticationError(error);
-    }
+  signIn(credentials: Credentials): Promise<SignInStep> {
+    return this.enter('session', credentials);
+  }
+
+  /** The second step: what their app shows, or one of the recovery codes. */
+  enterCode(code: string): Promise<SignInStep> {
+    return this.enter('session/second-step', { code });
+  }
+
+  /** The account opens with the code we send. `signInWithCode()` takes it. */
+  register(account: NewAccount): Promise<SentCode> {
+    return explained(this.api.post('session/accounts', account));
+  }
+
+  /** For signing in without a password. Never says whether somebody has that address. */
+  sendCode(email: string): Promise<SentCode> {
+    return explained(this.api.post('session/codes', { email }));
+  }
+
+  signInWithCode(email: string, code: string): Promise<SignInStep> {
+    return this.enter('session/codes/redemption', { email, code });
   }
 
   /** In every tab. Rejects when the backend couldn't, because then they are still signed in. */
@@ -54,14 +72,25 @@ export class Authentication {
 
   /** Before changing a password or a payout account. The backend checks it once more. */
   async confirmIdentity(password: string): Promise<void> {
-    try {
-      const { until } = await this.api.post<Confirmation>(
-        'session/confirmation',
-        { password },
-      );
-      this.confirmedUntil = Date.parse(until);
-    } catch (error) {
-      throw toAuthenticationError(error);
-    }
+    const { until } = await explained(
+      this.api.post<Confirmation>('session/confirmation', { password }),
+    );
+    this.confirmedUntil = Date.parse(until);
+  }
+
+  private async enter(path: string, proof: unknown): Promise<SignInStep> {
+    const admitted = await explained(this.api.post<Admitted>(path, proof));
+    if ('needs' in admitted) return 'code-needed';
+    this.confirmedUntil = 0;
+    this.session.use(admitted);
+    return 'signed-in';
+  }
+}
+
+async function explained<T>(answer: Promise<T>): Promise<T> {
+  try {
+    return await answer;
+  } catch (error) {
+    throw toAuthenticationError(error);
   }
 }

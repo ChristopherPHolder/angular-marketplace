@@ -28,6 +28,36 @@ describe(Authentication, () => {
     expect(session.isSignedIn()).toBe(false);
   });
 
+  it('asks for the code before it lets somebody in who wants that', async () => {
+    const { authentication, api, session } = createAuthentication();
+    api.onPost('session', { needs: 'code' });
+    api.onPost('session/second-step', userMother.buyer({ name: 'Ada' }));
+
+    const first = await authentication.signIn({
+      email: 'ada@mail.invalid',
+      password: 'x',
+    });
+    expect(first).toBe('code-needed');
+    expect(session.isSignedIn()).toBe(false);
+
+    expect(await authentication.enterCode('123456')).toBe('signed-in');
+    expect(session.user()).toMatchObject({ name: 'Ada' });
+  });
+
+  it('signs somebody in with a code from an e-mail', async () => {
+    const { authentication, api, session } = createAuthentication();
+    api.onPost('session/codes', {});
+    api.onPost('session/codes/redemption', userMother.buyer());
+
+    await authentication.sendCode('ada@mail.invalid');
+    await authentication.signInWithCode('ada@mail.invalid', '123456');
+
+    expect(session.isSignedIn()).toBe(true);
+    expect(api.writes.at(-1)).toMatchObject({
+      body: { email: 'ada@mail.invalid', code: '123456' },
+    });
+  });
+
   it('signs somebody out', async () => {
     const { authentication, api, session } = await createSignedIn();
 

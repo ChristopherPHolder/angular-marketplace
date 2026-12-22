@@ -16,6 +16,14 @@ describe(toAuthenticationError, () => {
     );
   });
 
+  it('knows what took too long, and what this market leaves to others', () => {
+    const late = toAuthenticationError(new ApiError(410, 'Start again'));
+    const elsewhere = toAuthenticationError(new ApiError(405, 'Elsewhere'));
+
+    expect(late.problem).toBe('expired');
+    expect(elsewhere.problem).toBe('elsewhere');
+  });
+
   it("doesn't blame the password when the backend is down", () => {
     expect(toAuthenticationError(new ApiError(0, 'Offline'))).toMatchObject({
       problem: 'unavailable',

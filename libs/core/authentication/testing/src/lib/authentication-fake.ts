@@ -4,14 +4,22 @@ import {
   makeEnvironmentProviders,
   signal,
 } from '@angular/core';
-import { Authentication } from '@marketplace/core/authentication/data-access';
+import {
+  AccountSecurity,
+  Authentication,
+  Companies,
+} from '@marketplace/core/authentication/data-access';
 import {
   AuthenticationError,
   AuthenticationProblem,
   Credentials,
+  NewAccount,
+  SentCode,
+  SignInStep,
 } from '@marketplace/core/authentication/util';
 
-type User = Awaited<ReturnType<Authentication['signIn']>>;
+import { AccountSecurityFake } from './account-security-fake';
+import { CompaniesFake } from './companies-fake';
 
 /**
  * Knows one account: `AuthenticationFake.ACCOUNT`. Everything else is wrong.
@@ -26,8 +34,14 @@ export class AuthenticationFake
     email: 'ada@mail.invalid',
     password: 'correct horse',
   } as const satisfies Credentials;
+  /** From every e-mail, and from every app. */
+  static readonly CODE = '123456';
 
-  private readonly user = signal<User | undefined>(undefined);
+  private readonly user = signal<{ readonly name: string } | undefined>(
+    undefined,
+  );
+  private needsCode = false;
+  private readonly registered: NewAccount[] = [];
   private isConfirmed = false;
   private problem: AuthenticationProblem | undefined;
 
@@ -38,11 +52,40 @@ export class AuthenticationFake
     this.problem = problem;
   }
 
-  async signIn({ email, password }: Credentials): Promise<User> {
+  /** From now on, a password alone isn't enough. */
+  protectWithSecondStep(): void {
+    this.needsCode = true;
+  }
+
+  getRegistered(): readonly NewAccount[] {
+    return this.registered;
+  }
+
+  async signIn({ email, password }: Credentials): Promise<SignInStep> {
     this.check(password, email);
-    const user = { id: 'user-1', name: 'Ada Buyer', permissions: [] };
-    this.user.set(user);
-    return user;
+    return this.admit();
+  }
+
+  async enterCode(code: string): Promise<SignInStep> {
+    this.checkCode(code);
+    this.needsCode = false;
+    return this.admit();
+  }
+
+  async register(account: NewAccount): Promise<SentCode> {
+    this.failIfRefused();
+    this.registered.push(account);
+    return {};
+  }
+
+  async sendCode(): Promise<SentCode> {
+    this.failIfRefused();
+    return {};
+  }
+
+  async signInWithCode(_email: string, code: string): Promise<SignInStep> {
+    this.checkCode(code);
+    return this.admit();
   }
 
   async signOut(): Promise<void> {
@@ -59,15 +102,32 @@ export class AuthenticationFake
     this.isConfirmed = true;
   }
 
+  private admit(): SignInStep {
+    if (this.needsCode) return 'code-needed';
+    this.user.set({ name: this.registered.at(-1)?.name ?? 'Ada Buyer' });
+    return 'signed-in';
+  }
+
   private check(
     password: string,
     email: string = AuthenticationFake.ACCOUNT.email,
   ): void {
-    if (this.problem) throw new AuthenticationError(this.problem);
+    this.failIfRefused();
     const { ACCOUNT } = AuthenticationFake;
     if (email !== ACCOUNT.email || password !== ACCOUNT.password) {
       throw new AuthenticationError('wrong-credentials');
     }
+  }
+
+  private checkCode(code: string): void {
+    this.failIfRefused();
+    if (code !== AuthenticationFake.CODE) {
+      throw new AuthenticationError('wrong-credentials');
+    }
+  }
+
+  private failIfRefused(): void {
+    if (this.problem) throw new AuthenticationError(this.problem);
   }
 }
 
@@ -75,5 +135,9 @@ export function provideAuthenticationFake(): EnvironmentProviders {
   return makeEnvironmentProviders([
     AuthenticationFake,
     { provide: Authentication, useExisting: AuthenticationFake },
+    AccountSecurityFake,
+    { provide: AccountSecurity, useExisting: AccountSecurityFake },
+    CompaniesFake,
+    { provide: Companies, useExisting: CompaniesFake },
   ]);
 }
