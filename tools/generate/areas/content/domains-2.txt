@@ -328,7 +328,6 @@ dashboard editor | settings | Save the dashboard | Saved. | Up to twelve numbers
   Share: Share with~choice Only me/The team/Everyone
 # operations/moderation | listing | live,rejected,review | Looking at listings before others do.
 review queue status=review | The oldest first. Most take less than a minute.
-listing review | Read it, look at the pictures, then decide.
 # operations/reported | abuse-report | investigating,action-taken,dismissed | What people told us.
 reports | What people told us, with the most urgent on top.
 report | What was said, about what, and by whom.

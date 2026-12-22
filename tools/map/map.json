@@ -3971,17 +3971,28 @@
       "domains": [
         {
           "name": "moderation",
-          "pages": ["review queue", "listing review", "house rules"],
+          "pages": ["review queue", "house rules"],
           "widgets": ["queue size"],
           "uses": [],
           "entities": ["listing", "abuse-report", "seller"],
           "util": true,
-          "needs": ["activity", "catalog", "forms", "media", "processes"],
+          "needs": [
+            "activity",
+            "catalog",
+            "configuration",
+            "forms",
+            "localization",
+            "media",
+            "permissions",
+            "processes"
+          ],
           "parts": [
-            "listing review",
+            "checked listing",
+            "marked text",
             "policy hints",
             "picture comparison",
-            "look alikes"
+            "look alikes",
+            "seller glance"
           ]
         },
         {
