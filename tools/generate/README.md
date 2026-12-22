@@ -35,6 +35,26 @@ Names come from `names.mjs`: `pascal('360 view')` is `View360`.
   - `GET` and `PUT /api/markets/:market/settings/<area>/<domain>/<page>` read and replace settings. `GET` answers `{}` when nothing was saved.
 - **What kits read:** `areas/kits.mjs` exports `kitAttributes(domain)`: the attributes the widgets of a kit look for in `listing.attributes`, as `[{ name, label, type, unit?, options?, example }]`. A table such as a service history is a list of texts with ` | ` between the cells. A widget says so when a listing doesn't have what it shows.
 
+## Kinds of things
+
+`entities.mjs` describes each one, and `entities/looks.mjs` says what is special about its views.
+
+- **What it is called:** `{{ order | orderTitle }}`, the pure `<Entity>TitlePipe`.
+- **How it stands:** `<entity-order-label [order]="order" />` is only the badge of the status. The few things without one, such as an address, show their name there.
+- **Where it leads:** cards, rows and tiles take `link`, a path within the market. Those of a listing also open in place with `openHere`, and then say `opened`.
+- **Buttons** go into the slot `actions`: `<button slot="actions">`.
+- **Choosing one:** `<entity-order-picker [orders]="orders" [(value)]="id" />`. With `remote`, it says `searched` and shows what comes back.
+
+## Sources
+
+- **`sources/made-up/world`** holds the people, listings, orders and streets every stand-in talks about, and the three accounts to sign in with. It is the only library every source may use.
+- **`sources/demo`** is a backend in memory: `sources/demo-entities.mjs` says what is special about each kind of thing.
+- **The others** are systems a client already has. `sources/outside/<system>.mjs` describes one: what it calls our fields and statuses (`renames`, `values`), how it writes money and dates (`style`), and how it is asked (`dialect`). What fits no description, such as a search or a map, is written down in `sources/code/<system>/`.
+
+`create<System>Connection({ fetch?, key?, now?, wait? })` works without arguments: then a stand-in answers the same requests from memory. With `fetch` it asks the real system.
+
+Sources that can't do something list it in `cannot: ['create', 'change', 'remove']`, and answer with an `ApiError` of status 405. A step a status doesn't allow is a 409.
+
 ## Making a generated library yours
 
 Remove `origin:generated` from the tags in its `project.json`. From then on the generator leaves it alone.
