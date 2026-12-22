@@ -76,6 +76,8 @@ const FAMILY_NEEDS = {
   ranking: ['charts'],
   match: ['charts'],
   season: ['charts'],
+  scale: ['charts'],
+  progress: ['processes'],
   map: ['maps'],
   pictures: ['media'],
   turn: ['media'],
@@ -511,9 +513,14 @@ export function planLibraries() {
             core('configuration', 'util'),
             core('errors', 'util'),
             core('session', 'util'),
-            ...(['listing', 'kits'].includes(area.name)
+            // What a seller said about a listing is in its attributes.
+            ...(area.name === 'kits' || domain.entities.includes('listing')
               ? [core('catalog', 'util')]
               : []),
+            ...(area.core.includes('reporting')
+              ? [core('reporting', 'util')]
+              : []),
+            ...(family === 'trail' ? [core('navigation', 'util')] : []),
             ...reactsWith(widget, family),
           ],
           [

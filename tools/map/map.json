@@ -374,7 +374,7 @@
           "pages": ["book a viewing", "viewing"],
           "widgets": ["viewing slots", "viewing reminder"],
           "uses": ["availability"],
-          "entities": ["booking"],
+          "entities": ["booking", "listing"],
           "signedInPages": ["book a viewing", "viewing"],
           "core": ["processes"]
         },
@@ -383,7 +383,7 @@
           "pages": ["full-screen gallery"],
           "widgets": ["video player", "360 view"],
           "uses": [],
-          "entities": ["media-asset"],
+          "entities": ["media-asset", "listing"],
           "alwaysOn": true
         },
         {
