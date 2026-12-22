@@ -1,0 +1,31 @@
+{
+  "name": "purchase-auctions-widget-bid-history",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/purchase/auctions/widget-bid-history/src",
+  "prefix": "purchase",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:purchase", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/purchase/auctions/widget-bid-history/ng-package.json",
+        "tsConfig": "libs/purchase/auctions/widget-bid-history/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/purchase/auctions/widget-bid-history/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

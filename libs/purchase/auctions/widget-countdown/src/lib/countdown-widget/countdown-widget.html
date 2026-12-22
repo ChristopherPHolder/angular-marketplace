@@ -1,0 +1,55 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!listing.value().endsAt) {
+    <ds-empty-state [heading]="'This one has no end' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <div
+      class="boxes"
+      role="timer"
+      [attr.aria-label]="
+        (time().days
+          ? '{days} days and {hours} hours left'
+          : '{hours} hours and {minutes} minutes left'
+        )
+          | text
+            : {
+                days: time().days,
+                hours: time().hours,
+                minutes: time().minutes,
+              }
+      "
+    >
+      <span
+        ><b>{{ time().days | number: { minimumIntegerDigits: 2 } }}</b>
+        {{ 'days' | text }}</span
+      >
+      <span
+        ><b>{{ time().hours | number: { minimumIntegerDigits: 2 } }}</b>
+        {{ 'hours' | text }}</span
+      >
+      <span
+        ><b>{{ time().minutes | number: { minimumIntegerDigits: 2 } }}</b>
+        {{ 'minutes' | text }}</span
+      >
+    </div>
+    @if (listing.value()?.endsAt; as end) {
+      <p>
+        {{
+          (time().milliseconds ? 'Ends on {day}' : 'Ended on {day}')
+            | text: { day: end | date: 'long' }
+        }}
+      </p>
+    }
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <purchase-countdown-skeleton />
+}

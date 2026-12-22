@@ -18,7 +18,12 @@ import { AuctionPageSkeleton } from '../auction-page-skeleton/auction-page-skele
 import { AuctionPageStory } from '../auction-page-story/auction-page-story';
 
 const ACTIONS: readonly MenuAction[] = [
-  { name: 'checkout.start', label: 'Go to checkout', icon: 'credit-card' },
+  {
+    name: 'checkout.start',
+    label: 'Go to checkout',
+    icon: 'credit-card',
+    isMain: true,
+  },
 ];
 
 /** Who leads, and how long it still takes. */

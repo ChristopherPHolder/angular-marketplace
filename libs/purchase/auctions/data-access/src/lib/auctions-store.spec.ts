@@ -44,11 +44,13 @@ describe(AuctionsStore, () => {
     expect(bidFake.getBids()).toMatchObject([{ status: 'withdrawn' }]);
   });
 
-  it('tells others about a new one', async () => {
+  it('says when it is outbid', async () => {
     const { store } = createStore();
 
-    await store.bid(bidMother.build());
+    await store.bid(bidMother.build({ status: 'leading' }));
+    expect(TestBed.inject(Notifications).open()).toEqual([]);
 
+    await store.bid(bidMother.build({ status: 'outbid' }));
     expect(TestBed.inject(Notifications).open()).toMatchObject([
       { topic: 'auction.outbid' },
     ]);

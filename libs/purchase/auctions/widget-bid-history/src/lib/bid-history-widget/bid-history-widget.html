@@ -1,0 +1,33 @@
+@if (bids.hasValue()) {
+  @if (!bids.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nobody has bid yet. The first one leads' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('carousel') {
+        <purchase-bid-history-carousel
+          [options]="options"
+          [bids]="bids.value().items"
+        />
+      }
+      @default {
+        <purchase-bid-history-rows
+          [options]="options"
+          [bids]="bids.value().items"
+        />
+      }
+    }
+  }
+} @else if (bids.error()) {
+  <core-error-message
+    message="We couldn’t load the bids"
+    (retry)="bids.reload()"
+  />
+} @else {
+  <purchase-bid-history-skeleton />
+}
