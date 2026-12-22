@@ -74,7 +74,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  shown["<b>Widgets it shows</b><br/>similar listings, from discovery/recommendations<br/>offer button, from purchase/offers<br/>buy box, from purchase/bag<br/>bid box, from purchase/auctions<br/>deposit, from purchase/payments<br/>contact seller, from communication/messages<br/>monthly cost, from services/finance<br/>transport estimate, from services/transport<br/>variant picker, from listing/variants<br/>bundle offer, from blocks/offers<br/>size guide, from kits/fashion<br/>floor plan, from kits/homes<br/>seat map, from kits/tickets<br/>nutrition, from kits/groceries"]
+  shown["<b>Widgets it shows</b><br/>similar listings, from discovery/recommendations<br/>offer button, from purchase/offers<br/>buy box, from purchase/bag<br/>bid box, from purchase/auctions<br/>deposit, from purchase/payments<br/>contact seller, from communication/messages<br/>monthly cost, from services/finance<br/>transport estimate, from services/transport<br/>variant picker, from listing/variants<br/>bundle offer, from blocks/offers<br/>size table, from product/sizes<br/>floor plan, from product/drawings<br/>seat map, from product/seating<br/>share of a day, from product/facts"]
   started["<b>Actions it starts</b><br/>bag.add, in purchase/bag<br/>saved.toggle, in discovery/saved<br/>compare.add, in discovery/compare<br/>offer.start, in purchase/offers<br/>report.start, in communication/abuse-reports"]
   shown --> page["<b>listing/details</b>"] --> started
 ```
@@ -108,49 +108,49 @@ flowchart LR
 
 The chart leaves out `user`, `price`, `address`, `media-asset`, which many others use, and entities with no other links.
 
-| Entity              | Used by                                                                                                          |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `user`              | search, selling, insights, account, communication, community, studio, analytics, operations                      |
-| `address`           | search, listing, purchase, orders, services, account                                                             |
-| `price`             | discovery, search, listing, purchase, selling, insights, earnings, services, studio                              |
-| `metric`            | insights, analytics, platform                                                                                    |
-| `media-asset`       | search, listing, selling, advertising, account, community, studio                                                |
-| `client`            | platform                                                                                                         |
-| `market`            | studio, analytics, operations, platform                                                                          |
-| `category`          | discovery, search, selling, insights, blocks, studio, analytics                                                  |
-| `seller`            | discovery, listing, selling, services, blocks, analytics, operations                                             |
-| `listing`           | discovery, search, listing, purchase, selling, insights, advertising, services, blocks, kits, studio, operations |
-| `collection`        | discovery, selling, blocks                                                                                       |
-| `guide`             | discovery, communication, community, blocks, studio                                                              |
-| `review`            | listing, selling, services, blocks                                                                               |
-| `question`          | listing, community                                                                                               |
-| `booking`           | listing, purchase, services                                                                                      |
-| `offer`             | purchase, selling                                                                                                |
-| `bid`               | purchase                                                                                                         |
-| `order`             | purchase, orders, selling, insights, services, account, analytics, operations                                    |
-| `shipment`          | orders, selling, services, operations                                                                            |
-| `payment`           | purchase, orders, earnings, operations                                                                           |
-| `payout`            | earnings, operations                                                                                             |
-| `invoice`           | orders, earnings, platform                                                                                       |
-| `claim`             | orders, selling, analytics, operations                                                                           |
-| `promotion`         | discovery, purchase, selling, account, blocks                                                                    |
-| `campaign`          | insights, advertising, blocks                                                                                    |
-| `conversation`      | search, communication, community, operations                                                                     |
-| `notification`      | search, insights, account, communication, studio                                                                 |
-| `abuse-report`      | communication, operations                                                                                        |
-| `case`              | communication, operations                                                                                        |
-| `source-connection` | studio, platform                                                                                                 |
-| `quote`             | services                                                                                                         |
+| Entity              | Used by                                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `user`              | search, selling, insights, account, communication, community, studio, analytics, operations                         |
+| `address`           | search, listing, purchase, orders, services, account                                                                |
+| `price`             | discovery, search, listing, purchase, selling, insights, earnings, services, studio                                 |
+| `metric`            | insights, analytics, platform                                                                                       |
+| `media-asset`       | search, listing, selling, advertising, account, community, studio                                                   |
+| `client`            | platform                                                                                                            |
+| `market`            | studio, analytics, operations, platform                                                                             |
+| `category`          | discovery, search, selling, insights, blocks, studio, analytics                                                     |
+| `seller`            | discovery, listing, selling, services, blocks, analytics, operations                                                |
+| `listing`           | discovery, search, listing, purchase, selling, insights, advertising, services, blocks, product, studio, operations |
+| `collection`        | discovery, selling, blocks                                                                                          |
+| `guide`             | discovery, communication, community, blocks, studio                                                                 |
+| `review`            | listing, selling, services, blocks                                                                                  |
+| `question`          | listing, community                                                                                                  |
+| `booking`           | listing, purchase, services, product                                                                                |
+| `offer`             | purchase, selling                                                                                                   |
+| `bid`               | purchase                                                                                                            |
+| `order`             | purchase, orders, selling, insights, services, account, analytics, operations                                       |
+| `shipment`          | orders, selling, services, operations                                                                               |
+| `payment`           | purchase, orders, earnings, operations                                                                              |
+| `payout`            | earnings, operations                                                                                                |
+| `invoice`           | orders, earnings, platform                                                                                          |
+| `claim`             | orders, selling, analytics, operations                                                                              |
+| `promotion`         | discovery, purchase, selling, account, blocks                                                                       |
+| `campaign`          | insights, advertising, blocks                                                                                       |
+| `conversation`      | search, communication, community, operations                                                                        |
+| `notification`      | search, insights, account, communication, studio                                                                    |
+| `abuse-report`      | communication, operations                                                                                           |
+| `case`              | communication, operations                                                                                           |
+| `source-connection` | studio, platform                                                                                                    |
+| `quote`             | services, product                                                                                                   |
 
 ## What a change reaches
 
-How many of the 3,050 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 2,348 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,238 |
-| `core/session/data-access`              |          1,108 |
-| `entities/listing/ui`                   |          1,370 |
+| `core/api/data-access`                  |          1,016 |
+| `core/session/data-access`              |            886 |
+| `entities/listing/ui`                   |            784 |
 | `core/reporting/ui`                     |            106 |
 | `entities/order/data-access`            |            199 |
 | `purchase/bag/data-access`              |              7 |
@@ -207,11 +207,11 @@ How many of the 3,050 libraries depend on these, directly or through others. The
 | reminder ad         | `blocks/ads`                   | `purchase/bag`           |
 | listing carousel    | `blocks/carousels`             | `discovery/landing`      |
 | bundle offer        | `blocks/offers`                | `listing/details`        |
-| size guide          | `kits/fashion`                 | `listing/details`        |
-| floor plan          | `kits/homes`                   | `listing/details`        |
-| seat map            | `kits/tickets`                 | `listing/details`        |
-| nutrition           | `kits/groceries`               | `listing/details`        |
-| fits my vehicle     | `kits/vehicle-parts`           | `search/results`         |
+| size table          | `product/sizes`                | `listing/details`        |
+| floor plan          | `product/drawings`             | `listing/details`        |
+| seat map            | `product/seating`              | `listing/details`        |
+| share of a day      | `product/facts`                | `listing/details`        |
+| fits mine           | `product/compatibility`        | `search/results`         |
 
 ### Actions
 

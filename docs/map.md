@@ -15,7 +15,7 @@ flowchart TB
     direction LR
     buying["<b>Buying</b><br/>discovery<br/>search<br/>listing<br/>purchase<br/>orders"]
     selling["<b>Selling</b><br/>selling<br/>insights<br/>earnings<br/>advertising"]
-    everyone["<b>For everyone</b><br/>services<br/>account<br/>communication<br/>community<br/>blocks<br/>kits"]
+    everyone["<b>For everyone</b><br/>services<br/>account<br/>communication<br/>community<br/>blocks<br/>product"]
     market["<b>Running a market</b><br/>studio<br/>analytics<br/>operations"]
     platform["<b>Running the platform</b><br/>platform"]
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ platform
@@ -50,7 +50,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        166 |
 | [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |         96 |
 | [`blocks`](#blocks)                                         | For everyone         |      19 |       0 |     131 |       188 |        736 |
-| [`kits`](#kits)                                             | For everyone         |      83 |     132 |     455 |       919 |      4,461 |
+| [`product`](#product)                                       | For everyone         |      25 |      31 |      91 |       217 |        839 |
 | [`studio`](#studio)                                         | Running a market     |      23 |      54 |      17 |       163 |        349 |
 | [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |        261 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |        92 |        228 |
@@ -63,18 +63,18 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        81 |        243 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **430** | **496** | **841** | **3,050** | **10,046** |
+| **Total**                                                   |                      | **372** | **395** | **477** | **2,348** |  **6,424** |
 
-These libraries import each other 36,180 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 26,363 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       496 | A page, opened by a route                                  |
-| `widget`      |       841 | A self-contained piece that a layout can place on any page |
-| `ui`          |       551 | Presentational components                                  |
-| `data-access` |       350 | State and API calls                                        |
-| `testing`     |       342 | Fakes and sample data for the tests of other libraries     |
-| `shell`       |       265 | A domain's routes                                          |
+| `feature`     |       395 | A page, opened by a route                                  |
+| `widget`      |       477 | A self-contained piece that a layout can place on any page |
+| `ui`          |       493 | Presentational components                                  |
+| `data-access` |       292 | State and API calls                                        |
+| `testing`     |       284 | Fakes and sample data for the tests of other libraries     |
+| `shell`       |       202 | A domain's routes                                          |
 | `util`        |        77 | Types and plain functions                                  |
 | `source`      |        92 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        36 | What the app needs from a source, as an interface          |
@@ -190,7 +190,7 @@ Solid boxes are pages, dashed ones are widgets.
 
 ## Listing
 
-Decide whether this is the one. The frame around whatever is sold. What only one kind of product needs, such as a floor plan or a size guide, comes from `kits`.
+Decide whether this is the one. The frame around whatever is sold. What only some products need, such as a floor plan or a size table, comes from `product`.
 
 ```mermaid
 flowchart LR
@@ -649,9 +649,88 @@ Solid boxes are pages, dashed ones are widgets.
 
 Fill any page with ready-made sections. 19 domains and 131 widgets, listed in [Components](components.md#blocks).
 
-## Kits
+## Product
 
-Add what one kind of product needs. 83 domains and 455 widgets, listed in [Components](components.md#kits).
+Show, check and choose what a kind of product needs.
+
+```mermaid
+flowchart LR
+  product(["<b>product</b>"])
+  product --- product_facts["<b>facts</b>"]
+  product_facts --- product_facts_widgets["fact table<br/>share of a day<br/>amount breakdown<br/>headline number"]:::widgets
+  product --- product_labels["<b>labels</b>"]
+  product_labels --- product_labels_widgets["feature tags<br/>ingredient list<br/>suited for"]:::widgets
+  product --- product_records["<b>records</b>"]
+  product_records --- product_records_pages["full record"]:::pages
+  product_records_pages --- product_records_widgets["dated log<br/>entry table<br/>family tree<br/>programme"]:::widgets
+  product --- product_scales["<b>scales</b>"]
+  product_scales --- product_scales_widgets["class label<br/>wear meter<br/>level<br/>suitable range"]:::widgets
+  product --- product_checklists["<b>checklists</b>"]
+  product_checklists --- product_checklists_pages["my checklist"]:::pages
+  product_checklists_pages --- product_checklists_widgets["what is included<br/>requirements<br/>completeness"]:::widgets
+  product --- product_compatibility["<b>compatibility</b>"]
+  product_compatibility --- product_compatibility_pages["my things<br/>add a thing"]:::pages
+  product_compatibility_pages --- product_compatibility_widgets["fits mine<br/>space check<br/>combination check<br/>code lookup<br/>coverage check"]:::widgets
+  product --- product_sizes["<b>sizes</b>"]
+  product_sizes --- product_sizes_pages["my sizes<br/>find my size"]:::pages
+  product_sizes_pages --- product_sizes_widgets["size table<br/>size converter<br/>size finder<br/>how it fits"]:::widgets
+  product --- product_calculators["<b>calculators</b>"]
+  product_calculators --- product_calculators_pages["cost calculator"]:::pages
+  product_calculators_pages --- product_calculators_widgets["running costs<br/>quantity needed<br/>bulk price<br/>return on investment"]:::widgets
+  product --- product_advice["<b>advice</b>"]
+  product_advice --- product_advice_pages["find what suits me<br/>my result"]:::pages
+  product_advice_pages --- product_advice_widgets["needs quiz<br/>match score"]:::widgets
+  product --- product_configurator["<b>configurator</b>"]
+  product_configurator --- product_configurator_pages["build your own<br/>my builds<br/>shared build"]:::pages
+  product_configurator_pages --- product_configurator_widgets["option picker<br/>finish picker<br/>part builder<br/>set builder<br/>personalisation"]:::widgets
+  product --- product_plans["<b>plans</b>"]
+  product_plans --- product_plans_pages["compare plans"]:::pages
+  product_plans_pages --- product_plans_widgets["plan comparison<br/>licence picker<br/>hire or buy"]:::widgets
+  product --- product_bookings["<b>bookings</b>"]
+  product_bookings --- product_bookings_pages["book<br/>my bookings<br/>booking"]:::pages
+  product_bookings_pages --- product_bookings_widgets["time slots<br/>stay calendar<br/>timetable<br/>group size"]:::widgets
+  product --- product_requests["<b>requests</b>"]
+  product_requests --- product_requests_pages["ask for a quote<br/>compare quotes<br/>my requests<br/>request"]:::pages
+  product_requests_pages --- product_requests_widgets["quote request<br/>sample request<br/>document request<br/>made to order<br/>trade-in"]:::widgets
+  product --- product_drawings["<b>drawings</b>"]
+  product_drawings --- product_drawings_pages["drawing viewer"]:::pages
+  product_drawings_pages --- product_drawings_widgets["marked drawing<br/>dimensions<br/>floor plan"]:::widgets
+  product --- product_seating["<b>seating</b>"]
+  product_seating --- product_seating_pages["choose your places"]:::pages
+  product_seating_pages --- product_seating_widgets["seat map<br/>view from the seat<br/>price zones"]:::widgets
+  product --- product_previews["<b>previews</b>"]
+  product_previews --- product_previews_pages["try it in your room"]:::pages
+  product_previews_pages --- product_previews_widgets["in your room<br/>true to scale<br/>try it on<br/>before and after"]:::widgets
+  product --- product_samples["<b>samples</b>"]
+  product_samples --- product_samples_pages["sample viewer"]:::pages
+  product_samples_pages --- product_samples_widgets["sample pages<br/>listening samples<br/>close-up<br/>example gallery"]:::widgets
+  product --- product_places["<b>places</b>"]
+  product_places --- product_places_pages["place explorer"]:::pages
+  product_places_pages --- product_places_widgets["what is nearby<br/>route map<br/>service area<br/>where it comes from"]:::widgets
+  product --- product_measurements["<b>measurements</b>"]
+  product_measurements --- product_measurements_widgets["measured curve<br/>benchmark<br/>what it saves"]:::widgets
+  product --- product_proof["<b>proof</b>"]
+  product_proof --- product_proof_pages["certificate<br/>ask for a check"]:::pages
+  product_proof_pages --- product_proof_widgets["certificate card<br/>approval marks<br/>expert opinion<br/>licence check"]:::widgets
+  product --- product_people["<b>people</b>"]
+  product_people --- product_people_pages["person behind it"]:::pages
+  product_people_pages --- product_people_widgets["person card<br/>team list<br/>qualifications"]:::widgets
+  product --- product_seasons["<b>seasons</b>"]
+  product_seasons --- product_seasons_widgets["month calendar<br/>best period<br/>due dates"]:::widgets
+  product --- product_guidance["<b>guidance</b>"]
+  product_guidance --- product_guidance_pages["step-by-step guide"]:::pages
+  product_guidance_pages --- product_guidance_widgets["step guide<br/>care advice<br/>rules and conditions<br/>warning"]:::widgets
+  product --- product_progress["<b>progress</b>"]
+  product_progress --- product_progress_pages["follow it"]:::pages
+  product_progress_pages --- product_progress_widgets["goal progress<br/>stage tracker<br/>lead time"]:::widgets
+  product --- product_sets["<b>sets</b>"]
+  product_sets --- product_sets_pages["my collection"]:::pages
+  product_sets_pages --- product_sets_widgets["goes well with<br/>substitutes<br/>missing from my set"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
 
 ## Studio
 

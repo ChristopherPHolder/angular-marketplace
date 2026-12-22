@@ -570,7 +570,7 @@ export function planLibraries() {
                 ]
               : []),
             // What a seller said about a listing is in its attributes.
-            ...(area.name === 'kits' || domain.entities.includes('listing')
+            ...(domain.entities.includes('listing')
               ? [core('catalog', 'util')]
               : []),
             ...(area.core.includes('reporting')
@@ -587,11 +587,7 @@ export function planLibraries() {
             ...needs('ui', 'util'),
             ...shows('ui', 'data-access'),
           ],
-          [
-            ...designsOf(area, domain, widget),
-            ...map.designs.extras,
-            ...(area.extras ?? []),
-          ],
+          [...designsOf(area, domain, widget), ...map.designs.extras],
         );
       }
       add(
@@ -604,14 +600,13 @@ export function planLibraries() {
           core('localization', 'ui'),
           core('navigation', 'ui'),
           core('processes', 'ui'),
-          // Kits show and ask for what a kind of thing has.
-          ...(area.name === 'kits'
+          // These show and ask for what a kind of thing has.
+          ...(area.name === 'product'
             ? ['catalog', 'forms'].flatMap((name) => [
                 core(name, 'ui'),
                 core(name, 'util'),
               ])
             : []),
-          ...(area.shared ? [core('configuration', 'util')] : []),
           // Some blocks have a field to search from, or write a day their own way.
           ...(area.name === 'blocks'
             ? [
@@ -622,7 +617,7 @@ export function planLibraries() {
             : []),
           ...needs('ui', 'util'),
         ],
-        area.shared ?? partsOf(domain),
+        partsOf(domain),
       );
       add(at('data-access'), 'area', 'data-access', [
         ...entities('data-access'),

@@ -38,7 +38,7 @@ const NOTES = {
   search:
     'Every way of searching ends in the same results. `wanted` turns search around: buyers post what they want and sellers answer.',
   listing:
-    'The frame around whatever is sold. What only one kind of product needs, such as a floor plan or a size guide, comes from `kits`.',
+    'The frame around whatever is sold. What only some products need, such as a floor plan or a size table, comes from `product`.',
   purchase:
     'A market chooses how things are sold: at a fixed price, by offer, at auction or with a deposit. Its layout then places the matching widget.',
   insights:
@@ -56,7 +56,7 @@ const NOTES = {
 };
 
 // Too long for a chart; docs/components.md lists them.
-const isLarge = ({ name }) => name === 'blocks' || name === 'kits';
+const isLarge = ({ name }) => name === 'blocks';
 const componentsIn = (list) => sum(list, ({ components }) => components.length);
 const componentsUnder = (folder) =>
   componentsIn(all.filter(({ path }) => path.startsWith(`${folder}/`)));
@@ -366,9 +366,7 @@ ${map.core.map(({ name, purpose }) => `| \`${name}\` | ${purpose} |`).join('\n')
 const opens = (area, access) => {
   if (isLarge(area)) {
     if (access !== 'anyone') return '';
-    return area.name === 'kits'
-      ? 'all, except personal pages such as "my tickets"'
-      : 'all';
+    return 'all';
   }
   return area.domains
     .filter((domain) => accessTo(area, domain) === access)
@@ -432,7 +430,6 @@ ${map.sources
 );
 
 const blocks = map.areas.find(({ name }) => name === 'blocks');
-const kits = map.areas.find(({ name }) => name === 'kits');
 const ofType = (type) => all.filter((library) => library.type === type);
 const designed = map.areas.flatMap((area) =>
   area.domains.flatMap(({ name, designs = {} }) =>
@@ -451,7 +448,6 @@ const otherDesigns = sum(
   (family) =>
     map.designs.default.length + families.designs.get(family).designs.length,
 );
-const kitWidgets = sum(kits.domains, (kit) => kit.widgets.length);
 const uiIn = (folder) =>
   componentsIn(
     all.filter(
@@ -475,8 +471,7 @@ await writeSection(
 | Pages | ${number(componentsIn(ofType('feature')))} | ${pages} pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
 | Widget designs | ${number(namedDesigns + otherDesigns)} | ${namedDesigns} named below, and five for each of the other ${inFamilies.length} widgets: full, compact and three of its family |
 | Widget loading states and settings | ${number(widgets * map.designs.extras.length)} | One of each per widget |
-| Seller forms | ${kitWidgets} | One per kit widget, to enter what it shows |
-| Shared parts of domains | ${number(areaUi)} | 3 per domain, ${kits.shared.length} per kit |
+| Shared parts of domains | ${number(areaUi)} | 3 per domain |
 | Fields | ${uiIn('fields')} | ${map.fields.types.length} types, shown in ${map.fields.surfaces.length} places |
 | Layouts | ${uiIn('layouts')} | ${under('layouts')} frames, page templates and arrangements, each with a loading state |
 | Entities | ${uiIn('entities')} | ${map.entityViews.length} views each, and ${map.entities.find(({ name }) => name === 'listing').views.length} more listing cards |
@@ -511,19 +506,6 @@ Sections that fit on any page: ${blocks.domains.length} groups, ${sum(blocks.dom
   )} designs.
 
 ${designTable(designed.filter(({ area }) => area === 'blocks'))}
-
-## Kits
-
-A kit is what one kind of product needs on top of the rest. There are ${kits.domains.length}. Each also has a ${kits.shared.join(', a ').replace(/, a ([^,]*)$/, ' and a $1')}.
-
-| Kit | Widgets | Pages |
-| --- | --- | --- |
-${kits.domains
-  .map(
-    (kit) =>
-      `| \`${kit.name}\` | ${kit.widgets.join(', ')} | ${kit.pages.join(', ')} |`,
-  )
-  .join('\n')}
 
 ## Fields
 

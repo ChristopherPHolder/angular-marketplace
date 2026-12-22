@@ -1831,1168 +1831,258 @@
       "group": "everyone"
     },
     {
-      "name": "kits",
-      "purpose": "Add what one kind of product needs",
+      "name": "product",
+      "purpose": "Show, check and choose what a kind of product needs",
       "core": [],
+      "access": "anyone",
+      "group": "everyone",
       "domains": [
         {
-          "name": "cars",
-          "pages": ["book a test drive", "trade-in quote"],
+          "name": "facts",
+          "pages": [],
           "widgets": [
-            "registration check",
-            "service history",
-            "mileage check",
-            "wheels and tyres",
-            "equipment list",
-            "emissions label",
-            "running costs",
-            "trade-in offer",
-            "test drive"
+            "fact table",
+            "share of a day",
+            "amount breakdown",
+            "headline number"
           ],
           "uses": [],
           "entities": ["listing"]
         },
         {
-          "name": "motorcycles",
-          "pages": ["book a test ride"],
-          "widgets": [
-            "riding position",
-            "licence class",
-            "modifications",
-            "engine sound",
-            "running costs",
-            "gear match"
-          ],
+          "name": "labels",
+          "pages": [],
+          "widgets": ["feature tags", "ingredient list", "suited for"],
           "uses": [],
           "entities": ["listing"]
         },
         {
-          "name": "boats",
-          "pages": ["book a sea trial", "berth search"],
-          "widgets": [
-            "hull details",
-            "engine hours",
-            "berth finder",
-            "sea trial",
-            "rigging list",
-            "cruising range",
-            "survey report"
-          ],
+          "name": "records",
+          "pages": ["full record"],
+          "widgets": ["dated log", "entry table", "family tree", "programme"],
           "uses": [],
           "entities": ["listing"]
         },
         {
-          "name": "trucks",
-          "pages": ["lease application"],
+          "name": "scales",
+          "pages": [],
+          "widgets": ["class label", "wear meter", "level", "suitable range"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "checklists",
+          "pages": ["my checklist"],
+          "widgets": ["what is included", "requirements", "completeness"],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my checklist"]
+        },
+        {
+          "name": "compatibility",
+          "pages": ["my things", "add a thing"],
           "widgets": [
-            "load capacity",
-            "axle layout",
-            "operating hours",
-            "lease calculator",
-            "tachograph record",
-            "body options"
+            "fits mine",
+            "space check",
+            "combination check",
+            "code lookup",
+            "coverage check"
           ],
           "uses": [],
           "entities": ["listing"],
-          "signedInPages": ["lease application"]
+          "signedInPages": ["my things", "add a thing"]
         },
         {
-          "name": "farm-machinery",
-          "pages": ["request a field demo"],
+          "name": "sizes",
+          "pages": ["my sizes", "find my size"],
           "widgets": [
-            "attachment fit",
-            "working width",
-            "operating hours",
-            "field demo",
-            "season planner"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "bicycles",
-          "pages": ["find my frame size"],
-          "widgets": [
-            "frame size finder",
-            "component list",
-            "battery health",
-            "gear range",
-            "ride type match"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "vehicle-parts",
-          "pages": ["my vehicles", "order a fitting"],
-          "widgets": [
-            "fits my vehicle",
-            "exploded diagram",
-            "part number lookup",
-            "old part return",
-            "fitting service"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["my vehicles"]
-        },
-        {
-          "name": "homes",
-          "pages": ["virtual tour", "mortgage application"],
-          "widgets": [
-            "floor plan",
-            "energy rating",
-            "neighbourhood",
-            "commute time",
-            "mortgage",
-            "open house",
-            "price per area",
-            "virtual tour",
-            "nearby schools",
-            "building facts"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["mortgage application"]
-        },
-        {
-          "name": "home-rentals",
-          "pages": ["rental application", "tenant profile"],
-          "widgets": [
-            "move-in date",
-            "tenant requirements",
-            "deposit breakdown",
-            "flatmates",
-            "application status",
-            "house rules"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["rental application"]
-        },
-        {
-          "name": "commercial-property",
-          "pages": ["request a brochure"],
-          "widgets": [
-            "yield calculator",
-            "permitted use",
-            "floor split",
-            "current tenants",
-            "footfall"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "land",
-          "pages": ["plot explorer"],
-          "widgets": [
-            "plot map",
-            "soil report",
-            "building rights",
-            "utilities",
-            "boundaries"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "holiday-homes",
-          "pages": ["choose dates and guests", "trip details"],
-          "widgets": [
-            "stay calendar",
-            "guest picker",
-            "amenities",
-            "sleeping arrangement",
-            "cancellation terms",
-            "nightly price",
-            "local tips"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "fashion",
-          "pages": ["virtual fitting room", "my sizes"],
-          "widgets": [
-            "size guide",
-            "fit finder",
-            "complete the look",
-            "fabric and care",
-            "colour swatches",
-            "virtual try-on",
-            "model measurements"
+            "size table",
+            "size converter",
+            "size finder",
+            "how it fits"
           ],
           "uses": [],
           "entities": ["listing"],
           "signedInPages": ["my sizes"]
         },
         {
-          "name": "shoes",
-          "pages": ["foot scan"],
+          "name": "calculators",
+          "pages": ["cost calculator"],
           "widgets": [
-            "size converter",
-            "width guide",
-            "foot scan",
-            "sole details",
-            "pair condition"
+            "running costs",
+            "quantity needed",
+            "bulk price",
+            "return on investment"
           ],
           "uses": [],
           "entities": ["listing"]
         },
         {
-          "name": "watches",
-          "pages": ["request an authenticity check"],
-          "widgets": [
-            "authenticity check",
-            "movement details",
-            "box and papers",
-            "service interval",
-            "wrist preview",
-            "reference lookup"
-          ],
+          "name": "advice",
+          "pages": ["find what suits me", "my result"],
+          "widgets": ["needs quiz", "match score"],
           "uses": [],
           "entities": ["listing"]
         },
         {
-          "name": "jewellery",
-          "pages": ["design a ring"],
+          "name": "configurator",
+          "pages": ["build your own", "my builds", "shared build"],
           "widgets": [
-            "ring sizer",
-            "stone certificate",
-            "metal guide",
-            "engraving preview",
-            "stone comparison"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "luxury-bags",
-          "pages": ["request an authenticity check"],
-          "widgets": [
-            "authenticity check",
-            "wear map",
-            "what fits inside",
-            "strap options",
-            "date code lookup"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "beauty",
-          "pages": ["skin quiz", "my routine"],
-          "widgets": [
-            "shade finder",
-            "ingredients",
-            "skin routine",
-            "patch test advice",
-            "refill plan",
-            "results gallery"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["my routine"]
-        },
-        {
-          "name": "electronics",
-          "pages": ["trade-in quote", "setup guide"],
-          "widgets": [
-            "compatibility check",
-            "in the box",
-            "trade-in",
-            "setup help",
-            "warranty options",
-            "repair score",
-            "energy label"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "phones",
-          "pages": ["choose a plan", "unlock request"],
-          "widgets": [
-            "battery health",
-            "network lock",
-            "storage picker",
-            "plan bundle",
-            "device number check",
-            "camera samples"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "computers",
-          "pages": ["build a computer", "my builds"],
-          "widgets": [
-            "build your own",
-            "benchmark chart",
-            "port overview",
-            "upgrade options",
-            "game performance"
+            "option picker",
+            "finish picker",
+            "part builder",
+            "set builder",
+            "personalisation"
           ],
           "uses": [],
           "entities": ["listing"],
           "signedInPages": ["my builds"]
         },
         {
-          "name": "audio",
-          "pages": ["room setup guide"],
+          "name": "plans",
+          "pages": ["compare plans"],
+          "widgets": ["plan comparison", "licence picker", "hire or buy"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "bookings",
+          "pages": ["book", "my bookings", "booking"],
+          "widgets": ["time slots", "stay calendar", "timetable", "group size"],
+          "uses": [],
+          "entities": ["listing", "booking"],
+          "signedInPages": ["my bookings", "booking"]
+        },
+        {
+          "name": "requests",
+          "pages": [
+            "ask for a quote",
+            "compare quotes",
+            "my requests",
+            "request"
+          ],
           "widgets": [
+            "quote request",
+            "sample request",
+            "document request",
+            "made to order",
+            "trade-in"
+          ],
+          "uses": [],
+          "entities": ["listing", "quote"],
+          "signedInPages": ["compare quotes", "my requests", "request"]
+        },
+        {
+          "name": "drawings",
+          "pages": ["drawing viewer"],
+          "widgets": ["marked drawing", "dimensions", "floor plan"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "seating",
+          "pages": ["choose your places"],
+          "widgets": ["seat map", "view from the seat", "price zones"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "previews",
+          "pages": ["try it in your room"],
+          "widgets": [
+            "in your room",
+            "true to scale",
+            "try it on",
+            "before and after"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "samples",
+          "pages": ["sample viewer"],
+          "widgets": [
+            "sample pages",
             "listening samples",
-            "frequency chart",
-            "room match",
-            "connection guide"
+            "close-up",
+            "example gallery"
           ],
           "uses": [],
           "entities": ["listing"]
         },
         {
-          "name": "cameras",
-          "pages": ["build a camera kit"],
+          "name": "places",
+          "pages": ["place explorer"],
           "widgets": [
-            "lens fit",
-            "shutter count",
-            "sample photos",
-            "sensor comparison",
-            "kit builder"
+            "what is nearby",
+            "route map",
+            "service area",
+            "where it comes from"
           ],
           "uses": [],
           "entities": ["listing"]
         },
         {
-          "name": "games",
-          "pages": ["my game library"],
-          "widgets": [
-            "system requirements",
-            "age rating",
-            "trailer",
-            "gameplay clips",
-            "edition comparison",
-            "play time"
-          ],
+          "name": "measurements",
+          "pages": [],
+          "widgets": ["measured curve", "benchmark", "what it saves"],
           "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["my game library"]
+          "entities": ["listing"]
         },
         {
-          "name": "software",
-          "pages": ["start a trial", "my licences"],
+          "name": "proof",
+          "pages": ["certificate", "ask for a check"],
           "widgets": [
-            "plan comparison",
-            "licence picker",
-            "release notes",
-            "demo access",
-            "integrations",
-            "seat calculator"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["my licences"]
-        },
-        {
-          "name": "books",
-          "pages": ["read a sample"],
-          "widgets": [
-            "look inside",
-            "edition picker",
-            "author card",
-            "reading level",
-            "series order"
+            "certificate card",
+            "approval marks",
+            "expert opinion",
+            "licence check"
           ],
           "uses": [],
           "entities": ["listing"]
         },
         {
-          "name": "records",
+          "name": "people",
+          "pages": ["person behind it"],
+          "widgets": ["person card", "team list", "qualifications"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "seasons",
+          "pages": [],
+          "widgets": ["month calendar", "best period", "due dates"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "guidance",
+          "pages": ["step-by-step guide"],
+          "widgets": [
+            "step guide",
+            "care advice",
+            "rules and conditions",
+            "warning"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "progress",
+          "pages": ["follow it"],
+          "widgets": ["goal progress", "stage tracker", "lead time"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "sets",
           "pages": ["my collection"],
-          "widgets": [
-            "track list",
-            "pressing details",
-            "sleeve grading",
-            "audio preview",
-            "discography"
-          ],
+          "widgets": ["goes well with", "substitutes", "missing from my set"],
           "uses": [],
           "entities": ["listing"],
           "signedInPages": ["my collection"]
-        },
-        {
-          "name": "courses",
-          "pages": ["course player", "my courses", "course certificate"],
-          "widgets": [
-            "curriculum",
-            "instructor",
-            "lesson preview",
-            "certificate",
-            "start dates",
-            "skills gained"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["my courses"]
-        },
-        {
-          "name": "furniture",
-          "pages": ["room planner", "design your own"],
-          "widgets": [
-            "room preview",
-            "dimensions drawing",
-            "material samples",
-            "assembly",
-            "delivery access check",
-            "matching pieces"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "appliances",
-          "pages": ["book an installation"],
-          "widgets": [
-            "energy label",
-            "space check",
-            "noise level",
-            "installation",
-            "old appliance pickup",
-            "programme list"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "home-decor",
-          "pages": ["room designer"],
-          "widgets": [
-            "room scene",
-            "colour match",
-            "set builder",
-            "size on the wall"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "garden",
-          "pages": ["garden planner"],
-          "widgets": [
-            "hardiness zone",
-            "planting calendar",
-            "light and water",
-            "grown size",
-            "pot match"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "building-materials",
-          "pages": ["project calculator", "request a bulk quote"],
-          "widgets": [
-            "quantity calculator",
-            "technical sheet",
-            "pallet prices",
-            "unloading options",
-            "sample order"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "tools",
-          "pages": ["hire a tool"],
-          "widgets": [
-            "battery platform",
-            "accessory fit",
-            "hire option",
-            "safety class",
-            "torque chart"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "groceries",
-          "pages": ["weekly shop", "shopping lists", "choose a delivery slot"],
-          "widgets": [
-            "nutrition",
-            "allergens",
-            "freshness date",
-            "recipe ideas",
-            "substitutions",
-            "delivery slot",
-            "price per unit"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "wine",
-          "pages": ["wine finder", "my cellar"],
-          "widgets": [
-            "tasting notes",
-            "food pairing",
-            "vintage chart",
-            "region map",
-            "age check",
-            "drinking window"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["my cellar"]
-        },
-        {
-          "name": "restaurants",
-          "pages": [
-            "menu",
-            "build your order",
-            "book a table",
-            "courier tracker"
-          ],
-          "widgets": [
-            "menu highlights",
-            "dish options",
-            "allergens",
-            "opening hours",
-            "table booking",
-            "meal builder",
-            "courier tracking"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "pharmacy",
-          "pages": ["upload a prescription", "my prescriptions"],
-          "widgets": [
-            "dosage",
-            "interactions",
-            "prescription upload",
-            "ask a pharmacist",
-            "leaflet",
-            "repeat order"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["upload a prescription", "my prescriptions"]
-        },
-        {
-          "name": "baby",
-          "pages": ["create a registry", "gift registry"],
-          "widgets": [
-            "age guide",
-            "safety certificate",
-            "gift registry",
-            "size by age",
-            "recall check"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "toys",
-          "pages": ["present finder"],
-          "widgets": [
-            "age guide",
-            "piece count",
-            "play video",
-            "completeness check",
-            "safety marks"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "pets",
-          "pages": ["adoption application", "pet profile"],
-          "widgets": [
-            "breed profile",
-            "health tests",
-            "parents",
-            "temperament",
-            "adoption check",
-            "microchip check"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["adoption application"]
-        },
-        {
-          "name": "livestock",
-          "pages": ["performance history", "book a vet check"],
-          "widgets": [
-            "pedigree",
-            "performance records",
-            "vet check",
-            "movement video",
-            "herd details"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "art",
-          "pages": ["virtual exhibition", "commission request"],
-          "widgets": [
-            "artist profile",
-            "provenance",
-            "view on your wall",
-            "edition details",
-            "certificate",
-            "framing options"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "antiques",
-          "pages": ["request an expert opinion"],
-          "widgets": [
-            "period",
-            "condition map",
-            "restoration record",
-            "provenance",
-            "expert opinion"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "collectibles",
-          "pages": ["my collection", "submit for grading"],
-          "widgets": [
-            "grading",
-            "rarity report",
-            "price guide",
-            "set checklist",
-            "close-up viewer"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["my collection", "submit for grading"]
-        },
-        {
-          "name": "coins",
-          "pages": ["coin collection"],
-          "widgets": [
-            "metal content",
-            "grade scale",
-            "spot price",
-            "mint details"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "handmade",
-          "pages": ["custom request form"],
-          "widgets": [
-            "maker story",
-            "personalisation",
-            "production time",
-            "material origin",
-            "custom request"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "tickets",
-          "pages": ["choose your seats", "my tickets", "transfer a ticket"],
-          "widgets": [
-            "seat map",
-            "view from the seat",
-            "entry rules",
-            "ticket transfer",
-            "price tiers",
-            "line-up",
-            "venue map"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["my tickets", "transfer a ticket"]
-        },
-        {
-          "name": "events",
-          "pages": ["event programme", "register for an event"],
-          "widgets": [
-            "agenda",
-            "speakers",
-            "ticket types",
-            "directions",
-            "add to calendar",
-            "attendees"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "travel",
-          "pages": ["build a trip", "itinerary", "choose a room"],
-          "widgets": [
-            "itinerary",
-            "room picker",
-            "flight picker",
-            "what is included",
-            "weather",
-            "entry requirements"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "experiences",
-          "pages": ["choose a time slot"],
-          "widgets": [
-            "time slot",
-            "meeting point",
-            "guide profile",
-            "what to bring",
-            "group price"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "jobs",
-          "pages": ["job application", "my applications", "applicant profile"],
-          "widgets": [
-            "salary range",
-            "application form",
-            "company profile",
-            "benefits",
-            "skills match",
-            "interview steps"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["job application", "my applications"]
-        },
-        {
-          "name": "freelancers",
-          "pages": ["write a project brief", "project workspace"],
-          "widgets": [
-            "portfolio",
-            "service packages",
-            "rate card",
-            "availability",
-            "project brief",
-            "response time"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["project workspace"]
-        },
-        {
-          "name": "home-services",
-          "pages": ["request quotes", "compare quotes"],
-          "widgets": [
-            "quote request",
-            "service area",
-            "licence check",
-            "work examples",
-            "time window",
-            "price estimate"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "healthcare",
-          "pages": ["book an appointment", "my appointments"],
-          "widgets": [
-            "specialities",
-            "appointment",
-            "insurance accepted",
-            "clinic facilities",
-            "patient advice"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["my appointments"]
-        },
-        {
-          "name": "fitness",
-          "pages": ["class timetable", "my membership"],
-          "widgets": [
-            "class schedule",
-            "trainer",
-            "membership plans",
-            "equipment",
-            "trial class"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["my membership"]
-        },
-        {
-          "name": "weddings",
-          "pages": ["wedding planner", "guest list"],
-          "widgets": [
-            "budget planner",
-            "supplier shortlist",
-            "guest count",
-            "mood board",
-            "date check"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "equipment-hire",
-          "pages": ["choose hire dates", "hire agreement"],
-          "widgets": [
-            "hire calendar",
-            "damage cover",
-            "pickup checklist",
-            "price by duration",
-            "operator option"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "wholesale",
-          "pages": ["bulk order form", "request trade terms"],
-          "widgets": [
-            "volume prices",
-            "minimum order",
-            "sample request",
-            "lead time",
-            "trade terms",
-            "own label"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "industrial",
-          "pages": ["request a technical quote", "drawing viewer"],
-          "widgets": [
-            "technical drawing",
-            "certifications",
-            "spare parts",
-            "maintenance plan",
-            "data sheet"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "energy",
-          "pages": ["solar planner", "compare tariffs"],
-          "widgets": [
-            "solar estimate",
-            "tariff comparison",
-            "site survey",
-            "payback chart",
-            "subsidy finder"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "charity",
-          "pages": ["start a fundraiser", "donation form"],
-          "widgets": [
-            "donation amount",
-            "goal progress",
-            "impact report",
-            "donor wall",
-            "monthly giving"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "gifts",
-          "pages": ["build a hamper", "gift finder"],
-          "widgets": [
-            "hamper builder",
-            "delivery date",
-            "message card",
-            "recipient quiz",
-            "wrapping options"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "second-hand",
-          "pages": ["sell in three photos"],
-          "widgets": [
-            "condition grade",
-            "wear photos",
-            "reason for selling",
-            "original price",
-            "carbon saved"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "businesses",
-          "pages": ["request the documents", "data room"],
-          "widgets": [
-            "key figures",
-            "valuation",
-            "staff overview",
-            "confidentiality request",
-            "transition plan"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["data room"]
-        },
-        {
-          "name": "websites",
-          "pages": ["transfer a website"],
-          "widgets": [
-            "traffic proof",
-            "income proof",
-            "transfer steps",
-            "keyword value",
-            "technology used"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "digital-files",
-          "pages": ["my downloads"],
-          "widgets": [
-            "licence terms",
-            "file formats",
-            "watermarked preview",
-            "download access",
-            "version history"
-          ],
-          "uses": [],
-          "entities": ["listing"],
-          "signedInPages": ["my downloads"]
-        },
-        {
-          "name": "instruments",
-          "pages": ["book a trial"],
-          "widgets": [
-            "sound sample",
-            "playability",
-            "set-up service",
-            "serial number lookup",
-            "action and strings"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "sports",
-          "pages": ["team order form"],
-          "widgets": [
-            "size chart",
-            "skill level",
-            "weather rating",
-            "team order",
-            "court or pitch type"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "outdoor",
-          "pages": ["trip packing planner"],
-          "widgets": [
-            "packing list",
-            "weight breakdown",
-            "season rating",
-            "route ideas",
-            "capacity"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "crafts",
-          "pages": ["project planner"],
-          "widgets": [
-            "project ideas",
-            "material calculator",
-            "pattern preview",
-            "difficulty",
-            "colour substitutes"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "flowers",
-          "pages": ["build a bouquet"],
-          "widgets": [
-            "delivery date",
-            "bouquet size",
-            "message card",
-            "care tips",
-            "vase options"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "mobile-plans",
-          "pages": ["move my number", "compare plans"],
-          "widgets": [
-            "coverage map",
-            "plan comparison",
-            "number transfer",
-            "data calculator",
-            "roaming"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "campers",
-          "pages": ["plan a route", "book a test drive"],
-          "widgets": [
-            "sleeping layout",
-            "tank sizes",
-            "towing match",
-            "pitch finder",
-            "off-grid power",
-            "height and weight limits"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "aircraft",
-          "pages": ["request a logbook review"],
-          "widgets": [
-            "flight hours",
-            "maintenance log",
-            "avionics list",
-            "range map",
-            "inspection dates"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "parking-and-storage",
-          "pages": ["choose a space"],
-          "widgets": [
-            "access hours",
-            "space dimensions",
-            "security features",
-            "height limits",
-            "contract length"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "office-supplies",
-          "pages": ["quick order form"],
-          "widgets": [
-            "pack sizes",
-            "printer match",
-            "bulk discount",
-            "reorder reminder"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "party-and-costumes",
-          "pages": ["party planner"],
-          "widgets": [
-            "theme match",
-            "guest quantities",
-            "costume size guide",
-            "hire or buy"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "medical-equipment",
-          "pages": ["request a prescription check"],
-          "widgets": [
-            "certification",
-            "compatibility check",
-            "hygiene grade",
-            "training material",
-            "service plan"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "performers",
-          "pages": ["book an artist"],
-          "widgets": [
-            "sample set",
-            "availability",
-            "technical needs",
-            "repertoire",
-            "travel cost"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "care-services",
-          "pages": ["request a care visit"],
-          "widgets": [
-            "carer profile",
-            "visit schedule",
-            "qualifications",
-            "care level",
-            "family notes"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "tutoring",
-          "pages": ["book a lesson"],
-          "widgets": [
-            "subjects and levels",
-            "tutor profile",
-            "lesson calendar",
-            "exam results",
-            "teaching material"
-          ],
-          "uses": [],
-          "entities": ["listing"]
-        },
-        {
-          "name": "translation-and-writing",
-          "pages": ["request a text quote"],
-          "widgets": [
-            "language pairs",
-            "word count price",
-            "sample text",
-            "turnaround time",
-            "specialist fields"
-          ],
-          "uses": [],
-          "entities": ["listing"]
         }
-      ],
-      "access": "anyone",
-      "group": "everyone",
-      "shared": [
-        "card",
-        "specification sheet",
-        "filter group",
-        "sell form section",
-        "comparison column",
-        "search result row"
-      ],
-      "extras": ["seller form"]
+      ]
     },
     {
       "name": "studio",
@@ -3003,7 +2093,9 @@
           "name": "markets",
           "pages": ["markets", "market settings", "create a market"],
           "widgets": ["market switcher"],
-          "designs": { "market switcher": ["menu", "tiles"] },
+          "designs": {
+            "market switcher": ["menu", "tiles"]
+          },
           "uses": [],
           "needs": ["configuration", "api", "layout", "widgets"],
           "entities": ["market"]
@@ -3012,7 +2104,9 @@
           "name": "themes",
           "pages": ["theme editor", "theme gallery"],
           "widgets": ["theme preview"],
-          "designs": { "theme preview": ["live page", "palette"] },
+          "designs": {
+            "theme preview": ["live page", "palette"]
+          },
           "uses": ["markets"],
           "needs": ["configuration", "theming"],
           "shows": ["markets"],
@@ -3041,7 +2135,9 @@
           "name": "widget-library",
           "pages": ["widgets", "widget options"],
           "widgets": ["widget picker"],
-          "designs": { "widget picker": ["list", "tiles"] },
+          "designs": {
+            "widget picker": ["list", "tiles"]
+          },
           "uses": ["markets"],
           "needs": ["configuration", "layout", "widgets"],
           "shows": ["markets"],
@@ -3051,7 +2147,9 @@
           "name": "catalog",
           "pages": ["listing types", "attributes", "categories"],
           "widgets": ["attribute preview"],
-          "designs": { "attribute preview": ["everywhere", "form only"] },
+          "designs": {
+            "attribute preview": ["everywhere", "form only"]
+          },
           "uses": ["markets"],
           "needs": ["configuration", "catalog"],
           "shows": ["markets"],
@@ -3077,7 +2175,9 @@
           "name": "texts",
           "pages": ["texts", "translations"],
           "widgets": ["missing translations"],
-          "designs": { "missing translations": ["list", "count"] },
+          "designs": {
+            "missing translations": ["list", "count"]
+          },
           "uses": ["markets"],
           "needs": ["configuration"],
           "shows": ["markets"],
@@ -3143,7 +2243,9 @@
           "name": "publishing",
           "pages": ["changes", "publish"],
           "widgets": ["unpublished changes"],
-          "designs": { "unpublished changes": ["list", "count"] },
+          "designs": {
+            "unpublished changes": ["list", "count"]
+          },
           "uses": ["markets"],
           "needs": ["configuration"],
           "shows": ["markets"],
@@ -3172,7 +2274,9 @@
           "name": "modules",
           "pages": ["modules", "module settings"],
           "widgets": ["module status"],
-          "designs": { "module status": ["list", "count"] },
+          "designs": {
+            "module status": ["list", "count"]
+          },
           "uses": ["markets"],
           "needs": ["configuration"],
           "shows": ["markets"],
@@ -3200,7 +2304,9 @@
           "name": "presets",
           "pages": ["presets", "preset editor"],
           "widgets": ["preset preview"],
-          "designs": { "preset preview": ["live page", "summary"] },
+          "designs": {
+            "preset preview": ["live page", "summary"]
+          },
           "uses": ["themes", "layouts", "interactions"],
           "needs": ["configuration", "theming"],
           "shows": ["markets"],
@@ -3210,7 +2316,9 @@
           "name": "interactions",
           "pages": ["interaction settings"],
           "widgets": ["interaction preview"],
-          "designs": { "interaction preview": ["live page", "summary"] },
+          "designs": {
+            "interaction preview": ["live page", "summary"]
+          },
           "uses": ["markets"],
           "needs": ["configuration"],
           "shows": ["markets"],
@@ -4730,32 +3838,32 @@
     },
     {
       "via": "widget",
-      "name": "size guide",
-      "from": "kits/fashion",
+      "name": "size table",
+      "from": "product/sizes",
       "to": "listing/details"
     },
     {
       "via": "widget",
       "name": "floor plan",
-      "from": "kits/homes",
+      "from": "product/drawings",
       "to": "listing/details"
     },
     {
       "via": "widget",
       "name": "seat map",
-      "from": "kits/tickets",
+      "from": "product/seating",
       "to": "listing/details"
     },
     {
       "via": "widget",
-      "name": "nutrition",
-      "from": "kits/groceries",
+      "name": "share of a day",
+      "from": "product/facts",
       "to": "listing/details"
     },
     {
       "via": "widget",
-      "name": "fits my vehicle",
-      "from": "kits/vehicle-parts",
+      "name": "fits mine",
+      "from": "product/compatibility",
       "to": "search/results"
     },
     {
