@@ -532,9 +532,11 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: AUTOMATION.map((domain) => `automation.${domain}.view`),
     create: AUTOMATION.map((domain) => `automation.${domain}.manage`),
     staff: AUTOMATION.map((domain) => `automation.${domain}.manage`),
-    // What runs is the published version, and that is made by publishing.
+    people: ['ownerId'],
+    // What runs is the published version, and that is made by publishing. It
+    // runs in the name of its owner, so nobody can put somebody else in charge.
     systemFields: [
-      ...['version', 'versions', 'trigger', 'updatedAt'],
+      ...['ownerId', 'version', 'versions', 'trigger', 'updatedAt'],
       ...['runs', 'successRate', 'lastRunAt'],
     ],
   },

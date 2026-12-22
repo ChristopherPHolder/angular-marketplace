@@ -108,6 +108,21 @@ describe('what staff may see and change', () => {
     expect(changed.json()).toMatchObject({ name: 'Better', version: 1 });
   });
 
+  it('lets nobody put somebody else in charge of a workflow', async () => {
+    const url = `${MARKET}/workflows/demo:1`;
+    const { ownerId } = (await get('kian', url)).json();
+
+    const changed = await put('kian', url, { ownerId: 'demo:dora' });
+    const kian = await (await server()).signedIn('kian');
+    const made = await kian.post(`${MARKET}/workflows`, {
+      name: 'New',
+      ownerId: 'demo:dora',
+    });
+
+    expect(changed.json().ownerId).toBe(ownerId);
+    expect(made.json().ownerId).toBe('demo:kian');
+  });
+
   it('shows workflows only to whoever works with them', async () => {
     expect((await get('gita', `${MARKET}/workflows`)).statusCode).toBe(403);
     expect((await get('gita', `${MARKET}/workflow-runs`)).statusCode).toBe(403);
