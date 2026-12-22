@@ -20,27 +20,7 @@ const REQUEST: ListRequest = { pageSize: 6 };
     PageLayout,
     Slot,
   ],
-  template: `<core-page-layout page="listing/media/full-screen-gallery">
-    <ng-template coreSlot="main">
-      <core-page-heading
-        heading="Full-screen gallery"
-        intro="Every picture and video, as large as your screen."
-      />
-
-      @if (list.hasValue()) {
-        <listing-full-screen-gallery-page-main-section
-          [items]="list.value().items"
-        />
-      } @else if (list.error()) {
-        <core-error-message
-          message="We couldn’t load this page"
-          (retry)="list.reload()"
-        />
-      } @else {
-        <entity-media-asset-skeleton like="card" [count]="3" />
-      }
-    </ng-template>
-  </core-page-layout>`,
+  templateUrl: './full-screen-gallery-page.html',
 })
 export class FullScreenGalleryPage {
   private readonly store = inject(MediaStore);

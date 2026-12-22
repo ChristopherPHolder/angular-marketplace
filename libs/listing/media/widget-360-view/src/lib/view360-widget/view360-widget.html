@@ -10,43 +10,29 @@
     @if (!label) {
       <h2>{{ options.title | text }}</h2>
     }
-    @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-view360-compact [pictures]="pictures()" />
-        } @placeholder {
-          <listing-view360-skeleton />
-        }
-      }
-      @case ('drag') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-view360-drag [pictures]="pictures()" />
-        } @placeholder {
-          <listing-view360-skeleton />
-        }
-      }
-      @case ('slider') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-view360-slider [pictures]="pictures()" />
-        } @placeholder {
-          <listing-view360-skeleton />
-        }
-      }
-      @case ('all-sides') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-view360-all-sides [pictures]="pictures()" />
-        } @placeholder {
-          <listing-view360-skeleton />
-        }
-      }
-      @default {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-view360-full [pictures]="pictures()" />
-        } @placeholder {
-          <listing-view360-skeleton />
-        }
-      }
-    }
+    <div
+      class="frame"
+      [listing360ViewTurning]="pictures().length"
+      [(side)]="side"
+    >
+      <core-media-image
+        ratio="4 / 3"
+        [picture]="pictures()[side()]"
+        [sizes]="{ phone: '100vw', desktop: '50vw' }"
+      />
+    </div>
+    <div class="buttons">
+      <button type="button" dsButton variant="secondary" (click)="turn(-1)">
+        {{ 'Turn left' | text }}
+      </button>
+      <span aria-live="polite">{{
+        'Side {number} of {count}'
+          | text: { number: side() + 1, count: pictures().length }
+      }}</span>
+      <button type="button" dsButton variant="secondary" (click)="turn(1)">
+        {{ 'Turn right' | text }}
+      </button>
+    </div>
   }
 } @else if (listing.error()) {
   <core-error-message

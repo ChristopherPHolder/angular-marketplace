@@ -82,16 +82,13 @@ describe(View360Widget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'drag', 'slider', 'all-sides'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountView360({ design });
+  it('says what matters', async () => {
+    mountView360();
 
-      expect(
-        (await screen.findAllByAltText(listing.pictures[0].alt)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByAltText(listing.pictures[0].alt)).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -118,7 +115,7 @@ describe(View360Widget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideMediaFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);
