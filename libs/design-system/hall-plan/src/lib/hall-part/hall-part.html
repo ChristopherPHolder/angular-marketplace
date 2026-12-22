@@ -1,0 +1,38 @@
+@if (table(); as table) {
+  @if (table.isRound) {
+    <svg:circle [attr.r]="table.radius" [attr.transform]="table.turn" />
+  } @else {
+    <svg:rect
+      rx="0.1"
+      [attr.x]="-table.length / 2"
+      [attr.y]="-table.radius"
+      [attr.width]="table.length"
+      [attr.height]="table.radius * 2"
+      [attr.transform]="table.turn"
+    />
+  }
+}
+@for (look of looks(); track look.key) {
+  <svg:path
+    [class]="look.state"
+    [class.area]="part().kind === 'standing'"
+    [class.dimmed]="look.isDimmed"
+    [class.limited]="look.isMarked"
+    [style.--place]="look.color"
+    [attr.d]="look.path"
+  />
+}
+@if (names() !== 'none') {
+  <svg:text
+    [class]="'name ' + part().kind"
+    [attr.x]="title().x"
+    [attr.y]="title().y"
+  >
+    {{ part().name }}
+  </svg:text>
+}
+@for (row of rows(); track $index) {
+  <svg:text class="row" [attr.x]="row.at.x" [attr.y]="row.at.y">
+    {{ row.row }}
+  </svg:text>
+}

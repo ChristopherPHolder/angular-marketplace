@@ -1,0 +1,97 @@
+<ds-canvas
+  [label]="label()"
+  [help]="help()"
+  [labels]="labels()"
+  [width]="plan().width"
+  [height]="plan().depth"
+  [(zoom)]="zoom"
+  (pressed)="press($event)"
+>
+  <svg
+    #list
+    role="listbox"
+    aria-multiselectable="true"
+    tabindex="0"
+    [class.framing]="framing()"
+    [attr.aria-label]="label()"
+    [attr.aria-readonly]="readonly()"
+    [attr.aria-activedescendant]="activeId()"
+    [attr.width]="plan().width"
+    [attr.height]="plan().depth"
+    (pointerdown)="startFrame($event)"
+    (pointermove)="look($event)"
+    (pointerup)="endFrame($event)"
+    (pointercancel)="endFrame($event)"
+    (pointerleave)="leave()"
+    (keydown)="type($event)"
+    (focus)="enter()"
+    (blur)="hasFocus.set(false)"
+  >
+    <g aria-hidden="true">
+      @for (landmark of landmarks(); track landmark.id) {
+        <g [dsHallLandmark]="landmark" [fallback]="nameOf(landmark)" />
+      }
+      @for (part of parts(); track part.id) {
+        <g
+          [dsHallPart]="part"
+          [paint]="paint()"
+          [names]="isReadable() ? 'rows' : 'part'"
+        />
+      }
+    </g>
+    @for (option of options(); track option.id) {
+      <g
+        role="option"
+        [id]="option.elementId"
+        [class.area]="option.isArea"
+        [class.selected]="option.isSelected"
+        [attr.aria-label]="option.text"
+        [attr.aria-selected]="option.isSelected"
+        [attr.aria-disabled]="!option.canChoose || null"
+      >
+        @if (option.isSelected) {
+          <path class="chosen" [attr.d]="option.path" />
+          @if (!option.isArea) {
+            <path
+              class="tick"
+              d="M-.1 0L-.03 .08L.11 -.08"
+              [attr.transform]="
+                'translate(' + option.at.x + ' ' + option.at.y + ')'
+              "
+            />
+          }
+        }
+        @if (hasFocus() && active()?.id === option.id) {
+          <circle
+            class="ring"
+            r="0.36"
+            [attr.cx]="option.at.x"
+            [attr.cy]="option.at.y"
+          />
+        }
+      </g>
+    }
+    @if (frame(); as frame) {
+      <path
+        class="frame"
+        [attr.d]="
+          'M' +
+          frame.from.x +
+          ' ' +
+          frame.from.y +
+          'H' +
+          frame.to.x +
+          'V' +
+          frame.to.y +
+          'H' +
+          frame.from.x +
+          'Z'
+        "
+      />
+    }
+    <ng-content />
+  </svg>
+</ds-canvas>
+@if (hint(); as hint) {
+  <p class="hint" aria-hidden="true">{{ hint }}</p>
+}
