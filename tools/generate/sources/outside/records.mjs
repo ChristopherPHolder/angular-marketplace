@@ -1,5 +1,6 @@
 /** What another system keeps: its types, and what is in it on the first day. */
 import { pascal } from '../../names.mjs';
+import { FORMATS } from './formats.mjs';
 import { describeResource, prefixOf, typeOf } from './translate.mjs';
 
 const PICKS = {
@@ -154,7 +155,7 @@ export function new${record}(input: ${record}Input, id: string, { BOOK2 }: Book)
     .replace('{ BOOK }: Book', `{ ${used(firstPart.slice(firstPart.indexOf('export function first'))).join(', ')} }: Book`)
     .replace(', { BOOK2 }: Book', usedLater.length ? `, { ${usedLater.join(', ')} }: Book` : '');
   if (!/\bindex\b/.test(done.slice(done.indexOf('index) => {') + 12))) done = done.replace(/, index\) => \{/, ') => {');
-  const formats = [...new Set([...done.matchAll(/\b(to[A-Z]\w+)\b/g)].map(([name]) => name))].filter((name) => name !== 'toISOString' && name !== 'toFixed' && name !== 'toLowerCase' && name !== 'toUpperCase');
+  const formats = [...new Set([...done.matchAll(/\b(to[A-Z]\w+)\b/g)].map(([name]) => name))].filter((name) => name === 'toOwnId' || Object.values(FORMATS).some(({ to }) => to === name));
   const types = [...new Set(fields.flatMap((one) => [one, ...(one.inner ?? [])]).flatMap(({ type }) => type.match(/\b(Cents|Minor|Decimal|Image|Spec|Point|Position)\b/g) ?? []))];
   const helpers = ['ownNumber', 'numberIn', 'optional'].filter((name) => new RegExp(`\\b${name}\\(`).test(done));
   const demo = [...(resource.demo ?? [])];

@@ -251,13 +251,14 @@ const mentions = (records) =>
       ]),
   );
 
-function specFile({ name, dialect, resources, tests = '' }, Name, records) {
+function specFile({ name, dialect, resources, tests = '', testImports = '' }, Name, records) {
   const { emptyPage, sentHeaders, busyHeaders = '{}', busy, waited, refusalSample, refused: refusedAnswer, before = '', testAnswer = '' } = dialect;
   const [first] = resources;
   const biggest = resources.find(({ big }) => big) ?? first;
   return `import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { create${Name}Connection } from './create-${name}-connection';
+${testImports}
 
 const harbour = mergeConfiguration({
   market: 'harbour',

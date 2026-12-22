@@ -120,6 +120,8 @@ async function refuse(what: string): Promise<never> {
   const sample = Object.fromEntries([['id', '7'], ...fields.map((one) => [one.theirs, one.foreign])]);
   const ours = Object.fromEntries([['id', `${source}:7`], ...fields.map((one) => [one.ours, one.sample])]);
   const back = Object.fromEntries(written.map((one) => [one.theirs, one.foreign]));
+  const start = canMake && canChange && statuses?.find(({ value }) => value === ours.status);
+  const impossible = start && statuses.find((one) => one !== start && !start.next.includes(one.value));
   const change = Object.entries(ours).find(([key, value]) => {
     const field = written.find((one) => one.ours === key);
     return field && ['text', 'long-text'].includes(field.kind) && typeof value === 'string';
@@ -198,6 +200,17 @@ ${
     await source.change(before.id, { ${change[0]}: 'Something else' });
 
     expect(await source.find([before.id])).toEqual([{ ...before, ${change[0]}: 'Something else' }]);
+  });
+`
+    : ''
+}${
+  impossible
+    ? `
+  it('refuses a step that makes no sense', async () => {
+    const source = setup();
+    const { id } = await source.create(${literal(draftOf(ours, written, missing, unknown))});
+
+    await expect(source.change(id, { status: '${impossible.value}' })).rejects.toMatchObject({ status: 409 });
   });
 `
     : ''
