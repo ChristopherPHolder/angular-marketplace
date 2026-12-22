@@ -1037,6 +1037,7 @@
           "widgets": ["address picker"],
           "uses": [],
           "entities": ["address"],
+          "parts": ["address form"],
           "core": ["forms", "session"]
         },
         {
