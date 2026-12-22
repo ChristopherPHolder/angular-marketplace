@@ -1,7 +1,5 @@
 # Sign-in and permissions
 
-**Status: proposed.** [Today](#what-exists-today) there is only a placeholder.
-
 Two questions, kept apart:
 
 - **Authentication:** who is this?
@@ -138,11 +136,17 @@ This list comes from [the map](map.md). A domain that doesn't say who can open i
 
 <!-- /map -->
 
-## What exists today
+## Where it is in the code
 
-A fake sign-in that keeps a name in memory, a guard on checkout, and a check that sign-in only returns to paths on this site. There is no backend, session, permission or role yet.
+| Part                                               | Code                                                                                                                     |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Sessions, signing in and out, "is it still you?"   | [`server/session`](../apps/marketplace/src/server/session), with a limit on attempts per account and per address         |
+| Who may read, make and change each kind of thing   | [`entity-rules.ts`](../apps/marketplace/src/server/data/entity-rules.ts), applied by `entity-access.ts` on every request |
+| Protection against forged requests                 | [`server/http`](../apps/marketplace/src/server/http)                                                                     |
+| Who is signed in, and what they may do, in the app | `core/session`, `core/permissions`                                                                                       |
+| Guards on routes and widgets                       | `core/permissions/data-access`, `core/widgets/ui`                                                                        |
 
-The first slice should include a signed-in and a signed-out visitor, one widget that needs a permission and one action that continues after sign-in. The demo's backend will be a small fake one, but it should refuse forbidden requests for real.
+Sessions are kept in the server's memory, so they end when it restarts. That is fine for a demo and nothing else: a real one needs a store that all servers share. The people who can sign in are made up.
 
 ## Sources
 
