@@ -1,16 +1,16 @@
 import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingHoverCard } from '@marketplace/entities/listing/ui';
+import { ListingOverlayCard } from '@marketplace/entities/listing/ui';
 
 /** Close together, wall to wall. */
 @Component({
   selector: 'search-result-gallery-wall',
-  imports: [ListingHoverCard, TextPipe],
+  imports: [ListingOverlayCard, TextPipe],
   template: `<ul class="items" [attr.aria-label]="'What we found' | text">
     @for (item of listings(); track item.id) {
       <li>
-        <entity-listing-hover-card
+        <entity-listing-overlay-card
           [listing]="item"
           [link]="'listing/details/' + item.id"
         />

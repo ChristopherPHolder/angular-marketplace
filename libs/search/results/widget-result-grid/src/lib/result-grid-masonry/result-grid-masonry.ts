@@ -1,16 +1,16 @@
 import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingHoverCard } from '@marketplace/entities/listing/ui';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 
 /** Columns without gaps, for pictures of every shape. */
 @Component({
   selector: 'search-result-grid-masonry',
-  imports: [ListingHoverCard, TextPipe],
+  imports: [ListingMinimalCard, TextPipe],
   template: `<ul class="items" [attr.aria-label]="'What we found' | text">
     @for (item of listings(); track item.id) {
       <li>
-        <entity-listing-hover-card
+        <entity-listing-minimal-card
           [listing]="item"
           [link]="'listing/details/' + item.id"
         />
