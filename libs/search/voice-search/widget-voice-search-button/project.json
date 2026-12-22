@@ -1,0 +1,31 @@
+{
+  "name": "search-voice-search-widget-voice-search-button",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/search/voice-search/widget-voice-search-button/src",
+  "prefix": "search",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:search", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/search/voice-search/widget-voice-search-button/ng-package.json",
+        "tsConfig": "libs/search/voice-search/widget-voice-search-button/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/search/voice-search/widget-voice-search-button/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
