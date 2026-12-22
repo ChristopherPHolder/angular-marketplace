@@ -1,6 +1,6 @@
 import { pageAt } from './paging';
 import { selectionState, toggle, toggleAll, toggleRange } from './selection';
-import { nextSort, sortRows } from './sorting';
+import { nextSort, sortRows, sortedBy } from './sorting';
 
 describe(nextSort, () => {
   it('goes up, down and back to the original order', () => {
@@ -14,6 +14,20 @@ describe(nextSort, () => {
       key: 'title',
       direction: 'ascending',
     });
+  });
+});
+
+describe(sortedBy, () => {
+  it('reads the order as addresses write it', () => {
+    const rows = [{ price: 5 }, { price: 40 }, { price: 9 }];
+
+    expect(sortedBy(rows, 'price')).toEqual([
+      { price: 5 },
+      { price: 9 },
+      { price: 40 },
+    ]);
+    expect(sortedBy(rows, '-price')[0]).toEqual({ price: 40 });
+    expect(sortedBy(rows, '')).toBe(rows);
   });
 });
 
