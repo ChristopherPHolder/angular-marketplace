@@ -41,8 +41,8 @@ const get = async (path, headers = {}) => {
   };
 };
 
-// One of every kind that visitors may see, with data in all of them.
-for (const path of [
+// One of every kind that visitors may see. `{guides}` is the first guide there is.
+for (const address of [
   '/',
   '/encore-row',
   '/lot-and-linden',
@@ -58,15 +58,18 @@ for (const path of [
   '/tierra-y-motor/discovery/categories',
   '/tierra-y-motor/discovery/categories/category/demo:1',
   '/solestead/discovery/collections',
-  '/learnwright/discovery/collections/collection/content-system:sel-11',
+  '/learnwright/discovery/collections/collection/{collections}',
   '/learnwright/discovery/guides',
-  '/learnwright/discovery/guides/guide/content-system:art-32',
+  '/learnwright/discovery/guides/guide/{guides}',
   '/solestead/discovery/deals',
   '/encore-row/discovery/events',
   '/solestead/discovery/compare',
   '/solestead/purchase/bag',
+  '/solestead/purchase/checkout',
+  '/solestead/search/query',
 ]) {
-  test(`${path} is the same for every device, so one copy serves all`, async () => {
+  test(`${address} is the same for every device, so one copy serves all`, async () => {
+    const path = await withId(address);
     const onPhone = await get(path, { 'user-agent': PHONE });
     const onDesktop = await get(path, { 'user-agent': DESKTOP });
 
@@ -132,6 +135,14 @@ for (const [role, expected] of [
     assert.equal(status, expected);
     assert.match(headers.get('cache-control'), /no-store/);
   });
+}
+
+async function withId(address) {
+  const [, market] = address.split('/');
+  const [placeholder, entities] = address.match(/{(.+)}/) ?? [];
+  if (!placeholder) return address;
+  const list = await get(`/api/markets/${market}/${entities}?pageSize=1`);
+  return address.replace(placeholder, JSON.parse(list.html).items[0].id);
 }
 
 /** @returns the cookies a browser would have afterwards */
