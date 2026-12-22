@@ -2819,8 +2819,17 @@
       "@marketplace/services/finance/data-access": [
         "./libs/services/finance/data-access/src/index.ts"
       ],
+      "@marketplace/services/finance/feature-finance-application": [
+        "./libs/services/finance/feature-finance-application/src/index.ts"
+      ],
       "@marketplace/services/finance/feature-finance-calculator": [
         "./libs/services/finance/feature-finance-calculator/src/index.ts"
+      ],
+      "@marketplace/services/finance/feature-my-loan": [
+        "./libs/services/finance/feature-my-loan/src/index.ts"
+      ],
+      "@marketplace/services/finance/feature-shell": [
+        "./libs/services/finance/feature-shell/src/index.ts"
       ],
       "@marketplace/services/finance/testing": [
         "./libs/services/finance/testing/src/index.ts"
@@ -2830,6 +2839,12 @@
       ],
       "@marketplace/services/finance/util": [
         "./libs/services/finance/util/src/index.ts"
+      ],
+      "@marketplace/services/finance/widget-affordable-price": [
+        "./libs/services/finance/widget-affordable-price/src/index.ts"
+      ],
+      "@marketplace/services/finance/widget-monthly-cost": [
+        "./libs/services/finance/widget-monthly-cost/src/index.ts"
       ],
       "@marketplace/services/inspections/util": [
         "./libs/services/inspections/util/src/index.ts"

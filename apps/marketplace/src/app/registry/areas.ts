@@ -93,6 +93,11 @@ export const areas: readonly Area[] = [
     load: () => import('./areas/insights').then((m) => m.domains),
   },
   {
+    path: 'services',
+    domains: ['finance'],
+    load: () => import('./areas/services').then((m) => m.domains),
+  },
+  {
     path: 'account',
     domains: ['addresses'],
     load: () => import('./areas/account').then((m) => m.domains),
