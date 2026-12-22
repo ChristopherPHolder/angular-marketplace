@@ -1,0 +1,43 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 512 >>
+stream
+BT 72 760 Td
+/F1 24 Tf (Made-up manual) Tj 0 -26 Td
+/F1 12 Tf (This file belongs to a demo. Nothing in it is about a real thing.) Tj 0 -26 Td
+/F1 12 Tf () Tj 0 -26 Td
+/F1 14 Tf (Before you start) Tj 0 -26 Td
+/F1 12 Tf (1. Put it on a flat floor.) Tj 0 -26 Td
+/F1 12 Tf (2. Check that nothing is missing.) Tj 0 -26 Td
+/F1 12 Tf (3. Keep this page for later.) Tj 0 -26 Td
+/F1 12 Tf () Tj 0 -26 Td
+/F1 14 Tf (Once a year) Tj 0 -26 Td
+/F1 12 Tf (Clean it, tighten the screws, and write down the date.) Tj 0 -26 Td
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000804 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+874
+%%EOF
