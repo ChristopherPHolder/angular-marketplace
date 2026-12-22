@@ -7,7 +7,7 @@ import {
 
 import { Payout, feeShare } from '@marketplace/entities/payout/model';
 
-/** What people look for in a payout. Cards, headers and hover cards share it. */
+/** What people look for in a payout. Every larger view has it in it. */
 @Component({
   selector: 'entity-payout-highlight',
   imports: [MoneyPipe, NumberPipe, TextPipe],

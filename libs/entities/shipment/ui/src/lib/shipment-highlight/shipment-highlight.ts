@@ -7,7 +7,7 @@ import {
   shipmentProgress,
 } from '@marketplace/entities/shipment/model';
 
-/** What people look for in a delivery. Cards, headers and hover cards share it. */
+/** What people look for in a delivery. Every larger view has it in it. */
 @Component({
   selector: 'entity-shipment-highlight',
   imports: [DatePipe, Progress, TextPipe],

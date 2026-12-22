@@ -1,9 +1,0 @@
-<span class="mark icon"><ds-icon name="message" [size]="24" /></span>
-@if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{
-    conversation() | conversationTitle
-  }}</a>
-} @else {
-  <span>{{ conversation() | conversationTitle }}</span>
-}
-<span class="main">{{ conversation().unread | number }}</span>

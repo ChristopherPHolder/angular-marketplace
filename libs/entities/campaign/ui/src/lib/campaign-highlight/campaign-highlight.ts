@@ -11,7 +11,7 @@ import {
   clickRate,
 } from '@marketplace/entities/campaign/model';
 
-/** What people look for in a campaign. Cards, headers and hover cards share it. */
+/** What people look for in a campaign. Every larger view has it in it. */
 @Component({
   selector: 'entity-campaign-highlight',
   imports: [MoneyPipe, NumberPipe, Progress, TextPipe],

@@ -4,7 +4,7 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Meter } from '@marketplace/design-system/meter';
 import { Client, needsLargerPackage } from '@marketplace/entities/client/model';
 
-/** What people look for in a client. Cards, headers and hover cards share it. */
+/** What people look for in a client. Every larger view has it in it. */
 @Component({
   selector: 'entity-client-highlight',
   imports: [Icon, Meter, NumberPipe, TextPipe],

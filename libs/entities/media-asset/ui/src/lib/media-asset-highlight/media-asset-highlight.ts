@@ -6,7 +6,7 @@ import {
   fileSizeOf,
 } from '@marketplace/entities/media-asset/model';
 
-/** What people look for in a file. Cards, headers and hover cards share it. */
+/** What people look for in a file. Every larger view has it in it. */
 @Component({
   selector: 'entity-media-asset-highlight',
   imports: [Badge, NumberPipe],

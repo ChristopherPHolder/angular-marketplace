@@ -9,7 +9,7 @@ import {
   isTopSeller,
 } from '@marketplace/entities/seller/model';
 
-/** What people look for in a seller. Cards, headers and hover cards share it. */
+/** What people look for in a seller. Every larger view has it in it. */
 @Component({
   selector: 'entity-seller-highlight',
   imports: [Badge, Icon, NumberPipe, Rating, TextPipe],

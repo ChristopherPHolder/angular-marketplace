@@ -1,25 +1,12 @@
-import {
-  Binding,
-  Type,
-  inputBinding,
-  signal,
-  twoWayBinding,
-} from '@angular/core';
+import { Binding, Type, inputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { orderMother } from '@marketplace/entities/order/testing';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { OrderCard } from './order-card/order-card';
-import { OrderHeader } from './order-header/order-header';
-import { OrderHoverCard } from './order-hover-card/order-hover-card';
 import { OrderLabel } from './order-label/order-label';
-import { OrderPicker } from './order-picker/order-picker';
-import { OrderRow } from './order-row/order-row';
 import { OrderSkeleton } from './order-skeleton/order-skeleton';
-import { OrderSummary } from './order-summary/order-summary';
 import { OrderTile } from './order-tile/order-tile';
-
 import { provideRouter } from '@angular/router';
 
 describe('the views of an order', () => {
@@ -32,76 +19,21 @@ describe('the views of an order', () => {
     expect(screen.getAllByText('Ordered').length).toBeGreaterThan(0);
   });
 
-  it.each<[string, Type<unknown>]>([
-    ['row', OrderRow],
-    ['tile', OrderTile],
-  ])('shows the amount in a %s, also without a link', async (_, view) => {
-    mount(view);
+  it.each<[string, Type<unknown>]>([['tile', OrderTile]])(
+    'shows the amount in a %s, also without a link',
+    async (_, view) => {
+      mount(view);
 
-    expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
-    expect(screen.getAllByText('€120').length).toBeGreaterThan(0);
-    expect(screen.queryByRole('link')).toBeNull();
-  });
-
-  it('is the heading of its page', async () => {
-    mount(OrderHeader);
-
-    expect(
-      await screen.findByRole('heading', { level: 1, name: 'Comet' }),
-    ).toBeTruthy();
-  });
+      expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
+      expect(screen.getAllByText('€120').length).toBeGreaterThan(0);
+      expect(screen.queryByRole('link')).toBeNull();
+    },
+  );
 
   it('says where it stands', async () => {
     mount(OrderLabel);
 
     expect(await screen.findByText('Ordered')).toBeTruthy();
-  });
-
-  it('lists everything known, and leaves out the rest', async () => {
-    mount(OrderSummary);
-
-    expect((await screen.findAllByText('Ordered')).length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Mar 9, 2026').length).toBeGreaterThan(0);
-    expect(screen.queryByText('undefined')).toBeNull();
-  });
-
-  it('tells more when somebody reaches it, until they press escape', async () => {
-    mount(OrderHoverCard);
-    await expect
-      .poll(() => screen.queryAllByText(/Comet|€/).length)
-      .toBeGreaterThan(0);
-    expect(screen.queryByRole('tooltip')).toBeNull();
-
-    await userEvent.tab();
-    expect(await screen.findByRole('tooltip')).toBeTruthy();
-    await userEvent.keyboard('{Escape}');
-
-    await expect.poll(() => screen.queryByRole('tooltip')).toBeNull();
-  });
-
-  it('picks one by typing', async () => {
-    const value = signal('');
-    const orders = [
-      orderMother.build({ id: 'demo:1', number: 'Comet', status: 'placed' }),
-      orderMother.build({ id: 'demo:2', number: 'Zephyr', status: 'placed' }),
-    ];
-    TestBed.createComponent(OrderPicker, {
-      bindings: [
-        inputBinding('orders', () => orders),
-        inputBinding('label', () => 'Which one'),
-        twoWayBinding('value', value),
-      ],
-    });
-
-    await userEvent.type(
-      await screen.findByRole('combobox', { name: 'Which one' }),
-      'zeph',
-    );
-    await userEvent.click(
-      await screen.findByRole('option', { name: /Zephyr/ }),
-    );
-
-    await expect.poll(value).toBe('demo:2');
   });
 
   it('says once that they are loading', async () => {

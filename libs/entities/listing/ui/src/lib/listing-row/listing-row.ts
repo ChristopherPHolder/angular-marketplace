@@ -8,7 +8,6 @@ import {
 import { CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
 import { Listing } from '@marketplace/entities/listing/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
   OpenedHere,

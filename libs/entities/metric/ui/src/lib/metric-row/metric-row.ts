@@ -9,7 +9,6 @@ import {
   Metric,
   metricOption,
 } from '@marketplace/entities/metric/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { MetricTitlePipe } from '../metric-title-pipe';

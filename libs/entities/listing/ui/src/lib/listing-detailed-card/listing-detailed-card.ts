@@ -16,7 +16,6 @@ import { CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
 import { Rating } from '@marketplace/design-system/rating';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
   OpenedHere,

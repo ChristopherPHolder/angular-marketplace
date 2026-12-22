@@ -7,7 +7,6 @@ import {
 import { CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
 import { Question } from '@marketplace/entities/question/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { QuestionLabel } from '../question-label/question-label';

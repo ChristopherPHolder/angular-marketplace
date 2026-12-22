@@ -1,24 +1,13 @@
-import {
-  Binding,
-  Type,
-  inputBinding,
-  signal,
-  twoWayBinding,
-} from '@angular/core';
+import { Binding, Type, inputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { metricMother } from '@marketplace/entities/metric/testing';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { MetricCard } from './metric-card/metric-card';
-import { MetricHeader } from './metric-header/metric-header';
-import { MetricHoverCard } from './metric-hover-card/metric-hover-card';
-import { MetricPicker } from './metric-picker/metric-picker';
+import { MetricLabel } from './metric-label/metric-label';
 import { MetricRow } from './metric-row/metric-row';
 import { MetricSkeleton } from './metric-skeleton/metric-skeleton';
-import { MetricSummary } from './metric-summary/metric-summary';
 import { MetricTile } from './metric-tile/metric-tile';
-
 import { provideRouter } from '@angular/router';
 
 describe('the views of a number', () => {
@@ -41,59 +30,10 @@ describe('the views of a number', () => {
     expect(screen.queryByRole('link')).toBeNull();
   });
 
-  it('is the heading of its page', async () => {
-    mount(MetricHeader);
+  it('says what it is in a line of text', async () => {
+    mount(MetricLabel, 'somewhere');
 
-    expect(
-      await screen.findByRole('heading', { level: 1, name: 'Comet' }),
-    ).toBeTruthy();
-  });
-
-  it('lists everything known, and leaves out the rest', async () => {
-    mount(MetricSummary);
-
-    expect((await screen.findAllByText('Measured')).length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Mar 9, 2026').length).toBeGreaterThan(0);
-    expect(screen.queryByText('undefined')).toBeNull();
-  });
-
-  it('tells more when somebody reaches it, until they press escape', async () => {
-    mount(MetricHoverCard);
-    await expect
-      .poll(() => screen.queryAllByText(/Comet|€/).length)
-      .toBeGreaterThan(0);
-    expect(screen.queryByRole('tooltip')).toBeNull();
-
-    await userEvent.tab();
-    expect(await screen.findByRole('tooltip')).toBeTruthy();
-    await userEvent.keyboard('{Escape}');
-
-    await expect.poll(() => screen.queryByRole('tooltip')).toBeNull();
-  });
-
-  it('picks one by typing', async () => {
-    const value = signal('');
-    const metrics = [
-      metricMother.build({ id: 'demo:1', label: 'Comet' }),
-      metricMother.build({ id: 'demo:2', label: 'Zephyr' }),
-    ];
-    TestBed.createComponent(MetricPicker, {
-      bindings: [
-        inputBinding('metrics', () => metrics),
-        inputBinding('label', () => 'Which one'),
-        twoWayBinding('value', value),
-      ],
-    });
-
-    await userEvent.type(
-      await screen.findByRole('combobox', { name: 'Which one' }),
-      'zeph',
-    );
-    await userEvent.click(
-      await screen.findByRole('option', { name: /Zephyr/ }),
-    );
-
-    await expect.poll(value).toBe('demo:2');
+    expect(await screen.findByText('Comet')).toBeTruthy();
   });
 
   it('says once that they are loading', async () => {

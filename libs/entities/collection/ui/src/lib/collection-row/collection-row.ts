@@ -12,7 +12,6 @@ import {
   Collection,
   collectionOption,
 } from '@marketplace/entities/collection/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { CollectionLabel } from '../collection-label/collection-label';

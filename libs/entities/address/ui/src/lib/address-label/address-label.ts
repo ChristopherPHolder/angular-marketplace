@@ -2,7 +2,6 @@ import { Component, input } from '@angular/core';
 
 import { Icon } from '@marketplace/design-system/icon';
 import { Address } from '@marketplace/entities/address/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { AddressTitlePipe } from '../address-title-pipe';

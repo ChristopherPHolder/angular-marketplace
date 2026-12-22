@@ -1,7 +1,0 @@
-<span class="mark icon"><ds-icon name="gavel" [size]="24" /></span>
-@if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{ bid() | bidTitle }}</a>
-} @else {
-  <span>{{ bid() | bidTitle }}</span>
-}
-<span class="main">{{ bid().amount | money }}</span>

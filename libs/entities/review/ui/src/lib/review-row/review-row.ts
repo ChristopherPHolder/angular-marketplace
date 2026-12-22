@@ -4,7 +4,6 @@ import { CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
 import { Rating } from '@marketplace/design-system/rating';
 import { Review } from '@marketplace/entities/review/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { ReviewLabel } from '../review-label/review-label';

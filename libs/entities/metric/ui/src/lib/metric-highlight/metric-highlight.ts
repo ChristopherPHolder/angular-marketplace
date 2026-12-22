@@ -7,7 +7,7 @@ import {
   metricMood,
 } from '@marketplace/entities/metric/model';
 
-/** What people look for in a number. Cards, headers and hover cards share it. */
+/** What people look for in a number. Every larger view has it in it. */
 @Component({
   selector: 'entity-metric-highlight',
   imports: [NumberPipe],

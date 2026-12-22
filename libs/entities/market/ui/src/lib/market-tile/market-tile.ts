@@ -3,7 +3,6 @@ import { NumberPipe } from '@marketplace/core/localization/ui';
 import { Avatar } from '@marketplace/design-system/avatar';
 import { CardLink } from '@marketplace/design-system/card';
 import { Market } from '@marketplace/entities/market/model';
-
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { MarketTitlePipe } from '../market-title-pipe';

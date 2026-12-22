@@ -3,7 +3,7 @@ import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Payment, isPaymentRisky } from '@marketplace/entities/payment/model';
 
-/** What people look for in a payment. Cards, headers and hover cards share it. */
+/** What people look for in a payment. Every larger view has it in it. */
 @Component({
   selector: 'entity-payment-highlight',
   imports: [Icon, MoneyPipe, TextPipe],
