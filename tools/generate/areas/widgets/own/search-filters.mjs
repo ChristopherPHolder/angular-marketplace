@@ -49,7 +49,7 @@ const narrowing = (at) => {
 export function filterPanel(at) {
   const fields = `<${at.prefix}-filter-panel-fields [draft]="draft.draft()" (changed)="draft.change($event)" />`;
   const wrap = (inside) =>
-    `<form [class.open]="isOpen()" [interactionApplyingFilters]="filters()" #draft="interactionApplyingFilters" (applied)="applied.emit($event)">
+    `<form [id]="id" [class.open]="isOpen()" (keydown.escape)="close($event)" [interactionApplyingFilters]="filters()" #draft="interactionApplyingFilters" (applied)="applied.emit($event)">
   ${inside}
 </form>`;
   const apply = `@if (draft.needsButton() && draft.hasChanges()) {
@@ -63,9 +63,18 @@ export function filterPanel(at) {
     ${clear}
   </div>`;
   const BUTTONS = `.buttons { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); }`;
-  const COUNT = `  protected readonly isOpen = signal(false);
-  protected readonly count = computed(() => Object.values(this.filters()).filter(isFilterSet).length);`;
-  const toggle = `<button type="button" dsButton variant="secondary" class="toggle" [attr.aria-expanded]="isOpen()" (click)="isOpen.set(!isOpen())">
+  const COUNT = `  protected readonly id = inject(UniqueIds).next('${at.prefix}-filters');
+  protected readonly isOpen = signal(false);
+  private readonly toggle = viewChild.required('toggle', { read: ElementRef });
+  protected readonly count = computed(() => Object.values(this.filters()).filter(isFilterSet).length);
+
+  /** Back to the button that opened it, unless Escape closed a list inside. */
+  protected close(event: Event): void {
+    if (event.defaultPrevented || !this.isOpen()) return;
+    this.isOpen.set(false);
+    this.toggle().nativeElement.focus();
+  }`;
+  const toggle = `<button type="button" dsButton variant="secondary" class="toggle" #toggle [attr.aria-controls]="id" [attr.aria-expanded]="isOpen()" (click)="isOpen.set(!isOpen())">
   <ds-icon name="filter" /> {{ options().title | text }}
   @if (count()) {
     <ds-badge tone="primary" variant="solid">{{ count() }}</ds-badge>
@@ -133,6 +142,18 @@ ${BUTTONS}`,
     toggle.click();
 
     await expect.poll(() => toggle.getAttribute('aria-expanded')).toBe('true');
+  });`,
+      `  it('closes with Escape, and goes back to its button', async () => {
+    mountFilterPanel();
+    const toggle = await screen.findByRole('button', { name: 'Filters', hidden: true });
+    toggle.click();
+    await expect.poll(() => toggle.getAttribute('aria-expanded')).toBe('true');
+
+    screen.getByLabelText('What').focus();
+    await userEvent.keyboard('{Escape}');
+
+    expect(document.activeElement).toBe(toggle);
+    await expect.poll(() => toggle.getAttribute('aria-expanded')).toBe('false');
   });`,
       `  it('clears everything at once', async () => {
     mountFilterPanel();
