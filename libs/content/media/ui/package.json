@@ -4,6 +4,14 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@marketplace/content/media/util": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/media/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/design-system/badge": "0.0.1",
+    "@marketplace/design-system/checkbox": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/entities/media-asset/model": "0.0.1",
+    "@marketplace/entities/media-asset/ui": "0.0.1",
     "@marketplace/toolkit/geometry": "0.0.1",
     "@marketplace/toolkit/ids": "0.0.1"
   },

@@ -1,0 +1,22 @@
+:host {
+  position: sticky;
+  z-index: 2;
+  inset-block-start: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 3);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+
+strong {
+  flex-basis: 100%;
+}
+
+ds-form-field {
+  flex: 1 1 10rem;
+  max-inline-size: 18rem;
+}

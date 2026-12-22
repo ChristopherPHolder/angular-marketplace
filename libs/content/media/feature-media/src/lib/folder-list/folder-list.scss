@@ -1,0 +1,48 @@
+nav {
+  display: flex;
+  gap: calc(var(--space) * 2);
+  overflow-x: auto;
+  padding-block-end: var(--space);
+}
+
+button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  min-block-size: 44px;
+  padding-inline: calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-surface);
+  }
+
+  &[aria-current] {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+}
+
+small {
+  margin-inline-start: auto;
+  color: var(--color-text-muted);
+}
+
+@media (width >= 64rem) {
+  nav {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  button {
+    border-color: transparent;
+  }
+}

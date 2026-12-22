@@ -1,0 +1,99 @@
+:host {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space);
+  min-inline-size: 0;
+  padding: calc(var(--space) * 2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+
+  &:hover {
+    border-color: var(--color-text-muted);
+  }
+
+  &.chosen {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
+  }
+}
+
+.picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+  border-radius: calc(var(--radius) / 2);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+core-media-image {
+  inline-size: 100%;
+}
+
+.length {
+  position: absolute;
+  inset: auto var(--space) var(--space) auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  padding-inline: calc(var(--space) * 1.5);
+  border-radius: 4px;
+  background: rgb(0 0 0 / 70%);
+  color: #ffffff;
+  font-size: 0.75rem;
+}
+
+a,
+button {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The whole tile leads there. */
+a::after,
+button::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  content: '';
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+
+  &::after {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+.facts {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tick {
+  position: absolute;
+  z-index: 1;
+  inset: calc(var(--space) * 3) auto auto calc(var(--space) * 3);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 80%);
+}
