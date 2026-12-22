@@ -1,0 +1,137 @@
+:host {
+  --color-text: #111;
+  --color-text-muted: #555;
+  --color-border: #bbb;
+  --color-surface: #fff;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6mm;
+  inline-size: var(--paper-width);
+  /* A phone shows the same sheet, narrower and as long as it needs. */
+  max-inline-size: 100%;
+  min-block-size: var(--paper-height);
+  margin-inline: auto;
+  padding: var(--paper-edge);
+  overflow-wrap: anywhere;
+  background: #fff;
+  box-shadow: var(--shadow);
+  color: var(--color-text);
+  color-scheme: light;
+  container-type: inline-size;
+  font: 10pt/1.45 var(--font-body);
+}
+
+:host(.a4) {
+  --paper-width: 210mm;
+  --paper-height: 297mm;
+  --paper-edge: 15mm;
+
+  page: a4;
+}
+
+:host(.a5) {
+  --paper-width: 210mm;
+  --paper-height: 148mm;
+  --paper-edge: 10mm;
+
+  page: a5;
+}
+
+:host(.a6) {
+  --paper-width: 148mm;
+  --paper-height: 105mm;
+  --paper-edge: 8mm;
+
+  page: a6;
+}
+
+:host(.label) {
+  --paper-width: 100mm;
+  --paper-height: 150mm;
+  --paper-edge: 5mm;
+
+  page: label;
+}
+
+:host(.card) {
+  --paper-width: 148mm;
+  --paper-height: 105mm;
+  --paper-edge: 8mm;
+
+  page: card;
+}
+
+:host(.tag) {
+  --paper-width: 74mm;
+  --paper-height: 52mm;
+  --paper-edge: 4mm;
+
+  page: tag;
+}
+
+/* Till paper is as long as what is on it. */
+:host(.roll) {
+  --paper-width: 80mm;
+  --paper-height: 0;
+  --paper-edge: 5mm;
+
+  page: roll;
+}
+
+@page a4 {
+  size: 210mm 297mm;
+  margin: 15mm;
+}
+
+@page a5 {
+  size: 210mm 148mm;
+  margin: 10mm;
+}
+
+@page a6 {
+  size: 148mm 105mm;
+  margin: 8mm;
+}
+
+@page label {
+  size: 100mm 150mm;
+  margin: 5mm;
+}
+
+@page card {
+  size: 148mm 105mm;
+  margin: 8mm;
+}
+
+@page tag {
+  size: 74mm 52mm;
+  margin: 4mm;
+}
+
+@page roll {
+  size: 80mm 297mm;
+  margin: 5mm;
+}
+
+@media print {
+  :host {
+    inline-size: auto;
+    min-block-size: 0;
+    padding: 0;
+    box-shadow: none;
+    print-color-adjust: exact;
+  }
+
+  :host + :host {
+    break-before: page;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  :host {
+    min-block-size: 0;
+    padding: min(var(--paper-edge), 6mm);
+  }
+}

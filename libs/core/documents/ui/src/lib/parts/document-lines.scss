@@ -1,0 +1,22 @@
+dl {
+  inline-size: min(100%, 70mm);
+  margin: 4mm 0 0 auto;
+  break-inside: avoid;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 1mm;
+}
+
+dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  border-block-start: 0.3mm solid var(--color-text);
+  font-size: 1.15em;
+  font-weight: 700;
+}

@@ -1,0 +1,45 @@
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 2mm 2mm 2mm 0;
+  border-block-end: 0.3mm solid var(--color-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+th {
+  color: var(--color-text-muted);
+  font-size: 0.85em;
+}
+
+.number {
+  padding-inline: 2mm 0;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+small {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+/* On paper the headings repeat on every sheet, and no row is cut in two. */
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+}
+
+/* Too narrow for a price per piece: the amount says enough. */
+@container (max-width: 90mm) {
+  .detail {
+    display: none;
+  }
+}

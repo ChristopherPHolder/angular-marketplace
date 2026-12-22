@@ -1,0 +1,42 @@
+@let one = document();
+<core-document-page>
+  <core-document-head name="Statement" [document]="one" [extra]="period()" />
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Date' | text }}</th>
+        <th scope="col">{{ 'What' | text }}</th>
+        <th scope="col" class="number">{{ 'Amount' | text }}</th>
+        <th scope="col" class="number">{{ 'Balance' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{ one.from | date }}</td>
+        <td>{{ 'At the start' | text }}</td>
+        <td></td>
+        <td class="number">{{ one.opening | money }}</td>
+      </tr>
+      @for (entry of entries(); track $index) {
+      <tr>
+        <td>{{ entry.date | date }}</td>
+        <td>{{ entry.label }}</td>
+        <td class="number">{{ entry.amount | money }}</td>
+        <td class="number">{{ entry.balance | money }}</td>
+      </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>{{ one.to | date }}</td>
+        <th scope="row" colspan="2">{{ 'At the end' | text }}</th>
+        <td class="number">
+          <strong>{{ closing() | money }}</strong>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+  @if (one.note) {
+  <p>{{ one.note }}</p>
+  }
+</core-document-page>
