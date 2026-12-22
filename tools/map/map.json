@@ -898,7 +898,15 @@
           "uses": [],
           "entities": ["listing", "quote"],
           "signedInPages": ["finance application", "my loan"],
-          "needs": ["charts"]
+          "needs": ["charts", "configuration", "forms", "localization"],
+          "parts": [
+            "loan costs",
+            "lender comparison",
+            "repayment ways",
+            "repayment chart",
+            "repayment schedule",
+            "extra payment"
+          ]
         },
         {
           "name": "insurance",
