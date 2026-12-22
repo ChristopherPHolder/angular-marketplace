@@ -1,6 +1,7 @@
 /** Puts a widget library together: the widget, its designs, skeleton, settings and tests. */
-import { pascal, sentence, slug } from '../names.mjs';
+import { sentence, slug } from '../names.mjs';
 import { component, kebab, library, spec } from './code.mjs';
+import { drawDesigns, testsFor } from './designs.mjs';
 import { domainOf } from './domain.mjs';
 import { usesBrowserStorage } from './special-stores.mjs';
 import {
@@ -14,9 +15,6 @@ import {
 } from './options.mjs';
 
 export const HEADING = '<h2>{{ options.title | text }}</h2>';
-
-/** More designs than this load one by one, when they are drawn. */
-const TOGETHER = 3;
 
 /**
  * @param at { plan, path, prefix, area, domain, widget, name, designs }
@@ -38,7 +36,7 @@ const TOGETHER = 3;
  *   tests       more tests of the widget
  *   below       what stands under every design, such as a dialog
  *   wrapDesigns puts something around the design that is drawn, such as `@if`
- *   above       what stands over every design, such as a heading
+ *   above       what stands over every design, such as a heading, but for the ones in `headless`
  *   mount       { context, seed, repository, emptySeed, fixtures, providers, arrange, returns, isAsync, after },
  *               and `parameters: [["url = '/'", 'readonly url?: string']]` for what a test says itself
  *   whenEmpty   'say' when having nothing is worth saying: an invitation, or the point of the page.
@@ -46,7 +44,11 @@ const TOGETHER = 3;
  *   sellerForm  a part with the seller's questions, or a list with its spec
  */
 export function widgetLibrary(at, make) {
-  const { name, designs } = at;
+  const { name } = at;
+  // Where the plan names none, there is one: the first the family has.
+  const designs = at.designs?.length
+    ? at.designs
+    : Object.keys(make.designs).slice(0, 1);
   const nothing = nothingToShow(make);
   const options = [
     ...make.options,
@@ -89,68 +91,26 @@ export function widgetLibrary(at, make) {
     .join('\n');
   const heading = `“${sentence(at.widget)}”`;
   const optionsName = `${name}Options`;
-  const designParts = designs.map((design) => {
-    const drawn = make.designs[design];
-    if (!drawn) throw new Error(`${at.path}: no design "${design}"`);
-    const usesOptions = /\boptions\(\)/.test(
-      `${drawn.template}${drawn.members ?? ''}${drawn.host ?? ''}`,
-    );
-    const uses = (name) =>
-      new RegExp(`\\b${name}\\b`).test(
-        `${drawn.template}${drawn.members ?? ''}${drawn.host ?? ''}`,
-      );
-    const ownInputs = inputs.filter(({ name }) => uses(name));
-    const ownOutputs = outputs.filter(({ name }) => uses(name));
-    const own = [
-      ...(usesOptions
-        ? [`  readonly options = input.required<${optionsName}>();`]
-        : []),
-      ...ownInputs.map(
-        ({ name, type }) => `  readonly ${name} = input.required<${type}>();`,
-      ),
-      ...ownOutputs.map(
-        ({ name, type = 'void' }) => `  readonly ${name} = output<${type}>();`,
-      ),
-    ].join('\n');
-    return {
-      design,
-      usesOptions,
-      ownInputs,
-      ownOutputs,
-      part: component({
-        ...drawn,
-        name: `${name}${pascal(design)}`,
-        members: [own, drawn.members].filter(Boolean).join('\n\n'),
-        isPrivate: true,
-      }),
-    };
-  });
-
-  const tagOf = ({ design, usesOptions, ownInputs, ownOutputs }) =>
-    `<${at.prefix}-${kebab(`${name}${pascal(design)}`)}${usesOptions ? ' [options]="options"' : ''}${ownInputs
-      .map(({ name, value }) => ` [${name}]="${value}"`)
-      .join(
-        '',
-      )}${ownOutputs.map(({ name, call }) => ` (${name})="${call}"`).join('')} />`;
-  const isSplit = designs.length > TOGETHER;
   const skeletonTag = `<${at.prefix}-${kebab(name)}-skeleton />`;
-  const draw = (one) =>
-    isSplit
-      ? `@defer (on immediate; hydrate on viewport) {
-        ${tagOf(one)}
-      } @placeholder {
-        ${skeletonTag}
-      }`
-      : tagOf(one);
-  const [first, ...others] = designParts;
-  const drawn = others.length
-    ? `@switch (design) {
-    ${others.map((one) => `@case ('${slug(one.design)}') { ${draw(one)} }`).join('\n    ')}
-    @default { ${draw(first)} }
-  }`
-    : tagOf(first);
+  const drawing = drawDesigns(
+    { ...at, designs },
+    { ...make, members },
+    { inputs, outputs, optionsName, skeletonTag },
+  );
+  const drawn = drawing.template;
+  const hasChoice = designs.length > 1;
   // A tab or a title around the widget says it already.
-  const above = make.above?.replace(HEADING, `@if (!label) {\n  ${HEADING}\n}`);
+  const heads = make.above?.replace(HEADING, `@if (!label) {\n  ${HEADING}\n}`);
+  const headless = (make.headless ?? []).filter((one) => designs.includes(one));
+  const isHeadless = headless.length === designs.length;
+  const above =
+    heads && headless.length && !isHeadless
+      ? `@if (${headless.map((one) => `design !== '${slug(one)}'`).join(' && ')}) {
+  ${heads}
+}`
+      : isHeadless
+        ? undefined
+        : heads;
   const all = [above, make.wrapDesigns?.(drawn) ?? drawn, make.below]
     .filter(Boolean)
     .join('\n');
@@ -189,20 +149,23 @@ ${failure}`;
 
   const usesOptions =
     nothing ||
-    /\boptions\b/.test(members) ||
-    designParts.some((one) => one.usesOptions) ||
+    /\boptions\b/.test(`${members}${drawing.members ?? ''}`) ||
     /\boptions\b/.test(template) ||
     resources.some(({ call }) => /\boptions\b/.test(call));
   const widget = component({
     name: `${name}Widget`,
     doc,
     from: make.from,
-    before: make.before,
+    before: [make.before, drawing.before].filter(Boolean).join('\n\n'),
     template,
     host: hostOf(make.host, nothing),
     providers: make.providers,
-    styles:
+    styles: [
       make.styles ?? ':host { display: block; container-type: inline-size; }',
+      drawing.styles,
+    ]
+      .filter(Boolean)
+      .join('\n'),
     members: [
       `  private readonly widget = injectWidget<${optionsName}>();`,
       above?.includes('!label') &&
@@ -211,8 +174,8 @@ ${failure}`;
       make.about &&
         `  protected readonly ${make.about.member} = ${make.about.value ?? `this.widget.context['${make.about.id}']`};`,
       [
-        others.length &&
-          `  protected readonly design = this.widget.design ?? '${slug(first.design)}';`,
+        hasChoice &&
+          `  protected readonly design = this.widget.design ?? '${slug(designs[0])}';`,
         usesOptions &&
           `  protected readonly options = read${optionsName}(this.widget.options);`,
       ]
@@ -222,6 +185,7 @@ ${failure}`;
         ({ name, call }) => `  protected readonly ${name} = ${call};`,
       ),
       members,
+      drawing.members,
     ]
       .filter(Boolean)
       .join('\n'),
@@ -251,12 +215,14 @@ ${failure}`;
       ...(mount.providers ?? []),
     ]),
   ];
-  const needsProof = proof && designs.length > 1;
+  const proven = (proof?.designs ?? designs).filter((one) =>
+    designs.includes(one),
+  );
   const settingsCheck = settingsTest(name, options);
   const isSaid = resources.find(({ empty }) => empty && !empty.startsWith('<'));
   const isHidden = options.at(-1)?.value === 'hide';
   const body = [
-    ...tests,
+    ...testsFor(tests, designs),
     ...(emptySeed && isSaid
       ? [
           `  it('disappears when there is nothing to show', async () => {
@@ -291,9 +257,10 @@ ${failure}`;
       .poll(() => screen.queryByRole('button', { name: 'Try again' }))
       .toBeNull();
   });`,
-    needsProof &&
-      `  it.each(${literal((proof.designs ?? designs).map(slug))})('says what matters as “%s”', async (design) => {
-    ${mount.isAsync ? 'await ' : ''}mount${name}({ design });
+    proof &&
+      proven.length > 0 &&
+      `  ${hasChoice ? `it.each(${literal(proven.map(slug))})('says what matters as “%s”', async (design) =>` : "it('says what matters', async () =>"} {
+    ${mount.isAsync ? 'await ' : ''}mount${name}(${hasChoice ? '{ design }' : ''});
 
     expect((await screen.findAllBy${proof.by ?? 'Text'}(${proof.text ?? proof})).length).toBeGreaterThan(0);
   });`,
@@ -322,7 +289,7 @@ ${failure}`;
     optionsPart(name, options),
     ...parts,
     widget,
-    ...designParts.map(({ part }) => part),
+    ...drawing.parts,
     skeleton,
     settings,
     ...[sellerForm ?? []].flat(),

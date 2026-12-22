@@ -1,5 +1,4 @@
 /** What every family adds to its designs: a heading, the rows, options and tests. */
-import { slug } from '../../names.mjs';
 import { text } from '../options.mjs';
 
 export const WITH_HEADING = `:host { display: block; container-type: inline-size; }
@@ -40,7 +39,6 @@ export function dress(at, say, feed, more) {
     isEmpty,
     ...rest
   } = more;
-  const names = headless.map(slug);
   const heading = `<h2>{{ options.title | text }}</h2>${
     say.intro ? `\n<p class="intro">{{ '${say.intro}' | text }}</p>` : ''
   }`;
@@ -57,11 +55,8 @@ export function dress(at, say, feed, more) {
       ...options,
     ],
     parts: feed.parts ?? [],
-    above: names.length
-      ? `@if (${names.map((name) => `design !== '${name}'`).join(' && ')}) {
-  ${heading}
-}`
-      : heading,
+    above: heading,
+    headless,
     styles: WITH_HEADING,
     inputs: [...(base.inputs ?? []), ...(feed.inputs ?? []), ...inputs],
     members: [feed.members, members].filter(Boolean).join('\n'),
