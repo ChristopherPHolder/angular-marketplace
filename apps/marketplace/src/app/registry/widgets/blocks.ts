@@ -38,4 +38,12 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/heroes/widget-event-hero').then(
       (m) => m.EventHeroWidget,
     ),
+  'listings/listing-carousel': () =>
+    import('@marketplace/blocks/listings/widget-listing-carousel').then(
+      (m) => m.ListingCarouselWidget,
+    ),
+  'listings/listing-grid': () =>
+    import('@marketplace/blocks/listings/widget-listing-grid').then(
+      (m) => m.ListingGridWidget,
+    ),
 };

@@ -58,6 +58,18 @@
       "@marketplace/blocks/heroes/widget-video-hero": [
         "./libs/blocks/heroes/widget-video-hero/src/index.ts"
       ],
+      "@marketplace/blocks/listings/data-access": [
+        "./libs/blocks/listings/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/listings/testing": [
+        "./libs/blocks/listings/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/listings/widget-listing-carousel": [
+        "./libs/blocks/listings/widget-listing-carousel/src/index.ts"
+      ],
+      "@marketplace/blocks/listings/widget-listing-grid": [
+        "./libs/blocks/listings/widget-listing-grid/src/index.ts"
+      ],
       "@marketplace/blocks/parts/ui": ["./libs/blocks/parts/ui/src/index.ts"],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"

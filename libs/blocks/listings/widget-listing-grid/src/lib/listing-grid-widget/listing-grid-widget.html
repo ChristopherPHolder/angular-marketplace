@@ -1,0 +1,36 @@
+@if (listings.hasValue()) {
+  @if (!listings.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nothing for sale right now' | text"
+      [level]="3"
+    />
+  } @else {
+    @switch (design) {
+      @case ('masonry') {
+        <blocks-listing-grid-masonry
+          [options]="options"
+          [listings]="listings.value().items"
+        />
+      }
+      @case ('featured-first') {
+        <blocks-listing-grid-featured-first
+          [options]="options"
+          [listings]="listings.value().items"
+        />
+      }
+      @default {
+        <blocks-listing-grid-even
+          [options]="options"
+          [listings]="listings.value().items"
+        />
+      }
+    }
+  }
+} @else if (listings.error()) {
+  <core-error-message
+    message="We couldn’t load the listings"
+    (retry)="listings.reload()"
+  />
+} @else {
+  <blocks-listing-grid-skeleton />
+}

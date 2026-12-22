@@ -29,6 +29,7 @@
     "Read on": "heroes/widget-editorial-hero",
     "Read on: {title}": "heroes/widget-editorial-hero",
     "Search": "parts/ui",
+    "See all": "listings/widget-listing-carousel",
     "See the details": "heroes/widget-event-hero",
     "See what people here have for sale, and save what you like.": "banners/widget-image-banner",
     "Start looking": "banners/widget-image-banner",
@@ -40,7 +41,9 @@
     "We couldn’t load the listings": "heroes/widget-product-hero",
     "We couldn’t load the promotions": "banners/widget-promo-tile",
     "What are you looking for?": "heroes/widget-search-hero",
+    "What people save most": "listings/widget-listing-carousel",
     "What there is, on a map": "heroes/widget-search-hero",
+    "Worth a look": "listings/widget-listing-grid",
     "{amount} off": "banners/ui",
     "{count} min": "heroes/widget-editorial-hero",
     "{share} off": "banners/ui"
@@ -51,7 +54,9 @@
     "Address of the app for iPhone": "banners/widget-app-download",
     "Address of the video, or empty for only the picture": "heroes/widget-video-hero",
     "Heading": "banners/widget-app-download",
+    "How many": "listings/widget-listing-carousel",
     "How many listings, without slides of your own": "heroes/widget-slider-hero",
+    "Id of a category, or empty for all of them": "listings/widget-listing-carousel",
     "Name at the top of the magazine": "heroes/widget-editorial-hero",
     "One per line: address | shows": "banners/widget-image-banner",
     "One per line: title | text | link | picture": "heroes/widget-slider-hero",
@@ -66,6 +71,7 @@
     "What the field says while it is empty": "heroes/widget-search-hero",
     "What to show": "heroes/widget-product-hero",
     "When there is nothing to show": "banners/widget-promo-tile",
+    "Where all of them are": "listings/widget-listing-carousel",
     "Where the button leads": "banners/widget-image-banner"
   }
 }

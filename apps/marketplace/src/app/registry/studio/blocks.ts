@@ -1762,6 +1762,20 @@ export const blocks: Blocks = {
       isForStaff: false,
     },
     {
+      name: 'blocks/listings/listing-carousel',
+      label: 'Listing carousel',
+      module: 'blocks/listings',
+      designs: ['peek', 'coverflow', 'full-bleed'],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/listings/listing-grid',
+      label: 'Listing grid',
+      module: 'blocks/listings',
+      designs: ['even', 'masonry', 'featured-first'],
+      isForStaff: false,
+    },
+    {
       name: 'studio/themes/theme-preview',
       label: 'Theme preview',
       module: 'studio/themes',

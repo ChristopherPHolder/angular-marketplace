@@ -1,0 +1,44 @@
+<div class="wall">
+  <div class="first">
+    <blocks-block-heading [heading]="options().title" />
+    @if (options().link) {
+      <a class="all" [coreMarketLink]="options().link"
+        >{{ 'See all' | text }} <ds-icon name="arrow-right"
+      /></a>
+    }
+  </div>
+  <ds-swiper
+    interactionMoving
+    #moving="interactionMoving"
+    #swiper
+    itemsPerView="1.25"
+    [itemsPerViewWide]="3.2"
+    gap="0px"
+    [dots]="false"
+    [label]="options().title | text"
+    [previousLabel]="'Previous' | text"
+    [nextLabel]="'Next' | text"
+    [pauseLabel]="'Pause' | text"
+    [playLabel]="'Play' | text"
+    [autoplay]="moving.controls().autoplay"
+    (moved)="$event === 'next' ? swiper.next() : swiper.previous()"
+  >
+    @for (one of listings(); track one.id) {
+      <ds-swiper-slide>
+        <a class="tall" [coreMarketLink]="'listing/details/' + one.id">
+          @if (one.pictures[0]; as picture) {
+            <core-media-image
+              ratio="auto"
+              [picture]="picture"
+              [sizes]="{ phone: '80vw', desktop: '26rem' }"
+            />
+          }
+          <span class="words"
+            ><b>{{ one | listingTitle }}</b>
+            <span>{{ one.price | money }}</span></span
+          >
+        </a>
+      </ds-swiper-slide>
+    }
+  </ds-swiper>
+</div>

@@ -1,0 +1,29 @@
+<div class="top">
+  <blocks-block-heading [heading]="options().title" />
+  @if (options().link) {
+    <a dsLink [coreMarketLink]="options().link">{{ 'See all' | text }}</a>
+  }
+</div>
+<ds-masonry [label]="options().title | text" columnWidth="min(42cqi, 15rem)">
+  @for (one of listings(); track one.id) {
+    <ds-masonry-item>
+      <a
+        class="brick"
+        [coreMarketLink]="'listing/details/' + one.id"
+        [style.aspect-ratio]="RATIOS[$index % RATIOS.length]"
+      >
+        @if (one.pictures[0]; as picture) {
+          <core-media-image
+            ratio="auto"
+            [picture]="picture"
+            [sizes]="{ phone: '50vw', desktop: '18rem' }"
+          />
+        }
+        <span class="words"
+          ><b>{{ one | listingTitle }}</b>
+          <span>{{ one.price | money }}</span></span
+        >
+      </a>
+    </ds-masonry-item>
+  }
+</ds-masonry>

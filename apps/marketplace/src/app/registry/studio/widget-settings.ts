@@ -241,6 +241,14 @@ export const widgetSettings: Readonly<
     import('@marketplace/blocks/heroes/widget-event-hero').then(
       (m) => m.EventHeroSettings,
     ),
+  'blocks/listings/listing-carousel': () =>
+    import('@marketplace/blocks/listings/widget-listing-carousel').then(
+      (m) => m.ListingCarouselSettings,
+    ),
+  'blocks/listings/listing-grid': () =>
+    import('@marketplace/blocks/listings/widget-listing-grid').then(
+      (m) => m.ListingGridSettings,
+    ),
   'studio/themes/theme-preview': () =>
     import('@marketplace/studio/themes/widget-theme-preview').then(
       (m) => m.ThemePreviewSettings,

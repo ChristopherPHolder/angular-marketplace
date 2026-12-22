@@ -60,6 +60,7 @@ export const widgets: readonly WidgetDefinition[] = [
         'editorial-hero',
         'event-hero',
       ],
+      listings: ['listing-carousel', 'listing-grid'],
     },
     () => import('./widgets/blocks').then((m) => m.loads),
   ),
