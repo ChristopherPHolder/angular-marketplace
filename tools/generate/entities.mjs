@@ -114,7 +114,9 @@ const DESCRIPTIONS = {
     icon: 'user',
     title: 'name',
     sort: 'name',
-    search: ['name', 'email', 'city'],
+    // Everybody can search, and nobody should learn who has an account here.
+    search: ['name', 'city'],
+    neverFoundBy: ['email', 'phone'],
     count: 80,
     fields: [
       text('name', 'Name', {

@@ -600,6 +600,16 @@ describe(select${pascal(plural)}, () => {
     expect(select${pascal(plural)}(all, { filters: { id: 'demo:3' } }).items).toEqual([others[1]]);
     expect(select${pascal(plural)}(all, { text: 'zebra crossing' }).total).toBe(0);
   });
-});
+${(entity.neverFoundBy ?? [])
+  .map(
+    (field) => `
+  it('finds nobody by their ${field}', () => {
+    const one = { ...${it}, ${field}: 'zebra-crossing' };
+
+    expect(select${pascal(plural)}([one], { text: 'zebra-crossing' }).total).toBe(0);
+  });
+`,
+  )
+  .join('')}});
 `;
 }
