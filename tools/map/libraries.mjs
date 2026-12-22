@@ -18,7 +18,13 @@ const OVERVIEW_PARTS = [
 ];
 
 /** Domains that keep something in this browser. */
-const REMEMBERS = ['purchase/bag', 'discovery/saved', 'discovery/compare'];
+const REMEMBERS = [
+  'purchase/bag',
+  'discovery/saved',
+  'discovery/compare',
+  'discovery/recommendations',
+  'search/query',
+];
 
 /** Pages that ask the search engine, with the filters of the market's catalog. */
 const ON_SEARCH = [
@@ -139,12 +145,6 @@ const REACTS = [
   ['viewing-images', /^gallery|gallery block|photos|close-up viewer/],
   ['waiting', /search chat|result list/],
 ];
-const reactsWith = (widget, family) =>
-  [
-    ...new Set([
-      ...REACTS.filter(([, pattern]) => pattern.test(widget)).map(
-        ([name]) => name,
-      ),
 /** Blocks are what people see first: nearly every one has pictures, moves or both. */
 const BLOCKS_NEED = [
   'core/media/ui',
@@ -155,6 +155,12 @@ const BLOCKS_NEED = [
   'interactions/opening-a-listing',
   'interactions/pointing-at-a-card',
 ];
+const reactsWith = (widget, family) =>
+  [
+    ...new Set([
+      ...REACTS.filter(([, pattern]) => pattern.test(widget)).map(
+        ([name]) => name,
+      ),
       ...(FAMILY_REACTS[family] ?? []),
     ]),
   ].map((name) => `interactions/${name}`);
@@ -411,6 +417,16 @@ export function planLibraries() {
           (link) =>
             link.via === via && link[side] === `${area.name}/${domain.name}`,
         );
+      /** What a tool for running a market works with, such as the layouts there are. */
+      const needs = (...libraries) =>
+        (domain.needs ?? []).flatMap((name) =>
+          find(map.core, name)
+            .libraries.filter((library) => libraries.includes(library))
+            .map((library) => core(name, library)),
+        );
+      /** Parts of a domain it uses that it shows as well, such as a preview. */
+      const shows = (library) =>
+        (domain.shows ?? []).map((name) => `${area.name}/${name}/${library}`);
       const pages = domain.pages.map((page) => at(`feature-${slug(page)}`));
       const kinds = new Map(
         domain.pages.map((page) => [
@@ -501,6 +517,8 @@ export function planLibraries() {
                 ]
               : []),
             ...(sends('action', 'from') ? [core('actions', 'util')] : []),
+            ...needs('ui', 'util'),
+            ...shows('ui'),
           ],
           map.pageParts[kinds.get(page)] ?? OVERVIEW_PARTS,
         );
@@ -542,13 +560,15 @@ export function planLibraries() {
               ? [core('reporting', 'util')]
               : []),
             ...(family === 'trail' ? [core('navigation', 'util')] : []),
+            ...(area.name === 'blocks' ? BLOCKS_NEED : []),
             ...reactsWith(widget, family),
+            ...needs('ui', 'util'),
+            ...shows('ui'),
           ],
           [
             ...designsOf(area, domain, widget),
             ...map.designs.extras,
             ...(area.extras ?? []),
-            ...(area.name === 'blocks' ? BLOCKS_NEED : []),
           ],
         );
       }
@@ -570,6 +590,7 @@ export function planLibraries() {
               ])
             : []),
           ...(area.shared ? [core('configuration', 'util')] : []),
+          ...needs('ui', 'util'),
         ],
         area.shared ?? partsOf(domain),
       );
@@ -592,6 +613,7 @@ export function planLibraries() {
         ...(REMEMBERS.includes(`${area.name}/${domain.name}`)
           ? [core('storage', 'util')]
           : []),
+        ...needs('util'),
       ]);
       add(at('testing'), 'area', 'testing', [
         at('data-access'),
@@ -610,6 +632,8 @@ export function planLibraries() {
         ...usedEntities(area, domain)
           .filter((entity) => entityHas(entity, 'contract'))
           .map((entity) => `entities/${entity}/testing`),
+        ...needs('util', 'testing'),
+        ...shows('testing'),
       ]);
     }
   }

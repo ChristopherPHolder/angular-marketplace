@@ -2,7 +2,7 @@
 import { camel, pascal, slug } from '../names.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
-import { SPECIAL_STORES } from './special-stores.mjs';
+import { MORE_STORES, SPECIAL_STORES } from './special-stores.mjs';
 import {
   OPENS,
   OPERATIONS,
@@ -17,7 +17,10 @@ export { createVerb };
 export function dataAccessFiles(at) {
   const domain = domainOf(at.domain);
   const special = SPECIAL_STORES[domain.path];
-  const parts = special ? special(domain) : storeParts(domain);
+  const parts = [
+    ...(special ? special(domain) : storeParts(domain)),
+    ...(MORE_STORES[domain.path]?.() ?? []),
+  ];
   const handlers = domain.handles
     .filter((name) => name in OPENS)
     .flatMap((name) => handlerParts(domain, name));
