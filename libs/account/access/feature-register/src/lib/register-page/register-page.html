@@ -1,0 +1,41 @@
+<core-page-layout page="account/access/register">
+  <ng-template coreSlot="main">
+    @if (entrance.asks(); as from) {
+      <account-access-card
+        heading="Is this your address?"
+        intro="Your account opens as soon as you enter the code."
+        [problem]="entrance.problem()"
+      >
+        <account-code-step
+          [from]="from"
+          [email]="entrance.email()"
+          [demoCode]="entrance.demoCode()"
+          [busy]="entrance.isBusy()"
+          (entered)="enter($event)"
+          (again)="entrance.sendCode(entrance.email())"
+        />
+      </account-access-card>
+    } @else {
+      <account-access-card
+        heading="Create an account"
+        intro="One account for buying and selling."
+        [problem]="entrance.problem()"
+      >
+        <core-schema-form
+          [schema]="schema"
+          submitLabel="Create my account"
+          busyLabel="Sending…"
+          [busy]="entrance.isBusy()"
+          (submitted)="send($event)"
+        />
+        <a
+          slot="others"
+          dsLink
+          coreMarketLink="account/access"
+          [marketLinkParams]="params()"
+          >{{ 'I have an account' | text }}</a
+        >
+      </account-access-card>
+    }
+  </ng-template>
+</core-page-layout>

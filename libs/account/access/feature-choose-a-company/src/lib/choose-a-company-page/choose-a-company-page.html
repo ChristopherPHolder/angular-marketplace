@@ -1,0 +1,48 @@
+<core-page-layout page="account/access/choose-a-company">
+  <ng-template coreSlot="main">
+    <account-access-card
+      heading="Who do you act for?"
+      intro="Orders, offers and messages belong to whoever you choose here."
+      [problem]="switching.problem()"
+    >
+      @if (companies.hasValue()) {
+        <ds-radio
+          appearance="card"
+          [label]="'Who do you act for?' | text"
+          [(value)]="chosen"
+        >
+          @for (company of companies.value(); track company.id) {
+            <ds-radio-option
+              [value]="company.id"
+              [description]="company.role | text"
+              >{{ company.name }}</ds-radio-option
+            >
+          }
+          <ds-radio-option
+            [value]="myself"
+            [description]="'As a private person' | text"
+            >{{ user()?.name }}</ds-radio-option
+          >
+        </ds-radio>
+        <button
+          dsButton
+          wide
+          size="large"
+          type="button"
+          [disabled]="!isNew()"
+          [loading]="switching.isBusy()"
+          (click)="actFor()"
+        >
+          {{ 'Continue' | text }}
+        </button>
+      } @else if (companies.error()) {
+        <core-error-message
+          message="We couldn’t load your companies"
+          (retry)="companies.reload()"
+        />
+      } @else {
+        <ds-loading-state like="list" [count]="3" [label]="'Loading' | text" />
+      }
+    </account-access-card>
+  </ng-template>
+</core-page-layout>

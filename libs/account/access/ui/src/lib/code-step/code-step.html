@@ -1,0 +1,63 @@
+@if (demoCode(); as code) {
+  <ds-alert tone="info">
+    {{
+      'This is a demo and sends no e-mail. Your code is {code}.'
+        | text: { code }
+    }}
+  </ds-alert>
+}
+<form method="post" (submit)="$event.preventDefault(); send()">
+  @if (isRecovering()) {
+    <ds-form-field
+      [label]="'One of your recovery codes' | text"
+      [help]="'You got them when you turned this on. Each works once.' | text"
+    >
+      <input
+        dsInput
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+        [(value)]="code"
+      />
+    </ds-form-field>
+  } @else {
+    <ds-form-field
+      [label]="'The six digits' | text"
+      [help]="
+        from() === 'app'
+          ? ('Your authenticator app shows them.' | text)
+          : ('We sent them to {email}. They work for ten minutes.'
+            | text: { email: email() })
+      "
+    >
+      <ds-code-input [(value)]="code" (completed)="send()" />
+    </ds-form-field>
+  }
+  <button
+    dsButton
+    wide
+    size="large"
+    type="submit"
+    [disabled]="!isComplete()"
+    [loading]="busy()"
+  >
+    {{ 'Continue' | text }}
+  </button>
+</form>
+@if (from() === 'mail') {
+  <button dsButton variant="ghost" type="button" (click)="again.emit()">
+    {{ 'Send me a new code' | text }}
+  </button>
+} @else {
+  <button
+    dsButton
+    variant="ghost"
+    type="button"
+    (click)="recover(!isRecovering())"
+  >
+    {{
+      (isRecovering() ? 'I have my phone after all' : 'I don’t have my phone')
+        | text
+    }}
+  </button>
+}
