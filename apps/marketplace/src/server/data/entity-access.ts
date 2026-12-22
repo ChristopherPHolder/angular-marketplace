@@ -1,3 +1,4 @@
+import { Side } from '@marketplace/core/api/util';
 import { HttpError } from '../http/http-error';
 import { Body } from '../http/schemas';
 import { Visitor, can, requireSignedIn } from '../session/visitor';
@@ -67,6 +68,12 @@ export class EntityAccess {
     const { unlistedStatuses = [] } = this.rules;
     const isUnlisted = unlistedStatuses.includes(String(item['status']));
     return (!isUnlisted || this.isStaff) && this.canSee(item);
+  }
+
+  /** Whether they bought this, or sell it. Staff only see their own this way. */
+  async isOn(side: Side, item: Item): Promise<boolean> {
+    const { isMaker, isSeller, canRead } = await this.sidesOf(item);
+    return side === 'selling' ? isSeller : isMaker || (canRead && !isSeller);
   }
 
   async checkChange(item: Item, changes: Body): Promise<void> {
