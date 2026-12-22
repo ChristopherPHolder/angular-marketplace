@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/entities/conversation/data-access",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/entities/conversation/contract": "0.0.1",
+    "@marketplace/entities/conversation/model": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

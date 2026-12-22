@@ -1,0 +1,10 @@
+{
+  "name": "@marketplace/entities/review/contract",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/entities/review/model": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

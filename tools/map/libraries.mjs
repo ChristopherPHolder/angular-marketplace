@@ -101,6 +101,7 @@ export function planLibraries() {
       'ui',
       [
         core('catalog', 'util'),
+        core('configuration', 'util'),
         core('localization', 'util'),
         core('localization', 'ui'),
       ],
@@ -144,7 +145,13 @@ export function planLibraries() {
   for (const { name, uses, views = [] } of map.entities) {
     const at = (entity, library) => `entities/${entity}/${library}`;
     const imports = {
-      model: uses.map((used) => at(used, 'model')),
+      model: [
+        ...uses.map((used) => at(used, 'model')),
+        core('api', 'util'),
+        core('search', 'util'),
+        core('media', 'util'),
+        ...(name === 'listing' ? [core('catalog', 'util')] : []),
+      ],
       contract: [at(name, 'model'), core('api', 'util')],
       'data-access': [
         at(name, 'model'),
@@ -156,13 +163,23 @@ export function planLibraries() {
         at(name, 'model'),
         core('localization', 'ui'),
         ...uses.map((used) => at(used, 'ui')),
-        ...(name === 'listing' ? [core('catalog', 'ui')] : []),
+        ...uses.map((used) => at(used, 'model')),
+        core('localization', 'util'),
+        ...(name === 'listing'
+          ? [
+              core('catalog', 'ui'),
+              core('configuration', 'util'),
+              'interactions/opening-a-listing',
+              'interactions/pointing-at-a-card',
+            ]
+          : []),
       ],
       testing: [
         at(name, 'model'),
         ...(entityHas(name, 'contract')
           ? [at(name, 'contract'), at(name, 'data-access'), core('api', 'util')]
           : []),
+        core('media', 'util'),
       ],
     };
     const types = { model: 'util' };
@@ -181,16 +198,23 @@ export function planLibraries() {
 
   for (const { name, provides } of map.sources) {
     const connection = `sources/${name}/connection`;
-    add(connection, 'sources', 'source', [core('sources', 'util')]);
+    const translating = [
+      core('sources', 'util'),
+      core('api', 'util'),
+      core('configuration', 'util'),
+      core('media', 'util'),
+      core('catalog', 'util'),
+    ];
+    add(connection, 'sources', 'source', translating);
     for (const provided of provides) {
       const thing = provided.split('/')[1];
       add(`sources/${name}/${thing}`, 'sources', 'source', [
         connection,
         `${provided}/contract`,
         ...(provided.startsWith('entities/')
-          ? [`${provided}/model`, core('api', 'util')]
+          ? [`${provided}/model`]
           : [`${provided}/util`]),
-        core('sources', 'util'),
+        ...translating,
       ]);
     }
   }

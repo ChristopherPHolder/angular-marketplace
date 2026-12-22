@@ -541,6 +541,395 @@
       "@marketplace/design-system/virtual-list": [
         "./libs/design-system/virtual-list/src/index.ts"
       ],
+      "@marketplace/entities/abuse-report/contract": [
+        "./libs/entities/abuse-report/contract/src/index.ts"
+      ],
+      "@marketplace/entities/abuse-report/data-access": [
+        "./libs/entities/abuse-report/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/abuse-report/model": [
+        "./libs/entities/abuse-report/model/src/index.ts"
+      ],
+      "@marketplace/entities/abuse-report/testing": [
+        "./libs/entities/abuse-report/testing/src/index.ts"
+      ],
+      "@marketplace/entities/address/contract": [
+        "./libs/entities/address/contract/src/index.ts"
+      ],
+      "@marketplace/entities/address/data-access": [
+        "./libs/entities/address/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/address/model": [
+        "./libs/entities/address/model/src/index.ts"
+      ],
+      "@marketplace/entities/address/testing": [
+        "./libs/entities/address/testing/src/index.ts"
+      ],
+      "@marketplace/entities/bid/contract": [
+        "./libs/entities/bid/contract/src/index.ts"
+      ],
+      "@marketplace/entities/bid/data-access": [
+        "./libs/entities/bid/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/bid/model": [
+        "./libs/entities/bid/model/src/index.ts"
+      ],
+      "@marketplace/entities/bid/testing": [
+        "./libs/entities/bid/testing/src/index.ts"
+      ],
+      "@marketplace/entities/booking/contract": [
+        "./libs/entities/booking/contract/src/index.ts"
+      ],
+      "@marketplace/entities/booking/data-access": [
+        "./libs/entities/booking/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/booking/model": [
+        "./libs/entities/booking/model/src/index.ts"
+      ],
+      "@marketplace/entities/booking/testing": [
+        "./libs/entities/booking/testing/src/index.ts"
+      ],
+      "@marketplace/entities/campaign/contract": [
+        "./libs/entities/campaign/contract/src/index.ts"
+      ],
+      "@marketplace/entities/campaign/data-access": [
+        "./libs/entities/campaign/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/campaign/model": [
+        "./libs/entities/campaign/model/src/index.ts"
+      ],
+      "@marketplace/entities/campaign/testing": [
+        "./libs/entities/campaign/testing/src/index.ts"
+      ],
+      "@marketplace/entities/case/contract": [
+        "./libs/entities/case/contract/src/index.ts"
+      ],
+      "@marketplace/entities/case/data-access": [
+        "./libs/entities/case/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/case/model": [
+        "./libs/entities/case/model/src/index.ts"
+      ],
+      "@marketplace/entities/case/testing": [
+        "./libs/entities/case/testing/src/index.ts"
+      ],
+      "@marketplace/entities/category/contract": [
+        "./libs/entities/category/contract/src/index.ts"
+      ],
+      "@marketplace/entities/category/data-access": [
+        "./libs/entities/category/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/category/model": [
+        "./libs/entities/category/model/src/index.ts"
+      ],
+      "@marketplace/entities/category/testing": [
+        "./libs/entities/category/testing/src/index.ts"
+      ],
+      "@marketplace/entities/claim/contract": [
+        "./libs/entities/claim/contract/src/index.ts"
+      ],
+      "@marketplace/entities/claim/data-access": [
+        "./libs/entities/claim/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/claim/model": [
+        "./libs/entities/claim/model/src/index.ts"
+      ],
+      "@marketplace/entities/claim/testing": [
+        "./libs/entities/claim/testing/src/index.ts"
+      ],
+      "@marketplace/entities/client/contract": [
+        "./libs/entities/client/contract/src/index.ts"
+      ],
+      "@marketplace/entities/client/data-access": [
+        "./libs/entities/client/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/client/model": [
+        "./libs/entities/client/model/src/index.ts"
+      ],
+      "@marketplace/entities/client/testing": [
+        "./libs/entities/client/testing/src/index.ts"
+      ],
+      "@marketplace/entities/collection/contract": [
+        "./libs/entities/collection/contract/src/index.ts"
+      ],
+      "@marketplace/entities/collection/data-access": [
+        "./libs/entities/collection/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/collection/model": [
+        "./libs/entities/collection/model/src/index.ts"
+      ],
+      "@marketplace/entities/collection/testing": [
+        "./libs/entities/collection/testing/src/index.ts"
+      ],
+      "@marketplace/entities/conversation/contract": [
+        "./libs/entities/conversation/contract/src/index.ts"
+      ],
+      "@marketplace/entities/conversation/data-access": [
+        "./libs/entities/conversation/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/conversation/model": [
+        "./libs/entities/conversation/model/src/index.ts"
+      ],
+      "@marketplace/entities/conversation/testing": [
+        "./libs/entities/conversation/testing/src/index.ts"
+      ],
+      "@marketplace/entities/guide/contract": [
+        "./libs/entities/guide/contract/src/index.ts"
+      ],
+      "@marketplace/entities/guide/data-access": [
+        "./libs/entities/guide/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/guide/model": [
+        "./libs/entities/guide/model/src/index.ts"
+      ],
+      "@marketplace/entities/guide/testing": [
+        "./libs/entities/guide/testing/src/index.ts"
+      ],
+      "@marketplace/entities/invoice/contract": [
+        "./libs/entities/invoice/contract/src/index.ts"
+      ],
+      "@marketplace/entities/invoice/data-access": [
+        "./libs/entities/invoice/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/invoice/model": [
+        "./libs/entities/invoice/model/src/index.ts"
+      ],
+      "@marketplace/entities/invoice/testing": [
+        "./libs/entities/invoice/testing/src/index.ts"
+      ],
+      "@marketplace/entities/listing/contract": [
+        "./libs/entities/listing/contract/src/index.ts"
+      ],
+      "@marketplace/entities/listing/data-access": [
+        "./libs/entities/listing/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/listing/model": [
+        "./libs/entities/listing/model/src/index.ts"
+      ],
+      "@marketplace/entities/listing/testing": [
+        "./libs/entities/listing/testing/src/index.ts"
+      ],
+      "@marketplace/entities/market/contract": [
+        "./libs/entities/market/contract/src/index.ts"
+      ],
+      "@marketplace/entities/market/data-access": [
+        "./libs/entities/market/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/market/model": [
+        "./libs/entities/market/model/src/index.ts"
+      ],
+      "@marketplace/entities/market/testing": [
+        "./libs/entities/market/testing/src/index.ts"
+      ],
+      "@marketplace/entities/media-asset/contract": [
+        "./libs/entities/media-asset/contract/src/index.ts"
+      ],
+      "@marketplace/entities/media-asset/data-access": [
+        "./libs/entities/media-asset/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/media-asset/model": [
+        "./libs/entities/media-asset/model/src/index.ts"
+      ],
+      "@marketplace/entities/media-asset/testing": [
+        "./libs/entities/media-asset/testing/src/index.ts"
+      ],
+      "@marketplace/entities/metric/contract": [
+        "./libs/entities/metric/contract/src/index.ts"
+      ],
+      "@marketplace/entities/metric/data-access": [
+        "./libs/entities/metric/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/metric/model": [
+        "./libs/entities/metric/model/src/index.ts"
+      ],
+      "@marketplace/entities/metric/testing": [
+        "./libs/entities/metric/testing/src/index.ts"
+      ],
+      "@marketplace/entities/notification/contract": [
+        "./libs/entities/notification/contract/src/index.ts"
+      ],
+      "@marketplace/entities/notification/data-access": [
+        "./libs/entities/notification/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/notification/model": [
+        "./libs/entities/notification/model/src/index.ts"
+      ],
+      "@marketplace/entities/notification/testing": [
+        "./libs/entities/notification/testing/src/index.ts"
+      ],
+      "@marketplace/entities/offer/contract": [
+        "./libs/entities/offer/contract/src/index.ts"
+      ],
+      "@marketplace/entities/offer/data-access": [
+        "./libs/entities/offer/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/offer/model": [
+        "./libs/entities/offer/model/src/index.ts"
+      ],
+      "@marketplace/entities/offer/testing": [
+        "./libs/entities/offer/testing/src/index.ts"
+      ],
+      "@marketplace/entities/order/contract": [
+        "./libs/entities/order/contract/src/index.ts"
+      ],
+      "@marketplace/entities/order/data-access": [
+        "./libs/entities/order/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/order/model": [
+        "./libs/entities/order/model/src/index.ts"
+      ],
+      "@marketplace/entities/order/testing": [
+        "./libs/entities/order/testing/src/index.ts"
+      ],
+      "@marketplace/entities/payment/contract": [
+        "./libs/entities/payment/contract/src/index.ts"
+      ],
+      "@marketplace/entities/payment/data-access": [
+        "./libs/entities/payment/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/payment/model": [
+        "./libs/entities/payment/model/src/index.ts"
+      ],
+      "@marketplace/entities/payment/testing": [
+        "./libs/entities/payment/testing/src/index.ts"
+      ],
+      "@marketplace/entities/payout/contract": [
+        "./libs/entities/payout/contract/src/index.ts"
+      ],
+      "@marketplace/entities/payout/data-access": [
+        "./libs/entities/payout/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/payout/model": [
+        "./libs/entities/payout/model/src/index.ts"
+      ],
+      "@marketplace/entities/payout/testing": [
+        "./libs/entities/payout/testing/src/index.ts"
+      ],
+      "@marketplace/entities/price/model": [
+        "./libs/entities/price/model/src/index.ts"
+      ],
+      "@marketplace/entities/price/testing": [
+        "./libs/entities/price/testing/src/index.ts"
+      ],
+      "@marketplace/entities/promotion/contract": [
+        "./libs/entities/promotion/contract/src/index.ts"
+      ],
+      "@marketplace/entities/promotion/data-access": [
+        "./libs/entities/promotion/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/promotion/model": [
+        "./libs/entities/promotion/model/src/index.ts"
+      ],
+      "@marketplace/entities/promotion/testing": [
+        "./libs/entities/promotion/testing/src/index.ts"
+      ],
+      "@marketplace/entities/question/contract": [
+        "./libs/entities/question/contract/src/index.ts"
+      ],
+      "@marketplace/entities/question/data-access": [
+        "./libs/entities/question/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/question/model": [
+        "./libs/entities/question/model/src/index.ts"
+      ],
+      "@marketplace/entities/question/testing": [
+        "./libs/entities/question/testing/src/index.ts"
+      ],
+      "@marketplace/entities/quote/contract": [
+        "./libs/entities/quote/contract/src/index.ts"
+      ],
+      "@marketplace/entities/quote/data-access": [
+        "./libs/entities/quote/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/quote/model": [
+        "./libs/entities/quote/model/src/index.ts"
+      ],
+      "@marketplace/entities/quote/testing": [
+        "./libs/entities/quote/testing/src/index.ts"
+      ],
+      "@marketplace/entities/review/contract": [
+        "./libs/entities/review/contract/src/index.ts"
+      ],
+      "@marketplace/entities/review/data-access": [
+        "./libs/entities/review/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/review/model": [
+        "./libs/entities/review/model/src/index.ts"
+      ],
+      "@marketplace/entities/review/testing": [
+        "./libs/entities/review/testing/src/index.ts"
+      ],
+      "@marketplace/entities/seller/contract": [
+        "./libs/entities/seller/contract/src/index.ts"
+      ],
+      "@marketplace/entities/seller/data-access": [
+        "./libs/entities/seller/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/seller/model": [
+        "./libs/entities/seller/model/src/index.ts"
+      ],
+      "@marketplace/entities/seller/testing": [
+        "./libs/entities/seller/testing/src/index.ts"
+      ],
+      "@marketplace/entities/shipment/contract": [
+        "./libs/entities/shipment/contract/src/index.ts"
+      ],
+      "@marketplace/entities/shipment/data-access": [
+        "./libs/entities/shipment/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/shipment/model": [
+        "./libs/entities/shipment/model/src/index.ts"
+      ],
+      "@marketplace/entities/shipment/testing": [
+        "./libs/entities/shipment/testing/src/index.ts"
+      ],
+      "@marketplace/entities/source-connection/contract": [
+        "./libs/entities/source-connection/contract/src/index.ts"
+      ],
+      "@marketplace/entities/source-connection/data-access": [
+        "./libs/entities/source-connection/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/source-connection/model": [
+        "./libs/entities/source-connection/model/src/index.ts"
+      ],
+      "@marketplace/entities/source-connection/testing": [
+        "./libs/entities/source-connection/testing/src/index.ts"
+      ],
+      "@marketplace/entities/user/contract": [
+        "./libs/entities/user/contract/src/index.ts"
+      ],
+      "@marketplace/entities/user/data-access": [
+        "./libs/entities/user/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/user/model": [
+        "./libs/entities/user/model/src/index.ts"
+      ],
+      "@marketplace/entities/user/testing": [
+        "./libs/entities/user/testing/src/index.ts"
+      ],
+      "@marketplace/fields/distance": ["./libs/fields/distance/src/index.ts"],
+      "@marketplace/fields/measurement": [
+        "./libs/fields/measurement/src/index.ts"
+      ],
+      "@marketplace/fields/number": ["./libs/fields/number/src/index.ts"],
+      "@marketplace/fields/percentage": [
+        "./libs/fields/percentage/src/index.ts"
+      ],
+      "@marketplace/fields/price-range": [
+        "./libs/fields/price-range/src/index.ts"
+      ],
+      "@marketplace/fields/price": ["./libs/fields/price/src/index.ts"],
+      "@marketplace/fields/quantity": ["./libs/fields/quantity/src/index.ts"],
+      "@marketplace/fields/rating": ["./libs/fields/rating/src/index.ts"],
+      "@marketplace/fields/recurring-price": [
+        "./libs/fields/recurring-price/src/index.ts"
+      ],
+      "@marketplace/fields/unit-price": [
+        "./libs/fields/unit-price/src/index.ts"
+      ],
+      "@marketplace/fields/volume": ["./libs/fields/volume/src/index.ts"],
+      "@marketplace/fields/weight": ["./libs/fields/weight/src/index.ts"],
+      "@marketplace/fields/year": ["./libs/fields/year/src/index.ts"],
       "@marketplace/interactions/adding-to-the-bag": [
         "./libs/interactions/adding-to-the-bag/src/index.ts"
       ],
