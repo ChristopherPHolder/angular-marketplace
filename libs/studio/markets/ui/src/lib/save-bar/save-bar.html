@@ -18,7 +18,7 @@
   variant="ghost"
   iconOnly
   [attr.aria-label]="'Undo' | text"
-  [title]="'Undo' | text"
+  [dsTooltip]="'Undo' | text"
   [disabled]="!canStepBack() || busy()"
   (click)="steppedBack.emit()"
 >
@@ -30,7 +30,7 @@
   variant="ghost"
   iconOnly
   [attr.aria-label]="'Redo' | text"
-  [title]="'Redo' | text"
+  [dsTooltip]="'Redo' | text"
   [disabled]="!canStepForward() || busy()"
   (click)="steppedForward.emit()"
 >
