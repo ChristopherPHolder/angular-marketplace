@@ -283,7 +283,16 @@ ${members}
   protected change(changes: Partial<AttributeDefinition>): void {
     this.settings.update((settings) => ({ ...settings, ...changes }));
     this.valueChange.emit(this.settings());
-  }`,
+  }
+${
+  /\bsetOwn\(/.test(template + members)
+    ? `
+  /** For what only this type of field knows. */
+  protected setOwn(changes: Options): void {
+    this.change({ settings: { ...this.settings().settings, ...changes } });
+  }`
+    : ''
+}`,
   helpers,
   tests: tests.length
     ? tests

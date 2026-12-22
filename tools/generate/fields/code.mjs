@@ -4,7 +4,7 @@ const MODULES = {
   '@angular/core':
     'Component DestroyRef Pipe PipeTransform afterNextRender computed effect inject input linkedSignal output signal untracked',
   '@marketplace/core/catalog/util': 'AttributeDefinition RangeFilter',
-  '@marketplace/core/configuration/util': 'MarketStore',
+  '@marketplace/core/configuration/util': 'MarketStore Options',
   '@marketplace/core/localization/util': 'Texts',
   '@marketplace/design-system/color-picker': 'ColorSwatch',
   '@marketplace/design-system/combobox': 'ComboboxOption',
@@ -24,7 +24,7 @@ const MODULES = {
   '@marketplace/toolkit/text':
     'initialsOf joinWords maskAllButLast matchesSearch shorten',
   '@marketplace/toolkit/units':
-    'LengthUnit Quantity Unit UnitSystem VolumeUnit WeightUnit convert formatQuantity kindOfUnit toReadable',
+    'LengthUnit Quantity Unit UnitKind UnitSystem VolumeUnit WeightUnit convert formatQuantity kindOfUnit toReadable',
   '@marketplace/toolkit/urls': 'buildQuery safeWebsite siteName',
   '@marketplace/toolkit/validation': 'checkEmail checkPhone checkPostcode',
 };
@@ -145,7 +145,7 @@ export function exportsOf(code) {
 /**
  * The import lines for some code.
  *
- * @param own names by the file they come from, such as `../weight`
+ * @param own names by the file they come from, such as `../price`
  * @param parts what the template uses
  */
 export function importsFor(code, own, parts = []) {
