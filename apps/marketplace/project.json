@@ -1,0 +1,105 @@
+{
+  "name": "marketplace",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "mkt",
+  "sourceRoot": "apps/marketplace/src",
+  "tags": ["layer:app", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/marketplace",
+        "browser": "apps/marketplace/src/main.ts",
+        "tsConfig": "apps/marketplace/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/marketplace/public"
+          }
+        ],
+        "styles": ["apps/marketplace/src/styles.scss"],
+        "buildLibsFromSource": false,
+        "server": "apps/marketplace/src/main.server.ts",
+        "ssr": {
+          "entry": "apps/marketplace/src/server.ts"
+        },
+        "outputMode": "server",
+        "security": {
+          "allowedHosts": ["localhost"]
+        }
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        },
+        "incremental": {
+          "tsConfig": "apps/marketplace/tsconfig.app.incremental.json"
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "configurations": {
+        "production": {
+          "buildTarget": "marketplace:build:production"
+        },
+        "development": {
+          "buildTarget": "marketplace:build:development,incremental"
+        },
+        "source": {
+          "buildTarget": "marketplace:build:development"
+        }
+      },
+      "dependsOn": ["^build", "watch-libs"]
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "buildTarget": "marketplace:build:development",
+        "tsConfig": "apps/marketplace/tsconfig.spec.json",
+        "watch": false
+      }
+    },
+    "watch-libs": {
+      "continuous": true,
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx watch --projects=marketplace --includeDependencies -- nx run-many -t build --exclude=marketplace --outputStyle=static"
+      }
+    },
+    "serve-ssr": {
+      "continuous": true,
+      "dependsOn": ["build"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node dist/apps/marketplace/server/server.mjs"
+      }
+    }
+  }
+}

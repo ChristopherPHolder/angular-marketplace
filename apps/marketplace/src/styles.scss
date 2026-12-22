@@ -1,0 +1,52 @@
+/* The values a market starts from. Its theme replaces them. */
+:root {
+  --color-primary: #1f5eff;
+  --color-on-primary: #ffffff;
+  --color-background: #ffffff;
+  --color-surface: #f5f6f8;
+  --color-text: #16181d;
+  --color-text-muted: #5b6270;
+  --color-border: #d5d9e0;
+  --color-success: #17703a;
+  --color-warning: #8a5300;
+  --color-danger: #b3261e;
+  --color-focus: #1f5eff;
+  --radius: 8px;
+  --shadow: 0 2px 12px rgb(0 0 0 / 12%);
+  --space: 4px;
+  --font-body: system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --motion: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0s;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

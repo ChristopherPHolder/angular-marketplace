@@ -1,0 +1,8 @@
+// The app compiled against the libraries' build output instead of their sources, for `nx serve`.
+// `nx build` gets the same mapping from @nx/angular:application.
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "paths": { "@marketplace/*": ["../../dist/libs/*"] }
+  }
+}

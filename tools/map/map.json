@@ -1,0 +1,5222 @@
+{
+  "areas": [
+    {
+      "name": "discovery",
+      "purpose": "Find something worth looking at",
+      "core": [],
+      "domains": [
+        {
+          "name": "landing",
+          "pages": ["landing"],
+          "widgets": [
+            "hero",
+            "banner",
+            "trust strip",
+            "market highlights",
+            "newsletter signup"
+          ],
+          "uses": [],
+          "entities": ["listing", "collection"],
+          "alwaysOn": true,
+          "designs": {
+            "hero": ["search first", "image", "video", "product", "personal"]
+          }
+        },
+        {
+          "name": "categories",
+          "pages": ["category index", "category"],
+          "widgets": ["category menu", "category grid", "breadcrumbs"],
+          "uses": [],
+          "entities": ["category"],
+          "designs": {
+            "category menu": ["tree", "tiles", "columns", "icons"],
+            "category grid": ["equal", "bento", "circles"]
+          }
+        },
+        {
+          "name": "collections",
+          "pages": ["collection index", "collection"],
+          "widgets": ["collection carousel", "collection grid"],
+          "uses": [],
+          "entities": ["collection", "listing"],
+          "designs": {
+            "collection carousel": ["cards", "covers", "stacked"],
+            "collection grid": ["covers", "mosaic", "rows"]
+          }
+        },
+        {
+          "name": "recommendations",
+          "pages": ["picked for you"],
+          "widgets": ["similar listings", "recently viewed", "bought together"],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["picked for you"],
+          "designs": {
+            "similar listings": ["carousel", "grid", "list", "comparison"],
+            "bought together": ["equation", "list", "bundle"]
+          }
+        },
+        {
+          "name": "guides",
+          "pages": ["guide index", "guide", "guide topic"],
+          "widgets": ["guide teaser", "related guides"],
+          "uses": [],
+          "entities": ["guide"]
+        },
+        {
+          "name": "saved",
+          "pages": ["favourites", "saved sellers"],
+          "widgets": ["favourites strip"],
+          "uses": [],
+          "entities": ["listing", "seller"],
+          "access": "signed-in"
+        },
+        {
+          "name": "compare",
+          "pages": ["compare"],
+          "widgets": ["compare tray"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "deals",
+          "pages": ["deals"],
+          "widgets": ["deal of the day", "deal countdown"],
+          "uses": [],
+          "entities": ["listing", "promotion"],
+          "designs": {
+            "deal of the day": ["hero", "tile", "strip"],
+            "deal countdown": ["numbers", "bar", "flip clock"]
+          }
+        },
+        {
+          "name": "trends",
+          "pages": ["trends"],
+          "widgets": ["trending now", "price index"],
+          "uses": ["categories"],
+          "entities": ["category", "price"]
+        },
+        {
+          "name": "events",
+          "pages": ["event calendar", "event"],
+          "widgets": ["upcoming events"],
+          "uses": [],
+          "entities": ["guide"]
+        }
+      ],
+      "access": "anyone",
+      "group": "buying"
+    },
+    {
+      "name": "search",
+      "purpose": "Look for something specific, in whichever way suits",
+      "core": [],
+      "domains": [
+        {
+          "name": "results",
+          "pages": ["results"],
+          "widgets": [
+            "result list",
+            "result map",
+            "result gallery",
+            "sort menu",
+            "result grid",
+            "result calendar",
+            "result comparison",
+            "grouped results",
+            "no results"
+          ],
+          "uses": ["query", "filters"],
+          "entities": ["listing"],
+          "alwaysOn": true,
+          "core": ["search"],
+          "designs": {
+            "result list": [
+              "rows",
+              "compact rows",
+              "detailed rows",
+              "table",
+              "grouped by seller"
+            ],
+            "result grid": [
+              "small tiles",
+              "large tiles",
+              "masonry",
+              "mosaic",
+              "featured first",
+              "images only"
+            ],
+            "result map": ["split", "full screen", "clusters", "list on top"],
+            "result gallery": [
+              "swipe deck",
+              "full-screen feed",
+              "wall",
+              "video reel"
+            ],
+            "result calendar": ["month", "week", "agenda"],
+            "result comparison": ["side by side", "matrix"],
+            "grouped results": [
+              "by category",
+              "by price",
+              "by distance",
+              "by seller"
+            ],
+            "no results": ["change the search", "similar", "set an alert"],
+            "sort menu": ["list", "chips", "sheet"]
+          }
+        },
+        {
+          "name": "query",
+          "pages": ["advanced search"],
+          "widgets": [
+            "search bar",
+            "suggestions",
+            "recent searches",
+            "spelling correction"
+          ],
+          "uses": [],
+          "entities": ["category"],
+          "alwaysOn": true,
+          "core": ["search"],
+          "designs": {
+            "search bar": [
+              "simple",
+              "with category",
+              "with place and dates",
+              "segmented",
+              "overlay",
+              "conversational"
+            ],
+            "suggestions": ["text", "with images", "grouped", "trending"]
+          }
+        },
+        {
+          "name": "filters",
+          "pages": ["all filters"],
+          "widgets": [
+            "filter panel",
+            "active filters",
+            "quick filters",
+            "price histogram"
+          ],
+          "uses": [],
+          "entities": ["category", "price"],
+          "alwaysOn": true,
+          "core": ["search"],
+          "designs": {
+            "filter panel": [
+              "sidebar",
+              "drawer",
+              "top bar",
+              "full screen",
+              "step by step"
+            ],
+            "active filters": ["chips", "summary"],
+            "price histogram": ["bars", "curve", "simple range"]
+          }
+        },
+        {
+          "name": "map-search",
+          "pages": ["search on a map"],
+          "widgets": ["draw an area", "nearby listings", "location picker"],
+          "uses": ["filters"],
+          "entities": ["listing", "address"],
+          "core": ["search"]
+        },
+        {
+          "name": "photo-search",
+          "pages": ["search by photo"],
+          "widgets": ["photo search button"],
+          "uses": ["query"],
+          "entities": ["media-asset", "listing"],
+          "core": ["search"]
+        },
+        {
+          "name": "voice-search",
+          "pages": [],
+          "widgets": ["voice search button"],
+          "uses": ["query"],
+          "entities": [],
+          "core": ["search"]
+        },
+        {
+          "name": "chat-search",
+          "pages": ["describe what you want"],
+          "widgets": ["search chat"],
+          "uses": ["query", "filters"],
+          "entities": ["conversation", "listing"],
+          "core": ["search"]
+        },
+        {
+          "name": "guided-search",
+          "pages": ["help me choose"],
+          "widgets": ["finder teaser"],
+          "uses": ["filters"],
+          "entities": ["listing", "category"],
+          "core": ["search"]
+        },
+        {
+          "name": "number-search",
+          "pages": ["look up by number"],
+          "widgets": ["number field"],
+          "uses": [],
+          "entities": ["listing"],
+          "core": ["search"]
+        },
+        {
+          "name": "saved-searches",
+          "pages": ["saved searches", "search alert"],
+          "widgets": ["save this search", "new matches"],
+          "uses": ["query", "filters"],
+          "entities": ["listing", "notification"],
+          "access": "signed-in",
+          "core": ["search"]
+        },
+        {
+          "name": "wanted",
+          "pages": ["wanted ads", "wanted ad", "post a wanted ad"],
+          "widgets": ["wanted card"],
+          "uses": [],
+          "entities": ["listing", "user"],
+          "signedInPages": ["post a wanted ad"]
+        }
+      ],
+      "access": "anyone",
+      "group": "buying"
+    },
+    {
+      "name": "listing",
+      "purpose": "Decide whether this is the one",
+      "core": [],
+      "domains": [
+        {
+          "name": "details",
+          "pages": ["listing details", "listing preview"],
+          "widgets": [
+            "gallery",
+            "key facts",
+            "description",
+            "specifications",
+            "documents",
+            "share menu"
+          ],
+          "uses": ["media"],
+          "entities": ["listing", "seller"],
+          "alwaysOn": true,
+          "designs": {
+            "gallery": [
+              "thumbnails beside",
+              "thumbnails below",
+              "grid",
+              "scroller",
+              "zoom",
+              "full bleed",
+              "video first"
+            ],
+            "key facts": ["icons", "table", "chips", "cards"],
+            "specifications": [
+              "table",
+              "grouped",
+              "tabs",
+              "accordion",
+              "highlights"
+            ],
+            "description": ["plain", "expandable", "tabs"],
+            "share menu": ["menu", "sheet", "with a code to scan"]
+          }
+        },
+        {
+          "name": "history",
+          "pages": ["listing history"],
+          "widgets": ["ownership timeline", "service records"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "questions",
+          "pages": ["all questions"],
+          "widgets": ["questions and answers", "ask a question"],
+          "uses": [],
+          "entities": ["question"]
+        },
+        {
+          "name": "reviews",
+          "pages": ["all reviews", "write a review"],
+          "widgets": ["rating summary", "review list", "review photos"],
+          "uses": [],
+          "entities": ["review"],
+          "signedInPages": ["write a review"],
+          "designs": {
+            "rating summary": ["stars", "breakdown", "by topic"],
+            "review list": ["cards", "compact", "with photos"]
+          }
+        },
+        {
+          "name": "sellers",
+          "pages": ["seller profile", "seller directory"],
+          "widgets": ["seller card", "more from this seller", "seller badges"],
+          "uses": [],
+          "entities": ["seller", "listing"],
+          "alwaysOn": true,
+          "designs": {
+            "seller card": ["compact", "detailed", "banner", "with map"]
+          }
+        },
+        {
+          "name": "pricing",
+          "pages": ["price guide"],
+          "widgets": ["price rating", "price history", "price alert"],
+          "uses": [],
+          "entities": ["price", "listing"]
+        },
+        {
+          "name": "viewings",
+          "pages": ["book a viewing", "viewing"],
+          "widgets": ["viewing slots", "viewing reminder"],
+          "uses": ["availability"],
+          "entities": ["booking"],
+          "signedInPages": ["book a viewing", "viewing"],
+          "core": ["processes"]
+        },
+        {
+          "name": "media",
+          "pages": ["full-screen gallery"],
+          "widgets": ["video player", "360 view"],
+          "uses": [],
+          "entities": ["media-asset"],
+          "alwaysOn": true
+        },
+        {
+          "name": "condition",
+          "pages": ["condition report"],
+          "widgets": ["condition summary", "inspection badge"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "availability",
+          "pages": [],
+          "widgets": ["stock level", "availability calendar"],
+          "uses": [],
+          "entities": ["listing", "booking"]
+        },
+        {
+          "name": "variants",
+          "pages": [],
+          "widgets": ["variant picker"],
+          "uses": ["availability"],
+          "entities": ["listing"],
+          "designs": {
+            "variant picker": [
+              "swatches",
+              "dropdown",
+              "images",
+              "matrix",
+              "buttons"
+            ]
+          }
+        },
+        {
+          "name": "location",
+          "pages": ["listing map"],
+          "widgets": ["map", "distance"],
+          "uses": [],
+          "entities": ["address", "listing"]
+        }
+      ],
+      "access": "anyone",
+      "group": "buying"
+    },
+    {
+      "name": "purchase",
+      "purpose": "Commit and pay",
+      "core": [],
+      "domains": [
+        {
+          "name": "bag",
+          "pages": ["bag"],
+          "widgets": [
+            "buy box",
+            "bag summary",
+            "bag button",
+            "saved for later"
+          ],
+          "uses": [],
+          "entities": ["listing", "price"],
+          "designs": {
+            "buy box": [
+              "stacked",
+              "sticky bar",
+              "inline",
+              "sheet",
+              "with plans"
+            ],
+            "bag summary": ["drawer", "panel", "mini"]
+          }
+        },
+        {
+          "name": "offers",
+          "pages": ["make an offer", "offer", "my offers"],
+          "widgets": ["offer button", "offer status"],
+          "uses": [],
+          "entities": ["offer"],
+          "access": "signed-in",
+          "core": ["processes"]
+        },
+        {
+          "name": "auctions",
+          "pages": ["auction", "my bids"],
+          "widgets": ["bid box", "countdown", "bid history"],
+          "uses": [],
+          "entities": ["bid", "listing"],
+          "signedInPages": ["my bids"],
+          "core": ["processes"],
+          "designs": {
+            "bid box": ["simple", "live", "sealed", "with proxy bids"],
+            "countdown": ["numbers", "ring", "bar"]
+          }
+        },
+        {
+          "name": "checkout",
+          "pages": ["checkout", "guest checkout", "confirmation"],
+          "widgets": [
+            "order summary",
+            "address step",
+            "delivery step",
+            "payment step",
+            "express checkout"
+          ],
+          "uses": ["payments", "taxes"],
+          "entities": ["order", "address"],
+          "core": ["processes"],
+          "designs": {
+            "order summary": ["side", "collapsed", "receipt"]
+          }
+        },
+        {
+          "name": "payments",
+          "pages": ["payment methods", "add a payment method"],
+          "widgets": [
+            "payment form",
+            "deposit",
+            "wallet buttons",
+            "installment picker"
+          ],
+          "uses": [],
+          "entities": ["payment"],
+          "access": "signed-in"
+        },
+        {
+          "name": "vouchers",
+          "pages": ["vouchers"],
+          "widgets": ["voucher field", "voucher banner"],
+          "uses": [],
+          "entities": ["promotion"],
+          "signedInPages": ["vouchers"]
+        },
+        {
+          "name": "gift-cards",
+          "pages": ["buy a gift card", "redeem a gift card"],
+          "widgets": ["gift card balance"],
+          "uses": ["payments"],
+          "entities": ["payment"],
+          "signedInPages": ["redeem a gift card"]
+        },
+        {
+          "name": "reservations",
+          "pages": ["reserve", "my reservations"],
+          "widgets": ["reserve button"],
+          "uses": ["payments"],
+          "entities": ["booking", "listing"],
+          "access": "signed-in",
+          "core": ["processes"]
+        },
+        {
+          "name": "subscriptions",
+          "pages": ["subscriptions", "subscription"],
+          "widgets": ["subscribe and save"],
+          "uses": ["payments"],
+          "entities": ["order"],
+          "access": "signed-in"
+        },
+        {
+          "name": "escrow",
+          "pages": ["escrow status"],
+          "widgets": ["escrow explainer"],
+          "uses": ["payments"],
+          "entities": ["payment", "order"],
+          "access": "signed-in",
+          "core": ["processes"]
+        },
+        {
+          "name": "contracts",
+          "pages": ["sales contract", "sign a contract"],
+          "widgets": ["contract status"],
+          "uses": [],
+          "entities": ["order", "offer"],
+          "access": "signed-in"
+        },
+        {
+          "name": "taxes",
+          "pages": [],
+          "widgets": ["tax estimate", "import duties"],
+          "uses": [],
+          "entities": ["price"]
+        }
+      ],
+      "access": "anyone",
+      "group": "buying"
+    },
+    {
+      "name": "orders",
+      "purpose": "Everything after paying",
+      "core": [],
+      "domains": [
+        {
+          "name": "overview",
+          "pages": ["my purchases"],
+          "widgets": ["waiting for you", "spending summary"],
+          "uses": ["history"],
+          "entities": ["order"]
+        },
+        {
+          "name": "protection",
+          "pages": ["buyer protection"],
+          "widgets": ["protection badge"],
+          "uses": [],
+          "entities": ["order"]
+        },
+        {
+          "name": "history",
+          "pages": ["orders", "order", "buy again"],
+          "widgets": ["latest order", "order status"],
+          "uses": [],
+          "entities": ["order"]
+        },
+        {
+          "name": "delivery",
+          "pages": ["track delivery", "delivery preferences"],
+          "widgets": ["delivery estimate", "tracking map"],
+          "uses": ["history"],
+          "entities": ["shipment"]
+        },
+        {
+          "name": "pickup",
+          "pages": ["arrange a pickup"],
+          "widgets": ["pickup points"],
+          "uses": ["history"],
+          "entities": ["shipment", "address"]
+        },
+        {
+          "name": "returns",
+          "pages": ["start a return", "return", "return label"],
+          "widgets": ["return eligibility"],
+          "uses": ["history", "refunds"],
+          "entities": ["order", "shipment"],
+          "core": ["processes"]
+        },
+        {
+          "name": "refunds",
+          "pages": ["refunds", "refund"],
+          "widgets": ["refund status"],
+          "uses": [],
+          "entities": ["payment", "order"]
+        },
+        {
+          "name": "claims",
+          "pages": ["claims", "open a claim", "claim"],
+          "widgets": ["claim status"],
+          "uses": ["history", "refunds"],
+          "entities": ["claim", "order"],
+          "core": ["processes"]
+        },
+        {
+          "name": "cancellations",
+          "pages": ["cancel an order"],
+          "widgets": ["cancel button"],
+          "uses": ["history", "refunds"],
+          "entities": ["order"]
+        },
+        {
+          "name": "invoices",
+          "pages": ["invoices", "invoice"],
+          "widgets": [],
+          "uses": ["history"],
+          "entities": ["invoice"]
+        },
+        {
+          "name": "handover",
+          "pages": ["handover checklist", "transfer of ownership"],
+          "widgets": ["handover status"],
+          "uses": ["history"],
+          "entities": ["order"],
+          "core": ["processes"]
+        },
+        {
+          "name": "warranties",
+          "pages": ["warranties", "warranty claim"],
+          "widgets": ["warranty status"],
+          "uses": ["history"],
+          "entities": ["order"]
+        }
+      ],
+      "access": "signed-in",
+      "group": "buying"
+    },
+    {
+      "name": "selling",
+      "purpose": "Run a business on the marketplace",
+      "core": [],
+      "domains": [
+        {
+          "name": "overview",
+          "pages": ["seller home"],
+          "widgets": ["sales today", "to-do list", "seller news"],
+          "uses": ["sales", "inventory"],
+          "entities": ["order", "listing"]
+        },
+        {
+          "name": "onboarding",
+          "pages": ["start selling", "business details"],
+          "widgets": ["setup checklist"],
+          "uses": [],
+          "entities": ["seller"],
+          "access": "signed-in"
+        },
+        {
+          "name": "editor",
+          "pages": [
+            "create a listing",
+            "edit a listing",
+            "drafts",
+            "import listings"
+          ],
+          "widgets": ["listing quality", "photo tips"],
+          "uses": ["inventory"],
+          "entities": ["listing", "category", "media-asset"]
+        },
+        {
+          "name": "inventory",
+          "pages": ["my listings", "bulk edit", "archived listings"],
+          "widgets": ["stock alerts", "expiring listings"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "sales",
+          "pages": ["sales", "sale"],
+          "widgets": ["open sales", "sales chart"],
+          "uses": [],
+          "entities": ["order"]
+        },
+        {
+          "name": "repricing",
+          "pages": ["pricing rules", "price suggestions"],
+          "widgets": ["price suggestion"],
+          "uses": ["inventory"],
+          "entities": ["price", "listing"]
+        },
+        {
+          "name": "promotions",
+          "pages": ["promotions", "create a promotion"],
+          "widgets": ["promotion status"],
+          "uses": ["inventory"],
+          "entities": ["promotion"]
+        },
+        {
+          "name": "shopfront",
+          "pages": ["edit shopfront", "shopfront preview"],
+          "widgets": ["shopfront status"],
+          "uses": [],
+          "entities": ["seller", "collection"]
+        },
+        {
+          "name": "reputation",
+          "pages": ["reputation", "reviews received"],
+          "widgets": ["reputation score"],
+          "uses": [],
+          "entities": ["review", "seller"]
+        },
+        {
+          "name": "shipping",
+          "pages": ["shipping profiles", "shipping labels"],
+          "widgets": ["labels to print"],
+          "uses": ["sales"],
+          "entities": ["shipment"]
+        },
+        {
+          "name": "returns-received",
+          "pages": ["returns to handle", "return decision"],
+          "widgets": ["open returns"],
+          "uses": ["sales"],
+          "entities": ["order", "claim"]
+        },
+        {
+          "name": "offers-received",
+          "pages": ["offers received", "answer an offer"],
+          "widgets": ["new offers"],
+          "uses": ["inventory"],
+          "entities": ["offer"]
+        },
+        {
+          "name": "team",
+          "pages": ["team", "team roles"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["user"]
+        },
+        {
+          "name": "plans",
+          "pages": ["seller plans", "change plan"],
+          "widgets": ["plan usage"],
+          "uses": [],
+          "entities": ["seller"]
+        }
+      ],
+      "access": "permission",
+      "group": "selling"
+    },
+    {
+      "name": "insights",
+      "purpose": "Understand how visible you are and what sells",
+      "core": ["reporting"],
+      "domains": [
+        {
+          "name": "summary",
+          "pages": ["insights home"],
+          "widgets": ["performance score", "what changed"],
+          "uses": ["visibility", "traffic", "revenue"],
+          "entities": ["metric"]
+        },
+        {
+          "name": "visibility",
+          "pages": ["visibility", "listing visibility"],
+          "widgets": [
+            "impressions chart",
+            "search position",
+            "visibility tips"
+          ],
+          "uses": [],
+          "entities": ["metric", "listing"]
+        },
+        {
+          "name": "search-terms",
+          "pages": ["search terms", "search term"],
+          "widgets": ["top search terms", "missed searches"],
+          "uses": ["visibility"],
+          "entities": ["metric", "listing"]
+        },
+        {
+          "name": "traffic",
+          "pages": ["traffic", "traffic sources"],
+          "widgets": ["views chart", "live visitors"],
+          "uses": [],
+          "entities": ["metric", "listing"]
+        },
+        {
+          "name": "engagement",
+          "pages": ["engagement"],
+          "widgets": ["favourites trend", "questions trend"],
+          "uses": [],
+          "entities": ["metric", "listing"]
+        },
+        {
+          "name": "conversion",
+          "pages": ["sales funnel", "drop-off"],
+          "widgets": ["conversion chart"],
+          "uses": ["traffic"],
+          "entities": ["metric", "listing"]
+        },
+        {
+          "name": "revenue",
+          "pages": ["revenue", "revenue by listing"],
+          "widgets": ["revenue chart", "best sellers"],
+          "uses": [],
+          "entities": ["metric", "order"]
+        },
+        {
+          "name": "customers",
+          "pages": ["customers", "repeat buyers"],
+          "widgets": ["buyer map"],
+          "uses": [],
+          "entities": ["metric", "user"]
+        },
+        {
+          "name": "benchmarks",
+          "pages": ["compare with similar sellers", "price position"],
+          "widgets": ["benchmark card"],
+          "uses": ["visibility", "revenue"],
+          "entities": ["metric", "price"]
+        },
+        {
+          "name": "ad-impact",
+          "pages": ["ad impact"],
+          "widgets": ["ad contribution"],
+          "uses": ["visibility", "conversion"],
+          "entities": ["metric", "campaign"]
+        },
+        {
+          "name": "forecasts",
+          "pages": ["demand forecast"],
+          "widgets": ["demand chart"],
+          "uses": ["revenue"],
+          "entities": ["metric", "category"]
+        },
+        {
+          "name": "alerts",
+          "pages": ["insight alerts", "create an alert"],
+          "widgets": ["latest insight alerts"],
+          "uses": ["visibility", "traffic"],
+          "entities": ["metric", "notification"]
+        },
+        {
+          "name": "exports",
+          "pages": ["exports", "scheduled exports"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["metric"]
+        }
+      ],
+      "access": "permission",
+      "group": "selling"
+    },
+    {
+      "name": "earnings",
+      "purpose": "Get paid and stay in the books",
+      "core": [],
+      "domains": [
+        {
+          "name": "balance",
+          "pages": ["balance", "transactions"],
+          "widgets": ["balance card"],
+          "uses": [],
+          "entities": ["payment"]
+        },
+        {
+          "name": "payouts",
+          "pages": ["payouts", "payout", "payout account"],
+          "widgets": ["next payout"],
+          "uses": ["balance"],
+          "entities": ["payout"]
+        },
+        {
+          "name": "fees",
+          "pages": ["fees", "fee calculator"],
+          "widgets": ["fee estimate"],
+          "uses": [],
+          "entities": ["price"]
+        },
+        {
+          "name": "statements",
+          "pages": ["statements", "statement"],
+          "widgets": [],
+          "uses": ["balance"],
+          "entities": ["invoice"]
+        },
+        {
+          "name": "tax-reports",
+          "pages": ["tax reports", "tax details"],
+          "widgets": [],
+          "uses": ["statements"],
+          "entities": ["invoice"]
+        },
+        {
+          "name": "seller-credit",
+          "pages": ["seller credit", "credit application"],
+          "widgets": ["credit offer"],
+          "uses": ["balance"],
+          "entities": ["payout"]
+        }
+      ],
+      "access": "permission",
+      "group": "selling"
+    },
+    {
+      "name": "advertising",
+      "purpose": "Pay to be seen",
+      "core": [],
+      "domains": [
+        {
+          "name": "campaigns",
+          "pages": ["ad campaigns", "ad campaign", "create a campaign"],
+          "widgets": ["campaign status"],
+          "uses": ["budgets", "creatives"],
+          "entities": ["campaign"]
+        },
+        {
+          "name": "boosts",
+          "pages": ["boost a listing"],
+          "widgets": ["sponsored listings", "sponsored sellers"],
+          "uses": ["campaigns"],
+          "entities": ["campaign", "listing"],
+          "designs": {
+            "sponsored listings": [
+              "in a grid",
+              "in a list",
+              "carousel",
+              "top spot"
+            ]
+          }
+        },
+        {
+          "name": "audiences",
+          "pages": ["audiences", "audience"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["campaign"]
+        },
+        {
+          "name": "creatives",
+          "pages": ["ad creatives", "creative editor"],
+          "widgets": ["ad preview"],
+          "uses": [],
+          "entities": ["campaign", "media-asset"]
+        },
+        {
+          "name": "budgets",
+          "pages": ["budgets"],
+          "widgets": ["budget left"],
+          "uses": [],
+          "entities": ["campaign"]
+        },
+        {
+          "name": "reports",
+          "pages": ["ad report", "report builder"],
+          "widgets": ["ad performance"],
+          "uses": ["campaigns"],
+          "entities": ["campaign"]
+        },
+        {
+          "name": "display",
+          "pages": [],
+          "widgets": ["display banner"],
+          "uses": [],
+          "entities": ["campaign"]
+        }
+      ],
+      "access": "permission",
+      "group": "selling"
+    },
+    {
+      "name": "services",
+      "purpose": "Finance, insure, inspect and move it",
+      "core": [],
+      "domains": [
+        {
+          "name": "finance",
+          "pages": ["finance calculator", "finance application", "my finance"],
+          "widgets": ["monthly cost", "prequalify"],
+          "uses": [],
+          "entities": ["price", "quote"],
+          "signedInPages": ["finance application", "my finance"]
+        },
+        {
+          "name": "insurance",
+          "pages": ["insurance quote", "compare cover", "my policies"],
+          "widgets": ["insurance offer"],
+          "uses": [],
+          "entities": ["listing", "quote"],
+          "signedInPages": ["my policies"]
+        },
+        {
+          "name": "inspections",
+          "pages": ["book an inspection", "inspection report"],
+          "widgets": ["inspection offer"],
+          "uses": ["providers"],
+          "entities": ["booking", "listing"],
+          "signedInPages": ["book an inspection", "inspection report"]
+        },
+        {
+          "name": "transport",
+          "pages": ["transport quote", "book transport"],
+          "widgets": ["transport estimate"],
+          "uses": ["providers"],
+          "entities": ["shipment", "address", "quote"],
+          "signedInPages": ["book transport"]
+        },
+        {
+          "name": "valuation",
+          "pages": ["value my item", "valuation"],
+          "widgets": ["valuation teaser"],
+          "uses": [],
+          "entities": ["price", "listing", "quote"]
+        },
+        {
+          "name": "paperwork",
+          "pages": ["paperwork help", "paperwork order"],
+          "widgets": ["paperwork checklist"],
+          "uses": [],
+          "entities": ["order"],
+          "signedInPages": ["paperwork order"]
+        },
+        {
+          "name": "rentals",
+          "pages": ["rentals", "rental booking"],
+          "widgets": ["rental offer"],
+          "uses": [],
+          "entities": ["booking", "listing"],
+          "signedInPages": ["rental booking"],
+          "core": ["processes"]
+        },
+        {
+          "name": "providers",
+          "pages": ["provider directory", "provider"],
+          "widgets": ["provider card"],
+          "uses": [],
+          "entities": ["seller", "review"]
+        }
+      ],
+      "access": "anyone",
+      "group": "everyone"
+    },
+    {
+      "name": "account",
+      "purpose": "Who you are and what you prefer",
+      "core": [],
+      "domains": [
+        {
+          "name": "access",
+          "pages": [
+            "sign in",
+            "register",
+            "reset password",
+            "sign in with a code",
+            "confirm it's you",
+            "choose a company"
+          ],
+          "widgets": ["account menu", "sign in prompt"],
+          "uses": [],
+          "entities": ["user"],
+          "access": "anyone",
+          "core": ["authentication", "session"],
+          "alwaysOn": true
+        },
+        {
+          "name": "profile",
+          "pages": ["profile", "public profile"],
+          "widgets": ["profile completeness"],
+          "uses": [],
+          "entities": ["user", "media-asset"],
+          "alwaysOn": true
+        },
+        {
+          "name": "addresses",
+          "pages": ["addresses"],
+          "widgets": ["address picker", "address form"],
+          "uses": [],
+          "entities": ["address"]
+        },
+        {
+          "name": "security",
+          "pages": [
+            "password",
+            "two-step sign-in",
+            "sessions",
+            "passkeys",
+            "connected apps"
+          ],
+          "widgets": ["security check"],
+          "uses": [],
+          "entities": ["user"],
+          "core": ["authentication"],
+          "alwaysOn": true
+        },
+        {
+          "name": "privacy",
+          "pages": ["data and consent", "download my data", "delete account"],
+          "widgets": ["consent banner"],
+          "uses": [],
+          "entities": ["user"],
+          "access": "anyone",
+          "alwaysOn": true
+        },
+        {
+          "name": "preferences",
+          "pages": [
+            "notification settings",
+            "language and currency",
+            "accessibility"
+          ],
+          "widgets": ["language picker", "currency picker"],
+          "uses": [],
+          "entities": ["user", "notification"],
+          "access": "anyone",
+          "alwaysOn": true
+        },
+        {
+          "name": "loyalty",
+          "pages": ["membership", "rewards", "points history"],
+          "widgets": ["points balance", "reward offer"],
+          "uses": [],
+          "entities": ["promotion", "user"]
+        },
+        {
+          "name": "verification",
+          "pages": ["identity check", "business check"],
+          "widgets": ["verified badge"],
+          "uses": ["profile"],
+          "entities": ["user"]
+        },
+        {
+          "name": "activity",
+          "pages": ["my activity"],
+          "widgets": ["recent activity"],
+          "uses": [],
+          "entities": ["user"]
+        },
+        {
+          "name": "organizations",
+          "pages": ["company account", "company members", "approvals"],
+          "widgets": ["company switcher"],
+          "uses": ["profile"],
+          "entities": ["user", "order"],
+          "core": ["session"]
+        },
+        {
+          "name": "referrals",
+          "pages": ["invite friends"],
+          "widgets": ["referral banner"],
+          "uses": ["loyalty"],
+          "entities": ["user"]
+        }
+      ],
+      "access": "signed-in",
+      "group": "everyone"
+    },
+    {
+      "name": "communication",
+      "purpose": "Talk to people and get help",
+      "core": [],
+      "domains": [
+        {
+          "name": "messages",
+          "pages": ["conversations", "conversation", "blocked people"],
+          "widgets": ["contact seller", "unread messages", "quick replies"],
+          "uses": [],
+          "entities": ["conversation"],
+          "designs": {
+            "contact seller": ["form", "chat", "phone number", "call me back"]
+          }
+        },
+        {
+          "name": "inbox",
+          "pages": ["notifications"],
+          "widgets": ["notification bell", "latest notifications"],
+          "uses": [],
+          "entities": ["notification"],
+          "alwaysOn": true,
+          "designs": {
+            "notification bell": ["menu", "side panel", "full screen"]
+          }
+        },
+        {
+          "name": "announcements",
+          "pages": ["announcements"],
+          "widgets": ["announcement bar"],
+          "uses": [],
+          "entities": ["notification"],
+          "access": "anyone"
+        },
+        {
+          "name": "help",
+          "pages": ["help home", "help topic", "help article"],
+          "widgets": ["help search", "suggested articles"],
+          "uses": [],
+          "entities": ["guide"],
+          "access": "anyone"
+        },
+        {
+          "name": "cases",
+          "pages": ["contact us", "my cases", "case"],
+          "widgets": ["case status"],
+          "uses": ["help"],
+          "entities": ["case"]
+        },
+        {
+          "name": "assistant",
+          "pages": ["assistant"],
+          "widgets": ["chat button"],
+          "uses": ["help", "cases"],
+          "entities": ["conversation"],
+          "access": "anyone"
+        },
+        {
+          "name": "abuse-reports",
+          "pages": ["report a listing", "report a person"],
+          "widgets": ["report button"],
+          "uses": [],
+          "entities": ["abuse-report"],
+          "access": "anyone"
+        },
+        {
+          "name": "feedback",
+          "pages": ["give feedback"],
+          "widgets": ["feedback prompt"],
+          "uses": [],
+          "entities": ["user"],
+          "access": "anyone"
+        }
+      ],
+      "access": "signed-in",
+      "group": "everyone"
+    },
+    {
+      "name": "community",
+      "purpose": "Meet others with the same interest",
+      "core": [],
+      "domains": [
+        {
+          "name": "forums",
+          "pages": ["forums", "thread", "start a thread"],
+          "widgets": ["latest threads"],
+          "uses": ["members"],
+          "entities": ["conversation"],
+          "signedInPages": ["start a thread"]
+        },
+        {
+          "name": "groups",
+          "pages": ["groups", "group"],
+          "widgets": ["group card"],
+          "uses": ["members"],
+          "entities": ["user"]
+        },
+        {
+          "name": "stories",
+          "pages": ["stories", "story", "write a story"],
+          "widgets": ["story strip"],
+          "uses": ["members"],
+          "entities": ["guide", "media-asset"],
+          "signedInPages": ["write a story"],
+          "designs": {
+            "story strip": ["circles", "cards", "full screen"]
+          }
+        },
+        {
+          "name": "members",
+          "pages": ["member", "member directory"],
+          "widgets": ["member card"],
+          "uses": [],
+          "entities": ["user"]
+        },
+        {
+          "name": "experts",
+          "pages": ["ask an expert", "expert"],
+          "widgets": ["expert answer"],
+          "uses": ["members"],
+          "entities": ["question"],
+          "signedInPages": ["ask an expert"]
+        }
+      ],
+      "access": "anyone",
+      "group": "everyone"
+    },
+    {
+      "name": "blocks",
+      "purpose": "Fill any page with ready-made sections",
+      "core": [],
+      "domains": [
+        {
+          "name": "banners",
+          "pages": [],
+          "widgets": [
+            "announcement strip",
+            "image banner",
+            "promo tile",
+            "sticky banner",
+            "category banner",
+            "app download",
+            "sign-in nudge"
+          ],
+          "uses": [],
+          "entities": ["promotion"],
+          "designs": {
+            "announcement strip": [
+              "single line",
+              "rotating",
+              "with countdown",
+              "with buttons"
+            ],
+            "image banner": [
+              "full width",
+              "split",
+              "overlay",
+              "framed",
+              "two images"
+            ],
+            "promo tile": ["square", "wide", "tall", "stacked"],
+            "sticky banner": ["bottom bar", "corner card", "side tab"],
+            "category banner": [
+              "with chips",
+              "with image map",
+              "with top sellers"
+            ],
+            "app download": ["store buttons", "scan a code", "phone preview"],
+            "sign-in nudge": ["inline", "card", "bar"]
+          }
+        },
+        {
+          "name": "heroes",
+          "pages": [],
+          "widgets": [
+            "search hero",
+            "video hero",
+            "slider hero",
+            "product hero",
+            "editorial hero",
+            "event hero"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "designs": {
+            "search hero": [
+              "centred",
+              "split",
+              "with categories",
+              "with map",
+              "conversational"
+            ],
+            "video hero": ["background", "framed", "loop with text"],
+            "slider hero": [
+              "fade",
+              "slide",
+              "stacked cards",
+              "with thumbnails",
+              "with progress"
+            ],
+            "product hero": ["single", "trio", "hotspots", "exploded view"],
+            "editorial hero": ["magazine", "quote", "portrait", "index"],
+            "event hero": ["countdown", "line-up", "poster"]
+          }
+        },
+        {
+          "name": "carousels",
+          "pages": [],
+          "widgets": [
+            "listing carousel",
+            "category rail",
+            "logo carousel",
+            "story rail",
+            "video reel",
+            "before and after",
+            "card stack",
+            "thumbnail swiper",
+            "review carousel",
+            "tabbed carousel"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "designs": {
+            "listing carousel": [
+              "peek",
+              "centred",
+              "stepped",
+              "two rows",
+              "auto-scroll",
+              "coverflow",
+              "full bleed"
+            ],
+            "category rail": ["icons", "images", "pills", "tiles"],
+            "logo carousel": ["marquee", "paged"],
+            "story rail": ["circles", "portrait cards", "bubbles"],
+            "video reel": ["vertical", "horizontal", "with products"],
+            "before and after": ["horizontal", "vertical", "fade"],
+            "card stack": ["swipe to decide", "fan", "pile"],
+            "thumbnail swiper": ["side", "bottom", "dots", "filmstrip"],
+            "review carousel": ["cards", "quotes", "with photos"],
+            "tabbed carousel": ["tabs above", "tabs beside", "pills"]
+          }
+        },
+        {
+          "name": "grids",
+          "pages": [],
+          "widgets": [
+            "listing grid",
+            "category tiles",
+            "brand wall",
+            "lookbook",
+            "bento",
+            "seller grid"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "designs": {
+            "listing grid": [
+              "even",
+              "masonry",
+              "featured first",
+              "mosaic",
+              "alternating",
+              "infinite"
+            ],
+            "category tiles": ["equal", "bento", "circles", "text over image"],
+            "brand wall": ["logos", "cards", "alphabetical"],
+            "lookbook": ["hotspots", "spread", "collage", "scroll story"],
+            "bento": ["four", "six", "eight"],
+            "seller grid": ["cards", "faces", "shopfronts"]
+          }
+        },
+        {
+          "name": "ads",
+          "pages": [],
+          "widgets": [
+            "leaderboard",
+            "skyscraper",
+            "rectangle",
+            "billboard",
+            "native card",
+            "search ad",
+            "interstitial",
+            "video ad",
+            "shoppable ad",
+            "page takeover",
+            "reminder ad",
+            "playable ad",
+            "map pin ad",
+            "house ad",
+            "ad label"
+          ],
+          "uses": [],
+          "entities": ["campaign"],
+          "designs": {
+            "leaderboard": ["static", "animated", "expandable"],
+            "skyscraper": ["static", "sticky", "double"],
+            "rectangle": ["static", "carousel", "video"],
+            "billboard": ["static", "video", "interactive"],
+            "native card": [
+              "in a grid",
+              "in a list",
+              "in an article",
+              "in a feed"
+            ],
+            "search ad": ["top result", "side", "bottom"],
+            "interstitial": ["full screen", "sheet", "between pages"],
+            "video ad": ["in player", "in page", "vertical"],
+            "shoppable ad": ["collection", "hotspots", "countdown"],
+            "page takeover": ["background", "header", "side rails"],
+            "reminder ad": ["last viewed", "bag", "price drop"],
+            "playable ad": ["scratch", "spin", "memory"],
+            "map pin ad": ["pin", "card"],
+            "house ad": ["tile", "bar"],
+            "ad label": ["badge", "line", "info sheet"]
+          }
+        },
+        {
+          "name": "media",
+          "pages": [],
+          "widgets": [
+            "image block",
+            "gallery block",
+            "video block",
+            "audio block",
+            "model viewer",
+            "panorama",
+            "image map"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "designs": {
+            "image block": ["plain", "caption", "duo", "trio"],
+            "gallery block": ["lightbox", "mosaic", "strip", "zoom"],
+            "video block": ["player", "playlist", "chapters", "background"],
+            "audio block": ["player", "playlist", "waveform"],
+            "model viewer": ["spin", "full screen", "in your room"],
+            "panorama": ["drag", "tour", "hotspots"],
+            "image map": ["pins", "areas", "steps"]
+          }
+        },
+        {
+          "name": "social-proof",
+          "pages": [],
+          "widgets": [
+            "testimonials",
+            "rating bar",
+            "press logos",
+            "trust badges",
+            "activity ticker",
+            "customer photos",
+            "counters",
+            "awards"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "designs": {
+            "testimonials": ["wall", "single", "video", "quote pairs"],
+            "rating bar": ["stars", "score", "breakdown"],
+            "press logos": ["row", "quotes"],
+            "trust badges": ["row", "cards", "icons"],
+            "activity ticker": ["toast", "line", "list"],
+            "customer photos": ["grid", "wall", "carousel"],
+            "counters": ["row", "cards", "rings"],
+            "awards": ["row", "shelf"]
+          }
+        },
+        {
+          "name": "text",
+          "pages": [],
+          "widgets": [
+            "rich text",
+            "quote",
+            "questions and answers block",
+            "steps",
+            "text table",
+            "timeline",
+            "contents list",
+            "glossary"
+          ],
+          "uses": [],
+          "entities": [],
+          "designs": {
+            "rich text": ["single column", "two columns", "with side note"],
+            "quote": ["large", "with portrait", "pull quote"],
+            "questions and answers block": [
+              "accordion",
+              "two columns",
+              "with search",
+              "by topic"
+            ],
+            "steps": ["numbered", "path", "tabs", "with images"],
+            "text table": ["plain", "striped", "comparison"],
+            "timeline": ["vertical", "horizontal", "alternating"],
+            "contents list": ["side", "top", "floating"],
+            "glossary": ["list", "cards"]
+          }
+        },
+        {
+          "name": "calls-to-action",
+          "pages": [],
+          "widgets": [
+            "button row",
+            "newsletter",
+            "contact card",
+            "sell your item",
+            "call me back",
+            "download card",
+            "join block"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "designs": {
+            "button row": ["centred", "split", "with note"],
+            "newsletter": ["inline", "pop-up", "side", "with incentive"],
+            "contact card": ["person", "shop", "department"],
+            "sell your item": ["price estimate", "photo first", "simple"],
+            "call me back": ["form", "time picker"],
+            "download card": ["file", "app", "guide"],
+            "join block": ["community", "membership", "waiting list"]
+          }
+        },
+        {
+          "name": "offers",
+          "pages": [],
+          "widgets": [
+            "sale countdown",
+            "coupon card",
+            "flash sale",
+            "bundle offer",
+            "prize wheel",
+            "price drops",
+            "reward progress",
+            "gift finder"
+          ],
+          "uses": [],
+          "entities": ["promotion"],
+          "designs": {
+            "sale countdown": ["numbers", "flip clock", "bar"],
+            "coupon card": ["code", "tear-off", "scratch"],
+            "flash sale": ["strip", "carousel", "progress"],
+            "bundle offer": ["list", "equation", "builder"],
+            "prize wheel": ["wheel", "slots", "cards"],
+            "price drops": ["list", "grid", "chart"],
+            "reward progress": ["bar", "steps", "ring"],
+            "gift finder": ["quiz", "sliders", "people"]
+          }
+        },
+        {
+          "name": "navigation",
+          "pages": [],
+          "widgets": [
+            "page header",
+            "mega menu",
+            "mobile menu",
+            "tab bar",
+            "footer",
+            "side navigation",
+            "quick links",
+            "page anchors"
+          ],
+          "uses": [],
+          "entities": [],
+          "designs": {
+            "page header": [
+              "centred",
+              "split",
+              "compact",
+              "transparent",
+              "two rows"
+            ],
+            "mega menu": ["columns", "images", "tabs", "promoted"],
+            "mobile menu": ["drill-down", "accordion", "full screen"],
+            "tab bar": ["icons", "labels", "with action"],
+            "footer": ["columns", "minimal", "with newsletter", "with map"],
+            "side navigation": ["tree", "sections", "icons"],
+            "quick links": ["chips", "cards", "icons"],
+            "page anchors": ["bar", "dots"]
+          }
+        },
+        {
+          "name": "questionnaires",
+          "pages": [],
+          "widgets": [
+            "survey",
+            "quiz",
+            "poll",
+            "enquiry",
+            "request a booking",
+            "rating request"
+          ],
+          "uses": [],
+          "entities": [],
+          "designs": {
+            "survey": ["one at a time", "grid", "chat"],
+            "quiz": ["images", "sliders", "true or false"],
+            "poll": ["bars", "images", "live"],
+            "enquiry": ["short", "guided", "with files"],
+            "request a booking": ["calendar", "slots", "range"],
+            "rating request": ["stars", "faces", "scale"]
+          }
+        },
+        {
+          "name": "comparisons",
+          "pages": [],
+          "widgets": [
+            "comparison table",
+            "plan table",
+            "versus",
+            "buying guide"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "designs": {
+            "comparison table": [
+              "sticky header",
+              "cards",
+              "differences only",
+              "scorecard"
+            ],
+            "plan table": ["columns", "toggle", "feature list"],
+            "versus": ["split", "radar", "verdict"],
+            "buying guide": ["decision tree", "checklist", "ranges"]
+          }
+        },
+        {
+          "name": "places",
+          "pages": [],
+          "widgets": [
+            "store locator",
+            "area map",
+            "route",
+            "delivery area",
+            "branch card"
+          ],
+          "uses": [],
+          "entities": [],
+          "designs": {
+            "store locator": ["map and list", "list", "full map"],
+            "area map": ["outline", "heat", "pins"],
+            "route": ["map", "steps"],
+            "delivery area": ["checker", "map"],
+            "branch card": ["hours", "directions", "team"]
+          }
+        },
+        {
+          "name": "feeds",
+          "pages": [],
+          "widgets": [
+            "activity feed",
+            "article list",
+            "social feed",
+            "mixed feed",
+            "live stream"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "designs": {
+            "activity feed": ["list", "grouped", "compact"],
+            "article list": ["cards", "rows", "magazine", "headlines"],
+            "social feed": ["grid", "masonry", "slider"],
+            "mixed feed": ["endless", "sections"],
+            "live stream": ["player and chat", "schedule", "replays"]
+          }
+        },
+        {
+          "name": "numbers",
+          "pages": [],
+          "widgets": [
+            "figure row",
+            "chart block",
+            "ranking",
+            "progress block",
+            "price ticker"
+          ],
+          "uses": [],
+          "entities": [],
+          "designs": {
+            "figure row": ["plain", "with trend", "with icon"],
+            "chart block": ["line", "bars", "donut", "area"],
+            "ranking": ["table", "podium", "bars"],
+            "progress block": ["bar", "ring", "thermometer"],
+            "price ticker": ["line", "cards", "board"]
+          }
+        },
+        {
+          "name": "tools",
+          "pages": [],
+          "widgets": [
+            "calculator",
+            "product builder",
+            "hotspot image",
+            "room planner",
+            "colour picker block",
+            "reveal game"
+          ],
+          "uses": [],
+          "entities": [],
+          "designs": {
+            "calculator": ["sliders", "form", "steps"],
+            "product builder": ["steps", "drag and drop", "live preview"],
+            "hotspot image": ["tooltips", "side panel", "zoom"],
+            "room planner": ["floor", "wall"],
+            "colour picker block": ["swatches", "from a photo", "palette"],
+            "reveal game": ["scratch", "flip", "advent calendar"]
+          }
+        },
+        {
+          "name": "shopfronts",
+          "pages": [],
+          "widgets": [
+            "shop header",
+            "about the shop",
+            "shop collections",
+            "shop policies",
+            "shop hours"
+          ],
+          "uses": [],
+          "entities": ["seller"],
+          "designs": {
+            "shop header": ["cover photo", "video", "logo only"],
+            "about the shop": ["story", "facts", "team"],
+            "shop collections": ["tabs", "tiles", "shelves"],
+            "shop policies": ["list", "accordion", "cards"],
+            "shop hours": ["table", "open now", "calendar"]
+          }
+        },
+        {
+          "name": "notices",
+          "pages": [],
+          "widgets": [
+            "not found",
+            "maintenance",
+            "coming soon",
+            "age check",
+            "country choice"
+          ],
+          "uses": [],
+          "entities": [],
+          "designs": {
+            "not found": ["with search", "with picks", "plain"],
+            "maintenance": ["countdown", "message", "status list"],
+            "coming soon": ["sign-up", "countdown", "teaser"],
+            "age check": ["date", "yes or no", "document"],
+            "country choice": ["list", "map", "suggestion"]
+          }
+        }
+      ],
+      "access": "anyone",
+      "group": "everyone"
+    },
+    {
+      "name": "kits",
+      "purpose": "Add what one kind of product needs",
+      "core": [],
+      "domains": [
+        {
+          "name": "cars",
+          "pages": ["book a test drive", "trade-in quote"],
+          "widgets": [
+            "registration check",
+            "service history",
+            "mileage check",
+            "wheels and tyres",
+            "equipment list",
+            "emissions label",
+            "running costs",
+            "trade-in offer",
+            "test drive"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "motorcycles",
+          "pages": ["book a test ride"],
+          "widgets": [
+            "riding position",
+            "licence class",
+            "modifications",
+            "engine sound",
+            "running costs",
+            "gear match"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "boats",
+          "pages": ["book a sea trial", "berth search"],
+          "widgets": [
+            "hull details",
+            "engine hours",
+            "berth finder",
+            "sea trial",
+            "rigging list",
+            "cruising range",
+            "survey report"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "trucks",
+          "pages": ["lease application"],
+          "widgets": [
+            "load capacity",
+            "axle layout",
+            "operating hours",
+            "lease calculator",
+            "tachograph record",
+            "body options"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["lease application"]
+        },
+        {
+          "name": "farm-machinery",
+          "pages": ["request a field demo"],
+          "widgets": [
+            "attachment fit",
+            "working width",
+            "operating hours",
+            "field demo",
+            "season planner"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "bicycles",
+          "pages": ["find my frame size"],
+          "widgets": [
+            "frame size finder",
+            "component list",
+            "battery health",
+            "gear range",
+            "ride type match"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "vehicle-parts",
+          "pages": ["my vehicles", "order a fitting"],
+          "widgets": [
+            "fits my vehicle",
+            "exploded diagram",
+            "part number lookup",
+            "old part return",
+            "fitting service"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my vehicles"]
+        },
+        {
+          "name": "homes",
+          "pages": ["virtual tour", "mortgage application"],
+          "widgets": [
+            "floor plan",
+            "energy rating",
+            "neighbourhood",
+            "commute time",
+            "mortgage",
+            "open house",
+            "price per area",
+            "virtual tour",
+            "nearby schools",
+            "building facts"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["mortgage application"]
+        },
+        {
+          "name": "home-rentals",
+          "pages": ["rental application", "tenant profile"],
+          "widgets": [
+            "move-in date",
+            "tenant requirements",
+            "deposit breakdown",
+            "flatmates",
+            "application status",
+            "house rules"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["rental application"]
+        },
+        {
+          "name": "commercial-property",
+          "pages": ["request a brochure"],
+          "widgets": [
+            "yield calculator",
+            "permitted use",
+            "floor split",
+            "current tenants",
+            "footfall"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "land",
+          "pages": ["plot explorer"],
+          "widgets": [
+            "plot map",
+            "soil report",
+            "building rights",
+            "utilities",
+            "boundaries"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "holiday-homes",
+          "pages": ["choose dates and guests", "trip details"],
+          "widgets": [
+            "stay calendar",
+            "guest picker",
+            "amenities",
+            "sleeping arrangement",
+            "cancellation terms",
+            "nightly price",
+            "local tips"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "fashion",
+          "pages": ["virtual fitting room", "my sizes"],
+          "widgets": [
+            "size guide",
+            "fit finder",
+            "complete the look",
+            "fabric and care",
+            "colour swatches",
+            "virtual try-on",
+            "model measurements"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my sizes"]
+        },
+        {
+          "name": "shoes",
+          "pages": ["foot scan"],
+          "widgets": [
+            "size converter",
+            "width guide",
+            "foot scan",
+            "sole details",
+            "pair condition"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "watches",
+          "pages": ["request an authenticity check"],
+          "widgets": [
+            "authenticity check",
+            "movement details",
+            "box and papers",
+            "service interval",
+            "wrist preview",
+            "reference lookup"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "jewellery",
+          "pages": ["design a ring"],
+          "widgets": [
+            "ring sizer",
+            "stone certificate",
+            "metal guide",
+            "engraving preview",
+            "stone comparison"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "luxury-bags",
+          "pages": ["request an authenticity check"],
+          "widgets": [
+            "authenticity check",
+            "wear map",
+            "what fits inside",
+            "strap options",
+            "date code lookup"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "beauty",
+          "pages": ["skin quiz", "my routine"],
+          "widgets": [
+            "shade finder",
+            "ingredients",
+            "skin routine",
+            "patch test advice",
+            "refill plan",
+            "results gallery"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my routine"]
+        },
+        {
+          "name": "electronics",
+          "pages": ["trade-in quote", "setup guide"],
+          "widgets": [
+            "compatibility check",
+            "in the box",
+            "trade-in",
+            "setup help",
+            "warranty options",
+            "repair score",
+            "energy label"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "phones",
+          "pages": ["choose a plan", "unlock request"],
+          "widgets": [
+            "battery health",
+            "network lock",
+            "storage picker",
+            "plan bundle",
+            "device number check",
+            "camera samples"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "computers",
+          "pages": ["build a computer", "my builds"],
+          "widgets": [
+            "build your own",
+            "benchmark chart",
+            "port overview",
+            "upgrade options",
+            "game performance"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my builds"]
+        },
+        {
+          "name": "audio",
+          "pages": ["room setup guide"],
+          "widgets": [
+            "listening samples",
+            "frequency chart",
+            "room match",
+            "connection guide"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "cameras",
+          "pages": ["build a camera kit"],
+          "widgets": [
+            "lens fit",
+            "shutter count",
+            "sample photos",
+            "sensor comparison",
+            "kit builder"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "games",
+          "pages": ["my game library"],
+          "widgets": [
+            "system requirements",
+            "age rating",
+            "trailer",
+            "gameplay clips",
+            "edition comparison",
+            "play time"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my game library"]
+        },
+        {
+          "name": "software",
+          "pages": ["start a trial", "my licences"],
+          "widgets": [
+            "plan comparison",
+            "licence picker",
+            "release notes",
+            "demo access",
+            "integrations",
+            "seat calculator"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my licences"]
+        },
+        {
+          "name": "books",
+          "pages": ["read a sample"],
+          "widgets": [
+            "look inside",
+            "edition picker",
+            "author card",
+            "reading level",
+            "series order"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "records",
+          "pages": ["my collection"],
+          "widgets": [
+            "track list",
+            "pressing details",
+            "sleeve grading",
+            "audio preview",
+            "discography"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my collection"]
+        },
+        {
+          "name": "courses",
+          "pages": ["course player", "my courses", "course certificate"],
+          "widgets": [
+            "curriculum",
+            "instructor",
+            "lesson preview",
+            "certificate",
+            "start dates",
+            "skills gained"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my courses"]
+        },
+        {
+          "name": "furniture",
+          "pages": ["room planner", "design your own"],
+          "widgets": [
+            "room preview",
+            "dimensions drawing",
+            "material samples",
+            "assembly",
+            "delivery access check",
+            "matching pieces"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "appliances",
+          "pages": ["book an installation"],
+          "widgets": [
+            "energy label",
+            "space check",
+            "noise level",
+            "installation",
+            "old appliance pickup",
+            "programme list"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "home-decor",
+          "pages": ["room designer"],
+          "widgets": [
+            "room scene",
+            "colour match",
+            "set builder",
+            "size on the wall"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "garden",
+          "pages": ["garden planner"],
+          "widgets": [
+            "hardiness zone",
+            "planting calendar",
+            "light and water",
+            "grown size",
+            "pot match"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "building-materials",
+          "pages": ["project calculator", "request a bulk quote"],
+          "widgets": [
+            "quantity calculator",
+            "technical sheet",
+            "pallet prices",
+            "unloading options",
+            "sample order"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "tools",
+          "pages": ["hire a tool"],
+          "widgets": [
+            "battery platform",
+            "accessory fit",
+            "hire option",
+            "safety class",
+            "torque chart"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "groceries",
+          "pages": ["weekly shop", "shopping lists", "choose a delivery slot"],
+          "widgets": [
+            "nutrition",
+            "allergens",
+            "freshness date",
+            "recipe ideas",
+            "substitutions",
+            "delivery slot",
+            "price per unit"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "wine",
+          "pages": ["wine finder", "my cellar"],
+          "widgets": [
+            "tasting notes",
+            "food pairing",
+            "vintage chart",
+            "region map",
+            "age check",
+            "drinking window"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my cellar"]
+        },
+        {
+          "name": "restaurants",
+          "pages": [
+            "menu",
+            "build your order",
+            "book a table",
+            "courier tracker"
+          ],
+          "widgets": [
+            "menu highlights",
+            "dish options",
+            "allergens",
+            "opening hours",
+            "table booking",
+            "meal builder",
+            "courier tracking"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "pharmacy",
+          "pages": ["upload a prescription", "my prescriptions"],
+          "widgets": [
+            "dosage",
+            "interactions",
+            "prescription upload",
+            "ask a pharmacist",
+            "leaflet",
+            "repeat order"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["upload a prescription", "my prescriptions"]
+        },
+        {
+          "name": "baby",
+          "pages": ["create a registry", "gift registry"],
+          "widgets": [
+            "age guide",
+            "safety certificate",
+            "gift registry",
+            "size by age",
+            "recall check"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "toys",
+          "pages": ["present finder"],
+          "widgets": [
+            "age guide",
+            "piece count",
+            "play video",
+            "completeness check",
+            "safety marks"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "pets",
+          "pages": ["adoption application", "pet profile"],
+          "widgets": [
+            "breed profile",
+            "health tests",
+            "parents",
+            "temperament",
+            "adoption check",
+            "microchip check"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["adoption application"]
+        },
+        {
+          "name": "livestock",
+          "pages": ["performance history", "book a vet check"],
+          "widgets": [
+            "pedigree",
+            "performance records",
+            "vet check",
+            "movement video",
+            "herd details"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "art",
+          "pages": ["virtual exhibition", "commission request"],
+          "widgets": [
+            "artist profile",
+            "provenance",
+            "view on your wall",
+            "edition details",
+            "certificate",
+            "framing options"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "antiques",
+          "pages": ["request an expert opinion"],
+          "widgets": [
+            "period",
+            "condition map",
+            "restoration record",
+            "provenance",
+            "expert opinion"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "collectibles",
+          "pages": ["my collection", "submit for grading"],
+          "widgets": [
+            "grading",
+            "rarity report",
+            "price guide",
+            "set checklist",
+            "close-up viewer"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my collection", "submit for grading"]
+        },
+        {
+          "name": "coins",
+          "pages": ["coin collection"],
+          "widgets": [
+            "metal content",
+            "grade scale",
+            "spot price",
+            "mint details"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "handmade",
+          "pages": ["custom request form"],
+          "widgets": [
+            "maker story",
+            "personalisation",
+            "production time",
+            "material origin",
+            "custom request"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "tickets",
+          "pages": ["choose your seats", "my tickets", "transfer a ticket"],
+          "widgets": [
+            "seat map",
+            "view from the seat",
+            "entry rules",
+            "ticket transfer",
+            "price tiers",
+            "line-up",
+            "venue map"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my tickets", "transfer a ticket"]
+        },
+        {
+          "name": "events",
+          "pages": ["event programme", "register for an event"],
+          "widgets": [
+            "agenda",
+            "speakers",
+            "ticket types",
+            "directions",
+            "add to calendar",
+            "attendees"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "travel",
+          "pages": ["build a trip", "itinerary", "choose a room"],
+          "widgets": [
+            "itinerary",
+            "room picker",
+            "flight picker",
+            "what is included",
+            "weather",
+            "entry requirements"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "experiences",
+          "pages": ["choose a time slot"],
+          "widgets": [
+            "time slot",
+            "meeting point",
+            "guide profile",
+            "what to bring",
+            "group price"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "jobs",
+          "pages": ["job application", "my applications", "applicant profile"],
+          "widgets": [
+            "salary range",
+            "application form",
+            "company profile",
+            "benefits",
+            "skills match",
+            "interview steps"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["job application", "my applications"]
+        },
+        {
+          "name": "freelancers",
+          "pages": ["write a project brief", "project workspace"],
+          "widgets": [
+            "portfolio",
+            "service packages",
+            "rate card",
+            "availability",
+            "project brief",
+            "response time"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["project workspace"]
+        },
+        {
+          "name": "home-services",
+          "pages": ["request quotes", "compare quotes"],
+          "widgets": [
+            "quote request",
+            "service area",
+            "licence check",
+            "work examples",
+            "time window",
+            "price estimate"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "healthcare",
+          "pages": ["book an appointment", "my appointments"],
+          "widgets": [
+            "specialities",
+            "appointment",
+            "insurance accepted",
+            "clinic facilities",
+            "patient advice"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my appointments"]
+        },
+        {
+          "name": "fitness",
+          "pages": ["class timetable", "my membership"],
+          "widgets": [
+            "class schedule",
+            "trainer",
+            "membership plans",
+            "equipment",
+            "trial class"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my membership"]
+        },
+        {
+          "name": "weddings",
+          "pages": ["wedding planner", "guest list"],
+          "widgets": [
+            "budget planner",
+            "supplier shortlist",
+            "guest count",
+            "mood board",
+            "date check"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "equipment-hire",
+          "pages": ["choose hire dates", "hire agreement"],
+          "widgets": [
+            "hire calendar",
+            "damage cover",
+            "pickup checklist",
+            "price by duration",
+            "operator option"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "wholesale",
+          "pages": ["bulk order form", "request trade terms"],
+          "widgets": [
+            "volume prices",
+            "minimum order",
+            "sample request",
+            "lead time",
+            "trade terms",
+            "own label"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "industrial",
+          "pages": ["request a technical quote", "drawing viewer"],
+          "widgets": [
+            "technical drawing",
+            "certifications",
+            "spare parts",
+            "maintenance plan",
+            "data sheet"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "energy",
+          "pages": ["solar planner", "compare tariffs"],
+          "widgets": [
+            "solar estimate",
+            "tariff comparison",
+            "site survey",
+            "payback chart",
+            "subsidy finder"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "charity",
+          "pages": ["start a fundraiser", "donation form"],
+          "widgets": [
+            "donation amount",
+            "goal progress",
+            "impact report",
+            "donor wall",
+            "monthly giving"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "gifts",
+          "pages": ["build a hamper", "gift finder"],
+          "widgets": [
+            "hamper builder",
+            "delivery date",
+            "message card",
+            "recipient quiz",
+            "wrapping options"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "second-hand",
+          "pages": ["sell in three photos"],
+          "widgets": [
+            "condition grade",
+            "wear photos",
+            "reason for selling",
+            "original price",
+            "carbon saved"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "businesses",
+          "pages": ["request the documents", "data room"],
+          "widgets": [
+            "key figures",
+            "valuation",
+            "staff overview",
+            "confidentiality request",
+            "transition plan"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["data room"]
+        },
+        {
+          "name": "websites",
+          "pages": ["transfer a website"],
+          "widgets": [
+            "traffic proof",
+            "income proof",
+            "transfer steps",
+            "keyword value",
+            "technology used"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "digital-files",
+          "pages": ["my downloads"],
+          "widgets": [
+            "licence terms",
+            "file formats",
+            "watermarked preview",
+            "download access",
+            "version history"
+          ],
+          "uses": [],
+          "entities": ["listing"],
+          "signedInPages": ["my downloads"]
+        },
+        {
+          "name": "instruments",
+          "pages": ["book a trial"],
+          "widgets": [
+            "sound sample",
+            "playability",
+            "set-up service",
+            "serial number lookup",
+            "action and strings"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "sports",
+          "pages": ["team order form"],
+          "widgets": [
+            "size chart",
+            "skill level",
+            "weather rating",
+            "team order",
+            "court or pitch type"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "outdoor",
+          "pages": ["trip packing planner"],
+          "widgets": [
+            "packing list",
+            "weight breakdown",
+            "season rating",
+            "route ideas",
+            "capacity"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "crafts",
+          "pages": ["project planner"],
+          "widgets": [
+            "project ideas",
+            "material calculator",
+            "pattern preview",
+            "difficulty",
+            "colour substitutes"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "flowers",
+          "pages": ["build a bouquet"],
+          "widgets": [
+            "delivery date",
+            "bouquet size",
+            "message card",
+            "care tips",
+            "vase options"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "mobile-plans",
+          "pages": ["move my number", "compare plans"],
+          "widgets": [
+            "coverage map",
+            "plan comparison",
+            "number transfer",
+            "data calculator",
+            "roaming"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "campers",
+          "pages": ["plan a route", "book a test drive"],
+          "widgets": [
+            "sleeping layout",
+            "tank sizes",
+            "towing match",
+            "pitch finder",
+            "off-grid power",
+            "height and weight limits"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "aircraft",
+          "pages": ["request a logbook review"],
+          "widgets": [
+            "flight hours",
+            "maintenance log",
+            "avionics list",
+            "range map",
+            "inspection dates"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "parking-and-storage",
+          "pages": ["choose a space"],
+          "widgets": [
+            "access hours",
+            "space dimensions",
+            "security features",
+            "height limits",
+            "contract length"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "office-supplies",
+          "pages": ["quick order form"],
+          "widgets": [
+            "pack sizes",
+            "printer match",
+            "bulk discount",
+            "reorder reminder"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "party-and-costumes",
+          "pages": ["party planner"],
+          "widgets": [
+            "theme match",
+            "guest quantities",
+            "costume size guide",
+            "hire or buy"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "medical-equipment",
+          "pages": ["request a prescription check"],
+          "widgets": [
+            "certification",
+            "compatibility check",
+            "hygiene grade",
+            "training material",
+            "service plan"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "performers",
+          "pages": ["book an artist"],
+          "widgets": [
+            "sample set",
+            "availability",
+            "technical needs",
+            "repertoire",
+            "travel cost"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "care-services",
+          "pages": ["request a care visit"],
+          "widgets": [
+            "carer profile",
+            "visit schedule",
+            "qualifications",
+            "care level",
+            "family notes"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "tutoring",
+          "pages": ["book a lesson"],
+          "widgets": [
+            "subjects and levels",
+            "tutor profile",
+            "lesson calendar",
+            "exam results",
+            "teaching material"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "translation-and-writing",
+          "pages": ["request a text quote"],
+          "widgets": [
+            "language pairs",
+            "word count price",
+            "sample text",
+            "turnaround time",
+            "specialist fields"
+          ],
+          "uses": [],
+          "entities": ["listing"]
+        }
+      ],
+      "access": "anyone",
+      "group": "everyone",
+      "shared": [
+        "card",
+        "specification sheet",
+        "filter group",
+        "sell form section",
+        "comparison column",
+        "search result row"
+      ],
+      "extras": ["seller form"]
+    },
+    {
+      "name": "studio",
+      "purpose": "Configure the markets",
+      "core": [],
+      "domains": [
+        {
+          "name": "markets",
+          "pages": ["markets", "market settings", "create a market"],
+          "widgets": ["market switcher"],
+          "uses": [],
+          "entities": ["market"]
+        },
+        {
+          "name": "themes",
+          "pages": ["theme editor", "theme gallery"],
+          "widgets": ["theme preview"],
+          "uses": ["markets"],
+          "entities": ["market"]
+        },
+        {
+          "name": "layouts",
+          "pages": [
+            "pages",
+            "layout editor",
+            "layout history",
+            "choose a frame",
+            "choose a page template"
+          ],
+          "widgets": ["layout preview", "screen size preview"],
+          "uses": ["markets", "widget-library"],
+          "entities": ["market"]
+        },
+        {
+          "name": "widget-library",
+          "pages": ["widgets", "widget options"],
+          "widgets": ["widget picker"],
+          "uses": [],
+          "entities": ["market"]
+        },
+        {
+          "name": "catalog",
+          "pages": ["listing types", "attributes", "categories"],
+          "widgets": ["attribute preview"],
+          "uses": ["markets"],
+          "entities": ["category"]
+        },
+        {
+          "name": "navigation",
+          "pages": ["menus", "menu editor"],
+          "widgets": [],
+          "uses": ["markets"],
+          "entities": ["market", "category"]
+        },
+        {
+          "name": "content",
+          "pages": ["guides", "guide editor", "banners"],
+          "widgets": [],
+          "uses": ["media-library"],
+          "entities": ["guide"]
+        },
+        {
+          "name": "texts",
+          "pages": ["texts", "translations"],
+          "widgets": ["missing translations"],
+          "uses": ["markets"],
+          "entities": ["market"]
+        },
+        {
+          "name": "media-library",
+          "pages": ["media", "media details"],
+          "widgets": ["media picker"],
+          "uses": [],
+          "entities": ["media-asset"]
+        },
+        {
+          "name": "broadcasts",
+          "pages": ["broadcasts", "create a broadcast"],
+          "widgets": ["broadcast status"],
+          "uses": ["audience-rules"],
+          "entities": ["notification"]
+        },
+        {
+          "name": "notification-rules",
+          "pages": ["notification rules", "rule editor"],
+          "widgets": [],
+          "uses": ["markets"],
+          "entities": ["notification"]
+        },
+        {
+          "name": "audience-rules",
+          "pages": ["audience rules", "audience rule"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["user"]
+        },
+        {
+          "name": "experiments",
+          "pages": ["experiments", "experiment", "feature flags"],
+          "widgets": ["experiment result"],
+          "uses": ["audience-rules"],
+          "entities": ["market"]
+        },
+        {
+          "name": "selling-rules",
+          "pages": ["ways to sell", "fees and limits", "sale steps"],
+          "widgets": [],
+          "uses": ["markets"],
+          "entities": ["market", "price"],
+          "core": ["processes"]
+        },
+        {
+          "name": "search-tuning",
+          "pages": ["ranking", "synonyms"],
+          "widgets": ["ranking preview"],
+          "uses": ["catalog"],
+          "entities": ["listing", "category"]
+        },
+        {
+          "name": "publishing",
+          "pages": ["changes", "publish"],
+          "widgets": ["unpublished changes"],
+          "uses": ["markets"],
+          "entities": ["market"]
+        },
+        {
+          "name": "sources",
+          "pages": [
+            "connected sources",
+            "connect a source",
+            "source choice",
+            "field matching"
+          ],
+          "widgets": ["source health"],
+          "uses": ["markets"],
+          "entities": ["source-connection"]
+        },
+        {
+          "name": "imports",
+          "pages": ["import runs", "import run"],
+          "widgets": ["import status"],
+          "uses": ["sources"],
+          "entities": ["source-connection"]
+        },
+        {
+          "name": "modules",
+          "pages": ["modules", "module settings"],
+          "widgets": ["module status"],
+          "uses": ["markets"],
+          "entities": ["market"]
+        },
+        {
+          "name": "legal",
+          "pages": ["terms by country", "required notices"],
+          "widgets": [],
+          "uses": ["markets"],
+          "entities": ["market"]
+        },
+        {
+          "name": "web-addresses",
+          "pages": ["web addresses"],
+          "widgets": [],
+          "uses": ["markets"],
+          "entities": ["market"]
+        },
+        {
+          "name": "presets",
+          "pages": ["presets", "preset editor"],
+          "widgets": ["preset preview"],
+          "uses": ["themes", "layouts", "interactions"],
+          "entities": ["market"]
+        },
+        {
+          "name": "interactions",
+          "pages": ["interaction settings"],
+          "widgets": ["interaction preview"],
+          "uses": ["markets"],
+          "entities": ["market"]
+        }
+      ],
+      "access": "permission",
+      "group": "market",
+      "alwaysOn": true
+    },
+    {
+      "name": "analytics",
+      "purpose": "Understand how the whole market is doing",
+      "core": ["reporting"],
+      "domains": [
+        {
+          "name": "health",
+          "pages": ["market health"],
+          "widgets": ["metric tile", "live activity"],
+          "uses": ["sales", "supply"],
+          "entities": ["metric", "market"]
+        },
+        {
+          "name": "sales",
+          "pages": ["market sales", "sales by category"],
+          "widgets": ["market sales chart"],
+          "uses": [],
+          "entities": ["metric", "order"]
+        },
+        {
+          "name": "acquisition",
+          "pages": ["acquisition", "acquisition channel"],
+          "widgets": ["channel chart"],
+          "uses": [],
+          "entities": ["metric"]
+        },
+        {
+          "name": "funnels",
+          "pages": ["funnels", "funnel"],
+          "widgets": ["funnel chart"],
+          "uses": [],
+          "entities": ["metric"]
+        },
+        {
+          "name": "journeys",
+          "pages": ["buyer journeys", "journey"],
+          "widgets": ["journey map"],
+          "uses": ["funnels"],
+          "entities": ["metric"]
+        },
+        {
+          "name": "search-quality",
+          "pages": ["search quality", "searches without results"],
+          "widgets": ["zero-result rate"],
+          "uses": [],
+          "entities": ["metric", "category"]
+        },
+        {
+          "name": "supply",
+          "pages": ["supply and demand", "category gaps"],
+          "widgets": ["supply gauge"],
+          "uses": [],
+          "entities": ["metric", "category"]
+        },
+        {
+          "name": "cohorts",
+          "pages": ["cohorts", "segment"],
+          "widgets": ["retention grid"],
+          "uses": [],
+          "entities": ["metric", "user"]
+        },
+        {
+          "name": "seller-performance",
+          "pages": ["seller performance", "compare sellers"],
+          "widgets": ["top sellers"],
+          "uses": ["sales"],
+          "entities": ["metric", "seller"]
+        },
+        {
+          "name": "widget-performance",
+          "pages": ["widget performance", "compare layouts"],
+          "widgets": ["widget score"],
+          "uses": ["funnels"],
+          "entities": ["metric", "market"]
+        },
+        {
+          "name": "service-quality",
+          "pages": ["quality of service"],
+          "widgets": ["complaint rate"],
+          "uses": [],
+          "entities": ["metric", "claim"]
+        },
+        {
+          "name": "dashboards",
+          "pages": ["dashboards", "dashboard", "dashboard editor"],
+          "widgets": ["dashboard card"],
+          "uses": [],
+          "entities": ["metric"]
+        },
+        {
+          "name": "reports",
+          "pages": ["reports", "report builder", "scheduled reports"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["metric"]
+        }
+      ],
+      "access": "permission",
+      "group": "market",
+      "alwaysOn": true
+    },
+    {
+      "name": "operations",
+      "purpose": "Keep the markets safe and running",
+      "core": [],
+      "domains": [
+        {
+          "name": "moderation",
+          "pages": ["review queue", "listing review"],
+          "widgets": ["queue size"],
+          "uses": [],
+          "entities": ["listing", "abuse-report"]
+        },
+        {
+          "name": "reported",
+          "pages": ["reports", "report"],
+          "widgets": [],
+          "uses": ["moderation"],
+          "entities": ["abuse-report"]
+        },
+        {
+          "name": "disputes",
+          "pages": ["disputes", "dispute"],
+          "widgets": ["open disputes"],
+          "uses": [],
+          "entities": ["claim", "order"],
+          "core": ["processes"]
+        },
+        {
+          "name": "fraud",
+          "pages": ["fraud alerts", "fraud case"],
+          "widgets": ["risk score"],
+          "uses": ["people"],
+          "entities": ["user", "payment"]
+        },
+        {
+          "name": "support-desk",
+          "pages": ["case queue", "answer a case", "reply templates"],
+          "widgets": ["open cases"],
+          "uses": ["people"],
+          "entities": ["case", "conversation"]
+        },
+        {
+          "name": "people",
+          "pages": ["people", "person"],
+          "widgets": ["person summary"],
+          "uses": [],
+          "entities": ["user"]
+        },
+        {
+          "name": "roles",
+          "pages": ["roles", "role", "access review"],
+          "widgets": [],
+          "uses": ["people"],
+          "entities": ["user"]
+        },
+        {
+          "name": "support-access",
+          "pages": ["request access to an account", "access log"],
+          "widgets": ["support access banner"],
+          "uses": ["people"],
+          "entities": ["user", "case"]
+        },
+        {
+          "name": "seller-admin",
+          "pages": ["sellers", "seller review"],
+          "widgets": [],
+          "uses": ["people"],
+          "entities": ["seller"]
+        },
+        {
+          "name": "order-admin",
+          "pages": ["order lookup", "order record"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["order", "shipment"]
+        },
+        {
+          "name": "payment-admin",
+          "pages": ["payment lookup", "refunds to approve"],
+          "widgets": [],
+          "uses": ["order-admin"],
+          "entities": ["payment", "payout"]
+        },
+        {
+          "name": "verification-queue",
+          "pages": ["identity queue", "identity review"],
+          "widgets": [],
+          "uses": ["people"],
+          "entities": ["user"]
+        },
+        {
+          "name": "audit",
+          "pages": ["audit log"],
+          "widgets": [],
+          "uses": ["people"],
+          "entities": ["user"]
+        },
+        {
+          "name": "system",
+          "pages": ["service status", "background jobs"],
+          "widgets": ["health light"],
+          "uses": [],
+          "entities": ["market"]
+        }
+      ],
+      "access": "permission",
+      "group": "market",
+      "alwaysOn": true
+    },
+    {
+      "name": "platform",
+      "purpose": "Run the white label itself: clients, packages and releases",
+      "core": [],
+      "domains": [
+        {
+          "name": "clients",
+          "pages": ["clients", "client", "set up a client"],
+          "widgets": ["client status"],
+          "uses": ["blueprints", "packages"],
+          "entities": ["client", "market"]
+        },
+        {
+          "name": "packages",
+          "pages": ["packages", "package"],
+          "widgets": ["package usage"],
+          "uses": [],
+          "entities": ["client"]
+        },
+        {
+          "name": "blueprints",
+          "pages": ["blueprints", "blueprint editor"],
+          "widgets": ["blueprint card"],
+          "uses": [],
+          "entities": ["market"]
+        },
+        {
+          "name": "source-catalog",
+          "pages": ["available sources", "source details"],
+          "widgets": ["source popularity"],
+          "uses": [],
+          "entities": ["source-connection"]
+        },
+        {
+          "name": "releases",
+          "pages": ["releases", "upgrade check"],
+          "widgets": ["release notice"],
+          "uses": [],
+          "entities": ["market"]
+        },
+        {
+          "name": "usage",
+          "pages": ["usage by client", "limits"],
+          "widgets": ["usage meter"],
+          "uses": [],
+          "entities": ["client", "metric"]
+        },
+        {
+          "name": "billing",
+          "pages": ["client bills", "client bill"],
+          "widgets": ["open bills"],
+          "uses": ["usage", "packages"],
+          "entities": ["client", "invoice"]
+        },
+        {
+          "name": "incidents",
+          "pages": ["incidents", "incident"],
+          "widgets": ["incident notice"],
+          "uses": [],
+          "entities": ["client"]
+        }
+      ],
+      "access": "permission",
+      "group": "platform",
+      "alwaysOn": true
+    }
+  ],
+  "entities": [
+    {
+      "name": "user",
+      "uses": []
+    },
+    {
+      "name": "address",
+      "uses": []
+    },
+    {
+      "name": "price",
+      "uses": [],
+      "libraries": ["model", "ui", "testing"]
+    },
+    {
+      "name": "metric",
+      "uses": []
+    },
+    {
+      "name": "media-asset",
+      "uses": []
+    },
+    {
+      "name": "client",
+      "uses": []
+    },
+    {
+      "name": "market",
+      "uses": ["client"]
+    },
+    {
+      "name": "category",
+      "uses": ["market"]
+    },
+    {
+      "name": "seller",
+      "uses": ["user", "address"]
+    },
+    {
+      "name": "listing",
+      "uses": ["category", "price", "seller", "media-asset"],
+      "views": [
+        "overlay card",
+        "horizontal card",
+        "minimal card",
+        "detailed card",
+        "price-first card",
+        "seller-first card",
+        "video card",
+        "swipeable card",
+        "auction card",
+        "rental card",
+        "job card",
+        "ticket card",
+        "service card",
+        "property card",
+        "vehicle card",
+        "grocery card",
+        "deal card",
+        "sold card",
+        "sponsored card",
+        "digital card",
+        "comparison card",
+        "map pin"
+      ]
+    },
+    {
+      "name": "collection",
+      "uses": ["listing"]
+    },
+    {
+      "name": "guide",
+      "uses": ["media-asset"]
+    },
+    {
+      "name": "review",
+      "uses": ["user", "media-asset"]
+    },
+    {
+      "name": "question",
+      "uses": ["user"]
+    },
+    {
+      "name": "booking",
+      "uses": ["user", "listing"]
+    },
+    {
+      "name": "offer",
+      "uses": ["listing", "user", "price"]
+    },
+    {
+      "name": "bid",
+      "uses": ["listing", "user", "price"]
+    },
+    {
+      "name": "order",
+      "uses": ["listing", "user", "address", "price"]
+    },
+    {
+      "name": "shipment",
+      "uses": ["order", "address"]
+    },
+    {
+      "name": "payment",
+      "uses": ["order", "price"]
+    },
+    {
+      "name": "payout",
+      "uses": ["seller", "price"]
+    },
+    {
+      "name": "invoice",
+      "uses": ["order", "price"]
+    },
+    {
+      "name": "claim",
+      "uses": ["order", "user"]
+    },
+    {
+      "name": "promotion",
+      "uses": ["price"]
+    },
+    {
+      "name": "campaign",
+      "uses": ["listing", "promotion"]
+    },
+    {
+      "name": "conversation",
+      "uses": ["user"]
+    },
+    {
+      "name": "notification",
+      "uses": ["user"]
+    },
+    {
+      "name": "abuse-report",
+      "uses": ["user", "listing"]
+    },
+    {
+      "name": "case",
+      "uses": ["user", "conversation"]
+    },
+    {
+      "name": "source-connection",
+      "uses": ["market"]
+    },
+    {
+      "name": "quote",
+      "uses": ["price"]
+    }
+  ],
+  "core": [
+    {
+      "name": "configuration",
+      "group": "market",
+      "purpose": "Loads and validates the market: what it sells, looks like and allows",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["api"]
+    },
+    {
+      "name": "modules",
+      "group": "market",
+      "purpose": "Knows which features are switched on",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["configuration"]
+    },
+    {
+      "name": "theming",
+      "group": "market",
+      "purpose": "Turns theme values into CSS variables",
+      "libraries": ["data-access", "util"],
+      "uses": ["configuration"]
+    },
+    {
+      "name": "localization",
+      "group": "market",
+      "purpose": "Language, currency, units and formats",
+      "libraries": ["contract", "ui", "data-access", "util"],
+      "uses": ["configuration"]
+    },
+    {
+      "name": "experiments",
+      "group": "market",
+      "purpose": "Feature flags and test variants",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["configuration"]
+    },
+    {
+      "name": "catalog",
+      "group": "market",
+      "purpose": "Knows listing types and their attributes; draws specifications, filters and forms from them",
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": ["configuration", "forms"]
+    },
+    {
+      "name": "processes",
+      "group": "market",
+      "purpose": "Runs the steps of a sale, booking or claim, in the order the market chose",
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": ["configuration", "permissions"]
+    },
+    {
+      "name": "navigation",
+      "group": "page",
+      "purpose": "Menus and links that work in every market",
+      "libraries": ["ui", "data-access", "util"],
+      "uses": ["configuration", "permissions", "modules"]
+    },
+    {
+      "name": "layout",
+      "group": "page",
+      "purpose": "Picks the frame, page template and arrangements, and fills their slots",
+      "libraries": ["ui", "data-access", "util"],
+      "uses": ["configuration", "widgets", "errors"]
+    },
+    {
+      "name": "interactions",
+      "group": "page",
+      "purpose": "Decides how things respond, such as what a click on a card does",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["configuration"]
+    },
+    {
+      "name": "motion",
+      "group": "page",
+      "purpose": "Animations and gestures that respect what people have switched off",
+      "libraries": ["ui", "util"],
+      "uses": ["configuration"],
+      "components": ["reveal", "swipe area", "page transition"]
+    },
+    {
+      "name": "widgets",
+      "group": "page",
+      "purpose": "Finds, loads and renders a widget by name",
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": ["configuration", "errors", "tracking", "modules"]
+    },
+    {
+      "name": "actions",
+      "group": "page",
+      "purpose": "Runs what a widget asks for by name, such as \"add to bag\"",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": [
+        "permissions",
+        "tracking",
+        "modules",
+        "session",
+        "storage",
+        "errors"
+      ]
+    },
+    {
+      "name": "forms",
+      "group": "page",
+      "purpose": "Form fields and validation, drawn from a schema",
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": []
+    },
+    {
+      "name": "search",
+      "group": "page",
+      "purpose": "Queries, filters and results, whichever search engine answers",
+      "libraries": ["contract", "data-access", "util", "testing"],
+      "uses": ["api", "catalog"]
+    },
+    {
+      "name": "media",
+      "group": "page",
+      "purpose": "Image sizes, uploads and galleries",
+      "libraries": ["contract", "ui", "data-access", "util"],
+      "uses": ["api"]
+    },
+    {
+      "name": "charts",
+      "group": "page",
+      "purpose": "Charts for seller and staff pages",
+      "libraries": ["ui", "util"],
+      "uses": ["localization"],
+      "components": [
+        "line",
+        "area",
+        "stacked area",
+        "bar",
+        "grouped bar",
+        "stacked bar",
+        "horizontal bar",
+        "donut",
+        "pie",
+        "funnel",
+        "heatmap",
+        "calendar heatmap",
+        "scatter",
+        "bubble",
+        "radar",
+        "gauge",
+        "sparkline",
+        "histogram",
+        "box plot",
+        "waterfall",
+        "treemap",
+        "sunburst",
+        "sankey",
+        "map",
+        "candlestick",
+        "cohort grid",
+        "bullet",
+        "progress ring",
+        "legend",
+        "axis",
+        "tooltip",
+        "annotation"
+      ]
+    },
+    {
+      "name": "maps",
+      "group": "page",
+      "purpose": "Maps, geocoding and distance",
+      "libraries": ["contract", "ui", "data-access", "util", "testing"],
+      "uses": ["api"]
+    },
+    {
+      "name": "reporting",
+      "group": "page",
+      "purpose": "Metrics, date ranges, breakdowns and exports",
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": ["api", "charts"]
+    },
+    {
+      "name": "tables",
+      "group": "page",
+      "purpose": "Sorting, paging and bulk selection",
+      "libraries": ["ui", "data-access", "util"],
+      "uses": []
+    },
+    {
+      "name": "editor",
+      "group": "page",
+      "purpose": "Rich text editing",
+      "libraries": ["ui", "util"],
+      "uses": ["media"]
+    },
+    {
+      "name": "documents",
+      "group": "page",
+      "purpose": "Printable pages, such as invoices, tickets and labels",
+      "libraries": ["ui", "data-access", "util"],
+      "uses": ["localization"],
+      "components": [
+        "invoice",
+        "receipt",
+        "packing slip",
+        "shipping label",
+        "return label",
+        "contract",
+        "statement",
+        "ticket",
+        "certificate",
+        "price tag",
+        "window poster",
+        "catalogue page",
+        "gift card",
+        "quote",
+        "inspection sheet",
+        "handover form"
+      ]
+    },
+    {
+      "name": "seo",
+      "group": "page",
+      "purpose": "Titles, descriptions and structured data",
+      "libraries": ["data-access", "util"],
+      "uses": ["configuration"]
+    },
+    {
+      "name": "notifications",
+      "group": "live",
+      "purpose": "Takes messages from anywhere and delivers them where they belong",
+      "libraries": ["contract", "ui", "data-access", "util", "testing"],
+      "uses": ["realtime", "session", "configuration"]
+    },
+    {
+      "name": "realtime",
+      "group": "live",
+      "purpose": "One live connection to the backend",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["api", "session"]
+    },
+    {
+      "name": "offline",
+      "group": "live",
+      "purpose": "Keeps drafts and retries when the connection drops",
+      "libraries": ["ui", "data-access", "util"],
+      "uses": ["api"]
+    },
+    {
+      "name": "authentication",
+      "group": "base",
+      "purpose": "Signs people in and out, and confirms it's them before something sensitive",
+      "libraries": ["contract", "data-access", "util", "testing"],
+      "uses": ["api", "session"],
+      "onlyUsedBy": ["account"]
+    },
+    {
+      "name": "session",
+      "group": "base",
+      "purpose": "Knows who is signed in and which company they act for",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["api"]
+    },
+    {
+      "name": "permissions",
+      "group": "base",
+      "purpose": "Answers whether the current person may see or do something",
+      "libraries": ["ui", "data-access", "util", "testing"],
+      "uses": ["session"]
+    },
+    {
+      "name": "tracking",
+      "group": "base",
+      "purpose": "Page views, widget views and clicks",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["session"]
+    },
+    {
+      "name": "errors",
+      "group": "base",
+      "purpose": "Error reporting and fallback screens",
+      "libraries": ["ui", "data-access", "util"],
+      "uses": []
+    },
+    {
+      "name": "storage",
+      "group": "base",
+      "purpose": "Browser storage that also works on the server",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": []
+    },
+    {
+      "name": "api",
+      "group": "base",
+      "purpose": "HTTP client, protection against forged requests, retries and caching",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["errors", "storage"]
+    },
+    {
+      "name": "sources",
+      "group": "base",
+      "purpose": "On the server: picks the source that answers a request, and combines answers",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["configuration", "errors"],
+      "onlyUsedBy": ["sources"]
+    }
+  ],
+  "designSystem": [
+    "accordion",
+    "alert",
+    "avatar",
+    "badge",
+    "banner",
+    "bottom-sheet",
+    "breadcrumb",
+    "button",
+    "button-group",
+    "calendar",
+    "card",
+    "carousel",
+    "checkbox",
+    "chip",
+    "code-input",
+    "color-picker",
+    "combobox",
+    "command-menu",
+    "countdown",
+    "date-picker",
+    "date-range-picker",
+    "dialog",
+    "divider",
+    "drag-list",
+    "drawer",
+    "dropdown",
+    "empty-state",
+    "file-picker",
+    "form-field",
+    "icon",
+    "image",
+    "image-cropper",
+    "inline-edit",
+    "input",
+    "kanban",
+    "lightbox",
+    "link",
+    "list",
+    "marquee",
+    "masonry",
+    "menu",
+    "meter",
+    "notification-dot",
+    "number-input",
+    "page-shell",
+    "pagination",
+    "phone-input",
+    "popover",
+    "progress",
+    "radio",
+    "range-slider",
+    "rating",
+    "rating-input",
+    "resizable-panel",
+    "scroll-area",
+    "search-field",
+    "segmented-control",
+    "select",
+    "signature-pad",
+    "skeleton",
+    "slider",
+    "spinner",
+    "split-view",
+    "stat",
+    "stepper",
+    "swiper",
+    "switch",
+    "table",
+    "tabs",
+    "tag-input",
+    "textarea",
+    "time-picker",
+    "timeline",
+    "toast",
+    "toolbar",
+    "tooltip",
+    "tour",
+    "transfer-list",
+    "tree",
+    "video",
+    "virtual-list"
+  ],
+  "links": [
+    {
+      "via": "action",
+      "name": "bag.add",
+      "from": "listing/details",
+      "to": "purchase/bag"
+    },
+    {
+      "via": "action",
+      "name": "bag.add",
+      "from": "discovery/deals",
+      "to": "purchase/bag"
+    },
+    {
+      "via": "action",
+      "name": "saved.toggle",
+      "from": "listing/details",
+      "to": "discovery/saved"
+    },
+    {
+      "via": "action",
+      "name": "saved.toggle",
+      "from": "search/results",
+      "to": "discovery/saved"
+    },
+    {
+      "via": "action",
+      "name": "compare.add",
+      "from": "listing/details",
+      "to": "discovery/compare"
+    },
+    {
+      "via": "action",
+      "name": "offer.start",
+      "from": "listing/details",
+      "to": "purchase/offers"
+    },
+    {
+      "via": "action",
+      "name": "checkout.start",
+      "from": "purchase/offers",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "action",
+      "name": "message.start",
+      "from": "listing/sellers",
+      "to": "communication/messages"
+    },
+    {
+      "via": "action",
+      "name": "message.start",
+      "from": "orders/history",
+      "to": "communication/messages"
+    },
+    {
+      "via": "action",
+      "name": "message.start",
+      "from": "selling/sales",
+      "to": "communication/messages"
+    },
+    {
+      "via": "action",
+      "name": "report.start",
+      "from": "listing/details",
+      "to": "communication/abuse-reports"
+    },
+    {
+      "via": "action",
+      "name": "report.start",
+      "from": "community/forums",
+      "to": "communication/abuse-reports"
+    },
+    {
+      "via": "action",
+      "name": "return.start",
+      "from": "communication/assistant",
+      "to": "orders/returns"
+    },
+    {
+      "via": "action",
+      "name": "sign-in.start",
+      "from": "purchase/checkout",
+      "to": "account/access"
+    },
+    {
+      "via": "action",
+      "name": "sign-in.start",
+      "from": "discovery/saved",
+      "to": "account/access"
+    },
+    {
+      "via": "action",
+      "name": "boost.start",
+      "from": "selling/inventory",
+      "to": "advertising/boosts"
+    },
+    {
+      "via": "action",
+      "name": "review.write",
+      "from": "orders/history",
+      "to": "listing/reviews"
+    },
+    {
+      "via": "action",
+      "name": "insurance.quote",
+      "from": "orders/handover",
+      "to": "services/insurance"
+    },
+    {
+      "via": "action",
+      "name": "transport.quote",
+      "from": "purchase/checkout",
+      "to": "services/transport"
+    },
+    {
+      "via": "action",
+      "name": "valuation.start",
+      "from": "selling/editor",
+      "to": "services/valuation"
+    },
+    {
+      "via": "topic",
+      "name": "bag.item-added",
+      "from": "purchase/bag",
+      "to": "discovery/recommendations"
+    },
+    {
+      "via": "topic",
+      "name": "offer.received",
+      "from": "purchase/offers",
+      "to": "selling/offers-received"
+    },
+    {
+      "via": "topic",
+      "name": "offer.accepted",
+      "from": "selling/offers-received",
+      "to": "purchase/offers"
+    },
+    {
+      "via": "topic",
+      "name": "auction.outbid",
+      "from": "purchase/auctions",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "order.placed",
+      "from": "purchase/checkout",
+      "to": "orders/history"
+    },
+    {
+      "via": "topic",
+      "name": "order.placed",
+      "from": "purchase/checkout",
+      "to": "selling/sales"
+    },
+    {
+      "via": "topic",
+      "name": "order.placed",
+      "from": "purchase/checkout",
+      "to": "account/loyalty"
+    },
+    {
+      "via": "topic",
+      "name": "order.shipped",
+      "from": "selling/shipping",
+      "to": "orders/delivery"
+    },
+    {
+      "via": "topic",
+      "name": "order.cancelled",
+      "from": "orders/cancellations",
+      "to": "selling/sales"
+    },
+    {
+      "via": "topic",
+      "name": "return.requested",
+      "from": "orders/returns",
+      "to": "selling/returns-received"
+    },
+    {
+      "via": "topic",
+      "name": "refund.sent",
+      "from": "selling/returns-received",
+      "to": "orders/refunds"
+    },
+    {
+      "via": "topic",
+      "name": "claim.opened",
+      "from": "orders/claims",
+      "to": "operations/disputes"
+    },
+    {
+      "via": "topic",
+      "name": "claim.resolved",
+      "from": "operations/disputes",
+      "to": "orders/claims"
+    },
+    {
+      "via": "topic",
+      "name": "payout.sent",
+      "from": "operations/payment-admin",
+      "to": "earnings/payouts"
+    },
+    {
+      "via": "topic",
+      "name": "listing.published",
+      "from": "selling/editor",
+      "to": "search/saved-searches"
+    },
+    {
+      "via": "topic",
+      "name": "listing.price-dropped",
+      "from": "selling/repricing",
+      "to": "listing/pricing"
+    },
+    {
+      "via": "topic",
+      "name": "listing.reported",
+      "from": "communication/abuse-reports",
+      "to": "operations/reported"
+    },
+    {
+      "via": "topic",
+      "name": "listing.blocked",
+      "from": "operations/moderation",
+      "to": "selling/inventory"
+    },
+    {
+      "via": "topic",
+      "name": "case.opened",
+      "from": "communication/cases",
+      "to": "operations/support-desk"
+    },
+    {
+      "via": "topic",
+      "name": "case.answered",
+      "from": "operations/support-desk",
+      "to": "communication/cases"
+    },
+    {
+      "via": "topic",
+      "name": "identity.submitted",
+      "from": "account/verification",
+      "to": "operations/verification-queue"
+    },
+    {
+      "via": "topic",
+      "name": "identity.approved",
+      "from": "operations/verification-queue",
+      "to": "account/verification"
+    },
+    {
+      "via": "topic",
+      "name": "review.posted",
+      "from": "listing/reviews",
+      "to": "selling/reputation"
+    },
+    {
+      "via": "topic",
+      "name": "question.asked",
+      "from": "listing/questions",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "market.published",
+      "from": "studio/publishing",
+      "to": "operations/audit"
+    },
+    {
+      "via": "topic",
+      "name": "market.announcement",
+      "from": "studio/broadcasts",
+      "to": "communication/announcements"
+    },
+    {
+      "via": "topic",
+      "name": "campaign.budget-spent",
+      "from": "advertising/budgets",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "widget",
+      "name": "sponsored listings",
+      "from": "advertising/boosts",
+      "to": "search/results"
+    },
+    {
+      "via": "widget",
+      "name": "display banner",
+      "from": "advertising/display",
+      "to": "discovery/landing"
+    },
+    {
+      "via": "widget",
+      "name": "similar listings",
+      "from": "discovery/recommendations",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "offer button",
+      "from": "purchase/offers",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "buy box",
+      "from": "purchase/bag",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "bid box",
+      "from": "purchase/auctions",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "deposit",
+      "from": "purchase/payments",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "contact seller",
+      "from": "communication/messages",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "monthly cost",
+      "from": "services/finance",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "insurance offer",
+      "from": "services/insurance",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "widget",
+      "name": "transport estimate",
+      "from": "services/transport",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "address picker",
+      "from": "account/addresses",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "widget",
+      "name": "points balance",
+      "from": "account/loyalty",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "widget",
+      "name": "suggested articles",
+      "from": "communication/help",
+      "to": "orders/claims"
+    },
+    {
+      "via": "widget",
+      "name": "next payout",
+      "from": "earnings/payouts",
+      "to": "selling/overview"
+    },
+    {
+      "via": "widget",
+      "name": "fee estimate",
+      "from": "earnings/fees",
+      "to": "selling/editor"
+    },
+    {
+      "via": "widget",
+      "name": "campaign status",
+      "from": "advertising/campaigns",
+      "to": "selling/overview"
+    },
+    {
+      "via": "widget",
+      "name": "valuation teaser",
+      "from": "services/valuation",
+      "to": "selling/editor"
+    },
+    {
+      "via": "widget",
+      "name": "verified badge",
+      "from": "account/verification",
+      "to": "listing/sellers"
+    },
+    {
+      "via": "widget",
+      "name": "story strip",
+      "from": "community/stories",
+      "to": "discovery/landing"
+    },
+    {
+      "via": "widget",
+      "name": "expert answer",
+      "from": "community/experts",
+      "to": "listing/questions"
+    },
+    {
+      "via": "widget",
+      "name": "risk score",
+      "from": "operations/fraud",
+      "to": "operations/order-admin"
+    },
+    {
+      "via": "widget",
+      "name": "metric tile",
+      "from": "analytics/health",
+      "to": "studio/markets"
+    },
+    {
+      "via": "widget",
+      "name": "widget score",
+      "from": "analytics/widget-performance",
+      "to": "studio/layouts"
+    },
+    {
+      "via": "widget",
+      "name": "zero-result rate",
+      "from": "analytics/search-quality",
+      "to": "studio/search-tuning"
+    },
+    {
+      "via": "widget",
+      "name": "complaint rate",
+      "from": "analytics/service-quality",
+      "to": "operations/disputes"
+    },
+    {
+      "via": "widget",
+      "name": "what changed",
+      "from": "insights/summary",
+      "to": "selling/overview"
+    },
+    {
+      "via": "widget",
+      "name": "search position",
+      "from": "insights/visibility",
+      "to": "selling/inventory"
+    },
+    {
+      "via": "widget",
+      "name": "missed searches",
+      "from": "insights/search-terms",
+      "to": "selling/editor"
+    },
+    {
+      "via": "widget",
+      "name": "ad contribution",
+      "from": "insights/ad-impact",
+      "to": "advertising/reports"
+    },
+    {
+      "via": "widget",
+      "name": "search bar",
+      "from": "search/query",
+      "to": "discovery/landing"
+    },
+    {
+      "via": "widget",
+      "name": "new matches",
+      "from": "search/saved-searches",
+      "to": "discovery/landing"
+    },
+    {
+      "via": "action",
+      "name": "boost.start",
+      "from": "insights/visibility",
+      "to": "advertising/boosts"
+    },
+    {
+      "via": "action",
+      "name": "repricing.start",
+      "from": "insights/benchmarks",
+      "to": "selling/repricing"
+    },
+    {
+      "via": "topic",
+      "name": "insight.triggered",
+      "from": "insights/alerts",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "search.new-match",
+      "from": "search/saved-searches",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "wanted.posted",
+      "from": "search/wanted",
+      "to": "selling/overview"
+    },
+    {
+      "via": "action",
+      "name": "sign-in.start",
+      "from": "purchase/offers",
+      "to": "account/access"
+    },
+    {
+      "via": "action",
+      "name": "sign-in.start",
+      "from": "listing/questions",
+      "to": "account/access"
+    },
+    {
+      "via": "action",
+      "name": "identity.confirm",
+      "from": "earnings/payouts",
+      "to": "account/access"
+    },
+    {
+      "via": "action",
+      "name": "identity.confirm",
+      "from": "account/security",
+      "to": "account/access"
+    },
+    {
+      "via": "action",
+      "name": "company.switch",
+      "from": "selling/overview",
+      "to": "account/access"
+    },
+    {
+      "via": "topic",
+      "name": "session.new-device",
+      "from": "account/security",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "role.changed",
+      "from": "operations/roles",
+      "to": "operations/audit"
+    },
+    {
+      "via": "topic",
+      "name": "role.changed",
+      "from": "selling/team",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "support-access.requested",
+      "from": "operations/support-access",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "support-access.started",
+      "from": "operations/support-access",
+      "to": "operations/audit"
+    },
+    {
+      "via": "widget",
+      "name": "collection carousel",
+      "from": "discovery/collections",
+      "to": "discovery/landing"
+    },
+    {
+      "via": "widget",
+      "name": "variant picker",
+      "from": "listing/variants",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "rating summary",
+      "from": "listing/reviews",
+      "to": "listing/sellers"
+    },
+    {
+      "via": "widget",
+      "name": "voucher field",
+      "from": "purchase/vouchers",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "widget",
+      "name": "delivery estimate",
+      "from": "orders/delivery",
+      "to": "orders/overview"
+    },
+    {
+      "via": "widget",
+      "name": "source health",
+      "from": "studio/sources",
+      "to": "studio/publishing"
+    },
+    {
+      "via": "topic",
+      "name": "source.failed",
+      "from": "studio/sources",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "import.finished",
+      "from": "studio/imports",
+      "to": "operations/moderation"
+    },
+    {
+      "via": "topic",
+      "name": "module.switched",
+      "from": "studio/modules",
+      "to": "operations/audit"
+    },
+    {
+      "via": "action",
+      "name": "checkout.start",
+      "from": "purchase/bag",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "action",
+      "name": "checkout.start",
+      "from": "purchase/auctions",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "action",
+      "name": "checkout.start",
+      "from": "purchase/reservations",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "widget",
+      "name": "leaderboard",
+      "from": "blocks/ads",
+      "to": "discovery/landing"
+    },
+    {
+      "via": "widget",
+      "name": "native card",
+      "from": "blocks/ads",
+      "to": "search/results"
+    },
+    {
+      "via": "widget",
+      "name": "search ad",
+      "from": "blocks/ads",
+      "to": "search/results"
+    },
+    {
+      "via": "widget",
+      "name": "reminder ad",
+      "from": "blocks/ads",
+      "to": "purchase/bag"
+    },
+    {
+      "via": "widget",
+      "name": "listing carousel",
+      "from": "blocks/carousels",
+      "to": "discovery/landing"
+    },
+    {
+      "via": "widget",
+      "name": "bundle offer",
+      "from": "blocks/offers",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "size guide",
+      "from": "kits/fashion",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "floor plan",
+      "from": "kits/homes",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "seat map",
+      "from": "kits/tickets",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "nutrition",
+      "from": "kits/groceries",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "fits my vehicle",
+      "from": "kits/vehicle-parts",
+      "to": "search/results"
+    },
+    {
+      "via": "action",
+      "name": "bag.add",
+      "from": "blocks/ads",
+      "to": "purchase/bag"
+    }
+  ],
+  "toolkit": [
+    "money",
+    "dates",
+    "text",
+    "urls",
+    "collections",
+    "validation",
+    "ids",
+    "files",
+    "colors",
+    "geometry",
+    "units",
+    "testing"
+  ],
+  "sources": [
+    {
+      "name": "demo",
+      "like": "Made-up data, so everything runs without an account anywhere",
+      "provides": [
+        "entities/user",
+        "entities/address",
+        "entities/metric",
+        "entities/media-asset",
+        "entities/client",
+        "entities/market",
+        "entities/category",
+        "entities/seller",
+        "entities/listing",
+        "entities/collection",
+        "entities/guide",
+        "entities/review",
+        "entities/question",
+        "entities/booking",
+        "entities/offer",
+        "entities/bid",
+        "entities/order",
+        "entities/shipment",
+        "entities/payment",
+        "entities/payout",
+        "entities/invoice",
+        "entities/claim",
+        "entities/promotion",
+        "entities/campaign",
+        "entities/conversation",
+        "entities/notification",
+        "entities/abuse-report",
+        "entities/case",
+        "entities/source-connection",
+        "entities/quote",
+        "core/localization",
+        "core/search",
+        "core/media",
+        "core/maps",
+        "core/notifications",
+        "core/authentication"
+      ]
+    },
+    {
+      "name": "commerce-platform",
+      "like": "A shop system, such as Shopify",
+      "provides": [
+        "entities/listing",
+        "entities/category",
+        "entities/collection",
+        "entities/media-asset",
+        "entities/order",
+        "entities/promotion",
+        "entities/user"
+      ]
+    },
+    {
+      "name": "dealer-feed",
+      "like": "A file a dealer uploads every night",
+      "provides": [
+        "entities/listing",
+        "entities/seller",
+        "entities/media-asset"
+      ]
+    },
+    {
+      "name": "partner-marketplace",
+      "like": "Another marketplace's API",
+      "provides": [
+        "entities/listing",
+        "entities/seller",
+        "entities/category",
+        "entities/offer",
+        "entities/conversation"
+      ]
+    },
+    {
+      "name": "payment-provider",
+      "like": "Card payments and payouts, such as Stripe or Adyen",
+      "provides": [
+        "entities/payment",
+        "entities/payout",
+        "entities/invoice",
+        "entities/claim"
+      ]
+    },
+    {
+      "name": "shipping-provider",
+      "like": "Parcel and freight carriers",
+      "provides": ["entities/shipment", "entities/quote"]
+    },
+    {
+      "name": "finance-provider",
+      "like": "Loans and insurance",
+      "provides": ["entities/quote", "entities/payout"]
+    },
+    {
+      "name": "search-engine",
+      "like": "A hosted search index, such as Algolia",
+      "provides": ["core/search"]
+    },
+    {
+      "name": "identity-provider",
+      "like": "Sign-in for companies and social accounts",
+      "provides": ["entities/user", "core/authentication"]
+    },
+    {
+      "name": "map-provider",
+      "like": "Maps and addresses",
+      "provides": ["entities/address", "core/maps"]
+    },
+    {
+      "name": "media-host",
+      "like": "Image and video storage",
+      "provides": ["entities/media-asset", "core/media"]
+    },
+    {
+      "name": "message-provider",
+      "like": "Email, text messages and mobile push",
+      "provides": ["core/notifications"]
+    },
+    {
+      "name": "content-system",
+      "like": "A content editor outside the studio",
+      "provides": ["entities/guide", "entities/collection", "core/localization"]
+    },
+    {
+      "name": "review-provider",
+      "like": "Verified reviews",
+      "provides": ["entities/review", "entities/question"]
+    },
+    {
+      "name": "support-tool",
+      "like": "A help desk",
+      "provides": ["entities/case", "entities/conversation"]
+    },
+    {
+      "name": "data-warehouse",
+      "like": "Numbers for insights and analytics",
+      "provides": ["entities/metric"]
+    }
+  ],
+  "designs": {
+    "default": ["full", "compact"],
+    "extras": ["skeleton", "settings"]
+  },
+  "fields": {
+    "surfaces": [
+      "display",
+      "card label",
+      "filter",
+      "form input",
+      "comparison cell",
+      "table cell",
+      "settings"
+    ],
+    "types": [
+      "text",
+      "long text",
+      "number",
+      "measurement",
+      "dimensions",
+      "weight",
+      "volume",
+      "price",
+      "price range",
+      "percentage",
+      "yes or no",
+      "single choice",
+      "multiple choice",
+      "colour",
+      "size",
+      "date",
+      "date range",
+      "time",
+      "duration",
+      "opening hours",
+      "year",
+      "rating",
+      "grade",
+      "country",
+      "place",
+      "address",
+      "distance",
+      "phone number",
+      "email address",
+      "link",
+      "file",
+      "image",
+      "video",
+      "audio",
+      "model file",
+      "certificate",
+      "person",
+      "company",
+      "brand",
+      "serial number",
+      "barcode",
+      "language",
+      "age range",
+      "energy class",
+      "material mix",
+      "nutrition table",
+      "tags",
+      "quantity",
+      "unit price",
+      "schedule",
+      "recurring price",
+      "coordinates"
+    ]
+  },
+  "entityViews": [
+    "card",
+    "row",
+    "tile",
+    "label",
+    "hover card",
+    "picker",
+    "header",
+    "summary",
+    "skeleton"
+  ],
+  "pageParts": {
+    "list": [
+      "page",
+      "toolbar",
+      "filter bar",
+      "row",
+      "card",
+      "bulk actions",
+      "empty state",
+      "skeleton"
+    ],
+    "form": [
+      "page",
+      "step navigation",
+      "main section",
+      "details section",
+      "review section",
+      "success message",
+      "skeleton"
+    ],
+    "detail": [
+      "page",
+      "header",
+      "summary",
+      "main section",
+      "related section",
+      "history",
+      "actions menu",
+      "skeleton"
+    ]
+  },
+  "layouts": [
+    {
+      "kind": "frame",
+      "purpose": "What stays around every page",
+      "options": [
+        "header and footer",
+        "side menu",
+        "bottom tabs",
+        "split screen",
+        "dashboard",
+        "distraction-free",
+        "immersive",
+        "magazine",
+        "embedded",
+        "kiosk"
+      ]
+    },
+    {
+      "kind": "landing",
+      "purpose": "Page template for landing and campaign pages",
+      "options": [
+        "shop window",
+        "magazine",
+        "search first",
+        "single product",
+        "endless feed",
+        "link hub"
+      ]
+    },
+    {
+      "kind": "results",
+      "purpose": "Page template for search and categories",
+      "options": [
+        "filters beside",
+        "filters on top",
+        "split map",
+        "full-screen feed",
+        "table"
+      ]
+    },
+    {
+      "kind": "details",
+      "purpose": "Page template for one listing",
+      "options": [
+        "two columns",
+        "gallery first",
+        "sticky summary",
+        "long story",
+        "tabs",
+        "split screen",
+        "compact"
+      ]
+    },
+    {
+      "kind": "checkout",
+      "purpose": "Page template for paying",
+      "options": [
+        "one page",
+        "steps",
+        "accordion",
+        "side sheet",
+        "conversation"
+      ]
+    },
+    {
+      "kind": "workspace",
+      "purpose": "Page template for sellers and staff",
+      "options": [
+        "list and detail",
+        "dashboard grid",
+        "board",
+        "table",
+        "form with preview"
+      ]
+    },
+    {
+      "kind": "personal",
+      "purpose": "Page template for account and orders",
+      "options": ["side menu", "tiles", "tabs", "timeline"]
+    },
+    {
+      "kind": "arrangement",
+      "purpose": "How a section places its widgets",
+      "options": [
+        "stack",
+        "columns",
+        "sidebar",
+        "even grid",
+        "masonry",
+        "bento",
+        "free grid",
+        "swiper",
+        "tabs",
+        "accordion",
+        "steps",
+        "overlap",
+        "sticky pair",
+        "scroll scenes",
+        "resizable panes",
+        "drawer",
+        "pop-up",
+        "sticky bar"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "name": "opening a listing",
+      "options": [
+        "go to the page",
+        "quick view",
+        "side panel",
+        "expand in place",
+        "new tab"
+      ]
+    },
+    {
+      "name": "pointing at a card",
+      "options": [
+        "nothing",
+        "lift",
+        "second image",
+        "play video",
+        "show buttons"
+      ]
+    },
+    {
+      "name": "swiping a card",
+      "options": ["nothing", "next image", "save or skip", "show actions"]
+    },
+    {
+      "name": "adding to the bag",
+      "options": [
+        "message",
+        "open the bag",
+        "fly to the bag",
+        "go to checkout",
+        "count on the button"
+      ]
+    },
+    {
+      "name": "loading more",
+      "options": ["pages", "button", "endless"]
+    },
+    {
+      "name": "applying filters",
+      "options": ["at once", "with a button", "with a result count"]
+    },
+    {
+      "name": "viewing images",
+      "options": [
+        "zoom on hover",
+        "magnifier",
+        "lightbox",
+        "pinch",
+        "swipe down to close"
+      ]
+    },
+    {
+      "name": "moving a carousel",
+      "options": ["drag", "arrows", "dots", "thumbnails", "automatic", "wheel"]
+    },
+    {
+      "name": "opening menus",
+      "options": ["click", "hover", "press and hold"]
+    },
+    {
+      "name": "appearing on screen",
+      "options": ["nothing", "fade", "slide", "scale", "one after another"]
+    },
+    {
+      "name": "scrolling",
+      "options": [
+        "normal",
+        "snap",
+        "pinned sections",
+        "shrinking header",
+        "hide header on the way down"
+      ]
+    },
+    {
+      "name": "changing page",
+      "options": [
+        "nothing",
+        "fade",
+        "slide",
+        "picture grows into the next page"
+      ]
+    },
+    {
+      "name": "showing feedback",
+      "options": ["toast", "inline", "banner", "dialog"]
+    },
+    {
+      "name": "confirming",
+      "options": ["ask first", "undo afterwards", "hold to confirm"]
+    },
+    {
+      "name": "waiting",
+      "options": ["skeleton", "spinner", "progress bar", "blurred preview"]
+    },
+    {
+      "name": "sharing",
+      "options": ["system menu", "own menu", "copy link"]
+    },
+    {
+      "name": "searching",
+      "options": ["as you type", "on enter", "full-screen"]
+    },
+    {
+      "name": "picking a variant",
+      "options": ["update in place", "slide to the image", "open a sheet"]
+    }
+  ],
+  "presets": [
+    {
+      "name": "clean shop",
+      "like": "lots of white space, few choices per screen"
+    },
+    {
+      "name": "dense marketplace",
+      "like": "many listings, tables, quick filters"
+    },
+    {
+      "name": "magazine",
+      "like": "stories first, large pictures"
+    },
+    {
+      "name": "luxury",
+      "like": "full-screen pictures, slow movement"
+    },
+    {
+      "name": "app-like",
+      "like": "bottom tabs, sheets and swiping"
+    },
+    {
+      "name": "map first",
+      "like": "places before products"
+    },
+    {
+      "name": "auction house",
+      "like": "live updates and countdowns"
+    },
+    {
+      "name": "trade counter",
+      "like": "tables, bulk orders, keyboard use"
+    }
+  ]
+}

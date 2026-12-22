@@ -1,0 +1,36 @@
+export interface Money {
+  /** In whole units with decimals, such as 12.5 euros. */
+  readonly amount: number;
+  /** ISO 4217, such as `EUR`. */
+  readonly currency: string;
+}
+
+/** Leaves out the cents when there are none. */
+export function formatMoney(
+  { amount, currency }: Money,
+  language = 'en',
+): string {
+  return new Intl.NumberFormat(language, {
+    style: 'currency',
+    currency,
+    trailingZeroDisplay: 'stripIfInteger',
+  }).format(amount);
+}
+
+/** Adds up prices. They must all be in the same currency. */
+export function sumMoney(prices: readonly Money[], currency: string): Money {
+  const cents = prices.reduce((sum, price) => {
+    if (price.currency !== currency) {
+      throw new Error(`Can't add ${price.currency} to ${currency}`);
+    }
+    return sum + Math.round(price.amount * 100);
+  }, 0);
+  return { amount: cents / 100, currency };
+}
+
+export function percentageOf(
+  { amount, currency }: Money,
+  percentage: number,
+): Money {
+  return { amount: Math.round(amount * percentage) / 100, currency };
+}

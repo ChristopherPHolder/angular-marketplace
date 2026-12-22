@@ -1,0 +1,40 @@
+import { TestBed } from '@angular/core/testing';
+import {
+  ConfigurationLayer,
+  MarketStore,
+  mergeConfiguration,
+} from '@marketplace/core/configuration/util';
+import { Texts } from './texts';
+
+describe(Texts, () => {
+  it("uses the market's own words", () => {
+    const texts = createTexts({ texts: { 'Add to bag': 'Add to cart' } });
+
+    expect(texts.text('Add to bag')).toBe('Add to cart');
+  });
+
+  it('uses ours when the market has none', () => {
+    expect(createTexts({}).text('Add to bag')).toBe('Add to bag');
+  });
+
+  it('fills in the values', () => {
+    expect(createTexts({}).text('{count} left', { count: 3 })).toBe('3 left');
+  });
+
+  it('writes prices the way the market does', () => {
+    const texts = createTexts({ language: 'de' });
+
+    expect(texts.money({ amount: 1250, currency: 'EUR' })).toBe('1.250\u00a0€');
+  });
+
+  it('writes dates the way the market does', () => {
+    const texts = createTexts({ language: 'de' });
+
+    expect(texts.date('2026-03-09T23:30:00Z')).toBe('09.03.2026');
+  });
+
+  function createTexts(layer: ConfigurationLayer) {
+    TestBed.inject(MarketStore).use(mergeConfiguration(layer));
+    return TestBed.inject(Texts);
+  }
+});
