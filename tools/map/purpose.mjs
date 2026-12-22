@@ -31,6 +31,9 @@ export function purposeOf(path) {
     case 'entities':
       return `${words(name)[0].toUpperCase()}${words(name).slice(1)}. ${LIBRARY[library]}`;
     case 'sources':
+      if (name === 'made-up') {
+        return 'The made-up people, listings and orders that every source answers with until a client connects the real system.';
+      }
       return library === 'connection'
         ? `Talks to: ${find(map.sources, name).like}.`
         : `Provides ${words(library)} from ${words(name)}. Runs on the server only.`;

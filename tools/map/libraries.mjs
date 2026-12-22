@@ -93,6 +93,8 @@ const ALLOWED_TYPES = {
   util: ['util'],
 };
 const ACCESS = ['anyone', 'signed-in', 'permission'];
+/** Until a client connects the real system, every source answers from here. */
+const MADE_UP_WORLD = 'sources/made-up/world';
 const LAYERS = [
   'area',
   'sources',
@@ -269,6 +271,13 @@ export function planLibraries() {
     }
   }
 
+  // The made-up people, listings and orders every stand-in talks about.
+  add(MADE_UP_WORLD, 'sources', 'source', [
+    core('api', 'util'),
+    core('configuration', 'util'),
+    core('media', 'util'),
+    core('catalog', 'util'),
+  ]);
   for (const { name, provides } of map.sources) {
     const connection = `sources/${name}/connection`;
     const translating = [
@@ -278,15 +287,12 @@ export function planLibraries() {
       core('media', 'util'),
       core('catalog', 'util'),
     ];
-    add(connection, 'sources', 'source', [
-      // Until a client has the real one, a stand-in answers with the demo's data.
-      ...(name === 'demo' ? [] : ['sources/demo/connection']),
-      ...translating,
-    ]);
+    add(connection, 'sources', 'source', [MADE_UP_WORLD, ...translating]);
     for (const provided of provides) {
       const thing = provided.split('/')[1];
       add(`sources/${name}/${thing}`, 'sources', 'source', [
         connection,
+        MADE_UP_WORLD,
         `${provided}/contract`,
         ...(provided.startsWith('entities/')
           ? [`${provided}/model`]
@@ -502,6 +508,7 @@ export function findProblems(libraries) {
       }
       if (
         other.layer === 'sources' &&
+        target !== MADE_UP_WORLD &&
         path.split('/').slice(0, 2).join() !==
           target.split('/').slice(0, 2).join()
       ) {

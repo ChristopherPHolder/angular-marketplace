@@ -56,16 +56,16 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |        92 |        300 |
 | [`platform`](#platform)                                     | Running the platform |       8 |      17 |       8 |        57 |        189 |
 | [Entities](connections.md#entities)                         |                      |      31 |         |         |       153 |        301 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        91 |            |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        92 |            |
 | [Core](core.md)                                             |                      |      34 |         |         |       111 |         99 |
 | [Fields](components.md#fields)                              |                      |      52 |         |         |        52 |        364 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        180 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        81 |        243 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **430** | **496** | **841** | **3,047** | **10,023** |
+| **Total**                                                   |                      | **430** | **496** | **841** | **3,048** | **10,023** |
 
-These libraries import each other 26,861 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 26,956 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
@@ -76,7 +76,7 @@ These libraries import each other 26,861 times, before counting the design syste
 | `testing`     |       341 | Fakes and sample data for the tests of other libraries     |
 | `shell`       |       265 | A domain's routes                                          |
 | `util`        |        77 | Types and plain functions                                  |
-| `source`      |        91 | Fulfils one contract for one outside system, on the server |
+| `source`      |        92 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        36 | What the app needs from a source, as an interface          |
 
 ## Inside a domain
