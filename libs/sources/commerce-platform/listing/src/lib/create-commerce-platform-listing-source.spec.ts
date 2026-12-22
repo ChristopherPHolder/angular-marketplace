@@ -200,6 +200,44 @@ describe(createCommercePlatformListingSource, () => {
       { ...before, type: 'Something else' },
     ]);
   });
+
+  it('refuses a step that makes no sense', async () => {
+    const source = setup();
+    const { id } = await source.create({
+      status: 'review',
+      type: 'item',
+      title: 'Comet 3',
+      description:
+        'In very good condition and used with care. Everything shown is included.',
+      price: { amount: 129.5, currency: 'EUR' },
+      previousPrice: { amount: 129.5, currency: 'EUR' },
+      per: 'hour',
+      saleMode: 'offers',
+      sellerId: 'demo:7',
+      categoryId: 'commerce-platform:7',
+      attributes: { gears: 7, frame: 'Steel' },
+      pictures: [
+        {
+          src: '/pictures/7.jpg',
+          alt: 'From the front',
+          width: 960,
+          height: 720,
+        },
+      ],
+      videoAddress: '/media/tour.mp4',
+      location: {
+        city: 'Eastmere',
+        country: 'AT',
+        coordinates: { latitude: 44.12, longitude: -30.21 },
+      },
+      quantity: 2,
+      endsAt: '2026-03-09T00:00:00.000Z',
+    });
+
+    await expect(
+      source.change(id, { status: 'reserved' }),
+    ).rejects.toMatchObject({ status: 409 });
+  });
 });
 
 function setup() {

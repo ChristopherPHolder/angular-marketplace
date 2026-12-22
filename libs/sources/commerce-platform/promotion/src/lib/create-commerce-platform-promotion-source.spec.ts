@@ -123,6 +123,27 @@ describe(createCommercePlatformPromotionSource, () => {
       { ...before, name: 'Something else' },
     ]);
   });
+
+  it('refuses a step that makes no sense', async () => {
+    const source = setup();
+    const { id } = await source.create({
+      status: 'planned',
+      name: 'Welcome present',
+      code: 'WELCOME10',
+      kind: 'amount',
+      percentage: 20,
+      amount: { amount: 129.5, currency: 'EUR' },
+      minimum: { amount: 129.5, currency: 'EUR' },
+      terms: 'Once per person. Not together with other codes.',
+      limit: 401,
+      startsAt: '2026-03-09T00:00:00.000Z',
+      endsAt: '2026-03-09T00:00:00.000Z',
+    });
+
+    await expect(source.change(id, { status: 'draft' })).rejects.toMatchObject({
+      status: 409,
+    });
+  });
 });
 
 function setup() {

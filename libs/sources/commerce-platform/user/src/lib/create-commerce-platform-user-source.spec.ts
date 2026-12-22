@@ -138,6 +138,30 @@ describe(createCommercePlatformUserSource, () => {
     ]);
   });
 
+  it('refuses a step that makes no sense', async () => {
+    const source = setup();
+    const { id } = await source.create({
+      status: 'invited',
+      name: 'Ada Field',
+      email: 'ada@mail.invalid',
+      phone: '+00 555 0101',
+      picture: {
+        src: '/pictures/7.jpg',
+        alt: 'From the front',
+        width: 960,
+        height: 720,
+      },
+      role: 'seller',
+      city: 'Eastmere',
+      language: 'en',
+      about: 'Collects old maps and answers within a day.',
+    });
+
+    await expect(
+      source.change(id, { status: 'blocked' }),
+    ).rejects.toMatchObject({ status: 409 });
+  });
+
   it('says what it can’t do, and refuses it', async () => {
     const source = setup();
 

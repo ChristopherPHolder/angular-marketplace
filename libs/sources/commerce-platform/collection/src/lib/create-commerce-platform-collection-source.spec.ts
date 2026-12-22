@@ -131,6 +131,29 @@ describe(createCommercePlatformCollectionSource, () => {
       { ...before, name: 'Something else' },
     ]);
   });
+
+  it('refuses a step that makes no sense', async () => {
+    const source = setup();
+    const { id } = await source.create({
+      status: 'published',
+      name: 'Quiet mornings',
+      description: 'Picked by hand, renewed every week.',
+      cover: {
+        src: '/pictures/7.jpg',
+        alt: 'From the front',
+        width: 960,
+        height: 720,
+      },
+      curator: 'The editors',
+      kind: 'automatic',
+      listingIds: ['commerce-platform:7'],
+      featured: true,
+    });
+
+    await expect(source.change(id, { status: 'draft' })).rejects.toMatchObject({
+      status: 409,
+    });
+  });
 });
 
 function setup() {

@@ -176,6 +176,36 @@ describe(createCommercePlatformOrderSource, () => {
     ]);
   });
 
+  it('refuses a step that makes no sense', async () => {
+    const source = setup();
+    const { id } = await source.create({
+      status: 'paid',
+      buyerId: 'commerce-platform:7',
+      sellerId: 'demo:7',
+      lines: [
+        {
+          listingId: 'commerce-platform:7',
+          listingName: 'A name',
+          quantity: 2,
+          price: { amount: 129.5, currency: 'EUR' },
+          picture: {
+            src: '/pictures/7.jpg',
+            alt: 'From the front',
+            width: 960,
+            height: 720,
+          },
+        },
+      ],
+      addressId: 'demo:7',
+      deliveryMode: 'freight',
+      note: 'Please pack it as a present.',
+    });
+
+    await expect(source.change(id, { status: 'placed' })).rejects.toMatchObject(
+      { status: 409 },
+    );
+  });
+
   it('says what it can’t do, and refuses it', async () => {
     const source = setup();
 
