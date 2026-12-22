@@ -1,0 +1,40 @@
+<core-page-layout page="studio/catalog/listing-types"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Kinds of listings"
+      intro="What can be sold here. Every kind asks its own questions, and nobody has to write a line of code for a new one." /><studio-draft-editor
+      [editing]="editing"
+      [ready]="store.isReady()"
+      ><ng-template>
+        <div class="kinds">
+          @for (kind of store.kinds(); track kind.name) {
+            <studio-kind-row
+              [kind]="kind"
+              [listings]="counts()?.get(kind.name)"
+              [locked]="!editing.canManage()"
+              (copied)="start(kind.name)"
+              (removed)="store.remove(kind.name)"
+            />
+          } @empty {
+            <ds-empty-state
+              icon="tag"
+              [heading]="'Nothing can be sold here yet' | text"
+              >{{
+                'Make the first kind of listing, and say what sellers have to tell about it.'
+                  | text
+              }}</ds-empty-state
+            >
+          }
+        </div>
+        @if (editing.canManage()) {
+          <button dsButton type="button" variant="secondary" (click)="start()">
+            {{ 'Add a kind' | text }}
+          </button>
+          <studio-new-kind
+            [kinds]="store.kinds()"
+            [like]="like()"
+            [(open)]="isAdding"
+            (made)="add($event)"
+          />
+        }</ng-template></studio-draft-editor></ng-template
+></core-page-layout>

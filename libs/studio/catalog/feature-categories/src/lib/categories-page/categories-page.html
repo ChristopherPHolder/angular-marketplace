@@ -1,0 +1,107 @@
+<core-page-layout page="studio/catalog/categories"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Categories"
+      intro="How buyers find their way. What you change here shows at once, not with the draft."
+    />
+    @if (store.isLoaded()) {
+      <div class="both">
+        <section>
+          <h2>{{ 'All categories' | text }}</h2>
+          <ds-tree
+            [label]="'All categories' | text"
+            [nodes]="store.tree()"
+            [(selected)]="chosen"
+            [(expanded)]="expanded"
+          >
+            <ng-template let-node
+              ><span class="node"
+                >{{ node.label }} <small>{{ node.category.listings }}</small>
+                @if (node.category.status === 'hidden') {
+                  <ds-badge size="small">{{ 'Hidden' | text }}</ds-badge>
+                }
+              </span></ng-template
+            >
+          </ds-tree>
+          @if (canManage()) {
+            <button
+              dsButton
+              type="button"
+              variant="secondary"
+              size="small"
+              [disabled]="saving.isBusy()"
+              (click)="add()"
+            >
+              @if (category(); as category) {
+                {{
+                  'New category in {category}'
+                    | text: { category: category.name }
+                }}
+              } @else {
+                {{ 'New category' | text }}
+              }
+            </button>
+          }
+        </section>
+        <section>
+          @if (category(); as category) {
+            <h2>{{ category.name }}</h2>
+            @if (saving.problem(); as problem) {
+              <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+            }
+            @if (canManage()) {
+              <studio-category-form
+                [category]="category"
+                [homes]="store.homesFor(category.id)"
+                [kinds]="catalog.kinds()"
+                [paths]="paths()"
+                [busy]="saving.isBusy()"
+                (saved)="save($event)"
+              />
+              @if (!category.listings && !store.below(category.id).length) {
+                <button
+                  dsButton
+                  type="button"
+                  variant="ghost"
+                  [disabled]="saving.isBusy()"
+                  (click)="remove()"
+                >
+                  {{ 'Delete this category' | text }}
+                </button>
+              }
+            } @else {
+              <p>{{ category.description }}</p>
+            }
+          } @else {
+            <ds-empty-state
+              icon="list"
+              [heading]="'Choose a category' | text"
+              >{{
+                'Then change its name, where it stands, and what can be put into it.'
+                  | text
+              }}</ds-empty-state
+            >
+          }
+          @if (canManage() && siblings().length > 1) {
+            <h2>{{ 'Order' | text }}</h2>
+            <ds-drag-list
+              [label]="'Order' | text"
+              [items]="siblings()"
+              [handleLabel]="nameHandle"
+              [placeText]="namePlace"
+              [disabled]="saving.isBusy()"
+              (itemsChange)="sort($event)"
+              ><ng-template let-one>{{ one.name }}</ng-template></ds-drag-list
+            >
+          }
+        </section>
+      </div>
+    } @else if (store.error()) {
+      <core-error-message
+        message="We couldn’t load the categories"
+        (retry)="store.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="420px" />
+    }</ng-template
+></core-page-layout>
