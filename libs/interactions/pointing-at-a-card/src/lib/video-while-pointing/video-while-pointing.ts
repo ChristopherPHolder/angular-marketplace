@@ -5,7 +5,7 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { motionDuration } from '@marketplace/core/motion/util';
+import { Movement } from '@marketplace/core/motion/ui';
 import { Pointing } from '../pointing/pointing';
 
 /**
@@ -19,6 +19,7 @@ import { Pointing } from '../pointing/pointing';
  */
 @Directive({
   selector: 'video[interactionVideoWhilePointing]',
+  hostDirectives: [Movement],
   host: {
     preload: 'none',
     playsinline: '',
@@ -30,12 +31,13 @@ import { Pointing } from '../pointing/pointing';
 export class VideoWhilePointing {
   constructor() {
     const pointing = inject(Pointing);
+    const movement = inject(Movement, { self: true });
     const video =
       inject<ElementRef<HTMLVideoElement>>(ElementRef).nativeElement;
     const isPlaying = computed(() => pointing.effect() === 'play-video');
 
     afterRenderEffect((onCleanup) => {
-      if (!isPlaying() || !motionDuration(video)) return;
+      if (!isPlaying() || !movement.duration()) return;
       // Refused while saving power, for example. The poster is fine then.
       video.play().catch(() => undefined);
       onCleanup(() => {
