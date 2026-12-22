@@ -3,24 +3,26 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { format, resolveConfig } from 'prettier';
 import { map } from '../map/libraries.mjs';
-import { domainOf } from './areas/domain.mjs';
+import { slug } from './names.mjs';
 import { DOMAINS } from './areas/content.mjs';
 import { exampleRows } from './areas/page-rows.mjs';
 
 const FILE = 'apps/marketplace/src/server/settings/first-rows.ts';
 
 export async function writeFirstRows(root) {
-  const pages = map.areas
-    .flatMap((area) => area.domains.map(({ name }) => `${area.name}/${name}`))
-    // What is written by hand has no description.
-    .filter((path) => DOMAINS.has(path))
-    .map(domainOf)
-    .flatMap(({ pages }) => pages)
-    .filter(({ columns }) => columns);
-  const rows = pages.map(
-    (page) =>
-      `${JSON.stringify(page.configName)}: ${JSON.stringify(exampleRows(page))}`,
-  );
+  const rows = map.areas
+    .flatMap((area) =>
+      area.domains.map((domain) => [`${area.name}/${domain.name}`, domain]),
+    )
+    .flatMap(([path, { pages }]) =>
+      pages.map((page) => [
+        `${path}/${slug(page)}`,
+        // What is written by hand has no description.
+        DOMAINS.get(path)?.pages.get(slug(page)),
+      ]),
+    )
+    .filter(([, page]) => page?.columns)
+    .map(([name, page]) => `'${name}': ${JSON.stringify(exampleRows(page))}`);
   const file = join(root, FILE);
   const code = `// Written by \`npm run generate\` from tools/generate/areas/content. Changes are overwritten.
 import { Body } from '../http/schemas';
