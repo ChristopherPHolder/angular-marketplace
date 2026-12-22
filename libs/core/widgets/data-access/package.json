@@ -1,6 +1,12 @@
 {
   "name": "@marketplace/core/widgets/data-access",
   "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/modules/util": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1"
+  },
   "sideEffects": false,
   "private": true
 }
