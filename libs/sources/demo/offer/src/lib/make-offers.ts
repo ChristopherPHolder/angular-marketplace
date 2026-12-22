@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Offer } from '@marketplace/entities/offer/model';
 
@@ -10,7 +10,7 @@ export type OfferRecord = Omit<
 
 /** Offers on the first day, the same ones every time the server starts. */
 export function makeOffers(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly OfferRecord[] {
   const listings = demo.world.listings.filter(

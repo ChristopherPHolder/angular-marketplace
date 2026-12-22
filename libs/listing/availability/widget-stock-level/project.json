@@ -1,0 +1,31 @@
+{
+  "name": "listing-availability-widget-stock-level",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/listing/availability/widget-stock-level/src",
+  "prefix": "listing",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:listing", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/listing/availability/widget-stock-level/ng-package.json",
+        "tsConfig": "libs/listing/availability/widget-stock-level/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/listing/availability/widget-stock-level/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Review } from '@marketplace/entities/review/model';
 
@@ -44,7 +44,7 @@ const SAID = [
 
 /** Reviews on the first day, the same ones every time the server starts. */
 export function makeReviews(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly ReviewRecord[] {
   return count(160, (number) => {

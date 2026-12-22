@@ -1,0 +1,36 @@
+<div
+  [interactionPickingVariant]="variants()"
+  #picker="interactionPickingVariant"
+  [picked]="picked()"
+  (pickedChange)="chosen.emit($event)"
+>
+  @for (option of picker.options(); track option.name) {
+    <div class="option" role="group" [attr.aria-label]="option.name | text">
+      <p>
+        {{ option.name | text }}:
+        <strong>{{ picked()[option.name] | text }}</strong>
+      </p>
+      <div class="values">
+        @for (value of option.values; track value.value) {
+          @if (colors()[value.value]; as color) {
+            <button
+              class="swatch"
+              [interactionVariantOption]="option.name"
+              [value]="value.value"
+              [attr.aria-label]="value.value | text"
+              [style.background]="color"
+            ></button>
+          } @else {
+            <button
+              class="pill"
+              [interactionVariantOption]="option.name"
+              [value]="value.value"
+            >
+              {{ value.value | text }}
+            </button>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>

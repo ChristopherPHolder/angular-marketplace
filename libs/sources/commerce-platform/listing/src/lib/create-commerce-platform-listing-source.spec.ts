@@ -188,6 +188,45 @@ describe(createCommercePlatformListingSource, () => {
     expect(await source.find([made.id])).toEqual([made]);
   });
 
+  it('dates a new one today, however long the server runs already', async () => {
+    const clock = fixedClock();
+    const source = setup(clock.now);
+    clock.advance({ days: 3 });
+
+    const { publishedAt } = await source.create({
+      status: 'review',
+      type: 'item',
+      title: 'Comet 3',
+      description:
+        'In very good condition and used with care. Everything shown is included.',
+      price: { amount: 129.5, currency: 'EUR' },
+      previousPrice: { amount: 129.5, currency: 'EUR' },
+      per: 'hour',
+      saleMode: 'offers',
+      sellerId: 'demo:7',
+      categoryId: 'commerce-platform:7',
+      attributes: { gears: 7, frame: 'Steel' },
+      pictures: [
+        {
+          src: '/pictures/7.jpg',
+          alt: 'From the front',
+          width: 960,
+          height: 720,
+        },
+      ],
+      videoAddress: '/media/tour.mp4',
+      location: {
+        city: 'Eastmere',
+        country: 'AT',
+        coordinates: { latitude: 44.12, longitude: -30.21 },
+      },
+      quantity: 2,
+      endsAt: '2026-03-09T00:00:00.000Z',
+    });
+
+    expect(publishedAt).toBe('2026-03-12T12:00:00.000Z');
+  });
+
   it('changes one thing and keeps the rest', async () => {
     const source = setup();
     const {
@@ -240,7 +279,7 @@ describe(createCommercePlatformListingSource, () => {
   });
 });
 
-function setup() {
+function setup(now = fixedClock().now) {
   const harbour = mergeConfiguration({
     market: 'harbour',
     catalog: {
@@ -254,6 +293,6 @@ function setup() {
   });
   return createCommercePlatformListingSource(
     harbour,
-    createCommercePlatformConnection({ now: fixedClock().now }),
+    createCommercePlatformConnection({ now }),
   );
 }

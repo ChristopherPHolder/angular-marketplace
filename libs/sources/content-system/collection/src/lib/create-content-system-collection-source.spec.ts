@@ -101,6 +101,25 @@ describe(createContentSystemCollectionSource, () => {
     expect(await source.find([made.id])).toEqual([made]);
   });
 
+  it('dates a new one today, however long the server runs already', async () => {
+    const clock = fixedClock();
+    const source = setup(clock.now);
+    clock.advance({ days: 3 });
+
+    const { updatedAt } = await source.create({
+      status: 'published',
+      name: 'Quiet mornings',
+      description: 'Picked by hand, renewed every week.',
+      cover: { src: '/pictures/7.jpg', alt: '', width: 960, height: 720 },
+      curator: 'The editors',
+      kind: 'automatic',
+      listingIds: ['demo:7'],
+      featured: true,
+    });
+
+    expect(updatedAt).toBe('2026-03-12T12:00:00.000Z');
+  });
+
   it('changes one thing and keeps the rest', async () => {
     const source = setup();
     const {
@@ -133,7 +152,7 @@ describe(createContentSystemCollectionSource, () => {
   });
 });
 
-function setup() {
+function setup(now = fixedClock().now) {
   const harbour = mergeConfiguration({
     market: 'harbour',
     catalog: {
@@ -147,6 +166,6 @@ function setup() {
   });
   return createContentSystemCollectionSource(
     harbour,
-    createContentSystemConnection({ now: fixedClock().now }),
+    createContentSystemConnection({ now }),
   );
 }

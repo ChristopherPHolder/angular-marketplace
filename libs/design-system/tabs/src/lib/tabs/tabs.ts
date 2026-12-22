@@ -35,9 +35,9 @@ export class Tabs implements TabSelection {
 
   readonly selectedTab = computed(() => {
     const enabled = this.tabs().filter((tab) => !tab.disabled());
-    return (
-      enabled.find((tab) => tab.value() === this.selected()) ?? enabled.at(0)
-    );
+    const selected = enabled.find((tab) => tab.value() === this.selected());
+    const isWaiting = enabled.some((tab) => !tab.value());
+    return selected ?? (isWaiting ? undefined : enabled.at(0));
   });
 
   protected select(tab: Tab): void {

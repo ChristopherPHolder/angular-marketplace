@@ -13,6 +13,7 @@ import {
 } from '@marketplace/core/sources/util';
 import { HttpError } from '../http/http-error';
 import { Body } from '../http/schemas';
+import { familyOf } from './category-tree';
 import { Item } from './entity-access';
 
 export type ItemSource = DataSource<Item, Body>;
@@ -43,17 +44,21 @@ export class MarketData {
       : undefined;
   }
 
-  /** Who is asked about something, such as `['dealer-feed', 'demo']`. */
-  sourcesFor(kind: string): readonly string[] {
-    return this.sourcesOf(kind, {});
-  }
-
   /** From every source of this market together, and in one order. */
   async all(
     kind: string,
     request: ListRequest = {},
     facts: SourceFacts = {},
   ): Promise<readonly Item[]> {
+    const { categoryId, ...filters } = request.filters ?? {};
+    if (kind === 'listing' && categoryId) {
+      // Sources only compare. They don't know what is below a category.
+      const family = familyOf(await this.all('category'), categoryId);
+      if (family.size > 1) {
+        const all = await this.all(kind, { ...request, filters }, facts);
+        return all.filter((item) => family.has(item['categoryId'] as string));
+      }
+    }
     const answer = await combine(
       this.sourcesOf(kind, facts).map((source) => ({
         source,

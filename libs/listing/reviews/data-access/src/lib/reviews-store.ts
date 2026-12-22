@@ -22,13 +22,14 @@ export class ReviewsStore {
   private readonly notifications = inject(Notifications);
   private readonly version = signal(0);
 
-  /** Reviews, a page at a time. Loads again when something changed here. */
+  /** Reviews, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Review> | undefined> {
     return this.reviewsLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 

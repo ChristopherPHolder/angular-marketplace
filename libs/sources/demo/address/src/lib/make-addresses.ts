@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Address } from '@marketplace/entities/address/model';
 import type { Coordinates } from '@marketplace/toolkit/geometry';
@@ -16,7 +16,7 @@ const near = (
 
 /** Addresses on the first day, the same ones every time the server starts. */
 export function makeAddresses(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly AddressRecord[] {
   return demo.world.addresses.map(

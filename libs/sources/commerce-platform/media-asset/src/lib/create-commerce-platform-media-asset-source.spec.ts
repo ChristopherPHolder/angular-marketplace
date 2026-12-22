@@ -129,6 +129,31 @@ describe(createCommercePlatformMediaAssetSource, () => {
     expect(await source.find([made.id])).toEqual([made]);
   });
 
+  it('dates a new one today, however long the server runs already', async () => {
+    const clock = fixedClock();
+    const source = setup(clock.now);
+    clock.advance({ days: 3 });
+
+    const { uploadedAt } = await source.create({
+      status: 'ready',
+      name: 'front.jpg',
+      kind: 'video',
+      picture: {
+        src: '/pictures/7.jpg',
+        alt: 'From the front',
+        width: 960,
+        height: 720,
+      },
+      alt: 'Seen from the front',
+      credit: 'Studio Fennel',
+      folder: 'Products',
+      tags: ['front', 'detail'],
+      ownerId: 'commerce-platform:7',
+    });
+
+    expect(uploadedAt).toBe('2026-03-12T12:00:00.000Z');
+  });
+
   it('says what it can’t do, and refuses it', async () => {
     const source = setup();
 
@@ -139,7 +164,7 @@ describe(createCommercePlatformMediaAssetSource, () => {
   });
 });
 
-function setup() {
+function setup(now = fixedClock().now) {
   const harbour = mergeConfiguration({
     market: 'harbour',
     catalog: {
@@ -153,6 +178,6 @@ function setup() {
   });
   return createCommercePlatformMediaAssetSource(
     harbour,
-    createCommercePlatformConnection({ now: fixedClock().now }),
+    createCommercePlatformConnection({ now }),
   );
 }

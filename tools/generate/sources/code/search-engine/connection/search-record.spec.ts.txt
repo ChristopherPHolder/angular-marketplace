@@ -12,12 +12,12 @@ describe(toSearchRecord, () => {
       categoryName: 'Boats',
       price: { amount: 480, currency: 'EUR' },
       publishedAt: '2026-03-09T12:00:00Z',
-      attributes: { wood: ['Larch', 'Oak'], insured: false },
+      attributes: { wood: ['Larch', 'Oak', 'Oak'], insured: false },
     };
 
     expect(toSearchRecord(listing, market)).toEqual({
       objectId: 'demo:9',
-      text: 'Pellworth Rowing boat The Pier Boats Larch Oak',
+      text: 'Pellworth Rowing boat The Pier Boats Larch Oak Oak',
       phrases: ['Boats', 'The Pier', 'Pellworth'],
       words: {
         wood: ['Larch', 'Oak'],

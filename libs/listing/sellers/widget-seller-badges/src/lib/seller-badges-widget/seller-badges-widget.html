@@ -1,0 +1,56 @@
+@if (!subject) {
+  <ds-empty-state
+    [heading]="'Open a listing to see who sells it' | text"
+    [level]="3"
+  />
+} @else if (seller.hasValue()) {
+  @if (!tags().length) {
+    <ds-empty-state [heading]="'This seller is new here' | text" [level]="3" />
+  } @else {
+    <h2>{{ options.title | text }}</h2>
+    @switch (design) {
+      @case ('compact') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-seller-badges-compact [options]="options" [tags]="tags()" />
+        } @placeholder {
+          <listing-seller-badges-skeleton />
+        }
+      }
+      @case ('chips') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-seller-badges-chips [options]="options" [tags]="tags()" />
+        } @placeholder {
+          <listing-seller-badges-skeleton />
+        }
+      }
+      @case ('columns') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-seller-badges-columns [tags]="tags()" />
+        } @placeholder {
+          <listing-seller-badges-skeleton />
+        }
+      }
+      @case ('sentence') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-seller-badges-sentence [tags]="tags()" />
+        } @placeholder {
+          <listing-seller-badges-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-seller-badges-full [tags]="tags()" />
+        } @placeholder {
+          <listing-seller-badges-skeleton />
+        }
+      }
+    }
+  }
+} @else if (seller.error() || offered.error()) {
+  <core-error-message
+    message="We couldn’t load this seller"
+    (retry)="offered.reload(); seller.reload()"
+  />
+} @else {
+  <listing-seller-badges-skeleton />
+}

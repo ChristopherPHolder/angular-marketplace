@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import {
   type Chance,
   draw,
@@ -32,7 +32,7 @@ const SECTIONS = [
 ] as const;
 
 /** Guides on the first day, the same ones every time the server starts. */
-export function makeGuides(demo: DemoMarket, chance: Chance): readonly Guide[] {
+export function makeGuides(demo: DemoStart, chance: Chance): readonly Guide[] {
   const types = demo.world.categories.filter(({ parentId }) => !parentId);
   return count(60, (number) => {
     const [pattern, kind, topic] = IDEAS[(number - 1) % IDEAS.length];

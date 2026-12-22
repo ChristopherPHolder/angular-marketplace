@@ -33,6 +33,8 @@
 </dl>
 <div class="end">
   <strong>{{ listing().price | money }}</strong>
-  <entity-listing-label [listing]="listing()" />
+  @if (listing().status !== 'live') {
+    <entity-listing-label [listing]="listing()" />
+  }
 </div>
 <ng-content select="[slot=actions]" />

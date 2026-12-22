@@ -6,7 +6,7 @@ export interface MenuForm {
 }
 
 /** Frames that keep the menu in sight. In others it opens as a list. */
-const IN_SIGHT: Readonly<Record<string, MenuForm>> = {
+export const IN_SIGHT: Readonly<Record<string, MenuForm>> = {
   'header-and-footer': { arrange: 'column', whenWide: 'row' },
   'split-screen': { arrange: 'column', whenWide: 'row' },
   'bottom-tabs': { arrange: 'tabs', whenWide: 'rail' },

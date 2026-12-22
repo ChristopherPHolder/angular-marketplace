@@ -1,0 +1,74 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!standing()) {
+    <ds-empty-state
+      [heading]="'There are too few others to compare the price with' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (design !== 'badge') {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @if (standing(); as at) {
+      @switch (design) {
+        @case ('compact') {
+          @defer (on immediate; hydrate on viewport) {
+            <listing-price-rating-compact
+              [options]="options"
+              [standing]="at"
+              [levels]="options.levels"
+            />
+          } @placeholder {
+            <listing-price-rating-skeleton />
+          }
+        }
+        @case ('steps') {
+          @defer (on immediate; hydrate on viewport) {
+            <listing-price-rating-steps
+              [standing]="at"
+              [levels]="options.levels"
+            />
+          } @placeholder {
+            <listing-price-rating-skeleton />
+          }
+        }
+        @case ('dial') {
+          @defer (on immediate; hydrate on viewport) {
+            <listing-price-rating-dial
+              [options]="options"
+              [standing]="at"
+              [levels]="options.levels"
+            />
+          } @placeholder {
+            <listing-price-rating-skeleton />
+          }
+        }
+        @case ('badge') {
+          @defer (on immediate; hydrate on viewport) {
+            <listing-price-rating-badge [standing]="at" />
+          } @placeholder {
+            <listing-price-rating-skeleton />
+          }
+        }
+        @default {
+          @defer (on immediate; hydrate on viewport) {
+            <listing-price-rating-full
+              [standing]="at"
+              [levels]="options.levels"
+            />
+          } @placeholder {
+            <listing-price-rating-skeleton />
+          }
+        }
+      }
+    }
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <listing-price-rating-skeleton />
+}

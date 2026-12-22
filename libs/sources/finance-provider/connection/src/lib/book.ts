@@ -11,17 +11,24 @@ export interface Book {
   readonly money: (amount: number) => Money;
 }
 
+/**
+ * One for each list, with a chance of its own. So what is in a list doesn't depend on
+ * which one somebody asks for first, or on when that is.
+ */
+export type Books = (list: string, now?: Date) => Book;
+
 /** The same people, listings and orders as in the rest of the demo, so what is said here is about them. */
-export function openBook(market: MarketConfiguration, now: Date): Book {
-  return {
-    world: makeWorld(market, now),
-    chance: new Chance(`${market.market}/finance-provider`),
+export function openBooks(market: MarketConfiguration, firstDay: Date): Books {
+  const world = makeWorld(market, firstDay);
+  return (list, now = firstDay) => ({
+    world,
+    chance: new Chance(`${market.market}/finance-provider/${list}`),
     at: (days) => new Date(now.getTime() + days * 86_400_000).toISOString(),
     money: (amount) => ({
       amount: Math.round(amount * 100) / 100,
       currency: market.currency,
     }),
-  };
+  });
 }
 
 /** `12` for `demo:12` */

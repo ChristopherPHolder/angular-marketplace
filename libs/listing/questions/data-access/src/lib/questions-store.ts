@@ -6,7 +6,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
 import { Notifications } from '@marketplace/core/notifications/util';
 import {
   QuestionLoader,
@@ -14,21 +15,34 @@ import {
 } from '@marketplace/entities/question/data-access';
 import { Question, QuestionDraft } from '@marketplace/entities/question/model';
 
+/** What became of a form somebody sent. */
+export interface SentForm {
+  readonly id: string;
+  readonly kind: string;
+  readonly about?: string;
+  readonly answers: Readonly<Record<string, unknown>>;
+  readonly status: string;
+  readonly sentAt: string;
+}
+
 /** What buyers ask before they buy. */
 @Service()
 export class QuestionsStore {
   private readonly questionsLoader = inject(QuestionLoader);
   private readonly repository = inject(QuestionRepository);
   private readonly notifications = inject(Notifications);
+  private readonly api = inject(ApiClient);
+  private readonly market = inject(MarketStore);
   private readonly version = signal(0);
 
-  /** Questions, a page at a time. Loads again when something changed here. */
+  /** Questions, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Question> | undefined> {
     return this.questionsLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -69,5 +83,28 @@ export class QuestionsStore {
   /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
+  }
+
+  /**
+   * Sends what somebody filled in.
+   *
+   * @param what the form, such as `ask-a-question`
+   * @param about the id of what it is about, if anything
+   */
+  async send(
+    what: string,
+    answers: Readonly<Record<string, unknown>>,
+    about?: string,
+  ): Promise<SentForm> {
+    const sent = await this.api.post<SentForm>(
+      `markets/${this.market.configuration().market}/requests`,
+      {
+        kind: `listing/questions/${what}`,
+        about,
+        answers,
+      },
+    );
+    this.refresh();
+    return sent;
   }
 }

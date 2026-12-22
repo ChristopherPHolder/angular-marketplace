@@ -1,8 +1,10 @@
 <dl>
-  <div>
-    <dt>{{ 'Status' | text }}</dt>
-    <dd><entity-collection-label [collection]="collection()" /></dd>
-  </div>
+  @if (collection().status !== 'published') {
+    <div>
+      <dt>{{ 'Status' | text }}</dt>
+      <dd><entity-collection-label [collection]="collection()" /></dd>
+    </div>
+  }
   <div>
     <dt>{{ 'Name' | text }}</dt>
     <dd>{{ collection().name }}</dd>

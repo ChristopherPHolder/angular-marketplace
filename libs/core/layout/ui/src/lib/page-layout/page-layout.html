@@ -16,7 +16,8 @@
 
 <core-layout-outlet
   [name]="page()"
-  [layout]="template()"
+  [layout]="template()?.component"
   [inputs]="inputs"
   [contents]="contents()"
+  [names]="names()"
 />

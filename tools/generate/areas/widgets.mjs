@@ -1,2 +1,28 @@
-/** `<area>/<domain>/widget-<widget>` */
-export const widgetFiles = () => undefined;
+/** `<area>/<domain>/widget-<widget>`: what `widgets/<area>.mjs` says about it, put together. */
+import { pascal, slug } from '../names.mjs';
+import { designsOf, map } from '../../map/libraries.mjs';
+import { widgetLibrary } from './widget.mjs';
+import { LISTING } from './widgets/listing.mjs';
+
+/** By area, then by `<domain>/<widget>`: a function that says how it looks and works. */
+const AREAS = { listing: LISTING };
+
+export function widgetFiles({ plan, path, prefix, area, domain, name }) {
+  const [, domainName] = domain.split('/');
+  const make = AREAS[area]?.[`${domainName}/${name}`];
+  if (!make) return undefined;
+  const inPlan = map.areas.find((one) => one.name === area);
+  const planned = inPlan.domains.find((one) => one.name === domainName);
+  const widget = planned.widgets.find((one) => slug(one) === name);
+  const at = {
+    plan,
+    path,
+    prefix,
+    area,
+    domain,
+    widget,
+    name: pascal(name),
+    designs: designsOf(inPlan, planned, widget),
+  };
+  return widgetLibrary(at, make(at));
+}

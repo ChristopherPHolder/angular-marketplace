@@ -25,13 +25,14 @@ export class DetailsStore {
   private readonly media = inject(MediaStore);
   private readonly version = signal(0);
 
-  /** Listings, a page at a time. Loads again when something changed here. */
+  /** Listings, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
     return this.listingsLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -71,7 +72,7 @@ export class DetailsStore {
   }
 
   sellers(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Seller> | undefined> {
     return this.sellersLoader.list(request);
   }

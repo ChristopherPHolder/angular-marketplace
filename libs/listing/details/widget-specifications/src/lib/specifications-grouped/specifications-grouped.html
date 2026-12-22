@@ -1,0 +1,17 @@
+<div class="boxes">
+  @for (group of groups(); track group.label) {
+    <section>
+      <h3>{{ group.label ?? 'General' | text }}</h3>
+      <dl>
+        @for (fact of group.attributes; track fact.attribute.name) {
+          <div>
+            <dt>{{ fact.attribute.label | text }}</dt>
+            <dd>
+              <core-field [attribute]="fact.attribute" [value]="fact.value" />
+            </dd>
+          </div>
+        }
+      </dl>
+    </section>
+  }
+</div>

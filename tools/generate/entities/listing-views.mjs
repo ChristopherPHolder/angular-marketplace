@@ -130,7 +130,9 @@ entity-listing-picture { overflow: clip; border-radius: var(--radius); }
 <div class="body">
   <div class="top">
     TITLE
-    <entity-listing-label [listing]="$$" />
+    @if ($$.status !== 'live') {
+      <entity-listing-label [listing]="$$" />
+    }
   </div>
   ${PRICE_LABEL()}
   ${ATTRIBUTES(8)}

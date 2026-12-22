@@ -1,0 +1,34 @@
+<dl class="large">
+  @for (fact of highlights(); track fact.attribute.name) {
+    <div>
+      <dt>{{ fact.attribute.label | text }}</dt>
+      <dd><core-field [attribute]="fact.attribute" [value]="fact.value" /></dd>
+    </div>
+  }
+</dl>
+@if (isOpen()) {
+  @for (group of groups(); track group.label) {
+    <section>
+      <h3>{{ group.label ?? 'General' | text }}</h3>
+      <dl>
+        @for (fact of group.attributes; track fact.attribute.name) {
+          <div>
+            <dt>{{ fact.attribute.label | text }}</dt>
+            <dd>
+              <core-field [attribute]="fact.attribute" [value]="fact.value" />
+            </dd>
+          </div>
+        }
+      </dl>
+    </section>
+  }
+}
+<button
+  type="button"
+  dsButton
+  variant="secondary"
+  [attr.aria-expanded]="isOpen()"
+  (click)="isOpen.set(!isOpen())"
+>
+  {{ (isOpen() ? 'Show less' : 'Show all details') | text }}
+</button>

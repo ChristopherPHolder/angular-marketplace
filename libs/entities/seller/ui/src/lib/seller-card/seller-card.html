@@ -15,7 +15,9 @@
       }
       <span class="subtitle">{{ seller().city }}</span>
     </div>
-    <entity-seller-label [seller]="seller()" />
+    @if (seller().status !== 'active') {
+      <entity-seller-label [seller]="seller()" />
+    }
   </div>
   <entity-seller-highlight [seller]="seller()" />
   @let aboutValue = seller().about;

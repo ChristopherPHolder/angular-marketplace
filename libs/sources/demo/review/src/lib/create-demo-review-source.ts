@@ -28,8 +28,8 @@ export function createDemoReviewSource(
     listingName: demo.nameOf('listing', item.listingId),
     sellerName: demo.nameOf('seller', item.sellerId),
   });
-  const table = demo.table<Review>('review', reviewTitle, (chance) =>
-    makeReviews(demo, chance).map(settle),
+  const table = demo.table<Review>('review', reviewTitle, (start, chance) =>
+    makeReviews(start, chance).map(settle),
   );
 
   return demoSource<Review, ReviewDraft, ReviewRecord>({

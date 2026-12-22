@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Notification } from '@marketplace/entities/notification/model';
 
@@ -59,7 +59,7 @@ const NEWS = [
 
 /** Notifications on the first day, the same ones every time the server starts. */
 export function makeNotifications(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly NotificationRecord[] {
   return count(100, (number) => {

@@ -32,7 +32,7 @@ export function isFindable({ status = 'live' }: Pick<FindableListing, 'status'>)
 export function toSearchRecord(listing: FindableListing, market: MarketConfiguration): SearchRecord {
   const { id, type, title, sellerName, categoryName, attributes, ...others } = listing;
   const said = Object.entries({ ...attributes, ...others, type, title, sellerName, categoryName });
-  const words = said.map(([name, value]) => [name, wordsIn(value)] as const).filter(([, all]) => all.length > 0);
+  const words = said.map(([name, value]) => [name, [...new Set(wordsIn(value))]] as const).filter(([, all]) => all.length > 0);
   const numbers = said.map(([name, value]) => [name, numberIn(value) ?? momentIn(value)] as const);
   return {
     objectId: id,

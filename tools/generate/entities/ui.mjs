@@ -162,6 +162,7 @@ function lookOf(entity) {
     text: find(look.text),
     moment: find(look.moment),
     highlight: look.highlight,
+    usual: look.usual,
     all,
   };
 }
@@ -238,6 +239,8 @@ const titleOf = ({ propertyName: item }) => `$$ | ${item}Title`;
 /** Where it stands. The label is the only view that knows the words and the colors. */
 const statusOf = ({ statuses, propertyName: item, name }) =>
   statuses ? `<entity-${name}-label [${item}]="$$" />` : '';
+/** Where people choose, a status only says something when it isn't the usual one. */
+const unusual = ({ usual }, code) => (usual ? `@if ($$.status !== '${usual}') {\n${code}\n}` : code);
 const ownLabel = ({ statuses }) => (statuses ? ['label'] : []);
 
 /**
@@ -342,7 +345,7 @@ const COMMON = {
       ${titleLink(entity)}
       ${subtitle ? when(subtitle, (path) => `<span class="subtitle">${present(entity, subtitle, path).replace(/<ds-badge[^>]*>|<\/ds-badge>/g, '')}</span>`) : ''}
     </div>
-    ${statusOf(entity)}
+    ${unusual(look, statusOf(entity))}
   </div>
   <entity-${entity.name}-highlight [${entity.propertyName}]="$$" />
   ${text ? when(text, (path) => `<p class="text">{{ ${path} }}</p>`) : ''}
@@ -379,7 +382,7 @@ ${image ? '' : MARK_STYLES}
 </dl>
 <div class="end">
   ${look.amount ? when(look.amount, (path) => `<strong>${present(entity, look.amount, path)}</strong>`) : ''}
-  ${statusOf(entity)}
+  ${unusual(look, statusOf(entity))}
 </div>
 ${ACTIONS}`,
       before: '',
@@ -611,7 +614,7 @@ dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); 
     };
   },
 
-  summary(entity) {
+  summary(entity, look) {
     const fields = withNames(entity.fields).filter(
       (one) => one.kind !== 'attributes' && !(one.kind === 'reference') && !one.name.match(/^(cover|logo)$/),
     );
@@ -621,7 +624,7 @@ dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); 
       own: ownLabel(entity),
       about: `Everything known about it, for a details page or a print. Leaves out what isn't filled in.`,
       template: `<dl>
-  ${entity.statuses ? `<div><dt>{{ 'Status' | text }}</dt><dd>${statusOf(entity)}</dd></div>` : ''}
+  ${entity.statuses ? unusual(look, `<div><dt>{{ 'Status' | text }}</dt><dd>${statusOf(entity)}</dd></div>`) : ''}
   ${fields
     .map((field) =>
       when(
@@ -710,8 +713,11 @@ function specFile(entity, look) {
   const isListing = name === 'listing';
 
   const main = title.match(/\w+/)[0];
+  // One that every view shows.
+  const status = statuses?.find(({ value }) => value !== look.usual);
+  const usual = statuses?.find(({ value }) => value === look.usual);
   const label = (n) => (title.includes('{') ? title.replace(/\{(\w+)\}/g, (_, one) => (one === main ? n : 'Eastmere')) : n);
-  const changes = (n, id) => `{ id: 'demo:${id}', ${main}: '${n}'${title.includes('{city}') ? ", city: 'Eastmere'" : ''}${statuses ? `, status: '${statuses[0].value}'` : ''} }`;
+  const changes = (n, id) => `{ id: 'demo:${id}', ${main}: '${n}'${title.includes('{city}') ? ", city: 'Eastmere'" : ''}${status ? `, status: '${status.value}'` : ''} }`;
   const shown = look.amount && !look.amount.optional ? look.amount : undefined;
   const views = ['Card', 'Header', 'HoverCard', ...(statuses ? ['Label'] : []), 'Picker', 'Row', 'Skeleton', 'Summary', 'Tile'];
   const text = look.all.find((one) => !one.optional && one.kind === 'date');
@@ -732,7 +738,7 @@ describe('the views of ${a(entity.label)}', () => {
     const link = await screen.findByRole('link', { name: '${label('Comet')}' });
 
     expect(link.getAttribute('href')).toBe('/orbit/somewhere');
-    ${statuses ? `expect(screen.getAllByText('${statuses[0].label}').length).toBeGreaterThan(0);` : ''}
+    ${statuses ? `expect(screen.getAllByText('${status.label}').length).toBeGreaterThan(0);` : ''}
   });
 
   it.each<[string, Type<unknown>]>([
@@ -757,7 +763,20 @@ ${
       ? `  it('says where it stands', async () => {
     mount(${typeName}Label);
 
-    expect(await screen.findByText('${statuses[0].label}')).toBeTruthy();
+    expect(await screen.findByText('${status.label}')).toBeTruthy();
+  });
+
+`
+      : ''
+  }${
+    usual
+      ? `  it('says nothing about it while everything is as usual', async () => {
+    mount(${typeName}Card, 'somewhere', { isUsual: true });
+
+    await screen.findByRole('link', { name: '${label('Comet')}' });
+
+    // Not by its word: a date can be called "Published" as well.
+    expect(document.querySelector('entity-${name}-label')).toBeNull();
   });
 
 `
@@ -822,9 +841,10 @@ ${
     : ''
 }});
 
-function mount(view: Type<unknown>, link?: string) {
+function mount(view: Type<unknown>, link?: string${usual ? ', { isUsual = false } = {}' : ''}) {
   const ${variable} = ${item}Mother.build({
     ...${changes('Comet', 1)},
+    ${usual ? `...(isUsual && { status: '${usual.value}' }),` : ''}
     ${shown ? `${shown.name}: { amount: 120, currency: 'EUR' },` : ''}
     ${text ? `${text.name}: '2026-03-09T12:00:00Z',` : ''}
   });

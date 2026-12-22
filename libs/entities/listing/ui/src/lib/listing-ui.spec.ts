@@ -78,6 +78,15 @@ describe('the views of a listing', () => {
     expect(await screen.findByText('Draft')).toBeTruthy();
   });
 
+  it('says nothing about it while everything is as usual', async () => {
+    mount(ListingCard, 'somewhere', { isUsual: true });
+
+    await screen.findByRole('link', { name: 'Comet' });
+
+    // Not by its word: a date can be called "Published" as well.
+    expect(document.querySelector('entity-listing-label')).toBeNull();
+  });
+
   it('lists everything known, and leaves out the rest', async () => {
     mount(ListingSummary);
 
@@ -174,9 +183,10 @@ describe('the views of a listing', () => {
   });
 });
 
-function mount(view: Type<unknown>, link?: string) {
+function mount(view: Type<unknown>, link?: string, { isUsual = false } = {}) {
   const listing = listingMother.build({
     ...{ id: 'demo:1', title: 'Comet', status: 'draft' },
+    ...(isUsual && { status: 'live' }),
     price: { amount: 120, currency: 'EUR' },
     publishedAt: '2026-03-09T12:00:00Z',
   });

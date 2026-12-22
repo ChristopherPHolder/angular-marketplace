@@ -76,6 +76,8 @@ const FAMILY_NEEDS = {
   ranking: ['charts'],
   match: ['charts'],
   season: ['charts'],
+  scale: ['charts'],
+  progress: ['processes'],
   map: ['maps'],
   pictures: ['media'],
   turn: ['media'],
@@ -98,7 +100,7 @@ const DRAWS = [
   ],
   [
     'media',
-    /^gallery|gallery$|photos|image|picture|hero$|samples$|portfolio|look inside|lookbook|before and after|preview$/,
+    /^gallery|gallery$|photos|^review list$|^variant picker$|image|picture|hero$|samples$|portfolio|look inside|lookbook|before and after|preview$/,
   ],
   [
     'catalog',
@@ -106,7 +108,7 @@ const DRAWS = [
   ],
   [
     'maps',
-    /\bmaps?\b(?! pin)|locator|route|nearby|neighbourhood|distance|draw an area|points|area|berth|pitch finder|directions|meeting point|location|local tips|commute|delivery area|branch|open house|footer|courier/,
+    /\bmaps?\b(?! pin)|locator|route|nearby|neighbourhood|distance|draw an area|points|area|berth|pitch finder|directions|meeting point|location|local tips|commute|delivery area|branch|open house|footer|courier|^seller card$/,
   ],
 ];
 const drawsWith = (widget, area, family) => [
@@ -497,6 +499,7 @@ export function planLibraries() {
             ...entities('ui'),
             ...entities('model'),
             core('localization', 'ui'),
+            core('localization', 'util'),
             core('widgets', 'util'),
             core('actions', 'util'),
             core('errors', 'ui'),
@@ -511,9 +514,14 @@ export function planLibraries() {
             core('configuration', 'util'),
             core('errors', 'util'),
             core('session', 'util'),
-            ...(['listing', 'kits'].includes(area.name)
+            // What a seller said about a listing is in its attributes.
+            ...(area.name === 'kits' || domain.entities.includes('listing')
               ? [core('catalog', 'util')]
               : []),
+            ...(area.core.includes('reporting')
+              ? [core('reporting', 'util')]
+              : []),
+            ...(family === 'trail' ? [core('navigation', 'util')] : []),
             ...reactsWith(widget, family),
           ],
           [
@@ -533,6 +541,13 @@ export function planLibraries() {
           core('localization', 'ui'),
           core('navigation', 'ui'),
           core('processes', 'ui'),
+          // Kits show and ask for what a kind of thing has.
+          ...(area.name === 'kits'
+            ? ['catalog', 'forms'].flatMap((name) => [
+                core(name, 'ui'),
+                core(name, 'util'),
+              ])
+            : []),
           ...(area.shared ? [core('configuration', 'util')] : []),
         ],
         area.shared ?? partsOf(domain),

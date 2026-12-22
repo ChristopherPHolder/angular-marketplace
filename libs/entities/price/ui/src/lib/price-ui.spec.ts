@@ -114,6 +114,7 @@ describe('the views of a price', () => {
 function mount(view: Type<unknown>, link?: string) {
   const price = priceMother.build({
     ...{ id: 'demo:1', note: 'Comet' },
+
     amount: { amount: 120, currency: 'EUR' },
   });
   TestBed.configureTestingModule({

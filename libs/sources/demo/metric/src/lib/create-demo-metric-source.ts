@@ -22,8 +22,8 @@ export function createDemoMetricSource(
   const demo = connection.market(market);
 
   const settle = (item: Metric): Metric => item;
-  const table = demo.table<Metric>('metric', metricTitle, (chance) =>
-    makeMetrics(demo, chance).map(settle),
+  const table = demo.table<Metric>('metric', metricTitle, (start, chance) =>
+    makeMetrics(start, chance).map(settle),
   );
 
   return demoSource<Metric, MetricDraft, Metric>({

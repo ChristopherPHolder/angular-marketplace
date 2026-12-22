@@ -1,5 +1,5 @@
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-import { Book, openBook } from './book';
+import { Book, Books, openBooks } from './book';
 import { firstAssets, type AssetInput, newAsset } from './assets';
 import { UploadDesk } from './upload-desk';
 
@@ -21,7 +21,7 @@ const KINDS: Readonly<Record<string, Kind>> = {
 };
 
 interface Shelf {
-  readonly book: Book;
+  readonly books: Books;
   readonly rows: Map<string, Map<string, Row>>;
 }
 
@@ -41,7 +41,7 @@ export class MediaHostInMemory {
   open(market: MarketConfiguration): void {
     if (this.shelves.has(market.market)) return;
     this.shelves.set(market.market, {
-      book: openBook(market, this.now()),
+      books: openBooks(market, this.now()),
       rows: new Map(),
     });
   }
@@ -74,7 +74,11 @@ export class MediaHostInMemory {
       const body = (await request.json()) as unknown;
       let number = rows.size + 1;
       while (rows.has(kind.prefix + number)) number++;
-      const row = kind.fresh(body, kind.prefix + number, shelf.book);
+      const row = kind.fresh(
+        body,
+        kind.prefix + number,
+        shelf.books(resource, this.now()),
+      );
       rows.set(row.id, row);
       return Response.json(row, { status: 201 });
     }
@@ -93,13 +97,13 @@ export class MediaHostInMemory {
   };
 
   private rowsOf(
-    { book, rows }: Shelf,
+    { books, rows }: Shelf,
     resource: string,
     kind: Kind,
   ): Map<string, Row> {
     let known = rows.get(resource);
     if (!known) {
-      known = new Map(kind.first(book).map((row) => [row.id, row]));
+      known = new Map(kind.first(books(resource)).map((row) => [row.id, row]));
       rows.set(resource, known);
     }
     return known;

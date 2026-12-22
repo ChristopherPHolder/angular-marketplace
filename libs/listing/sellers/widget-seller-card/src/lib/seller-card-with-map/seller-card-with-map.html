@@ -1,0 +1,42 @@
+<h2>{{ options().title | text }}</h2>
+<div class="both">
+  <div class="words">
+    <ds-avatar
+      size="large"
+      [name]="seller() | sellerTitle"
+      [image]="seller().logo?.src ?? ''"
+    />
+    <a dsLink [coreMarketLink]="'listing/sellers/' + seller().id">{{
+      seller() | sellerTitle
+    }}</a>
+    <span class="rating"
+      ><ds-rating
+        [value]="seller().rating"
+        [label]="'{rating} out of 5 stars' | text: { rating: seller().rating }"
+      />
+      {{ '{count} reviews' | text: { count: seller().reviews } }}</span
+    >
+    <dl>
+      <div>
+        <dt>{{ 'Sales' | text }}</dt>
+        <dd>{{ seller().sales | number }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'Here since' | text }}</dt>
+        <dd>{{ seller().joinedAt | date }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'Where' | text }}</dt>
+        <dd>{{ seller().city }}</dd>
+      </div>
+    </dl>
+    @if (canWrite()) {
+      <button type="button" dsButton (click)="asked.emit()">
+        {{ 'Write a message' | text }}
+      </button>
+    }
+  </div>
+  @if (place(); as place) {
+    <core-map [label]="'Where to find them' | text" [places]="[place]" />
+  }
+</div>

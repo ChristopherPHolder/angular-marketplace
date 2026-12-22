@@ -28,8 +28,8 @@ export function createDemoGuideSource(
       item.publishedAt ??
       (item.status === 'published' ? demo.at(0) : undefined),
   });
-  const table = demo.table<Guide>('guide', guideTitle, (chance) =>
-    makeGuides(demo, chance).map(settle),
+  const table = demo.table<Guide>('guide', guideTitle, (start, chance) =>
+    makeGuides(start, chance).map(settle),
   );
 
   return demoSource<Guide, GuideDraft, Guide>({

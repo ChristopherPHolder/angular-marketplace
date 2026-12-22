@@ -1,0 +1,31 @@
+{
+  "name": "listing-variants-widget-variant-picker",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/listing/variants/widget-variant-picker/src",
+  "prefix": "listing",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:listing", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/listing/variants/widget-variant-picker/ng-package.json",
+        "tsConfig": "libs/listing/variants/widget-variant-picker/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/listing/variants/widget-variant-picker/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

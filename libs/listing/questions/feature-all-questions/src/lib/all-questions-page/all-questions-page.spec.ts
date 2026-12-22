@@ -7,6 +7,7 @@ import {
 import { RouterTestingHarness } from '@angular/router/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { questionTitle } from '@marketplace/entities/question/model';
 import {
   QuestionRepositoryFake,
@@ -93,6 +94,7 @@ describe(AllQuestionsPage, () => {
     TestBed.configureTestingModule({
       providers: [
         provideQuestionsFakes(seed),
+        provideApiClientFake(),
         provideRouter(
           [{ path: 'page', component: AllQuestionsPage }],
           withComponentInputBinding(),

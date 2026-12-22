@@ -111,6 +111,26 @@ describe(createReviewProviderReviewSource, () => {
     expect(await source.find([made.id])).toEqual([made]);
   });
 
+  it('dates a new one today, however long the server runs already', async () => {
+    const clock = fixedClock();
+    const source = setup(clock.now);
+    clock.advance({ days: 3 });
+
+    const { writtenAt } = await source.create({
+      status: 'published',
+      rating: 4,
+      title: 'Exactly as described',
+      text: 'Quick answers, careful packing and no surprises.',
+      authorId: 'demo:7',
+      listingId: 'demo:7',
+      sellerId: 'demo:7',
+      pictures: [{ src: '/pictures/7.jpg', alt: '', width: 960, height: 720 }],
+      answer: 'Thank you! Enjoy it.',
+    });
+
+    expect(writtenAt).toBe('2026-03-12T12:00:00.000Z');
+  });
+
   it('changes one thing and keeps the rest', async () => {
     const source = setup();
     const {
@@ -153,7 +173,7 @@ describe(createReviewProviderReviewSource, () => {
   });
 });
 
-function setup() {
+function setup(now = fixedClock().now) {
   const harbour = mergeConfiguration({
     market: 'harbour',
     catalog: {
@@ -167,6 +187,6 @@ function setup() {
   });
   return createReviewProviderReviewSource(
     harbour,
-    createReviewProviderConnection({ now: fixedClock().now }),
+    createReviewProviderConnection({ now }),
   );
 }

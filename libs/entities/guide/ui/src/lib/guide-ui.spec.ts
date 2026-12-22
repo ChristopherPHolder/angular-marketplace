@@ -57,6 +57,15 @@ describe('the views of a guide', () => {
     expect(await screen.findByText('Draft')).toBeTruthy();
   });
 
+  it('says nothing about it while everything is as usual', async () => {
+    mount(GuideCard, 'somewhere', { isUsual: true });
+
+    await screen.findByRole('link', { name: 'Comet' });
+
+    // Not by its word: a date can be called "Published" as well.
+    expect(document.querySelector('entity-guide-label')).toBeNull();
+  });
+
   it('lists everything known, and leaves out the rest', async () => {
     mount(GuideSummary);
 
@@ -119,9 +128,10 @@ describe('the views of a guide', () => {
   });
 });
 
-function mount(view: Type<unknown>, link?: string) {
+function mount(view: Type<unknown>, link?: string, { isUsual = false } = {}) {
   const guide = guideMother.build({
     ...{ id: 'demo:1', title: 'Comet', status: 'draft' },
+    ...(isUsual && { status: 'published' }),
   });
   TestBed.configureTestingModule({
     providers: [provideRouter([]), provideMarket({ market: 'orbit' })],

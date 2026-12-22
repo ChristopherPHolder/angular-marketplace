@@ -1,0 +1,91 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  <h2>{{ options.title | text }}</h2>
+  @switch (design) {
+    @case ('compact') {
+      @defer (on immediate; hydrate on viewport) {
+        <listing-availability-calendar-compact
+          [stay]="stay()"
+          [isTaken]="isTaken"
+          [today]="today"
+          [language]="language()"
+          (picked)="pick($event)"
+        />
+      } @placeholder {
+        <listing-availability-calendar-skeleton />
+      }
+    }
+    @case ('two-months') {
+      @defer (on immediate; hydrate on viewport) {
+        <listing-availability-calendar-two-months
+          [stay]="stay()"
+          [isTaken]="isTaken"
+          [today]="today"
+          [language]="language()"
+          (picked)="pick($event)"
+        />
+      } @placeholder {
+        <listing-availability-calendar-skeleton />
+      }
+    }
+    @case ('field') {
+      @defer (on immediate; hydrate on viewport) {
+        <listing-availability-calendar-field
+          [options]="options"
+          [stay]="stay()"
+          [isTaken]="isTaken"
+          [today]="today"
+          [language]="language()"
+          (picked)="pick($event)"
+        />
+      } @placeholder {
+        <listing-availability-calendar-skeleton />
+      }
+    }
+    @case ('list') {
+      @defer (on immediate; hydrate on viewport) {
+        <listing-availability-calendar-list [taken]="taken()" />
+      } @placeholder {
+        <listing-availability-calendar-skeleton />
+      }
+    }
+    @default {
+      @defer (on immediate; hydrate on viewport) {
+        <listing-availability-calendar-full
+          [taken]="taken()"
+          [stay]="stay()"
+          [isTaken]="isTaken"
+          [today]="today"
+          [language]="language()"
+          (picked)="pick($event)"
+        />
+      } @placeholder {
+        <listing-availability-calendar-skeleton />
+      }
+    }
+  }
+  @if (nights() && stay(); as chosen) {
+    <p class="chosen" role="status">
+      <strong>{{ chosen.from | date }} – {{ chosen.to | date }}</strong>
+      {{ '{count} nights' | text: { count: nights() } }}
+      <a
+        dsButton
+        coreMarketLink="purchase/reservations/reserve"
+        [marketLinkParams]="{
+          listingId: listingId ?? '',
+          from: chosen.from,
+          to: chosen.to,
+        }"
+        >{{ 'Ask for these days' | text }}</a
+      >
+    </p>
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <listing-availability-calendar-skeleton />
+}

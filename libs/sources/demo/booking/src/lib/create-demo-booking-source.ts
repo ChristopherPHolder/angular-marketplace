@@ -27,8 +27,8 @@ export function createDemoBookingSource(
     listingName: demo.nameOf('listing', item.listingId),
     guestName: demo.nameOf('user', item.guestId),
   });
-  const table = demo.table<Booking>('booking', bookingTitle, (chance) =>
-    makeBookings(demo, chance).map(settle),
+  const table = demo.table<Booking>('booking', bookingTitle, (start, chance) =>
+    makeBookings(start, chance).map(settle),
   );
 
   return demoSource<Booking, BookingDraft, BookingRecord>({

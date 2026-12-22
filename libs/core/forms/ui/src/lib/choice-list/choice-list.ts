@@ -21,6 +21,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
     }
   `,
   styleUrl: '../options.scss',
+  host: { class: 'options' },
 })
 export class ChoiceList implements FormValueControl<readonly string[]> {
   readonly options = input.required<readonly FieldOption[]>();

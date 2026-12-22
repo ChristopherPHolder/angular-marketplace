@@ -30,7 +30,7 @@ export function createDemoNotificationSource(
   const table = demo.table<Notification>(
     'notification',
     notificationTitle,
-    (chance) => makeNotifications(demo, chance).map(settle),
+    (start, chance) => makeNotifications(start, chance).map(settle),
   );
 
   return demoSource<Notification, NotificationDraft, NotificationRecord>({

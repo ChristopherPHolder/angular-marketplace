@@ -1,0 +1,48 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!facts().length) {
+    <ds-empty-state
+      [heading]="'Nothing more is known about this one yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @switch (design) {
+      @case ('table') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-key-facts-table [facts]="facts()" />
+        } @placeholder {
+          <listing-key-facts-skeleton />
+        }
+      }
+      @case ('chips') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-key-facts-chips [options]="options" [facts]="facts()" />
+        } @placeholder {
+          <listing-key-facts-skeleton />
+        }
+      }
+      @case ('cards') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-key-facts-cards [facts]="facts()" />
+        } @placeholder {
+          <listing-key-facts-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-key-facts-icons [facts]="facts()" />
+        } @placeholder {
+          <listing-key-facts-skeleton />
+        }
+      }
+    }
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <listing-key-facts-skeleton />
+}

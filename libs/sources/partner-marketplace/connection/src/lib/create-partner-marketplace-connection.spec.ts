@@ -128,6 +128,24 @@ describe(createPartnerMarketplaceConnection, () => {
     await expect(account.all('ads')).rejects.toMatchObject({ status: 0 });
   });
 
+  it('has the same in it, whatever somebody asks for first', async () => {
+    const lists = ['ads', 'shops', 'departments', 'bids', 'chats'] as const;
+    const read = async (order: readonly (typeof lists)[number][]) => {
+      const clock = fixedClock();
+      const account = createPartnerMarketplaceConnection({
+        now: clock.now,
+      }).account(harbour);
+      const found = new Map<string, readonly object[]>();
+      for (const list of order) {
+        found.set(list, await account.all(list));
+        clock.advance({ minutes: 50 });
+      }
+      return lists.map((list) => found.get(list));
+    };
+
+    expect(await read(lists.toReversed())).toEqual(await read(lists));
+  });
+
   it('fetches a new token when the old one ran out', async () => {
     let time = now().getTime();
     const account = createPartnerMarketplaceConnection({

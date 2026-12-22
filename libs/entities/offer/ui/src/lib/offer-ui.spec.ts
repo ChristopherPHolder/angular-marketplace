@@ -129,6 +129,7 @@ describe('the views of an offer', () => {
 function mount(view: Type<unknown>, link?: string) {
   const offer = offerMother.build({
     ...{ id: 'demo:1', listingName: 'Comet', status: 'open' },
+
     amount: { amount: 120, currency: 'EUR' },
     madeAt: '2026-03-09T12:00:00Z',
   });

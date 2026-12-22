@@ -32,6 +32,8 @@
   </div>
 </dl>
 <div class="end">
-  <entity-collection-label [collection]="collection()" />
+  @if (collection().status !== 'published') {
+    <entity-collection-label [collection]="collection()" />
+  }
 </div>
 <ng-content select="[slot=actions]" />

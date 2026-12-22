@@ -1,5 +1,5 @@
 import { Component, booleanAttribute, input, output } from '@angular/core';
-import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
+
 import { Card, CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
 import { Listing } from '@marketplace/entities/listing/model';
@@ -20,14 +20,12 @@ import { ListingTitlePipe } from '../listing-title-pipe';
   imports: [
     Card,
     CardLink,
-    DatePipe,
     Image,
     ListingHighlight,
     ListingLabel,
     ListingTitlePipe,
     MarketLink,
     Opening,
-    TextPipe,
   ],
   templateUrl: './listing-card.html',
   styleUrl: './listing-card.scss',

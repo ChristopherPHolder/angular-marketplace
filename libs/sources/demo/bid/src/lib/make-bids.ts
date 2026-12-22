@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Bid } from '@marketplace/entities/bid/model';
 
@@ -7,7 +7,7 @@ export type BidRecord = Omit<Bid, 'listingName' | 'bidderName'>;
 
 /** Bids on the first day, the same ones every time the server starts. */
 export function makeBids(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly BidRecord[] {
   const auctions = demo.world.listings.filter(

@@ -131,6 +131,7 @@ describe('the views of a payment', () => {
 function mount(view: Type<unknown>, link?: string) {
   const payment = paymentMother.build({
     ...{ id: 'demo:1', reference: 'Comet', status: 'pending' },
+
     amount: { amount: 120, currency: 'EUR' },
     createdAt: '2026-03-09T12:00:00Z',
   });

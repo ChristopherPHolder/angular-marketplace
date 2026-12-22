@@ -1,0 +1,18 @@
+<ds-table-container [label]="options().title | text">
+  <table dsTable compact striped>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Month' | text }}</th>
+        <th scope="col">{{ 'Price' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (point of points(); track $index) {
+        <tr>
+          <td>{{ point.label }}</td>
+          <td>{{ { amount: point.value, currency: currency() } | money }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance, drawLogo } from '@marketplace/sources/made-up/world';
 import type { Client } from '@marketplace/entities/client/model';
 
@@ -6,7 +6,7 @@ const FEES = { starter: 240, growth: 1_400, enterprise: 6_200 };
 
 /** Clients on the first day, the same ones every time the server starts. */
 export function makeClients(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly Client[] {
   return demo.world.clients.map(({ id, name }, index) => {

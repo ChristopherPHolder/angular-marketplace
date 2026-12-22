@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Conversation } from '@marketplace/entities/conversation/model';
 
@@ -18,7 +18,7 @@ const SAID = [
 
 /** Conversations on the first day, the same ones every time the server starts. */
 export function makeConversations(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly ConversationRecord[] {
   return demo.world.conversations.map(({ id, name: subject }, index) => {

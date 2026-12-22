@@ -98,12 +98,13 @@ function storeParts(domain) {
       ...hears.map((topic) => `this.notifications.about('${topic}')();`),
     ];
     fields.push('private readonly version = signal(0);');
-    methods.push(`/** ${main.labelMany}, a page at a time. Loads again when something changed here${hears.length ? ', or when others say so' : ''}. */
-  list(request: () => ListRequest = () => ({})): ResourceRef<Page<${typeName}> | undefined> {
+    methods.push(`/** ${main.labelMany}, a page at a time. Loads again when something changed here${hears.length ? ', or when others say so' : ''}, and nothing while there is no request. */
+  list(request: () => ListRequest | undefined = () => ({})): ResourceRef<Page<${typeName}> | undefined> {
     return this.${many(main)}Loader.list(() => {
       this.version();
       ${refreshes.join('\n      ')}
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -176,7 +177,7 @@ const ALLOWED: readonly ${typeName}Status[] = [${allowed.map((one) => `'${one}'`
   }`);
   }
   for (const entity of others) {
-    methods.push(`${many(entity)}(request: () => ListRequest = () => ({})): ResourceRef<Page<${entity.typeName}> | undefined> {
+    methods.push(`${many(entity)}(request: () => ListRequest | undefined = () => ({})): ResourceRef<Page<${entity.typeName}> | undefined> {
     return this.${many(entity)}Loader.list(request);
   }
 
@@ -216,7 +217,7 @@ export interface SentForm {
     methods.push(`/**
    * Sends what somebody filled in.
    *
-   * @param what the form, such as \`${domain.pages.find(({ does }) => does === 'ask')?.slug ?? 'call-back'}\`
+   * @param what the form, such as \`${asks}\`
    * @param about the id of what it is about, if anything
    */
   async send(what: string, answers: Readonly<Record<string, unknown>>, about?: string): Promise<SentForm> {
@@ -381,17 +382,15 @@ function storeSpec(domain, topics) {
   }
   if (asks) {
     const topic = topics.find((one) => one.on === 'send');
-    const what =
-      domain.pages.find(({ does }) => does === 'ask')?.slug ?? 'call-back';
     tests.push(`it('sends what somebody filled in${topic ? ', and says so' : ''}', async () => {
     const { store, api } = createStore();
 
-    await store.send('${what}', { note: 'Tuesday, please' }, 'demo:7');
+    await store.send('${asks}', { note: 'Tuesday, please' }, 'demo:7');
 
     expect(api.writes).toMatchObject([
       {
         path: 'markets/wheels/requests',
-        body: { kind: '${domain.path}/${what}', about: 'demo:7', answers: { note: 'Tuesday, please' } },
+        body: { kind: '${domain.path}/${asks}', about: 'demo:7', answers: { note: 'Tuesday, please' } },
       },
     ]);
     ${topic ? `expect(TestBed.inject(Notifications).open()).toMatchObject([{ topic: '${topic.name}' }]);` : ''}

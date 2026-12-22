@@ -131,6 +131,7 @@ describe('the views of a bid', () => {
 function mount(view: Type<unknown>, link?: string) {
   const bid = bidMother.build({
     ...{ id: 'demo:1', listingName: 'Comet', status: 'leading' },
+
     amount: { amount: 120, currency: 'EUR' },
     placedAt: '2026-03-09T12:00:00Z',
   });

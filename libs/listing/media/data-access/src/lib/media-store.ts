@@ -7,6 +7,8 @@ import {
   signal,
 } from '@angular/core';
 import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListingLoader } from '@marketplace/entities/listing/data-access';
+import { Listing } from '@marketplace/entities/listing/model';
 import {
   MediaAssetLoader,
   MediaAssetRepository,
@@ -20,16 +22,18 @@ import {
 @Service()
 export class MediaStore {
   private readonly mediaAssetsLoader = inject(MediaAssetLoader);
+  private readonly listingsLoader = inject(ListingLoader);
   private readonly repository = inject(MediaAssetRepository);
   private readonly version = signal(0);
 
-  /** Files, a page at a time. Loads again when something changed here. */
+  /** Files, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<MediaAsset> | undefined> {
     return this.mediaAssetsLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -68,5 +72,15 @@ export class MediaStore {
   /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
+  }
+
+  listings(
+    request: () => ListRequest | undefined = () => ({}),
+  ): ResourceRef<Page<Listing> | undefined> {
+    return this.listingsLoader.list(request);
+  }
+
+  listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
+    return this.listingsLoader.one(id);
   }
 }

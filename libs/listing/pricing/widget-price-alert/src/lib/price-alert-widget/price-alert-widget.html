@@ -1,0 +1,73 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else {
+  @if (design !== 'compact' && design !== 'one-line') {
+    <h2>{{ options.title | text }}</h2>
+  }
+  @if (isSent()) {
+    <core-form-success
+      [heading]="options.thanks | text"
+      (again)="isSent.set(false)"
+    />
+  } @else {
+    @switch (design) {
+      @case ('compact') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-price-alert-compact
+            [options]="options"
+            [busy]="sending.isBusy()"
+            (submitted)="send($event)"
+          />
+        } @placeholder {
+          <listing-price-alert-skeleton />
+        }
+      }
+      @case ('panel') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-price-alert-panel
+            [options]="options"
+            [busy]="sending.isBusy()"
+            (submitted)="send($event)"
+          />
+        } @placeholder {
+          <listing-price-alert-skeleton />
+        }
+      }
+      @case ('steps') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-price-alert-steps
+            [options]="options"
+            (submitted)="send($event)"
+          />
+        } @placeholder {
+          <listing-price-alert-skeleton />
+        }
+      }
+      @case ('one-line') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-price-alert-one-line
+            [options]="options"
+            [busy]="sending.isBusy()"
+            (submitted)="send($event)"
+          />
+        } @placeholder {
+          <listing-price-alert-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-price-alert-full
+            [options]="options"
+            [busy]="sending.isBusy()"
+            (submitted)="send($event)"
+          />
+        } @placeholder {
+          <listing-price-alert-skeleton />
+        }
+      }
+    }
+    @if (sending.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+  }
+}

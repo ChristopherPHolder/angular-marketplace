@@ -39,6 +39,8 @@
   </div>
 </dl>
 <div class="end">
-  <entity-seller-label [seller]="seller()" />
+  @if (seller().status !== 'active') {
+    <entity-seller-label [seller]="seller()" />
+  }
 </div>
 <ng-content select="[slot=actions]" />

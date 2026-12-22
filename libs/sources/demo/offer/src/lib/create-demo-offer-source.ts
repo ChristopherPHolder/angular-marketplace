@@ -28,8 +28,8 @@ export function createDemoOfferSource(
     buyerName: demo.nameOf('user', item.buyerId),
     sellerName: demo.nameOf('seller', item.sellerId),
   });
-  const table = demo.table<Offer>('offer', offerTitle, (chance) =>
-    makeOffers(demo, chance).map(settle),
+  const table = demo.table<Offer>('offer', offerTitle, (start, chance) =>
+    makeOffers(start, chance).map(settle),
   );
 
   return demoSource<Offer, OfferDraft, OfferRecord>({

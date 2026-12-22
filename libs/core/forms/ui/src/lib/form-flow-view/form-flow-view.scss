@@ -1,6 +1,8 @@
 :host {
   display: grid;
   gap: calc(var(--space) * 5);
+  // Longer lines of inputs are hard to follow.
+  max-inline-size: 42rem;
 }
 
 h2 {

@@ -17,6 +17,8 @@ import {
   BookingStatus,
   nextBookingStatuses,
 } from '@marketplace/entities/booking/model';
+import { ListingLoader } from '@marketplace/entities/listing/data-access';
+import { Listing } from '@marketplace/entities/listing/model';
 import { AvailabilityStore } from '@marketplace/listing/availability/data-access';
 
 /** What can be done here. Others may do more elsewhere. */
@@ -30,17 +32,19 @@ const ALLOWED: readonly BookingStatus[] = [
 @Service()
 export class ViewingsStore {
   private readonly bookingsLoader = inject(BookingLoader);
+  private readonly listingsLoader = inject(ListingLoader);
   private readonly repository = inject(BookingRepository);
   private readonly availability = inject(AvailabilityStore);
   private readonly version = signal(0);
 
-  /** Bookings, a page at a time. Loads again when something changed here. */
+  /** Bookings, a page at a time. Loads again when something changed here, and nothing while there is no request. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Booking> | undefined> {
     return this.bookingsLoader.list(() => {
       this.version();
-      return { ...request() };
+      const asked = request();
+      return asked && { ...asked };
     });
   }
 
@@ -90,5 +94,15 @@ export class ViewingsStore {
   refresh(): void {
     this.version.update((version) => version + 1);
     this.availability.refresh();
+  }
+
+  listings(
+    request: () => ListRequest | undefined = () => ({}),
+  ): ResourceRef<Page<Listing> | undefined> {
+    return this.listingsLoader.list(request);
+  }
+
+  listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
+    return this.listingsLoader.one(id);
   }
 }

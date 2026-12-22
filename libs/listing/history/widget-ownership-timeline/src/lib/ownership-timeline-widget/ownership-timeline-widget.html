@@ -1,0 +1,62 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!rows().length) {
+    <ds-empty-state
+      [heading]="'The seller hasn’t said who had it before' | text"
+      [level]="3"
+    />
+  } @else {
+    <h2>{{ options.title | text }}</h2>
+    @switch (design) {
+      @case ('compact') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-ownership-timeline-compact [rows]="rows()" />
+        } @placeholder {
+          <listing-ownership-timeline-skeleton />
+        }
+      }
+      @case ('timeline') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-ownership-timeline-timeline
+            [options]="options"
+            [rows]="rows()"
+          />
+        } @placeholder {
+          <listing-ownership-timeline-skeleton />
+        }
+      }
+      @case ('table') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-ownership-timeline-table
+            [options]="options"
+            [rows]="rows()"
+          />
+        } @placeholder {
+          <listing-ownership-timeline-skeleton />
+        }
+      }
+      @case ('cards') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-ownership-timeline-cards [rows]="rows()" />
+        } @placeholder {
+          <listing-ownership-timeline-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-ownership-timeline-full [rows]="rows()" />
+        } @placeholder {
+          <listing-ownership-timeline-skeleton />
+        }
+      }
+    }
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <listing-ownership-timeline-skeleton />
+}

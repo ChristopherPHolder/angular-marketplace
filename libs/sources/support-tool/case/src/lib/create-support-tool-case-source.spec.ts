@@ -115,6 +115,27 @@ describe(createSupportToolCaseSource, () => {
     expect(await source.find([made.id])).toEqual([made]);
   });
 
+  it('dates a new one today, however long the server runs already', async () => {
+    const clock = fixedClock();
+    const source = setup(clock.now);
+    clock.advance({ days: 3 });
+
+    const { openedAt } = await source.create({
+      status: 'open',
+      subject: 'I can’t sign in',
+      text: 'I tried it twice and get the same message.',
+      topic: 'order',
+      priority: 'normal',
+      openedById: 'demo:7',
+      assigneeId: 'demo:7',
+      conversationId: 'support-tool:7',
+      satisfaction: 4,
+      answerBy: '2026-03-09T00:00:00.000Z',
+    });
+
+    expect(openedAt).toBe('2026-03-12T12:00:00.000Z');
+  });
+
   it('changes one thing and keeps the rest', async () => {
     const source = setup();
     const {
@@ -158,7 +179,7 @@ describe(createSupportToolCaseSource, () => {
   });
 });
 
-function setup() {
+function setup(now = fixedClock().now) {
   const harbour = mergeConfiguration({
     market: 'harbour',
     catalog: {
@@ -172,6 +193,6 @@ function setup() {
   });
   return createSupportToolCaseSource(
     harbour,
-    createSupportToolConnection({ now: fixedClock().now }),
+    createSupportToolConnection({ now }),
   );
 }

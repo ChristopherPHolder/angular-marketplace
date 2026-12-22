@@ -1,0 +1,35 @@
+<ds-table-container [label]="options().title | text">
+  <table dsTable compact>
+    <thead>
+      <tr>
+        <th scope="col">{{ rows().name | text }}</th>
+        @for (column of columns().values; track column) {
+          <th scope="col">{{ column | text }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows().values; track row) {
+        <tr>
+          <th scope="row">{{ row | text }}</th>
+          @for (column of columns().values; track column) {
+            <td>
+              @if (find(row, column); as one) {
+                <button
+                  type="button"
+                  [attr.aria-pressed]="isPicked(one)"
+                  [attr.aria-label]="row + ' ' + column"
+                  (click)="chosen.emit(one.options)"
+                >
+                  {{ one.left | number }}
+                </button>
+              } @else {
+                –
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

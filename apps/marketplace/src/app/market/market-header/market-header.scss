@@ -5,6 +5,9 @@
   container: market-header / inline-size;
   inline-size: 100%;
   min-inline-size: 0;
+  /* A frame can set its header in huge letters. A search field can't take them. */
+  font: 400 1rem/1.5 var(--font-body);
+  letter-spacing: normal;
 }
 
 .brand {

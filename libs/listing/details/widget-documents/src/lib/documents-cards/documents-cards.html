@@ -1,0 +1,17 @@
+<ul>
+  @for (row of rows(); track $index) {
+    <li>
+      <h3>{{ row.name }}</h3>
+      <dl>
+        <div>
+          <dt>{{ 'What it shows' | text }}</dt>
+          <dd>{{ row.says }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'Pages' | text }}</dt>
+          <dd>{{ row.pages | number }}</dd>
+        </div>
+      </dl>
+    </li>
+  }
+</ul>

@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { listingTitle } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
@@ -57,7 +58,11 @@ describe(PriceGuidePage, () => {
 
   function openPage(seed: PricingSeed = {}, refusal?: number) {
     TestBed.configureTestingModule({
-      providers: [providePricingFakes(seed), provideRouter([])],
+      providers: [
+        providePricingFakes(seed),
+        provideApiClientFake(),
+        provideRouter([]),
+      ],
     });
     const fake = TestBed.inject(ListingRepositoryFake);
     fake.refuse(refusal);

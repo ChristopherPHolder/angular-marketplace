@@ -1,0 +1,92 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!variants().length) {
+    <ds-empty-state
+      [heading]="'There is only one version of this' | text"
+      [level]="3"
+    />
+  } @else {
+    <h2>{{ options.title | text }}</h2>
+    @switch (design) {
+      @case ('dropdown') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-variant-picker-dropdown
+            [options]="options"
+            [variants]="variants()"
+            [picked]="picked()"
+            (chosen)="pick($event)"
+          />
+        } @placeholder {
+          <listing-variant-picker-skeleton />
+        }
+      }
+      @case ('images') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-variant-picker-images
+            [options]="options"
+            [variants]="variants()"
+            [picked]="picked()"
+            [pictures]="listing.value().pictures"
+            (chosen)="pick($event)"
+          />
+        } @placeholder {
+          <listing-variant-picker-skeleton />
+        }
+      }
+      @case ('matrix') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-variant-picker-matrix
+            [options]="options"
+            [variants]="variants()"
+            [picked]="picked()"
+            (chosen)="pick($event)"
+          />
+        } @placeholder {
+          <listing-variant-picker-skeleton />
+        }
+      }
+      @case ('buttons') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-variant-picker-buttons
+            [options]="options"
+            [variants]="variants()"
+            [picked]="picked()"
+            (chosen)="pick($event)"
+          />
+        } @placeholder {
+          <listing-variant-picker-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-variant-picker-swatches
+            [options]="options"
+            [variants]="variants()"
+            [picked]="picked()"
+            (chosen)="pick($event)"
+          />
+        } @placeholder {
+          <listing-variant-picker-skeleton />
+        }
+      }
+    }
+    <p class="left" role="status">
+      @if (variant(); as one) {
+        {{
+          (one.isAvailable ? '{count} left' : 'Sold out')
+            | text: { count: one.left }
+        }}
+      } @else {
+        {{ 'Choose the rest too' | text }}
+      }
+    </p>
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <listing-variant-picker-skeleton />
+}

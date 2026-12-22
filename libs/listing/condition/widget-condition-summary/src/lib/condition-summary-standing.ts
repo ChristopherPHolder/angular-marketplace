@@ -1,0 +1,8 @@
+/** Where this one stands. */
+export interface ConditionSummaryStanding {
+  /** Counted from 0. */
+  readonly level: number;
+  readonly name: string;
+  readonly text: string;
+  readonly tone: 'neutral' | 'success' | 'warning' | 'danger';
+}

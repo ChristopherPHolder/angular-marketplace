@@ -14,11 +14,17 @@ import {
   bookingMother,
   provideBookingRepositoryFake,
 } from '@marketplace/entities/booking/testing';
-import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
+import { Listing } from '@marketplace/entities/listing/model';
+import {
+  ListingRepositoryFake,
+  listingMother,
+  provideListingRepositoryFake,
+} from '@marketplace/entities/listing/testing';
 
 /** What there is. A few believable ones of each, unless a test says otherwise. */
 export interface ViewingsSeed {
   readonly bookings?: readonly Booking[];
+  readonly listings?: readonly Listing[];
 }
 
 /**
@@ -46,6 +52,9 @@ export function provideViewingsFakes(
     provideEnvironmentInitializer(() => {
       inject(BookingRepositoryFake).setBookings(
         seed.bookings ?? bookingMother.list(5),
+      );
+      inject(ListingRepositoryFake).setListings(
+        seed.listings ?? listingMother.list(5),
       );
     }),
   ]);

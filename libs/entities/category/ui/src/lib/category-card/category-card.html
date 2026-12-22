@@ -16,7 +16,9 @@
       }
       <span class="subtitle">{{ category().path }}</span>
     </div>
-    <entity-category-label [category]="category()" />
+    @if (category().status !== 'visible') {
+      <entity-category-label [category]="category()" />
+    }
   </div>
   <entity-category-highlight [category]="category()" />
   @let descriptionValue = category().description;

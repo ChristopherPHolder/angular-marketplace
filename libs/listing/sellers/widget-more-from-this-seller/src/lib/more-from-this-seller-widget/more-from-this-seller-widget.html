@@ -1,0 +1,74 @@
+@if (!subject) {
+  <ds-empty-state
+    [heading]="'Open a listing to see who sells it' | text"
+    [level]="3"
+  />
+} @else if (listings.hasValue()) {
+  @if (!others().length) {
+    <ds-empty-state
+      [heading]="'This seller has nothing else at the moment' | text"
+      [level]="3"
+    />
+  } @else {
+    <h2>{{ options.title | text }}</h2>
+    @switch (design) {
+      @case ('compact') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-more-from-this-seller-compact
+            [options]="options"
+            [listings]="others()"
+          />
+        } @placeholder {
+          <listing-more-from-this-seller-skeleton />
+        }
+      }
+      @case ('rows') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-more-from-this-seller-rows
+            [options]="options"
+            [listings]="others()"
+          />
+        } @placeholder {
+          <listing-more-from-this-seller-skeleton />
+        }
+      }
+      @case ('carousel') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-more-from-this-seller-carousel
+            [options]="options"
+            [listings]="others()"
+          />
+        } @placeholder {
+          <listing-more-from-this-seller-skeleton />
+        }
+      }
+      @case ('table') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-more-from-this-seller-table
+            [options]="options"
+            [listings]="others()"
+          />
+        } @placeholder {
+          <listing-more-from-this-seller-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-more-from-this-seller-full
+            [options]="options"
+            [listings]="others()"
+          />
+        } @placeholder {
+          <listing-more-from-this-seller-skeleton />
+        }
+      }
+    }
+  }
+} @else if (listings.error() || offered.error()) {
+  <core-error-message
+    message="We couldn’t load the listings"
+    (retry)="offered.reload(); listings.reload()"
+  />
+} @else {
+  <listing-more-from-this-seller-skeleton />
+}

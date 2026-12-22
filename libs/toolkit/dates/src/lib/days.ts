@@ -74,6 +74,7 @@ function parse(day: Day): number {
   return Date.parse(`${day}T00:00:00Z`);
 }
 
-function toDay(date: Date): Day {
+/** The day it is in UTC, wherever somebody is. */
+export function toDay(date: Date): Day {
   return date.toISOString().slice(0, 10);
 }

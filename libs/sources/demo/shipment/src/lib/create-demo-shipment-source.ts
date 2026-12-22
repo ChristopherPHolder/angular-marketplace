@@ -29,8 +29,10 @@ export function createDemoShipmentSource(
     toAddressName: demo.nameOf('address', item.toAddressId),
     sentAt: item.sentAt ?? (item.status === 'sent' ? demo.at(0) : undefined),
   });
-  const table = demo.table<Shipment>('shipment', shipmentTitle, (chance) =>
-    makeShipments(demo, chance).map(settle),
+  const table = demo.table<Shipment>(
+    'shipment',
+    shipmentTitle,
+    (start, chance) => makeShipments(start, chance).map(settle),
   );
 
   return demoSource<Shipment, ShipmentDraft, ShipmentRecord>({

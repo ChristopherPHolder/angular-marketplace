@@ -17,7 +17,10 @@ import { provideActions } from '@marketplace/core/actions/data-access';
 import { provideApi } from '@marketplace/core/api/data-access';
 import { provideFields } from '@marketplace/core/catalog/data-access';
 import { provideConfiguration } from '@marketplace/core/configuration/data-access';
-import { provideErrorReporting } from '@marketplace/core/errors/data-access';
+import {
+  ConsoleErrorReporter,
+  provideErrorReporting,
+} from '@marketplace/core/errors/data-access';
 import { provideInteractions } from '@marketplace/core/interactions/data-access';
 import { provideLayouts } from '@marketplace/core/layout/data-access';
 import { provideLocalization } from '@marketplace/core/localization/data-access';
@@ -40,6 +43,7 @@ import { actions } from './registry/actions';
 import { fields } from './registry/fields';
 import { layouts } from './registry/layouts';
 import { widgets } from './registry/widgets';
+import { MissingWidgetsOnce } from './widgets/missing-widgets';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -62,6 +66,7 @@ export const appConfig: ApplicationConfig = {
     ),
     provideApi(),
     provideErrorReporting(),
+    { provide: ConsoleErrorReporter, useClass: MissingWidgetsOnce },
     provideBrowserStorage(),
     provideTracking(),
     provideSession(),

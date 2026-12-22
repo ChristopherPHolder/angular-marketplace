@@ -1,8 +1,10 @@
 <dl>
-  <div>
-    <dt>{{ 'Status' | text }}</dt>
-    <dd><entity-review-label [review]="review()" /></dd>
-  </div>
+  @if (review().status !== 'published') {
+    <div>
+      <dt>{{ 'Status' | text }}</dt>
+      <dd><entity-review-label [review]="review()" /></dd>
+    </div>
+  }
   <div>
     <dt>{{ 'Rating' | text }}</dt>
     <dd>

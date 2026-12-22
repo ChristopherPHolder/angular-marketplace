@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance, STREET_NAMES } from '@marketplace/sources/made-up/world';
 import type { Booking } from '@marketplace/entities/booking/model';
 
@@ -7,7 +7,7 @@ export type BookingRecord = Omit<Booking, 'listingName' | 'guestName'>;
 
 /** Bookings on the first day, the same ones every time the server starts. */
 export function makeBookings(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly BookingRecord[] {
   const listings = demo.world.listings.filter(

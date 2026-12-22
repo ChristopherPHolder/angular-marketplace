@@ -1,0 +1,80 @@
+@if (reviews.hasValue()) {
+  @if (!pictures().length) {
+    <ds-empty-state
+      [heading]="'Nobody has added photos yet' | text"
+      [level]="3"
+    />
+  } @else {
+    <h2>{{ options.title | text }}</h2>
+    @switch (design) {
+      @case ('compact') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-review-photos-compact
+            [pictures]="pictures()"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <listing-review-photos-skeleton />
+        }
+      }
+      @case ('strip') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-review-photos-strip
+            [options]="options"
+            [pictures]="pictures()"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <listing-review-photos-skeleton />
+        }
+      }
+      @case ('mosaic') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-review-photos-mosaic
+            [pictures]="pictures()"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <listing-review-photos-skeleton />
+        }
+      }
+      @case ('one-by-one') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-review-photos-one-by-one
+            [options]="options"
+            [pictures]="pictures()"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <listing-review-photos-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-review-photos-full
+            [pictures]="pictures()"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <listing-review-photos-skeleton />
+        }
+      }
+    }
+    <ds-lightbox
+      [pictures]="pictures()"
+      [(open)]="isOpen"
+      [(index)]="index"
+      [label]="options.title | text"
+      [closeLabel]="'Close' | text"
+      [previousLabel]="'Previous picture' | text"
+      [nextLabel]="'Next picture' | text"
+    />
+  }
+} @else if (reviews.error()) {
+  <core-error-message
+    message="We couldn’t load the reviews"
+    (retry)="reviews.reload()"
+  />
+} @else {
+  <listing-review-photos-skeleton />
+}

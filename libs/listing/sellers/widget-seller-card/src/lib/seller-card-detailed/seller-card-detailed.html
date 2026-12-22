@@ -1,0 +1,64 @@
+<article>
+  <div class="head">
+    <ds-avatar
+      size="large"
+      [name]="seller() | sellerTitle"
+      [image]="seller().logo?.src ?? ''"
+    />
+    <div>
+      <a dsLink [coreMarketLink]="'listing/sellers/' + seller().id">{{
+        seller() | sellerTitle
+      }}</a>
+      <span class="rating"
+        ><ds-rating
+          [value]="seller().rating"
+          [label]="
+            '{rating} out of 5 stars' | text: { rating: seller().rating }
+          "
+        />
+        {{ '{count} reviews' | text: { count: seller().reviews } }}</span
+      >
+    </div>
+    @if (seller().verified) {
+      <ds-badge tone="success"
+        ><ds-icon name="shield" [size]="14" />
+        {{ 'Checked by us' | text }}</ds-badge
+      >
+    }
+  </div>
+  @if (seller().about; as about) {
+    <p>{{ about }}</p>
+  }
+  <dl>
+    <div>
+      <dt>{{ 'Sales' | text }}</dt>
+      <dd>{{ seller().sales | number }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Here since' | text }}</dt>
+      <dd>{{ seller().joinedAt | date }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Where' | text }}</dt>
+      <dd>{{ seller().city }}</dd>
+    </div>
+  </dl>
+  <p class="answers">
+    <ds-icon name="clock" [size]="16" />
+    {{
+      'Usually answers within {hours} hours'
+        | text: { hours: seller().answersWithin }
+    }}
+  </p>
+  @if (canWrite()) {
+    <button
+      type="button"
+      dsButton
+      wide
+      variant="secondary"
+      (click)="asked.emit()"
+    >
+      {{ 'Write a message' | text }}
+    </button>
+  }
+</article>

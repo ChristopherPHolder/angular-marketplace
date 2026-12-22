@@ -1,5 +1,5 @@
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-import { Book, openBook } from './book';
+import { Book, Books, openBooks } from './book';
 import { firstArticles, type ArticleInput, newArticle } from './articles';
 import {
   firstSelections,
@@ -31,7 +31,7 @@ const KINDS: Readonly<Record<string, Kind>> = {
 };
 
 interface Shelf {
-  readonly book: Book;
+  readonly books: Books;
   readonly rows: Map<string, Map<string, Row>>;
 }
 
@@ -62,7 +62,7 @@ export class ContentSystemInMemory {
   open(market: MarketConfiguration): void {
     if (this.shelves.has(market.market)) return;
     this.shelves.set(market.market, {
-      book: openBook(market, this.now()),
+      books: openBooks(market, this.now()),
       rows: new Map(),
     });
   }
@@ -102,7 +102,11 @@ export class ContentSystemInMemory {
     if (action === 'create') {
       let number = rows.size + 1;
       while (rows.has(kind.prefix + number)) number++;
-      const made = kind.fresh(fields, kind.prefix + number, shelf.book);
+      const made = kind.fresh(
+        fields,
+        kind.prefix + number,
+        shelf.books(type, this.now()),
+      );
       rows.set(made.id, made);
       return tell(made);
     }
@@ -119,13 +123,13 @@ export class ContentSystemInMemory {
   };
 
   private rowsOf(
-    { book, rows }: Shelf,
+    { books, rows }: Shelf,
     resource: string,
     kind: Kind,
   ): Map<string, Row> {
     let known = rows.get(resource);
     if (!known) {
-      known = new Map(kind.first(book).map((row) => [row.id, row]));
+      known = new Map(kind.first(books(resource)).map((row) => [row.id, row]));
       rows.set(resource, known);
     }
     return known;

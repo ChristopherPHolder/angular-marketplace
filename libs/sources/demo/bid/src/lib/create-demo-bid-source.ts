@@ -29,8 +29,8 @@ export function createDemoBidSource(
     listingName: demo.nameOf('listing', item.listingId),
     bidderName: demo.nameOf('user', item.bidderId),
   });
-  const table = demo.table<Bid>('bid', bidTitle, (chance) =>
-    makeBids(demo, chance).map(settle),
+  const table = demo.table<Bid>('bid', bidTitle, (start, chance) =>
+    makeBids(start, chance).map(settle),
   );
   /** The other bids for the same thing. */
   const on = (listingId: string) =>

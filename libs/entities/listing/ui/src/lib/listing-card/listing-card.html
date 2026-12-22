@@ -20,7 +20,9 @@
       }
       <span class="subtitle">{{ listing().sellerName }}</span>
     </div>
-    <entity-listing-label [listing]="listing()" />
+    @if (listing().status !== 'live') {
+      <entity-listing-label [listing]="listing()" />
+    }
   </div>
   <entity-listing-highlight [listing]="listing()" />
   @let descriptionValue = listing().description;
@@ -28,12 +30,6 @@
     <p class="text">{{ descriptionValue }}</p>
   }
   <div slot="footer" class="foot">
-    <span class="moment"
-      >{{ 'Published' | text }}
-      <time [attr.datetime]="listing().publishedAt">{{
-        listing().publishedAt | date
-      }}</time></span
-    >
     <ng-content select="[slot=actions]" />
   </div>
 </ds-card>

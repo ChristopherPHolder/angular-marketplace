@@ -1,0 +1,37 @@
+@if (reviews.hasValue()) {
+  @if (!reviews.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nobody has reviewed this yet' | text"
+      [level]="3"
+    />
+  } @else {
+    <h2>{{ options.title | text }}</h2>
+    @switch (design) {
+      @case ('compact') {
+        <listing-review-list-compact
+          [options]="options"
+          [reviews]="reviews.value().items"
+        />
+      }
+      @case ('with-photos') {
+        <listing-review-list-with-photos [reviews]="reviews.value().items" />
+      }
+      @default {
+        <listing-review-list-cards
+          [options]="options"
+          [reviews]="reviews.value().items"
+        />
+      }
+    }
+    <a dsLink look="standalone" coreMarketLink="listing/reviews">{{
+      'Read all reviews' | text
+    }}</a>
+  }
+} @else if (reviews.error()) {
+  <core-error-message
+    message="We couldn’t load the reviews"
+    (retry)="reviews.reload()"
+  />
+} @else {
+  <listing-review-list-skeleton />
+}

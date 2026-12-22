@@ -1,8 +1,10 @@
 <dl>
-  <div>
-    <dt>{{ 'Status' | text }}</dt>
-    <dd><entity-category-label [category]="category()" /></dd>
-  </div>
+  @if (category().status !== 'visible') {
+    <div>
+      <dt>{{ 'Status' | text }}</dt>
+      <dd><entity-category-label [category]="category()" /></dd>
+    </div>
+  }
   <div>
     <dt>{{ 'Name' | text }}</dt>
     <dd>{{ category().name }}</dd>

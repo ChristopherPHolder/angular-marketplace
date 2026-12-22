@@ -105,6 +105,26 @@ describe(createIdentityProviderUserSource, () => {
     expect(await source.find([made.id])).toEqual([made]);
   });
 
+  it('dates a new one today, however long the server runs already', async () => {
+    const clock = fixedClock();
+    const source = setup(clock.now);
+    clock.advance({ days: 3 });
+
+    const { joinedAt } = await source.create({
+      status: 'invited',
+      name: 'Ada Field',
+      email: 'ada@mail.invalid',
+      phone: '+00 555 0101',
+      picture: { src: '/pictures/7.jpg', alt: '', width: 960, height: 720 },
+      role: 'seller',
+      city: 'Eastmere',
+      language: 'en',
+      about: 'Collects old maps and answers within a day.',
+    });
+
+    expect(joinedAt).toBe('2026-03-12T12:00:00.000Z');
+  });
+
   it('changes one thing and keeps the rest', async () => {
     const source = setup();
     const {
@@ -147,7 +167,7 @@ describe(createIdentityProviderUserSource, () => {
   });
 });
 
-function setup() {
+function setup(now = fixedClock().now) {
   const harbour = mergeConfiguration({
     market: 'harbour',
     catalog: {
@@ -161,6 +181,6 @@ function setup() {
   });
   return createIdentityProviderUserSource(
     harbour,
-    createIdentityProviderConnection({ now: fixedClock().now }),
+    createIdentityProviderConnection({ now }),
   );
 }
