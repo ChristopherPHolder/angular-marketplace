@@ -16,4 +16,4 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [10](0010-pages-are-built-from-widgets.md)      | Pages are built from widgets                                   | Accepted |
 | [11](0011-one-notification-mechanism.md)        | One notification mechanism                                     | Accepted |
 | [12](0012-areas-domains-and-core.md)            | Areas, domains and a core                                      | Proposed |
-| [13](0013-size.md)                              | Aim for about 430 real libraries                               | Proposed |
+| [13](0013-size.md)                              | Aim for about 1,500 libraries                                  | Accepted |

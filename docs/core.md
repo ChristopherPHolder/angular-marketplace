@@ -2,54 +2,53 @@
 
 **Status: proposed.** Nothing here is built yet.
 
-The core is what makes one codebase able to be any marketplace. It has no idea what a bag, a review or a boat is. Areas build on it; it never imports them.
+The core is what makes one codebase able to be any marketplace. It has no idea what a bag, a review or a boat is. Areas and entities build on it; it never imports them.
 
 It isn't one thing but a set of mechanisms:
 
-| Mechanism       | What it does                                                                              |
-| --------------- | ----------------------------------------------------------------------------------------- |
-| `configuration` | Loads and validates the market: what it sells, looks like and allows                      |
-| `theming`       | Turns theme values into CSS variables                                                     |
-| `layout`        | Picks a page layout and fills its slots                                                   |
-| `widgets`       | Finds, loads and renders a widget by name                                                 |
-| `catalog`       | Knows listing types and their attributes; draws cards, specs, filters and forms from them |
-| `actions`       | Runs what a widget asks for by name, such as "add to bag"                                 |
-| `notifications` | Takes messages from anywhere and delivers them where they belong                          |
-| `realtime`      | One live connection to the backend                                                        |
-| `session`       | The current user                                                                          |
-| `permissions`   | What the current user may see and do                                                      |
-| `localization`  | Language, currency, units and formats                                                     |
-| `experiments`   | Feature flags and test variants                                                           |
-| `tracking`      | Page views, widget views and clicks                                                       |
-| `forms`         | Form fields and validation, drawn from a schema                                           |
-| `media`         | Image sizes, uploads and galleries                                                        |
-| `errors`        | Error reporting and fallback screens                                                      |
-| `api`           | HTTP client, authentication headers, retries and caching                                  |
-
-Four of them carry the design: **configuration**, **layout with widgets**, **catalog** and **notifications**. Arrows show what feeds or uses what:
+<!-- map -->
 
 ```mermaid
 flowchart TB
-  subgraph market["Decides what this market is"]
-    direction LR
-    configuration --> theming & localization & experiments & catalog
-  end
-  subgraph page["Builds the page"]
-    direction LR
-    layout --> widgets --> actions
-    forms ~~~ media
-  end
-  subgraph live["Keeps people informed"]
-    direction LR
-    realtime --> notifications
-  end
-  subgraph base["Everything relies on"]
-    direction LR
-    api ~~~ session ~~~ permissions ~~~ tracking ~~~ errors
-  end
-  market --> page --> base
-  market --> live --> base
+  market["<b>Decides what this market is</b><br/>configuration, theming, localization, experiments, catalog"]
+  page["<b>Builds the page</b><br/>navigation, layout, widgets, actions, forms, media, charts, maps, reporting, tables, editor, seo"]
+  live["<b>Keeps people informed</b><br/>notifications, realtime, offline"]
+  base["<b>Everything relies on</b><br/>session, permissions, tracking, errors, storage, api"]
+  market --> page & live --> base
 ```
+
+| Mechanism       | What it does                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| `configuration` | Loads and validates the market: what it sells, looks like and allows                        |
+| `theming`       | Turns theme values into CSS variables                                                       |
+| `localization`  | Language, currency, units and formats                                                       |
+| `experiments`   | Feature flags and test variants                                                             |
+| `catalog`       | Knows listing types and their attributes; draws specifications, filters and forms from them |
+| `navigation`    | Menus and links that work in every market                                                   |
+| `layout`        | Picks a page layout and fills its slots                                                     |
+| `widgets`       | Finds, loads and renders a widget by name                                                   |
+| `actions`       | Runs what a widget asks for by name, such as "add to bag"                                   |
+| `forms`         | Form fields and validation, drawn from a schema                                             |
+| `media`         | Image sizes, uploads and galleries                                                          |
+| `charts`        | Charts for seller and staff pages                                                           |
+| `maps`          | Maps, geocoding and distance                                                                |
+| `reporting`     | Metrics, date ranges, breakdowns and exports                                                |
+| `tables`        | Sorting, paging and bulk selection                                                          |
+| `editor`        | Rich text editing                                                                           |
+| `seo`           | Titles, descriptions and structured data                                                    |
+| `notifications` | Takes messages from anywhere and delivers them where they belong                            |
+| `realtime`      | One live connection to the backend                                                          |
+| `offline`       | Keeps drafts and retries when the connection drops                                          |
+| `session`       | The current user                                                                            |
+| `permissions`   | What the current user may see and do                                                        |
+| `tracking`      | Page views, widget views and clicks                                                         |
+| `errors`        | Error reporting and fallback screens                                                        |
+| `storage`       | Browser storage that also works on the server                                               |
+| `api`           | HTTP client, authentication headers, retries and caching                                    |
+
+<!-- /map -->
+
+Four of them carry the design: **configuration**, **layout with widgets**, **catalog** and **notifications**.
 
 ## Configuration: what a market is
 
@@ -78,20 +77,42 @@ A shortened example:
 ```json
 {
   "market": "horses",
-  "theme": { "color-primary": "#6b4226", "radius": "12px", "font-heading": "Fraunces" },
+  "theme": {
+    "color-primary": "#6b4226",
+    "radius": "12px",
+    "font-heading": "Fraunces"
+  },
   "catalog": {
     "horse": {
       "attributes": [
-        { "name": "height", "type": "number", "unit": "cm", "filter": "range", "onCard": true },
-        { "name": "breed", "type": "choice", "options": ["Hanoverian", "Arabian"], "filter": "list" }
+        {
+          "name": "height",
+          "type": "number",
+          "unit": "cm",
+          "filter": "range",
+          "onCard": true
+        },
+        {
+          "name": "breed",
+          "type": "choice",
+          "options": ["Hanoverian", "Arabian"],
+          "filter": "list"
+        }
       ]
     }
   },
   "selling": { "modes": ["offer", "deposit"] },
   "layouts": {
     "listing-details": {
-      "main": [{ "widget": "listing.gallery" }, { "widget": "listing.key-facts", "options": { "columns": 3 } }, { "widget": "listing.pedigree" }],
-      "side": [{ "widget": "listing.seller-card" }, { "widget": "purchase.offer-button" }]
+      "main": [
+        { "widget": "listing.gallery" },
+        { "widget": "listing.key-facts", "options": { "columns": 3 } },
+        { "widget": "listing.pedigree" }
+      ],
+      "side": [
+        { "widget": "listing.seller-card" },
+        { "widget": "purchase.offer-button" }
+      ]
     }
   }
 }
@@ -154,7 +175,7 @@ An area registers the actions it can handle. Anyone can run one by name, includi
 
 ## Catalog: what is being sold
 
-A listing type is a list of attributes. Each one says how it behaves, and the core draws the rest from that.
+A listing type is a list of attributes. Each one says how it behaves, and the rest is drawn from that.
 
 ```mermaid
 flowchart LR

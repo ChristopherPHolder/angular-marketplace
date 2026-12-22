@@ -13,6 +13,7 @@ npx nx serve-ssr marketplace          # production server on http://localhost:40
 npx nx build marketplace              # production build, reusing libraries that didn't change
 npx nx run-many -t lint test build    # everything
 npx nx affected -t lint test build    # only what your changes affect
+npm run map                           # check the planned libraries and rewrite their docs
 npx nx graph                          # see the projects and how they depend on each other
 ```
 
@@ -32,6 +33,7 @@ docs/               How it is structured, and why
 
 - [Architecture](docs/architecture.md): library types, domains, the lint rules that enforce them, and how to add a library
 - [The map](docs/map.md): the planned areas, domains, pages and widgets
+- [Connections](docs/connections.md): how the areas work together, and what a change reaches
 - [The core](docs/core.md): how configuration, widgets, the catalog and notifications work
 - [Builds](docs/builds.md): incremental builds, when they help, and how to build from source
 - [Decisions](docs/decisions/README.md): what we chose, why, and the sources behind it
