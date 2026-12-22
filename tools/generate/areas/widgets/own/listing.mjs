@@ -1,27 +1,14 @@
 /** Widgets around one listing whose designs have names of their own. */
 import { plain, spec } from '../../code.mjs';
-import { items, long, number, text } from '../../options.mjs';
+import { number, text } from '../../options.mjs';
 import { about, aboutSeller, several } from '../../families/about.mjs';
 import { collection } from '../../families/collection.mjs';
-import {
-  BOX,
-  MUTED,
-  PLAIN_LIST,
-  WITH_HEADING,
-  boxes,
-} from '../../families/dress.mjs';
-import { codeParts } from './code-image.mjs';
+import { BOX, MUTED, PLAIN_LIST, WITH_HEADING } from '../../families/dress.mjs';
 
 const HEADING = '<h2>{{ options.title | text }}</h2>';
 
 /** What the seller wrote. */
 export function description(at) {
-  const PARAGRAPHS = `  protected readonly paragraphs = computed(() => this.description().split(/\\n+/).filter(Boolean));`;
-  const written = `@for (paragraph of paragraphs(); track $index) {
-    <p>{{ paragraph }}</p>
-  }`;
-  const P =
-    'p { max-inline-size: 65ch; margin: 0 0 calc(var(--space) * 3); line-height: 1.6; text-wrap: pretty; overflow-wrap: anywhere; }';
   return {
     ...about(at, 'listing', {
       with: `description: ['Bought in spring and looked after ever since.', 'It comes with everything it had when it was new.'].join('\\n\\n')`,
@@ -33,16 +20,6 @@ export function description(at) {
     options: [
       text('title', 'Heading', 'About this one'),
       number('lines', 'Lines to show before “Read on”', 5, 2, 20),
-      long(
-        'delivery',
-        'About delivery, in a tab of its own',
-        'Sent within two working days, with a number to follow it. Large things come by appointment.',
-      ),
-      long(
-        'returns',
-        'About returns, in a tab of its own',
-        'Send it back within 14 days, in the state you got it. The money is back a few days later.',
-      ),
     ],
     above: HEADING,
     styles: WITH_HEADING,
@@ -54,59 +31,32 @@ export function description(at) {
       },
     ],
     designs: {
-      plain: {
-        doc: 'All of it, in lines that are easy to read.',
-        template: written,
-        styles: P,
-        members: PARAGRAPHS,
-      },
-      expandable: {
+      one: {
         doc: 'The first lines, and the rest when somebody wants to read on.',
         template: `<div class="text" [class.open]="isOpen()" [style.--lines]="options().lines">
-  ${written}
+  @for (paragraph of paragraphs(); track $index) {
+    <p>{{ paragraph }}</p>
+  }
 </div>
 <button type="button" dsButton variant="ghost" size="small" [attr.aria-expanded]="isOpen()" (click)="isOpen.set(!isOpen())">
   {{ (isOpen() ? 'Show less' : 'Read on') | text }}
 </button>`,
-        styles: `${P}
+        styles: `p { max-inline-size: 65ch; margin: 0 0 calc(var(--space) * 3); line-height: 1.6; text-wrap: pretty; overflow-wrap: anywhere; }
 .text:not(.open) { overflow: hidden; max-block-size: calc(var(--lines) * 1.6em); mask-image: linear-gradient(black 60%, transparent); }`,
-        members: `${PARAGRAPHS}
+        members: `  protected readonly paragraphs = computed(() => this.description().split(/\\n+/).filter(Boolean));
   protected readonly isOpen = signal(false);`,
-      },
-      tabs: {
-        doc: 'Beside what the market says about delivery and returns.',
-        template: `<ds-tabs [label]="options().title | text">
-  <ds-tab value="description" [label]="'Description' | text">
-    ${written}
-  </ds-tab>
-  @if (options().delivery) {
-    <ds-tab value="delivery" [label]="'Delivery' | text"><p>{{ options().delivery | text }}</p></ds-tab>
-  }
-  @if (options().returns) {
-    <ds-tab value="returns" [label]="'Returns' | text"><p>{{ options().returns | text }}</p></ds-tab>
-  }
-</ds-tabs>`,
-        styles: P,
-        members: PARAGRAPHS,
       },
     },
     proof: "'It comes with everything it had when it was new.'",
     tests: [
       `  it('shows the rest when somebody wants to read on', async () => {
-    mountDescription({ design: 'expandable' });
+    mountDescription();
     const more = await screen.findByRole('button', { name: 'Read on' });
 
     await userEvent.click(more);
 
     await expect.poll(() => more.getAttribute('aria-expanded')).toBe('true');
     expect(more.textContent).toContain('Show less');
-  });`,
-      `  it('says how it gets to people in a tab of its own', async () => {
-    mountDescription({ design: 'tabs', options: { delivery: 'By bicycle, in the afternoon.' } });
-
-    await userEvent.click(await screen.findByRole('tab', { name: 'Delivery' }));
-
-    await expect.poll(() => screen.getByRole('tabpanel').textContent).toContain('By bicycle');
   });`,
     ],
   };
@@ -123,22 +73,10 @@ const NAMES = {
 
 /** The ways to tell somebody else about it. */
 export function shareMenu(at) {
-  const button = `<button type="button" dsButton variant="secondary" [interactionSharing]="shared()" choice="own-menu" #sharing="interactionSharing" (shared)="isCopied.set($event === 'copied')">
-  <ds-icon name="share" /> {{ 'Share' | text }}
-</button>`;
-  const copied = `<span class="copied" role="status">{{ (isCopied() ? 'Link copied' : '') | text }}</span>`;
-  const targets = (
-    item,
-  ) => `@for (target of sharing.targets(); track target.name) {
-      ${item('[href]="target.url" target="_blank" rel="noopener" (click)="sharing.close()"', '{{ names[target.name] | text }}')}
-    }`;
-  const MEMBERS = `  protected readonly names = NAMES;
-  protected readonly isCopied = signal(false);`;
   return {
     ...about(at, 'listing'),
     doc: 'Tells somebody else about this listing.',
     options: [text('text', 'What goes with the link', 'Have a look at this:')],
-    parts: codeParts('LinkCode'),
     inputs: [{ name: 'shared', type: 'Shared', value: 'shared()' }],
     injects: `${about(at, 'listing').injects}
   private readonly document = inject(DOCUMENT);
@@ -150,17 +88,21 @@ export function shareMenu(at) {
     url: this.document.location.href,
   }));`,
     designs: {
-      menu: {
+      one: {
         doc: 'A menu that opens below the button.',
         template: `<div class="around">
-  ${button}
+  <button type="button" dsButton variant="secondary" [interactionSharing]="shared()" choice="own-menu" #sharing="interactionSharing" (shared)="isCopied.set($event === 'copied')">
+    <ds-icon name="share" /> {{ 'Share' | text }}
+  </button>
   @if (sharing.isMenuOpen()) {
     <ul>
       <li><button type="button" (click)="sharing.copy()"><ds-icon name="copy" /> {{ 'Copy the link' | text }}</button></li>
-      ${targets((attributes, name) => `<li><a ${attributes}>${name}</a></li>`)}
+      @for (target of sharing.targets(); track target.name) {
+        <li><a [href]="target.url" target="_blank" rel="noopener" (click)="sharing.close()">{{ names[target.name] | text }}</a></li>
+      }
     </ul>
   }
-  ${copied}
+  <span class="copied" role="status">{{ (isCopied() ? 'Link copied' : '') | text }}</span>
 </div>`,
         styles: `${PLAIN_LIST}
 .around { position: relative; inline-size: fit-content; }
@@ -168,54 +110,8 @@ ul { position: absolute; inset-block-start: calc(100% + var(--space)); z-index: 
 li > * { display: flex; align-items: center; gap: calc(var(--space) * 2); inline-size: 100%; min-block-size: 44px; padding-inline: calc(var(--space) * 3); border: 0; border-radius: var(--radius); background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
 @media (hover: hover) { li > :hover { background: var(--color-background); } }`,
         before: NAMES,
-        members: MEMBERS,
-      },
-      sheet: {
-        doc: 'A sheet from the bottom edge, for thumbs.',
-        template: `${button}
-${copied}
-<ds-bottom-sheet [heading]="'Share' | text" [closeLabel]="'Close' | text" [open]="sharing.isMenuOpen()" (openChange)="$event || sharing.close()">
-  <p>{{ shared().title }}</p>
-  <div class="tiles">
-    ${targets((attributes, name) => `<a ${attributes}>${name}</a>`)}
-  </div>
-  <button type="button" dsButton wide (click)="sharing.copy()"><ds-icon name="copy" /> {{ 'Copy the link' | text }}</button>
-</ds-bottom-sheet>`,
-        styles: `p { margin: 0 0 calc(var(--space) * 4); font-weight: 600; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: calc(var(--space) * 2); margin-block-end: calc(var(--space) * 4); }
-.tiles a { display: grid; place-items: center; min-block-size: 4.5rem; border-radius: var(--radius); background: var(--color-background); color: inherit; font-size: 0.875rem; text-decoration: none; }`,
-        before: NAMES,
-        members: MEMBERS,
-      },
-      'with a code to scan': {
-        doc: 'A code to go on with the phone, beside the link.',
-        template: `<div class="code">
-  @if (squares(); as all) {
-    <svg role="img" [attr.viewBox]="'-2 -2 ' + (all.length + 4) + ' ' + (all.length + 4)" [attr.aria-label]="'Code to open this page on a phone' | text">
-      <path [attr.d]="path()" />
-    </svg>
-  }
-  <div>
-    <p>{{ 'Scan it to go on with your phone, or show it to somebody.' | text }}</p>
-    ${button}
-    @if (sharing.isMenuOpen()) {
-      <button type="button" dsButton variant="ghost" (click)="sharing.copy()">{{ 'Copy the link' | text }}</button>
-    }
-    ${copied}
-  </div>
-</div>`,
-        styles: `.code { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 5); }
-.code > div { flex: 1 1 12rem; }
-svg { inline-size: 9rem; border-radius: var(--radius); background: white; fill: black; shape-rendering: crispEdges; }
-p { margin: 0 0 calc(var(--space) * 3); text-wrap: pretty; }`,
-        members: `  protected readonly isCopied = signal(false);
-  protected readonly squares = computed(() => drawCode(this.shared().url));
-  /** One square after the other, each as large as 1. */
-  protected readonly path = computed(() =>
-    (this.squares() ?? [])
-      .flatMap((row, y) => row.map((isDark, x) => (isDark ? \`M\${x} \${y}h1v1h-1z\` : '')))
-      .join(''),
-  );`,
+        members: `  protected readonly names = NAMES;
+  protected readonly isCopied = signal(false);`,
       },
     },
     skeleton: 'bar',
@@ -232,18 +128,12 @@ p { margin: 0 0 calc(var(--space) * 3); text-wrap: pretty; }`,
   });`,
       `  it('says that the link was copied', async () => {
     const user = userEvent.setup();
-    mountShareMenu({ design: 'sheet' });
+    mountShareMenu();
     await user.click(await screen.findByRole('button', { name: 'Share' }));
 
     await user.click(await screen.findByRole('button', { name: 'Copy the link' }));
 
     expect(await screen.findByText('Link copied')).toBeInstanceOf(HTMLElement);
-  });`,
-      `  it('draws a code for the phone', async () => {
-    mountShareMenu({ design: 'with-a-code-to-scan' });
-
-    const code = await screen.findByRole('img', { name: 'Code to open this page on a phone' });
-    expect(code.querySelector('path')?.getAttribute('d')).toMatch(/^M0 0h1v1h-1z/);
   });`,
     ],
   };
@@ -264,47 +154,21 @@ export function ratingSummary(at) {
     reviewMother.build({ id: 'demo:3', status: 'published', rating: 2, text: 'The parcel took three weeks.' }),
   ] }`,
   });
-  const BARS = `ul { display: grid; gap: calc(var(--space) * 2); }
-li { display: grid; grid-template-columns: minmax(3rem, auto) 1fr minmax(2.5rem, auto); align-items: center; gap: calc(var(--space) * 3); font-variant-numeric: tabular-nums; }`;
   return {
     ...base,
     doc: 'How good buyers find it, all of them together.',
     injects: `${base.injects}
   private readonly listingId = this.widget.context['listingId'];`,
-    options: [
-      text('title', 'Heading', 'What buyers say'),
-      items(
-        'topics',
-        'Topics, with the words that belong to them',
-        'RatingSummaryTopic',
-        { name: 'text', words: 'lines' },
-        [
-          ['Quality', ['quality', 'solid', 'broke', 'material']],
-          ['Delivery', ['deliver', 'parcel', 'packed', 'arrived']],
-          ['Price', ['price', 'cheap', 'expensive', 'worth']],
-        ],
-        { about: 'Something people write about, and how to recognize it.' },
-      ),
-    ],
+    options: [text('title', 'Heading', 'What buyers say')],
     above: HEADING,
     styles: WITH_HEADING,
     inputs: [
       { name: 'summary', type: 'RatingSummaryOfReviews', value: 'summary()' },
-      {
-        name: 'topics',
-        type: 'readonly RatingSummaryOfTopic[]',
-        value: 'topics()',
-      },
     ],
     members: `  protected readonly summary = computed(() =>
     summarizeRatings(this.reviews.hasValue() ? (this.reviews.value()?.items ?? []) : []),
   );
-  protected readonly topics = computed(() =>
-    rateTopics(
-      this.reviews.hasValue() ? (this.reviews.value()?.items ?? []) : [],
-      this.options.topics,
-    ),
-  );`,
+`,
     parts: [
       plain(
         'RatingSummaryOfReviews',
@@ -317,22 +181,10 @@ export interface RatingSummaryOfReviews {
   readonly rows: readonly { readonly stars: number; readonly count: number }[];
 }
 
-export interface RatingSummaryOfTopic {
-  readonly name: string;
-  readonly average: number;
-  readonly count: number;
-}
-
-type Rated = Pick<Review, 'rating' | 'text'>;
-
-const averageOf = (reviews: readonly Rated[]) =>
-  reviews.length
-    ? Math.round((reviews.reduce((sum, { rating }) => sum + rating, 0) / reviews.length) * 10) / 10
-    : 0;
-
-export function summarizeRatings(reviews: readonly Rated[]): RatingSummaryOfReviews {
+export function summarizeRatings(reviews: readonly Pick<Review, 'rating'>[]): RatingSummaryOfReviews {
+  const sum = reviews.reduce((sum, { rating }) => sum + rating, 0);
   return {
-    average: averageOf(reviews),
+    average: reviews.length ? Math.round((sum / reviews.length) * 10) / 10 : 0,
     total: reviews.length,
     rows: [5, 4, 3, 2, 1].map((stars) => ({
       stars,
@@ -341,27 +193,15 @@ export function summarizeRatings(reviews: readonly Rated[]): RatingSummaryOfRevi
   };
 }
 
-/** A topic is rated by the reviews that use one of its words. */
-export function rateTopics(
-  reviews: readonly Rated[],
-  topics: readonly { readonly name: string; readonly words: readonly string[] }[],
-): readonly RatingSummaryOfTopic[] {
-  return topics
-    .map(({ name, words }) => {
-      const about = reviews.filter(({ text }) => words.some((word) => text.toLowerCase().includes(word)));
-      return { name, average: averageOf(about), count: about.length };
-    })
-    .filter(({ count }) => count);
-}
 `,
         { isPrivate: true },
       ),
       spec(
         'RatingSummaryOfReviews',
         `const reviews = [
-  { rating: 5, text: 'Solid, and worth the price' },
-  { rating: 4, text: 'Arrived early' },
-  { rating: 4, text: 'A fair price' },
+  { rating: 5 },
+  { rating: 4 },
+  { rating: 4 },
 ];
 
 describe(summarizeRatings, () => {
@@ -371,17 +211,6 @@ describe(summarizeRatings, () => {
 
   it('counts how many gave how many stars', () => {
     expect(summarizeRatings(reviews).rows.map(({ count }) => count)).toEqual([1, 2, 0, 0, 0]);
-  });
-});
-
-describe(rateTopics, () => {
-  it('goes by the words people use, and leaves out what nobody wrote about', () => {
-    const topics = [
-      { name: 'Price', words: ['price'] },
-      { name: 'Noise', words: ['loud', 'quiet'] },
-    ];
-
-    expect(rateTopics(reviews, topics)).toEqual([{ name: 'Price', average: 4.5, count: 2 }]);
   });
 });
 `,
@@ -418,40 +247,23 @@ strong { font: 700 2.5rem / 1 var(--font-heading); }`,
 p { display: grid; justify-items: start; align-content: center; gap: var(--space); margin: 0; }
 strong { font: 700 3rem / 1 var(--font-heading); }
 p span { ${MUTED} }
-${BARS}`,
-      },
-      'by topic': {
-        doc: 'What people write about, and how content they are with it.',
-        template: `<p>${stars('summary().average')} <span>${COUNT}</span></p>
-<ul>
-  @for (topic of topics(); track topic.name) {
-    <li>
-      <span>{{ topic.name | text }}</span>
-      <ds-meter [hideText]="true" [label]="topic.name | text" [value]="topic.average" [max]="5" [low]="3" [high]="4" [optimum]="5" />
-      <span>{{ topic.average | number }}</span>
-    </li>
-  } @empty {
-    <li class="none">{{ 'Nobody has written more about it yet' | text }}</li>
-  }
-</ul>`,
-        styles: `${PLAIN_LIST}
-p { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 3); margin: 0 0 calc(var(--space) * 4); }
-${BARS}
-.none { display: block; }`,
+ul { display: grid; gap: calc(var(--space) * 2); }
+li { display: grid; grid-template-columns: minmax(3rem, auto) 1fr minmax(2.5rem, auto); align-items: center; gap: calc(var(--space) * 3); font-variant-numeric: tabular-nums; }`,
       },
     },
     skeleton: 'bar',
     proof: "'3 reviews'",
     tests: [
-      `  it('rates a topic by who wrote about it', async () => {
-    mountRatingSummary({ design: 'by-topic' });
+      `  it('counts how many gave how many stars', async () => {
+    mountRatingSummary({ design: 'breakdown' });
 
-    const topics = await screen.findAllByRole('listitem');
-    expect(topics.map(({ textContent }) => textContent?.replace(/\\s+/g, ' ').trim())).toEqual([
-      expect.stringMatching(/^Quality.*4\\.5$/),
-      expect.stringMatching(/^Delivery.*3\\.5$/),
-      expect.stringMatching(/^Price.*4$/),
-    ]);
+    const rows = await screen.findAllByRole('listitem');
+    expect(rows.map((row) => row.lastElementChild?.textContent)).toEqual(['1', '1', '0', '1', '0']);
+  });`,
+      `  it('says the average with one digit', async () => {
+    mountRatingSummary({ design: 'stars' });
+
+    expect(await screen.findByText('3.7')).toBeInstanceOf(HTMLElement);
   });`,
     ],
   };
@@ -469,11 +281,7 @@ export const reviewList = collection({
   sort: '-writtenAt',
   count: 6,
   all: { path: 'listing/reviews', label: 'Read all reviews' },
-  arrangements: {
-    cards: 'cards',
-    compact: 'compact rows',
-    'with photos': 'list',
-  },
+  arrangements: { 'with photos': 'list' },
   designs: {
     'with photos': {
       doc: 'What buyers photographed, large beside what they write.',
@@ -509,25 +317,12 @@ export function sellerCard(at) {
   const base = aboutSeller(at, {
     with: "status: 'active', name: 'Harbour & Pine', rating: 4.8",
   });
-  const avatar = (size) =>
-    `<ds-avatar size="${size}" [name]="seller() | sellerTitle" [image]="seller().logo?.src ?? ''" />`;
+  const avatar = `<ds-avatar size="large" [name]="seller() | sellerTitle" [image]="seller().logo?.src ?? ''" />`;
   const name = `<a dsLink [coreMarketLink]="'listing/sellers/' + seller().id">{{ seller() | sellerTitle }}</a>`;
   const rating = `<span class="rating">${stars('seller().rating')} {{ '{count} reviews' | text: { count: seller().reviews } }}</span>`;
-  const checked = `@if (seller().verified) {
-      <ds-badge tone="success"><ds-icon name="shield" [size]="14" /> {{ 'Checked by us' | text }}</ds-badge>
-    }`;
-  const answers = `{{ 'Usually answers within {hours} hours' | text: { hours: seller().answersWithin } }}`;
   const write = (looks) => `@if (canWrite()) {
     <button type="button" dsButton ${looks} (click)="asked.emit()">{{ 'Write a message' | text }}</button>
   }`;
-  const facts = `<dl>
-    <div><dt>{{ 'Sales' | text }}</dt><dd>{{ seller().sales | number }}</dd></div>
-    <div><dt>{{ 'Here since' | text }}</dt><dd>{{ seller().joinedAt | date }}</dd></div>
-    <div><dt>{{ 'Where' | text }}</dt><dd>{{ seller().city }}</dd></div>
-  </dl>`;
-  const FACTS = `dl { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2) calc(var(--space) * 6); margin: 0; }
-dt { ${MUTED} font-size: 0.8125rem; }
-dd { margin: 0; font-weight: 600; }`;
   const NAME = `a { font: 600 1.125rem var(--font-heading); }
 .rating { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); ${MUTED} font-size: 0.875rem; }`;
   return {
@@ -535,50 +330,38 @@ dd { margin: 0; font-weight: 600; }`;
     doc: 'Who sells it, what others think of them, and a way to write to them.',
     injects: `${base.injects}
   private readonly actions = inject(Actions);`,
-    options: [
-      text('title', 'Heading for the design with a map', 'Meet the seller'),
-    ],
+    options: [],
     inputs: [
       ...base.inputs,
       { name: 'canWrite', type: 'boolean', value: 'canWrite()' },
-      { name: 'place', type: 'MapPlace | undefined', value: 'place()' },
     ],
     outputs: [{ name: 'asked', call: 'write()' }],
     members: `  protected readonly canWrite = computed(() => this.actions.isAvailable('message.start'));
-  /** Where the listing is, which is as close as sellers want it. */
-  protected readonly place = computed((): MapPlace | undefined => {
-    const listing = this.offered.hasValue() ? this.offered.value() : undefined;
-    return listing && { id: listing.id, label: listing.location.city, coordinates: listing.location.coordinates };
-  });
 
   protected write(): void {
     const params = { sellerId: this.sellerId() ?? '', listingId: this.widget.context['listingId'] ?? '' };
     void this.actions.run({ name: 'message.start', params });
   }`,
     designs: {
-      compact: {
-        doc: 'Name and stars on one line.',
-        template: `<div class="line">
-  ${avatar('medium')}
-  <div>${name} ${rating}</div>
-  ${write('variant="ghost" size="small"')}
-</div>`,
-        styles: `.line { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: calc(var(--space) * 3); }
-${NAME}`,
-      },
       detailed: {
         doc: 'Everything that makes somebody trustworthy, in a box.',
         template: `<article>
   <div class="head">
-    ${avatar('large')}
+    ${avatar}
     <div>${name} ${rating}</div>
-    ${checked}
+    @if (seller().verified) {
+      <ds-badge tone="success"><ds-icon name="shield" [size]="14" /> {{ 'Checked by us' | text }}</ds-badge>
+    }
   </div>
   @if (seller().about; as about) {
     <p>{{ about }}</p>
   }
-  ${facts}
-  <p class="answers"><ds-icon name="clock" [size]="16" /> ${answers}</p>
+  <dl>
+    <div><dt>{{ 'Sales' | text }}</dt><dd>{{ seller().sales | number }}</dd></div>
+    <div><dt>{{ 'Here since' | text }}</dt><dd>{{ seller().joinedAt | date }}</dd></div>
+    <div><dt>{{ 'Where' | text }}</dt><dd>{{ seller().city }}</dd></div>
+  </dl>
+  <p class="answers"><ds-icon name="clock" [size]="16" /> {{ 'Usually answers within {hours} hours' | text: { hours: seller().answersWithin } }}</p>
   ${write('wide variant="secondary"')}
 </article>`,
         styles: `article { display: grid; gap: calc(var(--space) * 4); ${BOX} }
@@ -586,7 +369,9 @@ ${NAME}`,
 .head > div { flex: 1 1 9rem; }
 p { margin: 0; text-wrap: pretty; }
 .answers { ${MUTED} }
-${FACTS}
+dl { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2) calc(var(--space) * 6); margin: 0; }
+dt { ${MUTED} font-size: 0.8125rem; }
+dd { margin: 0; font-weight: 600; }
 ${NAME}`,
       },
       banner: {
@@ -596,7 +381,7 @@ ${NAME}`,
     <ds-image [src]="cover.src" alt="" />
   }
   <div class="words">
-    ${avatar('large')}
+    ${avatar}
     <div>${name} ${rating}</div>
     ${write('')}
   </div>
@@ -606,28 +391,6 @@ ds-image { display: block; block-size: 9rem; }
 .words { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 4); padding: calc(var(--space) * 5); }
 .words > div { flex: 1 1 10rem; }
 ds-image + .words ds-avatar { margin-block-start: calc(var(--space) * -12); }
-${NAME}`,
-      },
-      'with map': {
-        doc: 'With a map, for sellers people visit.',
-        template: `<h2>{{ options().title | text }}</h2>
-<div class="both">
-  <div class="words">
-    ${avatar('large')}
-    ${name}
-    ${rating}
-    ${facts}
-    ${write('')}
-  </div>
-  @if (place(); as place) {
-    <core-map [label]="'Where to find them' | text" [places]="[place]" />
-  }
-</div>`,
-        styles: `h2 { margin: 0 0 calc(var(--space) * 4); font: 600 1.375rem var(--font-heading); }
-.both { ${boxes('17rem')} }
-.words { display: grid; justify-items: start; align-content: start; gap: calc(var(--space) * 3); }
-core-map { display: block; min-block-size: 16rem; }
-${FACTS}
 ${NAME}`,
       },
     },
@@ -823,20 +586,6 @@ ${PILL}
         members: `  protected readonly colors = computed((): Readonly<Record<string, string>> =>
     Object.assign({}, ...this.variants().map(({ colors }) => colors)),
   );`,
-      },
-      dropdown: {
-        doc: 'A list for each option, for many versions in little room.',
-        template: around(`@for (option of picker.options(); track option.name) {
-    <label>
-      {{ option.name | text }}
-      <select dsSelect [value]="picked()[option.name]" (valueChange)="picker.pick(option.name, $event)">
-        @for (value of option.values; track value.value) {
-          <option [value]="value.value">{{ value.value | text }}{{ (value.state === 'sold-out' ? ' – sold out' : '') | text }}</option>
-        }
-      </select>
-    </label>
-  }`),
-        styles: `label { display: grid; gap: var(--space); max-inline-size: 20rem; margin-block-end: calc(var(--space) * 3); font-weight: 600; }`,
       },
       images: {
         doc: 'What the first option changes as pictures, everything else as buttons.',
