@@ -4,12 +4,12 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/errors/ui": "0.0.1",
     "@marketplace/core/layout/ui": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/seo/data-access": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
-    "@marketplace/design-system/stat": "0.0.1",
     "@marketplace/discovery/landing/data-access": "0.0.1",
     "@marketplace/entities/listing/model": "0.0.1",
     "@marketplace/entities/listing/ui": "0.0.1"
