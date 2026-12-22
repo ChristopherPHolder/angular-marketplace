@@ -1,0 +1,38 @@
+<div
+  class="box"
+  [class.large]="size() === 'large'"
+  [class.invalid]="invalid() && touched()"
+  [class.disabled]="disabled()"
+>
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="m16 16 4.5 4.5" />
+  </svg>
+  <input
+    #field
+    type="search"
+    enterkeyhint="search"
+    autocomplete="off"
+    [id]="inputId() ?? ''"
+    [name]="name()"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
+    [readOnly]="readonly()"
+    [attr.aria-label]="label()"
+    [attr.aria-describedby]="describedBy()"
+    [attr.aria-invalid]="invalid() && touched() ? true : null"
+    (input)="value.set(field.value)"
+    (blur)="touch.emit()"
+    (keydown.enter)="searched.emit(field.value.trim())"
+    (keydown.escape)="clearOnEscape($event)"
+  />
+  @if (canClear()) {
+  <button type="button" [attr.aria-label]="clearLabel()" (click)="clear()">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m7 7 10 10M17 7 7 17" />
+    </svg>
+  </button>
+  }
+  <ng-content select="[slot=end]" />
+</div>

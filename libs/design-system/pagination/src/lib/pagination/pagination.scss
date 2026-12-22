@@ -1,0 +1,106 @@
+:host {
+  --step: calc(var(--space) * 10);
+
+  display: block;
+  container-type: inline-size;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+nav,
+ol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space);
+}
+
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step,
+.gap {
+  display: grid;
+  place-items: center;
+  min-inline-size: var(--step);
+  block-size: var(--step);
+}
+
+.step {
+  box-sizing: border-box;
+  padding-inline: var(--space);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion);
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  &[aria-current] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 600;
+  }
+
+  &[aria-disabled] {
+    background: none;
+    cursor: default;
+    opacity: 0.35;
+  }
+}
+
+svg {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}
+
+.gap,
+.summary {
+  color: var(--color-text-muted);
+}
+
+.summary {
+  display: none;
+  min-inline-size: calc(var(--space) * 16);
+  text-align: center;
+}
+
+@media (pointer: coarse) {
+  :host {
+    --step: 44px;
+  }
+}
+
+// Too narrow for every number: one line says where you are.
+@container (max-width: 26rem) {
+  ol {
+    display: none;
+  }
+
+  .summary {
+    display: block;
+  }
+}

@@ -1,0 +1,81 @@
+<nav [attr.aria-label]="label()">
+  <ng-container
+    [ngTemplateOutlet]="step"
+    [ngTemplateOutletContext]="{
+      page: page() - 1,
+      name: previousLabel(),
+      content: previous,
+    }"
+  />
+
+  <ol>
+    @for (item of pages(); track $index) {
+    <li>
+      @if (item === 'gap') {
+      <span class="gap" aria-hidden="true">…</span>
+      } @else {
+      <ng-container
+        [ngTemplateOutlet]="step"
+        [ngTemplateOutletContext]="{
+              page: item,
+              name: nameOf(item),
+              content: number,
+            }"
+      />
+      }
+    </li>
+    }
+  </ol>
+  <span class="summary">{{ page() }} / {{ pageCount() }}</span>
+
+  <ng-container
+    [ngTemplateOutlet]="step"
+    [ngTemplateOutletContext]="{
+      page: page() + 1,
+      name: nextLabel(),
+      content: next,
+    }"
+  />
+</nav>
+
+<ng-template #step let-target="page" let-name="name" let-content="content">
+  @if (href(); as href) {
+  <a
+    class="step"
+    [attr.href]="exists(target) ? href(target) : null"
+    [attr.role]="exists(target) ? null : 'link'"
+    [attr.aria-disabled]="exists(target) ? null : true"
+    [attr.aria-label]="name"
+    [attr.aria-current]="target === page() ? 'page' : null"
+    (click)="go(target, $event)"
+  >
+    <ng-container
+      [ngTemplateOutlet]="content"
+      [ngTemplateOutletContext]="{ $implicit: target }"
+    />
+  </a>
+  } @else {
+  <!-- Not `disabled`: that would take the focus away on the last page. -->
+  <button
+    type="button"
+    class="step"
+    [attr.aria-disabled]="exists(target) ? null : true"
+    [attr.aria-label]="name"
+    [attr.aria-current]="target === page() ? 'page' : null"
+    (click)="go(target, $event)"
+  >
+    <ng-container
+      [ngTemplateOutlet]="content"
+      [ngTemplateOutletContext]="{ $implicit: target }"
+    />
+  </button>
+  }
+</ng-template>
+
+<ng-template #number let-page>{{ page }}</ng-template>
+<ng-template #previous>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+</ng-template>
+<ng-template #next>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+</ng-template>

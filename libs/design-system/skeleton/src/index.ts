@@ -1,1 +1,2 @@
-export {};
+export { Skeleton, type SkeletonShape } from './lib/skeleton/skeleton';
+export { SkeletonGroup } from './lib/skeleton-group/skeleton-group';

@@ -1,0 +1,60 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  vertical-align: middle;
+  animation: appear var(--motion) both;
+}
+
+svg {
+  flex: none;
+  inline-size: calc(var(--space) * 6);
+  block-size: calc(var(--space) * 6);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.5;
+  // Stands still with `--motion: 0s`, and still reads as "busy".
+  animation: turn calc(var(--motion) * 4) linear infinite;
+}
+
+:host(.small) svg {
+  inline-size: 1em;
+  block-size: 1em;
+  stroke-width: 3;
+}
+
+:host(.large) svg {
+  inline-size: calc(var(--space) * 12);
+  block-size: calc(var(--space) * 12);
+  stroke-width: 2;
+}
+
+.track {
+  opacity: 0.2;
+}
+
+.arc {
+  stroke-dasharray: 28 100;
+  stroke-linecap: round;
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
