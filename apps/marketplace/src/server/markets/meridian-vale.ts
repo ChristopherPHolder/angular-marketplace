@@ -161,4 +161,9 @@ export const meridianVale: MarketDefinition = {
       { topic: 'search.new-match', show: 'inbox' },
     ],
   },
+  // Watches at these prices are often paid in parts.
+  sources: {
+    quote: [{ use: 'finance-provider' }],
+    payout: [{ use: 'finance-provider' }],
+  },
 };
