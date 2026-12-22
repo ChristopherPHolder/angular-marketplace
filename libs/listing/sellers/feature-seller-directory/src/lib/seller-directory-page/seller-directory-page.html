@@ -1,47 +1,47 @@
 <core-page-layout page="listing/sellers/seller-directory">
   <ng-template coreSlot="main">
-    <header class="intro">
-      <h1>{{ 'Seller directory' | text }}</h1>
-      <p>{{ 'Everyone who sells here, with the best rated first.' | text }}</p>
-    </header>
-    <listing-seller-directory-page-toolbar
-      [query]="q()"
-      [sort]="sort()"
-      [total]="shown()?.total"
-      (queryChange)="show({ q: $event })"
-      (sortChange)="show({ sort: $event })"
+    <core-page-heading
+      heading="Seller directory"
+      intro="Everyone who sells here, with the best rated first."
+    />
+    <core-list-toolbar
+      searchLabel="Search in sellers"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
     />
     <listing-seller-directory-page-filter-bar
-      [filters]="filters()"
-      (filtersChange)="show($event)"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
     />
     @if (list.hasValue()) {
-      @if (shown()?.items; as items) {
-        @if (items.length) {
-          <listing-seller-directory-page-cards [items]="items" />
-          <ds-pagination
-            [pageCount]="pageCount()"
-            [page]="p()"
-            (pageChange)="show({ p: $event })"
-            [label]="'Pages' | text"
-            [previousLabel]="'Previous page' | text"
-            [nextLabel]="'Next page' | text"
-            [pageLabel]="'Page' | text"
-          />
-        } @else {
-          <listing-seller-directory-page-empty
-            [isNarrowed]="isNarrowed()"
-            (cleared)="clear()"
-          />
-        }
+      @let found = list.value();
+      @if (found.items.length) {
+        <listing-seller-directory-page-cards [items]="found.items" />
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="store"
+          heading="No sellers yet"
+          hint="New sellers show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
       }
     } @else if (list.error()) {
       <core-error-message
-        message="We couldn’t load this list"
+        message="We couldn’t load the sellers"
         (retry)="list.reload()"
       />
     } @else {
-      <listing-seller-directory-page-skeleton />
+      <entity-seller-skeleton like="card" [count]="8" />
     }
   </ng-template>
 </core-page-layout>

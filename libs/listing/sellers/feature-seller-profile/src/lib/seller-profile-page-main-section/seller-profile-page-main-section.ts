@@ -13,7 +13,7 @@ import { SellerHighlight } from '@marketplace/entities/seller/ui';
         <h2>{{ 'About' | text }}</h2>
         <p>{{ about }}</p>
       </section>
-    }`,
+    } `,
   styles: `
     :host {
       display: grid;
