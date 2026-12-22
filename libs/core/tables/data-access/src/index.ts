@@ -1,1 +1,1 @@
-export {};
+export * from './lib/table-state';
