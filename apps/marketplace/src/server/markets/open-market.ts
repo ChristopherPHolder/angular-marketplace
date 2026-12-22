@@ -5,6 +5,7 @@ import {
 import { SourceDefinition } from '@marketplace/core/sources/data-access';
 import { SourceRoutes } from '@marketplace/core/sources/util';
 import { FastifyBaseLogger } from 'fastify';
+import { AuditLog } from '../audit/audit-log';
 import { MarketData } from '../data/market-data';
 import { History } from '../history/history';
 import { MarketVersions } from '../versions/market-versions';
@@ -24,6 +25,8 @@ export interface OpenMarket {
   readonly data: MarketData;
   /** What happened to its things, and what people wrote about them. */
   readonly history: History;
+  /** What the people who run it did. */
+  readonly audit: AuditLog;
 }
 
 export function openMarket(
@@ -49,6 +52,7 @@ export function openMarket(
     data,
     versions,
     history,
+    audit: new AuditLog(history),
     get configuration() {
       return versions.published;
     },

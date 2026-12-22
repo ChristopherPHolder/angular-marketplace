@@ -15,6 +15,8 @@ const TEN_MINUTES = 10 * 60 * 1000;
 const DOMAINS: ReadonlyMap<string, Domain> = new Map(
   domains.map((domain) => [domain.module, domain]),
 );
+/** Whoever asks for this is about to look into somebody's account. */
+const LOOK = 'operations/support-access/request-access-to-an-account';
 
 /** `<area>/<domain>/<form>` */
 const kind = {
@@ -105,6 +107,10 @@ export const requestRoutes: FastifyPluginAsync<{
         requirePermission(visitor, domain.manage);
       }
       perSender.count(sender);
+      if (body.kind === LOOK) {
+        const { theirEMail, whyNeedLook } = body.answers;
+        market.audit.addLook(visitor, String(theirEMail), String(whyNeedLook));
+      }
       reply.code(201);
       return store.add(market.configuration.market, visitor.user?.id, body);
     },

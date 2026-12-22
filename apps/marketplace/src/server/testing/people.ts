@@ -4,7 +4,8 @@ import { Person } from '../session/person';
 /**
  * Ada buys, Ben and Cleo sell. Gus sells and pays for ads. Hana may sell, but
  * has no shop yet. The others work for the market: Dora with people, Elif and
- * Finn in the studio, Gita only looks, and Hugo has two small desks.
+ * Finn in the studio, Gita only looks, Hugo has two small desks, and Iris the
+ * help desk with its logs.
  */
 export const people = {
   ada: { id: 'demo:ada', name: 'Ada', secret: 'refresh-token' },
@@ -74,6 +75,13 @@ export const people = {
       `operations.${domain}.view`,
       `operations.${domain}.manage`,
     ]),
+  },
+  iris: {
+    id: 'demo:iris',
+    name: 'Iris',
+    permissions: ['support-desk', 'support-access', 'audit'].flatMap(
+      (domain) => [`operations.${domain}.view`, `operations.${domain}.manage`],
+    ),
   },
 } satisfies Record<string, Person>;
 

@@ -724,22 +724,6 @@ export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
       changed: '2026-02-12',
     },
   ],
-  'analytics/journeys/buyer-journeys': [
-    {
-      id: 'row-1',
-      journey: 'Search, compare, buy',
-      people: 8120,
-      days: 4,
-      bought: '6.1%',
-    },
-    {
-      id: 'row-2',
-      journey: 'Ad, listing, gone',
-      people: 14100,
-      days: 1,
-      bought: '0.4%',
-    },
-  ],
   'analytics/search-quality/searches-without-results': [
     {
       id: 'row-1',
@@ -770,22 +754,6 @@ export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
       afterThreeMonths: '19%',
     },
   ],
-  'analytics/widget-performance/compare-layouts': [
-    {
-      id: 'row-1',
-      layout: 'Buy box at the side',
-      seen: 18200,
-      used: '14%',
-      sales: 412,
-    },
-    {
-      id: 'row-2',
-      layout: 'Buy box below',
-      seen: 17900,
-      used: '11%',
-      sales: 366,
-    },
-  ],
   'analytics/dashboards/dashboards': [
     {
       id: 'row-1',
@@ -800,31 +768,6 @@ export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
       numbers: 5,
       shared: 'Only me',
       changed: '2026-02-18',
-    },
-  ],
-  'analytics/reports/reports': [
-    {
-      id: 'row-1',
-      report: 'Quarter in numbers',
-      made: '2026-03-04',
-      pages: 12,
-      by: 'Ada Field',
-    },
-    {
-      id: 'row-2',
-      report: 'Sellers at risk',
-      made: '2026-02-28',
-      pages: 3,
-      by: 'Milo Brandt',
-    },
-  ],
-  'analytics/reports/scheduled-reports': [
-    {
-      id: 'row-1',
-      report: 'Quarter in numbers',
-      every: 'Quarter',
-      goes: 'board@harbour.example',
-      next: '2026-04-01',
     },
   ],
   'operations/support-desk/reply-templates': [
@@ -981,29 +924,6 @@ export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
       perMonth: 6500,
     },
   ],
-  'platform/blueprints/blueprints': [
-    {
-      id: 'row-1',
-      blueprint: 'Wheels',
-      answerFor: 'Cars, vans and motorcycles',
-      modules: 24,
-      usedBy: 11,
-    },
-    {
-      id: 'row-2',
-      blueprint: 'Keys',
-      answerFor: 'Homes to buy and rent',
-      modules: 19,
-      usedBy: 7,
-    },
-    {
-      id: 'row-3',
-      blueprint: 'Wardrobe',
-      answerFor: 'Clothes and shoes',
-      modules: 21,
-      usedBy: 16,
-    },
-  ],
   'platform/source-catalog/available-sources': [
     {
       id: 'row-1',
@@ -1041,29 +961,6 @@ export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
       from: '2026-02-03',
       answerNew: 'Faster search',
       markets: 97,
-    },
-  ],
-  'platform/usage/limits': [
-    {
-      id: 'row-1',
-      what: 'Requests a second',
-      starter: 20,
-      growth: 200,
-      enterprise: 2000,
-    },
-    {
-      id: 'row-2',
-      what: 'Pictures',
-      starter: 20000,
-      growth: 500000,
-      enterprise: 20000000,
-    },
-    {
-      id: 'row-3',
-      what: 'Team members',
-      starter: 3,
-      growth: 25,
-      enterprise: 500,
     },
   ],
   'platform/incidents/incidents': [
