@@ -30,6 +30,12 @@ import { createDemoAbuseReportSource } from '@marketplace/sources/demo/abuse-rep
 import { createDemoCaseSource } from '@marketplace/sources/demo/case';
 import { createDemoSourceConnectionSource } from '@marketplace/sources/demo/source-connection';
 import { createDemoQuoteSource } from '@marketplace/sources/demo/quote';
+import { createDemoLocalizationSource } from '@marketplace/sources/demo/localization';
+import { createDemoSearchSource } from '@marketplace/sources/demo/search';
+import { createDemoMediaSource } from '@marketplace/sources/demo/media';
+import { createDemoMapsSource } from '@marketplace/sources/demo/maps';
+import { createDemoNotificationsSource } from '@marketplace/sources/demo/notifications';
+import { createDemoAuthenticationSource } from '@marketplace/sources/demo/authentication';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 
 export interface PlannedSource {
@@ -83,6 +89,24 @@ export const sources: readonly PlannedSource[] = [
     create: createDemoSourceConnectionSource,
   },
   { source: 'demo', kind: 'quote', create: createDemoQuoteSource },
+  {
+    source: 'demo',
+    kind: 'localization',
+    create: createDemoLocalizationSource,
+  },
+  { source: 'demo', kind: 'search', create: createDemoSearchSource },
+  { source: 'demo', kind: 'media', create: createDemoMediaSource },
+  { source: 'demo', kind: 'maps', create: createDemoMapsSource },
+  {
+    source: 'demo',
+    kind: 'notifications',
+    create: createDemoNotificationsSource,
+  },
+  {
+    source: 'demo',
+    kind: 'authentication',
+    create: createDemoAuthenticationSource,
+  },
 ];
 
 /** How to reach each of them. Once per server is enough. */
