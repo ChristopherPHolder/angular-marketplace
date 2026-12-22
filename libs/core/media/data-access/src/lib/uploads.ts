@@ -6,15 +6,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ApiClient } from '@marketplace/core/api/util';
-import {
-  Picture,
-  Upload,
-  UploadRequest,
-  UploadState,
-  UploadTicket,
-} from '@marketplace/core/media/util';
-import { FileSender } from './file-sender';
+import { Picture, Upload, UploadState } from '@marketplace/core/media/util';
+import { PictureSender } from './picture-sender';
 
 /** More at once doesn't get them there sooner. */
 const AT_ONCE = 3;
@@ -33,8 +26,7 @@ interface RunningUpload extends Upload {
  */
 @Service({ autoProvided: false })
 export class Uploads {
-  private readonly api = inject(ApiClient);
-  private readonly sender = inject(FileSender);
+  private readonly sender = inject(PictureSender);
   private readonly running = signal<readonly RunningUpload[]>([]);
 
   /** In the order they were added. */
@@ -90,18 +82,11 @@ export class Uploads {
     const { file, abort, state, progress, picture } = upload;
     state.set('sending');
     try {
-      const { name, type, size } = file;
-      const request: UploadRequest = { name, type, size };
-      const { id, url } = await this.api.post<UploadTicket>(
-        'media/uploads',
-        request,
-      );
-      abort.signal.throwIfAborted();
-      await this.sender.send(url, file, {
+      const sent = await this.sender.send(file, {
         onProgress: (share) => progress.set(share),
         signal: abort.signal,
       });
-      picture.set(await this.api.post<Picture>(`media/uploads/${id}/finish`));
+      picture.set(sent);
       progress.set(1);
       state.set('done');
     } catch {
