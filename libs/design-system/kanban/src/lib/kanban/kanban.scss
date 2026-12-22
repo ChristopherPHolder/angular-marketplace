@@ -1,0 +1,139 @@
+:host {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: calc(var(--space) * 3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+}
+
+/* Snapping fights with a card near the side. */
+:host(.moving) {
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+section {
+  display: flex;
+  flex: 1 0 min(17rem, 85%);
+  flex-direction: column;
+  gap: calc(var(--space) * 3);
+  min-block-size: calc(var(--space) * 40);
+  padding: calc(var(--space) * 3);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  scroll-snap-align: start;
+}
+
+h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+ul {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &:empty {
+    display: none;
+  }
+}
+
+li {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) * 0.75);
+  background: var(--color-background);
+  transition:
+    box-shadow var(--motion),
+    border-color var(--motion);
+
+  &.lifted {
+    position: relative;
+    z-index: 1;
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow);
+  }
+}
+
+.content {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.empty {
+  margin: 0;
+  padding: calc(var(--space) * 4);
+  border: 1px dashed var(--color-border);
+  border-radius: calc(var(--radius) * 0.75);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+button {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  margin: calc(var(--space) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) / 2);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: grab;
+  /* Dragging, not scrolling. */
+  touch-action: none;
+
+  &:hover:enabled {
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .lifted & {
+    color: var(--color-primary);
+    cursor: grabbing;
+  }
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (pointer: coarse) {
+  button {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+}
