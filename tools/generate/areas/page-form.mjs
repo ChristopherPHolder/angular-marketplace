@@ -368,7 +368,8 @@ function specPart(at) {
 
     await userEvent.click(await screen.findByRole('button', { name: ${JSON.stringify(`Change ${said(steps[0].name)}`)} }));
 
-    expect(await screen.findByText(${JSON.stringify(said(steps[0].name))})).toBeInstanceOf(HTMLElement);
+    await expect.poll(() => screen.queryByRole('button', { name: ${JSON.stringify(`Change ${said(steps[0].name)}`)} })).toBeNull();
+    expect(screen.getByRole('heading', { name: ${JSON.stringify(said(steps[0].name))} })).toBeInstanceOf(HTMLElement);
   });`);
     }
     tests.push(`it('keeps the answers when sending fails', async () => {
