@@ -1,0 +1,59 @@
+<core-page-layout page="studio/navigation/menus"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Menu"
+      intro="What people can go to from everywhere. The most important line comes first: a phone shows only the first few." /><studio-draft-editor
+      [editing]="editing"
+      [ready]="menu.isReady()"
+      ><ng-template>
+        <ds-drag-list
+          [label]="'Lines of the menu' | text"
+          [items]="menu.items()"
+          (itemsChange)="menu.use($event)"
+          [handleLabel]="handleLabel"
+          [placeText]="placeText"
+          [help]="
+            'Press space, move with the arrow keys, and press space again.'
+              | text
+          "
+          [disabled]="!editing.canManage()"
+        >
+          <ng-template let-item let-index="index">
+            <div class="line">
+              @if (iconOf(item); as icon) {
+                <ds-icon [name]="icon" />
+              }
+              <a
+                coreMarketLink="studio/navigation/menu-editor"
+                [marketLinkParams]="{ line: index }"
+                >{{ item.label | text }}</a
+              >
+              <small>{{
+                menu.pageAt(item.path)?.label ?? '/' + item.path
+              }}</small>
+              <button
+                dsButton
+                type="button"
+                variant="ghost"
+                size="small"
+                [attr.aria-label]="
+                  'Take out: {label}' | text: { label: item.label }
+                "
+                (click)="menu.remove(index)"
+              >
+                <ds-icon name="trash" />
+              </button>
+            </div>
+          </ng-template>
+        </ds-drag-list>
+        <ds-form-field [label]="'Add a page' | text">
+          <ds-combobox
+            #added
+            value=""
+            [options]="choices()"
+            [emptyLabel]="'There is no page like that' | text"
+            [placeholder]="'Type to find one' | text"
+            (valueChange)="add($event, added)"
+          />
+        </ds-form-field> </ng-template></studio-draft-editor></ng-template
+></core-page-layout>

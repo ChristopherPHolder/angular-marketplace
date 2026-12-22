@@ -1,0 +1,59 @@
+<core-page-layout page="studio/navigation/menu-editor"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      [heading]="item()?.label ?? 'Menu editor'"
+      intro="What it says, where it leads, and the picture beside it."
+    /><studio-draft-editor [editing]="editing" [ready]="menu.isReady()"
+      ><ng-template>
+        @if (item(); as item) {
+          <ds-form-field [label]="'What it says' | text">
+            <input
+              dsInput
+              maxlength="60"
+              [value]="item.label"
+              (change)="rename($any($event.target).value)"
+            />
+          </ds-form-field>
+          <ds-form-field [label]="'Where it leads' | text" [note]="pageNote()">
+            <ds-combobox
+              [value]="'/' + item.path"
+              [options]="choices()"
+              [emptyLabel]="'There is no page like that' | text"
+              (valueChange)="lead($event)"
+            />
+          </ds-form-field>
+          <fieldset class="icons">
+            <legend>{{ 'Icon' | text }}</legend>
+            <ds-search-field
+              [label]="'Search for an icon' | text"
+              [clearLabel]="'Clear' | text"
+              [(value)]="wanted"
+            />
+            <div>
+              @for (icon of icons(); track icon) {
+                <button
+                  type="button"
+                  [attr.aria-label]="icon"
+                  [attr.aria-pressed]="icon === item.icon"
+                  (click)="menu.change(line(), { icon })"
+                >
+                  <ds-icon [name]="icon" />
+                </button>
+              }
+            </div>
+          </fieldset>
+        } @else {
+          <ds-empty-state
+            icon="menu"
+            [heading]="'There is no such line' | text"
+          />
+        }
+        <p>
+          <a coreMarketLink="studio/navigation">{{
+            'The whole menu' | text
+          }}</a>
+        </p>
+      </ng-template></studio-draft-editor
+    ></ng-template
+  ></core-page-layout
+>
