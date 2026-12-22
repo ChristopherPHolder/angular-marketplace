@@ -33,7 +33,7 @@ const TOGETHER = 3;
  *   wrapDesigns puts something around the design that is drawn, such as `@if`
  *   above       what stands over every design, such as a heading
  *   mount       { context, seed, repository, emptySeed, fixtures, providers, arrange, returns, isAsync, after }
- *   sellerForm  a part with the seller's questions
+ *   sellerForm  a part with the seller's questions, or a list with its spec
  */
 export function widgetLibrary(at, make) {
   const { name, designs } = at;
@@ -280,7 +280,7 @@ export function widgetLibrary(at, make) {
     ...designParts.map(({ part }) => part),
     skeleton,
     settings,
-    ...(sellerForm ? [sellerForm] : []),
+    ...[sellerForm ?? []].flat(),
     spec(
       `${name}Widget`,
       `${fixtures ? `${fixtures}\n\n` : ''}describe(${name}Widget, () => {
