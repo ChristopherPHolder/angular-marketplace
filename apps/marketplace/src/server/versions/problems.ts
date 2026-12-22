@@ -32,8 +32,8 @@ export function problemsIn({ theme }: MarketConfiguration): readonly Problem[] {
   return [
     ...rejected.map((name) => `The theme can't use what is in "${name}"`),
     ...findContrastProblems(known).map(
-      ({ color, on, contrast, needed }) =>
-        `${capital(nameOf(color))} on ${nameOf(on)} is hard to read: ${contrast.toFixed(1)}, and it takes ${needed}`,
+      ({ color, on, contrast, needed, atNight }) =>
+        `${capital(nameOf(color))} on ${nameOf(on)} is hard to read${atNight ? ' at night' : ''}: ${contrast.toFixed(1)}, and it takes ${needed}`,
     ),
   ].map((text) => ({ section: 'theme', text }));
 }

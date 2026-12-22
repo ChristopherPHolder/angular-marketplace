@@ -33,6 +33,11 @@
   box-sizing: border-box;
 }
 
+/* Nobody loses the size they chose in their browser: a theme only adds to it. */
+html {
+  font-size: var(--text-size, 100%);
+}
+
 body {
   margin: 0;
   background: var(--color-background);
