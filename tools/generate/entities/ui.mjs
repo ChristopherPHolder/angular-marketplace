@@ -1,5 +1,5 @@
 /** `entities/<entity>/ui`: one component per view in the plan. */
-import { camel, pascal } from '../names.mjs';
+import { pascal } from '../names.mjs';
 import { constant, everyField, optionsName, quote, withNames } from './kinds.mjs';
 import { LISTING_CARDS, listingViews } from './listing-views.mjs';
 import { LOOKS } from './looks.mjs';
@@ -9,7 +9,6 @@ const DS = {
   Badge: 'badge',
   Card: 'card',
   CardLink: 'card',
-  Combobox: 'combobox',
   Countdown: 'countdown',
   Icon: 'icon',
   Image: 'image',
@@ -24,7 +23,6 @@ const TAGS = [
   [/<ds-badge/, 'Badge'],
   [/<ds-card/, 'Card'],
   [/dsCardLink/, 'CardLink'],
-  [/<ds-combobox/, 'Combobox'],
   [/<ds-countdown/, 'Countdown'],
   [/<ds-icon/, 'Icon'],
   [/<ds-image/, 'Image'],
@@ -43,7 +41,7 @@ const PIPES = [
 
 export function uiFiles(entity, { views }) {
   const look = lookOf(entity);
-  const parts = {
+  const all = {
     highlight: highlight(entity, look),
     ...Object.fromEntries(
       Object.entries(COMMON).map(([view, write]) => [view, write(entity, look)]),
@@ -52,8 +50,14 @@ export function uiFiles(entity, { views }) {
       ? listingViews({ titleLink: titleLink(entity) })
       : {}),
   };
-  const missing = views.filter((view) => !parts[view]);
+  const missing = views.filter((view) => !all[view]);
   if (missing.length) throw new Error(`${entity.name} has no view ${missing}`);
+  // The plan names what pages show. What those are made of comes along.
+  const shown = new Set(views);
+  for (const view of shown) all[view].own?.forEach((one) => shown.add(one));
+  const parts = Object.fromEntries(
+    Object.entries(all).filter(([view]) => shown.has(view)),
+  );
 
   const files = {};
   for (const [view, part] of Object.entries(parts)) {
@@ -64,7 +68,7 @@ export function uiFiles(entity, { views }) {
     files[`${folder}.scss`] = part.styles;
   }
   files[`lib/${entity.name}-title-pipe.ts`] = titlePipeFile(entity);
-  files[`lib/${entity.name}-ui.spec.ts`] = specFile(entity, look);
+  files[`lib/${entity.name}-ui.spec.ts`] = specFile(entity, look, views);
   files['index.ts'] = Object.keys(files)
     .filter((name) => /^lib.*\.ts$/.test(name) && !/spec/.test(name))
     .map((name) => `export * from './${name.replace(/\.ts$/, '')}';`)
@@ -96,7 +100,7 @@ function componentFile(entity, view, part, slug) {
   const ds = TAGS.filter(([tag]) => tag.test(template)).map(([, one]) => one);
   const pipes = PIPES.filter(([pipe]) => pipe.test(template)).map(([, one]) => one);
   const ownNames = own.map((one) => `${typeName}${pascal(one)}`);
-    const inputs = part.inputs ?? `readonly ${propertyName} = input.required<${typeName}>();`;
+  const inputs = part.inputs ?? `readonly ${propertyName} = input.required<${typeName}>();`;
   const usesTitle = new RegExp(`\\| ${propertyName}Title\\b`).test(template);
   if (usesTitle) declares.push(`${typeName}TitlePipe`);
   const hasLink = /\blink\(\)/.test(template);
@@ -127,13 +131,12 @@ function componentFile(entity, view, part, slug) {
 ${pipes.length ? `import { ${pipes.sort().join(', ')} } from '@marketplace/core/localization/ui';` : ''}
 ${[...groups].map(([from, names]) => `import { ${names.join(', ')} } from '@marketplace/design-system/${from}';`).join('\n')}
 ${model.length ? `import { ${model.sort().join(', ')} } from '@marketplace/entities/${name}/model';` : ''}
-${/UniqueIds/.test(code) ? `import { UniqueIds } from '@marketplace/toolkit/ids';` : ''}
 ${/coreMarketLink/.test(template) ? `import { MarketLink } from '@marketplace/core/navigation/ui';` : ''}
 ${opens ? `import { OpenedHere, Opening } from '@marketplace/interactions/opening-a-listing';` : ''}
 ${extra}
 ${own.map((one) => `import { ${typeName}${pascal(one)} } from '../${name}-${one.replaceAll(' ', '-')}/${name}-${one.replaceAll(' ', '-')}';`).join('\n')}
 ${usesTitle ? `import { ${typeName}TitlePipe } from '../${name}-title-pipe';` : ''}
-${part.before ?? ''}
+
 /** ${about} */
 @Component({
   selector: 'entity-${slug}',
@@ -273,7 +276,7 @@ const mark = (entity, { avatar, image }, size) =>
       ? `<ds-image class="mark" ratio="1" alt="" [src]="${imagePath(image)}?.src" />`
       : `<span class="mark icon"><ds-icon name="${entity.icon}" [size]="${size === 'small' ? 18 : 24}" /></span>`;
 
-/** Its name in a line of text. The parts that need it have room for a small picture. */
+/** Its name in a line of text, with room for a small picture. */
 const nameLine = (entity, look) => `<span class="name">
   ${look.avatar ? mark(entity, look, 'small') : `<ds-icon name="${entity.icon}" [size]="16" />`}
   @if (link(); as path) {
@@ -318,7 +321,7 @@ const LINE_STYLES = `.line { display: flex; flex-wrap: wrap; align-items: center
 function highlight(entity, look) {
   const { template, styles = '', code = '', uses = [], extra, declares } = look.highlight;
   return {
-    about: `What people look for in ${a(entity.label)}. Cards, headers and hover cards share it.`,
+    about: `What people look for in ${a(entity.label)}. Every larger view has it in it.`,
     template: `<div class="highlight">\n${template.replace(/\$(?=\.)/g, '$$$$')}\n</div>`,
     code,
     uses,
@@ -385,8 +388,6 @@ ${image ? '' : MARK_STYLES}
   ${unusual(look, statusOf(entity))}
 </div>
 ${ACTIONS}`,
-      before: '',
-      host: undefined,
       styles: `:host { position: relative; display: flex; align-items: center; gap: calc(var(--space) * 3); min-block-size: 56px; padding: calc(var(--space) * 2) 0; border-block-end: 1px solid var(--color-border); container-type: inline-size; color: var(--color-text); font-family: var(--font-body); }
 .mark { inline-size: 40px; }
 ${MARK_STYLES}
@@ -471,108 +472,6 @@ ${NAME_LINE_STYLES}`,
       uses: [`${item}Option`, `${constant(name)}_STATUSES`],
       template: `<ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>`,
       styles: `:host { display: inline-flex; vertical-align: middle; }`,
-    };
-  },
-
-  'hover card'(entity, look) {
-    const isPrice = entity.name === 'price';
-    return {
-      about: `Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away.`,
-      own: ['highlight', ...(isPrice ? ['label'] : ownLabel(entity))],
-      core: ['DestroyRef', 'inject', 'signal'],
-      before: `\n/** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */\nconst DELAY = 250;\n`,
-      host: `{
-    '(pointerenter)': 'point($event)',
-    '(pointerleave)': 'close()',
-    '(focusin)': 'isOpen.set(true)',
-    '(focusout)': 'close()',
-    '(keydown.escape)': 'close()',
-  }`,
-      code: `protected readonly panelId = inject(UniqueIds).next('entity-${entity.name}-hover-card');
-  protected readonly isOpen = signal(false);
-  private timer?: ReturnType<typeof setTimeout>;
-
-  constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
-  }
-
-  /** A finger can't point: a tap moves the focus here instead. */
-  protected point({ pointerType }: PointerEvent): void {
-    if (pointerType === 'touch') return;
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.isOpen.set(true), DELAY);
-  }
-
-  protected close(): void {
-    clearTimeout(this.timer);
-    this.isOpen.set(false);
-  }`,
-      template: `<span class="trigger" [attr.tabindex]="${isPrice ? '0' : 'link() ? null : 0'}" [attr.aria-describedby]="isOpen() ? panelId : null">
-  ${isPrice ? `<entity-price-label [price]="$$" />` : nameLine(entity, look)}
-</span>
-@if (isOpen()) {
-  <div class="panel" role="tooltip" [id]="panelId">
-    ${statusOf(entity)}
-    <entity-${entity.name}-highlight [${entity.propertyName}]="$$" />
-    ${look.text ? when(look.text, (path) => `<p>{{ ${path} }}</p>`) : ''}
-  </div>
-}`,
-      styles: `:host { position: relative; display: inline-block; max-inline-size: 100%; }
-.trigger { display: block; border-radius: 2px; }
-.trigger:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-/* It touches the name, so the mouse can move into it. */
-.panel { position: absolute; z-index: 10; inset-block-start: 100%; inset-inline-start: 0; display: grid; justify-items: start; gap: calc(var(--space) * 3); box-sizing: border-box; inline-size: min(20rem, 90vw); padding: calc(var(--space) * 4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); box-shadow: var(--shadow); color: var(--color-text); font-family: var(--font-body); animation: appear var(--motion) ease-out; }
-.panel entity-${entity.name}-highlight { inline-size: 100%; }
-p { margin: 0; }${isPrice ? '' : `\n${NAME_LINE_STYLES}`}
-@keyframes appear { from { opacity: 0; } }`,
-    };
-  },
-
-  picker(entity, look) {
-    const many = camel(entity.plural);
-    const hint = look.subtitle && !['choice'].includes(look.subtitle.kind) ? look.subtitle : undefined;
-    return {
-      about: `Chooses one of several ${entity.labelMany.toLowerCase()} by typing. A form control: its value is the id, or empty.
- * With \`remote\`, load others when \`searched\` says what was typed.`,
-      implements: 'FormValueControl<string>',
-      extra: `import type { FormValueControl } from '@angular/forms/signals';`,
-      core: ['booleanAttribute', 'model', 'output'],
-      inputs: `readonly ${many} = input.required<readonly ${entity.typeName}[]>();
-  /** The id of the chosen one. */
-  readonly value = model('');
-  /** Names the field where there is no \`ds-form-field\` around it. */
-  readonly label = input('');
-  readonly remote = input(false, { transform: booleanAttribute });
-  readonly loading = input(false, { transform: booleanAttribute });
-  readonly disabled = input(false, { transform: booleanAttribute });
-  readonly required = input(false, { transform: booleanAttribute });
-  readonly invalid = input(false, { transform: booleanAttribute });
-  readonly touch = output<void>();
-  readonly searched = output<string>();`,
-      code: `protected readonly options = computed(() =>
-    this.${many}().map((${entity.variable}) => ({
-      value: ${entity.variable}.id,
-      label: ${entity.propertyName}Title(${entity.variable}),
-      ${hint ? `hint: ${entity.variable}.${hint.name},` : ''}
-    })),
-  );
-`,
-      uses: [`${entity.propertyName}Title`],
-      template: `<ds-combobox
-  [(value)]="value"
-  [options]="options()"
-  [label]="label()"
-  [emptyLabel]="${quote(`No ${entity.labelMany.toLowerCase()} found`)} | text"
-  [clearLabel]="required() ? '' : ('Clear' | text)"
-  [remote]="remote()"
-  [loading]="loading()"
-  [disabled]="disabled()"
-  [required]="required()"
-  [invalid]="invalid()"
-  (searched)="searched.emit($event)"
-  (touch)="touch.emit()"
-/>`,
-      styles: `:host { display: grid; }`,
     };
   },
 
@@ -708,8 +607,8 @@ dl > div { min-inline-size: 0; overflow-wrap: anywhere; }
   },
 };
 
-function specFile(entity, look) {
-  const { typeName, name, propertyName: item, statuses, plural, title, variable } = entity;
+function specFile(entity, look, planned) {
+  const { typeName, name, propertyName: item, statuses, title, variable } = entity;
   const isListing = name === 'listing';
 
   const main = title.match(/\w+/)[0];
@@ -719,20 +618,21 @@ function specFile(entity, look) {
   const label = (n) => (title.includes('{') ? title.replace(/\{(\w+)\}/g, (_, one) => (one === main ? n : 'Eastmere')) : n);
   const changes = (n, id) => `{ id: 'demo:${id}', ${main}: '${n}'${title.includes('{city}') ? ", city: 'Eastmere'" : ''}${status ? `, status: '${status.value}'` : ''} }`;
   const shown = look.amount && !look.amount.optional ? look.amount : undefined;
-  const views = ['Card', 'Header', 'HoverCard', ...(statuses ? ['Label'] : []), 'Picker', 'Row', 'Skeleton', 'Summary', 'Tile'];
+  const has = (view) => planned.includes(view);
+  const cards = isListing ? LISTING_CARDS.filter(([view]) => has(view)) : [];
+  const views = [...planned].sort();
+  const small = ['row', 'tile'].filter(has);
   const text = look.all.find((one) => !one.optional && one.kind === 'date');
-  return `import { Binding, Type, inputBinding, signal, twoWayBinding } from '@angular/core';
+  return `import { Binding, Type, inputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { ${item}Mother } from '@marketplace/entities/${name}/testing';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
-${views.map((view) => `import { ${typeName}${view} } from './${name}-${view === 'HoverCard' ? 'hover-card' : view.toLowerCase()}/${name}-${view === 'HoverCard' ? 'hover-card' : view.toLowerCase()}';`).join('\n')}
-${isListing ? LISTING_CARDS.map(([view]) => `import { Listing${pascal(view)} } from './listing-${view.replaceAll(' ', '-')}/listing-${view.replaceAll(' ', '-')}';`).join('\n') : ''}
+${views.map((view) => `import { ${typeName}${pascal(view)} } from './${name}-${view.replaceAll(' ', '-')}/${name}-${view.replaceAll(' ', '-')}';`).join('\n')}
 import { provideRouter } from '@angular/router';
 
 describe('the views of ${a(entity.label)}', () => {
-  it('shows a card with a link to it', async () => {
+${has('card') ? `  it('shows a card with a link to it', async () => {
     mount(${typeName}Card, 'somewhere');
 
     const link = await screen.findByRole('link', { name: '${label('Comet')}' });
@@ -741,9 +641,8 @@ describe('the views of ${a(entity.label)}', () => {
     ${statuses ? `expect(screen.getAllByText('${status.label}').length).toBeGreaterThan(0);` : ''}
   });
 
-  it.each<[string, Type<unknown>]>([
-    ['row', ${typeName}Row],
-    ['tile', ${typeName}Tile],
+` : ''}${small.length ? `  it.each<[string, Type<unknown>]>([
+    ${small.map((view) => `['${view}', ${typeName}${pascal(view)}]`).join(',\n')},
   ])('shows ${shown ? 'the amount' : 'its name'} in a %s, also without a link', async (_, view) => {
     mount(view);
 
@@ -752,13 +651,13 @@ describe('the views of ${a(entity.label)}', () => {
     expect(screen.queryByRole('link')).toBeNull();
   });
 
-  it('is the heading of its page', async () => {
+` : ''}${has('header') ? `  it('is the heading of its page', async () => {
     mount(${typeName}Header);
 
     expect(await screen.findByRole('heading', { level: 1, name: '${label('Comet')}' })).toBeTruthy();
   });
 
-${
+` : ''}${
     statuses
       ? `  it('says where it stands', async () => {
     mount(${typeName}Label);
@@ -767,9 +666,17 @@ ${
   });
 
 `
-      : ''
+      : has('label')
+        ? `  it('says what it is in a line of text', async () => {
+    mount(${typeName}Label, ${name === 'price' ? 'undefined' : "'somewhere'"});
+
+    expect(await screen.findByText(${name === 'price' ? "'€120'" : `'${label('Comet')}'`})).toBeTruthy();
+  });
+
+`
+        : ''
   }${
-    usual
+    usual && has('card')
       ? `  it('says nothing about it while everything is as usual', async () => {
     mount(${typeName}Card, 'somewhere', { isUsual: true });
 
@@ -781,43 +688,14 @@ ${
 
 `
       : ''
-  }  it('lists everything known, and leaves out the rest', async () => {
+  }${has('summary') ? `  it('lists everything known, and leaves out the rest', async () => {
     mount(${typeName}Summary);
 
     ${text ? `expect((await screen.findAllByText('${text.label}')).length).toBeGreaterThan(0);\n    expect(screen.getAllByText('Mar 9, 2026').length).toBeGreaterThan(0);` : `expect(await screen.findAllByText('Comet')).toBeTruthy();`}
     expect(screen.queryByText('undefined')).toBeNull();
   });
 
-  it('tells more when somebody reaches it, until they press escape', async () => {
-    mount(${typeName}HoverCard);
-    await expect.poll(() => screen.queryAllByText(/Comet|€/).length).toBeGreaterThan(0);
-    expect(screen.queryByRole('tooltip')).toBeNull();
-
-    await userEvent.tab();
-    expect(await screen.findByRole('tooltip')).toBeTruthy();
-    await userEvent.keyboard('{Escape}');
-
-    await expect.poll(() => screen.queryByRole('tooltip')).toBeNull();
-  });
-
-  it('picks one by typing', async () => {
-    const value = signal('');
-    const ${camel(plural)} = [${item}Mother.build(${changes('Comet', 1)}), ${item}Mother.build(${changes('Zephyr', 2)})];
-    TestBed.createComponent(${typeName}Picker, {
-      bindings: [
-        inputBinding('${camel(plural)}', () => ${camel(plural)}),
-        inputBinding('label', () => 'Which one'),
-        twoWayBinding('value', value),
-      ],
-    });
-
-    await userEvent.type(await screen.findByRole('combobox', { name: 'Which one' }), 'zeph');
-    await userEvent.click(await screen.findByRole('option', { name: /Zephyr/ }));
-
-    await expect.poll(value).toBe('demo:2');
-  });
-
-  it('says once that they are loading', async () => {
+` : ''}${has('skeleton') ? `  it('says once that they are loading', async () => {
     TestBed.createComponent(${typeName}Skeleton, {
       bindings: [inputBinding('count', () => 3), inputBinding('like', () => 'row')],
     });
@@ -826,11 +704,11 @@ ${
 
     expect(screen.getAllByRole('status')).toEqual([text.closest('[role=status]')]);
   });
-${
-  isListing
+` : ''}${
+  cards.length
     ? `
   it.each<[string, Type<unknown>, string]>([
-    ${LISTING_CARDS.map(([view, shows]) => `['${view}', Listing${pascal(view)}, '${shows}']`).join(',\n')}
+    ${cards.map(([view, shows]) => `['${view}', Listing${pascal(view)}, '${shows}']`).join(',\n')}
   ])('has a %s that shows and links to it', async (_, card, shows) => {
     mount(card, 'somewhere');
 

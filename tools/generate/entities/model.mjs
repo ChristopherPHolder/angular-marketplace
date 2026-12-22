@@ -395,7 +395,7 @@ function selectFile(entity) {
       ? '{ ...listing.attributes, ...listing.location, ...listing }'
       : `{ ...${it} }`;
   return `import type { ListRequest, Page } from '@marketplace/core/api/util';
-import { searchWithin } from '@marketplace/core/search/util';
+import { askedFilters, searchWithin } from '@marketplace/core/search/util';
 import type { ${typeName} } from './${name}';
 
 /** ${sort.startsWith('-') ? 'The newest or highest first' : 'From the start'}, unless asked otherwise. */
