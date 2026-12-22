@@ -33,6 +33,27 @@ export class Texts {
     }).format(new Date(date));
   }
 
+  /** Short, for an axis or a range: `23 Nov`. */
+  day(
+    date: Date | string,
+    parts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' },
+  ): string {
+    return new Intl.DateTimeFormat(this.language(), {
+      ...parts,
+      timeZone: 'UTC',
+    }).format(new Date(date));
+  }
+
+  /** From one day to another, without saying anything twice: `23 – 29 Nov 2026`. */
+  days(from: Date | string, to: Date | string): string {
+    return new Intl.DateTimeFormat(this.language(), {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).formatRange(new Date(from), new Date(to));
+  }
+
   number(value: number, options?: Intl.NumberFormatOptions): string {
     return new Intl.NumberFormat(this.language(), options).format(value);
   }
