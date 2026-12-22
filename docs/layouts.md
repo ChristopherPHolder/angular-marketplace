@@ -65,6 +65,20 @@ flowchart TB
 }
 ```
 
+### Before anybody arranges a page
+
+A page that is made of widgets says on its route how it starts, so it is complete without any setting:
+
+```ts
+resolve: {
+  page: pageLayout('company-site/about/about-us', ABOUT_US);
+}
+```
+
+- What a market arranges replaces it completely. Nothing the market took away comes back.
+- A widget that is missing or switched off is skipped, as everywhere.
+- The studio's editor opens with it, so people change what they see and not an empty page.
+
 ## Interactions
 
 The same card can open a page in one market and a side panel in another. The card doesn't know which: it says "opened", and `core/interactions` looks up what that means here.

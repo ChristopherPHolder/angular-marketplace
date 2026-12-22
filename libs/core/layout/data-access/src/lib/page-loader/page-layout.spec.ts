@@ -7,7 +7,11 @@ import {
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
 import { ErrorReporter } from '@marketplace/core/errors/util';
-import { LayoutKind, LayoutRegistry } from '@marketplace/core/layout/util';
+import {
+  LayoutKind,
+  LayoutRegistry,
+  PageStart,
+} from '@marketplace/core/layout/util';
 import {
   WidgetRegistryFake,
   provideWidgetRegistryFake,
@@ -75,7 +79,37 @@ describe(pageLayout, () => {
     expect(downloads).toEqual(['arrangement/swiper']);
   });
 
-  function setUpPage(market: ConfigurationLayer) {
+  it('loads what a page starts with, until the market arranges it', async () => {
+    const { openPage, downloads, widgets } = setUpPage(
+      { frame: 'bottom-tabs' },
+      {
+        template: 'tabs',
+        slots: {
+          main: [{ arrange: 'swiper', widgets: [{ widget: 'a/b/history' }] }],
+        },
+      },
+    );
+
+    await openPage();
+
+    expect(downloads).toContain('details/tabs');
+    expect(widgets.getPreloaded()).toEqual(['a/b/history']);
+  });
+
+  it('leaves out what a page starts with once the market arranged it', async () => {
+    const { openPage, widgets } = setUpPage(LISTING_PAGE, {
+      template: 'tabs',
+      slots: {
+        main: [{ arrange: 'swiper', widgets: [{ widget: 'a/b/history' }] }],
+      },
+    });
+
+    await openPage();
+
+    expect(widgets.getPreloaded()).not.toContain('a/b/history');
+  });
+
+  function setUpPage(market: ConfigurationLayer, startWith?: PageStart) {
     const downloads: string[] = [];
     const reported: string[] = [];
     const define = (kind: LayoutKind, name: string) => ({
@@ -99,7 +133,7 @@ describe(pageLayout, () => {
         provideRouter([
           {
             path: '',
-            resolve: { page: pageLayout('listing-details') },
+            resolve: { page: pageLayout('listing-details', startWith) },
             component: Layout,
           },
         ]),

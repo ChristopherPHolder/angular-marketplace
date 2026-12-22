@@ -22,6 +22,7 @@ import {
   LayoutSlots,
   ListingTypeLoader,
   Only,
+  PageStarts,
   SLOT_NAMES,
   fitSlots,
   onlyOf,
@@ -50,8 +51,9 @@ type FilledSlot = Pick<LayoutSlot, 'only' | 'isSingle'> & {
  * </core-page-layout>
  * ```
  *
- * The route loads what it needs with `pageLayout()`. A page the market didn't
- * arrange shows only what the code brings. It may bring something for several
+ * The route loads what it needs with `pageLayout()`, which can also say how the
+ * page is arranged until the market arranges it. Without either, it shows only
+ * what the code brings. It may bring something for several
  * slots: what a template has no slot for joins `main`, and `use="default"` makes
  * room for whatever the market chose instead.
  *
@@ -71,6 +73,7 @@ type FilledSlot = Pick<LayoutSlot, 'only' | 'isSingle'> & {
 })
 export class PageLayout {
   private readonly market = inject(MarketStore);
+  private readonly starts = inject(PageStarts);
   private readonly layouts = inject(LayoutRegistry);
   private readonly widgets = inject(WidgetRegistry);
   private readonly listingTypes = inject(ListingTypeLoader);
@@ -89,7 +92,7 @@ export class PageLayout {
   private readonly parts = viewChildren<LayoutPart<FilledSlot>>(LayoutPart);
 
   private readonly arranged = computed(
-    () => this.market.configuration().pages[this.page()] ?? NOT_ARRANGED,
+    () => this.starts.arrangementOf(this.page()) ?? NOT_ARRANGED,
   );
 
   protected readonly template = computed(() => {
