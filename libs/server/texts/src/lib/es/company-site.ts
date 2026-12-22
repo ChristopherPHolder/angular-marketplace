@@ -97,8 +97,6 @@ export const companySite: Words = {
   'People you can ask': 'Personas a las que puede preguntar',
   'Product and technology': 'Producto y tecnología',
   'Refunds we pay ourselves': 'Reembolsos que pagamos nosotros',
-  'Reports, dates and the share': 'Informes, fechas y la acción',
-  Responsibility: 'Responsabilidad',
   'Samir sells restored radios and speaks for everybody who sells here. A change of the fees needs this vote.':
     'Samir vende radios restauradas y habla por todos los que venden aquí. Sin este voto no cambian las comisiones.',
   Security: 'Seguridad',
@@ -181,8 +179,6 @@ export const companySite: Words = {
   'What we do': 'Qué hacemos',
   'What we hold ourselves to': 'A qué nos comprometemos',
   'What we keep': 'Lo que nos queda',
-  'What we use, what we save and what we still owe':
-    'Qué gastamos, qué ahorramos y qué nos queda pendiente',
   'What went wrong': 'Lo que salió mal',
   'What worked, what didn’t, and what we learned from it.':
     'Lo que salió bien, lo que no y lo que aprendimos.',

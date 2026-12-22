@@ -35,16 +35,6 @@ export const WAYS_ON_DEFAULTS: WaysOnOptions = {
       path: 'company-site/press',
     },
     {
-      title: 'Responsibility',
-      text: 'What we use, what we save and what we still owe',
-      path: 'company-site/responsibility',
-    },
-    {
-      title: 'Investors',
-      text: 'Reports, dates and the share',
-      path: 'company-site/investors',
-    },
-    {
       title: 'Contact',
       text: 'The shortest way to the right person',
       path: 'company-site/contact',
