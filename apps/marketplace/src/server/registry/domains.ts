@@ -3579,7 +3579,6 @@ export const domains: readonly Domain[] = [
     pages: [
       'pages',
       'layout-editor',
-      'layout-history',
       'choose-a-frame',
       'choose-a-page-template',
     ],
@@ -3681,7 +3680,7 @@ export const domains: readonly Domain[] = [
     manage: 'studio.publishing.manage',
     isAlwaysOn: true,
     uses: ['studio/markets'],
-    pages: ['changes', 'publish'],
+    pages: ['changes', 'publish', 'versions'],
   },
   {
     module: 'studio/sources',

@@ -3204,9 +3204,6 @@
       "@marketplace/studio/layouts/feature-layout-editor": [
         "./libs/studio/layouts/feature-layout-editor/src/index.ts"
       ],
-      "@marketplace/studio/layouts/feature-layout-history": [
-        "./libs/studio/layouts/feature-layout-history/src/index.ts"
-      ],
       "@marketplace/studio/layouts/feature-pages": [
         "./libs/studio/layouts/feature-pages/src/index.ts"
       ],
@@ -3308,6 +3305,9 @@
       ],
       "@marketplace/studio/publishing/feature-shell": [
         "./libs/studio/publishing/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/publishing/feature-versions": [
+        "./libs/studio/publishing/feature-versions/src/index.ts"
       ],
       "@marketplace/studio/publishing/ui": [
         "./libs/studio/publishing/ui/src/index.ts"

@@ -73,7 +73,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`documents`](#documents)                                   | Running the company  |      10 |      24 |       3 |        67 |        212 |
 | [`live`](#live)                                             | For everyone         |      10 |      18 |       5 |        63 |        169 |
 | [`venues`](#venues)                                         | Running the company  |      14 |      32 |       4 |        92 |        285 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      48 |      17 |       149 |        447 |
+| [`studio`](#studio)                                         | Running a market     |      21 |      48 |      17 |       149 |        446 |
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        72 |        164 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        90 |        264 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        40 |        103 |
@@ -85,9 +85,9 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        84 |        252 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
-| **Total**                                                   |                      | **616** | **870** | **534** | **4,004** |  **9,569** |
+| **Total**                                                   |                      | **616** | **870** | **534** | **4,004** |  **9,568** |
 
-These libraries import each other 44,903 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 44,909 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
@@ -1636,7 +1636,7 @@ flowchart LR
   studio_themes --- studio_themes_pages["theme editor<br/>theme gallery"]:::pages
   studio_themes_pages --- studio_themes_widgets["theme preview"]:::widgets
   studio --- studio_layouts["<b>layouts</b>"]
-  studio_layouts --- studio_layouts_pages["pages<br/>layout editor<br/>layout history<br/>choose a frame<br/>choose a page template"]:::pages
+  studio_layouts --- studio_layouts_pages["pages<br/>layout editor<br/>choose a frame<br/>choose a page template"]:::pages
   studio_layouts_pages --- studio_layouts_widgets["layout preview<br/>screen size preview"]:::widgets
   studio --- studio_widget-library["<b>widget-library</b>"]
   studio_widget-library --- studio_widget-library_pages["widgets<br/>widget options"]:::pages
@@ -1665,7 +1665,7 @@ flowchart LR
   studio_search-tuning --- studio_search-tuning_pages["ranking<br/>synonyms"]:::pages
   studio_search-tuning_pages --- studio_search-tuning_widgets["ranking preview"]:::widgets
   studio --- studio_publishing["<b>publishing</b>"]
-  studio_publishing --- studio_publishing_pages["changes<br/>publish"]:::pages
+  studio_publishing --- studio_publishing_pages["changes<br/>publish<br/>versions"]:::pages
   studio_publishing_pages --- studio_publishing_widgets["unpublished changes"]:::widgets
   studio --- studio_sources["<b>sources</b>"]
   studio_sources --- studio_sources_pages["connected sources<br/>connect a source<br/>source choice<br/>field matching"]:::pages

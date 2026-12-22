@@ -6,7 +6,7 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 | Where                   | Components | How it is counted                                                                                |
 | ----------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
-| Pages                   |      6,579 | 870 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
+| Pages                   |      6,578 | 870 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
 | Widget designs          |        645 | 96 of the 534 widgets have several designs to choose from, the others have one                   |
 | Shared parts of domains |      1,297 | 3 per domain                                                                                     |
 | Fields                  |        238 | 34 types, shown in 7 places                                                                      |
@@ -14,7 +14,7 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Entities                |        310 | 3 views each, and more where a page shows them                                                   |
 | Design system           |        252 | 84 components with 2 inner parts each                                                            |
 | Core                    |        110 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**               |  **9,569** |                                                                                                  |
+| **Total**               |  **9,568** |                                                                                                  |
 
 <!-- /map -->
 
