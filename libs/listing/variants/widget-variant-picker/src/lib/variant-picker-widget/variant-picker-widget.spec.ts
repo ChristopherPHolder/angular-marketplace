@@ -93,7 +93,7 @@ describe(VariantPickerWidget, () => {
       .toBeNull();
   });
 
-  it.each(['swatches', 'dropdown', 'images', 'matrix', 'buttons'])(
+  it.each(['buttons', 'swatches', 'images', 'matrix'])(
     'says what matters as “%s”',
     async (design) => {
       mountVariantPicker({ design });
@@ -127,7 +127,7 @@ describe(VariantPickerWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideVariantsFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

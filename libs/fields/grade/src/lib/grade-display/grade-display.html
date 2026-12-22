@@ -1,0 +1,33 @@
+@if (grade(); as own) {
+  @if (isColoured()) {
+    <div
+      role="img"
+      [attr.aria-label]="
+        '{name} {own}, on a scale from {best} to {worst}'
+          | text
+            : {
+                name: (attribute().label | text),
+                own,
+                best: label()[0],
+                worst: label().at(-1)!,
+              }
+      "
+    >
+      @for (grade of label(); track grade) {
+        <field-grade-step
+          [class.own]="grade === own"
+          [style.inline-size.em]="3 + $index * 0.8"
+          [grade]="grade"
+          [scale]="label()"
+        />
+      }
+    </div>
+  } @else {
+    <ds-badge [tone]="tone()">{{ own | text }}</ds-badge>
+    @if (place(); as place) {
+      <span class="place">{{
+        '{place} of {all}, 1 is the best' | text: { place, all: scale().length }
+      }}</span>
+    }
+  }
+}

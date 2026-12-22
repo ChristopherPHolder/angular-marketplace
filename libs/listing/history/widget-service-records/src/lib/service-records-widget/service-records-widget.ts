@@ -1,14 +1,10 @@
 import { Component, computed, inject } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
-import { MarketStore } from '@marketplace/core/configuration/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { HistoryStore } from '@marketplace/listing/history/data-access';
-import { ServiceRecordsCards } from '../service-records-cards/service-records-cards';
-import { ServiceRecordsCompact } from '../service-records-compact/service-records-compact';
-import { ServiceRecordsFull } from '../service-records-full/service-records-full';
 import {
   ServiceRecordsOptions,
   readServiceRecordsOptions,
@@ -24,9 +20,6 @@ import { ServiceRecordsTimeline } from '../service-records-timeline/service-reco
   imports: [
     EmptyState,
     ErrorMessage,
-    ServiceRecordsCards,
-    ServiceRecordsCompact,
-    ServiceRecordsFull,
     ServiceRecordsSkeleton,
     ServiceRecordsTable,
     ServiceRecordsTimeline,
@@ -53,13 +46,9 @@ export class ServiceRecordsWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(HistoryStore);
   protected readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
+  protected readonly design = this.widget.design ?? 'timeline';
   protected readonly options = readServiceRecordsOptions(this.widget.options);
   protected readonly listing = this.store.one(() => this.listingId);
-  private readonly market = inject(MarketStore);
-  protected readonly currency = computed(
-    () => this.market.configuration().currency,
-  );
   protected readonly rows = computed(() =>
     this.listing.hasValue()
       ? rowsIn(this.listing.value()?.attributes[this.options.attribute]).map(

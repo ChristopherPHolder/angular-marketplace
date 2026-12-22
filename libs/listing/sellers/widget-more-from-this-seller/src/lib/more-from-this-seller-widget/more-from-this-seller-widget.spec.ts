@@ -79,16 +79,13 @@ describe(MoreFromThisSellerWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'rows', 'carousel', 'table'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountMoreFromThisSeller({ design });
+  it.each(['rows', 'carousel'])('says what matters as “%s”', async (design) => {
+    mountMoreFromThisSeller({ design });
 
-      expect(
-        (await screen.findAllByText(listingMother.list(1)[0].title)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText(listingMother.list(1)[0].title)).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -115,7 +112,7 @@ describe(MoreFromThisSellerWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:4' }, ...placed }),
         provideSellersFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

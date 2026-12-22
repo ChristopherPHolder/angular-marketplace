@@ -30,40 +30,29 @@ const listing = listingMother.build({
 });
 
 describe(ViewingSlotsWidget, () => {
-  it.each(['full', 'list'])(
-    'goes on with the time somebody takes as “%s”',
-    async (design) => {
-      mountViewingSlots({ design });
+  it('goes on with the time somebody takes', async () => {
+    mountViewingSlots();
+    const time = (await screen.findAllByRole('button', { name: '17:00' }))[0];
 
-      await userEvent.click(
-        (await screen.findAllByRole('button', { name: '17:00' }))[0],
-      );
+    await userEvent.click(time);
 
-      expect(await screen.findByRole('status')).toBeInstanceOf(HTMLElement);
-      await expect
-        .poll(() =>
-          screen
-            .getByRole('link', { name: 'Book this viewing' })
-            .getAttribute('href'),
-        )
-        .toContain('/wheels/listing/viewings/book-a-viewing?');
-    },
-  );
-
-  it('offers the first free time to who is in a hurry', async () => {
-    mountViewingSlots({ design: 'next-free' });
-
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'That suits me' }),
-    );
-
+    expect(await screen.findByRole('status')).toBeInstanceOf(HTMLElement);
+    expect(time.getAttribute('aria-pressed')).toBe('true');
     await expect
       .poll(() =>
         screen
           .getByRole('link', { name: 'Book this viewing' })
           .getAttribute('href'),
       )
-      .toContain('day=2026-03-14');
+      .toContain('/wheels/listing/viewings/book-a-viewing?');
+  });
+
+  it('has a column for each day', async () => {
+    mountViewingSlots();
+
+    const days = await screen.findAllByRole('listitem');
+    expect(days).toHaveLength(4);
+    expect(days[0].querySelectorAll('button')).toHaveLength(3);
   });
 
   it('disappears when there is nothing to show', async () => {
@@ -134,7 +123,7 @@ describe(ViewingSlotsWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideViewingsFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

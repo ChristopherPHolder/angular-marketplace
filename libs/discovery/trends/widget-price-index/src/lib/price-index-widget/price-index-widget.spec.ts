@@ -1,7 +1,7 @@
 import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen } from '@testing-library/dom';
+import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
@@ -11,17 +11,20 @@ import { PriceIndexWidget } from '../price-index-widget/price-index-widget';
 
 describe(PriceIndexWidget, () => {
   it('says which was the highest', async () => {
-    mountPriceIndex({ design: 'figures' });
+    mountPriceIndex();
     const highest = await screen.findByText('Highest');
 
-    expect(highest.parentElement?.textContent).toContain('May');
+    expect(highest.closest('div')?.textContent).toContain('May');
   });
 
-  it('lists every number in the table', async () => {
-    mountPriceIndex({ design: 'table' });
+  it('has every number in its table', async () => {
+    mountPriceIndex();
+    const table = within(
+      await screen.findByRole('table', { name: 'Usual price' }),
+    );
 
     // One more for the head of the table.
-    await expect.poll(() => screen.queryAllByRole('row').length).toBe(7);
+    expect(table.getAllByRole('row')).toHaveLength(7);
   });
 
   it('hands over what was changed in the studio', async () => {

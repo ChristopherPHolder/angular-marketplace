@@ -9,11 +9,11 @@
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/media/ui": "0.0.1",
     "@marketplace/core/media/util": "0.0.1",
-    "@marketplace/core/motion/ui": "0.0.1",
     "@marketplace/core/navigation/ui": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/design-system/turns": "0.0.1",
     "@marketplace/entities/listing/model": "0.0.1",
     "@marketplace/toolkit/money": "0.0.1"
   },

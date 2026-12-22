@@ -1,0 +1,32 @@
+<div class="top">
+  <blocks-block-heading [heading]="options().title" />
+  @if (options().link) {
+    <a dsLink [coreMarketLink]="options().link">{{ 'See all' | text }}</a>
+  }
+</div>
+<ul>
+  @for (one of listings(); track one.id) {
+    <li>
+      @if ($first) {
+        <a class="large" [coreMarketLink]="'listing/details/' + one.id">
+          @if (one.pictures[0]; as picture) {
+            <core-media-image
+              ratio="auto"
+              [picture]="picture"
+              [sizes]="{ phone: '100vw', desktop: '50vw' }"
+            />
+          }
+          <span class="words"
+            ><b>{{ one | listingTitle }}</b>
+            <span>{{ one.price | money }}</span></span
+          >
+        </a>
+      } @else {
+        <entity-listing-minimal-card
+          [listing]="one"
+          [link]="'listing/details/' + one.id"
+        />
+      }
+    </li>
+  }
+</ul>

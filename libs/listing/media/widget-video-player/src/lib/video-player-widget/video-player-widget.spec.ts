@@ -1,7 +1,7 @@
 import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen, within } from '@testing-library/dom';
+import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
@@ -23,26 +23,13 @@ const listing = listingMother.build({
 });
 
 describe(VideoPlayerWidget, () => {
-  it('opens on top of the page where there is little room', async () => {
-    mountVideoPlayer({ design: 'compact' });
+  it('has something to play, with its name below it', async () => {
+    mountVideoPlayer();
 
-    await userEvent.click(
-      await screen.findByRole('button', { name: listing.title }),
-    );
-
-    expect(
-      await screen.findByRole('dialog', { name: listing.title }),
-    ).toBeInstanceOf(HTMLElement);
-  });
-
-  it('says which one is playing in the list', async () => {
-    mountVideoPlayer({ design: 'playlist' });
-    const choices = await within(await screen.findByRole('list')).findAllByRole(
-      'button',
-    );
-
-    expect(choices).toHaveLength(1);
-    expect(choices[0].getAttribute('aria-current')).toBe('true');
+    const figures = await screen.findAllByRole('figure');
+    expect(figures).toHaveLength(1);
+    expect(figures[0].textContent).toContain(listing.title);
+    expect(figures[0].querySelector('video')).toBeInstanceOf(HTMLElement);
   });
 
   it('disappears when there is nothing to show', async () => {
@@ -86,16 +73,13 @@ describe(VideoPlayerWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'large', 'playlist', 'bar'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountVideoPlayer({ design });
+  it('says what matters', async () => {
+    mountVideoPlayer();
 
-      expect(
-        (await screen.findAllByText(listing.title)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect((await screen.findAllByText(listing.title)).length).toBeGreaterThan(
+      0,
+    );
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -122,7 +106,7 @@ describe(VideoPlayerWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideMediaFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

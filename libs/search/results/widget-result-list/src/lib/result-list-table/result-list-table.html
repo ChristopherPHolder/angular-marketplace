@@ -1,0 +1,26 @@
+<ds-table-container [label]="'What we found' | text">
+  <table dsTable>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Listing' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Price' | text }}</th>
+        <th scope="col">{{ 'Priced per' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of listings(); track item.id) {
+        <tr>
+          <th scope="row">
+            <a dsLink [coreMarketLink]="'listing/details/' + item.id">{{
+              item | listingTitle
+            }}</a>
+          </th>
+          <td><entity-listing-label [listing]="item" /></td>
+          <td>{{ item.price | money }}</td>
+          <td>{{ item.per | choice: perOptions }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

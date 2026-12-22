@@ -1,0 +1,76 @@
+@if (who() === 'brand') {
+  <input
+    dsInput
+    autocomplete="off"
+    autocapitalize="words"
+    [attr.list]="attribute().options ? listId : null"
+    [attr.aria-label]="attribute().label | text"
+    [required]="attribute().required ?? false"
+    [value]="draft().name ?? ''"
+    (blur)="tidy()"
+    (valueChange)="change({ name: $event })"
+  />
+  @if (attribute().options; as options) {
+    <datalist [id]="listId">
+      @for (option of options; track option) {
+        <option [value]="option"></option>
+      }
+    </datalist>
+  }
+} @else {
+  <ds-form-field [label]="'Name' | text">
+    <input
+      dsInput
+      autocomplete="off"
+      autocapitalize="words"
+      [required]="attribute().required ?? false"
+      [value]="draft().name ?? ''"
+      (valueChange)="change({ name: $event })"
+    />
+  </ds-form-field>
+  @if (who() === 'person') {
+    <ds-form-field
+      [label]="'What they do' | text"
+      [help]="'Such as author or designer' | text"
+    >
+      <input
+        dsInput
+        autocomplete="off"
+        [value]="draft().role ?? ''"
+        (valueChange)="change({ role: $event })"
+      />
+    </ds-form-field>
+    <ds-form-field [label]="'Address of a picture' | text">
+      <input
+        dsInput
+        type="url"
+        inputmode="url"
+        autocomplete="off"
+        [value]="draft().photo ?? ''"
+        (valueChange)="change({ photo: $event })"
+      />
+    </ds-form-field>
+  } @else {
+    <ds-form-field [label]="'Registration number' | text">
+      <input
+        dsInput
+        autocomplete="off"
+        spellcheck="false"
+        [value]="draft().registration ?? ''"
+        (valueChange)="change({ registration: $event })"
+      />
+    </ds-form-field>
+    <ds-form-field [label]="'Website' | text" [error]="websiteProblem() | text">
+      <input
+        dsInput
+        type="url"
+        inputmode="url"
+        autocomplete="url"
+        autocapitalize="none"
+        placeholder="example.com"
+        [value]="draft().website ?? ''"
+        (valueChange)="change({ website: $event })"
+      />
+    </ds-form-field>
+  }
+}

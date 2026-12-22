@@ -16,17 +16,14 @@ import { MarketHighlightsSettings } from '../market-highlights-settings/market-h
 import { MarketHighlightsWidget } from '../market-highlights-widget/market-highlights-widget';
 
 describe(MarketHighlightsWidget, () => {
-  it.each(['full', 'tile', 'comparison'])(
-    'counts what there is as “%s”',
-    async (design) => {
-      mountMarketHighlights({ design });
-      const label = await screen.findByText('Listings', { exact: false });
+  it('counts what there is', async () => {
+    mountMarketHighlights();
+    const label = await screen.findByText('Listings');
 
-      await expect
-        .poll(() => label.closest('ds-stat, li, div')?.textContent)
-        .toContain('3');
-    },
-  );
+    await expect
+      .poll(() => label.closest('ds-stat')?.textContent)
+      .toContain('3');
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});

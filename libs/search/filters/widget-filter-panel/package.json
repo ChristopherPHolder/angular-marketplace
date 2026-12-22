@@ -1,0 +1,26 @@
+{
+  "name": "@marketplace/search/filters/widget-filter-panel",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/catalog/ui": "0.0.1",
+    "@marketplace/core/catalog/util": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/forms/ui": "0.0.1",
+    "@marketplace/core/forms/util": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/search/data-access": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/badge": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/form-field": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/input": "0.0.1",
+    "@marketplace/design-system/select": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/interactions/applying-filters": "0.0.1",
+    "@marketplace/toolkit/ids": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

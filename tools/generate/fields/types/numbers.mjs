@@ -1,5 +1,6 @@
 import {
   limitFilter,
+  partsInput,
   rangeFilter,
   settings,
   typedInput,
@@ -426,6 +427,201 @@ ${yearInput.members}
   ],
 };
 
+const YEARS = { unit: 'years' };
+const PEOPLE = { unit: 'people' };
+
+const numberRange = {
+  type: 'NumberRange',
+  numeric: true,
+  model: `
+/** Without an end it is for everything from there on, and without a start up to there. */
+export interface NumberRange {
+  readonly from?: number;
+  readonly to?: number;
+}
+
+/** Also takes what is printed on boxes: "3+" and "3-12". */
+export function readNumberRange(value: unknown): NumberRange | undefined {
+  const { from, to } = partsOf(
+    typeof value === 'number'
+      ? { from: value }
+      : typeof value === 'string'
+        ? readBox(value)
+        : value,
+  );
+  const least = finite(from);
+  const most = finite(to);
+  if (least === undefined && most === undefined) return undefined;
+  if ((least ?? -Infinity) > (most ?? Infinity)) return undefined;
+  return {
+    ...(least === undefined ? {} : { from: least }),
+    ...(most === undefined ? {} : { to: most }),
+  };
+}
+
+function readBox(text: string): NumberRange {
+  const [, from, to] =
+    /^\\s*(\\d+(?:\\.\\d+)?)\\s*(?:\\+|[-–]\\s*(\\d+(?:\\.\\d+)?))\\s*$/.exec(text) ?? [];
+  return {
+    from: from ? Number(from) : undefined,
+    to: to ? Number(to) : undefined,
+  };
+}`,
+  pipes: {
+    writtenRange: {
+      doc: '"2–5 people", "from 2 people" or "up to 5 people". When it has to be short "2–5 people" and "2+ people", or "2–5" and "2+" without the unit.',
+      takes:
+        "{ unit = '' }: Pick<AttributeDefinition, 'unit'>, length?: 'short' | 'bare'",
+      code: `
+    const [from, to] = [value.from, value.to].map((number) =>
+      number === undefined ? undefined : this.texts.number(number),
+    );
+    const wide = \`\${from ?? 0}–\${to}\`;
+    if (length) {
+      const range = to === undefined ? \`\${from}+\` : wide;
+      return length === 'bare' ? range : this.withUnit(range, unit);
+    }
+    if (from !== undefined && to !== undefined) return this.withUnit(wide, unit);
+    // Other languages bend this word: "ab 18 Jahren".
+    if (unit === 'years') {
+      return from === undefined
+        ? this.texts.text('up to {to} years', { to: to ?? '' })
+        : this.texts.text('from {from} years', { from });
+    }
+    return from === undefined
+      ? this.texts.text('up to {to}', { to: this.withUnit(to ?? '', unit) })
+      : this.texts.text('from {from}', { from: this.withUnit(from, unit) });
+  }
+
+  private withUnit(text: string, unit: string): string {
+    return unit ? \`\${text}\\u00a0\${this.texts.text(unit)}\` : text;`,
+    },
+  },
+  display: 'value() | writtenRange: attribute()',
+  cardLabel: {
+    doc: 'On a card, the way it is printed on boxes. Screen readers hear a sentence.',
+    template: `
+@if (value(); as range) {
+  <ds-badge role="img" [attr.aria-label]="range | writtenRange: attribute()">{{ range | writtenRange: attribute() : (attribute().unit === 'years' ? 'bare' : 'short') }}</ds-badge>
+}`,
+  },
+  filter: {
+    doc: 'Beside the search results. People know how old or how many they are, not a range: it finds where that fits.',
+    reads: 'range',
+    template: `
+<input dsInput #own type="number" step="any" inputmode="decimal" [attr.aria-label]="attribute().label | text" value="{{ value().max }}" (change)="search(own.value())" />
+{{ attribute().unit | text }}`,
+    styles: `
+:host { display: flex; align-items: center; gap: calc(var(--space) * 2); }
+input { inline-size: 6em; }`,
+    members: `
+  protected search(own: string): void {
+    this.valueChange.emit(own ? { max: Number(own) } : undefined);
+  }`,
+    tests: [
+      [
+        'finds what is suitable for an age',
+        `
+  const changed = edit($Filter, undefined, ${JSON.stringify({ ...YEARS, label: 'Age' })});
+
+  await userEvent.type(await screen.findByLabelText('Age'), '6');
+  await userEvent.tab();
+  expect(changed).toHaveBeenLastCalledWith({ max: 6 });
+
+  await userEvent.clear(screen.getByLabelText('Age'));
+  await userEvent.tab();
+  expect(changed).toHaveBeenLastCalledWith(undefined);`,
+      ],
+    ],
+  },
+  formInput: partsInput({
+    type: 'NumberRange',
+    parts: [
+      {
+        name: 'from',
+        label: 'From',
+        attributes:
+          'type="text" inputmode="decimal" autocomplete="off" [required]="attribute().required ?? false"',
+        helpIs: "attribute().unit ?? ''",
+      },
+      {
+        name: 'to',
+        label: 'Up to',
+        attributes: 'type="text" inputmode="decimal" autocomplete="off"',
+        help: 'Leave it empty when there is no limit',
+        error: "(isReversed() ? 'This is less than the start' : '') | text",
+      },
+    ],
+    read: 'readNumberRange({ from: numberIn(draft.from), to: numberIn(draft.to) })',
+    draftOf: '{ from: value?.from?.toString(), to: value?.to?.toString() }',
+    members: `
+  protected readonly isReversed = computed(() => {
+    const { from, to } = this.draft();
+    return (numberIn(from) ?? -Infinity) > (numberIn(to) ?? Infinity);
+  });`,
+    helpers: `
+function numberIn(text = ''): number | undefined {
+  const plain = text.trim().replace(',', '.');
+  return /^-?\\d+(\\.\\d+)?$/.test(plain) ? Number(plain) : undefined;
+}`,
+    tests: [
+      [
+        'takes a number to start from, and one to end with if there is one',
+        `
+  const changed = edit($FormInput, undefined, ${JSON.stringify(YEARS)});
+
+  await userEvent.type(await screen.findByLabelText('From'), '6');
+  expect(changed).toHaveBeenLastCalledWith({ from: 6 });
+
+  await userEvent.type(screen.getByLabelText('Up to'), '1');
+  await screen.findByText('This is less than the start');
+  expect(changed).toHaveBeenLastCalledWith(undefined);
+
+  await userEvent.type(screen.getByLabelText('Up to'), '2,5');
+  expect(changed).toHaveBeenLastCalledWith({ from: 6, to: 12.5 });`,
+      ],
+    ],
+  }),
+  comparisonCell: 'value() | writtenRange: attribute()',
+  tableCell: "value() | writtenRange: attribute() : 'bare'",
+  settings: settings({
+    filter: 'range',
+    template: `
+<ds-form-field [label]="'Unit' | text" [help]="'Written after the number, such as pages' | text">
+  <input dsInput autocomplete="off" [value]="settings().unit ?? ''" (valueChange)="change({ unit: $event.trim() || undefined })" />
+</ds-form-field>`,
+    tests: [
+      [
+        'lets the market say what is counted',
+        `
+  const changed = edit($Settings);
+
+  await userEvent.type(await screen.findByLabelText('Unit'), 'people');
+
+  expect(changed).toHaveBeenLastCalledWith({ ...attribute, unit: 'people' });`,
+      ],
+    ],
+  }),
+  shows: [
+    [{ from: 3, to: 12 }, '3–12 years', YEARS],
+    [{ from: 18 }, 'from 18 years', YEARS],
+    [{ to: 3 }, 'up to 3 years', YEARS],
+    ['3+', 'from 3 years', YEARS],
+    ['3 - 12', '3–12 years', YEARS],
+    [{ from: 2, to: 5 }, '2–5 people', PEOPLE],
+    [{ from: 1500 }, 'from 1,500 people', PEOPLE],
+    [{ from: -5, to: 20.5 }, '-5–20.5'],
+    [{ to: 5 }, 'up to 5'],
+  ],
+  hides: ['adults', { from: 12, to: 3 }, { from: '3' }, null, {}],
+  short: [
+    ['CardLabel', { from: 18 }, '18+', YEARS],
+    ['CardLabel', { from: 2, to: 5 }, '2–5 people', PEOPLE],
+    ['TableCell', { to: 3 }, '0–3', YEARS],
+    ['ComparisonCell', 6, 'from 6 years', YEARS],
+  ],
+};
+
 const ratingStars = `
 <ds-rating [value]="rating.value" [max]="names().length" [label]="rating.value | stars: names().length" [valueText]="rating.value | stars" />`;
 const ratingNames = `
@@ -595,4 +791,4 @@ ds-icon { color: var(--color-warning); }`,
   ],
 };
 
-export const numbers = { number, rating };
+export const numbers = { number, 'number range': numberRange, rating };

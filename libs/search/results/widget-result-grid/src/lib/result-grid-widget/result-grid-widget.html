@@ -1,0 +1,50 @@
+@if (!search.error() && search.result()) {
+  @if (!search.result()?.items?.length) {
+    <ds-empty-state
+      [heading]="'Nothing fits what you are looking for' | text"
+      [level]="3"
+    />
+  } @else {
+    <p class="found" role="status">
+      {{ '{count} found' | text: { count: search.result()?.total ?? 0 } }}
+    </p>
+    @switch (design) {
+      @case ('large-tiles') {
+        <search-result-grid-large-tiles [listings]="search.shown().items" />
+      }
+      @case ('masonry') {
+        <search-result-grid-masonry [listings]="search.shown().items" />
+      }
+      @default {
+        <search-result-grid-small-tiles [listings]="search.shown().items" />
+      }
+    }
+    <button
+      type="button"
+      class="more"
+      dsButton
+      variant="secondary"
+      interactionLoadingMore
+      #more="interactionLoadingMore"
+      [loading]="search.isLoading()"
+      [hasMore]="search.query().page < search.pages()"
+      (loadMore)="search.showMore()"
+    >
+      {{ 'Show more' | text }}
+    </button>
+    @if (more.choice() === 'pages') {
+      <core-list-pages
+        [count]="search.pages()"
+        [page]="search.query().page"
+        (pageChange)="search.goToPage($event)"
+      />
+    }
+  }
+} @else if (search.error()) {
+  <core-error-message
+    message="We couldn’t search just now"
+    (retry)="search.reload()"
+  />
+} @else {
+  <search-result-grid-skeleton />
+}

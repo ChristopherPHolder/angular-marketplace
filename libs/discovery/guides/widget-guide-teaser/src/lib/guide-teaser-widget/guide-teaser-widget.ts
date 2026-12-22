@@ -1,14 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { Image } from '@marketplace/design-system/image';
 import { GuidesStore } from '@marketplace/discovery/guides/data-access';
-import { GuideTeaserBanner } from '../guide-teaser-banner/guide-teaser-banner';
-import { GuideTeaserCard } from '../guide-teaser-card/guide-teaser-card';
-import { GuideTeaserCompact } from '../guide-teaser-compact/guide-teaser-compact';
-import { GuideTeaserFull } from '../guide-teaser-full/guide-teaser-full';
-import { GuideTeaserOneLine } from '../guide-teaser-one-line/guide-teaser-one-line';
+import { GuideTitlePipe } from '@marketplace/entities/guide/ui';
 import {
   GuideTeaserOptions,
   readGuideTeaserOptions,
@@ -19,14 +18,13 @@ import { GuideTeaserSkeleton } from '../guide-teaser-skeleton/guide-teaser-skele
 @Component({
   selector: 'discovery-guide-teaser-widget',
   imports: [
+    Button,
     EmptyState,
     ErrorMessage,
-    GuideTeaserBanner,
-    GuideTeaserCard,
-    GuideTeaserCompact,
-    GuideTeaserFull,
-    GuideTeaserOneLine,
     GuideTeaserSkeleton,
+    GuideTitlePipe,
+    Image,
+    MarketLink,
     TextPipe,
   ],
   templateUrl: './guide-teaser-widget.html',
@@ -40,6 +38,36 @@ import { GuideTeaserSkeleton } from '../guide-teaser-skeleton/guide-teaser-skele
       font: 600 1.375rem / 1.3 var(--font-heading);
       text-wrap: balance;
     }
+    .wide {
+      display: grid;
+      gap: calc(var(--space) * 6);
+    }
+    @container (width >= 44rem) {
+      .wide {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+      }
+    }
+    .picture {
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+    .over {
+      margin: 0;
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+    h2 {
+      margin: calc(var(--space) * 2) 0;
+      font: 700 clamp(1.5rem, 6cqi, 2.5rem) / 1.15 var(--font-heading);
+      text-wrap: balance;
+    }
+    p {
+      max-inline-size: 55ch;
+    }
+    .small {
+      color: var(--color-text-muted);
+    }
   `,
   host: {
     '[hidden]': `options.whenEmpty === 'hide' && ((guides.hasValue() && !guides.value().items.length))`,
@@ -47,9 +75,7 @@ import { GuideTeaserSkeleton } from '../guide-teaser-skeleton/guide-teaser-skele
 })
 export class GuideTeaserWidget {
   private readonly widget = injectWidget<GuideTeaserOptions>();
-  protected readonly label = this.widget.label;
   private readonly store = inject(GuidesStore);
-  protected readonly design = this.widget.design ?? 'full';
   protected readonly options = readGuideTeaserOptions(this.widget.options);
   protected readonly guides = this.store.list(() => ({
     sort: '-publishedAt',

@@ -13,17 +13,26 @@
       {{ 'Remove' | text }}
     </button>
   </div>
+
+  @if (chosen | modelUse; as use) {
+    <div>{{ use }}</div>
+  }
 } @else {
   <ds-file-picker
     icon="file"
-    accept=".pdf,.doc,.docx,.xlsx,.txt,.csv,.zip"
-    [maxSize]="maxSize"
+    [accept]="accept()"
+    [maxSize]="maxSize()"
     [language]="language()"
     [required]="attribute().required ?? false"
     [removeLabel]="removeLabel"
     (valueChange)="choose($event[0])"
     (rejected)="problem.set($event[0].reason)"
-    >{{ 'Choose a file or drop it here' | text }}</ds-file-picker
+    >{{
+      (isModels()
+        ? 'Choose a 3D model or drop it here'
+        : 'Choose a file or drop it here'
+      ) | text
+    }}</ds-file-picker
   >
 }
 @if (problem(); as reason) {
@@ -32,7 +41,7 @@
       (reason === 'size'
         ? 'This file is larger than {size}'
         : 'This kind of file does not work here'
-      ) | text: { size: (maxSize | fileSize) }
+      ) | text: { size: (maxSize() | fileSize) }
     }}
   </p>
 }

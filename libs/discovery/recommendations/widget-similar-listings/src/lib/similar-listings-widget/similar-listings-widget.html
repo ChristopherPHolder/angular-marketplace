@@ -16,41 +16,16 @@
       }
       @switch (design) {
         @case ('grid') {
-          @defer (on immediate; hydrate on viewport) {
-            <discovery-similar-listings-grid
-              [options]="options"
-              [listings]="others()"
-            />
-          } @placeholder {
-            <discovery-similar-listings-skeleton />
-          }
-        }
-        @case ('list') {
-          @defer (on immediate; hydrate on viewport) {
-            <discovery-similar-listings-list
-              [options]="options"
-              [listings]="others()"
-            />
-          } @placeholder {
-            <discovery-similar-listings-skeleton />
-          }
-        }
-        @case ('comparison') {
-          @defer (on immediate; hydrate on viewport) {
-            <discovery-similar-listings-comparison [listings]="others()" />
-          } @placeholder {
-            <discovery-similar-listings-skeleton />
-          }
+          <discovery-similar-listings-grid
+            [options]="options"
+            [listings]="others()"
+          />
         }
         @default {
-          @defer (on immediate; hydrate on viewport) {
-            <discovery-similar-listings-carousel
-              [options]="options"
-              [listings]="others()"
-            />
-          } @placeholder {
-            <discovery-similar-listings-skeleton />
-          }
+          <discovery-similar-listings-carousel
+            [options]="options"
+            [listings]="others()"
+          />
         }
       }
     }

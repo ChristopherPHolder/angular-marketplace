@@ -30,18 +30,21 @@ const listing = listingMother.build({
 });
 
 describe(SpecificationsWidget, () => {
-  it('shows the rest once somebody asks for it', async () => {
-    mountSpecifications({ design: 'highlights' });
-    const more = await screen.findByRole('button', {
-      name: 'Show all details',
-    });
-    expect(screen.queryByRole('heading', { name: 'Energy' })).toBeNull();
+  it('opens one group after the other', async () => {
+    mountSpecifications({ design: 'accordion' });
+    const energy = await screen.findByText('Energy');
+    expect(energy.closest('details')?.open).toBe(false);
 
-    await userEvent.click(more);
+    await userEvent.click(energy);
 
-    expect(
-      await screen.findByRole('heading', { name: 'Energy' }),
-    ).toBeInstanceOf(HTMLElement);
+    await expect.poll(() => energy.closest('details')?.open).toBe(true);
+  });
+
+  it('has a line for everything the seller filled in', async () => {
+    mountSpecifications({ design: 'table' });
+
+    await screen.findByText('Floor area');
+    expect(screen.getByText('Heating')).toBeInstanceOf(HTMLElement);
   });
 
   it('disappears when there is nothing to show', async () => {
@@ -89,7 +92,7 @@ describe(SpecificationsWidget, () => {
       .toBeNull();
   });
 
-  it.each(['table', 'grouped', 'tabs', 'accordion', 'highlights'])(
+  it.each(['table', 'accordion'])(
     'says what matters as “%s”',
     async (design) => {
       mountSpecifications({ design });
@@ -125,7 +128,7 @@ describe(SpecificationsWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideDetailsFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
         provideFieldRegistryFake(),
       ],
     });

@@ -7,10 +7,7 @@ import {
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { of } from 'rxjs';
-import {
-  ActionsFake,
-  provideActionsFake,
-} from '@marketplace/core/actions/testing';
+import { provideActionsFake } from '@marketplace/core/actions/testing';
 import { listingTitle } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
@@ -56,39 +53,14 @@ describe(ListingPreviewPage, () => {
     expect(screen.queryByText('Type')).toBeNull();
   });
 
-  it('offers only what this market can do', async () => {
-    openPage({
-      unavailable: [
-        'saved.toggle',
-        'compare.add',
-        'offer.start',
-        'report.start',
-      ],
-    });
-
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Add to bag' }),
-    );
-    await userEvent.click(screen.getByRole('button', { name: 'More' }));
-
-    expect(TestBed.inject(ActionsFake).ran()).toEqual([
-      { name: 'bag.add', params: { listingId: ONE.id } },
-    ]);
-    expect(
-      screen.queryByRole('menuitem', { name: 'Save it for later' }),
-    ).toBeNull();
-  });
-
   const ONE = listingMother.build({ id: 'demo:4' });
 
   function openPage({
     id = ONE.id,
     refusal,
-    unavailable = [],
   }: {
     readonly id?: string;
     readonly refusal?: number;
-    readonly unavailable?: readonly string[];
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
@@ -101,7 +73,6 @@ describe(ListingPreviewPage, () => {
         },
       ],
     });
-    TestBed.inject(ActionsFake).setUnavailable(...unavailable);
     const fake = TestBed.inject(ListingRepositoryFake);
     fake.refuse(refusal);
     TestBed.createComponent(ListingPreviewPage);

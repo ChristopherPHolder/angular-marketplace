@@ -1,34 +1,19 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { CheckAnswer, QuickCheck } from '@marketplace/core/forms/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LocationStore } from '@marketplace/listing/location/data-access';
-import { DistanceAnswer } from '../distance-answer';
-import { DistanceCompact } from '../distance-compact/distance-compact';
-import { DistanceExamples } from '../distance-examples/distance-examples';
-import { DistanceFull } from '../distance-full/distance-full';
 import { DistanceKnown } from '../distance-known';
-import { DistanceOneLine } from '../distance-one-line/distance-one-line';
 import { DistanceOptions, readDistanceOptions } from '../distance-options';
-import { DistancePanel } from '../distance-panel/distance-panel';
 import { DistanceSkeleton } from '../distance-skeleton/distance-skeleton';
 
 /** Whether it can be brought or picked up where somebody lives. */
 @Component({
   selector: 'listing-distance-widget',
-  imports: [
-    DistanceCompact,
-    DistanceExamples,
-    DistanceFull,
-    DistanceOneLine,
-    DistancePanel,
-    DistanceSkeleton,
-    EmptyState,
-    ErrorMessage,
-    TextPipe,
-  ],
+  imports: [DistanceSkeleton, EmptyState, ErrorMessage, QuickCheck, TextPipe],
   templateUrl: './distance-widget.html',
   styles: `
     :host {
@@ -40,6 +25,10 @@ import { DistanceSkeleton } from '../distance-skeleton/distance-skeleton';
       font: 600 1.375rem / 1.3 var(--font-heading);
       text-wrap: balance;
     }
+    .view {
+      display: block;
+      max-inline-size: 40rem;
+    }
   `,
   host: {
     '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !known().length))`,
@@ -50,7 +39,6 @@ export class DistanceWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(LocationStore);
   protected readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
   protected readonly options = readDistanceOptions(this.widget.options);
   protected readonly listing = this.store.listing(() => this.listingId);
   protected readonly known = computed(() =>
@@ -60,7 +48,7 @@ export class DistanceWidget {
         )
       : [],
   );
-  protected readonly answer = signal<DistanceAnswer | undefined>(undefined);
+  protected readonly answer = signal<CheckAnswer | undefined>(undefined);
 
   /** Fits when something we know has every word of it. */
   protected check(asked: string): void {
@@ -78,4 +66,7 @@ export class DistanceWidget {
       note: known?.note ?? '',
     });
   }
+  protected readonly examples = computed(() =>
+    this.options.examples.map((one) => one.text),
+  );
 }

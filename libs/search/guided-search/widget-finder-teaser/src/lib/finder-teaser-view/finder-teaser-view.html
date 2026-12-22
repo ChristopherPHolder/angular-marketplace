@@ -1,0 +1,34 @@
+@if (options().questions[index()]; as question) {
+  <ds-progress
+    [label]="options().title | text"
+    [value]="index()"
+    [max]="options().questions.length"
+  />
+  <h3 [id]="id">{{ question.text | text }}</h3>
+  <div class="answers" role="group" [attr.aria-labelledby]="id">
+    @for (one of question.answers; track one) {
+      <button type="button" dsButton variant="secondary" (click)="answer(one)">
+        {{ one | text }}
+      </button>
+    }
+  </div>
+}
+@if (advice(); as found) {
+  <div class="advice" role="status">
+    <span>{{ 'We would take' | text }}</span>
+    <strong>{{ found.title | text }}</strong>
+    <p>{{ found.text | text }}</p>
+    <a dsButton [coreMarketLink]="'search/guided-search/help-me-choose'">{{
+      'Answer a few more' | text
+    }}</a>
+    <button
+      type="button"
+      dsButton
+      variant="ghost"
+      size="small"
+      (click)="answered.emit([])"
+    >
+      {{ 'Start again' | text }}
+    </button>
+  </div>
+}

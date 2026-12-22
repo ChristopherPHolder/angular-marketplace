@@ -60,7 +60,7 @@ describe(ReviewListWidget, () => {
       .toBeNull();
   });
 
-  it.each(['cards', 'compact', 'with-photos'])(
+  it.each(['cards', 'with-photos'])(
     'says what matters as “%s”',
     async (design) => {
       mountReviewList({ design });
@@ -101,7 +101,7 @@ describe(ReviewListWidget, () => {
       providers: [
         provideWidget(placed),
         provideReviewsFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ReviewRepositoryFake);

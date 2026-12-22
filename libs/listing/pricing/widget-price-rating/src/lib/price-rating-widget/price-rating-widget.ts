@@ -5,10 +5,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { PricingStore } from '@marketplace/listing/pricing/data-access';
-import { PriceRatingBadge } from '../price-rating-badge/price-rating-badge';
-import { PriceRatingCompact } from '../price-rating-compact/price-rating-compact';
 import { PriceRatingDial } from '../price-rating-dial/price-rating-dial';
-import { PriceRatingFull } from '../price-rating-full/price-rating-full';
 import {
   PriceRatingOptions,
   readPriceRatingOptions,
@@ -29,10 +26,7 @@ const TONES = ['success', 'warning', 'danger'] as const;
   imports: [
     EmptyState,
     ErrorMessage,
-    PriceRatingBadge,
-    PriceRatingCompact,
     PriceRatingDial,
-    PriceRatingFull,
     PriceRatingSkeleton,
     PriceRatingSteps,
     TextPipe,
@@ -58,7 +52,7 @@ export class PriceRatingWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(PricingStore);
   protected readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
+  protected readonly design = this.widget.design ?? 'steps';
   protected readonly options = readPriceRatingOptions(this.widget.options);
   protected readonly listing = this.store.one(() => this.listingId);
   protected readonly value = computed(() => {

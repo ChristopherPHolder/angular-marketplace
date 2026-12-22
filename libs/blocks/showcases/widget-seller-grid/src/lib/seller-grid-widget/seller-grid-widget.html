@@ -1,0 +1,29 @@
+@if (sellers.hasValue()) {
+  @if (!sellers.value().items.length) {
+    <ds-empty-state [heading]="'There are no sellers yet' | text" [level]="3" />
+  } @else {
+    <div class="top">
+      <blocks-block-heading [heading]="options.title" />
+      @if (options.link) {
+        <a dsLink [coreMarketLink]="options.link">{{ 'See all' | text }}</a>
+      }
+    </div>
+    <ul class="items">
+      @for (one of sellers.value().items; track one.id) {
+        <li>
+          <entity-seller-card
+            [seller]="one"
+            [link]="'listing/sellers/' + one.id"
+          />
+        </li>
+      }
+    </ul>
+  }
+} @else if (sellers.error()) {
+  <core-error-message
+    message="We couldn’t load the sellers"
+    (retry)="sellers.reload()"
+  />
+} @else {
+  <blocks-seller-grid-skeleton />
+}

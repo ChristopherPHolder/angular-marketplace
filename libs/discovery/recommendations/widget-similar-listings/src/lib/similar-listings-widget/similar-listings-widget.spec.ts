@@ -88,16 +88,13 @@ describe(SimilarListingsWidget, () => {
       .toBeNull();
   });
 
-  it.each(['carousel', 'grid', 'list', 'comparison'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountSimilarListings({ design });
+  it.each(['carousel', 'grid'])('says what matters as “%s”', async (design) => {
+    mountSimilarListings({ design });
 
-      expect(
-        (await screen.findAllByText(listingMother.list(1)[0].title)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText(listingMother.list(1)[0].title)).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});

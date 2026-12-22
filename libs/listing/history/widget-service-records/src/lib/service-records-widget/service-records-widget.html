@@ -11,54 +11,11 @@
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-service-records-compact [rows]="rows()" />
-        } @placeholder {
-          <listing-service-records-skeleton />
-        }
-      }
       @case ('timeline') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-service-records-timeline
-            [options]="options"
-            [rows]="rows()"
-            [currency]="currency()"
-          />
-        } @placeholder {
-          <listing-service-records-skeleton />
-        }
-      }
-      @case ('table') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-service-records-table
-            [options]="options"
-            [rows]="rows()"
-            [currency]="currency()"
-          />
-        } @placeholder {
-          <listing-service-records-skeleton />
-        }
-      }
-      @case ('cards') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-service-records-cards
-            [rows]="rows()"
-            [currency]="currency()"
-          />
-        } @placeholder {
-          <listing-service-records-skeleton />
-        }
+        <listing-service-records-timeline [options]="options" [rows]="rows()" />
       }
       @default {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-service-records-full
-            [rows]="rows()"
-            [currency]="currency()"
-          />
-        } @placeholder {
-          <listing-service-records-skeleton />
-        }
+        <listing-service-records-table [options]="options" [rows]="rows()" />
       }
     }
   }

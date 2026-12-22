@@ -7,73 +7,18 @@
       [level]="3"
     />
   } @else {
-    @if (design !== 'one-line') {
-      @if (!label) {
-        <h2>{{ options.title | text }}</h2>
-      }
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
     }
-    @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-distance-compact
-            [options]="options"
-            [listing]="listing.value()"
-            [answer]="answer()"
-            (asked)="check($event)"
-          />
-        } @placeholder {
-          <listing-distance-skeleton />
-        }
-      }
-      @case ('panel') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-distance-panel
-            [options]="options"
-            [listing]="listing.value()"
-            [answer]="answer()"
-            (asked)="check($event)"
-          />
-        } @placeholder {
-          <listing-distance-skeleton />
-        }
-      }
-      @case ('one-line') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-distance-one-line
-            [options]="options"
-            [listing]="listing.value()"
-            [answer]="answer()"
-            (asked)="check($event)"
-          />
-        } @placeholder {
-          <listing-distance-skeleton />
-        }
-      }
-      @case ('examples') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-distance-examples
-            [options]="options"
-            [listing]="listing.value()"
-            [answer]="answer()"
-            (asked)="check($event)"
-          />
-        } @placeholder {
-          <listing-distance-skeleton />
-        }
-      }
-      @default {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-distance-full
-            [options]="options"
-            [listing]="listing.value()"
-            [answer]="answer()"
-            (asked)="check($event)"
-          />
-        } @placeholder {
-          <listing-distance-skeleton />
-        }
-      }
-    }
+    <div class="view">
+      <core-quick-check
+        [question]="options.question | text"
+        [submitLabel]="'Check' | text"
+        [examples]="examples()"
+        [answer]="answer()"
+        (asked)="check($event)"
+      />
+    </div>
   }
 } @else if (listing.error()) {
   <core-error-message

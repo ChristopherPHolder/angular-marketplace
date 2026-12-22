@@ -1,4 +1,3 @@
-import { Size } from '@marketplace/toolkit/geometry';
 import { readVariant } from './variant-picker-variant';
 
 describe(readVariant, () => {

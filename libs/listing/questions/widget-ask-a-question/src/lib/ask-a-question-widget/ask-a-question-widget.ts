@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Attempt } from '@marketplace/core/errors/util';
-import { FormSuccess } from '@marketplace/core/forms/ui';
+import { FormSuccess, SchemaForm } from '@marketplace/core/forms/ui';
 import { FormValues } from '@marketplace/core/forms/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Session } from '@marketplace/core/session/util';
@@ -8,32 +8,16 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { Alert } from '@marketplace/design-system/alert';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { QuestionsStore } from '@marketplace/listing/questions/data-access';
-import { AskAQuestionCompact } from '../ask-a-question-compact/ask-a-question-compact';
-import { AskAQuestionFull } from '../ask-a-question-full/ask-a-question-full';
-import { AskAQuestionOneLine } from '../ask-a-question-one-line/ask-a-question-one-line';
 import {
   AskAQuestionOptions,
   readAskAQuestionOptions,
 } from '../ask-a-question-options';
-import { AskAQuestionPanel } from '../ask-a-question-panel/ask-a-question-panel';
-import { AskAQuestionSkeleton } from '../ask-a-question-skeleton/ask-a-question-skeleton';
-import { AskAQuestionSteps } from '../ask-a-question-steps/ask-a-question-steps';
+import { ASK_AQUESTION_QUESTIONS } from '../ask-a-question-questions';
 
 /** A question to the seller, which others can read with its answer. */
 @Component({
   selector: 'listing-ask-a-question-widget',
-  imports: [
-    Alert,
-    AskAQuestionCompact,
-    AskAQuestionFull,
-    AskAQuestionOneLine,
-    AskAQuestionPanel,
-    AskAQuestionSkeleton,
-    AskAQuestionSteps,
-    EmptyState,
-    FormSuccess,
-    TextPipe,
-  ],
+  imports: [Alert, EmptyState, FormSuccess, SchemaForm, TextPipe],
   templateUrl: './ask-a-question-widget.html',
   styles: `
     :host {
@@ -45,6 +29,19 @@ import { AskAQuestionSteps } from '../ask-a-question-steps/ask-a-question-steps'
       font: 600 1.375rem / 1.3 var(--font-heading);
       text-wrap: balance;
     }
+    .view {
+      display: grid;
+      gap: calc(var(--space) * 5);
+    }
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+    @container (width >= 44rem) {
+      .view {
+        grid-template-columns: 2fr 3fr;
+      }
+    }
   `,
   host: { '[hidden]': `options.whenEmpty === 'hide' && (!listingId)` },
 })
@@ -54,7 +51,6 @@ export class AskAQuestionWidget {
   private readonly store = inject(QuestionsStore);
   private readonly session = inject(Session);
   protected readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
   protected readonly options = readAskAQuestionOptions(this.widget.options);
   protected readonly sending = new Attempt();
   protected readonly isSent = signal(false);
@@ -70,4 +66,5 @@ export class AskAQuestionWidget {
       ),
     );
   }
+  protected readonly questions = ASK_AQUESTION_QUESTIONS;
 }

@@ -9,14 +9,9 @@
     "@marketplace/core/forms/util": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
-    "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
-    "@marketplace/design-system/icon": "0.0.1",
-    "@marketplace/design-system/input": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
-    "@marketplace/entities/listing/model": "0.0.1",
-    "@marketplace/listing/location/data-access": "0.0.1",
-    "@marketplace/toolkit/ids": "0.0.1"
+    "@marketplace/listing/location/data-access": "0.0.1"
   },
   "sideEffects": false,
   "private": true

@@ -12,6 +12,13 @@
 
 <ds-switch
   labelFirst
+  [checked]="isOpen()"
+  (checkedChange)="setOwn({ own: $event || undefined })"
+>
+  {{ 'People can add words of their own' | text }}
+</ds-switch>
+<ds-switch
+  labelFirst
   [checked]="settings().required ?? false"
   (checkedChange)="change({ required: $event })"
 >

@@ -4,16 +4,12 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { ViewingsStore } from '@marketplace/listing/viewings/data-access';
-import { ViewingReminderCard } from '../viewing-reminder-card/viewing-reminder-card';
-import { ViewingReminderCompact } from '../viewing-reminder-compact/viewing-reminder-compact';
-import { ViewingReminderFull } from '../viewing-reminder-full/viewing-reminder-full';
-import { ViewingReminderOneLine } from '../viewing-reminder-one-line/viewing-reminder-one-line';
 import {
   ViewingReminderOptions,
   readViewingReminderOptions,
 } from '../viewing-reminder-options';
 import { ViewingReminderSkeleton } from '../viewing-reminder-skeleton/viewing-reminder-skeleton';
-import { ViewingReminderWay } from '../viewing-reminder-way/viewing-reminder-way';
+import { ViewingReminderView } from '../viewing-reminder-view/viewing-reminder-view';
 
 /** Somebody’s next viewing: when, where and what to bring. */
 @Component({
@@ -22,14 +18,29 @@ import { ViewingReminderWay } from '../viewing-reminder-way/viewing-reminder-way
     EmptyState,
     ErrorMessage,
     TextPipe,
-    ViewingReminderCard,
-    ViewingReminderCompact,
-    ViewingReminderFull,
-    ViewingReminderOneLine,
     ViewingReminderSkeleton,
-    ViewingReminderWay,
+    ViewingReminderView,
   ],
-  templateUrl: './viewing-reminder-widget.html',
+  template: `@if (bookings.hasValue()) {
+      @if (!bookings.value().items.length) {
+        <ds-empty-state
+          [heading]="'You have no viewings coming up' | text"
+          [level]="3"
+        />
+      } @else {
+        @if (!label) {
+          <h2>{{ options.title | text }}</h2>
+        }
+        <listing-viewing-reminder-view [one]="bookings.value().items[0]" />
+      }
+    } @else if (bookings.error()) {
+      <core-error-message
+        message="We couldn’t load the bookings"
+        (retry)="bookings.reload()"
+      />
+    } @else {
+      <listing-viewing-reminder-skeleton />
+    }`,
   styles: `
     :host {
       display: block;
@@ -49,7 +60,6 @@ export class ViewingReminderWidget {
   private readonly widget = injectWidget<ViewingReminderOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(ViewingsStore);
-  protected readonly design = this.widget.design ?? 'full';
   protected readonly options = readViewingReminderOptions(this.widget.options);
   protected readonly bookings = this.store.list(() => ({
     sort: 'startsAt',

@@ -5,15 +5,12 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { SellersStore } from '@marketplace/listing/sellers/data-access';
 import { MoreFromThisSellerCarousel } from '../more-from-this-seller-carousel/more-from-this-seller-carousel';
-import { MoreFromThisSellerCompact } from '../more-from-this-seller-compact/more-from-this-seller-compact';
-import { MoreFromThisSellerFull } from '../more-from-this-seller-full/more-from-this-seller-full';
 import {
   MoreFromThisSellerOptions,
   readMoreFromThisSellerOptions,
 } from '../more-from-this-seller-options';
 import { MoreFromThisSellerRows } from '../more-from-this-seller-rows/more-from-this-seller-rows';
 import { MoreFromThisSellerSkeleton } from '../more-from-this-seller-skeleton/more-from-this-seller-skeleton';
-import { MoreFromThisSellerTable } from '../more-from-this-seller-table/more-from-this-seller-table';
 
 /** What else whoever sells this has to offer. */
 @Component({
@@ -22,11 +19,8 @@ import { MoreFromThisSellerTable } from '../more-from-this-seller-table/more-fro
     EmptyState,
     ErrorMessage,
     MoreFromThisSellerCarousel,
-    MoreFromThisSellerCompact,
-    MoreFromThisSellerFull,
     MoreFromThisSellerRows,
     MoreFromThisSellerSkeleton,
-    MoreFromThisSellerTable,
     TextPipe,
   ],
   templateUrl: './more-from-this-seller-widget.html',
@@ -61,7 +55,7 @@ export class MoreFromThisSellerWidget {
   );
   protected readonly subject =
     this.widget.context['sellerId'] ?? this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
+  protected readonly design = this.widget.design ?? 'rows';
   protected readonly options = readMoreFromThisSellerOptions(
     this.widget.options,
   );

@@ -27,9 +27,9 @@ const listing = listingMother.build({
 describe(PriceRatingWidget, () => {
   it('marks where this one stands', async () => {
     mountPriceRating();
-    const here = await screen.findByText('Good price', { selector: 'li' });
 
-    expect(here.getAttribute('aria-current')).toBe('true');
+    const here = await screen.findByRole('listitem', { current: true });
+    expect(here.textContent.trim()).toBe('Good price');
   });
 
   it('disappears when there is nothing to show', async () => {
@@ -75,16 +75,13 @@ describe(PriceRatingWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'steps', 'dial', 'badge'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountPriceRating({ design });
+  it.each(['steps', 'dial'])('says what matters as “%s”', async (design) => {
+    mountPriceRating({ design });
 
-      expect((await screen.findAllByText(/Good price/)).length).toBeGreaterThan(
-        0,
-      );
-    },
-  );
+    expect((await screen.findAllByText(/Good price/)).length).toBeGreaterThan(
+      0,
+    );
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -111,7 +108,7 @@ describe(PriceRatingWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         providePricingFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
       ],
     });

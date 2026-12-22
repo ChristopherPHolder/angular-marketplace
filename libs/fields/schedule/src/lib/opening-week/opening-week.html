@@ -1,0 +1,30 @@
+<table dsTable compact>
+  <caption class="visually-hidden">
+    {{
+      label() | text
+    }}
+  </caption>
+  <tbody>
+    @for (day of week(); track day.weekday) {
+      <tr [attr.aria-current]="day.weekday === today() ? 'date' : null">
+        <th scope="row">{{ day.weekday | weekday }}</th>
+        <td>
+          @for (time of day.entries; track $index) {
+            <div>
+              @if (time.starts === time.ends) {
+                {{ 'Open all day' | text }}
+              } @else {
+                {{ time.starts | clock }}
+                @if (time.ends; as ends) {
+                  – {{ ends | clock }}
+                }
+              }
+            </div>
+          } @empty {
+            <span class="closed">{{ 'Closed' | text }}</span>
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

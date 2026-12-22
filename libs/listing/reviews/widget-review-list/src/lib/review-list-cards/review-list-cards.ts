@@ -13,27 +13,7 @@ import { ReviewListOptions } from '../review-list-options';
       <li><entity-review-card [review]="item" /></li>
     }
   </ul>`,
-  styles: `
-    :host {
-      display: block;
-    }
-    .items {
-      display: grid;
-      gap: calc(var(--space) * 4);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .items {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    }
-    li {
-      padding: calc(var(--space) * 4);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius);
-      background: var(--color-surface);
-    }
-  `,
+  styleUrl: './review-list-cards.scss',
 })
 export class ReviewListCards {
   readonly options = input.required<ReviewListOptions>();

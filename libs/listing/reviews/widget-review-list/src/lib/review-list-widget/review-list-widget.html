@@ -9,12 +9,6 @@
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
-      @case ('compact') {
-        <listing-review-list-compact
-          [options]="options"
-          [reviews]="reviews.value().items"
-        />
-      }
       @case ('with-photos') {
         <listing-review-list-with-photos [reviews]="reviews.value().items" />
       }

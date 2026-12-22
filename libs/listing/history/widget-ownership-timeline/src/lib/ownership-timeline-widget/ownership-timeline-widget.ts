@@ -5,9 +5,6 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { HistoryStore } from '@marketplace/listing/history/data-access';
-import { OwnershipTimelineCards } from '../ownership-timeline-cards/ownership-timeline-cards';
-import { OwnershipTimelineCompact } from '../ownership-timeline-compact/ownership-timeline-compact';
-import { OwnershipTimelineFull } from '../ownership-timeline-full/ownership-timeline-full';
 import {
   OwnershipTimelineOptions,
   readOwnershipTimelineOptions,
@@ -23,9 +20,6 @@ import { OwnershipTimelineTimeline } from '../ownership-timeline-timeline/owners
   imports: [
     EmptyState,
     ErrorMessage,
-    OwnershipTimelineCards,
-    OwnershipTimelineCompact,
-    OwnershipTimelineFull,
     OwnershipTimelineSkeleton,
     OwnershipTimelineTable,
     OwnershipTimelineTimeline,
@@ -52,7 +46,7 @@ export class OwnershipTimelineWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(HistoryStore);
   protected readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
+  protected readonly design = this.widget.design ?? 'timeline';
   protected readonly options = readOwnershipTimelineOptions(
     this.widget.options,
   );

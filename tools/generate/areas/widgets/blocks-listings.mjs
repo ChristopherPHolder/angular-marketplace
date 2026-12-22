@@ -102,7 +102,7 @@ ${swiper({
     coverflow: {
       doc: 'Covers in a half circle: one faces you, the others turn away.',
       template: `<div class="head">${heading(' centred')}</div>
-<div class="stage" coreTurns #turns="turns" [count]="listings().length" coreSwipeArea role="region" [attr.aria-label]="options().title | text" (swipeLeft)="turns.next()" (swipeRight)="turns.previous()">
+<div class="stage" dsTurns #turns="turns" [count]="listings().length" coreSwipeArea role="region" [attr.aria-label]="options().title | text" (swipeLeft)="turns.next()" (swipeRight)="turns.previous()">
   <ul>
     @for (one of listings(); track one.id) {
       @let far = away($index, turns.at());

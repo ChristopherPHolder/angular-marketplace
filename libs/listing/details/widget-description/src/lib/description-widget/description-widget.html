@@ -10,25 +10,10 @@
     @if (!label) {
       <h2>{{ options.title | text }}</h2>
     }
-    @switch (design) {
-      @case ('expandable') {
-        <listing-description-expandable
-          [options]="options"
-          [description]="listing.value().description ?? ''"
-        />
-      }
-      @case ('tabs') {
-        <listing-description-tabs
-          [options]="options"
-          [description]="listing.value().description ?? ''"
-        />
-      }
-      @default {
-        <listing-description-plain
-          [description]="listing.value().description ?? ''"
-        />
-      }
-    }
+    <listing-description-view
+      [options]="options"
+      [description]="listing.value().description ?? ''"
+    />
   }
 } @else if (listing.error()) {
   <core-error-message

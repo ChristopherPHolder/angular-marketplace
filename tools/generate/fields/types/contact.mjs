@@ -328,85 +328,84 @@ legend { padding: 0; font-weight: 600; }`,
   ],
 };
 
-const place = {
-  type: 'Place',
-  model: `
-/** A town, a region or a neighborhood: somewhere to go, not where to ring. */
-export interface Place {
-  readonly name: string;
-  readonly region?: string;
-  /** Two letters, such as \`AT\`. */
-  readonly country?: string;
-}
-
-/** A name alone is enough. */
-export function readPlace(value: unknown): Place | undefined {
-  const parts = partsOf(typeof value === 'string' ? { name: value } : value);
-  const { name, region, country } = parts;
-  const known = textIn(name);
-  if (!known) return undefined;
-  const around = textIn(region);
-  const code = readCountryCode(country);
-  return {
-    name: known,
-    ...(around ? { region: around } : {}),
-    ...(code ? { country: code } : {}),
-  };
-}
-${countryList}`,
-  pipes: {
-    place: {
-      doc: 'Such as "Graz, Styria, Austria". Only the name when it is told to be short.',
-      takes: "length?: 'short'",
-      code: `
-    if (length) return value.name;
-    const country =
-      value.country && nameOfCountry(value.country, this.texts.language());
-    return [value.name, value.region, country].filter(Boolean).join(', ');`,
-    },
-  },
-  display: {
-    template: `
-@if (value(); as place) {
-  <ds-icon name="map-pin" /> {{ place | place }}
+const EXACT = { settings: { exact: true } };
+const isExact = `
+  protected readonly isExact = computed(() =>
+    isSpot(this.attribute().settings),
+  );`;
+const placeNames = nameFilter({
+  placeholder: 'A town or a region',
+  options: ['Graz', 'Linz', 'Vienna'],
+  typed: 'Graz',
+});
+const onMap = presenceFilter('Only with a place on the map');
+const pointInput = typedInput({
+  type: 'Coordinates',
+  attributes:
+    'type="text" autocomplete="off" spellcheck="false" placeholder="48.2082, 16.3738"',
+  read: 'parseCoordinates(text)',
+  write: '`${value.latitude}, ${value.longitude}`',
+  same: 'JSON.stringify(parseCoordinates(previous.value)) === JSON.stringify(value)',
+  problem: 'Copy the numbers from a map, such as 48.2082, 16.3738',
+  before: `
+<button dsButton type="button" variant="ghost" [disabled]="isLooking()" (click)="useHere()"><ds-icon name="map-pin" /> {{ 'Use where I am' | text }}</button>`,
+  after: `
+@if (isLost()) {
+  <p role="alert">{{ 'Your device does not say where you are' | text }}</p>
 }`,
-  },
-  cardLabel: "value() | place: 'short'",
-  filter: nameFilter({
-    placeholder: 'A town or a region',
-    options: ['Graz', 'Linz', 'Vienna'],
-    typed: 'Graz',
-  }),
-  formInput: partsInput({
-    type: 'Place',
-    read: 'readPlace(draft)',
-    parts: [
-      {
-        name: 'name',
-        label: 'Town',
-        attributes:
-          'autocomplete="address-level2" [required]="attribute().required ?? false"',
+  members: `
+  protected readonly isLooking = signal(false);
+  protected readonly isLost = signal(false);
+
+  protected useHere(): void {
+    this.isLooking.set(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        this.isLooking.set(false);
+        this.isLost.set(false);
+        // Four decimals are about ten meters, and more is nobody's business.
+        this.type(
+          \`\${coords.latitude.toFixed(4)}, \${coords.longitude.toFixed(4)}\`,
+        );
       },
-      {
-        name: 'region',
-        label: 'Region',
-        attributes: 'autocomplete="address-level1"',
+      () => {
+        this.isLooking.set(false);
+        this.isLost.set(true);
       },
-      {
-        name: 'country',
-        label: 'Country',
-        attributes: 'autocomplete="country"',
-        options: 'countries()',
-      },
-    ],
-    members: `
+    );
+  }`,
+});
+
+const townInput = partsInput({
+  type: 'Place',
+  read: 'readPlace(draft)',
+  parts: [
+    {
+      name: 'name',
+      label: 'Town',
+      attributes:
+        'autocomplete="address-level2" [required]="attribute().required ?? false"',
+    },
+    {
+      name: 'region',
+      label: 'Region',
+      attributes: 'autocomplete="address-level1"',
+    },
+    {
+      name: 'country',
+      label: 'Country',
+      attributes: 'autocomplete="country"',
+      options: 'countries()',
+    },
+  ],
+  members: `
   protected readonly countries = computed<SelectOption[]>(() =>
     countryOptions(this.texts.language()),
   );`,
-    tests: [
-      [
-        'needs a town, and takes what else there is to say',
-        `
+  tests: [
+    [
+      'needs a town, and takes what else there is to say',
+      `
   const changed = edit($FormInput);
 
   await userEvent.type(await screen.findByLabelText('Region'), 'Styria');
@@ -419,18 +418,307 @@ ${countryList}`,
     region: 'Styria',
     country: 'AT',
   });`,
-      ],
     ],
-  }),
+  ],
+});
+const placeInput = {
+  ...townInput,
+  template: `
+@if (isExact()) {
+  <field-point-input [attribute]="attribute()" [value]="point()" (valueChange)="place($event)" />
+} @else {
+  ${townInput.template.trim()}
+}`,
+  members: `${isExact}
+  protected readonly point = computed(() => pointIn(this.value()));
+${townInput.members}
+
+  /** What the place is called stays as it was. */
+  protected place(point: Coordinates | undefined): void {
+    this.valueChange.emit(
+      readPlace({
+        ...this.value(),
+        ...(point ?? { latitude: undefined, longitude: undefined }),
+      }),
+    );
+  }`,
+  tests: [
+    ...townInput.tests,
+    [
+      'takes what people copy from a map',
+      `
+  const changed = edit($FormInput, undefined, ${JSON.stringify(EXACT)});
+  const field = await screen.findByRole<HTMLInputElement>('textbox');
+
+  await userEvent.click(field);
+  await userEvent.paste('48.2082° N, 16.3738° E');
+
+  expect(changed).toHaveBeenLastCalledWith({
+    latitude: 48.2082,
+    longitude: 16.3738,
+  });
+  expect(field.value).toBe('48.2082° N, 16.3738° E');`,
+    ],
+    [
+      'finds out where somebody is',
+      `
+  vi.stubGlobal('navigator', {
+    ...navigator,
+    geolocation: {
+      getCurrentPosition: (found: (position: unknown) => void) =>
+        found({ coords: { latitude: 48.20821234, longitude: -16.3738 } }),
+    },
+  });
+  const changed = edit($FormInput, undefined, ${JSON.stringify(EXACT)});
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Use where I am' }));
+
+  expect(changed).toHaveBeenLastCalledWith({
+    latitude: 48.2082,
+    longitude: -16.3738,
+  });
+  vi.unstubAllGlobals();`,
+    ],
+  ],
+};
+
+const place = {
+  type: 'Place',
+  model: `
+/** A town, a region, a neighborhood or a spot on the map: somewhere to go, not where to ring. */
+export interface Place {
+  readonly name?: string;
+  readonly region?: string;
+  /** Two letters, such as \`AT\`. */
+  readonly country?: string;
+  /** In degrees, always together with the longitude. */
+  readonly latitude?: number;
+  readonly longitude?: number;
+}
+
+/** Whether the market asks for a spot on the map, and not for a town. */
+export function isSpot(settings: unknown): boolean {
+  return partsOf(settings)['exact'] === true;
+}
+
+/** A name alone is enough, and so is a spot on the map. */
+export function readPlace(value: unknown): Place | undefined {
+  const parts = partsOf(typeof value === 'string' ? { name: value } : value);
+  const { name, region, country } = parts;
+  const known = textIn(name);
+  const point = pointIn(parts);
+  if (!known) return point;
+  const around = textIn(region);
+  const code = readCountryCode(country);
+  return {
+    name: known,
+    ...(around ? { region: around } : {}),
+    ...(code ? { country: code } : {}),
+    ...point,
+  };
+}
+
+/** In degrees, south and west are negative. */
+export function pointIn(value: unknown): Coordinates | undefined {
+  const { latitude, longitude } = partsOf(value);
+  const north = finite(latitude);
+  const east = finite(longitude);
+  return north !== undefined &&
+    east !== undefined &&
+    Math.abs(north) <= 90 &&
+    Math.abs(east) <= 180
+    ? { latitude: north, longitude: east }
+    : undefined;
+}
+
+/**
+ * What maps let people copy: "48.2082, 16.3738", "48.2082° N, 16.3738° E" or
+ * "48°12'30"N 16°22'26"E".
+ */
+export function parseCoordinates(text: string): Coordinates | undefined {
+  const plain = /^\\s*(-?\\d+(?:\\.\\d+)?)\\s*[,;\\s]\\s*(-?\\d+(?:\\.\\d+)?)\\s*$/.exec(text);
+  if (plain) {
+    return pointIn({
+      latitude: Number(plain[1]),
+      longitude: Number(plain[2]),
+    });
+  }
+  const angles = Array.from(
+    text.matchAll(
+      /(\\d+(?:\\.\\d+)?)\\s*°\\s*(?:(\\d+(?:\\.\\d+)?)\\s*['′]\\s*)?(?:(\\d+(?:\\.\\d+)?)\\s*["″]\\s*)?([NSEW])/gi,
+    ),
+    ([, degrees, minutes = '0', seconds = '0', side]) => ({
+      side: side.toUpperCase(),
+      angle:
+        (Number(degrees) + Number(minutes) / 60 + Number(seconds) / 3600) *
+        (/[SW]/i.test(side) ? -1 : 1),
+    }),
+  );
+  const angle = (sides: string) =>
+    angles.find(({ side }) => sides.includes(side))?.angle;
+  return pointIn({ latitude: angle('NS'), longitude: angle('EW') });
+}
+
+/** Opens a map anybody can use, with a pin at the place. */
+export function mapLinkOf({ latitude, longitude }: Coordinates): string {
+  const place = buildQuery({ mlat: latitude, mlon: longitude });
+  return \`https://www.openstreetmap.org/?\${place}#map=15/\${latitude}/\${longitude}\`;
+}
+${countryList}`,
+  pipes: {
+    place: {
+      doc: 'Such as "Graz, Styria, Austria". Only the name when it is told to be short, and "48.2082° N, 16.3738° E" for a spot without one.',
+      takes: "length?: 'short'",
+      code: `
+    const point = pointIn(value);
+    if (!value.name) return point ? this.degrees(point) : '';
+    if (length) return value.name;
+    const country =
+      value.country && nameOfCountry(value.country, this.texts.language());
+    return [value.name, value.region, country].filter(Boolean).join(', ');
+  }
+
+  /** Four decimals are about ten meters. */
+  private degrees({ latitude, longitude }: Coordinates): string {
+    const write = (angle: number, positive: string, negative: string) => {
+      const degrees = this.texts.number(Math.abs(angle), {
+        maximumFractionDigits: 4,
+      });
+      return \`\${degrees}°\\u00a0\${angle < 0 ? negative : positive}\`;
+    };
+    return \`\${write(latitude, 'N', 'S')}, \${write(longitude, 'E', 'W')}\`;`,
+    },
+  },
+  display: {
+    template: `
+@if (value(); as place) {
+  <span><ds-icon name="map-pin" /> {{ place | place }}</span>
+}
+@if (map(); as map) {
+  <a dsLink look="standalone" [href]="map" [newTabLabel]="'opens in a new tab' | text">{{ 'Show on a map' | text }}</a>
+}`,
+    styles: `
+:host { display: flex; flex-wrap: wrap; gap: var(--space) calc(var(--space) * 3); font-variant-numeric: tabular-nums; }`,
+    members: `
+  protected readonly map = computed(() => {
+    const point = pointIn(this.value());
+    return point && mapLinkOf(point);
+  });`,
+  },
+  parts: {
+    'field-point-input': ['PointInput', '../point-input/point-input'],
+  },
+  extra: {
+    'point-input/point-input.html': pointInput.template,
+    'point-input/point-input.ts': `
+import {
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  output,
+  signal,
+} from '@angular/core';
+import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Button } from '@marketplace/design-system/button';
+import { Icon } from '@marketplace/design-system/icon';
+import { Input } from '@marketplace/design-system/input';
+import { Coordinates } from '@marketplace/toolkit/geometry';
+import { parseCoordinates } from '../place';
+
+/** A spot on the map, the way people copy it, or where they are right now. */
+@Component({
+  selector: 'field-point-input',
+  imports: [Button, Icon, Input, TextPipe],
+  templateUrl: './point-input.html',
+  styles: \`${pointInput.styles}\`,
+})
+export class PointInput {
+  readonly attribute = input.required<AttributeDefinition>();
+  readonly value = input<Coordinates>();
+  readonly valueChange = output<Coordinates | undefined>();
+${pointInput.members}
+}`,
+  },
+  cardLabel: {
+    doc: 'On a card. Numbers say nothing there, but that it can be found on a map does.',
+    template: `
+@if (value(); as place) {
+  @if (place.name) {
+    {{ place | place: 'short' }}
+  } @else {
+    <span [title]="place | place"><ds-icon name="map-pin" /> {{ 'On the map' | text }}</span>
+  }
+}`,
+  },
+  filter: {
+    reads: 'chosenOrFlag',
+    template: `
+@if (isExact()) {
+  ${onMap.template.trim().replace('"value()"', '"value() === true"')}
+} @else {
+  ${placeNames.template.trim().replaceAll('value()', 'chosen()').replace('name.chosen()', 'name.value()')}
+}`,
+    styles: placeNames.styles,
+    members: `${isExact}
+  protected readonly chosen = computed(() => {
+    const value = this.value();
+    return value === true ? [] : value;
+  });
+${placeNames.members.replace('this.value()', 'this.chosen()')}`,
+    tests: [
+      ...placeNames.tests,
+      ...onMap.tests.map(([name, code]) => [
+        name,
+        code.replace(
+          'edit($Filter)',
+          `edit($Filter, undefined, ${JSON.stringify(EXACT)})`,
+        ),
+      ]),
+    ],
+  },
+  formInput: placeInput,
   comparisonCell: 'value() | place',
   tableCell: "value() | place: 'short'",
   settings: settings({
     filter: 'list',
+    filterIs: "isExact() ? 'yes-no' : 'list'",
+    members: `
+  protected readonly isExact = computed(() =>
+    isSpot(this.settings().settings),
+  );
+
+  /** A filter by names makes no sense for spots, and the other way around. */
+  protected ask(exact: boolean): void {
+    const { filter } = this.settings();
+    this.setOwn({ exact: exact || undefined });
+    if (filter) this.change({ filter: exact ? 'yes-no' : 'list' });
+  }
+`,
     template: `
+<ds-switch labelFirst [checked]="isExact()" (checkedChange)="ask($event)">
+  {{ 'Ask for a spot on the map' | text }}
+</ds-switch>
+@if (!isExact()) {
 <ds-form-field [label]="'Places to filter by' | text" [help]="'Without any, people type a name' | text">
   <ds-tag-input [label]="'Places to filter by' | text" [removeLabel]="'Remove' | text" [value]="settings().options ?? []" (valueChange)="change({ options: $event.length ? $event : undefined })" />
-</ds-form-field>`,
+</ds-form-field>
+}`,
     tests: [
+      [
+        'lets the market ask for a spot, and changes the filter along',
+        `
+  const changed = edit($Settings, undefined, { filter: 'list' });
+
+  await userEvent.click(await screen.findByLabelText('Ask for a spot on the map'));
+
+  expect(changed).toHaveBeenLastCalledWith({
+    ...attribute,
+    ...${JSON.stringify(EXACT)},
+    filter: 'yes-no',
+  });`,
+      ],
       [
         'lets the market list the places people look in',
         `
@@ -452,12 +740,47 @@ ${countryList}`,
       'Graz, Styria, Austria',
     ],
     [{ name: 'Graz', country: 'Austria' }, 'Graz'],
+    [
+      { latitude: 48.20821, longitude: 16.3738 },
+      '48.2082° N, 16.3738° EShow on a map',
+    ],
+    [{ latitude: -33.8568, longitude: -70 }, '33.8568° S, 70° WShow on a map'],
+    [{ name: 'Graz', latitude: 47.07, longitude: 15.44 }, 'GrazShow on a map'],
   ],
-  hides: ['', { region: 'Styria' }, 8010, null, []],
+  hides: [
+    '',
+    { region: 'Styria' },
+    8010,
+    null,
+    [],
+    { latitude: 91, longitude: 0 },
+    { latitude: '48', longitude: '16' },
+    { latitude: 48 },
+    [48, 16],
+  ],
   short: [
     ['CardLabel', { name: 'Graz', country: 'AT' }, 'Graz'],
     ['TableCell', { name: 'Graz', country: 'AT' }, 'Graz'],
     ['ComparisonCell', { name: 'Graz', country: 'AT' }, 'Graz, Austria'],
+    ['CardLabel', { latitude: 48.2082, longitude: 16.3738 }, 'On the map'],
+    ['TableCell', { latitude: 0, longitude: 0 }, '0° N, 0° E'],
+    [
+      'ComparisonCell',
+      { latitude: 48.2082, longitude: 16.3738 },
+      '48.2082° N, 16.3738° E',
+    ],
+  ],
+  tests: [
+    [
+      'reads degrees with minutes and seconds',
+      `
+  expect(parseCoordinates('33°30\\'0"S 70°15\\'0"W')).toEqual({
+    latitude: -33.5,
+    longitude: -70.25,
+  });
+  expect(parseCoordinates('48.2 N')).toBeUndefined();
+  expect(parseCoordinates('91, 16')).toBeUndefined();`,
+    ],
   ],
 };
 
@@ -1085,79 +1408,235 @@ a { overflow-wrap: anywhere; }`,
   ],
 };
 
-const person = {
-  type: 'Person',
+const COMPANY = { settings: { who: 'company' } };
+const BRAND = { settings: { who: 'brand' } };
+const who = `
+  protected readonly who = computed(() => whoIsIt(this.attribute().settings));`;
+const typedName = nameFilter({
+  placeholder: 'The whole name',
+  options: ['Nordlicht', 'Lindgrün', 'Kettenwerk'],
+  typed: 'Nordlicht',
+});
+const askName = {
+  name: 'name',
+  label: 'Name',
+  attributes:
+    'autocomplete="off" autocapitalize="words" [required]="attribute().required ?? false"',
+};
+const askPerson = [
+  {
+    name: 'role',
+    label: 'What they do',
+    attributes: 'autocomplete="off"',
+    help: 'Such as author or designer',
+  },
+  {
+    name: 'photo',
+    label: 'Address of a picture',
+    attributes: 'type="url" inputmode="url" autocomplete="off"',
+  },
+];
+const askCompany = [
+  {
+    name: 'registration',
+    label: 'Registration number',
+    attributes: 'autocomplete="off" spellcheck="false"',
+  },
+  {
+    name: 'website',
+    label: 'Website',
+    attributes:
+      'type="url" inputmode="url" autocomplete="url" autocapitalize="none" placeholder="example.com"',
+    error: 'websiteProblem() | text',
+  },
+];
+const fieldsOf = (parts) => partsInput({ parts }).template.trim();
+const whoInput = partsInput({
+  type: 'PersonOrCompany',
+  read: 'readPersonOrCompany(draft)',
+  parts: [askName, ...askPerson, ...askCompany],
+  members: `${who}
+  protected readonly listId = inject(UniqueIds).next('field-person-or-company');
+  protected readonly websiteProblem = computed(() => {
+    const { website } = this.draft();
+    return website && !safeWebsite(website)
+      ? 'An address looks like www.example.com'
+      : '';
+  });
+
+  /** "nordlicht" and "Nordlicht" would be two brands in the filter. */
+  protected tidy(): void {
+    const name = this.draft().name?.trim() ?? '';
+    const known = this.attribute().options?.find(
+      (option) => option.toLowerCase() === name.toLowerCase(),
+    );
+    if (known && known !== name) this.change({ name: known });
+  }`,
+});
+
+const personOrCompany = {
+  type: 'PersonOrCompany',
   model: `
-/** Somebody who made it, wrote it or plays in it. */
-export interface Person {
+/** Somebody who made, wrote or sells it. A name is all there has to be. */
+export interface PersonOrCompany {
   readonly name: string;
-  /** Such as "Author". */
+  /** What a person does, such as "Author". */
   readonly role?: string;
-  /** The address of a picture. */
+  /** The address of a picture of a person. */
   readonly photo?: string;
+  /** The number of a company in a public register. */
+  readonly registration?: string;
+  readonly website?: string;
+  /** The address of a picture with the name in it. */
+  readonly logo?: string;
 }
 
-export function readPerson(value: unknown): Person | undefined {
-  const { name, role, photo } = partsOf(
-    typeof value === 'string' ? { name: value } : value,
-  );
-  const known = textIn(name);
-  if (!known) return undefined;
-  const does = textIn(role);
-  const picture = textIn(photo);
+/** What the market asks for: sellers fill in what there is to say about one of these. */
+export const WHO = ['person', 'company', 'brand'] as const;
+export type Who = (typeof WHO)[number];
+
+/** @param settings what the market wrote down for the attribute */
+export function whoIsIt(settings: unknown): Who {
+  const { who } = partsOf(settings);
+  return WHO.find((one) => one === who) ?? 'person';
+}
+
+export function readPersonOrCompany(
+  value: unknown,
+): PersonOrCompany | undefined {
+  const parts = partsOf(typeof value === 'string' ? { name: value } : value);
+  const name = textIn(parts['name']);
+  if (!name) return undefined;
+  const known = {
+    role: textIn(parts['role']),
+    photo: textIn(parts['photo']),
+    registration: textIn(parts['registration']),
+    website: safeWebsite(textIn(parts['website']) ?? ''),
+    logo: textIn(parts['logo']),
+  };
   return {
-    name: known,
-    ...(does ? { role: does } : {}),
-    ...(picture ? { photo: picture } : {}),
+    name,
+    ...Object.fromEntries(Object.entries(known).filter(([, text]) => text)),
   };
 }`,
   display: {
+    doc: 'On the page of a listing: a person with a picture and what they do, a company with its website, or a logo.',
     template: `
-@if (value(); as person) {
-  <!-- The name is right next to it. -->
-  <ds-avatar aria-hidden="true" [name]="person.name" [image]="person.photo ?? ''" />
-  <span>
-    {{ person.name }}
-    @if (person.role; as role) {
-      <span class="role">{{ role | text }}</span>
+@if (value(); as one) {
+  @if (one.logo; as logo) {
+    <ds-image fit="contain" [src]="logo" [alt]="one.name">{{ one.name }}</ds-image>
+  } @else {
+    @if (who() === 'person') {
+      <!-- The name is right next to it. -->
+      <ds-avatar aria-hidden="true" [name]="one.name" [image]="one.photo ?? ''" />
     }
-  </span>
+    <span>
+      @if (one.website; as website) {
+        <a dsLink rel="noopener nofollow ugc" [href]="website" [newTabLabel]="'opens in a new tab' | text">{{ one.name }}</a>
+      } @else {
+        {{ one.name }}
+      }
+      @if (one.role; as role) {
+        <span class="more">{{ role | text }}</span>
+      }
+      @if (one.registration; as registration) {
+        <span class="more">{{ 'Registered as {number}' | text: { number: registration } }}</span>
+      }
+    </span>
+  }
 }`,
     styles: `
 :host { display: inline-flex; align-items: center; gap: calc(var(--space) * 2); }
-.role { display: block; color: var(--color-text-muted); font-size: 0.875em; }`,
+.more { display: block; color: var(--color-text-muted); font-size: 0.875em; }
+ds-image { display: block; inline-size: 120px; block-size: 48px; }`,
+    members: who,
   },
   cardLabel: 'value()?.name',
-  filter: nameFilter({
-    placeholder: 'First and last name',
-    options: ['Ada Winter', 'Ben Sommer', 'Cleo Berg'],
-    typed: 'Ada Winter',
-  }),
-  formInput: partsInput({
-    type: 'Person',
-    read: 'readPerson(draft)',
-    parts: [
-      {
-        name: 'name',
-        label: 'Name',
-        attributes:
-          'autocomplete="off" autocapitalize="words" [required]="attribute().required ?? false"',
-      },
-      {
-        name: 'role',
-        label: 'What they do',
-        attributes: 'autocomplete="off"',
-        help: 'Such as author or designer',
-      },
-      {
-        name: 'photo',
-        label: 'Address of a picture',
-        attributes: 'type="url" inputmode="url" autocomplete="off"',
-      },
+  filter: {
+    doc: 'Beside the search results. There can be hundreds of brands, so people type to find theirs when the list is long.',
+    reads: 'chosen',
+    template: `
+@if (isLong()) {
+  <ds-search-field [label]="'Find a name' | text" [clearLabel]="'Clear' | text" [placeholder]="'Find a name' | text" [(value)]="typed" (searched)="find($event)" />
+  @for (option of found(); track option) {
+    <ds-checkbox [checked]="value().includes(option)" (checkedChange)="toggle(option)">{{ option }}</ds-checkbox>
+  }
+} @else {
+  ${typedName.template.trim()}
+}`,
+    styles: `
+:host { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space); max-block-size: 24em; overflow-y: auto; }`,
+    members: `
+  protected readonly isLong = computed(
+    () => (this.attribute().options?.length ?? 0) > IN_SIGHT,
+  );
+  protected readonly typed = signal('');
+  /** What is chosen comes first and stays, whatever people type after it. */
+  protected readonly found = computed(() => {
+    const chosen = this.value();
+    const others = (this.attribute().options ?? []).filter(
+      (name) => !chosen.includes(name) && matchesSearch(name, this.typed()),
+    );
+    return [...chosen, ...others];
+  });
+${typedName.members}
+
+  /** Enter takes the only one left, or a name the market doesn't list. */
+  protected find(text: string): void {
+    const left = this.found().filter((name) => !this.value().includes(name));
+    const name = left.length === 1 ? left[0] : left.length ? '' : text;
+    if (!name) return;
+    this.toggle(name);
+    this.typed.set('');
+  }`,
+    helpers: `
+/** How many names people look through without typing. */
+const IN_SIGHT = 8;`,
+    tests: [
+      ...typedName.tests,
+      [
+        'finds one of many names by typing, without the mouse',
+        `
+  const changed = edit($Filter, undefined, {
+    options: ['Lindgrün', ...'ABCDEFGHI'].map((name) => \`\${name} works\`),
+  });
+
+  await userEvent.type(await screen.findByLabelText('Find a name'), 'lindgrun');
+  await expect
+    .poll(() => screen.queryAllByRole('checkbox').length)
+    .toBe(1);
+  await userEvent.keyboard('{Enter}');
+
+  expect(changed).toHaveBeenLastCalledWith(['Lindgrün works']);
+  await expect
+    .poll(() => screen.queryAllByRole('checkbox').length)
+    .toBe(10);`,
+      ],
     ],
+  },
+  formInput: {
+    ...whoInput,
+    template: `
+@if (who() === 'brand') {
+  <input dsInput autocomplete="off" autocapitalize="words" [attr.list]="attribute().options ? listId : null" [attr.aria-label]="attribute().label | text" [required]="attribute().required ?? false" [value]="draft().name ?? ''" (blur)="tidy()" (valueChange)="change({ name: $event })" />
+  @if (attribute().options; as options) {
+    <datalist [id]="listId">
+      @for (option of options; track option) {
+        <option [value]="option"></option>
+      }
+    </datalist>
+  }
+} @else {
+  ${fieldsOf([askName])}
+  @if (who() === 'person') {
+    ${fieldsOf(askPerson)}
+  } @else {
+    ${fieldsOf(askCompany)}
+  }
+}`,
     tests: [
       [
-        'needs only a name',
+        'needs only the name of a person',
         `
   const changed = edit($FormInput);
 
@@ -1167,123 +1646,10 @@ export function readPerson(value: unknown): Person | undefined {
   await userEvent.type(screen.getByLabelText('What they do'), 'Author');
   expect(changed).toHaveBeenLastCalledWith({ name: 'Ada Winter', role: 'Author' });`,
       ],
-    ],
-  }),
-  comparisonCell: {
-    template: `
-@if (value(); as person) {
-  {{ person.name }}
-  @if (person.role; as role) {
-    <span class="role">({{ role | text }})</span>
-  }
-}`,
-    styles: `
-.role { color: var(--color-text-muted); }`,
-  },
-  tableCell: 'value()?.name',
-  settings: settings({
-    filter: 'list',
-    template: `
-<ds-form-field [label]="'Names to filter by' | text" [help]="'Without any, people type a name' | text">
-  <ds-tag-input [label]="'Names to filter by' | text" [removeLabel]="'Remove' | text" [value]="settings().options ?? []" (valueChange)="change({ options: $event.length ? $event : undefined })" />
-</ds-form-field>`,
-  }),
-  shows: [
-    [{ name: 'Ada Winter', role: 'Author' }, 'AW Ada Winter Author'],
-    ['Ada Winter', 'AW Ada Winter'],
-  ],
-  hides: ['', { role: 'Author' }, 12, null, []],
-  short: [
-    ['CardLabel', { name: 'Ada Winter', role: 'Author' }, 'Ada Winter'],
-    ['TableCell', 'Ada Winter', 'Ada Winter'],
-    [
-      'ComparisonCell',
-      { name: 'Ada Winter', role: 'Author' },
-      'Ada Winter (Author)',
-    ],
-  ],
-};
-
-const company = {
-  type: 'Company',
-  model: `
-export interface Company {
-  readonly name: string;
-  /** The number in a public register. */
-  readonly registration?: string;
-  readonly website?: string;
-}
-
-export function readCompany(value: unknown): Company | undefined {
-  const { name, registration, website } = partsOf(
-    typeof value === 'string' ? { name: value } : value,
-  );
-  const known = textIn(name);
-  if (!known) return undefined;
-  const number = textIn(registration);
-  const site = safeWebsite(textIn(website) ?? '');
-  return {
-    name: known,
-    ...(number ? { registration: number } : {}),
-    ...(site ? { website: site } : {}),
-  };
-}`,
-  display: {
-    template: `
-@if (value(); as company) {
-  @if (company.website; as website) {
-    <a dsLink rel="noopener nofollow ugc" [href]="website" [newTabLabel]="'opens in a new tab' | text">{{ company.name }}</a>
-  } @else {
-    {{ company.name }}
-  }
-  @if (company.registration; as registration) {
-    <span class="registration">{{ 'Registered as {number}' | text: { number: registration } }}</span>
-  }
-}`,
-    styles: `
-.registration { display: block; color: var(--color-text-muted); font-size: 0.875em; }`,
-  },
-  cardLabel: 'value()?.name',
-  filter: nameFilter({
-    placeholder: 'The whole name',
-    options: ['Nordlicht', 'Lindgrün', 'Kettenwerk'],
-    typed: 'Nordlicht',
-  }),
-  formInput: partsInput({
-    type: 'Company',
-    read: 'readCompany(draft)',
-    parts: [
-      {
-        name: 'name',
-        label: 'Name',
-        attributes:
-          'autocomplete="organization" [required]="attribute().required ?? false"',
-      },
-      {
-        name: 'registration',
-        label: 'Registration number',
-        attributes: 'autocomplete="off" spellcheck="false"',
-      },
-      {
-        name: 'website',
-        label: 'Website',
-        attributes:
-          'type="url" inputmode="url" autocomplete="url" autocapitalize="none" placeholder="example.com"',
-        error: 'websiteProblem() | text',
-      },
-    ],
-    members: `
-  protected readonly websiteProblem = computed(() => {
-    const { website } = this.draft();
-    return website && !safeWebsite(website)
-      ? 'An address looks like www.example.com'
-      : '';
-  });`,
-    tests: [
       [
-        'takes a website the way people write it',
+        'takes the website of a company the way people write it',
         `
-  const changed = edit($FormInput);
+  const changed = edit($FormInput, undefined, ${JSON.stringify(COMPANY)});
 
   await userEvent.type(await screen.findByLabelText('Name'), 'Nordlicht');
   await userEvent.type(screen.getByLabelText('Website'), 'nordlicht');
@@ -1295,173 +1661,55 @@ export function readCompany(value: unknown): Company | undefined {
     website: 'https://nordlicht.example/',
   });`,
       ],
+      [
+        'writes a brand the way the market does',
+        `
+  const changed = edit($FormInput, undefined, {
+    options: ['Nordlicht'],
+    ...${JSON.stringify(BRAND)},
+  });
+
+  await userEvent.type(await screen.findByRole('combobox'), 'nordlicht');
+  await userEvent.tab();
+
+  expect(changed).toHaveBeenLastCalledWith({ name: 'Nordlicht' });`,
+      ],
     ],
-  }),
-  comparisonCell: 'value()?.name',
+  },
+  comparisonCell: {
+    template: `
+@if (value(); as one) {
+  {{ one.name }}
+  @if (one.role; as role) {
+    <span class="role">({{ role | text }})</span>
+  }
+}`,
+    styles: `
+.role { color: var(--color-text-muted); }`,
+  },
   tableCell: {
     template: `<span [title]="value()?.registration ?? ''">{{ value()?.name }}</span>`,
   },
   settings: settings({
     filter: 'list',
     template: `
-<ds-form-field [label]="'Companies to filter by' | text" [help]="'Without any, people type a name' | text">
-  <ds-tag-input [label]="'Companies to filter by' | text" [removeLabel]="'Remove' | text" [value]="settings().options ?? []" (valueChange)="change({ options: $event.length ? $event : undefined })" />
+<ds-form-field [label]="'Who it is' | text">
+  <select dsSelect [options]="kinds()" [value]="who()" (valueChange)="setOwn({ who: $event })"></select>
+</ds-form-field>
+<ds-form-field [label]="'Names to choose from' | text" [help]="'Paste a list to add many at once. Without any, people type a name.' | text">
+  <ds-tag-input [label]="'Names to choose from' | text" [removeLabel]="'Remove' | text" [value]="settings().options ?? []" (valueChange)="change({ options: $event.length ? $event : undefined })" />
 </ds-form-field>`,
-  }),
-  shows: [
-    ['Nordlicht', 'Nordlicht'],
-    [
-      { name: 'Nordlicht', registration: 'FN 1234 x' },
-      'Nordlicht Registered as FN 1234 x',
-    ],
-  ],
-  hides: ['', { registration: 'FN 1234 x' }, 12, null, []],
-  short: [
-    [
-      'CardLabel',
-      { name: 'Nordlicht', registration: 'FN 1234 x' },
-      'Nordlicht',
-    ],
-    ['TableCell', 'Nordlicht', 'Nordlicht'],
-    ['ComparisonCell', { name: 'Nordlicht' }, 'Nordlicht'],
-  ],
-  tests: [
-    [
-      'never links to anything but a website',
-      `
-  const { read } = show($Display, {
-    name: 'Nordlicht',
-    website: 'javascript:alert(1)',
-  });
-
-  await expect.poll(read).toBe('Nordlicht');
-  expect(screen.queryByRole('link')).toBeNull();`,
-    ],
-  ],
-};
-
-const brand = {
-  type: 'Brand',
-  model: `
-export interface Brand {
-  readonly name: string;
-  /** The address of a picture. */
-  readonly logo?: string;
-}
-
-/** Usually just the name, so people can filter by it. */
-export function readBrand(value: unknown): Brand | undefined {
-  const { name, logo } = partsOf(
-    typeof value === 'string' ? { name: value } : value,
-  );
-  const known = textIn(name);
-  const picture = textIn(logo);
-  return known && picture ? { name: known, logo: picture } : known ? { name: known } : undefined;
-}`,
-  display: {
-    doc: 'On the page of a listing: the logo if there is one, or else the name.',
-    template: `
-@if (value(); as brand) {
-  @if (brand.logo; as logo) {
-    <ds-image fit="contain" [src]="logo" [alt]="brand.name">{{ brand.name }}</ds-image>
-  } @else {
-    <strong>{{ brand.name }}</strong>
-  }
-}`,
-    styles: `
-ds-image { display: block; inline-size: 120px; block-size: 48px; }`,
-  },
-  cardLabel: 'value()?.name',
-  filter: {
-    doc: 'Beside the search results. There can be hundreds of brands, so people type to find theirs.',
-    reads: 'chosen',
-    template: `
-<ds-search-field [label]="'Find a brand' | text" [clearLabel]="'Clear' | text" [placeholder]="'Find a brand' | text" [(value)]="search" (searched)="find($event)" />
-@for (brand of found(); track brand) {
-  <ds-checkbox [checked]="value().includes(brand)" (checkedChange)="toggle(brand)">{{ brand }}</ds-checkbox>
-}`,
-    styles: `
-:host { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space); max-block-size: 24em; overflow-y: auto; }`,
     members: `
-  protected readonly search = signal('');
-  /** What is chosen comes first and stays, whatever people type after it. */
-  protected readonly found = computed(() => {
-    const chosen = this.value();
-    const others = (this.attribute().options ?? []).filter(
-      (brand) =>
-        !chosen.includes(brand) && matchesSearch(brand, this.search()),
-    );
-    return [...chosen, ...others];
-  });
-
-  protected toggle(brand: string): void {
-    const chosen = toggleItem(this.value(), brand);
-    this.valueChange.emit(chosen.length ? chosen : undefined);
-  }
-
-  /** Enter takes the only one left, or a brand the market doesn't list. */
-  protected find(text: string): void {
-    const left = this.found().filter((brand) => !this.value().includes(brand));
-    const brand = left.length === 1 ? left[0] : left.length ? '' : text;
-    if (!brand) return;
-    this.toggle(brand);
-    this.search.set('');
-  }`,
+  protected readonly who = computed(() => whoIsIt(this.settings().settings));
+  protected readonly kinds = computed<readonly SelectOption[]>(() => [
+    { value: 'person', label: this.texts.text('A person') },
+    { value: 'company', label: this.texts.text('A company') },
+    { value: 'brand', label: this.texts.text('A brand') },
+  ]);
+`,
     tests: [
       [
-        'finds a brand by typing, without the mouse',
-        `
-  const changed = edit($Filter, undefined, {
-    options: ['Nordlicht', 'Lindgrün', 'Kettenwerk'],
-  });
-
-  await userEvent.type(await screen.findByLabelText('Find a brand'), 'lindgrun');
-  await expect
-    .poll(() => screen.queryAllByRole('checkbox').length)
-    .toBe(1);
-  await userEvent.keyboard('{Enter}');
-
-  expect(changed).toHaveBeenLastCalledWith(['Lindgrün']);
-  await expect
-    .poll(() => screen.queryAllByRole('checkbox').length)
-    .toBe(3);`,
-      ],
-    ],
-  },
-  formInput: {
-    template: `
-<input dsInput autocomplete="off" autocapitalize="words" [attr.list]="attribute().options ? listId : null" [attr.aria-label]="attribute().label | text" [required]="attribute().required ?? false" [value]="value()?.name ?? ''" (blur)="tidy()" (valueChange)="name.set($event); valueChange.emit(read($event))" />
-@if (attribute().options; as options) {
-  <datalist [id]="listId">
-    @for (option of options; track option) {
-      <option [value]="option"></option>
-    }
-  </datalist>
-}`,
-    members: `
-  protected readonly listId = inject(UniqueIds).next('field-brand');
-  protected readonly read = readBrand;
-  protected readonly name = signal('');
-
-  /** "nordlicht" and "Nordlicht" would be two brands in the filter. */
-  protected tidy(): void {
-    const known = this.attribute().options?.find(
-      (option) => option.toLowerCase() === this.name().trim().toLowerCase(),
-    );
-    if (known && known !== this.name()) this.valueChange.emit({ name: known });
-  }`,
-  },
-  comparisonCell: 'value()?.name',
-  tableCell: 'value()?.name',
-  settings: settings({
-    filter: 'list',
-    template: `
-<ds-form-field [label]="'Brands' | text" [help]="'Paste a list to add many at once' | text">
-  <ds-tag-input [label]="'Brands' | text" [removeLabel]="'Remove' | text" [value]="settings().options ?? []" (valueChange)="change({ options: $event.length ? $event : undefined })" />
-</ds-form-field>`,
-    tests: [
-      [
-        'takes a pasted list of brands',
+        'takes a pasted list of names',
         `
   const changed = edit($Settings);
 
@@ -1473,35 +1721,67 @@ ds-image { display: block; inline-size: 120px; block-size: 48px; }`,
     options: ['Nordlicht', 'Lindgrün'],
   });`,
       ],
+      [
+        'lets the market say who it is about',
+        `
+  const changed = edit($Settings);
+
+  await userEvent.selectOptions(await screen.findByLabelText('Who it is'), 'company');
+
+  expect(changed).toHaveBeenLastCalledWith({ ...attribute, ...${JSON.stringify(COMPANY)} });`,
+      ],
     ],
   }),
   shows: [
-    ['Nordlicht', 'Nordlicht'],
-    [{ name: 'Lindgrün' }, 'Lindgrün'],
+    [{ name: 'Ada Winter', role: 'Author' }, 'AW Ada Winter Author'],
+    ['Ada Winter', 'AW Ada Winter'],
+    ['Nordlicht', 'Nordlicht', COMPANY],
+    [
+      { name: 'Nordlicht', registration: 'FN 1234 x' },
+      'Nordlicht Registered as FN 1234 x',
+      COMPANY,
+    ],
+    [{ name: 'Lindgrün' }, 'Lindgrün', BRAND],
   ],
-  hides: ['', { logo: '/logo.svg' }, 12, null, ['Nordlicht']],
+  hides: [
+    '',
+    { role: 'Author' },
+    { registration: 'FN 1234 x' },
+    { logo: '/logo.svg' },
+    12,
+    null,
+    ['Nordlicht'],
+  ],
   short: [
+    ['CardLabel', { name: 'Ada Winter', role: 'Author' }, 'Ada Winter'],
     ['CardLabel', { name: 'Nordlicht', logo: '/logo.svg' }, 'Nordlicht'],
-    ['TableCell', 'Nordlicht', 'Nordlicht'],
-    ['ComparisonCell', 'Nordlicht', 'Nordlicht'],
+    ['TableCell', 'Ada Winter', 'Ada Winter'],
+    [
+      'ComparisonCell',
+      { name: 'Ada Winter', role: 'Author' },
+      'Ada Winter (Author)',
+    ],
+    ['ComparisonCell', { name: 'Nordlicht' }, 'Nordlicht'],
   ],
   tests: [
     [
-      'shows a logo with the name for people who cannot see it',
+      'never links to anything but a website',
       `
-  show($Display, { name: 'Nordlicht', logo: '/logo.svg' });
+  const { read } = show(
+    $Display,
+    { name: 'Nordlicht', website: 'javascript:alert(1)' },
+    ${JSON.stringify(COMPANY)},
+  );
 
-  await screen.findByRole('img', { name: 'Nordlicht' });`,
+  await expect.poll(read).toBe('Nordlicht');
+  expect(screen.queryByRole('link')).toBeNull();`,
     ],
     [
-      'writes a brand the way the market does',
+      'shows a logo with the name for people who cannot see it',
       `
-  const changed = edit($FormInput, undefined, { options: ['Nordlicht'] });
+  show($Display, { name: 'Nordlicht', logo: '/logo.svg' }, ${JSON.stringify(BRAND)});
 
-  await userEvent.type(await screen.findByRole('combobox'), 'nordlicht');
-  await userEvent.tab();
-
-  expect(changed).toHaveBeenLastCalledWith({ name: 'Nordlicht' });`,
+  await screen.findByRole('img', { name: 'Nordlicht' });`,
     ],
   ],
 };
@@ -1514,7 +1794,5 @@ export const contact = {
   'phone number': phoneNumber,
   'email address': emailAddress,
   link,
-  person,
-  company,
-  brand,
+  'person or company': personOrCompany,
 };

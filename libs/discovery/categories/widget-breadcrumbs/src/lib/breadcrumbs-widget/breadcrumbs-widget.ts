@@ -2,14 +2,14 @@ import { Component, computed, inject } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { marketUrl } from '@marketplace/core/navigation/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+} from '@marketplace/design-system/breadcrumb';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
-import { BreadcrumbsBackLink } from '../breadcrumbs-back-link/breadcrumbs-back-link';
-import { BreadcrumbsChips } from '../breadcrumbs-chips/breadcrumbs-chips';
-import { BreadcrumbsCompact } from '../breadcrumbs-compact/breadcrumbs-compact';
-import { BreadcrumbsFull } from '../breadcrumbs-full/breadcrumbs-full';
-import { BreadcrumbsMenu } from '../breadcrumbs-menu/breadcrumbs-menu';
 import {
   BreadcrumbsOptions,
   readBreadcrumbsOptions,
@@ -21,17 +21,31 @@ import { BreadcrumbsStep } from '../breadcrumbs-step';
 @Component({
   selector: 'discovery-breadcrumbs-widget',
   imports: [
-    BreadcrumbsBackLink,
-    BreadcrumbsChips,
-    BreadcrumbsCompact,
-    BreadcrumbsFull,
-    BreadcrumbsMenu,
+    Breadcrumb,
     BreadcrumbsSkeleton,
     EmptyState,
     ErrorMessage,
     TextPipe,
   ],
-  templateUrl: './breadcrumbs-widget.html',
+  template: `@if (!categoryId) {
+      <ds-empty-state
+        [heading]="'Open a category to see this' | text"
+        [level]="3"
+      />
+    } @else if (category.hasValue()) {
+      <ds-breadcrumb
+        [label]="options.title | text"
+        [moreLabel]="'Show the steps in between' | text"
+        [items]="items()"
+      />
+    } @else if (category.error()) {
+      <core-error-message
+        message="We couldn’t find the way back"
+        (retry)="category.reload()"
+      />
+    } @else {
+      <discovery-breadcrumbs-skeleton />
+    }`,
   styles: `
     :host {
       display: block;
@@ -45,7 +59,6 @@ export class BreadcrumbsWidget {
   private readonly store = inject(CategoriesStore);
   private readonly market = inject(MarketStore);
   protected readonly categoryId = this.widget.context['categoryId'];
-  protected readonly design = this.widget.design ?? 'full';
   protected readonly options = readBreadcrumbsOptions(this.widget.options);
   protected readonly category = this.store.one(() => this.categoryId);
   protected readonly name = computed(() => this.market.configuration().market);
@@ -74,4 +87,11 @@ export class BreadcrumbsWidget {
         ]
       : [];
   });
+  protected readonly items = computed((): BreadcrumbItem[] =>
+    this.steps().map(({ label, path }, index, all) =>
+      index === all.length - 1
+        ? { label }
+        : { label, link: marketUrl(this.name(), path) },
+    ),
+  );
 }

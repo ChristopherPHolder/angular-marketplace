@@ -1,0 +1,37 @@
+@if (value(); as one) {
+  @if (one.logo; as logo) {
+    <ds-image fit="contain" [src]="logo" [alt]="one.name">{{
+      one.name
+    }}</ds-image>
+  } @else {
+    @if (who() === 'person') {
+      <!-- The name is right next to it. -->
+      <ds-avatar
+        aria-hidden="true"
+        [name]="one.name"
+        [image]="one.photo ?? ''"
+      />
+    }
+    <span>
+      @if (one.website; as website) {
+        <a
+          dsLink
+          rel="noopener nofollow ugc"
+          [href]="website"
+          [newTabLabel]="'opens in a new tab' | text"
+          >{{ one.name }}</a
+        >
+      } @else {
+        {{ one.name }}
+      }
+      @if (one.role; as role) {
+        <span class="more">{{ role | text }}</span>
+      }
+      @if (one.registration; as registration) {
+        <span class="more">{{
+          'Registered as {number}' | text: { number: registration }
+        }}</span>
+      }
+    </span>
+  }
+}

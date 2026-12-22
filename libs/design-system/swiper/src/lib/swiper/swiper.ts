@@ -17,6 +17,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { Turns } from '@marketplace/design-system/turns';
 import { UniqueIds } from '@marketplace/toolkit/ids';
 import {
   SLIDE_POSITIONS,
@@ -33,16 +34,13 @@ const MOST_DOTS = 8;
  */
 @Component({
   selector: 'ds-swiper',
+  imports: [Turns],
   templateUrl: './swiper.html',
   styleUrl: './swiper.scss',
   host: {
     '[style.--_items]': 'itemsPerView()',
     '[style.--_items-wide]': 'itemsPerViewWide() ?? itemsPerView()',
     '[style.--_gap]': 'gap()',
-    '(mouseenter)': 'hovered.set(true)',
-    '(mouseleave)': 'hovered.set(false)',
-    '(focusin)': 'focused.set(true)',
-    '(focusout)': 'focused.set(false)',
   },
   providers: [{ provide: SLIDE_POSITIONS, useExisting: Swiper }],
 })
@@ -86,9 +84,6 @@ export class Swiper implements SlidePositions {
     viewChild.required<ElementRef<HTMLElement>>('viewport');
 
   protected readonly id = inject(UniqueIds).next('ds-swiper');
-  protected readonly hovered = signal(false);
-  protected readonly focused = signal(false);
-  protected readonly stopped = signal(false);
 
   /** How many whole slides fit. Measured once there is a layout to measure. */
   private readonly visible = linkedSignal(() =>
@@ -113,13 +108,6 @@ export class Swiper implements SlidePositions {
     () => this.pages().length > MOST_DOTS,
   );
 
-  protected readonly playing = computed(
-    () => this.autoplay() > 0 && !this.stopped(),
-  );
-  private readonly moving = computed(
-    () => this.playing() && !this.hovered() && !this.focused(),
-  );
-
   /** Where a button sent the slides, until they get there. */
   private destination: number | undefined;
   /** Only moves after the first are animated. */
@@ -129,7 +117,6 @@ export class Swiper implements SlidePositions {
     const destroyRef = inject(DestroyRef);
 
     afterNextRender(() => {
-      if (this.prefersLessMotion()) this.stopped.set(true);
       if (!this.window?.ResizeObserver) return;
       const observer = new this.window.ResizeObserver(() => this.align());
       observer.observe(this.viewport().nativeElement);
@@ -144,12 +131,6 @@ export class Swiper implements SlidePositions {
       this.itemsPerViewWide();
       this.gap();
       untracked(() => this.align());
-    });
-
-    afterRenderEffect((onCleanup) => {
-      if (!this.moving() || this.slides().length < 2) return;
-      const timer = setInterval(() => this.advance(), this.autoplay());
-      onCleanup(() => clearInterval(timer));
     });
   }
 
@@ -259,10 +240,5 @@ export class Swiper implements SlidePositions {
     return this.slides().map(
       ({ element }) => element.offsetLeft - first.element.offsetLeft,
     );
-  }
-
-  private prefersLessMotion(): boolean {
-    return !!this.window?.matchMedia?.('(prefers-reduced-motion: reduce)')
-      .matches;
   }
 }

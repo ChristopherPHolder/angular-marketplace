@@ -1,13 +1,13 @@
 import { Component, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { TextPipe } from '@marketplace/core/localization/ui';
 import { readGrade } from '../grade';
+import { OnScalePipe } from '../on-scale-pipe';
 
 /** Grade in a table, one line high. */
 @Component({
   selector: 'field-grade-table-cell',
-  imports: [TextPipe],
-  template: ` {{ value() | text }} `,
+  imports: [OnScalePipe],
+  template: ` {{ value() | onScale: attribute() }} `,
 })
 export class GradeTableCell {
   readonly attribute = input.required<AttributeDefinition>();

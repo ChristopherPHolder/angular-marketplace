@@ -98,7 +98,6 @@ export const listing: Readonly<Record<string, string>> = {
   'Price so far': 'Precio hasta ahora',
   'The price hasn’t changed since it is here':
     'El precio no ha cambiado desde que está aquí',
-  '{value} % of the usual price': '{value} % del precio habitual',
   'How good is this price?': '¿Qué tal es este precio?',
   'Well below what others ask for something like it':
     'Muy por debajo de lo que piden otros por algo parecido',
@@ -172,7 +171,6 @@ export const listing: Readonly<Record<string, string>> = {
   '(optional)': '(opcional)',
   'Select {name}': 'Seleccionar {name}',
   years: 'años',
-  'This is younger than the first age': 'Es menos que la primera edad',
   'Remove {colour}': 'Quitar {colour}',
   numbers: 'cifras',
   'Close all': 'Cerrar todo',
@@ -257,4 +255,6 @@ export const listing: Readonly<Record<string, string>> = {
   'We couldn’t load this seller': 'No hemos podido cargar a este vendedor',
   'A present': 'Un regalo',
   'This browser cannot listen': 'Este navegador no puede escuchar',
+  '% of the usual price': '% del precio habitual',
+  left: 'disponibles',
 };

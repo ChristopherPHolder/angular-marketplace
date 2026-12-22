@@ -1752,7 +1752,8 @@
         },
         {
           "name": "notification-rules",
-          "pages": ["notification rules", "rule editor"],
+          "pages": ["notification rules"],
+          "laterPages": ["rule editor"],
           "widgets": [],
           "uses": ["markets"],
           "needs": ["configuration", "layout", "localization"],
@@ -1849,7 +1850,8 @@
         },
         {
           "name": "presets",
-          "pages": ["presets", "preset editor"],
+          "pages": ["presets"],
+          "laterPages": ["preset editor"],
           "widgets": ["preset preview"],
           "uses": ["themes", "layouts", "interactions"],
           "needs": ["configuration", "theming", "layout", "localization"],
@@ -2381,7 +2383,7 @@
       "purpose": "Animations and gestures that respect what people have switched off",
       "libraries": ["ui", "util"],
       "uses": ["configuration"],
-      "components": ["reveal", "swipe area", "page transition", "turns"]
+      "components": ["reveal", "swipe area", "page transition"]
     },
     {
       "name": "widgets",
@@ -2628,7 +2630,6 @@
     "button-group",
     "calendar",
     "card",
-    "carousel",
     "checkbox",
     "chip",
     "code-input",
@@ -2697,6 +2698,7 @@
     "tour",
     "transfer-list",
     "tree",
+    "turns",
     "video",
     "virtual-list"
   ],
@@ -3602,17 +3604,7 @@
       "barcode",
       "composition",
       "table",
-      "opening hours",
-      "model file",
-      "person",
-      "company",
-      "brand",
-      "age range",
-      "energy class",
-      "material mix",
-      "nutrition table",
-      "tags",
-      "coordinates"
+      "nutrition table"
     ]
   },
   "entityViews": ["card", "label", "skeleton"],

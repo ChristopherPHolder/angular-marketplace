@@ -7,7 +7,6 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { RecommendationsStore } from '@marketplace/discovery/recommendations/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
 import { sumMoney } from '@marketplace/toolkit/money';
-import { BoughtTogetherBundle } from '../bought-together-bundle/bought-together-bundle';
 import { BoughtTogetherEquation } from '../bought-together-equation/bought-together-equation';
 import { BoughtTogetherList } from '../bought-together-list/bought-together-list';
 import {
@@ -23,7 +22,6 @@ import { BoughtTogetherSkeleton } from '../bought-together-skeleton/bought-toget
 @Component({
   selector: 'discovery-bought-together-widget',
   imports: [
-    BoughtTogetherBundle,
     BoughtTogetherEquation,
     BoughtTogetherList,
     BoughtTogetherSkeleton,

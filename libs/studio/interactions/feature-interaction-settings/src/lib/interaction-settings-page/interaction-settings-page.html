@@ -1,0 +1,21 @@
+<core-page-layout page="studio/interactions/interaction-settings"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Interactions"
+      intro="What happens when somebody clicks, swipes and scrolls." /><studio-draft-editor
+      [editing]="editing"
+      [ready]="store.interactions() !== undefined"
+      ><ng-template>
+        <div>
+          @for (one of store.interactions(); track one.block.name) {
+            <studio-choice-row
+              [label]="one.block.label"
+              [choices]="one.block.choices"
+              [value]="one.value"
+              [isChanged]="one.isChanged"
+              [locked]="!editing.canManage()"
+              (chosen)="store.choose(one.block, $event)"
+            />
+          }
+        </div> </ng-template></studio-draft-editor></ng-template
+></core-page-layout>

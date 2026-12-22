@@ -10,36 +10,14 @@
     }
     @switch (design) {
       @case ('tiles') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-category-menu-tiles [groups]="groups()" />
-        } @placeholder {
-          <discovery-category-menu-skeleton />
-        }
-      }
-      @case ('columns') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-category-menu-columns [groups]="groups()" />
-        } @placeholder {
-          <discovery-category-menu-skeleton />
-        }
-      }
-      @case ('icons') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-category-menu-icons [groups]="groups()" />
-        } @placeholder {
-          <discovery-category-menu-skeleton />
-        }
+        <discovery-category-menu-tiles [groups]="groups()" />
       }
       @default {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-category-menu-tree
-            [options]="options"
-            [groups]="groups()"
-            (opened)="open($event)"
-          />
-        } @placeholder {
-          <discovery-category-menu-skeleton />
-        }
+        <discovery-category-menu-tree
+          [options]="options"
+          [groups]="groups()"
+          (opened)="open($event)"
+        />
       }
     }
   }

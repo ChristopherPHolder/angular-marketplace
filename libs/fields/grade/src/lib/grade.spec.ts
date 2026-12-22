@@ -22,6 +22,8 @@ describe('fields/grade', () => {
     ['New', 'New1 of 5, 1 is the best', {}],
     ['B', 'B2 of 3, 1 is the best', { options: ['A', 'B', 'C'] }],
     ['Loved to bits', 'Loved to bits', {}],
+    ['B', 'ABCDEFG', { settings: { coloured: true } }],
+    ['A++', 'A++ABCDEFG', { settings: { coloured: true } }],
   ])('writes %j as %j', async (value, text, changes) => {
     const { read } = show(GradeDisplay, value, changes);
 
@@ -41,13 +43,21 @@ describe('fields/grade', () => {
   );
 
   it.each([
-    ['card label', GradeCardLabel, 'Like new', 'Like new'],
-    ['table cell', GradeTableCell, 'Good', 'Good'],
-    ['comparison cell', GradeComparisonCell, 'Good', 'Good'],
+    ['card label', GradeCardLabel, 'Like new', 'Like new', {}],
+    ['card label', GradeCardLabel, 'a', 'A', { settings: { coloured: true } }],
+    ['table cell', GradeTableCell, 'Good', 'Good', {}],
+    ['comparison cell', GradeComparisonCell, 'Good', 'Good', {}],
+    [
+      'comparison cell',
+      GradeComparisonCell,
+      'G',
+      'G',
+      { settings: { coloured: true } },
+    ],
   ])(
     'fits into a %s, and leaves it empty without a value',
-    async (_, component, start, text) => {
-      const { read, value } = show(component, start);
+    async (_, component, start, text, changes) => {
+      const { read, value } = show(component, start, changes);
       await expect.poll(read).toBe(text);
 
       value.set({ unexpected: true });
@@ -66,6 +76,29 @@ describe('fields/grade', () => {
     expect(changed).toHaveBeenLastCalledWith('B');
   });
 
+  it('says where a class is on its label', async () => {
+    show(GradeDisplay, 'B', {
+      label: 'Energy class',
+      ...{ settings: { coloured: true } },
+    });
+
+    await screen.findByRole('img', {
+      name: 'Energy class B, on a scale from A to G',
+    });
+  });
+
+  it('asks for a class of the label the market uses', async () => {
+    const changed = edit(GradeFormInput, undefined, {
+      options: ['A+', 'A', 'B'],
+      ...{ settings: { coloured: true } },
+    });
+
+    await screen.findByRole('option', { name: 'A+' });
+    await userEvent.selectOptions(screen.getByRole('combobox'), 'A+');
+
+    expect(changed).toHaveBeenLastCalledWith('A+');
+  });
+
   it('filters by a grade and everything better', async () => {
     const changed = edit(GradeFilter);
 
@@ -75,6 +108,22 @@ describe('fields/grade', () => {
     expect(changed).toHaveBeenLastCalledWith(['New', 'Like new', 'Very good']);
 
     await userEvent.click(screen.getByRole('radio', { name: 'Any' }));
+    expect(changed).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it('filters by a class on a label and everything better', async () => {
+    const changed = edit(GradeFilter, undefined, {
+      settings: { coloured: true },
+    });
+
+    await userEvent.click(
+      await screen.findByRole('radio', { name: 'C or better' }),
+    );
+    expect(changed).toHaveBeenLastCalledWith(['A', 'B', 'C']);
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Any class' }),
+    );
     expect(changed).toHaveBeenLastCalledWith(undefined);
   });
 
@@ -89,6 +138,26 @@ describe('fields/grade', () => {
     expect(changed).toHaveBeenLastCalledWith(
       expect.objectContaining({ options: ['A', 'B'] }),
     );
+  });
+
+  it('lets the market choose the scale of a label', async () => {
+    const changed = edit(GradeSettings);
+
+    await userEvent.click(
+      await screen.findByLabelText(
+        'In colours from green to red, as on an energy label',
+      ),
+    );
+    await userEvent.selectOptions(
+      await screen.findByLabelText('Scale on the label'),
+      'A+++ to D',
+    );
+
+    expect(changed).toHaveBeenLastCalledWith({
+      ...attribute,
+      ...{ settings: { coloured: true } },
+      options: ['A+++', 'A++', 'A+', 'A', 'B', 'C', 'D'],
+    });
   });
 
   function show(

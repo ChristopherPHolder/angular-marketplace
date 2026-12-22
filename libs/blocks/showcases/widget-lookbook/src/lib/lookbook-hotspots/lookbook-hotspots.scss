@@ -1,0 +1,97 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: calc(var(--space) * 2) calc(var(--space) * 4);
+  margin-block-end: calc(var(--space) * 4);
+  color: var(--color-text);
+}
+.head a {
+  font: 600 1rem var(--font-body);
+}
+.scene {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: calc(var(--space) * 1);
+  overflow: hidden;
+  border-radius: calc(var(--radius) * 1.5);
+}
+.panel {
+  position: relative;
+  min-block-size: clamp(13rem, 44cqi, 34rem);
+  background: var(--color-border);
+}
+.panel:only-child {
+  grid-column: 1 / -1;
+  min-block-size: 0;
+  aspect-ratio: 4 / 3;
+}
+.panel:nth-child(3):last-child {
+  grid-column: 1 / -1;
+  min-block-size: 13rem;
+}
+core-media-image {
+  position: absolute;
+  inset: 0;
+}
+.spot {
+  position: absolute;
+  translate: -50% -50%;
+}
+.spot:dir(rtl) {
+  translate: 50% -50%;
+}
+button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 6px solid color-mix(in srgb, var(--color-surface) 55%, transparent);
+  border-radius: 50%;
+  background: var(--color-surface);
+  background-clip: padding-box;
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    rotate var(--motion),
+    scale var(--motion);
+}
+@media (hover: hover) {
+  button:hover {
+    scale: 1.1;
+  }
+}
+button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 0;
+}
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 calc(var(--space) * 4);
+  color: var(--color-text);
+  font: 400 0.9375rem / 1.4 var(--font-body);
+  text-decoration: none;
+}
+.card ds-icon {
+  grid-area: 1 / 2 / 3 / 3;
+}
+.card:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+@container (width >= 40rem) {
+  .scene {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+  .panel:nth-child(3):last-child {
+    grid-column: auto;
+  }
+  .panel:only-child {
+    aspect-ratio: 16 / 9;
+  }
+}

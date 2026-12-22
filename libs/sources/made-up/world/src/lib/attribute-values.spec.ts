@@ -64,9 +64,8 @@ const SHAPES: readonly (readonly [
   ['single-choice', { options: ['Gas', 'Wood'] }, from('Gas', 'Wood')],
   ['size', { options: ['38', '39'] }, from('38', '39')],
   ['grade', { options: ['A', 'B'] }, from('A', 'B')],
-  ['energy-class', { options: ['A+', 'B'] }, from('A\\+', 'B')],
+  ['grade', { settings: { coloured: true } }, expect.stringMatching(/^[A-E]$/)],
   ['multiple-choice', { options: ['Lift'] }, ['Lift']],
-  ['tags', { options: ['Rare'] }, ['Rare']],
   ['colour', { options: ['Navy'] }, 'Navy'],
   [
     'language',
@@ -80,7 +79,11 @@ const SHAPES: readonly (readonly [
     {},
     { street: word, postcode: '1020', town: 'Eastmere', country: 'AT' },
   ],
-  ['coordinates', {}, { latitude: 44.12, longitude: -30.21 }],
+  [
+    'place',
+    { settings: { exact: true } },
+    { latitude: 44.12, longitude: -30.21 },
+  ],
   ['phone-number', {}, expect.stringMatching(/^\+447700900\d{3}$/)],
   ['email-address', {}, expect.stringMatching(/^\S+@mail\.invalid$/)],
   ['link', {}, { url: 'https://more.invalid/', label: 'Something' }],
@@ -89,18 +92,22 @@ const SHAPES: readonly (readonly [
   ['date-range', {}, { from: day, to: day }],
   ['time', {}, clock],
   [
-    'opening-hours',
-    {},
-    expect.arrayContaining([{ weekday: 1, opens: '09:00', closes: '18:00' }]),
+    'schedule',
+    { settings: { opening: true } },
+    expect.arrayContaining([{ weekday: 1, starts: '09:00', ends: '18:00' }]),
   ],
   [
     'schedule',
     {},
     expect.arrayContaining([{ weekday: number, starts: clock, ends: clock }]),
   ],
-  ['person', {}, { name: word, role: 'Something' }],
-  ['company', {}, { name: word }],
-  ['brand', {}, { name: 'Velmora' }],
+  [
+    'person-or-company',
+    { settings: { who: 'person' } },
+    { name: word, role: 'Something' },
+  ],
+  ['person-or-company', { settings: { who: 'company' } }, { name: word }],
+  ['person-or-company', { settings: { who: 'brand' } }, { name: 'Velmora' }],
   [
     'image',
     {},
@@ -117,7 +124,11 @@ const SHAPES: readonly (readonly [
     { url: '/demo/tour.mp4', title: 'Something', poster: '/demo/plan.svg' },
   ],
   ['audio', {}, { url: '/demo/sample.wav', title: 'Something' }],
-  ['model-file', {}, { name: 'bracket.stl', url: '/demo/bracket.stl' }],
+  [
+    'file',
+    { settings: { models: true } },
+    { name: 'bracket.stl', url: '/demo/bracket.stl' },
+  ],
   [
     'certificate',
     {},
@@ -128,9 +139,9 @@ const SHAPES: readonly (readonly [
     {},
     { width: number, height: number, depth: number, unit: 'cm' },
   ],
-  ['age-range', {}, { from: number, to: number }],
+  ['number-range', {}, { from: number, to: number }],
   [
-    'material-mix',
+    'composition',
     { options: ['Oak', 'Ash'] },
     [
       { name: 'Oak', share: number },
@@ -206,7 +217,7 @@ describe(attributeValue, () => {
   });
 
   it('makes a shoe of what shoes are made of', () => {
-    const attribute = { name: 'upper', label: 'Upper', type: 'material-mix' };
+    const attribute = { name: 'upper', label: 'Upper', type: 'composition' };
     const material = expect.stringMatching(
       /^(Leather|Suede|Mesh|Recycled rubber)$/,
     );

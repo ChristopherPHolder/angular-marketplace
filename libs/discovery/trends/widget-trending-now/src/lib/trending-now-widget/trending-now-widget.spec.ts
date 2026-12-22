@@ -18,6 +18,30 @@ import { TrendingNowSettings } from '../trending-now-settings/trending-now-setti
 import { TrendingNowWidget } from '../trending-now-widget/trending-now-widget';
 
 describe(TrendingNowWidget, () => {
+  it('leaves out categories with nothing in them', async () => {
+    mountTrendingNow({
+      seed: {
+        categories: [
+          categoryMother.build({
+            id: 'demo:1',
+            name: 'Bikes',
+            status: 'visible',
+            listings: 3,
+          }),
+          categoryMother.build({
+            id: 'demo:2',
+            name: 'Boats',
+            status: 'visible',
+            listings: 0,
+          }),
+        ],
+      },
+    });
+
+    await screen.findByText('Bikes');
+    expect(screen.queryByText('Boats')).toBeNull();
+  });
+
   it('shows no more than the market wants', async () => {
     mountTrendingNow({ options: { count: 2 } });
 
@@ -65,16 +89,13 @@ describe(TrendingNowWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'rows', 'carousel', 'table'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountTrendingNow({ design });
+  it.each(['rows', 'carousel'])('says what matters as “%s”', async (design) => {
+    mountTrendingNow({ design });
 
-      expect(
-        (await screen.findAllByText(categoryMother.list(1)[0].name)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText(categoryMother.list(1)[0].name)).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});

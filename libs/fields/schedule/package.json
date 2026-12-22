@@ -4,6 +4,7 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@marketplace/core/catalog/util": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/localization/util": "0.0.1",
     "@marketplace/design-system/button": "0.0.1",
@@ -12,8 +13,10 @@
     "@marketplace/design-system/input": "0.0.1",
     "@marketplace/design-system/select": "0.0.1",
     "@marketplace/design-system/switch": "0.0.1",
+    "@marketplace/design-system/table": "0.0.1",
     "@marketplace/design-system/time-picker": "0.0.1",
-    "@marketplace/toolkit/collections": "0.0.1"
+    "@marketplace/toolkit/collections": "0.0.1",
+    "@marketplace/toolkit/dates": "0.0.1"
   },
   "sideEffects": false,
   "private": true

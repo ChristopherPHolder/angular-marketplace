@@ -14,6 +14,25 @@ export interface FileValue {
   readonly file?: File;
 }
 
+/** What the usual formats are good for, as their names say nothing to most people. */
+export const MODEL_FORMATS: Readonly<Record<string, string>> = {
+  stl: 'For 3D printers',
+  '3mf': 'For 3D printers, with colors',
+  obj: 'For most 3D programs',
+  step: 'For engineering programs',
+  stp: 'For engineering programs',
+  glb: 'For websites and phones',
+  gltf: 'For websites and phones',
+  fbx: 'For games and animations',
+  blend: 'For Blender',
+  dxf: 'For laser cutters and mills',
+};
+
+/** Whether the market asks for something to print, mill or open in a program for 3D models. */
+export function wantsModels(settings: unknown): boolean {
+  return partsOf(settings)['models'] === true;
+}
+
 /** An address alone is enough: its last part is the name. */
 export function readFile(value: unknown): FileValue | undefined {
   const parts = partsOf(typeof value === 'string' ? { url: value } : value);
@@ -48,6 +67,11 @@ function nameIn(url: string): string {
 /** "PDF", for people who need to know whether they can open it. */
 export function formatOf({ name, type = '' }: FileValue): string {
   return (extensionOf(name) || (type.split('/')[1] ?? '')).toUpperCase();
+}
+/** Such as `stl`, or `undefined` when it is no model. */
+export function modelFormatOf(name: string): string | undefined {
+  const extension = extensionOf(name);
+  return extension in MODEL_FORMATS ? extension : undefined;
 }
 
 /** Sources write sizes of zero when they don't know them. */

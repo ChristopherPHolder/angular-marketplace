@@ -5,8 +5,7 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { ReviewsStore } from '@marketplace/listing/reviews/data-access';
 import { RatingSummaryBreakdown } from '../rating-summary-breakdown/rating-summary-breakdown';
-import { RatingSummaryByTopic } from '../rating-summary-by-topic/rating-summary-by-topic';
-import { rateTopics, summarizeRatings } from '../rating-summary-of-reviews';
+import { summarizeRatings } from '../rating-summary-of-reviews';
 import {
   RatingSummaryOptions,
   readRatingSummaryOptions,
@@ -21,7 +20,6 @@ import { RatingSummaryStars } from '../rating-summary-stars/rating-summary-stars
     EmptyState,
     ErrorMessage,
     RatingSummaryBreakdown,
-    RatingSummaryByTopic,
     RatingSummarySkeleton,
     RatingSummaryStars,
     TextPipe,
@@ -59,12 +57,6 @@ export class RatingSummaryWidget {
   protected readonly summary = computed(() =>
     summarizeRatings(
       this.reviews.hasValue() ? (this.reviews.value()?.items ?? []) : [],
-    ),
-  );
-  protected readonly topics = computed(() =>
-    rateTopics(
-      this.reviews.hasValue() ? (this.reviews.value()?.items ?? []) : [],
-      this.options.topics,
     ),
   );
 }

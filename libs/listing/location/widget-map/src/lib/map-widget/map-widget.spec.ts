@@ -29,27 +29,12 @@ const listing = listingMother.build({
 });
 
 describe(MapWidget, () => {
-  it.each(['full', 'compact', 'list-first', 'cards'])(
-    'names the place as “%s”',
-    async (design) => {
-      mountMap({ design });
-
-      expect(
-        (await screen.findAllByText(listing.location.city)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
-
-  it('shows the map only when somebody wants it', async () => {
-    mountMap({ design: 'compact' });
-    const show = await screen.findByRole('button', { name: 'Show the map' });
-
-    await userEvent.click(show);
+  it('names the place beside the map', async () => {
+    mountMap();
 
     expect(
-      await screen.findByRole('button', { name: 'Hide the map' }),
-    ).toBeInstanceOf(HTMLElement);
-    expect(show.getAttribute('aria-expanded')).toBe('true');
+      (await screen.findAllByText(listing.location.city)).length,
+    ).toBeGreaterThan(0);
   });
 
   it('needs a page that is about one', async () => {
@@ -97,7 +82,7 @@ describe(MapWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideLocationFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

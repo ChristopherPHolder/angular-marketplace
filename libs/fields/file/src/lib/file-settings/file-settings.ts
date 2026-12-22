@@ -1,35 +1,21 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
+import {
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  output,
+} from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Switch } from '@marketplace/design-system/switch';
+import { wantsModels } from '../file';
 
 /** File in the studio, where a market sets up its catalog. */
 @Component({
   selector: 'field-file-settings',
   imports: [Switch, TextPipe],
-  template: `
-    <ds-switch
-      labelFirst
-      [checked]="settings().required ?? false"
-      (checkedChange)="change({ required: $event })"
-    >
-      {{ 'Sellers have to fill it in' | text }}
-    </ds-switch>
-    <ds-switch
-      labelFirst
-      [checked]="settings().onCard ?? false"
-      (checkedChange)="change({ onCard: $event })"
-    >
-      {{ 'Show it on cards' | text }}
-    </ds-switch>
-    <ds-switch
-      labelFirst
-      [checked]="!!settings().filter"
-      (checkedChange)="change({ filter: $event ? 'yes-no' : undefined })"
-    >
-      {{ 'Let people filter by it' | text }}
-    </ds-switch>
-  `,
+  templateUrl: './file-settings.html',
   styles: `
     :host {
       display: grid;
@@ -51,9 +37,18 @@ export class FileSettings {
     ...this.value(),
   }));
 
+  protected readonly isModels = computed(() =>
+    wantsModels(this.settings().settings),
+  );
+
   protected change(changes: Partial<AttributeDefinition>): void {
     this.settings.update((settings) => ({ ...settings, ...changes }));
     this.valueChange.emit(this.settings());
+  }
+
+  /** For what only this type of field knows. */
+  protected setOwn(changes: Options): void {
+    this.change({ settings: { ...this.settings().settings, ...changes } });
   }
 }
 

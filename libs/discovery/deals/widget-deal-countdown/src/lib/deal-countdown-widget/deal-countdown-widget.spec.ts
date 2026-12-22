@@ -27,11 +27,11 @@ const promotion = promotionMother.build({
 
 describe(DealCountdownWidget, () => {
   it('says how long it lasts', async () => {
-    mountDealCountdown({ design: 'bar' });
+    mountDealCountdown();
 
-    expect(await screen.findByText('3 days and 0 hours left')).toBeInstanceOf(
-      HTMLElement,
-    );
+    expect(
+      await screen.findByRole('timer', { name: '3 days and 0 hours left' }),
+    ).toBeInstanceOf(HTMLElement);
   });
 
   it('leads to everything that is reduced', async () => {
@@ -76,16 +76,13 @@ describe(DealCountdownWidget, () => {
       .toBeNull();
   });
 
-  it.each(['numbers', 'bar', 'flip-clock'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountDealCountdown({ design });
+  it('says what matters', async () => {
+    mountDealCountdown();
 
-      expect(
-        (await screen.findAllByText('Spring sale')).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect((await screen.findAllByText('Spring sale')).length).toBeGreaterThan(
+      0,
+    );
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});

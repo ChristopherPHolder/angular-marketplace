@@ -69,16 +69,13 @@ describe(CollectionCarouselWidget, () => {
       .toBeNull();
   });
 
-  it.each(['cards', 'covers', 'stacked'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountCollectionCarousel({ design });
+  it.each(['cards', 'covers'])('says what matters as “%s”', async (design) => {
+    mountCollectionCarousel({ design });
 
-      expect(
-        (await screen.findAllByText(collectionMother.list(1)[0].name)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText(collectionMother.list(1)[0].name)).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});

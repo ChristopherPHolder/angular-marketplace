@@ -1,0 +1,46 @@
+@if (recent) {
+  @if (!recent.texts().length) {
+    <ds-empty-state
+      [heading]="'What you look for shows up here' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ul>
+      @for (text of recent.texts(); track text) {
+        <li>
+          <ds-icon name="clock" [size]="18" />
+          <a
+            dsLink
+            look="quiet"
+            coreMarketLink="search/results/results"
+            [marketLinkParams]="{ q: text }"
+            >{{ text }}</a
+          >
+          <button
+            type="button"
+            dsButton
+            iconOnly
+            variant="ghost"
+            size="small"
+            [attr.aria-label]="'Forget {what}' | text: { what: text }"
+            (click)="recent.forget(text)"
+          >
+            <ds-icon name="close" [size]="16" />
+          </button>
+        </li>
+      }
+    </ul>
+    <button
+      type="button"
+      dsButton
+      variant="ghost"
+      size="small"
+      (click)="recent.clear()"
+    >
+      {{ 'Forget all of them' | text }}
+    </button>
+  }
+}

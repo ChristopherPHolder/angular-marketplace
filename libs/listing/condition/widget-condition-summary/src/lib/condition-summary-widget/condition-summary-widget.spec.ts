@@ -25,9 +25,9 @@ const listing = listingMother.build({
 describe(ConditionSummaryWidget, () => {
   it('marks where this one stands', async () => {
     mountConditionSummary();
-    const here = await screen.findByText('Good', { selector: 'li' });
 
-    expect(here.getAttribute('aria-current')).toBe('true');
+    const here = await screen.findByRole('listitem', { current: true });
+    expect(here.textContent.trim()).toBe('Good');
   });
 
   it('disappears when there is nothing to show', async () => {
@@ -75,14 +75,11 @@ describe(ConditionSummaryWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'steps', 'dial', 'badge'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountConditionSummary({ design });
+  it.each(['steps', 'dial'])('says what matters as “%s”', async (design) => {
+    mountConditionSummary({ design });
 
-      expect((await screen.findAllByText(/Good/)).length).toBeGreaterThan(0);
-    },
-  );
+    expect((await screen.findAllByText(/Good/)).length).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -109,7 +106,7 @@ describe(ConditionSummaryWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideConditionFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

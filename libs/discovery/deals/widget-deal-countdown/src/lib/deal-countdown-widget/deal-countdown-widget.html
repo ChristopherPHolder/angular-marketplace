@@ -8,26 +8,36 @@
     @if (!label) {
       <h2>{{ options.title | text }}</h2>
     }
-    @switch (design) {
-      @case ('bar') {
-        <discovery-deal-countdown-bar
-          [promotion]="promotions.value().items[0]"
-          [time]="time()"
-        />
-      }
-      @case ('flip-clock') {
-        <discovery-deal-countdown-flip-clock
-          [promotion]="promotions.value().items[0]"
-          [time]="time()"
-        />
-      }
-      @default {
-        <discovery-deal-countdown-numbers
-          [promotion]="promotions.value().items[0]"
-          [time]="time()"
-        />
-      }
-    }
+    <strong>{{ promotions.value().items[0] | promotionTitle }}</strong>
+    <div
+      class="boxes"
+      role="timer"
+      [attr.aria-label]="
+        (time().days
+          ? '{days} days and {hours} hours left'
+          : '{hours} hours and {minutes} minutes left'
+        )
+          | text
+            : {
+                days: time().days,
+                hours: time().hours,
+                minutes: time().minutes,
+              }
+      "
+    >
+      <span
+        ><b>{{ time().days | number: { minimumIntegerDigits: 2 } }}</b>
+        {{ 'days' | text }}</span
+      >
+      <span
+        ><b>{{ time().hours | number: { minimumIntegerDigits: 2 } }}</b>
+        {{ 'hours' | text }}</span
+      >
+      <span
+        ><b>{{ time().minutes | number: { minimumIntegerDigits: 2 } }}</b>
+        {{ 'minutes' | text }}</span
+      >
+    </div>
     @if (promotions.value().items[0]; as promotion) {
       <p>
         <a dsLink coreMarketLink="discovery/deals/deals">{{

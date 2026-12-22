@@ -18,21 +18,7 @@ import { CollectionGridOptions } from '../collection-grid-options';
       </li>
     }
   </ul>`,
-  styles: `
-    :host {
-      display: block;
-    }
-    .items {
-      display: grid;
-      gap: calc(var(--space) * 4);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .items {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
-    }
-  `,
+  styleUrl: './collection-grid-covers.scss',
 })
 export class CollectionGridCovers {
   readonly options = input.required<CollectionGridOptions>();

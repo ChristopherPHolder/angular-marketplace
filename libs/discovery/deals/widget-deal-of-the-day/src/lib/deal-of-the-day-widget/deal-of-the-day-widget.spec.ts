@@ -34,7 +34,7 @@ const listings = [
 
 describe(DealOfTheDayWidget, () => {
   it('picks the one that got cheapest, and says by how much', async () => {
-    mountDealOfTheDay();
+    mountDealOfTheDay({ design: 'hero' });
 
     expect(await screen.findByText('25% off')).toBeInstanceOf(HTMLElement);
     expect(screen.queryByText('Desk lamp')).toBeNull();
@@ -77,16 +77,11 @@ describe(DealOfTheDayWidget, () => {
       .toBeNull();
   });
 
-  it.each(['hero', 'tile', 'strip'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountDealOfTheDay({ design });
+  it.each(['hero', 'tile'])('says what matters as “%s”', async (design) => {
+    mountDealOfTheDay({ design });
 
-      expect((await screen.findAllByText('Oak table')).length).toBeGreaterThan(
-        0,
-      );
-    },
-  );
+    expect((await screen.findAllByText('Oak table')).length).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});

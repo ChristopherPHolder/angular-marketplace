@@ -53,12 +53,18 @@ const chosenFile = `
  *
  * @param emit an expression that makes the value of `file`
  * @param chosen how the file that is there already looks
+ * @param own expressions for `accept`, `text` and `megabytes`, when the settings decide
  */
 const fileInput = ({
   accept,
   icon,
   text,
   megabytes,
+  own = {
+    accept: `'${accept}'`,
+    text: `'${text}'`,
+    megabytes: 'maxSize',
+  },
   emit,
   chosen,
   below = '',
@@ -74,10 +80,10 @@ const fileInput = ({
   </div>
   ${below}
 } @else {
-  <ds-file-picker icon="${icon}" accept="${accept}" [maxSize]="maxSize" [language]="language()" [required]="attribute().required ?? false" [removeLabel]="removeLabel" (valueChange)="choose($event[0])" (rejected)="problem.set($event[0].reason)">{{ '${text}' | text }}</ds-file-picker>
+  <ds-file-picker icon="${icon}" ${own.accept.startsWith("'") ? `accept="${accept}"` : `[accept]="${own.accept}"`} [maxSize]="${own.megabytes}" [language]="language()" [required]="attribute().required ?? false" [removeLabel]="removeLabel" (valueChange)="choose($event[0])" (rejected)="problem.set($event[0].reason)">{{ ${own.text} | text }}</ds-file-picker>
 }
 @if (problem(); as reason) {
-  <p role="alert">{{ (reason === 'size' ? 'This file is larger than {size}' : 'This kind of file does not work here') | text: { size: (maxSize | fileSize) } }}</p>
+  <p role="alert">{{ (reason === 'size' ? 'This file is larger than {size}' : 'This kind of file does not work here') | text: { size: (${own.megabytes} | fileSize) } }}</p>
 }`,
   styles: `
 :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--space) * 3); }
@@ -85,8 +91,7 @@ const fileInput = ({
 p { margin: 0; color: var(--color-danger); }
 ${styles}`,
   members: `
-  protected readonly maxSize = ${megabytes} * 1_000_000;
-  protected readonly language = computed(() => this.texts.language());
+${megabytes ? `  protected readonly maxSize = ${megabytes} * 1_000_000;\n` : ''}  protected readonly language = computed(() => this.texts.language());
   protected readonly problem = signal('');
   protected readonly removeLabel = (file: File) =>
     this.texts.text('Remove {name}', { name: file.name });
@@ -124,6 +129,12 @@ const stubUrls = `
 
 const downloadLink = `<a dsLink look="standalone" [attr.download]="file.name" [href]="file.url"><ds-icon name="download" /> {{ file.name }}</a>`;
 
+const MODELS = { settings: { models: true } };
+const isModels = `
+  protected readonly isModels = computed(() =>
+    wantsModels(this.attribute().settings),
+  );`;
+
 const file = {
   type: 'FileValue',
   model: `
@@ -134,6 +145,25 @@ export interface FileValue {
   readonly size?: number;
   /** Such as \`application/pdf\`. */
   readonly type?: string;${chosenFile}
+}
+
+/** What the usual formats are good for, as their names say nothing to most people. */
+export const MODEL_FORMATS: Readonly<Record<string, string>> = {
+  stl: 'For 3D printers',
+  '3mf': 'For 3D printers, with colors',
+  obj: 'For most 3D programs',
+  step: 'For engineering programs',
+  stp: 'For engineering programs',
+  glb: 'For websites and phones',
+  gltf: 'For websites and phones',
+  fbx: 'For games and animations',
+  blend: 'For Blender',
+  dxf: 'For laser cutters and mills',
+};
+
+/** Whether the market asks for something to print, mill or open in a program for 3D models. */
+export function wantsModels(settings: unknown): boolean {
+  return partsOf(settings)['models'] === true;
 }
 
 /** An address alone is enough: its last part is the name. */
@@ -167,12 +197,22 @@ function nameIn(url: string): string {
 export function formatOf({ name, type = '' }: FileValue): string {
   return (extensionOf(name) || (type.split('/')[1] ?? '')).toUpperCase();
 }
+/** Such as \`stl\`, or \`undefined\` when it is no model. */
+export function modelFormatOf(name: string): string | undefined {
+  const extension = extensionOf(name);
+  return extension in MODEL_FORMATS ? extension : undefined;
+}
 ${readFileParts}`,
   pipes: {
     fileSize: sizePipe,
     fileFormat: {
       doc: '"PDF", for people who need to know whether they can open it.',
       code: 'return formatOf(value);',
+    },
+    modelUse: {
+      doc: 'What a 3D model is good for, and nothing for other files.',
+      code: `
+    return this.texts.text(MODEL_FORMATS[modelFormatOf(value.name) ?? ''] ?? '');`,
     },
   },
   display: {
@@ -184,10 +224,14 @@ ${readFileParts}`,
     {{ file.name }}
   }
   <span class="about">{{ file | fileFormat }} {{ file.size | fileSize }}</span>
+  @if (file | modelUse; as use) {
+    <div class="about use">{{ use }}</div>
+  }
 }`,
     styles: `
 :host { overflow-wrap: anywhere; }
-.about { margin-inline-start: calc(var(--space) * 2); color: var(--color-text-muted); font-size: 0.875em; }`,
+.about { margin-inline-start: calc(var(--space) * 2); color: var(--color-text-muted); font-size: 0.875em; }
+.use { margin-inline-start: 0; }`,
   },
   cardLabel: {
     template: `
@@ -195,12 +239,17 @@ ${readFileParts}`,
   <ds-icon name="file" /> {{ file | fileFormat }}
 }`,
   },
-  filter: presenceFilter('Only with a file'),
+  filter: presenceFilter('Only with a file', {
+    labelIs: "(isModels() ? 'Only with a 3D model' : 'Only with a file')",
+    members: isModels,
+  }),
   formInput: fileInput({
-    accept: '.pdf,.doc,.docx,.xlsx,.txt,.csv,.zip',
     icon: 'file',
-    text: 'Choose a file or drop it here',
-    megabytes: 20,
+    own: {
+      accept: 'accept()',
+      text: "(isModels() ? 'Choose a 3D model or drop it here' : 'Choose a file or drop it here')",
+      megabytes: 'maxSize()',
+    },
     emit: `{
         name: file.name,
         url: '',
@@ -209,6 +258,22 @@ ${readFileParts}`,
         file,
       }`,
     chosen: `<span><ds-icon name="file" /> {{ chosen.name }} {{ chosen.size | fileSize }}</span>`,
+    below: `
+@if (chosen | modelUse; as use) {
+  <div>{{ use }}</div>
+}`,
+    members: `${isModels}
+  /** Models are large. */
+  protected readonly maxSize = computed(
+    () => (this.isModels() ? 100 : 20) * 1_000_000,
+  );
+  protected readonly accept = computed(() =>
+    this.isModels()
+      ? Object.keys(MODEL_FORMATS)
+          .map((format) => \`.\${format}\`)
+          .join()
+      : '.pdf,.doc,.docx,.xlsx,.txt,.csv,.zip',
+  );`,
     tests: [
       [
         'hands over what somebody chose, for whoever uploads it',
@@ -230,6 +295,28 @@ ${readFileParts}`,
   });
   await userEvent.click(await screen.findByRole('button', { name: 'Remove' }));
   expect(changed).toHaveBeenLastCalledWith(undefined);`,
+      ],
+      [
+        'takes models and nothing else',
+        `
+  const changed = edit($FormInput, undefined, ${JSON.stringify(MODELS)});
+  const field = await screen.findByLabelText('Choose a 3D model or drop it here');
+
+  fireEvent.drop(field, { dataTransfer: { files: [new File(['x'], 'photo.jpg')] } });
+  await screen.findByRole('alert');
+  expect(changed).not.toHaveBeenCalled();
+
+  const hook = new File(['12345'], 'hook.stl');
+  await userEvent.upload(field, hook);
+  expect(changed).toHaveBeenLastCalledWith({
+    name: 'hook.stl',
+    url: '',
+    size: 5,
+    type: 'application/octet-stream',
+    file: hook,
+  });
+  await screen.findByText('For 3D printers');
+  expect(screen.queryByRole('alert')).toBeNull();`,
       ],
       [
         'says when a kind of file does not work',
@@ -262,13 +349,40 @@ ${readFileParts}`,
   }
 }`,
   },
-  settings: settings({ filter: 'yes-no' }),
+  settings: settings({
+    filter: 'yes-no',
+    template: `
+<ds-switch labelFirst [checked]="isModels()" (checkedChange)="setOwn({ models: $event || undefined })">
+  {{ 'These are 3D models' | text }}
+</ds-switch>`,
+    members: `
+  protected readonly isModels = computed(() =>
+    wantsModels(this.settings().settings),
+  );
+`,
+    tests: [
+      [
+        'lets the market ask for 3D models',
+        `
+  const changed = edit($Settings);
+
+  await userEvent.click(await screen.findByLabelText('These are 3D models'));
+
+  expect(changed).toHaveBeenLastCalledWith({ ...attribute, ...${JSON.stringify(MODELS)} });`,
+      ],
+    ],
+  }),
   shows: [
     [
       { name: 'Manual.pdf', url: '/files/1', size: 2400000 },
       'Manual.pdfPDF 2.4 MB',
     ],
     ['https://example.com/files/size%20chart.xlsx?v=2', 'size chart.xlsxXLSX'],
+    [
+      { name: 'hook.stl', url: '/files/1', size: 2400000 },
+      'hook.stlSTL 2.4 MBFor 3D printers',
+    ],
+    ['/models/chair.GLB?v=2', 'chair.GLBGLB For websites and phones'],
   ],
   hides: [
     'javascript:alert(1)',
@@ -734,164 +848,6 @@ audio { flex: 1 1 14em; min-inline-size: 0; }`,
   ],
 };
 
-const modelFile = {
-  type: 'ModelFile',
-  model: `
-/** Something to print, mill or open in a program for 3D models. */
-export interface ModelFile {
-  readonly name: string;
-  readonly url: string;
-  /** In bytes. */
-  readonly size?: number;${chosenFile}
-}
-
-/** What the usual formats are good for, as their names say nothing to most people. */
-export const MODEL_FORMATS: Readonly<Record<string, string>> = {
-  stl: 'For 3D printers',
-  '3mf': 'For 3D printers, with colors',
-  obj: 'For most 3D programs',
-  step: 'For engineering programs',
-  stp: 'For engineering programs',
-  glb: 'For websites and phones',
-  gltf: 'For websites and phones',
-  fbx: 'For games and animations',
-  blend: 'For Blender',
-  dxf: 'For laser cutters and mills',
-};
-
-export function readModelFile(value: unknown): ModelFile | undefined {
-  const parts = partsOf(typeof value === 'string' ? { url: value } : value);
-  const chosen = parts['file'] instanceof File ? parts['file'] : undefined;
-  const url = readUrl(parts['url']);
-  const ending = url?.replace(/[?#].*$/, '').split('/').pop();
-  const name = textIn(parts['name']) ?? chosen?.name ?? ending;
-  if (!name || (!url && !chosen) || !modelFormatOf(name)) return undefined;
-  const size = readSize(parts['size']);
-  return {
-    name,
-    url: url ?? '',
-    ...(size ? { size } : {}),
-    ...(chosen ? { file: chosen } : {}),
-  };
-}
-
-/** Such as \`stl\`, or \`undefined\` when it is no model. */
-export function modelFormatOf(name: string): string | undefined {
-  const extension = extensionOf(name);
-  return extension in MODEL_FORMATS ? extension : undefined;
-}
-${readFileParts}`,
-  pipes: {
-    fileSize: sizePipe,
-    modelFormat: {
-      doc: '"STL", or what that is good for.',
-      takes: "as?: 'use'",
-      code: `
-    const format = modelFormatOf(value.name) ?? '';
-    return as === 'use'
-      ? this.texts.text(MODEL_FORMATS[format])
-      : format.toUpperCase();`,
-    },
-  },
-  display: {
-    template: `
-@if (value(); as file) {
-  <div class="file">
-    <ds-badge>{{ file | modelFormat }}</ds-badge>
-    @if (file.url) {
-      <a dsLink look="standalone" [attr.download]="file.name" [href]="file.url">{{ file.name }}</a>
-    } @else {
-      {{ file.name }}
-    }
-    <span class="about">{{ file.size | fileSize }}</span>
-  </div>
-  <div class="about">{{ file | modelFormat: 'use' }}</div>
-}`,
-    styles: `
-.file { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); overflow-wrap: anywhere; }
-.about { color: var(--color-text-muted); font-size: 0.875em; }`,
-  },
-  cardLabel: 'value() | modelFormat',
-  filter: presenceFilter('Only with a 3D model'),
-  formInput: fileInput({
-    accept: '.stl,.3mf,.obj,.step,.stp,.glb,.gltf,.fbx,.blend,.dxf',
-    icon: 'package',
-    text: 'Choose a 3D model or drop it here',
-    megabytes: 100,
-    emit: `{ name: file.name, url: '', size: file.size, file }`,
-    chosen: `
-<span><ds-badge>{{ chosen | modelFormat }}</ds-badge> {{ chosen.name }} {{ chosen.size | fileSize }}</span>`,
-    below: `<div>{{ chosen | modelFormat: 'use' }}</div>`,
-    tests: [
-      [
-        'takes models and nothing else',
-        `
-  const changed = edit($FormInput);
-  const field = await screen.findByLabelText('Choose a 3D model or drop it here');
-
-  fireEvent.drop(field, { dataTransfer: { files: [new File(['x'], 'photo.jpg')] } });
-  await screen.findByRole('alert');
-  expect(changed).not.toHaveBeenCalled();
-
-  const hook = new File(['12345'], 'hook.stl');
-  await userEvent.upload(field, hook);
-  expect(changed).toHaveBeenLastCalledWith({
-    name: 'hook.stl',
-    url: '',
-    size: 5,
-    file: hook,
-  });
-  await screen.findByText('For 3D printers');
-  expect(screen.queryByRole('alert')).toBeNull();`,
-      ],
-    ],
-  }),
-  comparisonCell: {
-    template: `
-@if (value(); as file) {
-  {{ file | modelFormat }} {{ file.size | fileSize }}
-}`,
-  },
-  tableCell: {
-    template:
-      '<span [title]="value()?.name ?? \'\'">{{ value() | modelFormat }}</span>',
-  },
-  settings: settings({ filter: 'yes-no' }),
-  shows: [
-    [
-      { name: 'hook.stl', url: '/files/1', size: 2400000 },
-      'STLhook.stl2.4 MBFor 3D printers',
-    ],
-    ['/models/chair.GLB?v=2', 'GLBchair.GLBFor websites and phones'],
-  ],
-  hides: [
-    { name: 'photo.jpg', url: '/files/1' },
-    { name: 'hook.stl' },
-    'javascript:alert(1)//hook.stl',
-    12,
-    null,
-  ],
-  short: [
-    ['CardLabel', { name: 'hook.stl', url: '/files/1' }, 'STL'],
-    ['TableCell', { name: 'hook.stl', url: '/files/1' }, 'STL'],
-    [
-      'ComparisonCell',
-      { name: 'hook.stl', url: '/files/1', size: 5000 },
-      'STL 5 kB',
-    ],
-  ],
-  tests: [
-    [
-      'saves the file under its name',
-      `
-  show($Display, { name: 'hook.stl', url: '/files/1' });
-
-  const link = await screen.findByRole<HTMLAnchorElement>('link', { name: 'hook.stl' });
-  expect(link.download).toBe('hook.stl');`,
-    ],
-  ],
-};
-
 const certificate = {
   type: 'readonly Certificate[]',
   model: `
@@ -1181,6 +1137,5 @@ export const media = {
   image,
   video,
   audio,
-  'model file': modelFile,
   certificate,
 };

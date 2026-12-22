@@ -1,8 +1,9 @@
 import { Type, inputBinding, outputBinding, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { screen } from '@testing-library/dom';
+import { fireEvent, screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { parseCoordinates } from './place';
 import { PlaceDisplay } from './place-display/place-display';
 import { PlaceCardLabel } from './place-card-label/place-card-label';
 import { PlaceFilter } from './place-filter/place-filter';
@@ -25,23 +26,36 @@ describe('fields/place', () => {
       'Graz, Styria, Austria',
     ],
     [{ name: 'Graz', country: 'Austria' }, 'Graz'],
+    [
+      { latitude: 48.20821, longitude: 16.3738 },
+      '48.2082° N, 16.3738° EShow on a map',
+    ],
+    [{ latitude: -33.8568, longitude: -70 }, '33.8568° S, 70° WShow on a map'],
+    [{ name: 'Graz', latitude: 47.07, longitude: 15.44 }, 'GrazShow on a map'],
   ])('writes %j as %j', async (value, text) => {
     const { read } = show(PlaceDisplay, value);
 
     await expect.poll(read).toBe(text);
   });
 
-  it.each([[''], [{ region: 'Styria' }], [8010], [null], [[]]])(
-    'shows nothing instead of %j',
-    async (wrong) => {
-      const { read, value } = show(PlaceDisplay, 'Graz');
-      await expect.poll(read).toBe('Graz');
+  it.each([
+    [''],
+    [{ region: 'Styria' }],
+    [8010],
+    [null],
+    [[]],
+    [{ latitude: 91, longitude: 0 }],
+    [{ latitude: '48', longitude: '16' }],
+    [{ latitude: 48 }],
+    [[48, 16]],
+  ])('shows nothing instead of %j', async (wrong) => {
+    const { read, value } = show(PlaceDisplay, 'Graz');
+    await expect.poll(read).toBe('Graz');
 
-      value.set(wrong);
+    value.set(wrong);
 
-      await expect.poll(read).toBe('');
-    },
-  );
+    await expect.poll(read).toBe('');
+  });
 
   it.each([
     ['card label', PlaceCardLabel, { name: 'Graz', country: 'AT' }, 'Graz'],
@@ -51,6 +65,19 @@ describe('fields/place', () => {
       PlaceComparisonCell,
       { name: 'Graz', country: 'AT' },
       'Graz, Austria',
+    ],
+    [
+      'card label',
+      PlaceCardLabel,
+      { latitude: 48.2082, longitude: 16.3738 },
+      'On the map',
+    ],
+    ['table cell', PlaceTableCell, { latitude: 0, longitude: 0 }, '0° N, 0° E'],
+    [
+      'comparison cell',
+      PlaceComparisonCell,
+      { latitude: 48.2082, longitude: 16.3738 },
+      '48.2082° N, 16.3738° E',
     ],
   ])(
     'fits into a %s, and leaves it empty without a value',
@@ -63,6 +90,15 @@ describe('fields/place', () => {
       await expect.poll(read).toBe('');
     },
   );
+
+  it('reads degrees with minutes and seconds', async () => {
+    expect(parseCoordinates('33°30\'0"S 70°15\'0"W')).toEqual({
+      latitude: -33.5,
+      longitude: -70.25,
+    });
+    expect(parseCoordinates('48.2 N')).toBeUndefined();
+    expect(parseCoordinates('91, 16')).toBeUndefined();
+  });
 
   it('filters by some of the options', async () => {
     const changed = edit(PlaceFilter, undefined, {
@@ -86,6 +122,22 @@ describe('fields/place', () => {
     expect(changed).toHaveBeenLastCalledWith(['Graz']);
   });
 
+  it('filters out listings without one', async () => {
+    const changed = edit(PlaceFilter, undefined, { settings: { exact: true } });
+
+    await userEvent.click(
+      await screen.findByRole('switch', {
+        name: 'Only with a place on the map',
+      }),
+    );
+    expect(changed).toHaveBeenLastCalledWith(true);
+
+    await userEvent.click(
+      screen.getByRole('switch', { name: 'Only with a place on the map' }),
+    );
+    expect(changed).toHaveBeenLastCalledWith(undefined);
+  });
+
   it('needs a town, and takes what else there is to say', async () => {
     const changed = edit(PlaceFormInput);
 
@@ -98,6 +150,59 @@ describe('fields/place', () => {
       name: 'Bad Aussee',
       region: 'Styria',
       country: 'AT',
+    });
+  });
+
+  it('takes what people copy from a map', async () => {
+    const changed = edit(PlaceFormInput, undefined, {
+      settings: { exact: true },
+    });
+    const field = await screen.findByRole<HTMLInputElement>('textbox');
+
+    await userEvent.click(field);
+    await userEvent.paste('48.2082° N, 16.3738° E');
+
+    expect(changed).toHaveBeenLastCalledWith({
+      latitude: 48.2082,
+      longitude: 16.3738,
+    });
+    expect(field.value).toBe('48.2082° N, 16.3738° E');
+  });
+
+  it('finds out where somebody is', async () => {
+    vi.stubGlobal('navigator', {
+      ...navigator,
+      geolocation: {
+        getCurrentPosition: (found: (position: unknown) => void) =>
+          found({ coords: { latitude: 48.20821234, longitude: -16.3738 } }),
+      },
+    });
+    const changed = edit(PlaceFormInput, undefined, {
+      settings: { exact: true },
+    });
+
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Use where I am' }),
+    );
+
+    expect(changed).toHaveBeenLastCalledWith({
+      latitude: 48.2082,
+      longitude: -16.3738,
+    });
+    vi.unstubAllGlobals();
+  });
+
+  it('lets the market ask for a spot, and changes the filter along', async () => {
+    const changed = edit(PlaceSettings, undefined, { filter: 'list' });
+
+    await userEvent.click(
+      await screen.findByLabelText('Ask for a spot on the map'),
+    );
+
+    expect(changed).toHaveBeenLastCalledWith({
+      ...attribute,
+      ...{ settings: { exact: true } },
+      filter: 'yes-no',
     });
   });
 

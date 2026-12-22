@@ -85,6 +85,9 @@ export function studioBlocks(exportsOf, standardOf) {
   };
 }
 
+/** A market opens with its landing page, so nothing more is in the address. */
+const addressOf = (path) => (path === 'discovery/landing' ? '' : path);
+
 function pageBlock(area, domain, path, page) {
   const told = DOMAINS.get(path);
   const isFirst = told?.pages.keys().next().value === slug(page);
@@ -96,7 +99,7 @@ function pageBlock(area, domain, path, page) {
     name: `${path}/${slug(page)}`,
     label: sentence(page),
     module: path,
-    path: isFirst ? path : `${path}/${slug(page)}`,
+    path: isFirst ? addressOf(path) : `${path}/${slug(page)}`,
     ...(needsId && entity && { about: entityOf(entity).plural }),
     kind: templateFor(area, path, kind),
     isForStaff:

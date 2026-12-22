@@ -28,11 +28,15 @@ export function formSchemaOf({ attributes }: ListingType): FormSchema {
   return { fields: attributes.map(fieldOf) };
 }
 
+function typeOf(type: string, format: unknown): FieldType {
+  if (type === 'text' && format === 'long') return 'long-text';
+  return PLAIN[type] ?? 'custom';
+}
+
 function fieldOf(attribute: AttributeDefinition): FieldSchema {
   const { name, label, unit, options, required, settings } = attribute;
-  const format = settings?.['format'];
-  const isLong = attribute.type === 'text' && format === 'long';
-  const type = isLong ? 'long-text' : (PLAIN[attribute.type] ?? 'custom');
+  const { format, own } = settings ?? {};
+  const type = own ? 'custom' : typeOf(attribute.type, format);
   return {
     name,
     label,

@@ -4,10 +4,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { AvailabilityStore } from '@marketplace/listing/availability/data-access';
-import { StockLevelBadge } from '../stock-level-badge/stock-level-badge';
-import { StockLevelCompact } from '../stock-level-compact/stock-level-compact';
 import { StockLevelDial } from '../stock-level-dial/stock-level-dial';
-import { StockLevelFull } from '../stock-level-full/stock-level-full';
 import {
   StockLevelOptions,
   readStockLevelOptions,
@@ -24,10 +21,7 @@ const TONES = ['danger', 'warning', 'success'] as const;
   imports: [
     EmptyState,
     ErrorMessage,
-    StockLevelBadge,
-    StockLevelCompact,
     StockLevelDial,
-    StockLevelFull,
     StockLevelSkeleton,
     StockLevelSteps,
     TextPipe,
@@ -53,7 +47,7 @@ export class StockLevelWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(AvailabilityStore);
   protected readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
+  protected readonly design = this.widget.design ?? 'steps';
   protected readonly options = readStockLevelOptions(this.widget.options);
   protected readonly listing = this.store.listing(() => this.listingId);
   protected readonly value = computed(() => {

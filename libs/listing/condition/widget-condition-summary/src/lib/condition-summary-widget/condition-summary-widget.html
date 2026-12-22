@@ -7,61 +7,24 @@
       [level]="3"
     />
   } @else {
-    @if (design !== 'badge') {
-      @if (!label) {
-        <h2>{{ options.title | text }}</h2>
-      }
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
     }
     @if (standing(); as at) {
       @switch (design) {
-        @case ('compact') {
-          @defer (on immediate; hydrate on viewport) {
-            <listing-condition-summary-compact
-              [options]="options"
-              [standing]="at"
-              [levels]="options.levels"
-            />
-          } @placeholder {
-            <listing-condition-summary-skeleton />
-          }
-        }
-        @case ('steps') {
-          @defer (on immediate; hydrate on viewport) {
-            <listing-condition-summary-steps
-              [standing]="at"
-              [levels]="options.levels"
-            />
-          } @placeholder {
-            <listing-condition-summary-skeleton />
-          }
-        }
         @case ('dial') {
-          @defer (on immediate; hydrate on viewport) {
-            <listing-condition-summary-dial
-              [options]="options"
-              [standing]="at"
-              [levels]="options.levels"
-            />
-          } @placeholder {
-            <listing-condition-summary-skeleton />
-          }
-        }
-        @case ('badge') {
-          @defer (on immediate; hydrate on viewport) {
-            <listing-condition-summary-badge [standing]="at" />
-          } @placeholder {
-            <listing-condition-summary-skeleton />
-          }
+          <listing-condition-summary-dial
+            [options]="options"
+            [standing]="at"
+            [levels]="options.levels"
+          />
         }
         @default {
-          @defer (on immediate; hydrate on viewport) {
-            <listing-condition-summary-full
-              [standing]="at"
-              [levels]="options.levels"
-            />
-          } @placeholder {
-            <listing-condition-summary-skeleton />
-          }
+          <listing-condition-summary-steps
+            [options]="options"
+            [standing]="at"
+            [levels]="options.levels"
+          />
         }
       }
     }

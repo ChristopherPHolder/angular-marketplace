@@ -6,16 +6,16 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 | Where                              | Components | How it is counted                                                                        |
 | ---------------------------------- | ---------: | ---------------------------------------------------------------------------------------- |
-| Pages                              |      1,567 | 395 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
+| Pages                              |      1,566 | 394 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
 | Widget designs                     |        505 | 97 of the 393 widgets have several designs to choose from, the others have one           |
 | Widget loading states and settings |        786 | One of each per widget                                                                   |
 | Shared parts of domains            |        639 | 3 per domain                                                                             |
-| Fields                             |        315 | 45 types, shown in 7 places                                                              |
+| Fields                             |        245 | 35 types, shown in 7 places                                                              |
 | Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                    |
 | Entities                           |        110 | 3 views each, and more where a page shows them                                           |
 | Design system                      |        246 | 82 components with 2 inner parts each                                                    |
-| Core                               |        108 | 32 chart parts, 16 printed documents and others                                          |
-| **Total**                          |  **4,414** |                                                                                          |
+| Core                               |        107 | 32 chart parts, 16 printed documents and others                                          |
+| **Total**                          |  **4,342** |                                                                                          |
 
 <!-- /map -->
 
@@ -177,8 +177,8 @@ Sections that fit on any page: 15 groups, 57 blocks and 42 designs.
 
 ## Fields
 
-The catalog describes a product with fields. Each of the 45 types has a component for each of 7 places: display, card label, filter, form input, comparison cell, table cell, settings.
+The catalog describes a product with fields. Each of the 35 types has a component for each of 7 places: display, card label, filter, form input, comparison cell, table cell, settings.
 
-text, number, measurement, dimensions, price, yes or no, single choice, multiple choice, colour, size, date, date range, time, duration, schedule, number range, rating, grade, country, language, place, address, phone number, email address, link, file, image, video, audio, certificate, person or company, barcode, composition, table, opening hours, model file, person, company, brand, age range, energy class, material mix, nutrition table, tags, coordinates.
+text, number, measurement, dimensions, price, yes or no, single choice, multiple choice, colour, size, date, date range, time, duration, schedule, number range, rating, grade, country, language, place, address, phone number, email address, link, file, image, video, audio, certificate, person or company, barcode, composition, table, nutrition table.
 
 <!-- /lists -->

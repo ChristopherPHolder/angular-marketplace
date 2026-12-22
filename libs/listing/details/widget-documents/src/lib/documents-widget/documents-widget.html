@@ -11,40 +11,11 @@
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-documents-compact [rows]="rows()" />
-        } @placeholder {
-          <listing-documents-skeleton />
-        }
-      }
       @case ('timeline') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-documents-timeline [options]="options" [rows]="rows()" />
-        } @placeholder {
-          <listing-documents-skeleton />
-        }
-      }
-      @case ('table') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-documents-table [options]="options" [rows]="rows()" />
-        } @placeholder {
-          <listing-documents-skeleton />
-        }
-      }
-      @case ('cards') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-documents-cards [rows]="rows()" />
-        } @placeholder {
-          <listing-documents-skeleton />
-        }
+        <listing-documents-timeline [options]="options" [rows]="rows()" />
       }
       @default {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-documents-full [rows]="rows()" />
-        } @placeholder {
-          <listing-documents-skeleton />
-        }
+        <listing-documents-table [options]="options" [rows]="rows()" />
       }
     }
   }

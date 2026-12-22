@@ -64,7 +64,8 @@ export const tierraYMotor: MarketDefinition = {
       tractor: {
         label: 'Tractores',
         attributes: [
-          attribute('brand', 'Marca', 'brand', {
+          attribute('brand', 'Marca', 'person-or-company', {
+            settings: { who: 'brand' },
             filter: 'list',
             onCard: true,
           }),
@@ -116,7 +117,10 @@ export const tierraYMotor: MarketDefinition = {
             group: 'Papeles',
             options: ['Inspección técnica', 'Homologación'],
           }),
-          attribute('dealer', 'Concesionario', 'company', { group: 'Venta' }),
+          attribute('dealer', 'Concesionario', 'person-or-company', {
+            settings: { who: 'company' },
+            group: 'Venta',
+          }),
           attribute('phone', 'Teléfono', 'phone-number', { group: 'Venta' }),
         ],
       },
@@ -154,7 +158,8 @@ export const tierraYMotor: MarketDefinition = {
           }),
           attribute('pickup', 'Recogida en', 'place'),
           attribute('manual', 'Manual de uso', 'file', { group: 'Papeles' }),
-          attribute('model', 'Modelo en 3D', 'model-file', {
+          attribute('model', 'Modelo en 3D', 'file', {
+            settings: { models: true },
             group: 'Papeles',
           }),
         ],

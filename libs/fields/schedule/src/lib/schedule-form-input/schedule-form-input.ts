@@ -6,18 +6,28 @@ import { Button } from '@marketplace/design-system/button';
 import { Input } from '@marketplace/design-system/input';
 import { Select, SelectOption } from '@marketplace/design-system/select';
 import { TimePicker } from '@marketplace/design-system/time-picker';
+import { OpeningWeekInput } from '../opening-week-input/opening-week-input';
 import {
   ScheduleEntry,
   WEEKDAYS,
   nameOfWeekday,
   readSchedule,
+  showsOpening,
 } from '../schedule';
 import { WeekdayPipe } from '../weekday-pipe';
 
 /** Schedule in the sell form. */
 @Component({
   selector: 'field-schedule-form-input',
-  imports: [Button, Input, Select, TextPipe, TimePicker, WeekdayPipe],
+  imports: [
+    Button,
+    Input,
+    OpeningWeekInput,
+    Select,
+    TextPipe,
+    TimePicker,
+    WeekdayPipe,
+  ],
   templateUrl: './schedule-form-input.html',
   styleUrl: './schedule-form-input.scss',
 })
@@ -31,6 +41,9 @@ export class ScheduleFormInput {
 
   private readonly texts = inject(Texts);
 
+  protected readonly isOpening = computed(() =>
+    showsOpening(this.attribute().settings),
+  );
   protected readonly language = computed(() => this.texts.language());
   protected readonly weekdays = computed<SelectOption[]>(() =>
     WEEKDAYS.map((day) => ({

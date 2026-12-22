@@ -9,32 +9,10 @@
   } @else {
     @switch (design) {
       @case ('table') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-key-facts-table [facts]="facts()" />
-        } @placeholder {
-          <listing-key-facts-skeleton />
-        }
-      }
-      @case ('chips') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-key-facts-chips [options]="options" [facts]="facts()" />
-        } @placeholder {
-          <listing-key-facts-skeleton />
-        }
-      }
-      @case ('cards') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-key-facts-cards [facts]="facts()" />
-        } @placeholder {
-          <listing-key-facts-skeleton />
-        }
+        <listing-key-facts-table [facts]="facts()" />
       }
       @default {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-key-facts-icons [facts]="facts()" />
-        } @placeholder {
-          <listing-key-facts-skeleton />
-        }
+        <listing-key-facts-icons [facts]="facts()" />
       }
     }
   }

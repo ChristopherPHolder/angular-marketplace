@@ -8,7 +8,6 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Picked } from '@marketplace/interactions/picking-a-variant';
 import { VariantsStore } from '@marketplace/listing/variants/data-access';
 import { VariantPickerButtons } from '../variant-picker-buttons/variant-picker-buttons';
-import { VariantPickerDropdown } from '../variant-picker-dropdown/variant-picker-dropdown';
 import { VariantPickerImages } from '../variant-picker-images/variant-picker-images';
 import { VariantPickerMatrix } from '../variant-picker-matrix/variant-picker-matrix';
 import {
@@ -30,7 +29,6 @@ import { readVariant } from '../variant-picker-variant';
     ErrorMessage,
     TextPipe,
     VariantPickerButtons,
-    VariantPickerDropdown,
     VariantPickerImages,
     VariantPickerMatrix,
     VariantPickerSkeleton,

@@ -10,59 +10,33 @@
     @if (!label) {
       <h2>{{ options.title | text }}</h2>
     }
-    @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-price-history-compact
-            [points]="points()"
-            [currency]="currency()"
-          />
-        } @placeholder {
-          <listing-price-history-skeleton />
-        }
+    <core-line-chart
+      [label]="'Price' | text"
+      [categories]="labels()"
+      [series]="series()"
+      [format]="{
+        style: 'currency',
+        currency: currency(),
+        maximumFractionDigits: 0,
+      }"
+    />
+    <ds-stat-group>
+      @for (figure of figures(); track figure.name) {
+        <ds-stat
+          [label]="figure.name | text"
+          [value]="
+            figure.value
+              | number
+                : {
+                    style: 'currency',
+                    currency: currency(),
+                    maximumFractionDigits: 0,
+                  }
+          "
+          [changeNote]="figure.label"
+        />
       }
-      @case ('bars') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-price-history-bars
-            [points]="points()"
-            [currency]="currency()"
-          />
-        } @placeholder {
-          <listing-price-history-skeleton />
-        }
-      }
-      @case ('table') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-price-history-table
-            [options]="options"
-            [points]="points()"
-            [currency]="currency()"
-          />
-        } @placeholder {
-          <listing-price-history-skeleton />
-        }
-      }
-      @case ('figures') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-price-history-figures
-            [points]="points()"
-            [currency]="currency()"
-          />
-        } @placeholder {
-          <listing-price-history-skeleton />
-        }
-      }
-      @default {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-price-history-full
-            [points]="points()"
-            [currency]="currency()"
-          />
-        } @placeholder {
-          <listing-price-history-skeleton />
-        }
-      }
-    }
+    </ds-stat-group>
   }
 } @else if (listing.error()) {
   <core-error-message

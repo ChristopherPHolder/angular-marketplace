@@ -40,13 +40,14 @@ const categories = [
 ];
 
 describe(CategoryMenuWidget, () => {
-  it('shows what belongs together', async () => {
-    mountCategoryMenu({ design: 'columns' });
+  it('leads from a picture to its category', async () => {
+    mountCategoryMenu({ design: 'tiles' });
 
-    const link = await screen.findByRole('link', { name: 'Road bikes 31' });
+    const link = await screen.findByRole('link', { name: /Bikes/ });
     await expect
       .poll(() => link.getAttribute('href'))
-      .toBe('/wheels/discovery/categories/category/demo:2');
+      .toBe('/wheels/discovery/categories/category/demo:1');
+    expect(screen.queryByText('Road bikes')).toBeNull();
   });
 
   it('opens a category from the tree', async () => {
@@ -94,14 +95,11 @@ describe(CategoryMenuWidget, () => {
       .toBeNull();
   });
 
-  it.each(['tree', 'tiles', 'columns', 'icons'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountCategoryMenu({ design });
+  it.each(['tree', 'tiles'])('says what matters as “%s”', async (design) => {
+    mountCategoryMenu({ design });
 
-      expect((await screen.findAllByText('Bikes')).length).toBeGreaterThan(0);
-    },
-  );
+    expect((await screen.findAllByText('Bikes')).length).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});

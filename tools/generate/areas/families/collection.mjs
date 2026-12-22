@@ -70,7 +70,11 @@ function inOrder(entity, { sort = '', with: own = '' }) {
   const name = sort.replace(/^-/, '');
   const field = entity.fields.find((one) => one.name === name);
   if (!field || new RegExp(`\\b${name}:`).test(own)) return own;
-  const same = { date: "'2026-03-02T10:00:00Z'", number: '7' }[field.kind];
+  const same = {
+    date: "'2026-03-02T10:00:00Z'",
+    number: '7',
+    money: "{ amount: 700, currency: 'EUR' }",
+  }[field.kind];
   return [own, same && `${name}: ${same}`].filter(Boolean).join(', ');
 }
 

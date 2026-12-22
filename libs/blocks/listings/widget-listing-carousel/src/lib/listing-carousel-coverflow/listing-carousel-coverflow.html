@@ -1,0 +1,71 @@
+<div class="head">
+  <blocks-block-heading [heading]="options().title" centred />
+</div>
+<div
+  class="stage"
+  dsTurns
+  #turns="turns"
+  [count]="listings().length"
+  coreSwipeArea
+  role="region"
+  [attr.aria-label]="options().title | text"
+  (swipeLeft)="turns.next()"
+  (swipeRight)="turns.previous()"
+>
+  <ul>
+    @for (one of listings(); track one.id) {
+      @let far = away($index, turns.at());
+      <li
+        [class.on]="far === 0"
+        [class.away]="far > 3 || far < -3"
+        [style.--far]="far"
+        [style.--side]="far > 0 ? 1 : far < 0 ? -1 : 0"
+        [style.z-index]="far > 0 ? 50 - far : 50 + far"
+      >
+        <a
+          [coreMarketLink]="'listing/details/' + one.id"
+          [attr.inert]="far === 0 ? null : ''"
+        >
+          @if (one.pictures[0]; as picture) {
+            <core-media-image
+              [picture]="picture"
+              [sizes]="{ phone: '60vw', desktop: '22rem' }"
+              ratio="1"
+            />
+          }
+          <span class="words"
+            ><b>{{ one | listingTitle }}</b>
+            <span>{{ one.price | money }}</span></span
+          >
+        </a>
+        @if (far) {
+          <button
+            type="button"
+            class="turn"
+            tabindex="-1"
+            [attr.aria-label]="one | listingTitle"
+            (click)="turns.at.set($index)"
+          ></button>
+        }
+      </li>
+    }
+  </ul>
+  <div class="buttons">
+    <button
+      type="button"
+      class="round"
+      [attr.aria-label]="'Previous' | text"
+      (click)="turns.previous()"
+    >
+      <ds-icon name="chevron-left" />
+    </button>
+    <button
+      type="button"
+      class="round"
+      [attr.aria-label]="'Next' | text"
+      (click)="turns.next()"
+    >
+      <ds-icon name="chevron-right" />
+    </button>
+  </div>
+</div>

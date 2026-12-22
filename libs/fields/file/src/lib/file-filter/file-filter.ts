@@ -1,10 +1,11 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import {
   AttributeDefinition,
   FilterValue,
 } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Switch } from '@marketplace/design-system/switch';
+import { wantsModels } from '../file';
 
 /** File beside the search results. */
 @Component({
@@ -15,7 +16,7 @@ import { Switch } from '@marketplace/design-system/switch';
       [checked]="value()"
       (checkedChange)="valueChange.emit($event || undefined)"
     >
-      {{ 'Only with a file' | text }}
+      {{ (isModels() ? 'Only with a 3D model' : 'Only with a file') | text }}
     </ds-switch>
   `,
 })
@@ -25,4 +26,8 @@ export class FileFilter {
     transform: (value) => value === true,
   });
   readonly valueChange = output<FilterValue | undefined>();
+
+  protected readonly isModels = computed(() =>
+    wantsModels(this.attribute().settings),
+  );
 }

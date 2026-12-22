@@ -8,45 +8,9 @@
     />
   } @else {
     @switch (design) {
-      @case ('thumbnails-below') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-gallery-thumbnails-below
-            [options]="options"
-            [listing]="listing.value()"
-            [pictures]="listing.value().pictures"
-            (opened)="open($event)"
-          />
-        } @placeholder {
-          <listing-gallery-skeleton />
-        }
-      }
       @case ('grid') {
         @defer (on immediate; hydrate on viewport) {
           <listing-gallery-grid
-            [pictures]="listing.value().pictures"
-            (opened)="open($event)"
-          />
-        } @placeholder {
-          <listing-gallery-skeleton />
-        }
-      }
-      @case ('scroller') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-gallery-scroller
-            [options]="options"
-            [listing]="listing.value()"
-            [pictures]="listing.value().pictures"
-            (opened)="open($event)"
-          />
-        } @placeholder {
-          <listing-gallery-skeleton />
-        }
-      }
-      @case ('zoom') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-gallery-zoom
-            [options]="options"
-            [listing]="listing.value()"
             [pictures]="listing.value().pictures"
             (opened)="open($event)"
           />
@@ -64,9 +28,9 @@
           <listing-gallery-skeleton />
         }
       }
-      @case ('video-first') {
+      @case ('scroller') {
         @defer (on immediate; hydrate on viewport) {
-          <listing-gallery-video-first
+          <listing-gallery-scroller
             [options]="options"
             [listing]="listing.value()"
             [pictures]="listing.value().pictures"

@@ -69,16 +69,13 @@ describe(CollectionGridWidget, () => {
       .toBeNull();
   });
 
-  it.each(['covers', 'mosaic', 'rows'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountCollectionGrid({ design });
+  it.each(['covers', 'rows'])('says what matters as “%s”', async (design) => {
+    mountCollectionGrid({ design });
 
-      expect(
-        (await screen.findAllByText(collectionMother.list(1)[0].name)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText(collectionMother.list(1)[0].name)).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});

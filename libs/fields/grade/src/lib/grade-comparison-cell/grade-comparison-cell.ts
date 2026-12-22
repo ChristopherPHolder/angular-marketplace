@@ -1,20 +1,25 @@
 import { Component, computed, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { readGrade, scaleOf } from '../grade';
+import { gradeOn, hasColours, readGrade, scaleOf } from '../grade';
+import { GradeStep } from '../grade-step/grade-step';
+import { OnScalePipe } from '../on-scale-pipe';
 
-/** Next to other listings: dots show at once which one is better. */
+/** Next to other listings: dots or colours show at once which one is better. */
 @Component({
   selector: 'field-grade-comparison-cell',
-  imports: [TextPipe],
+  imports: [GradeStep, OnScalePipe],
   template: `
-    @if (value(); as grade) {
-      {{ grade | text }}
-      <span class="dots" aria-hidden="true">
-        @for (step of steps(); track $index) {
-          <span [class.filled]="step"></span>
-        }
-      </span>
+    @if (value() | onScale: attribute(); as grade) {
+      @if (isColoured()) {
+        <field-grade-step [grade]="grade" [scale]="scale()" />
+      } @else {
+        {{ grade }}
+        <span class="dots" aria-hidden="true">
+          @for (step of steps(); track $index) {
+            <span [class.filled]="step"></span>
+          }
+        </span>
+      }
     }
   `,
   styles: `
@@ -41,10 +46,14 @@ export class GradeComparisonCell {
     transform: readGrade,
   });
 
+  protected readonly isColoured = computed(() =>
+    hasColours(this.attribute().settings),
+  );
+  protected readonly scale = computed(() => scaleOf(this.attribute()));
   /** All filled for the best grade, one for the lowest. */
   protected readonly steps = computed(() => {
-    const scale = scaleOf(this.attribute());
-    const place = scale.indexOf(this.value() ?? '');
+    const scale = this.scale();
+    const place = scale.indexOf(gradeOn(scale, this.value()) ?? '');
     return place < 0
       ? []
       : scale.map((_, index) => index < scale.length - place);

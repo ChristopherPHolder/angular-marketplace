@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
+import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
@@ -12,14 +12,6 @@ import { ListingPreviewPageMedia } from '../listing-preview-page-media/listing-p
 import { ListingPreviewPageRelated } from '../listing-preview-page-related/listing-preview-page-related';
 import { ListingPreviewPageSkeleton } from '../listing-preview-page-skeleton/listing-preview-page-skeleton';
 import { ListingPreviewPageStory } from '../listing-preview-page-story/listing-preview-page-story';
-
-const ACTIONS: readonly MenuAction[] = [
-  { name: 'bag.add', label: 'Add to bag', icon: 'bag', isMain: true },
-  { name: 'saved.toggle', label: 'Save it for later', icon: 'heart' },
-  { name: 'compare.add', label: 'Compare', icon: 'copy' },
-  { name: 'offer.start', label: 'Make an offer', icon: 'tag', isMain: true },
-  { name: 'report.start', label: 'Report it', icon: 'flag' },
-];
 
 /** This is how it looks once it is published. */
 @Component({
@@ -49,7 +41,6 @@ export class ListingPreviewPage {
       ? this.around.value().items.filter(({ id }) => id !== this.id())
       : [],
   );
-  protected readonly actions = ACTIONS;
 
   constructor() {
     describePage(() => {

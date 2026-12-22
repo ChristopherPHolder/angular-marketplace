@@ -18,8 +18,8 @@ import { NewsletterSignupSettings } from '../newsletter-signup-settings/newslett
 import { NewsletterSignupWidget } from '../newsletter-signup-widget/newsletter-signup-widget';
 
 describe(NewsletterSignupWidget, () => {
-  it.each(['full', 'panel'])('sends the answers as “%s”', async (design) => {
-    mountNewsletterSignup({ design });
+  it('sends the answers, and thanks for them', async () => {
+    mountNewsletterSignup();
     await screen.findByLabelText(/^Email address/);
 
     await fillInForm({ 'Email address': 'ada@example.com' });
@@ -32,20 +32,21 @@ describe(NewsletterSignupWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('asks in a dialog where there is little room', async () => {
-    mountNewsletterSignup({ design: 'compact' });
+  it('sends nothing before it has what it needs', async () => {
+    mountNewsletterSignup();
 
     await userEvent.click(
-      await screen.findByRole('button', {
-        name: 'The best of the week, on Fridays',
-      }),
+      await screen.findByRole('button', { name: 'Send it to me' }),
     );
 
     expect(
-      await screen.findByRole('dialog', {
-        name: 'The best of the week, on Fridays',
+      await screen.findByLabelText(/^Email address/, {
+        selector: '[aria-invalid="true"]',
       }),
     ).toBeInstanceOf(HTMLElement);
+    expect(
+      screen.queryByText('Have a look in your inbox to confirm it'),
+    ).toBeNull();
   });
 
   it('hands over what was changed in the studio', async () => {

@@ -1,0 +1,33 @@
+@if (isColoured()) {
+  <select
+    dsSelect
+    [attr.aria-label]="attribute().label | text"
+    [placeholder]="'Look for it on the label' | text"
+    [required]="attribute().required ?? false"
+    [options]="classes()"
+    [value]="value() ?? ''"
+    (valueChange)="valueChange.emit($event || undefined)"
+  ></select>
+} @else {
+  <ds-radio
+    appearance="card"
+    [label]="attribute().label | text"
+    [required]="attribute().required ?? false"
+    [value]="value() ?? ''"
+    (valueChange)="valueChange.emit($event)"
+  >
+    @for (grade of scale(); track grade) {
+      <ds-radio-option
+        [value]="grade"
+        [description]="
+          $first
+            ? ('The best there is' | text)
+            : $last
+              ? ('The lowest one' | text)
+              : undefined
+        "
+        >{{ grade | text }}</ds-radio-option
+      >
+    }
+  </ds-radio>
+}

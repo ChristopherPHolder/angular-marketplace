@@ -30,14 +30,19 @@ const listing = listingMother.build({
 });
 
 describe(DocumentsWidget, () => {
-  it('shows the rest when somebody asks for it', async () => {
-    mountDocuments({ design: 'compact' });
-    const all = await screen.findByRole('button', { name: 'Show all 4' });
-    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+  it('has a point on the line for each, in the order of the seller', async () => {
+    mountDocuments({ design: 'timeline' });
 
-    await userEvent.click(all);
+    const points = await screen.findAllByRole('listitem');
+    expect(points).toHaveLength(4);
+    expect(points[3].textContent).toContain('Inspection report');
+  });
 
-    await expect.poll(() => screen.getAllByRole('listitem').length).toBe(4);
+  it('has a row for each, below one that names the columns', async () => {
+    mountDocuments({ design: 'table' });
+
+    expect(await screen.findAllByRole('columnheader')).toHaveLength(3);
+    expect(screen.getAllByRole('row')).toHaveLength(5);
   });
 
   it('disappears when there is nothing to show', async () => {
@@ -83,7 +88,7 @@ describe(DocumentsWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'timeline', 'table', 'cards'])(
+  it.each(['table', 'timeline'])(
     'says what matters as “%s”',
     async (design) => {
       mountDocuments({ design });
@@ -119,7 +124,7 @@ describe(DocumentsWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideDetailsFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

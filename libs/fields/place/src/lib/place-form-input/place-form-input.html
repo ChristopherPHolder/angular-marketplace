@@ -1,27 +1,35 @@
-<ds-form-field [label]="'Town' | text">
-  <input
-    dsInput
-    autocomplete="address-level2"
-    [required]="attribute().required ?? false"
-    [value]="draft().name ?? ''"
-    (valueChange)="change({ name: $event })"
+@if (isExact()) {
+  <field-point-input
+    [attribute]="attribute()"
+    [value]="point()"
+    (valueChange)="place($event)"
   />
-</ds-form-field>
-<ds-form-field [label]="'Region' | text">
-  <input
-    dsInput
-    autocomplete="address-level1"
-    [value]="draft().region ?? ''"
-    (valueChange)="change({ region: $event })"
-  />
-</ds-form-field>
-<ds-form-field [label]="'Country' | text">
-  <select
-    dsSelect
-    autocomplete="country"
-    [placeholder]="'Choose one' | text"
-    [options]="countries()"
-    [value]="draft().country ?? ''"
-    (valueChange)="change({ country: $event })"
-  ></select>
-</ds-form-field>
+} @else {
+  <ds-form-field [label]="'Town' | text">
+    <input
+      dsInput
+      autocomplete="address-level2"
+      [required]="attribute().required ?? false"
+      [value]="draft().name ?? ''"
+      (valueChange)="change({ name: $event })"
+    />
+  </ds-form-field>
+  <ds-form-field [label]="'Region' | text">
+    <input
+      dsInput
+      autocomplete="address-level1"
+      [value]="draft().region ?? ''"
+      (valueChange)="change({ region: $event })"
+    />
+  </ds-form-field>
+  <ds-form-field [label]="'Country' | text">
+    <select
+      dsSelect
+      autocomplete="country"
+      [placeholder]="'Choose one' | text"
+      [options]="countries()"
+      [value]="draft().country ?? ''"
+      (valueChange)="change({ country: $event })"
+    ></select>
+  </ds-form-field>
+}

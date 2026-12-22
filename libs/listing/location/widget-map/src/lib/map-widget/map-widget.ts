@@ -1,15 +1,11 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { PlaceMap } from '@marketplace/core/maps/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LocationStore } from '@marketplace/listing/location/data-access';
-import { MapCards } from '../map-cards/map-cards';
-import { MapCompact } from '../map-compact/map-compact';
-import { MapFull } from '../map-full/map-full';
-import { MapListFirst } from '../map-list-first/map-list-first';
-import { MapMapOnly } from '../map-map-only/map-map-only';
 import { MapOptions, readMapOptions } from '../map-options';
 import { MapPoint } from '../map-point';
 import { MapSkeleton } from '../map-skeleton/map-skeleton';
@@ -17,18 +13,34 @@ import { MapSkeleton } from '../map-skeleton/map-skeleton';
 /** About where it is. The exact place is between buyer and seller. */
 @Component({
   selector: 'listing-map-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    MapCards,
-    MapCompact,
-    MapFull,
-    MapListFirst,
-    MapMapOnly,
-    MapSkeleton,
-    TextPipe,
-  ],
-  templateUrl: './map-widget.html',
+  imports: [EmptyState, ErrorMessage, MapSkeleton, PlaceMap, TextPipe],
+  template: `@if (!listingId) {
+      <ds-empty-state
+        [heading]="'Open a listing to see this' | text"
+        [level]="3"
+      />
+    } @else if (listing.hasValue()) {
+      @if (!label) {
+        <h2>{{ options.title | text }}</h2>
+      }
+      <core-map
+        [label]="options.title | text"
+        [places]="places()"
+        [circle]="around()"
+        [(selected)]="selected"
+      />
+      @let place = places()[0];
+      <p>
+        <strong>{{ place.label }}</strong> {{ place.note }}
+      </p>
+    } @else if (listing.error()) {
+      <core-error-message
+        message="We couldn’t load this listing"
+        (retry)="listing.reload()"
+      />
+    } @else {
+      <listing-map-skeleton />
+    }`,
   styles: `
     :host {
       display: block;
@@ -39,6 +51,17 @@ import { MapSkeleton } from '../map-skeleton/map-skeleton';
       font: 600 1.375rem / 1.3 var(--font-heading);
       text-wrap: balance;
     }
+    core-map {
+      display: block;
+      block-size: 22rem;
+    }
+    p {
+      margin: calc(var(--space) * 3) 0 0;
+      color: var(--color-text-muted);
+    }
+    strong {
+      color: var(--color-text);
+    }
   `,
   host: { '[hidden]': `options.whenEmpty === 'hide' && (!listingId)` },
 })
@@ -47,7 +70,6 @@ export class MapWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(LocationStore);
   protected readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
   protected readonly options = readMapOptions(this.widget.options);
   protected readonly listing = this.store.listing(() => this.listingId);
   protected readonly places = computed((): readonly MapPoint[] => {
@@ -74,4 +96,5 @@ export class MapWidget {
     center: this.places()[0].coordinates,
     radius: this.options.radius,
   }));
+  protected readonly selected = signal<string | undefined>(undefined);
 }

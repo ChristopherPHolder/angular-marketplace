@@ -20,6 +20,17 @@ const MEASURED = {
 };
 /** Types that have become a setting of another one. */
 const MEANT = {
+  'material-mix': { type: 'composition' },
+  person: { type: 'person-or-company', settings: { who: 'person' } },
+  company: { type: 'person-or-company', settings: { who: 'company' } },
+  brand: { type: 'person-or-company', settings: { who: 'brand' } },
+
+  coordinates: { type: 'place', settings: { exact: true } },
+  'model-file': { type: 'file', settings: { models: true } },
+  'opening-hours': { type: 'schedule', settings: { opening: true } },
+  'age-range': { type: 'number-range', unit: 'years' },
+  'energy-class': { type: 'grade', settings: { coloured: true } },
+  tags: { type: 'multiple-choice', settings: { own: true } },
   'long-text': { type: 'text', settings: { format: 'long' } },
   'serial-number': { type: 'text', settings: { format: 'code' } },
   'price-range': { type: 'price', settings: { range: true } },

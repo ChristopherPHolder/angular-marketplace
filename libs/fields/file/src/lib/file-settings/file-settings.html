@@ -1,0 +1,28 @@
+<ds-switch
+  labelFirst
+  [checked]="isModels()"
+  (checkedChange)="setOwn({ models: $event || undefined })"
+>
+  {{ 'These are 3D models' | text }}
+</ds-switch>
+<ds-switch
+  labelFirst
+  [checked]="settings().required ?? false"
+  (checkedChange)="change({ required: $event })"
+>
+  {{ 'Sellers have to fill it in' | text }}
+</ds-switch>
+<ds-switch
+  labelFirst
+  [checked]="settings().onCard ?? false"
+  (checkedChange)="change({ onCard: $event })"
+>
+  {{ 'Show it on cards' | text }}
+</ds-switch>
+<ds-switch
+  labelFirst
+  [checked]="!!settings().filter"
+  (checkedChange)="change({ filter: $event ? 'yes-no' : undefined })"
+>
+  {{ 'Let people filter by it' | text }}
+</ds-switch>

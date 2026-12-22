@@ -240,59 +240,90 @@ const singleChoice = {
   ],
 };
 
-const readWords = (name) => `
-/** Every word once. One word alone is a list of one. */
-export function read${name}(value: unknown): readonly string[] | undefined {
-  const words = (Array.isArray(value) ? value : [value]).flatMap(
-    (one) => textIn(one) ?? [],
-  );
-  return words.length ? [...new Set(words)] : undefined;
-}`;
+const OWN = { settings: { own: true } };
+const isOpen = `
+  protected readonly isOpen = computed(() =>
+    takesOwnWords(this.attribute().settings),
+  );`;
 
-/** The first few words and how many more there are. */
-const fewPipe = {
-  doc: 'The first two, and how many more there are: "Lift, Garden +3".',
-  from: 'readonly string[] | undefined',
-  takes: 'most = 2',
-  code: `
+const multipleChoice = {
+  type: 'readonly string[]',
+  model: `
+/** Every word once, whether somebody wrote "Vintage", "vintage" or "#vintage". */
+export function readMultipleChoice(
+  value: unknown,
+): readonly string[] | undefined {
+  const written = typeof value === 'string' ? value.split(',') : value;
+  if (!Array.isArray(written)) return undefined;
+  const words = uniqueBy(
+    written.flatMap((one) => textIn(one)?.replace(/^#/, '').trim() || []),
+    (word) => word.toLowerCase(),
+  );
+  return words.length ? words : undefined;
+}
+
+/** Whether people can write what the market doesn't list, as with tags. */
+export function takesOwnWords(settings: unknown): boolean {
+  return partsOf(settings)['own'] === true;
+}`,
+  pipes: {
+    few: {
+      doc: 'The first two, and how many more there are: "Lift, Garden +3".',
+      from: 'readonly string[] | undefined',
+      takes: 'most = 2',
+      code: `
     const shown = value
       .slice(0, most)
       .map((word) => this.texts.text(word))
       .join(', ');
     const more = value.length - most;
     return more > 0 ? \`\${shown} +\${more}\` : shown;`,
-};
-
-const multipleChoice = {
-  type: 'readonly string[]',
-  model: readWords('MultipleChoice'),
-  pipes: { few: fewPipe },
+    },
+  },
   display: {
     template: `
 @if (value(); as chosen) {
-  <ul>
-    @for (option of chosen; track option) {
-      <li><ds-icon name="check" /> {{ option | text }}</li>
-    }
-  </ul>
+  @if (isOpen()) {
+    <ds-chip-group [label]="attribute().label | text">
+      @for (word of chosen; track word) {
+        <ds-chip>{{ word | text }}</ds-chip>
+      }
+    </ds-chip-group>
+  } @else {
+    <ul>
+      @for (option of chosen; track option) {
+        <li><ds-icon name="check" /> {{ option | text }}</li>
+      }
+    </ul>
+  }
 }`,
     styles: `
 ul { display: flex; flex-wrap: wrap; gap: var(--space) calc(var(--space) * 4); margin: 0; padding: 0; list-style: none; }
 ds-icon { color: var(--color-success); }`,
+    members: isOpen,
   },
   cardLabel: 'value() | few',
   filter: {
+    doc: 'Beside the search results. Where people write words of their own, they can also look for them.',
     reads: 'chosen',
     template: `
-<ds-chip-group [label]="attribute().label | text">
-  @for (option of attribute().options; track option) {
-    <ds-chip selectable [selected]="value().includes(option)" (selectedChange)="toggle(option)">{{ option | text }}</ds-chip>
-  }
-</ds-chip-group>`,
-    members: `
+@if (isOpen()) {
+  <ds-tag-input [label]="attribute().label | text" [removeLabel]="'Remove' | text" [placeholder]="'Add a tag' | text" [suggestions]="attribute().options ?? []" [value]="value()" (valueChange)="choose($event)" />
+} @else {
+  <ds-chip-group [label]="attribute().label | text">
+    @for (option of attribute().options; track option) {
+      <ds-chip selectable [selected]="value().includes(option)" (selectedChange)="toggle(option)">{{ option | text }}</ds-chip>
+    }
+  </ds-chip-group>
+}`,
+    members: `${isOpen}
+
   protected toggle(option: string): void {
-    const chosen = toggleItem(this.value(), option);
-    this.valueChange.emit(chosen.length ? chosen : undefined);
+    this.choose(toggleItem(this.value(), option));
+  }
+
+  protected choose(words: readonly string[]): void {
+    this.valueChange.emit(words.length ? words : undefined);
   }`,
     tests: [
       [
@@ -306,16 +337,37 @@ ds-icon { color: var(--color-success); }`,
   await userEvent.click(screen.getByRole('button', { name: 'Garden' }));
   expect(changed).toHaveBeenLastCalledWith(undefined);`,
       ],
+      [
+        'filters by words people type',
+        `
+  const changed = edit($Filter, undefined, ${JSON.stringify(OWN)});
+
+  await userEvent.type(await screen.findByRole('textbox'), 'vintage,handmade{Enter}');
+  expect(changed).toHaveBeenLastCalledWith(['vintage', 'handmade']);
+
+  await userEvent.type(screen.getByRole('textbox'), '{Backspace}{Backspace}');
+  expect(changed).toHaveBeenLastCalledWith(undefined);`,
+      ],
     ],
   },
   formInput: {
     template: `
-@for (option of options(); track option) {
-  <ds-checkbox [checked]="value()?.includes(option) ?? false" (checkedChange)="toggle(option)">{{ option | text }}</ds-checkbox>
+@if (isOpen()) {
+  <ds-tag-input [label]="attribute().label | text" [removeLabel]="'Remove' | text" [placeholder]="'Such as vintage or handmade' | text" [maxLength]="most" [suggestions]="attribute().options ?? []" [value]="value() ?? []" (valueChange)="valueChange.emit(read($event))" />
+  <p>{{ 'Up to {most} tags help people find it' | text: { most } }}</p>
+} @else {
+  <div>
+    @for (option of options(); track option) {
+      <ds-checkbox [checked]="value()?.includes(option) ?? false" (checkedChange)="toggle(option)">{{ option | text }}</ds-checkbox>
+    }
+  </div>
 }`,
     styles: `
-:host { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12em), 1fr)); gap: var(--space) calc(var(--space) * 4); }`,
-    members: `
+div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12em), 1fr)); gap: var(--space) calc(var(--space) * 4); }
+p { margin: var(--space) 0 0; color: var(--color-text-muted); font-size: 0.875em; }`,
+    members: `${isOpen}
+  protected readonly most = 10;
+  protected readonly read = readMultipleChoice;
   /** Together with what the seller chose before the market took it away. */
   protected readonly options = computed(() => [
     ...new Set([...(this.attribute().options ?? []), ...(this.value() ?? [])]),
@@ -336,10 +388,13 @@ ds-icon { color: var(--color-success); }`,
     template: `
 @if (value(); as chosen) {
   <ul>
-    @for (option of attribute().options ?? chosen; track option) {
+    @for (option of options() ?? chosen; track option) {
       @let has = chosen.includes(option);
       <li [class.missing]="!has">
-        <ds-icon [name]="has ? 'check' : 'close'" [label]="(has ? 'Yes' : 'No') | text" /> {{ option | text }}
+        @if (options()) {
+          <ds-icon [name]="has ? 'check' : 'close'" [label]="(has ? 'Yes' : 'No') | text" />
+        }
+        {{ option | text }}
       </li>
     }
   </ul>
@@ -347,6 +402,12 @@ ds-icon { color: var(--color-success); }`,
     styles: `
 ul { margin: 0; padding: 0; list-style: none; }
 .missing { color: var(--color-text-muted); }`,
+    members: `
+  /** Nothing where people write what they like: nobody could have all of it. */
+  protected readonly options = computed(() => {
+    const { settings, options } = this.attribute();
+    return takesOwnWords(settings) ? undefined : options;
+  });`,
   },
   tableCell: 'value() | few: 3',
   settings: optionSettings({
@@ -354,13 +415,35 @@ ul { margin: 0; padding: 0; list-style: none; }
     label: 'Choices',
     help: 'Sellers can choose several of them',
     typed: ['Lift', 'Garden'],
+    template: `
+<ds-switch labelFirst [checked]="isOpen()" (checkedChange)="setOwn({ own: $event || undefined })">
+  {{ 'People can add words of their own' | text }}
+</ds-switch>`,
+    members: `
+  protected readonly isOpen = computed(() =>
+    takesOwnWords(this.settings().settings),
+  );
+`,
+    tests: [
+      [
+        'lets people add words of their own',
+        `
+  const changed = edit($Settings);
+
+  await userEvent.click(await screen.findByLabelText('People can add words of their own'));
+
+  expect(changed).toHaveBeenLastCalledWith({ ...attribute, ...${JSON.stringify(OWN)} });`,
+      ],
+    ],
   }),
   shows: [
     [['Lift', 'Garden'], 'Lift Garden'],
     [['Lift', 'Lift', 3], 'Lift'],
     ['Lift', 'Lift'],
+    [['vintage', 'handmade'], 'vintagehandmade', OWN],
+    ['#Vintage, vintage, rare', 'Vintagerare', OWN],
   ],
-  hides: [[], '', [null], { lift: true }],
+  hides: [[], '', 12, [null], [' ', '#'], { lift: true }],
   short: [
     ['CardLabel', ['Lift', 'Garden', 'Sauna', 'Pool'], 'Lift, Garden +2'],
     [
@@ -369,6 +452,12 @@ ul { margin: 0; padding: 0; list-style: none; }
       'Lift, Garden, Sauna +1',
     ],
     ['ComparisonCell', ['Lift'], 'Lift'],
+    [
+      'ComparisonCell',
+      ['vintage'],
+      'vintage',
+      { options: ['handmade'], ...OWN },
+    ],
   ],
   tests: [
     [
@@ -393,6 +482,18 @@ ul { margin: 0; padding: 0; list-style: none; }
       screen.queryAllByRole('img').map((one) => one.getAttribute('aria-label')),
     )
     .toEqual(['Yes', 'No']);`,
+    ],
+    [
+      'adds a word with Enter and takes it back with Backspace',
+      `
+  const changed = edit($FormInput, ['vintage'], ${JSON.stringify(OWN)});
+  const field = await screen.findByRole('textbox');
+
+  await userEvent.type(field, '#Rare{Enter}');
+  expect(changed).toHaveBeenLastCalledWith(['vintage', 'Rare']);
+
+  await userEvent.type(field, '{Backspace}');
+  expect(changed).toHaveBeenLastCalledWith(['vintage']);`,
     ],
   ],
 };
@@ -854,21 +955,50 @@ export const SIZE_CHARTS: readonly {
   ],
 };
 
-const gradeScale = `
-/** The scale of the market from best to worst, or one that fits used things. */
-export function scaleOf({
-  options,
-}: Pick<AttributeDefinition, 'options'>): readonly string[] {
-  return options?.length
-    ? options
-    : ['New', 'Like new', 'Very good', 'Good', 'Fair'];
-}`;
+const COLOURED = { settings: { coloured: true } };
+const scale = `
+  protected readonly scale = computed(() => scaleOf(this.attribute()));`;
+const coloured = `
+  protected readonly isColoured = computed(() =>
+    hasColours(this.attribute().settings),
+  );`;
+const step = `<field-grade-step [grade]="grade" [scale]="scale()" />`;
 
 const grade = {
   type: 'string',
   model: `
+/** Scales many labels have: appliances, older appliances and buildings. */
+export const SCALES: Readonly<Record<string, readonly string[]>> = {
+  'A to G': ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
+  'A+++ to D': ['A+++', 'A++', 'A+', 'A', 'B', 'C', 'D'],
+  'A+ to H': ['A+', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+};
+
+/** Whether it is drawn from green to red, as on an energy label. */
+export function hasColours(settings: unknown): boolean {
+  return partsOf(settings)['coloured'] === true;
+}
 ${readWord('Grade')}
-${gradeScale}
+
+/** The scale of the market from best to worst, or one that fits a label or used things. */
+export function scaleOf({
+  options,
+  settings,
+}: Pick<AttributeDefinition, 'options' | 'settings'>): readonly string[] {
+  if (options?.length) return options;
+  return hasColours(settings)
+    ? SCALES['A to G']
+    : ['New', 'Like new', 'Very good', 'Good', 'Fair'];
+}
+
+/** As it stands on the scale, however it was written: \`a++\` is \`A++\`. */
+export function gradeOn(
+  scale: readonly string[],
+  grade: string | undefined,
+): string | undefined {
+  const plain = grade?.toLowerCase();
+  return scale.find((one) => one.toLowerCase() === plain) ?? grade;
+}
 
 /** How far down the scale a grade is, from 0 for the best to 1. Not for unknown ones. */
 export function depthOf(
@@ -879,45 +1009,152 @@ export function depthOf(
   if (place < 0) return undefined;
   return scale.length > 1 ? place / (scale.length - 1) : 0;
 }`,
+  pipes: {
+    onScale: {
+      doc: 'The grade as the market writes it: `a++` is `A++`.',
+      takes: "attribute: Pick<AttributeDefinition, 'options' | 'settings'>",
+      code: `
+    return this.texts.text(gradeOn(scaleOf(attribute), value) ?? '');`,
+    },
+  },
+  extra: {
+    'grade-step/grade-step.ts': `
+import { Component, computed, input } from '@angular/core';
+
+/** One step of a scale, as on energy labels: green for the best, red for the worst. */
+@Component({
+  selector: 'field-grade-step',
+  template: '{{ grade() }}',
+  styles: \`
+    :host {
+      display: inline-block;
+      box-sizing: border-box;
+      min-inline-size: 2.5em;
+      padding: 0.1em 0.9em 0.1em 0.5em;
+      /* From green over yellow to red, in the colors of the market. */
+      background: color-mix(in oklab, var(--from) calc(100% - var(--share)), var(--to) var(--share));
+      clip-path: polygon(0 0, calc(100% - 0.6em) 0, 100% 50%, calc(100% - 0.6em) 100%, 0 100%);
+      color: var(--color-text);
+      font-weight: 700;
+      --from: color-mix(in oklab, var(--color-success) 45%, var(--color-background));
+      --to: color-mix(in oklab, var(--color-warning) 45%, var(--color-background));
+    }
+
+    :host(.low) {
+      --from: color-mix(in oklab, var(--color-warning) 45%, var(--color-background));
+      --to: color-mix(in oklab, var(--color-danger) 45%, var(--color-background));
+    }
+  \`,
+  host: { '[class.low]': 'depth() > 0.5', '[style.--share]': 'share()' },
+})
+export class GradeStep {
+  readonly grade = input.required<string>();
+  /** All grades from best to worst. */
+  readonly scale = input.required<readonly string[]>();
+
+  /** From 0 for the best to 1 for the worst. */
+  protected readonly depth = computed(() => {
+    const place = this.scale().indexOf(this.grade());
+    return Math.max(0, place) / Math.max(1, this.scale().length - 1);
+  });
+  /** How far it is through its half of the colors. */
+  protected readonly share = computed(() => {
+    const depth = this.depth();
+    return \`\${Math.round((depth > 0.5 ? depth - 0.5 : depth) * 200)}%\`;
+  });
+}`,
+  },
+  parts: {
+    'field-grade-step': ['GradeStep', '../grade-step/grade-step'],
+  },
   display: {
     template: `
-@if (value(); as grade) {
-  <ds-badge [tone]="tone()">{{ grade | text }}</ds-badge>
-  @if (place(); as place) {
-    <span class="place">{{ '{place} of {all}, 1 is the best' | text: { place, all: scale().length } }}</span>
+@if (grade(); as own) {
+  @if (isColoured()) {
+    <div role="img" [attr.aria-label]="'{name} {own}, on a scale from {best} to {worst}' | text: { name: (attribute().label | text), own, best: label()[0], worst: label().at(-1)! }">
+      @for (grade of label(); track grade) {
+        <field-grade-step [class.own]="grade === own" [style.inline-size.em]="3 + $index * 0.8" [grade]="grade" [scale]="label()" />
+      }
+    </div>
+  } @else {
+    <ds-badge [tone]="tone()">{{ own | text }}</ds-badge>
+    @if (place(); as place) {
+      <span class="place">{{ '{place} of {all}, 1 is the best' | text: { place, all: scale().length } }}</span>
+    }
   }
 }`,
     styles: `
 :host { display: inline-flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); }
-.place { color: var(--color-text-muted); font-size: 0.875em; }`,
-    members: `
-  protected readonly scale = computed(() => scaleOf(this.attribute()));
+.place { color: var(--color-text-muted); font-size: 0.875em; }
+div { display: grid; justify-items: start; gap: 2px; font-size: 0.875em; }
+field-grade-step:not(.own) { opacity: 0.55; }
+.own { font-size: 1.5em; }`,
+    members: `${coloured}${scale}
+  protected readonly grade = computed(() => gradeOn(this.scale(), this.value()));
+  /** The scale as on a label. A grade it doesn't have still belongs there. */
+  protected readonly label = computed(() => {
+    const own = this.grade();
+    return own && !this.scale().includes(own)
+      ? [own, ...this.scale()]
+      : this.scale();
+  });
   /** Nothing for a grade that isn't on the scale. */
   protected readonly place = computed(
-    () => this.scale().indexOf(this.value() ?? '') + 1,
+    () => this.scale().indexOf(this.grade() ?? '') + 1,
   );
   protected readonly tone = computed<BadgeTone>(() => {
-    const depth = depthOf(this.value() ?? '', this.scale());
+    const depth = depthOf(this.grade() ?? '', this.scale());
     if (depth === undefined) return 'neutral';
     if (depth < 0.5) return 'success';
     return depth < 1 ? 'neutral' : 'warning';
   });`,
   },
-  cardLabel: 'value() | text',
+  cardLabel: {
+    template: `
+@if (value() | onScale: attribute(); as grade) {
+  @if (isColoured()) {
+    ${step}
+  } @else {
+    {{ grade }}
+  }
+}`,
+    members: `${coloured}${scale}`,
+  },
   filter: {
     doc: 'Beside the search results. Whoever is fine with "good" is fine with "like new".',
     reads: 'chosen',
     template: `
-<ds-radio [label]="attribute().label | text" [value]="worst()" (valueChange)="choose($event)">
-  <ds-radio-option value="">{{ 'Any' | text }}</ds-radio-option>
-  @for (grade of scale().slice(0, -1); track grade) {
-    <ds-radio-option [value]="grade">
-      {{ ($first ? '{grade}' : '{grade} or better') | text: { grade: (grade | text) } }}
-    </ds-radio-option>
+@if (isColoured()) {
+  <div role="radiogroup" [attr.aria-label]="'The lowest class' | text">
+    @for (grade of scale(); track grade) {
+      <label>
+        <input type="radio" [name]="name" [checked]="grade === worst()" [attr.aria-label]="($first ? '{grade}' : '{grade} or better') | text: { grade }" (change)="choose(grade)" />
+        ${step}
+      </label>
+    }
+  </div>
+  @if (worst()) {
+    <button dsButton type="button" variant="ghost" (click)="choose('')">{{ 'Any class' | text }}</button>
   }
-</ds-radio>`,
-    members: `
-  protected readonly scale = computed(() => scaleOf(this.attribute()));
+} @else {
+  <ds-radio [label]="attribute().label | text" [value]="worst()" (valueChange)="choose($event)">
+    <ds-radio-option value="">{{ 'Any' | text }}</ds-radio-option>
+    @for (grade of scale().slice(0, -1); track grade) {
+      <ds-radio-option [value]="grade">
+        {{ ($first ? '{grade}' : '{grade} or better') | text: { grade: (grade | text) } }}
+      </ds-radio-option>
+    }
+  </ds-radio>
+}`,
+    styles: `
+div { display: flex; flex-wrap: wrap; gap: var(--space); }
+label { position: relative; display: grid; align-items: center; border-radius: var(--radius); cursor: pointer; }
+input { position: absolute; opacity: 0; }
+label:has(:checked) { outline: 2px solid var(--color-primary); }
+label:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (pointer: coarse) { label { min-inline-size: 44px; min-block-size: 44px; } }`,
+    members: `${coloured}${scale}
+  protected readonly name = inject(UniqueIds).next('field-grade');
   /** The lowest grade among what is filtered by. */
   protected readonly worst = computed(
     () => this.scale().findLast((grade) => this.value().includes(grade)) ?? '',
@@ -941,217 +1178,10 @@ export function depthOf(
   await userEvent.click(screen.getByRole('radio', { name: 'Any' }));
   expect(changed).toHaveBeenLastCalledWith(undefined);`,
       ],
-    ],
-  },
-  formInput: {
-    template: `
-<ds-radio appearance="card" [label]="attribute().label | text" [required]="attribute().required ?? false" [value]="value() ?? ''" (valueChange)="valueChange.emit($event)">
-  @for (grade of scale(); track grade) {
-    <ds-radio-option [value]="grade" [description]="$first ? ('The best there is' | text) : $last ? ('The lowest one' | text) : undefined">{{ grade | text }}</ds-radio-option>
-  }
-</ds-radio>`,
-    members: `
-  protected readonly scale = computed(() => scaleOf(this.attribute()));`,
-  },
-  comparisonCell: {
-    doc: 'Next to other listings: dots show at once which one is better.',
-    template: `
-@if (value(); as grade) {
-  {{ grade | text }}
-  <span class="dots" aria-hidden="true">
-    @for (step of steps(); track $index) {
-      <span [class.filled]="step"></span>
-    }
-  </span>
-}`,
-    styles: `
-.dots { display: flex; gap: var(--space); margin-block-start: var(--space); }
-.dots span { inline-size: 8px; block-size: 8px; border: 1px solid var(--color-text-muted); border-radius: 50%; }
-.dots .filled { border-color: var(--color-primary); background: var(--color-primary); }`,
-    members: `
-  /** All filled for the best grade, one for the lowest. */
-  protected readonly steps = computed(() => {
-    const scale = scaleOf(this.attribute());
-    const place = scale.indexOf(this.value() ?? '');
-    return place < 0
-      ? []
-      : scale.map((_, index) => index < scale.length - place);
-  });`,
-  },
-  tableCell: 'value() | text',
-  settings: optionSettings({
-    filter: 'list',
-    label: 'Grades',
-    help: 'From best to worst',
-    typed: ['A', 'B'],
-  }),
-  shows: [
-    ['New', 'New1 of 5, 1 is the best'],
-    ['B', 'B2 of 3, 1 is the best', { options: ['A', 'B', 'C'] }],
-    ['Loved to bits', 'Loved to bits'],
-  ],
-  hides: ['', null, ['New'], {}],
-  short: [
-    ['CardLabel', 'Like new', 'Like new'],
-    ['TableCell', 'Good', 'Good'],
-    ['ComparisonCell', 'Good', 'Good'],
-  ],
-  tests: [
-    [
-      'asks for one grade of the scale',
-      `
-  const changed = edit($FormInput, undefined, { options: ['A', 'B', 'C'] });
-
-  await userEvent.click(await screen.findByRole('radio', { name: 'B' }));
-
-  expect(changed).toHaveBeenLastCalledWith('B');`,
-    ],
-  ],
-};
-
-const letterScale = `
-const SCALES: Readonly<Record<string, readonly string[]>> = {
-  'A to G': ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
-  'A+++ to D': ['A+++', 'A++', 'A+', 'A', 'B', 'C', 'D'],
-  'A+ to H': ['A+', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
-};`;
-
-const energyClass = {
-  type: 'string',
-  model: `
-/** The scales on labels: appliances, older appliances and buildings. */
-export ${letterScale.trim()}
-
-/** From best to worst. Appliances have A to G unless the market says otherwise. */
-export function classesOf({
-  options,
-}: Pick<AttributeDefinition, 'options'>): readonly string[] {
-  return options?.length ? options : SCALES['A to G'];
-}
-
-/** A letter and at most three plusses: \`a++\` is \`A++\`. */
-export function readEnergyClass(value: unknown): string | undefined {
-  const letter = textIn(value)?.toUpperCase();
-  return letter && /^[A-H]\\+{0,3}$/.test(letter) ? letter : undefined;
-}`,
-  extra: {
-    'energy-letter/energy-letter.ts': `
-import { Component, computed, input } from '@angular/core';
-
-/** One class as on the label: green for the best, red for the worst. */
-@Component({
-  selector: 'field-energy-letter',
-  template: '{{ letter() }}',
-  styles: \`
-    :host {
-      display: inline-block;
-      box-sizing: border-box;
-      min-inline-size: 2.5em;
-      padding: 0.1em 0.9em 0.1em 0.5em;
-      /* From green over yellow to red, in the colors of the market. */
-      background: color-mix(in oklab, var(--from) calc(100% - var(--share)), var(--to) var(--share));
-      clip-path: polygon(0 0, calc(100% - 0.6em) 0, 100% 50%, calc(100% - 0.6em) 100%, 0 100%);
-      color: var(--color-text);
-      font-weight: 700;
-      --from: color-mix(in oklab, var(--color-success) 45%, var(--color-background));
-      --to: color-mix(in oklab, var(--color-warning) 45%, var(--color-background));
-    }
-
-    :host(.low) {
-      --from: color-mix(in oklab, var(--color-warning) 45%, var(--color-background));
-      --to: color-mix(in oklab, var(--color-danger) 45%, var(--color-background));
-    }
-  \`,
-  host: { '[class.low]': 'depth() > 0.5', '[style.--share]': 'share()' },
-})
-export class EnergyLetter {
-  readonly letter = input.required<string>();
-  /** All classes from best to worst. */
-  readonly scale = input.required<readonly string[]>();
-
-  /** From 0 for the best to 1 for the worst. */
-  protected readonly depth = computed(() => {
-    const place = this.scale().indexOf(this.letter());
-    return Math.max(0, place) / Math.max(1, this.scale().length - 1);
-  });
-  /** How far it is through its half of the colors. */
-  protected readonly share = computed(() => {
-    const depth = this.depth();
-    return \`\${Math.round((depth > 0.5 ? depth - 0.5 : depth) * 200)}%\`;
-  });
-}`,
-  },
-  parts: {
-    'field-energy-letter': ['EnergyLetter', '../energy-letter/energy-letter'],
-  },
-  display: {
-    doc: 'On the page of a listing, as on the label: the whole scale, and where this one is.',
-    template: `
-@if (value(); as own) {
-  <div role="img" [attr.aria-label]="'Energy class {own}, on a scale from {best} to {worst}' | text: { own, best: scale()[0], worst: scale().at(-1)! }">
-    @for (letter of scale(); track letter) {
-      <field-energy-letter [class.own]="letter === own" [style.inline-size.em]="3 + $index * 0.8" [letter]="letter" [scale]="scale()" />
-    }
-  </div>
-}`,
-    styles: `
-div { display: grid; justify-items: start; gap: 2px; font-size: 0.875em; }
-field-energy-letter:not(.own) { opacity: 0.55; }
-.own { font-size: 1.5em; }`,
-    members: `
-  /** A class the scale doesn't have still belongs on the label. */
-  protected readonly scale = computed(() => {
-    const classes = classesOf(this.attribute());
-    const own = this.value();
-    return own && !classes.includes(own) ? [own, ...classes] : classes;
-  });`,
-  },
-  cardLabel: {
-    template: `
-@if (value(); as own) {
-  <field-energy-letter [letter]="own" [scale]="scale()" />
-}`,
-    members: `
-  protected readonly scale = computed(() => classesOf(this.attribute()));`,
-  },
-  filter: {
-    doc: 'Beside the search results: one press for a class and everything better.',
-    reads: 'chosen',
-    template: `
-<div role="radiogroup" [attr.aria-label]="'The lowest class' | text">
-  @for (letter of scale(); track letter) {
-    <label>
-      <input type="radio" [name]="name" [checked]="letter === worst()" [attr.aria-label]="($first ? '{letter}' : '{letter} or better') | text: { letter }" (change)="choose(letter)" />
-      <field-energy-letter [letter]="letter" [scale]="scale()" />
-    </label>
-  }
-</div>
-@if (worst()) {
-  <button dsButton type="button" variant="ghost" (click)="valueChange.emit(undefined)">{{ 'Any class' | text }}</button>
-}`,
-    styles: `
-div { display: flex; flex-wrap: wrap; gap: var(--space); }
-label { position: relative; display: grid; align-items: center; border-radius: var(--radius); cursor: pointer; }
-input { position: absolute; opacity: 0; }
-label:has(:checked) { outline: 2px solid var(--color-primary); }
-label:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-@media (pointer: coarse) { label { min-inline-size: 44px; min-block-size: 44px; } }`,
-    members: `
-  protected readonly scale = computed(() => classesOf(this.attribute()));
-  protected readonly worst = computed(() =>
-    this.scale().findLast((letter) => this.value().includes(letter)),
-  );
-  protected readonly name = inject(UniqueIds).next('field-energy-class');
-
-  protected choose(letter: string): void {
-    const scale = this.scale();
-    this.valueChange.emit(scale.slice(0, scale.indexOf(letter) + 1));
-  }`,
-    tests: [
       [
-        'filters by a class and everything better',
+        'filters by a class on a label and everything better',
         `
-  const changed = edit($Filter);
+  const changed = edit($Filter, undefined, ${JSON.stringify(COLOURED)});
 
   await userEvent.click(await screen.findByRole('radio', { name: 'C or better' }));
   expect(changed).toHaveBeenLastCalledWith(['A', 'B', 'C']);
@@ -1163,41 +1193,78 @@ label:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offse
   },
   formInput: {
     template: `
-<select dsSelect [attr.aria-label]="attribute().label | text" [placeholder]="'Look for it on the label' | text" [required]="attribute().required ?? false" [options]="classes()" [value]="value() ?? ''" (valueChange)="valueChange.emit($event || undefined)"></select>`,
-    members: `
-  protected readonly classes = computed<SelectOption[]>(() =>
-    classesOf(this.attribute()).map((letter) => ({
-      value: letter,
-      label: letter,
-    })),
+@if (isColoured()) {
+  <select dsSelect [attr.aria-label]="attribute().label | text" [placeholder]="'Look for it on the label' | text" [required]="attribute().required ?? false" [options]="classes()" [value]="value() ?? ''" (valueChange)="valueChange.emit($event || undefined)"></select>
+} @else {
+  <ds-radio appearance="card" [label]="attribute().label | text" [required]="attribute().required ?? false" [value]="value() ?? ''" (valueChange)="valueChange.emit($event)">
+    @for (grade of scale(); track grade) {
+      <ds-radio-option [value]="grade" [description]="$first ? ('The best there is' | text) : $last ? ('The lowest one' | text) : undefined">{{ grade | text }}</ds-radio-option>
+    }
+  </ds-radio>
+}`,
+    members: `${coloured}${scale}
+  protected readonly classes = computed<readonly SelectOption[]>(() =>
+    this.scale().map((grade) => ({ value: grade, label: grade })),
   );`,
   },
   comparisonCell: {
+    doc: 'Next to other listings: dots or colours show at once which one is better.',
     template: `
-@if (value(); as own) {
-  <field-energy-letter [letter]="own" [scale]="scale()" />
+@if (value() | onScale: attribute(); as grade) {
+  @if (isColoured()) {
+    ${step}
+  } @else {
+    {{ grade }}
+    <span class="dots" aria-hidden="true">
+      @for (step of steps(); track $index) {
+        <span [class.filled]="step"></span>
+      }
+    </span>
+  }
+}`,
+    styles: `
+.dots { display: flex; gap: var(--space); margin-block-start: var(--space); }
+.dots span { inline-size: 8px; block-size: 8px; border: 1px solid var(--color-text-muted); border-radius: 50%; }
+.dots .filled { border-color: var(--color-primary); background: var(--color-primary); }`,
+    members: `${coloured}${scale}
+  /** All filled for the best grade, one for the lowest. */
+  protected readonly steps = computed(() => {
+    const scale = this.scale();
+    const place = scale.indexOf(gradeOn(scale, this.value()) ?? '');
+    return place < 0
+      ? []
+      : scale.map((_, index) => index < scale.length - place);
+  });`,
+  },
+  tableCell: 'value() | onScale: attribute()',
+  settings: optionSettings({
+    filter: 'list',
+    label: 'Grades',
+    help: 'From best to worst',
+    typed: ['A', 'B'],
+    template: `
+<ds-switch labelFirst [checked]="isColoured()" (checkedChange)="setOwn({ coloured: $event || undefined })">
+  {{ 'In colours from green to red, as on an energy label' | text }}
+</ds-switch>
+@if (isColoured()) {
+  <ds-form-field [label]="'Scale on the label' | text">
+    <select dsSelect [options]="scales()" [value]="current()" (valueChange)="use($event)"></select>
+  </ds-form-field>
 }`,
     members: `
-  protected readonly scale = computed(() => classesOf(this.attribute()));`,
-  },
-  tableCell: 'value()',
-  settings: settings({
-    filter: 'list',
-    template: `
-<ds-form-field [label]="'Scale on the label' | text">
-  <select dsSelect [options]="scales()" [value]="current()" (valueChange)="use($event)"></select>
-</ds-form-field>`,
-    members: `
-  protected readonly scales = computed<SelectOption[]>(() =>
+  protected readonly isColoured = computed(() =>
+    hasColours(this.settings().settings),
+  );
+  protected readonly scales = computed<readonly SelectOption[]>(() =>
     Object.keys(SCALES).map((name) => ({
       value: name,
       label: this.texts.text(name),
     })),
   );
   protected readonly current = computed(() => {
-    const classes = classesOf(this.settings()).join();
+    const scale = scaleOf(this.settings()).join();
     return (
-      Object.keys(SCALES).find((name) => SCALES[name].join() === classes) ?? ''
+      Object.keys(SCALES).find((name) => SCALES[name].join() === scale) ?? ''
     );
   });
 
@@ -1207,147 +1274,67 @@ label:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offse
 `,
     tests: [
       [
-        'lets the market choose the scale for what it sells',
+        'lets the market choose the scale of a label',
         `
   const changed = edit($Settings);
 
+  await userEvent.click(await screen.findByLabelText('In colours from green to red, as on an energy label'));
   await userEvent.selectOptions(await screen.findByLabelText('Scale on the label'), 'A+++ to D');
 
-  expect(changed).toHaveBeenLastCalledWith(
-    expect.objectContaining({
-      options: ['A+++', 'A++', 'A+', 'A', 'B', 'C', 'D'],
-    }),
-  );`,
+  expect(changed).toHaveBeenLastCalledWith({
+    ...attribute,
+    ...${JSON.stringify(COLOURED)},
+    options: ['A+++', 'A++', 'A+', 'A', 'B', 'C', 'D'],
+  });`,
       ],
     ],
   }),
   shows: [
-    ['B', 'ABCDEFG'],
-    ['a++', 'A++ABCDEFG'],
+    ['New', 'New1 of 5, 1 is the best'],
+    ['B', 'B2 of 3, 1 is the best', { options: ['A', 'B', 'C'] }],
+    ['Loved to bits', 'Loved to bits'],
+    ['B', 'ABCDEFG', COLOURED],
+    ['A++', 'A++ABCDEFG', COLOURED],
   ],
-  hides: ['good', 'Z', 1, null, ['A']],
+  hides: ['', null, ['New'], {}],
   short: [
-    ['CardLabel', 'a', 'A'],
-    ['TableCell', 'B', 'B'],
-    ['ComparisonCell', 'G', 'G'],
+    ['CardLabel', 'Like new', 'Like new'],
+    ['CardLabel', 'a', 'A', COLOURED],
+    ['TableCell', 'Good', 'Good'],
+    ['ComparisonCell', 'Good', 'Good'],
+    ['ComparisonCell', 'G', 'G', COLOURED],
   ],
   tests: [
     [
-      'says where the class is on the scale',
+      'asks for one grade of the scale',
       `
-  show($Display, 'B');
+  const changed = edit($FormInput, undefined, { options: ['A', 'B', 'C'] });
+
+  await userEvent.click(await screen.findByRole('radio', { name: 'B' }));
+
+  expect(changed).toHaveBeenLastCalledWith('B');`,
+    ],
+    [
+      'says where a class is on its label',
+      `
+  show($Display, 'B', { label: 'Energy class', ...${JSON.stringify(COLOURED)} });
 
   await screen.findByRole('img', {
     name: 'Energy class B, on a scale from A to G',
   });`,
     ],
     [
-      'asks for a class of the scale the market uses',
+      'asks for a class of the label the market uses',
       `
-  const changed = edit($FormInput, undefined, { options: ['A+', 'A', 'B'] });
+  const changed = edit($FormInput, undefined, {
+    options: ['A+', 'A', 'B'],
+    ...${JSON.stringify(COLOURED)},
+  });
 
   await screen.findByRole('option', { name: 'A+' });
   await userEvent.selectOptions(screen.getByRole('combobox'), 'A+');
 
   expect(changed).toHaveBeenLastCalledWith('A+');`,
-    ],
-  ],
-};
-
-const tags = {
-  type: 'readonly string[]',
-  model: `
-/** Every tag once, whether somebody wrote "Vintage", "vintage" or "#vintage". */
-export function readTags(value: unknown): readonly string[] | undefined {
-  const written = typeof value === 'string' ? value.split(',') : value;
-  if (!Array.isArray(written)) return undefined;
-  const tags = uniqueBy(
-    written.flatMap((one) => textIn(one)?.replace(/^#/, '').trim() || []),
-    (tag) => tag.toLowerCase(),
-  );
-  return tags.length ? tags : undefined;
-}`,
-  pipes: {
-    few: {
-      ...fewPipe,
-      doc: 'The first two, and how many more there are: "vintage, handmade +3".',
-    },
-  },
-  display: {
-    template: `
-@if (value(); as tags) {
-  <ds-chip-group [label]="attribute().label | text">
-    @for (tag of tags; track tag) {
-      <ds-chip>{{ tag | text }}</ds-chip>
-    }
-  </ds-chip-group>
-}`,
-  },
-  cardLabel: 'value() | few',
-  filter: {
-    doc: 'Beside the search results. The market suggests tags, and people can type others.',
-    reads: 'chosen',
-    template: `
-<ds-tag-input [label]="attribute().label | text" [removeLabel]="'Remove' | text" [placeholder]="'Add a tag' | text" [suggestions]="attribute().options ?? []" [value]="value()" (valueChange)="valueChange.emit($event.length ? $event : undefined)" />`,
-    tests: [
-      [
-        'filters by tags people type',
-        `
-  const changed = edit($Filter);
-
-  await userEvent.type(await screen.findByRole('textbox'), 'vintage,handmade{Enter}');
-  expect(changed).toHaveBeenLastCalledWith(['vintage', 'handmade']);
-
-  await userEvent.type(screen.getByRole('textbox'), '{Backspace}{Backspace}');
-  expect(changed).toHaveBeenLastCalledWith(undefined);`,
-      ],
-    ],
-  },
-  formInput: {
-    template: `
-<ds-tag-input [label]="attribute().label | text" [removeLabel]="'Remove' | text" [placeholder]="'Such as vintage or handmade' | text" [maxLength]="most" [suggestions]="attribute().options ?? []" [value]="value() ?? []" (valueChange)="valueChange.emit(read($event))" />
-<p>{{ 'Up to {most} tags help people find it' | text: { most } }}</p>`,
-    styles: `
-p { margin: var(--space) 0 0; color: var(--color-text-muted); font-size: 0.875em; }`,
-    members: `
-  protected readonly most = 10;
-  protected readonly read = readTags;`,
-  },
-  comparisonCell: {
-    template: `
-@for (tag of value(); track tag) {
-  <div>{{ tag | text }}</div>
-}`,
-  },
-  tableCell: 'value() | few: 3',
-  settings: optionSettings({
-    filter: 'list',
-    label: 'Suggested tags',
-    help: 'Sellers and buyers can still use their own',
-    typed: ['vintage', 'handmade'],
-  }),
-  shows: [
-    [['vintage', 'handmade'], 'vintagehandmade'],
-    ['#Vintage, vintage, rare', 'Vintagerare'],
-  ],
-  hides: [[], '', 12, [' ', '#'], null],
-  short: [
-    ['CardLabel', ['a', 'b', 'c', 'd'], 'a, b +2'],
-    ['TableCell', ['a', 'b', 'c', 'd'], 'a, b, c +1'],
-    ['ComparisonCell', ['vintage'], 'vintage'],
-  ],
-  tests: [
-    [
-      'adds a tag with Enter and takes it back with Backspace',
-      `
-  const changed = edit($FormInput, ['vintage']);
-  const field = await screen.findByRole('textbox');
-
-  await userEvent.type(field, '#Rare{Enter}');
-  expect(changed).toHaveBeenLastCalledWith(['vintage', 'Rare']);
-
-  await userEvent.type(field, '{Backspace}');
-  expect(changed).toHaveBeenLastCalledWith(['vintage']);`,
     ],
   ],
 };
@@ -1359,6 +1346,4 @@ export const choices = {
   colour,
   size,
   grade,
-  'energy class': energyClass,
-  tags,
 };

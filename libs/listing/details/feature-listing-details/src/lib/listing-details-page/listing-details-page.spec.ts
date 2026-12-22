@@ -11,7 +11,8 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
-import { listingTitle } from '@marketplace/entities/listing/model';
+import { useMarket } from '@marketplace/core/configuration/testing';
+import { Listing, listingTitle } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
   listingMother,
@@ -59,9 +60,10 @@ describe(ListingDetailsPage, () => {
   it('offers only what this market can do', async () => {
     openPage({
       unavailable: [
+        'offer.start',
+        'message.start',
         'saved.toggle',
         'compare.add',
-        'offer.start',
         'report.start',
       ],
     });
@@ -75,24 +77,66 @@ describe(ListingDetailsPage, () => {
       { name: 'bag.add', params: { listingId: ONE.id } },
     ]);
     expect(
-      screen.queryByRole('menuitem', { name: 'Save it for later' }),
+      screen.queryByRole('menuitem', { name: 'Make an offer' }),
     ).toBeNull();
   });
 
-  const ONE = listingMother.build({ id: 'demo:4' });
+  it('asks people to write where a price tag isn’t enough', async () => {
+    openPage({ listing: { ...ONE, saleMode: 'contact' } });
+
+    expect(
+      await screen.findByRole('button', { name: 'Write a message' }),
+    ).toBeInstanceOf(HTMLElement);
+    expect(screen.queryByRole('button', { name: 'Add to bag' })).toBeNull();
+  });
+
+  it('leaves buying to the widget that does it', async () => {
+    openPage();
+    await screen.findByRole('button', { name: 'Add to bag' });
+
+    useMarket({
+      market: 'wheels',
+      pages: {
+        'listing/details/listing-details': {
+          template: 'listing/classic',
+          slots: {
+            summary: [
+              {
+                arrange: 'stack',
+                widgets: [{ widget: 'purchase/bag/buy-box' }],
+              },
+            ],
+          },
+        },
+      },
+    });
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Add to bag' }))
+      .toBeNull();
+  });
+
+  const ONE = listingMother.build({
+    id: 'demo:4',
+    status: 'live',
+    quantity: 1,
+    saleMode: 'offers',
+  });
 
   function openPage({
     id = ONE.id,
     refusal,
+    listing = ONE,
     unavailable = [],
   }: {
     readonly id?: string;
     readonly refusal?: number;
+    readonly listing?: Listing;
     readonly unavailable?: readonly string[];
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
-        provideDetailsFakes({ listings: [ONE] }),
+        provideDetailsFakes({ listings: [listing] }),
         provideActionsFake(),
         provideRouter([]),
         {

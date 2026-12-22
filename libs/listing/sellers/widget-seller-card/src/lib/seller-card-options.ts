@@ -1,11 +1,9 @@
 /** What a market can choose about this widget. */
 export interface SellerCardOptions {
-  readonly title: string;
   readonly whenEmpty: 'hide' | 'say';
 }
 
 export const SELLER_CARD_DEFAULTS: SellerCardOptions = {
-  title: 'Meet the seller',
   whenEmpty: 'hide',
 };
 

@@ -60,16 +60,13 @@ describe(RelatedGuidesWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'rows', 'carousel', 'table'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountRelatedGuides({ design });
+  it.each(['rows', 'carousel'])('says what matters as “%s”', async (design) => {
+    mountRelatedGuides({ design });
 
-      expect(
-        (await screen.findAllByText(guideMother.list(1)[0].title)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText(guideMother.list(1)[0].title)).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});

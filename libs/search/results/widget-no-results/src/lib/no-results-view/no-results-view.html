@@ -1,0 +1,34 @@
+<div class="box">
+  <ds-icon name="search" [size]="32" />
+  <h2>{{ options().title | text }}</h2>
+  <p>{{ options().text | text }}</p>
+  @if (names().length) {
+    <ds-chip-group [label]="'What you asked for' | text">
+      @for (name of names(); track name) {
+        <ds-chip
+          [removeLabel]="
+            'Remove {filter}' | text: { filter: (labelOf(name) | text) }
+          "
+          (removed)="cleared.emit(name)"
+          >{{ labelOf(name) | text }}</ds-chip
+        >
+      }
+    </ds-chip-group>
+  }
+  <button type="button" dsButton (click)="restarted.emit()">
+    {{ 'Show everything' | text }}
+  </button>
+</div>
+@if (listings().length) {
+  <h3>{{ 'New these days' | text }}</h3>
+  <ul>
+    @for (listing of listings(); track listing.id) {
+      <li>
+        <entity-listing-minimal-card
+          [listing]="listing"
+          [link]="'listing/details/' + listing.id"
+        />
+      </li>
+    }
+  </ul>
+}

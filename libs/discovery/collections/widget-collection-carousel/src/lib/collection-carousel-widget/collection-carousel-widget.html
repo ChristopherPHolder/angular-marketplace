@@ -15,12 +15,6 @@
           [collections]="collections.value().items"
         />
       }
-      @case ('stacked') {
-        <discovery-collection-carousel-stacked
-          [options]="options"
-          [collections]="collections.value().items"
-        />
-      }
       @default {
         <discovery-collection-carousel-cards
           [options]="options"

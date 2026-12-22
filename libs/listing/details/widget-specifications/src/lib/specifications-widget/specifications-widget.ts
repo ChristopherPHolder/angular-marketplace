@@ -7,15 +7,12 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { SpecificationsAccordion } from '../specifications-accordion/specifications-accordion';
-import { SpecificationsGrouped } from '../specifications-grouped/specifications-grouped';
-import { SpecificationsHighlights } from '../specifications-highlights/specifications-highlights';
 import {
   SpecificationsOptions,
   readSpecificationsOptions,
 } from '../specifications-options';
 import { SpecificationsSkeleton } from '../specifications-skeleton/specifications-skeleton';
 import { SpecificationsTable } from '../specifications-table/specifications-table';
-import { SpecificationsTabs } from '../specifications-tabs/specifications-tabs';
 
 /** Everything the seller filled in, in the groups of the market’s catalog. */
 @Component({
@@ -24,11 +21,8 @@ import { SpecificationsTabs } from '../specifications-tabs/specifications-tabs';
     EmptyState,
     ErrorMessage,
     SpecificationsAccordion,
-    SpecificationsGrouped,
-    SpecificationsHighlights,
     SpecificationsSkeleton,
     SpecificationsTable,
-    SpecificationsTabs,
     TextPipe,
   ],
   templateUrl: './specifications-widget.html',

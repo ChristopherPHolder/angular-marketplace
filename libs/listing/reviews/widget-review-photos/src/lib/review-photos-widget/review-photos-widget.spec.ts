@@ -31,12 +31,12 @@ describe(ReviewPhotosWidget, () => {
     expect(dialog.getAllByAltText(/^Drawing/)[0]).toBeInstanceOf(HTMLElement);
   });
 
-  it('says how many there are where it shows three', async () => {
-    mountReviewPhotos({ design: 'compact' });
+  it('shows every picture', async () => {
+    mountReviewPhotos();
 
     expect(
-      await screen.findByRole('button', { name: 'All 8 pictures' }),
-    ).toBeInstanceOf(HTMLElement);
+      await screen.findAllByRole('button', { name: /^Show picture/ }),
+    ).toHaveLength(8);
   });
 
   it('disappears when there is nothing to show', async () => {
@@ -67,16 +67,13 @@ describe(ReviewPhotosWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'strip', 'mosaic', 'one-by-one'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountReviewPhotos({ design });
+  it.each(['strip', 'mosaic'])('says what matters as “%s”', async (design) => {
+    mountReviewPhotos({ design });
 
-      expect(
-        (await screen.findAllByAltText(/^Drawing/)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect((await screen.findAllByAltText(/^Drawing/)).length).toBeGreaterThan(
+      0,
+    );
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -103,7 +100,7 @@ describe(ReviewPhotosWidget, () => {
       providers: [
         provideWidget(placed),
         provideReviewsFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ReviewRepositoryFake);

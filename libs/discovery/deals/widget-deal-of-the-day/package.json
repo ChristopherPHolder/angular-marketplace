@@ -12,7 +12,6 @@
     "@marketplace/design-system/badge": "0.0.1",
     "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
-    "@marketplace/design-system/link": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/discovery/deals/data-access": "0.0.1",
     "@marketplace/entities/listing/model": "0.0.1",

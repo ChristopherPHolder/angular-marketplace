@@ -29,21 +29,33 @@ const listing = listingMother.build({
 });
 
 describe(DistanceWidget, () => {
-  it.each(['full', 'panel', 'one-line', 'examples'])(
-    'answers what somebody typed in as “%s”',
-    async (design) => {
-      mountDistance({ design });
+  it('answers what somebody typed in', async () => {
+    mountDistance();
 
-      await userEvent.type(
-        await screen.findByRole('textbox'),
-        'Northford{Enter}',
-      );
+    await userEvent.type(
+      await screen.findByRole('textbox'),
+      'Northford{Enter}',
+    );
 
-      expect((await screen.findByRole('status')).textContent).toContain(
-        'Yes, it comes to Northford',
-      );
-    },
-  );
+    expect((await screen.findByRole('status')).textContent).toContain(
+      'Yes, it comes to Northford',
+    );
+  });
+
+  it('answers an example somebody picks', async () => {
+    mountDistance();
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Northford' }),
+    );
+
+    expect(
+      ((await screen.findByRole('textbox')) as HTMLInputElement).value,
+    ).toBe('Northford');
+    expect((await screen.findByRole('status')).textContent).toContain(
+      'Yes, it comes to Northford',
+    );
+  });
 
   it('also says when it knows nothing like it', async () => {
     mountDistance();
@@ -123,7 +135,7 @@ describe(DistanceWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideLocationFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

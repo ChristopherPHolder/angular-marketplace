@@ -703,220 +703,101 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'opening-hours',
+    type: 'person-or-company',
     load: {
       display: () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursDisplay,
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanyDisplay,
         ),
       'card-label': () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursCardLabel,
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanyCardLabel,
         ),
       filter: () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursFilter,
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanyFilter,
         ),
       'form-input': () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursFormInput,
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanyFormInput,
         ),
       'comparison-cell': () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursComparisonCell,
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanyComparisonCell,
         ),
       'table-cell': () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursTableCell,
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanyTableCell,
         ),
       settings: () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursSettings,
+        import('@marketplace/fields/person-or-company').then(
+          (m) => m.PersonOrCompanySettings,
         ),
     },
   },
   {
-    type: 'model-file',
+    type: 'number-range',
     load: {
       display: () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileDisplay,
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeDisplay,
         ),
       'card-label': () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileCardLabel,
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeCardLabel,
         ),
       filter: () =>
-        import('@marketplace/fields/model-file').then((m) => m.ModelFileFilter),
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeFilter,
+        ),
       'form-input': () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileFormInput,
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeFormInput,
         ),
       'comparison-cell': () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileComparisonCell,
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeComparisonCell,
         ),
       'table-cell': () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileTableCell,
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeTableCell,
         ),
       settings: () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileSettings,
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeSettings,
         ),
     },
   },
   {
-    type: 'person',
+    type: 'composition',
     load: {
       display: () =>
-        import('@marketplace/fields/person').then((m) => m.PersonDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/person').then((m) => m.PersonCardLabel),
-      filter: () =>
-        import('@marketplace/fields/person').then((m) => m.PersonFilter),
-      'form-input': () =>
-        import('@marketplace/fields/person').then((m) => m.PersonFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/person').then(
-          (m) => m.PersonComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/person').then((m) => m.PersonTableCell),
-      settings: () =>
-        import('@marketplace/fields/person').then((m) => m.PersonSettings),
-    },
-  },
-  {
-    type: 'company',
-    load: {
-      display: () =>
-        import('@marketplace/fields/company').then((m) => m.CompanyDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/company').then((m) => m.CompanyCardLabel),
-      filter: () =>
-        import('@marketplace/fields/company').then((m) => m.CompanyFilter),
-      'form-input': () =>
-        import('@marketplace/fields/company').then((m) => m.CompanyFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/company').then(
-          (m) => m.CompanyComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/company').then((m) => m.CompanyTableCell),
-      settings: () =>
-        import('@marketplace/fields/company').then((m) => m.CompanySettings),
-    },
-  },
-  {
-    type: 'brand',
-    load: {
-      display: () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandCardLabel),
-      filter: () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandFilter),
-      'form-input': () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandComparisonCell),
-      'table-cell': () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandTableCell),
-      settings: () =>
-        import('@marketplace/fields/brand').then((m) => m.BrandSettings),
-    },
-  },
-  {
-    type: 'age-range',
-    load: {
-      display: () =>
-        import('@marketplace/fields/age-range').then((m) => m.AgeRangeDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/age-range').then(
-          (m) => m.AgeRangeCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/age-range').then((m) => m.AgeRangeFilter),
-      'form-input': () =>
-        import('@marketplace/fields/age-range').then(
-          (m) => m.AgeRangeFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/age-range').then(
-          (m) => m.AgeRangeComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/age-range').then(
-          (m) => m.AgeRangeTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/age-range').then((m) => m.AgeRangeSettings),
-    },
-  },
-  {
-    type: 'energy-class',
-    load: {
-      display: () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassDisplay,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionDisplay,
         ),
       'card-label': () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassCardLabel,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionCardLabel,
         ),
       filter: () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassFilter,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionFilter,
         ),
       'form-input': () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassFormInput,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionFormInput,
         ),
       'comparison-cell': () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassComparisonCell,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionComparisonCell,
         ),
       'table-cell': () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassTableCell,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionTableCell,
         ),
       settings: () =>
-        import('@marketplace/fields/energy-class').then(
-          (m) => m.EnergyClassSettings,
-        ),
-    },
-  },
-  {
-    type: 'material-mix',
-    load: {
-      display: () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixFilter,
-        ),
-      'form-input': () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/material-mix').then(
-          (m) => m.MaterialMixSettings,
+        import('@marketplace/fields/composition').then(
+          (m) => m.CompositionSettings,
         ),
     },
   },
@@ -950,58 +831,6 @@ export const fields: readonly FieldDefinition[] = [
       settings: () =>
         import('@marketplace/fields/nutrition-table').then(
           (m) => m.NutritionTableSettings,
-        ),
-    },
-  },
-  {
-    type: 'tags',
-    load: {
-      display: () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsCardLabel),
-      filter: () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsFilter),
-      'form-input': () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsComparisonCell),
-      'table-cell': () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsTableCell),
-      settings: () =>
-        import('@marketplace/fields/tags').then((m) => m.TagsSettings),
-    },
-  },
-  {
-    type: 'coordinates',
-    load: {
-      display: () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesFilter,
-        ),
-      'form-input': () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/coordinates').then(
-          (m) => m.CoordinatesSettings,
         ),
     },
   },

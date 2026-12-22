@@ -70,7 +70,8 @@ export const stockroom: MarketDefinition = {
             filter: 'list',
             required: true,
           }),
-          attribute('brand', 'Brand', 'brand', {
+          attribute('brand', 'Brand', 'person-or-company', {
+            settings: { who: 'brand' },
             filter: 'list',
             onCard: true,
           }),

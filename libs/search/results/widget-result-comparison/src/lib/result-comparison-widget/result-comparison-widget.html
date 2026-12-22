@@ -1,0 +1,29 @@
+@if (!search.error() && search.result()) {
+  @if (!search.result()?.items?.length) {
+    <ds-empty-state
+      [heading]="'Nothing fits what you are looking for' | text"
+      [level]="3"
+    />
+  } @else {
+    <h2>
+      {{ 'The best {count}, side by side' | text: { count: best().length } }}
+    </h2>
+    <ul>
+      @for (listing of best(); track listing.id) {
+        <li>
+          <entity-listing-comparison-card
+            [listing]="listing"
+            [link]="'listing/details/' + listing.id"
+          />
+        </li>
+      }
+    </ul>
+  }
+} @else if (search.error()) {
+  <core-error-message
+    message="We couldn’t search just now"
+    (retry)="search.reload()"
+  />
+} @else {
+  <search-result-comparison-skeleton />
+}

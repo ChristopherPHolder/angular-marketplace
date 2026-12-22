@@ -5,9 +5,6 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
-import { DocumentsCards } from '../documents-cards/documents-cards';
-import { DocumentsCompact } from '../documents-compact/documents-compact';
-import { DocumentsFull } from '../documents-full/documents-full';
 import { DocumentsOptions, readDocumentsOptions } from '../documents-options';
 import { DocumentsRecord } from '../documents-record';
 import { DocumentsSkeleton } from '../documents-skeleton/documents-skeleton';
@@ -18,9 +15,6 @@ import { DocumentsTimeline } from '../documents-timeline/documents-timeline';
 @Component({
   selector: 'listing-documents-widget',
   imports: [
-    DocumentsCards,
-    DocumentsCompact,
-    DocumentsFull,
     DocumentsSkeleton,
     DocumentsTable,
     DocumentsTimeline,
@@ -49,7 +43,7 @@ export class DocumentsWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(DetailsStore);
   protected readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
+  protected readonly design = this.widget.design ?? 'table';
   protected readonly options = readDocumentsOptions(this.widget.options);
   protected readonly listing = this.store.one(() => this.listingId);
   protected readonly rows = computed(() =>

@@ -168,39 +168,38 @@ const MAKERS: Readonly<Record<string, Maker>> = {
       optionsOf(attribute, WORDS[language].tags),
       chance.between(1, 4),
     ),
-  tags: (chance, attribute, { language }) =>
-    chance.some(
-      optionsOf(attribute, WORDS[language].tags),
-      chance.between(1, 3),
-    ),
   colour: (chance, attribute, { language }) =>
     chance.pick(optionsOf(attribute, WORDS[language].colors)),
   size: (chance, attribute) =>
     chance.pick(optionsOf(attribute, ['XS', 'S', 'M', 'L', 'XL'])),
   grade: (chance, attribute, { language }) =>
-    chance.pick(optionsOf(attribute, WORDS[language].grades)),
-  'energy-class': (chance, attribute) =>
-    chance.pick(optionsOf(attribute, ['A', 'B', 'C', 'D', 'E'])),
-  brand: (_, attribute, { brand }) => ({ name: brand }),
-  company: (chance) => ({ name: shopName(chance.between(1, 20)) }),
-  person: (chance, { label }) => ({
-    name: personName(chance.between(4, 80)),
-    role: label,
-  }),
+    chance.pick(
+      optionsOf(
+        attribute,
+        attribute.settings?.['coloured']
+          ? ['A', 'B', 'C', 'D', 'E']
+          : WORDS[language].grades,
+      ),
+    ),
+  'person-or-company': (chance, { label, settings }, { brand }) => {
+    if (settings?.['who'] === 'brand') return { name: brand };
+    return settings?.['who'] === 'company'
+      ? { name: shopName(chance.between(1, 20)) }
+      : { name: personName(chance.between(4, 80)), role: label };
+  },
   country: (_, attribute, { city }) => city.country,
   language: (chance) =>
     chance.some(['en', 'de', 'es', 'it'], chance.between(1, 2)),
-  place: (_, attribute, { city }) => ({
-    name: city.name,
-    country: city.country,
-  }),
+  place: (_, { settings }, { city }) =>
+    settings?.['exact']
+      ? city.coordinates
+      : { name: city.name, country: city.country },
   address: (chance, _, { city, language }) => ({
     street: streetName(chance.between(1, 90), language),
     postcode: city.postalCode,
     town: city.name,
     country: city.country,
   }),
-  coordinates: (_, attribute, { city }) => city.coordinates,
   'phone-number': (chance) => `+447700900${chance.between(100, 999)}`,
   'email-address': (chance) => `hello${chance.between(1, 80)}@mail.invalid`,
   link: (_, { label }) => ({ url: 'https://more.invalid/', label }),
@@ -217,12 +216,12 @@ const MAKERS: Readonly<Record<string, Maker>> = {
     `${chance.between(10, 20)}:${chance.pick(['00', '15', '30'])}`,
   duration: (chance, { unit = 'min' }) =>
     unit === 'min' ? chance.between(2, 24) * 15 : chance.between(1, 12),
-  'opening-hours': () =>
-    OPEN_ON.map((weekday) => ({ weekday, opens: '09:00', closes: '18:00' })),
-  schedule: (chance) =>
-    chance
-      .some(OPEN_ON, 2)
-      .map((weekday) => ({ weekday, starts: '18:00', ends: '19:30' })),
+  schedule: (chance, { settings }) =>
+    settings?.['opening']
+      ? OPEN_ON.map((weekday) => ({ weekday, starts: '09:00', ends: '18:00' }))
+      : chance
+          .some(OPEN_ON, 2)
+          .map((weekday) => ({ weekday, starts: '18:00', ends: '19:30' })),
   // The same few files for everything: a demo has no others.
   image: (_, { label }) => ({
     url: '/demo/plan.svg',
@@ -230,18 +229,20 @@ const MAKERS: Readonly<Record<string, Maker>> = {
     width: 960,
     height: 720,
   }),
-  file: (_, { label }) => ({
-    name: `${label}.pdf`,
-    url: '/demo/manual.pdf',
-    type: 'application/pdf',
-  }),
+  file: (_, { label, settings }) =>
+    settings?.['models']
+      ? { name: 'bracket.stl', url: '/demo/bracket.stl' }
+      : {
+          name: `${label}.pdf`,
+          url: '/demo/manual.pdf',
+          type: 'application/pdf',
+        },
   video: (_, { label }) => ({
     url: '/demo/tour.mp4',
     title: label,
     poster: '/demo/plan.svg',
   }),
   audio: (_, { label }) => ({ url: '/demo/sample.wav', title: label }),
-  'model-file': () => ({ name: 'bracket.stl', url: '/demo/bracket.stl' }),
   certificate: (chance, attribute, { today, language }) =>
     chance
       .some(optionsOf(attribute, WORDS[language].certificates), 1)
@@ -257,11 +258,11 @@ const MAKERS: Readonly<Record<string, Maker>> = {
     depth: chance.between(10, 110),
     unit,
   }),
-  'age-range': (chance) => {
-    const from = chance.between(0, 10);
+  'number-range': (chance) => {
+    const from = chance.between(1, 10);
     return { from, to: from + chance.between(2, 8) };
   },
-  'material-mix': (chance, attribute, { motif, language }) => {
+  composition: (chance, attribute, { motif, language }) => {
     const { materials, fabrics } = WORDS[language];
     const [main, other] = chance.some(
       optionsOf(attribute, materials[motif] ?? fabrics),

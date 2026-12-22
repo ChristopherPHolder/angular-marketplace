@@ -1,0 +1,107 @@
+blocks-block-heading {
+  margin-block-end: calc(var(--space) * 5);
+  color: var(--color-text);
+}
+.items {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.items {
+  grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
+}
+@container (width >= 36rem) {
+  .items {
+    --columns: 3;
+  }
+  .items:has(> :last-child:nth-child(3n + 1)) {
+    --columns: 4;
+  }
+}
+@container (width >= 60rem) {
+  .items {
+    --columns: 4;
+  }
+  .items:has(> :last-child:nth-child(4n + 1)),
+  .items:has(> :last-child:nth-child(5n)) {
+    --columns: 5;
+  }
+  .items:has(> :last-child:nth-child(6n)) {
+    --columns: 6;
+  }
+}
+li {
+  --tone: 8%;
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: calc(var(--space) * 1);
+  min-block-size: 11rem;
+  overflow: hidden;
+  padding: calc(var(--space) * 4);
+  border-radius: calc(var(--radius) * 1.5);
+  background: color-mix(
+    in srgb,
+    var(--color-primary) var(--tone),
+    var(--color-surface)
+  );
+  color: var(--color-text);
+}
+[data-tone='1'] {
+  --tone: 16%;
+}
+[data-tone='2'] {
+  --tone: 24%;
+}
+[data-tone='3'] {
+  --tone: 12%;
+}
+.letter {
+  position: absolute;
+  inset: -0.12em 0.05em auto auto;
+  color: var(--color-primary);
+  font: 800 9rem / 1 var(--font-heading);
+  opacity: 0.35;
+}
+img {
+  position: absolute;
+  inset: calc(var(--space) * 4) auto auto calc(var(--space) * 4);
+  max-inline-size: 7rem;
+  max-block-size: 2.5rem;
+  object-fit: contain;
+}
+h3 {
+  position: relative;
+  margin: 0;
+  font: 600 1.1875rem / 1.2 var(--font-heading);
+}
+p {
+  position: relative;
+  margin: 0;
+  font: 400 0.9375rem / 1.4 var(--font-body);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a::after {
+  position: absolute;
+  inset: calc(var(--space) * -40) calc(var(--space) * -4)
+    calc(var(--space) * -4);
+  content: '';
+}
+@media (hover: hover) {
+  li:hover a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
+li:has(a:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+a:focus-visible {
+  outline: 0;
+}

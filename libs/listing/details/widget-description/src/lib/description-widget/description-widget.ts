@@ -4,23 +4,19 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
-import { DescriptionExpandable } from '../description-expandable/description-expandable';
 import {
   DescriptionOptions,
   readDescriptionOptions,
 } from '../description-options';
-import { DescriptionPlain } from '../description-plain/description-plain';
 import { DescriptionSkeleton } from '../description-skeleton/description-skeleton';
-import { DescriptionTabs } from '../description-tabs/description-tabs';
+import { DescriptionView } from '../description-view/description-view';
 
 /** What the seller wrote about it, in their own words. */
 @Component({
   selector: 'listing-description-widget',
   imports: [
-    DescriptionExpandable,
-    DescriptionPlain,
     DescriptionSkeleton,
-    DescriptionTabs,
+    DescriptionView,
     EmptyState,
     ErrorMessage,
     TextPipe,
@@ -46,7 +42,6 @@ export class DescriptionWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(DetailsStore);
   protected readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'plain';
   protected readonly options = readDescriptionOptions(this.widget.options);
   protected readonly listing = this.store.one(() => this.listingId);
 }

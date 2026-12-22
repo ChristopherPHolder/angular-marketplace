@@ -1,0 +1,28 @@
+@if (isExact()) {
+  <ds-switch
+    [checked]="value() === true"
+    (checkedChange)="valueChange.emit($event || undefined)"
+  >
+    {{ 'Only with a place on the map' | text }}
+  </ds-switch>
+} @else {
+  @for (option of attribute().options; track option) {
+    <ds-checkbox
+      [checked]="chosen().includes(option)"
+      (checkedChange)="toggle(option)"
+      >{{ option | text }}</ds-checkbox
+    >
+  } @empty {
+    <input
+      dsInput
+      #name
+      type="search"
+      enterkeyhint="search"
+      autocomplete="off"
+      [attr.aria-label]="attribute().label | text"
+      [placeholder]="'A town or a region' | text"
+      value="{{ chosen()[0] }}"
+      (change)="search(name.value())"
+    />
+  }
+}

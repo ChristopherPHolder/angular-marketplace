@@ -1,23 +1,20 @@
 import { Component, computed, inject } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
+import { LineChart } from '@marketplace/core/charts/ui';
 import { ChartSlice } from '@marketplace/core/charts/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { Stat, StatGroup } from '@marketplace/design-system/stat';
 import { PricingStore } from '@marketplace/listing/pricing/data-access';
-import { PriceHistoryBars } from '../price-history-bars/price-history-bars';
-import { PriceHistoryCompact } from '../price-history-compact/price-history-compact';
-import { PriceHistoryFigures } from '../price-history-figures/price-history-figures';
-import { PriceHistoryFull } from '../price-history-full/price-history-full';
 import {
   PriceHistoryOptions,
   readPriceHistoryOptions,
 } from '../price-history-options';
 import { PriceHistoryPoint } from '../price-history-point';
 import { PriceHistorySkeleton } from '../price-history-skeleton/price-history-skeleton';
-import { PriceHistoryTable } from '../price-history-table/price-history-table';
 
 /** What this listing cost since it is here. */
 @Component({
@@ -25,12 +22,11 @@ import { PriceHistoryTable } from '../price-history-table/price-history-table';
   imports: [
     EmptyState,
     ErrorMessage,
-    PriceHistoryBars,
-    PriceHistoryCompact,
-    PriceHistoryFigures,
-    PriceHistoryFull,
+    LineChart,
+    NumberPipe,
     PriceHistorySkeleton,
-    PriceHistoryTable,
+    Stat,
+    StatGroup,
     TextPipe,
   ],
   templateUrl: './price-history-widget.html',
@@ -44,6 +40,9 @@ import { PriceHistoryTable } from '../price-history-table/price-history-table';
       font: 600 1.375rem / 1.3 var(--font-heading);
       text-wrap: balance;
     }
+    ds-stat-group {
+      margin-block-start: calc(var(--space) * 4);
+    }
   `,
   host: {
     '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !rows().length))`,
@@ -54,7 +53,6 @@ export class PriceHistoryWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(PricingStore);
   protected readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
   protected readonly options = readPriceHistoryOptions(this.widget.options);
   protected readonly listing = this.store.one(() => this.listingId);
   private readonly market = inject(MarketStore);
@@ -74,4 +72,23 @@ export class PriceHistoryWidget {
   protected readonly points = computed((): readonly ChartSlice[] =>
     this.rows().map((row) => ({ label: row.label, value: row.value })),
   );
+  protected readonly labels = computed(() =>
+    this.points().map(({ label }) => label),
+  );
+  protected readonly series = computed(() => [
+    { name: 'Price', values: this.points().map(({ value }) => value) },
+  ]);
+  protected readonly figures = computed(() => {
+    const points = this.points().toSorted(
+      (one, other) => one.value - other.value,
+    );
+    const [lowest] = points;
+    const highest = points.at(-1);
+    return lowest && highest && lowest.value !== highest.value
+      ? [
+          { name: 'Lowest', ...lowest },
+          { name: 'Highest', ...highest },
+        ]
+      : [];
+  });
 }

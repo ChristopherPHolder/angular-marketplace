@@ -7,15 +7,12 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { GuidesStore } from '@marketplace/discovery/guides/data-access';
 import { RelatedGuidesCarousel } from '../related-guides-carousel/related-guides-carousel';
-import { RelatedGuidesCompact } from '../related-guides-compact/related-guides-compact';
-import { RelatedGuidesFull } from '../related-guides-full/related-guides-full';
 import {
   RelatedGuidesOptions,
   readRelatedGuidesOptions,
 } from '../related-guides-options';
 import { RelatedGuidesRows } from '../related-guides-rows/related-guides-rows';
 import { RelatedGuidesSkeleton } from '../related-guides-skeleton/related-guides-skeleton';
-import { RelatedGuidesTable } from '../related-guides-table/related-guides-table';
 
 /** More to read, the most read first. */
 @Component({
@@ -26,11 +23,8 @@ import { RelatedGuidesTable } from '../related-guides-table/related-guides-table
     Link,
     MarketLink,
     RelatedGuidesCarousel,
-    RelatedGuidesCompact,
-    RelatedGuidesFull,
     RelatedGuidesRows,
     RelatedGuidesSkeleton,
-    RelatedGuidesTable,
     TextPipe,
   ],
   templateUrl: './related-guides-widget.html',
@@ -57,7 +51,7 @@ export class RelatedGuidesWidget {
   private readonly widget = injectWidget<RelatedGuidesOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(GuidesStore);
-  protected readonly design = this.widget.design ?? 'full';
+  protected readonly design = this.widget.design ?? 'rows';
   protected readonly options = readRelatedGuidesOptions(this.widget.options);
   protected readonly guides = this.store.list(() => ({
     sort: '-views',

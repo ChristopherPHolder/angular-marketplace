@@ -9,28 +9,12 @@ export interface RatingSummaryOfReviews {
   readonly rows: readonly { readonly stars: number; readonly count: number }[];
 }
 
-export interface RatingSummaryOfTopic {
-  readonly name: string;
-  readonly average: number;
-  readonly count: number;
-}
-
-type Rated = Pick<Review, 'rating' | 'text'>;
-
-const averageOf = (reviews: readonly Rated[]) =>
-  reviews.length
-    ? Math.round(
-        (reviews.reduce((sum, { rating }) => sum + rating, 0) /
-          reviews.length) *
-          10,
-      ) / 10
-    : 0;
-
 export function summarizeRatings(
-  reviews: readonly Rated[],
+  reviews: readonly Pick<Review, 'rating'>[],
 ): RatingSummaryOfReviews {
+  const sum = reviews.reduce((sum, { rating }) => sum + rating, 0);
   return {
-    average: averageOf(reviews),
+    average: reviews.length ? Math.round((sum / reviews.length) * 10) / 10 : 0,
     total: reviews.length,
     rows: [5, 4, 3, 2, 1].map((stars) => ({
       stars,
@@ -38,22 +22,4 @@ export function summarizeRatings(
         .length,
     })),
   };
-}
-
-/** A topic is rated by the reviews that use one of its words. */
-export function rateTopics(
-  reviews: readonly Rated[],
-  topics: readonly {
-    readonly name: string;
-    readonly words: readonly string[];
-  }[],
-): readonly RatingSummaryOfTopic[] {
-  return topics
-    .map(({ name, words }) => {
-      const about = reviews.filter(({ text }) =>
-        words.some((word) => text.toLowerCase().includes(word)),
-      );
-      return { name, average: averageOf(about), count: about.length };
-    })
-    .filter(({ count }) => count);
 }

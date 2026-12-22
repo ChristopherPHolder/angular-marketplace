@@ -9,55 +9,17 @@
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-trending-now-compact
-            [options]="options"
-            [categories]="categories.value().items"
-          />
-        } @placeholder {
-          <discovery-trending-now-skeleton />
-        }
-      }
-      @case ('rows') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-trending-now-rows
-            [options]="options"
-            [categories]="categories.value().items"
-          />
-        } @placeholder {
-          <discovery-trending-now-skeleton />
-        }
-      }
       @case ('carousel') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-trending-now-carousel
-            [options]="options"
-            [categories]="categories.value().items"
-          />
-        } @placeholder {
-          <discovery-trending-now-skeleton />
-        }
-      }
-      @case ('table') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-trending-now-table
-            [options]="options"
-            [categories]="categories.value().items"
-          />
-        } @placeholder {
-          <discovery-trending-now-skeleton />
-        }
+        <discovery-trending-now-carousel
+          [options]="options"
+          [categories]="shown()"
+        />
       }
       @default {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-trending-now-full
-            [options]="options"
-            [categories]="categories.value().items"
-          />
-        } @placeholder {
-          <discovery-trending-now-skeleton />
-        }
+        <discovery-trending-now-rows
+          [options]="options"
+          [categories]="shown()"
+        />
       }
     }
     <a dsLink look="standalone" coreMarketLink="discovery/trends/trends">{{

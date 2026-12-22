@@ -6,6 +6,8 @@ ds-drag-list {
   display: flex;
   align-items: center;
   gap: calc(var(--space) * 3);
+  /* A long name of a page is cut, and never widens the list. */
+  contain: inline-size;
 }
 
 a {

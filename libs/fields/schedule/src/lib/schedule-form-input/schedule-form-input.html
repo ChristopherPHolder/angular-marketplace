@@ -1,43 +1,50 @@
-@for (entry of value(); track $index) {
-  <div class="entry" role="group" [attr.aria-label]="entry.weekday | weekday">
-    <select
-      dsSelect
-      [attr.aria-label]="'Day' | text"
-      [options]="weekdays()"
-      [value]="entry.weekday.toString()"
-      (valueChange)="change($index, { weekday: +$event })"
-    ></select>
-    <div class="time">
-      <ds-time-picker
-        [label]="'Starts' | text"
-        [locale]="language()"
-        [step]="1"
-        [value]="entry.starts"
-        (valueChange)="$event && change($index, { starts: $event })"
+@if (isOpening()) {
+  <field-opening-week-input
+    [hours]="value() ?? []"
+    (hoursChange)="valueChange.emit($event.length ? $event : undefined)"
+  />
+} @else {
+  @for (entry of value(); track $index) {
+    <div class="entry" role="group" [attr.aria-label]="entry.weekday | weekday">
+      <select
+        dsSelect
+        [attr.aria-label]="'Day' | text"
+        [options]="weekdays()"
+        [value]="entry.weekday.toString()"
+        (valueChange)="change($index, { weekday: +$event })"
+      ></select>
+      <div class="time">
+        <ds-time-picker
+          [label]="'Starts' | text"
+          [locale]="language()"
+          [step]="1"
+          [value]="entry.starts"
+          (valueChange)="$event && change($index, { starts: $event })"
+        />
+        <span aria-hidden="true">–</span>
+        <ds-time-picker
+          [label]="'Ends' | text"
+          [locale]="language()"
+          [step]="1"
+          [value]="entry.ends ?? ''"
+          (valueChange)="change($index, { ends: $event })"
+        />
+      </div>
+      <input
+        dsInput
+        #title
+        autocomplete="off"
+        [attr.aria-label]="'What it is' | text"
+        [placeholder]="'Such as beginners' | text"
+        [value]="entry.title ?? ''"
+        (change)="change($index, { title: title.value() })"
       />
-      <span aria-hidden="true">–</span>
-      <ds-time-picker
-        [label]="'Ends' | text"
-        [locale]="language()"
-        [step]="1"
-        [value]="entry.ends ?? ''"
-        (valueChange)="change($index, { ends: $event })"
-      />
+      <button dsButton type="button" variant="ghost" (click)="remove($index)">
+        {{ 'Remove' | text }}
+      </button>
     </div>
-    <input
-      dsInput
-      #title
-      autocomplete="off"
-      [attr.aria-label]="'What it is' | text"
-      [placeholder]="'Such as beginners' | text"
-      [value]="entry.title ?? ''"
-      (change)="change($index, { title: title.value() })"
-    />
-    <button dsButton type="button" variant="ghost" (click)="remove($index)">
-      {{ 'Remove' | text }}
-    </button>
-  </div>
+  }
+  <button dsButton type="button" variant="secondary" (click)="add()">
+    {{ 'Add a time' | text }}
+  </button>
 }
-<button dsButton type="button" variant="secondary" (click)="add()">
-  {{ 'Add a time' | text }}
-</button>

@@ -295,4 +295,6 @@ export const looking: Readonly<Record<string, string>> = {
     '{answer} es demasiado corto. Mira la etiqueta o la factura.',
   '{count} here': '{count} aquí',
   '{from} to {to}': 'de {from} a {to}',
+  'New these days': 'Novedades de estos días',
+  'The answer made no sense': 'La respuesta no se entendió',
 };

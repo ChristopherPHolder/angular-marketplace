@@ -21,16 +21,6 @@ const SCHEMA: FormSchema = {
       max: 20,
     },
     {
-      name: 'delivery',
-      label: 'About delivery, in a tab of its own',
-      type: 'long-text',
-    },
-    {
-      name: 'returns',
-      label: 'About returns, in a tab of its own',
-      type: 'long-text',
-    },
-    {
       name: 'whenEmpty',
       label: 'When there is nothing to show',
       type: 'choice',

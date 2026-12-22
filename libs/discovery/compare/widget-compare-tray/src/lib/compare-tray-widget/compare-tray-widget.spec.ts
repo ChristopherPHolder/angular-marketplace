@@ -26,11 +26,11 @@ describe(CompareTrayWidget, () => {
       .toBe('/wheels/discovery/compare/compare');
   });
 
-  it('adds them up where there is room for one number', async () => {
-    mountCompareTray({ design: 'icon' });
+  it('says how many wait to who can’t see the dot', async () => {
+    mountCompareTray();
 
     expect(
-      await screen.findByRole('link', { name: 'To compare: 2' }),
+      await screen.findByRole('link', { name: /2 waiting/ }),
     ).toBeInstanceOf(HTMLElement);
   });
 

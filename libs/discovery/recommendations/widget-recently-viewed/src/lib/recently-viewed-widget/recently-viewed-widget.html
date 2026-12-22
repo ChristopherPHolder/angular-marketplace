@@ -9,55 +9,17 @@
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-recently-viewed-compact
-            [options]="options"
-            [listings]="shown()"
-          />
-        } @placeholder {
-          <discovery-recently-viewed-skeleton />
-        }
-      }
-      @case ('rows') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-recently-viewed-rows
-            [options]="options"
-            [listings]="shown()"
-          />
-        } @placeholder {
-          <discovery-recently-viewed-skeleton />
-        }
-      }
       @case ('carousel') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-recently-viewed-carousel
-            [options]="options"
-            [listings]="shown()"
-          />
-        } @placeholder {
-          <discovery-recently-viewed-skeleton />
-        }
-      }
-      @case ('table') {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-recently-viewed-table
-            [options]="options"
-            [listings]="shown()"
-          />
-        } @placeholder {
-          <discovery-recently-viewed-skeleton />
-        }
+        <discovery-recently-viewed-carousel
+          [options]="options"
+          [listings]="shown()"
+        />
       }
       @default {
-        @defer (on immediate; hydrate on viewport) {
-          <discovery-recently-viewed-full
-            [options]="options"
-            [listings]="shown()"
-          />
-        } @placeholder {
-          <discovery-recently-viewed-skeleton />
-        }
+        <discovery-recently-viewed-rows
+          [options]="options"
+          [listings]="shown()"
+        />
       }
     }
   }

@@ -11,10 +11,8 @@
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
     "@marketplace/design-system/link": "0.0.1",
-    "@marketplace/design-system/progress": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/discovery/deals/data-access": "0.0.1",
-    "@marketplace/entities/promotion/model": "0.0.1",
     "@marketplace/entities/promotion/ui": "0.0.1"
   },
   "sideEffects": false,

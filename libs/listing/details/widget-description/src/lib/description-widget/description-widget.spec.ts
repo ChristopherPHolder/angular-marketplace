@@ -27,26 +27,13 @@ const listing = listingMother.build({
 
 describe(DescriptionWidget, () => {
   it('shows the rest when somebody wants to read on', async () => {
-    mountDescription({ design: 'expandable' });
+    mountDescription();
     const more = await screen.findByRole('button', { name: 'Read on' });
 
     await userEvent.click(more);
 
     await expect.poll(() => more.getAttribute('aria-expanded')).toBe('true');
     expect(more.textContent).toContain('Show less');
-  });
-
-  it('says how it gets to people in a tab of its own', async () => {
-    mountDescription({
-      design: 'tabs',
-      options: { delivery: 'By bicycle, in the afternoon.' },
-    });
-
-    await userEvent.click(await screen.findByRole('tab', { name: 'Delivery' }));
-
-    await expect
-      .poll(() => screen.getByRole('tabpanel').textContent)
-      .toContain('By bicycle');
   });
 
   it('disappears when there is nothing to show', async () => {
@@ -94,20 +81,17 @@ describe(DescriptionWidget, () => {
       .toBeNull();
   });
 
-  it.each(['plain', 'expandable', 'tabs'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountDescription({ design });
+  it('says what matters', async () => {
+    mountDescription();
 
-      expect(
-        (
-          await screen.findAllByText(
-            'It comes with everything it had when it was new.',
-          )
-        ).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (
+        await screen.findAllByText(
+          'It comes with everything it had when it was new.',
+        )
+      ).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -134,7 +118,7 @@ describe(DescriptionWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideDetailsFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

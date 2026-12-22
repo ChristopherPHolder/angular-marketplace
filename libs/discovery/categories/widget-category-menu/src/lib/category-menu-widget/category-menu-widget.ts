@@ -7,9 +7,7 @@ import { marketUrl } from '@marketplace/core/navigation/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
-import { CategoryMenuColumns } from '../category-menu-columns/category-menu-columns';
 import { groupCategories } from '../category-menu-group';
-import { CategoryMenuIcons } from '../category-menu-icons/category-menu-icons';
 import {
   CategoryMenuOptions,
   readCategoryMenuOptions,
@@ -22,8 +20,6 @@ import { CategoryMenuTree } from '../category-menu-tree/category-menu-tree';
 @Component({
   selector: 'discovery-category-menu-widget',
   imports: [
-    CategoryMenuColumns,
-    CategoryMenuIcons,
     CategoryMenuSkeleton,
     CategoryMenuTiles,
     CategoryMenuTree,
