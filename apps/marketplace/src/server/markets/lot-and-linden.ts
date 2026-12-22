@@ -86,7 +86,8 @@ export const lotAndLinden: MarketDefinition = {
             filter: 'list',
           }),
           attribute('signed', 'Signed', 'yes-or-no', { filter: 'yes-no' }),
-          attribute('estimate', 'Estimate', 'price-range', {
+          attribute('estimate', 'Estimate', 'price', {
+            settings: { range: true },
             onCard: true,
             group: 'The sale',
           }),

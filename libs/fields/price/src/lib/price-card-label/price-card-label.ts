@@ -1,6 +1,6 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { Price, readPrice } from '../price';
+import { Price, readPrice, readPriceOptions } from '../price';
 import { PricePipe } from '../price-pipe';
 
 /** Price on a card, where there is room for a few letters. */
@@ -8,7 +8,9 @@ import { PricePipe } from '../price-pipe';
   selector: 'field-price-card-label',
   imports: [PricePipe],
   template: `
-    <strong [class.sale]="value()?.was">{{ value() | price }}</strong>
+    <strong [class.sale]="value()?.was">{{
+      value() | price: options().isRange : 'lowest'
+    }}</strong>
   `,
   styles: `
     .sale {
@@ -21,4 +23,8 @@ export class PriceCardLabel {
   readonly value = input<Price | undefined, unknown>(undefined, {
     transform: readPrice,
   });
+
+  protected readonly options = computed(() =>
+    readPriceOptions(this.attribute().settings),
+  );
 }

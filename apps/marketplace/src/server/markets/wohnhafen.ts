@@ -115,7 +115,10 @@ export const wohnhafen: MarketDefinition = {
             ],
             filter: 'list',
           }),
-          attribute('fee', 'Hausgeld', 'recurring-price', { group: 'Kosten' }),
+          attribute('fee', 'Hausgeld', 'price', {
+            settings: { per: ['month'] },
+            group: 'Kosten',
+          }),
           attribute('floor-plan', 'Grundriss', 'image', {
             group: 'Unterlagen',
           }),

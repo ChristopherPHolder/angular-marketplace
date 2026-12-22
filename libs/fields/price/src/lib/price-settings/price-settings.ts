@@ -7,16 +7,19 @@ import {
   output,
 } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Select, SelectOption } from '@marketplace/design-system/select';
 import { Switch } from '@marketplace/design-system/switch';
+import { TagInput } from '@marketplace/design-system/tag-input';
+import { readPriceOptions } from '../price';
 
 /** Price in the studio, where a market sets up its catalog. */
 @Component({
   selector: 'field-price-settings',
-  imports: [FormField, Select, Switch, TextPipe],
+  imports: [FormField, Select, Switch, TagInput, TextPipe],
   templateUrl: './price-settings.html',
   styles: `
     :host {
@@ -41,6 +44,9 @@ export class PriceSettings {
     ...this.value(),
   }));
 
+  protected readonly options = computed(() =>
+    readPriceOptions(this.settings().settings),
+  );
   protected readonly currencies = computed<SelectOption[]>(() => {
     const names = new Intl.DisplayNames(this.texts.language(), {
       type: 'currency',
@@ -54,6 +60,11 @@ export class PriceSettings {
   protected change(changes: Partial<AttributeDefinition>): void {
     this.settings.update((settings) => ({ ...settings, ...changes }));
     this.valueChange.emit(this.settings());
+  }
+
+  /** For what only this type of field knows. */
+  protected setOwn(changes: Options): void {
+    this.change({ settings: { ...this.settings().settings, ...changes } });
   }
 }
 

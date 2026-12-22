@@ -730,39 +730,6 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'price-range',
-    load: {
-      display: () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeFilter,
-        ),
-      'form-input': () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeSettings,
-        ),
-    },
-  },
-  {
     type: 'opening-hours',
     load: {
       display: () =>
@@ -1063,70 +1030,6 @@ export const fields: readonly FieldDefinition[] = [
         import('@marketplace/fields/tags').then((m) => m.TagsTableCell),
       settings: () =>
         import('@marketplace/fields/tags').then((m) => m.TagsSettings),
-    },
-  },
-  {
-    type: 'unit-price',
-    load: {
-      display: () =>
-        import('@marketplace/fields/unit-price').then(
-          (m) => m.UnitPriceDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/unit-price').then(
-          (m) => m.UnitPriceCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/unit-price').then((m) => m.UnitPriceFilter),
-      'form-input': () =>
-        import('@marketplace/fields/unit-price').then(
-          (m) => m.UnitPriceFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/unit-price').then(
-          (m) => m.UnitPriceComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/unit-price').then(
-          (m) => m.UnitPriceTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/unit-price').then(
-          (m) => m.UnitPriceSettings,
-        ),
-    },
-  },
-  {
-    type: 'recurring-price',
-    load: {
-      display: () =>
-        import('@marketplace/fields/recurring-price').then(
-          (m) => m.RecurringPriceDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/recurring-price').then(
-          (m) => m.RecurringPriceCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/recurring-price').then(
-          (m) => m.RecurringPriceFilter,
-        ),
-      'form-input': () =>
-        import('@marketplace/fields/recurring-price').then(
-          (m) => m.RecurringPriceFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/recurring-price').then(
-          (m) => m.RecurringPriceComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/recurring-price').then(
-          (m) => m.RecurringPriceTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/recurring-price').then(
-          (m) => m.RecurringPriceSettings,
-        ),
     },
   },
   {

@@ -10,6 +10,27 @@
     (valueChange)="change({ unit: $event || undefined })"
   ></select>
 </ds-form-field>
+<ds-form-field
+  [label]="'What the price is for' | text"
+  [help]="
+    'Such as month, kg or piece. Leave it empty when it is for the whole.'
+      | text
+  "
+>
+  <ds-tag-input
+    [label]="'What the price is for' | text"
+    [removeLabel]="'Remove' | text"
+    [value]="options().per"
+    (valueChange)="setOwn({ per: $event.length ? $event : undefined })"
+  />
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().isRange"
+  (checkedChange)="setOwn({ range: $event || undefined })"
+>
+  {{ 'From a lowest to a highest price' | text }}
+</ds-switch>
 <ds-switch
   labelFirst
   [checked]="settings().required ?? false"

@@ -2029,7 +2029,6 @@ export const blocks: Blocks = {
     { value: 'composition', label: 'Composition' },
     { value: 'table', label: 'Table' },
     { value: 'long-text', label: 'Long text' },
-    { value: 'price-range', label: 'Price range' },
     { value: 'opening-hours', label: 'Opening hours' },
     { value: 'model-file', label: 'Model file' },
     { value: 'person', label: 'Person' },
@@ -2041,8 +2040,6 @@ export const blocks: Blocks = {
     { value: 'material-mix', label: 'Material mix' },
     { value: 'nutrition-table', label: 'Nutrition table' },
     { value: 'tags', label: 'Tags' },
-    { value: 'unit-price', label: 'Unit price' },
-    { value: 'recurring-price', label: 'Recurring price' },
     { value: 'coordinates', label: 'Coordinates' },
   ],
 };

@@ -39,12 +39,20 @@ const SHAPES: readonly (readonly [
   ['measurement', { unit: 'kW' }, { value: number, unit: 'kW' }],
   ['measurement', { settings: { away: true } }, { value: number, unit: 'km' }],
   ['price', {}, { amount: 480, currency: 'EUR' }],
-  ['price-range', {}, { amount: 432, to: 576, currency: 'EUR' }],
-  ['unit-price', { unit: 'kg' }, { amount: 480, currency: 'EUR', per: 'kg' }],
   [
-    'recurring-price',
-    { label: 'Rent' },
-    { amount: 480, currency: 'EUR', every: 'month' },
+    'price',
+    { settings: { range: true } },
+    { amount: 432, to: 576, currency: 'EUR' },
+  ],
+  [
+    'price',
+    { settings: { per: ['kg'] } },
+    { amount: 480, currency: 'EUR', per: 'kg' },
+  ],
+  [
+    'price',
+    { label: 'Rent', settings: { per: ['month'] } },
+    { amount: 480, currency: 'EUR', per: 'month' },
   ],
   ['rating', {}, { value: number, count: number }],
   ['yes-or-no', {}, expect.any(Boolean)],
@@ -180,7 +188,8 @@ describe(attributeValue, () => {
     const attribute = {
       name: 'fee',
       label: 'Service charge',
-      type: 'recurring-price',
+      type: 'price',
+      settings: { per: ['month'] },
     };
     const flat = { ...about, price: { amount: 200_000, currency: 'EUR' } };
 

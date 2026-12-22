@@ -1,0 +1,27 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: calc(var(--space) * 2);
+}
+ds-number-input {
+  flex: 2;
+  min-inline-size: 9em;
+}
+select {
+  flex: 1;
+  min-inline-size: 7em;
+}
+div {
+  display: grid;
+  flex: 1;
+  gap: var(--space);
+}
+span[aria-hidden] {
+  color: var(--color-text-muted);
+  font-size: 0.875em;
+}
+.per {
+  padding-block-end: calc(var(--space) * 3);
+  color: var(--color-text-muted);
+}

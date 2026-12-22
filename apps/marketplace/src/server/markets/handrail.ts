@@ -80,7 +80,8 @@ export const handrail: MarketDefinition = {
           attribute('callout', 'Coming to look', 'price', {
             group: 'What it costs',
           }),
-          attribute('range', 'Most jobs cost', 'price-range', {
+          attribute('range', 'Most jobs cost', 'price', {
+            settings: { range: true },
             group: 'What it costs',
           }),
           attribute('experience', 'Years of experience', 'number', {

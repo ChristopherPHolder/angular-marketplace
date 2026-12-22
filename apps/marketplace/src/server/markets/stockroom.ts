@@ -74,8 +74,8 @@ export const stockroom: MarketDefinition = {
             filter: 'list',
             onCard: true,
           }),
-          attribute('per-kilo', 'Price per kilogram', 'unit-price', {
-            unit: 'kg',
+          attribute('per-kilo', 'Price per kilogram', 'price', {
+            settings: { per: ['kg'] },
             onCard: true,
           }),
           attribute('case-size', 'In one case', 'number', {

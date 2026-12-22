@@ -1349,14 +1349,8 @@
         "./libs/fields/phone-number/src/index.ts"
       ],
       "@marketplace/fields/place": ["./libs/fields/place/src/index.ts"],
-      "@marketplace/fields/price-range": [
-        "./libs/fields/price-range/src/index.ts"
-      ],
       "@marketplace/fields/price": ["./libs/fields/price/src/index.ts"],
       "@marketplace/fields/rating": ["./libs/fields/rating/src/index.ts"],
-      "@marketplace/fields/recurring-price": [
-        "./libs/fields/recurring-price/src/index.ts"
-      ],
       "@marketplace/fields/schedule": ["./libs/fields/schedule/src/index.ts"],
       "@marketplace/fields/serial-number": [
         "./libs/fields/serial-number/src/index.ts"
@@ -1368,9 +1362,6 @@
       "@marketplace/fields/tags": ["./libs/fields/tags/src/index.ts"],
       "@marketplace/fields/text": ["./libs/fields/text/src/index.ts"],
       "@marketplace/fields/time": ["./libs/fields/time/src/index.ts"],
-      "@marketplace/fields/unit-price": [
-        "./libs/fields/unit-price/src/index.ts"
-      ],
       "@marketplace/fields/video": ["./libs/fields/video/src/index.ts"],
       "@marketplace/fields/yes-or-no": ["./libs/fields/yes-or-no/src/index.ts"],
       "@marketplace/insights/ad-impact/data-access": [

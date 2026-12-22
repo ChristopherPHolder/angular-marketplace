@@ -138,19 +138,20 @@ const MAKERS: Readonly<Record<string, Maker>> = {
       : numberFor(chance, attribute);
   },
   measurement: measured,
-  price: (_, attribute, about) => amount(about),
-  'price-range': (_, attribute, about) => ({
-    ...amount(about, 0.9),
-    to: amount(about, 1.2).amount,
-  }),
-  'unit-price': (_, { unit = 'piece' }, about) => ({
-    ...amount(about),
-    per: unit,
-  }),
-  'recurring-price': (chance, attribute, about) => ({
-    ...amount(about, monthlyShare(chance, attribute, about)),
-    every: 'month',
-  }),
+  price: (chance, attribute, about) => {
+    const { range, per } = attribute.settings ?? {};
+    const [what] = Array.isArray(per) ? per.map(String) : [];
+    if (what === 'month')
+      return {
+        ...amount(about, monthlyShare(chance, attribute, about)),
+        per: what,
+      };
+    return {
+      ...amount(about, range ? 0.9 : 1),
+      ...(range === true && { to: amount(about, 1.2).amount }),
+      ...(what && { per: what }),
+    };
+  },
   rating: (chance) => ({
     value: chance.between(32, 50) / 10,
     count: chance.between(3, 240),

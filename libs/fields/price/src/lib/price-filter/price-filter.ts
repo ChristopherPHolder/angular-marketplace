@@ -7,8 +7,9 @@ import {
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Input } from '@marketplace/design-system/input';
+import { readPriceOptions } from '../price';
 
-/** Beside the search results. Listings are compared by their amount, in one currency. */
+/** Beside the search results. Listings are compared by their lowest amount, in one currency. */
 @Component({
   selector: 'field-price-filter',
   imports: [Input, TextPipe],
@@ -38,6 +39,10 @@ export class PriceFilter {
 
   private readonly market = inject(MarketStore);
 
+  protected readonly options = computed(() =>
+    readPriceOptions(this.attribute().settings),
+  );
+
   protected readonly isReversed = computed(() => {
     const { min = -Infinity, max = Infinity } = this.value();
     return min > max;
@@ -48,7 +53,7 @@ export class PriceFilter {
     const isSet = range.min !== undefined || range.max !== undefined;
     this.valueChange.emit(isSet ? range : undefined);
   }
-
+  /** The one of the attribute, or else of the market. */
   protected readonly currency = computed(
     () => this.attribute().unit ?? this.market.configuration().currency,
   );
