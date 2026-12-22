@@ -1,23 +1,17 @@
 import { NgTemplateOutlet } from '@angular/common';
-import {
-  Component,
-  computed,
-  ElementRef,
-  inject,
-  input,
-  linkedSignal,
-  viewChildren,
-} from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { Component, computed, inject, input } from '@angular/core';
+import { OpenItem } from '@marketplace/core/layout/ui';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { SwipeArea } from '@marketplace/core/motion/ui';
+import { TabKeys } from '@marketplace/design-system/tabs';
 import { UniqueIds } from '@marketplace/toolkit/ids';
-import { DEFAULTS, readOptions } from '../tabs-options';
+import { TABS_OPTIONS } from '../tabs-options';
 
 const TABS = [
-  { slot: 'main', label: 'Details' },
-  { slot: 'side', label: 'Good to know' },
-  { slot: 'related', label: 'Similar' },
+  { id: 'main', label: 'Details' },
+  { id: 'side', label: 'Good to know' },
+  { id: 'related', label: 'Similar' },
 ] as const;
 
 /**
@@ -27,32 +21,22 @@ const TABS = [
  */
 @Component({
   selector: 'layout-details-tabs',
-  imports: [NgTemplateOutlet, SwipeArea, TextPipe],
+  imports: [NgTemplateOutlet, Only, OpenItem, SwipeArea, TabKeys, TextPipe],
   templateUrl: './tabs.html',
   styleUrl: './tabs.scss',
   host: { '[attr.data-list]': 'options().list' },
 })
 export class Tabs {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(TABS_OPTIONS.standard, {
+    transform: TABS_OPTIONS.read,
+  });
 
   protected readonly id = inject(UniqueIds).next('layout-tab') + '-';
-  protected readonly chosen = linkedSignal<string>(() => this.options().first);
   protected readonly tabs = computed(() =>
-    TABS.filter(({ slot }) => this.slots()[slot]),
+    TABS.flatMap((tab) => {
+      const slot = this.slots()[tab.id];
+      return slot ? [{ ...slot, ...tab }] : [];
+    }),
   );
-  /** Nobody filled the chosen one? Then the first that has something. */
-  protected readonly open = computed(() => {
-    const tabs = this.tabs();
-    return (tabs.find(({ slot }) => slot === this.chosen()) ?? tabs[0])?.slot;
-  });
-  private readonly buttons = viewChildren<ElementRef<HTMLElement>>('tabButton');
-
-  protected move(by: number, focus = true): void {
-    const tabs = this.tabs();
-    const to = tabs.findIndex(({ slot }) => slot === this.open()) + by;
-    if (!tabs[to]) return;
-    this.chosen.set(tabs[to].slot);
-    if (focus) this.buttons()[to].nativeElement.focus();
-  }
 }
