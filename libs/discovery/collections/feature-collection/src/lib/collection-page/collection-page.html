@@ -1,0 +1,34 @@
+<core-page-layout
+  page="discovery/collections/collection"
+  [context]="{ collectionId: id() }"
+>
+  <ng-template coreSlot="main">
+    @if (collection.hasValue()) {
+      @let shown = collection.value();
+      <discovery-collection-page-header [collection]="shown">
+        <core-actions-menu [params]="{ collectionId: shown.id }" />
+      </discovery-collection-page-header>
+
+      <div class="columns">
+        <div>
+          <discovery-collection-page-main-section [collection]="shown" />
+          <section>
+            <h2>{{ 'What happened when' | text }}</h2>
+            <core-moments [moments]="moments()" />
+          </section>
+        </div>
+        <aside>
+          <discovery-collection-page-summary [collection]="shown" />
+        </aside>
+      </div>
+      <discovery-collection-page-related-section [items]="others()" />
+    } @else if (collection.error()) {
+      <core-load-failure
+        [error]="collection.error()"
+        (retry)="collection.reload()"
+      />
+    } @else {
+      <discovery-collection-page-skeleton />
+    }
+  </ng-template>
+</core-page-layout>

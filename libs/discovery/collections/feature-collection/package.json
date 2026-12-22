@@ -1,0 +1,25 @@
+{
+  "name": "@marketplace/discovery/collections/feature-collection",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/actions/ui": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/data-access": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/processes/ui": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/design-system/card": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/discovery/collections/data-access": "0.0.1",
+    "@marketplace/entities/collection/model": "0.0.1",
+    "@marketplace/entities/collection/ui": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1",
+    "@marketplace/entities/listing/ui": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
