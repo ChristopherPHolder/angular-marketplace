@@ -1313,4 +1313,7 @@ export const shared: Words = {
   Optional: 'Opcional',
   Photos: 'Fotos',
   Done: 'Hecho',
+  'Checkout assistant': 'Ayuda para pagar',
+  'In this issue': 'En este número',
+  'More stories': 'Más historias',
 };
