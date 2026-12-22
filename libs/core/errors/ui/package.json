@@ -4,7 +4,8 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@marketplace/core/localization/ui": "0.0.1",
-    "@marketplace/design-system/button": "0.0.1"
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/empty-state": "0.0.1"
   },
   "sideEffects": false,
   "private": true
