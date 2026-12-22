@@ -1,6 +1,7 @@
 import { answers } from './answers.es';
 import { facts } from './facts.es';
 import { listing } from './listing.es';
+import { looking } from './looking.es';
 import { numbers } from './numbers.es';
 import { shopping } from './shopping.es';
 import { things } from './things.es';
@@ -10,6 +11,7 @@ export const es: Readonly<Record<string, string>> = {
   ...answers,
   ...facts,
   ...listing,
+  ...looking,
   ...numbers,
   ...things,
   ...shopping,
