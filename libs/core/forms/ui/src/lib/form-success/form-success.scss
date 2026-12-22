@@ -1,0 +1,27 @@
+:host {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--space) * 4);
+  padding-block: calc(var(--space) * 10);
+  text-align: center;
+}
+
+ds-icon {
+  color: var(--color-success);
+}
+
+h2 {
+  max-inline-size: 32ch;
+  margin: 0;
+  font-family: var(--font-heading);
+  text-wrap: balance;
+  outline: none;
+}
+
+p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 3);
+  margin: 0;
+}
