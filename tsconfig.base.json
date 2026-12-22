@@ -1635,6 +1635,21 @@
       "@marketplace/sources/made-up/world": [
         "./libs/sources/made-up/world/src/index.ts"
       ],
+      "@marketplace/sources/payment-provider/claim": [
+        "./libs/sources/payment-provider/claim/src/index.ts"
+      ],
+      "@marketplace/sources/payment-provider/connection": [
+        "./libs/sources/payment-provider/connection/src/index.ts"
+      ],
+      "@marketplace/sources/payment-provider/invoice": [
+        "./libs/sources/payment-provider/invoice/src/index.ts"
+      ],
+      "@marketplace/sources/payment-provider/payment": [
+        "./libs/sources/payment-provider/payment/src/index.ts"
+      ],
+      "@marketplace/sources/payment-provider/payout": [
+        "./libs/sources/payment-provider/payout/src/index.ts"
+      ],
       "@marketplace/toolkit/collections": [
         "./libs/toolkit/collections/src/index.ts"
       ],
