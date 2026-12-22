@@ -339,6 +339,56 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     staff: ['operations.order-admin.manage'],
     people: ['customerId'],
   },
+  venue: {
+    plural: 'venues',
+    read: 'anyone',
+    create: ['venues.halls.manage'],
+    staff: ['venues.halls.manage'],
+    look: ['venues.halls.view'],
+    publicStatuses: ['open'],
+  },
+  'venue-event': {
+    plural: 'venue-events',
+    read: 'anyone',
+    create: ['venues.events.manage'],
+    staff: ['venues.events.manage'],
+    look: ['venues.events.view', 'venues.box-office.view', 'venues.entry.view'],
+    partly: {
+      'venues.price-plans.manage': ['zones'],
+      'venues.holds.manage': ['holds'],
+    },
+    publicStatuses: ['announced', 'on-sale', 'paused', 'over', 'cancelled'],
+    // Whom a place is kept for is between the house and them.
+    privateFields: ['holds', 'inside', 'revenue'],
+  },
+  season: {
+    plural: 'seasons',
+    read: 'anyone',
+    create: ['venues.seasons.manage'],
+    staff: ['venues.seasons.manage'],
+    look: ['venues.seasons.view'],
+    publicStatuses: ['on-sale'],
+  },
+  ticket: {
+    plural: 'tickets',
+    // Those for resale, without who sells them and what opens the door.
+    read: 'anyone',
+    publicStatuses: ['offered'],
+    privateFields: ['code', 'holdCode', 'buyerId', 'buyerName', 'holderName'],
+    // Everybody else buys at the desk, which holds the place first.
+    create: ['venues.box-office.manage'],
+    staff: ['venues.box-office.manage'],
+    look: ['venues.box-office.view', 'venues.entry.view'],
+    partly: { 'venues.entry.manage': ['status', 'gate'] },
+    people: ['buyerId'],
+    fixedFields: ['eventId', 'placeId', 'channel', 'seasonId', 'needsProof'],
+    approvals: {
+      reserved: ['valid'],
+      valid: ['inside'],
+      inside: ['outside'],
+      outside: ['inside'],
+    },
+  },
 };
 
 /** `listings` → `listing` */
