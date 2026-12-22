@@ -1,4 +1,4 @@
-/** Puts a widget library together: the widget, its designs, skeleton, settings and tests. */
+/** Puts a widget library together: the widget, its designs, options, settings and tests. */
 import { sentence, slug } from '../names.mjs';
 import { component, kebab, library, spec } from './code.mjs';
 import { drawDesigns, testsFor } from './designs.mjs';
@@ -10,9 +10,7 @@ import {
   literal,
   optionsPart,
   quote,
-  settingsMount,
   settingsPart,
-  settingsTest,
 } from './options.mjs';
 
 export const HEADING = '<h2>{{ options.title | text }}</h2>';
@@ -31,7 +29,7 @@ export const HEADING = '<h2>{{ options.title | text }}</h2>';
  *   members     more of the widget's class
  *   designs     { [design]: { doc, template, styles, members, before } }
  *   usual       the design to start with, the first one unless said otherwise
- *   skeleton    the template of the placeholder, or its shape
+ *   skeleton    what it looks like while it loads, see `LoadingLook` in design-system/skeleton
  *   parts       more parts, such as calculations and the tests of them
  *   proof       a text every design shows, or `{ by: 'AltText', text, designs }`, where only
  *               some of them do without a click
@@ -93,7 +91,7 @@ export function widgetLibrary(at, make) {
     .join('\n');
   const heading = `“${sentence(at.widget)}”`;
   const optionsName = `${name}Options`;
-  const skeletonTag = `<${at.prefix}-${kebab(name)}-skeleton />`;
+  const skeletonTag = loadingTag(make.skeleton);
   const drawing = drawDesigns(
     { ...at, designs },
     { ...make, members },
@@ -192,12 +190,6 @@ ${failure}`;
       .filter(Boolean)
       .join('\n'),
   });
-  const skeleton = component({
-    name: `${name}Skeleton`,
-    doc: 'Keeps the place free while the rest loads.',
-    isPrivate: true,
-    ...skeletonOf(make.skeleton),
-  });
   const settings = settingsPart(name, heading, options);
 
   const domain = domainOf(at.domain);
@@ -223,7 +215,6 @@ ${failure}`;
   const proven = (proof?.designs ?? designs).filter((one) =>
     designs.includes(one),
   );
-  const settingsCheck = settingsTest(name, options);
   const isSaid = resources.find(({ empty }) => empty && !empty.startsWith('<'));
   const isHidden = options.at(-1)?.value === 'hide';
   const body = [
@@ -269,7 +260,6 @@ ${failure}`;
 
     expect((await screen.findAllBy${proof.by ?? 'Text'}(${proof.text ?? proof})).length).toBeGreaterThan(0);
   });`,
-    settingsCheck,
   ].filter(Boolean);
   const { parameters = [] } = mount;
   const more = [
@@ -295,7 +285,6 @@ ${failure}`;
     ...parts,
     widget,
     ...drawing.parts,
-    skeleton,
     settings,
     ...[sellerForm ?? []].flat(),
     spec(
@@ -304,8 +293,6 @@ ${failure}`;
 ${body.join('\n\n')}
 
 ${mountCode}
-
-${settingsMount(name)}
 });
 ${mount.after ?? ''}`,
       { from: make.testFrom },
@@ -359,50 +346,10 @@ function withCurrency({ injects = '', members = '' }, usesCurrency) {
 
 const quoteText = (text) => `'${text.replaceAll("'", "\\'")}'`;
 
-/** A placeholder with about the size and rhythm of what comes. */
-function skeletonOf(shape = 'text') {
-  if (typeof shape === 'object') return shape;
-  const inside = {
-    text: `<ds-skeleton width="40%" height="1.5rem" shape="block" />
-  <ds-skeleton [lines]="4" />`,
-    card: `<ds-skeleton shape="block" ratio="4 / 3" />
-  <ds-skeleton [lines]="2" />`,
-    picture: `<ds-skeleton shape="block" ratio="16 / 9" />`,
-    bar: `<ds-skeleton shape="block" height="3rem" />`,
-    row: `<div class="row">
-    <ds-skeleton shape="circle" width="3rem" height="3rem" />
-    <ds-skeleton [lines]="2" />
-  </div>`,
-    chart: `<ds-skeleton width="30%" />
-  <ds-skeleton shape="block" height="16rem" />`,
-    form: `@for (field of [1, 2, 3]; track field) {
-    <ds-skeleton width="25%" />
-    <ds-skeleton shape="block" height="2.75rem" />
-  }`,
-    list: `@for (row of [1, 2, 3, 4]; track row) {
-    <div class="row">
-      <ds-skeleton shape="block" width="4rem" height="3rem" />
-      <ds-skeleton [lines]="2" />
-    </div>
-  }`,
-    grid: `<div class="grid">
-    @for (card of [1, 2, 3, 4]; track card) {
-      <ds-skeleton shape="block" ratio="1" />
-    }
-  </div>`,
-    table: `@for (row of [1, 2, 3, 4, 5]; track row) {
-    <ds-skeleton shape="block" height="2rem" />
-  }`,
-  }[shape];
-  const styles = {
-    row: '.row { display: grid; grid-template-columns: auto 1fr; gap: calc(var(--space) * 3); align-items: center; }',
-    list: '.row { display: grid; grid-template-columns: auto 1fr; gap: calc(var(--space) * 3); align-items: center; margin-block-end: calc(var(--space) * 3); }',
-    grid: '.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: calc(var(--space) * 4); }',
-  }[shape];
-  return {
-    template: `<ds-skeleton-group [label]="'Loading' | text">
-  ${inside}
-</ds-skeleton-group>`,
-    styles: styles ?? '',
-  };
-}
+/** Keeps the place free, in about the size and rhythm of what comes. */
+const loadingTag = (look = 'text') => {
+  const several = SEVERAL[look];
+  return `<ds-loading-state ${look === 'text' ? '' : `like="${several?.like ?? look}" `}${several ? `[count]="${several.count}" ` : ''}[label]="'Loading' | text" />`;
+};
+
+const SEVERAL = { grid: { like: 'tile', count: 4 } };
