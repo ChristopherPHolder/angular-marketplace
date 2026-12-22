@@ -11,9 +11,9 @@
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
-      @case ('dropdown') {
+      @case ('swatches') {
         @defer (on immediate; hydrate on viewport) {
-          <listing-variant-picker-dropdown
+          <listing-variant-picker-swatches
             [options]="options"
             [variants]="variants()"
             [picked]="picked()"
@@ -48,21 +48,9 @@
           <listing-variant-picker-skeleton />
         }
       }
-      @case ('buttons') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-variant-picker-buttons
-            [options]="options"
-            [variants]="variants()"
-            [picked]="picked()"
-            (chosen)="pick($event)"
-          />
-        } @placeholder {
-          <listing-variant-picker-skeleton />
-        }
-      }
       @default {
         @defer (on immediate; hydrate on viewport) {
-          <listing-variant-picker-swatches
+          <listing-variant-picker-buttons
             [options]="options"
             [variants]="variants()"
             [picked]="picked()"

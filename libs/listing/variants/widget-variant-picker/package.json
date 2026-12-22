@@ -13,7 +13,6 @@
     "@marketplace/core/media/util": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
-    "@marketplace/design-system/select": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/design-system/table": "0.0.1",
     "@marketplace/interactions/picking-a-variant": "0.0.1",
