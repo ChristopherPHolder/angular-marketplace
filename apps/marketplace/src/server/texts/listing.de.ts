@@ -96,7 +96,6 @@ export const listing: Readonly<Record<string, string>> = {
   'Price so far': 'Preis bisher',
   'The price hasn’t changed since it is here':
     'Der Preis ist seit dem ersten Tag gleich',
-  '{value} % of the usual price': '{value} % vom üblichen Preis',
   'How good is this price?': 'Wie gut ist dieser Preis?',
   'Well below what others ask for something like it':
     'Deutlich unter dem, was andere für Ähnliches verlangen',
@@ -256,4 +255,6 @@ export const listing: Readonly<Record<string, string>> = {
   'We couldn’t load this seller': 'Wir konnten diesen Anbieter nicht laden',
   'A present': 'Ein Geschenk',
   'This browser cannot listen': 'Dieser Browser kann nicht zuhören',
+  '% of the usual price': '% vom üblichen Preis',
+  left: 'übrig',
 };
