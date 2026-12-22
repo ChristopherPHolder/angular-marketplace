@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { DEFAULTS, readOptions } from '../gallery-first-options';
+import { GALLERY_FIRST_OPTIONS } from '../gallery-first-options';
 
 /**
  * Pictures from edge to edge. Below them one slim bar with the name, the price and
@@ -21,5 +21,7 @@ import { DEFAULTS, readOptions } from '../gallery-first-options';
 })
 export class GalleryFirst {
   readonly slots = input.required<LayoutSlots>();
-  readonly options = input(DEFAULTS, { transform: readOptions });
+  readonly options = input(GALLERY_FIRST_OPTIONS.standard, {
+    transform: GALLERY_FIRST_OPTIONS.read,
+  });
 }
