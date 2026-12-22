@@ -36,7 +36,7 @@ export class PickedForYouPage {
     describePage(() => ({
       title: 'Picked for you',
       description:
-        "Chosen from what you looked at and saved. Hide what doesn't fit, and it gets better.",
+        'Chosen from what you looked at and saved. Hide what doesn’t fit, and it gets better.',
     }));
   }
 }
