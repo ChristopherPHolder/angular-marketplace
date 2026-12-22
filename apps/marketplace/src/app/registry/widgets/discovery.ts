@@ -2,14 +2,6 @@
 import { WidgetLoads } from '../../widgets/widgets-of';
 
 export const loads: WidgetLoads = {
-  'landing/hero': () =>
-    import('@marketplace/discovery/landing/widget-hero').then(
-      (m) => m.HeroWidget,
-    ),
-  'landing/banner': () =>
-    import('@marketplace/discovery/landing/widget-banner').then(
-      (m) => m.BannerWidget,
-    ),
   'landing/trust-strip': () =>
     import('@marketplace/discovery/landing/widget-trust-strip').then(
       (m) => m.TrustStripWidget,

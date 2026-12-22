@@ -8,4 +8,18 @@ export const domains: Routes = [
     loadChildren: () =>
       import('@marketplace/studio/themes/feature-shell').then((m) => m.routes),
   },
+  {
+    path: 'layouts',
+    data: { domainPermission: 'studio.layouts.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/layouts/feature-shell').then((m) => m.routes),
+  },
+  {
+    path: 'widget-library',
+    data: { domainPermission: 'studio.widget-library.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/widget-library/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

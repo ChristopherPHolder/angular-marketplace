@@ -2741,6 +2741,39 @@
       "@marketplace/sources/support-tool/conversation": [
         "./libs/sources/support-tool/conversation/src/index.ts"
       ],
+      "@marketplace/studio/layouts/data-access": [
+        "./libs/studio/layouts/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/feature-choose-a-frame": [
+        "./libs/studio/layouts/feature-choose-a-frame/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/feature-choose-a-page-template": [
+        "./libs/studio/layouts/feature-choose-a-page-template/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/feature-layout-editor": [
+        "./libs/studio/layouts/feature-layout-editor/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/feature-layout-history": [
+        "./libs/studio/layouts/feature-layout-history/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/feature-pages": [
+        "./libs/studio/layouts/feature-pages/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/feature-shell": [
+        "./libs/studio/layouts/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/testing": [
+        "./libs/studio/layouts/testing/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/ui": [
+        "./libs/studio/layouts/ui/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/widget-layout-preview": [
+        "./libs/studio/layouts/widget-layout-preview/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/widget-screen-size-preview": [
+        "./libs/studio/layouts/widget-screen-size-preview/src/index.ts"
+      ],
       "@marketplace/studio/markets/data-access": [
         "./libs/studio/markets/data-access/src/index.ts"
       ],
@@ -2768,6 +2801,27 @@
       "@marketplace/studio/themes/ui": ["./libs/studio/themes/ui/src/index.ts"],
       "@marketplace/studio/themes/widget-theme-preview": [
         "./libs/studio/themes/widget-theme-preview/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/data-access": [
+        "./libs/studio/widget-library/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/feature-shell": [
+        "./libs/studio/widget-library/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/feature-widget-options": [
+        "./libs/studio/widget-library/feature-widget-options/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/feature-widgets": [
+        "./libs/studio/widget-library/feature-widgets/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/testing": [
+        "./libs/studio/widget-library/testing/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/ui": [
+        "./libs/studio/widget-library/ui/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/widget-widget-picker": [
+        "./libs/studio/widget-library/widget-widget-picker/src/index.ts"
       ],
       "@marketplace/toolkit/collections": [
         "./libs/toolkit/collections/src/index.ts"

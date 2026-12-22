@@ -6,13 +6,7 @@ export const widgets: readonly WidgetDefinition[] = [
   ...widgetsOf(
     'discovery',
     {
-      landing: [
-        'hero',
-        'banner',
-        'trust-strip',
-        'market-highlights',
-        'newsletter-signup',
-      ],
+      landing: ['trust-strip', 'market-highlights', 'newsletter-signup'],
       categories: ['category-menu', 'category-grid', 'breadcrumbs'],
       collections: ['collection-carousel', 'collection-grid'],
       recommendations: [
@@ -57,15 +51,7 @@ export const widgets: readonly WidgetDefinition[] = [
   ...widgetsOf(
     'blocks',
     {
-      banners: [
-        'announcement-strip',
-        'image-banner',
-        'promo-tile',
-        'sticky-banner',
-        'category-banner',
-        'app-download',
-        'sign-in-nudge',
-      ],
+      banners: ['image-banner', 'promo-tile', 'app-download'],
       heroes: [
         'search-hero',
         'video-hero',
@@ -76,5 +62,14 @@ export const widgets: readonly WidgetDefinition[] = [
       ],
     },
     () => import('./widgets/blocks').then((m) => m.loads),
+  ),
+  ...widgetsOf(
+    'studio',
+    {
+      themes: ['theme-preview'],
+      layouts: ['layout-preview', 'screen-size-preview'],
+      'widget-library': ['widget-picker'],
+    },
+    () => import('./widgets/studio').then((m) => m.loads),
   ),
 ];

@@ -2,10 +2,6 @@
 import { WidgetLoads } from '../../widgets/widgets-of';
 
 export const loads: WidgetLoads = {
-  'banners/announcement-strip': () =>
-    import('@marketplace/blocks/banners/widget-announcement-strip').then(
-      (m) => m.AnnouncementStripWidget,
-    ),
   'banners/image-banner': () =>
     import('@marketplace/blocks/banners/widget-image-banner').then(
       (m) => m.ImageBannerWidget,
@@ -14,21 +10,9 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/banners/widget-promo-tile').then(
       (m) => m.PromoTileWidget,
     ),
-  'banners/sticky-banner': () =>
-    import('@marketplace/blocks/banners/widget-sticky-banner').then(
-      (m) => m.StickyBannerWidget,
-    ),
-  'banners/category-banner': () =>
-    import('@marketplace/blocks/banners/widget-category-banner').then(
-      (m) => m.CategoryBannerWidget,
-    ),
   'banners/app-download': () =>
     import('@marketplace/blocks/banners/widget-app-download').then(
       (m) => m.AppDownloadWidget,
-    ),
-  'banners/sign-in-nudge': () =>
-    import('@marketplace/blocks/banners/widget-sign-in-nudge').then(
-      (m) => m.SignInNudgeWidget,
     ),
   'heroes/search-hero': () =>
     import('@marketplace/blocks/heroes/widget-search-hero').then(

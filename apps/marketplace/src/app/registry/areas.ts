@@ -89,7 +89,7 @@ export const areas: readonly Area[] = [
   },
   {
     path: 'studio',
-    domains: ['themes'],
+    domains: ['themes', 'layouts', 'widget-library'],
     load: () => import('./areas/studio').then((m) => m.domains),
   },
 ];
