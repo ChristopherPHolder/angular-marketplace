@@ -2,6 +2,7 @@ import {
   AttributeValues,
   matchesFilters,
   numberIn,
+  wordsIn,
 } from '@marketplace/core/catalog/util';
 import { Facet, SearchQuery, SearchResult } from './search-query';
 
@@ -50,9 +51,11 @@ function compare(a: unknown, b: unknown): number {
 
 function countOptions(name: string, all: readonly AttributeValues[]): Facet {
   const counts = new Map<string, number>();
-  for (const option of all.flatMap((values) => values[name] ?? [])) {
-    const value = String(option);
-    counts.set(value, (counts.get(value) ?? 0) + 1);
+  for (const values of all) {
+    // The words a filter compares with, so the count is what it will find.
+    for (const word of new Set(wordsIn(values[name]))) {
+      counts.set(word, (counts.get(word) ?? 0) + 1);
+    }
   }
   const options = [...counts].map(([value, count]) => ({ value, count }));
   return { name, options: options.sort((a, b) => b.count - a.count) };
