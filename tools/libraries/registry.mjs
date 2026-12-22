@@ -63,8 +63,6 @@ export function registryFiles(root) {
     options.flatMap((option) => {
       const library = `layouts/${kind}/${slug(option)}`;
       const name = pascal(option);
-      // Until every layout is one component for all screens.
-      if (libraries.exportsOf(library).has(`${name}Phone`)) return [];
       if (!has(library, name)) return [];
       // One export per file: a lazy chunk holds whatever its file exports, and
       // the library's own index also has the editor for the studio.
