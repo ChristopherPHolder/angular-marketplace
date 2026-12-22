@@ -47,6 +47,17 @@ export const object = (name, label, type, fields, more) => ({
   fields,
   ...more,
 });
+/**
+ * Something with a type and a reader of its own in another library, such as the blocks of
+ * an article: `{ type, from, read, sample, words?, many? }`. `sample` is code for tests.
+ */
+export const shape = (name, label, about, more) => ({
+  name,
+  label,
+  kind: 'shape',
+  ...about,
+  ...more,
+});
 export const items = (name, label, type, fields, more) => ({
   name,
   label,

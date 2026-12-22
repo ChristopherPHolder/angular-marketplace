@@ -11,6 +11,7 @@ import {
   nestedOptionsName,
   optionsName,
   quote,
+  shapesIn,
   typeImports,
   typeOf,
   withNames,
@@ -223,6 +224,7 @@ const readerName = (type) => `read${type}`;
 function readerOf(entity, field, owner) {
   if (field.kind === 'choice')
     return `oneOf(${owner === entity.typeName ? optionsName(entity, field) : nestedOptionsName(owner, field)})`;
+  if (field.kind === 'shape') return field.read;
   if (field.kind === 'list') return 'listOf(text)';
   if (field.kind === 'pictures') return 'listOf(picture)';
   if (field.kind === 'object') return readerName(field.type);
@@ -282,6 +284,10 @@ export function read${typeName}(value: unknown): ${typeName} | undefined {
   );
   const constants = [...code.matchAll(/oneOf\((\w+)\)/g)].map(([, one]) => one);
   return `import type { ${[typeName, ...nested.map(({ type }) => type)].sort().join(', ')} } from './${name}';
+${shapesIn(fields)
+  .map(({ read, from }) => importLine([read], from))
+  .filter((line, at, all) => all.indexOf(line) === at)
+  .join('\n')}
 ${importLine(constants, `./${name}-options`)}
 ${importLine(readers, './readers')}
 ${everyField(fields)
@@ -414,6 +420,7 @@ function selectFile(entity) {
         .map((own) => `...${it}.${one}.map((one) => one.${own.name})`)
         .join(', ');
     if (field?.kind === 'list') return `...${it}.${one}`;
+    if (field?.kind === 'shape') return `${field.words}(${it}.${one})`;
     return `${it}.${one}`;
   };
   const values =
@@ -423,6 +430,11 @@ function selectFile(entity) {
   return `import type { ListRequest, Page } from '@marketplace/core/api/util';
 import { askedFilters, searchWithin } from '@marketplace/core/search/util';
 import type { ${typeName} } from './${name}';
+${search
+  .map((one) => all.find((other) => other.name === one))
+  .filter((field) => field?.kind === 'shape')
+  .map(({ words, from }) => importLine([words], from))
+  .join('\n')}
 
 /** ${sort.startsWith('-') ? 'The newest or highest first' : 'From the start'}, unless asked otherwise. */
 export const STANDARD_${constant(name)}_SORT = ${quote(sort)};
@@ -481,6 +493,8 @@ export function sampleJson(entity, changes = {}) {
         return { color: 'Red' };
       case 'coordinates':
         return { latitude: 40, longitude: -30 };
+      case 'shape':
+        return field.json;
       case 'object':
         return record(field.fields);
       case 'format':
