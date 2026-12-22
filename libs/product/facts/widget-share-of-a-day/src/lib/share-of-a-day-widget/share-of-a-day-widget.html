@@ -1,0 +1,70 @@
+<product-frame [of]="listing" [heading]="options.title" like="table">
+  <ng-template>
+    <div class="amount">
+      <ds-segmented-control
+        size="small"
+        [label]="'How much of it?' | text"
+        [value]="choice()"
+        (valueChange)="pick($event)"
+      >
+        @for (one of choices(); track one.value) {
+          <ds-segmented-option [value]="one.value">
+            @if (one.value === 'per') {
+              {{ one.size | amount: one.unit }}
+            } @else {
+              {{ one.label | text }} ({{ one.size | amount: one.unit }})
+            }
+          </ds-segmented-option>
+        }
+        <ds-segmented-option value="own">{{
+          'My own amount' | text
+        }}</ds-segmented-option>
+      </ds-segmented-control>
+      @if (choice() === 'own') {
+        <ds-form-field [label]="'Amount' | text" [note]="options.unit">
+          <ds-number-input
+            [min]="0"
+            [decreaseLabel]="'Less' | text"
+            [increaseLabel]="'More' | text"
+            [(value)]="own"
+          />
+        </ds-form-field>
+      }
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'What' | text }}</th>
+          <th scope="col">{{ 'Amount' | text }}</th>
+          <th scope="col">{{ 'Of a day' | text }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track $index) {
+          <tr>
+            <th scope="row">{{ row.name | text }}</th>
+            <td>
+              @if (row.amount; as amount) {
+                {{ amount.value | amount: amount.unit }}
+              } @else {
+                {{ row.words }}
+              }
+            </td>
+            <td>
+              @if (row.percent !== undefined) {
+                <span class="bar" aria-hidden="true"
+                  ><i
+                    [class.over]="row.percent > 100"
+                    [style.inline-size.%]="row.percent"
+                  ></i
+                ></span>
+                {{ row.percent | amount: '%' }}
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <p>{{ 'For an adult of average size' | text }}</p>
+  </ng-template>
+</product-frame>
