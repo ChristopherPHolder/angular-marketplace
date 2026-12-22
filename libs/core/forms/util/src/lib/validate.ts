@@ -1,0 +1,134 @@
+import { FieldSchema, FormSchema, FormValues } from './form-schema';
+
+/** Something the person has to correct. Fits where signal forms expect a `ValidationError`. */
+export interface FieldProblem {
+  /** The name of the field. */
+  readonly field: string;
+  readonly kind: 'required' | 'min' | 'max' | 'format' | 'option' | 'server';
+  /** Ready to read, in English. */
+  readonly message: string;
+  /** The same with placeholders, to look up a translation: `Choose {min} or more`. */
+  readonly text: string;
+  readonly values: Readonly<Record<string, string | number>>;
+}
+
+const FORMATS: Partial<Record<FieldSchema['type'], [RegExp, string]>> = {
+  email: [
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+    'Write an email address like name@example.com',
+  ],
+  phone: [/^\+?[\d\s().-]{6,20}$/, 'Write a phone number with digits only'],
+  link: [
+    /^https?:\/\/[^\s/$.?#].\S*$/i,
+    'Write a full address that starts with https://',
+  ],
+  date: [/^\d{4}-\d{2}-\d{2}$/, 'Choose a date'],
+  time: [/^\d{2}:\d{2}/, 'Choose a time'],
+};
+
+/** What is wrong with the answers, in the order of the fields. One problem per field at most. */
+export function validate(
+  { fields }: FormSchema,
+  values: FormValues,
+): FieldProblem[] {
+  return fields.flatMap(
+    (field) => validateField(field, values[field.name]) ?? [],
+  );
+}
+
+export function validateField(
+  field: FieldSchema,
+  value: unknown,
+): FieldProblem | undefined {
+  if (isEmpty(value) || (field.type === 'yes-no' && value === false)) {
+    return field.required
+      ? problem(field, 'required', requiredText(field))
+      : undefined;
+  }
+  const [format, text] = FORMATS[field.type] ?? [];
+  if (format && text && !format.test(String(value))) {
+    return problem(field, 'format', text);
+  }
+  return checkOptions(field, value) ?? checkLimits(field, value);
+}
+
+/** Zero and "no" are answers; an empty text or list isn't. */
+export function isEmpty(value: unknown): boolean {
+  if (typeof value === 'string') return value.trim() === '';
+  if (Array.isArray(value)) return value.length === 0;
+  return value === undefined || value === null || Number.isNaN(value);
+}
+
+/** For problems only the backend can find, such as a name that is taken. */
+export function serverProblem(field: string, text: string): FieldProblem {
+  return { field, kind: 'server', text, values: {}, message: text };
+}
+
+function requiredText({ type }: FieldSchema): string {
+  if (type === 'yes-no') return 'Tick this to continue';
+  return type === 'choice' || type === 'choices'
+    ? 'Choose an option'
+    : 'Fill this in';
+}
+
+function checkOptions({ name, type, options }: FieldSchema, value: unknown) {
+  if (!options || (type !== 'choice' && type !== 'choices')) return undefined;
+  const known = new Set(options.map((option) => option.value));
+  const chosen = Array.isArray(value) ? value : [value];
+  return chosen.every((one) => known.has(one))
+    ? undefined
+    : problem({ name }, 'option', 'Choose one of the options');
+}
+
+function checkLimits(field: FieldSchema, value: unknown) {
+  const { type, min, max } = field;
+  if (type === 'custom' || type === 'yes-no' || type === 'choice') return;
+  const [size, tooLow, tooHigh] = measure(type, value);
+  // Dates and times are compared as text: 2026-03-09 comes before 2026-04-01.
+  if (min !== undefined && size < min)
+    return problem(field, 'min', tooLow, { min });
+  if (max !== undefined && size > max)
+    return problem(field, 'max', tooHigh, { max });
+  return;
+}
+
+function measure(
+  type: FieldSchema['type'],
+  value: unknown,
+): [number | string, string, string] {
+  switch (type) {
+    case 'number':
+      return [Number(value), 'Enter {min} or more', 'Enter {max} or less'];
+    case 'date':
+    case 'time':
+      return [
+        String(value),
+        'Choose {min} or later',
+        'Choose {max} or earlier',
+      ];
+    case 'choices':
+      return [
+        (value as unknown[]).length,
+        'Choose {min} or more',
+        'Choose {max} or fewer',
+      ];
+    default:
+      return [
+        String(value).trim().length,
+        'Write at least {min} characters',
+        'Write at most {max} characters',
+      ];
+  }
+}
+
+function problem(
+  { name }: Pick<FieldSchema, 'name'>,
+  kind: FieldProblem['kind'],
+  text: string,
+  values: FieldProblem['values'] = {},
+): FieldProblem {
+  const message = text.replace(/\{(\w+)\}/g, (_, key: string) =>
+    String(values[key]),
+  );
+  return { field: name, kind, text, values, message };
+}
