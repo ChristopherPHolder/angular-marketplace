@@ -1,0 +1,73 @@
+:host {
+  display: grid;
+  gap: calc(var(--space, 4px) * 5);
+}
+
+fieldset {
+  position: relative;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.range {
+  display: flex;
+  align-items: end;
+  gap: calc(var(--space, 4px) * 2);
+
+  label {
+    flex: 1;
+    min-inline-size: 0;
+    color: var(--color-text-muted);
+    font-size: 0.875em;
+  }
+
+  input {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 44px;
+    padding-inline: calc(var(--space, 4px) * 2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: 16px var(--font-body);
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space, 4px) * 2);
+  min-block-size: 44px;
+
+  input {
+    inline-size: 20px;
+    block-size: 20px;
+    accent-color: var(--color-primary);
+  }
+}
+
+button {
+  position: absolute;
+  inset-block-start: calc(var(--space, 4px) * -3);
+  inset-inline-end: 0;
+  min-block-size: 44px;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+:is(button, input):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

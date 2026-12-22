@@ -1,0 +1,64 @@
+@for (filter of filters(); track filter.name) {
+<fieldset>
+  <legend>{{ filter.label | text }}</legend>
+  <core-field
+    surface="filter"
+    [attribute]="filter.attribute"
+    [value]="filter.value"
+    (valueChange)="change(filter, $event)"
+  >
+    @switch (filter.kind) { @case ('range') {
+    <div class="range">
+      <label>
+        {{ 'From' | text }}
+        <input
+          type="number"
+          inputmode="decimal"
+          [value]="filter.range.min ?? ''"
+          (change)="limit(filter, 'min', $event)"
+        />
+      </label>
+      <label>
+        {{ 'To' | text }}
+        <input
+          type="number"
+          inputmode="decimal"
+          [value]="filter.range.max ?? ''"
+          (change)="limit(filter, 'max', $event)"
+        />
+      </label>
+      {{ filter.unit }}
+    </div>
+    } @case ('list') { @for (option of filter.options; track option) {
+    <label class="option">
+      <input
+        type="checkbox"
+        [checked]="filter.chosen.includes(option)"
+        (change)="toggle(filter, option)"
+      />
+      {{ option | text }}
+    </label>
+    } } @case ('yes-no') {
+    <label class="option">
+      <input
+        type="checkbox"
+        [checked]="filter.value === true"
+        (change)="change(filter, filter.value ? undefined : true)"
+      />
+      {{ 'Yes' | text }}
+    </label>
+    } }
+  </core-field>
+  @if (filter.isSet) {
+  <button
+    type="button"
+    [attr.aria-label]="
+          'Clear {filter}' | text: { filter: filter.label }
+        "
+    (click)="change(filter, undefined)"
+  >
+    {{ 'Clear' | text }}
+  </button>
+  }
+</fieldset>
+}
