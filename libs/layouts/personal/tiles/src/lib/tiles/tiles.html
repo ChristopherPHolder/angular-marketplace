@@ -3,13 +3,6 @@
     <ng-container [ngTemplateOutlet]="header" />
   </section>
 }
-@if (settings().mainFirst) {
-  @if (slots()['main']; as main) {
-    <section class="tile main">
-      <ng-container [ngTemplateOutlet]="main" />
-    </section>
-  }
-}
 @if (slots()['navigation']; as navigation) {
   <nav class="tile" [attr.aria-label]="'Your account' | text">
     <ng-container [ngTemplateOutlet]="navigation" />
@@ -18,10 +11,8 @@
 @if (slots()['side']; as side) {
   <aside class="tile"><ng-container [ngTemplateOutlet]="side" /></aside>
 }
-@if (!settings().mainFirst) {
-  @if (slots()['main']; as main) {
-    <section class="tile main">
-      <ng-container [ngTemplateOutlet]="main" />
-    </section>
-  }
+@if (slots()['main']; as main) {
+  <section class="tile main">
+    <ng-container [ngTemplateOutlet]="main" />
+  </section>
 }
