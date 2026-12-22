@@ -1747,7 +1747,7 @@ export const domains: readonly Domain[] = [
     view: 'studio.presets.view',
     manage: 'studio.presets.manage',
     isAlwaysOn: true,
-    uses: ['studio/themes', 'studio/layouts', 'studio/interactions'],
+    uses: ['studio/markets'],
     pages: ['presets'],
   },
   {

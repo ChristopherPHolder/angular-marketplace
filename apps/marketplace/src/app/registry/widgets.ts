@@ -149,12 +149,14 @@ export const widgets: readonly WidgetDefinition[] = [
   ...widgetsOf(
     'studio',
     {
+      markets: ['market-switcher'],
       themes: ['theme-preview'],
       layouts: ['layout-preview', 'screen-size-preview'],
       'widget-library': ['widget-picker'],
       texts: ['missing-translations'],
       publishing: ['unpublished-changes'],
       modules: ['module-status'],
+      presets: ['preset-preview'],
       interactions: ['interaction-preview'],
     },
     () => import('./widgets/studio').then((m) => m.loads),

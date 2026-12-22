@@ -2992,11 +2992,26 @@
       "@marketplace/studio/markets/data-access": [
         "./libs/studio/markets/data-access/src/index.ts"
       ],
+      "@marketplace/studio/markets/feature-create-a-market": [
+        "./libs/studio/markets/feature-create-a-market/src/index.ts"
+      ],
+      "@marketplace/studio/markets/feature-market-settings": [
+        "./libs/studio/markets/feature-market-settings/src/index.ts"
+      ],
+      "@marketplace/studio/markets/feature-markets": [
+        "./libs/studio/markets/feature-markets/src/index.ts"
+      ],
+      "@marketplace/studio/markets/feature-shell": [
+        "./libs/studio/markets/feature-shell/src/index.ts"
+      ],
       "@marketplace/studio/markets/testing": [
         "./libs/studio/markets/testing/src/index.ts"
       ],
       "@marketplace/studio/markets/ui": [
         "./libs/studio/markets/ui/src/index.ts"
+      ],
+      "@marketplace/studio/markets/widget-market-switcher": [
+        "./libs/studio/markets/widget-market-switcher/src/index.ts"
       ],
       "@marketplace/studio/modules/data-access": [
         "./libs/studio/modules/data-access/src/index.ts"
@@ -3033,6 +3048,18 @@
       ],
       "@marketplace/studio/notification-rules/feature-shell": [
         "./libs/studio/notification-rules/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/presets/data-access": [
+        "./libs/studio/presets/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/presets/feature-presets": [
+        "./libs/studio/presets/feature-presets/src/index.ts"
+      ],
+      "@marketplace/studio/presets/feature-shell": [
+        "./libs/studio/presets/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/presets/widget-preset-preview": [
+        "./libs/studio/presets/widget-preset-preview/src/index.ts"
       ],
       "@marketplace/studio/publishing/data-access": [
         "./libs/studio/publishing/data-access/src/index.ts"

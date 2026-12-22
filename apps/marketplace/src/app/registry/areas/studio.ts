@@ -3,6 +3,12 @@ import { Routes } from '@angular/router';
 
 export const domains: Routes = [
   {
+    path: 'markets',
+    data: { domainPermission: 'studio.markets.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/markets/feature-shell').then((m) => m.routes),
+  },
+  {
     path: 'themes',
     data: { domainPermission: 'studio.themes.view' },
     loadChildren: () =>
@@ -57,6 +63,12 @@ export const domains: Routes = [
     data: { domainPermission: 'studio.modules.view' },
     loadChildren: () =>
       import('@marketplace/studio/modules/feature-shell').then((m) => m.routes),
+  },
+  {
+    path: 'presets',
+    data: { domainPermission: 'studio.presets.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/presets/feature-shell').then((m) => m.routes),
   },
   {
     path: 'interactions',
