@@ -6,9 +6,7 @@
       [label]="'Group' | text"
       [(value)]="group"
     >
-      <ds-segmented-option value="">{{
-        'All' | text
-      }}</ds-segmented-option>
+      <ds-segmented-option value="">{{ 'All' | text }}</ds-segmented-option>
       @for (one of groups; track one) {
         <ds-segmented-option [value]="one">{{
           one | companyText
