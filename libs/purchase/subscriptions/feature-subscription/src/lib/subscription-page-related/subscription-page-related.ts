@@ -1,26 +1,30 @@
 import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { Order } from '@marketplace/entities/order/model';
-import { OrderTile } from '@marketplace/entities/order/ui';
+import { Listing } from '@marketplace/entities/listing/model';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 
-/** A few other orders. Not there when this is the only one. */
+/** A few listings that belong here. */
 @Component({
   selector: 'purchase-subscription-page-related',
-  imports: [OrderTile, TextPipe],
+  imports: [ListingMinimalCard, TextPipe],
   template: `@if (items().length) {
-    <h2>{{ 'More orders' | text }}</h2>
+    <h2>{{ 'Listings' | text }}</h2>
     <ul>
-      @for (order of items(); track order.id) {
+      @for (listing of items(); track listing.id) {
         <li>
-          <entity-order-tile
-            [order]="order"
-            [link]="'purchase/subscriptions/subscription/' + order.id"
+          <entity-listing-minimal-card
+            [listing]="listing"
+            [link]="'listing/details/' + listing.id"
           />
         </li>
       }
     </ul>
   }`,
   styles: `
+    :host {
+      display: block;
+      container-type: inline-size;
+    }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
       font-family: var(--font-heading);
@@ -28,14 +32,22 @@ import { OrderTile } from '@marketplace/entities/order/ui';
     }
     ul {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-      gap: calc(var(--space) * 5);
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(calc(50% - var(--space) * 1.5), 13rem), 1fr)
+      );
+      gap: calc(var(--space) * 6) calc(var(--space) * 3);
       margin: 0;
       padding: 0;
       list-style: none;
     }
+    @container (width >= 48rem) {
+      ul {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
   `,
 })
 export class SubscriptionPageRelated {
-  readonly items = input.required<readonly Order[]>();
+  readonly items = input.required<readonly Listing[]>();
 }

@@ -7,6 +7,8 @@ import {
   signal,
 } from '@angular/core';
 import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListingLoader } from '@marketplace/entities/listing/data-access';
+import { Listing } from '@marketplace/entities/listing/model';
 import {
   OrderLoader,
   OrderRepository,
@@ -26,6 +28,7 @@ const ALLOWED: readonly OrderStatus[] = ['cancelled'];
 @Service()
 export class SubscriptionsStore {
   private readonly ordersLoader = inject(OrderLoader);
+  private readonly listingsLoader = inject(ListingLoader);
   private readonly repository = inject(OrderRepository);
   private readonly payments = inject(PaymentsStore);
   private readonly version = signal(0);
@@ -87,5 +90,15 @@ export class SubscriptionsStore {
   refresh(): void {
     this.version.update((version) => version + 1);
     this.payments.refresh();
+  }
+
+  listings(
+    request: () => ListRequest | undefined = () => ({}),
+  ): ResourceRef<Page<Listing> | undefined> {
+    return this.listingsLoader.list(request);
+  }
+
+  listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
+    return this.listingsLoader.one(id);
   }
 }
