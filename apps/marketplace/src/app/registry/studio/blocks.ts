@@ -2732,6 +2732,5 @@ export const blocks: Blocks = {
     { value: 'barcode', label: 'Barcode' },
     { value: 'composition', label: 'Composition' },
     { value: 'table', label: 'Table' },
-    { value: 'nutrition-table', label: 'Nutrition table' },
   ],
 };

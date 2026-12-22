@@ -1358,9 +1358,6 @@
         "./libs/fields/number-range/src/index.ts"
       ],
       "@marketplace/fields/number": ["./libs/fields/number/src/index.ts"],
-      "@marketplace/fields/nutrition-table": [
-        "./libs/fields/nutrition-table/src/index.ts"
-      ],
       "@marketplace/fields/person-or-company": [
         "./libs/fields/person-or-company/src/index.ts"
       ],
@@ -1375,6 +1372,7 @@
         "./libs/fields/single-choice/src/index.ts"
       ],
       "@marketplace/fields/size": ["./libs/fields/size/src/index.ts"],
+      "@marketplace/fields/table": ["./libs/fields/table/src/index.ts"],
       "@marketplace/fields/text": ["./libs/fields/text/src/index.ts"],
       "@marketplace/fields/time": ["./libs/fields/time/src/index.ts"],
       "@marketplace/fields/video": ["./libs/fields/video/src/index.ts"],

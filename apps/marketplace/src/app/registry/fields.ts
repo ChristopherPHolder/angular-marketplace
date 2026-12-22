@@ -802,36 +802,22 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'nutrition-table',
+    type: 'table',
     load: {
       display: () =>
-        import('@marketplace/fields/nutrition-table').then(
-          (m) => m.NutritionTableDisplay,
-        ),
+        import('@marketplace/fields/table').then((m) => m.TableDisplay),
       'card-label': () =>
-        import('@marketplace/fields/nutrition-table').then(
-          (m) => m.NutritionTableCardLabel,
-        ),
+        import('@marketplace/fields/table').then((m) => m.TableCardLabel),
       filter: () =>
-        import('@marketplace/fields/nutrition-table').then(
-          (m) => m.NutritionTableFilter,
-        ),
+        import('@marketplace/fields/table').then((m) => m.TableFilter),
       'form-input': () =>
-        import('@marketplace/fields/nutrition-table').then(
-          (m) => m.NutritionTableFormInput,
-        ),
+        import('@marketplace/fields/table').then((m) => m.TableFormInput),
       'comparison-cell': () =>
-        import('@marketplace/fields/nutrition-table').then(
-          (m) => m.NutritionTableComparisonCell,
-        ),
+        import('@marketplace/fields/table').then((m) => m.TableComparisonCell),
       'table-cell': () =>
-        import('@marketplace/fields/nutrition-table').then(
-          (m) => m.NutritionTableTableCell,
-        ),
+        import('@marketplace/fields/table').then((m) => m.TableTableCell),
       settings: () =>
-        import('@marketplace/fields/nutrition-table').then(
-          (m) => m.NutritionTableSettings,
-        ),
+        import('@marketplace/fields/table').then((m) => m.TableSettings),
     },
   },
 ];
