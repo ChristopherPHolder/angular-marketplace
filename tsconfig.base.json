@@ -479,6 +479,9 @@
       "@marketplace/design-system/calendar": [
         "./libs/design-system/calendar/src/index.ts"
       ],
+      "@marketplace/design-system/canvas": [
+        "./libs/design-system/canvas/src/index.ts"
+      ],
       "@marketplace/design-system/card": [
         "./libs/design-system/card/src/index.ts"
       ],
