@@ -775,7 +775,8 @@ ${
 
     await screen.findByRole('link', { name: '${label('Comet')}' });
 
-    expect(screen.queryByText('${usual.label}')).toBeNull();
+    // Not by its word: a date can be called "Published" as well.
+    expect(document.querySelector('entity-${name}-label')).toBeNull();
   });
 
 `
