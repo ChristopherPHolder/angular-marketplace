@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { Interactions } from '@marketplace/core/interactions/util';
-import { changingPage, pictureName } from './changing-page';
+import { changingPage } from '../changing-page';
 
 /**
  * Knows which picture of a listing takes part. Two with the same name on one
@@ -37,7 +37,11 @@ export class SharedPictures {
 
 /**
  * For the picture on a card and the large one on the page it opens. With the
- * same id on both, the first grows into the second.
+ * same id on both, the first grows into the second, where the market wants it:
+ *
+ * ```html
+ * <img [interactionSharedPicture]="listing.id" … />
+ * ```
  */
 @Directive({
   selector: '[interactionSharedPicture]',
@@ -48,12 +52,10 @@ export class SharedPicture {
   private readonly pictures = inject(SharedPictures);
 
   /** The listing's id, once it is known. */
-  readonly id = input<string | undefined>(undefined, {
-    alias: 'interactionSharedPicture',
-  });
+  readonly interactionSharedPicture = input<string>();
 
   protected readonly name = computed(() => {
-    const id = this.id();
+    const id = this.interactionSharedPicture();
     const grows =
       this.interactions.choice(changingPage) ===
       'picture-grows-into-the-next-page';
@@ -63,6 +65,20 @@ export class SharedPicture {
   });
 
   constructor() {
-    inject(DestroyRef).onDestroy(this.pictures.add(this, this.id));
+    inject(DestroyRef).onDestroy(
+      this.pictures.add(this, this.interactionSharedPicture),
+    );
   }
+}
+
+/**
+ * A name CSS accepts for any id. Everything unusual becomes its number, so two
+ * ids never end up with the same name.
+ */
+function pictureName(id: string): string {
+  const safe = id.replace(
+    /[^a-z\d-]/gi,
+    (character) => `_${character.codePointAt(0)?.toString(16)}_`,
+  );
+  return `picture-${safe}`;
 }
