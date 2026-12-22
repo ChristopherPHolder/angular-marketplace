@@ -54,7 +54,9 @@ function readDomain(path) {
     /** What most of it is about. */
     main: main && entities.includes(main) ? main : undefined,
     others: entities.filter((one) => one !== main),
-    purpose: content.purpose,
+    purpose:
+      content.purpose ??
+      `Finds what the ${name.replaceAll('-', ' ')} of a page show.`,
     isOnShow,
     verbs: isOnShow ? [] : content.verbs,
     pages,
@@ -76,7 +78,7 @@ function readDomain(path) {
           ['form', 'builder'].includes(familyOf(`${path}/${widget}`)?.name),
         )
         .map(slug)[0] ??
-      (['product', 'blocks'].includes(areaName) ? 'call-back' : undefined),
+      (areaName === 'product' || planned.asks ? 'call-back' : undefined),
     keeps: pages.some(({ does, columns }) => does === 'settings' || columns),
   };
 }

@@ -428,6 +428,22 @@ function storeSpec(domain, topics) {
     expect(api.reads).toMatchObject([{ path: 'reports/${first[0]}', params: range }]);
   });`);
   }
+  // It only passes on what others have, so what counts is that it asks them.
+  const [first] = tests.length ? [] : domain.entities;
+  if (first) {
+    const { typeName, variable, propertyName, plural } = first;
+    const manyName = pascal(plural);
+    tests.push(`it('lists what is there, and nothing while there is no request', async () => {
+    const { store, ${variable}Fake } = createStore();
+    ${variable}Fake.set${manyName}(${propertyName}Mother.list(3));
+
+    const page = TestBed.runInInjectionContext(() => store.${nameMany(first)}(() => ({ pageSize: 2 })));
+    const nothing = TestBed.runInInjectionContext(() => store.${nameMany(first)}(() => undefined));
+
+    await expect.poll(() => page.value()?.items.length).toBe(2);
+    expect(nothing.value()).toBeUndefined();
+  });`);
+  }
   const usesApi =
     asks || keeps || Boolean(domain.area.core.includes('reporting'));
   return `describe(${storeName}, () => {
@@ -447,7 +463,7 @@ function storeSpec(domain, topics) {
       store: TestBed.inject(${storeName}),
       ${usesApi ? 'api: TestBed.inject(ApiClientFake),' : ''}
       ${fakes
-        .filter((one) => one === main)
+        .filter((one) => one === main || one === first)
         .map(
           ({ typeName, variable }) =>
             `${variable}Fake: TestBed.inject(${typeName}RepositoryFake),`,
