@@ -3005,7 +3005,14 @@
           "widgets": ["market switcher"],
           "designs": { "market switcher": ["menu", "tiles"] },
           "uses": [],
-          "needs": ["configuration", "api", "layout", "widgets"],
+          "needs": [
+            "configuration",
+            "api",
+            "layout",
+            "widgets",
+            "errors",
+            "permissions"
+          ],
           "entities": ["market"]
         },
         {
