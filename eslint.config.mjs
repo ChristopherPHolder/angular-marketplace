@@ -131,19 +131,10 @@ const depConstraints = [
     ]),
   },
   {
-    sourceTag: 'type:source',
-    onlyDependOnLibsWithTags: tags('type', [
-      'source',
-      'contract',
-      'util',
-      'testing',
-    ]),
-  },
-  {
+    // Sources too. That they know nothing of the rest is up to their layer.
     sourceTag: 'type:server',
     onlyDependOnLibsWithTags: tags('type', [
       'server',
-      'source',
       'contract',
       'util',
       'testing',

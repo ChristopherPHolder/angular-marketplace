@@ -64,7 +64,9 @@ const componentsIn = (list) => sum(list, ({ components }) => components.length);
 const componentsUnder = (folder) =>
   componentsIn(all.filter(({ path }) => path.startsWith(`${folder}/`)));
 const domains = sum(map.areas, (area) => area.domains.length);
-const pages = count(({ type }) => type === 'feature');
+const pages = sum(map.areas, (area) =>
+  sum(area.domains, (domain) => domain.pages.length),
+);
 const widgets = count(({ type }) => type === 'widget');
 const imports = sum(all, (library) => library.imports.length);
 
@@ -135,15 +137,17 @@ These libraries import each other ${number(imports)} times, before counting the 
 | Type | Libraries | Holds |
 | --- | --: | --- |
 ${[
-  ['feature', 'A page, opened by a route'],
+  ['feature', 'A page opened by a route, or a few that always change together'],
   ['widget', 'A self-contained piece that a layout can place on any page'],
   ['ui', 'Presentational components'],
   ['data-access', 'State and API calls'],
   ['testing', 'Fakes and sample data for the tests of other libraries'],
   ['shell', "A domain's routes"],
   ['util', 'Types and plain functions'],
-  ['server', "The server's own parts, and what an area does there"],
-  ['source', 'Fulfils one contract for one outside system, on the server'],
+  [
+    'server',
+    'Runs on the server only: its own parts, what an area does there, and the sources',
+  ],
   ['contract', 'What the app needs from a source, as an interface'],
 ]
   .map(

@@ -236,8 +236,7 @@ const ALLOWED_TYPES = {
   widget: ['ui', 'data-access', 'util'],
   ui: ['ui', 'util'],
   'data-access': ['data-access', 'contract', 'util'],
-  source: ['source', 'contract', 'util'],
-  server: ['server', 'source', 'contract', 'util'],
+  server: ['server', 'contract', 'util'],
   testing: ['data-access', 'server', 'contract', 'util'],
   contract: ['util'],
   util: ['util'],
@@ -467,7 +466,7 @@ export function planLibraries() {
   }
 
   // The made-up people, listings and orders every stand-in talks about.
-  add(MADE_UP_WORLD, 'sources', 'source', [
+  add(MADE_UP_WORLD, 'sources', 'server', [
     core('api', 'util'),
     core('configuration', 'util'),
     core('media', 'util'),
@@ -484,12 +483,12 @@ export function planLibraries() {
       core('media', 'util'),
       core('catalog', 'util'),
     ];
-    add(connection, 'sources', 'source', [MADE_UP_WORLD, ...translating]);
+    add(connection, 'sources', 'server', [MADE_UP_WORLD, ...translating]);
     for (const provided of provides) {
       const [folder, thing] = provided.split('/');
       const { uses = [] } =
         (folder === 'entities' && find(map.entities, thing)) || {};
-      add(`sources/${name}/${thing}`, 'sources', 'source', [
+      add(`sources/${name}/${thing}`, 'sources', 'server', [
         connection,
         MADE_UP_WORLD,
         `${provided}/contract`,
