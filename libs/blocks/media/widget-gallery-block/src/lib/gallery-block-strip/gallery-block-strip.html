@@ -1,0 +1,34 @@
+<blocks-block-heading [heading]="options().title" />
+<ds-swiper
+  interactionMoving
+  #moving="interactionMoving"
+  #swiper
+  itemsPerView="1.25"
+  [itemsPerViewWide]="2.6"
+  gap="calc(var(--space) * 2)"
+  [dots]="false"
+  [label]="options().title | text"
+  [previousLabel]="'Previous' | text"
+  [nextLabel]="'Next' | text"
+  [pauseLabel]="'Pause' | text"
+  [playLabel]="'Play' | text"
+  [autoplay]="moving.controls().autoplay"
+  (moved)="$event === 'next' ? swiper.next() : swiper.previous()"
+>
+  @for (picture of pictures(); track $index) {
+    <ds-swiper-slide
+      ><button
+        type="button"
+        [attr.aria-label]="
+          'Show picture {number} in full screen' | text: { number: $index + 1 }
+        "
+        (click)="opened.emit($index)"
+      >
+        <core-media-image
+          ratio="auto"
+          [picture]="picture"
+          [sizes]="{ phone: '80vw', desktop: '40vw' }"
+        /></button
+    ></ds-swiper-slide>
+  }
+</ds-swiper>
