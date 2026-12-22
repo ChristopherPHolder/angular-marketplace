@@ -1,18 +1,6 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { defineOptions, oneOf, yesNo } from '@marketplace/core/layout/util';
 
-const MEASURES = ['narrow', 'medium'] as const;
-
-export interface LongStoryOptions {
-  readonly chapters: boolean;
-  readonly measure: (typeof MEASURES)[number];
-}
-
-export const DEFAULTS: LongStoryOptions = { chapters: true, measure: 'narrow' };
-
-/** Configuration may hold anything: what makes no sense gets its default. */
-export function readOptions({ chapters, measure }: Options): LongStoryOptions {
-  return {
-    chapters: typeof chapters === 'boolean' ? chapters : DEFAULTS.chapters,
-    measure: MEASURES.find((known) => known === measure) ?? DEFAULTS.measure,
-  };
-}
+export const LONG_STORY_OPTIONS = defineOptions({
+  chapters: yesNo(true, 'Show the chapters'),
+  measure: oneOf(['narrow', 'medium'], 'Length of a line'),
+});
