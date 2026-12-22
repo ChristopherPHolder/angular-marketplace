@@ -1,0 +1,44 @@
+:host {
+  display: block;
+  margin-block-start: calc(var(--space) * 3);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+
+/* A year in weeks is long. The page stays short. */
+.table {
+  max-block-size: 24rem;
+  margin-block-start: calc(var(--space) * 2);
+  overflow: auto;
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+th,
+td {
+  padding: calc(var(--space) * 2);
+  border-block-end: 1px solid var(--color-border);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+
+  &:first-child {
+    text-align: start;
+    white-space: nowrap;
+  }
+}
+
+thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}

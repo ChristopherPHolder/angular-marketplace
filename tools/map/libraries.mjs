@@ -307,6 +307,19 @@ export function planLibraries() {
       if (library === 'util') {
         imports.push(...uses.map((used) => core(used, 'util')));
       }
+      // A page that many domains open, each with a description of its own.
+      if (library === 'feature') {
+        imports.push(core(name, 'ui'), core(name, 'data-access'));
+        for (const used of [...uses, ...entry.pageUses]) {
+          const { libraries: theirs } = find(map.core, used);
+          imports.push(
+            ...theirs
+              .filter((one) => ['ui', 'data-access', 'util'].includes(one))
+              .map((one) => core(used, one)),
+          );
+        }
+        imports.push(core('localization', 'ui'), core('localization', 'util'));
+      }
       if (library === 'data-access') {
         imports.push(...uses.map((used) => core(used, 'util')));
         if (own.includes('contract')) imports.push(core(name, 'contract'));
@@ -322,7 +335,10 @@ export function planLibraries() {
         'core',
         library,
         imports,
-        library === 'ui' ? (components ?? ESTIMATED_PARTS) : [],
+        {
+          ui: components ?? ESTIMATED_PARTS,
+          feature: entry.pageComponents,
+        }[library] ?? [],
       );
     }
   }

@@ -1,0 +1,52 @@
+@let figure = report.splitFigure();
+<ds-card>
+  <div class="head">
+    <h2>{{ heading() }}</h2>
+    @if (report.splits.length > 1) {
+      <ds-segmented-control
+        size="small"
+        [label]="'Split by' | text"
+        [value]="report.split()?.name ?? ''"
+        (valueChange)="report.ask({ by: $event })"
+      >
+        @for (split of report.splits; track split.name) {
+          <ds-segmented-option [value]="split.name">
+            {{ split.label | text }}
+          </ds-segmented-option>
+        }
+      </ds-segmented-control>
+    }
+  </div>
+  @if (report.parts.hasValue()) {
+    <core-breakdown-table
+      hideLabel
+      [label]="heading()"
+      [partLabel]="report.split()?.label ?? ''"
+      [valueLabel]="figure.label"
+      [parts]="report.parts.value()"
+      [format]="figure.format"
+      [hideShares]="!!figure.isAverage"
+      [lessIsBetter]="!!figure.lessIsBetter"
+      [link]="report.partLink()"
+    />
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      size="small"
+      (click)="save()"
+    >
+      <ds-icon name="download" />
+      {{ 'Save as a file' | text }}
+    </button>
+  } @else if (report.parts.error()) {
+    <core-error-message
+      message="We couldn’t count this"
+      (retry)="report.parts.reload()"
+    />
+  } @else {
+    <ds-skeleton-group [label]="'Loading' | text">
+      <ds-skeleton [lines]="5" />
+    </ds-skeleton-group>
+  }
+</ds-card>

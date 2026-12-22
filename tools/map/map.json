@@ -4591,8 +4591,24 @@
       "name": "reporting",
       "group": "page",
       "purpose": "Metrics, date ranges, breakdowns and exports",
-      "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["api", "charts"]
+      "libraries": ["feature", "ui", "data-access", "util", "testing"],
+      "uses": ["api", "charts", "navigation"],
+      "pageUses": [
+        "layout",
+        "seo",
+        "errors",
+        "configuration",
+        "permissions",
+        "actions"
+      ],
+      "pageComponents": [
+        "report page",
+        "controls",
+        "figures",
+        "chart",
+        "numbers",
+        "breakdown"
+      ]
     },
     {
       "name": "activity",
