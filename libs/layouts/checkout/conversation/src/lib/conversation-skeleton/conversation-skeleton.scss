@@ -5,47 +5,31 @@
 
 div {
   display: grid;
+  grid-template:
+    '. says says order .' 88px
+    '. . answer . .' 320px
+    '. . . . .' 1fr / 1fr minmax(0, 260px)
+    minmax(0, 420px) minmax(0, 280px) 1fr;
   gap: calc(var(--space) * 4);
   min-block-size: 100dvh;
 }
 
-.phone {
-  grid-template:
-    'says .' 72px
-    'order .' 140px
-    'answer answer' 1fr / 78% 1fr;
-}
-
-.desktop {
-  grid-template:
-    '. says says order .' 88px
-    '. . answer . .' 320px / 1fr minmax(0, 260px) minmax(0, 420px) minmax(
-      0,
-      280px
-    )
-    1fr;
-  align-content: start;
-  padding-block-start: calc(var(--space) * 12);
-}
-
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
+@each $part in (says, order, answer) {
+  .#{$part} {
+    grid-area: $part;
+  }
 }
 
 .answer {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 43px,
-    var(--color-background) 43px 48px
-  );
+  mask: repeating-linear-gradient(black 0 44px, transparent 44px 50px);
 }
 
-@keyframes breathe {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 0.8;
+@media (width < 48rem) {
+  div {
+    grid-template:
+      '. .' 1fr
+      'says .' 72px
+      'order .' 140px
+      'answer answer' 40dvh / 78% 1fr;
   }
 }

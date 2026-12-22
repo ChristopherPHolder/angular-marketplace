@@ -1,128 +1,96 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { ConversationDesktop } from './conversation-desktop/conversation-desktop';
-import { readConversationOptions } from './conversation-options';
-import { ConversationPhone } from './conversation-phone/conversation-phone';
 import { ConversationSettings } from './conversation-settings/conversation-settings';
 import { ConversationSkeleton } from './conversation-skeleton/conversation-skeleton';
+import { Conversation } from './conversation/conversation';
 
-describe.each([
-  ['phone', ConversationPhone],
-  ['desktop', ConversationDesktop],
-])('conversation on a %s', (_, layout) => {
+describe(Conversation, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual(['the main', 'the progress', 'the summary', 'the trust']);
+    await expect.poll(readSlots).toBe('progress summary trust main');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('conversation options', () => {
   it('says who is asking', async () => {
-    mountLayout(ConversationDesktop, { name: 'Till number 3' });
+    mountPage({ name: 'Till number 3' });
 
     expect(await screen.findByText('Till number 3')).toBeTruthy();
-  });
-
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readConversationOptions({ name: 7, orderFirst: 'nonsense' }),
-    ).toEqual({ name: 'Checkout assistant', orderFirst: true });
   });
 });
 
 describe(ConversationSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(ConversationSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({ name: 7, tilted: 'nonsense' })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
     await userEvent.click(
-      await screen.findByLabelText('Begin with the order on phones'),
+      await screen.findByRole('switch', {
+        name: 'Tilt the note with the order on large screens',
+      }),
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
-      orderFirst: false,
+      name: 'Checkout assistant',
+      tilted: false,
     });
   });
 });
 
 describe(ConversationSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(ConversationSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(ConversationSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [Conversation],
   template: `
     <ng-template #progress><p>the progress</p></ng-template>
     <ng-template #main><p>the main</p></ng-template>
     <ng-template #summary><p>the summary</p></ng-template>
     <ng-template #trust><p>the trust</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full() ? { progress, main, summary, trust } : { main },
-        }
-      "
+    <layout-checkout-conversation
+      [options]="options()"
+      [slots]="full() ? { progress, main, summary, trust } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }
