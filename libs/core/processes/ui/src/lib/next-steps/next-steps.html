@@ -1,0 +1,48 @@
+@for (step of steps(); track step.value) {
+  @if (step.isFinal) {
+    <button
+      type="button"
+      dsButton
+      variant="ghost"
+      interactionConfirming
+      [disabled]="busy()"
+      (asked)="asking.set(step)"
+      (confirmed)="choose(step)"
+    >
+      {{ step.label | text }}
+    </button>
+  } @else {
+    <button
+      type="button"
+      dsButton
+      [variant]="$first ? 'primary' : 'secondary'"
+      [disabled]="busy()"
+      (click)="choose(step)"
+    >
+      {{ step.label | text }}
+    </button>
+  }
+}
+@if (asking(); as step) {
+  <div role="alertdialog" [attr.aria-label]="'Are you sure?' | text">
+    <span>{{ 'Are you sure?' | text }}</span>
+    <button
+      type="button"
+      dsButton
+      size="small"
+      variant="danger"
+      (click)="choose(step)"
+    >
+      {{ 'Yes, go on' | text }}
+    </button>
+    <button
+      type="button"
+      dsButton
+      size="small"
+      variant="ghost"
+      (click)="asking.set(undefined)"
+    >
+      {{ 'No, leave it' | text }}
+    </button>
+  </div>
+}

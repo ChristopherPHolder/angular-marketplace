@@ -5,7 +5,10 @@
     "@angular/core": "^22.3.0",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/processes/util": "0.0.1",
-    "@marketplace/design-system/button": "0.0.1"
+    "@marketplace/design-system/badge": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/timeline": "0.0.1",
+    "@marketplace/interactions/confirming": "0.0.1"
   },
   "sideEffects": false,
   "private": true
