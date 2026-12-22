@@ -1,0 +1,11 @@
+{
+  "name": "@marketplace/search/results/feature-shell",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/layout/data-access": "0.0.1",
+    "@marketplace/search/results/feature-results": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
