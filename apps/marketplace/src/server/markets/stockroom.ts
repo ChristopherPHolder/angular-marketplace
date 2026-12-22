@@ -108,7 +108,31 @@ export const stockroom: MarketDefinition = {
             filter: 'list',
             group: 'What is in it',
           }),
-          attribute('nutrition', 'Nutrition', 'nutrition-table', {
+          attribute('nutrition', 'Nutrition', 'table', {
+            settings: {
+              columns: [
+                {
+                  label: 'Nutrient',
+                  options: [
+                    'Energy',
+                    'Fat',
+                    'of which saturates',
+                    'Carbohydrates',
+                    'of which sugars',
+                    'Fibre',
+                    'Protein',
+                    'Salt',
+                  ],
+                  required: true,
+                },
+                { label: 'Per 100 g', required: true },
+                {
+                  label: 'Of what an adult needs in a day',
+                  type: 'number',
+                  unit: '%',
+                },
+              ],
+            },
             group: 'What is in it',
           }),
           attribute('organic', 'Organic', 'yes-or-no', {

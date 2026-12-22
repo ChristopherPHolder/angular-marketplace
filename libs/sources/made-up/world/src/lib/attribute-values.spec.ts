@@ -149,9 +149,23 @@ const SHAPES: readonly (readonly [
     ],
   ],
   [
-    'nutrition-table',
-    {},
-    expect.objectContaining({ per: '100 g', energy: number, salt: number }),
+    'table',
+    { name: 'nutrition' },
+    expect.arrayContaining([
+      expect.stringMatching(/^Energy \| \d+ kJ \/ \d+ kcal \| \d+$/),
+    ]),
+  ],
+  [
+    'table',
+    {
+      settings: {
+        columns: [
+          { label: 'Part', options: ['Sole'] },
+          { label: 'Wear', type: 'number', unit: '%' },
+        ],
+      },
+    },
+    [expect.stringMatching(/^Sole \| \d+$/)],
   ],
 ];
 

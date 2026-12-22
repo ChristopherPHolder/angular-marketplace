@@ -1,4 +1,7 @@
-import type { AttributeDefinition } from '@marketplace/core/catalog/util';
+import {
+  type AttributeDefinition,
+  columnsOf,
+} from '@marketplace/core/catalog/util';
 import type { Money } from '@marketplace/toolkit/money';
 import type { Chance } from './chance';
 import type { Motif, Per } from './goods';
@@ -275,25 +278,46 @@ const MAKERS: Readonly<Record<string, Maker>> = {
       { name: other, share: 100 - most },
     ];
   },
-  'nutrition-table': (chance) => {
-    const [fat, carbohydrates, protein] = [
-      chance.between(1, 30),
-      chance.between(5, 60),
-      chance.between(1, 25),
-    ];
-    return {
-      per: '100 g',
-      energy: 9 * fat + 4 * (carbohydrates + protein),
-      fat,
-      saturates: Math.round(fat / 3),
-      carbohydrates,
-      sugars: Math.round(carbohydrates / 4),
-      fibre: chance.between(1, 9),
-      protein,
-      salt: chance.between(1, 20) / 10,
-    };
+  table: (chance, attribute, { today }) => {
+    if (/nutrition/.test(attribute.name)) return nutrition(chance);
+    const columns = columnsOf(attribute);
+    const lines = columns[0].options?.length ?? 3;
+    return Array.from({ length: lines }, (_, line) =>
+      columns
+        .map(({ type, options }) => {
+          if (options) return options[line % options.length].value;
+          if (type === 'number') return chance.between(1, 40);
+          if (type === 'date')
+            return isoDate(today, -chance.between(30, 90) * (line + 1));
+          return type === 'yes-no' ? chance.pick(['yes', 'no']) : '';
+        })
+        .join(' | '),
+    );
   },
 };
+
+/** What is in food, as on its label: what, how much, and the share of what an adult needs in a day. */
+function nutrition(chance: Chance): string[] {
+  const [fat, carbohydrates, protein] = [
+    chance.between(1, 30),
+    chance.between(5, 60),
+    chance.between(1, 25),
+  ];
+  const energy = 9 * fat + 4 * (carbohydrates + protein);
+  const salt = chance.between(1, 20) / 10;
+  const part = (name: string, grams: number, need?: number) =>
+    `${name} | ${grams} g | ${need ? Math.round((grams / need) * 100) : ''}`;
+  return [
+    `Energy | ${Math.round(energy * 4.184)} kJ / ${energy} kcal | ${Math.round(energy / 20)}`,
+    part('Fat', fat, 70),
+    part('of which saturates', Math.round(fat / 3), 20),
+    part('Carbohydrates', carbohydrates, 260),
+    part('of which sugars', Math.round(carbohydrates / 4), 90),
+    part('Fibre', chance.between(1, 9)),
+    part('Protein', protein, 50),
+    part('Salt', salt, 6),
+  ];
+}
 
 /** Something that fits this attribute, or nothing when nobody knows how to say it. */
 export function attributeValue(
