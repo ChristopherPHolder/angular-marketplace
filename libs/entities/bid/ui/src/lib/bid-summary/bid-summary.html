@@ -1,11 +1,7 @@
 <dl>
   <div>
     <dt>{{ 'Status' | text }}</dt>
-    <dd>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
-    </dd>
+    <dd><entity-bid-label [bid]="bid()" /></dd>
   </div>
   <div>
     <dt>{{ 'For' | text }}</dt>

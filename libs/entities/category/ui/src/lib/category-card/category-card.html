@@ -8,13 +8,15 @@
   <div slot="header" class="head">
     <div class="names">
       @if (link(); as path) {
-        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+        <a dsCardLink [coreMarketLink]="path">{{
+          category() | categoryTitle
+        }}</a>
       } @else {
-        <span>{{ title() }}</span>
+        <span>{{ category() | categoryTitle }}</span>
       }
       <span class="subtitle">{{ category().path }}</span>
     </div>
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-category-label [category]="category()" />
   </div>
   <entity-category-highlight [category]="category()" />
   @let descriptionValue = category().description;

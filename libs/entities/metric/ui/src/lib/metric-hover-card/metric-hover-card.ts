@@ -1,10 +1,12 @@
 import { Component, DestroyRef, inject, input, signal } from '@angular/core';
 
+import { Icon } from '@marketplace/design-system/icon';
 import { Metric } from '@marketplace/entities/metric/model';
 import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { MetricHighlight } from '../metric-highlight/metric-highlight';
-import { MetricLabel } from '../metric-label/metric-label';
+import { MetricTitlePipe } from '../metric-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -12,7 +14,7 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-metric-hover-card',
-  imports: [MetricHighlight, MetricLabel],
+  imports: [Icon, MarketLink, MetricHighlight, MetricTitlePipe],
   templateUrl: './metric-hover-card.html',
   styleUrl: './metric-hover-card.scss',
   host: {

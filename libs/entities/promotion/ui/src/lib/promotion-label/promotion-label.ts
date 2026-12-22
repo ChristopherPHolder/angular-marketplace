@@ -1,24 +1,23 @@
 import { Component, computed, input } from '@angular/core';
-
-import { Icon } from '@marketplace/design-system/icon';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Badge } from '@marketplace/design-system/badge';
 import {
+  PROMOTION_STATUSES,
   Promotion,
-  promotionTitle,
+  promotionOption,
 } from '@marketplace/entities/promotion/model';
 
-import { MarketLink } from '@marketplace/core/navigation/ui';
-
-/** Its name in a line of text, with a small icon. */
+/** Where it stands, in a word and a color: draft, planned, active, paused, ended. */
 @Component({
   selector: 'entity-promotion-label',
-  imports: [Icon, MarketLink],
+  imports: [Badge, TextPipe],
   templateUrl: './promotion-label.html',
   styleUrl: './promotion-label.scss',
 })
 export class PromotionLabel {
   readonly promotion = input.required<Promotion>();
-  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
-  readonly link = input<string>();
 
-  protected readonly title = computed(() => promotionTitle(this.promotion()));
+  protected readonly status = computed(() =>
+    promotionOption(PROMOTION_STATUSES, this.promotion().status),
+  );
 }

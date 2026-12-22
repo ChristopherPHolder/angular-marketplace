@@ -8,3 +8,4 @@ export * from './lib/offer-row/offer-row';
 export * from './lib/offer-skeleton/offer-skeleton';
 export * from './lib/offer-summary/offer-summary';
 export * from './lib/offer-tile/offer-tile';
+export * from './lib/offer-title-pipe';

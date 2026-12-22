@@ -5,7 +5,7 @@
       autoplay
       playsinline
       [src]="address"
-      [attr.aria-label]="title()"
+      [attr.aria-label]="listing() | listingTitle"
       (ended)="isPlaying.set(false)"
     ></video>
   } @else {
@@ -14,7 +14,8 @@
       <button
         type="button"
         [attr.aria-label]="
-          'Play the video of {title}' | text: { title: title() }
+          'Play the video of {title}'
+            | text: { title: (listing() | listingTitle) }
         "
         (click)="isPlaying.set(true)"
       >
@@ -31,10 +32,10 @@
         [coreMarketLink]="path"
         [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
         (opened)="opened.emit($event)"
-        >{{ title() }}</a
+        >{{ listing() | listingTitle }}</a
       >
     } @else {
-      <span>{{ title() }}</span>
+      <span>{{ listing() | listingTitle }}</span>
     }
   </div>
   <entity-price-label class="price" [price]="price()" />

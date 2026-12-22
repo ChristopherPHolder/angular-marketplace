@@ -9,24 +9,22 @@ import { Badge } from '@marketplace/design-system/badge';
 import {
   PAYMENT_METHOD_OPTIONS,
   PAYMENT_PURPOSE_OPTIONS,
-  PAYMENT_STATUSES,
   Payment,
   paymentOption,
 } from '@marketplace/entities/payment/model';
 
+import { PaymentLabel } from '../payment-label/payment-label';
+
 /** Everything known about it, for a details page or a print. Leaves out what isn't filled in. */
 @Component({
   selector: 'entity-payment-summary',
-  imports: [Badge, DatePipe, MoneyPipe, NumberPipe, TextPipe],
+  imports: [Badge, DatePipe, MoneyPipe, NumberPipe, PaymentLabel, TextPipe],
   templateUrl: './payment-summary.html',
   styleUrl: './payment-summary.scss',
 })
 export class PaymentSummary {
   readonly payment = input.required<Payment>();
 
-  protected readonly status = computed(() =>
-    paymentOption(PAYMENT_STATUSES, this.payment().status),
-  );
   protected readonly purposeOption = computed(() =>
     paymentOption(PAYMENT_PURPOSE_OPTIONS, this.payment().purpose),
   );

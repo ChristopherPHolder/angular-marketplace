@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { BookingCard } from './booking-card/booking-card';
 import { BookingHeader } from './booking-header/booking-header';
 import { BookingHoverCard } from './booking-hover-card/booking-hover-card';
+import { BookingLabel } from './booking-label/booking-label';
 import { BookingPicker } from './booking-picker/booking-picker';
 import { BookingRow } from './booking-row/booking-row';
 import { BookingSkeleton } from './booking-skeleton/booking-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a booking', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(BookingLabel);
+
+    expect(await screen.findByText('Requested')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

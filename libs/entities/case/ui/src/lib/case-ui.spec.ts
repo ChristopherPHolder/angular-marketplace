@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { CaseCard } from './case-card/case-card';
 import { CaseHeader } from './case-header/case-header';
 import { CaseHoverCard } from './case-hover-card/case-hover-card';
+import { CaseLabel } from './case-label/case-label';
 import { CasePicker } from './case-picker/case-picker';
 import { CaseRow } from './case-row/case-row';
 import { CaseSkeleton } from './case-skeleton/case-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a case', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(CaseLabel);
+
+    expect(await screen.findByText('New')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

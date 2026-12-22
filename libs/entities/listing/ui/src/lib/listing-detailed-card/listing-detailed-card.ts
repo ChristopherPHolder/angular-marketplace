@@ -12,17 +12,10 @@ import {
   TextPipe,
 } from '@marketplace/core/localization/ui';
 import { Avatar } from '@marketplace/design-system/avatar';
-import { Badge } from '@marketplace/design-system/badge';
 import { CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
 import { Rating } from '@marketplace/design-system/rating';
-import {
-  LISTING_STATUSES,
-  Listing,
-  listingOption,
-  listingPrice,
-  listingTitle,
-} from '@marketplace/entities/listing/model';
+import { Listing, listingPrice } from '@marketplace/entities/listing/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
@@ -32,19 +25,22 @@ import {
 import { PriceLabel } from '@marketplace/entities/price/ui';
 import { CardAttributes } from '@marketplace/core/catalog/ui';
 import { MarketStore } from '@marketplace/core/configuration/util';
+import { ListingLabel } from '../listing-label/listing-label';
 import { ListingPicture } from '../listing-picture/listing-picture';
+import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** Everything somebody needs to decide without opening it. */
 @Component({
   selector: 'entity-listing-detailed-card',
   imports: [
     Avatar,
-    Badge,
     CardAttributes,
     CardLink,
     DatePipe,
     Icon,
+    ListingLabel,
     ListingPicture,
+    ListingTitlePipe,
     MarketLink,
     NumberPipe,
     Opening,
@@ -64,14 +60,10 @@ export class ListingDetailedCard {
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
   protected readonly price = computed(() => listingPrice(this.listing()));
   private readonly market = inject(MarketStore);
   /** Unknown when the market no longer sells this type. */
   protected readonly type = computed(
     () => this.market.configuration().catalog[this.listing().type],
-  );
-  protected readonly status = computed(() =>
-    listingOption(LISTING_STATUSES, this.listing().status),
   );
 }

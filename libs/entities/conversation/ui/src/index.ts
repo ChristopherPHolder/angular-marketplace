@@ -8,3 +8,4 @@ export * from './lib/conversation-row/conversation-row';
 export * from './lib/conversation-skeleton/conversation-skeleton';
 export * from './lib/conversation-summary/conversation-summary';
 export * from './lib/conversation-tile/conversation-tile';
+export * from './lib/conversation-title-pipe';

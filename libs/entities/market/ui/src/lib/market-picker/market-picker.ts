@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Market, marketTitle } from '@marketplace/entities/market/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { MarketLabel } from '../market-label/market-label';
 
 /** Chooses one of several markets by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-market-picker',
-  imports: [Combobox, MarketLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './market-picker.html',
   styleUrl: './market-picker.scss',
 })
@@ -41,8 +40,5 @@ export class MarketPicker implements FormValueControl<string> {
       label: marketTitle(market),
       hint: market.address,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.markets().find(({ id }) => id === this.value()),
   );
 }

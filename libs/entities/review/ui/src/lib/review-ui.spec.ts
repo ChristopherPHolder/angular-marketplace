@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { ReviewCard } from './review-card/review-card';
 import { ReviewHeader } from './review-header/review-header';
 import { ReviewHoverCard } from './review-hover-card/review-hover-card';
+import { ReviewLabel } from './review-label/review-label';
 import { ReviewPicker } from './review-picker/review-picker';
 import { ReviewRow } from './review-row/review-row';
 import { ReviewSkeleton } from './review-skeleton/review-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a review', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(ReviewLabel);
+
+    expect(await screen.findByText('In review')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

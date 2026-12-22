@@ -8,3 +8,4 @@ export * from './lib/promotion-row/promotion-row';
 export * from './lib/promotion-skeleton/promotion-skeleton';
 export * from './lib/promotion-summary/promotion-summary';
 export * from './lib/promotion-tile/promotion-tile';
+export * from './lib/promotion-title-pipe';

@@ -12,10 +12,11 @@ import {
   PRICE_PER_OPTIONS,
   Price,
   priceOption,
-  priceTitle,
 } from '@marketplace/entities/price/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
+
+import { PriceTitlePipe } from '../price-title-pipe';
 
 /** One line in a list. Facts leave from the right when there is less room. */
 @Component({
@@ -28,6 +29,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
     MarketLink,
     MoneyPipe,
     NumberPipe,
+    PriceTitlePipe,
     TextPipe,
   ],
   templateUrl: './price-row.html',
@@ -38,7 +40,6 @@ export class PriceRow {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly title = computed(() => priceTitle(this.price()));
   protected readonly perOption = computed(() =>
     priceOption(PRICE_PER_OPTIONS, this.price().per),
   );

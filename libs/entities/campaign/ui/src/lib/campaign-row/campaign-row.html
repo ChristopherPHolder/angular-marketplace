@@ -1,9 +1,9 @@
 <ds-image class="mark" ratio="1" alt="" [src]="campaign().picture?.src" />
 <div class="names">
   @if (link(); as path) {
-    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+    <a dsCardLink [coreMarketLink]="path">{{ campaign() | campaignTitle }}</a>
   } @else {
-    <span>{{ title() }}</span>
+    <span>{{ campaign() | campaignTitle }}</span>
   }
   <span class="subtitle">{{ campaign().advertiserName }}</span>
 </div>
@@ -31,6 +31,6 @@
 </dl>
 <div class="end">
   <strong>{{ campaign().budget | money }}</strong>
-  <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+  <entity-campaign-label [campaign]="campaign()" />
 </div>
 <ng-content select="[slot=actions]" />

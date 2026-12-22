@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { UserCard } from './user-card/user-card';
 import { UserHeader } from './user-header/user-header';
 import { UserHoverCard } from './user-hover-card/user-hover-card';
+import { UserLabel } from './user-label/user-label';
 import { UserPicker } from './user-picker/user-picker';
 import { UserRow } from './user-row/user-row';
 import { UserSkeleton } from './user-skeleton/user-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a person', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(UserLabel);
+
+    expect(await screen.findByText('Active')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

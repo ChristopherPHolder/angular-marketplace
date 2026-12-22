@@ -1,13 +1,7 @@
-import {
-  Component,
-  booleanAttribute,
-  computed,
-  input,
-  output,
-} from '@angular/core';
+import { Component, booleanAttribute, input, output } from '@angular/core';
 import { MoneyPipe } from '@marketplace/core/localization/ui';
 import { CardLink } from '@marketplace/design-system/card';
-import { Listing, listingTitle } from '@marketplace/entities/listing/model';
+import { Listing } from '@marketplace/entities/listing/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
@@ -15,10 +9,12 @@ import {
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
 
+import { ListingTitlePipe } from '../listing-title-pipe';
+
 /** Its price on a map, pointing at where it is. The name is there for people who hear the map. */
 @Component({
   selector: 'entity-listing-map-pin',
-  imports: [CardLink, MarketLink, MoneyPipe, Opening],
+  imports: [CardLink, ListingTitlePipe, MarketLink, MoneyPipe, Opening],
   templateUrl: './listing-map-pin.html',
   styleUrl: './listing-map-pin.scss',
   host: { '[class.selected]': 'selected()' },
@@ -32,7 +28,6 @@ export class ListingMapPin {
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
   /** The one whose details show right now. */
   readonly selected = input(false, { transform: booleanAttribute });
 }

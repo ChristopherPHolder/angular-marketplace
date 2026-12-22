@@ -3,9 +3,9 @@
     <span class="mark icon"><ds-icon name="chart" [size]="24" /></span>
     <div class="names">
       @if (link(); as path) {
-        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+        <a dsCardLink [coreMarketLink]="path">{{ metric() | metricTitle }}</a>
       } @else {
-        <span>{{ title() }}</span>
+        <span>{{ metric() | metricTitle }}</span>
       }
       <span class="subtitle">{{ metric().explanation }}</span>
     </div>

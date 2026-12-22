@@ -10,11 +10,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
 import { Image } from '@marketplace/design-system/image';
-import {
-  Listing,
-  listingPrice,
-  listingTitle,
-} from '@marketplace/entities/listing/model';
+import { Listing, listingPrice } from '@marketplace/entities/listing/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
@@ -25,6 +21,8 @@ import { PriceLabel } from '@marketplace/entities/price/ui';
 import { CardAttributes } from '@marketplace/core/catalog/ui';
 import { MarketStore } from '@marketplace/core/configuration/util';
 
+import { ListingTitlePipe } from '../listing-title-pipe';
+
 /** Something to download: it is there at once, and there is nothing to send. */
 @Component({
   selector: 'entity-listing-digital-card',
@@ -33,6 +31,7 @@ import { MarketStore } from '@marketplace/core/configuration/util';
     CardLink,
     Icon,
     Image,
+    ListingTitlePipe,
     MarketLink,
     Opening,
     PriceLabel,
@@ -50,7 +49,6 @@ export class ListingDigitalCard {
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
   protected readonly price = computed(() => listingPrice(this.listing()));
   private readonly market = inject(MarketStore);
   /** Unknown when the market no longer sells this type. */

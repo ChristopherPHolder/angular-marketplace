@@ -8,3 +8,4 @@ export * from './lib/payout-row/payout-row';
 export * from './lib/payout-skeleton/payout-skeleton';
 export * from './lib/payout-summary/payout-summary';
 export * from './lib/payout-tile/payout-tile';
+export * from './lib/payout-title-pipe';

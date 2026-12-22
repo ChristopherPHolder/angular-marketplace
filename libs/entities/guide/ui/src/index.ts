@@ -8,3 +8,4 @@ export * from './lib/guide-row/guide-row';
 export * from './lib/guide-skeleton/guide-skeleton';
 export * from './lib/guide-summary/guide-summary';
 export * from './lib/guide-tile/guide-tile';
+export * from './lib/guide-title-pipe';

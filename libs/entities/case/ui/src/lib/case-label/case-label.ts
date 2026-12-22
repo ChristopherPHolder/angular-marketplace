@@ -1,21 +1,23 @@
 import { Component, computed, input } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Badge } from '@marketplace/design-system/badge';
+import {
+  CASE_STATUSES,
+  Case,
+  caseOption,
+} from '@marketplace/entities/case/model';
 
-import { Icon } from '@marketplace/design-system/icon';
-import { Case, caseTitle } from '@marketplace/entities/case/model';
-
-import { MarketLink } from '@marketplace/core/navigation/ui';
-
-/** Its name in a line of text, with a small icon. */
+/** Where it stands, in a word and a color: new, in progress, waiting for an answer, solved, closed. */
 @Component({
   selector: 'entity-case-label',
-  imports: [Icon, MarketLink],
+  imports: [Badge, TextPipe],
   templateUrl: './case-label.html',
   styleUrl: './case-label.scss',
 })
 export class CaseLabel {
   readonly case = input.required<Case>();
-  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
-  readonly link = input<string>();
 
-  protected readonly title = computed(() => caseTitle(this.case()));
+  protected readonly status = computed(() =>
+    caseOption(CASE_STATUSES, this.case().status),
+  );
 }

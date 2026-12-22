@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Offer, offerTitle } from '@marketplace/entities/offer/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { OfferLabel } from '../offer-label/offer-label';
 
 /** Chooses one of several offers by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-offer-picker',
-  imports: [Combobox, OfferLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './offer-picker.html',
   styleUrl: './offer-picker.scss',
 })
@@ -41,8 +40,5 @@ export class OfferPicker implements FormValueControl<string> {
       label: offerTitle(offer),
       hint: offer.buyerName,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.offers().find(({ id }) => id === this.value()),
   );
 }

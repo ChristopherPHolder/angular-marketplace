@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { QuestionCard } from './question-card/question-card';
 import { QuestionHeader } from './question-header/question-header';
 import { QuestionHoverCard } from './question-hover-card/question-hover-card';
+import { QuestionLabel } from './question-label/question-label';
 import { QuestionPicker } from './question-picker/question-picker';
 import { QuestionRow } from './question-row/question-row';
 import { QuestionSkeleton } from './question-skeleton/question-skeleton';
@@ -50,6 +51,12 @@ describe('the views of a question', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(QuestionLabel);
+
+    expect(await screen.findByText('Waiting for an answer')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

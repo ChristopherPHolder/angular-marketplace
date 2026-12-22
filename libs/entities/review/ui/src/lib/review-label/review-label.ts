@@ -1,21 +1,23 @@
 import { Component, computed, input } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Badge } from '@marketplace/design-system/badge';
+import {
+  REVIEW_STATUSES,
+  Review,
+  reviewOption,
+} from '@marketplace/entities/review/model';
 
-import { Icon } from '@marketplace/design-system/icon';
-import { Review, reviewTitle } from '@marketplace/entities/review/model';
-
-import { MarketLink } from '@marketplace/core/navigation/ui';
-
-/** Its name in a line of text, with a small icon. */
+/** Where it stands, in a word and a color: in review, published, hidden, rejected. */
 @Component({
   selector: 'entity-review-label',
-  imports: [Icon, MarketLink],
+  imports: [Badge, TextPipe],
   templateUrl: './review-label.html',
   styleUrl: './review-label.scss',
 })
 export class ReviewLabel {
   readonly review = input.required<Review>();
-  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
-  readonly link = input<string>();
 
-  protected readonly title = computed(() => reviewTitle(this.review()));
+  protected readonly status = computed(() =>
+    reviewOption(REVIEW_STATUSES, this.review().status),
+  );
 }

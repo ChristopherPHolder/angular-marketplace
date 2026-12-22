@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { OrderCard } from './order-card/order-card';
 import { OrderHeader } from './order-header/order-header';
 import { OrderHoverCard } from './order-hover-card/order-hover-card';
+import { OrderLabel } from './order-label/order-label';
 import { OrderPicker } from './order-picker/order-picker';
 import { OrderRow } from './order-row/order-row';
 import { OrderSkeleton } from './order-skeleton/order-skeleton';
@@ -48,6 +49,12 @@ describe('the views of an order', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(OrderLabel);
+
+    expect(await screen.findByText('Ordered')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

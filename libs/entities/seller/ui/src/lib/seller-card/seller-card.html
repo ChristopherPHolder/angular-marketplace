@@ -2,20 +2,20 @@
   <div slot="header" class="head">
     <ds-avatar
       class="mark"
-      [name]="title()"
+      [name]="seller() | sellerTitle"
       [image]="seller().logo?.src ?? ''"
       size="medium"
       shape="square"
     />
     <div class="names">
       @if (link(); as path) {
-        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+        <a dsCardLink [coreMarketLink]="path">{{ seller() | sellerTitle }}</a>
       } @else {
-        <span>{{ title() }}</span>
+        <span>{{ seller() | sellerTitle }}</span>
       }
       <span class="subtitle">{{ seller().city }}</span>
     </div>
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-seller-label [seller]="seller()" />
   </div>
   <entity-seller-highlight [seller]="seller()" />
   @let aboutValue = seller().about;

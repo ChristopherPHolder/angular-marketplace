@@ -1,22 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  ORDER_STATUSES,
-  Order,
-  orderOption,
-} from '@marketplace/entities/order/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { Order } from '@marketplace/entities/order/model';
 import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { OrderHighlight } from '../order-highlight/order-highlight';
 import { OrderLabel } from '../order-label/order-label';
+import { OrderTitlePipe } from '../order-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -24,7 +15,7 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-order-hover-card',
-  imports: [Badge, OrderHighlight, OrderLabel, TextPipe],
+  imports: [Icon, MarketLink, OrderHighlight, OrderLabel, OrderTitlePipe],
   templateUrl: './order-hover-card.html',
   styleUrl: './order-hover-card.scss',
   host: {
@@ -40,9 +31,6 @@ export class OrderHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    orderOption(ORDER_STATUSES, this.order().status),
-  );
   protected readonly panelId = inject(UniqueIds).next(
     'entity-order-hover-card',
   );

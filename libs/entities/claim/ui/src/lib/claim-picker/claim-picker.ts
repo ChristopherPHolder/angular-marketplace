@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Claim, claimTitle } from '@marketplace/entities/claim/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { ClaimLabel } from '../claim-label/claim-label';
 
 /** Chooses one of several claims by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-claim-picker',
-  imports: [ClaimLabel, Combobox, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './claim-picker.html',
   styleUrl: './claim-picker.scss',
 })
@@ -41,8 +40,5 @@ export class ClaimPicker implements FormValueControl<string> {
       label: claimTitle(claim),
       hint: claim.orderName,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.claims().find(({ id }) => id === this.value()),
   );
 }

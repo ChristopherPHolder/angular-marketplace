@@ -8,3 +8,4 @@ export * from './lib/shipment-row/shipment-row';
 export * from './lib/shipment-skeleton/shipment-skeleton';
 export * from './lib/shipment-summary/shipment-summary';
 export * from './lib/shipment-tile/shipment-tile';
+export * from './lib/shipment-title-pipe';

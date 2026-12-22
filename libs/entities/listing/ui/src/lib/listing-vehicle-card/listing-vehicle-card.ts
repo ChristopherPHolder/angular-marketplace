@@ -9,11 +9,7 @@ import {
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
-import {
-  Listing,
-  listingPrice,
-  listingTitle,
-} from '@marketplace/entities/listing/model';
+import { Listing, listingPrice } from '@marketplace/entities/listing/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
@@ -25,6 +21,7 @@ import { Field } from '@marketplace/core/catalog/ui';
 import { cardAttributes } from '@marketplace/core/catalog/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { ListingPicture } from '../listing-picture/listing-picture';
+import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** The facts people compare, as a small table under a wide picture. */
 @Component({
@@ -34,6 +31,7 @@ import { ListingPicture } from '../listing-picture/listing-picture';
     Field,
     Icon,
     ListingPicture,
+    ListingTitlePipe,
     MarketLink,
     Opening,
     PriceLabel,
@@ -51,7 +49,6 @@ export class ListingVehicleCard {
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
   protected readonly price = computed(() => listingPrice(this.listing()));
   private readonly market = inject(MarketStore);
   /** Unknown when the market no longer sells this type. */

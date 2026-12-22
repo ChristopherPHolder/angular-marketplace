@@ -8,3 +8,4 @@ export * from './lib/category-row/category-row';
 export * from './lib/category-skeleton/category-skeleton';
 export * from './lib/category-summary/category-summary';
 export * from './lib/category-tile/category-tile';
+export * from './lib/category-title-pipe';

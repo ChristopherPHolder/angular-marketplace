@@ -1,10 +1,12 @@
 import { Component, DestroyRef, inject, input, signal } from '@angular/core';
 
+import { Icon } from '@marketplace/design-system/icon';
 import { Address } from '@marketplace/entities/address/model';
 import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { AddressHighlight } from '../address-highlight/address-highlight';
-import { AddressLabel } from '../address-label/address-label';
+import { AddressTitlePipe } from '../address-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -12,7 +14,7 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-address-hover-card',
-  imports: [AddressHighlight, AddressLabel],
+  imports: [AddressHighlight, AddressTitlePipe, Icon, MarketLink],
   templateUrl: './address-hover-card.html',
   styleUrl: './address-hover-card.scss',
   host: {

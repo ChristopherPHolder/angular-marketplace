@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Review, reviewTitle } from '@marketplace/entities/review/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { ReviewLabel } from '../review-label/review-label';
 
 /** Chooses one of several reviews by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-review-picker',
-  imports: [Combobox, ReviewLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './review-picker.html',
   styleUrl: './review-picker.scss',
 })
@@ -41,8 +40,5 @@ export class ReviewPicker implements FormValueControl<string> {
       label: reviewTitle(review),
       hint: review.authorName,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.reviews().find(({ id }) => id === this.value()),
   );
 }

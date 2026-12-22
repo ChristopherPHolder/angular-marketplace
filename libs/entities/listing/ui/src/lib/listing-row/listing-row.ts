@@ -1,25 +1,13 @@
-import {
-  Component,
-  booleanAttribute,
-  computed,
-  input,
-  output,
-} from '@angular/core';
+import { Component, booleanAttribute, input, output } from '@angular/core';
 import {
   DatePipe,
   MoneyPipe,
   NumberPipe,
   TextPipe,
 } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
 import { CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
-import {
-  LISTING_STATUSES,
-  Listing,
-  listingOption,
-  listingTitle,
-} from '@marketplace/entities/listing/model';
+import { Listing } from '@marketplace/entities/listing/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
@@ -27,14 +15,18 @@ import {
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
 
+import { ListingLabel } from '../listing-label/listing-label';
+import { ListingTitlePipe } from '../listing-title-pipe';
+
 /** One line in a list. Facts leave from the right when there is less room. */
 @Component({
   selector: 'entity-listing-row',
   imports: [
-    Badge,
     CardLink,
     DatePipe,
     Image,
+    ListingLabel,
+    ListingTitlePipe,
     MarketLink,
     MoneyPipe,
     NumberPipe,
@@ -52,9 +44,4 @@ export class ListingRow {
   readonly openHere = input(false, { transform: booleanAttribute });
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
-
-  protected readonly title = computed(() => listingTitle(this.listing()));
-  protected readonly status = computed(() =>
-    listingOption(LISTING_STATUSES, this.listing().status),
-  );
 }

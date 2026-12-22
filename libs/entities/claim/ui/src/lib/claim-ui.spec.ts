@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { ClaimCard } from './claim-card/claim-card';
 import { ClaimHeader } from './claim-header/claim-header';
 import { ClaimHoverCard } from './claim-hover-card/claim-hover-card';
+import { ClaimLabel } from './claim-label/claim-label';
 import { ClaimPicker } from './claim-picker/claim-picker';
 import { ClaimRow } from './claim-row/claim-row';
 import { ClaimSkeleton } from './claim-skeleton/claim-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a claim', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(ClaimLabel);
+
+    expect(await screen.findByText('Open')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

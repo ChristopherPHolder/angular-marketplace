@@ -8,15 +8,24 @@ import {
   METRIC_PERIOD_OPTIONS,
   Metric,
   metricOption,
-  metricTitle,
 } from '@marketplace/entities/metric/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
+import { MetricTitlePipe } from '../metric-title-pipe';
+
 /** One line in a list. Facts leave from the right when there is less room. */
 @Component({
   selector: 'entity-metric-row',
-  imports: [Badge, CardLink, Icon, MarketLink, NumberPipe, TextPipe],
+  imports: [
+    Badge,
+    CardLink,
+    Icon,
+    MarketLink,
+    MetricTitlePipe,
+    NumberPipe,
+    TextPipe,
+  ],
   templateUrl: './metric-row.html',
   styleUrl: './metric-row.scss',
 })
@@ -25,7 +34,6 @@ export class MetricRow {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly title = computed(() => metricTitle(this.metric()));
   protected readonly groupOption = computed(() =>
     metricOption(METRIC_GROUP_OPTIONS, this.metric().group),
   );

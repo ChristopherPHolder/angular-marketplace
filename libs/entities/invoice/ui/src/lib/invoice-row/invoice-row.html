@@ -1,9 +1,9 @@
 <span class="mark icon"><ds-icon name="receipt" [size]="24" /></span>
 <div class="names">
   @if (link(); as path) {
-    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+    <a dsCardLink [coreMarketLink]="path">{{ invoice() | invoiceTitle }}</a>
   } @else {
-    <span>{{ title() }}</span>
+    <span>{{ invoice() | invoiceTitle }}</span>
   }
   <span class="subtitle">{{ invoice().recipient }}</span>
 </div>
@@ -27,6 +27,6 @@
 </dl>
 <div class="end">
   <strong>{{ invoice().total | money }}</strong>
-  <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+  <entity-invoice-label [invoice]="invoice()" />
 </div>
 <ng-content select="[slot=actions]" />

@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { MarketCard } from './market-card/market-card';
 import { MarketHeader } from './market-header/market-header';
 import { MarketHoverCard } from './market-hover-card/market-hover-card';
+import { MarketLabel } from './market-label/market-label';
 import { MarketPicker } from './market-picker/market-picker';
 import { MarketRow } from './market-row/market-row';
 import { MarketSkeleton } from './market-skeleton/market-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a market', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(MarketLabel);
+
+    expect(await screen.findByText('Not open yet')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Payment, paymentTitle } from '@marketplace/entities/payment/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { PaymentLabel } from '../payment-label/payment-label';
 
 /** Chooses one of several payments by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-payment-picker',
-  imports: [Combobox, PaymentLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './payment-picker.html',
   styleUrl: './payment-picker.scss',
 })
@@ -41,8 +40,5 @@ export class PaymentPicker implements FormValueControl<string> {
       label: paymentTitle(payment),
       hint: payment.methodText,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.payments().find(({ id }) => id === this.value()),
   );
 }

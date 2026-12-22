@@ -12,10 +12,11 @@ import { Rating } from '@marketplace/design-system/rating';
 import {
   LISTING_PER_OPTIONS,
   LISTING_SALE_MODE_OPTIONS,
-  LISTING_STATUSES,
   Listing,
   listingOption,
 } from '@marketplace/entities/listing/model';
+
+import { ListingLabel } from '../listing-label/listing-label';
 
 /** Everything known about it, for a details page or a print. Leaves out what isn't filled in. */
 @Component({
@@ -25,6 +26,7 @@ import {
     DatePipe,
     Icon,
     Image,
+    ListingLabel,
     MoneyPipe,
     NumberPipe,
     Rating,
@@ -36,9 +38,6 @@ import {
 export class ListingSummary {
   readonly listing = input.required<Listing>();
 
-  protected readonly status = computed(() =>
-    listingOption(LISTING_STATUSES, this.listing().status),
-  );
   protected readonly perOption = computed(() =>
     listingOption(LISTING_PER_OPTIONS, this.listing().per),
   );

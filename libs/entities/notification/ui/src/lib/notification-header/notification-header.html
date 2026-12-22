@@ -2,10 +2,8 @@
   <span class="mark icon"><ds-icon name="bell" [size]="24" /></span>
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
+      <h1>{{ notification() | notificationTitle }}</h1>
+      <entity-notification-label [notification]="notification()" />
     </div>
     <p>{{ notification().text }}</p>
     <entity-notification-highlight [notification]="notification()" />

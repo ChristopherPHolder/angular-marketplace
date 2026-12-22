@@ -8,3 +8,4 @@ export * from './lib/price-row/price-row';
 export * from './lib/price-skeleton/price-skeleton';
 export * from './lib/price-summary/price-summary';
 export * from './lib/price-tile/price-tile';
+export * from './lib/price-title-pipe';

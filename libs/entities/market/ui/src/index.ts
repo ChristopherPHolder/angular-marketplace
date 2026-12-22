@@ -8,3 +8,4 @@ export * from './lib/market-row/market-row';
 export * from './lib/market-skeleton/market-skeleton';
 export * from './lib/market-summary/market-summary';
 export * from './lib/market-tile/market-tile';
+export * from './lib/market-title-pipe';

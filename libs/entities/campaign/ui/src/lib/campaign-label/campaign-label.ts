@@ -1,21 +1,23 @@
 import { Component, computed, input } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Badge } from '@marketplace/design-system/badge';
+import {
+  CAMPAIGN_STATUSES,
+  Campaign,
+  campaignOption,
+} from '@marketplace/entities/campaign/model';
 
-import { Icon } from '@marketplace/design-system/icon';
-import { Campaign, campaignTitle } from '@marketplace/entities/campaign/model';
-
-import { MarketLink } from '@marketplace/core/navigation/ui';
-
-/** Its name in a line of text, with a small icon. */
+/** Where it stands, in a word and a color: draft, in review, running, paused, rejected, ended. */
 @Component({
   selector: 'entity-campaign-label',
-  imports: [Icon, MarketLink],
+  imports: [Badge, TextPipe],
   templateUrl: './campaign-label.html',
   styleUrl: './campaign-label.scss',
 })
 export class CampaignLabel {
   readonly campaign = input.required<Campaign>();
-  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
-  readonly link = input<string>();
 
-  protected readonly title = computed(() => campaignTitle(this.campaign()));
+  protected readonly status = computed(() =>
+    campaignOption(CAMPAIGN_STATUSES, this.campaign().status),
+  );
 }

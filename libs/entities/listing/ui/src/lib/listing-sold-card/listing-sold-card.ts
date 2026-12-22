@@ -1,14 +1,8 @@
-import {
-  Component,
-  booleanAttribute,
-  computed,
-  input,
-  output,
-} from '@angular/core';
+import { Component, booleanAttribute, input, output } from '@angular/core';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
-import { Listing, listingTitle } from '@marketplace/entities/listing/model';
+import { Listing } from '@marketplace/entities/listing/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
@@ -16,10 +10,20 @@ import {
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
 
+import { ListingTitlePipe } from '../listing-title-pipe';
+
 /** Gone, but still useful: what it went for tells others what theirs is worth. */
 @Component({
   selector: 'entity-listing-sold-card',
-  imports: [CardLink, Image, MarketLink, MoneyPipe, Opening, TextPipe],
+  imports: [
+    CardLink,
+    Image,
+    ListingTitlePipe,
+    MarketLink,
+    MoneyPipe,
+    Opening,
+    TextPipe,
+  ],
   templateUrl: './listing-sold-card.html',
   styleUrl: './listing-sold-card.scss',
 })
@@ -31,6 +35,4 @@ export class ListingSoldCard {
   readonly openHere = input(false, { transform: booleanAttribute });
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
-
-  protected readonly title = computed(() => listingTitle(this.listing()));
 }

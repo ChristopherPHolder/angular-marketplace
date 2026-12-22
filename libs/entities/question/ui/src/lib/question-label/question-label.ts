@@ -1,21 +1,23 @@
 import { Component, computed, input } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Badge } from '@marketplace/design-system/badge';
+import {
+  QUESTION_STATUSES,
+  Question,
+  questionOption,
+} from '@marketplace/entities/question/model';
 
-import { Icon } from '@marketplace/design-system/icon';
-import { Question, questionTitle } from '@marketplace/entities/question/model';
-
-import { MarketLink } from '@marketplace/core/navigation/ui';
-
-/** Its name in a line of text, with a small icon. */
+/** Where it stands, in a word and a color: waiting for an answer, answered, hidden. */
 @Component({
   selector: 'entity-question-label',
-  imports: [Icon, MarketLink],
+  imports: [Badge, TextPipe],
   templateUrl: './question-label.html',
   styleUrl: './question-label.scss',
 })
 export class QuestionLabel {
   readonly question = input.required<Question>();
-  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
-  readonly link = input<string>();
 
-  protected readonly title = computed(() => questionTitle(this.question()));
+  protected readonly status = computed(() =>
+    questionOption(QUESTION_STATUSES, this.question().status),
+  );
 }

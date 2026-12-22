@@ -8,3 +8,4 @@ export * from './lib/review-row/review-row';
 export * from './lib/review-skeleton/review-skeleton';
 export * from './lib/review-summary/review-summary';
 export * from './lib/review-tile/review-tile';
+export * from './lib/review-title-pipe';

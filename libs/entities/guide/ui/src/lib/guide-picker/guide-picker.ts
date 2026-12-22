@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Guide, guideTitle } from '@marketplace/entities/guide/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { GuideLabel } from '../guide-label/guide-label';
 
 /** Chooses one of several guides by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-guide-picker',
-  imports: [Combobox, GuideLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './guide-picker.html',
   styleUrl: './guide-picker.scss',
 })
@@ -41,8 +40,5 @@ export class GuidePicker implements FormValueControl<string> {
       label: guideTitle(guide),
       hint: guide.topic,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.guides().find(({ id }) => id === this.value()),
   );
 }

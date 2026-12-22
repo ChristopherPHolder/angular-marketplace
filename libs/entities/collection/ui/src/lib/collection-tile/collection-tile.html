@@ -5,9 +5,11 @@
 />
 <div class="caption">
   @if (link(); as path) {
-    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+    <a dsCardLink [coreMarketLink]="path">{{
+      collection() | collectionTitle
+    }}</a>
   } @else {
-    <span>{{ title() }}</span>
+    <span>{{ collection() | collectionTitle }}</span>
   }
   <span class="main">{{ collection().followers | number }}</span>
 </div>

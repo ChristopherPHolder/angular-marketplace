@@ -8,3 +8,4 @@ export * from './lib/collection-row/collection-row';
 export * from './lib/collection-skeleton/collection-skeleton';
 export * from './lib/collection-summary/collection-summary';
 export * from './lib/collection-tile/collection-tile';
+export * from './lib/collection-title-pipe';

@@ -1,22 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  COLLECTION_STATUSES,
-  Collection,
-  collectionOption,
-} from '@marketplace/entities/collection/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { Collection } from '@marketplace/entities/collection/model';
 import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { CollectionHighlight } from '../collection-highlight/collection-highlight';
 import { CollectionLabel } from '../collection-label/collection-label';
+import { CollectionTitlePipe } from '../collection-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -24,7 +15,13 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-collection-hover-card',
-  imports: [Badge, CollectionHighlight, CollectionLabel, TextPipe],
+  imports: [
+    CollectionHighlight,
+    CollectionLabel,
+    CollectionTitlePipe,
+    Icon,
+    MarketLink,
+  ],
   templateUrl: './collection-hover-card.html',
   styleUrl: './collection-hover-card.scss',
   host: {
@@ -40,9 +37,6 @@ export class CollectionHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    collectionOption(COLLECTION_STATUSES, this.collection().status),
-  );
   protected readonly panelId = inject(UniqueIds).next(
     'entity-collection-hover-card',
   );

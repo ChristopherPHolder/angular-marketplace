@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Question, questionTitle } from '@marketplace/entities/question/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { QuestionLabel } from '../question-label/question-label';
 
 /** Chooses one of several questions by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-question-picker',
-  imports: [Combobox, QuestionLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './question-picker.html',
   styleUrl: './question-picker.scss',
 })
@@ -41,8 +40,5 @@ export class QuestionPicker implements FormValueControl<string> {
       label: questionTitle(question),
       hint: question.askedByName,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.questions().find(({ id }) => id === this.value()),
   );
 }

@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { BidCard } from './bid-card/bid-card';
 import { BidHeader } from './bid-header/bid-header';
 import { BidHoverCard } from './bid-hover-card/bid-hover-card';
+import { BidLabel } from './bid-label/bid-label';
 import { BidPicker } from './bid-picker/bid-picker';
 import { BidRow } from './bid-row/bid-row';
 import { BidSkeleton } from './bid-skeleton/bid-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a bid', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(BidLabel);
+
+    expect(await screen.findByText('Highest bid')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

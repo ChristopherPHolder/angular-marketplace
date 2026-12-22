@@ -8,10 +8,8 @@
   />
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
+      <h1>{{ campaign() | campaignTitle }}</h1>
+      <entity-campaign-label [campaign]="campaign()" />
     </div>
 
     <entity-campaign-highlight [campaign]="campaign()" />

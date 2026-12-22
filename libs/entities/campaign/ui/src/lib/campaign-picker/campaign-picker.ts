@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Campaign, campaignTitle } from '@marketplace/entities/campaign/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { CampaignLabel } from '../campaign-label/campaign-label';
 
 /** Chooses one of several campaigns by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-campaign-picker',
-  imports: [CampaignLabel, Combobox, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './campaign-picker.html',
   styleUrl: './campaign-picker.scss',
 })
@@ -41,8 +40,5 @@ export class CampaignPicker implements FormValueControl<string> {
       label: campaignTitle(campaign),
       hint: campaign.advertiserName,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.campaigns().find(({ id }) => id === this.value()),
   );
 }

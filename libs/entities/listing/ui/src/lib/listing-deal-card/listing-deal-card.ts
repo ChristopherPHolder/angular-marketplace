@@ -9,11 +9,7 @@ import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Countdown } from '@marketplace/design-system/countdown';
 import { Meter } from '@marketplace/design-system/meter';
-import {
-  Listing,
-  listingPrice,
-  listingTitle,
-} from '@marketplace/entities/listing/model';
+import { Listing, listingPrice } from '@marketplace/entities/listing/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
@@ -23,6 +19,7 @@ import {
 import { PriceLabel } from '@marketplace/entities/price/ui';
 import { discountOf } from '@marketplace/entities/price/model';
 import { ListingPicture } from '../listing-picture/listing-picture';
+import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** How much less it costs, how long and how many are left. */
 @Component({
@@ -31,6 +28,7 @@ import { ListingPicture } from '../listing-picture/listing-picture';
     CardLink,
     Countdown,
     ListingPicture,
+    ListingTitlePipe,
     MarketLink,
     Meter,
     NumberPipe,
@@ -50,7 +48,6 @@ export class ListingDealCard {
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
   protected readonly price = computed(() => listingPrice(this.listing()));
   protected readonly discount = computed(() => discountOf(this.price()));
 }

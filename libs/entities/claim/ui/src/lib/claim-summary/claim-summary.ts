@@ -8,25 +8,23 @@ import { Badge } from '@marketplace/design-system/badge';
 import { Image } from '@marketplace/design-system/image';
 import {
   CLAIM_REASON_OPTIONS,
-  CLAIM_STATUSES,
   CLAIM_WISH_OPTIONS,
   Claim,
   claimOption,
 } from '@marketplace/entities/claim/model';
 
+import { ClaimLabel } from '../claim-label/claim-label';
+
 /** Everything known about it, for a details page or a print. Leaves out what isn't filled in. */
 @Component({
   selector: 'entity-claim-summary',
-  imports: [Badge, DatePipe, Image, MoneyPipe, TextPipe],
+  imports: [Badge, ClaimLabel, DatePipe, Image, MoneyPipe, TextPipe],
   templateUrl: './claim-summary.html',
   styleUrl: './claim-summary.scss',
 })
 export class ClaimSummary {
   readonly claim = input.required<Claim>();
 
-  protected readonly status = computed(() =>
-    claimOption(CLAIM_STATUSES, this.claim().status),
-  );
   protected readonly reasonOption = computed(() =>
     claimOption(CLAIM_REASON_OPTIONS, this.claim().reason),
   );

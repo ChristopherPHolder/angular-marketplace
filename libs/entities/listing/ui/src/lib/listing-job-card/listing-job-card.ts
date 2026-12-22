@@ -18,7 +18,6 @@ import {
   LISTING_PER_OPTIONS,
   Listing,
   listingOption,
-  listingTitle,
 } from '@marketplace/entities/listing/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -29,6 +28,8 @@ import {
 import { CardAttributes } from '@marketplace/core/catalog/ui';
 import { MarketStore } from '@marketplace/core/configuration/util';
 
+import { ListingTitlePipe } from '../listing-title-pipe';
+
 /** No picture: the employer, the place and the pay say more. */
 @Component({
   selector: 'entity-listing-job-card',
@@ -38,6 +39,7 @@ import { MarketStore } from '@marketplace/core/configuration/util';
     CardLink,
     DatePipe,
     Icon,
+    ListingTitlePipe,
     MarketLink,
     MoneyPipe,
     Opening,
@@ -55,7 +57,6 @@ export class ListingJobCard {
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
   private readonly market = inject(MarketStore);
   /** Unknown when the market no longer sells this type. */
   protected readonly type = computed(

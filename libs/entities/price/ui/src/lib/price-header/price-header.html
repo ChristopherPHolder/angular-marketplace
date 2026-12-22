@@ -2,7 +2,7 @@
   <span class="mark icon"><ds-icon name="tag" [size]="24" /></span>
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
+      <h1>{{ price() | priceTitle }}</h1>
     </div>
 
     <entity-price-highlight [price]="price()" />

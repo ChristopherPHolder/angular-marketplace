@@ -1,12 +1,1 @@
-<ds-avatar
-  class="mark"
-  [name]="title()"
-  [image]="client().logo?.src ?? ''"
-  size="small"
-  shape="square"
-/>
-@if (link(); as path) {
-  <a [coreMarketLink]="path">{{ title() }}</a>
-} @else {
-  <span>{{ title() }}</span>
-}
+<ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>

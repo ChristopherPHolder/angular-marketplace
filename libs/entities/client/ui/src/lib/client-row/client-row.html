@@ -1,15 +1,15 @@
 <ds-avatar
   class="mark"
-  [name]="title()"
+  [name]="client() | clientTitle"
   [image]="client().logo?.src ?? ''"
   size="medium"
   shape="square"
 />
 <div class="names">
   @if (link(); as path) {
-    <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+    <a dsCardLink [coreMarketLink]="path">{{ client() | clientTitle }}</a>
   } @else {
-    <span>{{ title() }}</span>
+    <span>{{ client() | clientTitle }}</span>
   }
   <span class="subtitle">{{ client().contactName }}</span>
 </div>
@@ -37,6 +37,6 @@
 </dl>
 <div class="end">
   <strong>{{ client().monthlyFee | money }}</strong>
-  <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+  <entity-client-label [client]="client()" />
 </div>
 <ng-content select="[slot=actions]" />

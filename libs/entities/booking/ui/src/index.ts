@@ -8,3 +8,4 @@ export * from './lib/booking-row/booking-row';
 export * from './lib/booking-skeleton/booking-skeleton';
 export * from './lib/booking-summary/booking-summary';
 export * from './lib/booking-tile/booking-tile';
+export * from './lib/booking-title-pipe';

@@ -29,5 +29,6 @@ export * from './lib/listing-summary/listing-summary';
 export * from './lib/listing-swipeable-card/listing-swipeable-card';
 export * from './lib/listing-ticket-card/listing-ticket-card';
 export * from './lib/listing-tile/listing-tile';
+export * from './lib/listing-title-pipe';
 export * from './lib/listing-vehicle-card/listing-vehicle-card';
 export * from './lib/listing-video-card/listing-video-card';

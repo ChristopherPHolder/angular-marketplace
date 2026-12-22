@@ -2,10 +2,8 @@
   <span class="mark icon"><ds-icon name="calendar" [size]="24" /></span>
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
+      <h1>{{ booking() | bookingTitle }}</h1>
+      <entity-booking-label [booking]="booking()" />
     </div>
     @let noteValue = booking().note;
     @if (noteValue !== undefined) {

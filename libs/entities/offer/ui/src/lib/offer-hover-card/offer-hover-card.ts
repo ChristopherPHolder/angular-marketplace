@@ -1,22 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  OFFER_STATUSES,
-  Offer,
-  offerOption,
-} from '@marketplace/entities/offer/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { Offer } from '@marketplace/entities/offer/model';
 import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { OfferHighlight } from '../offer-highlight/offer-highlight';
 import { OfferLabel } from '../offer-label/offer-label';
+import { OfferTitlePipe } from '../offer-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -24,7 +15,7 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-offer-hover-card',
-  imports: [Badge, OfferHighlight, OfferLabel, TextPipe],
+  imports: [Icon, MarketLink, OfferHighlight, OfferLabel, OfferTitlePipe],
   templateUrl: './offer-hover-card.html',
   styleUrl: './offer-hover-card.scss',
   host: {
@@ -40,9 +31,6 @@ export class OfferHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    offerOption(OFFER_STATUSES, this.offer().status),
-  );
   protected readonly panelId = inject(UniqueIds).next(
     'entity-offer-hover-card',
   );

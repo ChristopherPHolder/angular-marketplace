@@ -3,13 +3,15 @@
     <span class="mark icon"><ds-icon name="link" [size]="24" /></span>
     <div class="names">
       @if (link(); as path) {
-        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+        <a dsCardLink [coreMarketLink]="path">{{
+          sourceConnection() | sourceConnectionTitle
+        }}</a>
       } @else {
-        <span>{{ title() }}</span>
+        <span>{{ sourceConnection() | sourceConnectionTitle }}</span>
       }
       <span class="subtitle">{{ sourceConnection().source }}</span>
     </div>
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-source-connection-label [sourceConnection]="sourceConnection()" />
   </div>
   <entity-source-connection-highlight [sourceConnection]="sourceConnection()" />
 

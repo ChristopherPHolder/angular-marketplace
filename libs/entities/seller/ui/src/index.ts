@@ -8,3 +8,4 @@ export * from './lib/seller-row/seller-row';
 export * from './lib/seller-skeleton/seller-skeleton';
 export * from './lib/seller-summary/seller-summary';
 export * from './lib/seller-tile/seller-tile';
+export * from './lib/seller-title-pipe';

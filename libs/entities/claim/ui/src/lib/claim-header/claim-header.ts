@@ -8,28 +8,33 @@ import { Badge } from '@marketplace/design-system/badge';
 import { Icon } from '@marketplace/design-system/icon';
 import {
   CLAIM_REASON_OPTIONS,
-  CLAIM_STATUSES,
   Claim,
   claimOption,
-  claimTitle,
 } from '@marketplace/entities/claim/model';
 
 import { ClaimHighlight } from '../claim-highlight/claim-highlight';
+import { ClaimLabel } from '../claim-label/claim-label';
+import { ClaimTitlePipe } from '../claim-title-pipe';
 
 /** The top of a page about one claim. The slot `actions` is for buttons. */
 @Component({
   selector: 'entity-claim-header',
-  imports: [Badge, ClaimHighlight, DatePipe, Icon, MoneyPipe, TextPipe],
+  imports: [
+    Badge,
+    ClaimHighlight,
+    ClaimLabel,
+    ClaimTitlePipe,
+    DatePipe,
+    Icon,
+    MoneyPipe,
+    TextPipe,
+  ],
   templateUrl: './claim-header.html',
   styleUrl: './claim-header.scss',
 })
 export class ClaimHeader {
   readonly claim = input.required<Claim>();
 
-  protected readonly title = computed(() => claimTitle(this.claim()));
-  protected readonly status = computed(() =>
-    claimOption(CLAIM_STATUSES, this.claim().status),
-  );
   protected readonly reasonOption = computed(() =>
     claimOption(CLAIM_REASON_OPTIONS, this.claim().reason),
   );

@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { InvoiceCard } from './invoice-card/invoice-card';
 import { InvoiceHeader } from './invoice-header/invoice-header';
 import { InvoiceHoverCard } from './invoice-hover-card/invoice-hover-card';
+import { InvoiceLabel } from './invoice-label/invoice-label';
 import { InvoicePicker } from './invoice-picker/invoice-picker';
 import { InvoiceRow } from './invoice-row/invoice-row';
 import { InvoiceSkeleton } from './invoice-skeleton/invoice-skeleton';
@@ -48,6 +49,12 @@ describe('the views of an invoice', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(InvoiceLabel);
+
+    expect(await screen.findByText('Draft')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

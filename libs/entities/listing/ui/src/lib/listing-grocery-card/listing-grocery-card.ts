@@ -18,7 +18,6 @@ import {
   Listing,
   listingOption,
   listingPrice,
-  listingTitle,
 } from '@marketplace/entities/listing/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -28,6 +27,8 @@ import {
 } from '@marketplace/interactions/opening-a-listing';
 import { discountOf } from '@marketplace/entities/price/model';
 
+import { ListingTitlePipe } from '../listing-title-pipe';
+
 /** Small, with the whole thing in the picture and what a kilogram costs. */
 @Component({
   selector: 'entity-listing-grocery-card',
@@ -35,6 +36,7 @@ import { discountOf } from '@marketplace/entities/price/model';
     Badge,
     CardLink,
     Image,
+    ListingTitlePipe,
     MarketLink,
     MoneyPipe,
     NumberPipe,
@@ -53,7 +55,6 @@ export class ListingGroceryCard {
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
   protected readonly per = computed(() =>
     listingOption(LISTING_PER_OPTIONS, this.listing().per),
   );

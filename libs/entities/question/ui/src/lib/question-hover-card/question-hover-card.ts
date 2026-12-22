@@ -1,22 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  QUESTION_STATUSES,
-  Question,
-  questionOption,
-} from '@marketplace/entities/question/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { Question } from '@marketplace/entities/question/model';
 import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { QuestionHighlight } from '../question-highlight/question-highlight';
 import { QuestionLabel } from '../question-label/question-label';
+import { QuestionTitlePipe } from '../question-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -24,7 +15,13 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-question-hover-card',
-  imports: [Badge, QuestionHighlight, QuestionLabel, TextPipe],
+  imports: [
+    Icon,
+    MarketLink,
+    QuestionHighlight,
+    QuestionLabel,
+    QuestionTitlePipe,
+  ],
   templateUrl: './question-hover-card.html',
   styleUrl: './question-hover-card.scss',
   host: {
@@ -40,9 +37,6 @@ export class QuestionHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    questionOption(QUESTION_STATUSES, this.question().status),
-  );
   protected readonly panelId = inject(UniqueIds).next(
     'entity-question-hover-card',
   );

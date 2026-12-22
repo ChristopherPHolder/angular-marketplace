@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Shipment, shipmentTitle } from '@marketplace/entities/shipment/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { ShipmentLabel } from '../shipment-label/shipment-label';
 
 /** Chooses one of several deliveries by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-shipment-picker',
-  imports: [Combobox, ShipmentLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './shipment-picker.html',
   styleUrl: './shipment-picker.scss',
 })
@@ -41,8 +40,5 @@ export class ShipmentPicker implements FormValueControl<string> {
       label: shipmentTitle(shipment),
       hint: shipment.carrier,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.shipments().find(({ id }) => id === this.value()),
   );
 }

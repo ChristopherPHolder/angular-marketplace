@@ -1,22 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  SHIPMENT_STATUSES,
-  Shipment,
-  shipmentOption,
-} from '@marketplace/entities/shipment/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { Shipment } from '@marketplace/entities/shipment/model';
 import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { ShipmentHighlight } from '../shipment-highlight/shipment-highlight';
 import { ShipmentLabel } from '../shipment-label/shipment-label';
+import { ShipmentTitlePipe } from '../shipment-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -24,7 +15,13 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-shipment-hover-card',
-  imports: [Badge, ShipmentHighlight, ShipmentLabel, TextPipe],
+  imports: [
+    Icon,
+    MarketLink,
+    ShipmentHighlight,
+    ShipmentLabel,
+    ShipmentTitlePipe,
+  ],
   templateUrl: './shipment-hover-card.html',
   styleUrl: './shipment-hover-card.scss',
   host: {
@@ -40,9 +37,6 @@ export class ShipmentHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    shipmentOption(SHIPMENT_STATUSES, this.shipment().status),
-  );
   protected readonly panelId = inject(UniqueIds).next(
     'entity-shipment-hover-card',
   );

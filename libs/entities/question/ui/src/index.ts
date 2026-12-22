@@ -8,3 +8,4 @@ export * from './lib/question-row/question-row';
 export * from './lib/question-skeleton/question-skeleton';
 export * from './lib/question-summary/question-summary';
 export * from './lib/question-tile/question-tile';
+export * from './lib/question-title-pipe';

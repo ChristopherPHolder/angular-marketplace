@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { QuoteCard } from './quote-card/quote-card';
 import { QuoteHeader } from './quote-header/quote-header';
 import { QuoteHoverCard } from './quote-hover-card/quote-hover-card';
+import { QuoteLabel } from './quote-label/quote-label';
 import { QuotePicker } from './quote-picker/quote-picker';
 import { QuoteRow } from './quote-row/quote-row';
 import { QuoteSkeleton } from './quote-skeleton/quote-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a quote', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(QuoteLabel);
+
+    expect(await screen.findByText('Requested')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

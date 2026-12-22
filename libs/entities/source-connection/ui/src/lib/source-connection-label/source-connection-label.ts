@@ -1,26 +1,26 @@
 import { Component, computed, input } from '@angular/core';
-
-import { Icon } from '@marketplace/design-system/icon';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Badge } from '@marketplace/design-system/badge';
 import {
+  SOURCE_CONNECTION_STATUSES,
   SourceConnection,
-  sourceConnectionTitle,
+  sourceConnectionOption,
 } from '@marketplace/entities/source-connection/model';
 
-import { MarketLink } from '@marketplace/core/navigation/ui';
-
-/** Its name in a line of text, with a small icon. */
+/** Where it stands, in a word and a color: being set up, connected, has problems, switched off. */
 @Component({
   selector: 'entity-source-connection-label',
-  imports: [Icon, MarketLink],
+  imports: [Badge, TextPipe],
   templateUrl: './source-connection-label.html',
   styleUrl: './source-connection-label.scss',
 })
 export class SourceConnectionLabel {
   readonly sourceConnection = input.required<SourceConnection>();
-  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
-  readonly link = input<string>();
 
-  protected readonly title = computed(() =>
-    sourceConnectionTitle(this.sourceConnection()),
+  protected readonly status = computed(() =>
+    sourceConnectionOption(
+      SOURCE_CONNECTION_STATUSES,
+      this.sourceConnection().status,
+    ),
   );
 }

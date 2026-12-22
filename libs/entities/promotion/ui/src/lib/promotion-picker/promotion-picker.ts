@@ -14,13 +14,12 @@ import {
 } from '@marketplace/entities/promotion/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { PromotionLabel } from '../promotion-label/promotion-label';
 
 /** Chooses one of several promotions by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-promotion-picker',
-  imports: [Combobox, PromotionLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './promotion-picker.html',
   styleUrl: './promotion-picker.scss',
 })
@@ -44,8 +43,5 @@ export class PromotionPicker implements FormValueControl<string> {
       label: promotionTitle(promotion),
       hint: promotion.code,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.promotions().find(({ id }) => id === this.value()),
   );
 }

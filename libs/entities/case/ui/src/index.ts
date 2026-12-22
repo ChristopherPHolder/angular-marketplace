@@ -8,3 +8,4 @@ export * from './lib/case-row/case-row';
 export * from './lib/case-skeleton/case-skeleton';
 export * from './lib/case-summary/case-summary';
 export * from './lib/case-tile/case-tile';
+export * from './lib/case-title-pipe';

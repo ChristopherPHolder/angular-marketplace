@@ -1,8 +1,8 @@
 <span class="mark icon"><ds-icon name="map-pin" [size]="24" /></span>
 @if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  <a dsCardLink [coreMarketLink]="path">{{ address() | addressTitle }}</a>
 } @else {
-  <span>{{ title() }}</span>
+  <span>{{ address() | addressTitle }}</span>
 }
 <span class="main"
   ><ds-badge size="small" [tone]="useOption().tone">{{

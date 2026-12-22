@@ -1,22 +1,13 @@
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
-import {
-  CAMPAIGN_STATUSES,
-  Campaign,
-  campaignOption,
-} from '@marketplace/entities/campaign/model';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+
+import { Icon } from '@marketplace/design-system/icon';
+import { Campaign } from '@marketplace/entities/campaign/model';
 import { UniqueIds } from '@marketplace/toolkit/ids';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 
 import { CampaignHighlight } from '../campaign-highlight/campaign-highlight';
 import { CampaignLabel } from '../campaign-label/campaign-label';
+import { CampaignTitlePipe } from '../campaign-title-pipe';
 
 /** Moving the mouse across a page shouldn't open ten of them. In milliseconds. */
 const DELAY = 250;
@@ -24,7 +15,13 @@ const DELAY = 250;
 /** Its name, and more about it next to it when somebody points at it or reaches it with the keyboard. Escape puts it away. */
 @Component({
   selector: 'entity-campaign-hover-card',
-  imports: [Badge, CampaignHighlight, CampaignLabel, TextPipe],
+  imports: [
+    CampaignHighlight,
+    CampaignLabel,
+    CampaignTitlePipe,
+    Icon,
+    MarketLink,
+  ],
   templateUrl: './campaign-hover-card.html',
   styleUrl: './campaign-hover-card.scss',
   host: {
@@ -40,9 +37,6 @@ export class CampaignHoverCard {
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
 
-  protected readonly status = computed(() =>
-    campaignOption(CAMPAIGN_STATUSES, this.campaign().status),
-  );
   protected readonly panelId = inject(UniqueIds).next(
     'entity-campaign-hover-card',
   );

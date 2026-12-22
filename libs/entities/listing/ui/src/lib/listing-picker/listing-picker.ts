@@ -11,13 +11,12 @@ import { Combobox } from '@marketplace/design-system/combobox';
 import { Listing, listingTitle } from '@marketplace/entities/listing/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { ListingLabel } from '../listing-label/listing-label';
 
 /** Chooses one of several listings by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-listing-picker',
-  imports: [Combobox, ListingLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './listing-picker.html',
   styleUrl: './listing-picker.scss',
 })
@@ -41,8 +40,5 @@ export class ListingPicker implements FormValueControl<string> {
       label: listingTitle(listing),
       hint: listing.sellerName,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.listings().find(({ id }) => id === this.value()),
   );
 }

@@ -13,11 +13,7 @@ import {
 import { Avatar } from '@marketplace/design-system/avatar';
 import { CardLink } from '@marketplace/design-system/card';
 import { Rating } from '@marketplace/design-system/rating';
-import {
-  Listing,
-  listingPrice,
-  listingTitle,
-} from '@marketplace/entities/listing/model';
+import { Listing, listingPrice } from '@marketplace/entities/listing/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
@@ -26,6 +22,7 @@ import {
 } from '@marketplace/interactions/opening-a-listing';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 import { ListingPicture } from '../listing-picture/listing-picture';
+import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** Who sells it comes before what it is, for markets people come to for the sellers. */
 @Component({
@@ -35,6 +32,7 @@ import { ListingPicture } from '../listing-picture/listing-picture';
     CardLink,
     DatePipe,
     ListingPicture,
+    ListingTitlePipe,
     MarketLink,
     NumberPipe,
     Opening,
@@ -54,6 +52,5 @@ export class ListingSellerFirstCard {
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
   protected readonly price = computed(() => listingPrice(this.listing()));
 }

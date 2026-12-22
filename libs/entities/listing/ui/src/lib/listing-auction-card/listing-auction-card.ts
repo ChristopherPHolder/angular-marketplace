@@ -1,14 +1,8 @@
-import {
-  Component,
-  booleanAttribute,
-  computed,
-  input,
-  output,
-} from '@angular/core';
+import { Component, booleanAttribute, input, output } from '@angular/core';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Countdown } from '@marketplace/design-system/countdown';
-import { Listing, listingTitle } from '@marketplace/entities/listing/model';
+import { Listing } from '@marketplace/entities/listing/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
@@ -17,6 +11,7 @@ import {
 } from '@marketplace/interactions/opening-a-listing';
 
 import { ListingPicture } from '../listing-picture/listing-picture';
+import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** What the highest bid is, how many there are and how long it still takes. */
 @Component({
@@ -25,6 +20,7 @@ import { ListingPicture } from '../listing-picture/listing-picture';
     CardLink,
     Countdown,
     ListingPicture,
+    ListingTitlePipe,
     MarketLink,
     MoneyPipe,
     Opening,
@@ -41,6 +37,4 @@ export class ListingAuctionCard {
   readonly openHere = input(false, { transform: booleanAttribute });
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
-
-  protected readonly title = computed(() => listingTitle(this.listing()));
 }

@@ -3,13 +3,13 @@
     <span class="mark icon"><ds-icon name="gavel" [size]="24" /></span>
     <div class="names">
       @if (link(); as path) {
-        <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+        <a dsCardLink [coreMarketLink]="path">{{ bid() | bidTitle }}</a>
       } @else {
-        <span>{{ title() }}</span>
+        <span>{{ bid() | bidTitle }}</span>
       }
       <span class="subtitle">{{ bid().bidderName }}</span>
     </div>
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-bid-label [bid]="bid()" />
   </div>
   <entity-bid-highlight [bid]="bid()" />
 

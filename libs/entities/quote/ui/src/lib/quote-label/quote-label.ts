@@ -1,21 +1,23 @@
 import { Component, computed, input } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Badge } from '@marketplace/design-system/badge';
+import {
+  QUOTE_STATUSES,
+  Quote,
+  quoteOption,
+} from '@marketplace/entities/quote/model';
 
-import { Icon } from '@marketplace/design-system/icon';
-import { Quote, quoteTitle } from '@marketplace/entities/quote/model';
-
-import { MarketLink } from '@marketplace/core/navigation/ui';
-
-/** Its name in a line of text, with a small icon. */
+/** Where it stands, in a word and a color: requested, offered, accepted, declined, expired. */
 @Component({
   selector: 'entity-quote-label',
-  imports: [Icon, MarketLink],
+  imports: [Badge, TextPipe],
   templateUrl: './quote-label.html',
   styleUrl: './quote-label.scss',
 })
 export class QuoteLabel {
   readonly quote = input.required<Quote>();
-  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
-  readonly link = input<string>();
 
-  protected readonly title = computed(() => quoteTitle(this.quote()));
+  protected readonly status = computed(() =>
+    quoteOption(QUOTE_STATUSES, this.quote().status),
+  );
 }

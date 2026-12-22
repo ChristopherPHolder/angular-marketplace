@@ -8,3 +8,4 @@ export * from './lib/order-row/order-row';
 export * from './lib/order-skeleton/order-skeleton';
 export * from './lib/order-summary/order-summary';
 export * from './lib/order-tile/order-tile';
+export * from './lib/order-title-pipe';

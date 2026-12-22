@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { NotificationCard } from './notification-card/notification-card';
 import { NotificationHeader } from './notification-header/notification-header';
 import { NotificationHoverCard } from './notification-hover-card/notification-hover-card';
+import { NotificationLabel } from './notification-label/notification-label';
 import { NotificationPicker } from './notification-picker/notification-picker';
 import { NotificationRow } from './notification-row/notification-row';
 import { NotificationSkeleton } from './notification-skeleton/notification-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a notification', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(NotificationLabel);
+
+    expect(await screen.findByText('New')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

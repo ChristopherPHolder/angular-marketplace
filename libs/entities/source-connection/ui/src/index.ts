@@ -8,3 +8,4 @@ export * from './lib/source-connection-row/source-connection-row';
 export * from './lib/source-connection-skeleton/source-connection-skeleton';
 export * from './lib/source-connection-summary/source-connection-summary';
 export * from './lib/source-connection-tile/source-connection-tile';
+export * from './lib/source-connection-title-pipe';

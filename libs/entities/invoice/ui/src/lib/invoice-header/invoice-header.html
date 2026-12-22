@@ -2,10 +2,8 @@
   <span class="mark icon"><ds-icon name="receipt" [size]="24" /></span>
   <div class="main">
     <div class="names">
-      <h1>{{ title() }}</h1>
-      <ds-badge dot [tone]="status().tone">{{
-        status().label | text
-      }}</ds-badge>
+      <h1>{{ invoice() | invoiceTitle }}</h1>
+      <entity-invoice-label [invoice]="invoice()" />
     </div>
 
     <entity-invoice-highlight [invoice]="invoice()" />

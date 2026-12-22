@@ -9,11 +9,7 @@ import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Badge } from '@marketplace/design-system/badge';
 import { CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
-import {
-  Listing,
-  listingPrice,
-  listingTitle,
-} from '@marketplace/entities/listing/model';
+import { Listing, listingPrice } from '@marketplace/entities/listing/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
@@ -21,6 +17,8 @@ import {
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
 import { PriceLabel } from '@marketplace/entities/price/ui';
+
+import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** Looks like what people will hold in their hands: the day on the stub, the rest beside it. */
 @Component({
@@ -30,6 +28,7 @@ import { PriceLabel } from '@marketplace/entities/price/ui';
     CardLink,
     DatePipe,
     Icon,
+    ListingTitlePipe,
     MarketLink,
     Opening,
     PriceLabel,
@@ -47,6 +46,5 @@ export class ListingTicketCard {
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
   protected readonly price = computed(() => listingPrice(this.listing()));
 }

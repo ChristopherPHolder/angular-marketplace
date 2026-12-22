@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { ClientCard } from './client-card/client-card';
 import { ClientHeader } from './client-header/client-header';
 import { ClientHoverCard } from './client-hover-card/client-hover-card';
+import { ClientLabel } from './client-label/client-label';
 import { ClientPicker } from './client-picker/client-picker';
 import { ClientRow } from './client-row/client-row';
 import { ClientSkeleton } from './client-skeleton/client-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a client', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(ClientLabel);
+
+    expect(await screen.findByText('Trial')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

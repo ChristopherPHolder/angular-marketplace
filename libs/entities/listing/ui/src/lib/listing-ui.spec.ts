@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { ListingCard } from './listing-card/listing-card';
 import { ListingHeader } from './listing-header/listing-header';
 import { ListingHoverCard } from './listing-hover-card/listing-hover-card';
+import { ListingLabel } from './listing-label/listing-label';
 import { ListingPicker } from './listing-picker/listing-picker';
 import { ListingRow } from './listing-row/listing-row';
 import { ListingSkeleton } from './listing-skeleton/listing-skeleton';
@@ -69,6 +70,12 @@ describe('the views of a listing', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(ListingLabel);
+
+    expect(await screen.findByText('Draft')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

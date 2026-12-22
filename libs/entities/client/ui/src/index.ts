@@ -8,3 +8,4 @@ export * from './lib/client-row/client-row';
 export * from './lib/client-skeleton/client-skeleton';
 export * from './lib/client-summary/client-summary';
 export * from './lib/client-tile/client-tile';
+export * from './lib/client-title-pipe';

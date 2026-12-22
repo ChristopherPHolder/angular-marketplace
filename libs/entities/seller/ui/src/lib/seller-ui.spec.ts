@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { SellerCard } from './seller-card/seller-card';
 import { SellerHeader } from './seller-header/seller-header';
 import { SellerHoverCard } from './seller-hover-card/seller-hover-card';
+import { SellerLabel } from './seller-label/seller-label';
 import { SellerPicker } from './seller-picker/seller-picker';
 import { SellerRow } from './seller-row/seller-row';
 import { SellerSkeleton } from './seller-skeleton/seller-skeleton';
@@ -50,6 +51,12 @@ describe('the views of a seller', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(SellerLabel);
+
+    expect(await screen.findByText('Waiting for approval')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

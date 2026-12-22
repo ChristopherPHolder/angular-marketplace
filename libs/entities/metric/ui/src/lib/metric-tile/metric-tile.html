@@ -1,8 +1,8 @@
 <span class="mark icon"><ds-icon name="chart" [size]="24" /></span>
 @if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  <a dsCardLink [coreMarketLink]="path">{{ metric() | metricTitle }}</a>
 } @else {
-  <span>{{ title() }}</span>
+  <span>{{ metric() | metricTitle }}</span>
 }
 @let targetValue = metric().target;
 @if (targetValue !== undefined) {

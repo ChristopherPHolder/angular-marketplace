@@ -1,7 +1,7 @@
 <span class="mark icon"><ds-icon name="receipt" [size]="24" /></span>
 @if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  <a dsCardLink [coreMarketLink]="path">{{ quote() | quoteTitle }}</a>
 } @else {
-  <span>{{ title() }}</span>
+  <span>{{ quote() | quoteTitle }}</span>
 }
 <span class="main">{{ quote().total | money }}</span>

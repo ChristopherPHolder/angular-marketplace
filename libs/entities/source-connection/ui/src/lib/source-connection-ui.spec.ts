@@ -13,6 +13,7 @@ import { userEvent } from '@testing-library/user-event';
 import { SourceConnectionCard } from './source-connection-card/source-connection-card';
 import { SourceConnectionHeader } from './source-connection-header/source-connection-header';
 import { SourceConnectionHoverCard } from './source-connection-hover-card/source-connection-hover-card';
+import { SourceConnectionLabel } from './source-connection-label/source-connection-label';
 import { SourceConnectionPicker } from './source-connection-picker/source-connection-picker';
 import { SourceConnectionRow } from './source-connection-row/source-connection-row';
 import { SourceConnectionSkeleton } from './source-connection-skeleton/source-connection-skeleton';
@@ -48,6 +49,12 @@ describe('the views of a connected source', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Comet' }),
     ).toBeTruthy();
+  });
+
+  it('says where it stands', async () => {
+    mount(SourceConnectionLabel);
+
+    expect(await screen.findByText('Being set up')).toBeTruthy();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

@@ -7,11 +7,7 @@ import {
 } from '@angular/core';
 
 import { CardLink } from '@marketplace/design-system/card';
-import {
-  Listing,
-  listingPrice,
-  listingTitle,
-} from '@marketplace/entities/listing/model';
+import { Listing, listingPrice } from '@marketplace/entities/listing/model';
 
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
@@ -20,11 +16,19 @@ import {
 } from '@marketplace/interactions/opening-a-listing';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 import { ListingPicture } from '../listing-picture/listing-picture';
+import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** Only the picture, the name and the price, without a frame. */
 @Component({
   selector: 'entity-listing-minimal-card',
-  imports: [CardLink, ListingPicture, MarketLink, Opening, PriceLabel],
+  imports: [
+    CardLink,
+    ListingPicture,
+    ListingTitlePipe,
+    MarketLink,
+    Opening,
+    PriceLabel,
+  ],
   templateUrl: './listing-minimal-card.html',
   styleUrl: './listing-minimal-card.scss',
 })
@@ -37,6 +41,5 @@ export class ListingMinimalCard {
   /** Somebody wants to see it here, the way the market chose. */
   readonly opened = output<OpenedHere>();
 
-  protected readonly title = computed(() => listingTitle(this.listing()));
   protected readonly price = computed(() => listingPrice(this.listing()));
 }

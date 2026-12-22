@@ -8,3 +8,4 @@ export * from './lib/notification-row/notification-row';
 export * from './lib/notification-skeleton/notification-skeleton';
 export * from './lib/notification-summary/notification-summary';
 export * from './lib/notification-tile/notification-tile';
+export * from './lib/notification-title-pipe';

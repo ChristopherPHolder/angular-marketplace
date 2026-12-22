@@ -1,8 +1,10 @@
 <span class="mark icon"><ds-icon name="link" [size]="24" /></span>
 @if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{ title() }}</a>
+  <a dsCardLink [coreMarketLink]="path">{{
+    sourceConnection() | sourceConnectionTitle
+  }}</a>
 } @else {
-  <span>{{ title() }}</span>
+  <span>{{ sourceConnection() | sourceConnectionTitle }}</span>
 }
 <span class="main">{{
   sourceConnection().successRate / 100

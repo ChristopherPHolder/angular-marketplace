@@ -14,13 +14,12 @@ import {
 } from '@marketplace/entities/conversation/model';
 
 import type { FormValueControl } from '@angular/forms/signals';
-import { ConversationLabel } from '../conversation-label/conversation-label';
 
 /** Chooses one of several conversations by typing. A form control: its value is the id, or empty.
  * With `remote`, load others when `searched` says what was typed. */
 @Component({
   selector: 'entity-conversation-picker',
-  imports: [Combobox, ConversationLabel, TextPipe],
+  imports: [Combobox, TextPipe],
   templateUrl: './conversation-picker.html',
   styleUrl: './conversation-picker.scss',
 })
@@ -44,8 +43,5 @@ export class ConversationPicker implements FormValueControl<string> {
       label: conversationTitle(conversation),
       hint: conversation.withName,
     })),
-  );
-  protected readonly chosen = computed(() =>
-    this.conversations().find(({ id }) => id === this.value()),
   );
 }

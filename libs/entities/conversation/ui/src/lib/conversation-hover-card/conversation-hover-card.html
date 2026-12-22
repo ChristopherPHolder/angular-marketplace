@@ -3,11 +3,18 @@
   [attr.tabindex]="link() ? null : 0"
   [attr.aria-describedby]="isOpen() ? panelId : null"
 >
-  <entity-conversation-label [conversation]="conversation()" [link]="link()" />
+  <span class="name">
+    <ds-icon name="message" [size]="16" />
+    @if (link(); as path) {
+      <a [coreMarketLink]="path">{{ conversation() | conversationTitle }}</a>
+    } @else {
+      <span>{{ conversation() | conversationTitle }}</span>
+    }
+  </span>
 </span>
 @if (isOpen()) {
   <div class="panel" role="tooltip" [id]="panelId">
-    <ds-badge dot [tone]="status().tone">{{ status().label | text }}</ds-badge>
+    <entity-conversation-label [conversation]="conversation()" />
     <entity-conversation-highlight [conversation]="conversation()" />
   </div>
 }
