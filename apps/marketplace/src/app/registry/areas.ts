@@ -4,6 +4,38 @@ import { Area } from '../areas/mount-area';
 /** Every area with pages, at the same address in every market. */
 export const areas: readonly Area[] = [
   {
+    path: 'discovery',
+    domains: [
+      'landing',
+      'categories',
+      'collections',
+      'recommendations',
+      'guides',
+      'saved',
+      'compare',
+      'deals',
+      'trends',
+      'events',
+    ],
+    load: () => import('./areas/discovery').then((m) => m.domains),
+  },
+  {
+    path: 'search',
+    domains: [
+      'results',
+      'query',
+      'filters',
+      'map-search',
+      'photo-search',
+      'chat-search',
+      'guided-search',
+      'number-search',
+      'saved-searches',
+      'wanted',
+    ],
+    load: () => import('./areas/search').then((m) => m.domains),
+  },
+  {
     path: 'listing',
     domains: [
       'details',
@@ -18,6 +50,23 @@ export const areas: readonly Area[] = [
       'location',
     ],
     load: () => import('./areas/listing').then((m) => m.domains),
+  },
+  {
+    path: 'purchase',
+    domains: [
+      'bag',
+      'offers',
+      'auctions',
+      'checkout',
+      'payments',
+      'vouchers',
+      'gift-cards',
+      'reservations',
+      'subscriptions',
+      'escrow',
+      'contracts',
+    ],
+    load: () => import('./areas/purchase').then((m) => m.domains),
   },
   {
     path: 'insights',

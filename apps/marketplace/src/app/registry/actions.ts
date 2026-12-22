@@ -3,6 +3,46 @@ import { ActionDefinition } from '@marketplace/core/actions/util';
 
 export const actions: readonly ActionDefinition[] = [
   {
+    name: 'bag.add',
+    module: 'purchase/bag',
+    load: () =>
+      import('@marketplace/purchase/bag/data-access').then((m) => m.bagAdd),
+  },
+  {
+    name: 'saved.toggle',
+    module: 'discovery/saved',
+    signedIn: true,
+    load: () =>
+      import('@marketplace/discovery/saved/data-access').then(
+        (m) => m.savedToggle,
+      ),
+  },
+  {
+    name: 'compare.add',
+    module: 'discovery/compare',
+    load: () =>
+      import('@marketplace/discovery/compare/data-access').then(
+        (m) => m.compareAdd,
+      ),
+  },
+  {
+    name: 'offer.start',
+    module: 'purchase/offers',
+    signedIn: true,
+    load: () =>
+      import('@marketplace/purchase/offers/data-access').then(
+        (m) => m.offerStart,
+      ),
+  },
+  {
+    name: 'checkout.start',
+    module: 'purchase/checkout',
+    load: () =>
+      import('@marketplace/purchase/checkout/data-access').then(
+        (m) => m.checkoutStart,
+      ),
+  },
+  {
     name: 'review.write',
     module: 'listing/reviews',
     load: () =>
