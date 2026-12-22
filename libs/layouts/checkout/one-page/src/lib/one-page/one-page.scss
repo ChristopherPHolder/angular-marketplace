@@ -1,0 +1,87 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+.group {
+  display: contents;
+}
+
+.trust {
+  padding-block-start: calc(var(--space) * 6);
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+@media (width < 48rem) {
+  .opener {
+    --ds-button-radius: 0;
+    min-block-size: 56px;
+    border-inline: 0;
+  }
+  .fill {
+    display: grid;
+    gap: calc(var(--space) * 6);
+    padding: calc(var(--space) * 4) calc(var(--space) * 4)
+      calc(
+        (var(--space) * 8) +
+          var(--frame-safe-bottom, env(safe-area-inset-bottom))
+      );
+  }
+}
+
+@media (width >= 48rem) {
+  :host {
+    display: flex;
+    flex-direction: row-reverse;
+    min-block-size: var(--frame-height, 100dvh);
+  }
+  :host([data-summary-side='start']) {
+    flex-direction: row;
+  }
+  .opener {
+    display: none;
+  }
+  .fill {
+    display: grid;
+    flex: 1.25;
+    align-content: start;
+    gap: calc(var(--space) * 8);
+    min-inline-size: 0;
+    padding: calc(var(--space) * 10)
+      clamp(calc(var(--space) * 6), 4vw, calc(var(--space) * 12));
+    padding-inline-start: max(calc(var(--space) * 6), calc(100% - 660px));
+  }
+  :host([data-summary-side='start']) .fill {
+    padding-inline: clamp(calc(var(--space) * 6), 4vw, calc(var(--space) * 12))
+      max(calc(var(--space) * 6), calc(100% - 660px));
+  }
+  aside {
+    flex: 1;
+    min-inline-size: 0;
+    border-inline: 1px solid var(--color-border);
+  }
+  :host(.tinted) aside {
+    background: color-mix(
+      in srgb,
+      var(--color-text) 4%,
+      var(--color-background)
+    );
+  }
+  .order {
+    position: sticky;
+    inset-block-start: var(--frame-top, 0px);
+    max-inline-size: 460px;
+    max-block-size: var(--frame-height, 100dvh);
+    padding: calc(var(--space) * 10)
+      clamp(calc(var(--space) * 6), 4vw, calc(var(--space) * 12));
+    overflow-y: auto;
+  }
+  :host([data-summary-side='start']) .order {
+    margin-inline-start: auto;
+  }
+}
