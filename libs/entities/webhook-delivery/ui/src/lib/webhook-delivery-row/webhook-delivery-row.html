@@ -1,0 +1,36 @@
+<span class="mark icon"><ds-icon name="send" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      webhookDelivery() | webhookDeliveryTitle
+    }}</a>
+  } @else {
+    <span>{{ webhookDelivery() | webhookDeliveryTitle }}</span>
+  }
+  <span class="subtitle">{{ webhookDelivery().webhookName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Made' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="webhookDelivery().createdAt">{{
+        webhookDelivery().createdAt | date
+      }}</time>
+    </dd>
+  </div>
+  @let nextAttemptAtValue = webhookDelivery().nextAttemptAt;
+  @if (nextAttemptAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Next attempt' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="nextAttemptAtValue">{{
+          nextAttemptAtValue | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>
+<div class="end">
+  <entity-webhook-delivery-label [webhookDelivery]="webhookDelivery()" />
+</div>
+<ng-content select="[slot=actions]" />
