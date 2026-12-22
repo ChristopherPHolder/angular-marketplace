@@ -1,0 +1,53 @@
+<div class="box" [class.wrong]="isWrong()" [class.disabled]="disabled()">
+  <span class="value">
+    <ng-content select="[slot=start]" />
+    <input
+      #field
+      type="text"
+      inputmode="decimal"
+      role="spinbutton"
+      autocomplete="off"
+      [attr.id]="inputId()"
+      [name]="name()"
+      [value]="text()"
+      [disabled]="disabled()"
+      [readOnly]="readonly()"
+      [required]="required()"
+      [attr.aria-label]="label()"
+      [attr.aria-describedby]="describedBy()"
+      [attr.aria-invalid]="isWrong() ? true : null"
+      [attr.aria-valuenow]="value()"
+      [attr.aria-valuemin]="min()"
+      [attr.aria-valuemax]="max()"
+      (input)="text.set(field.value)"
+      (blur)="leave()"
+      (keydown.arrowUp)="change(1, $event)"
+      (keydown.arrowDown)="change(-1, $event)"
+      (keydown.pageUp)="change(10, $event)"
+      (keydown.pageDown)="change(-10, $event)"
+    />
+    <ng-content select="[slot=end]" />
+  </span>
+  <!-- For fingers and mice: the keyboard has the arrow keys. -->
+  <button
+    type="button"
+    class="decrease"
+    tabindex="-1"
+    [attr.aria-label]="decreaseLabel()"
+    [disabled]="!canDecrease()"
+    (click)="change(-1)"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg>
+  </button>
+  <button
+    type="button"
+    tabindex="-1"
+    [attr.aria-label]="increaseLabel()"
+    [disabled]="!canIncrease()"
+    (click)="change(1)"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 12h12M12 6v12" />
+    </svg>
+  </button>
+</div>

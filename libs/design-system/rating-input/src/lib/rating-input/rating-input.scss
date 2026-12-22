@@ -1,0 +1,76 @@
+:host {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space) calc(var(--space) * 3);
+  color: var(--color-text-muted);
+}
+
+.stars {
+  display: flex;
+  // The room around the stars is there to hit them, not to look at.
+  margin-inline: calc(var(--space) * -1);
+  font-size: calc(var(--space) * 6);
+}
+
+:host(.large) .stars {
+  font-size: calc(var(--space) * 9);
+}
+
+label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--space);
+  border-radius: var(--radius);
+  cursor: pointer;
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--color-focus);
+  }
+}
+
+ds-rating-star {
+  transition: scale var(--motion);
+}
+
+label:hover:not(:has(:disabled)) ds-rating-star {
+  scale: 1.12;
+}
+
+// Invisible but in place, so screen readers can find it by touch.
+input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+:host(.invalid) .stars {
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--color-danger);
+}
+
+:host(.disabled) {
+  opacity: 0.55;
+
+  label {
+    cursor: default;
+  }
+}
+
+.meaning {
+  min-block-size: 1lh;
+}
+
+@media (pointer: coarse) {
+  label {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 0;
+  }
+}
