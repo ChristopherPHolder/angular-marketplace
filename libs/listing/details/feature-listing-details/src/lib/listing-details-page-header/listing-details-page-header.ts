@@ -1,26 +1,16 @@
 import { Component, input } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
 import { Listing } from '@marketplace/entities/listing/model';
 import { ListingHeader } from '@marketplace/entities/listing/ui';
 
 /** What it is, with what can be done about it beside it. */
 @Component({
   selector: 'listing-listing-details-page-header',
-  imports: [ListingHeader, TextPipe],
-  template: `<p class="back">{{ 'Listing details' | text }}</p>
-    <div class="top">
-      <entity-listing-header [listing]="listing()" />
-      <div class="actions"><ng-content /></div>
-    </div>`,
+  imports: [ListingHeader],
+  template: `<div class="top">
+    <entity-listing-header [listing]="listing()" />
+    <div class="actions"><ng-content /></div>
+  </div>`,
   styles: `
-    .back {
-      display: inline-flex;
-      align-items: center;
-      gap: calc(var(--space) * 2);
-      margin: 0 0 calc(var(--space) * 4);
-      color: var(--color-text-muted);
-      font-size: 0.875rem;
-    }
     .top,
     .actions {
       display: flex;
@@ -30,6 +20,11 @@ import { ListingHeader } from '@marketplace/entities/listing/ui';
     }
     .top {
       justify-content: space-between;
+    }
+    /* It measures itself, so it has no width of its own to give. */
+    entity-listing-header {
+      flex: 1 1 100%;
+      min-inline-size: 0;
     }
   `,
 })
