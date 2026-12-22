@@ -1752,7 +1752,7 @@
         },
         {
           "name": "notification-rules",
-          "pages": ["notification rules", "rule editor"],
+          "pages": ["notification rules"],
           "widgets": [],
           "uses": ["markets"],
           "needs": ["configuration", "layout", "localization"],
