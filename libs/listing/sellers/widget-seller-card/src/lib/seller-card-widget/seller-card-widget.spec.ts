@@ -75,7 +75,7 @@ describe(SellerCardWidget, () => {
       .toBeNull();
   });
 
-  it.each(['compact', 'detailed', 'banner', 'with-map'])(
+  it.each(['detailed', 'banner'])(
     'says what matters as “%s”',
     async (design) => {
       mountSellerCard({ design });
@@ -89,16 +89,14 @@ describe(SellerCardWidget, () => {
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
 
-    await fillInForm({
-      'Heading for the design with a map': 'Something of our own',
-    });
+    await fillInForm({ 'When there is nothing to show': 'say' });
     await userEvent.click(
       screen.getByRole('button', { name: 'Use these settings' }),
     );
 
     await expect
       .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
+      .toMatchObject({ whenEmpty: 'say' });
   });
 
   function mountSellerCard({
@@ -113,7 +111,7 @@ describe(SellerCardWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:2' }, ...placed }),
         provideSellersFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
         provideActionsFake(),
       ],
     });

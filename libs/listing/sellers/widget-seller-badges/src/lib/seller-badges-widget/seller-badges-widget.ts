@@ -6,13 +6,10 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { SellersStore } from '@marketplace/listing/sellers/data-access';
 import { SellerBadgesChips } from '../seller-badges-chips/seller-badges-chips';
 import { SellerBadgesColumns } from '../seller-badges-columns/seller-badges-columns';
-import { SellerBadgesCompact } from '../seller-badges-compact/seller-badges-compact';
-import { SellerBadgesFull } from '../seller-badges-full/seller-badges-full';
 import {
   SellerBadgesOptions,
   readSellerBadgesOptions,
 } from '../seller-badges-options';
-import { SellerBadgesSentence } from '../seller-badges-sentence/seller-badges-sentence';
 import { SellerBadgesSkeleton } from '../seller-badges-skeleton/seller-badges-skeleton';
 import { SellerBadgesTag } from '../seller-badges-tag';
 
@@ -24,9 +21,6 @@ import { SellerBadgesTag } from '../seller-badges-tag';
     ErrorMessage,
     SellerBadgesChips,
     SellerBadgesColumns,
-    SellerBadgesCompact,
-    SellerBadgesFull,
-    SellerBadgesSentence,
     SellerBadgesSkeleton,
     TextPipe,
   ],
@@ -62,7 +56,7 @@ export class SellerBadgesWidget {
   );
   protected readonly subject =
     this.widget.context['sellerId'] ?? this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'full';
+  protected readonly design = this.widget.design ?? 'chips';
   protected readonly options = readSellerBadgesOptions(this.widget.options);
   protected readonly seller = this.store.one(() => this.sellerId());
   protected readonly tags = computed((): readonly SellerBadgesTag[] => {

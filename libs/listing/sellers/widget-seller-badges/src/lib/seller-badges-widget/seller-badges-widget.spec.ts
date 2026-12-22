@@ -28,16 +28,19 @@ const seller = sellerMother.build({
 const listing = listingMother.build({ id: 'demo:2', sellerId: 'demo:1' });
 
 describe(SellerBadgesWidget, () => {
-  it('names the rest when somebody asks for it', async () => {
-    mountSellerBadges({ design: 'compact' });
+  it('names them all', async () => {
+    mountSellerBadges({ design: 'chips' });
 
-    await userEvent.click(
-      await screen.findByRole('button', { name: '1 more' }),
-    );
+    const all = await screen.findByRole('group', {
+      name: 'Good to know about this seller',
+    });
+    expect(all.querySelectorAll('ds-chip')).toHaveLength(4);
+  });
 
-    expect(await screen.findByText('More than 100 sales')).toBeInstanceOf(
-      HTMLElement,
-    );
+  it('is a list where a market wants columns', async () => {
+    mountSellerBadges({ design: 'columns' });
+
+    expect(await screen.findAllByRole('listitem')).toHaveLength(4);
   });
 
   it('disappears when there is nothing to show', async () => {
@@ -103,16 +106,13 @@ describe(SellerBadgesWidget, () => {
       .toBeNull();
   });
 
-  it.each(['full', 'compact', 'chips', 'columns', 'sentence'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountSellerBadges({ design });
+  it.each(['chips', 'columns'])('says what matters as “%s”', async (design) => {
+    mountSellerBadges({ design });
 
-      expect(
-        (await screen.findAllByText('Papers checked by us')).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByText('Papers checked by us')).length,
+    ).toBeGreaterThan(0);
+  });
 
   it('hands over what was changed in the studio', async () => {
     const optionsChange = mountSettings({});
@@ -139,7 +139,7 @@ describe(SellerBadgesWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:2' }, ...placed }),
         provideSellersFakes(seed),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
     const repository = TestBed.inject(SellerRepositoryFake);

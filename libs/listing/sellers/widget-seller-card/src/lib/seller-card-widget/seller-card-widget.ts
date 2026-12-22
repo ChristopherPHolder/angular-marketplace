@@ -2,19 +2,16 @@ import { Component, computed, inject } from '@angular/core';
 import { Actions } from '@marketplace/core/actions/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { MapPlace } from '@marketplace/core/maps/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { SellersStore } from '@marketplace/listing/sellers/data-access';
 import { SellerCardBanner } from '../seller-card-banner/seller-card-banner';
-import { SellerCardCompact } from '../seller-card-compact/seller-card-compact';
 import { SellerCardDetailed } from '../seller-card-detailed/seller-card-detailed';
 import {
   SellerCardOptions,
   readSellerCardOptions,
 } from '../seller-card-options';
 import { SellerCardSkeleton } from '../seller-card-skeleton/seller-card-skeleton';
-import { SellerCardWithMap } from '../seller-card-with-map/seller-card-with-map';
 
 /** Who sells it, what others think of them, and a way to write to them. */
 @Component({
@@ -23,13 +20,40 @@ import { SellerCardWithMap } from '../seller-card-with-map/seller-card-with-map'
     EmptyState,
     ErrorMessage,
     SellerCardBanner,
-    SellerCardCompact,
     SellerCardDetailed,
     SellerCardSkeleton,
-    SellerCardWithMap,
     TextPipe,
   ],
-  templateUrl: './seller-card-widget.html',
+  template: `@if (!subject) {
+      <ds-empty-state
+        [heading]="'Open a listing to see who sells it' | text"
+        [level]="3"
+      />
+    } @else if (seller.hasValue()) {
+      @switch (design) {
+        @case ('banner') {
+          <listing-seller-card-banner
+            [seller]="seller.value()"
+            [canWrite]="canWrite()"
+            (asked)="write()"
+          />
+        }
+        @default {
+          <listing-seller-card-detailed
+            [seller]="seller.value()"
+            [canWrite]="canWrite()"
+            (asked)="write()"
+          />
+        }
+      }
+    } @else if (seller.error() || offered.error()) {
+      <core-error-message
+        message="We couldn’t load this seller"
+        (retry)="offered.reload(); seller.reload()"
+      />
+    } @else {
+      <listing-seller-card-skeleton />
+    }`,
   styles: `
     :host {
       display: block;
@@ -54,23 +78,12 @@ export class SellerCardWidget {
   private readonly actions = inject(Actions);
   protected readonly subject =
     this.widget.context['sellerId'] ?? this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'compact';
+  protected readonly design = this.widget.design ?? 'detailed';
   protected readonly options = readSellerCardOptions(this.widget.options);
   protected readonly seller = this.store.one(() => this.sellerId());
   protected readonly canWrite = computed(() =>
     this.actions.isAvailable('message.start'),
   );
-  /** Where the listing is, which is as close as sellers want it. */
-  protected readonly place = computed((): MapPlace | undefined => {
-    const listing = this.offered.hasValue() ? this.offered.value() : undefined;
-    return (
-      listing && {
-        id: listing.id,
-        label: listing.location.city,
-        coordinates: listing.location.coordinates,
-      }
-    );
-  });
 
   protected write(): void {
     const params = {

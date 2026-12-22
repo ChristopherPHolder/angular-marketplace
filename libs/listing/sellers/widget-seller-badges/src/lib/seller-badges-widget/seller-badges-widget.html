@@ -11,40 +11,11 @@
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
-      @case ('compact') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-seller-badges-compact [options]="options" [tags]="tags()" />
-        } @placeholder {
-          <listing-seller-badges-skeleton />
-        }
-      }
-      @case ('chips') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-seller-badges-chips [options]="options" [tags]="tags()" />
-        } @placeholder {
-          <listing-seller-badges-skeleton />
-        }
-      }
       @case ('columns') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-seller-badges-columns [tags]="tags()" />
-        } @placeholder {
-          <listing-seller-badges-skeleton />
-        }
-      }
-      @case ('sentence') {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-seller-badges-sentence [tags]="tags()" />
-        } @placeholder {
-          <listing-seller-badges-skeleton />
-        }
+        <listing-seller-badges-columns [tags]="tags()" />
       }
       @default {
-        @defer (on immediate; hydrate on viewport) {
-          <listing-seller-badges-full [tags]="tags()" />
-        } @placeholder {
-          <listing-seller-badges-skeleton />
-        }
+        <listing-seller-badges-chips [options]="options" [tags]="tags()" />
       }
     }
   }

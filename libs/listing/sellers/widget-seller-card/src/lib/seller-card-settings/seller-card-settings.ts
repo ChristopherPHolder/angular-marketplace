@@ -12,7 +12,6 @@ import {
 
 const SCHEMA: FormSchema = {
   fields: [
-    { name: 'title', label: 'Heading for the design with a map', type: 'text' },
     {
       name: 'whenEmpty',
       label: 'When there is nothing to show',
