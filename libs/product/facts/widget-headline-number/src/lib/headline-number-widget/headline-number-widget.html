@@ -1,0 +1,30 @@
+<product-frame [of]="listing" [heading]="options.title" like="tile" [count]="3">
+  <ng-template>
+    <dl>
+      @for (number of numbers(); track number.field) {
+        <div>
+          <dt>{{ number.name | text }}</dt>
+          <dd class="value">
+            {{ number.amount.value | amount: number.amount.unit }}
+          </dd>
+          @if (number.compared; as compared) {
+            <dd
+              class="compared"
+              [class.good]="compared.isGood === true"
+              [class.bad]="compared.isGood === false"
+            >
+              <span class="bar" aria-hidden="true">
+                <i [style.inline-size.%]="compared.share"></i>
+                <b [style.inset-inline-start.%]="compared.usualShare"></b>
+              </span>
+              {{ compared.words }}
+              <small>{{
+                compared.usual.value | amount: compared.usual.unit
+              }}</small>
+            </dd>
+          }
+        </div>
+      }
+    </dl>
+  </ng-template>
+</product-frame>
