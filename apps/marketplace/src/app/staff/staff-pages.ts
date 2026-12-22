@@ -33,6 +33,15 @@ export const STAFF_PAGES: MarketConfiguration['pages'] = {
   'studio/layouts/choose-a-page-template': editor(
     'studio/layouts/layout-preview',
   ),
+  'studio/catalog/listing-type': {
+    template: 'workspace/form-with-preview',
+    slots: {
+      detail: beside(
+        'studio/catalog/kind-preview',
+        'studio/catalog/catalog-gaps',
+      ),
+    },
+  },
   'studio/navigation/menus': editor(WHOLE_DRAFT),
   'studio/navigation/menu-editor': editor(WHOLE_DRAFT),
   'studio/presets/presets': editor('studio/presets/preset-preview'),
