@@ -4,6 +4,7 @@ import { MarketDefinition } from './market-definition';
 import { meridianVale } from './meridian-vale';
 import { secondSitting } from './second-sitting';
 import { solestead } from './solestead';
+import { tierraYMotor } from './tierra-y-motor';
 import { wohnhafen } from './wohnhafen';
 
 /** The demo markets, in the order the start page shows them. */
@@ -14,4 +15,5 @@ export const markets: readonly MarketDefinition[] = [
   encoreRow,
   meridianVale,
   lotAndLinden,
+  tierraYMotor,
 ];
