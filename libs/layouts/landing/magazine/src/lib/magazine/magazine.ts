@@ -6,8 +6,8 @@ import { Reveal } from '@marketplace/core/motion/ui';
 import { MAGAZINE_OPTIONS } from '../magazine-options';
 
 /**
- * A cover story with the smaller ones running down its side, and everything else
- * below a double line. On a phone each part is a page of its own.
+ * A cover story and everything else below a double line, with the smaller stories
+ * running down the side of both. On a phone each part is a page of its own.
  */
 @Component({
   selector: 'layout-landing-magazine',

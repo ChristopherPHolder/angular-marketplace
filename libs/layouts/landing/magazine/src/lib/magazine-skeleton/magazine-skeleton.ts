@@ -6,7 +6,7 @@ import { PageSkeleton } from '@marketplace/core/layout/ui';
   imports: [PageSkeleton],
   template: `
     <core-page-skeleton
-      desktop="'cover stories' 60dvh 'main main' 1fr / 2fr 1fr"
+      desktop="'cover stories' 60dvh 'main stories' 1fr / 2fr 1fr"
       phone="'cover' 125vw 'stories' 1fr / 100%"
       [gap]="8"
       [looks]="{ stories: 'lines', main: 'cards' }"

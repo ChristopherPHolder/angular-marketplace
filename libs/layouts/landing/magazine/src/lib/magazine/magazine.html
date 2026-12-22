@@ -10,12 +10,12 @@
       <ng-container [ngTemplateOutlet]="extra.content" />
     </section>
   }
+  @if (slots()['main']; as main) {
+    <section class="main" coreReveal="fade">
+      <ng-container [ngTemplateOutlet]="main.content" />
+    </section>
+  }
 </div>
-@if (slots()['main']; as main) {
-  <section class="main" coreReveal="fade">
-    <ng-container [ngTemplateOutlet]="main.content" />
-  </section>
-}
 @if (slots()['footer']; as footer) {
   <footer><ng-container [ngTemplateOutlet]="footer.content" /></footer>
 }
