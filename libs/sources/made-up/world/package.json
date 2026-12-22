@@ -6,6 +6,7 @@
     "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/media/util": "0.0.1",
     "@marketplace/toolkit/geometry": "0.0.1",
+    "@marketplace/toolkit/hall-plan": "0.0.1",
     "@marketplace/toolkit/money": "0.0.1"
   },
   "sideEffects": false,

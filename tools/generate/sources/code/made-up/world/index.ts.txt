@@ -7,4 +7,5 @@ export { guideAbout } from './lib/guide-about';
 export type { MadeUpGuide } from './lib/guide-about';
 export { CITIES, personName, streetNames } from './lib/made-up-names';
 export type { City } from './lib/made-up-names';
+export * from './lib/venues';
 export * from './lib/world';

@@ -23,6 +23,7 @@ import {
   streetName,
 } from './made-up-names';
 import { titleOf } from './titles';
+import { VenueKind, VenueWorld, makeVenues } from './venues';
 import { versionsOf } from './versions';
 import { WORDS } from './words';
 
@@ -138,6 +139,8 @@ export interface World {
   readonly markets: readonly NamedThing[];
   readonly promotions: readonly NamedThing[];
   readonly conversations: readonly NamedThing[];
+  /** Halls and events. Made when somebody first asks: most markets have none. */
+  readonly venues: VenueWorld;
   /** Somebody to write or buy something. The buyer to sign in as is chosen often. */
   somebody(chance: Chance): WorldPerson;
   nameOf(kind: WorldKind, id: string): string | undefined;
@@ -152,7 +155,8 @@ export type WorldKind =
   | 'client'
   | 'market'
   | 'promotion'
-  | 'conversation';
+  | 'conversation'
+  | VenueKind;
 
 const DAY = 86_400_000;
 const FALLBACK: ListingType = { label: 'Item', attributes: [] };
@@ -254,7 +258,9 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
       name: SUBJECTS[number % SUBJECTS.length],
     })),
   };
-  const names: Readonly<Record<WorldKind, ReadonlyMap<string, string>>> = {
+  const names: Readonly<
+    Partial<Record<WorldKind, ReadonlyMap<string, string>>>
+  > = {
     user: named(people),
     address: new Map(
       world.addresses.map(({ id, street, city }) => [
@@ -271,10 +277,22 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
     promotion: named(world.promotions),
     conversation: named(world.conversations),
   };
+  let venues: VenueWorld | undefined;
+  const halls = () =>
+    (venues ??= makeVenues(people, market.market, market.currency, now));
   return {
     ...world,
     somebody,
-    nameOf: (kind, id) => names[kind].get(id.includes(':') ? id : `demo:${id}`),
+    get venues() {
+      return halls();
+    },
+    nameOf: (kind, id) => {
+      const whole = id.includes(':') ? id : `demo:${id}`;
+      const known = names[kind];
+      return known
+        ? known.get(whole)
+        : halls().nameOf(kind as VenueKind, whole);
+    },
   };
 }
 
