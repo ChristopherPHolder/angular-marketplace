@@ -12,6 +12,8 @@ import {
   settingsTest,
 } from './options.mjs';
 
+export const HEADING = '<h2>{{ options.title | text }}</h2>';
+
 /** More designs than this load one by one, when they are drawn. */
 const TOGETHER = 3;
 
@@ -142,7 +144,9 @@ export function widgetLibrary(at, make) {
     @default { ${draw(first)} }
   }`
     : tagOf(first);
-  const all = [make.above, make.wrapDesigns?.(drawn) ?? drawn, make.below]
+  // A tab or a title around the widget says it already.
+  const above = make.above?.replace(HEADING, `@if (!label) {\n  ${HEADING}\n}`);
+  const all = [above, make.wrapDesigns?.(drawn) ?? drawn, make.below]
     .filter(Boolean)
     .join('\n');
   const loaded = resources.reduceRight((inside, one) => {
@@ -193,6 +197,8 @@ export function widgetLibrary(at, make) {
       make.styles ?? ':host { display: block; container-type: inline-size; }',
     members: [
       `  private readonly widget = injectWidget<${optionsName}>();`,
+      above?.includes('!label') &&
+        `  protected readonly label = this.widget.label;`,
       make.injects,
       make.about &&
         `  protected readonly ${make.about.member} = ${make.about.value ?? `this.widget.context['${make.about.id}']`};`,
