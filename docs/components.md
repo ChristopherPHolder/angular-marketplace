@@ -6,16 +6,16 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 | Where                              | Components | How it is counted                                                                        |
 | ---------------------------------- | ---------: | ---------------------------------------------------------------------------------------- |
-| Pages                              |        896 | 236 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
-| Widget designs                     |        376 | 83 of the 280 widgets have several designs to choose from, the others have one           |
-| Widget loading states and settings |        560 | One of each per widget                                                                   |
-| Shared parts of domains            |        404 | 3 per domain                                                                             |
+| Pages                              |      1,565 | 393 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
+| Widget designs                     |        503 | 97 of the 391 widgets have several designs to choose from, the others have one           |
+| Widget loading states and settings |        782 | One of each per widget                                                                   |
+| Shared parts of domains            |        639 | 3 per domain                                                                             |
 | Fields                             |        245 | 35 types, shown in 7 places                                                              |
 | Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                    |
 | Entities                           |        110 | 3 views each, and more where a page shows them                                           |
 | Design system                      |        246 | 82 components with 2 inner parts each                                                    |
 | Core                               |        107 | 32 chart parts, 16 printed documents and others                                          |
-| **Total**                          |  **3,082** |                                                                                          |
+| **Total**                          |  **4,335** |                                                                                          |
 
 <!-- /map -->
 
@@ -102,7 +102,9 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 | buy box             | `purchase/bag`              | stacked, sticky bar                           |
 | bag summary         | `purchase/bag`              | drawer, panel                                 |
 | bid box             | `purchase/auctions`         | simple, live, sealed                          |
+| sponsored listings  | `advertising/boosts`        | in a grid, carousel                           |
 | contact seller      | `communication/messages`    | form, chat, phone number                      |
+| story strip         | `community/stories`         | circles, cards                                |
 
 ## Families of designs
 
@@ -112,7 +114,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | ---------- | --------------------------------------------- | ---------------------- | ------: |
 | collection | several things of one kind                    | rows, carousel         |      28 |
 | spotlight  | one thing worth a closer look                 | one                    |      11 |
-| progress   | something of your own, and how far it is      | one                    |      19 |
+| progress   | something of your own, and how far it is      | one                    |      18 |
 | stat       | a number, and how it moves                    | one                    |      12 |
 | chart      | numbers over time                             | one                    |      16 |
 | ranking    | who or what comes first                       | one                    |      13 |
@@ -141,7 +143,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | pictures   | pictures on a subject                         | strip, mosaic          |       4 |
 | turn       | something seen from all sides                 | one                    |       3 |
 | player     | something to hear or to watch                 | one                    |       2 |
-| map        | places, and what is there                     | one                    |      10 |
+| map        | places, and what is there                     | one                    |       9 |
 | picker     | one of several to choose                      | list, tiles            |      11 |
 | action     | one thing to do                               | one                    |      11 |
 | notice     | something to know right now                   | one                    |       9 |
@@ -150,7 +152,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 
 ## Blocks
 
-Sections that fit on any page: 9 groups, 38 blocks and 34 designs.
+Sections that fit on any page: 15 groups, 57 blocks and 42 designs.
 
 | Widget                      | From                  | Designs                       |
 | --------------------------- | --------------------- | ----------------------------- |
@@ -169,6 +171,9 @@ Sections that fit on any page: 9 groups, 38 blocks and 34 designs.
 | quote                       | `blocks/text`         | large, with portrait          |
 | questions and answers block | `blocks/text`         | accordion, two columns        |
 | steps                       | `blocks/text`         | numbered, with images         |
+| social feed                 | `blocks/feeds`        | grid, slider                  |
+| chart block                 | `blocks/numbers`      | line, bars, donut             |
+| shop header                 | `blocks/shopfronts`   | cover photo, video, logo only |
 
 ## Fields
 

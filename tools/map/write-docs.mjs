@@ -228,14 +228,18 @@ ${needs.length ? `\nWorks with ${needs.join(', ')}. These entities and their dem
 await writeSection(
   'docs/later.md',
   `
-| Area | Domains | Pages | Widgets |
+${
+  later.length
+    ? `| Area | Domains | Pages | Widgets |
 | --- | --: | --: | --: |
 ${later
   .map(
     ({ name, domains: list }) =>
       `| [\`${name}\`](#${name}) | ${list.length} | ${sum(list, (one) => one.pages.length)} | ${sum(list, (one) => one.widgets.length)} |`,
   )
-  .join('\n')}
+  .join('\n')}`
+    : 'No area or domain waits at the moment.'
+}
 
 ${later.map(describeLater).join('\n\n')}
 ${smaller.length ? `\n## Parts of domains that exist\n\n${smaller.map(({ path, laterPages = [], laterWidgets = [] }) => `- \`${path}\`: ${[...laterPages.map((one) => `the page "${one}"`), ...laterWidgets.map((one) => `the widget "${one}"`)].join(', ')}`).join('\n')}\n` : ''}

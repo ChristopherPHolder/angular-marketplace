@@ -11,13 +11,13 @@ This page is written by `npm run map` from [`tools/map/map.json`](../tools/map/m
 ```mermaid
 flowchart TB
   app["<b>App</b><br/>loads the market, knows every area"]
-  subgraph areas["14 areas"]
+  subgraph areas["19 areas"]
     direction LR
     buying["<b>Buying</b><br/>discovery<br/>search<br/>listing<br/>purchase<br/>orders"]
-    selling["<b>Selling</b><br/>selling<br/>insights"]
-    everyone["<b>For everyone</b><br/>account<br/>communication<br/>blocks<br/>product"]
+    selling["<b>Selling</b><br/>selling<br/>insights<br/>earnings<br/>advertising"]
+    everyone["<b>For everyone</b><br/>services<br/>account<br/>communication<br/>community<br/>blocks<br/>product"]
     market["<b>Running a market</b><br/>studio<br/>analytics<br/>operations"]
-    platform["<b>Running the platform</b><br/>"]
+    platform["<b>Running the platform</b><br/>platform"]
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ platform
   end
   entities["<b>Entities</b><br/>listing, order, user, seller and 27 more"]
@@ -34,42 +34,47 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 ## How big it is
 
-| Piece                                                       | Part of          | Domains |   Pages | Widgets | Libraries | Components |
-| ----------------------------------------------------------- | ---------------- | ------: | ------: | ------: | --------: | ---------: |
-| [`discovery`](#discovery)                                   | Buying           |      10 |      16 |      20 |        76 |        187 |
-| [`search`](#search)                                         | Buying           |      11 |      13 |      28 |        84 |        168 |
-| [`listing`](#listing)                                       | Buying           |      12 |      14 |      30 |        90 |        212 |
-| [`purchase`](#purchase)                                     | Buying           |      12 |      21 |      22 |        90 |        184 |
-| [`orders`](#orders)                                         | Buying           |      12 |      23 |      14 |        85 |        158 |
-| [`selling`](#selling)                                       | Selling          |      14 |      30 |      18 |       104 |        204 |
-| [`insights`](#insights)                                     | Selling          |      13 |      22 |      17 |        91 |        208 |
-| [`account`](#account)                                       | For everyone     |      11 |      30 |      15 |        89 |        153 |
-| [`communication`](#communication)                           | For everyone     |       8 |      15 |      12 |        59 |        123 |
-| [`blocks`](#blocks)                                         | For everyone     |       9 |       0 |      38 |        57 |        138 |
-| [`product`](#product)                                       | For everyone     |      13 |      16 |      50 |       115 |        267 |
-| [`studio`](#studio)                                         | Running a market |      12 |      27 |      11 |        86 |        156 |
-| [`analytics`](#analytics)                                   | Running a market |       2 |       3 |       3 |        14 |         33 |
-| [`operations`](#operations)                                 | Running a market |       3 |       6 |       2 |        20 |         45 |
-| [Entities](connections.md#entities)                         |                  |      31 |         |         |       153 |        110 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                  |      16 |         |         |        92 |            |
-| [Core](core.md)                                             |                  |      34 |         |         |       113 |        107 |
-| [Fields](components.md#fields)                              |                  |      35 |         |         |        35 |        245 |
-| [Layouts](layouts.md)                                       |                  |       8 |         |         |        60 |        120 |
-| [Interactions](layouts.md#interactions)                     |                  |         |         |         |        18 |            |
-| Design system                                               |                  |         |         |         |        82 |        246 |
-| Toolkit                                                     |                  |         |         |         |        12 |            |
-| **Total**                                                   |                  | **266** | **236** | **280** | **1,625** |  **3,082** |
+| Piece                                                       | Part of              | Domains |   Pages | Widgets | Libraries | Components |
+| ----------------------------------------------------------- | -------------------- | ------: | ------: | ------: | --------: | ---------: |
+| [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      20 |        76 |        187 |
+| [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        168 |
+| [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        212 |
+| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        90 |        184 |
+| [`orders`](#orders)                                         | Buying               |      12 |      23 |      12 |        83 |        152 |
+| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        204 |
+| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        91 |        208 |
+| [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |         81 |
+| [`advertising`](#advertising)                               | Selling              |       6 |      11 |       6 |        41 |         77 |
+| [`services`](#services)                                     | For everyone         |       8 |      18 |       9 |        59 |        114 |
+| [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |        153 |
+| [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        123 |
+| [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |         79 |
+| [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      57 |        89 |        201 |
+| [`product`](#product)                                       | For everyone         |      25 |      31 |      91 |       217 |        504 |
+| [`studio`](#studio)                                         | Running a market     |      23 |      52 |      17 |       161 |        312 |
+| [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |        209 |
+| [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |        92 |        200 |
+| [`platform`](#platform)                                     | Running the platform |       8 |      17 |       8 |        57 |        121 |
+| [Entities](connections.md#entities)                         |                      |      31 |         |         |       153 |        110 |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        92 |            |
+| [Core](core.md)                                             |                      |      34 |         |         |       113 |        107 |
+| [Fields](components.md#fields)                              |                      |      35 |         |         |        35 |        245 |
+| [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
+| [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
+| Design system                                               |                      |         |         |         |        82 |        246 |
+| Toolkit                                                     |                      |         |         |         |        12 |            |
+| **Total**                                                   |                      | **350** | **393** | **391** | **2,216** |  **4,335** |
 
-These libraries import each other 16,582 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 24,087 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       236 | A page, opened by a route                                  |
-| `widget`      |       280 | A self-contained piece that a layout can place on any page |
-| `ui`          |       382 | Presentational components                                  |
-| `data-access` |       202 | State and API calls                                        |
-| `testing`     |       194 | Fakes and sample data for the tests of other libraries     |
-| `shell`       |       126 | A domain's routes                                          |
+| `feature`     |       393 | A page, opened by a route                                  |
+| `widget`      |       391 | A self-contained piece that a layout can place on any page |
+| `ui`          |       461 | Presentational components                                  |
+| `data-access` |       286 | State and API calls                                        |
+| `testing`     |       278 | Fakes and sample data for the tests of other libraries     |
+| `shell`       |       202 | A domain's routes                                          |
 | `util`        |        77 | Types and plain functions                                  |
 | `source`      |        92 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        36 | What the app needs from a source, as an interface          |
@@ -293,10 +298,10 @@ flowchart LR
   orders_protection_pages --- orders_protection_widgets["protection badge"]:::widgets
   orders --- orders_history["<b>history</b>"]
   orders_history --- orders_history_pages["orders<br/>order<br/>buy again"]:::pages
-  orders_history_pages --- orders_history_widgets["latest order<br/>order status"]:::widgets
+  orders_history_pages --- orders_history_widgets["latest order"]:::widgets
   orders --- orders_delivery["<b>delivery</b>"]
   orders_delivery --- orders_delivery_pages["track delivery<br/>delivery preferences"]:::pages
-  orders_delivery_pages --- orders_delivery_widgets["delivery estimate<br/>tracking map"]:::widgets
+  orders_delivery_pages --- orders_delivery_widgets["delivery estimate"]:::widgets
   orders --- orders_pickup["<b>pickup</b>"]
   orders_pickup --- orders_pickup_pages["arrange a pickup"]:::pages
   orders_pickup_pages --- orders_pickup_widgets["pickup points"]:::widgets
@@ -431,6 +436,102 @@ flowchart LR
 
 Solid boxes are pages, dashed ones are widgets.
 
+## Earnings
+
+Get paid and stay in the books.
+
+```mermaid
+flowchart LR
+  earnings(["<b>earnings</b>"])
+  earnings --- earnings_balance["<b>balance</b>"]
+  earnings_balance --- earnings_balance_pages["balance<br/>transactions"]:::pages
+  earnings_balance_pages --- earnings_balance_widgets["balance card"]:::widgets
+  earnings --- earnings_payouts["<b>payouts</b>"]
+  earnings_payouts --- earnings_payouts_pages["payouts<br/>payout<br/>payout account"]:::pages
+  earnings_payouts_pages --- earnings_payouts_widgets["next payout"]:::widgets
+  earnings --- earnings_fees["<b>fees</b>"]
+  earnings_fees --- earnings_fees_pages["fees<br/>fee calculator"]:::pages
+  earnings_fees_pages --- earnings_fees_widgets["fee estimate"]:::widgets
+  earnings --- earnings_statements["<b>statements</b>"]
+  earnings_statements --- earnings_statements_pages["statements<br/>statement"]:::pages
+  earnings --- earnings_tax-reports["<b>tax-reports</b>"]
+  earnings_tax-reports --- earnings_tax-reports_pages["tax reports<br/>tax details"]:::pages
+  earnings --- earnings_seller-credit["<b>seller-credit</b>"]
+  earnings_seller-credit --- earnings_seller-credit_pages["seller credit<br/>credit application"]:::pages
+  earnings_seller-credit_pages --- earnings_seller-credit_widgets["credit offer"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
+## Advertising
+
+Pay to be seen.
+
+```mermaid
+flowchart LR
+  advertising(["<b>advertising</b>"])
+  advertising --- advertising_campaigns["<b>campaigns</b>"]
+  advertising_campaigns --- advertising_campaigns_pages["ad campaigns<br/>ad campaign<br/>create a campaign"]:::pages
+  advertising_campaigns_pages --- advertising_campaigns_widgets["campaign status"]:::widgets
+  advertising --- advertising_boosts["<b>boosts</b>"]
+  advertising_boosts --- advertising_boosts_pages["boost a listing"]:::pages
+  advertising_boosts_pages --- advertising_boosts_widgets["sponsored listings<br/>sponsored sellers"]:::widgets
+  advertising --- advertising_audiences["<b>audiences</b>"]
+  advertising_audiences --- advertising_audiences_pages["audiences<br/>audience"]:::pages
+  advertising --- advertising_creatives["<b>creatives</b>"]
+  advertising_creatives --- advertising_creatives_pages["ad creatives<br/>creative editor"]:::pages
+  advertising_creatives_pages --- advertising_creatives_widgets["ad preview"]:::widgets
+  advertising --- advertising_budgets["<b>budgets</b>"]
+  advertising_budgets --- advertising_budgets_pages["budgets"]:::pages
+  advertising_budgets_pages --- advertising_budgets_widgets["budget left"]:::widgets
+  advertising --- advertising_reports["<b>reports</b>"]
+  advertising_reports --- advertising_reports_pages["ad report<br/>report builder"]:::pages
+  advertising_reports_pages --- advertising_reports_widgets["ad performance"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
+## Services
+
+Finance, insure, inspect and move it.
+
+```mermaid
+flowchart LR
+  services(["<b>services</b>"])
+  services --- services_finance["<b>finance</b>"]
+  services_finance --- services_finance_pages["finance calculator<br/>finance application<br/>my finance"]:::pages
+  services_finance_pages --- services_finance_widgets["monthly cost<br/>prequalify"]:::widgets
+  services --- services_insurance["<b>insurance</b>"]
+  services_insurance --- services_insurance_pages["insurance quote<br/>compare cover<br/>my policies"]:::pages
+  services_insurance_pages --- services_insurance_widgets["insurance offer"]:::widgets
+  services --- services_inspections["<b>inspections</b>"]
+  services_inspections --- services_inspections_pages["book an inspection<br/>inspection report"]:::pages
+  services_inspections_pages --- services_inspections_widgets["inspection offer"]:::widgets
+  services --- services_transport["<b>transport</b>"]
+  services_transport --- services_transport_pages["transport quote<br/>book transport"]:::pages
+  services_transport_pages --- services_transport_widgets["transport estimate"]:::widgets
+  services --- services_valuation["<b>valuation</b>"]
+  services_valuation --- services_valuation_pages["value my item<br/>valuation"]:::pages
+  services_valuation_pages --- services_valuation_widgets["valuation teaser"]:::widgets
+  services --- services_paperwork["<b>paperwork</b>"]
+  services_paperwork --- services_paperwork_pages["paperwork help<br/>paperwork order"]:::pages
+  services_paperwork_pages --- services_paperwork_widgets["paperwork checklist"]:::widgets
+  services --- services_rentals["<b>rentals</b>"]
+  services_rentals --- services_rentals_pages["rentals<br/>rental booking"]:::pages
+  services_rentals_pages --- services_rentals_widgets["rental offer"]:::widgets
+  services --- services_providers["<b>providers</b>"]
+  services_providers --- services_providers_pages["provider directory<br/>provider"]:::pages
+  services_providers_pages --- services_providers_widgets["provider card"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
 ## Account
 
 Who you are and what you prefer. `access` is the sign-in page. The signed-in user is held by `core/session`, so that every area can read it.
@@ -514,9 +615,37 @@ flowchart LR
 
 Solid boxes are pages, dashed ones are widgets.
 
+## Community
+
+Meet others with the same interest.
+
+```mermaid
+flowchart LR
+  community(["<b>community</b>"])
+  community --- community_forums["<b>forums</b>"]
+  community_forums --- community_forums_pages["forums<br/>thread<br/>start a thread"]:::pages
+  community_forums_pages --- community_forums_widgets["latest threads"]:::widgets
+  community --- community_groups["<b>groups</b>"]
+  community_groups --- community_groups_pages["groups<br/>group"]:::pages
+  community_groups_pages --- community_groups_widgets["group card"]:::widgets
+  community --- community_stories["<b>stories</b>"]
+  community_stories --- community_stories_pages["stories<br/>story<br/>write a story"]:::pages
+  community_stories_pages --- community_stories_widgets["story strip"]:::widgets
+  community --- community_members["<b>members</b>"]
+  community_members --- community_members_pages["member<br/>member directory"]:::pages
+  community_members_pages --- community_members_widgets["member card"]:::widgets
+  community --- community_experts["<b>experts</b>"]
+  community_experts --- community_experts_pages["ask an expert<br/>expert"]:::pages
+  community_experts_pages --- community_experts_widgets["expert answer"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
 ## Blocks
 
-Fill any page with ready-made sections. 9 domains and 38 widgets, listed in [Components](components.md#blocks).
+Fill any page with ready-made sections. 15 domains and 57 widgets, listed in [Components](components.md#blocks).
 
 ## Product
 
@@ -546,21 +675,55 @@ flowchart LR
   product --- product_calculators["<b>calculators</b>"]
   product_calculators --- product_calculators_pages["cost calculator"]:::pages
   product_calculators_pages --- product_calculators_widgets["running costs<br/>quantity needed<br/>bulk price<br/>return on investment"]:::widgets
+  product --- product_advice["<b>advice</b>"]
+  product_advice --- product_advice_pages["find what suits me<br/>my result"]:::pages
+  product_advice_pages --- product_advice_widgets["needs quiz<br/>match score"]:::widgets
   product --- product_configurator["<b>configurator</b>"]
   product_configurator --- product_configurator_pages["build your own<br/>my builds<br/>shared build"]:::pages
   product_configurator_pages --- product_configurator_widgets["option picker<br/>finish picker<br/>part builder<br/>set builder<br/>personalisation"]:::widgets
+  product --- product_plans["<b>plans</b>"]
+  product_plans --- product_plans_pages["compare plans"]:::pages
+  product_plans_pages --- product_plans_widgets["plan comparison<br/>licence picker<br/>hire or buy"]:::widgets
   product --- product_bookings["<b>bookings</b>"]
   product_bookings --- product_bookings_pages["book<br/>my bookings<br/>booking"]:::pages
   product_bookings_pages --- product_bookings_widgets["time slots<br/>stay calendar<br/>timetable<br/>group size"]:::widgets
+  product --- product_requests["<b>requests</b>"]
+  product_requests --- product_requests_pages["ask for a quote<br/>compare quotes<br/>my requests<br/>request"]:::pages
+  product_requests_pages --- product_requests_widgets["quote request<br/>sample request<br/>document request<br/>made to order<br/>trade-in"]:::widgets
   product --- product_drawings["<b>drawings</b>"]
   product_drawings --- product_drawings_pages["drawing viewer"]:::pages
   product_drawings_pages --- product_drawings_widgets["marked drawing<br/>dimensions<br/>floor plan"]:::widgets
   product --- product_seating["<b>seating</b>"]
   product_seating --- product_seating_pages["choose your places"]:::pages
   product_seating_pages --- product_seating_widgets["seat map<br/>view from the seat<br/>price zones"]:::widgets
+  product --- product_previews["<b>previews</b>"]
+  product_previews --- product_previews_pages["try it in your room"]:::pages
+  product_previews_pages --- product_previews_widgets["in your room<br/>true to scale<br/>try it on<br/>before and after"]:::widgets
+  product --- product_samples["<b>samples</b>"]
+  product_samples --- product_samples_pages["sample viewer"]:::pages
+  product_samples_pages --- product_samples_widgets["sample pages<br/>listening samples<br/>close-up<br/>example gallery"]:::widgets
+  product --- product_places["<b>places</b>"]
+  product_places --- product_places_pages["place explorer"]:::pages
+  product_places_pages --- product_places_widgets["what is nearby<br/>route map<br/>service area<br/>where it comes from"]:::widgets
+  product --- product_measurements["<b>measurements</b>"]
+  product_measurements --- product_measurements_widgets["measured curve<br/>benchmark<br/>what it saves"]:::widgets
+  product --- product_proof["<b>proof</b>"]
+  product_proof --- product_proof_pages["certificate<br/>ask for a check"]:::pages
+  product_proof_pages --- product_proof_widgets["certificate card<br/>approval marks<br/>expert opinion<br/>licence check"]:::widgets
+  product --- product_people["<b>people</b>"]
+  product_people --- product_people_pages["person behind it"]:::pages
+  product_people_pages --- product_people_widgets["person card<br/>team list<br/>qualifications"]:::widgets
+  product --- product_seasons["<b>seasons</b>"]
+  product_seasons --- product_seasons_widgets["month calendar<br/>best period<br/>due dates"]:::widgets
   product --- product_guidance["<b>guidance</b>"]
   product_guidance --- product_guidance_pages["step-by-step guide"]:::pages
   product_guidance_pages --- product_guidance_widgets["step guide<br/>care advice<br/>rules and conditions<br/>warning"]:::widgets
+  product --- product_progress["<b>progress</b>"]
+  product_progress --- product_progress_pages["follow it"]:::pages
+  product_progress_pages --- product_progress_widgets["goal progress<br/>stage tracker<br/>lead time"]:::widgets
+  product --- product_sets["<b>sets</b>"]
+  product_sets --- product_sets_pages["my collection"]:::pages
+  product_sets_pages --- product_sets_widgets["goes well with<br/>substitutes<br/>missing from my set"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
@@ -591,19 +754,47 @@ flowchart LR
   studio_catalog_pages --- studio_catalog_widgets["attribute preview"]:::widgets
   studio --- studio_navigation["<b>navigation</b>"]
   studio_navigation --- studio_navigation_pages["menus<br/>menu editor"]:::pages
+  studio --- studio_content["<b>content</b>"]
+  studio_content --- studio_content_pages["guides<br/>guide editor<br/>banners"]:::pages
   studio --- studio_texts["<b>texts</b>"]
   studio_texts --- studio_texts_pages["texts<br/>translations"]:::pages
   studio_texts_pages --- studio_texts_widgets["missing translations"]:::widgets
+  studio --- studio_media-library["<b>media-library</b>"]
+  studio_media-library --- studio_media-library_pages["media<br/>media details"]:::pages
+  studio_media-library_pages --- studio_media-library_widgets["media picker"]:::widgets
+  studio --- studio_broadcasts["<b>broadcasts</b>"]
+  studio_broadcasts --- studio_broadcasts_pages["broadcasts<br/>create a broadcast"]:::pages
+  studio_broadcasts_pages --- studio_broadcasts_widgets["broadcast status"]:::widgets
   studio --- studio_notification-rules["<b>notification-rules</b>"]
   studio_notification-rules --- studio_notification-rules_pages["notification rules"]:::pages
+  studio --- studio_audience-rules["<b>audience-rules</b>"]
+  studio_audience-rules --- studio_audience-rules_pages["audience rules<br/>audience rule"]:::pages
+  studio --- studio_experiments["<b>experiments</b>"]
+  studio_experiments --- studio_experiments_pages["experiments<br/>experiment<br/>feature flags"]:::pages
+  studio_experiments_pages --- studio_experiments_widgets["experiment result"]:::widgets
+  studio --- studio_selling-rules["<b>selling-rules</b>"]
+  studio_selling-rules --- studio_selling-rules_pages["ways to sell<br/>fees and limits<br/>sale steps"]:::pages
+  studio --- studio_search-tuning["<b>search-tuning</b>"]
+  studio_search-tuning --- studio_search-tuning_pages["ranking<br/>synonyms"]:::pages
+  studio_search-tuning_pages --- studio_search-tuning_widgets["ranking preview"]:::widgets
   studio --- studio_publishing["<b>publishing</b>"]
   studio_publishing --- studio_publishing_pages["changes<br/>publish"]:::pages
   studio_publishing_pages --- studio_publishing_widgets["unpublished changes"]:::widgets
+  studio --- studio_sources["<b>sources</b>"]
+  studio_sources --- studio_sources_pages["connected sources<br/>connect a source<br/>source choice<br/>field matching"]:::pages
+  studio_sources_pages --- studio_sources_widgets["source health"]:::widgets
+  studio --- studio_imports["<b>imports</b>"]
+  studio_imports --- studio_imports_pages["import runs<br/>import run"]:::pages
+  studio_imports_pages --- studio_imports_widgets["import status"]:::widgets
   studio --- studio_modules["<b>modules</b>"]
   studio_modules --- studio_modules_pages["modules<br/>module settings"]:::pages
   studio_modules_pages --- studio_modules_widgets["module status"]:::widgets
+  studio --- studio_legal["<b>legal</b>"]
+  studio_legal --- studio_legal_pages["terms by country<br/>required notices"]:::pages
+  studio --- studio_web-addresses["<b>web-addresses</b>"]
+  studio_web-addresses --- studio_web-addresses_pages["web addresses"]:::pages
   studio --- studio_presets["<b>presets</b>"]
-  studio_presets --- studio_presets_pages["presets<br/>preset editor"]:::pages
+  studio_presets --- studio_presets_pages["presets"]:::pages
   studio_presets_pages --- studio_presets_widgets["preset preview"]:::widgets
   studio --- studio_interactions["<b>interactions</b>"]
   studio_interactions --- studio_interactions_pages["interaction settings"]:::pages
@@ -627,6 +818,38 @@ flowchart LR
   analytics --- analytics_sales["<b>sales</b>"]
   analytics_sales --- analytics_sales_pages["market sales<br/>sales by category"]:::pages
   analytics_sales_pages --- analytics_sales_widgets["market sales chart"]:::widgets
+  analytics --- analytics_acquisition["<b>acquisition</b>"]
+  analytics_acquisition --- analytics_acquisition_pages["acquisition<br/>acquisition channel"]:::pages
+  analytics_acquisition_pages --- analytics_acquisition_widgets["channel chart"]:::widgets
+  analytics --- analytics_funnels["<b>funnels</b>"]
+  analytics_funnels --- analytics_funnels_pages["funnels<br/>funnel"]:::pages
+  analytics_funnels_pages --- analytics_funnels_widgets["funnel chart"]:::widgets
+  analytics --- analytics_journeys["<b>journeys</b>"]
+  analytics_journeys --- analytics_journeys_pages["buyer journeys<br/>journey"]:::pages
+  analytics_journeys_pages --- analytics_journeys_widgets["journey map"]:::widgets
+  analytics --- analytics_search-quality["<b>search-quality</b>"]
+  analytics_search-quality --- analytics_search-quality_pages["search quality<br/>searches without results"]:::pages
+  analytics_search-quality_pages --- analytics_search-quality_widgets["zero-result rate"]:::widgets
+  analytics --- analytics_supply["<b>supply</b>"]
+  analytics_supply --- analytics_supply_pages["supply and demand<br/>category gaps"]:::pages
+  analytics_supply_pages --- analytics_supply_widgets["supply gauge"]:::widgets
+  analytics --- analytics_cohorts["<b>cohorts</b>"]
+  analytics_cohorts --- analytics_cohorts_pages["cohorts<br/>segment"]:::pages
+  analytics_cohorts_pages --- analytics_cohorts_widgets["retention grid"]:::widgets
+  analytics --- analytics_seller-performance["<b>seller-performance</b>"]
+  analytics_seller-performance --- analytics_seller-performance_pages["seller performance<br/>compare sellers"]:::pages
+  analytics_seller-performance_pages --- analytics_seller-performance_widgets["top sellers"]:::widgets
+  analytics --- analytics_widget-performance["<b>widget-performance</b>"]
+  analytics_widget-performance --- analytics_widget-performance_pages["widget performance<br/>compare layouts"]:::pages
+  analytics_widget-performance_pages --- analytics_widget-performance_widgets["widget score"]:::widgets
+  analytics --- analytics_service-quality["<b>service-quality</b>"]
+  analytics_service-quality --- analytics_service-quality_pages["quality of service"]:::pages
+  analytics_service-quality_pages --- analytics_service-quality_widgets["complaint rate"]:::widgets
+  analytics --- analytics_dashboards["<b>dashboards</b>"]
+  analytics_dashboards --- analytics_dashboards_pages["dashboards<br/>dashboard<br/>dashboard editor"]:::pages
+  analytics_dashboards_pages --- analytics_dashboards_widgets["dashboard card"]:::widgets
+  analytics --- analytics_reports["<b>reports</b>"]
+  analytics_reports --- analytics_reports_pages["reports<br/>report builder<br/>scheduled reports"]:::pages
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
@@ -648,6 +871,70 @@ flowchart LR
   operations --- operations_disputes["<b>disputes</b>"]
   operations_disputes --- operations_disputes_pages["disputes<br/>dispute"]:::pages
   operations_disputes_pages --- operations_disputes_widgets["open disputes"]:::widgets
+  operations --- operations_fraud["<b>fraud</b>"]
+  operations_fraud --- operations_fraud_pages["fraud alerts<br/>fraud case"]:::pages
+  operations_fraud_pages --- operations_fraud_widgets["risk score"]:::widgets
+  operations --- operations_support-desk["<b>support-desk</b>"]
+  operations_support-desk --- operations_support-desk_pages["case queue<br/>answer a case<br/>reply templates"]:::pages
+  operations_support-desk_pages --- operations_support-desk_widgets["open cases"]:::widgets
+  operations --- operations_people["<b>people</b>"]
+  operations_people --- operations_people_pages["people<br/>person"]:::pages
+  operations_people_pages --- operations_people_widgets["person summary"]:::widgets
+  operations --- operations_roles["<b>roles</b>"]
+  operations_roles --- operations_roles_pages["roles<br/>role<br/>access review"]:::pages
+  operations --- operations_support-access["<b>support-access</b>"]
+  operations_support-access --- operations_support-access_pages["request access to an account<br/>access log"]:::pages
+  operations_support-access_pages --- operations_support-access_widgets["support access banner"]:::widgets
+  operations --- operations_seller-admin["<b>seller-admin</b>"]
+  operations_seller-admin --- operations_seller-admin_pages["sellers<br/>seller review"]:::pages
+  operations --- operations_order-admin["<b>order-admin</b>"]
+  operations_order-admin --- operations_order-admin_pages["order lookup<br/>order record"]:::pages
+  operations --- operations_payment-admin["<b>payment-admin</b>"]
+  operations_payment-admin --- operations_payment-admin_pages["payment lookup<br/>refunds to approve"]:::pages
+  operations --- operations_verification-queue["<b>verification-queue</b>"]
+  operations_verification-queue --- operations_verification-queue_pages["identity queue<br/>identity review"]:::pages
+  operations --- operations_audit["<b>audit</b>"]
+  operations_audit --- operations_audit_pages["audit log"]:::pages
+  operations --- operations_system["<b>system</b>"]
+  operations_system --- operations_system_pages["service status<br/>background jobs"]:::pages
+  operations_system_pages --- operations_system_widgets["health light"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
+## Platform
+
+Run the white label itself: clients, packages and releases. For the company that runs the white label, above its clients. Everything else in the app belongs to one client.
+
+```mermaid
+flowchart LR
+  platform(["<b>platform</b>"])
+  platform --- platform_clients["<b>clients</b>"]
+  platform_clients --- platform_clients_pages["clients<br/>client<br/>set up a client"]:::pages
+  platform_clients_pages --- platform_clients_widgets["client status"]:::widgets
+  platform --- platform_packages["<b>packages</b>"]
+  platform_packages --- platform_packages_pages["packages<br/>package"]:::pages
+  platform_packages_pages --- platform_packages_widgets["package usage"]:::widgets
+  platform --- platform_blueprints["<b>blueprints</b>"]
+  platform_blueprints --- platform_blueprints_pages["blueprints<br/>blueprint editor"]:::pages
+  platform_blueprints_pages --- platform_blueprints_widgets["blueprint card"]:::widgets
+  platform --- platform_source-catalog["<b>source-catalog</b>"]
+  platform_source-catalog --- platform_source-catalog_pages["available sources<br/>source details"]:::pages
+  platform_source-catalog_pages --- platform_source-catalog_widgets["source popularity"]:::widgets
+  platform --- platform_releases["<b>releases</b>"]
+  platform_releases --- platform_releases_pages["releases<br/>upgrade check"]:::pages
+  platform_releases_pages --- platform_releases_widgets["release notice"]:::widgets
+  platform --- platform_usage["<b>usage</b>"]
+  platform_usage --- platform_usage_pages["usage by client<br/>limits"]:::pages
+  platform_usage_pages --- platform_usage_widgets["usage meter"]:::widgets
+  platform --- platform_billing["<b>billing</b>"]
+  platform_billing --- platform_billing_pages["client bills<br/>client bill"]:::pages
+  platform_billing_pages --- platform_billing_widgets["open bills"]:::widgets
+  platform --- platform_incidents["<b>incidents</b>"]
+  platform_incidents --- platform_incidents_pages["incidents<br/>incident"]:::pages
+  platform_incidents_pages --- platform_incidents_widgets["incident notice"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```

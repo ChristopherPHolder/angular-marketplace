@@ -787,7 +787,6 @@
     },
     {
       "name": "earnings",
-      "later": true,
       "purpose": "Get paid and stay in the books",
       "core": [],
       "domains": [
@@ -839,7 +838,6 @@
     },
     {
       "name": "advertising",
-      "later": true,
       "purpose": "Pay to be seen",
       "core": [],
       "domains": [
@@ -894,7 +892,6 @@
     },
     {
       "name": "services",
-      "later": true,
       "purpose": "Finance, insure, inspect and move it",
       "core": [],
       "domains": [
@@ -1155,7 +1152,6 @@
     },
     {
       "name": "community",
-      "later": true,
       "purpose": "Meet others with the same interest",
       "core": [],
       "domains": [
@@ -1266,7 +1262,6 @@
         },
         {
           "name": "ads",
-          "later": true,
           "pages": [],
           "uses": [],
           "entities": ["campaign", "listing"],
@@ -1336,7 +1331,6 @@
         },
         {
           "name": "questionnaires",
-          "later": true,
           "pages": [],
           "uses": [],
           "entities": [],
@@ -1345,7 +1339,6 @@
         },
         {
           "name": "places",
-          "later": true,
           "pages": [],
           "uses": [],
           "entities": ["listing"],
@@ -1353,7 +1346,6 @@
         },
         {
           "name": "feeds",
-          "later": true,
           "pages": [],
           "uses": [],
           "entities": ["listing", "guide", "review"],
@@ -1364,7 +1356,6 @@
         },
         {
           "name": "numbers",
-          "later": true,
           "pages": [],
           "uses": [],
           "entities": ["listing", "category"],
@@ -1375,7 +1366,6 @@
         },
         {
           "name": "shopfronts",
-          "later": true,
           "pages": [],
           "uses": [],
           "entities": ["seller", "listing", "collection"],
@@ -1495,7 +1485,6 @@
         },
         {
           "name": "advice",
-          "later": true,
           "pages": ["find what suits me", "my result"],
           "widgets": ["needs quiz", "match score"],
           "uses": [],
@@ -1517,7 +1506,6 @@
         },
         {
           "name": "plans",
-          "later": true,
           "pages": ["compare plans"],
           "widgets": ["plan comparison", "licence picker", "hire or buy"],
           "uses": [],
@@ -1533,7 +1521,6 @@
         },
         {
           "name": "requests",
-          "later": true,
           "pages": [
             "ask for a quote",
             "compare quotes",
@@ -1567,7 +1554,6 @@
         },
         {
           "name": "previews",
-          "later": true,
           "pages": ["try it in your room"],
           "widgets": [
             "in your room",
@@ -1580,7 +1566,6 @@
         },
         {
           "name": "samples",
-          "later": true,
           "pages": ["sample viewer"],
           "widgets": [
             "sample pages",
@@ -1593,7 +1578,6 @@
         },
         {
           "name": "places",
-          "later": true,
           "pages": ["place explorer"],
           "widgets": [
             "what is nearby",
@@ -1606,7 +1590,6 @@
         },
         {
           "name": "measurements",
-          "later": true,
           "pages": [],
           "widgets": ["measured curve", "benchmark", "what it saves"],
           "uses": [],
@@ -1614,7 +1597,6 @@
         },
         {
           "name": "proof",
-          "later": true,
           "pages": ["certificate", "ask for a check"],
           "widgets": [
             "certificate card",
@@ -1627,7 +1609,6 @@
         },
         {
           "name": "people",
-          "later": true,
           "pages": ["person behind it"],
           "widgets": ["person card", "team list", "qualifications"],
           "uses": [],
@@ -1635,7 +1616,6 @@
         },
         {
           "name": "seasons",
-          "later": true,
           "pages": [],
           "widgets": ["month calendar", "best period", "due dates"],
           "uses": [],
@@ -1655,7 +1635,6 @@
         },
         {
           "name": "progress",
-          "later": true,
           "pages": ["follow it"],
           "widgets": ["goal progress", "stage tracker", "lead time"],
           "uses": [],
@@ -1663,7 +1642,6 @@
         },
         {
           "name": "sets",
-          "later": true,
           "pages": ["my collection"],
           "widgets": ["goes well with", "substitutes", "missing from my set"],
           "uses": [],
@@ -1745,7 +1723,6 @@
         },
         {
           "name": "content",
-          "later": true,
           "pages": ["guides", "guide editor", "banners"],
           "widgets": [],
           "uses": ["media-library"],
@@ -1762,7 +1739,6 @@
         },
         {
           "name": "media-library",
-          "later": true,
           "pages": ["media", "media details"],
           "widgets": ["media picker"],
           "uses": [],
@@ -1770,7 +1746,6 @@
         },
         {
           "name": "broadcasts",
-          "later": true,
           "pages": ["broadcasts", "create a broadcast"],
           "widgets": ["broadcast status"],
           "uses": ["audience-rules"],
@@ -1788,7 +1763,6 @@
         },
         {
           "name": "audience-rules",
-          "later": true,
           "pages": ["audience rules", "audience rule"],
           "widgets": [],
           "uses": [],
@@ -1796,7 +1770,6 @@
         },
         {
           "name": "experiments",
-          "later": true,
           "pages": ["experiments", "experiment", "feature flags"],
           "widgets": ["experiment result"],
           "uses": ["audience-rules", "markets"],
@@ -1806,7 +1779,6 @@
         },
         {
           "name": "selling-rules",
-          "later": true,
           "pages": ["ways to sell", "fees and limits", "sale steps"],
           "widgets": [],
           "uses": ["markets"],
@@ -1817,7 +1789,6 @@
         },
         {
           "name": "search-tuning",
-          "later": true,
           "pages": ["ranking", "synonyms"],
           "widgets": ["ranking preview"],
           "uses": ["catalog"],
@@ -1834,7 +1805,6 @@
         },
         {
           "name": "sources",
-          "later": true,
           "pages": [
             "connected sources",
             "connect a source",
@@ -1847,7 +1817,6 @@
         },
         {
           "name": "imports",
-          "later": true,
           "pages": ["import runs", "import run"],
           "widgets": ["import status"],
           "uses": ["sources"],
@@ -1864,7 +1833,6 @@
         },
         {
           "name": "legal",
-          "later": true,
           "pages": ["terms by country", "required notices"],
           "widgets": [],
           "uses": ["markets"],
@@ -1874,7 +1842,6 @@
         },
         {
           "name": "web-addresses",
-          "later": true,
           "pages": ["web addresses"],
           "widgets": [],
           "uses": ["markets"],
@@ -1927,7 +1894,6 @@
         },
         {
           "name": "acquisition",
-          "later": true,
           "pages": ["acquisition", "acquisition channel"],
           "widgets": ["channel chart"],
           "uses": [],
@@ -1935,7 +1901,6 @@
         },
         {
           "name": "funnels",
-          "later": true,
           "pages": ["funnels", "funnel"],
           "widgets": ["funnel chart"],
           "uses": [],
@@ -1943,7 +1908,6 @@
         },
         {
           "name": "journeys",
-          "later": true,
           "pages": ["buyer journeys", "journey"],
           "widgets": ["journey map"],
           "uses": ["funnels"],
@@ -1951,7 +1915,6 @@
         },
         {
           "name": "search-quality",
-          "later": true,
           "pages": ["search quality", "searches without results"],
           "widgets": ["zero-result rate"],
           "uses": [],
@@ -1959,7 +1922,6 @@
         },
         {
           "name": "supply",
-          "later": true,
           "pages": ["supply and demand", "category gaps"],
           "widgets": ["supply gauge"],
           "uses": [],
@@ -1967,7 +1929,6 @@
         },
         {
           "name": "cohorts",
-          "later": true,
           "pages": ["cohorts", "segment"],
           "widgets": ["retention grid"],
           "uses": [],
@@ -1975,7 +1936,6 @@
         },
         {
           "name": "seller-performance",
-          "later": true,
           "pages": ["seller performance", "compare sellers"],
           "widgets": ["top sellers"],
           "uses": ["sales"],
@@ -1983,7 +1943,6 @@
         },
         {
           "name": "widget-performance",
-          "later": true,
           "pages": ["widget performance", "compare layouts"],
           "widgets": ["widget score"],
           "uses": ["funnels"],
@@ -1991,7 +1950,6 @@
         },
         {
           "name": "service-quality",
-          "later": true,
           "pages": ["quality of service"],
           "widgets": ["complaint rate"],
           "uses": [],
@@ -1999,7 +1957,6 @@
         },
         {
           "name": "dashboards",
-          "later": true,
           "pages": ["dashboards", "dashboard", "dashboard editor"],
           "widgets": ["dashboard card"],
           "uses": [],
@@ -2007,7 +1964,6 @@
         },
         {
           "name": "reports",
-          "later": true,
           "pages": ["reports", "report builder", "scheduled reports"],
           "widgets": [],
           "uses": [],
@@ -2047,7 +2003,6 @@
         },
         {
           "name": "fraud",
-          "later": true,
           "pages": ["fraud alerts", "fraud case"],
           "widgets": ["risk score"],
           "uses": ["people"],
@@ -2055,7 +2010,6 @@
         },
         {
           "name": "support-desk",
-          "later": true,
           "pages": ["case queue", "answer a case", "reply templates"],
           "widgets": ["open cases"],
           "uses": ["people"],
@@ -2063,7 +2017,6 @@
         },
         {
           "name": "people",
-          "later": true,
           "pages": ["people", "person"],
           "widgets": ["person summary"],
           "uses": [],
@@ -2071,7 +2024,6 @@
         },
         {
           "name": "roles",
-          "later": true,
           "pages": ["roles", "role", "access review"],
           "widgets": [],
           "uses": ["people"],
@@ -2079,7 +2031,6 @@
         },
         {
           "name": "support-access",
-          "later": true,
           "pages": ["request access to an account", "access log"],
           "widgets": ["support access banner"],
           "uses": ["people"],
@@ -2087,7 +2038,6 @@
         },
         {
           "name": "seller-admin",
-          "later": true,
           "pages": ["sellers", "seller review"],
           "widgets": [],
           "uses": ["people"],
@@ -2095,7 +2045,6 @@
         },
         {
           "name": "order-admin",
-          "later": true,
           "pages": ["order lookup", "order record"],
           "widgets": [],
           "uses": [],
@@ -2103,7 +2052,6 @@
         },
         {
           "name": "payment-admin",
-          "later": true,
           "pages": ["payment lookup", "refunds to approve"],
           "widgets": [],
           "uses": ["order-admin"],
@@ -2111,7 +2059,6 @@
         },
         {
           "name": "verification-queue",
-          "later": true,
           "pages": ["identity queue", "identity review"],
           "widgets": [],
           "uses": ["people"],
@@ -2119,7 +2066,6 @@
         },
         {
           "name": "audit",
-          "later": true,
           "pages": ["audit log"],
           "widgets": [],
           "uses": ["people"],
@@ -2127,7 +2073,6 @@
         },
         {
           "name": "system",
-          "later": true,
           "pages": ["service status", "background jobs"],
           "widgets": ["health light"],
           "uses": [],
@@ -2140,7 +2085,6 @@
     },
     {
       "name": "platform",
-      "later": true,
       "purpose": "Run the white label itself: clients, packages and releases",
       "core": [],
       "domains": [
