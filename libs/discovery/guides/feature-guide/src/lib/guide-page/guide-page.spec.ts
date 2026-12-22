@@ -9,7 +9,7 @@ import { userEvent } from '@testing-library/user-event';
 import { of } from 'rxjs';
 import { provideActionsFake } from '@marketplace/core/actions/testing';
 import { provideGuidesFakes } from '@marketplace/discovery/guides/testing';
-import { guideTitle } from '@marketplace/entities/guide/model';
+import { Guide, guideTitle } from '@marketplace/entities/guide/model';
 import {
   GuideRepositoryFake,
   guideMother,
@@ -24,6 +24,19 @@ describe(GuidePage, () => {
       (await screen.findAllByText(guideTitle(ONE))).length,
     ).toBeGreaterThan(0);
     await expect.poll(() => document.title).toContain(guideTitle(ONE));
+  });
+
+  it('has what an editor wrote, or the sections of an older one', async () => {
+    const { sections, ...older } = ONE;
+    const quote = { id: 'b1', kind: 'quote' as const, quote: 'Row!', by: '' };
+    openPage({ guide: { ...older, sections, body: [quote] } });
+
+    await screen.findByText('Row!');
+    expect(screen.queryByText(sections[0].text)).toBeNull();
+
+    TestBed.resetTestingModule();
+    openPage({ guide: { ...older, sections, body: undefined } });
+    await screen.findByText(sections[0].text);
   });
 
   it('says so when it is gone', async () => {
@@ -57,14 +70,16 @@ describe(GuidePage, () => {
 
   function openPage({
     id = ONE.id,
+    guide = ONE,
     refusal,
   }: {
+    readonly guide?: Guide;
     readonly id?: string;
     readonly refusal?: number;
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
-        provideGuidesFakes({ guides: [ONE] }),
+        provideGuidesFakes({ guides: [guide] }),
         provideActionsFake(),
         provideRouter([]),
         {

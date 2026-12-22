@@ -4,7 +4,7 @@
   "sourceRoot": "libs/discovery/guides/feature-guide/src",
   "prefix": "discovery",
   "projectType": "library",
-  "tags": ["layer:area", "type:feature", "scope:discovery", "origin:generated"],
+  "tags": ["layer:area", "type:feature", "scope:discovery"],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",
