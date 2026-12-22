@@ -1,33 +1,28 @@
-import { playEntrance } from './entrance';
+import { planEntrance } from './entrance';
 
-describe(playEntrance, () => {
-  it('starts later for things further down the row', () => {
-    const { element, played } = createElement('300ms');
-
-    playEntrance(element, 'one-after-another', { index: 2 });
-
-    expect(played).toEqual([
-      expect.objectContaining({ duration: 300, delay: 200 }),
-    ]);
+describe(planEntrance, () => {
+  it('starts later for things further down the row, up to a point', () => {
+    expect(delayAt(0)).toBe(0);
+    expect(delayAt(2)).toBe(200);
+    expect(delayAt(50)).toBe(delayAt(8));
   });
 
-  it('plays nothing when the theme has no movement', () => {
-    const { element, played } = createElement('0s');
+  it('slides from the side it is asked to', () => {
+    const plan = planEntrance('slide', 300, { from: 'left' });
 
-    playEntrance(element, 'slide');
-
-    expect(played).toEqual([]);
+    expect(plan?.keyframes[0]).toEqual({
+      opacity: 0,
+      transform: 'translateX(-3rem)',
+    });
+    expect(plan?.timing.delay).toBe(0);
   });
 
-  /** jsdom can't animate, so this keeps what it was asked to play. */
-  function createElement(motion: string) {
-    const played: unknown[] = [];
-    const element = document.createElement('div');
-    element.style.setProperty('--motion', motion);
-    element.animate = (_, options) => {
-      played.push(options);
-      return {} as Animation;
-    };
-    return { element, played };
+  it('is nothing when the market or the theme wants no movement', () => {
+    expect(planEntrance('nothing', 300)).toBeUndefined();
+    expect(planEntrance('slide', 0)).toBeUndefined();
+  });
+
+  function delayAt(index: number) {
+    return planEntrance('one-after-another', 300, { index })?.timing.delay;
   }
 });

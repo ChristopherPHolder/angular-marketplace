@@ -4,6 +4,8 @@ import { fireEvent, screen } from '@testing-library/dom';
 import { SwipeArea } from './swipe-area';
 
 describe(SwipeArea, () => {
+  afterEach(() => vi.restoreAllMocks());
+
   it('tells which way a finger went', () => {
     const { swipe, swiped } = mountGallery();
 
@@ -20,6 +22,16 @@ describe(SwipeArea, () => {
     swipe({ x: 90, y: 0 });
 
     expect(swiped.mock.calls).toEqual([['right']]);
+  });
+
+  it('counts a short movement only when it is quick', () => {
+    const { swipe, swiped } = mountGallery();
+
+    swipe({ x: -30, y: 0 }, 500);
+    expect(swiped).not.toHaveBeenCalled();
+
+    swipe({ x: -30, y: 0 }, 50);
+    expect(swiped.mock.calls).toEqual([['left']]);
   });
 
   it('forgets a swipe that turned into scrolling', () => {
@@ -51,7 +63,12 @@ describe(SwipeArea, () => {
     return {
       area,
       swiped,
-      swipe: (to: { x: number; y: number }) => {
+      swipe: (to: { x: number; y: number }, milliseconds = 200) => {
+        vi.spyOn(Event.prototype, 'timeStamp', 'get').mockImplementation(
+          function (this: Event) {
+            return this.type === 'pointerdown' ? 0 : milliseconds;
+          },
+        );
         fireEvent.pointerDown(area, finger({ x: 0, y: 0 }));
         fireEvent.pointerMove(area, finger(to));
         fireEvent.pointerUp(area, finger(to));

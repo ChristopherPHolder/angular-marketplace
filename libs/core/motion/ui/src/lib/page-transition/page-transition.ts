@@ -1,18 +1,19 @@
-import { Directive, ElementRef, inject, input } from '@angular/core';
+import { Directive, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
-import { Entrance, playEntrance } from '@marketplace/core/motion/util';
+import { Entrance } from '@marketplace/core/motion/util';
+import { Movement } from '../movement/movement';
 
 /**
  * Moves the next page in: `<main [corePageTransition]="'slide'">` around the
  * router outlet. Going back slides the other way. The first page just appears.
  */
-@Directive({ selector: '[corePageTransition]' })
+@Directive({ selector: '[corePageTransition]', hostDirectives: [Movement] })
 export class PageTransition {
   readonly corePageTransition = input<Entrance>('fade');
 
   constructor() {
-    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const movement = inject(Movement);
     let page: string | undefined;
     let isGoingBack = false;
 
@@ -27,7 +28,7 @@ export class PageTransition {
         // A new filter or an anchor is still the same page.
         page = event.urlAfterRedirects.split(/[?#]/)[0];
         if (previous === undefined || previous === page) return;
-        playEntrance(element, this.corePageTransition(), {
+        movement.enter(this.corePageTransition(), {
           from: isGoingBack ? 'left' : 'right',
         });
       });

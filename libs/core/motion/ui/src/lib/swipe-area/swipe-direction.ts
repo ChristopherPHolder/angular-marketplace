@@ -1,4 +1,4 @@
-export type SwipeDirection = 'left' | 'right' | 'up' | 'down';
+type SwipeDirection = 'left' | 'right' | 'up' | 'down';
 
 export interface Offset {
   /** Pixels to the right. */

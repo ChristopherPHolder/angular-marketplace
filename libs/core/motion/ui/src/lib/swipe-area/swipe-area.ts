@@ -7,8 +7,9 @@ import {
   input,
   output,
 } from '@angular/core';
-import { Offset, swipeDirection } from '@marketplace/core/motion/util';
+import { Offset, swipeDirection } from './swipe-direction';
 
+export type { Offset };
 export type SwipeAxis = 'horizontal' | 'vertical' | 'both';
 
 /**
