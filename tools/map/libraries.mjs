@@ -608,15 +608,18 @@ export function planLibraries() {
       const needs = (...libraries) =>
         drawnWith([...(area.needs ?? []), ...(domain.needs ?? [])], libraries);
       /** Calculations and rules of its own, written by hand: `"util": true`. */
-      const rulesOf = ({ uses }) =>
-        uses
+      const rulesOf = ({ uses, knows = [] }) =>
+        [...uses, ...knows]
           .filter((name) => find(area.domains, name).util)
           .map((name) => `${area.name}/${name}/util`);
+      /** `"knows"` is for the rules of a domain that builds on this one, such as a table in a workflow. */
+      const isKnownBy = (path) =>
+        find(area.domains, path.split('/')[1]).knows?.includes(domain.name);
       // Whoever builds on another domain knows its rules, too.
       const rules = [...(domain.util ? [at('util')] : []), ...rulesOf(domain)];
       if (domain.util) {
         add(at('util'), 'area', 'util', [
-          ...rulesOf(domain),
+          ...rulesOf(domain).filter((path) => !isKnownBy(path)),
           ...domain.entities
             .filter((entity) => entityHas(entity, 'model'))
             .map((entity) => `entities/${entity}/model`),

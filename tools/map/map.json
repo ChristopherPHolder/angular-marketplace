@@ -3199,17 +3199,19 @@
           "name": "home",
           "pages": ["automation home"],
           "widgets": ["time saved"],
-          "uses": [],
+          "uses": ["workflows"],
           "entities": ["workflow"]
         },
         {
           "name": "workflows",
           "pages": ["workflows", "workflow editor", "workflow versions"],
           "widgets": [],
-          "uses": ["decision-tables"],
-          "entities": ["workflow"],
+          "uses": [],
+          "knows": ["approvals", "decision-tables", "schedules"],
+          "entities": ["workflow", "user"],
           "util": true,
-          "needs": ["forms", "localization"]
+          "core": ["session"],
+          "needs": ["api", "forms", "localization"]
         },
         {
           "name": "templates",
@@ -3249,7 +3251,7 @@
           "later": true,
           "pages": ["decision tables", "decision table editor"],
           "widgets": [],
-          "uses": [],
+          "uses": ["workflows"],
           "entities": ["workflow"],
           "util": true,
           "needs": ["localization"]
@@ -3266,7 +3268,7 @@
           "later": true,
           "pages": ["data flows", "data flow editor"],
           "widgets": [],
-          "uses": ["connectors"],
+          "uses": ["connectors", "workflows"],
           "entities": ["workflow", "source-connection"],
           "util": true,
           "needs": ["localization"]
@@ -3280,7 +3282,7 @@
             "try the assistant"
           ],
           "widgets": [],
-          "uses": [],
+          "uses": ["workflows"],
           "entities": ["workflow"],
           "util": true,
           "needs": ["localization"]
