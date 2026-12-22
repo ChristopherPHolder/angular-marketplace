@@ -13,8 +13,8 @@
     "@marketplace/design-system/drag-list": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",
     "@marketplace/design-system/input": "0.0.1",
-    "@marketplace/design-system/progress": "0.0.1",
     "@marketplace/design-system/slider": "0.0.1",
+    "@marketplace/design-system/stepper": "0.0.1",
     "@marketplace/toolkit/ids": "0.0.1"
   },
   "sideEffects": false,

@@ -1,4 +1,5 @@
-:host {
+:host,
+ds-step:not([hidden]) {
   display: grid;
   gap: calc(var(--space) * 5);
   // Longer lines of inputs are hard to follow.
@@ -13,4 +14,15 @@ h2 {
 
 button {
   justify-self: start;
+}
+
+// With little room, the stepper itself writes the name of this step out.
+@container ds-stepper (width < 560px) {
+  h2:not(.question) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }

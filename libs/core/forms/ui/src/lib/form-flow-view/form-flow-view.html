@@ -2,20 +2,61 @@
   <ds-alert tone="danger">{{ problem | text }}</ds-alert>
 }
 @if (hasSteps()) {
-  <ds-progress
+  <ds-stepper
     [label]="'Progress' | text"
-    [value]="flow().step() + 1"
-    [max]="flow().steps.length + 1"
-    [valueText]="
-      'Step {step} of {count}'
-        | text: { step: flow().step() + 1, count: flow().steps.length + 1 }
-    "
+    [completedLabel]="'Done' | text"
+    [current]="flow().step()"
+    (currentChange)="flow().goTo($event)"
+  >
+    @for (step of flow().steps; track step.name) {
+      <ds-step [label]="step.name | text">
+        @if ($index === flow().step()) {
+          <h2>{{ step.name | text }}</h2>
+          <ng-container
+            [ngTemplateOutlet]="form"
+            [ngTemplateOutletContext]="{ $implicit: step }"
+          />
+          @if (!$first) {
+            <button
+              type="button"
+              dsButton
+              variant="ghost"
+              (click)="flow().goTo($index - 1)"
+            >
+              {{ 'Back' | text }}
+            </button>
+          }
+        }
+      </ds-step>
+    }
+    <ds-step [label]="'Look it over' | text">
+      @if (flow().isReviewing()) {
+        <h2 class="question">{{ 'Is everything right?' | text }}</h2>
+        <core-form-review
+          [steps]="flow().steps"
+          [answers]="flow().answers()"
+          (changed)="flow().goTo($event)"
+        />
+        <button
+          type="button"
+          dsButton
+          size="large"
+          [loading]="flow().isBusy()"
+          (click)="sent.emit()"
+        >
+          {{ submitLabel() | text }}
+        </button>
+      }
+    </ds-step>
+  </ds-stepper>
+} @else {
+  <ng-container
+    [ngTemplateOutlet]="form"
+    [ngTemplateOutletContext]="{ $implicit: flow().steps[0] }"
   />
 }
-@if (flow().current(); as step) {
-  @if (hasSteps()) {
-    <h2>{{ step.name | text }}</h2>
-  }
+
+<ng-template #form let-step>
   <core-schema-form
     [schema]="step.schema"
     [value]="flow().answers()"
@@ -24,30 +65,4 @@
     (valueChange)="flow().keep($event)"
     (submitted)="submit($event)"
   />
-  @if (flow().step() > 0) {
-    <button
-      type="button"
-      dsButton
-      variant="ghost"
-      (click)="flow().goTo(flow().step() - 1)"
-    >
-      {{ 'Back' | text }}
-    </button>
-  }
-} @else {
-  <h2>{{ 'Is everything right?' | text }}</h2>
-  <core-form-review
-    [steps]="flow().steps"
-    [answers]="flow().answers()"
-    (changed)="flow().goTo($event)"
-  />
-  <button
-    type="button"
-    dsButton
-    size="large"
-    [loading]="flow().isBusy()"
-    (click)="sent.emit()"
-  >
-    {{ submitLabel() | text }}
-  </button>
-}
+</ng-template>
