@@ -15,6 +15,7 @@
  *                 list (of texts), reference, picture, pictures, attributes, coordinates,
  *                 object (one nested thing), items (several) or
  *                 format (a type written by hand in another library)
+ *                 shape (something another library describes, such as the blocks of an article)
  *   optional      may be missing
  *   system        set by whoever answers, so it isn't part of a draft
  *   options       of a choice: [{ value, label, tone }]
@@ -25,6 +26,7 @@
  */
 import { COMPANY_ENTITIES } from './company/entities.mjs';
 import { EVENTS_ENTITIES } from './events/entities.mjs';
+import { BLOCKS, CONTENT_ENTITIES } from './content/entities.mjs';
 import {
   attributes,
   choice,
@@ -48,6 +50,7 @@ import {
   pictures,
   rating,
   reference,
+  shape,
   status,
   system,
   text,
@@ -652,6 +655,8 @@ const DESCRIPTIONS = {
           ],
         }),
       ]),
+      // Blocks instead of sections, for those that somebody wrote in the editor.
+      shape('body', 'Content', { ...BLOCKS, ...optional }),
       picture('cover', 'Cover picture', optional),
       text('topic', 'Topic', {
         examples: ['Buying', 'Selling', 'Safety', 'Events'],
@@ -1671,6 +1676,7 @@ const DESCRIPTIONS = {
 
   ...COMPANY_ENTITIES,
   ...EVENTS_ENTITIES,
+  ...CONTENT_ENTITIES,
 };
 
 /** By name. In the order of the plan, so each one only needs those before it. */

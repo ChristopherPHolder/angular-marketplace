@@ -3,7 +3,7 @@
     {
       "name": "discovery",
       "purpose": "Find something worth looking at",
-      "core": [],
+      "core": ["editor"],
       "domains": [
         {
           "name": "landing",
@@ -4026,6 +4026,7 @@
     {
       "name": "guide",
       "uses": ["media-asset"],
+      "core": ["editor"],
       "views": ["row", "tile"]
     },
     {
@@ -4291,16 +4292,25 @@
     {
       "name": "article",
       "uses": ["user", "media-asset"],
+      "core": ["editor"],
       "views": ["row", "tile"]
     },
     {
       "name": "message-template",
-      "uses": ["media-asset"],
+      "uses": ["media-asset", "user"],
+      "core": ["editor"],
       "views": ["row"]
     },
     {
       "name": "form",
-      "uses": [],
+      "uses": ["user"],
+      "core": ["forms"],
+      "views": ["row"]
+    },
+    {
+      "name": "form-answer",
+      "uses": ["user", "form"],
+      "core": ["forms"],
       "views": ["row"]
     },
     {
@@ -5946,6 +5956,7 @@
         "entities/article",
         "entities/message-template",
         "entities/form",
+        "entities/form-answer",
         "entities/marketing-campaign",
         "entities/partner",
         "entities/job",

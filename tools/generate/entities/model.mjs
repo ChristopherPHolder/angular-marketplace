@@ -224,7 +224,10 @@ const readerName = (type) => `read${type}`;
 function readerOf(entity, field, owner) {
   if (field.kind === 'choice')
     return `oneOf(${owner === entity.typeName ? optionsName(entity, field) : nestedOptionsName(owner, field)})`;
-  if (field.kind === 'shape') return field.read;
+  if (field.kind === 'shape') {
+    // Several of them read as none when they are missing, which isn't the same.
+    return field.many ? `(value) => (Array.isArray(value) ? ${field.read}(value) : undefined)` : field.read;
+  }
   if (field.kind === 'list') return 'listOf(text)';
   if (field.kind === 'pictures') return 'listOf(picture)';
   if (field.kind === 'object') return readerName(field.type);

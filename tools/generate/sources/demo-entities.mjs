@@ -15,6 +15,7 @@
  */
 import { COMPANY_DEMO_ENTITIES } from '../company/demo.mjs';
 import { EVENTS_DEMO_ENTITIES } from '../events/demo.mjs';
+import { CONTENT_DEMO_ENTITIES } from '../content/demo.mjs';
 export const DEMO_ENTITIES = {
   user: {
     make: `return demo.world.people.map(({ id, name, email, role, city }, index) => ({
@@ -324,11 +325,13 @@ export const DEMO_ENTITIES = {
       const guide = guideAbout({ goods, label, language }, Math.floor((number - 1) / types.length));
       const isEvent = guide.kind === 'event';
       const status = chance.weighted({ published: 8, draft: 1, archived: 1 });
+      const cover = draw({ motif: goods.motif, hue: (number * 41) % 360, view: number % 2, alt: guide.title });
       return {
         ...guide,
         id: \`demo:\${number}\`,
         status,
-        cover: draw({ motif: goods.motif, hue: (number * 41) % 360, view: number % 2, alt: guide.title }),
+        cover,
+        body: guideBlocks(guide, cover),
         authorName: personName(chance.pick([3, 27, 54])),
         minutes: chance.between(2, 14),
         startsAt: isEvent ? demo.at(chance.between(2, 80)) : undefined,
@@ -336,7 +339,7 @@ export const DEMO_ENTITIES = {
         publishedAt: status === 'draft' ? undefined : demo.at(-chance.mostlyLow(1, 300)),
       };
     });`,
-    from: ['draw', 'guideAbout', 'personName'],
+    from: ['draw', 'guideAbout', 'guideBlocks', 'personName'],
     settle: { publishedAt: "item.publishedAt ?? (item.status === 'published' ? demo.at(0) : undefined)" },
     draft: { title: 'How to row', summary: 'Sit down first.', sections: [], topic: 'Care', kind: 'article', authorName: 'Noor Vale', minutes: 3 },
   },
@@ -969,4 +972,5 @@ const FEE = 0.06;`,
 
   ...COMPANY_DEMO_ENTITIES,
   ...EVENTS_DEMO_ENTITIES,
+  ...CONTENT_DEMO_ENTITIES,
 };
