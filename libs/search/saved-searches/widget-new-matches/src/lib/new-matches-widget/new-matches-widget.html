@@ -1,0 +1,33 @@
+@if (listings.hasValue()) {
+  @if (!listings.value().items.length) {
+    <ds-empty-state [heading]="'Nothing new has come in' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('carousel') {
+        <search-new-matches-carousel
+          [options]="options"
+          [listings]="listings.value().items"
+        />
+      }
+      @default {
+        <search-new-matches-rows
+          [options]="options"
+          [listings]="listings.value().items"
+        />
+      }
+    }
+    <a dsLink look="standalone" coreMarketLink="search/saved-searches">{{
+      'All saved searches' | text
+    }}</a>
+  }
+} @else if (listings.error()) {
+  <core-error-message
+    message="We couldn’t load the listings"
+    (retry)="listings.reload()"
+  />
+} @else {
+  <search-new-matches-skeleton />
+}
