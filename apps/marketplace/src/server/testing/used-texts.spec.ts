@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { textsIn } from './used-texts';
+import { listedTexts, textsIn } from './used-texts';
 
 describe(textsIn, () => {
   it.each([
@@ -24,5 +24,19 @@ describe(textsIn, () => {
     [`{{ name() | text }} {{ 'm' | text }}`, []],
   ])('finds what people read in %s', (code, texts) => {
     expect(textsIn(code)).toEqual(texts);
+  });
+});
+
+describe(listedTexts, () => {
+  const folder = 'tools/generate/texts';
+
+  it('knows in which library a text is', () => {
+    expect(listedTexts(folder, []).get('Almost gone')).toBe(
+      'listing/availability/widget-stock-level',
+    );
+  });
+
+  it('leaves out areas on request', () => {
+    expect(listedTexts(folder, ['listing']).has('Almost gone')).toBe(false);
   });
 });

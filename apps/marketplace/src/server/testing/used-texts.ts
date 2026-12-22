@@ -1,4 +1,4 @@
-import { globSync, readFileSync } from 'node:fs';
+import { globSync, readdirSync, readFileSync } from 'node:fs';
 
 /** In our style, texts in definitions are always under one of these names. */
 const NAMES = [
@@ -30,6 +30,30 @@ export function usedTexts(
   return found;
 }
 
+/**
+ * The texts the generator lists for each area, each with the library it is in.
+ * What only the studio asks is left out here too.
+ */
+export function listedTexts(
+  folder: string,
+  without: readonly string[],
+): ReadonlyMap<string, string> {
+  const areas = readdirSync(folder)
+    .map((file) => file.replace('.json', ''))
+    .filter((area) => !without.includes(area));
+  return new Map(
+    areas.flatMap((area) => {
+      const file = readFileSync(`${folder}/${area}.json`, 'utf8');
+      const { visitors } = JSON.parse(file) as {
+        visitors: Record<string, string>;
+      };
+      return Object.entries(visitors)
+        .filter(([text]) => hasWords(text))
+        .map(([text, library]) => [text, `${area}/${library}`] as const);
+    }),
+  );
+}
+
 export function textsIn(source: string): readonly string[] {
   const code = source.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
   const texts = [
@@ -47,11 +71,12 @@ export function textsIn(source: string): readonly string[] {
       // Such as the name of a field or an icon.
       .filter((text) => !/^[a-z\d_-]*$/.test(text)),
   ];
-  return [...new Set(texts)].filter((text) =>
-    // A price on its own is the same everywhere.
-    /\p{L}{2}/u.test(text.replaceAll(/\{\w+\}/g, '')),
-  );
+  return [...new Set(texts)].filter(hasWords);
 }
+
+/** A price on its own is the same everywhere. */
+const hasWords = (text: string) =>
+  /\p{L}{2}/u.test(text.replaceAll(/\{\w+\}/g, ''));
 
 function expressionBefore(code: string, end: number): string {
   const before = code.slice(0, end).trimEnd();
