@@ -75,7 +75,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   shown["<b>Widgets it shows</b><br/>similar listings, from discovery/recommendations<br/>offer button, from purchase/offers<br/>buy box, from purchase/bag<br/>bid box, from purchase/auctions<br/>deposit, from purchase/payments<br/>contact seller, from communication/messages<br/>monthly cost, from services/finance<br/>transport estimate, from services/transport<br/>variant picker, from listing/variants<br/>size table, from product/sizes<br/>floor plan, from product/drawings<br/>seat map, from product/seating<br/>share of a day, from product/facts"]
-  started["<b>Actions it starts</b><br/>bag.add, in purchase/bag<br/>saved.toggle, in discovery/saved<br/>compare.add, in discovery/compare<br/>offer.start, in purchase/offers<br/>report.start, in communication/abuse-reports"]
+  started["<b>Actions it starts</b><br/>bag.add, in purchase/bag<br/>saved.toggle, in discovery/saved<br/>compare.add, in discovery/compare<br/>offer.start, in purchase/offers<br/>message.start, in communication/messages<br/>report.start, in communication/abuse-reports"]
   shown --> page["<b>listing/details</b>"] --> started
 ```
 
@@ -220,6 +220,7 @@ How many of the 2,240 libraries depend on these, directly or through others. The
 | compare.add      | `listing/details`         | `discovery/compare`           |
 | offer.start      | `listing/details`         | `purchase/offers`             |
 | checkout.start   | `purchase/offers`         | `purchase/checkout`           |
+| message.start    | `listing/details`         | `communication/messages`      |
 | message.start    | `listing/sellers`         | `communication/messages`      |
 | message.start    | `orders/history`          | `communication/messages`      |
 | message.start    | `selling/sales`           | `communication/messages`      |
