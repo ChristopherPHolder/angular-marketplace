@@ -450,7 +450,9 @@ export function planLibraries() {
     ];
     add(connection, 'sources', 'source', [MADE_UP_WORLD, ...translating]);
     for (const provided of provides) {
-      const thing = provided.split('/')[1];
+      const [folder, thing] = provided.split('/');
+      const { uses = [] } =
+        (folder === 'entities' && find(map.entities, thing)) || {};
       add(`sources/${name}/${thing}`, 'sources', 'source', [
         connection,
         MADE_UP_WORLD,
@@ -458,6 +460,8 @@ export function planLibraries() {
         ...(provided.startsWith('entities/')
           ? [`${provided}/model`]
           : [`${provided}/util`]),
+        // A ticket is only sold at a price of its event.
+        ...uses.map((used) => `entities/${used}/model`),
         ...translating,
       ]);
     }

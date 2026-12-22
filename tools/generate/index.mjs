@@ -40,7 +40,7 @@ let written = 0;
 const touched = new Set();
 const skipped = [];
 for (const library of plan.values()) {
-  const asked = wanted.some((start) => library.path.startsWith(start));
+  const asked = wanted.some((start) => `${library.path}/`.startsWith(start));
   // Others may be halfway through a library of theirs.
   if (wanted.length && !asked) continue;
   const folder = join(root, 'libs', library.path);
