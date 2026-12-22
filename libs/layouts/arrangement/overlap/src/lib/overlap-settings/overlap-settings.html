@@ -1,0 +1,47 @@
+<fieldset>
+  <legend>{{ 'Overlap' | text }}</legend>
+  <label>
+    {{ 'Side of the widget on top' | text }}
+    <select
+      #side
+      [value]="settings().side"
+      (change)="change('side', side.value)"
+    >
+      <option value="start">{{ 'Start' | text }}</option>
+      <option value="end">{{ 'End' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Height of the widget on top' | text }}
+    <select
+      #align
+      [value]="settings().align"
+      (change)="change('align', align.value)"
+    >
+      <option value="start">{{ 'Top' | text }}</option>
+      <option value="center">{{ 'Middle' | text }}</option>
+      <option value="end">{{ 'Bottom' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'How far they overlap' | text }}
+    <select
+      #overlap
+      [value]="settings().overlap"
+      (change)="change('overlap', overlap.value)"
+    >
+      <option value="small">{{ 'A little' | text }}</option>
+      <option value="medium">{{ 'Clearly' | text }}</option>
+      <option value="large">{{ 'A lot' | text }}</option>
+    </select>
+  </label>
+  <label class="check">
+    <input
+      #framed
+      type="checkbox"
+      [checked]="settings().framed"
+      (change)="change('framed', framed.checked)"
+    />
+    {{ 'Give the widget on top a background' | text }}
+  </label>
+</fieldset>

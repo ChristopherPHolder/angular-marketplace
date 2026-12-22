@@ -1,0 +1,43 @@
+<fieldset>
+  <legend>{{ 'Masonry' | text }}</legend>
+  <label>
+    {{ 'Distance between widgets' | text }}
+    <select #gap [value]="settings().gap" (change)="change('gap', gap.value)">
+      <option value="none">{{ 'None' | text }}</option>
+      <option value="small">{{ 'Small' | text }}</option>
+      <option value="medium">{{ 'Medium' | text }}</option>
+      <option value="large">{{ 'Large' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Width of a column on a desktop, in pixels' | text }}
+    <input
+      #columnWidth
+      type="number"
+      min="160"
+      max="600"
+      [value]="settings().columnWidth"
+      (change)="change('columnWidth', columnWidth.valueAsNumber)"
+    />
+  </label>
+  <label>
+    {{ 'Columns on a phone' | text }}
+    <input
+      #phoneColumns
+      type="number"
+      min="1"
+      max="2"
+      [value]="settings().phoneColumns"
+      (change)="change('phoneColumns', phoneColumns.valueAsNumber)"
+    />
+  </label>
+  <label class="check">
+    <input
+      #leadOnPhone
+      type="checkbox"
+      [checked]="settings().leadOnPhone"
+      (change)="change('leadOnPhone', leadOnPhone.checked)"
+    />
+    {{ 'Show the first widget over the full width on a phone' | text }}
+  </label>
+</fieldset>

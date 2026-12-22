@@ -1,0 +1,20 @@
+:host {
+  --distance: calc(var(--space) * var(--gap) / 2);
+
+  display: block;
+}
+
+.lead,
+.brick {
+  margin-block-end: var(--distance);
+}
+
+.wall {
+  columns: var(--columns);
+  column-gap: var(--distance);
+}
+
+.brick {
+  min-inline-size: 0;
+  break-inside: avoid;
+}

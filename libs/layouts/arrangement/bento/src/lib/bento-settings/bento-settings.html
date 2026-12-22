@@ -1,0 +1,43 @@
+<fieldset>
+  <legend>{{ 'Bento' | text }}</legend>
+  <label>
+    {{ 'Distance between widgets' | text }}
+    <select #gap [value]="settings().gap" (change)="change('gap', gap.value)">
+      <option value="none">{{ 'None' | text }}</option>
+      <option value="small">{{ 'Small' | text }}</option>
+      <option value="medium">{{ 'Medium' | text }}</option>
+      <option value="large">{{ 'Large' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Side of the largest tile' | text }}
+    <select
+      #lead
+      [value]="settings().lead"
+      (change)="change('lead', lead.value)"
+    >
+      <option value="start">{{ 'Start' | text }}</option>
+      <option value="end">{{ 'End' | text }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'Height of a row, in pixels' | text }}
+    <input
+      #rowHeight
+      type="number"
+      min="80"
+      max="480"
+      [value]="settings().rowHeight"
+      (change)="change('rowHeight', rowHeight.valueAsNumber)"
+    />
+  </label>
+  <label class="check">
+    <input
+      #framed
+      type="checkbox"
+      [checked]="settings().framed"
+      (change)="change('framed', framed.checked)"
+    />
+    {{ 'Give every tile a background' | text }}
+  </label>
+</fieldset>
