@@ -1523,6 +1523,18 @@
       "@marketplace/sources/commerce-platform/user": [
         "./libs/sources/commerce-platform/user/src/index.ts"
       ],
+      "@marketplace/sources/content-system/collection": [
+        "./libs/sources/content-system/collection/src/index.ts"
+      ],
+      "@marketplace/sources/content-system/connection": [
+        "./libs/sources/content-system/connection/src/index.ts"
+      ],
+      "@marketplace/sources/content-system/guide": [
+        "./libs/sources/content-system/guide/src/index.ts"
+      ],
+      "@marketplace/sources/content-system/localization": [
+        "./libs/sources/content-system/localization/src/index.ts"
+      ],
       "@marketplace/sources/data-warehouse/connection": [
         "./libs/sources/data-warehouse/connection/src/index.ts"
       ],
