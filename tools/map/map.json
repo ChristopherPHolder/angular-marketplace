@@ -725,14 +725,14 @@
         {
           "name": "traffic",
           "pages": ["traffic", "traffic sources"],
-          "widgets": ["views chart", "live visitors"],
+          "widgets": ["views chart"],
           "uses": [],
           "entities": ["metric", "listing"]
         },
         {
           "name": "engagement",
           "pages": ["engagement"],
-          "widgets": ["favourites trend", "questions trend"],
+          "widgets": ["favourites trend"],
           "uses": [],
           "entities": ["metric", "listing"]
         },

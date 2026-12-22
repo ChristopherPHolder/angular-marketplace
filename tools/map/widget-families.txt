@@ -107,8 +107,8 @@ selling/plans: plan usage = goal
 insights/summary: performance score = match, what changed = stat
 insights/visibility: impressions chart = chart, search position = stat, visibility tips = explainer
 insights/search-terms: top search terms = ranking, missed searches = ranking
-insights/traffic: views chart = chart, live visitors = stat
-insights/engagement: favourites trend = chart, questions trend = chart
+insights/traffic: views chart = chart
+insights/engagement: favourites trend = chart
 insights/conversion: conversion chart = chart
 insights/revenue: revenue chart = chart, best sellers = ranking
 insights/customers: buyer map = ranking

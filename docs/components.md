@@ -7,15 +7,15 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Where                              | Components | How it is counted                                                                        |
 | ---------------------------------- | ---------: | ---------------------------------------------------------------------------------------- |
 | Pages                              |      1,567 | 395 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
-| Widget designs                     |        515 | 100 of the 400 widgets have several designs to choose from, the others have one          |
-| Widget loading states and settings |        800 | One of each per widget                                                                   |
+| Widget designs                     |        513 | 100 of the 398 widgets have several designs to choose from, the others have one          |
+| Widget loading states and settings |        796 | One of each per widget                                                                   |
 | Shared parts of domains            |        639 | 3 per domain                                                                             |
 | Fields                             |        371 | 53 types, shown in 7 places                                                              |
 | Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                    |
 | Entities                           |        110 | 3 views each, and more where a page shows them                                           |
 | Design system                      |        246 | 82 components with 2 inner parts each                                                    |
 | Core                               |        108 | 32 chart parts, 16 printed documents and others                                          |
-| **Total**                          |  **4,494** |                                                                                          |
+| **Total**                          |  **4,488** |                                                                                          |
 
 <!-- /map -->
 
@@ -115,8 +115,8 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | collection | several things of one kind                    | rows, carousel         |      28 |
 | spotlight  | one thing worth a closer look                 | one                    |      11 |
 | progress   | something of your own, and how far it is      | one                    |      19 |
-| stat       | a number, and how it moves                    | one                    |      13 |
-| chart      | numbers over time                             | one                    |      17 |
+| stat       | a number, and how it moves                    | one                    |      12 |
+| chart      | numbers over time                             | one                    |      16 |
 | ranking    | who or what comes first                       | one                    |      13 |
 | counter    | how much waits for somebody                   | one                    |       4 |
 | goal       | how far it is to the end                      | one                    |       7 |

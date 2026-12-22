@@ -42,7 +42,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      27 |        95 |        202 |
 | [`orders`](#orders)                                         | Buying               |      12 |      23 |      14 |        85 |        158 |
 | [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        204 |
-| [`insights`](#insights)                                     | Selling              |      13 |      22 |      19 |        93 |        214 |
+| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        91 |        208 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |         81 |
 | [`advertising`](#advertising)                               | Selling              |       6 |      11 |       6 |        41 |         77 |
 | [`services`](#services)                                     | For everyone         |       8 |      18 |       9 |        59 |        114 |
@@ -63,14 +63,14 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        82 |        246 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **368** | **395** | **400** | **2,245** |  **4,494** |
+| **Total**                                                   |                      | **368** | **395** | **398** | **2,243** |  **4,488** |
 
-These libraries import each other 24,321 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 24,275 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
 | `feature`     |       395 | A page, opened by a route                                  |
-| `widget`      |       400 | A self-contained piece that a layout can place on any page |
+| `widget`      |       398 | A self-contained piece that a layout can place on any page |
 | `ui`          |       479 | Presentational components                                  |
 | `data-access` |       286 | State and API calls                                        |
 | `testing`     |       278 | Fakes and sample data for the tests of other libraries     |
@@ -403,10 +403,10 @@ flowchart LR
   insights_search-terms_pages --- insights_search-terms_widgets["top search terms<br/>missed searches"]:::widgets
   insights --- insights_traffic["<b>traffic</b>"]
   insights_traffic --- insights_traffic_pages["traffic<br/>traffic sources"]:::pages
-  insights_traffic_pages --- insights_traffic_widgets["views chart<br/>live visitors"]:::widgets
+  insights_traffic_pages --- insights_traffic_widgets["views chart"]:::widgets
   insights --- insights_engagement["<b>engagement</b>"]
   insights_engagement --- insights_engagement_pages["engagement"]:::pages
-  insights_engagement_pages --- insights_engagement_widgets["favourites trend<br/>questions trend"]:::widgets
+  insights_engagement_pages --- insights_engagement_widgets["favourites trend"]:::widgets
   insights --- insights_conversion["<b>conversion</b>"]
   insights_conversion --- insights_conversion_pages["sales funnel<br/>drop-off"]:::pages
   insights_conversion_pages --- insights_conversion_widgets["conversion chart"]:::widgets
