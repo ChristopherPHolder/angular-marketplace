@@ -1,0 +1,73 @@
+p {
+  margin: 0;
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--space) * 3);
+  align-items: baseline;
+}
+
+strong {
+  font: 600 1.25rem var(--font-heading);
+}
+
+.words span,
+.ends {
+  color: var(--color-text-muted);
+}
+
+.scale {
+  position: relative;
+  block-size: 12px;
+  margin-block: calc(var(--space) * 3) var(--space);
+  border-radius: 99px;
+  background: var(--color-border);
+}
+
+.scale i {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 99px;
+}
+
+.suits {
+  background: color-mix(
+    in oklab,
+    var(--color-primary) 45%,
+    var(--color-surface)
+  );
+}
+
+.best {
+  background: var(--color-primary);
+}
+
+.scale .mine {
+  inset-block: -5px;
+  inline-size: 4px;
+  margin-inline-start: -2px;
+  outline: 2px solid var(--color-surface);
+  background: var(--color-text);
+  transition: inset-inline-start var(--motion);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.check {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2) calc(var(--space) * 4);
+  align-items: end;
+  margin-block-start: calc(var(--space) * 5);
+}
+
+.check p {
+  padding-block-end: calc(var(--space) * 2.5);
+  font-weight: 600;
+}
