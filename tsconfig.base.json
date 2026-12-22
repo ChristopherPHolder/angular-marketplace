@@ -1324,6 +1324,21 @@
       "@marketplace/entities/review/ui": [
         "./libs/entities/review/ui/src/index.ts"
       ],
+      "@marketplace/entities/season/contract": [
+        "./libs/entities/season/contract/src/index.ts"
+      ],
+      "@marketplace/entities/season/data-access": [
+        "./libs/entities/season/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/season/model": [
+        "./libs/entities/season/model/src/index.ts"
+      ],
+      "@marketplace/entities/season/testing": [
+        "./libs/entities/season/testing/src/index.ts"
+      ],
+      "@marketplace/entities/season/ui": [
+        "./libs/entities/season/ui/src/index.ts"
+      ],
       "@marketplace/entities/seller/contract": [
         "./libs/entities/seller/contract/src/index.ts"
       ],
@@ -1369,6 +1384,21 @@
       "@marketplace/entities/source-connection/ui": [
         "./libs/entities/source-connection/ui/src/index.ts"
       ],
+      "@marketplace/entities/ticket/contract": [
+        "./libs/entities/ticket/contract/src/index.ts"
+      ],
+      "@marketplace/entities/ticket/data-access": [
+        "./libs/entities/ticket/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/ticket/model": [
+        "./libs/entities/ticket/model/src/index.ts"
+      ],
+      "@marketplace/entities/ticket/testing": [
+        "./libs/entities/ticket/testing/src/index.ts"
+      ],
+      "@marketplace/entities/ticket/ui": [
+        "./libs/entities/ticket/ui/src/index.ts"
+      ],
       "@marketplace/entities/user/contract": [
         "./libs/entities/user/contract/src/index.ts"
       ],
@@ -1382,6 +1412,36 @@
         "./libs/entities/user/testing/src/index.ts"
       ],
       "@marketplace/entities/user/ui": ["./libs/entities/user/ui/src/index.ts"],
+      "@marketplace/entities/venue-event/contract": [
+        "./libs/entities/venue-event/contract/src/index.ts"
+      ],
+      "@marketplace/entities/venue-event/data-access": [
+        "./libs/entities/venue-event/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/venue-event/model": [
+        "./libs/entities/venue-event/model/src/index.ts"
+      ],
+      "@marketplace/entities/venue-event/testing": [
+        "./libs/entities/venue-event/testing/src/index.ts"
+      ],
+      "@marketplace/entities/venue-event/ui": [
+        "./libs/entities/venue-event/ui/src/index.ts"
+      ],
+      "@marketplace/entities/venue/contract": [
+        "./libs/entities/venue/contract/src/index.ts"
+      ],
+      "@marketplace/entities/venue/data-access": [
+        "./libs/entities/venue/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/venue/model": [
+        "./libs/entities/venue/model/src/index.ts"
+      ],
+      "@marketplace/entities/venue/testing": [
+        "./libs/entities/venue/testing/src/index.ts"
+      ],
+      "@marketplace/entities/venue/ui": [
+        "./libs/entities/venue/ui/src/index.ts"
+      ],
       "@marketplace/fields/address": ["./libs/fields/address/src/index.ts"],
       "@marketplace/fields/audio": ["./libs/fields/audio/src/index.ts"],
       "@marketplace/fields/barcode": ["./libs/fields/barcode/src/index.ts"],
@@ -2940,6 +3000,9 @@
       "@marketplace/sources/demo/search": [
         "./libs/sources/demo/search/src/index.ts"
       ],
+      "@marketplace/sources/demo/season": [
+        "./libs/sources/demo/season/src/index.ts"
+      ],
       "@marketplace/sources/demo/seller": [
         "./libs/sources/demo/seller/src/index.ts"
       ],
@@ -2949,8 +3012,17 @@
       "@marketplace/sources/demo/source-connection": [
         "./libs/sources/demo/source-connection/src/index.ts"
       ],
+      "@marketplace/sources/demo/ticket": [
+        "./libs/sources/demo/ticket/src/index.ts"
+      ],
       "@marketplace/sources/demo/user": [
         "./libs/sources/demo/user/src/index.ts"
+      ],
+      "@marketplace/sources/demo/venue-event": [
+        "./libs/sources/demo/venue-event/src/index.ts"
+      ],
+      "@marketplace/sources/demo/venue": [
+        "./libs/sources/demo/venue/src/index.ts"
       ],
       "@marketplace/sources/finance-provider/connection": [
         "./libs/sources/finance-provider/connection/src/index.ts"
@@ -3288,6 +3360,9 @@
       "@marketplace/toolkit/dates": ["./libs/toolkit/dates/src/index.ts"],
       "@marketplace/toolkit/files": ["./libs/toolkit/files/src/index.ts"],
       "@marketplace/toolkit/geometry": ["./libs/toolkit/geometry/src/index.ts"],
+      "@marketplace/toolkit/hall-plan": [
+        "./libs/toolkit/hall-plan/src/index.ts"
+      ],
       "@marketplace/toolkit/ids": ["./libs/toolkit/ids/src/index.ts"],
       "@marketplace/toolkit/money": ["./libs/toolkit/money/src/index.ts"],
       "@marketplace/toolkit/testing": ["./libs/toolkit/testing/src/index.ts"],

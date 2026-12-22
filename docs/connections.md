@@ -127,7 +127,10 @@ flowchart LR
   workflow-run --> workflow
   course-progress --> course
   venue-event --> venue
+  season --> venue
+  season --> venue-event
   ticket --> venue-event
+  ticket --> season
 ```
 
 The chart leaves out `user`, `price`, `address`, `media-asset`, which many others use, and entities with no other links.
@@ -210,11 +213,12 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `live-show`          | live                                                                                                                                                                                                   |
 | `venue`              | venues                                                                                                                                                                                                 |
 | `venue-event`        | venues                                                                                                                                                                                                 |
+| `season`             | venues                                                                                                                                                                                                 |
 | `ticket`             | venues                                                                                                                                                                                                 |
 
 ## What a change reaches
 
-How many of the 3,996 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 4,003 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |

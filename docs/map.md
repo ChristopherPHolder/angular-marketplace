@@ -21,7 +21,7 @@ flowchart TB
     platform["<b>Running the platform</b><br/>developers<br/>platform"]
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ company ~~~ platform
   end
-  entities["<b>Entities</b><br/>listing, order, user, seller and 73 more"]
+  entities["<b>Entities</b><br/>listing, order, user, seller and 74 more"]
   core["<b>Core</b><br/>configuration, widgets, notifications and 33 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
@@ -77,29 +77,29 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        72 |        164 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        90 |        264 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        40 |        103 |
-| [Entities](connections.md#entities)                         |                      |      77 |         |         |       383 |        306 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       138 |            |
+| [Entities](connections.md#entities)                         |                      |      78 |         |         |       388 |        310 |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       139 |            |
 | [Core](core.md)                                             |                      |      36 |         |         |       118 |        110 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        83 |        249 |
-| Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **615** | **870** | **534** | **3,996** |  **9,562** |
+| Toolkit                                                     |                      |         |         |         |        13 |            |
+| **Total**                                                   |                      | **616** | **870** | **534** | **4,003** |  **9,566** |
 
-These libraries import each other 44,683 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 44,903 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
 | `feature`     |       870 | A page, opened by a route                                  |
 | `widget`      |       534 | A self-contained piece that a layout can place on any page |
-| `ui`          |       726 | Presentational components                                  |
-| `data-access` |       550 | State and API calls                                        |
-| `testing`     |       542 | Fakes and sample data for the tests of other libraries     |
+| `ui`          |       727 | Presentational components                                  |
+| `data-access` |       551 | State and API calls                                        |
+| `testing`     |       543 | Fakes and sample data for the tests of other libraries     |
 | `shell`       |       420 | A domain's routes                                          |
-| `util`        |       134 | Types and plain functions                                  |
-| `source`      |       138 | Fulfils one contract for one outside system, on the server |
-| `contract`    |        82 | What the app needs from a source, as an interface          |
+| `util`        |       136 | Types and plain functions                                  |
+| `source`      |       139 | Fulfils one contract for one outside system, on the server |
+| `contract`    |        83 | What the app needs from a source, as an interface          |
 
 ## Inside a domain
 
