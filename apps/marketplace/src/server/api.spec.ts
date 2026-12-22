@@ -15,6 +15,15 @@ describe('api', () => {
     ]);
   });
 
+  it('says who can be tried out, and not who the real accounts are', async () => {
+    const answer = await (await createTestServer())
+      .visitor()
+      .get('/api/demo-people');
+
+    // Nobody set any: a client's own server has none.
+    expect(answer.json()).toEqual([]);
+  });
+
   it('tells a browser how a market is set up, but not where its data is', async () => {
     const server = await createTestServer({
       items: { listing: [] },
