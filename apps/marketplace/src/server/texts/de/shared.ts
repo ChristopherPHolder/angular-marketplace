@@ -1276,4 +1276,6 @@ export const shared: Words = {
     'Zum Beispiel Schichten, Designs oder Erstattungen',
   'There is no page like that': 'So eine Seite gibt es nicht',
   Optional: 'Freiwillig',
+  Photos: 'Fotos',
+  Done: 'Erledigt',
 };

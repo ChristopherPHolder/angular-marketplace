@@ -148,4 +148,89 @@ export const orders: Words = {
   'Too late': 'Zu spät',
   'Hurry a little': 'Ein wenig beeilen',
   'Take your time': 'Keine Eile',
+  'Add photos': 'Fotos hinzufügen',
+  'Add them to the claim': 'Zur Reklamation hinzufügen',
+  'Add what helps to understand it':
+    'Fügen Sie hinzu, was beim Verstehen hilft',
+  'Answer by': 'Antwort bis',
+  'As soon as you paid for something, you can tell us here what went wrong with it.':
+    'Sobald Sie etwas bezahlt haben, können Sie uns hier sagen, was schiefging.',
+  'Ask us to decide': 'Uns entscheiden lassen',
+  Claim: 'Reklamation',
+  Claims: 'Reklamationen',
+  'How much would be fair?': 'Wie viel wäre fair?',
+  'I paid twice, or too much': 'Ich habe doppelt oder zu viel bezahlt',
+  'It is broken': 'Es ist kaputt',
+  'It is solved': 'Es ist gelöst',
+  'It isn’t what was promised': 'Es ist nicht, was versprochen wurde',
+  'It never arrived': 'Es ist nie angekommen',
+  'It should still arrive in time': 'Es sollte noch pünktlich ankommen',
+  'Nothing to report yet': 'Noch nichts zu melden',
+  'Open a claim': 'Reklamation eröffnen',
+  'Photos of what is wrong': 'Fotos von dem, was nicht stimmt',
+  'Report a problem': 'Problem melden',
+  'Returns and claims': 'Rückgaben und Reklamationen',
+  'Send it to the seller': 'An den Verkäufer senden',
+  'Send the answer': 'Antwort senden',
+  'Show the damage, and the box if it was hit.':
+    'Zeigen Sie den Schaden, und den Karton, wenn er etwas abbekam.',
+  'Show what differs from the listing.':
+    'Zeigen Sie, was vom Angebot abweicht.',
+  'Take it back': 'Zurückziehen',
+  'Take the claim back?': 'Reklamation zurückziehen?',
+  'The seller has to answer. If they don’t, we decide.':
+    'Der Verkäufer muss antworten. Tut er es nicht, entscheiden wir.',
+  'The seller reads this, and we do when we have to decide.':
+    'Das liest der Verkäufer, und wir, wenn wir entscheiden müssen.',
+  'The seller took too long. You can ask us to decide.':
+    'Der Verkäufer hat zu lange gebraucht. Sie können uns entscheiden lassen.',
+  'There are no photos yet.': 'Es gibt noch keine Fotos.',
+  'We ask the carrier too.': 'Wir fragen auch beim Paketdienst nach.',
+  'We compare it with the payment.': 'Wir vergleichen es mit der Zahlung.',
+  'We look at what both of you said, and decide within two days.':
+    'Wir sehen uns an, was beide sagen, und entscheiden binnen zwei Tagen.',
+  'We passed “{what}” on to the seller':
+    'Wir haben „{what}“ an den Verkäufer weitergegeben',
+  'What happened?': 'Was ist passiert?',
+  'What is wrong?': 'Was stimmt nicht?',
+  'What you told us': 'Was Sie uns gesagt haben',
+  'You already told the seller about this order':
+    'Zu dieser Bestellung haben Sie dem Verkäufer schon geschrieben',
+  'You can report a problem when the day it was promised for is over, or once it is with you.':
+    'Ein Problem können Sie melden, wenn der versprochene Tag vorbei ist oder sobald es bei Ihnen ist.',
+  'You can’t open it again, and the seller gets the money.':
+    'Sie können sie nicht wieder öffnen, und der Verkäufer bekommt das Geld.',
+  'You have no claims. Good': 'Sie haben keine Reklamationen. Gut so',
+  'Your claim': 'Ihre Reklamation',
+  '{number} from {seller}, {day}': '{number} von {seller}, {day}',
+  '{share} % of what you paid': '{share} % von dem, was Sie bezahlt haben',
+  'What you sent back or reported, and who has to do something now.':
+    'Was Sie zurückgeschickt oder gemeldet haben, und wer jetzt etwas tun muss.',
+  'It is your turn': 'Sie sind dran',
+  'Somebody else is busy': 'Jemand anderes ist dran',
+  'When something is missing or broken, report it here. Your money is safe until it is solved.':
+    'Wenn etwas fehlt oder kaputt ist, melden Sie es hier. Ihr Geld ist sicher, bis es gelöst ist.',
+  'We couldn’t load the claims': 'Wir konnten die Reklamationen nicht laden',
+  'We have it, and pass it on to the seller.':
+    'Wir haben sie und geben sie an den Verkäufer weiter.',
+  'The seller has three days. After that, we decide.':
+    'Der Verkäufer hat drei Tage. Danach entscheiden wir.',
+  'We have a question for you. Open the claim to answer.':
+    'Wir haben eine Frage an Sie. Öffnen Sie die Reklamation, um zu antworten.',
+  'One of us reads everything now, and decides within two days.':
+    'Jemand von uns liest jetzt alles und entscheidet binnen zwei Tagen.',
+  'It is decided. Open the claim to see how.':
+    'Es ist entschieden. Öffnen Sie die Reklamation, um zu sehen, wie.',
+  'Choose what is wrong': 'Wählen Sie, was nicht stimmt',
+  'Say in a sentence or two what happened':
+    'Sagen Sie in ein, zwei Sätzen, was passiert ist',
+  'The seller has 3 days to answer. If you two don’t agree, we decide, and your money stays with us until then.':
+    'Der Verkäufer hat 3 Tage Zeit für eine Antwort. Werden Sie sich nicht einig, entscheiden wir, und so lange bleibt Ihr Geld bei uns.',
+  'We still need your answer. Without it, we decide with what we have.':
+    'Wir brauchen noch Ihre Antwort. Ohne sie entscheiden wir mit dem, was wir haben.',
+  'The seller has a question or an offer for you. Please answer.':
+    'Der Verkäufer hat eine Frage oder ein Angebot für Sie. Bitte antworten Sie.',
+  'You took it back, so nothing happens any more.':
+    'Sie haben sie zurückgezogen, es passiert also nichts mehr.',
+  'It is decided.': 'Es ist entschieden.',
 };
