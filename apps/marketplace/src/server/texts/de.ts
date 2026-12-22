@@ -1,10 +1,12 @@
 import { facts } from './facts.de';
+import { numbers } from './numbers.de';
 import { shopping } from './shopping.de';
 import { things } from './things.de';
 
 /** The app's words in German, by the English text in the code. */
 export const de: Readonly<Record<string, string>> = {
   ...facts,
+  ...numbers,
   ...things,
   ...shopping,
   // Around every page

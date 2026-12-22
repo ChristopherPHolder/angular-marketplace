@@ -1,10 +1,12 @@
 import { facts } from './facts.es';
+import { numbers } from './numbers.es';
 import { shopping } from './shopping.es';
 import { things } from './things.es';
 
 /** The app's words in Spanish, by the English text in the code. */
 export const es: Readonly<Record<string, string>> = {
   ...facts,
+  ...numbers,
   ...things,
   ...shopping,
   // Around every page
