@@ -46,7 +46,7 @@ export function drawLines(
       value === null ? null : { x: x(index), y: plot.y(value) },
     );
   const marks = series.flatMap(({ values }, index): Mark[] => {
-    const color = chartColor(index);
+    const color = chartColor(index, series.length);
     const ranges = stacked?.[index];
     const top = lineOf(ranges?.map(([, end]) => end) ?? values);
     const line: Mark = { path: linePath(top), color, look: 'line' };
@@ -75,7 +75,7 @@ export function drawSparkline(
     value === null ? null : { x: x(index), y: y(value) },
   );
   const last = points.findLast((point) => point !== null);
-  const color = chartColor(0);
+  const color = chartColor(0, 1);
   return {
     marks: [
       { path: linePath(points), color, look: 'line' },
@@ -115,7 +115,7 @@ export function seriesSpots(
       entries: series.map(({ name, values }, order) => ({
         name,
         value: writeOrGap(values[index], write),
-        color: chartColor(order),
+        color: chartColor(order, series.length),
       })),
     };
   });

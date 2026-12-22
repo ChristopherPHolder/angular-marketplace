@@ -36,7 +36,7 @@ export function drawColumns(
   const marks = series.flatMap(({ values }, order) =>
     values.flatMap((value, index): Mark[] => {
       if (!value) return [];
-      const color = chartColor(order);
+      const color = chartColor(order, series.length);
       const x = bands.start(index) + (isStacked ? 0 : order * (width + GAP));
       const [from, to] = stacked?.[order][index] ?? [0, value];
       const isOnTop =

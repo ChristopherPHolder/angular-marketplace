@@ -59,7 +59,7 @@ function drawRing(
 ): Drawing {
   const ring = { ...circle, inner: circle.outer * 0.78 };
   const share = shareOf(data);
-  const color = chartColor(0);
+  const color = chartColor(0, 1);
   return {
     marks: [
       { path: ringPath(ring, start, start + turn), color: tint(color) },
