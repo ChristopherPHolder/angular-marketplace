@@ -2,30 +2,32 @@
   page="search/wanted/wanted-ad"
   [context]="{ listingId: id() }"
 >
-  <ng-template coreSlot="main">
-    @if (listing.hasValue()) {
-      @let shown = listing.value();
-      <search-wanted-ad-page-header [listing]="shown">
+  @if (listing.hasValue()) {
+    @let shown = listing.value();
+    <ng-template coreSlot="media" use="default">
+      <search-wanted-ad-page-media [listing]="shown" />
+    </ng-template>
+    <ng-template coreSlot="summary">
+      <search-wanted-ad-page-heading [listing]="shown">
         <core-actions-menu [params]="{ listingId: shown.id }" />
-      </search-wanted-ad-page-header>
-
-      <div class="columns">
-        <div>
-          <search-wanted-ad-page-main-section [listing]="shown" />
-          <section>
-            <h2>{{ 'What happened when' | text }}</h2>
-            <core-moments [moments]="moments()" />
-          </section>
-        </div>
-        <aside>
-          <search-wanted-ad-page-summary [listing]="shown" />
-        </aside>
-      </div>
-      <search-wanted-ad-page-related-section [items]="others()" />
-    } @else if (listing.error()) {
+      </search-wanted-ad-page-heading>
+    </ng-template>
+    <ng-template coreSlot="main" use="default">
+      <search-wanted-ad-page-story [listing]="shown" />
+    </ng-template>
+    <ng-template coreSlot="summary" use="default">
+      <search-wanted-ad-page-facts [listing]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      <search-wanted-ad-page-related [items]="others()" />
+    </ng-template>
+  } @else if (listing.error()) {
+    <ng-template coreSlot="main" use="alone">
       <core-load-failure [error]="listing.error()" (retry)="listing.reload()" />
-    } @else {
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
       <search-wanted-ad-page-skeleton />
-    }
-  </ng-template>
+    </ng-template>
+  }
 </core-page-layout>

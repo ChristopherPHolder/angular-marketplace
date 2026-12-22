@@ -1,19 +1,17 @@
 import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingHighlight } from '@marketplace/entities/listing/ui';
 
 /** What there is to know about this listing. */
 @Component({
-  selector: 'search-wanted-ad-page-main-section',
-  imports: [ListingHighlight, TextPipe],
-  template: `<entity-listing-highlight [listing]="listing()" />
-    @if (listing().description; as description) {
-      <section>
-        <h2>{{ 'Description' | text }}</h2>
-        <p>{{ description }}</p>
-      </section>
-    } `,
+  selector: 'search-wanted-ad-page-story',
+  imports: [TextPipe],
+  template: `@if (listing().description; as description) {
+    <section>
+      <h2>{{ 'Description' | text }}</h2>
+      <p>{{ description }}</p>
+    </section>
+  } `,
   styles: `
     :host {
       display: grid;
@@ -32,6 +30,6 @@ import { ListingHighlight } from '@marketplace/entities/listing/ui';
     }
   `,
 })
-export class WantedAdPageMainSection {
+export class WantedAdPageStory {
   readonly listing = input.required<Listing>();
 }
