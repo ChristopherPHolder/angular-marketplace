@@ -1,0 +1,27 @@
+@for (section of sections(); track section.name) {
+  <section>
+    <h3>{{ section.name | text }}</h3>
+    <button
+      type="button"
+      dsButton
+      variant="ghost"
+      size="small"
+      [attr.aria-label]="'Change {name}' | text: { name: section.name | text }"
+      (click)="changed.emit($index)"
+    >
+      {{ 'Change' | text }}
+    </button>
+    <dl>
+      @for (line of section.lines; track line.label) {
+        <div>
+          <dt>{{ line.label | text }}</dt>
+          <dd>{{ line.answer }}</dd>
+        </div>
+      } @empty {
+        <div>
+          <dt>{{ 'Nothing filled in' | text }}</dt>
+        </div>
+      }
+    </dl>
+  </section>
+}

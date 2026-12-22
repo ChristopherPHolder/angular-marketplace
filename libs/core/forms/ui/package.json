@@ -7,6 +7,10 @@
     "@angular/forms": "^22.3.0",
     "@marketplace/core/forms/util": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/localization/util": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/progress": "0.0.1",
     "@marketplace/toolkit/ids": "0.0.1"
   },
   "sideEffects": false,

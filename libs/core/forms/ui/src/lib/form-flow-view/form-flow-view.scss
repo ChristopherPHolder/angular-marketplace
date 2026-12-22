@@ -1,0 +1,14 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 5);
+}
+
+h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+
+button {
+  justify-self: start;
+}
