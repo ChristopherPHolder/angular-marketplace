@@ -237,7 +237,7 @@ const sliderHero = block((at) => {
   const link = `[coreMarketLink]="slide.link"`;
   const picture = (sizes) => image('slide.picture', '100vw', sizes);
   const NAMES = `role="region" aria="Highlights"`;
-  const TURNS = `coreTurns #turns="turns" [count]="slides().length" [seconds]="options().seconds"`;
+  const TURNS = `dsTurns #turns="turns" [count]="slides().length" [seconds]="options().seconds"`;
   const off = `[attr.inert]="$index === turns.at() ? null : ''"`;
   const TITLE =
     'font: 700 clamp(2rem, 1rem + 4.5cqi, 4.5rem) / 1.05 var(--font-heading); letter-spacing: -0.025em; text-wrap: balance;';

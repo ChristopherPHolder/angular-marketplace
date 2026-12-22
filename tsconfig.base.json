@@ -409,9 +409,6 @@
       "@marketplace/design-system/card": [
         "./libs/design-system/card/src/index.ts"
       ],
-      "@marketplace/design-system/carousel": [
-        "./libs/design-system/carousel/src/index.ts"
-      ],
       "@marketplace/design-system/checkbox": [
         "./libs/design-system/checkbox/src/index.ts"
       ],
@@ -615,6 +612,9 @@
       ],
       "@marketplace/design-system/tree": [
         "./libs/design-system/tree/src/index.ts"
+      ],
+      "@marketplace/design-system/turns": [
+        "./libs/design-system/turns/src/index.ts"
       ],
       "@marketplace/design-system/video": [
         "./libs/design-system/video/src/index.ts"

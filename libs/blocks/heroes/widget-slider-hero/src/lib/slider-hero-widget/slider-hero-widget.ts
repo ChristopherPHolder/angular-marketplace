@@ -2,10 +2,10 @@ import { Component, computed, inject } from '@angular/core';
 import { HeroesStore } from '@marketplace/blocks/heroes/data-access';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
-import { Turns } from '@marketplace/core/motion/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Icon } from '@marketplace/design-system/icon';
+import { Turns } from '@marketplace/design-system/turns';
 import { listingTitle } from '@marketplace/entities/listing/model';
 import { ShownSlide } from '../shown-slide';
 import {

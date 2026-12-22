@@ -1,7 +1,7 @@
 {
-  "name": "design-system-carousel",
+  "name": "design-system-turns",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/design-system/carousel/src",
+  "sourceRoot": "libs/design-system/turns/src",
   "prefix": "ds",
   "projectType": "library",
   "tags": ["layer:design-system", "type:ui"],
@@ -11,12 +11,12 @@
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "defaultConfiguration": "production",
       "options": {
-        "project": "libs/design-system/carousel/ng-package.json",
-        "tsConfig": "libs/design-system/carousel/tsconfig.lib.json"
+        "project": "libs/design-system/turns/ng-package.json",
+        "tsConfig": "libs/design-system/turns/tsconfig.lib.json"
       },
       "configurations": {
         "production": {
-          "tsConfig": "libs/design-system/carousel/tsconfig.lib.prod.json"
+          "tsConfig": "libs/design-system/turns/tsconfig.lib.prod.json"
         },
         "development": {}
       }

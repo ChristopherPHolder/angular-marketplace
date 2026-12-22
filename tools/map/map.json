@@ -2381,7 +2381,7 @@
       "purpose": "Animations and gestures that respect what people have switched off",
       "libraries": ["ui", "util"],
       "uses": ["configuration"],
-      "components": ["reveal", "swipe area", "page transition", "turns"]
+      "components": ["reveal", "swipe area", "page transition"]
     },
     {
       "name": "widgets",
@@ -2628,7 +2628,6 @@
     "button-group",
     "calendar",
     "card",
-    "carousel",
     "checkbox",
     "chip",
     "code-input",
@@ -2697,6 +2696,7 @@
     "tour",
     "transfer-list",
     "tree",
+    "turns",
     "video",
     "virtual-list"
   ],

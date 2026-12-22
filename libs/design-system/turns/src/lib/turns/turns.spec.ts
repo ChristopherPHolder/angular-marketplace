@@ -54,7 +54,7 @@ describe(Turns, () => {
 
   @Component({
     imports: [Turns],
-    template: `<div coreTurns #turns="turns" [count]="3" [seconds]="0.02">
+    template: `<div dsTurns #turns="turns" [count]="3" [seconds]="0.02">
       <button type="button">{{ turns.at() + 1 }} of 3</button>
     </div>`,
   })

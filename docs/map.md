@@ -51,25 +51,25 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |         79 |
 | [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      57 |        89 |        201 |
 | [`product`](#product)                                       | For everyone         |      25 |      31 |      91 |       217 |        504 |
-| [`studio`](#studio)                                         | Running a market     |      23 |      54 |      17 |       163 |        314 |
+| [`studio`](#studio)                                         | Running a market     |      23 |      53 |      17 |       162 |        313 |
 | [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |        209 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |        92 |        200 |
 | [`platform`](#platform)                                     | Running the platform |       8 |      17 |       8 |        57 |        121 |
 | [Entities](connections.md#entities)                         |                      |      31 |         |         |       153 |        110 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        92 |            |
-| [Core](core.md)                                             |                      |      34 |         |         |       113 |        108 |
+| [Core](core.md)                                             |                      |      34 |         |         |       113 |        107 |
 | [Fields](components.md#fields)                              |                      |      43 |         |         |        43 |        301 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        82 |        246 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **358** | **395** | **393** | **2,228** |  **4,400** |
+| **Total**                                                   |                      | **358** | **394** | **393** | **2,227** |  **4,398** |
 
-These libraries import each other 24,202 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 24,179 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       395 | A page, opened by a route                                  |
+| `feature`     |       394 | A page, opened by a route                                  |
 | `widget`      |       393 | A self-contained piece that a layout can place on any page |
 | `ui`          |       469 | Presentational components                                  |
 | `data-access` |       286 | State and API calls                                        |
@@ -766,7 +766,7 @@ flowchart LR
   studio_broadcasts --- studio_broadcasts_pages["broadcasts<br/>create a broadcast"]:::pages
   studio_broadcasts_pages --- studio_broadcasts_widgets["broadcast status"]:::widgets
   studio --- studio_notification-rules["<b>notification-rules</b>"]
-  studio_notification-rules --- studio_notification-rules_pages["notification rules<br/>rule editor"]:::pages
+  studio_notification-rules --- studio_notification-rules_pages["notification rules"]:::pages
   studio --- studio_audience-rules["<b>audience-rules</b>"]
   studio_audience-rules --- studio_audience-rules_pages["audience rules<br/>audience rule"]:::pages
   studio --- studio_experiments["<b>experiments</b>"]

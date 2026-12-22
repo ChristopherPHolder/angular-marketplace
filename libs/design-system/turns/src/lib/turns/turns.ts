@@ -15,10 +15,10 @@ import {
  * gets `seconds`, waits while somebody points at it or is in it with the
  * keyboard, and leaves moving to people who asked for less of it.
  *
- * `<div coreTurns #turns="turns" [count]="items().length" [seconds]="6">`
+ * `<div dsTurns #turns="turns" [count]="items().length" [seconds]="6">`
  */
 @Directive({
-  selector: '[coreTurns]',
+  selector: '[dsTurns]',
   exportAs: 'turns',
   host: {
     '(mouseenter)': 'isPointedAt.set(true)',

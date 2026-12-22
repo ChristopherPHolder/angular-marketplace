@@ -1,5 +1,5 @@
 {
-  "name": "@marketplace/design-system/carousel",
+  "name": "@marketplace/design-system/turns",
   "version": "0.0.1",
   "peerDependencies": {
     "@angular/core": "^22.3.0"
