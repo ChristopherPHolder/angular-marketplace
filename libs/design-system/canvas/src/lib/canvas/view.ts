@@ -31,6 +31,26 @@ export function fitView(frame: Size, content: Size): View {
   return { zoom: width / content.width, x, y };
 }
 
+/**
+ * As much of the content as can be read, from its top. A few words would get
+ * huge otherwise, and a long list tiny.
+ */
+export function readView(
+  frame: Size,
+  content: Size,
+  [least, most]: readonly [number, number],
+): View {
+  const all = fitView(frame, content);
+  const zoom = Math.min(most, Math.max(least, all.zoom));
+  if (zoom === all.zoom) return all;
+  const middle = (room: number, size: number) => (room - size * zoom) / 2;
+  return {
+    zoom,
+    x: middle(frame.width, content.width),
+    y: Math.max(0, middle(frame.height, content.height)),
+  };
+}
+
 /** Closer or farther, while the point under the pointer stays where it is. */
 export function zoomAround(view: View, at: Point, zoom: number): View {
   const factor = zoom / view.zoom;
