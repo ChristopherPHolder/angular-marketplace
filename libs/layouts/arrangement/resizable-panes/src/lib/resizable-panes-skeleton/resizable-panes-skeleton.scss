@@ -1,32 +1,22 @@
 :host {
   display: block;
+  container-type: inline-size;
 }
 
 .shape {
-  min-block-size: 320px;
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--color-text) 9%, var(--color-background));
-  animation: pulse calc(var(--motion) * 5) ease-in-out infinite alternate;
+  --height: 320px;
 }
 
 .shapes {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  grid-auto-columns: 85%;
   gap: calc(var(--space) * 4);
+  overflow: hidden;
 }
 
-// A phone shows one pane at a time.
-.phone {
-  display: block;
-
-  .shape + .shape {
-    display: none;
-  }
-}
-
-@keyframes pulse {
-  to {
-    opacity: 0.45;
+@container (width >= 40rem) {
+  .shapes {
+    grid-auto-columns: 1fr;
   }
 }

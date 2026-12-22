@@ -1,0 +1,36 @@
+<div [class]="['tabs', options().look, 'at-' + options().position]">
+  <div class="bar" layoutTabKeys [vertical]="options().position === 'side'">
+    @for (item of items(); track item.id) {
+      <button
+        #tab
+        type="button"
+        role="tab"
+        [coreOnly]="item.only"
+        [id]="item.id + '-tab'"
+        [attr.aria-controls]="item.id + '-panel'"
+        [attr.aria-selected]="item === current()"
+        [tabindex]="item === current() ? 0 : -1"
+        (click)="open(item)"
+        (focus)="options().activate === 'automatic' && open(item)"
+      >
+        {{ item.label }}
+      </button>
+    }
+  </div>
+  <div class="panels">
+    @for (item of items(); track item.id) {
+      @let phone = item === onPhone();
+      @let desktop = item === onDesktop();
+      <div
+        role="tabpanel"
+        [coreOnly]="phone === desktop ? undefined : phone ? 'phone' : 'desktop'"
+        [id]="item.id + '-panel'"
+        [attr.aria-labelledby]="item.id + '-tab'"
+        [attr.hidden]="phone || desktop ? null : 'until-found'"
+        (beforematch)="open(item)"
+      >
+        <ng-container [ngTemplateOutlet]="item.content" />
+      </div>
+    }
+  </div>
+</div>

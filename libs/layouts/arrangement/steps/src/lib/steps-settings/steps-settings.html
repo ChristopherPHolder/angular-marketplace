@@ -3,43 +3,23 @@
   <label>
     {{ 'Order' | text }}
     <select
-      #order
+      dsSelect
       [value]="settings().order"
-      (change)="change('order', order.value)"
+      (valueChange)="change('order', $event)"
     >
       <option value="fixed">{{ 'One after another' | text }}</option>
       <option value="free">{{ 'Any step at any time' | text }}</option>
     </select>
   </label>
   <label>
-    {{ 'Place of the list on a desktop' | text }}
-    <select
-      #position
-      [value]="settings().position"
-      (change)="change('position', position.value)"
-    >
-      <option value="top">{{ 'Above' | text }}</option>
-      <option value="side">{{ 'Beside' | text }}</option>
-    </select>
-  </label>
-  <label class="check">
-    <input
-      #numbered
-      type="checkbox"
-      [checked]="settings().numbered"
-      (change)="change('numbered', numbered.checked)"
-    />
-    {{ 'Number the steps' | text }}
-  </label>
-  <label>
     {{ 'Level of the headings' | text }}
     <input
-      #headingLevel
+      dsInput
       type="number"
       min="2"
       max="6"
-      [value]="settings().headingLevel"
-      (change)="change('headingLevel', headingLevel.valueAsNumber)"
+      [value]="'' + settings().headingLevel"
+      (change)="change('headingLevel', numberIn($event))"
     />
   </label>
 </fieldset>

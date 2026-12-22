@@ -7,38 +7,40 @@ import {
 } from '@angular/core';
 
 /**
- * Arrow keys, Home and End for a row of tabs, as the WAI-ARIA tabs pattern describes.
- * It only moves the focus. What a focused tab does is up to the tab.
+ * Arrow keys, Home and End for a row or column of tabs, as the WAI-ARIA tabs pattern
+ * describes. It only moves the focus. What a focused tab does is up to the tab.
  */
 @Directive({
   selector: '[layoutTabKeys]',
-  host: {
-    role: 'tablist',
-    '[attr.aria-orientation]': "vertical() ? 'vertical' : 'horizontal'",
-    '(keydown)': 'move($event)',
-  },
+  host: { role: 'tablist', '(keydown)': 'move($event)' },
 })
 export class TabKeys {
+  /** A column can become a row in a narrow place, so there all four arrows work. */
   readonly vertical = input(false, { transform: booleanAttribute });
 
   private readonly list: HTMLElement = inject(ElementRef).nativeElement;
 
   protected move(event: KeyboardEvent): void {
-    const tabs = [...this.list.querySelectorAll<HTMLElement>('[role=tab]')];
+    const tabs = [
+      ...this.list.querySelectorAll<HTMLElement>('[role=tab]'),
+    ].filter((tab) => getComputedStyle(tab).display !== 'none');
     const current = tabs.findIndex((tab) => tab === event.target);
-    const next = this.next(event.key, current, tabs.length - 1);
+    const next = this.next(event.key, current, tabs.length);
     if (current < 0 || next === undefined) return;
     event.preventDefault();
     tabs[next].focus();
   }
 
-  private next(key: string, current: number, last: number): number | undefined {
-    if (key === 'Home') return 0;
-    if (key === 'End') return last;
-    if (key === (this.vertical() ? 'ArrowDown' : 'ArrowRight'))
-      return current === last ? 0 : current + 1;
-    if (key === (this.vertical() ? 'ArrowUp' : 'ArrowLeft'))
-      return current === 0 ? last : current - 1;
-    return undefined;
+  private next(key: string, current: number, count: number) {
+    const [left, right] = this.list.matches(':dir(rtl)') ? [1, -1] : [-1, 1];
+    const steps: Readonly<Record<string, number>> = {
+      Home: -current,
+      End: -current - 1,
+      ArrowLeft: left,
+      ArrowRight: right,
+      ...(this.vertical() && { ArrowDown: 1, ArrowUp: -1 }),
+    };
+    const step = steps[key];
+    return step === undefined ? step : (current + step + count) % count;
   }
 }

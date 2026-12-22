@@ -1,12 +1,13 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Select } from '@marketplace/design-system/select';
 import { TabsOptions, readTabsOptions } from '../tabs-options';
 
 /** The studio's form for tabs. */
 @Component({
   selector: 'layout-tabs-settings',
-  imports: [TextPipe],
+  imports: [Select, TextPipe],
   templateUrl: './tabs-settings.html',
   styleUrl: './tabs-settings.scss',
 })

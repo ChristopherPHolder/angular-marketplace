@@ -1,8 +1,6 @@
-import { NgComponentOutlet } from '@angular/common';
 import {
   Component,
   TemplateRef,
-  Type,
   computed,
   input,
   inputBinding,
@@ -14,53 +12,42 @@ import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
 import { LayoutItem } from '@marketplace/core/layout/util';
-import { TabsDesktop } from './tabs-desktop/tabs-desktop';
-import { readTabsOptions } from './tabs-options';
-import { TabsPhone } from './tabs-phone/tabs-phone';
-import { TabsSettings } from './tabs-settings/tabs-settings';
+import { Tabs } from './tabs';
+import { readTabsOptions } from '../tabs-options';
+import { TabsSettings } from '../tabs-settings/tabs-settings';
 
-describe('Tabs', () => {
-  it.each([TabsPhone, TabsDesktop])(
-    'opens one tab at a time',
-    async (layout) => {
-      mountTabs(layout, ['details', 'reviews', 'delivery']);
-      await expect.poll(getVisibleTexts).toEqual(['About details']);
+describe(Tabs, () => {
+  it('opens one tab at a time and keeps the others in the page', async () => {
+    mountTabs(['details', 'reviews', 'delivery']);
+    await expect.poll(getVisibleTexts).toEqual(['About details']);
 
-      await userEvent.click(screen.getByRole('tab', { name: 'reviews' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'reviews' }));
 
-      await expect.poll(getVisibleTexts).toEqual(['About reviews']);
-      expect(screen.getByRole('tabpanel', { name: 'reviews' })).toBeTruthy();
-    },
-  );
-
-  it('keeps the widgets of closed tabs in the page', async () => {
-    mountTabs(TabsDesktop, ['details', 'reviews']);
-
-    const closed = await screen.findByText('About reviews');
-
-    expect(closed.closest('[hidden]')?.getAttribute('hidden')).toBe(
-      'until-found',
-    );
+    await expect.poll(getVisibleTexts).toEqual(['About reviews']);
+    expect(screen.getByRole('tabpanel', { name: 'reviews' })).toBeTruthy();
+    const closed = screen.getByText('About details').closest('[hidden]');
+    expect(closed?.getAttribute('hidden')).toBe('until-found');
   });
 
-  it('moves with the arrow keys, around the ends', async () => {
-    mountTabs(TabsDesktop, ['details', 'reviews', 'delivery']);
+  it.each([
+    { dir: 'ltr', next: '{ArrowRight}', previous: '{ArrowLeft}' },
+    { dir: 'rtl', next: '{ArrowLeft}', previous: '{ArrowRight}' },
+  ])('follows the arrow keys around the ends in $dir', async (keys) => {
+    document.body.dir = keys.dir;
+    onTestFinished(() => document.body.removeAttribute('dir'));
+    mountTabs(['details', 'reviews', 'delivery']);
     await screen.findAllByRole('tab');
 
     await userEvent.tab();
-    await userEvent.keyboard('{ArrowLeft}');
+    await userEvent.keyboard(keys.previous);
     await expect.poll(getVisibleTexts).toEqual(['About delivery']);
-    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    await userEvent.keyboard(keys.next + keys.next);
 
     await expect.poll(getVisibleTexts).toEqual(['About reviews']);
-    expect(document.activeElement?.textContent.trim()).toBe('reviews');
   });
 
   it('waits for Enter when the market wants that', async () => {
-    mountTabs(TabsDesktop, ['details', 'reviews'], {
-      activate: 'manual',
-      position: 'side',
-    });
+    mountTabs(['details', 'reviews'], { activate: 'manual', position: 'side' });
     await screen.findAllByRole('tab');
 
     await userEvent.tab();
@@ -71,22 +58,24 @@ describe('Tabs', () => {
     await expect.poll(getVisibleTexts).toEqual(['About reviews']);
   });
 
-  it('leads to the next tab from the end of a tab on a phone', async () => {
-    mountTabs(TabsPhone, ['details', 'reviews']);
+  it('starts with the first tab a phone has, and skips what it has not', async () => {
+    setUpPhone();
+    mountTabs(['map', 'details', 'reviews'], {}, { map: 'desktop' });
 
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Next: reviews' }),
-    );
+    await screen.findByRole('tab', { name: 'details', selected: true });
+    expect(screen.getAllByRole('tab')).toHaveLength(2);
+    expect(screen.getByRole('tabpanel', { name: 'details' })).toBeTruthy();
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowLeft}');
 
-    await expect.poll(getVisibleTexts).toEqual(['About reviews']);
-    expect(document.activeElement?.textContent.trim()).toBe('reviews');
+    await screen.findByRole('tab', { name: 'reviews', selected: true });
   });
 
   it('changes one setting, and replaces what it cannot use', async () => {
     const { optionsChange } = mountSettings({ look: 'filled' });
 
     await userEvent.selectOptions(
-      await screen.findByLabelText('Place of the tabs on a desktop'),
+      await screen.findByLabelText('Place of the tabs'),
       'Beside',
     );
 
@@ -98,9 +87,20 @@ describe('Tabs', () => {
       position: 'top',
       look: 'underline',
       activate: 'manual',
-      nextOnPhone: true,
     });
   });
+
+  /** jsdom knows no media queries, so this does what the page layout does on a phone. */
+  function setUpPhone() {
+    const style = document.createElement('style');
+    style.textContent = ':root body .core-only-desktop { display: none }';
+    document.head.append(style);
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    onTestFinished(() => {
+      style.remove();
+      vi.unstubAllGlobals();
+    });
+  }
 
   function getVisibleTexts() {
     return screen
@@ -110,15 +110,15 @@ describe('Tabs', () => {
   }
 
   function mountTabs(
-    layout: Type<unknown>,
     labels: readonly string[],
     options: Options = {},
+    only: Only = {},
   ) {
     TestBed.createComponent(Page, {
       bindings: [
-        inputBinding('layout', () => layout),
         inputBinding('labels', () => labels),
         inputBinding('options', () => options),
+        inputBinding('only', () => only),
       ],
     });
   }
@@ -135,34 +135,33 @@ describe('Tabs', () => {
   }
 });
 
+/** Which widget is for which screen only. */
+type Only = Readonly<Record<string, LayoutItem['only']>>;
+
 @Component({
   selector: 'layout-page',
-  imports: [NgComponentOutlet],
+  imports: [Tabs],
   template: `
     @for (label of labels(); track label) {
       <ng-template #content
         ><p>About {{ label }}</p></ng-template
       >
     }
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: { items: items(), options: options() }
-      "
-    />
+    <layout-tabs [items]="items()" [options]="options()" />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly labels = input.required<readonly string[]>();
   readonly options = input<Options>({});
+  readonly only = input<Only>({});
 
   private readonly contents = viewChildren('content', { read: TemplateRef });
   protected readonly items = computed((): readonly LayoutItem[] =>
     this.contents().map((content, index) => ({
-      id: `${index}`,
+      id: `item-${index}`,
       label: this.labels()[index],
       content,
+      only: this.only()[this.labels()[index]],
     })),
   );
 }

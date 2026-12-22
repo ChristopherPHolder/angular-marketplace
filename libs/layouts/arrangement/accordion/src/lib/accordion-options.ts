@@ -8,7 +8,7 @@ export interface AccordionOptions {
   readonly several: boolean;
   /** Lines between the parts, or a card for each. */
   readonly look: 'lines' | 'cards';
-  /** How many columns a desktop shows. */
+  /** How many columns there are when there is room. */
   readonly columns: number;
   /** Where the names of the parts are in the outline of the page. */
   readonly headingLevel: number;
@@ -29,30 +29,18 @@ export function readAccordionOptions(options: Options): AccordionOptions {
     openFirst: yesOrNo(options['openFirst'], defaults.openFirst),
     several: yesOrNo(options['several'], defaults.several),
     look: oneOf(options['look'], ['lines', 'cards'], defaults.look),
-    columns: whole(options['columns'], 1, 2, defaults.columns),
-    headingLevel: whole(options['headingLevel'], 2, 6, defaults.headingLevel),
+    columns: between(1, options['columns'], 2, defaults.columns),
+    headingLevel: between(2, options['headingLevel'], 6, defaults.headingLevel),
   };
 }
 
-function yesOrNo(value: unknown, otherwise: boolean): boolean {
-  return typeof value === 'boolean' ? value : otherwise;
-}
+const yesOrNo = (value: unknown, otherwise: boolean) =>
+  typeof value === 'boolean' ? value : otherwise;
 
-function oneOf<T extends string>(
-  value: unknown,
-  choices: readonly T[],
-  otherwise: T,
-): T {
-  return choices.find((choice) => choice === value) ?? otherwise;
-}
+const oneOf = <T>(value: unknown, choices: readonly T[], otherwise: T) =>
+  choices.find((choice) => choice === value) ?? otherwise;
 
-function whole(
-  value: unknown,
-  least: number,
-  most: number,
-  otherwise: number,
-): number {
-  return typeof value === 'number' && Number.isFinite(value)
-    ? Math.min(most, Math.max(least, Math.round(value)))
-    : otherwise;
-}
+const between = (least: number, value: unknown, most: number, other: number) =>
+  Number.isFinite(value)
+    ? Math.min(most, Math.max(least, value as number))
+    : other;

@@ -2,18 +2,18 @@ import { Options } from '@marketplace/core/configuration/util';
 
 /** What a market can choose about resizable panes. */
 export interface ResizablePanesOptions {
-  /** The widths a desktop starts with, in percent. What is missing shares the rest. */
-  readonly sizes: readonly number[];
+  /** How wide the first pane is to start with, in percent. The others share the rest. */
+  readonly first: number;
   /** How narrow a pane can get, in percent. */
   readonly smallest: number;
-  /** How high the panes are on a desktop. When it is fixed, each scrolls by itself. */
-  readonly height: 'content' | 'medium' | 'screen';
+  /** Give all panes the height of a screen, so each scrolls by itself. */
+  readonly sameHeight: boolean;
 }
 
 export const RESIZABLE_PANES_DEFAULTS: ResizablePanesOptions = {
-  sizes: [],
+  first: 50,
   smallest: 15,
-  height: 'content',
+  sameHeight: false,
 };
 
 /** Configuration may hold anything. What we can't use becomes the default. */
@@ -22,40 +22,16 @@ export function readResizablePanesOptions(
 ): ResizablePanesOptions {
   const defaults = RESIZABLE_PANES_DEFAULTS;
   return {
-    sizes: readSizes(options['sizes']),
-    smallest: whole(options['smallest'], 5, 30, defaults.smallest),
-    height: oneOf(
-      options['height'],
-      ['content', 'medium', 'screen'],
-      defaults.height,
-    ),
+    first: between(10, options['first'], 90, defaults.first),
+    smallest: between(5, options['smallest'], 30, defaults.smallest),
+    sameHeight: yesOrNo(options['sameHeight'], defaults.sameHeight),
   };
 }
 
-function readSizes(value: unknown): readonly number[] {
-  return Array.isArray(value)
-    ? value.filter(
-        (size): size is number =>
-          typeof size === 'number' && size > 0 && size < 100,
-      )
-    : [];
-}
+const between = (least: number, value: unknown, most: number, other: number) =>
+  Number.isFinite(value)
+    ? Math.min(most, Math.max(least, value as number))
+    : other;
 
-function whole(
-  value: unknown,
-  least: number,
-  most: number,
-  otherwise: number,
-): number {
-  return typeof value === 'number' && Number.isFinite(value)
-    ? Math.min(most, Math.max(least, Math.round(value)))
-    : otherwise;
-}
-
-function oneOf<T extends string>(
-  value: unknown,
-  choices: readonly T[],
-  otherwise: T,
-): T {
-  return choices.find((choice) => choice === value) ?? otherwise;
-}
+const yesOrNo = (value: unknown, otherwise: boolean) =>
+  typeof value === 'boolean' ? value : otherwise;

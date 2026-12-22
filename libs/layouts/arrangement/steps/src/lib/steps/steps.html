@@ -1,0 +1,56 @@
+<nav [attr.aria-label]="'Steps' | text">
+  <ol>
+    @for (item of items(); track item.id; let index = $index) {
+      <li [class.done]="index < furthest()" [coreOnly]="item.only">
+        <button
+          type="button"
+          [attr.aria-current]="index === current() ? 'step' : null"
+          [disabled]="options().order === 'fixed' && index > furthest()"
+          (click)="go(item)"
+        >
+          <span class="name">{{ item.label }}</span>
+        </button>
+      </li>
+    }
+  </ol>
+</nav>
+@for (item of items(); track item.id) {
+  @let onPhone = item === phone()[1];
+  @let onDesktop = item === desktop()[1];
+  <section
+    [hidden]="!onPhone && !onDesktop"
+    [coreOnly]="onlyOn(onPhone, onDesktop)"
+  >
+    <div
+      #heading
+      class="heading"
+      role="heading"
+      tabindex="-1"
+      [attr.aria-level]="options().headingLevel"
+    >
+      {{ item.label }}
+    </div>
+    <ng-container [ngTemplateOutlet]="item.content" />
+  </section>
+}
+<div class="buttons">
+  @if (phone()[0] || desktop()[0]) {
+    <button
+      type="button"
+      [coreOnly]="onlyOn(!!phone()[0], !!desktop()[0])"
+      (click)="move(-1)"
+    >
+      {{ 'Back' | text }}
+    </button>
+  }
+  @if (phone()[2] || desktop()[2]) {
+    <button
+      type="button"
+      class="next"
+      [coreOnly]="onlyOn(!!phone()[2], !!desktop()[2])"
+      (click)="move(1)"
+    >
+      {{ 'Next' | text }}
+    </button>
+  }
+</div>
