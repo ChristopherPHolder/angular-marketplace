@@ -4592,9 +4592,9 @@
     {
       "name": "editor",
       "group": "page",
-      "purpose": "Rich text editing",
+      "purpose": "Writing text and content made of blocks, and showing it",
       "libraries": ["ui", "util"],
-      "uses": ["media"]
+      "uses": ["media", "configuration", "localization", "navigation", "widgets"]
     },
     {
       "name": "documents",
@@ -4731,6 +4731,7 @@
     "date-picker",
     "date-range-picker",
     "dialog",
+    "diff-view",
     "divider",
     "drag-list",
     "drawer",
