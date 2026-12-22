@@ -9,13 +9,13 @@ import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Input } from '@marketplace/design-system/input';
-import { AgeRange, readAgeRange } from '../age-range';
+import { NumberRange, readNumberRange } from '../number-range';
 
-/** Age range in the sell form. */
+/** Number range in the sell form. */
 @Component({
-  selector: 'field-age-range-form-input',
+  selector: 'field-number-range-form-input',
   imports: [FormField, Input, TextPipe],
-  templateUrl: './age-range-form-input.html',
+  templateUrl: './number-range-form-input.html',
   styles: `
     :host {
       display: grid;
@@ -24,15 +24,15 @@ import { AgeRange, readAgeRange } from '../age-range';
     }
   `,
 })
-export class AgeRangeFormInput {
+export class NumberRangeFormInput {
   readonly attribute = input.required<AttributeDefinition>();
-  readonly value = input<AgeRange | undefined, unknown>(undefined, {
-    transform: readAgeRange,
+  readonly value = input<NumberRange | undefined, unknown>(undefined, {
+    transform: readNumberRange,
   });
-  readonly valueChange = output<AgeRange | undefined>();
+  readonly valueChange = output<NumberRange | undefined>();
 
   /** Stays as it was typed for as long as it means the same. */
-  protected readonly draft = linkedSignal<AgeRange | undefined, Draft>({
+  protected readonly draft = linkedSignal<NumberRange | undefined, Draft>({
     source: this.value,
     computation: (value, previous) =>
       previous && isSame(readDraftOf(previous.value), value)
@@ -42,7 +42,7 @@ export class AgeRangeFormInput {
 
   protected readonly isReversed = computed(() => {
     const { from, to } = this.draft();
-    return (ageIn(from) ?? 0) > (ageIn(to) ?? Infinity);
+    return (numberIn(from) ?? -Infinity) > (numberIn(to) ?? Infinity);
   });
 
   protected change(changes: Draft): void {
@@ -54,11 +54,12 @@ export class AgeRangeFormInput {
 type Draft = Partial<Record<'from' | 'to', string>>;
 
 const readDraftOf = (draft: Draft) =>
-  readAgeRange({ from: ageIn(draft.from), to: ageIn(draft.to) });
+  readNumberRange({ from: numberIn(draft.from), to: numberIn(draft.to) });
 
 const isSame = (one: unknown, other: unknown) =>
   JSON.stringify(one) === JSON.stringify(other);
 
-function ageIn(text = ''): number | undefined {
-  return /^\d+$/.test(text.trim()) ? Number(text) : undefined;
+function numberIn(text = ''): number | undefined {
+  const plain = text.trim().replace(',', '.');
+  return /^-?\d+(\.\d+)?$/.test(plain) ? Number(plain) : undefined;
 }

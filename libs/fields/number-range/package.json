@@ -1,5 +1,5 @@
 {
-  "name": "@marketplace/fields/age-range",
+  "name": "@marketplace/fields/number-range",
   "version": "0.0.1",
   "peerDependencies": {
     "@angular/core": "^22.3.0",

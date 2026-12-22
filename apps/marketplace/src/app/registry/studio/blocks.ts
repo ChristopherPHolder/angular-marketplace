@@ -2137,7 +2137,7 @@ export const blocks: Blocks = {
     { value: 'person', label: 'Person' },
     { value: 'company', label: 'Company' },
     { value: 'brand', label: 'Brand' },
-    { value: 'age-range', label: 'Age range' },
+    { value: 'number-range', label: 'Number range' },
     { value: 'material-mix', label: 'Material mix' },
     { value: 'nutrition-table', label: 'Nutrition table' },
     { value: 'coordinates', label: 'Coordinates' },

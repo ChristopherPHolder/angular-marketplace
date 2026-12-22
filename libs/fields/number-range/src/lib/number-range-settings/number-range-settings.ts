@@ -1,35 +1,15 @@
 import { Component, input, linkedSignal, output } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { FormField } from '@marketplace/design-system/form-field';
+import { Input } from '@marketplace/design-system/input';
 import { Switch } from '@marketplace/design-system/switch';
 
-/** Age range in the studio, where a market sets up its catalog. */
+/** Number range in the studio, where a market sets up its catalog. */
 @Component({
-  selector: 'field-age-range-settings',
-  imports: [Switch, TextPipe],
-  template: `
-    <ds-switch
-      labelFirst
-      [checked]="settings().required ?? false"
-      (checkedChange)="change({ required: $event })"
-    >
-      {{ 'Sellers have to fill it in' | text }}
-    </ds-switch>
-    <ds-switch
-      labelFirst
-      [checked]="settings().onCard ?? false"
-      (checkedChange)="change({ onCard: $event })"
-    >
-      {{ 'Show it on cards' | text }}
-    </ds-switch>
-    <ds-switch
-      labelFirst
-      [checked]="!!settings().filter"
-      (checkedChange)="change({ filter: $event ? 'range' : undefined })"
-    >
-      {{ 'Let people filter by it' | text }}
-    </ds-switch>
-  `,
+  selector: 'field-number-range-settings',
+  imports: [FormField, Input, Switch, TextPipe],
+  templateUrl: './number-range-settings.html',
   styles: `
     :host {
       display: grid;
@@ -37,7 +17,7 @@ import { Switch } from '@marketplace/design-system/switch';
     }
   `,
 })
-export class AgeRangeSettings {
+export class NumberRangeSettings {
   readonly attribute = input.required<AttributeDefinition>();
   readonly value = input<Partial<AttributeDefinition>, unknown>(
     {},

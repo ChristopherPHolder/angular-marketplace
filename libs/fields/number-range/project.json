@@ -1,7 +1,7 @@
 {
-  "name": "fields-age-range",
+  "name": "fields-number-range",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/fields/age-range/src",
+  "sourceRoot": "libs/fields/number-range/src",
   "prefix": "field",
   "projectType": "library",
   "tags": ["layer:core", "type:ui", "origin:generated"],
@@ -11,12 +11,12 @@
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "defaultConfiguration": "production",
       "options": {
-        "project": "libs/fields/age-range/ng-package.json",
-        "tsConfig": "libs/fields/age-range/tsconfig.lib.json"
+        "project": "libs/fields/number-range/ng-package.json",
+        "tsConfig": "libs/fields/number-range/tsconfig.lib.json"
       },
       "configurations": {
         "production": {
-          "tsConfig": "libs/fields/age-range/tsconfig.lib.prod.json"
+          "tsConfig": "libs/fields/number-range/tsconfig.lib.prod.json"
         },
         "development": {}
       }

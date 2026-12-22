@@ -828,30 +828,36 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'age-range',
+    type: 'number-range',
     load: {
       display: () =>
-        import('@marketplace/fields/age-range').then((m) => m.AgeRangeDisplay),
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeDisplay,
+        ),
       'card-label': () =>
-        import('@marketplace/fields/age-range').then(
-          (m) => m.AgeRangeCardLabel,
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeCardLabel,
         ),
       filter: () =>
-        import('@marketplace/fields/age-range').then((m) => m.AgeRangeFilter),
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeFilter,
+        ),
       'form-input': () =>
-        import('@marketplace/fields/age-range').then(
-          (m) => m.AgeRangeFormInput,
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeFormInput,
         ),
       'comparison-cell': () =>
-        import('@marketplace/fields/age-range').then(
-          (m) => m.AgeRangeComparisonCell,
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeComparisonCell,
         ),
       'table-cell': () =>
-        import('@marketplace/fields/age-range').then(
-          (m) => m.AgeRangeTableCell,
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeTableCell,
         ),
       settings: () =>
-        import('@marketplace/fields/age-range').then((m) => m.AgeRangeSettings),
+        import('@marketplace/fields/number-range').then(
+          (m) => m.NumberRangeSettings,
+        ),
     },
   },
   {

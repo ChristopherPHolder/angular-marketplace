@@ -90,7 +90,10 @@ export const encoreRow: MarketDefinition = {
           }),
           attribute('view', 'View', 'rating', { group: 'The seat' }),
           attribute('face-value', 'Printed price', 'price'),
-          attribute('age', 'For ages', 'age-range', { group: 'Getting in' }),
+          attribute('age', 'For ages', 'number-range', {
+            unit: 'years',
+            group: 'Getting in',
+          }),
           attribute('step-free', 'Without steps', 'yes-or-no', {
             filter: 'yes-no',
             group: 'Getting in',

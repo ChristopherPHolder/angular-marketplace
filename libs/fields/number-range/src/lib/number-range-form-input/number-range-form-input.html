@@ -1,26 +1,24 @@
-<ds-form-field [label]="'From this age' | text" [help]="'In years' | text">
+<ds-form-field [label]="'From' | text" [help]="attribute().unit ?? '' | text">
   <input
     dsInput
     type="text"
-    inputmode="numeric"
+    inputmode="decimal"
     autocomplete="off"
-    maxlength="3"
     [required]="attribute().required ?? false"
     [value]="draft().from ?? ''"
     (valueChange)="change({ from: $event })"
   />
 </ds-form-field>
 <ds-form-field
-  [label]="'Up to this age' | text"
+  [label]="'Up to' | text"
   [help]="'Leave it empty when there is no limit' | text"
-  [error]="(isReversed() ? 'This is younger than the first age' : '') | text"
+  [error]="(isReversed() ? 'This is less than the start' : '') | text"
 >
   <input
     dsInput
     type="text"
-    inputmode="numeric"
+    inputmode="decimal"
     autocomplete="off"
-    maxlength="3"
     [value]="draft().to ?? ''"
     (valueChange)="change({ to: $event })"
   />

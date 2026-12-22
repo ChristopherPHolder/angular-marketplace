@@ -127,7 +127,7 @@ const SHAPES: readonly (readonly [
     {},
     { width: number, height: number, depth: number, unit: 'cm' },
   ],
-  ['age-range', {}, { from: number, to: number }],
+  ['number-range', {}, { from: number, to: number }],
   [
     'material-mix',
     { options: ['Oak', 'Ash'] },

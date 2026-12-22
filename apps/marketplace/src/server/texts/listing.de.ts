@@ -170,7 +170,6 @@ export const listing: Readonly<Record<string, string>> = {
   '(optional)': '(freiwillig)',
   'Select {name}': '{name} auswählen',
   years: 'Jahre',
-  'This is younger than the first age': 'Das ist jünger als das erste Alter',
   'Remove {colour}': '{colour} entfernen',
   numbers: 'Zahlen',
   'Close all': 'Alle schließen',

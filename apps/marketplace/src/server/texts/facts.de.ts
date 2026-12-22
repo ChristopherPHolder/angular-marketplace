@@ -26,11 +26,11 @@ export const facts: Readonly<Record<string, string>> = {
   // Ages
   Age: 'Alter',
   'from {from} years': 'ab {from} Jahren',
-  '{from}–{to} years': '{from}–{to} Jahre',
   'up to {to} years': 'bis {to} Jahre',
-  'From this age': 'Ab diesem Alter',
-  'Up to this age': 'Bis zu diesem Alter',
-  'In years': 'In Jahren',
+  'from {from}': 'ab {from}',
+  'Up to': 'Bis',
+  'up to {to}': 'bis {to}',
+  'This is less than the start': 'Das ist weniger als der Anfang',
   'Leave it empty when there is no limit':
     'Leer lassen, wenn es keine Grenze gibt',
   // How good it is

@@ -1,11 +1,11 @@
-/** In years. Without an end it is for everybody from that age on. */
-export interface AgeRange {
+/** Without an end it is for everything from there on, and without a start up to there. */
+export interface NumberRange {
   readonly from?: number;
   readonly to?: number;
 }
 
 /** Also takes what is printed on boxes: "3+" and "3-12". */
-export function readAgeRange(value: unknown): AgeRange | undefined {
+export function readNumberRange(value: unknown): NumberRange | undefined {
   const { from, to } = partsOf(
     typeof value === 'number'
       ? { from: value }
@@ -13,23 +13,19 @@ export function readAgeRange(value: unknown): AgeRange | undefined {
         ? readBox(value)
         : value,
   );
-  const youngest = readAge(from);
-  const oldest = readAge(to);
-  if (youngest === undefined && oldest === undefined) return undefined;
-  if ((youngest ?? 0) > (oldest ?? Infinity)) return undefined;
+  const least = finite(from);
+  const most = finite(to);
+  if (least === undefined && most === undefined) return undefined;
+  if ((least ?? -Infinity) > (most ?? Infinity)) return undefined;
   return {
-    ...(youngest === undefined ? {} : { from: youngest }),
-    ...(oldest === undefined ? {} : { to: oldest }),
+    ...(least === undefined ? {} : { from: least }),
+    ...(most === undefined ? {} : { to: most }),
   };
 }
 
-function readAge(value: unknown): number | undefined {
-  const age = finite(value);
-  return age !== undefined && age >= 0 && age <= 120 ? age : undefined;
-}
-
-function readBox(text: string): AgeRange {
-  const [, from, to] = /^\s*(\d+)\s*(?:\+|[-–]\s*(\d+))\s*$/.exec(text) ?? [];
+function readBox(text: string): NumberRange {
+  const [, from, to] =
+    /^\s*(\d+(?:\.\d+)?)\s*(?:\+|[-–]\s*(\d+(?:\.\d+)?))\s*$/.exec(text) ?? [];
   return {
     from: from ? Number(from) : undefined,
     to: to ? Number(to) : undefined,

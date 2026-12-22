@@ -7,33 +7,25 @@ import {
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Input } from '@marketplace/design-system/input';
 
-/** Beside the search results. People know an age, not a range: it finds what is suitable from that age on. */
+/** Beside the search results. People know how old or how many they are, not a range: it finds where that fits. */
 @Component({
-  selector: 'field-age-range-filter',
+  selector: 'field-number-range-filter',
   imports: [Input, TextPipe],
   template: `
-    <label>
-      {{ 'Age' | text }}
-      <input
-        dsInput
-        #age
-        type="number"
-        inputmode="numeric"
-        min="0"
-        max="120"
-        value="{{ value().max }}"
-        (change)="search(age.value())"
-      />
-    </label>
-    {{ 'years' | text }}
+    <input
+      dsInput
+      #own
+      type="number"
+      step="any"
+      inputmode="decimal"
+      [attr.aria-label]="attribute().label | text"
+      value="{{ value().max }}"
+      (change)="search(own.value())"
+    />
+    {{ attribute().unit | text }}
   `,
   styles: `
     :host {
-      display: flex;
-      align-items: center;
-      gap: calc(var(--space) * 2);
-    }
-    label {
       display: flex;
       align-items: center;
       gap: calc(var(--space) * 2);
@@ -43,13 +35,13 @@ import { Input } from '@marketplace/design-system/input';
     }
   `,
 })
-export class AgeRangeFilter {
+export class NumberRangeFilter {
   readonly attribute = input.required<AttributeDefinition>();
   readonly value = input<RangeFilter, unknown>({}, { transform: readRange });
   readonly valueChange = output<FilterValue | undefined>();
 
-  protected search(age: string): void {
-    this.valueChange.emit(age ? { max: Number(age) } : undefined);
+  protected search(own: string): void {
+    this.valueChange.emit(own ? { max: Number(own) } : undefined);
   }
 }
 

@@ -1304,7 +1304,9 @@
       ],
       "@marketplace/entities/user/ui": ["./libs/entities/user/ui/src/index.ts"],
       "@marketplace/fields/address": ["./libs/fields/address/src/index.ts"],
-      "@marketplace/fields/age-range": ["./libs/fields/age-range/src/index.ts"],
+      "@marketplace/fields/number-range": [
+        "./libs/fields/number-range/src/index.ts"
+      ],
       "@marketplace/fields/audio": ["./libs/fields/audio/src/index.ts"],
       "@marketplace/fields/barcode": ["./libs/fields/barcode/src/index.ts"],
       "@marketplace/fields/brand": ["./libs/fields/brand/src/index.ts"],
