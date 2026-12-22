@@ -1,0 +1,15 @@
+{
+  "name": "@marketplace/purchase/gift-cards/testing",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/configuration/testing": "0.0.1",
+    "@marketplace/core/layout/util": "0.0.1",
+    "@marketplace/core/tracking/testing": "0.0.1",
+    "@marketplace/core/widgets/testing": "0.0.1",
+    "@marketplace/entities/payment/model": "0.0.1",
+    "@marketplace/entities/payment/testing": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
