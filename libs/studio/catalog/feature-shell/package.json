@@ -1,0 +1,15 @@
+{
+  "name": "@marketplace/studio/catalog/feature-shell",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/layout/data-access": "0.0.1",
+    "@marketplace/core/permissions/data-access": "0.0.1",
+    "@marketplace/studio/catalog/feature-attributes": "0.0.1",
+    "@marketplace/studio/catalog/feature-categories": "0.0.1",
+    "@marketplace/studio/catalog/feature-listing-type": "0.0.1",
+    "@marketplace/studio/catalog/feature-listing-types": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
