@@ -1,0 +1,16 @@
+p {
+  margin: calc(var(--space) * 2) 0 calc(var(--space) * 6);
+  color: var(--color-text-muted);
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+  margin-block: calc(var(--space) * 6);
+}
+.paper {
+  overflow-x: auto;
+  padding: calc(var(--space) * 4);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
