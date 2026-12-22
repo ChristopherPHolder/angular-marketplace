@@ -43,4 +43,7 @@ export const widgets: readonly WidgetDefinition[] = [
     },
     () => import('./widgets/blocks').then((m) => m.loads),
   ),
+  ...widgetsOf('studio', { themes: ['theme-preview'] }, () =>
+    import('./widgets/studio').then((m) => m.loads),
+  ),
 ];

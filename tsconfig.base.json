@@ -2656,6 +2656,28 @@
       "@marketplace/studio/markets/testing": [
         "./libs/studio/markets/testing/src/index.ts"
       ],
+      "@marketplace/studio/markets/ui": [
+        "./libs/studio/markets/ui/src/index.ts"
+      ],
+      "@marketplace/studio/themes/data-access": [
+        "./libs/studio/themes/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/themes/feature-shell": [
+        "./libs/studio/themes/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/themes/feature-theme-editor": [
+        "./libs/studio/themes/feature-theme-editor/src/index.ts"
+      ],
+      "@marketplace/studio/themes/feature-theme-gallery": [
+        "./libs/studio/themes/feature-theme-gallery/src/index.ts"
+      ],
+      "@marketplace/studio/themes/testing": [
+        "./libs/studio/themes/testing/src/index.ts"
+      ],
+      "@marketplace/studio/themes/ui": ["./libs/studio/themes/ui/src/index.ts"],
+      "@marketplace/studio/themes/widget-theme-preview": [
+        "./libs/studio/themes/widget-theme-preview/src/index.ts"
+      ],
       "@marketplace/toolkit/collections": [
         "./libs/toolkit/collections/src/index.ts"
       ],
