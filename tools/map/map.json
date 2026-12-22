@@ -4932,11 +4932,18 @@
       "uses": ["session"]
     },
     {
+      "name": "consent",
+      "group": "base",
+      "purpose": "What somebody agreed to, and what may be remembered about them",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["configuration", "storage"]
+    },
+    {
       "name": "tracking",
       "group": "base",
       "purpose": "Page views, widget views and clicks",
       "libraries": ["data-access", "util", "testing"],
-      "uses": ["session"]
+      "uses": ["session", "consent"]
     },
     {
       "name": "errors",

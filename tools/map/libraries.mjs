@@ -894,10 +894,10 @@ export function planLibraries() {
           : []),
         // What can be done next with one of these.
         ...(domain.entities.length ? [core('processes', 'util')] : []),
-        ...(REMEMBERS.includes(`${area.name}/${domain.name}`) ||
-        domain.asks === 'browser'
-          ? [core('storage', 'util')]
+        ...(REMEMBERS.includes(`${area.name}/${domain.name}`)
+          ? [core('storage', 'util'), core('consent', 'util')]
           : []),
+        ...(domain.asks === 'browser' ? [core('storage', 'util')] : []),
         ...needs('data-access', 'util'),
         ...basics.filter((path) => !path.endsWith('/ui')),
       ]);
