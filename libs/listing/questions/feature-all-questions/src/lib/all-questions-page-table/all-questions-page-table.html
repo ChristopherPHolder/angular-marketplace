@@ -1,5 +1,5 @@
 <ds-table-container [label]="'All questions' | text">
-  <table dsTable stacked [sort]="tableSort()" (sortChange)="sortBy($event)">
+  <table dsTable stacked [(coreSortedBy)]="sort">
     <thead>
       <tr>
         <th scope="col">{{ 'Question' | text }}</th>
@@ -17,9 +17,7 @@
             <listing-all-questions-page-item [question]="question" />
           </th>
           <td [attr.data-label]="'Status' | text">
-            <ds-badge [tone]="statusOf(question).tone">{{
-              statusOf(question).label | text
-            }}</ds-badge>
+            <entity-question-label [question]="question" />
           </td>
           <td [attr.data-label]="'Asked' | text">
             <time [attr.datetime]="question.askedAt">{{

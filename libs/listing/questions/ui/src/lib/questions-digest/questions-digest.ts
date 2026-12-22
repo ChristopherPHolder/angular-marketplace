@@ -1,11 +1,12 @@
 import { Component, input } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-import { Question, questionTitle } from '@marketplace/entities/question/model';
+import { Question } from '@marketplace/entities/question/model';
+import { QuestionTitlePipe } from '@marketplace/entities/question/ui';
 
 /** How many questions there are, and which came last. Fits in a corner. */
 @Component({
   selector: 'listing-questions-digest',
-  imports: [NumberPipe, TextPipe],
+  imports: [NumberPipe, QuestionTitlePipe, TextPipe],
   template: `<p class="total">
       <strong>{{ total() | number }}</strong>
       {{ 'questions' | text }}
@@ -13,7 +14,7 @@ import { Question, questionTitle } from '@marketplace/entities/question/model';
     @if (newest().length) {
       <ul>
         @for (question of newest(); track question.id) {
-          <li>{{ titleOf(question) }}</li>
+          <li>{{ question | questionTitle }}</li>
         }
       </ul>
     }`,
@@ -47,6 +48,4 @@ import { Question, questionTitle } from '@marketplace/entities/question/model';
 export class QuestionsDigest {
   readonly total = input.required<number>();
   readonly newest = input<readonly Question[]>([]);
-
-  protected readonly titleOf = questionTitle;
 }

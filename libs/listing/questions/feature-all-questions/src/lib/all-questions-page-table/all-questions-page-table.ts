@@ -1,21 +1,17 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, input, model } from '@angular/core';
 import {
   DatePipe,
   NumberPipe,
   TextPipe,
 } from '@marketplace/core/localization/ui';
-import { Badge } from '@marketplace/design-system/badge';
+import { SortedBy } from '@marketplace/core/tables/ui';
 import {
   SortHeader,
   Table,
   TableContainer,
-  TableSort,
 } from '@marketplace/design-system/table';
-import {
-  QUESTION_STATUSES,
-  Question,
-  questionOption,
-} from '@marketplace/entities/question/model';
+import { Question } from '@marketplace/entities/question/model';
+import { QuestionLabel } from '@marketplace/entities/question/ui';
 import { AllQuestionsPageItem } from '../all-questions-page-item/all-questions-page-item';
 
 /** One row for each. Where there is little room, every row becomes a card. */
@@ -23,10 +19,11 @@ import { AllQuestionsPageItem } from '../all-questions-page-item/all-questions-p
   selector: 'listing-all-questions-page-table',
   imports: [
     AllQuestionsPageItem,
-    Badge,
     DatePipe,
     NumberPipe,
+    QuestionLabel,
     SortHeader,
+    SortedBy,
     Table,
     TableContainer,
     TextPipe,
@@ -43,24 +40,6 @@ import { AllQuestionsPageItem } from '../all-questions-page-item/all-questions-p
 })
 export class AllQuestionsPageTable {
   readonly items = input.required<readonly Question[]>();
-  /** `total` for the lowest first, `-total` for the highest. */
-  readonly sort = input('');
-  readonly sortChange = output<string>();
-
-  protected readonly tableSort = computed(
-    (): TableSort => ({
-      column: this.sort().replace('-', ''),
-      direction: this.sort().startsWith('-') ? 'descending' : 'ascending',
-    }),
-  );
-
-  protected statusOf(question: Question) {
-    return questionOption(QUESTION_STATUSES, question.status);
-  }
-
-  protected sortBy(sort: TableSort | undefined): void {
-    this.sortChange.emit(
-      sort ? `${sort.direction === 'descending' ? '-' : ''}${sort.column}` : '',
-    );
-  }
+  /** Lowest first, or highest first with `-` before the name. */
+  readonly sort = model('');
 }
