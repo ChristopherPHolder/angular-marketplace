@@ -1,0 +1,74 @@
+@if (guides.hasValue()) {
+  @if (!guides.value().items.length) {
+    <ds-empty-state
+      [heading]="'There is nothing else to read yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('compact') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-related-guides-compact
+            [options]="options"
+            [guides]="guides.value().items"
+          />
+        } @placeholder {
+          <discovery-related-guides-skeleton />
+        }
+      }
+      @case ('rows') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-related-guides-rows
+            [options]="options"
+            [guides]="guides.value().items"
+          />
+        } @placeholder {
+          <discovery-related-guides-skeleton />
+        }
+      }
+      @case ('carousel') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-related-guides-carousel
+            [options]="options"
+            [guides]="guides.value().items"
+          />
+        } @placeholder {
+          <discovery-related-guides-skeleton />
+        }
+      }
+      @case ('table') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-related-guides-table
+            [options]="options"
+            [guides]="guides.value().items"
+          />
+        } @placeholder {
+          <discovery-related-guides-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-related-guides-full
+            [options]="options"
+            [guides]="guides.value().items"
+          />
+        } @placeholder {
+          <discovery-related-guides-skeleton />
+        }
+      }
+    }
+    <a dsLink look="standalone" coreMarketLink="discovery/guides/guide-index">{{
+      'All guides' | text
+    }}</a>
+  }
+} @else if (guides.error()) {
+  <core-error-message
+    message="We couldn’t load the guides"
+    (retry)="guides.reload()"
+  />
+} @else {
+  <discovery-related-guides-skeleton />
+}

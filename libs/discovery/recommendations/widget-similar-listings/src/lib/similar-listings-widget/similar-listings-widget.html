@@ -1,0 +1,72 @@
+@if (!listingId) {
+  <ds-empty-state
+    [heading]="'Open a listing to see others like it' | text"
+    [level]="3"
+  />
+} @else if (one.hasValue()) {
+  @if (listings.hasValue()) {
+    @if (!others().length) {
+      <ds-empty-state
+        [heading]="'There is nothing like it at the moment' | text"
+        [level]="3"
+      />
+    } @else {
+      @if (!label) {
+        <h2>{{ options.title | text }}</h2>
+      }
+      @switch (design) {
+        @case ('grid') {
+          @defer (on immediate; hydrate on viewport) {
+            <discovery-similar-listings-grid
+              [options]="options"
+              [listings]="others()"
+            />
+          } @placeholder {
+            <discovery-similar-listings-skeleton />
+          }
+        }
+        @case ('list') {
+          @defer (on immediate; hydrate on viewport) {
+            <discovery-similar-listings-list
+              [options]="options"
+              [listings]="others()"
+            />
+          } @placeholder {
+            <discovery-similar-listings-skeleton />
+          }
+        }
+        @case ('comparison') {
+          @defer (on immediate; hydrate on viewport) {
+            <discovery-similar-listings-comparison [listings]="others()" />
+          } @placeholder {
+            <discovery-similar-listings-skeleton />
+          }
+        }
+        @default {
+          @defer (on immediate; hydrate on viewport) {
+            <discovery-similar-listings-carousel
+              [options]="options"
+              [listings]="others()"
+            />
+          } @placeholder {
+            <discovery-similar-listings-skeleton />
+          }
+        }
+      }
+    }
+  } @else if (listings.error()) {
+    <core-error-message
+      message="We couldn’t load the listings"
+      (retry)="listings.reload()"
+    />
+  } @else {
+    <discovery-similar-listings-skeleton />
+  }
+} @else if (one.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="one.reload()"
+  />
+} @else {
+  <discovery-similar-listings-skeleton />
+}

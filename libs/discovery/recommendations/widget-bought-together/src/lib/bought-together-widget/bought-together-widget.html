@@ -1,0 +1,68 @@
+@if (!listingId) {
+  <ds-empty-state
+    [heading]="'Open a listing to see what goes with it' | text"
+    [level]="3"
+  />
+} @else if (one.hasValue()) {
+  @if (listings.hasValue()) {
+    @if (together().length < 2) {
+      <ds-empty-state
+        [heading]="'Nothing goes with this one yet' | text"
+        [level]="3"
+      />
+    } @else {
+      @if (!label) {
+        <h2>{{ options.title | text }}</h2>
+      }
+      @switch (design) {
+        @case ('list') {
+          <discovery-bought-together-list
+            [listings]="together()"
+            [leftOut]="leftOut()"
+            [total]="total()"
+            [count]="chosen().length"
+            [canBuy]="canBuy()"
+            (toggled)="toggle($event)"
+            (added)="addAll()"
+          />
+        }
+        @case ('bundle') {
+          <discovery-bought-together-bundle
+            [listings]="together()"
+            [leftOut]="leftOut()"
+            [total]="total()"
+            [count]="chosen().length"
+            [canBuy]="canBuy()"
+            (toggled)="toggle($event)"
+            (added)="addAll()"
+          />
+        }
+        @default {
+          <discovery-bought-together-equation
+            [listings]="together()"
+            [leftOut]="leftOut()"
+            [total]="total()"
+            [count]="chosen().length"
+            [canBuy]="canBuy()"
+            (toggled)="toggle($event)"
+            (added)="addAll()"
+          />
+        }
+      }
+    }
+  } @else if (listings.error()) {
+    <core-error-message
+      message="We couldn’t load the listings"
+      (retry)="listings.reload()"
+    />
+  } @else {
+    <discovery-bought-together-skeleton />
+  }
+} @else if (one.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="one.reload()"
+  />
+} @else {
+  <discovery-bought-together-skeleton />
+}

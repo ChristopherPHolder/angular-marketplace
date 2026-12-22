@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { markets } from '../markets';
 import { listedTexts, usedTexts } from '../testing/used-texts';
 import { de } from './de';
 import { es } from './es';
@@ -41,4 +42,15 @@ describe.each(languages)("the app's words in $language", ({ texts }) => {
 
     expect(broken).toEqual([]);
   });
+});
+
+describe('texts a market says its own way', () => {
+  it.each(markets.map(({ configuration }) => configuration))(
+    '$name changes only texts the app has',
+    ({ texts = {} }) => {
+      const unknown = Object.keys(texts).filter((text) => !used.has(text));
+
+      expect(unknown).toEqual([]);
+    },
+  );
 });

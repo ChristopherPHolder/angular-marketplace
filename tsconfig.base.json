@@ -45,6 +45,31 @@
       "@marketplace/blocks/banners/widget-sticky-banner": [
         "./libs/blocks/banners/widget-sticky-banner/src/index.ts"
       ],
+      "@marketplace/blocks/heroes/data-access": [
+        "./libs/blocks/heroes/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/testing": [
+        "./libs/blocks/heroes/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/ui": ["./libs/blocks/heroes/ui/src/index.ts"],
+      "@marketplace/blocks/heroes/widget-editorial-hero": [
+        "./libs/blocks/heroes/widget-editorial-hero/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/widget-event-hero": [
+        "./libs/blocks/heroes/widget-event-hero/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/widget-product-hero": [
+        "./libs/blocks/heroes/widget-product-hero/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/widget-search-hero": [
+        "./libs/blocks/heroes/widget-search-hero/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/widget-slider-hero": [
+        "./libs/blocks/heroes/widget-slider-hero/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/widget-video-hero": [
+        "./libs/blocks/heroes/widget-video-hero/src/index.ts"
+      ],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"
       ],
@@ -494,6 +519,9 @@
       "@marketplace/design-system/resizable-panel": [
         "./libs/design-system/resizable-panel/src/index.ts"
       ],
+      "@marketplace/design-system/scale": [
+        "./libs/design-system/scale/src/index.ts"
+      ],
       "@marketplace/design-system/scroll-area": [
         "./libs/design-system/scroll-area/src/index.ts"
       ],
@@ -593,6 +621,15 @@
       "@marketplace/discovery/categories/ui": [
         "./libs/discovery/categories/ui/src/index.ts"
       ],
+      "@marketplace/discovery/categories/widget-breadcrumbs": [
+        "./libs/discovery/categories/widget-breadcrumbs/src/index.ts"
+      ],
+      "@marketplace/discovery/categories/widget-category-grid": [
+        "./libs/discovery/categories/widget-category-grid/src/index.ts"
+      ],
+      "@marketplace/discovery/categories/widget-category-menu": [
+        "./libs/discovery/categories/widget-category-menu/src/index.ts"
+      ],
       "@marketplace/discovery/collections/data-access": [
         "./libs/discovery/collections/data-access/src/index.ts"
       ],
@@ -611,6 +648,12 @@
       "@marketplace/discovery/collections/ui": [
         "./libs/discovery/collections/ui/src/index.ts"
       ],
+      "@marketplace/discovery/collections/widget-collection-carousel": [
+        "./libs/discovery/collections/widget-collection-carousel/src/index.ts"
+      ],
+      "@marketplace/discovery/collections/widget-collection-grid": [
+        "./libs/discovery/collections/widget-collection-grid/src/index.ts"
+      ],
       "@marketplace/discovery/compare/data-access": [
         "./libs/discovery/compare/data-access/src/index.ts"
       ],
@@ -626,6 +669,9 @@
       "@marketplace/discovery/compare/ui": [
         "./libs/discovery/compare/ui/src/index.ts"
       ],
+      "@marketplace/discovery/compare/widget-compare-tray": [
+        "./libs/discovery/compare/widget-compare-tray/src/index.ts"
+      ],
       "@marketplace/discovery/deals/data-access": [
         "./libs/discovery/deals/data-access/src/index.ts"
       ],
@@ -640,6 +686,12 @@
       ],
       "@marketplace/discovery/deals/ui": [
         "./libs/discovery/deals/ui/src/index.ts"
+      ],
+      "@marketplace/discovery/deals/widget-deal-countdown": [
+        "./libs/discovery/deals/widget-deal-countdown/src/index.ts"
+      ],
+      "@marketplace/discovery/deals/widget-deal-of-the-day": [
+        "./libs/discovery/deals/widget-deal-of-the-day/src/index.ts"
       ],
       "@marketplace/discovery/events/data-access": [
         "./libs/discovery/events/data-access/src/index.ts"
@@ -658,6 +710,9 @@
       ],
       "@marketplace/discovery/events/ui": [
         "./libs/discovery/events/ui/src/index.ts"
+      ],
+      "@marketplace/discovery/events/widget-upcoming-events": [
+        "./libs/discovery/events/widget-upcoming-events/src/index.ts"
       ],
       "@marketplace/discovery/guides/data-access": [
         "./libs/discovery/guides/data-access/src/index.ts"
@@ -680,6 +735,12 @@
       "@marketplace/discovery/guides/ui": [
         "./libs/discovery/guides/ui/src/index.ts"
       ],
+      "@marketplace/discovery/guides/widget-guide-teaser": [
+        "./libs/discovery/guides/widget-guide-teaser/src/index.ts"
+      ],
+      "@marketplace/discovery/guides/widget-related-guides": [
+        "./libs/discovery/guides/widget-related-guides/src/index.ts"
+      ],
       "@marketplace/discovery/landing/data-access": [
         "./libs/discovery/landing/data-access/src/index.ts"
       ],
@@ -695,6 +756,21 @@
       "@marketplace/discovery/landing/ui": [
         "./libs/discovery/landing/ui/src/index.ts"
       ],
+      "@marketplace/discovery/landing/widget-banner": [
+        "./libs/discovery/landing/widget-banner/src/index.ts"
+      ],
+      "@marketplace/discovery/landing/widget-hero": [
+        "./libs/discovery/landing/widget-hero/src/index.ts"
+      ],
+      "@marketplace/discovery/landing/widget-market-highlights": [
+        "./libs/discovery/landing/widget-market-highlights/src/index.ts"
+      ],
+      "@marketplace/discovery/landing/widget-newsletter-signup": [
+        "./libs/discovery/landing/widget-newsletter-signup/src/index.ts"
+      ],
+      "@marketplace/discovery/landing/widget-trust-strip": [
+        "./libs/discovery/landing/widget-trust-strip/src/index.ts"
+      ],
       "@marketplace/discovery/recommendations/data-access": [
         "./libs/discovery/recommendations/data-access/src/index.ts"
       ],
@@ -709,6 +785,15 @@
       ],
       "@marketplace/discovery/recommendations/ui": [
         "./libs/discovery/recommendations/ui/src/index.ts"
+      ],
+      "@marketplace/discovery/recommendations/widget-bought-together": [
+        "./libs/discovery/recommendations/widget-bought-together/src/index.ts"
+      ],
+      "@marketplace/discovery/recommendations/widget-recently-viewed": [
+        "./libs/discovery/recommendations/widget-recently-viewed/src/index.ts"
+      ],
+      "@marketplace/discovery/recommendations/widget-similar-listings": [
+        "./libs/discovery/recommendations/widget-similar-listings/src/index.ts"
       ],
       "@marketplace/discovery/saved/data-access": [
         "./libs/discovery/saved/data-access/src/index.ts"
@@ -728,6 +813,9 @@
       "@marketplace/discovery/saved/ui": [
         "./libs/discovery/saved/ui/src/index.ts"
       ],
+      "@marketplace/discovery/saved/widget-favourites-strip": [
+        "./libs/discovery/saved/widget-favourites-strip/src/index.ts"
+      ],
       "@marketplace/discovery/trends/data-access": [
         "./libs/discovery/trends/data-access/src/index.ts"
       ],
@@ -742,6 +830,12 @@
       ],
       "@marketplace/discovery/trends/ui": [
         "./libs/discovery/trends/ui/src/index.ts"
+      ],
+      "@marketplace/discovery/trends/widget-price-index": [
+        "./libs/discovery/trends/widget-price-index/src/index.ts"
+      ],
+      "@marketplace/discovery/trends/widget-trending-now": [
+        "./libs/discovery/trends/widget-trending-now/src/index.ts"
       ],
       "@marketplace/entities/abuse-report/contract": [
         "./libs/entities/abuse-report/contract/src/index.ts"
@@ -2650,6 +2744,39 @@
       "@marketplace/sources/support-tool/conversation": [
         "./libs/sources/support-tool/conversation/src/index.ts"
       ],
+      "@marketplace/studio/layouts/data-access": [
+        "./libs/studio/layouts/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/feature-choose-a-frame": [
+        "./libs/studio/layouts/feature-choose-a-frame/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/feature-choose-a-page-template": [
+        "./libs/studio/layouts/feature-choose-a-page-template/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/feature-layout-editor": [
+        "./libs/studio/layouts/feature-layout-editor/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/feature-layout-history": [
+        "./libs/studio/layouts/feature-layout-history/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/feature-pages": [
+        "./libs/studio/layouts/feature-pages/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/feature-shell": [
+        "./libs/studio/layouts/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/testing": [
+        "./libs/studio/layouts/testing/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/ui": [
+        "./libs/studio/layouts/ui/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/widget-layout-preview": [
+        "./libs/studio/layouts/widget-layout-preview/src/index.ts"
+      ],
+      "@marketplace/studio/layouts/widget-screen-size-preview": [
+        "./libs/studio/layouts/widget-screen-size-preview/src/index.ts"
+      ],
       "@marketplace/studio/markets/data-access": [
         "./libs/studio/markets/data-access/src/index.ts"
       ],
@@ -2658,6 +2785,24 @@
       ],
       "@marketplace/studio/markets/ui": [
         "./libs/studio/markets/ui/src/index.ts"
+      ],
+      "@marketplace/studio/modules/data-access": [
+        "./libs/studio/modules/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/modules/feature-module-settings": [
+        "./libs/studio/modules/feature-module-settings/src/index.ts"
+      ],
+      "@marketplace/studio/modules/feature-modules": [
+        "./libs/studio/modules/feature-modules/src/index.ts"
+      ],
+      "@marketplace/studio/modules/feature-shell": [
+        "./libs/studio/modules/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/modules/ui": [
+        "./libs/studio/modules/ui/src/index.ts"
+      ],
+      "@marketplace/studio/modules/widget-module-status": [
+        "./libs/studio/modules/widget-module-status/src/index.ts"
       ],
       "@marketplace/studio/themes/data-access": [
         "./libs/studio/themes/data-access/src/index.ts"
@@ -2677,6 +2822,27 @@
       "@marketplace/studio/themes/ui": ["./libs/studio/themes/ui/src/index.ts"],
       "@marketplace/studio/themes/widget-theme-preview": [
         "./libs/studio/themes/widget-theme-preview/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/data-access": [
+        "./libs/studio/widget-library/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/feature-shell": [
+        "./libs/studio/widget-library/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/feature-widget-options": [
+        "./libs/studio/widget-library/feature-widget-options/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/feature-widgets": [
+        "./libs/studio/widget-library/feature-widgets/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/testing": [
+        "./libs/studio/widget-library/testing/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/ui": [
+        "./libs/studio/widget-library/ui/src/index.ts"
+      ],
+      "@marketplace/studio/widget-library/widget-widget-picker": [
+        "./libs/studio/widget-library/widget-widget-picker/src/index.ts"
       ],
       "@marketplace/toolkit/collections": [
         "./libs/toolkit/collections/src/index.ts"

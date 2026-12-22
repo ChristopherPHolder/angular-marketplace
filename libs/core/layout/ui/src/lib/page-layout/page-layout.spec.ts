@@ -8,6 +8,7 @@ import {
   inject,
   input,
   inputBinding,
+  provideAppInitializer,
   provideEnvironmentInitializer,
   signal,
 } from '@angular/core';
@@ -19,7 +20,9 @@ import {
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import {
+  ListingType,
   MarketStore,
+  OF_THE_LISTING,
   PageConfiguration,
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
@@ -28,6 +31,7 @@ import {
   LayoutItem,
   LayoutRegistry,
   LayoutSlots,
+  ListingTypeLoader,
 } from '@marketplace/core/layout/util';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import {
@@ -43,7 +47,19 @@ const GALLERY = { widget: 'listing/details/gallery' };
 const PRICE = { widget: 'listing/pricing/price', label: 'What it costs' };
 const SIMILAR = { widget: 'discovery/recommendations/similar-listings' };
 const NOTHING = { widget: 'listing/details/documents' };
-const GONE = { widget: 'kits/gone/gone' };
+const GONE = { widget: 'product/gone/gone' };
+
+const SEATS = { widget: 'product/seating/seat-map' };
+
+/** A kind of listing that brings something for two slots. */
+const TICKET: ListingType = {
+  label: 'Ticket',
+  attributes: [],
+  slots: {
+    main: [{ arrange: 'tabs', widgets: [SEATS] }],
+    side: [{ arrange: 'tabs', widgets: [PRICE] }],
+  },
+};
 
 const GONE_ALONE = { arrange: 'tabs', widgets: [GONE] };
 
@@ -52,6 +68,7 @@ type Slots = PageConfiguration['slots'];
 interface BlocksOptions {
   readonly slots: Slots;
   readonly isGone?: boolean;
+  readonly listingType?: string;
 }
 
 describe(PageLayout, () => {
@@ -137,6 +154,46 @@ describe(PageLayout, () => {
     expect(screen.getByTestId('side').dataset['only']).toBe('phone');
   });
 
+  it('shows what the kind of listing brings where the market made room', async () => {
+    mountPage(
+      {
+        main: [
+          { arrange: OF_THE_LISTING, widgets: [] },
+          { arrange: 'tabs', widgets: [GALLERY] },
+        ],
+      },
+      'two-columns',
+      'ticket',
+    );
+
+    await expect
+      .poll(() => read('main'))
+      .toBe('Comet [Seat map: Row 4] [Gallery: demo:1]');
+    expect(read('side')).toBe('[What it costs: demo:1 price]');
+  });
+
+  it('keeps what the page itself brings next to it', async () => {
+    mountBlocks({ slots: {}, listingType: 'ticket' });
+
+    await expect
+      .poll(() => read('main'))
+      .toBe('Comet About it [Seat map: Row 4] [What it costs: demo:1 price]');
+  });
+
+  it('shows what somebody adds to a kind of listing while they look at it', async () => {
+    const { market } = mountPage({}, 'two-columns', 'ticket');
+    await expect.poll(() => read('main')).toBe('Comet [Seat map: Row 4]');
+
+    const { ticket } = market.configuration().catalog;
+    const main = [{ arrange: 'boxes', widgets: [PRICE] }];
+    market.use({
+      ...market.configuration(),
+      catalog: { ticket: { ...ticket, slots: { main } } },
+    });
+
+    await expect.poll(() => read('main')).toBe('Comet demo:1 price');
+  });
+
   it('leaves no gap for widgets with nothing to show', async () => {
     mountPage({
       main: [{ arrange: 'boxes', widgets: [NOTHING, PRICE] }],
@@ -169,15 +226,17 @@ describe(PageLayout, () => {
     expect(await drawOnServer('Macintosh')).toBe(html);
     const drawn = new DOMParser().parseFromString(html, 'text/html');
     document.body.replaceChildren(...drawn.body.childNodes);
-    const price = screen.getByText('demo:1 price');
+    const [price] = screen.getAllByText('demo:1 price');
+    const seats = screen.getByText('Row 4');
 
-    const app = await bootstrapApplication(ListingPage, configure());
+    const app = await bootstrapApplication(TicketPage, configure());
     onTestFinished(() => app.destroy());
     await app.whenStable();
 
-    expect(screen.getByText('demo:1 price')).toBe(price);
+    expect(screen.getAllByText('demo:1 price')[0]).toBe(price);
+    expect(screen.getByText('Row 4')).toBe(seats);
     expect(read('frame')).toBe(
-      'Frame: Comet [Gallery (desktop): demo:1] demo:1 price',
+      'Frame: Comet [Gallery (desktop): demo:1] demo:1 price [Seat map: Row 4] [What it costs: demo:1 price]',
     );
 
     const changes = new MutationObserver(() => undefined);
@@ -204,9 +263,9 @@ describe(PageLayout, () => {
     });
     const config = configure(provideServerRendering());
     const html = await renderApplication(
-      (context) => bootstrapApplication(ListingPage, config, context),
+      (context) => bootstrapApplication(TicketPage, config, context),
       {
-        document: '<core-listing-page></core-listing-page>',
+        document: '<core-ticket-page></core-ticket-page>',
         url: '/',
         platformProviders: [{ provide: REQUEST, useValue: request }],
       },
@@ -227,18 +286,26 @@ describe(PageLayout, () => {
       providers: [
         ...providers,
         provideClientHydration(),
+        // Pages do that before they open.
+        provideAppInitializer(() => inject(ListingTypeLoader).loadDrawn()),
         ...providePage(slots, 'two-columns'),
       ],
     };
   }
 
-  function mountPage(slots: Slots, template = 'two-columns') {
+  function mountPage(
+    slots: Slots,
+    template = 'two-columns',
+    listingType?: string,
+  ) {
     const reported: string[] = [];
     TestBed.configureTestingModule({
       rethrowApplicationErrors: false,
       providers: providePage(slots, template, reported),
     });
-    TestBed.createComponent(ListingPage);
+    TestBed.createComponent(ListingPage, {
+      bindings: [inputBinding('listingType', () => listingType)],
+    });
     return {
       registry: TestBed.inject(WidgetRegistryFake),
       market: TestBed.inject(MarketStore),
@@ -246,12 +313,15 @@ describe(PageLayout, () => {
     };
   }
 
-  function mountBlocks({ slots, isGone = false }: BlocksOptions) {
+  function mountBlocks({ slots, isGone = false, listingType }: BlocksOptions) {
     TestBed.configureTestingModule({
       providers: providePage(slots, 'workspace/two-columns'),
     });
     TestBed.createComponent(BlocksPage, {
-      bindings: [inputBinding('isGone', () => isGone)],
+      bindings: [
+        inputBinding('isGone', () => isGone),
+        inputBinding('listingType', () => listingType),
+      ],
     });
   }
 
@@ -269,7 +339,9 @@ describe(PageLayout, () => {
       provideEnvironmentInitializer(() => {
         inject(WidgetRegistryFake).setWidgets(WIDGETS);
         const pages = { 'listing-details': { template, slots } };
-        inject(MarketStore).use(mergeConfiguration({ pages }));
+        inject(MarketStore).use(
+          mergeConfiguration({ pages, catalog: { ticket: TICKET } }),
+        );
       }),
     ];
   }
@@ -308,13 +380,24 @@ describe(PageLayout, () => {
         data-testid="page"
         page="listing-details"
         [context]="{ listingId: 'demo:1' }"
+        [listingType]="listingType()"
       >
         <ng-template coreSlot="main">Comet </ng-template>
       </core-page-layout>
     </ng-template>
   </core-frame-layout>`,
 })
-class ListingPage {}
+class ListingPage {
+  readonly listingType = input<string>();
+}
+
+/** A page about a kind of listing that brings something. */
+@Component({
+  selector: 'core-ticket-page',
+  imports: [ListingPage],
+  template: `<core-listing-page listingType="ticket" />`,
+})
+class TicketPage {}
 
 /** It brings something for several slots. A workspace has none called `summary`. */
 @Component({
@@ -324,6 +407,7 @@ class ListingPage {}
     data-testid="page"
     page="listing-details"
     [context]="{ listingId: 'demo:1' }"
+    [listingType]="listingType()"
   >
     <ng-template coreSlot="summary">Comet </ng-template>
     <ng-template coreSlot="main" use="default">About it </ng-template>
@@ -335,6 +419,7 @@ class ListingPage {}
 })
 class BlocksPage {
   readonly isGone = input(false);
+  readonly listingType = input<string>();
 }
 
 @Component({
@@ -423,6 +508,9 @@ class Price {
 @Component({ selector: 'core-similar', template: `<h2>Similar</h2>` })
 class Similar {}
 
+@Component({ selector: 'core-seats', template: 'Row 4' })
+class Seats {}
+
 /** It hides itself, because there is nothing to show. */
 @Component({
   selector: 'core-nothing',
@@ -436,6 +524,7 @@ const WIDGETS = {
   [PRICE.widget]: Price,
   [SIMILAR.widget]: Similar,
   [NOTHING.widget]: Nothing,
+  [SEATS.widget]: Seats,
 };
 const LAYOUTS: Readonly<Record<string, Type<unknown>>> = {
   'frame/header-and-footer': Frame,

@@ -1,10 +1,13 @@
-import { MarketConfiguration } from './market-configuration';
+import { MarketConfiguration, PageConfiguration } from './market-configuration';
 
-/** Any part of a configuration, at any depth. */
+/** Any part of a configuration, also of its pages. */
 export type ConfigurationLayer = {
-  readonly [K in keyof MarketConfiguration]?: MarketConfiguration[K] extends
-    | string
-    | readonly unknown[]
+  readonly pages?: Readonly<Record<string, Partial<PageConfiguration>>>;
+} & {
+  readonly [K in Exclude<
+    keyof MarketConfiguration,
+    'pages'
+  >]?: MarketConfiguration[K] extends string | readonly unknown[]
     ? MarketConfiguration[K]
     : Partial<MarketConfiguration[K]>;
 };

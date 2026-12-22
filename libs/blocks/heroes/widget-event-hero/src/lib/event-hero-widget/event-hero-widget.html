@@ -1,0 +1,27 @@
+@if (guides.hasValue()) {
+  @if (!coming().length) {
+    <ds-empty-state
+      [heading]="'Nothing planned right now' | text"
+      [level]="3"
+    />
+  } @else {
+    @switch (design) {
+      @case ('line-up') {
+        <blocks-event-hero-line-up [options]="options" [events]="coming()" />
+      }
+      @case ('poster') {
+        <blocks-event-hero-poster [options]="options" [events]="coming()" />
+      }
+      @default {
+        <blocks-event-hero-countdown [options]="options" [events]="coming()" />
+      }
+    }
+  }
+} @else if (guides.error()) {
+  <core-error-message
+    message="We couldn’t load the guides"
+    (retry)="guides.reload()"
+  />
+} @else {
+  <blocks-event-hero-skeleton />
+}

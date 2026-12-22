@@ -137,6 +137,84 @@ for (const [role, expected] of [
   });
 }
 
+// One page of every area for staff that has something, and who may open it.
+for (const address of [
+  '/solestead/studio/themes',
+  '/solestead/studio/layouts',
+  '/solestead/studio/widget-library',
+]) {
+  test(`${address} is only for staff`, async () => {
+    const visitor = await get(address);
+    assert.equal(visitor.status, 302);
+    assert.match(visitor.headers.get('location'), /sign-in\?returnTo=/);
+
+    const buyer = await get(address, { cookie: await signInAs('buyer') });
+    assert.equal(buyer.status, 403);
+    assert.match(buyer.html, /<h1/);
+
+    const staff = await get(address, { cookie: await signInAs('staff') });
+    assert.equal(staff.status, 200);
+    assert.match(staff.html, /<h1/);
+    assert.match(staff.headers.get('cache-control'), /no-store/);
+  });
+}
+
+test('a page skips what its configuration names and the app no longer has', async () => {
+  const cookie = await signInAs('staff');
+  const at = '/api/markets/second-sitting';
+  const draft = JSON.parse((await get(`${at}/draft`, { cookie })).html);
+  const GONE = 'gone/for-good';
+  const pages = Object.fromEntries(
+    Object.entries(draft.published.pages).map(([name, page]) => [
+      name,
+      {
+        ...page,
+        template: 'spiral',
+        slots: Object.fromEntries(
+          Object.entries(page.slots).map(([slot, sections]) => [
+            slot,
+            [
+              { arrange: 'whirl', widgets: [{ widget: `${GONE}/widget` }] },
+              ...sections.map((section) => ({
+                ...section,
+                widgets: section.widgets.map((one) => ({
+                  ...one,
+                  design: 'forgotten',
+                })),
+              })),
+            ],
+          ]),
+        ),
+      },
+    ]),
+  );
+  const catalog = Object.fromEntries(
+    Object.entries(draft.published.catalog).map(([name, type]) => [
+      name,
+      {
+        ...type,
+        attributes: type.attributes.map((one) => ({ ...one, type: 'riddle' })),
+      },
+    ]),
+  );
+  const interactions = { 'opening-a-listing': 'teleport' };
+  const { revision } = await post(`${at}/draft`, cookie, {
+    revision: draft.revision,
+    changes: { pages, catalog, interactions, frame: 'orbit' },
+  });
+  await post(`${at}/versions`, cookie, { revision });
+
+  for (const address of [
+    '/second-sitting',
+    '/second-sitting/search/results',
+    '/second-sitting/listing/details/demo:1',
+  ]) {
+    const { status, html } = await get(address);
+    assert.equal(status, 200, address);
+    assert.match(html, /<h1/, address);
+  }
+});
+
 /**
  * Components add their styles, and answers are kept for the browser, in the
  * order in which data came. That says nothing about who asked, and differs
@@ -182,4 +260,19 @@ async function signInAs(role) {
     body: JSON.stringify({ email, password }),
   });
   return [...visit, ...cookiesOf(signedIn)].join('; ');
+}
+
+async function post(path, cookie, body) {
+  const [, token] = cookie.match(/XSRF-TOKEN=([^;]+)/);
+  const response = await fetch(`${ORIGIN}${path}`, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-xsrf-token': token,
+      cookie,
+    },
+    body: JSON.stringify(body),
+  });
+  assert.ok(response.ok, `${path} answered ${response.status}`);
+  return response.json();
 }

@@ -26,6 +26,21 @@ describe(readLayer, () => {
     expect(readLayer(layer)).toEqual({ name: 'Sole Trade' });
   });
 
+  it('leaves out a kind of listing nobody can use, and slots that are none', () => {
+    const boat = { label: 'Boat', attributes: [] };
+    const slots = { main: [{ arrange: 'stack', widgets: [] }] };
+
+    expect(
+      readLayer({
+        catalog: {
+          boat: { ...boat, slots },
+          canoe: { ...boat, slots: { main: 'stack' } },
+          raft: { label: 'Raft' },
+        },
+      }),
+    ).toEqual({ catalog: { boat: { ...boat, slots }, canoe: boat } });
+  });
+
   it('leaves out settings it has never heard of', () => {
     expect(readLayer({ script: 'alert(1)' })).toEqual({});
   });

@@ -4,7 +4,7 @@ import { Body } from '../http/schemas';
 /** What somebody asked for with a form that isn't about an entity. */
 export interface SentRequest {
   readonly id: string;
-  /** Where it was asked, such as `kits/cars/test-drive`. */
+  /** Where it was asked, such as `product/bookings/time-slots`. */
   readonly kind: string;
   /** The listing it is about. */
   readonly about?: string;

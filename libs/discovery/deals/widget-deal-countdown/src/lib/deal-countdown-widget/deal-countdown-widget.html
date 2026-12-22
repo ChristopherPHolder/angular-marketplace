@@ -1,0 +1,46 @@
+@if (promotions.hasValue()) {
+  @if (!promotions.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nothing is reduced at the moment' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('bar') {
+        <discovery-deal-countdown-bar
+          [promotion]="promotions.value().items[0]"
+          [time]="time()"
+        />
+      }
+      @case ('flip-clock') {
+        <discovery-deal-countdown-flip-clock
+          [promotion]="promotions.value().items[0]"
+          [time]="time()"
+        />
+      }
+      @default {
+        <discovery-deal-countdown-numbers
+          [promotion]="promotions.value().items[0]"
+          [time]="time()"
+        />
+      }
+    }
+    @if (promotions.value().items[0]; as promotion) {
+      <p>
+        <a dsLink coreMarketLink="discovery/deals/deals">{{
+          options.link | text
+        }}</a>
+      </p>
+    }
+  }
+} @else if (promotions.error()) {
+  <core-error-message
+    message="We couldn’t load the promotions"
+    (retry)="promotions.reload()"
+  />
+} @else {
+  <discovery-deal-countdown-skeleton />
+}

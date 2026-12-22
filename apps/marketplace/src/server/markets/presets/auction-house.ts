@@ -12,7 +12,7 @@ export const auctionHouse: Preset = {
         slots: {
           hero: [section('stack', ['blocks/heroes/event-hero'])],
           main: [
-            section('stack', ['blocks/carousels/listing-carousel']),
+            section('stack', ['blocks/listings/listing-carousel']),
             section('stack', ['discovery/events/upcoming-events']),
             section('stack', ['discovery/categories/category-grid']),
           ],

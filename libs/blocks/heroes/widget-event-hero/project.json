@@ -1,0 +1,31 @@
+{
+  "name": "blocks-heroes-widget-event-hero",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/blocks/heroes/widget-event-hero/src",
+  "prefix": "blocks",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:blocks", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/blocks/heroes/widget-event-hero/ng-package.json",
+        "tsConfig": "libs/blocks/heroes/widget-event-hero/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/blocks/heroes/widget-event-hero/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

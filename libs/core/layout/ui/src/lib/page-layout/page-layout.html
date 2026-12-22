@@ -3,9 +3,9 @@
     @for (fixed of slot.fixed; track fixed) {
       <ng-container [ngTemplateOutlet]="fixed.template" />
     }
-    @for (section of slot.sections; track section.name) {
+    @for (section of slot.sections; track section.plan.name) {
       <core-section
-        [name]="section.name"
+        [name]="section.plan.name"
         [section]="section.plan"
         [context]="context()"
         [coreOnly]="section.only"

@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, booleanAttribute, computed, input } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { BreakdownPart, breakDown } from '@marketplace/core/reporting/util';
 import { Change } from '../change/change';
@@ -14,7 +14,7 @@ const PERCENT: Intl.NumberFormatOptions = {
   imports: [Change, NumberPipe, TextPipe],
   template: `
     <table>
-      <caption>
+      <caption [class.hidden]="hideLabel()">
         {{
           label() | text
         }}
@@ -23,7 +23,9 @@ const PERCENT: Intl.NumberFormatOptions = {
         <tr>
           <th scope="col">{{ partLabel() | text }}</th>
           <th scope="col" class="end">{{ valueLabel() | text }}</th>
-          <th scope="col" class="end">{{ 'Share' | text }}</th>
+          @if (!hideShares()) {
+            <th scope="col" class="end">{{ 'Share' | text }}</th>
+          }
           @if (hasBefore()) {
             <th scope="col" class="end">{{ 'Change' | text }}</th>
           }
@@ -34,10 +36,12 @@ const PERCENT: Intl.NumberFormatOptions = {
           <tr>
             <th scope="row">
               {{ row.label | text }}
-              <i [style.inline-size.%]="row.share * 100"></i>
+              <i [style.inline-size.%]="(row.value / most()) * 100"></i>
             </th>
             <td class="end">{{ row.value | number: format() }}</td>
-            <td class="end">{{ row.share | number: percent }}</td>
+            @if (!hideShares()) {
+              <td class="end">{{ row.share | number: percent }}</td>
+            }
             @if (hasBefore()) {
               <td class="end">
                 @if (row.before !== undefined) {
@@ -63,9 +67,17 @@ export class BreakdownTable {
   readonly valueLabel = input.required<string>();
   readonly parts = input.required<readonly BreakdownPart[]>();
   readonly format = input<Intl.NumberFormatOptions>({});
+  /** Keeps the label for screen readers only, below a heading that says it. */
+  readonly hideLabel = input(false, { transform: booleanAttribute });
+  /** For numbers that don't add up to anything, such as ratings. */
+  readonly hideShares = input(false, { transform: booleanAttribute });
 
   protected readonly percent = PERCENT;
   protected readonly rows = computed(() => breakDown(this.parts()));
+  /** The longest bar. */
+  protected readonly most = computed(() =>
+    Math.max(1, ...this.parts().map(({ value }) => value)),
+  );
   protected readonly hasBefore = computed(() =>
     this.parts().some(({ before }) => before !== undefined),
   );

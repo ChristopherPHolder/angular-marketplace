@@ -1,6 +1,7 @@
 /** Lists that come from the search engine: what somebody looked for, narrowed down by what the market's catalog asks. */
+import { filterFields } from './filter-fields.mjs';
 import { gridOf } from './grids.mjs';
-import { component, describePage, framed, headingOf, spec } from './pages.mjs';
+import { component, describePage, headingOf, spec } from './pages.mjs';
 
 /** Which pages these are, and what they always ask for. */
 export const SEARCHED = {
@@ -25,17 +26,21 @@ export function searchedParts({ domain, page }) {
       name,
       doc: page.intro,
       before: ORDERS,
-      providers: `provideSearch(() => ({ path: \`markets/\${inject(MarketStore).configuration().market}/search\`${always ? `, always: { ${always} }` : ''} }))`,
-      template: framed(
-        page,
-        `${
-          isSearch
-            ? `<core-page-heading [heading]="search.query().text ? ('Results for “{what}”' | text: { what: search.query().text }) : 'Everything there is'" />`
-            : headingOf(page)
-        }
-<div class="search">
-  <${prefix}-filters [filters]="filters()" (filtersChange)="show($event)" />
-  <div class="found">
+      providers: always
+        ? `provideSearch({ always: { ${always} } })`
+        : 'provideSearch()',
+      template: `<core-page-layout page="${page.configName}">
+  <ng-template coreSlot="summary">
+    ${
+      isSearch
+        ? `<core-page-heading [heading]="search.query().text ? ('Results for “{what}”' | text: { what: search.query().text }) : 'Everything there is'" />`
+        : headingOf(page)
+    }
+  </ng-template>
+  <ng-template coreSlot="filters" use="default">
+    <${prefix}-filters [filters]="filters()" (filtersChange)="show($event)" />
+  </ng-template>
+  <ng-template coreSlot="main" use="default">
     <core-list-toolbar
       searchLabel="Search in listings"
       [orders]="orders"
@@ -58,12 +63,8 @@ export function searchedParts({ domain, page }) {
     } @else {
       <entity-listing-skeleton like="card" [count]="8" />
     }
-  </div>
-</div>`,
-      ),
-      styles: `.search { display: grid; gap: calc(var(--space) * 6); container-type: inline-size; }
-.found { min-inline-size: 0; }
-@media (width >= 60rem) { .search { grid-template-columns: 17rem minmax(0, 1fr); align-items: start; } }`,
+  </ng-template>
+</core-page-layout>`,
       members: `  protected readonly search = injectSearch<Listing>();
   protected readonly orders = ORDERS;
   protected readonly filters = computed(() => this.search.query().filters);
@@ -86,7 +87,7 @@ export function searchedParts({ domain, page }) {
     }),
     component({
       name: `${name}Filters`,
-      doc: 'What the catalog of the market lets people choose by. Folded away where there is little room.',
+      doc: 'What the catalog of the market lets people choose by. Where no template folds them away on a phone, they do so themselves.',
       template: `<button type="button" dsButton variant="secondary" class="toggle" [attr.aria-expanded]="isOpen()" (click)="isOpen.set(!isOpen())">
   <ds-icon name="filter" />
   {{ 'Filters' | text }}
@@ -95,19 +96,7 @@ export function searchedParts({ domain, page }) {
   }
 </button>
 <form [class.open]="isOpen()" [interactionApplyingFilters]="filters()" #draft="interactionApplyingFilters" (applied)="filtersChange.emit($event)">
-  @if (types().length > 1) {
-    <ds-form-field [label]="'What' | text">
-      <select dsSelect [options]="types()" [placeholder]="'Everything' | text" [value]="typeOf(draft.draft())" (valueChange)="draft.change(ofType($event, draft.draft()))"></select>
-    </ds-form-field>
-  }
-  <fieldset>
-    <legend>{{ 'Price' | text }}</legend>
-    <input dsInput type="number" inputmode="decimal" [attr.aria-label]="'Lowest price' | text" [placeholder]="'From' | text" [value]="'' + (priceOf(draft.draft()).min ?? '')" (valueChange)="draft.change(withPrice(draft.draft(), { min: $event }))" />
-    <input dsInput type="number" inputmode="decimal" [attr.aria-label]="'Highest price' | text" [placeholder]="'To' | text" [value]="'' + (priceOf(draft.draft()).max ?? '')" (valueChange)="draft.change(withPrice(draft.draft(), { max: $event }))" />
-  </fieldset>
-  @if (catalog()[typeOf(draft.draft())]; as type) {
-    <core-attribute-filters [type]="type" [values]="draft.draft()" (valuesChange)="draft.change(withCleared(draft.draft(), $event))" />
-  }
+  <${prefix}-filter-fields [draft]="draft.draft()" (changed)="draft.change($event)" />
   <div class="buttons">
     @if (draft.needsButton() && draft.hasChanges()) {
       <button type="submit" dsButton>{{ 'Show these' | text }}</button>
@@ -117,50 +106,20 @@ export function searchedParts({ domain, page }) {
     }
   </div>
 </form>`,
-      styles: `form { display: none; gap: calc(var(--space) * 5); margin-block-start: calc(var(--space) * 4); }
-form.open { display: grid; }
-fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--space) * 2); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
-legend { padding: 0; margin-block-end: calc(var(--space) * 2); font-weight: 600; }
+      styles: `form { display: grid; gap: calc(var(--space) * 5); }
+.toggle { display: none; }
 .buttons { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); }
-@media (width >= 60rem) { .toggle { display: none; } form { display: grid; margin: 0; } }`,
+@media (width < 60rem) {
+  :host-context([data-slot='filters']) .toggle { display: inline-flex; }
+  :host-context([data-slot='filters']) form { margin-block-start: calc(var(--space) * 4); &:not(.open) { display: none; } }
+}`,
       members: `  readonly filters = input.required<FilterValues>();
   readonly filtersChange = output<FilterValues>();
 
-  private readonly market = inject(MarketStore);
-  protected readonly catalog = computed(() => this.market.configuration().catalog);
-  protected readonly types = computed(() =>
-    Object.entries(this.catalog()).map(([value, { label }]) => ({ value, label })),
-  );
   protected readonly isOpen = signal(false);
-  protected readonly count = computed(() => Object.values(this.filters()).filter(isFilterSet).length);
-
-  /** The one somebody chose, or the only one there is. */
-  protected typeOf({ type }: FilterValues): string {
-    if (Array.isArray(type)) return String(type[0] ?? '');
-    return this.types().length === 1 ? this.types()[0].value : '';
-  }
-
-  /** Another type has other attributes, so only the price stays. */
-  protected ofType(type: string, filters: FilterValues): FilterValues {
-    const { price = [] } = filters;
-    return this.withCleared(filters, { price, type: type ? [type] : [] });
-  }
-
-  protected priceOf({ price }: FilterValues): RangeFilter {
-    return typeof price === 'object' && !Array.isArray(price) ? (price as RangeFilter) : {};
-  }
-
-  protected withPrice(filters: FilterValues, typed: { readonly min?: string; readonly max?: string }): FilterValues {
-    const limits = Object.entries(typed).map(([end, value]) => [end, value ? Number(value) : undefined]);
-    return { price: { ...this.priceOf(filters), ...Object.fromEntries(limits) } };
-  }
-
-  /** What isn’t chosen any more has to be said, or it would stay. */
-  protected withCleared(before: FilterValues, after: FilterValues): FilterValues {
-    const gone = Object.keys(before).filter((name) => !(name in after));
-    return { ...after, ...Object.fromEntries(gone.map((name) => [name, []])) };
-  }`,
+  protected readonly count = computed(() => Object.values(this.filters()).filter(isFilterSet).length);`,
     }),
+    filterFields(`${name}FilterFields`),
     component({
       name: `${name}Counts`,
       doc: 'What most of the results are, and how many: one press narrows them down.',

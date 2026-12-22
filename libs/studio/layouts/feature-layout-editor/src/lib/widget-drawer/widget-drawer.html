@@ -29,7 +29,7 @@
   }
   @if (placement()) {
     <ng-container ngProjectAs="[slot=actions]">
-      <button dsButton type="button" variant="danger" (click)="remove()">
+      <button dsButton type="button" variant="secondary" (click)="remove()">
         {{ 'Take it off the page' | text }}
       </button>
       <button dsButton type="button" (click)="spot.set(undefined)">

@@ -1,6 +1,7 @@
+import { draw } from '@marketplace/sources/made-up/world';
 import type { Book } from './book';
 
-import { Localized, toLocalized } from './formats';
+import { Localized, toLocalized, toAddress } from './formats';
 
 /** Listings an editor picked. */
 export interface Selection {
@@ -30,6 +31,8 @@ export function firstSelections({
   at,
 }: Book): readonly Selection[] {
   return Array.from({ length: 30 }, (_, index) => index).map((_, index) => {
+    const listings = chance.some(world.listings, 6);
+
     return {
       id: `sel-${index + 1}`,
       status: chance.weighted({ live: 8, draft: 1 }),
@@ -42,10 +45,17 @@ export function firstSelections({
             'For people who start from nothing.',
           ])
         : null,
-      heroImage: null,
+      heroImage: toAddress(
+        draw({
+          motif: listings[0].goods.motif,
+          hue: (index * 67) % 360,
+          view: index % 3,
+          alt: '',
+        }),
+      ),
       byline: chance.pick(['The editors', 'Ada Field']),
       contentType: chance.pick(['editorial', 'automatic', 'seasonal']),
-      references: chance.some(world.listings, 6).map(({ id }) => id),
+      references: listings.map(({ id }) => id),
       subscriberCount: chance.between(3, 5000),
       pinned: index < 3,
       modifiedDate: at(-chance.between(0, 60)),

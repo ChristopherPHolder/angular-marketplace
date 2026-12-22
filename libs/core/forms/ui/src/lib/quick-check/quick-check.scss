@@ -1,0 +1,62 @@
+:host {
+  display: block;
+}
+
+label {
+  display: block;
+  margin-block-end: calc(var(--space) * 2);
+  font-weight: 600;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+
+input {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(var(--space) * 3);
+  margin: calc(var(--space) * 1) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+
+  button {
+    min-block-size: calc(var(--space) * 8);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-primary);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+.answer {
+  display: flex;
+  gap: calc(var(--space) * 2);
+  margin: calc(var(--space) * 3) 0 0;
+}
+
+ds-icon {
+  flex: none;
+  color: var(--color-warning);
+}
+
+.good ds-icon {
+  color: var(--color-success);
+}
+
+@media (pointer: coarse) {
+  .examples button {
+    min-block-size: 44px;
+  }
+}

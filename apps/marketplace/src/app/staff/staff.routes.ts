@@ -8,10 +8,8 @@ import {
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { frameLayout } from '@marketplace/core/layout/data-access';
 import { Permissions } from '@marketplace/core/permissions/util';
-import { BuildingBlocks } from '@marketplace/studio/markets/data-access';
 import { Area, mountArea } from '../areas/mount-area';
 import { areas } from '../registry/areas';
-import { AppBuildingBlocks } from './app-building-blocks';
 import { isStaffArea } from './staff-areas';
 import { staffConfiguration } from './staff-configuration';
 import { StaffFrame } from './staff-frame/staff-frame';
@@ -42,10 +40,6 @@ export const staffRoutes: Routes = [
     component: StaffFrame,
     canActivate: [enter],
     resolve: { frame: frameLayout },
-    providers: [
-      AppBuildingBlocks,
-      { provide: BuildingBlocks, useExisting: AppBuildingBlocks },
-    ],
     children: areas
       .filter(({ path }) => isStaffArea(path))
       .flatMap((area) => [

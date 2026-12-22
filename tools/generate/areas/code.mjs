@@ -55,7 +55,7 @@ const OUTSIDE = {
   '@angular/core/rxjs-interop': ['toSignal'],
   '@angular/router/testing': ['RouterTestingHarness'],
   rxjs: ['of'],
-  '@testing-library/dom': ['screen', 'within'],
+  '@testing-library/dom': ['fireEvent', 'screen', 'within'],
   '@testing-library/user-event': ['userEvent'],
 };
 /** Names that also are ordinary words, so they only count when they are called. */
@@ -274,8 +274,10 @@ function withImports(code, file, context, from = {}, declared = [], own) {
     wanted.get(module).add(name);
   };
   const names = new Set(declared);
-  // Not what comes after a dot, unless it is spread.
-  for (const [name] of bare.matchAll(/(?<![\w$])(?<!(?<!\.\.)\.)[A-Za-z_]\w*/g))
+  // Not what comes after a dot, unless it is spread, and no names of properties.
+  for (const [name] of bare.matchAll(
+    /(?<![\w$])(?<!(?<!\.\.)\.)[A-Za-z_]\w*\b(?!:)/g,
+  ))
     names.add(name);
   const isMeant = (name) =>
     declared.includes(name) ||
@@ -284,8 +286,9 @@ function withImports(code, file, context, from = {}, declared = [], own) {
       !new RegExp(
         `\\b(?:const|let|readonly|protected|private) ${name}\\b`,
       ).test(bare)) ||
+    // A method of the same name is no call.
     new RegExp(
-      `(?<![\\w$])(?<!(?<!\\.\\.)\\.)${name}(?:<[^;()]*>)?(?:\\(|\\.required)`,
+      `(?<![\\w$])(?<!(?<!\\.\\.)\\.)(?<!\\b(?:protected|private|async|override) )${name}(?:<[^;()]*>)?(?:\\(|\\.required)`,
     ).test(bare);
 
   for (const name of names) {

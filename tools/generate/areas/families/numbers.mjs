@@ -1,6 +1,7 @@
 /** Numbers people understand at a glance: scales, scores, goals, rankings, charts and figures. */
 import { plain } from '../code.mjs';
-import { items, number, quote } from '../options.mjs';
+import { REPORTS, SPLITS } from '../topics.mjs';
+import { choice, items, number, quote } from '../options.mjs';
 import { BOX, MUTED, PLAIN_LIST, boxes, dress, family } from './dress.mjs';
 import { injectStore, seedOf } from './about.mjs';
 import { attributesOf, rowsFrom } from './rows.mjs';
@@ -187,7 +188,8 @@ const formatOf = (unit) =>
 
 /** What numbers are drawn from: rows with a label and a number, a report, or code of one's own. */
 function pointsFrom(at, say) {
-  if (say.source) return say.source(at, say);
+  if (say.report) return reportPoints(at, say);
+  if (say.parts) return partPoints(at, say);
   const feed = rowsFrom(
     at,
     {
@@ -202,12 +204,191 @@ function pointsFrom(at, say) {
     ...feed,
     inputs: [],
     points: slicesOf(feed, 'label', 'value'),
-    first: quote(cells(say.rows[0])[0]),
+    amount: (value) => `{{ ${shown(value, say.unit)} }}`,
+    format: formatOf(say.unit),
+    label: `'${say.measure}'`,
   };
 }
+
+const PERIOD = choice('period', 'Which days', 'last-30-days', [
+  'last-7-days',
+  'last-30-days',
+  'last-90-days',
+]);
+const RANGE = 'rangeOf(this.options.period, toDay(new Date()))';
+const failing = (
+  at,
+) => `  it('can be tried again when the numbers don’t come', async () => {
+    const api = mount${at.name}();
+    api.fail('GET', path, 503);
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    api.onGet(path, answer);
+    await userEvent.click(again);
+
+    await expect.poll(() => screen.queryByRole('button', { name: 'Try again' })).toBeNull();
+  });`;
+/** How a test answers for a report. */
+const answering = (at, path, answer) => ({
+  seed: seedOf(at, '{}'),
+  fixtures: `const path = '${path}';
+const answer = ${answer};`,
+  providers: ['provideApiClientFake()'],
+  arrange: `const api = TestBed.inject(ApiClientFake);
+    api.onGet(path, answer);`,
+  returns: 'api',
+});
+const reading = (at) => `${injectStore(at)}
+  private readonly market = inject(MarketStore);`;
+const REPORT_TESTING = (at) => [
+  `${at.domain}/testing`,
+  'core/reporting/testing',
+];
+const formatMember = (unit) =>
+  `  protected readonly format = computed(() => metricFormat(${unit}, this.market.configuration().currency));`;
+const FORMAT_INPUT = {
+  name: 'format',
+  type: 'Intl.NumberFormatOptions',
+  value: 'format()',
+};
+
+/** A number of the domain, day by day. The studio says which one, and how many days. */
+function reportPoints(at, say) {
+  const metrics = REPORTS[at.domain];
+  const constant = `${at.domain.split('/')[1].replaceAll('-', '_').toUpperCase()}_METRICS`;
+  const [, name] = metrics.find(([one]) => one === say.report);
+  return {
+    base: {
+      injects: `${reading(at)}
+  private readonly texts = inject(Texts);`,
+      resources: [
+        {
+          name: 'report',
+          call: `this.store.report(this.options.metric, () => ${RANGE})`,
+          failed: 'We couldn’t count this',
+        },
+      ],
+      testing: REPORT_TESTING(at),
+      mount: answering(
+        at,
+        `reports/${say.report}`,
+        `createMetricReport({ metric: '${say.report}', range: { from: '2026-03-01', to: '2026-03-04' }, days: [20, 42, null, 22], value: 84 })`,
+      ),
+    },
+    options: [
+      choice(
+        'metric',
+        'Which number',
+        say.report,
+        metrics.map(([one]) => one),
+      ),
+      PERIOD,
+    ],
+    inputs: [
+      FORMAT_INPUT,
+      { name: 'measure', type: 'string', value: 'metric.label' },
+    ],
+    members: `  protected readonly metric = ${constant}.find(({ name }) => name === this.options.metric) ?? ${constant}[0];
+${formatMember('this.metric.unit')}`,
+    points: `{
+    if (!this.report.hasValue()) return [];
+    const { range, days } = this.report.value();
+    // Days nobody counted are left out, not shown as nothing.
+    return daysIn(range).flatMap((day, index) => {
+      const value = days[index];
+      return value === null ? [] : [{ label: this.texts.date(new Date(day)), value }];
+    });
+  }`,
+    amount: (value) => `{{ ${value} | number: format() }}`,
+    format: 'format()',
+    label: 'measure()',
+    axis: 'Day',
+    tests: [
+      `  it('says which day was the best', async () => {
+    mount${at.name}({ design: 'figures' });
+    const highest = await screen.findByText('Highest');
+
+    expect(highest.parentElement?.textContent).toContain('42');
+    expect(highest.parentElement?.textContent).toContain('2 Mar');
+  });`,
+      `  it('leaves out a day nobody counted', async () => {
+    mount${at.name}({ design: 'table' });
+
+    await screen.findByRole('columnheader', { name: '${name}' });
+    // One more for the head of the table.
+    expect(screen.getAllByRole('row')).toHaveLength(4);
+  });`,
+      failing(at),
+    ],
+  };
+}
+
+/** What the first number of the domain is made of, such as the terms people search for. */
+function partPoints(at, say) {
+  const [[metric, , unit = 'number']] = REPORTS[at.domain];
+  const {
+    call = 'parts',
+    metric: counted = metric,
+    by = SPLITS[at.domain],
+  } = say.parts;
+  return {
+    base: {
+      injects: reading(at),
+      resources: [
+        {
+          name: 'parts',
+          call: `this.store.${call}(() => ${RANGE})`,
+          failed: 'We couldn’t count this',
+          isEmpty: '!entries().length',
+          empty: say.empty,
+        },
+      ],
+      testing: [`${at.domain}/testing`],
+      mount: answering(
+        at,
+        `reports/${counted}/by/${by}`,
+        `[
+  { label: 'Harbour', value: 42 },
+  { label: 'Orchard', value: 80 },
+  { label: 'Station', value: 12 },
+  { label: 'Market', value: 5 },
+]`,
+      ),
+    },
+    options: [PERIOD, number('count', 'How many of them', 5, 1, 20)],
+    inputs: [FORMAT_INPUT],
+    members: formatMember(`'${unit}'`),
+    points: '(this.parts.hasValue() ? (this.parts.value() ?? []) : [])',
+    limit: '.slice(0, this.options.count)',
+    amount: (value) => `{{ ${value} | number: format() }}`,
+    format: 'format()',
+    name: '{{ entry.label }}',
+    tests: [
+      `  it.each(['full', 'compact', 'podium'])('starts with the most as “%s”', async (design) => {
+    mount${at.name}({ design });
+
+    const [first] = await screen.findAllByRole('listitem');
+    expect(first.textContent).toContain('Orchard');
+  });`,
+      `  it('says which place each one has', async () => {
+    mount${at.name}({ design: 'table' });
+    const row = (await screen.findByRole('rowheader', { name: 'Harbour' })).closest('tr');
+
+    expect(row?.cells[0].textContent).toBe('2');
+  });`,
+      `  it('shows no more than the market wants', async () => {
+    mount${at.name}({ options: { count: 2 } });
+
+    expect(await screen.findAllByRole('listitem')).toHaveLength(2);
+  });`,
+      failing(at),
+    ],
+  };
+}
+
 const pointAttributes = (say) =>
-  say.source
-    ? (say.attributes ?? [])
+  say.report || say.parts
+    ? []
     : attributesOf({
         columns: `label:${say.axis ?? 'When'}|value:${say.measure}:number`,
         ...say,
@@ -218,14 +399,14 @@ const pointAttributes = (say) =>
  *
  * @param say.measure what is measured, such as `Price`
  * @param say.unit of the numbers, or `money`
+ * @param say.report instead of rows: the number of the domain it starts with
  */
 export const chart = family((at, say) => {
   const feed = pointsFrom(at, say);
-  const format = formatOf(say.unit);
-  const label = `[label]="'${say.measure}' | text"`;
-  const amount = (value) => `{{ ${shown(value, say.unit)} }}`;
+  const { format, amount, axis = say.axis ?? 'When' } = feed;
+  const label = `[label]="${feed.label} | text"`;
   const series = `  protected readonly labels = computed(() => this.points().map(({ label }) => label));
-  protected readonly series = computed(() => [{ name: '${say.measure}', values: this.points().map(({ value }) => value) }]);`;
+  protected readonly series = computed(() => [{ name: ${say.report ? 'this.measure()' : `'${say.measure}'`}, values: this.points().map(({ value }) => value) }]);`;
   return dress(at, say, feed, {
     skeleton: 'chart',
     inputs: [
@@ -261,8 +442,8 @@ small { ${MUTED} }`,
   <table dsTable compact striped>
     <thead>
       <tr>
-        <th scope="col">{{ '${say.axis ?? 'When'}' | text }}</th>
-        <th scope="col">{{ '${say.measure}' | text }}</th>
+        <th scope="col">{{ '${axis}' | text }}</th>
+        <th scope="col">{{ ${feed.label} | text }}</th>
       </tr>
     </thead>
     <tbody>
@@ -335,26 +516,27 @@ const highestOf = (say) =>
  * What comes first, second and third.
  *
  * @param say.measure what they are ordered by, @param say.what what each is
+ * @param say.parts instead of rows: `{}` for the parts of the domain's first number, or
+ *   `{ call, metric, by }` for another method of its store
  */
 export const ranking = family(
   (at, say) => {
     const given = { axis: say.what, ...say };
     const feed = pointsFrom(at, given);
-    const amount = (value) => `{{ ${shown(value, say.unit)} }}`;
+    const { amount, format, limit = '' } = feed;
     const sorted = say.rows
       ?.map(cells)
       .sort((one, other) => Number(other[1]) - Number(one[1]));
     const name =
-      say.rows && !say.attribute
-        ? '{{ entry.label | text }}'
-        : '{{ entry.label }}';
+      feed.name ??
+      (say.attribute ? '{{ entry.label }}' : '{{ entry.label | text }}');
     return dress(at, say, feed, {
       skeleton: 'list',
       inputs: [
         { name: 'entries', type: 'readonly ChartSlice[]', value: 'entries()' },
       ],
       members: `  protected readonly entries = computed((): readonly ChartSlice[] =>
-    ${feed.points}.toSorted((one, other) => other.value - one.value),
+    ${feed.points}.toSorted((one, other) => other.value - one.value)${limit},
   );`,
       designs: {
         full: {
@@ -387,7 +569,7 @@ small { ${MUTED} }`,
         },
         bars: {
           doc: 'A chart with all of them, and lines to read it by.',
-          template: `<core-horizontal-bar-chart [label]="options().title | text" [values]="entries()" [format]="${formatOf(say.unit)}" />`,
+          template: `<core-horizontal-bar-chart [label]="options().title | text" [values]="entries()" [format]="${format}" />`,
         },
         table: {
           doc: 'Their place, name and number in columns.',
@@ -716,7 +898,7 @@ function reportStat(at, say) {
     resources: [
       {
         name: 'report',
-        call: `this.store.report('${report}', () => rangeOf('last-30-days', toDay(new Date())))`,
+        call: `this.store.report('${report}', () => ${RANGE})`,
         failed: 'We couldn’t count this',
       },
     ],
@@ -728,6 +910,7 @@ function reportStat(at, say) {
     { base },
     {
       headless: ['compact', 'tile'],
+      options: [PERIOD],
       skeleton: 'chart',
       inputs: [
         { name: 'report', type: 'MetricReport', value: 'report.value()' },
@@ -788,8 +971,8 @@ span { block-size: 1.25rem; min-inline-size: 2px; border-radius: 4px; background
     const { value, before } = this.report();
     const most = Math.max(value, before, 1);
     return [
-      { name: 'Last 30 days', value },
-      { name: 'The 30 days before', value: before },
+      { name: 'These days', value },
+      { name: 'As many before', value: before },
     ].map((bar) => ({ ...bar, share: (bar.value / most) * 100 }));
   });`,
         },
@@ -804,8 +987,8 @@ span { block-size: 1.25rem; min-inline-size: 2px; border-radius: 4px; background
         `  it('compares it with the days before', async () => {
     mount${at.name}({ design: 'comparison' });
 
-    expect((await screen.findByText('The 30 days before')).parentElement?.textContent).toContain('21');
-    expect(screen.getByText('Last 30 days').parentElement?.textContent).toContain('42');
+    expect((await screen.findByText('As many before')).parentElement?.textContent).toContain('21');
+    expect(screen.getByText('These days').parentElement?.textContent).toContain('42');
   });`,
         `  it('says how much it changed', async () => {
     mount${at.name}();

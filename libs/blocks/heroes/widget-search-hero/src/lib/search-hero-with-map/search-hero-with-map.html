@@ -1,0 +1,33 @@
+<div class="hero">
+  <core-map
+    [label]="'What there is, on a map' | text"
+    [places]="places()"
+    [shapes]="ground()"
+    [(selected)]="selected"
+    (areaChange)="area.set($event)"
+  />
+  <div class="words">
+    <blocks-heroes-heading
+      [heading]="options().title"
+      [text]="options().text"
+    />
+    <blocks-heroes-search [placeholder]="options().placeholder" />
+  </div>
+  @if (chosen(); as listing) {
+    <a class="chosen" [coreMarketLink]="'listing/details/' + listing.id">
+      <span class="picture">
+        @if (listing.pictures[0]; as picture) {
+          <core-media-image
+            ratio="auto"
+            [picture]="picture"
+            [sizes]="{ phone: '25vw', desktop: '6rem' }"
+          />
+        }
+      </span>
+      <span
+        ><b>{{ listing | listingTitle }}</b> {{ listing.price | money }} ·
+        {{ listing.location.city }}</span
+      >
+    </a>
+  }
+</div>

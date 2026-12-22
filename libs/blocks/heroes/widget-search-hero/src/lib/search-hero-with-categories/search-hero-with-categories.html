@@ -1,0 +1,30 @@
+<div class="hero">
+  <div class="words">
+    <blocks-heroes-heading
+      [heading]="options().title"
+      [text]="options().text"
+      centred
+    />
+    <blocks-heroes-search [placeholder]="options().placeholder" />
+  </div>
+  @if (categories().length) {
+    <ul>
+      @for (category of categories(); track category.id) {
+        <li>
+          <a [coreMarketLink]="'discovery/categories/category/' + category.id">
+            <span class="picture">
+              @if (category.picture; as picture) {
+                <core-media-image
+                  ratio="auto"
+                  [picture]="picture"
+                  [sizes]="{ phone: '30vw', desktop: '10rem' }"
+                />
+              }
+            </span>
+            {{ category | categoryTitle }}
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</div>

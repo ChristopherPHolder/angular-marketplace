@@ -53,6 +53,30 @@ describe(makeWorld, () => {
     });
   });
 
+  it('says what help somebody offers', () => {
+    const trades = mergeConfiguration({
+      market: 'trades',
+      catalog: {
+        service: {
+          label: 'Home service',
+          attributes: [
+            {
+              name: 'trade',
+              label: 'Trade',
+              type: 'single-choice',
+              options: ['Painting', 'Plumbing', 'Chimneys'],
+              required: true,
+            },
+          ],
+        },
+      },
+    });
+    const { listings } = makeWorld(trades, fixedClock().now());
+
+    const helpers = new Set(listings.map(({ title }) => title.split(':')[0]));
+    expect(helpers).toEqual(new Set(['Painter', 'Plumber', 'Chimneys']));
+  });
+
   it('asks a price that fits, in the money of the market', () => {
     const prices = makeWorld(homes, fixedClock().now()).listings.map(
       ({ price }) => price,

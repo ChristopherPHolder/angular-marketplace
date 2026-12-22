@@ -67,6 +67,33 @@ describe('versionRoutes', () => {
     ).toBe(404);
   });
 
+  it('keeps what a kind of listing brings to its page', async () => {
+    const { elif } = await openStudio();
+    const seats = {
+      widget: 'product/seating/seat-map',
+      options: { field: 'seat' },
+    };
+    const boat = {
+      label: 'Boat',
+      attributes: [
+        {
+          name: 'services',
+          label: 'Services',
+          type: 'table',
+          settings: { columns: [{ name: 'day', label: 'Day', type: 'date' }] },
+        },
+      ],
+      slots: { main: [{ arrange: 'stack', widgets: [seats] }] },
+    };
+
+    const saved = await elif.post(DRAFT, {
+      revision: 1,
+      changes: { catalog: { boat } },
+    });
+
+    expect(saved.json().changes).toEqual({ catalog: { boat } });
+  });
+
   it('forgets a change that is taken back, or was none', async () => {
     const { elif } = await openStudio();
     const { published } = (await elif.get(DRAFT)).json();

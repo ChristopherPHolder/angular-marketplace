@@ -1,0 +1,31 @@
+{
+  "name": "studio-publishing-feature-changes",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/studio/publishing/feature-changes/src",
+  "prefix": "studio",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:studio"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/studio/publishing/feature-changes/ng-package.json",
+        "tsConfig": "libs/studio/publishing/feature-changes/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/studio/publishing/feature-changes/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@ import {
   SHOPPING,
   TALKING,
 } from './module-groups';
-import { DETAILS, LANDING, section } from './page-parts';
+import { DETAILS, HOW_IT_WORKS, LANDING, section } from './page-parts';
 import { appLike } from './presets';
 
 /** Concert tickets that change hands at a fair price. A dark market. */
@@ -38,6 +38,8 @@ export const encoreRow: MarketDefinition = {
       'font-heading': '"Futura", "Century Gothic", "Trebuchet MS", sans-serif',
     },
     texts: {
+      [HOW_IT_WORKS]:
+        'Find the concert and pick your seats. Nobody asks more than the ticket cost, and we keep your payment until you are in.',
       'What are you looking for?': 'Artist, city or venue',
     },
     modules: [
@@ -52,7 +54,6 @@ export const encoreRow: MarketDefinition = {
       'search/map-search',
       'listing/location',
       'purchase/reservations',
-      'kits/tickets',
     ],
     catalog: {
       ticket: {
@@ -122,7 +123,7 @@ export const encoreRow: MarketDefinition = {
         slots: {
           hero: [section('stack', ['blocks/heroes/event-hero'])],
           main: [
-            section('stack', ['blocks/carousels/listing-carousel']),
+            section('stack', ['blocks/listings/listing-carousel']),
             section('stack', ['discovery/events/upcoming-events']),
             section('stack', ['discovery/trends/trending-now']),
           ],
@@ -131,16 +132,7 @@ export const encoreRow: MarketDefinition = {
       [DETAILS]: {
         template: 'compact',
         slots: {
-          main: [
-            section('stack', [
-              'kits/tickets/line-up',
-              'kits/tickets/seat-map',
-              'kits/tickets/view-from-the-seat',
-              'listing/details/description',
-              'kits/tickets/entry-rules',
-              'kits/tickets/venue-map',
-            ]),
-          ],
+          main: [section('stack', ['listing/details/description'])],
         },
       },
     },

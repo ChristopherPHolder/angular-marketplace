@@ -15,7 +15,7 @@ describe(PagesPage, () => {
     expect(page.textContent).toContain('Two columns');
     expect(page.textContent).toContain('3 widgets');
     expect(page.getAttribute('href')).toBe(
-      '/sneakers/studio/layouts/layout-editor?page=listing-details',
+      '/sneakers/studio/layouts/layout-editor?pageName=listing-details',
     );
     expect(screen.queryByRole('link', { name: /Landing/ })).toBeNull();
   });

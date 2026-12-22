@@ -31,7 +31,7 @@ describe(WidgetLibraryStore, () => {
       { widget: 'listing/reviews/review-list' },
     ]);
     expect(page?.slots['side']).toHaveLength(1);
-    expect(store.isEdited()).toBe(true);
+    expect(draft.isEdited('pages')).toBe(true);
   });
 
   it('says which ones nobody sees, because their module is off', async () => {

@@ -32,3 +32,5 @@ export * from './lib/candlestick-chart/candlestick-chart';
 export * from './lib/cohort-grid/cohort-grid';
 export * from './lib/bullet-chart/bullet-chart';
 export * from './lib/progress-ring/progress-ring';
+export * from './lib/goal/goal';
+export * from './lib/score/score';

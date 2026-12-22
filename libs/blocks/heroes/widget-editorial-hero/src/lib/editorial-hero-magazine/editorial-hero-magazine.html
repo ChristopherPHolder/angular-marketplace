@@ -1,0 +1,28 @@
+<div class="cover">
+  @if (guides()[0].cover; as picture) {
+    <core-media-image
+      ratio="auto"
+      [picture]="picture"
+      [sizes]="{ phone: '100vw', desktop: '100vw' }"
+      priority
+    />
+  }
+  <p class="masthead">{{ options().masthead | text }}</p>
+  @for (one of guides(); track one.id) {
+    <a
+      [class.lead]="$first"
+      [coreMarketLink]="'discovery/guides/guide/' + one.id"
+    >
+      <span class="by"
+        >{{ one.topic | text }} ·
+        {{ '{count} min' | text: { count: one.minutes } }}</span
+      >
+      @if ($first) {
+        <h2>{{ one | guideTitle }}</h2>
+        <span class="summary">{{ one.summary }}</span>
+      } @else {
+        <h3>{{ one | guideTitle }}</h3>
+      }
+    </a>
+  }
+</div>

@@ -1,0 +1,30 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  padding-block: calc(var(--space) * 3);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.about {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+a {
+  color: inherit;
+}
+
+p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+small {
+  color: var(--color-warning);
+}

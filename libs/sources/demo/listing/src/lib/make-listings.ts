@@ -14,6 +14,14 @@ const near = (
   longitude: longitude + chance.between(-90, 90) / 1_500,
 });
 
+/** Markets with these show what a page looks like without a video. */
+const NOT_FILMED: ReadonlySet<string> = new Set([
+  'chair',
+  'frame',
+  'lamp',
+  'ticket',
+]);
+
 /** Listings on the first day, the same ones every time the server starts. */
 export function makeListings(
   demo: DemoStart,
@@ -35,6 +43,7 @@ export function makeListings(
       pictures,
       city,
       publishedAt,
+      goods,
     } = listing;
     const isAuction = saleMode === 'auction';
     const isReduced = !isAuction && chance.happens(0.2);
@@ -73,6 +82,10 @@ export function makeListings(
       bids: isAuction ? chance.between(0, 24) : 0,
       endsAt: isAuction ? demo.at(0.1 + chance.mostlyLow(0, 12)) : undefined,
       sponsored: index % 11 === 4,
+      videoAddress:
+        index % 4 === 1 && !NOT_FILMED.has(goods.motif)
+          ? '/demo/tour.mp4'
+          : undefined,
     };
   });
 }

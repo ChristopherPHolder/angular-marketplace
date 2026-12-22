@@ -35,6 +35,7 @@ import { provideTheming } from '@marketplace/core/theming/data-access';
 import { provideTracking } from '@marketplace/core/tracking/data-access';
 import { provideWidgets } from '@marketplace/core/widgets/data-access';
 import { withPageTransitions } from '@marketplace/interactions/changing-page';
+import { BuildingBlocks } from '@marketplace/studio/markets/data-access';
 import { appRoutes } from './app.routes';
 import { ApiTextSource } from './backend/api-text-source';
 import { fetchTokenBeforeWriting } from './backend/first-write';
@@ -45,6 +46,7 @@ import { actions } from './registry/actions';
 import { fields } from './registry/fields';
 import { layouts } from './registry/layouts';
 import { widgets } from './registry/widgets';
+import { AppBuildingBlocks } from './staff/app-building-blocks';
 import { MissingWidgetsOnce } from './widgets/missing-widgets';
 
 export const appConfig: ApplicationConfig = {
@@ -88,5 +90,7 @@ export const appConfig: ApplicationConfig = {
     provideWidgets(widgets),
     provideFields(fields),
     provideActions(actions),
+    // The studio lists them. Its stores live as long as the app, so this does too.
+    { provide: BuildingBlocks, useClass: AppBuildingBlocks },
   ],
 };

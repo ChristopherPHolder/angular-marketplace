@@ -51,7 +51,6 @@ const SELLING = [
   'advertising.creatives',
   'advertising.budgets',
   'advertising.reports',
-  'advertising.display',
 ];
 const STAFF = [
   'studio.markets',

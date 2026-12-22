@@ -9,6 +9,7 @@ import { readPlan } from '../testing/plan';
 import { expandModules } from './expand-modules';
 import { markets } from './index';
 import { MarketDefinition } from './market-definition';
+import { LANDING } from './page-parts';
 
 const named = markets.map((market) => ({
   name: market.configuration.name,
@@ -20,6 +21,18 @@ describe('demo markets', () => {
     const addresses = markets.map(({ configuration }) => configuration.market);
 
     expect(new Set(addresses).size).toBe(markets.length);
+  });
+
+  it('greet people in words of their own', () => {
+    const greetings = markets
+      .map((market) => merge(market).pages[LANDING].slots['hero'])
+      .map((hero) => hero.flatMap(({ widgets }) => widgets))
+      .map((widgets) => JSON.stringify(widgets.at(-1)));
+
+    // What an event or an article is called differs by itself.
+    const written = greetings.filter((one) => !/event|editorial/.test(one));
+    expect(written.filter((one) => !one.includes('title'))).toEqual([]);
+    expect(new Set(written).size).toBe(written.length);
   });
 
   it.each(named)('$name names only what the plan has', ({ market }) => {
@@ -34,11 +47,11 @@ describe('demo markets', () => {
   );
 
   it.each(named)('$name switched on what its pages show', ({ market }) => {
-    const { modules, pages, navigation } = merge(market);
+    const { modules, pages, navigation, catalog } = merge(market);
     const on = expandModules(modules);
 
-    const shown = Object.values(pages)
-      .flatMap(({ slots }) => Object.values(slots).flat())
+    const shown = [...Object.values(pages), ...Object.values(catalog)]
+      .flatMap(({ slots = {} }) => Object.values(slots).flat())
       .flatMap(({ widgets }) => widgets.map(({ widget }) => widget));
     const linked = navigation.flatMap(({ module }) => module ?? []);
     const needed = [...shown.map((widget) => domainOf(widget)), ...linked];

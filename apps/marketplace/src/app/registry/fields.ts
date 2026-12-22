@@ -22,33 +22,6 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'long-text',
-    load: {
-      display: () =>
-        import('@marketplace/fields/long-text').then((m) => m.LongTextDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/long-text').then(
-          (m) => m.LongTextCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/long-text').then((m) => m.LongTextFilter),
-      'form-input': () =>
-        import('@marketplace/fields/long-text').then(
-          (m) => m.LongTextFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/long-text').then(
-          (m) => m.LongTextComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/long-text').then(
-          (m) => m.LongTextTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/long-text').then((m) => m.LongTextSettings),
-    },
-  },
-  {
     type: 'number',
     load: {
       display: () =>
@@ -136,48 +109,6 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'weight',
-    load: {
-      display: () =>
-        import('@marketplace/fields/weight').then((m) => m.WeightDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/weight').then((m) => m.WeightCardLabel),
-      filter: () =>
-        import('@marketplace/fields/weight').then((m) => m.WeightFilter),
-      'form-input': () =>
-        import('@marketplace/fields/weight').then((m) => m.WeightFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/weight').then(
-          (m) => m.WeightComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/weight').then((m) => m.WeightTableCell),
-      settings: () =>
-        import('@marketplace/fields/weight').then((m) => m.WeightSettings),
-    },
-  },
-  {
-    type: 'volume',
-    load: {
-      display: () =>
-        import('@marketplace/fields/volume').then((m) => m.VolumeDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/volume').then((m) => m.VolumeCardLabel),
-      filter: () =>
-        import('@marketplace/fields/volume').then((m) => m.VolumeFilter),
-      'form-input': () =>
-        import('@marketplace/fields/volume').then((m) => m.VolumeFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/volume').then(
-          (m) => m.VolumeComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/volume').then((m) => m.VolumeTableCell),
-      settings: () =>
-        import('@marketplace/fields/volume').then((m) => m.VolumeSettings),
-    },
-  },
-  {
     type: 'price',
     load: {
       display: () =>
@@ -194,72 +125,6 @@ export const fields: readonly FieldDefinition[] = [
         import('@marketplace/fields/price').then((m) => m.PriceTableCell),
       settings: () =>
         import('@marketplace/fields/price').then((m) => m.PriceSettings),
-    },
-  },
-  {
-    type: 'price-range',
-    load: {
-      display: () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeFilter,
-        ),
-      'form-input': () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/price-range').then(
-          (m) => m.PriceRangeSettings,
-        ),
-    },
-  },
-  {
-    type: 'percentage',
-    load: {
-      display: () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageFilter,
-        ),
-      'form-input': () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/percentage').then(
-          (m) => m.PercentageSettings,
-        ),
     },
   },
   {
@@ -480,55 +345,24 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'opening-hours',
+    type: 'schedule',
     load: {
       display: () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursDisplay,
-        ),
+        import('@marketplace/fields/schedule').then((m) => m.ScheduleDisplay),
       'card-label': () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursCardLabel,
-        ),
+        import('@marketplace/fields/schedule').then((m) => m.ScheduleCardLabel),
       filter: () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursFilter,
-        ),
+        import('@marketplace/fields/schedule').then((m) => m.ScheduleFilter),
       'form-input': () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursFormInput,
-        ),
+        import('@marketplace/fields/schedule').then((m) => m.ScheduleFormInput),
       'comparison-cell': () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursComparisonCell,
+        import('@marketplace/fields/schedule').then(
+          (m) => m.ScheduleComparisonCell,
         ),
       'table-cell': () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursTableCell,
-        ),
+        import('@marketplace/fields/schedule').then((m) => m.ScheduleTableCell),
       settings: () =>
-        import('@marketplace/fields/opening-hours').then(
-          (m) => m.OpeningHoursSettings,
-        ),
-    },
-  },
-  {
-    type: 'year',
-    load: {
-      display: () =>
-        import('@marketplace/fields/year').then((m) => m.YearDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/year').then((m) => m.YearCardLabel),
-      filter: () =>
-        import('@marketplace/fields/year').then((m) => m.YearFilter),
-      'form-input': () =>
-        import('@marketplace/fields/year').then((m) => m.YearFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/year').then((m) => m.YearComparisonCell),
-      'table-cell': () =>
-        import('@marketplace/fields/year').then((m) => m.YearTableCell),
-      settings: () =>
-        import('@marketplace/fields/year').then((m) => m.YearSettings),
+        import('@marketplace/fields/schedule').then((m) => m.ScheduleSettings),
     },
   },
   {
@@ -593,6 +427,27 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
+    type: 'language',
+    load: {
+      display: () =>
+        import('@marketplace/fields/language').then((m) => m.LanguageDisplay),
+      'card-label': () =>
+        import('@marketplace/fields/language').then((m) => m.LanguageCardLabel),
+      filter: () =>
+        import('@marketplace/fields/language').then((m) => m.LanguageFilter),
+      'form-input': () =>
+        import('@marketplace/fields/language').then((m) => m.LanguageFormInput),
+      'comparison-cell': () =>
+        import('@marketplace/fields/language').then(
+          (m) => m.LanguageComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/language').then((m) => m.LanguageTableCell),
+      settings: () =>
+        import('@marketplace/fields/language').then((m) => m.LanguageSettings),
+    },
+  },
+  {
     type: 'place',
     load: {
       display: () =>
@@ -630,27 +485,6 @@ export const fields: readonly FieldDefinition[] = [
         import('@marketplace/fields/address').then((m) => m.AddressTableCell),
       settings: () =>
         import('@marketplace/fields/address').then((m) => m.AddressSettings),
-    },
-  },
-  {
-    type: 'distance',
-    load: {
-      display: () =>
-        import('@marketplace/fields/distance').then((m) => m.DistanceDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/distance').then((m) => m.DistanceCardLabel),
-      filter: () =>
-        import('@marketplace/fields/distance').then((m) => m.DistanceFilter),
-      'form-input': () =>
-        import('@marketplace/fields/distance').then((m) => m.DistanceFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/distance').then(
-          (m) => m.DistanceComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/distance').then((m) => m.DistanceTableCell),
-      settings: () =>
-        import('@marketplace/fields/distance').then((m) => m.DistanceSettings),
     },
   },
   {
@@ -815,37 +649,6 @@ export const fields: readonly FieldDefinition[] = [
     },
   },
   {
-    type: 'model-file',
-    load: {
-      display: () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileDisplay,
-        ),
-      'card-label': () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileCardLabel,
-        ),
-      filter: () =>
-        import('@marketplace/fields/model-file').then((m) => m.ModelFileFilter),
-      'form-input': () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileFormInput,
-        ),
-      'comparison-cell': () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileTableCell,
-        ),
-      settings: () =>
-        import('@marketplace/fields/model-file').then(
-          (m) => m.ModelFileSettings,
-        ),
-    },
-  },
-  {
     type: 'certificate',
     load: {
       display: () =>
@@ -875,6 +678,266 @@ export const fields: readonly FieldDefinition[] = [
       settings: () =>
         import('@marketplace/fields/certificate').then(
           (m) => m.CertificateSettings,
+        ),
+    },
+  },
+  {
+    type: 'barcode',
+    load: {
+      display: () =>
+        import('@marketplace/fields/barcode').then((m) => m.BarcodeDisplay),
+      'card-label': () =>
+        import('@marketplace/fields/barcode').then((m) => m.BarcodeCardLabel),
+      filter: () =>
+        import('@marketplace/fields/barcode').then((m) => m.BarcodeFilter),
+      'form-input': () =>
+        import('@marketplace/fields/barcode').then((m) => m.BarcodeFormInput),
+      'comparison-cell': () =>
+        import('@marketplace/fields/barcode').then(
+          (m) => m.BarcodeComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/barcode').then((m) => m.BarcodeTableCell),
+      settings: () =>
+        import('@marketplace/fields/barcode').then((m) => m.BarcodeSettings),
+    },
+  },
+  {
+    type: 'long-text',
+    load: {
+      display: () =>
+        import('@marketplace/fields/long-text').then((m) => m.LongTextDisplay),
+      'card-label': () =>
+        import('@marketplace/fields/long-text').then(
+          (m) => m.LongTextCardLabel,
+        ),
+      filter: () =>
+        import('@marketplace/fields/long-text').then((m) => m.LongTextFilter),
+      'form-input': () =>
+        import('@marketplace/fields/long-text').then(
+          (m) => m.LongTextFormInput,
+        ),
+      'comparison-cell': () =>
+        import('@marketplace/fields/long-text').then(
+          (m) => m.LongTextComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/long-text').then(
+          (m) => m.LongTextTableCell,
+        ),
+      settings: () =>
+        import('@marketplace/fields/long-text').then((m) => m.LongTextSettings),
+    },
+  },
+  {
+    type: 'weight',
+    load: {
+      display: () =>
+        import('@marketplace/fields/weight').then((m) => m.WeightDisplay),
+      'card-label': () =>
+        import('@marketplace/fields/weight').then((m) => m.WeightCardLabel),
+      filter: () =>
+        import('@marketplace/fields/weight').then((m) => m.WeightFilter),
+      'form-input': () =>
+        import('@marketplace/fields/weight').then((m) => m.WeightFormInput),
+      'comparison-cell': () =>
+        import('@marketplace/fields/weight').then(
+          (m) => m.WeightComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/weight').then((m) => m.WeightTableCell),
+      settings: () =>
+        import('@marketplace/fields/weight').then((m) => m.WeightSettings),
+    },
+  },
+  {
+    type: 'volume',
+    load: {
+      display: () =>
+        import('@marketplace/fields/volume').then((m) => m.VolumeDisplay),
+      'card-label': () =>
+        import('@marketplace/fields/volume').then((m) => m.VolumeCardLabel),
+      filter: () =>
+        import('@marketplace/fields/volume').then((m) => m.VolumeFilter),
+      'form-input': () =>
+        import('@marketplace/fields/volume').then((m) => m.VolumeFormInput),
+      'comparison-cell': () =>
+        import('@marketplace/fields/volume').then(
+          (m) => m.VolumeComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/volume').then((m) => m.VolumeTableCell),
+      settings: () =>
+        import('@marketplace/fields/volume').then((m) => m.VolumeSettings),
+    },
+  },
+  {
+    type: 'price-range',
+    load: {
+      display: () =>
+        import('@marketplace/fields/price-range').then(
+          (m) => m.PriceRangeDisplay,
+        ),
+      'card-label': () =>
+        import('@marketplace/fields/price-range').then(
+          (m) => m.PriceRangeCardLabel,
+        ),
+      filter: () =>
+        import('@marketplace/fields/price-range').then(
+          (m) => m.PriceRangeFilter,
+        ),
+      'form-input': () =>
+        import('@marketplace/fields/price-range').then(
+          (m) => m.PriceRangeFormInput,
+        ),
+      'comparison-cell': () =>
+        import('@marketplace/fields/price-range').then(
+          (m) => m.PriceRangeComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/price-range').then(
+          (m) => m.PriceRangeTableCell,
+        ),
+      settings: () =>
+        import('@marketplace/fields/price-range').then(
+          (m) => m.PriceRangeSettings,
+        ),
+    },
+  },
+  {
+    type: 'percentage',
+    load: {
+      display: () =>
+        import('@marketplace/fields/percentage').then(
+          (m) => m.PercentageDisplay,
+        ),
+      'card-label': () =>
+        import('@marketplace/fields/percentage').then(
+          (m) => m.PercentageCardLabel,
+        ),
+      filter: () =>
+        import('@marketplace/fields/percentage').then(
+          (m) => m.PercentageFilter,
+        ),
+      'form-input': () =>
+        import('@marketplace/fields/percentage').then(
+          (m) => m.PercentageFormInput,
+        ),
+      'comparison-cell': () =>
+        import('@marketplace/fields/percentage').then(
+          (m) => m.PercentageComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/percentage').then(
+          (m) => m.PercentageTableCell,
+        ),
+      settings: () =>
+        import('@marketplace/fields/percentage').then(
+          (m) => m.PercentageSettings,
+        ),
+    },
+  },
+  {
+    type: 'opening-hours',
+    load: {
+      display: () =>
+        import('@marketplace/fields/opening-hours').then(
+          (m) => m.OpeningHoursDisplay,
+        ),
+      'card-label': () =>
+        import('@marketplace/fields/opening-hours').then(
+          (m) => m.OpeningHoursCardLabel,
+        ),
+      filter: () =>
+        import('@marketplace/fields/opening-hours').then(
+          (m) => m.OpeningHoursFilter,
+        ),
+      'form-input': () =>
+        import('@marketplace/fields/opening-hours').then(
+          (m) => m.OpeningHoursFormInput,
+        ),
+      'comparison-cell': () =>
+        import('@marketplace/fields/opening-hours').then(
+          (m) => m.OpeningHoursComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/opening-hours').then(
+          (m) => m.OpeningHoursTableCell,
+        ),
+      settings: () =>
+        import('@marketplace/fields/opening-hours').then(
+          (m) => m.OpeningHoursSettings,
+        ),
+    },
+  },
+  {
+    type: 'year',
+    load: {
+      display: () =>
+        import('@marketplace/fields/year').then((m) => m.YearDisplay),
+      'card-label': () =>
+        import('@marketplace/fields/year').then((m) => m.YearCardLabel),
+      filter: () =>
+        import('@marketplace/fields/year').then((m) => m.YearFilter),
+      'form-input': () =>
+        import('@marketplace/fields/year').then((m) => m.YearFormInput),
+      'comparison-cell': () =>
+        import('@marketplace/fields/year').then((m) => m.YearComparisonCell),
+      'table-cell': () =>
+        import('@marketplace/fields/year').then((m) => m.YearTableCell),
+      settings: () =>
+        import('@marketplace/fields/year').then((m) => m.YearSettings),
+    },
+  },
+  {
+    type: 'distance',
+    load: {
+      display: () =>
+        import('@marketplace/fields/distance').then((m) => m.DistanceDisplay),
+      'card-label': () =>
+        import('@marketplace/fields/distance').then((m) => m.DistanceCardLabel),
+      filter: () =>
+        import('@marketplace/fields/distance').then((m) => m.DistanceFilter),
+      'form-input': () =>
+        import('@marketplace/fields/distance').then((m) => m.DistanceFormInput),
+      'comparison-cell': () =>
+        import('@marketplace/fields/distance').then(
+          (m) => m.DistanceComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/distance').then((m) => m.DistanceTableCell),
+      settings: () =>
+        import('@marketplace/fields/distance').then((m) => m.DistanceSettings),
+    },
+  },
+  {
+    type: 'model-file',
+    load: {
+      display: () =>
+        import('@marketplace/fields/model-file').then(
+          (m) => m.ModelFileDisplay,
+        ),
+      'card-label': () =>
+        import('@marketplace/fields/model-file').then(
+          (m) => m.ModelFileCardLabel,
+        ),
+      filter: () =>
+        import('@marketplace/fields/model-file').then((m) => m.ModelFileFilter),
+      'form-input': () =>
+        import('@marketplace/fields/model-file').then(
+          (m) => m.ModelFileFormInput,
+        ),
+      'comparison-cell': () =>
+        import('@marketplace/fields/model-file').then(
+          (m) => m.ModelFileComparisonCell,
+        ),
+      'table-cell': () =>
+        import('@marketplace/fields/model-file').then(
+          (m) => m.ModelFileTableCell,
+        ),
+      settings: () =>
+        import('@marketplace/fields/model-file').then(
+          (m) => m.ModelFileSettings,
         ),
     },
   },
@@ -970,48 +1033,6 @@ export const fields: readonly FieldDefinition[] = [
         import('@marketplace/fields/serial-number').then(
           (m) => m.SerialNumberSettings,
         ),
-    },
-  },
-  {
-    type: 'barcode',
-    load: {
-      display: () =>
-        import('@marketplace/fields/barcode').then((m) => m.BarcodeDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/barcode').then((m) => m.BarcodeCardLabel),
-      filter: () =>
-        import('@marketplace/fields/barcode').then((m) => m.BarcodeFilter),
-      'form-input': () =>
-        import('@marketplace/fields/barcode').then((m) => m.BarcodeFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/barcode').then(
-          (m) => m.BarcodeComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/barcode').then((m) => m.BarcodeTableCell),
-      settings: () =>
-        import('@marketplace/fields/barcode').then((m) => m.BarcodeSettings),
-    },
-  },
-  {
-    type: 'language',
-    load: {
-      display: () =>
-        import('@marketplace/fields/language').then((m) => m.LanguageDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/language').then((m) => m.LanguageCardLabel),
-      filter: () =>
-        import('@marketplace/fields/language').then((m) => m.LanguageFilter),
-      'form-input': () =>
-        import('@marketplace/fields/language').then((m) => m.LanguageFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/language').then(
-          (m) => m.LanguageComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/language').then((m) => m.LanguageTableCell),
-      settings: () =>
-        import('@marketplace/fields/language').then((m) => m.LanguageSettings),
     },
   },
   {
@@ -1209,27 +1230,6 @@ export const fields: readonly FieldDefinition[] = [
         import('@marketplace/fields/unit-price').then(
           (m) => m.UnitPriceSettings,
         ),
-    },
-  },
-  {
-    type: 'schedule',
-    load: {
-      display: () =>
-        import('@marketplace/fields/schedule').then((m) => m.ScheduleDisplay),
-      'card-label': () =>
-        import('@marketplace/fields/schedule').then((m) => m.ScheduleCardLabel),
-      filter: () =>
-        import('@marketplace/fields/schedule').then((m) => m.ScheduleFilter),
-      'form-input': () =>
-        import('@marketplace/fields/schedule').then((m) => m.ScheduleFormInput),
-      'comparison-cell': () =>
-        import('@marketplace/fields/schedule').then(
-          (m) => m.ScheduleComparisonCell,
-        ),
-      'table-cell': () =>
-        import('@marketplace/fields/schedule').then((m) => m.ScheduleTableCell),
-      settings: () =>
-        import('@marketplace/fields/schedule').then((m) => m.ScheduleSettings),
     },
   },
   {

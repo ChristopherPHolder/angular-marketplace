@@ -1,36 +1,32 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { injectWidget } from '@marketplace/core/widgets/util';
-import {
-  SegmentedControl,
-  SegmentedOption,
-} from '@marketplace/design-system/segmented-control';
 import { LayoutsStore } from '@marketplace/studio/layouts/data-access';
 import { StudioDraft } from '@marketplace/studio/markets/data-access';
 import { LivePreview } from '@marketplace/studio/markets/ui';
-import {
-  ScreenSizePreviewOptions,
-  ScreenToPreview,
-  readScreenSizePreviewOptions,
-} from '../screen-size-preview-options';
+
+const SCREENS = [
+  { name: 'phone', label: 'Phone' },
+  { name: 'desktop', label: 'Large screen' },
+] as const;
 
 /** The same page on a phone and on a large screen, because both have to work. */
 @Component({
   selector: 'studio-screen-size-preview-widget',
-  imports: [LivePreview, SegmentedControl, SegmentedOption, TextPipe],
-  templateUrl: './screen-size-preview-widget.html',
+  imports: [LivePreview, TextPipe],
+  template: `@for (screen of screens; track screen.name) {
+    <figure [class]="screen.name">
+      <studio-live-preview
+        [market]="draft.market()"
+        [path]="address() ?? ''"
+        [changes]="draft.changes()"
+      />
+      <figcaption>{{ screen.label | text }}</figcaption>
+    </figure>
+  }`,
   styleUrl: './screen-size-preview-widget.scss',
-  host: { '[attr.data-shown]': 'shown' },
 })
 export class ScreenSizePreviewWidget {
-  private readonly widget = injectWidget<ScreenSizePreviewOptions>();
-  protected readonly isBeside = this.widget.design !== 'one-at-a-time';
-  protected readonly screen = signal<ScreenToPreview>(
-    readScreenSizePreviewOptions(this.widget.options).startWith,
-  );
-  /** Both at once is only for screens that have the space, which the CSS decides. */
-  protected readonly shown = this.isBeside ? 'both' : 'one';
-
+  protected readonly screens = SCREENS;
   protected readonly draft = inject(StudioDraft);
   protected readonly address = inject(LayoutsStore).address();
 }

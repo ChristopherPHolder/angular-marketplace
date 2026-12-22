@@ -10,13 +10,10 @@ export const mapFirst: Preset = {
       [LANDING]: {
         template: 'search-first',
         slots: {
-          hero: [
-            section('stack', ['discovery/landing/hero']),
-            section('stack', ['search/query/search-bar'], { gap: 'small' }),
-          ],
+          hero: [section('stack', ['blocks/heroes/search-hero'])],
           main: [
-            section('stack', ['blocks/places/area-map']),
-            section('stack', ['blocks/carousels/listing-carousel']),
+            section('stack', ['search/map-search/nearby-listings']),
+            section('stack', ['blocks/listings/listing-carousel']),
             section('stack', ['discovery/categories/category-grid']),
           ],
           extra: [section('stack', ['discovery/landing/trust-strip'])],

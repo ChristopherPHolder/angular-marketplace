@@ -8,7 +8,14 @@ import {
   SHOPPING,
   TALKING,
 } from './module-groups';
-import { DETAILS, labelled, section } from './page-parts';
+import {
+  DETAILS,
+  HOW_IT_WORKS,
+  LANDING,
+  greeting,
+  labelled,
+  section,
+} from './page-parts';
 import { cleanShop } from './presets';
 
 /** Sneakers, new and worn once. */
@@ -35,6 +42,8 @@ export const solestead: MarketDefinition = {
       'font-heading': '"Avenir Next", "Helvetica Neue", Arial, sans-serif',
     },
     texts: {
+      [HOW_IT_WORKS]:
+        'Find your size, buy at the price or make an offer. Every pair comes to us first, and to you once we know it is real.',
       'What are you looking for?': 'Model, brand or size',
     },
     modules: [
@@ -50,7 +59,6 @@ export const solestead: MarketDefinition = {
       'purchase/offers',
       'purchase/gift-cards',
       'account/loyalty',
-      'kits/shoes',
     ],
     catalog: {
       shoe: {
@@ -139,6 +147,10 @@ export const solestead: MarketDefinition = {
       },
     ],
     pages: {
+      [LANDING]: greeting({
+        title: 'Sneakers, checked by hand',
+        text: 'Pairs from collectors and small shops. We look at each one before it goes to you.',
+      }),
       [DETAILS]: {
         template: 'two-columns',
         slots: {
@@ -146,7 +158,6 @@ export const solestead: MarketDefinition = {
             section('stack', [
               'listing/details/key-facts',
               'listing/variants/variant-picker',
-              'kits/shoes/size-converter',
               'purchase/bag/buy-box',
               'purchase/offers/offer-button',
             ]),
@@ -155,8 +166,6 @@ export const solestead: MarketDefinition = {
             section('accordion', [
               labelled('About this pair', 'listing/details/description'),
               labelled('Details', 'listing/details/specifications'),
-              labelled('Condition', 'kits/shoes/pair-condition'),
-              labelled('Sole', 'kits/shoes/sole-details'),
               labelled('Reviews', 'listing/reviews/review-list'),
             ]),
           ],

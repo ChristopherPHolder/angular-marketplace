@@ -76,12 +76,13 @@ const section = only({ arrange: path, options, widgets: list(widget, 30) }, [
   'arrange',
   'widgets',
 ]);
+const slots = byName(list(section, 20), 10);
 const page = only(
   {
     // Empty for a page that only holds what its code brings.
     template: text(80, { pattern: '^[a-z0-9/-]*$' }),
     options,
-    slots: byName(list(section, 20), 10),
+    slots,
     interactions: byName(text(60), 40),
   },
   ['template', 'slots'],
@@ -97,6 +98,7 @@ const attribute = only(
     filter: { type: 'string', enum: ['range', 'list', 'yes-no'] },
     onCard: { type: 'boolean' },
     required: { type: 'boolean' },
+    settings: options,
   },
   ['name', 'label', 'type'],
 );
@@ -122,7 +124,11 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
   modules: list(path, 500),
   catalog: byName(
     only(
-      { label: text(80, { minLength: 1 }), attributes: list(attribute, 80) },
+      {
+        label: text(80, { minLength: 1 }),
+        attributes: list(attribute, 80),
+        slots,
+      },
       ['label', 'attributes'],
     ),
     60,

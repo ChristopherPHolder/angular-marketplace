@@ -225,13 +225,13 @@ ${linked('.chosen')}
 </form>`,
         styles: `.hero { display: grid; justify-items: start; gap: s(8); padding: s(12) 0; border-block: 1px solid var(--color-border); color: var(--color-text); }
 p { margin: 0; font: 600 clamp(1.75rem, 1rem + 4.5cqi, 4.25rem) / 1.35 var(--font-heading); letter-spacing: -0.02em; }
+p > :not(:last-child) { margin-inline-end: 0.25em; }
 input, select { max-inline-size: 100%; padding: 0; border: 0; border-block-end: 3px solid var(--color-primary); border-radius: 0; appearance: none; background: transparent; color: var(--color-primary); font: inherit; letter-spacing: inherit; field-sizing: content; }
-input { min-inline-size: 6ch; margin-inline: 0.25em; }
-.select { margin-inline-start: 0.25em; }
+input { min-inline-size: 6ch; }
 input::placeholder { color: color-mix(in srgb, var(--color-primary) 55%, var(--color-background)); opacity: 1; }
 input:focus-visible, select:focus-visible { outline: 0; background: color-mix(in srgb, var(--color-primary) 12%, transparent); }
 .select { position: relative; display: inline-flex; align-items: center; max-inline-size: 100%; }
-select { padding-inline-end: 1em; cursor: pointer; }
+select { padding-inline-end: 1.15em; cursor: pointer; }
 option { background: var(--color-surface); color: var(--color-text); font-size: 1rem; }
 .select ds-icon { position: absolute; inset-inline-end: 0; color: var(--color-primary); pointer-events: none; }
 @wide { .hero { padding: s(20) 0; } }`,

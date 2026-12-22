@@ -32,6 +32,7 @@ const aboutId = (id) => ({
  * @param say.path a page of the market to go to instead
  * @param say.run code of its own instead, with `say.injects`, and `say.done`
  *   for what the button says afterwards
+ * @param say.when code: whether it can be done at all
  * @param say.about the id it needs, `listingId` unless said otherwise. Or `null`.
  */
 export const action = family((at, say) => {
@@ -75,7 +76,7 @@ export const action = family((at, say) => {
       ],
       outputs: isLink ? [] : [{ name: 'pressed', call: 'press()' }],
       wrapDesigns: (inside) =>
-        kind === 'action'
+        kind === 'action' || say.when
           ? `@if (isAvailable()) {
   ${inside}
 }`
@@ -91,7 +92,7 @@ export const action = family((at, say) => {
         : `  protected readonly working = new Attempt();
   private readonly isDone = signal(false);
   protected readonly label = computed(() => (this.isDone() ? ${quote(done ?? say.label)} : this.options.title));
-${kind === 'action' ? `  protected readonly isAvailable = computed(() => this.actions.isAvailable('${say.action}'));\n` : ''}
+${kind === 'action' || say.when ? `  protected readonly isAvailable = computed(() => ${say.when ?? `this.actions.isAvailable('${say.action}')`});\n` : ''}
   protected async press(): Promise<void> {
     const isDone = await this.working.run(${kind === 'action' ? `() => this.actions.run({ name: '${say.action}', params: ${params} })` : `async () => ${say.run}`});
     this.isDone.set(isDone);

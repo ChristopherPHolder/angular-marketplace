@@ -1,0 +1,96 @@
+import { marketMother } from '@marketplace/core/configuration/testing';
+import {
+  MarketConfiguration,
+  PageConfiguration,
+} from '@marketplace/core/configuration/util';
+import { SectionName } from '@marketplace/studio/markets/data-access';
+import { compare } from './compare';
+
+describe(compare, () => {
+  it('names a color, and what it was', () => {
+    expect(
+      changesOf(
+        'theme',
+        { theme: { 'color-primary': '#111111', radius: '4px' } },
+        { theme: { 'color-primary': '#222222', radius: '4px' } },
+      ),
+    ).toEqual([{ what: 'Color primary', before: '#111111', after: '#222222' }]);
+  });
+
+  it('tells what comes and what goes', () => {
+    expect(
+      changesOf('modules', { modules: ['a', 'b'] }, { modules: ['b', 'c'] }),
+    ).toEqual([
+      { what: '', after: 'The c' },
+      { what: '', before: 'The a' },
+    ]);
+  });
+
+  it('names the widgets that are new on a page', () => {
+    expect(
+      changesOf(
+        'pages',
+        { pages: { start: pageWith('hero') } },
+        { pages: { start: pageWith('hero', 'deals') } },
+      ),
+    ).toEqual([{ what: 'The start', after: 'The deals' }]);
+  });
+
+  it('says that a page is different when only something small is', () => {
+    const page = pageWith('hero');
+
+    expect(
+      changesOf(
+        'pages',
+        { pages: { start: page } },
+        { pages: { start: { ...page, options: { width: 'wide' } } } },
+      ),
+    ).toEqual([{ what: 'The start' }]);
+  });
+
+  it('notices when only the order of a menu is different', () => {
+    const home = { label: 'Home', path: '' };
+    const saved = { label: 'Saved', path: 'discovery/saved' };
+
+    expect(
+      changesOf(
+        'navigation',
+        { navigation: [home, saved] },
+        { navigation: [saved, home] },
+      ),
+    ).toEqual([{ what: 'Order', before: 'Home, Saved', after: 'Saved, Home' }]);
+  });
+
+  it('names a field that a kind of listing gets', () => {
+    const size = { name: 'size', label: 'Size', type: 'single-choice' };
+
+    expect(
+      changesOf(
+        'catalog',
+        { catalog: { shoe: { label: 'Shoe', attributes: [] } } },
+        { catalog: { shoe: { label: 'Shoe', attributes: [size] } } },
+      ),
+    ).toEqual([{ what: 'Shoe', after: 'Size' }]);
+  });
+
+  const changesOf = (
+    section: SectionName,
+    before: Partial<MarketConfiguration>,
+    after: Partial<MarketConfiguration>,
+  ) =>
+    compare(
+      section,
+      { ...marketMother.sneakers(), ...before },
+      { ...marketMother.sneakers(), ...after },
+      (name) => `The ${name}`,
+    );
+
+  const pageWith = (...widgets: readonly string[]): PageConfiguration => ({
+    template: 'magazine',
+    slots: {
+      main: [
+        { arrange: 'stack', widgets: widgets.map((widget) => ({ widget })) },
+      ],
+    },
+  });
+});

@@ -26,11 +26,14 @@ export interface MarketConfiguration {
   readonly experiments: Readonly<Record<string, string>>;
 }
 
+/** What stands where, by the name of the slot. */
+export type Slots = Readonly<Record<string, readonly Section[]>>;
+
 export interface PageConfiguration {
   /** The page template. */
   readonly template: string;
   readonly options?: Options;
-  readonly slots: Readonly<Record<string, readonly Section[]>>;
+  readonly slots: Slots;
   /** Wins from the market's own choices on this page. */
   readonly interactions?: Readonly<Record<string, string>>;
 }
@@ -40,6 +43,13 @@ export interface Section {
   readonly options?: Options;
   readonly widgets: readonly WidgetPlacement[];
 }
+
+/**
+ * How a section is arranged that makes room for what the kind of listing on the
+ * page brings: `{ arrange: OF_THE_LISTING, widgets: [] }`. Without one it comes
+ * last in the slot.
+ */
+export const OF_THE_LISTING = 'of-the-listing';
 
 export interface WidgetPlacement {
   /** Where it lives: `<area>/<domain>/<widget>`. */
@@ -69,6 +79,8 @@ export interface NotificationRule {
 export interface ListingType {
   readonly label: string;
   readonly attributes: readonly AttributeDefinition[];
+  /** What only listings of this kind show on their page, next to what the market put there. */
+  readonly slots?: Slots;
 }
 
 export interface AttributeDefinition {
@@ -82,4 +94,6 @@ export interface AttributeDefinition {
   readonly filter?: 'range' | 'list' | 'yes-no';
   readonly onCard?: boolean;
   readonly required?: boolean;
+  /** What only this type of field knows, such as the columns of a table. It reads them itself. */
+  readonly settings?: Options;
 }

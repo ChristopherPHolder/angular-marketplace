@@ -1,0 +1,74 @@
+@if (categories.hasValue()) {
+  @if (!categories.value().items.length) {
+    <ds-empty-state
+      [heading]="'It is quiet at the moment' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('compact') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-trending-now-compact
+            [options]="options"
+            [categories]="categories.value().items"
+          />
+        } @placeholder {
+          <discovery-trending-now-skeleton />
+        }
+      }
+      @case ('rows') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-trending-now-rows
+            [options]="options"
+            [categories]="categories.value().items"
+          />
+        } @placeholder {
+          <discovery-trending-now-skeleton />
+        }
+      }
+      @case ('carousel') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-trending-now-carousel
+            [options]="options"
+            [categories]="categories.value().items"
+          />
+        } @placeholder {
+          <discovery-trending-now-skeleton />
+        }
+      }
+      @case ('table') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-trending-now-table
+            [options]="options"
+            [categories]="categories.value().items"
+          />
+        } @placeholder {
+          <discovery-trending-now-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-trending-now-full
+            [options]="options"
+            [categories]="categories.value().items"
+          />
+        } @placeholder {
+          <discovery-trending-now-skeleton />
+        }
+      }
+    }
+    <a dsLink look="standalone" coreMarketLink="discovery/trends/trends">{{
+      'All trends' | text
+    }}</a>
+  }
+} @else if (categories.error()) {
+  <core-error-message
+    message="We couldn’t load the categories"
+    (retry)="categories.reload()"
+  />
+} @else {
+  <discovery-trending-now-skeleton />
+}

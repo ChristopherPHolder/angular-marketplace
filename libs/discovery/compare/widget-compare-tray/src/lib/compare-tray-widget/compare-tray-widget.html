@@ -1,0 +1,42 @@
+@if (design !== 'compact' && design !== 'icon' && design !== 'bar') {
+  @if (!label) {
+    <h2>{{ options.title | text }}</h2>
+  }
+}
+@switch (design) {
+  @case ('compact') {
+    @defer (on immediate; hydrate on viewport) {
+      <discovery-compare-tray-compact [counts]="counts()" />
+    } @placeholder {
+      <discovery-compare-tray-skeleton />
+    }
+  }
+  @case ('icon') {
+    @defer (on immediate; hydrate on viewport) {
+      <discovery-compare-tray-icon [counts]="counts()" />
+    } @placeholder {
+      <discovery-compare-tray-skeleton />
+    }
+  }
+  @case ('bar') {
+    @defer (on immediate; hydrate on viewport) {
+      <discovery-compare-tray-bar [options]="options" [counts]="counts()" />
+    } @placeholder {
+      <discovery-compare-tray-skeleton />
+    }
+  }
+  @case ('list') {
+    @defer (on immediate; hydrate on viewport) {
+      <discovery-compare-tray-list [counts]="counts()" />
+    } @placeholder {
+      <discovery-compare-tray-skeleton />
+    }
+  }
+  @default {
+    @defer (on immediate; hydrate on viewport) {
+      <discovery-compare-tray-full [counts]="counts()" />
+    } @placeholder {
+      <discovery-compare-tray-skeleton />
+    }
+  }
+}

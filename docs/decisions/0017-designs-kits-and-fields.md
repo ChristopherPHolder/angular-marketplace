@@ -1,6 +1,6 @@
 # 17. Grow through designs, kits and fields
 
-Status: accepted
+Status: replaced by [22](0022-by-what-it-does.md) and [23](0023-nothing-twice.md)
 
 ## Context
 

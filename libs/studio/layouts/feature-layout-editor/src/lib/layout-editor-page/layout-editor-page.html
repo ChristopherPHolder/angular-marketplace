@@ -4,42 +4,34 @@
       [heading]="store.page()?.block?.label ?? 'Layout editor'"
       intro="Say what goes where. The page beside it follows every change."
     />
-    @if (store.isLoaded()) {
-      @if (!canManage()) {
-        <ds-alert>{{
-          'You can look around here. Changing it takes another permission.'
-            | text
-        }}</ds-alert>
-      }
-      @if (store.page()?.isOn === false) {
-        <ds-alert tone="warning">{{
-          'The module of this page is switched off, so nobody can open it.'
-            | text
-        }}</ds-alert>
-      }
-      <div class="editor">
+    <studio-draft-editor [editing]="editing" [ready]="store.isLoaded()">
+      <ng-template>
+        @if (store.page()?.isOn === false) {
+          <ds-alert tone="warning">{{
+            'The module of this page is switched off, so nobody can open it.'
+              | text
+          }}</ds-alert>
+        }
         <section class="template">
           <h2>{{ 'Template' | text }}</h2>
           <p>
             <strong>{{
               store.page()?.template?.label ?? 'As it comes' | text
             }}</strong>
-            @if (canManage()) {
+            @if (editing.canManage()) {
               <a
                 coreMarketLink="studio/layouts/choose-a-page-template"
-                [marketLinkParams]="{ page: store.page()?.block?.name }"
+                [marketLinkParams]="{ pageName: store.page()?.block?.name }"
                 >{{ 'Choose another template' | text }}</a
               >
             }
           </p>
           @if (templateOptions(); as declaration) {
-            <fieldset [disabled]="!canManage()">
-              <core-layout-settings
-                [declaration]="declaration"
-                [options]="store.configuration().options ?? {}"
-                (optionsChange)="store.change({ options: $event })"
-              />
-            </fieldset>
+            <core-layout-settings
+              [declaration]="declaration"
+              [options]="store.configuration().options ?? {}"
+              (optionsChange)="store.change({ options: $event })"
+            />
           }
         </section>
         <section class="places">
@@ -48,39 +40,24 @@
             <studio-place-editor
               [place]="place"
               [sections]="store.configuration().slots[place] ?? []"
-              [locked]="!canManage()"
+              [locked]="!editing.canManage()"
               (changed)="fill(place, $event)"
               (opened)="spot.set($event)"
             />
           }
         </section>
-      </div>
-      <p>
-        <a coreMarketLink="studio/layouts">{{ 'All pages' | text }}</a>
-      </p>
-      @if (canManage()) {
-        <studio-save-bar
-          [unsaved]="store.arePagesEdited()"
-          [waiting]="store.arePagesWaiting()"
-          [busy]="saving.isBusy()"
-          [problem]="saving.problem()"
-          (saved)="save()"
-          (undone)="store.undoPages()"
-        />
-        <studio-widget-drawer
-          [slots]="store.configuration().slots"
-          [places]="store.places()"
-          [(spot)]="spot"
-          (changed)="store.change({ slots: $event })"
-        />
-      }
-    } @else if (store.error()) {
-      <core-error-message
-        message="We couldn’t load the layouts"
-        (retry)="store.reload()"
+        <p>
+          <a coreMarketLink="studio/layouts">{{ 'All pages' | text }}</a>
+        </p>
+      </ng-template>
+    </studio-draft-editor>
+    @if (editing.canManage()) {
+      <studio-widget-drawer
+        [slots]="store.configuration().slots"
+        [places]="store.places()"
+        [(spot)]="spot"
+        (changed)="store.change({ slots: $event })"
       />
-    } @else {
-      <ds-skeleton shape="block" height="420px" />
     }
   </ng-template>
 </core-page-layout>

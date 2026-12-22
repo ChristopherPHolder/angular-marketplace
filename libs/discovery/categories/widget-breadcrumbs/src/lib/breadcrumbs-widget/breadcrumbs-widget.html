@@ -1,0 +1,55 @@
+@if (!categoryId) {
+  <ds-empty-state
+    [heading]="'Open a category to see this' | text"
+    [level]="3"
+  />
+} @else if (category.hasValue()) {
+  @switch (design) {
+    @case ('compact') {
+      @defer (on immediate; hydrate on viewport) {
+        <discovery-breadcrumbs-compact [options]="options" [steps]="steps()" />
+      } @placeholder {
+        <discovery-breadcrumbs-skeleton />
+      }
+    }
+    @case ('chips') {
+      @defer (on immediate; hydrate on viewport) {
+        <discovery-breadcrumbs-chips [options]="options" [steps]="steps()" />
+      } @placeholder {
+        <discovery-breadcrumbs-skeleton />
+      }
+    }
+    @case ('back-link') {
+      @defer (on immediate; hydrate on viewport) {
+        <discovery-breadcrumbs-back-link [steps]="steps()" />
+      } @placeholder {
+        <discovery-breadcrumbs-skeleton />
+      }
+    }
+    @case ('menu') {
+      @defer (on immediate; hydrate on viewport) {
+        <discovery-breadcrumbs-menu [steps]="steps()" />
+      } @placeholder {
+        <discovery-breadcrumbs-skeleton />
+      }
+    }
+    @default {
+      @defer (on immediate; hydrate on viewport) {
+        <discovery-breadcrumbs-full
+          [options]="options"
+          [steps]="steps()"
+          [market]="name()"
+        />
+      } @placeholder {
+        <discovery-breadcrumbs-skeleton />
+      }
+    }
+  }
+} @else if (category.error()) {
+  <core-error-message
+    message="We couldn’t find the way back"
+    (retry)="category.reload()"
+  />
+} @else {
+  <discovery-breadcrumbs-skeleton />
+}

@@ -1,0 +1,71 @@
+@if (design !== 'compact' && design !== 'one-line') {
+  @if (!label) {
+    <h2>{{ options.title | text }}</h2>
+  }
+}
+@if (isSent()) {
+  <core-form-success
+    [heading]="options.thanks | text"
+    (again)="isSent.set(false)"
+  />
+} @else {
+  @switch (design) {
+    @case ('compact') {
+      @defer (on immediate; hydrate on viewport) {
+        <discovery-newsletter-signup-compact
+          [options]="options"
+          [busy]="sending.isBusy()"
+          (submitted)="send($event)"
+        />
+      } @placeholder {
+        <discovery-newsletter-signup-skeleton />
+      }
+    }
+    @case ('panel') {
+      @defer (on immediate; hydrate on viewport) {
+        <discovery-newsletter-signup-panel
+          [options]="options"
+          [busy]="sending.isBusy()"
+          (submitted)="send($event)"
+        />
+      } @placeholder {
+        <discovery-newsletter-signup-skeleton />
+      }
+    }
+    @case ('steps') {
+      @defer (on immediate; hydrate on viewport) {
+        <discovery-newsletter-signup-steps
+          [options]="options"
+          (submitted)="send($event)"
+        />
+      } @placeholder {
+        <discovery-newsletter-signup-skeleton />
+      }
+    }
+    @case ('one-line') {
+      @defer (on immediate; hydrate on viewport) {
+        <discovery-newsletter-signup-one-line
+          [options]="options"
+          [busy]="sending.isBusy()"
+          (submitted)="send($event)"
+        />
+      } @placeholder {
+        <discovery-newsletter-signup-skeleton />
+      }
+    }
+    @default {
+      @defer (on immediate; hydrate on viewport) {
+        <discovery-newsletter-signup-full
+          [options]="options"
+          [busy]="sending.isBusy()"
+          (submitted)="send($event)"
+        />
+      } @placeholder {
+        <discovery-newsletter-signup-skeleton />
+      }
+    }
+  }
+  @if (sending.problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+}

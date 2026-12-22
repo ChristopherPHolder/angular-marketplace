@@ -11,7 +11,7 @@ export const AREAS = [
   'discovery',
   'earnings',
   'insights',
-  'kits',
+  'product',
   'listing',
   'operations',
   'orders',

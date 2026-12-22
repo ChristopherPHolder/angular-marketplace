@@ -1,0 +1,31 @@
+<div class="about">
+  <h3>
+    <a
+      coreMarketLink="studio/modules/module-settings"
+      [marketLinkParams]="{ module: name() }"
+      >{{ label() | text }}</a
+    >
+  </h3>
+  <p>{{ about() | text }}</p>
+  @if (isOn() && neededBy().length) {
+    <small>{{
+      'Without it, these go as well: {modules}'
+        | text: { modules: neededBy().join(', ') }
+    }}</small>
+  }
+</div>
+@if (isChanged()) {
+  <ds-badge size="small" tone="warning">{{
+    'Not published yet' | text
+  }}</ds-badge>
+}
+@if (isAlwaysOn()) {
+  <ds-badge size="small">{{ 'Always on' | text }}</ds-badge>
+} @else {
+  <ds-switch
+    [checked]="isOn()"
+    [disabled]="locked()"
+    [label]="label() | text"
+    (checkedChange)="switched.emit($event)"
+  />
+}

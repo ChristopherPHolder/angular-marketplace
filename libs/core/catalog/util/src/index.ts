@@ -4,6 +4,7 @@ export type {
   ListingType,
 } from '@marketplace/core/configuration/util';
 export * from './lib/attribute-values';
+export * from './lib/catalog-fields';
 export * from './lib/compare-listings';
 export * from './lib/field-registry';
 export * from './lib/filters';

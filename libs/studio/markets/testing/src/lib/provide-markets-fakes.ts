@@ -13,6 +13,7 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
+import { ErrorReporter } from '@marketplace/core/errors/util';
 import { LayoutRegistry } from '@marketplace/core/layout/util';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
@@ -76,11 +77,17 @@ export function provideMarketsFakes({
   configuration = {},
   permissions = EVERYTHING,
 }: MarketsSeed = {}): EnvironmentProviders {
-  const market = marketMother.sneakers(configuration);
+  const sneakers = marketMother.sneakers(configuration);
+  // The backend always names the modules nobody can switch off as well.
+  const market = {
+    ...sneakers,
+    modules: [...sneakers.modules, 'listing/details'],
+  };
   return makeEnvironmentProviders([
     provideMarket(market),
     provideSignedInUser({ id: 'demo:3', name: 'Ada Field', permissions }),
     provideTrackerFake(),
+    { provide: ErrorReporter, useValue: { report: () => undefined } },
     provideWidgetRegistryFake(),
     provideApiClientFake(),
     StudioBackendFake,

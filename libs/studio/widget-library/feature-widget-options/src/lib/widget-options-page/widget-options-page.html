@@ -1,0 +1,63 @@
+<core-page-layout page="studio/widget-library/widget-options">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      [heading]="block()?.label ?? 'Widget options'"
+      intro="What it shows, and how, in every place where it stands."
+    />
+    <p>
+      <a coreMarketLink="studio/widget-library">{{ 'All widgets' | text }}</a>
+    </p>
+    <studio-draft-editor
+      [editing]="editing"
+      [ready]="store.widgets() !== undefined"
+    >
+      <ng-template>
+        @if (block(); as block) {
+          @if (!store.isOn(block)) {
+            <ds-alert tone="warning">
+              {{ 'Its module is switched off, so nobody sees it.' | text }}
+              <a coreMarketLink="studio/modules">{{ 'Modules' | text }}</a>
+            </ds-alert>
+          }
+          @for (place of uses(); track place.key) {
+            <ds-card>
+              <h2>
+                {{
+                  '{page}, in {place}'
+                    | text: { page: place.pageLabel, place: place.placeLabel }
+                }}
+              </h2>
+              <p>
+                <a
+                  coreMarketLink="studio/layouts/layout-editor"
+                  [marketLinkParams]="{ pageName: place.page }"
+                  >{{ 'What else is on this page' | text }}</a
+                >
+              </p>
+              <studio-placement-form
+                [placement]="place.use.placement"
+                [designs]="block.designs"
+                [settings]="settings()"
+                (changed)="store.change(place.use, $event)"
+              />
+            </ds-card>
+          } @empty {
+            <ds-empty-state
+              icon="grid"
+              [heading]="'It isn’t on any page yet' | text"
+            >
+              <a coreMarketLink="studio/layouts">{{
+                'Choose a page to put it on' | text
+              }}</a>
+            </ds-empty-state>
+          }
+        } @else {
+          <ds-empty-state
+            icon="search"
+            [heading]="'There is no widget like that' | text"
+          />
+        }
+      </ng-template>
+    </studio-draft-editor>
+  </ng-template>
+</core-page-layout>

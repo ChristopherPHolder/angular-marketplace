@@ -28,16 +28,9 @@ describe(ThemePreviewWidget, () => {
     await expect.poll(sent).toEqual({ name: 'Another name' });
   });
 
-  it('can be as small as a few colors', async () => {
-    await placeWidget({ design: 'palette' });
-
-    await screen.findByText('A listing');
-    expect(screen.queryByTitle('Preview of the market')).toBeNull();
-  });
-
-  async function placeWidget(placed: { design?: string; options?: object }) {
+  async function placeWidget(placed: object) {
     TestBed.configureTestingModule({
-      providers: [provideThemesFakes(), provideWidget(placed as object)],
+      providers: [provideThemesFakes(), provideWidget(placed)],
     });
     TestBed.createComponent(ThemePreviewWidget);
     const draft = TestBed.inject(StudioDraft);

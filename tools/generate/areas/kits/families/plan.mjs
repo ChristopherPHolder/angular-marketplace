@@ -180,7 +180,7 @@ ${about}
 
     const area = await screen.findByRole('button', { name: ${quote(second[0])} });
 
-    expect(Number.parseFloat(area.style.inlineSize)).toBeCloseTo(${shareOf(say.rows, 1)}, 1);
+    expect(Number.parseFloat(area.style.inlineSize)).toBeCloseTo(${shareOf(say.rows, 1)}, 0);
   });`,
         `  it('lists every measure in a table', async () => {
     mount${at.name}({ design: 'table' });

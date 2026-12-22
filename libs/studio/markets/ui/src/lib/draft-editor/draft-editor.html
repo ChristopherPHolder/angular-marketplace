@@ -1,0 +1,27 @@
+@if (editing().isLoaded() && ready()) {
+  @if (!editing().canManage()) {
+    <ds-alert>{{
+      'You can look around here. Changing it takes another permission.' | text
+    }}</ds-alert>
+  }
+  <fieldset [disabled]="!editing().canManage()">
+    <ng-container [ngTemplateOutlet]="fields()" />
+  </fieldset>
+  @if (editing().canManage()) {
+    <studio-save-bar
+      [unsaved]="editing().isUnsaved()"
+      [waiting]="editing().isWaiting()"
+      [busy]="editing().isBusy()"
+      [problem]="editing().problem()"
+      (saved)="editing().save()"
+      (undone)="editing().undo()"
+    />
+  }
+} @else if (editing().error()) {
+  <core-error-message
+    message="We couldn’t load the market"
+    (retry)="editing().reload()"
+  />
+} @else {
+  <ds-skeleton shape="block" height="420px" />
+}

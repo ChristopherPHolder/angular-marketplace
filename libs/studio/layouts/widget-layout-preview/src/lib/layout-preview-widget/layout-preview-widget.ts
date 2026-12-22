@@ -11,16 +11,11 @@ import {
   readLayoutPreviewOptions,
 } from '../layout-preview-options';
 
-/** The page somebody arranges: the way visitors will see it, or only what stands where. */
+/** The page somebody arranges, the way visitors will see it. When it can't be shown, what stands where. */
 @Component({
   selector: 'studio-layout-preview-widget',
   imports: [Alert, LivePreview, PageOutline, TextPipe],
-  template: `@if (design === 'outline') {
-      <studio-page-outline
-        [places]="store.places()"
-        [slots]="store.configuration().slots"
-      />
-    } @else if (address() !== undefined) {
+  template: `@if (address() !== undefined) {
       <studio-live-preview
         [market]="draft.market()"
         [path]="address() ?? ''"
@@ -48,9 +43,9 @@ import {
   `,
 })
 export class LayoutPreviewWidget {
-  private readonly widget = injectWidget<LayoutPreviewOptions>();
-  private readonly options = readLayoutPreviewOptions(this.widget.options);
-  protected readonly design = this.widget.design ?? 'live-page';
+  private readonly options = readLayoutPreviewOptions(
+    injectWidget<LayoutPreviewOptions>().options,
+  );
   protected readonly draft = inject(StudioDraft);
   protected readonly store = inject(LayoutsStore);
 

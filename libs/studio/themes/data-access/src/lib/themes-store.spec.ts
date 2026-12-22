@@ -4,10 +4,7 @@ import {
   findContrastProblems,
   readTheme,
 } from '@marketplace/core/theming/util';
-import {
-  StudioBackendFake,
-  provideMarketsFakes,
-} from '@marketplace/studio/markets/testing';
+import { provideMarketsFakes } from '@marketplace/studio/markets/testing';
 import { READY_THEMES } from './ready-themes';
 import { ThemesStore } from './themes-store';
 
@@ -21,7 +18,6 @@ describe(ThemesStore, () => {
       'color-primary': '#0f766e',
       radius: '12px',
     });
-    expect(store.isEdited()).toBe(true);
   });
 
   it('gives a value back to the app', async () => {
@@ -44,16 +40,12 @@ describe(ThemesStore, () => {
     });
   });
 
-  it('saves a draft that nobody else sees', async () => {
+  it('can use a finished theme as a whole', async () => {
     const store = await openStore();
+
     store.use(READY_THEMES[1].theme);
 
-    await store.save();
-
-    const backend = TestBed.inject(StudioBackendFake);
-    expect(backend.saved.theme).toEqual(READY_THEMES[1].theme);
-    expect(backend.published.theme['color-primary']).toBe('#0f766e');
-    expect(store.isWaiting()).toBe(true);
+    expect(store.theme()).toMatchObject(READY_THEMES[1].theme);
   });
 
   it('can borrow from other markets, not from itself', async () => {

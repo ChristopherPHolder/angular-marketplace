@@ -1,7 +1,14 @@
 import { attribute } from './catalog-parts';
 import { MarketDefinition } from './market-definition';
 import { BROWSING, MEMBERS, RUNNING, SELLING, TALKING } from './module-groups';
-import { DETAILS, labelled, section } from './page-parts';
+import {
+  DETAILS,
+  HOW_IT_WORKS,
+  LANDING,
+  greeting,
+  labelled,
+  section,
+} from './page-parts';
 import { denseMarketplace } from './presets';
 
 /** Farm machinery, in Spanish. New tractors come from what dealers upload. */
@@ -28,6 +35,8 @@ export const tierraYMotor: MarketDefinition = {
       'font-heading': '"Rockwell", "Roboto Slab", Georgia, serif',
     },
     texts: {
+      [HOW_IT_WORKS]:
+        'Busca por marca, potencia u horas de trabajo. Pregunta al vendedor, ve a verlo y acordad el precio.',
       'What are you looking for?': 'Marca, modelo o apero',
     },
     modules: [
@@ -50,7 +59,6 @@ export const tierraYMotor: MarketDefinition = {
       'services/inspections',
       'services/transport',
       'account/organizations',
-      'kits/farm-machinery',
     ],
     catalog: {
       tractor: {
@@ -175,6 +183,10 @@ export const tierraYMotor: MarketDefinition = {
       },
     ],
     pages: {
+      [LANDING]: greeting({
+        title: 'El tractor que necesita tu campo',
+        text: 'Tractores, cosechadoras y aperos, nuevos y de ocasión, de concesionarios y particulares.',
+      }),
       [DETAILS]: {
         template: 'sticky-summary',
         slots: {
@@ -182,11 +194,6 @@ export const tierraYMotor: MarketDefinition = {
             section('tabs', [
               labelled('Descripción', 'listing/details/description'),
               labelled('Ficha técnica', 'listing/details/specifications'),
-              labelled(
-                'Horas de trabajo',
-                'kits/farm-machinery/operating-hours',
-              ),
-              labelled('Aperos', 'kits/farm-machinery/attachment-fit'),
               labelled('Historial', 'listing/history/service-records'),
             ]),
           ],

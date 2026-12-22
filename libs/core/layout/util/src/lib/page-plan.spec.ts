@@ -1,4 +1,5 @@
-import { labelOf, planPage } from './page-plan';
+import { OF_THE_LISTING } from '@marketplace/core/configuration/util';
+import { fitSlots, labelOf, planPage } from './page-plan';
 
 describe(planPage, () => {
   it('leaves out sections and slots with nothing in them', () => {
@@ -26,6 +27,66 @@ describe(planPage, () => {
 
     expect(template).toEqual({ kinds: ['personal'], name: 'tabs' });
   });
+});
+
+describe('what the kind of listing brings', () => {
+  const stack = (...widgets: string[]) => ({
+    arrange: 'stack',
+    widgets: widgets.map((widget) => ({ widget })),
+  });
+  const seats = { main: [stack('product/seating/seat-map')] };
+
+  it('stands where the market made room for it', () => {
+    const main = [
+      stack('listing/details/description'),
+      { arrange: OF_THE_LISTING, widgets: [] },
+      stack('listing/reviews/review-list'),
+    ];
+
+    expect(widgetsIn(planPage({ template: '', slots: { main } }, seats))).toBe(
+      'main: listing/details/description, product/seating/seat-map, listing/reviews/review-list',
+    );
+  });
+
+  it('comes last without such a place, also in a slot the market left empty', () => {
+    const slots = { side: [stack('listing/details/key-facts')] };
+    const added = { ...seats, side: [stack('product/scales/level')] };
+
+    expect(widgetsIn(planPage({ template: '', slots }, added))).toBe(
+      'side: listing/details/key-facts, product/scales/level; main: product/seating/seat-map',
+    );
+  });
+
+  it('joins the main slot when the template lacks the one it is for', () => {
+    const added = { ...seats, side: [stack('product/scales/level')] };
+
+    expect(fitSlots(added, ['media', 'main'])).toEqual({
+      main: [stack('product/seating/seat-map'), stack('product/scales/level')],
+    });
+  });
+
+  it("leaves the names of the market's own sections as they are", () => {
+    const main = [
+      { arrange: OF_THE_LISTING, widgets: [] },
+      stack('listing/reviews/review-list'),
+    ];
+    const page = { template: '', slots: { main } };
+
+    expect(planPage(page).slots['main']).toMatchObject([{ name: 'main-1' }]);
+    expect(planPage(page, seats).slots['main']).toMatchObject([
+      { name: 'main-of-the-listing-0', isOfTheListing: true },
+      { name: 'main-1' },
+    ]);
+  });
+
+  function widgetsIn({ slots }: ReturnType<typeof planPage>) {
+    return Object.entries(slots)
+      .map(([slot, sections]) => {
+        const widgets = sections.flatMap((section) => section.widgets);
+        return `${slot}: ${widgets.map(({ widget }) => widget).join(', ')}`;
+      })
+      .join('; ');
+  }
 });
 
 describe(labelOf, () => {

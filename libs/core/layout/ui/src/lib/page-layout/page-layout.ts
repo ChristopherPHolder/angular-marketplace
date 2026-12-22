@@ -6,26 +6,35 @@ import {
   contentChildren,
   inject,
   input,
+  linkedSignal,
+  resource,
   viewChildren,
 } from '@angular/core';
 import {
   MarketStore,
+  PageConfiguration,
+  Slots,
   WidgetPlacement,
 } from '@marketplace/core/configuration/util';
 import {
   LayoutRegistry,
   LayoutSlot,
   LayoutSlots,
+  ListingTypeLoader,
   Only,
   SLOT_NAMES,
+  fitSlots,
   onlyOf,
   planPage,
+  readTemplate,
 } from '@marketplace/core/layout/util';
 import { PageContext, WidgetRegistry } from '@marketplace/core/widgets/util';
 import { LayoutOutlet } from '../layout-outlet/layout-outlet';
 import { LayoutPart } from '../layout-outlet/layout-part';
 import { Section } from '../section/section';
 import { Slot } from '../slot/slot';
+
+const NOT_ARRANGED: PageConfiguration = { template: '', slots: {} };
 
 type FilledSlot = Pick<LayoutSlot, 'only' | 'isSingle'> & {
   readonly name: string;
@@ -44,6 +53,9 @@ type FilledSlot = Pick<LayoutSlot, 'only' | 'isSingle'> & {
  * arrange shows only what the code brings. It may bring something for several
  * slots: what a template has no slot for joins `main`, and `use="default"` makes
  * room for whatever the market chose instead.
+ *
+ * With `listingType`, what the catalog says about that kind of listing joins the
+ * market's own sections.
  */
 @Component({
   selector: 'core-page-layout',
@@ -57,31 +69,64 @@ export class PageLayout {
   private readonly market = inject(MarketStore);
   private readonly layouts = inject(LayoutRegistry);
   private readonly widgets = inject(WidgetRegistry);
+  private readonly listingTypes = inject(ListingTypeLoader);
 
   /** Such as `listing-details`. */
   readonly page = input.required<string>();
   /** What the page is about. Every widget on it gets this. */
   readonly context = input<PageContext>({});
+  /** The kind of listing it is about, once that is known. */
+  readonly listingType = input<string>();
 
   private readonly fixed = contentChildren(Slot);
   private readonly parts = viewChildren<LayoutPart<FilledSlot>>(LayoutPart);
 
-  private readonly plan = computed(() => {
-    const page = this.market.configuration().pages[this.page()];
-    return planPage(page ?? { template: '', slots: {} });
-  });
+  private readonly arranged = computed(
+    () => this.market.configuration().pages[this.page()] ?? NOT_ARRANGED,
+  );
 
   protected readonly template = computed(() => {
-    const { kinds, name } = this.plan().template;
+    const { kinds, name } = readTemplate(this.arranged().template);
     return kinds
       .map((kind) => ({ kind, component: this.layouts.find(kind, name) }))
       .find(({ component }) => component);
   });
+  /** Undefined while there is no template, which then takes everything. */
+  private readonly known = computed(() => {
+    const kind = this.template()?.kind;
+    return kind && kind !== 'arrangement' ? SLOT_NAMES[kind] : undefined;
+  });
+
+  /** All at once, and what was there stays while something new loads. */
+  private readonly ofTheListing = linkedSignal<
+    { type: string | undefined; isReady: boolean; slots: Slots },
+    Slots
+  >({
+    source: () => {
+      const type = this.listingType();
+      return type === undefined
+        ? { type, isReady: true, slots: {} }
+        : {
+            type,
+            isReady: this.listingTypes.isReady(type),
+            slots: this.listingTypes.slotsOf(type),
+          };
+    },
+    computation: ({ type, isReady, slots }, previous) => {
+      if (isReady) return slots;
+      return previous && previous.source.type === type ? previous.value : {};
+    },
+  });
+
+  private readonly plan = computed(() => {
+    const known = this.known();
+    const added = this.ofTheListing();
+    return planPage(this.arranged(), known ? fitSlots(added, known) : added);
+  });
 
   /** What the code itself brings, by the slots there are. */
   private readonly brought = computed(() => {
-    const kind = this.template()?.kind;
-    const known = kind && kind !== 'arrangement' ? SLOT_NAMES[kind] : undefined;
+    const known = this.known();
     return this.fixed().map((slot) => {
       const name = slot.coreSlot();
       return {
@@ -101,8 +146,7 @@ export class PageLayout {
     return [...new Set(names)]
       .map((name) => {
         const sections = (slots[name] ?? [])
-          .map((plan, index) => ({
-            name: `${name}-${index}`,
+          .map((plan) => ({
             plan,
             widgets: plan.widgets.filter((placement) => this.exists(placement)),
           }))
@@ -114,7 +158,8 @@ export class PageLayout {
           fixed: brought.filter(
             (slot) =>
               slot.name === name &&
-              (slot.use !== 'default' || !sections.length),
+              (slot.use !== 'default' ||
+                sections.every(({ plan }) => plan.isOfTheListing)),
           ),
         };
       })
@@ -146,6 +191,19 @@ export class PageLayout {
   protected readonly names = computed(() =>
     this.filled().map(({ name }) => name),
   );
+
+  constructor() {
+    // The server waits for it. The browser starts with what the server drew.
+    resource({
+      params: () => {
+        const type = this.listingType();
+        const isMissing =
+          type !== undefined && !this.listingTypes.isReady(type);
+        return isMissing ? type : undefined;
+      },
+      loader: ({ params }) => this.listingTypes.load(params),
+    });
+  }
 
   private exists({ widget }: WidgetPlacement): boolean {
     return this.widgets.find(widget) !== undefined;

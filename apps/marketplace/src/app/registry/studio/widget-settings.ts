@@ -5,6 +5,86 @@ import { Type } from '@angular/core';
 export const widgetSettings: Readonly<
   Record<string, () => Promise<Type<unknown>>>
 > = {
+  'discovery/landing/trust-strip': () =>
+    import('@marketplace/discovery/landing/widget-trust-strip').then(
+      (m) => m.TrustStripSettings,
+    ),
+  'discovery/landing/market-highlights': () =>
+    import('@marketplace/discovery/landing/widget-market-highlights').then(
+      (m) => m.MarketHighlightsSettings,
+    ),
+  'discovery/landing/newsletter-signup': () =>
+    import('@marketplace/discovery/landing/widget-newsletter-signup').then(
+      (m) => m.NewsletterSignupSettings,
+    ),
+  'discovery/categories/category-menu': () =>
+    import('@marketplace/discovery/categories/widget-category-menu').then(
+      (m) => m.CategoryMenuSettings,
+    ),
+  'discovery/categories/category-grid': () =>
+    import('@marketplace/discovery/categories/widget-category-grid').then(
+      (m) => m.CategoryGridSettings,
+    ),
+  'discovery/categories/breadcrumbs': () =>
+    import('@marketplace/discovery/categories/widget-breadcrumbs').then(
+      (m) => m.BreadcrumbsSettings,
+    ),
+  'discovery/collections/collection-carousel': () =>
+    import(
+      '@marketplace/discovery/collections/widget-collection-carousel'
+    ).then((m) => m.CollectionCarouselSettings),
+  'discovery/collections/collection-grid': () =>
+    import('@marketplace/discovery/collections/widget-collection-grid').then(
+      (m) => m.CollectionGridSettings,
+    ),
+  'discovery/recommendations/similar-listings': () =>
+    import(
+      '@marketplace/discovery/recommendations/widget-similar-listings'
+    ).then((m) => m.SimilarListingsSettings),
+  'discovery/recommendations/recently-viewed': () =>
+    import(
+      '@marketplace/discovery/recommendations/widget-recently-viewed'
+    ).then((m) => m.RecentlyViewedSettings),
+  'discovery/recommendations/bought-together': () =>
+    import(
+      '@marketplace/discovery/recommendations/widget-bought-together'
+    ).then((m) => m.BoughtTogetherSettings),
+  'discovery/guides/guide-teaser': () =>
+    import('@marketplace/discovery/guides/widget-guide-teaser').then(
+      (m) => m.GuideTeaserSettings,
+    ),
+  'discovery/guides/related-guides': () =>
+    import('@marketplace/discovery/guides/widget-related-guides').then(
+      (m) => m.RelatedGuidesSettings,
+    ),
+  'discovery/saved/favourites-strip': () =>
+    import('@marketplace/discovery/saved/widget-favourites-strip').then(
+      (m) => m.FavouritesStripSettings,
+    ),
+  'discovery/compare/compare-tray': () =>
+    import('@marketplace/discovery/compare/widget-compare-tray').then(
+      (m) => m.CompareTraySettings,
+    ),
+  'discovery/deals/deal-of-the-day': () =>
+    import('@marketplace/discovery/deals/widget-deal-of-the-day').then(
+      (m) => m.DealOfTheDaySettings,
+    ),
+  'discovery/deals/deal-countdown': () =>
+    import('@marketplace/discovery/deals/widget-deal-countdown').then(
+      (m) => m.DealCountdownSettings,
+    ),
+  'discovery/trends/trending-now': () =>
+    import('@marketplace/discovery/trends/widget-trending-now').then(
+      (m) => m.TrendingNowSettings,
+    ),
+  'discovery/trends/price-index': () =>
+    import('@marketplace/discovery/trends/widget-price-index').then(
+      (m) => m.PriceIndexSettings,
+    ),
+  'discovery/events/upcoming-events': () =>
+    import('@marketplace/discovery/events/widget-upcoming-events').then(
+      (m) => m.UpcomingEventsSettings,
+    ),
   'listing/details/gallery': () =>
     import('@marketplace/listing/details/widget-gallery').then(
       (m) => m.GallerySettings,
@@ -125,10 +205,6 @@ export const widgetSettings: Readonly<
     import('@marketplace/listing/location/widget-distance').then(
       (m) => m.DistanceSettings,
     ),
-  'blocks/banners/announcement-strip': () =>
-    import('@marketplace/blocks/banners/widget-announcement-strip').then(
-      (m) => m.AnnouncementStripSettings,
-    ),
   'blocks/banners/image-banner': () =>
     import('@marketplace/blocks/banners/widget-image-banner').then(
       (m) => m.ImageBannerSettings,
@@ -137,24 +213,48 @@ export const widgetSettings: Readonly<
     import('@marketplace/blocks/banners/widget-promo-tile').then(
       (m) => m.PromoTileSettings,
     ),
-  'blocks/banners/sticky-banner': () =>
-    import('@marketplace/blocks/banners/widget-sticky-banner').then(
-      (m) => m.StickyBannerSettings,
-    ),
-  'blocks/banners/category-banner': () =>
-    import('@marketplace/blocks/banners/widget-category-banner').then(
-      (m) => m.CategoryBannerSettings,
-    ),
   'blocks/banners/app-download': () =>
     import('@marketplace/blocks/banners/widget-app-download').then(
       (m) => m.AppDownloadSettings,
     ),
-  'blocks/banners/sign-in-nudge': () =>
-    import('@marketplace/blocks/banners/widget-sign-in-nudge').then(
-      (m) => m.SignInNudgeSettings,
+  'blocks/heroes/search-hero': () =>
+    import('@marketplace/blocks/heroes/widget-search-hero').then(
+      (m) => m.SearchHeroSettings,
+    ),
+  'blocks/heroes/video-hero': () =>
+    import('@marketplace/blocks/heroes/widget-video-hero').then(
+      (m) => m.VideoHeroSettings,
+    ),
+  'blocks/heroes/slider-hero': () =>
+    import('@marketplace/blocks/heroes/widget-slider-hero').then(
+      (m) => m.SliderHeroSettings,
+    ),
+  'blocks/heroes/product-hero': () =>
+    import('@marketplace/blocks/heroes/widget-product-hero').then(
+      (m) => m.ProductHeroSettings,
+    ),
+  'blocks/heroes/editorial-hero': () =>
+    import('@marketplace/blocks/heroes/widget-editorial-hero').then(
+      (m) => m.EditorialHeroSettings,
+    ),
+  'blocks/heroes/event-hero': () =>
+    import('@marketplace/blocks/heroes/widget-event-hero').then(
+      (m) => m.EventHeroSettings,
     ),
   'studio/themes/theme-preview': () =>
     import('@marketplace/studio/themes/widget-theme-preview').then(
       (m) => m.ThemePreviewSettings,
+    ),
+  'studio/layouts/layout-preview': () =>
+    import('@marketplace/studio/layouts/widget-layout-preview').then(
+      (m) => m.LayoutPreviewSettings,
+    ),
+  'studio/widget-library/widget-picker': () =>
+    import('@marketplace/studio/widget-library/widget-widget-picker').then(
+      (m) => m.WidgetPickerSettings,
+    ),
+  'studio/modules/module-status': () =>
+    import('@marketplace/studio/modules/widget-module-status').then(
+      (m) => m.ModuleStatusSettings,
     ),
 };

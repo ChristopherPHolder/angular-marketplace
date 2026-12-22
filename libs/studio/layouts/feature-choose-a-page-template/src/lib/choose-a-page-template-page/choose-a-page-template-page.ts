@@ -6,8 +6,6 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { Attempt } from '@marketplace/core/errors/util';
 import {
   LayoutSettings,
   PageHeading,
@@ -17,14 +15,12 @@ import {
 import { LayoutKind, toWords } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
-import { Permissions } from '@marketplace/core/permissions/util';
 import { describePage } from '@marketplace/core/seo/data-access';
-import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
-import { Skeleton } from '@marketplace/design-system/skeleton';
 import { LayoutsStore } from '@marketplace/studio/layouts/data-access';
 import { LayoutChoice } from '@marketplace/studio/layouts/ui';
-import { SaveBar } from '@marketplace/studio/markets/ui';
+import { editSections } from '@marketplace/studio/markets/data-access';
+import { DraftEditor } from '@marketplace/studio/markets/ui';
 
 const KINDS: readonly LayoutKind[] = [
   'landing',
@@ -38,16 +34,13 @@ const KINDS: readonly LayoutKind[] = [
 @Component({
   selector: 'studio-choose-a-page-template-page',
   imports: [
-    Alert,
     Button,
-    ErrorMessage,
     LayoutChoice,
     LayoutSettings,
     MarketLink,
     PageHeading,
     PageLayout,
-    SaveBar,
-    Skeleton,
+    DraftEditor,
     Slot,
     TextPipe,
   ],
@@ -55,15 +48,11 @@ const KINDS: readonly LayoutKind[] = [
   styleUrl: './choose-a-page-template-page.scss',
 })
 export class ChooseAPageTemplatePage {
-  /** From the address, such as `?page=search/results/results`. */
-  readonly page = input<string>();
+  /** From the address, such as `?pageName=search/results/results`. */
+  readonly pageName = input<string>();
 
   protected readonly store = inject(LayoutsStore);
-  private readonly permissions = inject(Permissions);
-  protected readonly canManage = computed(() =>
-    this.permissions.can('studio.layouts.manage'),
-  );
-  protected readonly saving = new Attempt();
+  protected readonly editing = editSections('studio.layouts.manage', 'pages');
   /** Ones made for another kind of page work as well, but suit it less. */
   protected readonly isEverythingShown = signal(false);
 
@@ -96,7 +85,7 @@ export class ChooseAPageTemplatePage {
       description: 'Where the widgets of a page can go.',
       isPrivate: true,
     }));
-    effect(() => this.store.open(this.page()));
+    effect(() => this.store.open(this.pageName()));
   }
 
   protected choose(kind: LayoutKind, name: string | undefined): void {
@@ -104,10 +93,6 @@ export class ChooseAPageTemplatePage {
       .layoutsOf(kind)
       .find((layout) => layout.name === name);
     if (template) this.store.chooseTemplate(template);
-  }
-
-  protected save(): void {
-    void this.saving.run(() => this.store.savePages());
   }
 }
 

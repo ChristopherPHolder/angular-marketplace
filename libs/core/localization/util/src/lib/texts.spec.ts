@@ -33,6 +33,21 @@ describe(Texts, () => {
     expect(texts.date('2026-03-09T23:30:00Z')).toBe('09.03.2026');
   });
 
+  it.each([
+    [1250, undefined, '1.250'],
+    [1250, 'money', '1.250\u00a0€'],
+    [80, '%', '80\u00a0%'],
+    [3, 'months', '3 Monate'],
+  ])('writes %s with the unit %s', (value, unit, written) => {
+    const texts = createTexts({
+      language: 'de',
+      currency: 'EUR',
+      texts: { months: 'Monate' },
+    });
+
+    expect(texts.amount(value, unit)).toBe(written);
+  });
+
   function createTexts(layer: ConfigurationLayer) {
     TestBed.inject(MarketStore).use(mergeConfiguration(layer));
     return TestBed.inject(Texts);

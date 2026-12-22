@@ -434,9 +434,14 @@ export function makeListings(
     const category =
       own.find(({ name }) => choice && name === attributes[choice.name]) ??
       chance.pick(own);
-    const kind = choice && String(attributes[choice.name]);
+    const kind = choice && attributes[choice.name];
     const title = titleOf(
-      { ...about, goods, label: definition.label, kind },
+      {
+        ...about,
+        goods,
+        label: definition.label,
+        kind: typeof kind === 'string' ? kind : undefined,
+      },
       chance,
     );
     const hue = chance.between(0, 359);

@@ -8,7 +8,7 @@ import {
   SHOPPING,
   TALKING,
 } from './module-groups';
-import { DETAILS, section } from './page-parts';
+import { DETAILS, HOW_IT_WORKS, LANDING, section, widget } from './page-parts';
 import { luxury } from './presets';
 
 /** Watches, one at a time. */
@@ -37,6 +37,8 @@ export const meridianVale: MarketDefinition = {
       motion: '450ms',
     },
     texts: {
+      [HOW_IT_WORKS]:
+        'Each watch is opened and checked before you see it. Ask for more pictures, make an offer, and we keep your payment until it is on your wrist.',
       'What are you looking for?': 'Reference, movement or year',
     },
     modules: [
@@ -52,7 +54,6 @@ export const meridianVale: MarketDefinition = {
       'purchase/escrow',
       'services/insurance',
       'services/valuation',
-      'kits/watches',
     ],
     catalog: {
       watch: {
@@ -134,6 +135,19 @@ export const meridianVale: MarketDefinition = {
       },
     ],
     pages: {
+      [LANDING]: {
+        slots: {
+          hero: [
+            section('stack', [
+              widget('blocks/heroes/video-hero', {
+                title: 'Time, taken seriously',
+                text: 'Mechanical watches with their papers. A watchmaker opens and checks each one before you see it.',
+                label: 'See the watches',
+              }),
+            ]),
+          ],
+        },
+      },
       [DETAILS]: {
         template: 'gallery-first',
         slots: {
@@ -141,16 +155,7 @@ export const meridianVale: MarketDefinition = {
             section('stack', ['listing/details/description'], {
               width: 'reading',
             }),
-            section(
-              'columns',
-              ['kits/watches/movement-details', 'kits/watches/box-and-papers'],
-              { columns: 2, gap: 'large' },
-            ),
-            section('stack', [
-              'kits/watches/authenticity-check',
-              'kits/watches/service-interval',
-              'listing/details/specifications',
-            ]),
+            section('stack', ['listing/details/specifications']),
           ],
         },
       },

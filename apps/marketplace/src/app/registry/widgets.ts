@@ -4,6 +4,26 @@ import { widgetsOf } from '../widgets/widgets-of';
 
 export const widgets: readonly WidgetDefinition[] = [
   ...widgetsOf(
+    'discovery',
+    {
+      landing: ['trust-strip', 'market-highlights', 'newsletter-signup'],
+      categories: ['category-menu', 'category-grid', 'breadcrumbs'],
+      collections: ['collection-carousel', 'collection-grid'],
+      recommendations: [
+        'similar-listings',
+        'recently-viewed',
+        'bought-together',
+      ],
+      guides: ['guide-teaser', 'related-guides'],
+      saved: ['favourites-strip'],
+      compare: ['compare-tray'],
+      deals: ['deal-of-the-day', 'deal-countdown'],
+      trends: ['trending-now', 'price-index'],
+      events: ['upcoming-events'],
+    },
+    () => import('./widgets/discovery').then((m) => m.loads),
+  ),
+  ...widgetsOf(
     'listing',
     {
       details: [
@@ -31,19 +51,26 @@ export const widgets: readonly WidgetDefinition[] = [
   ...widgetsOf(
     'blocks',
     {
-      banners: [
-        'announcement-strip',
-        'image-banner',
-        'promo-tile',
-        'sticky-banner',
-        'category-banner',
-        'app-download',
-        'sign-in-nudge',
+      banners: ['image-banner', 'promo-tile', 'app-download'],
+      heroes: [
+        'search-hero',
+        'video-hero',
+        'slider-hero',
+        'product-hero',
+        'editorial-hero',
+        'event-hero',
       ],
     },
     () => import('./widgets/blocks').then((m) => m.loads),
   ),
-  ...widgetsOf('studio', { themes: ['theme-preview'] }, () =>
-    import('./widgets/studio').then((m) => m.loads),
+  ...widgetsOf(
+    'studio',
+    {
+      themes: ['theme-preview'],
+      layouts: ['layout-preview', 'screen-size-preview'],
+      'widget-library': ['widget-picker'],
+      modules: ['module-status'],
+    },
+    () => import('./widgets/studio').then((m) => m.loads),
   ),
 ];

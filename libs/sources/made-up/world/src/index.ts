@@ -3,6 +3,8 @@ export { draw, drawLogo } from './lib/artwork';
 export { attributeValue } from './lib/attribute-values';
 export { Chance } from './lib/chance';
 export * from './lib/city-map';
+export { guideAbout } from './lib/guide-about';
+export type { MadeUpGuide } from './lib/guide-about';
 export { CITIES, personName, streetNames } from './lib/made-up-names';
 export type { City } from './lib/made-up-names';
 export * from './lib/world';

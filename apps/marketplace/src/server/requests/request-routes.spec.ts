@@ -3,7 +3,7 @@ import { createTestServer } from '../testing/create-test-server';
 
 const REQUESTS = '/api/markets/sneakers/requests';
 const testDrive = {
-  kind: 'kits/cars/test-drive',
+  kind: 'product/bookings/time-slots',
   about: 'demo:12',
   answers: { day: '2027-01-14', phone: '030 1234', extras: ['Seat', 'Child'] },
 };
@@ -57,21 +57,26 @@ describe('requestRoutes', () => {
   it('shows only the kind asked for', async () => {
     const ada = await (await createTestServer()).signedIn('ada');
     await ada.post(REQUESTS, testDrive);
-    await ada.post(REQUESTS, { ...testDrive, kind: 'kits/homes/viewing' });
+    await ada.post(REQUESTS, {
+      ...testDrive,
+      kind: 'product/bookings/stay-calendar',
+    });
 
-    const found = await ada.get(`${REQUESTS}?kind=kits/homes/viewing`);
+    const found = await ada.get(
+      `${REQUESTS}?kind=product/bookings/stay-calendar`,
+    );
 
     expect(found.json()).toMatchObject({
       total: 1,
-      items: [{ kind: 'kits/homes/viewing' }],
+      items: [{ kind: 'product/bookings/stay-calendar' }],
     });
   });
 
   it.each([
-    ['kits/spaceships/test-drive', 422],
-    ['kits/cars', 400],
-    ['kits/cars/test-drive/more', 400],
-    ['kits/cars/../secrets', 400],
+    ['product/spaceships/time-slots', 422],
+    ['product/bookings', 400],
+    ['product/bookings/time-slots/more', 400],
+    ['product/bookings/../secrets', 400],
   ])('refuses %s, which is no form of ours', async (kind, status) => {
     const ada = await (await createTestServer()).signedIn('ada');
 

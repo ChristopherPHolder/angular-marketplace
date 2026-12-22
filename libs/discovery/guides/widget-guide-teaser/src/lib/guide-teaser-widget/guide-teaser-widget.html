@@ -1,0 +1,70 @@
+@if (guides.hasValue()) {
+  @if (!guides.value().items.length) {
+    <ds-empty-state [heading]="'There are no guides yet' | text" [level]="3" />
+  } @else {
+    @if (design !== 'full' && design !== 'banner' && design !== 'one-line') {
+      @if (!label) {
+        <h2>{{ options.title | text }}</h2>
+      }
+    }
+    @switch (design) {
+      @case ('compact') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-guide-teaser-compact
+            [options]="options"
+            [one]="guides.value().items[0]"
+          />
+        } @placeholder {
+          <discovery-guide-teaser-skeleton />
+        }
+      }
+      @case ('card') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-guide-teaser-card
+            [options]="options"
+            [one]="guides.value().items[0]"
+          />
+        } @placeholder {
+          <discovery-guide-teaser-skeleton />
+        }
+      }
+      @case ('banner') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-guide-teaser-banner
+            [options]="options"
+            [one]="guides.value().items[0]"
+          />
+        } @placeholder {
+          <discovery-guide-teaser-skeleton />
+        }
+      }
+      @case ('one-line') {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-guide-teaser-one-line
+            [options]="options"
+            [one]="guides.value().items[0]"
+          />
+        } @placeholder {
+          <discovery-guide-teaser-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <discovery-guide-teaser-full
+            [options]="options"
+            [one]="guides.value().items[0]"
+          />
+        } @placeholder {
+          <discovery-guide-teaser-skeleton />
+        }
+      }
+    }
+  }
+} @else if (guides.error()) {
+  <core-error-message
+    message="We couldn’t load the guides"
+    (retry)="guides.reload()"
+  />
+} @else {
+  <discovery-guide-teaser-skeleton />
+}

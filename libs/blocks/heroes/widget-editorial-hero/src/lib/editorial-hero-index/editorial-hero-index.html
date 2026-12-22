@@ -1,0 +1,35 @@
+<div class="hero">
+  <div class="pictures" aria-hidden="true">
+    @for (one of guides(); track one.id) {
+      <span [class.on]="$index === shown()">
+        @if (one.cover; as picture) {
+          <core-media-image
+            ratio="auto"
+            [picture]="picture"
+            [sizes]="{ phone: '100vw', desktop: '40vw' }"
+          />
+        }
+      </span>
+    }
+  </div>
+  <ol>
+    @for (one of guides(); track one.id) {
+      <li
+        [class.on]="$index === shown()"
+        (mouseenter)="shown.set($index)"
+        (focusin)="shown.set($index)"
+      >
+        <a [coreMarketLink]="'discovery/guides/guide/' + one.id">
+          <span class="number" aria-hidden="true">{{
+            $index + 1 | number: { minimumIntegerDigits: 2 }
+          }}</span>
+          <span class="name">{{ one | guideTitle }}</span>
+          <span class="by"
+            >{{ one.topic | text }} ·
+            {{ '{count} min' | text: { count: one.minutes } }}</span
+          >
+        </a>
+      </li>
+    }
+  </ol>
+</div>

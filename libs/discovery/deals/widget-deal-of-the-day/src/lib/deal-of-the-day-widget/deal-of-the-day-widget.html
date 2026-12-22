@@ -1,0 +1,39 @@
+@if (listings.hasValue()) {
+  @if (!listing()) {
+    <ds-empty-state
+      [heading]="'There is no deal today. Come back tomorrow' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('tile') {
+        <discovery-deal-of-the-day-tile
+          [listing]="listing()!"
+          [saved]="saved()"
+        />
+      }
+      @case ('strip') {
+        <discovery-deal-of-the-day-strip
+          [listing]="listing()!"
+          [saved]="saved()"
+        />
+      }
+      @default {
+        <discovery-deal-of-the-day-hero
+          [listing]="listing()!"
+          [saved]="saved()"
+        />
+      }
+    }
+  }
+} @else if (listings.error()) {
+  <core-error-message
+    message="We couldn’t load the listings"
+    (retry)="listings.reload()"
+  />
+} @else {
+  <discovery-deal-of-the-day-skeleton />
+}

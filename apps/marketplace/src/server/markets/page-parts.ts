@@ -9,9 +9,16 @@ export const LANDING = 'discovery/landing/landing';
 export const RESULTS = 'search/results/results';
 export const DETAILS = 'listing/details/listing-details';
 
+/**
+ * What the start page says about how a market works. One sentence can't fit
+ * both concerts and tractors, so each market has its own among its `texts`.
+ */
+export const HOW_IT_WORKS =
+  'Search or look around, ask what you want to know, then buy, book or bid. We keep your payment until all is well.';
+
 type Placed = string | WidgetPlacement;
 
-/** One section: `section('even-grid', ['blocks/grids/seller-grid'], { minWidth: 200 })`. */
+/** One section: `section('even-grid', ['blocks/showcases/seller-grid'], { minWidth: 200 })`. */
 export function section(
   arrange: string,
   widgets: readonly Placed[],
@@ -40,3 +47,19 @@ export const labelled = (
   name: string,
   options?: Options,
 ): WidgetPlacement => widget(name, options, { label });
+
+/**
+ * A start page that opens with a market's own words above the search, in the
+ * market's language. The rest of the page stays as the preset has it.
+ */
+export const greeting = (
+  words: { readonly title: string; readonly text: string },
+  ...before: readonly string[]
+) => ({
+  slots: {
+    hero: [
+      ...before.map((name) => section('stack', [name], { gap: 'small' })),
+      section('stack', [widget('blocks/heroes/search-hero', words)]),
+    ],
+  },
+});

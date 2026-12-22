@@ -1,6 +1,5 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed } from '@angular/core';
 import { FilterValues } from '@marketplace/core/catalog/util';
-import { MarketStore } from '@marketplace/core/configuration/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import {
@@ -43,29 +42,8 @@ const ORDERS: readonly ListOrder[] = [
     PageLayout,
     Slot,
   ],
-  providers: [
-    provideSearch(() => ({
-      path: `markets/${inject(MarketStore).configuration().market}/search`,
-      always: { previousPrice: { min: 0 } },
-    })),
-  ],
+  providers: [provideSearch({ always: { previousPrice: { min: 0 } } })],
   templateUrl: './deals-page.html',
-  styles: `
-    .search {
-      display: grid;
-      gap: calc(var(--space) * 6);
-      container-type: inline-size;
-    }
-    .found {
-      min-inline-size: 0;
-    }
-    @media (width >= 60rem) {
-      .search {
-        grid-template-columns: 17rem minmax(0, 1fr);
-        align-items: start;
-      }
-    }
-  `,
 })
 export class DealsPage {
   protected readonly search = injectSearch<Listing>();

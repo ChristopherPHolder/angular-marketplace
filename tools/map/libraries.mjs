@@ -48,7 +48,7 @@ function readFamilies(text) {
   for (const line of text.split('\n')) {
     if (line.startsWith('= ')) {
       const [name, about, list] = line.slice(2).split(': ');
-      designs.set(name, { name, about, designs: list.split(', ') });
+      designs.set(name, { name, about, designs: list?.split(', ') ?? [] });
     } else if (/^[a-z]+\//.test(line)) {
       const at = line.indexOf(': ');
       for (const one of line.slice(at + 2).split(', ')) {
@@ -65,13 +65,16 @@ export function familyOf(path) {
   return families.designs.get(families.widgets.get(path));
 }
 
-/** The designs of a widget: its own, or those of its family. */
+/** Where a market chooses how things look. Sellers and staff get one design. */
+const FOR_VISITORS = ['discovery', 'search', 'listing', 'purchase', 'product'];
+
+/** What a market can choose between. Empty for a widget with only one design. */
 export function designsOf(area, domain, widget) {
   return (
-    domain.designs?.[widget] ?? [
-      ...map.designs.default,
-      ...(familyOf(`${area.name}/${domain.name}/${widget}`)?.designs ?? []),
-    ]
+    domain.designs?.[widget] ??
+    (FOR_VISITORS.includes(area.name)
+      ? (familyOf(`${area.name}/${domain.name}/${widget}`)?.designs ?? [])
+      : [])
   );
 }
 
@@ -321,7 +324,7 @@ export function planLibraries() {
 
   const entityHas = (name, library) =>
     (find(map.entities, name)?.libraries ?? ENTITY_LIBRARIES).includes(library);
-  for (const { name, uses, views = [] } of map.entities) {
+  for (const { name, uses, views = [], labelOnly } of map.entities) {
     const at = (entity, library) => `entities/${entity}/${library}`;
     const imports = {
       model: [
@@ -372,7 +375,11 @@ export function planLibraries() {
         'entities',
         type,
         imports[library],
-        library === 'ui' ? [...map.entityViews, ...views] : [],
+        library === 'ui'
+          ? labelOnly
+            ? ['label']
+            : [...map.entityViews, ...views]
+          : [],
       );
     }
   }
@@ -529,6 +536,8 @@ export function planLibraries() {
         );
       }
       for (const widget of domain.widgets) {
+        const choices = designsOf(area, domain, widget);
+        const designs = choices.length ? choices : [widget];
         const family = domain.designs?.[widget]
           ? undefined
           : familyOf(`${area.name}/${domain.name}/${widget}`)?.name;
@@ -558,28 +567,36 @@ export function planLibraries() {
             core('configuration', 'util'),
             core('errors', 'util'),
             core('session', 'util'),
+            // They ask the search engine, or read what is asked from the address.
+            ...((domain.core ?? []).includes('search')
+              ? [
+                  core('search', 'data-access'),
+                  core('search', 'util'),
+                  core('catalog', 'ui'),
+                  core('catalog', 'util'),
+                  core('tables', 'ui'),
+                  core('tables', 'util'),
+                ]
+              : []),
             // What a seller said about a listing is in its attributes.
-            ...(area.name === 'kits' || domain.entities.includes('listing')
+            ...(domain.entities.includes('listing')
               ? [core('catalog', 'util')]
               : []),
             ...(area.core.includes('reporting')
               ? [core('reporting', 'util')]
               : []),
             ...(area.name === 'blocks' ? BLOCKS_NEED : []),
-            // The ground to draw places on.
-            ...(area.name === 'blocks' &&
-            drawsWith(widget, area, family).includes('maps')
+            // The ground to draw places on, or how far they are.
+            ...((area.name === 'blocks' &&
+              drawsWith(widget, area, family).includes('maps')) ||
+            widget === 'grouped results'
               ? [core('maps', 'data-access')]
               : []),
             ...reactsWith(widget, family),
             ...needs('ui', 'util'),
             ...shows('ui', 'data-access'),
           ],
-          [
-            ...designsOf(area, domain, widget),
-            ...map.designs.extras,
-            ...(area.extras ?? []),
-          ],
+          [...designs, ...map.designs.extras],
         );
       }
       add(
@@ -592,14 +609,13 @@ export function planLibraries() {
           core('localization', 'ui'),
           core('navigation', 'ui'),
           core('processes', 'ui'),
-          // Kits show and ask for what a kind of thing has.
-          ...(area.name === 'kits'
+          // These show and ask for what a kind of thing has.
+          ...(area.name === 'product'
             ? ['catalog', 'forms'].flatMap((name) => [
                 core(name, 'ui'),
                 core(name, 'util'),
               ])
             : []),
-          ...(area.shared ? [core('configuration', 'util')] : []),
           // Some blocks have a field to search from, or write a day their own way.
           ...(area.name === 'blocks'
             ? [
@@ -610,7 +626,7 @@ export function planLibraries() {
             : []),
           ...needs('ui', 'util'),
         ],
-        area.shared ?? partsOf(domain),
+        partsOf(domain),
       );
       add(at('data-access'), 'area', 'data-access', [
         ...entities('data-access'),
@@ -732,13 +748,25 @@ export function findProblems(libraries) {
     }
   }
 
+  for (const path of families.widgets.keys()) {
+    const [area, domain, widget] = path.split('/');
+    const widgets = map.areas
+      .find(({ name }) => name === area)
+      ?.domains.find(({ name }) => name === domain)?.widgets;
+    if (!widgets?.includes(widget)) {
+      problems.push(`widget-families.txt names ${path}, which doesn't exist`);
+    }
+  }
   for (const area of map.areas) {
     for (const domain of area.domains) {
       for (const widget of domain.widgets) {
         const path = `${area.name}/${domain.name}/${widget}`;
-        if (Boolean(domain.designs?.[widget]) === Boolean(familyOf(path))) {
+        if (domain.designs?.[widget] && familyOf(path)) {
+          problems.push(`${path} has designs of its own and a family`);
+        }
+        if (designsOf(area, domain, widget).length === 1) {
           problems.push(
-            `${path} needs either designs of its own or a family in widget-families.txt`,
+            `${path} has one design, so there is nothing to choose`,
           );
         }
       }

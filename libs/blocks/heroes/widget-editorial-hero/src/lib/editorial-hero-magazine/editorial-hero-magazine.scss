@@ -1,0 +1,94 @@
+.cover {
+  position: relative;
+  display: grid;
+  gap: calc(var(--space) * 4);
+  overflow: hidden;
+  padding: calc(var(--space) * 5);
+  border-radius: var(--radius);
+  background: var(--color-text);
+  color: var(--color-background);
+  isolation: isolate;
+}
+.cover::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--color-text) 60%, transparent),
+    color-mix(in srgb, var(--color-text) 25%, transparent) 30%,
+    color-mix(in srgb, var(--color-text) 85%, transparent) 75%
+  );
+  content: '';
+}
+core-media-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+.masthead {
+  margin: 0 0 28cqi;
+  border-block-end: 1px solid currentcolor;
+  font: 800 clamp(2.75rem, 15cqi, 12rem) / 1 var(--font-heading);
+  letter-spacing: -0.05em;
+  text-align: center;
+  white-space: nowrap;
+}
+a {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  color: inherit;
+  text-decoration: none;
+}
+.by {
+  font: 600 0.8125rem var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+h2,
+h3 {
+  margin: 0;
+  font: 700 clamp(1.875rem, 1rem + 4cqi, 4rem) / 1.05 var(--font-heading);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 1.125rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.summary {
+  max-inline-size: 40ch;
+  font: 400 1.0625rem / 1.5 var(--font-body);
+}
+a:not(.lead) {
+  padding-block-start: calc(var(--space) * 3);
+  border-block-start: 1px solid
+    color-mix(in srgb, currentcolor 40%, transparent);
+}
+a:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  a:hover :is(h2, h3) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
+  }
+}
+@container (width >= 40rem) {
+  .cover {
+    grid-template-columns: 1fr 16rem;
+    column-gap: calc(var(--space) * 16);
+    padding: calc(var(--space) * 6) calc(var(--space) * 10)
+      calc(var(--space) * 10);
+  }
+  .masthead {
+    grid-column: 1 / -1;
+    margin-block-end: 10cqi;
+  }
+  .lead {
+    grid-area: 2 / 1 / 7 / 2;
+    align-self: end;
+  }
+}

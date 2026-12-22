@@ -1,7 +1,13 @@
 import { attribute } from './catalog-parts';
 import { MarketDefinition } from './market-definition';
 import { BROWSING, MEMBERS, RUNNING, SELLING, TALKING } from './module-groups';
-import { DETAILS, section } from './page-parts';
+import {
+  DETAILS,
+  HOW_IT_WORKS,
+  LANDING,
+  greeting,
+  section,
+} from './page-parts';
 import { cleanShop } from './presets';
 
 /** Not things but people: help in and around the house. */
@@ -28,6 +34,8 @@ export const handrail: MarketDefinition = {
       'font-heading': '"Avenir Next", "Verdana", sans-serif',
     },
     texts: {
+      [HOW_IT_WORKS]:
+        'Say what needs doing and look at who is free. Ask what it costs, agree on a day, and pay when the work is done.',
       'What are you looking for?': 'What needs doing?',
     },
     modules: [
@@ -43,7 +51,6 @@ export const handrail: MarketDefinition = {
       'purchase/contracts',
       'community/members',
       'community/experts',
-      'kits/home-services',
     ],
     catalog: {
       service: {
@@ -97,12 +104,6 @@ export const handrail: MarketDefinition = {
       { label: 'Home', path: '', icon: 'home' },
       { label: 'Find somebody', path: 'search/results', icon: 'search' },
       {
-        label: 'Request quotes',
-        path: 'kits/home-services',
-        icon: 'edit',
-        module: 'kits/home-services',
-      },
-      {
         label: 'Advice',
         path: 'discovery/guides',
         icon: 'info',
@@ -116,23 +117,22 @@ export const handrail: MarketDefinition = {
       },
     ],
     pages: {
+      [LANDING]: greeting({
+        title: 'A good pair of hands, close to home',
+        text: 'Painters, plumbers, electricians and gardeners who come when they say.',
+      }),
       [DETAILS]: {
         template: 'sticky-summary',
         slots: {
           summary: [
             section('stack', [
               'listing/details/key-facts',
-              'kits/home-services/price-estimate',
-              'kits/home-services/quote-request',
               'communication/messages/contact-seller',
             ]),
           ],
           main: [
             section('stack', [
               'listing/details/description',
-              'kits/home-services/work-examples',
-              'kits/home-services/licence-check',
-              'kits/home-services/service-area',
               'listing/details/specifications',
               'listing/reviews/review-list',
             ]),
