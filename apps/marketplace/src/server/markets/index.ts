@@ -1,5 +1,6 @@
 import { encoreRow } from './encore-row';
 import { MarketDefinition } from './market-definition';
+import { meridianVale } from './meridian-vale';
 import { secondSitting } from './second-sitting';
 import { solestead } from './solestead';
 import { wohnhafen } from './wohnhafen';
@@ -10,4 +11,5 @@ export const markets: readonly MarketDefinition[] = [
   wohnhafen,
   secondSitting,
   encoreRow,
+  meridianVale,
 ];
