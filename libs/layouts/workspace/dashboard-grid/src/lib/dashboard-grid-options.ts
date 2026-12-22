@@ -8,23 +8,19 @@ export interface DashboardGridOptions {
   readonly detailFirst: boolean;
 }
 
-export const DASHBOARD_GRID_DEFAULTS: DashboardGridOptions = {
+export const DEFAULTS: DashboardGridOptions = {
   detail: 'beside',
   detailFirst: false,
 };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readDashboardGridOptions({
+export function readOptions({
   detail,
   detailFirst,
 }: Options): DashboardGridOptions {
   return {
-    detail:
-      DETAILS.find((known) => known === detail) ??
-      DASHBOARD_GRID_DEFAULTS.detail,
+    detail: DETAILS.find((known) => known === detail) ?? DEFAULTS.detail,
     detailFirst:
-      typeof detailFirst === 'boolean'
-        ? detailFirst
-        : DASHBOARD_GRID_DEFAULTS.detailFirst,
+      typeof detailFirst === 'boolean' ? detailFirst : DEFAULTS.detailFirst,
   };
 }

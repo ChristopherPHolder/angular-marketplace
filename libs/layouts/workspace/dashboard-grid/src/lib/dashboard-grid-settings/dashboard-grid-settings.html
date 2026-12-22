@@ -1,23 +1,17 @@
-<fieldset>
-  <legend>{{ 'Dashboard grid' | text }}</legend>
-  <label
-    >{{ 'Where the details go on large screens' | text }}
-    <select #detail (change)="change({ detail: detail.value })">
-      <option value="beside" [selected]="settings().detail === 'beside'">
-        {{ 'Beside' | text }}
-      </option>
-      <option value="below" [selected]="settings().detail === 'below'">
-        {{ 'Below' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Where the details go on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().detail"
+    (valueChange)="change({ detail: $event })"
   >
-  <label class="switch"
-    ><input
-      #detailFirst
-      type="checkbox"
-      [checked]="settings().detailFirst"
-      (change)="change({ detailFirst: detailFirst.checked })"
-    />
-    {{ 'Put the details above the figures on phones' | text }}</label
-  >
-</fieldset>
+    <option value="beside">{{ 'Beside' | text }}</option>
+    <option value="below">{{ 'Below' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().detailFirst"
+  (checkedChange)="change({ detailFirst: $event })"
+>
+  {{ 'Put the details above the figures on phones' | text }}
+</ds-switch>

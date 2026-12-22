@@ -1,75 +1,57 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { DashboardGridDesktop } from './dashboard-grid-desktop/dashboard-grid-desktop';
-import { readDashboardGridOptions } from './dashboard-grid-options';
-import { DashboardGridPhone } from './dashboard-grid-phone/dashboard-grid-phone';
 import { DashboardGridSettings } from './dashboard-grid-settings/dashboard-grid-settings';
 import { DashboardGridSkeleton } from './dashboard-grid-skeleton/dashboard-grid-skeleton';
+import { DashboardGrid } from './dashboard-grid/dashboard-grid';
 
-describe.each([
-  ['phone', DashboardGridPhone],
-  ['desktop', DashboardGridDesktop],
-])('dashboard-grid on a %s', (_, layout) => {
+describe(DashboardGrid, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual(['the detail', 'the main', 'the navigation', 'the toolbar']);
+    await expect.poll(readSlots).toBe('toolbar navigation main detail');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('dashboard-grid options', () => {
-  it('puts the details below the figures', async () => {
-    mountLayout(DashboardGridDesktop, { detail: 'below' });
+  it('puts the details above the figures on phones', async () => {
+    mountPage({ detailFirst: true });
 
-    expect(
-      (await screen.findByRole('region', { name: 'Details' })).textContent,
-    ).toBe('the detail');
-    expect(screen.queryByRole('complementary')).toBeNull();
-  });
+    const host = (
+      await screen.findByRole('complementary', { name: 'Details' })
+    ).closest('layout-workspace-dashboard-grid');
 
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readDashboardGridOptions({ detail: 'nonsense', detailFirst: 'nonsense' }),
-    ).toEqual({ detail: 'beside', detailFirst: false });
+    await expect.poll(() => host?.className).toBe('detail-first');
   });
 });
 
 describe(DashboardGridSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(DashboardGridSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          detail: 'nonsense',
+          detailFirst: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
     await userEvent.click(
-      await screen.findByLabelText(
-        'Put the details above the figures on phones',
-      ),
+      await screen.findByRole('switch', {
+        name: 'Put the details above the figures on phones',
+      }),
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
+      detail: 'beside',
       detailFirst: true,
     });
   });
@@ -77,57 +59,45 @@ describe(DashboardGridSettings, () => {
 
 describe(DashboardGridSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(DashboardGridSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(DashboardGridSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [DashboardGrid],
   template: `
     <ng-template #toolbar><p>the toolbar</p></ng-template>
     <ng-template #navigation><p>the navigation</p></ng-template>
     <ng-template #main><p>the main</p></ng-template>
     <ng-template #detail><p>the detail</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full() ? { toolbar, navigation, main, detail } : { main },
-        }
-      "
+    <layout-workspace-dashboard-grid
+      [options]="options()"
+      [slots]="full() ? { toolbar, navigation, main, detail } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

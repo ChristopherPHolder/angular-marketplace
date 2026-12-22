@@ -1,0 +1,75 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  --edge: calc(var(--space) * 4);
+  min-block-size: var(--frame-height, 100dvh);
+  background: color-mix(in srgb, var(--color-text) 5%, var(--color-background));
+}
+
+.toolbar {
+  padding: calc(var(--space) * 4) var(--edge) calc(var(--space) * 2);
+  background: var(--color-surface);
+}
+
+nav {
+  position: sticky;
+  inset-block-start: var(--frame-top, 0px);
+  z-index: 2;
+  padding: calc(var(--space) * 2) var(--edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(var(--space) * 5);
+  padding: calc(var(--space) * 5) var(--edge)
+    calc(
+      (var(--space) * 8) + var(--frame-safe-bottom, env(safe-area-inset-bottom))
+    );
+}
+
+.main,
+aside {
+  flex: 1 0 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+aside {
+  padding: calc(var(--space) * 5);
+  border-radius: calc(var(--radius) * 2);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+@media (width < 48rem) {
+  :host(.detail-first) aside {
+    order: -1;
+  }
+}
+
+@media (width >= 48rem) {
+  :host {
+    --edge: calc(var(--space) * 8);
+  }
+  :host([data-detail='beside']) .main {
+    flex: 1 1 0;
+  }
+  :host([data-detail='beside']) aside {
+    position: sticky;
+    inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 16));
+    flex: 0 0 clamp(220px, 28vw, 320px);
+    max-block-size: calc(var(--frame-height, 100dvh) - (var(--space) * 22));
+    overflow-y: auto;
+  }
+}
