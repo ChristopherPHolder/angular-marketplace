@@ -1,0 +1,11 @@
+:host,
+form {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}

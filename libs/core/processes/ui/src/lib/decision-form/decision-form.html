@@ -1,0 +1,50 @@
+@if (problem(); as problem) {
+  <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+}
+@if (asked(); as choice) {
+  <form (submit)="decide($event, choice)" (keydown.escape)="goBack()">
+    <ds-radio [label]="'Why?' | text" [(value)]="reason">
+      @for (one of choice.reasons; track one.value) {
+        <ds-radio-option [value]="one.value">{{
+          one.label | text
+        }}</ds-radio-option>
+      }
+    </ds-radio>
+    @if (reason()) {
+      <ds-form-field
+        [label]="'What they will read' | text"
+        [help]="'Say what they can do about it.' | text"
+      >
+        <textarea dsTextarea rows="4" required [(value)]="words"></textarea>
+      </ds-form-field>
+    }
+    <div class="buttons">
+      <button
+        dsButton
+        type="submit"
+        [variant]="choice.variant ?? 'primary'"
+        [disabled]="!reason() || !words().trim()"
+        [loading]="busy()"
+      >
+        {{ choice.label | text }}
+      </button>
+      <button dsButton type="button" variant="ghost" (click)="goBack()">
+        {{ 'Back' | text }}
+      </button>
+    </div>
+  </form>
+} @else {
+  <div class="buttons">
+    @for (choice of choices(); track choice.value) {
+      <button
+        dsButton
+        type="button"
+        [variant]="choice.variant ?? 'secondary'"
+        [disabled]="busy()"
+        (click)="choose(choice)"
+      >
+        {{ choice.label | text }}
+      </button>
+    }
+  </div>
+}
