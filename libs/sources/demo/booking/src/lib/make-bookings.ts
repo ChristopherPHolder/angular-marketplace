@@ -1,5 +1,5 @@
 import type { DemoStart } from '@marketplace/sources/demo/connection';
-import { type Chance, STREET_NAMES } from '@marketplace/sources/made-up/world';
+import { type Chance, streetNames } from '@marketplace/sources/made-up/world';
 import type { Booking } from '@marketplace/entities/booking/model';
 
 /** Without what is worked out each time: names that follow from the rest. */
@@ -42,7 +42,7 @@ export function makeBookings(
       people: chance.between(1, kind === 'stay' ? 6 : 2),
       total: total ? demo.money(total) : undefined,
       deposit: total ? demo.money(total * 0.2) : undefined,
-      place: `${chance.pick(STREET_NAMES)}, ${city.name}`,
+      place: `${chance.pick(streetNames(demo.world.language))}, ${city.name}`,
       note: chance.happens(0.3)
         ? chance.pick([
             'We arrive by train.',
