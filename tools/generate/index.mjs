@@ -1,0 +1,92 @@
+/**
+ * Writes the code of libraries that nobody wrote by hand.
+ *
+ *   npm run generate -- entities/ listing/details/   everything planned that starts like this
+ *   npm run generate                                 again for all that were generated before
+ *
+ * It only touches libraries that don't exist yet or are tagged `origin:generated`.
+ * The same plan always gives the same code.
+ */
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { format, resolveConfig } from 'prettier';
+import { map, planLibraries } from '../map/libraries.mjs';
+
+const root = fileURLToPath(new URL('../..', import.meta.url));
+const wanted = process.argv.slice(2);
+const plan = planLibraries();
+const options = await resolveConfig(join(root, 'libs/x.ts'), {
+  editorconfig: true,
+});
+
+/** Each kind has a module with `filesFor(library, { map, plan })`: paths in `src` → code. */
+const KINDS = [
+  [/^fields\//, './fields/index.mjs'],
+  [/^entities\//, './entities/index.mjs'],
+  [/^sources\//, './sources/index.mjs'],
+  [/^/, './areas/index.mjs'],
+];
+
+let written = 0;
+const skipped = [];
+for (const library of plan.values()) {
+  const folder = join(root, 'libs', library.path);
+  const state = stateOf(folder);
+  if (state === 'handwritten') continue;
+  const asked = wanted.some((start) => library.path.startsWith(start));
+  if (!(asked || (!wanted.length && state === 'generated'))) continue;
+
+  const [, module] = KINDS.find(([pattern]) => pattern.test(library.path));
+  const { filesFor } = await import(module);
+  const files = await filesFor(library, { map, plan });
+  if (!files) {
+    skipped.push(library.path);
+    continue;
+  }
+  rmSync(join(folder, 'src'), { recursive: true, force: true });
+  for (const [name, code] of Object.entries(files)) {
+    const file = join(folder, 'src', name);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, await tidy(file, code));
+  }
+  if (state === 'new') {
+    // `npm run libraries` fills in the rest and keeps the tag.
+    writeFileSync(
+      join(folder, 'project.json'),
+      JSON.stringify({ tags: ['origin:generated'] }),
+    );
+  }
+  written++;
+}
+
+if (skipped.length) console.log(`No generator yet for ${skipped.join(', ')}`);
+console.log(`${written} libraries generated`);
+await import('../libraries/sync.mjs');
+
+/** An empty `index.ts` from `npm run libraries` counts as new. */
+function stateOf(folder) {
+  const index = join(folder, 'src/index.ts');
+  if (!existsSync(index)) return 'new';
+  if (readFileSync(index, 'utf8').trim() === 'export {};') return 'new';
+  const project = readFileSync(join(folder, 'project.json'), 'utf8');
+  return project.includes('origin:generated') ? 'generated' : 'handwritten';
+}
+
+async function tidy(file, code) {
+  try {
+    return await format(code, {
+      ...options,
+      filepath: file,
+      ...(file.endsWith('.html') ? { parser: 'angular' } : {}),
+    });
+  } catch (error) {
+    throw new Error(`${file}: ${error.message}\n${code}`);
+  }
+}

@@ -136,11 +136,12 @@ export function planLibraries() {
     const at = (entity, library) => `entities/${entity}/${library}`;
     const imports = {
       model: uses.map((used) => at(used, 'model')),
-      contract: [at(name, 'model')],
+      contract: [at(name, 'model'), core('api', 'util')],
       'data-access': [
         at(name, 'model'),
         at(name, 'contract'),
-        core('api', 'data-access'),
+        core('api', 'util'),
+        core('configuration', 'util'),
       ],
       ui: [
         at(name, 'model'),
@@ -151,7 +152,7 @@ export function planLibraries() {
       testing: [
         at(name, 'model'),
         ...(entityHas(name, 'contract')
-          ? [at(name, 'contract'), at(name, 'data-access')]
+          ? [at(name, 'contract'), at(name, 'data-access'), core('api', 'util')]
           : []),
       ],
     };
@@ -177,7 +178,10 @@ export function planLibraries() {
       add(`sources/${name}/${thing}`, 'sources', 'source', [
         connection,
         `${provided}/contract`,
-        ...(provided.startsWith('entities/') ? [`${provided}/model`] : []),
+        ...(provided.startsWith('entities/')
+          ? [`${provided}/model`, core('api', 'util')]
+          : [`${provided}/util`]),
+        core('sources', 'util'),
       ]);
     }
   }
@@ -242,7 +246,7 @@ export function planLibraries() {
             ...entities('model'),
             core('localization', 'ui'),
             core('widgets', 'util'),
-            core('actions', 'data-access'),
+            core('actions', 'util'),
             ...area.core.map((name) => core(name, 'ui')),
           ],
           [
@@ -263,14 +267,15 @@ export function planLibraries() {
         ...entities('data-access'),
         ...entities('model'),
         ...domain.uses.map((used) => `${area.name}/${used}/data-access`),
-        core('api', 'data-access'),
+        core('api', 'util'),
+        core('configuration', 'util'),
         ...[...area.core, ...(domain.core ?? [])].map((name) =>
           core(name, 'data-access'),
         ),
         ...(sends('topic', 'from') || sends('topic', 'to')
-          ? [core('notifications', 'data-access')]
+          ? [core('notifications', 'util')]
           : []),
-        ...(sends('action', 'to') ? [core('actions', 'data-access')] : []),
+        ...(sends('action', 'to') ? [core('actions', 'util')] : []),
       ]);
       add(at('testing'), 'area', 'testing', [
         at('data-access'),
@@ -332,6 +337,8 @@ export function findProblems(libraries) {
       if (
         onlyUsedBy &&
         other.type !== 'contract' &&
+        // Sources sign people in, so they speak its language.
+        !(layer === 'sources' && other.type === 'util') &&
         ![...onlyUsedBy, `core/${mechanism}`].some((allowed) =>
           path.startsWith(`${allowed}/`),
         )

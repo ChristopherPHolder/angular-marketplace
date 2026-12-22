@@ -25,7 +25,9 @@ import { findImports } from './imports.mjs';
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const args = process.argv.slice(2);
 const checkOnly = args.includes('--check');
-const wanted = args.filter((arg) => !arg.startsWith('--'));
+// The generator runs this too, with arguments of its own.
+const isMain = process.argv[1]?.endsWith('sync.mjs');
+const wanted = isMain ? args.filter((arg) => !arg.startsWith('--')) : [];
 
 const plan = planLibraries();
 const packages = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
