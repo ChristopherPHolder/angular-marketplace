@@ -1,5 +1,14 @@
-import { ResourceRef, Service, inject, resource, signal } from '@angular/core';
-import { ApiClient } from '@marketplace/core/api/util';
+import {
+  ResourceRef,
+  Service,
+  Signal,
+  computed,
+  inject,
+  resource,
+  signal,
+} from '@angular/core';
+import { ApiClient, Page } from '@marketplace/core/api/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
 
 /** What a list of markets shows. */
 export interface MarketSummary {
@@ -32,10 +41,18 @@ export interface NewMarket {
   readonly like: string;
 }
 
+/** A page to try a change on. */
+export interface PreviewPage {
+  readonly label: string;
+  /** Within the market. */
+  readonly path: string;
+}
+
 /** Every market this app runs. */
 @Service()
 export class MarketsStore {
   private readonly api = inject(ApiClient);
+  private readonly market = inject(MarketStore);
   private readonly read = signal(0);
 
   /** Call it where `inject()` works. */
@@ -52,6 +69,33 @@ export class MarketsStore {
       id: 'studio:presets',
       loader: () => this.api.get<readonly PresetSummary[]>('presets'),
     });
+  }
+
+  /**
+   * The pages people see most. A listing is only among them once there is one:
+   * its page can't be shown without. Call it where `inject()` works.
+   */
+  previewPages(): Signal<readonly PreviewPage[]> {
+    const listing = this.example('listings');
+    return computed(() => [
+      { label: 'Home', path: '' },
+      { label: 'Search', path: 'search/results' },
+      ...(listing()
+        ? [{ label: 'Listing', path: `listing/details/${listing()}` }]
+        : []),
+    ]);
+  }
+
+  /** The id of any one of these, such as `listings`, to have something to show. */
+  example(things: string): Signal<string | undefined> {
+    const path = `markets/${this.market.configuration().market}/${things}`;
+    const page = resource({
+      id: `studio:example:${path}`,
+      loader: () => this.api.get<Page<{ id: string }>>(path, { pageSize: 1 }),
+    });
+    return computed(() =>
+      page.hasValue() ? page.value().items[0]?.id : undefined,
+    );
   }
 
   /** Opens it. Rejects with a conflict when the address is taken. */
