@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { SearchRequest, SearchSource } from '@marketplace/core/search/contract';
 import { listingMother } from '@marketplace/entities/listing/testing';
+import { sellerMother } from '@marketplace/entities/seller/testing';
 import { createTestServer } from '../testing/create-test-server';
 
 const SNEAKERS = '/api/markets/sneakers';
@@ -87,7 +88,7 @@ describe('searchRoutes', () => {
       visitor.get(`${SNEAKERS}/search`),
     ]);
 
-    expect(index.fed).toEqual([['demo:1', 'demo:2', 'demo:3', 'feed:7']]);
+    expect(index.fed).toEqual([['demo:1', 'demo:2', 'feed:7']]);
   });
 
   it('finds what a seller just changed', async () => {
@@ -111,16 +112,38 @@ describe('searchRoutes', () => {
     expect(index.fed).toHaveLength(2);
   });
 
-  it('leaves an index alone that belongs to the listings', async () => {
+  it('tells the index only what everybody may see', async () => {
     const index = new FedIndexFake();
     const server = await createTestServer({
-      items,
+      items: {
+        listing: [
+          listingMother.build({
+            id: 'demo:1',
+            status: 'live',
+            sellerId: 'demo:a',
+          }),
+          listingMother.build({
+            id: 'demo:2',
+            status: 'live',
+            sellerId: 'demo:b',
+          }),
+          listingMother.build({
+            id: 'demo:3',
+            status: 'draft',
+            sellerId: 'demo:a',
+          }),
+        ],
+        seller: [
+          sellerMother.build({ id: 'demo:a', status: 'active' }),
+          sellerMother.build({ id: 'demo:b', status: 'blocked' }),
+        ],
+      },
       services: { search: index },
     });
 
     await server.visitor().get(`${SNEAKERS}/search`);
 
-    expect(index.fed).toEqual([]);
+    expect(index.fed).toEqual([['demo:1']]);
   });
 
   async function setUp(found: readonly string[]) {

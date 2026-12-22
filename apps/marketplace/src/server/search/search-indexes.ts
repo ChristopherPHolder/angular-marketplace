@@ -1,5 +1,6 @@
 import { SearchSource } from '@marketplace/core/search/contract';
 import { Item } from '../data/entity-access';
+import { publicListings } from '../data/entity-routes';
 import { HttpError } from '../http/http-error';
 import { OpenMarket } from '../markets/open-market';
 
@@ -13,9 +14,9 @@ interface FedIndex extends SearchSource {
 }
 
 /**
- * The index of each market. One that belongs to the system with the listings
- * knows them already. Any other one gets them from us, from every source the
- * market has.
+ * The index of each market. It gets the listings from us: from every source the
+ * market has, and only what everybody may see. Otherwise it would count things
+ * nobody finds.
  */
 export class SearchIndexes {
   private readonly fed = new WeakMap<
@@ -26,7 +27,7 @@ export class SearchIndexes {
   async of(market: OpenMarket): Promise<SearchSource> {
     const index = market.data.service<SearchSource>('search');
     if (!index) throw new HttpError(503, 'Search is not available right now');
-    if (!canBeFed(index) || knowsItsListings(market)) return index;
+    if (!canBeFed(index)) return index;
 
     const fed = this.fed.get(market);
     if (!fed) {
@@ -54,13 +55,8 @@ export class SearchIndexes {
   }
 
   private async feed({ data }: OpenMarket, index: FedIndex): Promise<void> {
-    index.feed(await data.all('listing'));
+    index.feed(await publicListings(data));
   }
 }
 
 const canBeFed = (index: SearchSource): index is FedIndex => 'feed' in index;
-
-function knowsItsListings({ data }: OpenMarket): boolean {
-  const [index] = data.sourcesFor('search');
-  return data.sourcesFor('listing').every((source) => source === index);
-}

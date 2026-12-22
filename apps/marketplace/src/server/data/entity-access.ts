@@ -1,7 +1,7 @@
 import { HttpError } from '../http/http-error';
 import { Body } from '../http/schemas';
 import { Visitor, can, requireSignedIn } from '../session/visitor';
-import { EntityRules } from './entity-rules';
+import { ENTITY_RULES, EntityRules } from './entity-rules';
 
 export interface Item extends Body {
   readonly id: string;
@@ -9,7 +9,7 @@ export interface Item extends Body {
 
 /** Finds what something is about. */
 export type Lookup = (
-  kind: 'order' | 'listing',
+  kind: 'order' | 'listing' | 'seller',
   id: string,
 ) => Promise<Item | undefined>;
 
@@ -45,15 +45,28 @@ export class EntityAccess {
   }
 
   async canSee(item: Item): Promise<boolean> {
-    const { read, publicStatuses } = this.rules;
+    const { read, publicStatuses, unlistedStatuses = [] } = this.rules;
     if (this.isStaff) return true;
     if (read === 'anyone') {
       const isPublic =
-        !publicStatuses || publicStatuses.includes(String(item['status']));
-      return isPublic || (await this.sidesOf(item)).canRead;
+        !publicStatuses ||
+        [...publicStatuses, ...unlistedStatuses].includes(
+          String(item['status']),
+        );
+      return (
+        (isPublic && !(await this.isHiddenWithSeller(item))) ||
+        (await this.sidesOf(item)).canRead
+      );
     }
     if (read === 'theirs') return (await this.sidesOf(item)).canRead;
     return this.hasOneOf(read);
+  }
+
+  /** Whether it belongs in a list that somebody only looks through. */
+  async canFind(item: Item): Promise<boolean> {
+    const { unlistedStatuses = [] } = this.rules;
+    const isUnlisted = unlistedStatuses.includes(String(item['status']));
+    return (!isUnlisted || this.isStaff) && this.canSee(item);
   }
 
   async checkChange(item: Item, changes: Body): Promise<void> {
@@ -137,7 +150,17 @@ export class EntityAccess {
     return { isMaker, isSeller, canRead: isMaker || isSeller || isBuyer };
   }
 
-  private async find(kind: 'order' | 'listing', id: unknown) {
+  private async isHiddenWithSeller(item: Item): Promise<boolean> {
+    const { hiddenWithSeller, seller = '' } = this.rules;
+    if (!hiddenWithSeller) return false;
+    const found = await this.find('seller', item[seller]);
+    // Nobody disappears because the system with the sellers doesn't answer.
+    if (!found) return false;
+    const { publicStatuses = [] } = ENTITY_RULES['seller'];
+    return !publicStatuses.includes(String(found['status']));
+  }
+
+  private async find(kind: 'order' | 'listing' | 'seller', id: unknown) {
     return typeof id === 'string' ? this.lookup(kind, id) : undefined;
   }
 

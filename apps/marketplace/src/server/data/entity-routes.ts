@@ -86,7 +86,7 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
       } = fromQueryParams(request.query);
       const category = await data.catalogNameOf(wanted.filters?.['categoryId']);
       const all = await data.all(kind, wanted, { ...facts, category });
-      const visible = await filterAsync(all, (item) => access.canSee(item));
+      const visible = await filterAsync(all, (item) => access.canFind(item));
       const start = (page - 1) * pageSize;
       return {
         items: await show(visible.slice(start, start + pageSize)),
@@ -174,33 +174,42 @@ function open({ params, visitor, market }: Asked) {
   const kind = KIND_BY_PLURAL.get(params.entities);
   if (!kind) throw new HttpError(404, "This doesn't exist");
   const { data, configuration } = market;
-  const accessTo = (what: string) =>
-    new EntityAccess(ENTITY_RULES[what], visitor, lookUp(data));
-  const access = accessTo(kind);
+  const access = new EntityAccess(ENTITY_RULES[kind], visitor, lookUp(data));
   const facts = { language: configuration.language };
   const show = async (items: readonly Item[]) => {
     const shown = await showAll(access, items);
     if (kind !== 'category') return shown;
     const [categories, listings] = await Promise.all([
       data.all('category'),
-      data.all('listing'),
+      visibleListings(data, visitor),
     ]);
-    const forSale = accessTo('listing');
-    return countListings(
-      shown,
-      categories,
-      await filterAsync(listings, (listing) => forSale.canSee(listing)),
-    );
+    return countListings(shown, categories, listings);
   };
   return { kind, access, visitor, market, data, facts, show };
+}
+
+/** What there is for somebody who isn't signed in. */
+export function publicListings(data: MarketData): Promise<readonly Item[]> {
+  return visibleListings(data, {});
+}
+
+async function visibleListings(data: MarketData, visitor: Visitor) {
+  const access = new EntityAccess(
+    ENTITY_RULES['listing'],
+    visitor,
+    lookUp(data),
+  );
+  return filterAsync(await data.all('listing'), (item) => access.canSee(item));
 }
 
 /** Remembers during one request: a list often asks for the same listing. */
 function lookUp(data: MarketData): Lookup {
   const known = new Map<string, Promise<Item | undefined>>();
   return (kind, id) => {
-    const found = known.get(id) ?? data.find(kind, [id]).then(([one]) => one);
-    known.set(id, found);
+    // An order and a listing can both be `demo:1`.
+    const key = `${kind} ${id}`;
+    const found = known.get(key) ?? data.find(kind, [id]).then(([one]) => one);
+    known.set(key, found);
     return found;
   };
 }

@@ -16,6 +16,8 @@ export interface EntityRules {
   /** Sees and changes everything of this kind. */
   readonly staff: readonly string[];
   readonly publicStatuses?: readonly string[];
+  /** In no list, but whoever comes from somewhere else still finds it. */
+  readonly unlistedStatuses?: readonly string[];
   /** Fields with the id of a person it belongs to. The first one made it. */
   readonly people?: readonly string[];
   /** The field with the seller it belongs to. */
@@ -24,6 +26,8 @@ export interface EntityRules {
   readonly throughOrder?: boolean;
   /** The seller of the listing it is about is the seller here too. */
   readonly throughListing?: boolean;
+  /** Off the market while its seller is, such as one who was blocked. */
+  readonly hiddenWithSeller?: boolean;
   /** Fields nobody sees or sets who isn't staff or the owner. */
   readonly privateFields?: readonly string[];
   /** Fields only staff can set. */
@@ -91,6 +95,8 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     create: ['studio.catalog.manage'],
     staff: ['studio.catalog.manage'],
     publicStatuses: ['visible'],
+    // What is sold in it still says where it belongs.
+    unlistedStatuses: ['hidden'],
   },
   seller: {
     plural: 'sellers',
@@ -109,6 +115,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     staff: ['operations.moderation.manage'],
     publicStatuses: ['live', 'reserved', 'sold'],
     seller: 'sellerId',
+    hiddenWithSeller: true,
   },
   collection: {
     plural: 'collections',

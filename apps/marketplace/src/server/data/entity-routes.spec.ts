@@ -9,6 +9,7 @@ import {
   TestServerOptions,
   createTestServer,
 } from '../testing/create-test-server';
+import { Client } from '../testing/client';
 import { Item } from './entity-access';
 
 const MARKET = '/api/markets/sneakers';
@@ -54,6 +55,28 @@ describe('entityRoutes', () => {
     expect(await statusFor('ben')).toBe(200);
     expect(await statusFor('cleo')).toBe(404);
     expect(await statusFor('ada')).toBe(404);
+  });
+
+  it('takes the listings of a blocked seller off the market', async () => {
+    const seller = [{ id: 'demo:kicks', status: 'blocked' }];
+    const server = await setup({ listing, seller });
+    const listingsFor = async (client: Client) =>
+      (await client.get(`${MARKET}/listings`)).json().total;
+
+    expect(await listingsFor(server.visitor())).toBe(0);
+    // They still see what they have.
+    expect(await listingsFor(await server.signedIn('ben'))).toBe(2);
+  });
+
+  it('keeps a hidden category out of lists, but not from its listings', async () => {
+    const hidden = { id: 'demo:1', status: 'hidden', marketId: 'demo:1' };
+    const client = (await setup({ category: [hidden], listing })).visitor();
+
+    const list = await client.get(`${MARKET}/categories`);
+    const byId = await client.get(`${MARKET}/categories?ids=demo:1`);
+
+    expect(list.json().total).toBe(0);
+    expect(byId.json().items).toMatchObject([{ id: 'demo:1' }]);
   });
 
   it('answers in pages', async () => {
