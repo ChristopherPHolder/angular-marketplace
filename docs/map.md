@@ -70,10 +70,10 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        88 |        264 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
-| Server                                                      |                      |         |         |         |         5 |            |
-| **Total**                                                   |                      | **404** | **473** | **406** | **2,567** |  **5,640** |
+| Server                                                      |                      |         |         |         |         6 |            |
+| **Total**                                                   |                      | **404** | **473** | **406** | **2,568** |  **5,640** |
 
-These libraries import each other 28,653 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 28,658 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
@@ -84,7 +84,7 @@ These libraries import each other 28,653 times, before counting the design syste
 | `testing`     |       332 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
 | `util`        |       113 | Types and plain functions                                                        |
-| `server`      |       113 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `server`      |       114 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        53 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain

@@ -2928,6 +2928,7 @@
       "@marketplace/server/plugins": ["./libs/server/plugins/src/index.ts"],
       "@marketplace/server/session": ["./libs/server/session/src/index.ts"],
       "@marketplace/server/testing": ["./libs/server/testing/src/index.ts"],
+      "@marketplace/server/texts": ["./libs/server/texts/src/index.ts"],
       "@marketplace/services/finance/data-access": [
         "./libs/services/finance/data-access/src/index.ts"
       ],
