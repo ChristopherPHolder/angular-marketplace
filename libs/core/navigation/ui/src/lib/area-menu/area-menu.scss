@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+.current {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  min-block-size: 40px;
+  padding-inline: calc(var(--space) * 3);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: var(--color-primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
