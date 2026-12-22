@@ -21,6 +21,7 @@
     [value]="flow().answers()"
     [submitLabel]="hasSteps() ? 'Continue' : submitLabel()"
     [busy]="flow().isBusy()"
+    (valueChange)="flow().keep($event)"
     (submitted)="submit($event)"
   />
   @if (flow().step() > 0) {

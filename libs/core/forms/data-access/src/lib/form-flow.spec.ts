@@ -26,10 +26,44 @@ describe(injectFormFlow, () => {
     expect(TestBed.inject(FormDrafts).find('claim')).toBeUndefined();
   });
 
+  it('never keeps a password', async () => {
+    const page = TestBed.createComponent(Claim);
+    page.componentInstance.flow.next({ subject: 'Lamp', password: 'secret' });
+    TestBed.tick();
+
+    page.destroy();
+
+    expect(TestBed.inject(FormDrafts).find('claim')?.values).toEqual({
+      subject: 'Lamp',
+    });
+  });
+
+  it('takes over what somebody picks elsewhere on the page', () => {
+    const { flow } = TestBed.createComponent(Claim).componentInstance;
+    flow.next({ subject: 'Lamp' });
+
+    TestBed.inject(FormDrafts).offer('claim', { city: 'Port Alder' });
+
+    expect(flow.answers()).toEqual({ subject: 'Lamp', city: 'Port Alder' });
+  });
+
+  it('finds what was picked before it opened', async () => {
+    TestBed.inject(FormDrafts).offer('claim', { city: 'Port Alder' });
+
+    const { flow } = TestBed.createComponent(Claim).componentInstance;
+
+    await expect.poll(() => flow.answers()).toEqual({ city: 'Port Alder' });
+  });
+
   @Component({ template: '' })
   class Claim {
     readonly flow = injectFormFlow('claim', [
-      { name: 'What', schema: { fields: [] } },
+      {
+        name: 'What',
+        schema: {
+          fields: [{ name: 'password', label: 'Password', type: 'password' }],
+        },
+      },
     ]);
   }
 });

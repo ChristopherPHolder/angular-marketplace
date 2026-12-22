@@ -52,6 +52,7 @@ export function provideFormDrafts(
 @Service()
 export class FormDrafts {
   private readonly storage = inject(DRAFT_STORAGE);
+  private readonly open = new Map<string, Set<(values: FormValues) => void>>();
 
   /** @param form what is being written, such as `listing:demo:12` */
   keep(form: string, values: FormValues): void {
@@ -66,6 +67,25 @@ export class FormDrafts {
     if (Date.now() - draft.savedAt < KEPT_FOR) return draft;
     this.discard(form);
     return undefined;
+  }
+
+  /**
+   * Fills in part of a form from somewhere else on the page, such as a saved
+   * address. A form that opens later finds it as well.
+   */
+  offer(form: string, values: FormValues): void {
+    this.keep(form, { ...this.find(form)?.values, ...values });
+    this.open.get(form)?.forEach((take) => take(values));
+  }
+
+  /** What others fill in while a form is open. Call it where `inject()` works. */
+  onOffer(form: string, take: (values: FormValues) => void): void {
+    const takers = this.open.get(form) ?? new Set();
+    this.open.set(form, takers.add(take));
+    inject(DestroyRef).onDestroy(() => {
+      takers.delete(take);
+      if (!takers.size) this.open.delete(form);
+    });
   }
 
   /** Once it is sent, or when somebody starts over. */
