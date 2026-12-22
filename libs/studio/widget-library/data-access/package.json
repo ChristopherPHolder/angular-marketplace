@@ -4,6 +4,7 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/studio/markets/data-access": "0.0.1",
     "@marketplace/toolkit/collections": "0.0.1"
   },

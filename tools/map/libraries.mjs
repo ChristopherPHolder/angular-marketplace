@@ -665,7 +665,7 @@ export function planLibraries() {
             ...needs('ui', 'util'),
             ...shows('ui', 'data-access'),
           ],
-          [...designs, ...map.designs.extras],
+          designs,
         );
       }
       if (hasUi) {

@@ -12,6 +12,7 @@
     "@marketplace/core/session/testing": "0.0.1",
     "@marketplace/core/tracking/testing": "0.0.1",
     "@marketplace/core/widgets/testing": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/studio/markets/data-access": "0.0.1"
   },
   "sideEffects": false,

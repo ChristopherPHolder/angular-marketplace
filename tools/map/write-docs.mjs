@@ -517,8 +517,7 @@ const designed = map.areas.flatMap((area) =>
   ),
 );
 const inFamilies = [...families.widgets.values()];
-const widgetDesigns =
-  componentsIn(ofType('widget')) - widgets * map.designs.extras.length;
+const widgetDesigns = componentsIn(ofType('widget'));
 const withChoice = sum(
   map.areas.flatMap((area) =>
     area.domains.flatMap((domain) =>
@@ -549,7 +548,6 @@ await writeSection(
 | --- | --: | --- |
 | Pages | ${number(componentsIn(ofType('feature')))} | ${pages} pages, ${(componentsIn(ofType('feature')) / pages).toFixed(1)} parts each on average, depending on whether it is a list, a form or a detail page |
 | Widget designs | ${number(widgetDesigns)} | ${withChoice} of the ${widgets} widgets have several designs to choose from, the others have one |
-| Widget loading states and settings | ${number(widgets * map.designs.extras.length)} | One of each per widget |
 | Shared parts of domains | ${number(areaUi)} | 3 per domain |
 | Fields | ${uiIn('fields')} | ${map.fields.types.length} types, shown in ${map.fields.surfaces.length} places |
 | Layouts | ${uiIn('layouts')} | ${under('layouts')} frames, page templates and arrangements, each with a loading state |

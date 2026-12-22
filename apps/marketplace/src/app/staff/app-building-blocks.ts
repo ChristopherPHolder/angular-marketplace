@@ -1,5 +1,6 @@
-import { Service, Type } from '@angular/core';
+import { Service } from '@angular/core';
 import { LayoutKind, OptionsDeclaration } from '@marketplace/core/layout/util';
+import { WidgetSettings } from '@marketplace/core/widgets/util';
 import {
   Blocks,
   BuildingBlocks,
@@ -26,7 +27,7 @@ export class AppBuildingBlocks extends BuildingBlocks {
     return layoutOptions[`${kind}/${name}`]?.();
   }
 
-  async widgetSettings(name: string): Promise<Type<unknown> | undefined> {
+  async widgetSettings(name: string): Promise<WidgetSettings | undefined> {
     const { widgetSettings } = await import(
       '../registry/studio/widget-settings'
     );

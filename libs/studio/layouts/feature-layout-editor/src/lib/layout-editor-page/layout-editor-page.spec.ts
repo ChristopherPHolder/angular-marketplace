@@ -19,7 +19,8 @@ describe(LayoutEditorPage, () => {
       await screen.findByRole('combobox', { name: 'Design' }),
       'Full bleed',
     );
-    await click('Square, not chosen');
+    await userEvent.click(await screen.findByRole('radio', { name: '1' }));
+    await click('Use these settings');
     await click('Done');
     await click('Save the draft');
 

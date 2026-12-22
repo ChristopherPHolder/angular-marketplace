@@ -1,10 +1,11 @@
-import { Service, Type } from '@angular/core';
+import { Service } from '@angular/core';
 import {
   LayoutKind,
   OptionsDeclaration,
   defineOptions,
   wholeNumber,
 } from '@marketplace/core/layout/util';
+import { WidgetSettings } from '@marketplace/core/widgets/util';
 import {
   Blocks,
   BuildingBlocks,
@@ -115,14 +116,14 @@ export class BuildingBlocksFake extends BuildingBlocks {
     { value: 'es', label: 'Español' },
   ];
   private blocks = BLOCKS;
-  private readonly settings = new Map<string, Type<unknown>>();
+  private readonly settings = new Map<string, WidgetSettings>();
 
   setBlocks(changes: Partial<Blocks>): void {
     this.blocks = { ...this.blocks, ...changes };
   }
 
-  setWidgetSettings(widget: string, form: Type<unknown>): void {
-    this.settings.set(widget, form);
+  setWidgetSettings(widget: string, settings: WidgetSettings): void {
+    this.settings.set(widget, settings);
   }
 
   all(): Promise<Blocks> {
@@ -138,7 +139,7 @@ export class BuildingBlocksFake extends BuildingBlocks {
     );
   }
 
-  widgetSettings(name: string): Promise<Type<unknown> | undefined> {
+  widgetSettings(name: string): Promise<WidgetSettings | undefined> {
     return Promise.resolve(this.settings.get(name));
   }
 }

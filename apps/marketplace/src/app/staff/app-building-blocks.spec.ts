@@ -11,10 +11,10 @@ describe(AppBuildingBlocks, () => {
     expect(options?.fields).toHaveProperty('columns');
   });
 
-  it('finds the form a widget brings', async () => {
-    const form = await blocks().widgetSettings('listing/details/gallery');
+  it('finds what can be chosen about a widget', async () => {
+    const settings = await blocks().widgetSettings('listing/details/gallery');
 
-    expect(form?.name).toContain('GallerySettings');
+    expect(settings?.toAnswers({})).toMatchObject({ ratio: '4 / 3' });
   });
 
   it('says nothing about what does not exist', async () => {

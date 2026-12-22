@@ -3537,7 +3537,7 @@
           "pages": ["widgets", "widget options"],
           "widgets": ["widget picker"],
           "uses": ["markets"],
-          "needs": ["configuration", "layout", "widgets"],
+          "needs": ["configuration", "forms", "layout", "widgets"],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -4432,7 +4432,7 @@
       "group": "page",
       "purpose": "Finds, loads and renders a widget by name",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["configuration", "errors", "tracking", "modules"]
+      "uses": ["configuration", "errors", "forms", "tracking", "modules"]
     },
     {
       "name": "actions",
@@ -5986,9 +5986,6 @@
       "provides": ["entities/metric"]
     }
   ],
-  "designs": {
-    "extras": ["skeleton", "settings"]
-  },
   "fields": {
     "surfaces": [
       "display",

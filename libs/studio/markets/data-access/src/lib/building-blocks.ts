@@ -1,5 +1,5 @@
-import { Type } from '@angular/core';
 import { LayoutKind, OptionsDeclaration } from '@marketplace/core/layout/util';
+import { WidgetSettings } from '@marketplace/core/widgets/util';
 
 /** One of a few, with the words people in the studio read. */
 export interface Choice {
@@ -94,9 +94,6 @@ export abstract class BuildingBlocks {
     name: string,
   ): Promise<OptionsDeclaration | undefined>;
 
-  /**
-   * The form a widget brings for its own options, with the input `options` and
-   * the output `optionsChange`.
-   */
-  abstract widgetSettings(name: string): Promise<Type<unknown> | undefined>;
+  /** What can be chosen about a widget, if there is anything. */
+  abstract widgetSettings(name: string): Promise<WidgetSettings | undefined>;
 }
