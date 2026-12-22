@@ -31,12 +31,6 @@ import { STEPS } from '../look-up-by-number-steps';
       }
     </ng-template>
   </core-page-layout>`,
-  styles: `
-    core-form-flow {
-      display: block;
-      max-inline-size: 42rem;
-    }
-  `,
 })
 export class LookUpByNumberPage {
   private readonly store = inject(NumberSearchStore);
