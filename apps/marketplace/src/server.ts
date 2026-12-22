@@ -37,16 +37,16 @@ const app = createServer({
 /** Start the server if this module is the main entry point, or it is run by PM2. */
 if (isMainModule(import.meta.url) || process.env['pm_id']) {
   const port = Number(process.env['PORT'] || 4000);
-  // Reachable from outside a container too, unless told otherwise.
-  await app.listen({ port, host: process.env['HOST'] ?? '0.0.0.0' });
-  console.log(`Server listening on http://localhost:${port}`);
-  await tellNx();
   for (const signal of ['SIGTERM', 'SIGINT'] as const) {
     process.once(signal, () => {
       // Lets requests finish, then nothing keeps the process alive.
       void app.close().then(() => process.exit(0));
     });
   }
+  // Reachable from outside a container too, unless told otherwise.
+  await app.listen({ port, host: process.env['HOST'] ?? '0.0.0.0' });
+  console.log(`Server listening on http://localhost:${port}`);
+  await tellNx();
 }
 
 /** Set when Nx waits for this server to be ready. */
