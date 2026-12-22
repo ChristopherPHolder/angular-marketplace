@@ -352,14 +352,7 @@ create a campaign | +campaign | Send it for review | Sent. We look at it within 
 boost a listing | ask | Boost it | It moves up within the hour. | Moves your listing to the top of matching searches.
   How: For how many days!~number 1-30; Spend per day!~number 1-500
   Where: Where!~choice Search/Similar listings/Both; Stop when it is sold~yes
-# advertising/audiences | campaign | | Who should see an ad.
-audiences | rows Name; People~number; Who they are; Updated~date | Groups you can show your ads to.
-  Weekend cooks | 18200 | Looked at kitchens twice this month | 2026-03-08
-  Came back | 960 | Bought from you before | 2026-03-09
-  Close by | 41000 | Within twenty kilometres | 2026-03-02
-audience | Who they are, and what they answered to.
 # advertising/creatives | campaign | | What an ad looks like.
-ad creatives | Pictures and words, with how they did.
 creative editor | settings | Save the ad | Saved as a draft. | One picture, one sentence, one button.
   Words: Headline!; Text~long; Button~choice Have a look/Buy now/Ask the seller
   Picture: Address of the picture!~link; What it shows!
@@ -367,7 +360,3 @@ creative editor | settings | Save the ad | Saved as a draft. | One picture, one 
 budgets | How much is left, and how long it lasts.
 # advertising/reports | campaign | | Whether ads were worth it.
 ad report | What you spent, and what came back.
-report builder | settings | Save the report | Saved. You find it under your reports. | Choose the numbers and the days.
-  Report: Name!; Numbers!~choices Views/Clicks/Sales/Cost; Split by~choice Day/Campaign/Place
-  Send: Send it every~choice Week/Month/Never; To~email
-# advertising/display | campaign | | Ads that are pictures.

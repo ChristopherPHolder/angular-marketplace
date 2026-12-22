@@ -859,21 +859,15 @@
           }
         },
         {
-          "name": "audiences",
-          "pages": ["audiences", "audience"],
-          "widgets": [],
-          "uses": [],
-          "entities": ["campaign"]
-        },
-        {
           "name": "creatives",
-          "pages": ["ad creatives", "creative editor"],
+          "pages": ["creative editor"],
           "widgets": ["ad preview"],
           "uses": [],
           "entities": ["campaign", "media-asset"]
         },
         {
           "name": "budgets",
+          "util": true,
           "pages": ["budgets"],
           "widgets": ["budget left"],
           "uses": [],
@@ -881,7 +875,7 @@
         },
         {
           "name": "reports",
-          "pages": ["ad report", "report builder"],
+          "pages": ["ad report"],
           "widgets": ["ad performance"],
           "uses": ["campaigns"],
           "entities": ["campaign"]
