@@ -1,0 +1,48 @@
+<product-frame [of]="listing" [heading]="options.title" like="table">
+  <ng-template>
+    @if (canSwitch()) {
+      <ds-segmented-control
+        size="small"
+        [label]="'Measures' | text"
+        [value]="units.system()"
+        (valueChange)="switchTo($event)"
+      >
+        <ds-segmented-option value="metric">{{
+          'Metric' | text
+        }}</ds-segmented-option>
+        <ds-segmented-option value="imperial">{{
+          'Imperial' | text
+        }}</ds-segmented-option>
+      </ds-segmented-control>
+    }
+    <dl [class]="design">
+      @for (fact of shown(); track fact.attribute.name) {
+        <div>
+          <dt>{{ fact.attribute.label | text }}</dt>
+          <dd>
+            @if (fact.measure; as measure) {
+              {{ measure.value | amount: measure.unit }}
+            } @else {
+              <core-field [attribute]="fact.attribute" [value]="fact.value" />
+            }
+          </dd>
+        </div>
+      }
+    </dl>
+    @if (facts().length > options.first) {
+      <button
+        dsButton
+        type="button"
+        variant="ghost"
+        [attr.aria-expanded]="showsAll()"
+        (click)="showsAll.set(!showsAll())"
+      >
+        @if (showsAll()) {
+          {{ 'Show less' | text }}
+        } @else {
+          {{ 'Show all {count}' | text: { count: facts().length } }}
+        }
+      </button>
+    }
+  </ng-template>
+</product-frame>
