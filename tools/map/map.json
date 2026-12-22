@@ -3038,7 +3038,7 @@
           },
           "uses": ["markets", "widget-library"],
           "needs": ["configuration", "layout", "widgets"],
-          "shows": ["markets"],
+          "shows": ["markets", "widget-library"],
           "entities": ["market"]
         },
         {
