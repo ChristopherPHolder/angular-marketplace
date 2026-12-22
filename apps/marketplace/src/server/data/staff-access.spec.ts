@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { articleMother } from '@marketplace/entities/article/testing';
 import { claimMother } from '@marketplace/entities/claim/testing';
 import { paymentMother } from '@marketplace/entities/payment/testing';
 import { userMother } from '@marketplace/entities/user/testing';
@@ -19,6 +20,13 @@ const user = userMother.build({
   status: 'active',
   role: 'member',
   email: 'somebody@mail.invalid',
+});
+
+const article = articleMother.build({
+  id: 'demo:1',
+  status: 'published',
+  title: 'The pier is open',
+  changes: { title: 'The pier is closed', summary: '', body: [] },
 });
 
 describe('what staff may see and change', () => {
@@ -75,9 +83,24 @@ describe('what staff may see and change', () => {
     expect((await get('gita', url)).json()).not.toHaveProperty('email');
   });
 
+  it('tells nobody what an editor hasn’t published yet', async () => {
+    const url = `${MARKET}/articles/demo:1`;
+
+    const seen = (await (await server()).visitor().get(url)).json();
+
+    expect(seen).toMatchObject({ title: 'The pier is open' });
+    expect(seen).not.toHaveProperty('changes');
+    expect(seen).not.toHaveProperty('stage');
+    expect((await get('ada', `${MARKET}/message-templates`)).statusCode).toBe(
+      403,
+    );
+  });
+
   const server = () =>
     createTestServer({
       items: {
+        article: [article],
+        'message-template': [],
         claim: [claim],
         payment: [payment],
         user: [user, hugo],

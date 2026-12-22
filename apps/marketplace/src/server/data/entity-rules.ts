@@ -58,6 +58,11 @@ export interface EntityRules {
 }
 
 const CONTENT = ['content.articles.manage'];
+const FORMS = [
+  'content.forms.manage',
+  'content.surveys.manage',
+  'content.content-types.manage',
+];
 
 export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
   user: {
@@ -157,6 +162,81 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     create: CONTENT,
     staff: CONTENT,
     publicStatuses: ['published'],
+  },
+  article: {
+    plural: 'articles',
+    read: 'anyone',
+    create: [
+      ...CONTENT,
+      'content.page-builder.manage',
+      'content.social-posts.manage',
+    ],
+    staff: [
+      ...CONTENT,
+      'content.page-builder.manage',
+      'content.social-posts.manage',
+    ],
+    look: [
+      'content.articles.view',
+      'content.home.view',
+      'content.calendar.view',
+      'content.search-engines.view',
+    ],
+    partly: {
+      // Whoever approves puts it online as well, and that moves the text.
+      'content.approvals.manage': [
+        'stage',
+        'reviewerId',
+        'status',
+        'publishAt',
+        'title',
+        'summary',
+        'picture',
+        'body',
+        'changes',
+      ],
+      'content.calendar.manage': ['status', 'publishAt'],
+      'content.translation-desk.manage': ['translations'],
+      'content.search-engines.manage': [
+        'slug',
+        'searchTitle',
+        'searchDescription',
+        'keyword',
+        'unlisted',
+      ],
+    },
+    publicStatuses: ['published'],
+    privateFields: [
+      'changes',
+      'posts',
+      'keyword',
+      'stage',
+      'reviewerId',
+      'reviewerName',
+    ],
+  },
+  'message-template': {
+    plural: 'message-templates',
+    read: ['content.emails.view'],
+    create: ['content.emails.manage'],
+    staff: ['content.emails.manage'],
+  },
+  form: {
+    plural: 'forms',
+    read: 'anyone',
+    create: FORMS,
+    staff: FORMS,
+    look: ['content.forms.view', 'content.surveys.view'],
+    publicStatuses: ['open'],
+    // Somebody follows a link from an old email. The page says that it closed.
+    unlistedStatuses: ['closed'],
+    privateFields: ['opened', 'ownerId', 'ownerName'],
+  },
+  'form-answer': {
+    plural: 'form-answers',
+    read: ['content.forms.view', 'content.surveys.view'],
+    create: FORMS,
+    staff: FORMS,
   },
   review: {
     plural: 'reviews',
