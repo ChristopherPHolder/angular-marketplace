@@ -1,0 +1,8 @@
+ds-search-field {
+  max-inline-size: 24rem;
+  margin-block-end: calc(var(--space) * 3);
+}
+
+button[dsButton] {
+  margin-block-start: calc(var(--space) * 3);
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@marketplace/product/basics/testing",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/catalog/testing": "0.0.1",
+    "@marketplace/core/configuration/testing": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/layout/util": "0.0.1",
+    "@marketplace/core/storage/testing": "0.0.1",
+    "@marketplace/core/tracking/testing": "0.0.1",
+    "@marketplace/core/widgets/testing": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1",
+    "@marketplace/entities/listing/testing": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

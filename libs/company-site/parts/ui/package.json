@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/company-site/parts/ui",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/localization/util": "0.0.1",
+    "@marketplace/core/modules/util": "0.0.1",
+    "@marketplace/toolkit/ids": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

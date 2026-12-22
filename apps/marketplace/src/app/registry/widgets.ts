@@ -169,6 +169,28 @@ export const widgets: readonly WidgetDefinition[] = [
     () => import('./widgets/blocks').then((m) => m.loads),
   ),
   ...widgetsOf(
+    'product',
+    {
+      facts: [
+        'fact-table',
+        'share-of-a-day',
+        'amount-breakdown',
+        'headline-number',
+      ],
+      labels: ['feature-tags', 'ingredient-list', 'suited-for'],
+      records: ['dated-log', 'entry-table', 'family-tree', 'programme'],
+      scales: [
+        'class-label',
+        'wear-meter',
+        'level',
+        'suitable-range',
+        'profile',
+      ],
+      checklists: ['what-is-included', 'requirements'],
+    },
+    () => import('./widgets/product').then((m) => m.loads),
+  ),
+  ...widgetsOf(
     'studio',
     {
       markets: ['market-switcher'],

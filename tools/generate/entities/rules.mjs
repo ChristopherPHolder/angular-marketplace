@@ -596,7 +596,7 @@ export function lowestNextBid(current: Money): Money {
     imports: `import { Money, sumMoney } from '@marketplace/toolkit/money';`,
     exports: ['canCancelOrder', 'canReturnOrder', 'orderItemCount', 'orderSubtotal'],
     code: `
-const RETURN_DAYS = 14;
+const RETURN_DAYS = 30;
 
 export function orderItemCount({ lines }: Pick<Order, 'lines'>): number {
   return lines.reduce((count, { quantity }) => count + quantity, 0);
@@ -613,7 +613,7 @@ export function canCancelOrder(order: Order): boolean {
   return canOrderBecome(order, 'cancelled') && order.status !== 'cancelled';
 }
 
-/** Two weeks from when it was due, for what can be sent back. */
+/** Thirty days from when it was due, for what can be sent back. */
 export function canReturnOrder(order: Order, now = new Date()): boolean {
   const since = Date.parse(order.expectedAt ?? order.placedAt);
   return (
@@ -635,11 +635,11 @@ export function canReturnOrder(order: Order, now = new Date()): boolean {
     expect(canCancelOrder(create({ status: 'shipped' }))).toBe(false);
   });
 
-  it('can be returned for two weeks', () => {
+  it('can be returned for thirty days', () => {
     const order = create({ status: 'delivered', placedAt: '2026-03-01T12:00:00Z' });
 
-    expect(canReturnOrder(order, new Date('2026-03-10T12:00:00Z'))).toBe(true);
-    expect(canReturnOrder(order, new Date('2026-03-20T12:00:00Z'))).toBe(false);
+    expect(canReturnOrder(order, new Date('2026-03-30T12:00:00Z'))).toBe(true);
+    expect(canReturnOrder(order, new Date('2026-04-02T12:00:00Z'))).toBe(false);
     expect(canReturnOrder({ ...order, deliveryMode: 'digital' }, new Date('2026-03-10T12:00:00Z'))).toBe(false);
   });`,
   },

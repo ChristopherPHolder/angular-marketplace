@@ -1,0 +1,41 @@
+<product-frame [of]="listing" [heading]="options.title" like="bar" size="8rem">
+  <ng-template>
+    @if (design === 'badges') {
+      <dl class="badges">
+        @for (mark of marks(); track mark.name) {
+          <div [style.--color]="mark.color">
+            <dt>{{ mark.label | text }}</dt>
+            <dd>
+              <strong>{{ mark.letter | text }}</strong>
+              @if (mark.means) {
+                <span>{{ mark.means | text }}</span>
+              }
+            </dd>
+          </div>
+        }
+      </dl>
+    } @else {
+      <ol class="ladder" [style.--steps]="steps().length">
+        @for (step of steps(); track step.at) {
+          <li
+            [style.--step]="step.at"
+            [style.--color]="step.color"
+            [attr.aria-current]="step.marks.length > 0 || null"
+          >
+            <strong>{{ step.letter | text }}</strong>
+            @if (step.marks.length) {
+              <p>
+                @for (mark of step.marks; track mark.name) {
+                  <span>{{ mark.label | text }}</span>
+                }
+                @if (step.means) {
+                  <small>{{ step.means | text }}</small>
+                }
+              </p>
+            }
+          </li>
+        }
+      </ol>
+    }
+  </ng-template>
+</product-frame>

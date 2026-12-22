@@ -1,0 +1,19 @@
+p {
+  max-inline-size: 70ch;
+  margin: 0 0 calc(var(--space) * 3);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.traces {
+  color: var(--color-text-muted);
+}
+
+h3 {
+  margin: calc(var(--space) * 5) 0 calc(var(--space) * 2);
+  font: 600 1rem var(--font-heading);
+}
+
+ds-alert {
+  margin-block-start: calc(var(--space) * 4);
+}

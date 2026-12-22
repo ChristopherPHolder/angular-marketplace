@@ -100,8 +100,8 @@ function findUnused() {
   const inCode = new Set(findImports(join(root, 'apps')).published);
   const inTests = new Set();
   for (const [path, { published, inSpecs }] of imported) {
-    const isForTests = plan.get(path).type === 'testing';
-    for (const name of published) (isForTests ? inTests : inCode).add(name);
+    for (const name of published)
+      (isForTests(path) ? inTests : inCode).add(name);
     for (const name of inSpecs) {
       // Its own tests use it through a relative path, or not at all.
       if (name !== importPathOf(path)) inTests.add(name);
@@ -110,15 +110,18 @@ function findUnused() {
   return [...imported.keys()]
     .filter((path) => {
       const name = importPathOf(path);
-      return plan.get(path).type === 'testing'
-        ? !inTests.has(name)
-        : !inCode.has(name);
+      return isForTests(path) ? !inTests.has(name) : !inCode.has(name);
     })
     .map((path) =>
       inTests.has(importPathOf(path))
         ? `${path} is only used by tests`
         : `${path} is used by nobody`,
     );
+}
+
+/** `toolkit/testing` as well, which only has functions. */
+function isForTests(path) {
+  return path.endsWith('/testing');
 }
 
 /** Generated libraries say so in their tags. Taking the tag away makes the code yours. */

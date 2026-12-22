@@ -1,0 +1,49 @@
+<company-site-part [heading]="heading">
+  <div class="choice">
+    <div
+      class="names"
+      dsTabKeys
+      vertical
+      [attr.aria-label]="options.heading | companyText"
+    >
+      @for (one of options.audiences; track $index) {
+        <button
+          type="button"
+          role="tab"
+          [id]="'audience-' + $index"
+          aria-controls="audience-answer"
+          [attr.aria-selected]="$index === chosen()"
+          [tabindex]="$index === chosen() ? 0 : -1"
+          (click)="chosen.set($index)"
+          (focus)="chosen.set($index)"
+        >
+          {{ one.name | companyText }}
+          <ds-icon name="arrow-right" />
+        </button>
+      }
+    </div>
+    @if (audience(); as one) {
+      <div
+        class="answer"
+        role="tabpanel"
+        id="audience-answer"
+        [attr.aria-labelledby]="'audience-' + chosen()"
+      >
+        <h3>{{ one.heading | companyText }}</h3>
+        <p>{{ one.text | companyText }}</p>
+        <ul>
+          @for (point of one.points; track $index) {
+            <li><ds-icon name="check" />{{ point | companyText }}</li>
+          }
+        </ul>
+        @for (link of [one] | reachable; track link) {
+          @if (link.path) {
+            <a dsButton [coreMarketLink]="link.path">{{
+              link.pathLabel ?? link.name | companyText
+            }}</a>
+          }
+        }
+      </div>
+    }
+  </div>
+</company-site-part>

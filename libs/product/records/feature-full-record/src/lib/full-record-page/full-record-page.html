@@ -1,0 +1,89 @@
+<core-page-layout
+  page="product/records/full-record"
+  [context]="{ listingId: listing.id() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <article #record>
+      <header>
+        <h1>{{ 'Full record' | text }}</h1>
+        @if (title(); as title) {
+          <a dsLink [coreMarketLink]="'listing/details/' + listing.id()">{{
+            title
+          }}</a>
+        }
+      </header>
+      <product-frame
+        [of]="listing"
+        like="table"
+        nothing="Nothing is on record for this listing"
+      >
+        <ng-template>
+          <div class="tools">
+            <ds-search-field
+              [label]="'Search the record' | text"
+              [clearLabel]="'Clear' | text"
+              [placeholder]="'Search the record' | text"
+              [value]="asked.values().words"
+              (valueChange)="asked.change({ words: $event })"
+            />
+            @if (years().length > 1) {
+              <select
+                dsSelect
+                [attr.aria-label]="'Year' | text"
+                [placeholder]="'All years' | text"
+                [options]="years()"
+                [value]="asked.values().year"
+                (valueChange)="asked.change({ year: $event })"
+              ></select>
+            }
+            <button
+              dsButton
+              type="button"
+              variant="secondary"
+              (click)="print()"
+            >
+              {{ 'Print' | text }}
+            </button>
+          </div>
+          @for (table of found(); track table.name) {
+            <section>
+              <div class="heading">
+                <h2>
+                  {{ table.label | text }}
+                  <small>{{ table.lines.length | number }}</small>
+                </h2>
+                <button
+                  dsButton
+                  type="button"
+                  variant="ghost"
+                  size="small"
+                  [attr.aria-label]="
+                    'Save {name} as a table'
+                      | text: { name: (table.label | text) }
+                  "
+                  (click)="save(table)"
+                >
+                  {{ 'Save as a table' | text }}
+                </button>
+              </div>
+              <product-lines-table [of]="table" [label]="table.label | text" />
+            </section>
+          } @empty {
+            <ds-empty-state
+              [heading]="'Nothing on record matches that' | text"
+              [level]="2"
+            >
+              <button
+                dsButton
+                type="button"
+                (click)="asked.change({ words: '', year: '' })"
+              >
+                {{ 'Show everything' | text }}
+              </button>
+            </ds-empty-state>
+          }
+        </ng-template>
+      </product-frame>
+    </article>
+  </ng-template>
+</core-page-layout>

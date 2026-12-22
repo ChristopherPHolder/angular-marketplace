@@ -19,6 +19,7 @@ const OWNERS: Readonly<Record<SectionName, string>> = {
   translations: 'texts',
   modules: 'modules',
   catalog: 'catalog',
+  things: 'catalog',
   navigation: 'navigation',
   frame: 'layouts',
   frameOptions: 'layouts',
@@ -115,6 +116,20 @@ const menuItem = only(
   ['label', 'path'],
 );
 
+/** Kinds of something, each with what can be said about it. */
+const kinds = (more: Body = {}) =>
+  byName(
+    only(
+      {
+        label: text(80, { minLength: 1 }),
+        attributes: list(attribute, 80),
+        ...more,
+      },
+      ['label', 'attributes'],
+    ),
+    60,
+  );
+
 /** What each section may hold. Names that don't exist are skipped by the app. */
 const SCHEMAS: Readonly<Record<SectionName, object>> = {
   name: text(60, { minLength: 1 }),
@@ -124,17 +139,8 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
   texts: byName(text(2000), 3000),
   translations: byName(byName(text(2000), 3000), 20),
   modules: list(path, 500),
-  catalog: byName(
-    only(
-      {
-        label: text(80, { minLength: 1 }),
-        attributes: list(attribute, 80),
-        slots,
-      },
-      ['label', 'attributes'],
-    ),
-    60,
-  ),
+  catalog: kinds({ slots }),
+  things: kinds(),
   navigation: list(menuItem, 30),
   frame: path,
   frameOptions: options,

@@ -1,6 +1,13 @@
 import { attribute } from './catalog-parts';
 import { MarketDefinition } from './market-definition';
-import { BROWSING, MEMBERS, RUNNING, SELLING, TALKING } from './module-groups';
+import {
+  BROWSING,
+  COMPANY,
+  MEMBERS,
+  RUNNING,
+  SELLING,
+  TALKING,
+} from './module-groups';
 import {
   DETAILS,
   HOW_IT_WORKS,
@@ -40,6 +47,7 @@ export const handrail: MarketDefinition = {
     },
     modules: [
       ...BROWSING,
+      ...COMPANY,
       ...SELLING,
       ...TALKING,
       ...MEMBERS,

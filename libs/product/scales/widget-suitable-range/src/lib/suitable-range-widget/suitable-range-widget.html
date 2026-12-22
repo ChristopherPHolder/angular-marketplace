@@ -1,0 +1,45 @@
+<product-frame [of]="listing" [heading]="options.title" like="bar" size="4rem">
+  <ng-template>
+    @let suits = bars().suits;
+    @let best = bars().best;
+    <p class="words">
+      <strong>{{ suits?.text }}</strong>
+      @if (best) {
+        <span>{{ 'At its best: {range}' | text: { range: best.text } }}</span>
+      }
+    </p>
+    <div class="scale" aria-hidden="true">
+      <i
+        class="suits"
+        [style.inset-inline-start.%]="suits?.start"
+        [style.inline-size.%]="suits?.length"
+      ></i>
+      @if (best) {
+        <i
+          class="best"
+          [style.inset-inline-start.%]="best.start"
+          [style.inline-size.%]="best.length"
+        ></i>
+      }
+      @if (myPlace() !== undefined) {
+        <i class="mine" [style.inset-inline-start.%]="myPlace()"></i>
+      }
+    </div>
+    <p class="ends" aria-hidden="true">
+      <span>{{ write(scale().from) }}</span>
+      <span>{{ write(scale().to) }}</span>
+    </p>
+    @if (options.asks) {
+      <div class="check">
+        <ds-form-field [label]="options.question | text" [note]="unit()">
+          <ds-number-input
+            [decreaseLabel]="'Less' | text"
+            [increaseLabel]="'More' | text"
+            [(value)]="mine"
+          />
+        </ds-form-field>
+        <p role="status">{{ verdict() | text }}</p>
+      </div>
+    }
+  </ng-template>
+</product-frame>

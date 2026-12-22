@@ -8,6 +8,11 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { LanguageSwitch } from '../language-switch/language-switch';
 
 const SERVICE = [
+  {
+    label: 'The company',
+    path: 'company-site/home',
+    module: 'company-site/home',
+  },
   { label: 'Help', path: 'communication/help', module: 'communication/help' },
   {
     label: 'Contact us',

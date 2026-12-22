@@ -22,7 +22,7 @@ const isListingType = (value: unknown): value is ListingType =>
 const isSlots = (value: unknown) =>
   isObject(value) && Object.values(value).every(isList);
 
-/** A kind of listing nobody can use must not take the others with it. */
+/** A kind of something nobody can use must not take the others with it. */
 function readCatalog(catalog: Record<string, unknown>) {
   return Object.fromEntries(
     Object.entries(catalog).flatMap(([name, type]) => {
@@ -44,6 +44,7 @@ const CHECKS: Record<keyof MarketConfiguration, (value: unknown) => boolean> = {
   translations: isObject,
   modules: isList,
   catalog: isObject,
+  things: isObject,
   navigation: isList,
   frame: isText,
   frameOptions: isObject,
@@ -64,8 +65,10 @@ export function readLayer(answer: unknown): ConfigurationLayer {
       isUsable(answer[setting]) ? [[setting, answer[setting]]] : [],
     ),
   );
-  const { catalog } = layer;
-  return isObject(catalog)
-    ? { ...layer, catalog: readCatalog(catalog) }
-    : layer;
+  const { catalog, things } = layer;
+  return {
+    ...layer,
+    ...(isObject(catalog) ? { catalog: readCatalog(catalog) } : {}),
+    ...(isObject(things) ? { things: readCatalog(things) } : {}),
+  };
 }

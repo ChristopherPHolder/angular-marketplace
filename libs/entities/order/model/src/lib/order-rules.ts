@@ -46,7 +46,7 @@ export function isOrderOpen({ status }: Pick<Order, 'status'>): boolean {
   return OPEN.includes(status);
 }
 
-const RETURN_DAYS = 14;
+const RETURN_DAYS = 30;
 
 export function orderItemCount({ lines }: Pick<Order, 'lines'>): number {
   return lines.reduce((count, { quantity }) => count + quantity, 0);
@@ -69,7 +69,7 @@ export function canCancelOrder(order: Order): boolean {
   return canOrderBecome(order, 'cancelled') && order.status !== 'cancelled';
 }
 
-/** Two weeks from when it was due, for what can be sent back. */
+/** Thirty days from when it was due, for what can be sent back. */
 export function canReturnOrder(order: Order, now = new Date()): boolean {
   const since = Date.parse(order.expectedAt ?? order.placedAt);
   return (

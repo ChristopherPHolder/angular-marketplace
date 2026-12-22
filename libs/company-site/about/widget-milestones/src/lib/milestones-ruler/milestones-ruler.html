@@ -1,0 +1,70 @@
+@if (current(); as one) {
+  <div
+    class="stage"
+    coreSwipeArea
+    aria-live="polite"
+    (swipeLeft)="go(1)"
+    (swipeRight)="go(-1)"
+  >
+    <span class="when">{{ one.on | when }}</span>
+    <div class="words">
+      <h3>{{ one.title | companyText }}</h3>
+      <p>{{ one.text | companyText }}</p>
+    </div>
+    @if (one.picture) {
+      <img
+        [src]="one.picture"
+        [alt]="one.shows | companyText"
+        width="960"
+        height="640"
+        loading="lazy"
+      />
+    }
+  </div>
+  <div class="way">
+    <ol>
+      @for (milestone of milestones(); track milestone.on + milestone.title) {
+        <li [style.inset-inline-start.%]="places()[$index]">
+          <button
+            type="button"
+            [attr.aria-current]="$index === index() ? 'step' : null"
+            [class.passed]="$index < index()"
+            (click)="index.set($index)"
+          >
+            <span class="read"
+              >{{ milestone.on | when }},
+              {{ milestone.title | companyText }}</span
+            >
+          </button>
+        </li>
+      }
+      <li class="line" aria-hidden="true">
+        <span [style.inline-size.%]="places()[index()]"></span>
+      </li>
+    </ol>
+    <div class="arrows">
+      <button
+        type="button"
+        dsButton
+        variant="secondary"
+        iconOnly
+        [attr.aria-label]="'Earlier' | text"
+        [disabled]="index() === 0"
+        (click)="go(-1)"
+      >
+        <ds-icon name="arrow-left" />
+      </button>
+      <button
+        type="button"
+        dsButton
+        variant="secondary"
+        iconOnly
+        [attr.aria-label]="'Later' | text"
+        [disabled]="index() === milestones().length - 1"
+        (click)="go(1)"
+      >
+        <ds-icon name="arrow-right" />
+      </button>
+    </div>
+  </div>
+}

@@ -1,0 +1,91 @@
+<product-frame [of]="listing" [heading]="options.title" like="list">
+  <ng-template>
+    @let is = columns();
+    @if (design === 'table') {
+      <ds-table-container [label]="options.title | text">
+        <table dsTable stacked>
+          <thead>
+            <tr>
+              @for (column of inOrder(); track column.name) {
+                <th
+                  scope="col"
+                  [attr.data-numeric]="column.type === 'number' || null"
+                >
+                  {{ column.label | text }}
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (entry of shown(); track $index) {
+              <tr>
+                @for (column of inOrder(); track column.name) {
+                  <td
+                    [attr.data-label]="column.label | text"
+                    [attr.data-numeric]="column.type === 'number' || null"
+                  >
+                    {{ entry.line[column.name] | cell: column }}
+                    @if (column === is.when && entry.gap) {
+                      <small>{{ gapText(entry.gap) }}</small>
+                    }
+                    @if (column === is.number && entry.isOdd) {
+                      <small>{{ oddText(column) }}</small>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </ds-table-container>
+    } @else {
+      <ds-timeline [label]="options.title | text">
+        @for (entry of shown(); track $index) {
+          @let day = is.when && entry.line[is.when.name];
+          <ds-timeline-item
+            [heading]="
+              is.what ? (entry.line[is.what.name] | cell: is.what) : (day ?? '')
+            "
+            [time]="is.when && is.what ? (day | cell: is.when) : undefined"
+            [dateTime]="dateTime(day)"
+          >
+            @if (is.number; as number) {
+              @if (entry.line[number.name]) {
+                <p>
+                  {{ number.label | text }}:
+                  {{ entry.line[number.name] | cell: number }}
+                </p>
+              }
+              @if (entry.isOdd) {
+                <p class="odd">{{ oddText(number) }}</p>
+              }
+            }
+            @for (column of is.others; track column.name) {
+              @if (entry.line[column.name]; as cell) {
+                <p>{{ column.label | text }}: {{ cell | cell: column }}</p>
+              }
+            }
+            @if (entry.gap) {
+              <p class="odd">{{ gapText(entry.gap) }}</p>
+            }
+          </ds-timeline-item>
+        }
+      </ds-timeline>
+    }
+    @if (entries().length > options.first) {
+      <button
+        dsButton
+        type="button"
+        variant="ghost"
+        [attr.aria-expanded]="showsAll()"
+        (click)="showsAll.set(!showsAll())"
+      >
+        @if (showsAll()) {
+          {{ 'Show less' | text }}
+        } @else {
+          {{ 'Show all {count}' | text: { count: entries().length } }}
+        }
+      </button>
+    }
+  </ng-template>
+</product-frame>

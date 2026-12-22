@@ -3,6 +3,7 @@ import { advertising } from './advertising';
 import { blocks } from './blocks';
 import { communication } from './communication';
 import { community } from './community';
+import { companySite } from './company-site';
 import { content } from './content';
 import { discovery } from './discovery';
 import { earnings } from './earnings';
@@ -37,4 +38,5 @@ export const es = {
   product,
   venues,
   content,
+  companySite,
 };

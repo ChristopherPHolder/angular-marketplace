@@ -1,0 +1,30 @@
+<article>
+  <h3>{{ unit().name | companyText }}</h3>
+  @if (unit().lead) {
+    <p class="lead">{{ unit().lead }}</p>
+  }
+  <p>{{ unit().decides | companyText }}</p>
+  @if (unit().below.length) {
+    <button
+      type="button"
+      [attr.aria-expanded]="isOpen()"
+      (click)="isOpen.set(!isOpen())"
+    >
+      <ds-icon [name]="isOpen() ? 'minus' : 'plus'" [size]="16" />
+      {{
+        (isOpen() ? 'Hide {count} below' : 'Show {count} below')
+          | text: { count: unit().below.length }
+      }}
+      <span class="read">{{ unit().name | companyText }}</span>
+    </button>
+  }
+</article>
+@if (isOpen() && unit().below.length) {
+  <ul>
+    @for (one of unit().below; track one.name) {
+      <li>
+        <company-site-unit-branch [unit]="one" [depth]="depth() + 1" />
+      </li>
+    }
+  </ul>
+}

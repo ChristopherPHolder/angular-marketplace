@@ -1,0 +1,127 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 8);
+  container-type: inline-size;
+}
+.stage {
+  display: grid;
+  gap: calc(var(--space) * 5);
+  align-content: start;
+  min-block-size: 21rem;
+}
+.when {
+  color: var(--color-primary);
+  font: 800 clamp(4.5rem, 18cqi, 14rem) / 0.85 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+h3 {
+  margin: 0 0 calc(var(--space) * 3);
+  font: 700 clamp(1.5rem, 1.2rem + 1.4cqi, 2.25rem) / 1.12 var(--font-heading);
+  text-wrap: balance;
+}
+p {
+  max-inline-size: 46ch;
+  margin: 0;
+  font: 400 1.125rem / 1.6 var(--font-body);
+}
+img {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: calc(var(--radius) * 1.5);
+}
+.way {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 6);
+}
+ol {
+  position: relative;
+  flex: 1;
+  block-size: 44px;
+  margin: 0 22px;
+  padding: 0;
+  list-style: none;
+}
+li {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+}
+.line {
+  z-index: 0;
+  inset-inline: 0;
+  inset-block-start: calc(50% - 1px);
+  block-size: 2px;
+  background: var(--color-border);
+}
+.line span {
+  display: block;
+  block-size: 100%;
+  background: var(--color-primary);
+  transition: inline-size var(--motion);
+}
+ol button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 44px;
+  margin-inline-start: -14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+ol button::before {
+  inline-size: 12px;
+  block-size: 12px;
+  border: 2px solid var(--color-text-muted);
+  border-radius: 50%;
+  background: var(--color-background);
+  transition: scale var(--motion);
+  content: '';
+}
+ol button.passed::before {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+ol button[aria-current]::before {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  scale: 1.75;
+}
+ol button:focus-visible {
+  outline: 2px solid var(--color-focus);
+}
+.read {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.arrows {
+  display: flex;
+  gap: calc(var(--space) * 2);
+}
+@container (width >= 48rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: calc(var(--space) * 8) calc(var(--space) * 12);
+    min-block-size: 18rem;
+  }
+  img {
+    grid-column: 1 / -1;
+    max-block-size: 32rem;
+    object-fit: cover;
+  }
+}
+@container (width < 30rem) {
+  .way {
+    display: grid;
+    gap: calc(var(--space) * 3);
+  }
+}

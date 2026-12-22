@@ -8,7 +8,7 @@ import { SearchIndexes } from '../search/search-indexes';
 import { searchRoutes } from '../search/search-routes';
 import { settingsRoutes } from '../settings/settings-routes';
 import { versionRoutes } from '../versions/version-routes';
-import { translate } from '../texts/translate';
+import { translate } from '@marketplace/server/texts';
 import { registerAreaPlugins } from '@marketplace/server/plugins';
 import { areaPlugins } from '../registry/area-plugins';
 import { OpenMarket } from './open-market';
@@ -42,6 +42,7 @@ const configuration = {
     texts: values,
     modules: { type: 'array', items: text },
     catalog: anyObject,
+    things: anyObject,
     navigation: list,
     frame: text,
     frameOptions: anyObject,

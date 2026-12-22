@@ -24,6 +24,7 @@ export const SECTION_OWNERS: Readonly<Record<SectionName, SectionOwner>> = {
   translations: owner('Translations', 'texts', '/translations'),
   modules: owner('Modules', 'modules'),
   catalog: owner('What can be listed', 'catalog'),
+  things: owner('What people own', 'catalog'),
   navigation: owner('Menu', 'navigation'),
   frame: owner('Frame', 'layouts', '/choose-a-frame'),
   frameOptions: owner('Options of the frame', 'layouts', '/choose-a-frame'),

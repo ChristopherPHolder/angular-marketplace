@@ -1,0 +1,38 @@
+<product-frame [of]="listing" [heading]="options.title" like="bar" size="3rem">
+  <ng-template>
+    @let level = step();
+    @if (design === 'dial') {
+      <div class="dial">
+        <core-gauge
+          [label]="options.title | text"
+          [height]="180"
+          [value]="current() + 1"
+          [max]="names().length"
+        />
+        <strong>{{ level.name | text }}</strong>
+      </div>
+    } @else {
+      <ds-scale
+        [label]="options.title | text"
+        [levels]="names()"
+        [current]="current()"
+      />
+    }
+    @if (level.means) {
+      <p>{{ level.means | text }}</p>
+    }
+    @if (options.asks) {
+      <div class="mine">
+        <ds-form-field [label]="'Where are you?' | text">
+          <select dsSelect [(value)]="mine">
+            <option value="">{{ 'Choose' | text }}</option>
+            @for (name of names(); track name) {
+              <option [value]="$index">{{ name }}</option>
+            }
+          </select>
+        </ds-form-field>
+        <p role="status">{{ verdict() | text }}</p>
+      </div>
+    }
+  </ng-template>
+</product-frame>

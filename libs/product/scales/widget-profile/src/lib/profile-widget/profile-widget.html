@@ -1,0 +1,43 @@
+<product-frame [of]="listing" [heading]="options.title" like="chart">
+  <ng-template>
+    @if (strongest(); as names) {
+      <p>{{ 'Most of all: {names}' | text: { names } }}</p>
+    }
+    @if (isWheel()) {
+      <core-radar-chart
+        [label]="options.title | text"
+        [height]="320"
+        [categories]="names()"
+        [series]="series()"
+      />
+    } @else {
+      <ul>
+        @for (point of points(); track point.field) {
+          <li>
+            <span class="from">{{ point.opposite | text }}</span>
+            <strong>{{ point.name }}</strong>
+            <span
+              class="bar"
+              role="img"
+              [attr.aria-label]="
+                '{value} of {most}'
+                  | text: { value: point.value, most: options.most }
+              "
+            >
+              @if (point.usualPercent !== undefined) {
+                <i
+                  class="usual"
+                  [style.inset-inline-start.%]="point.usualPercent"
+                ></i>
+              }
+              <i class="dot" [style.inset-inline-start.%]="point.percent"></i>
+            </span>
+          </li>
+        }
+      </ul>
+      @if (hasUsual()) {
+        <p class="key"><i class="usual"></i>{{ 'Usual' | text }}</p>
+      }
+    }
+  </ng-template>
+</product-frame>

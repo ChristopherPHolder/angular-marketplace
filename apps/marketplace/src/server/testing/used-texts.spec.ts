@@ -17,6 +17,8 @@ describe(textsIn, () => {
       ["It's, well, here"],
     ],
     [`{ name: 'size', label: 'Shoe size', icon: 'ruler' }`, ['Shoe size']],
+    [`heading('Its class'), text('More', 'Title')`, ['Its class', 'More']],
+    [`text('made-of', 'Field'), text('', 'Name')`, []],
     [`{ title: 'home' }`, []],
     [`// 'Not this' | text`, []],
     [`{ title: answers.text('title') }`, []],

@@ -1,0 +1,60 @@
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: calc(var(--space) * 6) calc(var(--space) * 8);
+  margin: 0;
+}
+
+dt {
+  color: var(--color-text-muted);
+}
+
+dd {
+  margin: 0;
+}
+
+.value {
+  font: 700 clamp(2rem, 9cqi, 3.25rem) / 1.15 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.compared {
+  --color: var(--color-text-muted);
+
+  font-size: 0.9375rem;
+}
+
+.good {
+  --color: var(--color-success);
+}
+
+.bad {
+  --color: var(--color-warning);
+}
+
+.bar {
+  display: block;
+  position: relative;
+  block-size: 6px;
+  margin-block: calc(var(--space) * 2);
+  border-radius: 99px;
+  background: var(--color-border);
+}
+
+.bar i {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--color);
+}
+
+.bar b {
+  position: absolute;
+  inset-block: -4px;
+  inline-size: 2px;
+  background: var(--color-text);
+}
+
+small {
+  color: var(--color-text-muted);
+}

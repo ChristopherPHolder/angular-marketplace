@@ -61,16 +61,27 @@ describe(compare, () => {
     ).toEqual([{ what: 'Order', before: 'Home, Saved', after: 'Saved, Home' }]);
   });
 
-  it('names a field that a kind of listing gets', () => {
-    const size = { name: 'size', label: 'Size', type: 'single-choice' };
+  it.each(['catalog', 'things'] as const)(
+    'names a new field in %s',
+    (section) => {
+      const size = { name: 'size', label: 'Size', type: 'single-choice' };
 
-    expect(
-      changesOf(
-        'catalog',
-        { catalog: { shoe: { label: 'Shoe', attributes: [] } } },
-        { catalog: { shoe: { label: 'Shoe', attributes: [size] } } },
-      ),
-    ).toEqual([{ what: 'Shoe', after: 'Size' }]);
+      expect(
+        changesOf(
+          section,
+          { [section]: { shoe: { label: 'Shoe', attributes: [] } } },
+          { [section]: { shoe: { label: 'Shoe', attributes: [size] } } },
+        ),
+      ).toEqual([{ what: 'Shoe', after: 'Size' }]);
+    },
+  );
+
+  it('knows that a market asks what people own for the first time', () => {
+    const bike = { label: 'Bike', attributes: [] };
+
+    expect(changesOf('things', {}, { things: { bike } })).toEqual([
+      { what: '', after: 'Bike' },
+    ]);
   });
 
   const changesOf = (

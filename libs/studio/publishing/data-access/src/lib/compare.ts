@@ -60,9 +60,12 @@ export function compare(
         page(labelOf(name), [before.pages[name], after.pages[name]], labelOf),
       );
     case 'catalog':
-      return differentNames([before.catalog, after.catalog]).flatMap((name) =>
-        kind(name, [before.catalog[name], after.catalog[name]]),
+    case 'things': {
+      const [kinds, others] = [before[section] ?? {}, after[section] ?? {}];
+      return differentNames([kinds, others]).flatMap((name) =>
+        kind(name, [kinds[name], others[name]]),
       );
+    }
     case 'interactions':
       return namedValues(
         [before.interactions, after.interactions],

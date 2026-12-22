@@ -5,9 +5,9 @@ import {
   Section,
   Slots,
   WidgetPlacement,
+  toWords,
 } from '@marketplace/core/configuration/util';
 import { LayoutKind } from './layout-definition';
-import { toWords } from './options/option-fields';
 
 /** What a page needs, in a form that is easy to draw. */
 export interface PagePlan {

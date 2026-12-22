@@ -2408,6 +2408,87 @@
       "@marketplace/orders/returns/widget-return-eligibility": [
         "./libs/orders/returns/widget-return-eligibility/src/index.ts"
       ],
+      "@marketplace/product/basics/data-access": [
+        "./libs/product/basics/data-access/src/index.ts"
+      ],
+      "@marketplace/product/basics/testing": [
+        "./libs/product/basics/testing/src/index.ts"
+      ],
+      "@marketplace/product/basics/ui": [
+        "./libs/product/basics/ui/src/index.ts"
+      ],
+      "@marketplace/product/basics/util": [
+        "./libs/product/basics/util/src/index.ts"
+      ],
+      "@marketplace/product/checklists/data-access": [
+        "./libs/product/checklists/data-access/src/index.ts"
+      ],
+      "@marketplace/product/checklists/feature-my-checklist": [
+        "./libs/product/checklists/feature-my-checklist/src/index.ts"
+      ],
+      "@marketplace/product/checklists/feature-shell": [
+        "./libs/product/checklists/feature-shell/src/index.ts"
+      ],
+      "@marketplace/product/checklists/widget-requirements": [
+        "./libs/product/checklists/widget-requirements/src/index.ts"
+      ],
+      "@marketplace/product/checklists/widget-what-is-included": [
+        "./libs/product/checklists/widget-what-is-included/src/index.ts"
+      ],
+      "@marketplace/product/facts/widget-amount-breakdown": [
+        "./libs/product/facts/widget-amount-breakdown/src/index.ts"
+      ],
+      "@marketplace/product/facts/widget-fact-table": [
+        "./libs/product/facts/widget-fact-table/src/index.ts"
+      ],
+      "@marketplace/product/facts/widget-headline-number": [
+        "./libs/product/facts/widget-headline-number/src/index.ts"
+      ],
+      "@marketplace/product/facts/widget-share-of-a-day": [
+        "./libs/product/facts/widget-share-of-a-day/src/index.ts"
+      ],
+      "@marketplace/product/labels/widget-feature-tags": [
+        "./libs/product/labels/widget-feature-tags/src/index.ts"
+      ],
+      "@marketplace/product/labels/widget-ingredient-list": [
+        "./libs/product/labels/widget-ingredient-list/src/index.ts"
+      ],
+      "@marketplace/product/labels/widget-suited-for": [
+        "./libs/product/labels/widget-suited-for/src/index.ts"
+      ],
+      "@marketplace/product/records/feature-full-record": [
+        "./libs/product/records/feature-full-record/src/index.ts"
+      ],
+      "@marketplace/product/records/feature-shell": [
+        "./libs/product/records/feature-shell/src/index.ts"
+      ],
+      "@marketplace/product/records/widget-dated-log": [
+        "./libs/product/records/widget-dated-log/src/index.ts"
+      ],
+      "@marketplace/product/records/widget-entry-table": [
+        "./libs/product/records/widget-entry-table/src/index.ts"
+      ],
+      "@marketplace/product/records/widget-family-tree": [
+        "./libs/product/records/widget-family-tree/src/index.ts"
+      ],
+      "@marketplace/product/records/widget-programme": [
+        "./libs/product/records/widget-programme/src/index.ts"
+      ],
+      "@marketplace/product/scales/widget-class-label": [
+        "./libs/product/scales/widget-class-label/src/index.ts"
+      ],
+      "@marketplace/product/scales/widget-level": [
+        "./libs/product/scales/widget-level/src/index.ts"
+      ],
+      "@marketplace/product/scales/widget-profile": [
+        "./libs/product/scales/widget-profile/src/index.ts"
+      ],
+      "@marketplace/product/scales/widget-suitable-range": [
+        "./libs/product/scales/widget-suitable-range/src/index.ts"
+      ],
+      "@marketplace/product/scales/widget-wear-meter": [
+        "./libs/product/scales/widget-wear-meter/src/index.ts"
+      ],
       "@marketplace/purchase/auctions/data-access": [
         "./libs/purchase/auctions/data-access/src/index.ts"
       ],
@@ -2928,6 +3009,7 @@
       "@marketplace/server/plugins": ["./libs/server/plugins/src/index.ts"],
       "@marketplace/server/session": ["./libs/server/session/src/index.ts"],
       "@marketplace/server/testing": ["./libs/server/testing/src/index.ts"],
+      "@marketplace/server/texts": ["./libs/server/texts/src/index.ts"],
       "@marketplace/services/finance/data-access": [
         "./libs/services/finance/data-access/src/index.ts"
       ],

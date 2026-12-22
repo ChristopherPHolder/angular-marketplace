@@ -1,0 +1,42 @@
+<product-frame [of]="listing" [heading]="options.title" like="bar" size="6rem">
+  <ng-template>
+    <div class="bar" aria-hidden="true">
+      @for (part of parts(); track part.name) {
+        <i
+          [style.flex-grow]="part.share"
+          [style.--strength.%]="part.strength"
+        ></i>
+      }
+    </div>
+    <ul>
+      @for (part of parts(); track part.name) {
+        <li [style.--strength.%]="part.strength">
+          <span>{{ part.name | text }}</span>
+          <strong>{{
+            part.share / 100
+              | number: { style: 'percent', maximumFractionDigits: 1 }
+          }}</strong>
+          @if (part.amount; as amount) {
+            <small>{{ amount.value | amount: amount.unit }}</small>
+          }
+          @if (part.parts; as small) {
+            <details>
+              <summary>
+                {{ 'Show these {count}' | text: { count: small.length } }}
+              </summary>
+              @for (one of small; track one.name) {
+                <p>
+                  {{ one.name | text }}
+                  {{
+                    one.share / 100
+                      | number: { style: 'percent', maximumFractionDigits: 1 }
+                  }}
+                </p>
+              }
+            </details>
+          }
+        </li>
+      }
+    </ul>
+  </ng-template>
+</product-frame>

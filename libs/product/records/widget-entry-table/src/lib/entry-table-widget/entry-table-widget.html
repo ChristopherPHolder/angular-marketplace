@@ -1,0 +1,33 @@
+<product-frame [of]="listing" [heading]="options.title" like="table">
+  <ng-template>
+    @if (all().lines.length >= options.searchFrom) {
+      <ds-search-field
+        [label]="'Search in this list' | text"
+        [clearLabel]="'Clear' | text"
+        [placeholder]="'Search in this list' | text"
+        [(value)]="asked"
+      />
+    }
+    <product-lines-table
+      [of]="found()"
+      [label]="options.title | text"
+      [sums]="options.sums"
+      [most]="most()"
+    />
+    @if (!asked() && found().lines.length > options.first) {
+      <button
+        dsButton
+        type="button"
+        variant="ghost"
+        [attr.aria-expanded]="showsAll()"
+        (click)="showsAll.set(!showsAll())"
+      >
+        @if (showsAll()) {
+          {{ 'Show less' | text }}
+        } @else {
+          {{ 'Show all {count}' | text: { count: found().lines.length } }}
+        }
+      </button>
+    }
+  </ng-template>
+</product-frame>

@@ -11,6 +11,11 @@ const DEFINED = new RegExp(
   String.raw`\b(?:${NAMES.join('|')})\s*:\s*(${STRING})`,
   'g',
 );
+/** What an option starts with: `heading('Its class')`, `text('More', 'Title')`. */
+const STANDARD = new RegExp(
+  String.raw`(?<![.\w])(?:heading|text)\(\s*(${STRING})`,
+  'g',
+);
 
 /**
  * The English texts in some files of ours, each with the first file it is in.
@@ -67,10 +72,10 @@ export function textsIn(source: string): readonly string[] {
       ({ index, 0: { length } }) =>
         stringsIn(firstArgument(code, index + length)),
     ),
-    ...[...code.matchAll(DEFINED)]
+    ...[...code.matchAll(DEFINED), ...code.matchAll(STANDARD)]
       .map(([, text]) => valueOf(text))
       // Such as the name of a field or an icon.
-      .filter((text) => !/^[a-z\d_-]*$/.test(text)),
+      .filter((text) => !/^[a-z\d_-][\w-]*$/.test(text)),
   ];
   return [...new Set(texts)].filter(hasWords);
 }

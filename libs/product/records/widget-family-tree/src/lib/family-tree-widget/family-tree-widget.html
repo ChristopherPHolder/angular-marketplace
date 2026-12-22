@@ -1,0 +1,71 @@
+<ng-template #parents let-people>
+  <ul>
+    @for (person of people; track person.path) {
+      <li>
+        <button
+          type="button"
+          [class.repeated]="isRepeated(person.name)"
+          [attr.aria-pressed]="chosen() === person.name"
+          (click)="choose(person.name)"
+        >
+          @if (person.role) {
+            <small>{{ person.role | text }}</small>
+          }
+          {{ person.name }}
+        </button>
+        @if (person.parents.length && person.generation < generations()) {
+          <ng-container
+            [ngTemplateOutlet]="parents"
+            [ngTemplateOutletContext]="{ $implicit: person.parents }"
+          />
+        }
+      </li>
+    }
+  </ul>
+</ng-template>
+<product-frame [of]="listing" [heading]="options.title" like="chart">
+  <ng-template>
+    <div
+      class="tree"
+      tabindex="0"
+      role="group"
+      [attr.aria-label]="options.title | text"
+    >
+      <strong class="root">{{ tree()?.name }}</strong>
+      <ng-container
+        [ngTemplateOutlet]="parents"
+        [ngTemplateOutletContext]="{ $implicit: tree()?.parents ?? [] }"
+      />
+    </div>
+    <div class="about" aria-live="polite">
+      @if (about(); as about) {
+        <h3>{{ about.name }}</h3>
+        @if (about.times > 1 && options.showsRepeats) {
+          <p>
+            {{ '{count} times in this tree' | text: { count: about.times } }}
+          </p>
+        }
+        <dl>
+          @for (fact of about.facts; track fact.column.name) {
+            <div>
+              <dt>{{ fact.column.label | text }}</dt>
+              <dd>{{ fact.cell | cell: fact.column }}</dd>
+            </div>
+          } @empty {
+            <p>{{ 'Nothing else is known' | text }}</p>
+          }
+        </dl>
+      }
+    </div>
+    @if (hasMore()) {
+      <button
+        dsButton
+        type="button"
+        variant="secondary"
+        (click)="generations.set(generations() + 1)"
+      >
+        {{ 'One generation further back' | text }}
+      </button>
+    }
+  </ng-template>
+</product-frame>

@@ -73,6 +73,78 @@ export const widgetSettings: Readonly<
     import('@marketplace/blocks/text/widget-steps').then(
       (m) => m.stepsSettings,
     ),
+  'product/facts/fact-table': () =>
+    import('@marketplace/product/facts/widget-fact-table').then(
+      (m) => m.factTableSettings,
+    ),
+  'product/facts/share-of-a-day': () =>
+    import('@marketplace/product/facts/widget-share-of-a-day').then(
+      (m) => m.shareOfADaySettings,
+    ),
+  'product/facts/amount-breakdown': () =>
+    import('@marketplace/product/facts/widget-amount-breakdown').then(
+      (m) => m.amountBreakdownSettings,
+    ),
+  'product/facts/headline-number': () =>
+    import('@marketplace/product/facts/widget-headline-number').then(
+      (m) => m.headlineNumberSettings,
+    ),
+  'product/labels/feature-tags': () =>
+    import('@marketplace/product/labels/widget-feature-tags').then(
+      (m) => m.featureTagsSettings,
+    ),
+  'product/labels/ingredient-list': () =>
+    import('@marketplace/product/labels/widget-ingredient-list').then(
+      (m) => m.ingredientListSettings,
+    ),
+  'product/labels/suited-for': () =>
+    import('@marketplace/product/labels/widget-suited-for').then(
+      (m) => m.suitedForSettings,
+    ),
+  'product/records/dated-log': () =>
+    import('@marketplace/product/records/widget-dated-log').then(
+      (m) => m.datedLogSettings,
+    ),
+  'product/records/entry-table': () =>
+    import('@marketplace/product/records/widget-entry-table').then(
+      (m) => m.entryTableSettings,
+    ),
+  'product/records/family-tree': () =>
+    import('@marketplace/product/records/widget-family-tree').then(
+      (m) => m.familyTreeSettings,
+    ),
+  'product/records/programme': () =>
+    import('@marketplace/product/records/widget-programme').then(
+      (m) => m.programmeSettings,
+    ),
+  'product/scales/class-label': () =>
+    import('@marketplace/product/scales/widget-class-label').then(
+      (m) => m.classLabelSettings,
+    ),
+  'product/scales/wear-meter': () =>
+    import('@marketplace/product/scales/widget-wear-meter').then(
+      (m) => m.wearMeterSettings,
+    ),
+  'product/scales/level': () =>
+    import('@marketplace/product/scales/widget-level').then(
+      (m) => m.levelSettings,
+    ),
+  'product/scales/suitable-range': () =>
+    import('@marketplace/product/scales/widget-suitable-range').then(
+      (m) => m.suitableRangeSettings,
+    ),
+  'product/scales/profile': () =>
+    import('@marketplace/product/scales/widget-profile').then(
+      (m) => m.profileSettings,
+    ),
+  'product/checklists/what-is-included': () =>
+    import('@marketplace/product/checklists/widget-what-is-included').then(
+      (m) => m.whatIsIncludedSettings,
+    ),
+  'product/checklists/requirements': () =>
+    import('@marketplace/product/checklists/widget-requirements').then(
+      (m) => m.requirementsSettings,
+    ),
   'studio/themes/theme-preview': () =>
     import('@marketplace/studio/themes/widget-theme-preview').then(
       (m) => m.themePreviewSettings,

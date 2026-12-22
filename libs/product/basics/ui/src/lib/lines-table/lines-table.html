@@ -1,0 +1,55 @@
+@let columns = of().columns;
+<ds-table-container [label]="label()">
+  <table dsTable stacked [(sort)]="order">
+    <thead>
+      <tr>
+        @for (column of columns; track column.name) {
+          <th
+            [dsSortHeader]="column.name"
+            [attr.data-numeric]="column.type === 'number' || null"
+          >
+            {{ column.label | text }}
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (line of shown(); track $index) {
+        <tr>
+          @for (column of columns; track column.name) {
+            <td
+              [attr.data-label]="column.label | text"
+              [attr.data-numeric]="column.type === 'number' || null"
+            >
+              {{ line[column.name] | cell: column }}
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td [attr.colspan]="columns.length">
+            {{ 'Nothing here has these words' | text }}
+          </td>
+        </tr>
+      }
+    </tbody>
+    @if (added().length) {
+      <tfoot>
+        <tr>
+          @for (one of added(); track one.column.name) {
+            <td
+              [attr.data-label]="one.column.label | text"
+              [attr.data-numeric]="one.column.type === 'number' || null"
+            >
+              @if (one.sum !== undefined) {
+                <strong>{{ one.sum | amount: one.column.unit }}</strong>
+              } @else if ($first) {
+                {{ 'Together' | text }}
+              }
+            </td>
+          }
+        </tr>
+      </tfoot>
+    }
+  </table>
+</ds-table-container>

@@ -63,6 +63,11 @@ export function unread(
         ? value.flatMap((item) => unread(item, field.item))
         : [`"${name}" has too many or too few`];
     }
+    if (field.kind === 'texts' && Array.isArray(value)) {
+      return value.length === (read as readonly string[]).length
+        ? []
+        : [`"${name}" has something that is no text`];
+    }
     return read === value
       ? []
       : [`"${name}" can't be ${JSON.stringify(value)}`];

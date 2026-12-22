@@ -46,6 +46,19 @@
         />
       </ds-form-field>
     }
+    @case ('texts') {
+      <ds-form-field
+        [label]="field.label | text"
+        [help]="'One per line' | text"
+      >
+        <textarea
+          #control
+          dsTextarea
+          [value]="asTexts(value).join('\n')"
+          (change)="change(name, control.value().split('\n'))"
+        ></textarea>
+      </ds-form-field>
+    }
     @case ('list') {
       <fieldset>
         <legend>{{ field.label | text }}</legend>

@@ -1,0 +1,36 @@
+article {
+  display: grid;
+  gap: calc(var(--space) * 5);
+  max-inline-size: 48rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+}
+
+p {
+  margin: calc(var(--space) * 2) 0 0;
+  color: var(--color-text-muted);
+}
+
+.tools,
+.gone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 3);
+  margin-block-start: calc(var(--space) * 4);
+}
+
+[role='status']:empty {
+  display: none;
+}
+
+@media print {
+  .tools,
+  .gone {
+    display: none;
+  }
+}

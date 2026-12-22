@@ -1,0 +1,104 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: max(var(--hero-height, 0px), 26rem);
+  overflow: clip;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.words {
+  z-index: 1;
+  display: grid;
+  gap: calc(var(--space) * 5);
+  align-content: start;
+  padding: calc(var(--space) * 12) calc(var(--space) * 4) calc(var(--space) * 8);
+}
+h1 {
+  max-inline-size: 14ch;
+  margin: 0;
+  font: 700 clamp(2.5rem, 1.5rem + 5.5cqi, 6rem) / 0.98 var(--font-heading);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+p {
+  max-inline-size: 42ch;
+  margin: 0;
+  font: 400 clamp(1.0625rem, 1rem + 0.4cqi, 1.375rem) / 1.5 var(--font-body);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+  margin-block-start: calc(var(--space) * 3);
+}
+/* Buttons have the color of this ground, so the first one swaps the two. */
+.links a {
+  --background: var(--color-on-primary);
+  --foreground: var(--color-primary);
+}
+.links a.quiet {
+  --background: transparent;
+  --foreground: currentcolor;
+  --edge: currentcolor;
+}
+.name {
+  align-self: end;
+  margin-block-end: -0.21em;
+  font: 800 clamp(5rem, 24cqi, 24rem) / 0.9 var(--font-heading);
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  opacity: 0.16;
+}
+.picture {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 16rem;
+  object-fit: cover;
+}
+:host([data-design='picture-behind']) {
+  .picture {
+    position: absolute;
+    inset: 0;
+  }
+  .words {
+    align-content: end;
+  }
+  .stage::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 78%), rgb(0 0 0 / 12%) 75%);
+    content: '';
+  }
+  .stage {
+    color: #ffffff;
+  }
+}
+@container (width >= 48rem) {
+  .words {
+    padding: calc(var(--space) * 16)
+      max(calc(var(--space) * 10), (100% - 1200px) / 2) calc(var(--space) * 10);
+  }
+  .name {
+    padding-inline-start: max(
+      calc(var(--space) * 9),
+      (100% - 1200px) / 2 - 0.04em
+    );
+  }
+  :host([data-design='picture-beside']) {
+    .stage {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+    .words {
+      align-content: center;
+      padding-inline: max(calc(var(--space) * 10), (100cqi - 1200px) / 2)
+        calc(var(--space) * 8);
+    }
+  }
+}

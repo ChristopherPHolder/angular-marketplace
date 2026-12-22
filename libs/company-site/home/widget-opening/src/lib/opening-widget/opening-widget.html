@@ -1,0 +1,33 @@
+<div class="stage">
+  <div class="words">
+    <h1>{{ options.heading | companyText }}</h1>
+    @if (options.text) {
+      <p>{{ options.text | companyText }}</p>
+    }
+    @if ((options.links | reachable).length) {
+      <div class="links">
+        @for (link of options.links | reachable; track link.path) {
+          <a
+            dsButton
+            size="large"
+            [class.quiet]="!$first"
+            [coreMarketLink]="link.path"
+            >{{ link.label | companyText }}</a
+          >
+        }
+      </div>
+    }
+  </div>
+  @if (options.picture) {
+    <img
+      class="picture"
+      [src]="options.picture"
+      [alt]="options.shows | companyText"
+      width="1200"
+      height="1200"
+      fetchpriority="high"
+    />
+  } @else {
+    <span class="name" aria-hidden="true">{{ company() }}</span>
+  }
+</div>

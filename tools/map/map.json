@@ -1422,6 +1422,7 @@
     {
       "name": "product",
       "purpose": "Show, check and choose what a kind of product needs",
+      "basics": true,
       "core": [],
       "access": "anyone",
       "group": "everyone",
@@ -1450,22 +1451,38 @@
           "pages": ["full record"],
           "widgets": ["dated log", "entry table", "family tree", "programme"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "designs": {
+            "dated log": ["timeline", "table"]
+          },
+          "needs": ["documents", "reporting"]
         },
         {
           "name": "scales",
           "pages": [],
-          "widgets": ["class label", "wear meter", "level", "suitable range"],
+          "widgets": [
+            "class label",
+            "wear meter",
+            "level",
+            "suitable range",
+            "profile"
+          ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "designs": {
+            "class label": ["ladder", "badges"],
+            "profile": ["wheel", "bars"]
+          },
+          "needs": ["charts"]
         },
         {
           "name": "checklists",
           "pages": ["my checklist"],
-          "widgets": ["what is included", "requirements", "completeness"],
+          "widgets": ["what is included", "requirements"],
           "uses": [],
           "entities": ["listing"],
-          "signedInPages": ["my checklist"]
+          "asks": "browser",
+          "needs": ["documents"]
         },
         {
           "name": "compatibility",
@@ -2884,41 +2901,59 @@
     {
       "name": "company-site",
       "purpose": "Tell the world who the company is",
+      "lean": true,
+      "parts": ["part", "text about the company", "places that are open"],
+      "needs": ["media", "motion", "navigation", "localization", "modules"],
       "core": [],
       "domains": [
         {
           "name": "home",
           "pages": ["company home"],
-          "widgets": ["company in numbers"],
+          "widgets": ["opening", "what we do", "company in numbers", "ways on"],
           "uses": [],
-          "entities": ["article"]
+          "entities": [],
+          "designs": {
+            "opening": ["name in large", "picture beside", "picture behind"]
+          },
+          "arranged": ["company home"]
         },
         {
           "name": "about",
           "pages": ["about us", "our history", "leadership"],
-          "widgets": [],
-          "uses": [],
-          "entities": ["article"]
+          "widgets": [
+            "principles",
+            "where the money goes",
+            "milestones",
+            "leadership team",
+            "who decides what"
+          ],
+          "uses": ["home"],
+          "entities": [],
+          "util": true,
+          "arranged": ["about us", "our history", "leadership"],
+          "designs": {
+            "milestones": ["ruler", "chronicle"]
+          }
         },
         {
           "name": "press",
           "pages": ["press room", "press release", "press pictures"],
           "widgets": ["latest press releases"],
-          "uses": [],
+          "uses": ["home"],
           "entities": ["article", "media-asset"]
         },
         {
           "name": "careers",
           "pages": ["open jobs", "job", "apply", "life at the company"],
           "widgets": ["jobs near you"],
-          "uses": [],
+          "uses": ["home"],
           "entities": ["job"]
         },
         {
           "name": "applications",
           "pages": ["applicants", "applicant", "hiring board"],
           "widgets": ["new applicants"],
-          "uses": ["careers"],
+          "uses": ["careers", "home"],
           "entities": ["job", "user"],
           "access": "permission"
         },
@@ -2927,7 +2962,7 @@
           "later": true,
           "pages": ["investors", "financial reports", "share price"],
           "widgets": ["share price"],
-          "uses": [],
+          "uses": ["home"],
           "entities": ["document", "metric"]
         },
         {
@@ -2935,7 +2970,7 @@
           "later": true,
           "pages": ["responsibility", "footprint calculator"],
           "widgets": ["climate progress"],
-          "uses": [],
+          "uses": ["home"],
           "entities": ["metric", "article"]
         },
         {
@@ -2943,14 +2978,14 @@
           "later": true,
           "pages": ["product tour", "features", "feature"],
           "widgets": ["feature finder"],
-          "uses": [],
+          "uses": ["home"],
           "entities": ["article"]
         },
         {
           "name": "pricing",
           "pages": ["pricing", "price calculator"],
           "widgets": ["plan advice"],
-          "uses": [],
+          "uses": ["home"],
           "entities": ["price"]
         },
         {
@@ -2958,7 +2993,7 @@
           "later": true,
           "pages": ["customer stories", "customer story"],
           "widgets": ["story of the week"],
-          "uses": [],
+          "uses": ["home"],
           "entities": ["article"]
         },
         {
@@ -2966,7 +3001,7 @@
           "later": true,
           "pages": ["find a partner", "partner profile"],
           "widgets": [],
-          "uses": [],
+          "uses": ["home"],
           "entities": ["partner"]
         },
         {
@@ -2974,7 +3009,7 @@
           "later": true,
           "pages": ["trust center", "security questions"],
           "widgets": ["service status now"],
-          "uses": [],
+          "uses": ["home"],
           "entities": ["document"]
         },
         {
@@ -2982,14 +3017,14 @@
           "later": true,
           "pages": ["offices", "office"],
           "widgets": [],
-          "uses": [],
+          "uses": ["home"],
           "entities": ["store"]
         },
         {
           "name": "contact",
           "pages": ["contact", "talk to sales", "book a demo"],
           "widgets": [],
-          "uses": [],
+          "uses": ["home"],
           "entities": ["booking"]
         }
       ],
@@ -5955,6 +5990,12 @@
       "core": ["api", "configuration"]
     },
     {
+      "name": "texts",
+      "purpose": "German and Spanish, by area, and what a market says its own way",
+      "uses": ["http"],
+      "core": ["configuration", "localization"]
+    },
+    {
       "name": "testing",
       "purpose": "A small server for one plugin, people to sign in as, and a browser to ask with",
       "uses": ["http", "session", "plugins"],
@@ -6271,7 +6312,8 @@
         "search first",
         "single product",
         "endless feed",
-        "link hub"
+        "link hub",
+        "story"
       ]
     },
     {

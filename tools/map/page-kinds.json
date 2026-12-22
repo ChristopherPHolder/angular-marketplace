@@ -332,7 +332,7 @@
   "platform/billing/client-bills": "list",
   "platform/billing/client-bill": "detail",
   "platform/incidents/incidents": "list",
-  "product/records/full-record": "list",
+  "product/records/full-record": "detail",
   "product/checklists/my-checklist": "list",
   "product/compatibility/my-things": "list",
   "product/compatibility/add-a-thing": "form",
