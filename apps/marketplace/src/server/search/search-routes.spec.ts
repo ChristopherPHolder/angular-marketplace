@@ -68,6 +68,61 @@ describe('searchRoutes', () => {
     expect(answer.statusCode).toBe(503);
   });
 
+  it('tells the index about listings of other systems', async () => {
+    const index = new FedIndexFake();
+    const server = await createTestServer({
+      items,
+      feed: {
+        listing: [
+          listingMother.build({ id: 'feed:7', title: 'Green', status: 'live' }),
+        ],
+      },
+      services: { search: index },
+      sources: { listing: [{ use: 'feed' }, { use: 'demo' }] },
+    });
+    const visitor = server.visitor();
+
+    await Promise.all([
+      visitor.get(`${SNEAKERS}/search`),
+      visitor.get(`${SNEAKERS}/search`),
+    ]);
+
+    expect(index.fed).toEqual([['demo:1', 'demo:2', 'demo:3', 'feed:7']]);
+  });
+
+  it('finds what a seller just changed', async () => {
+    const index = new FedIndexFake();
+    const own = listingMother.build({
+      id: 'feed:7',
+      status: 'live',
+      sellerId: 'demo:kicks',
+    });
+    const server = await createTestServer({
+      feed: { listing: [own] },
+      services: { search: index },
+      sources: { listing: [{ use: 'feed' }] },
+    });
+    const ben = await server.signedIn('ben');
+
+    await ben.get(`${SNEAKERS}/search`);
+    await ben.put(`${SNEAKERS}/listings/feed:7`, { title: 'Now in green' });
+    await ben.get(`${SNEAKERS}/search`);
+
+    expect(index.fed).toHaveLength(2);
+  });
+
+  it('leaves an index alone that belongs to the listings', async () => {
+    const index = new FedIndexFake();
+    const server = await createTestServer({
+      items,
+      services: { search: index },
+    });
+
+    await server.visitor().get(`${SNEAKERS}/search`);
+
+    expect(index.fed).toEqual([]);
+  });
+
   async function setUp(found: readonly string[]) {
     const index = new IndexFake(found);
     const server = await createTestServer({
@@ -92,5 +147,18 @@ class IndexFake implements SearchSource {
 
   async suggest({ text }: { text: string }) {
     return [`${text} shoes`];
+  }
+}
+
+/** Remembers the ids of everything it was told, each time. */
+class FedIndexFake extends IndexFake {
+  readonly fed: string[][] = [];
+
+  constructor() {
+    super([]);
+  }
+
+  feed(listings: readonly { readonly id: string }[]): void {
+    this.fed.push(listings.map(({ id }) => id).sort());
   }
 }

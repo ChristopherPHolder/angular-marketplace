@@ -4,6 +4,7 @@ import { HttpError } from '../http/http-error';
 import { anyObject } from '../http/schemas';
 import { requestRoutes } from '../requests/request-routes';
 import { RequestStore } from '../requests/request-store';
+import { SearchIndexes } from '../search/search-indexes';
 import { searchRoutes } from '../search/search-routes';
 import { settingsRoutes } from '../settings/settings-routes';
 import { translate } from '../texts/translate';
@@ -94,6 +95,12 @@ export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
 
   await app.register(requestRoutes, { prefix: '/requests', store: requests });
   await app.register(settingsRoutes, { prefix: '/settings' });
-  await app.register(searchRoutes);
-  await app.register(entityRoutes, { onChange });
+  const indexes = new SearchIndexes();
+  await app.register(searchRoutes, { indexes });
+  await app.register(entityRoutes, {
+    onChange: (change) => {
+      if (change.kind === 'listing') indexes.forget(change.market);
+      onChange(change);
+    },
+  });
 };

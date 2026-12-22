@@ -1,11 +1,10 @@
 import { FastifyPluginAsync } from 'fastify';
-import { SearchSource } from '@marketplace/core/search/contract';
 import { SearchResult, fromSearchParams } from '@marketplace/core/search/util';
 import { Item } from '../data/entity-access';
 import { ENTITY_RULES } from '../data/entity-rules';
-import { HttpError } from '../http/http-error';
 import { item } from '../http/schemas';
 import { OpenMarket } from '../markets/open-market';
+import { SearchIndexes } from './search-indexes';
 
 const PAGE_SIZE = 24;
 const LAST_PAGE = 500;
@@ -45,7 +44,9 @@ const result = {
  * `GET /suggestions?text=`. The index says what fits and in which order; the
  * details come from the source each listing belongs to.
  */
-export const searchRoutes: FastifyPluginAsync = async (app) => {
+export const searchRoutes: FastifyPluginAsync<{
+  readonly indexes: SearchIndexes;
+}> = async (app, { indexes }) => {
   app.get<{ Querystring: Readonly<Record<string, unknown>> }>(
     '/search',
     {
@@ -61,7 +62,8 @@ export const searchRoutes: FastifyPluginAsync = async (app) => {
     },
     async ({ market, query }): Promise<SearchResult<Item>> => {
       const wanted = fromSearchParams(query);
-      const found = await indexOf(market).search({
+      const index = await indexes.of(market);
+      const found = await index.search({
         ...wanted,
         text: wanted.text.slice(0, 200),
         page: Math.min(wanted.page, LAST_PAGE),
@@ -89,18 +91,12 @@ export const searchRoutes: FastifyPluginAsync = async (app) => {
     async ({ market, query }) => {
       const text = query.text.trim();
       const { market: name } = market.configuration;
-      return text
-        ? indexOf(market).suggest({ market: name, text, limit: SUGGESTIONS })
-        : [];
+      if (!text) return [];
+      const index = await indexes.of(market);
+      return index.suggest({ market: name, text, limit: SUGGESTIONS });
     },
   );
 };
-
-function indexOf({ data }: OpenMarket): SearchSource {
-  const source = data.service<SearchSource>('search');
-  if (!source) throw new HttpError(503, 'Search is not available right now');
-  return source;
-}
 
 /** Whatever the market lets people pick from a list. */
 function facetsOf({ configuration }: OpenMarket): readonly string[] {
