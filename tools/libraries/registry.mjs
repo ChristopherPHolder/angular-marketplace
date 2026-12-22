@@ -43,21 +43,42 @@ export function registryFiles(root) {
     })),
   );
 
-  const widgets = domains.flatMap(({ domain, path }) =>
-    domain.widgets.flatMap((widget) => {
-      const library = `${path}/widget-${slug(widget)}`;
-      const name = `${pascal(widget)}Widget`;
-      return has(library, name)
-        ? [`{ name: '${path}/${slug(widget)}', load: ${load(library, name)} }`]
-        : [];
-    }),
-  );
-  files[`${APP}/widgets.ts`] = list(
-    'widgets',
-    'WidgetDefinition',
-    '@marketplace/core/widgets/util',
-    widgets,
-  );
+  // Only the names are in the first download, see `widgetsOf()`.
+  const widgets = map.areas.flatMap((area) => {
+    const names = [];
+    const loads = [];
+    for (const domain of area.domains) {
+      const path = `${area.name}/${domain.name}`;
+      const found = domain.widgets.filter((widget) =>
+        has(`${path}/widget-${slug(widget)}`, `${pascal(widget)}Widget`),
+      );
+      if (!found.length) continue;
+      names.push(
+        `'${domain.name}': [${found.map((widget) => `'${slug(widget)}'`)}]`,
+      );
+      for (const widget of found) {
+        const from = load(
+          `${path}/widget-${slug(widget)}`,
+          `${pascal(widget)}Widget`,
+        );
+        loads.push(`'${domain.name}/${slug(widget)}': ${from}`);
+      }
+    }
+    if (!loads.length) return [];
+    files[`${APP}/widgets/${area.name}.ts`] =
+      `${HEADER}import { WidgetLoads } from '../../widgets/widgets-of';
+
+export const loads: WidgetLoads = {${loads.join(',\n')}};
+`;
+    return [
+      `...widgetsOf('${area.name}', {${names}}, () => import('./widgets/${area.name}').then((m) => m.loads))`,
+    ];
+  });
+  files[`${APP}/widgets.ts`] =
+    `${HEADER}import { WidgetDefinition } from '@marketplace/core/widgets/util';
+${widgets.length ? "import { widgetsOf } from '../widgets/widgets-of';\n" : ''}
+export const widgets: readonly WidgetDefinition[] = [${widgets.join(',\n')}];
+`;
 
   const layouts = map.layouts.flatMap(({ kind, options }) =>
     options.flatMap((option) => {
