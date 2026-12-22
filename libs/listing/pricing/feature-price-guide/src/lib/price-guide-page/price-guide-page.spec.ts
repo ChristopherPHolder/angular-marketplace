@@ -26,19 +26,6 @@ describe(PriceGuidePage, () => {
     ).toBeGreaterThan(0);
   });
 
-  it('counts what is in each state', async () => {
-    openPage({ listings: listingMother.list(3, { status: 'draft' }) });
-
-    await expect
-      .poll(() =>
-        screen
-          .getAllByText('Draft')
-          .map((label) => label.closest('ds-stat')?.textContent)
-          .join(' '),
-      )
-      .toContain('3');
-  });
-
   it('says so when there is nothing yet', async () => {
     openPage({ listings: [] });
 

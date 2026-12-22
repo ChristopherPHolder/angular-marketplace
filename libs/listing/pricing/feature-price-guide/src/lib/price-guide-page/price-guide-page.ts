@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ListRequest } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
@@ -30,7 +30,7 @@ const REQUEST: ListRequest = { pageSize: 6 };
         heading="Price guide"
         intro="What things like this cost right now."
       />
-      <listing-price-guide-page-figures [counts]="counts" />
+      <listing-price-guide-page-figures [total]="total()" />
       @if (list.hasValue()) {
         <listing-price-guide-page-main-section [items]="list.value().items" />
       } @else if (list.error()) {
@@ -49,12 +49,9 @@ export class PriceGuidePage {
   private readonly store = inject(PricingStore);
 
   protected readonly list = this.store.list(() => REQUEST);
-  protected readonly counts = {
-    draft: this.store.count({ status: 'draft' }),
-    review: this.store.count({ status: 'review' }),
-    live: this.store.count({ status: 'live' }),
-    reserved: this.store.count({ status: 'reserved' }),
-  };
+  protected readonly total = computed(() =>
+    this.list.hasValue() ? this.list.value().total : undefined,
+  );
 
   constructor() {
     describePage(() => ({
