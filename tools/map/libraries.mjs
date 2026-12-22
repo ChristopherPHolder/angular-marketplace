@@ -7,6 +7,71 @@ export const map = JSON.parse(
 /** Stands for small components that aren't planned by name. */
 const ESTIMATED_PARTS = ['part 1', 'part 2', 'part 3'];
 
+/** The page of a domain, or of one of its things, that no list or form fits. */
+const OVERVIEW_PARTS = [
+  'page',
+  'header',
+  'figures',
+  'main section',
+  'related section',
+  'skeleton',
+];
+
+/** Domains that keep something in this browser. */
+const REMEMBERS = ['purchase/bag', 'discovery/saved', 'discovery/compare'];
+
+/** What else a widget needs, going by what it is called. */
+const DRAWS = [
+  [
+    'charts',
+    /chart|curve|histogram|trend|price (history|index|drops)|payback|figure row|progress block|price ticker|ranking|performance|sources|score|gauge|rate$|views|visitors|benchmark|frequency|torque|vintage|traffic proof|income proof|impressions|metric|what changed|retention|journey|ad contribution|searches|search position|best sellers|top sellers|live activity|tips|buyer map/,
+  ],
+  [
+    'maps',
+    /\bmaps?\b(?! pin)|locator|route|nearby|neighbourhood|distance|draw an area|points|area|berth|pitch finder|directions|meeting point|location|local tips|commute|delivery area|branch|open house|footer|courier/,
+  ],
+];
+const drawsWith = (widget, area) =>
+  DRAWS.filter(
+    ([name, pattern]) =>
+      pattern.test(widget) ||
+      (name === 'charts' && area.core.includes('reporting')),
+  ).map(([name]) => name);
+
+/** The ways to react that belong to what a widget is called. */
+const REACTS = [
+  [
+    'adding-to-the-bag',
+    /buy box|shoppable|bought together|complete the look|bundle offer/,
+  ],
+  ['applying-filters', /filter panel|quick filters/],
+  ['loading-more', /result list|result grid|result gallery|mixed feed/],
+  ['opening-menus', /category menu|account menu|notification bell|mega menu/],
+  ['picking-a-variant', /variant picker/],
+  ['searching', /^search bar|search hero/],
+  ['sharing', /share menu/],
+  ['swiping-a-card', /card stack/],
+  ['viewing-images', /^gallery|gallery block|photos|close-up viewer/],
+  ['waiting', /search chat|result list/],
+];
+const reactsWith = (widget) =>
+  REACTS.filter(([, pattern]) => pattern.test(widget)).map(
+    ([name]) => `interactions/${name}`,
+  );
+
+/** The entities behind the domains it uses, all the way down. */
+const usedEntities = (area, { uses }) =>
+  uses.flatMap((name) => {
+    const used = find(area.domains, name);
+    return [...used.entities, ...usedEntities(area, used)];
+  });
+
+/** The small parts a domain's pages and widgets share. */
+const partsOf = ({ entities }) =>
+  entities.length
+    ? ['facts', 'status filter', 'next steps']
+    : ['choice list', 'figures', 'note'];
+
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 /** The kinds of library each kind may import. `import()` counts too. */
@@ -165,9 +230,11 @@ export function planLibraries() {
         ...uses.map((used) => at(used, 'ui')),
         ...uses.map((used) => at(used, 'model')),
         core('localization', 'util'),
+        core('navigation', 'ui'),
         ...(name === 'listing'
           ? [
               core('catalog', 'ui'),
+              core('catalog', 'util'),
               core('configuration', 'util'),
               'interactions/opening-a-listing',
               'interactions/pointing-at-a-card',
@@ -223,21 +290,19 @@ export function planLibraries() {
     for (const domain of area.domains) {
       const at = (library) => `${area.name}/${domain.name}/${library}`;
       const entities = (library) =>
-        core('navigation', 'ui'),
         domain.entities
           .filter((entity) => entityHas(entity, library))
           .map((entity) => `entities/${entity}/${library}`);
-              core('catalog', 'util'),
       const sends = (via, side) =>
         map.links.some(
           (link) =>
             link.via === via && link[side] === `${area.name}/${domain.name}`,
         );
       const pages = domain.pages.map((page) => at(`feature-${slug(page)}`));
-      const parts = new Map(
+      const kinds = new Map(
         domain.pages.map((page) => [
           at(`feature-${slug(page)}`),
-          map.pageParts[kindOfPage(page)],
+          kindOfPage(page, `${area.name}/${domain.name}`),
         ]),
       );
 
@@ -248,7 +313,12 @@ export function planLibraries() {
           ...pages,
           core('layout', 'data-access'),
           ...(isAlwaysOn(area, domain) ? [] : [core('modules', 'data-access')]),
-          ...(guarded ? [core('permissions', 'data-access')] : []),
+          ...(guarded
+            ? [
+                core('permissions', 'data-access'),
+                core('session', 'data-access'),
+              ]
+            : []),
         ]);
       }
       for (const page of pages) {
@@ -264,9 +334,34 @@ export function planLibraries() {
             core('localization', 'ui'),
             core('layout', 'ui'),
             core('seo', 'data-access'),
+            core('errors', 'ui'),
+            core('navigation', 'ui'),
+            core('permissions', 'util'),
+            core('api', 'util'),
+            core('session', 'util'),
+            ...(kinds.get(page) === 'list'
+              ? [
+                  core('tables', 'util'),
+                  'interactions/applying-filters',
+                  'interactions/confirming',
+                ]
+              : []),
+            ...(kinds.get(page) === 'detail'
+              ? ['interactions/confirming', 'interactions/opening-menus']
+              : []),
             ...area.core.map((name) => core(name, 'ui')),
+            ...(area.core.includes('reporting')
+              ? [core('charts', 'ui'), core('reporting', 'util')]
+              : []),
+            ...((domain.core ?? []).includes('processes')
+              ? [core('processes', 'ui'), core('processes', 'util')]
+              : []),
+            ...(kinds.get(page) === 'form'
+              ? [core('forms', 'ui'), core('forms', 'util')]
+              : []),
+            ...(sends('action', 'from') ? [core('actions', 'util')] : []),
           ],
-          parts.get(page),
+          map.pageParts[kinds.get(page)] ?? OVERVIEW_PARTS,
         );
       }
       for (const widget of domain.widgets) {
@@ -282,7 +377,13 @@ export function planLibraries() {
             core('localization', 'ui'),
             core('widgets', 'util'),
             core('actions', 'util'),
+            core('errors', 'ui'),
+            core('navigation', 'ui'),
+            core('forms', 'ui'),
+            core('forms', 'util'),
             ...area.core.map((name) => core(name, 'ui')),
+            ...drawsWith(widget, area).map((name) => core(name, 'ui')),
+            ...reactsWith(widget),
           ],
           [
             ...(domain.designs?.[widget] ?? map.designs.default),
@@ -295,8 +396,15 @@ export function planLibraries() {
         at('ui'),
         'area',
         'ui',
-        [...entities('ui'), ...entities('model'), core('localization', 'ui')],
-        area.shared ?? ESTIMATED_PARTS,
+        [
+          ...entities('ui'),
+          ...entities('model'),
+          core('localization', 'ui'),
+          core('navigation', 'ui'),
+          'interactions/confirming',
+          ...(area.shared ? [core('configuration', 'util')] : []),
+        ],
+        area.shared ?? partsOf(domain),
       );
       add(at('data-access'), 'area', 'data-access', [
         ...entities('data-access'),
@@ -307,33 +415,52 @@ export function planLibraries() {
         ...[...area.core, ...(domain.core ?? [])].map((name) =>
           core(name, 'data-access'),
         ),
+        ...(area.core.includes('reporting') ? [core('reporting', 'util')] : []),
         ...(sends('topic', 'from') || sends('topic', 'to')
           ? [core('notifications', 'util')]
           : []),
-        ...(sends('action', 'to') ? [core('actions', 'util')] : []),
+        ...(sends('action', 'to')
+          ? [core('actions', 'util'), core('navigation', 'util')]
+          : []),
+        ...(REMEMBERS.includes(`${area.name}/${domain.name}`)
+          ? [core('storage', 'util')]
+          : []),
       ]);
       add(at('testing'), 'area', 'testing', [
         at('data-access'),
         ...entities('testing'),
         ...entities('model'),
+        core('configuration', 'testing'),
+        core('session', 'testing'),
+        ...(pages.length
+          ? [
+              core('layout', 'util'),
+              core('tracking', 'testing'),
+              core('widgets', 'testing'),
+            ]
+          : []),
+        ...usedEntities(area, domain)
+          .filter((entity) => entityHas(entity, 'contract'))
+          .map((entity) => `entities/${entity}/testing`),
       ]);
     }
   }
   return libraries;
 }
 
-/** A rough guess from a page's name, used only to count its components. */
-function kindOfPage(page) {
-  if (
-    /^(create|edit|start|book|write|open|request|connect|add|post|answer|set up|make|buy|redeem|sign|register|reset|ask|contact|report a|confirm|choose|give|import|change|cancel|arrange|upload)\b|settings|editor|builder|application|checkout|calculator|preferences|onboarding/.test(
-      page,
-    )
-  ) {
-    return 'form';
-  }
-  return /s$|queue|index|directory|history|lookup|log$/.test(page)
-    ? 'list'
-    : 'detail';
+/** Pages whose name says something else than what they are. */
+const KINDS = JSON.parse(
+  readFileSync(new URL('./page-kinds.json', import.meta.url), 'utf8'),
+);
+
+/**
+ * What a page is: a `list`, a `form`, the `detail` of one thing with its id in
+ * the address, or an `overview`, which needs no id.
+ *
+ * @param domain with its area, such as `orders/returns`
+ */
+export function kindOfPage(page, domain) {
+  return KINDS[`${domain}/${slug(page)}`];
 }
 
 /** Who can open a domain's pages: its own setting, or its area's. */
