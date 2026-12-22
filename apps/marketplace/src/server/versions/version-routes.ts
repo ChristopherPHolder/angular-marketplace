@@ -29,9 +29,24 @@ const version = {
     sections: { type: 'array', items: text },
   },
 } as const;
+const plan = {
+  type: 'object',
+  properties: {
+    at: text,
+    by: text,
+    note: text,
+    sections: { type: 'array', items: text },
+  },
+} as const;
+const note = { type: 'string', maxLength: 500 } as const;
+const versionNumber = {
+  type: 'object',
+  properties: { number: { type: 'integer' } },
+} as const;
 const draft = {
   type: 'object',
   properties: {
+    plan,
     revision: { type: 'integer' },
     published: anyObject,
     changes: anyObject,
@@ -100,7 +115,7 @@ export const versionRoutes: FastifyPluginAsync = async (app) => {
         body: {
           type: 'object',
           required: ['revision'],
-          properties: { revision, note: { type: 'string', maxLength: 500 } },
+          properties: { revision, note },
         },
         response: { 201: version },
       },
@@ -121,12 +136,67 @@ export const versionRoutes: FastifyPluginAsync = async (app) => {
     },
   );
 
+  app.get<{ Params: { number: number } }>(
+    '/versions/:number',
+    { schema: { params: versionNumber, response: { 200: anyObject } } },
+    async ({ market, params }) =>
+      market.versions.configurationOf(params.number),
+  );
+
+  app.put<{ Body: { revision: number; at: string; note?: string } }>(
+    '/plan',
+    {
+      onRequest: mayPublish,
+      schema: {
+        body: {
+          type: 'object',
+          required: ['revision', 'at'],
+          properties: {
+            revision,
+            note,
+            at: { type: 'string', format: 'date-time' },
+          },
+        },
+        response: { 200: plan },
+      },
+    },
+    async ({ market, visitor, body }) => {
+      const { revision, at, note } = body;
+      const planned = market.versions.schedule(
+        revision,
+        at,
+        note,
+        nameOf(visitor),
+      );
+      market.audit.add(
+        visitor,
+        `Planned a version for ${planned.at}`,
+        market.configuration.name,
+      );
+      return planned;
+    },
+  );
+
+  app.delete(
+    '/plan',
+    { onRequest: mayPublish },
+    async ({ market, visitor }, reply) => {
+      market.versions.cancelPlan();
+      market.audit.add(
+        visitor,
+        'Cancelled the planned version',
+        market.configuration.name,
+      );
+      return reply.code(204).send();
+    },
+  );
+
   app.post<{ Params: { number: number }; Body: { revision: number } }>(
     '/versions/:number/restore',
     {
       onRequest: mayPublish,
       schema: {
-        params: { type: 'object', properties: { number: { type: 'integer' } } },
+        params: versionNumber,
         body: {
           type: 'object',
           required: ['revision'],
@@ -149,5 +219,6 @@ const nameOf = ({ user }: Visitor) => user?.name ?? '';
 
 const draftOf = ({ versions }: OpenMarket) => ({
   ...versions.draft,
+  plan: versions.plan,
   published: versions.published,
 });
