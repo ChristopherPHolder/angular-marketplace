@@ -3,14 +3,7 @@ import type { Money } from '@marketplace/toolkit/money';
 import type { Chance } from './chance';
 import type { Motif, Per } from './goods';
 import type { Language } from './languages';
-import {
-  BRANDS,
-  CITIES,
-  City,
-  personName,
-  shopName,
-  streetName,
-} from './made-up-names';
+import { City, personName, shopName, streetName } from './made-up-names';
 import { WORDS } from './words';
 
 /** What the other parts of a listing already say, so its details don't contradict them. */
