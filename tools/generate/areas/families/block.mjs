@@ -11,7 +11,10 @@ import { namesOf, seedOf } from './about.mjs';
  */
 export const block = (write) => (at) => {
   const made = write(at, partsOf(at));
-  const { designs, below, above, wrapDesigns, styles } = made;
+  const { designs, below, above, wrapDesigns, styles, options = [] } = made;
+  const hasText = options.some(({ name }) => name === 'text');
+  const plain = (template) =>
+    hasText ? template : template.replaceAll(' [text]="options().text"', '');
   return {
     skeleton: 'picture',
     ...made,
@@ -20,7 +23,10 @@ export const block = (write) => (at) => {
     ...(below && { below: html(below) }),
     ...(wrapDesigns && { wrapDesigns: (inside) => html(wrapDesigns(inside)) }),
     designs: Object.fromEntries(
-      Object.entries(designs).map(([name, design]) => [name, expand(design)]),
+      Object.entries(designs).map(([name, design]) => [
+        name,
+        expand({ ...design, template: plain(design.template) }),
+      ]),
     ),
   };
 };
@@ -63,20 +69,33 @@ export const css = (styles) =>
     .replaceAll('@wide', '@container (width >= 40rem)')
     .replaceAll('@moving', '@media (prefers-reduced-motion: no-preference)');
 
+/**
+ * Text over a picture sits on this, whatever the picture shows: with 78% of the
+ * color of the text behind the color of the background, the two stay at least
+ * 4.5:1 apart, in a light market and in a dark one.
+ */
+export const SHADE = 'color-mix(in srgb, var(--color-text) 78%, transparent)';
+
+/** Pads the text by `space` and fades the shade in above its first line. */
+export const shaded = (space) =>
+  `padding-block-start: ${space}; background: linear-gradient(transparent, ${SHADE} calc(${space} - var(--space)));`;
+
 /** Where the page about something is, without its id. */
 export const pathTo = (at, entity) =>
   detailPathFor(domainOf(at.domain), entityOf(entity));
 
-/** The parts of `blocks/<domain>/ui`, as tags. */
+/** The parts that blocks share, as tags. */
 function partsOf(at) {
   const start = `${at.prefix}-${at.domain.split('/')[1]}`;
   return {
     /** The heading and the sentence below it, from the options. */
     heading: (more = '') =>
-      `<${start}-heading [heading]="options().title" [text]="options().text"${more} />`,
-    /** The button from the options. */
+      `<blocks-block-heading [heading]="options().title" [text]="options().text"${more} />`,
+    /** The button from the options, to a page of the market or another site. */
     action: (variant = 'primary', label = 'label', link = 'link') =>
-      `<${start}-action${variant === 'primary' ? '' : ` variant="${variant}"`} [label]="options().${label}" [link]="options().${link}" />`,
+      `@if (options().${label} && options().${link}) {
+        <a dsButton${variant === 'primary' ? '' : ` variant="${variant}"`} [coreMarketLink]="options().${link}">{{ options().${label} | text }}</a>
+      }`,
     offer: (one) => `<${start}-offer [promotion]="${one}" />`,
     code: (code) => `<${start}-code [code]="${code}" />`,
     /** The address of the page about something, for a link. */
@@ -239,7 +258,7 @@ export function pictured(at, count, { others = {} } = {}) {
 /** A picture that fills the box around it. `phone` and `desktop` say how wide that is. */
 export const image = (picture, phone, desktop, more = '') =>
   `@if (${picture}; as picture) {
-    <core-media-image ratio="auto" [picture]="picture" [sizes]="{ phone: '${phone}', desktop: '${desktop}' }"${more} />
+    <core-media-image${more.includes('ratio=') ? '' : ' ratio="auto"'} [picture]="picture" [sizes]="{ phone: '${phone}', desktop: '${desktop}' }"${more} />
   }`;
 
 /** A round button with nothing but an icon. Goes with `ROUND`. */
@@ -263,17 +282,6 @@ export const turning = (turns = 'turns') =>
 export const linked = (inside = 'a') =>
   `${inside}:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }`;
 
-/** What there is to know about a listing, as far as the market asks for it. */
-export const facts = (
-  listing,
-  limit,
-) => `  private readonly market = inject(MarketStore);
-  protected readonly facts = computed(() => {
-    const listing = ${listing};
-    const type = listing && this.market.configuration().catalog[listing.type];
-    return type ? cardAttributes(type, listing.attributes, ${limit}) : [];
-  });`;
-
 /** Listings on a map, with the ground below them. */
 export const onMap = (listings) => `  private readonly maps = inject(Maps);
   private readonly texts = inject(Texts);
@@ -289,25 +297,6 @@ export const onMap = (listings) => `  private readonly maps = inject(Maps);
   protected readonly area = signal<Bounds | undefined>(undefined);
   private readonly shapes = this.maps.shapes(this.area);
   protected readonly ground = computed(() => (this.shapes.hasValue() ? this.shapes.value() : []));`;
-
-/** The two buttons of a rail. */
-export const railButtons = (rail = 'rail') =>
-  `<div class="buttons">
-    ${round('chevron-left', 'Previous', `${rail}.previous()`, ` [attr.aria-disabled]="${rail}.isAtStart()"`)}
-    ${round('chevron-right', 'Next', `${rail}.next()`, ` [attr.aria-disabled]="${rail}.isAtEnd()"`)}
-  </div>`;
-
-/** The attributes of a rail. `label` is a text, and `more` such as ` centred`. */
-export const railOf = (domain, label, more = '') =>
-  `class="rail" blocks${pascal(domain)}Rail #rail="rail" interactionMoving${more} [label]="${label} | text" (moved)="$event === 'next' ? rail.next() : rail.previous()"`;
-
-export const RAIL = `.rail { display: flex; gap: s(4); margin: 0; padding: s(1); overflow-x: auto; overscroll-behavior-x: contain; list-style: none; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.rail > * { flex: none; scroll-snap-align: start; }
-.rail:focus-visible { border-radius: var(--radius); outline: 2px solid var(--color-focus); outline-offset: 2px; }
-@moving { .rail { scroll-behavior: smooth; } }
-.buttons { display: flex; gap: s(2); }
-.buttons [aria-disabled='true'] { opacity: 0.4; cursor: default; }
-${ROUND}`;
 
 /** Slides in the design system's swiper, moved the way the market chose. */
 export const swiper = ({
