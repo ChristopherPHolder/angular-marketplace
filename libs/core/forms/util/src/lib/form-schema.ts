@@ -15,6 +15,7 @@ export type FieldType =
   | 'choice'
   | 'choices'
   | 'rows'
+  | 'group'
   | 'custom';
 
 export interface FieldOption {
@@ -35,8 +36,16 @@ export interface FieldSchema {
   readonly options?: readonly FieldOption[];
   /** What every line of `rows` asks. The answer has one text per line, see `rowOf()`. */
   readonly columns?: readonly RowColumn[];
-  /** How many lines `rows` may have. */
+  /** How many lines `rows` may have, or how many times a `group` is asked. */
   readonly most?: number;
+  /** What a `group` asks each time, such as the name and birthday of every passenger. */
+  readonly fields?: readonly FieldSchema[];
+  /** How often a `group` is asked at least. */
+  readonly least?: number;
+  /** What one of a `group` is called, such as `Passenger {number}`. */
+  readonly title?: string;
+  /** On the button for one more of a `group`, such as `Add a passenger`. */
+  readonly addLabel?: string;
   readonly help?: string;
   /** Shown after the input, such as `m²`. */
   readonly unit?: string;
@@ -65,7 +74,19 @@ export function startingValues(
   known: FormValues = {},
 ): Record<string, unknown> {
   return Object.fromEntries(
-    fields.map((field) => [field.name, known[field.name] ?? emptyValue(field)]),
+    fields.map((field) => [
+      field.name,
+      startingValue(field, known[field.name]),
+    ]),
+  );
+}
+
+function startingValue(field: FieldSchema, known: unknown): unknown {
+  if (field.type !== 'group') return known ?? emptyValue(field);
+  const { fields = [], least = 0 } = field;
+  const groups = Array.isArray(known) ? (known as readonly FormValues[]) : [];
+  return Array.from({ length: Math.max(groups.length, least) }, (_, index) =>
+    startingValues({ fields }, groups[index]),
   );
 }
 

@@ -19,8 +19,10 @@ import { UniqueIds } from '@marketplace/toolkit/ids';
 import { form, submit } from '@angular/forms/signals';
 import {
   FieldProblem,
+  FieldSchema,
   FormSchema,
   FormValues,
+  answerTo,
   fieldOf,
   schemaRules,
   startingValues,
@@ -28,7 +30,18 @@ import {
 } from '@marketplace/core/forms/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { CustomField, CustomFieldContext } from '../custom-field/custom-field';
+import { UNTITLED } from '../group-control/group-control';
 import { SchemaFormField } from '../schema-form-field/schema-form-field';
+
+/** One line of the summary, and where it leads. */
+interface Mistake {
+  readonly problem: FieldProblem;
+  readonly label: string;
+  readonly id: string;
+  /** Which one of a group, such as the second `Passenger {number}`. */
+  readonly group?: string;
+  readonly number?: number;
+}
 
 /**
  * A whole form, drawn from its schema:
@@ -75,7 +88,8 @@ export class SchemaForm {
   private readonly sent = signal<FormValues>({});
   private readonly unsolved = computed(() =>
     this.problems().filter(
-      ({ field }) => this.model()[field] === this.sent()[field],
+      ({ field }) =>
+        answerTo(this.model(), field) === answerTo(this.sent(), field),
     ),
   );
   private readonly id = inject(UniqueIds).next('core-form');
@@ -99,14 +113,28 @@ export class SchemaForm {
   private readonly mistakes = computed(() =>
     validate(this.schema(), this.model()),
   );
-  protected readonly summary = computed(() => {
+  protected readonly summary = computed((): readonly Mistake[] => {
     const found = [
       ...(this.tried() ? this.mistakes() : []),
       ...this.unsolved(),
     ];
     return this.fields().flatMap(({ field, id }) => {
-      const problem = found.find((one) => one.field === field.name);
-      return problem ? [{ problem, label: field.label, id }] : [];
+      const ofField = found.filter((one) => one.field === field.name);
+      const inside = found.filter((one) =>
+        one.field.startsWith(`${field.name}.`),
+      );
+      return [
+        ...ofField.slice(0, 1).map((problem) => ({
+          problem,
+          label: field.label,
+          id,
+        })),
+        ...inside.map((problem) => ({
+          problem,
+          ...placeInGroup(field, problem.field),
+          id: `${this.id}-${problem.field.replaceAll('.', '-')}`,
+        })),
+      ];
     });
   });
 
@@ -140,6 +168,20 @@ export class SchemaForm {
   protected goTo(id: string): void {
     this.host.nativeElement.querySelector<HTMLElement>(`[id="${id}"]`)?.focus();
   }
+}
+
+/** `passengers.1.name` is what the second passenger was asked under "Name". */
+function placeInGroup(
+  { title, fields = [] }: FieldSchema,
+  path: string,
+): Pick<Mistake, 'label' | 'group' | 'number'> {
+  const [, index, name] = path.split('.');
+  const field = fields.find((one) => one.name === name);
+  return {
+    label: field?.label ?? name,
+    group: title ?? UNTITLED,
+    number: Number(index) + 1,
+  };
 }
 
 function hasSameValues(a: FormValues, b: FormValues): boolean {

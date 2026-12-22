@@ -6,6 +6,9 @@
         @for (entry of summary(); track entry.id) {
           <li>
             <button type="button" (click)="goTo(entry.id)">
+              @if (entry.group; as group) {
+                {{ group | text: { number: entry.number ?? 1 } }},
+              }
               {{ entry.label | text }}:
               {{ entry.problem.text | text: entry.problem.values }}
             </button>

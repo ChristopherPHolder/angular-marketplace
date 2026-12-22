@@ -134,5 +134,9 @@ export class FormDrafts {
 const key = (form: string) => `draft:${form}`;
 
 function isNothing(value: unknown): boolean {
+  if (Array.isArray(value)) return value.every(isNothing);
+  if (typeof value === 'object' && value !== null) {
+    return Object.values(value).every(isNothing);
+  }
   return isEmpty(value) || value === false;
 }

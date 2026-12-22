@@ -48,6 +48,42 @@ describe(validate, () => {
     ]);
   });
 
+  describe('of a group', () => {
+    const passengers: FieldSchema = {
+      name: 'passengers',
+      label: 'Passengers',
+      type: 'group',
+      least: 1,
+      most: 2,
+      fields: [
+        { name: 'name', label: 'Name', type: 'text', required: true },
+        { name: 'born', label: 'Born', type: 'date' },
+      ],
+    };
+    const check = (value: unknown) =>
+      validate({ fields: [passengers] }, { passengers: value }).map(
+        ({ field, message }) => `${field}: ${message}`,
+      );
+
+    it('says which one is wrong', () => {
+      expect(
+        check([
+          { name: 'Ida', born: '' },
+          { name: '', born: '' },
+        ]),
+      ).toEqual(['passengers.1.name: Fill this in']);
+    });
+
+    it('wants neither too few nor too many', () => {
+      const one = { name: 'Ida', born: '' };
+
+      expect(check([])).toEqual(['passengers: Add 1 or more']);
+      expect(check([one, one, one])).toEqual([
+        'passengers: Keep to 2 or fewer',
+      ]);
+    });
+  });
+
   describe('of lines', () => {
     const services: FieldSchema = {
       name: 'services',

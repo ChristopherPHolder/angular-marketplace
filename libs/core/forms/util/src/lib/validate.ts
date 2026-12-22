@@ -3,7 +3,7 @@ import { RowColumn, cellsOf } from './rows';
 
 /** Something the person has to correct. Fits where signal forms expect a `ValidationError`. */
 export interface FieldProblem {
-  /** The name of the field. */
+  /** The name of the field. In a `group` it is `passengers.1.name`, for the second one. */
   readonly field: string;
   readonly kind: 'required' | 'min' | 'max' | 'format' | 'option' | 'server';
   /** Ready to read, in English. */
@@ -32,8 +32,22 @@ export function validate(
   { fields }: FormSchema,
   values: FormValues,
 ): FieldProblem[] {
-  return fields.flatMap(
-    (field) => validateField(field, values[field.name]) ?? [],
+  return fields.flatMap((field) => {
+    const value = values[field.name];
+    return validateField(field, value) ?? validateGroups(field, value);
+  });
+}
+
+function validateGroups(
+  { name, type, fields = [] }: FieldSchema,
+  value: unknown,
+): FieldProblem[] {
+  if (type !== 'group' || !Array.isArray(value)) return [];
+  return (value as readonly FormValues[]).flatMap((group, index) =>
+    validate({ fields }, group).map((problem) => ({
+      ...problem,
+      field: `${name}.${index}.${problem.field}`,
+    })),
   );
 }
 
@@ -41,6 +55,7 @@ export function validateField(
   field: FieldSchema,
   value: unknown,
 ): FieldProblem | undefined {
+  if (field.type === 'group') return checkCount(field, value);
   if (isEmpty(value) || (field.type === 'yes-no' && value === false)) {
     return field.required
       ? problem(field, 'required', requiredText(field))
@@ -80,6 +95,18 @@ function checkOptions({ name, type, options }: FieldSchema, value: unknown) {
   return chosen.every((one) => known.has(one))
     ? undefined
     : problem({ name }, 'option', 'Choose one of the options');
+}
+
+function checkCount(field: FieldSchema, value: unknown) {
+  const { required, least = required ? 1 : 0, most = Infinity } = field;
+  const count = Array.isArray(value) ? value.length : 0;
+  if (count < least) {
+    return problem(field, 'min', 'Add {min} or more', { min: least });
+  }
+  if (count > most) {
+    return problem(field, 'max', 'Keep to {max} or fewer', { max: most });
+  }
+  return undefined;
 }
 
 /** The first thing wrong in any line. People read which line it is. */

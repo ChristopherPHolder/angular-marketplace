@@ -93,6 +93,20 @@
           [formField]="list()"
         />
       }
+      @case ('group') {
+        <core-group-control [field]="field()" [formField]="groups()">
+          <ng-template let-index>
+            @for (inner of field().fields; track inner.name) {
+              <core-schema-form-field
+                [field]="inner"
+                [tree]="innerTree(index, inner)"
+                [controlId]="id + '-' + index + '-' + inner.name"
+                [custom]="custom()"
+              />
+            }
+          </ng-template>
+        </core-group-control>
+      }
       @case ('custom') {
         <ng-container
           [ngTemplateOutlet]="custom() ?? null"
