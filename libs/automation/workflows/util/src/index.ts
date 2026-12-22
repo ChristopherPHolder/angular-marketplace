@@ -3,6 +3,7 @@ export * from './lib/check-flow';
 export * from './lib/compare-flows';
 export * from './lib/conditions';
 export * from './lib/describe-step';
+export * from './lib/draw-flow';
 export * from './lib/edit-flow';
 export * from './lib/flow';
 export * from './lib/flow-catalog';

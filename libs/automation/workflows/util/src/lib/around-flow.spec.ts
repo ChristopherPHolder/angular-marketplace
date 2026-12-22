@@ -1,4 +1,3 @@
-import { workflowMother } from '@marketplace/entities/workflow/testing';
 import { aroundFlow, decideWith } from './around-flow';
 
 const table = {
@@ -43,12 +42,20 @@ function publish(
   kind: 'flow' | 'approval' | 'table',
   definition: Readonly<Record<string, unknown>> = {},
 ) {
-  const [version] = workflowMother.build().versions;
-  return workflowMother.build({
+  return {
     id,
     kind,
-    status: 'on',
+    status: 'on' as const,
     version: 1,
-    versions: [{ ...version, number: 1, definition }],
-  });
+    versions: [
+      {
+        number: 1,
+        note: '',
+        publishedById: 'demo:3',
+        publishedByName: 'Noor Vale',
+        publishedAt: '2026-03-09T12:00:00Z',
+        definition,
+      },
+    ],
+  };
 }
