@@ -62,7 +62,8 @@ describe('the views of a review', () => {
 
     await screen.findByRole('link', { name: 'Comet' });
 
-    expect(screen.queryByText('Published')).toBeNull();
+    // Not by its word: a date can be called "Published" as well.
+    expect(document.querySelector('entity-review-label')).toBeNull();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

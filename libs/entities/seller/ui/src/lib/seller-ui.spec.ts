@@ -64,7 +64,8 @@ describe('the views of a seller', () => {
 
     await screen.findByRole('link', { name: 'Comet' });
 
-    expect(screen.queryByText('Active')).toBeNull();
+    // Not by its word: a date can be called "Published" as well.
+    expect(document.querySelector('entity-seller-label')).toBeNull();
   });
 
   it('lists everything known, and leaves out the rest', async () => {

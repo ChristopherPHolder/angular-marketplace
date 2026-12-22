@@ -83,7 +83,8 @@ describe('the views of a listing', () => {
 
     await screen.findByRole('link', { name: 'Comet' });
 
-    expect(screen.queryByText('Live')).toBeNull();
+    // Not by its word: a date can be called "Published" as well.
+    expect(document.querySelector('entity-listing-label')).toBeNull();
   });
 
   it('lists everything known, and leaves out the rest', async () => {
