@@ -24,14 +24,16 @@
 
   :host(.attached) & {
     --ds-button-radius: 0;
+    --ds-button-border-width: 0;
+    --ds-button-focus-offset: -3px;
 
     flex-wrap: nowrap;
-    gap: 0;
+    gap: 1px;
     width: fit-content;
     overflow: clip;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    overflow-clip-margin: 4px;
+    background: var(--color-border);
   }
 
   :host(.attached[data-align='fill']) & {

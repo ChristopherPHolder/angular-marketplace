@@ -10,13 +10,14 @@
   min-height: var(--height);
   margin: 0;
   padding: calc(var(--space) * 1.5) calc(var(--space) * 4);
-  border: 1px solid var(--edge);
+  border: var(--ds-button-border-width, 1px) solid var(--edge);
   border-radius: var(--ds-button-radius, var(--radius));
   background: var(--background);
   color: var(--foreground);
   font: 600 0.9375rem / 1.25 var(--font-body);
   text-align: center;
   text-decoration: none;
+  vertical-align: middle;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
@@ -66,7 +67,7 @@
 :host(:focus-visible) {
   z-index: 1;
   outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: var(--ds-button-focus-offset, 2px);
 }
 
 :host(:active:not([aria-disabled])) {

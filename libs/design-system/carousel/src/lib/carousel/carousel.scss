@@ -55,6 +55,7 @@ button {
 .arrow {
   display: grid;
   place-items: center;
+  flex: none;
   width: 40px;
   height: 40px;
   border: 1px solid var(--color-border);
@@ -94,8 +95,8 @@ svg {
 
 .dots {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
 /* Small to look at, big enough to hit. */
@@ -103,8 +104,14 @@ svg {
   display: grid;
   place-items: center;
   width: 24px;
+  min-width: 0;
   height: 32px;
   border-radius: var(--radius);
+
+  @media (pointer: coarse) {
+    width: 44px;
+    height: 44px;
+  }
 
   &::after {
     width: 8px;

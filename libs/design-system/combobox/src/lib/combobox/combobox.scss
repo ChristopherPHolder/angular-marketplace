@@ -130,7 +130,8 @@ button {
   }
 }
 
-ul {
+ul,
+p {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -182,13 +183,8 @@ p {
   font-size: 0.8125rem;
 }
 
-p {
-  margin: 0;
+p:not(:empty) {
   padding: calc(var(--space) * 3) calc(var(--space) * 2);
-
-  &:empty {
-    padding: 0;
-  }
 }
 
 .loading {

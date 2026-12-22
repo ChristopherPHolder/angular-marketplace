@@ -11,6 +11,7 @@ summary {
   display: flex;
   align-items: center;
   gap: calc(var(--space) * 3);
+  box-sizing: border-box;
   min-height: 44px;
   padding: calc(var(--space) * 3) var(--ds-accordion-item-padding, var(--space));
   border-radius: var(--radius);
