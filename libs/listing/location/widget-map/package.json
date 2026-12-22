@@ -11,9 +11,7 @@
     "@marketplace/core/maps/ui": "0.0.1",
     "@marketplace/core/maps/util": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
-    "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
-    "@marketplace/design-system/icon": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/listing/location/data-access": "0.0.1"
   },
