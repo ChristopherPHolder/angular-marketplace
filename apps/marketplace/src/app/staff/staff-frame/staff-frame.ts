@@ -3,7 +3,6 @@ import { RouterOutlet } from '@angular/router';
 import { Actions } from '@marketplace/core/actions/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { FrameLayout, Slot } from '@marketplace/core/layout/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { NotificationOutlet } from '@marketplace/core/notifications/ui';
 import { OfflineBanner } from '@marketplace/core/offline/ui';
@@ -26,7 +25,6 @@ import { StaffSections } from '../staff-sections/staff-sections';
     Slot,
     StaffMenu,
     StaffSections,
-    TextPipe,
   ],
   templateUrl: './staff-frame.html',
   styleUrl: './staff-frame.scss',
