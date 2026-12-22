@@ -80,7 +80,8 @@ core-page-layout:has(> core-layout-outlet > .part) {
 /* Even so, what goes together stands beside each other where there is room. */
 @media (width >= 60rem) {
   core-page-layout:has(
-    > core-layout-outlet > :is([data-slot='media'], [data-slot='side'])
+    > core-layout-outlet
+      > :is([data-slot='media'], [data-slot='side'], [data-slot='filters'])
   ) {
     --part-gap: 0;
 
@@ -90,6 +91,10 @@ core-page-layout:has(> core-layout-outlet > .part) {
     gap: calc(var(--space, 4px) * 8) calc(var(--space, 4px) * 10);
   }
 
+  core-page-layout:has(> core-layout-outlet > [data-slot='filters']) {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+
   core-page-layout > core-layout-outlet > .part {
     grid-column: 1 / -1;
     min-width: 0;
@@ -97,8 +102,15 @@ core-page-layout:has(> core-layout-outlet > .part) {
 
   core-page-layout
     > core-layout-outlet
-    > :is([data-slot='media'], [data-slot='main']) {
+    > :is([data-slot='media'], [data-slot='main'], [data-slot='filters']) {
     grid-column: 1;
+  }
+
+  core-page-layout
+    > core-layout-outlet
+    > [data-slot='filters']
+    ~ [data-slot='main'] {
+    grid-column: 2;
   }
 
   core-page-layout > core-layout-outlet > [data-slot='side'],
