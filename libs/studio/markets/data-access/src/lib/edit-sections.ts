@@ -31,7 +31,12 @@ export function editSections(
     isBusy: saving.isBusy,
     problem: saving.problem,
     save: () => saving.run(() => draft.save(...sections)),
-    undo: () => draft.undo(...sections),
+    canStepBack: computed(() => draft.canGo('back', ...sections)),
+    canStepForward: computed(() => draft.canGo('forward', ...sections)),
+    stepBack: () => draft.go('back', ...sections),
+    stepForward: () => draft.go('forward', ...sections),
+    /** Everything that isn't saved. */
+    discard: () => draft.undo(...sections),
     reload: () => draft.reload(),
   };
 }

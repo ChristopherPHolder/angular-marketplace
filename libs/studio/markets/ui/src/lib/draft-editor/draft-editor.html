@@ -13,8 +13,12 @@
       [waiting]="editing().isWaiting()"
       [busy]="editing().isBusy()"
       [problem]="editing().problem()"
+      [canStepBack]="editing().canStepBack()"
+      [canStepForward]="editing().canStepForward()"
       (saved)="editing().save()"
-      (undone)="editing().undo()"
+      (steppedBack)="editing().stepBack()"
+      (steppedForward)="editing().stepForward()"
+      (discarded)="editing().discard()"
     />
   }
 } @else if (editing().error()) {

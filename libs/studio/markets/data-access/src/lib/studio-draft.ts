@@ -13,6 +13,7 @@ import {
   MarketConfiguration,
   MarketStore,
 } from '@marketplace/core/configuration/util';
+import { NO_STEPS, forget, hasStep, remember, travel } from './edit-steps';
 
 /** Whole sections of a configuration, such as the theme. The address of a market never changes. */
 export type Changes = Partial<Omit<MarketConfiguration, 'market'>>;
@@ -76,6 +77,10 @@ export class StudioDraft {
     source: this.market,
     computation: () => ({}),
   });
+  private readonly steps = linkedSignal({
+    source: this.market,
+    computation: () => NO_STEPS,
+  });
   private readonly versionsRead = signal(0);
 
   readonly error = this.loading.error;
@@ -110,6 +115,9 @@ export class StudioDraft {
     const draft = this.draft();
     if (!draft) return;
     const saved: MarketConfiguration = { ...draft.published, ...draft.changes };
+    this.steps.update((steps) =>
+      remember(steps, this.edits(), Object.keys(changes), Date.now()),
+    );
     this.edits.update((edits) =>
       only(
         { ...edits, ...changes },
@@ -122,8 +130,26 @@ export class StudioDraft {
     return this.unsaved().some((name) => sections.includes(name));
   }
 
+  /** There is a change of these sections to take back, or to make again. */
+  canGo(
+    direction: 'back' | 'forward',
+    ...sections: readonly SectionName[]
+  ): boolean {
+    const { past, future } = this.steps();
+    return hasStep(direction === 'back' ? past : future, sections);
+  }
+
+  /** One change back, or the one that was taken back again. */
+  go(direction: 'back' | 'forward', ...sections: readonly SectionName[]): void {
+    const gone = travel(this.steps(), direction, this.edits(), sections);
+    if (!gone) return;
+    this.steps.set(gone.steps);
+    this.edits.set(gone.edits as Changes);
+  }
+
   /** Back to what was saved last. */
   undo(...sections: readonly SectionName[]): void {
+    this.steps.update((steps) => forget(steps, sections));
     this.edits.update((edits) =>
       only(edits, (name) => !sections.includes(name)),
     );
@@ -202,6 +228,7 @@ export class StudioDraft {
       { revision: this.draft()?.revision },
     );
     this.edits.set({});
+    this.steps.set(NO_STEPS);
     this.loading.set(draft);
   }
 

@@ -17,6 +17,20 @@ describe(DraftEditor, () => {
     await screen.findByRole('textbox', { name: 'Name' });
   });
 
+  it('goes a step back with the keyboard, but not while somebody writes', async () => {
+    const page = openPage();
+    const name = await screen.findByRole('textbox', { name: 'Name' });
+
+    await userEvent.click(name);
+    await userEvent.keyboard('{Control>}z{/Control}');
+    expect(page.stepBack).not.toHaveBeenCalled();
+
+    name.blur();
+    await userEvent.keyboard('{Control>}z{Shift>}z{/Shift}{/Control}');
+    expect(page.stepBack).toHaveBeenCalledOnce();
+    expect(page.stepForward).toHaveBeenCalledOnce();
+  });
+
   it('saves when somebody asks for it', async () => {
     const { save } = openPage();
 
@@ -71,6 +85,10 @@ class Page implements Editing {
   readonly isBusy = signal(false);
   readonly problem = signal(undefined);
   readonly save = vi.fn();
-  readonly undo = vi.fn();
+  readonly canStepBack = signal(true);
+  readonly canStepForward = signal(true);
+  readonly stepBack = vi.fn();
+  readonly stepForward = vi.fn();
+  readonly discard = vi.fn();
   readonly reload = vi.fn();
 }

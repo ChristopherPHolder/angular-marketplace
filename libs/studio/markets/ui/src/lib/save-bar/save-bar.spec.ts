@@ -15,15 +15,24 @@ describe(SaveBar, () => {
   });
 
   it('saves or takes back what changed', async () => {
-    const { saved, undone } = mountBar({ unsaved: true });
+    const { saved, steppedBack, discarded } = mountBar({
+      unsaved: true,
+      canStepBack: true,
+    });
 
     await userEvent.click(
       await screen.findByRole('button', { name: 'Save the draft' }),
     );
     await userEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Discard' }));
 
     expect(saved).toHaveBeenCalledOnce();
-    expect(undone).toHaveBeenCalledOnce();
+    expect(steppedBack).toHaveBeenCalledOnce();
+    expect(discarded).toHaveBeenCalledOnce();
+    expect(screen.getByRole('button', { name: 'Redo' })).toHaveProperty(
+      'disabled',
+      true,
+    );
   });
 
   it('leads to publishing once it is saved', async () => {
@@ -44,9 +53,10 @@ describe(SaveBar, () => {
   function mountBar(inputs: {
     unsaved: boolean;
     waiting?: boolean;
+    canStepBack?: boolean;
     problem?: string;
   }) {
-    const [saved, undone] = [vi.fn(), vi.fn()];
+    const [saved, steppedBack, discarded] = [vi.fn(), vi.fn(), vi.fn()];
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     TestBed.createComponent(SaveBar, {
       bindings: [
@@ -54,9 +64,10 @@ describe(SaveBar, () => {
           inputBinding(name, () => value),
         ),
         outputBinding('saved', saved),
-        outputBinding('undone', undone),
+        outputBinding('steppedBack', steppedBack),
+        outputBinding('discarded', discarded),
       ],
     });
-    return { saved, undone };
+    return { saved, steppedBack, discarded };
   }
 });
