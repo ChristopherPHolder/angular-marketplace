@@ -23,8 +23,12 @@ footer {
     scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
+  .hero {
+    padding: calc(var(--space) * 4) calc(var(--space) * 4) 0;
+  }
   .feed {
     min-block-size: var(--frame-height, 100dvh);
+    padding: calc(var(--space) * 4);
   }
   .end {
     position: sticky;
