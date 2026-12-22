@@ -55,7 +55,6 @@ export const purchase: Words = {
   'For what runs out quickly': 'Für alles, was schnell leer ist',
   'For whom': 'Für wen',
   'For: any': 'Für: alle',
-  'Full name': 'Vollständiger Name',
   'GC-7K2M-90QX': 'GC-7K2M-90QX',
   'Go to checkout': 'Zur Kasse',
   'Guest checkout': 'Ohne Konto bestellen',
@@ -65,7 +64,6 @@ export const purchase: Words = {
   'How many': 'Wie viele',
   'How much of it is tax?': 'Wie viel davon ist Steuer?',
   'How should it come?': 'Wie soll es kommen?',
-  'I agree to the terms': 'Ich stimme den Bedingungen zu',
   'I have read the contract': 'Ich habe den Vertrag gelesen',
   'It is held for you. We told the seller.':
     'Es ist für Sie zurückgelegt. Der Anbieter weiß Bescheid.',
@@ -111,7 +109,6 @@ export const purchase: Words = {
     'Noch hat niemand geboten. Das erste Gebot führt',
   'Not the seller. They see that the money is there, and send it.':
     'Nicht den Verkäufer. Er sieht, dass das Geld da ist, und verschickt es.',
-  'Note for the driver': 'Hinweis für die Zustellung',
   'One code for each order. It counts for everything that isn’t reduced already.':
     'Ein Code pro Bestellung. Er gilt für alles, was noch nicht reduziert ist.',
   'One less': 'Eins weniger',

@@ -13,7 +13,6 @@ export const blocks: Words = {
     '¿Puedo preguntar algo antes de decidirme?',
   'Cheaper together': 'Juntos, más barato',
   'Code that leads to the app': 'Código que lleva a la app',
-  Copied: 'Copiado',
   'Copy the code {code}': 'Copiar el código {code}',
   Decide: 'Decide',
   'Every seller has a page. It says how long they have been here and what others say about them.':
