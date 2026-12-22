@@ -10,7 +10,7 @@ What a real company has and we didn't is everything behind the shop. Goods arriv
 
 ## Decision
 
-Twelve areas are added, each with ten domains:
+Twelve areas are added, each with about ten domains:
 
 | Area                                          | What people do there                   |
 | --------------------------------------------- | -------------------------------------- |

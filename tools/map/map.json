@@ -2220,13 +2220,6 @@
           "entities": ["company", "order"]
         },
         {
-          "name": "quotes",
-          "pages": ["quotes", "quote", "ask for a quote"],
-          "widgets": ["open quotes"],
-          "uses": [],
-          "entities": ["quote", "listing"]
-        },
-        {
           "name": "requisitions",
           "pages": [
             "purchase requests",
@@ -4657,12 +4650,6 @@
     },
     {
       "via": "action",
-      "name": "quote.start",
-      "from": "listing/details",
-      "to": "business/quotes"
-    },
-    {
-      "via": "action",
       "name": "requisition.start",
       "from": "listing/details",
       "to": "business/requisitions"
@@ -4732,6 +4719,18 @@
       "name": "my next shift",
       "from": "staff/today",
       "to": "account/profile"
+    },
+    {
+      "via": "action",
+      "name": "quote.start",
+      "from": "listing/details",
+      "to": "product/requests"
+    },
+    {
+      "via": "action",
+      "name": "requisition.start",
+      "from": "product/requests",
+      "to": "business/requisitions"
     }
   ],
   "toolkit": [
