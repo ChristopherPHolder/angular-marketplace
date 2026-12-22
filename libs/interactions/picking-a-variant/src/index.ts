@@ -1,2 +1,3 @@
-export * from './lib/picking';
-export * from './lib/variants';
+export * from './lib/picking-a-variant';
+export * from './lib/variant-picker/variant-picker';
+export * from './lib/variant-option/variant-option';
