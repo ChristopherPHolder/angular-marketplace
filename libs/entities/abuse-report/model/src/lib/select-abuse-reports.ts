@@ -1,5 +1,5 @@
 import type { ListRequest, Page } from '@marketplace/core/api/util';
-import { searchWithin } from '@marketplace/core/search/util';
+import { askedFilters, searchWithin } from '@marketplace/core/search/util';
 import type { AbuseReport } from './abuse-report';
 
 /** The newest or highest first, unless asked otherwise. */
@@ -18,7 +18,7 @@ export function abuseReportWords(abuseReport: AbuseReport): string {
 }
 
 /**
- * Answers a request from a list that is already here: words, exact filters,
+ * Answers a request from a list that is already here: words, filters,
  * order and pages. Sources and fakes share it, so they agree.
  */
 export function selectAbuseReports(
@@ -37,9 +37,7 @@ export function selectAbuseReports(
       text,
       sort,
       page,
-      filters: Object.fromEntries(
-        Object.entries(filters).map(([name, value]) => [name, [value]]),
-      ),
+      filters: askedFilters(filters),
     },
     {
       text: abuseReportWords,

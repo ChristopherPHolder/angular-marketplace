@@ -1,5 +1,5 @@
 import type { ListRequest, Page } from '@marketplace/core/api/util';
-import { searchWithin } from '@marketplace/core/search/util';
+import { askedFilters, searchWithin } from '@marketplace/core/search/util';
 import type { Question } from './question';
 
 /** The newest or highest first, unless asked otherwise. */
@@ -18,7 +18,7 @@ export function questionWords(question: Question): string {
 }
 
 /**
- * Answers a request from a list that is already here: words, exact filters,
+ * Answers a request from a list that is already here: words, filters,
  * order and pages. Sources and fakes share it, so they agree.
  */
 export function selectQuestions(
@@ -37,9 +37,7 @@ export function selectQuestions(
       text,
       sort,
       page,
-      filters: Object.fromEntries(
-        Object.entries(filters).map(([name, value]) => [name, [value]]),
-      ),
+      filters: askedFilters(filters),
     },
     { text: questionWords, values: (question) => ({ ...question }), pageSize },
   );
