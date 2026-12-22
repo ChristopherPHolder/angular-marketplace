@@ -1,0 +1,22 @@
+<ul>
+  @for (item of reviews(); track item.id) {
+    <li>
+      @if (item.pictures[0]; as picture) {
+        <core-media-image
+          ratio="1"
+          [picture]="picture"
+          [sizes]="{ phone: '100vw', desktop: '16rem' }"
+        />
+      }
+      <div>
+        <h3>{{ item | reviewTitle }}</h3>
+        <ds-rating
+          [value]="item.rating"
+          [label]="'{rating} out of 5 stars' | text: { rating: item.rating }"
+        />
+        <p>{{ item.text }}</p>
+        <small>{{ item.authorName }}</small>
+      </div>
+    </li>
+  }
+</ul>

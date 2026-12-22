@@ -1,0 +1,45 @@
+import { Component, computed, input, output } from '@angular/core';
+import { SchemaForm } from '@marketplace/core/forms/ui';
+import { FormSchema, FormValues } from '@marketplace/core/forms/util';
+import {
+  ReviewListOptions,
+  readReviewListOptions,
+} from '../review-list-options';
+
+const SCHEMA: FormSchema = {
+  fields: [
+    { name: 'title', label: 'Heading', type: 'text' },
+    {
+      name: 'count',
+      label: 'How many at most',
+      type: 'number',
+      min: 1,
+      max: 24,
+    },
+  ],
+};
+
+/** The studio's form for “Review list”. */
+@Component({
+  selector: 'listing-review-list-settings',
+  imports: [SchemaForm],
+  template: `<core-schema-form
+    [schema]="schema"
+    [value]="values()"
+    submitLabel="Use these settings"
+    (submitted)="save($event)"
+  />`,
+})
+export class ReviewListSettings {
+  readonly options = input<Partial<ReviewListOptions>>({});
+  readonly optionsChange = output<Partial<ReviewListOptions>>();
+
+  protected readonly schema = SCHEMA;
+  protected readonly values = computed(
+    (): FormValues => ({ ...readReviewListOptions(this.options()) }),
+  );
+
+  protected save(values: FormValues): void {
+    this.optionsChange.emit(values);
+  }
+}

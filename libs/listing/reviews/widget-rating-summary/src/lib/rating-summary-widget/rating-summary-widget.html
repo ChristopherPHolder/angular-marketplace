@@ -1,0 +1,31 @@
+@if (reviews.hasValue()) {
+  @if (!reviews.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nobody has reviewed this yet' | text"
+      [level]="3"
+    />
+  } @else {
+    <h2>{{ options.title | text }}</h2>
+    @switch (design) {
+      @case ('breakdown') {
+        <listing-rating-summary-breakdown [summary]="summary()" />
+      }
+      @case ('by-topic') {
+        <listing-rating-summary-by-topic
+          [summary]="summary()"
+          [topics]="topics()"
+        />
+      }
+      @default {
+        <listing-rating-summary-stars [summary]="summary()" />
+      }
+    }
+  }
+} @else if (reviews.error()) {
+  <core-error-message
+    message="We couldn’t load the reviews"
+    (retry)="reviews.reload()"
+  />
+} @else {
+  <listing-rating-summary-skeleton />
+}
