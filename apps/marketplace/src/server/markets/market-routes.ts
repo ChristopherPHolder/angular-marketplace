@@ -65,8 +65,11 @@ export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
     '/configuration',
     { schema: { response: { 200: configuration } } },
     async ({ market }, reply) => {
+      const { configuration } = market;
+      // With every text of its language, because the app asks for no more of it.
+      const { texts } = await translate(market, configuration.language);
       reply.header('Cache-Control', PUBLIC);
-      return market.configuration;
+      return { ...configuration, texts };
     },
   );
 
