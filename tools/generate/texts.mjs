@@ -137,7 +137,7 @@ function textsIn(code) {
 const isForPeople = (text, key = '') =>
   /\p{L}{2}/u.test(text) &&
   (key === 'unit'
-    ? text !== 'money'
+    ? !['money', 'number'].includes(text)
     : FOR_PEOPLE.test(key)
       ? !/^[a-z]\S*$/.test(text)
       : /^[“‘{]?\p{Lu}[\s\S]*\s\S/u.test(text));
