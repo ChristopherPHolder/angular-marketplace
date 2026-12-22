@@ -555,6 +555,10 @@ export function planLibraries() {
           ...domain.entities
             .filter((entity) => entityHas(entity, 'model'))
             .map((entity) => `entities/${entity}/model`),
+          // What its rules are about, such as pictures.
+          ...(domain.needs ?? [])
+            .filter((name) => find(map.core, name).libraries.includes('util'))
+            .map((name) => core(name, 'util')),
         ]);
       }
       const entities = (library) =>
