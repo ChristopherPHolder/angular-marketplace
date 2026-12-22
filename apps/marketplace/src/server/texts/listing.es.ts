@@ -223,4 +223,38 @@ export const listing: Readonly<Record<string, string>> = {
   'Loading deliveries': 'Cargando envíos',
   'Loading connected sources': 'Cargando fuentes conectadas',
   'Loading people': 'Cargando personas',
+  // Kept in constants: levels, badges, answers
+  ' km': ' km',
+  'Almost gone': 'Casi agotado',
+  Plenty: 'Hay de sobra',
+  'Answers within hours': 'Responde en unas horas',
+  'More than 100 sales': 'Más de 100 ventas',
+  'Papers checked by us': 'Documentación comprobada por nosotros',
+  'Rated 4.5 or better': 'Valoración de 4,5 o más',
+  'Bring your ID, and take your time. You don’t have to decide there.':
+    'Lleva tu documento de identidad y tómate tu tiempo. No tienes que decidir allí.',
+  'The seller still has to say yes.': 'El vendedor aún tiene que confirmarla.',
+  'Very good price': 'Precio muy bueno',
+  'Good price': 'Buen precio',
+  'Fair price': 'Precio justo',
+  'High price': 'Precio alto',
+  Lowest: 'Más bajo',
+  Highest: 'Más alto',
+  Last: 'Último',
+  'Watch the price': 'Seguir el precio',
+  'We are watching it for you': 'Lo vigilamos por ti',
+  'For parts': 'Para piezas',
+  'Sent within two working days, with a number to follow it. Large things come by appointment.':
+    'Se envía en dos días laborables, con número de seguimiento. Lo grande llega con cita.',
+  'Send it back within 14 days, in the state you got it. The money is back a few days later.':
+    'Devuélvelo en 14 días, tal como lo recibiste. El dinero vuelve unos días después.',
+  'Send question': 'Enviar pregunta',
+  'Your question is on its way': 'Tu pregunta está en camino',
+  'Yes, it comes to {answer}': 'Sí, llega a {answer}',
+  'The seller doesn’t say anything about {answer}. Ask them':
+    'El vendedor no dice nada sobre {answer}. Pregúntale',
+  'We couldn’t load this listing': 'No hemos podido cargar este anuncio',
+  'We couldn’t load this seller': 'No hemos podido cargar a este vendedor',
+  'A present': 'Un regalo',
+  'This browser cannot listen': 'Este navegador no puede escuchar',
 };

@@ -222,4 +222,38 @@ export const listing: Readonly<Record<string, string>> = {
   'Loading deliveries': 'Lieferungen werden geladen',
   'Loading connected sources': 'Verbundene Quellen werden geladen',
   'Loading people': 'Personen werden geladen',
+  // Kept in constants: levels, badges, answers
+  ' km': ' km',
+  'Almost gone': 'Fast weg',
+  Plenty: 'Reichlich da',
+  'Answers within hours': 'Antwortet innerhalb von Stunden',
+  'More than 100 sales': 'Mehr als 100 Verkäufe',
+  'Papers checked by us': 'Unterlagen von uns geprüft',
+  'Rated 4.5 or better': 'Mit 4,5 oder besser bewertet',
+  'Bring your ID, and take your time. You don’t have to decide there.':
+    'Bringen Sie Ihren Ausweis mit, und nehmen Sie sich Zeit. Sie müssen sich nicht vor Ort entscheiden.',
+  'The seller still has to say yes.': 'Der Anbieter muss noch zusagen.',
+  'Very good price': 'Sehr guter Preis',
+  'Good price': 'Guter Preis',
+  'Fair price': 'Fairer Preis',
+  'High price': 'Hoher Preis',
+  Lowest: 'Niedrigster',
+  Highest: 'Höchster',
+  Last: 'Letzter',
+  'Watch the price': 'Preis beobachten',
+  'We are watching it for you': 'Wir behalten ihn für Sie im Blick',
+  'For parts': 'Für Ersatzteile',
+  'Sent within two working days, with a number to follow it. Large things come by appointment.':
+    'Versand innerhalb von zwei Werktagen, mit Sendungsnummer. Große Dinge kommen nach Termin.',
+  'Send it back within 14 days, in the state you got it. The money is back a few days later.':
+    'Rückgabe innerhalb von 14 Tagen, im selben Zustand. Das Geld ist ein paar Tage später zurück.',
+  'Send question': 'Frage senden',
+  'Your question is on its way': 'Ihre Frage ist unterwegs',
+  'Yes, it comes to {answer}': 'Ja, es kommt nach {answer}',
+  'The seller doesn’t say anything about {answer}. Ask them':
+    'Der Anbieter sagt nichts zu {answer}. Fragen Sie nach',
+  'We couldn’t load this listing': 'Wir konnten dieses Angebot nicht laden',
+  'We couldn’t load this seller': 'Wir konnten diesen Anbieter nicht laden',
+  'A present': 'Ein Geschenk',
+  'This browser cannot listen': 'Dieser Browser kann nicht zuhören',
 };
