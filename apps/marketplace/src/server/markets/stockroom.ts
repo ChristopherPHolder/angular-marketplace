@@ -8,7 +8,14 @@ import {
   SHOPPING,
   TALKING,
 } from './module-groups';
-import { DETAILS, labelled, section } from './page-parts';
+import {
+  DETAILS,
+  HOW_IT_WORKS,
+  LANDING,
+  greeting,
+  labelled,
+  section,
+} from './page-parts';
 import { tradeCounter } from './presets';
 
 /** Food by the pallet, for shops and kitchens. */
@@ -35,6 +42,8 @@ export const stockroom: MarketDefinition = {
       'font-heading': 'system-ui, "Segoe UI", sans-serif',
     },
     texts: {
+      [HOW_IT_WORKS]:
+        'Look up what you need, order by the case or the pallet, and choose a day for the delivery. You get one bill for all of it.',
       'What are you looking for?': 'Product, brand or barcode',
       'Add to bag': 'Add to order',
     },
@@ -122,6 +131,10 @@ export const stockroom: MarketDefinition = {
       },
     ],
     pages: {
+      [LANDING]: greeting({
+        title: 'Fill the shelves',
+        text: 'Groceries by the case and the pallet, at prices for shops and kitchens.',
+      }),
       [DETAILS]: {
         template: 'compact',
         slots: {

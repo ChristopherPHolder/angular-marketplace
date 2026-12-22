@@ -8,7 +8,7 @@ import {
   SHOPPING,
   TALKING,
 } from './module-groups';
-import { DETAILS, LANDING, section } from './page-parts';
+import { DETAILS, HOW_IT_WORKS, LANDING, section } from './page-parts';
 import { appLike } from './presets';
 
 /** Concert tickets that change hands at a fair price. A dark market. */
@@ -38,6 +38,8 @@ export const encoreRow: MarketDefinition = {
       'font-heading': '"Futura", "Century Gothic", "Trebuchet MS", sans-serif',
     },
     texts: {
+      [HOW_IT_WORKS]:
+        'Find the concert and pick your seats. Nobody asks more than the ticket cost, and we keep your payment until you are in.',
       'What are you looking for?': 'Artist, city or venue',
     },
     modules: [

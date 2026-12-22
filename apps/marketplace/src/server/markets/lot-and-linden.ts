@@ -8,7 +8,7 @@ import {
   SHOPPING,
   TALKING,
 } from './module-groups';
-import { DETAILS, labelled, section } from './page-parts';
+import { DETAILS, HOW_IT_WORKS, labelled, section } from './page-parts';
 import { auctionHouse } from './presets';
 
 /** Art under the hammer. */
@@ -35,6 +35,8 @@ export const lotAndLinden: MarketDefinition = {
       'font-heading': '"Baskerville", "Libre Baskerville", Georgia, serif',
     },
     texts: {
+      [HOW_IT_WORKS]:
+        'Look at the lots, ask for a condition report, then bid until the hammer falls. We keep your payment until the work is with you.',
       'What are you looking for?': 'Artist, title or lot number',
     },
     modules: [

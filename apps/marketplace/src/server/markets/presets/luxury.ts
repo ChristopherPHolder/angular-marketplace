@@ -12,7 +12,7 @@ export const luxury: Preset = {
         template: 'shop-window',
         options: { heroHeight: 'full' },
         slots: {
-          hero: [section('stack', ['blocks/banners/image-banner'])],
+          hero: [section('stack', ['blocks/heroes/video-hero'])],
           main: [
             section('stack', ['discovery/collections/collection-carousel']),
             section('stack', ['blocks/showcases/lookbook']),

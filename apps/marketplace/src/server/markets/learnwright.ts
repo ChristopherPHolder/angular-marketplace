@@ -8,7 +8,7 @@ import {
   SHOPPING,
   TALKING,
 } from './module-groups';
-import { DETAILS, section } from './page-parts';
+import { DETAILS, HOW_IT_WORKS, LANDING, section, widget } from './page-parts';
 import { magazine } from './presets';
 
 /** Courses by people who do for a living what they teach. */
@@ -35,6 +35,8 @@ export const learnwright: MarketDefinition = {
       'font-heading': '"Iowan Old Style", "Palatino Linotype", Georgia, serif',
     },
     texts: {
+      [HOW_IT_WORKS]:
+        'Find a course, look at who teaches it, and enrol. Learn at your own pace, and ask when you get stuck.',
       'What are you looking for?': 'What would you like to learn?',
       'Add to bag': 'Enrol',
     },
@@ -127,6 +129,17 @@ export const learnwright: MarketDefinition = {
       },
     ],
     pages: {
+      [LANDING]: {
+        slots: {
+          hero: [
+            section('stack', [
+              widget('blocks/heroes/editorial-hero', {
+                masthead: 'From the workshops',
+              }),
+            ]),
+          ],
+        },
+      },
       [DETAILS]: {
         template: 'long-story',
         slots: {

@@ -10,10 +10,7 @@ export const denseMarketplace: Preset = {
       [LANDING]: {
         template: 'search-first',
         slots: {
-          hero: [
-            section('stack', ['blocks/heroes/search-hero']),
-            section('stack', ['search/query/search-bar'], { gap: 'small' }),
-          ],
+          hero: [section('stack', ['blocks/heroes/search-hero'])],
           main: [
             section('stack', ['discovery/categories/category-grid']),
             section('stack', ['blocks/listings/listing-grid']),

@@ -1,7 +1,13 @@
 import { attribute } from './catalog-parts';
 import { MarketDefinition } from './market-definition';
 import { BROWSING, MEMBERS, RUNNING, SELLING, TALKING } from './module-groups';
-import { DETAILS, section } from './page-parts';
+import {
+  DETAILS,
+  HOW_IT_WORKS,
+  LANDING,
+  greeting,
+  section,
+} from './page-parts';
 import { mapFirst } from './presets';
 
 const ENERGY = ['A+', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
@@ -30,6 +36,8 @@ export const wohnhafen: MarketDefinition = {
       'font-heading': '"Avenir Next", "Segoe UI", sans-serif',
     },
     texts: {
+      [HOW_IT_WORKS]:
+        'Suchen Sie auf der Karte, fragen Sie nach, was Sie wissen möchten, und buchen Sie eine Besichtigung. Den Vertrag schließen Sie direkt mit dem Anbieter.',
       'What are you looking for?': 'Ort, Straße oder Stadtteil',
     },
     modules: [
@@ -176,6 +184,10 @@ export const wohnhafen: MarketDefinition = {
       },
     ],
     pages: {
+      [LANDING]: greeting({
+        title: 'Ankommen, wo Sie gern wohnen',
+        text: 'Wohnungen und Häuser zum Mieten und Kaufen, zuerst auf der Karte.',
+      }),
       [DETAILS]: {
         template: 'gallery-first',
         slots: {

@@ -8,7 +8,13 @@ import {
   SHOPPING,
   TALKING,
 } from './module-groups';
-import { DETAILS, section } from './page-parts';
+import {
+  DETAILS,
+  HOW_IT_WORKS,
+  LANDING,
+  greeting,
+  section,
+} from './page-parts';
 import { appLike } from './presets';
 
 /** Furniture that had another home first. */
@@ -35,6 +41,8 @@ export const secondSitting: MarketDefinition = {
       'font-heading': '"SF Pro Rounded", "Nunito Sans", system-ui, sans-serif',
     },
     texts: {
+      [HOW_IT_WORKS]:
+        'Look around near you, ask about the scratches, then make an offer. Pick it up, or let somebody bring it.',
       'What are you looking for?': 'A table, a lamp, an armchair',
     },
     modules: [
@@ -157,6 +165,13 @@ export const secondSitting: MarketDefinition = {
       },
     ],
     pages: {
+      [LANDING]: greeting(
+        {
+          title: 'Furniture with a past',
+          text: 'Tables, lamps and armchairs from people nearby, ready to be picked up.',
+        },
+        'community/stories/story-strip',
+      ),
       [DETAILS]: {
         template: 'compact',
         slots: {
