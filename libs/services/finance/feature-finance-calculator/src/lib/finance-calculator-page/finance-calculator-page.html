@@ -1,0 +1,78 @@
+<core-page-layout page="services/finance/finance-calculator">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Pay it over time"
+      intro="What it costs a month, who lends the money, and every payment until it is yours."
+    />
+    <core-with-summary>
+      @if (listing.hasValue()) {
+        <entity-listing-summary [listing]="listing.value()!" />
+      } @else if (listing.isLoading()) {
+        <ds-skeleton shape="block" height="5rem" />
+      }
+      <services-loan-questions [wish]="choice()" (changed)="change($event)" />
+
+      <div slot="summary">
+        @if (plan().chosen; as chosen) {
+          <h2>{{ chosen.lender.name }}</h2>
+          <services-loan-costs
+            [payments]="plan().payments"
+            [effectiveInterest]="chosen.effectiveInterest"
+          />
+          <a
+            dsButton
+            wide
+            coreMarketLink="services/finance/finance-application"
+            [marketLinkParams]="application()"
+            >{{ 'Apply with this' | text }}</a
+          >
+        } @else {
+          <p>{{ 'Nobody lends this much for that long' | text }}</p>
+        }
+        <p class="hint">
+          {{
+            'An example with made-up banks, not an offer. What you really pay depends on you and on the day.'
+              | text
+          }}
+        </p>
+      </div>
+
+      <ng-container slot="more">
+        <core-page-section heading="Who lends you the money" name="lenders">
+          <services-lender-comparison
+            [examples]="plan().examples"
+            [lender]="plan().chosen?.lender?.name ?? ''"
+            (lenderChange)="change({ lender: $event })"
+          />
+        </core-page-section>
+        @if (plan().chosen) {
+          <core-page-section heading="How you pay it back" name="ways">
+            <services-repayment-ways
+              [loan]="plan().loan"
+              [way]="choice().way"
+              (wayChange)="change({ way: $event })"
+            />
+          </core-page-section>
+          <core-page-section heading="If you pay a little more" name="extra">
+            <services-extra-payment
+              [loan]="plan().loan"
+              [way]="choice().way"
+              [extra]="choice().extra"
+              (extraChange)="change({ extra: $event })"
+            />
+          </core-page-section>
+          <core-page-section heading="Until it is paid" name="payments">
+            <div class="payments">
+              @defer (on viewport) {
+                <services-repayment-chart [payments]="plan().payments" />
+              } @placeholder {
+                <ds-skeleton shape="block" height="22rem" />
+              }
+              <services-repayment-schedule [payments]="plan().payments" />
+            </div>
+          </core-page-section>
+        }
+      </ng-container>
+    </core-with-summary>
+  </ng-template>
+</core-page-layout>

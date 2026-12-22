@@ -1,0 +1,24 @@
+entity-listing-summary,
+ds-skeleton {
+  margin-block-end: calc(var(--space) * 5);
+}
+
+h2 {
+  margin: 0 0 calc(var(--space) * 3);
+  font: 600 1.125rem / 1.3 var(--font-heading);
+}
+
+services-loan-costs {
+  margin-block-end: calc(var(--space) * 4);
+}
+
+.hint {
+  margin: calc(var(--space) * 3) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.payments {
+  display: grid;
+  gap: calc(var(--space) * 6);
+}
