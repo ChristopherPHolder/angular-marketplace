@@ -541,6 +541,13 @@ export function planLibraries() {
           core('localization', 'ui'),
           core('navigation', 'ui'),
           core('processes', 'ui'),
+          // Kits show and ask for what a kind of thing has.
+          ...(area.name === 'kits'
+            ? ['catalog', 'forms'].flatMap((name) => [
+                core(name, 'ui'),
+                core(name, 'util'),
+              ])
+            : []),
           ...(area.shared ? [core('configuration', 'util')] : []),
         ],
         area.shared ?? partsOf(domain),
