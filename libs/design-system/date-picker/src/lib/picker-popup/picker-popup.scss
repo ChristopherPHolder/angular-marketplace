@@ -1,0 +1,120 @@
+:host {
+  position: relative;
+  display: block;
+  anchor-scope: --ds-picker;
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding-inline-start: calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  anchor-name: --ds-picker;
+  transition: border-color var(--motion);
+
+  &:focus-within {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -1px;
+  }
+
+  &.invalid {
+    border-color: var(--color-danger);
+  }
+
+  &.disabled {
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+  }
+
+  @media (hover: hover) {
+    &:hover:not(.disabled, .invalid) {
+      border-color: var(--color-text-muted);
+    }
+  }
+}
+
+button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: stretch;
+  width: 40px;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -4px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  @media (hover: hover) {
+    &:hover:enabled {
+      color: var(--color-text);
+    }
+  }
+
+  @media (pointer: coarse) {
+    width: 44px;
+    min-height: 44px;
+  }
+}
+
+svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.panel {
+  position: fixed;
+  z-index: 20;
+  box-sizing: border-box;
+  width: min(21rem, 100vw - var(--space) * 6);
+  max-height: 90dvh;
+  overflow: auto;
+  margin: calc(var(--space) * 1.5) 0;
+  padding: calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) * 1.5);
+  outline: none;
+  background: var(--color-background);
+  box-shadow: var(--shadow);
+  color: inherit;
+  transition:
+    opacity var(--motion),
+    translate var(--motion);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 calc(var(--space) * -1);
+  }
+}
+
+@supports (position-area: block-end) {
+  .panel {
+    inset: auto;
+    position-anchor: --ds-picker;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+  }
+}

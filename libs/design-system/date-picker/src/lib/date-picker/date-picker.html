@@ -1,0 +1,36 @@
+<ds-picker-popup
+  #popup
+  [(open)]="open"
+  [openLabel]="openLabel()"
+  [disabled]="disabled()"
+  [invalid]="wrong()"
+  (left)="touch.emit()"
+>
+  <input
+    #field
+    slot="field"
+    type="date"
+    [name]="name()"
+    [value]="value()"
+    [min]="min() ?? ''"
+    [max]="max() ?? ''"
+    [disabled]="disabled()"
+    [required]="required()"
+    [attr.aria-label]="label() || null"
+    [attr.aria-invalid]="wrong() || null"
+    (input)="type($event)"
+  />
+  @if (open()) {
+  <ds-calendar
+    [(value)]="value"
+    [min]="min()"
+    [max]="max()"
+    [unavailable]="unavailable()"
+    [language]="language()"
+    [weekStart]="weekStart()"
+    [previousLabel]="previousLabel()"
+    [nextLabel]="nextLabel()"
+    (picked)="popup.close()"
+  />
+  }
+</ds-picker-popup>

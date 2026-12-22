@@ -1,0 +1,28 @@
+<div class="field" [class.invalid]="invalid()" [class.disabled]="disabled()">
+  <ng-content select="[slot=field]" />
+  <button
+    #trigger
+    type="button"
+    aria-haspopup="dialog"
+    [attr.aria-label]="openLabel()"
+    [attr.aria-expanded]="open()"
+    [disabled]="disabled()"
+    (click)="open.set(!open())"
+  >
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <rect x="3" y="4.5" width="14" height="12.5" rx="2" />
+      <path d="M3 8.5h14M7 2.5v3m6-3v3" />
+    </svg>
+  </button>
+</div>
+@if (open()) {
+<div
+  #panel
+  class="panel"
+  role="dialog"
+  tabindex="-1"
+  [attr.aria-label]="openLabel()"
+>
+  <ng-content />
+</div>
+}
