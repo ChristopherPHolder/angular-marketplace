@@ -371,7 +371,9 @@ export function planLibraries() {
         core('api', 'util'),
         core('search', 'util'),
         core('media', 'util'),
-        ...(name === 'listing' ? [core('catalog', 'util')] : []),
+        ...(name === 'listing'
+          ? [core('catalog', 'util'), core('page-state', 'util')]
+          : []),
       ],
       contract: [at(name, 'model'), core('api', 'util')],
       'data-access': [
@@ -544,6 +546,7 @@ export function planLibraries() {
             core('seo', 'data-access'),
             core('errors', 'ui'),
             core('errors', 'util'),
+            core('page-state', 'util'),
             core('navigation', 'ui'),
             core('navigation', 'data-access'),
             core('permissions', 'util'),
@@ -622,6 +625,7 @@ export function planLibraries() {
             core('localization', 'ui'),
             core('localization', 'util'),
             core('widgets', 'util'),
+            core('page-state', 'util'),
             core('actions', 'util'),
             core('errors', 'ui'),
             core('navigation', 'ui'),

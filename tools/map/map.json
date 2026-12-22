@@ -4384,7 +4384,7 @@
       "group": "page",
       "purpose": "Picks the frame, page template and arrangements, and fills their slots",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["configuration", "widgets", "errors"],
+      "uses": ["configuration", "widgets", "page-state", "errors"],
       "components": [
         "page layout",
         "frame layout",
@@ -4417,6 +4417,13 @@
       "purpose": "Finds, loads and renders a widget by name",
       "libraries": ["ui", "data-access", "util", "testing"],
       "uses": ["configuration", "errors", "forms", "tracking", "modules"]
+    },
+    {
+      "name": "page-state",
+      "group": "page",
+      "purpose": "Holds what several widgets of one page share, such as the chosen variant",
+      "libraries": ["data-access", "util"],
+      "uses": []
     },
     {
       "name": "actions",
