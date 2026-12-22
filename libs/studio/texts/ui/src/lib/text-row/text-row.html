@@ -1,0 +1,15 @@
+<label>
+  <span>{{ original() }}</span>
+  @if (now() && now() !== original()) {
+    <small>{{ now() }}</small>
+  }
+  <input
+    dsInput
+    [value]="value()"
+    [placeholder]="placeholder() | text"
+    [disabled]="locked()"
+    [attr.lang]="language() || null"
+    maxlength="2000"
+    (change)="written.emit($any($event.target).value)"
+  />
+</label>
