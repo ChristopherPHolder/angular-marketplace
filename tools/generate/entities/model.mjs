@@ -541,7 +541,9 @@ function rulesSpec(entity) {
     ...(statuses
       ? [`can${typeName}Become`, `is${typeName}Open`, `next${typeName}Statuses`]
       : [`${item}Title`]),
-    ...(special?.exports ?? []),
+    ...(special?.exports ?? []).filter((one) =>
+      new RegExp(`\\b${one}\\b`).test(special.tests),
+    ),
   ];
   const sample = sampleJson(entity);
   const expected = title.includes('{')
