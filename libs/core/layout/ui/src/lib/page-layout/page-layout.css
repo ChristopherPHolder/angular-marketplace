@@ -39,6 +39,24 @@ core-page-layout {
 }
 
 /*
+ * A widget with nothing to show hides itself. Whatever is only there for such
+ * widgets goes with it, so nobody sees a gap: what an arrangement put around
+ * them, and what a template put around such sections.
+ */
+core-widget-host > [hidden],
+core-widget-host:has(> [hidden]),
+core-section
+  :has(core-widget-host > [hidden]):not(
+    :has(core-widget-host > :not([hidden]))
+  ),
+core-page-layout
+  :has(> core-section core-widget-host > [hidden]):not(
+    :has(core-widget-host > :not([hidden]))
+  ):not(:has(> :not(core-section))) {
+  display: none !important;
+}
+
+/*
  * Templates bring their own space. Without one the parts are simply below each
  * other, and a frame says with `--frame-edge` how much room lines them up with
  * its header.
