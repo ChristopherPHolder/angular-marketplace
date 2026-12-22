@@ -637,6 +637,7 @@ export const shared: Words = {
   'On this page': 'En esta página',
   Once: 'Una vez',
   'One of the digits is wrong': 'Una de las cifras está mal',
+  'One per line': 'Uno por línea',
   'Only letters, numbers, dots, slashes and dashes':
     'Solo letras, números, puntos, barras y guiones',
   'Only people on your side can read it.':

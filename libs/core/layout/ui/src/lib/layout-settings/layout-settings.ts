@@ -8,6 +8,7 @@ import { Input } from '@marketplace/design-system/input';
 import { Select } from '@marketplace/design-system/select';
 import { Slider } from '@marketplace/design-system/slider';
 import { Switch } from '@marketplace/design-system/switch';
+import { Textarea } from '@marketplace/design-system/textarea';
 
 /**
  * The studio's form for any layout, drawn from what it declares:
@@ -18,7 +19,16 @@ import { Switch } from '@marketplace/design-system/switch';
  */
 @Component({
   selector: 'core-layout-settings',
-  imports: [Button, FormField, Input, Select, Slider, Switch, TextPipe],
+  imports: [
+    Button,
+    FormField,
+    Input,
+    Select,
+    Slider,
+    Switch,
+    Textarea,
+    TextPipe,
+  ],
   templateUrl: './layout-settings.html',
   styleUrl: './layout-settings.scss',
 })
@@ -46,6 +56,7 @@ export class LayoutSettings {
   protected readonly asText = (value: unknown) => value as string;
   protected readonly asNumber = (value: unknown) => value as number;
   protected readonly asFlag = (value: unknown) => value as boolean;
+  protected readonly asTexts = (value: unknown) => value as readonly string[];
   protected readonly asList = (value: unknown) => value as readonly Options[];
 
   protected replace(

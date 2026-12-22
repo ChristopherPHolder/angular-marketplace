@@ -8,6 +8,7 @@ import {
   listOf,
   oneOf,
   text,
+  texts,
   wholeNumber,
   yesNo,
 } from '@marketplace/core/layout/util';
@@ -21,6 +22,7 @@ const DECLARATION = defineOptions({
   columns: wholeNumber({ standard: 2, min: 1, max: 4 }, 'Columns'),
   dividers: yesNo(false, 'Lines between'),
   title: text('More', 'Title'),
+  names: texts(['Low', 'High'], 'Names'),
   places: listOf(
     PLACE,
     'Places',
@@ -67,6 +69,17 @@ describe(LayoutSettings, () => {
     await userEvent.tab();
 
     expect(options()).toEqual({ columns: 4, title: 'Similar' });
+  });
+
+  it('takes one text from each line', async () => {
+    const { options } = mountSettings();
+    const names = await screen.findByLabelText('Names');
+    await expect.poll(() => names).toHaveProperty('value', 'Low\nHigh');
+
+    await userEvent.type(names, '\n\nExtreme');
+    await userEvent.tab();
+
+    expect(options()).toEqual({ names: ['Low', 'High', 'Extreme'] });
   });
 
   it('adds to a list, changes one of it and removes the last', async () => {
