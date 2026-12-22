@@ -369,7 +369,6 @@ export function planLibraries() {
                   core('tables', 'ui'),
                   core('tables', 'util'),
                   'interactions/applying-filters',
-                  'interactions/confirming',
                 ]
               : []),
             ...(kinds.get(page) === 'detail'

@@ -36,36 +36,36 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 | Piece                                                       | Part of              | Domains |   Pages | Widgets | Libraries | Components |
 | ----------------------------------------------------------- | -------------------- | ------: | ------: | ------: | --------: | ---------: |
-| [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      22 |        78 |        244 |
-| [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        234 |
-| [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        267 |
-| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      27 |        95 |        271 |
-| [`orders`](#orders)                                         | Buying               |      12 |      23 |      14 |        85 |        223 |
-| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        280 |
-| [`insights`](#insights)                                     | Selling              |      13 |      22 |      19 |        93 |        255 |
-| [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |        109 |
-| [`advertising`](#advertising)                               | Selling              |       7 |      11 |       7 |        45 |        113 |
-| [`services`](#services)                                     | For everyone         |       8 |      18 |       9 |        59 |        162 |
-| [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |        227 |
-| [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        166 |
-| [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |        113 |
+| [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      22 |        78 |        215 |
+| [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        209 |
+| [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        240 |
+| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      27 |        95 |        226 |
+| [`orders`](#orders)                                         | Buying               |      12 |      23 |      14 |        85 |        172 |
+| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        222 |
+| [`insights`](#insights)                                     | Selling              |      13 |      22 |      19 |        93 |        233 |
+| [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        41 |         85 |
+| [`advertising`](#advertising)                               | Selling              |       7 |      11 |       7 |        45 |         91 |
+| [`services`](#services)                                     | For everyone         |       8 |      18 |       9 |        59 |        123 |
+| [`account`](#account)                                       | For everyone         |      11 |      30 |      15 |        89 |        168 |
+| [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        59 |        136 |
+| [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |        37 |         84 |
 | [`blocks`](#blocks)                                         | For everyone         |      19 |       0 |     131 |       188 |        736 |
-| [`kits`](#kits)                                             | For everyone         |      83 |     132 |     455 |       919 |      3,323 |
-| [`studio`](#studio)                                         | Running a market     |      23 |      54 |      17 |       163 |        444 |
-| [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |        261 |
-| [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |        92 |        274 |
-| [`platform`](#platform)                                     | Running the platform |       8 |      17 |       8 |        57 |        168 |
+| [`kits`](#kits)                                             | For everyone         |      83 |     132 |     455 |       919 |      3,096 |
+| [`studio`](#studio)                                         | Running a market     |      23 |      54 |      17 |       163 |        331 |
+| [`analytics`](#analytics)                                   | Running a market     |      13 |      26 |      13 |        91 |        222 |
+| [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |        92 |        207 |
+| [`platform`](#platform)                                     | Running the platform |       8 |      17 |       8 |        57 |        129 |
 | [Entities](connections.md#entities)                         |                      |      31 |         |         |       153 |        301 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        92 |            |
-| [Core](core.md)                                             |                      |      34 |         |         |       113 |        105 |
+| [Core](core.md)                                             |                      |      34 |         |         |       113 |        107 |
 | [Fields](components.md#fields)                              |                      |      52 |         |         |        52 |        364 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        60 |        120 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        81 |        243 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **430** | **496** | **841** | **3,050** |  **9,021** |
+| **Total**                                                   |                      | **430** | **496** | **841** | **3,050** |  **8,078** |
 
-These libraries import each other 28,392 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 28,221 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
