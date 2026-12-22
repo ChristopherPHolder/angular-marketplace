@@ -1,35 +1,19 @@
 :host {
   display: block;
+  container-type: inline-size;
 }
 
 .shape {
-  min-block-size: 160px;
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--color-text) 9%, var(--color-background));
-  animation: pulse calc(var(--motion) * 5) ease-in-out infinite alternate;
+  --height: 110px;
 }
 
 .shapes {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
   gap: calc(var(--space) * 4);
 }
 
-.shape {
-  grid-column: span 4;
-
-  &:nth-child(3n + 1) {
-    grid-column: span 8;
-  }
-}
-
-.phone .shape {
-  grid-column: span 12;
-  min-block-size: 110px;
-}
-
-@keyframes pulse {
-  to {
-    opacity: 0.45;
+@container (width >= 40rem) {
+  .shapes {
+    grid-template-columns: 2fr 1fr;
   }
 }

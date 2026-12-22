@@ -1,6 +1,8 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Input } from '@marketplace/design-system/input';
+import { Select } from '@marketplace/design-system/select';
 import {
   FreeGridOptions,
   readFreeGridOptions,
@@ -10,7 +12,7 @@ import {
 /** The studio's form for a free grid. */
 @Component({
   selector: 'layout-free-grid-settings',
-  imports: [TextPipe],
+  imports: [Input, Select, TextPipe],
   templateUrl: './free-grid-settings.html',
   styleUrl: './free-grid-settings.scss',
 })
@@ -50,5 +52,10 @@ export class FreeGridSettings {
   protected change(name: keyof FreeGridOptions, value: unknown): void {
     const cleaned = readFreeGridOptions({ ...this.options(), [name]: value });
     this.optionsChange.emit({ ...this.options(), [name]: cleaned[name] });
+  }
+
+  /** Not a number while the field is empty, which brings back the default. */
+  protected numberIn(event: Event): number {
+    return (event.target as HTMLInputElement).valueAsNumber;
   }
 }

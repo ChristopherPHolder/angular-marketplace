@@ -1,0 +1,107 @@
+:host {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+}
+
+.columns {
+  --distance: calc(var(--space) * var(--gap) * 1.5);
+
+  display: grid;
+  // Three or more columns are two for a while.
+  grid-template-columns: var(--tracks-between, var(--tracks));
+  gap: var(--distance);
+}
+
+.column {
+  min-inline-size: 0;
+}
+
+.dividers {
+  // The line before the first column falls outside.
+  overflow: clip;
+
+  .column {
+    position: relative;
+  }
+
+  .column::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--distance) / -2);
+    border-inline-start: 1px solid var(--color-border);
+  }
+}
+
+@container (width >= 60rem) {
+  .columns {
+    grid-template-columns: var(--tracks);
+  }
+}
+
+@container (width < 40rem) {
+  .columns {
+    --distance: calc(var(--space) * var(--gap));
+
+    display: flex;
+    flex-direction: column;
+  }
+
+  .last-first {
+    // Where the browser can, the keyboard follows what people see.
+    reading-flow: flex-visual;
+
+    .column:last-child {
+      order: -1;
+    }
+  }
+
+  .dividers:not(.swiper) .column::before {
+    inset: calc(var(--distance) / -2) 0 auto;
+    border-block-start: 1px solid var(--color-border);
+    border-inline-start: 0;
+  }
+
+  .swiper {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    // Drawn by the browser. Where it can't, people swipe or use the arrow keys.
+    &::scroll-button(*) {
+      position: absolute;
+      z-index: 1;
+      inset-block-start: calc(50% - 22px);
+      inline-size: 44px;
+      block-size: 44px;
+      border: 1px solid var(--color-border);
+      border-radius: 50%;
+      background: var(--color-background);
+      color: var(--color-text);
+      font: 1.5rem/1 var(--font-body);
+    }
+
+    &::scroll-button(inline-start) {
+      inset-inline-start: var(--space);
+      content: '‹' / attr(data-previous);
+    }
+
+    &::scroll-button(inline-end) {
+      inset-inline-end: var(--space);
+      content: '›' / attr(data-next);
+    }
+
+    &::scroll-button(*):disabled {
+      visibility: hidden;
+    }
+  }
+
+  .swiper .column {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+}

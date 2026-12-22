@@ -1,49 +1,50 @@
 <fieldset>
   <legend>{{ 'Free grid' | text }}</legend>
-  <label>
-    {{ 'Distance between widgets' | text }}
-    <select #gap [value]="settings().gap" (change)="change('gap', gap.value)">
+  <label
+    >{{ 'Distance between widgets' | text }}<select
+      dsSelect
+      [value]="settings().gap"
+      (valueChange)="change('gap', $event)"
+    >
       <option value="none">{{ 'None' | text }}</option>
       <option value="small">{{ 'Small' | text }}</option>
       <option value="medium">{{ 'Medium' | text }}</option>
       <option value="large">{{ 'Large' | text }}</option>
-    </select>
-  </label>
-  <label>
-    {{ 'Height of a row, in pixels' | text }}
-    <input
-      #rowHeight
+    </select></label
+  >
+  <label
+    >{{ 'Height of a row, in pixels' | text }}<input
+      dsInput
       type="number"
       min="20"
       max="400"
-      [value]="settings().rowHeight"
-      (change)="change('rowHeight', rowHeight.valueAsNumber)"
-    />
-  </label>
+      [value]="'' + settings().rowHeight"
+      (change)="change('rowHeight', numberIn($event))"
+  /></label>
   @for (place of settings().places; track $index; let index = $index) {
-    <fieldset class="place">
-      <legend>{{ 'Widget {number}' | text: { number: index + 1 } }}</legend>
-      @for (part of parts; track part.name) {
-        <label
-          >{{ part.label | text }}
-          <input
-            #field
-            type="number"
-            min="1"
-            [max]="part.most"
-            [value]="place[part.name]"
-            (change)="move(index, part.name, field.valueAsNumber)"
-          />
-        </label>
-      }
-    </fieldset>
+  <fieldset class="place">
+    <legend>{{ 'Widget {number}' | text: { number: index + 1 } }}</legend>
+    @for (part of parts; track part.name) {
+    <label
+      >{{ part.label | text }}
+      <input
+        dsInput
+        type="number"
+        min="1"
+        [max]="part.most"
+        [value]="'' + place[part.name]"
+        (change)="move(index, part.name, numberIn($event))"
+      />
+    </label>
+    }
+  </fieldset>
   }
   <button type="button" (click)="addPlace()">
     {{ 'Place another widget' | text }}
   </button>
   @if (settings().places.length) {
-    <button type="button" (click)="removePlace()">
-      {{ 'Remove the last place' | text }}
-    </button>
+  <button type="button" (click)="removePlace()">
+    {{ 'Remove the last place' | text }}
+  </button>
   }
 </fieldset>

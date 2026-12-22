@@ -1,0 +1,90 @@
+:host {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+}
+
+.cells {
+  --distance: calc(var(--space) * var(--gap));
+  // A column is never narrower than its share of the most columns allowed.
+  --share: calc(
+    (100% - var(--distance) * (var(--columns) - 1)) / var(--columns)
+  );
+
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(var(--min-width), var(--share))), 1fr)
+  );
+  align-items: start;
+  gap: var(--distance);
+}
+
+.same-height {
+  align-items: stretch;
+}
+
+.cell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+}
+
+@container (width < 40rem) {
+  .cells {
+    --distance: calc(var(--space) * var(--gap) / 2);
+
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    // Alone in the last row? Then it fills that.
+    .cell:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .swiper {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    // Drawn by the browser. Where it can't, people swipe or use the arrow keys.
+    &::scroll-button(*) {
+      position: absolute;
+      z-index: 1;
+      inset-block-start: calc(50% - 22px);
+      inline-size: 44px;
+      block-size: 44px;
+      border: 1px solid var(--color-border);
+      border-radius: 50%;
+      background: var(--color-background);
+      color: var(--color-text);
+      font: 1.5rem/1 var(--font-body);
+    }
+
+    &::scroll-button(inline-start) {
+      inset-inline-start: var(--space);
+      content: '‹' / attr(data-previous);
+    }
+
+    &::scroll-button(inline-end) {
+      inset-inline-end: var(--space);
+      content: '›' / attr(data-next);
+    }
+
+    &::scroll-button(*):disabled {
+      visibility: hidden;
+    }
+  }
+
+  .swiper .cell {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+}

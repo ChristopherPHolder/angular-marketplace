@@ -6,7 +6,11 @@
     "@angular/core": "^22.3.0",
     "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/layout/util": "0.0.1",
-    "@marketplace/core/localization/ui": "0.0.1"
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/design-system/checkbox": "0.0.1",
+    "@marketplace/design-system/input": "0.0.1",
+    "@marketplace/design-system/select": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1"
   },
   "sideEffects": false,
   "private": true

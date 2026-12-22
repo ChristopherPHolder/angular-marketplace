@@ -1,0 +1,98 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.parts {
+  --sidebar: 320px;
+
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * var(--gap));
+}
+
+.narrow {
+  --sidebar: 240px;
+}
+
+.wide {
+  --sidebar: 400px;
+}
+
+.main {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+details {
+  border-block: 1px solid var(--color-border);
+  margin-block-end: -1px;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 52px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    inline-size: 9px;
+    block-size: 9px;
+    margin-inline-end: var(--space);
+    border: solid var(--color-text-muted);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    transition: rotate var(--motion);
+  }
+
+  [open] > &::after {
+    rotate: 225deg;
+  }
+}
+
+@container (width >= 40rem) {
+  .parts {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: calc(var(--space) * var(--gap) * 1.5);
+  }
+
+  .start {
+    flex-direction: row-reverse;
+  }
+
+  .aside {
+    display: grid;
+    flex: 0 0 min(var(--sidebar), 45%);
+    gap: calc(var(--space) * var(--gap));
+  }
+
+  // Taller than the window? Then it scrolls by itself, so its end stays in reach.
+  .sticky {
+    position: sticky;
+    inset-block-start: calc(var(--space) * 4);
+    max-block-size: calc(100dvh - var(--space) * 8);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  // Beside the main part nothing is folded. Older browsers keep the folded parts.
+  @supports selector(::details-content) {
+    details {
+      margin: 0;
+      border: 0;
+    }
+
+    details::details-content {
+      block-size: auto;
+      content-visibility: visible;
+    }
+
+    summary {
+      display: none;
+    }
+  }
+}

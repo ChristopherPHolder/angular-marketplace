@@ -1,53 +1,46 @@
 <fieldset>
   <legend>{{ 'Sidebar' | text }}</legend>
-  <label>
-    {{ 'Distance between widgets' | text }}
-    <select #gap [value]="settings().gap" (change)="change('gap', gap.value)">
+  <label
+    >{{ 'Distance between widgets' | text }}<select
+      dsSelect
+      [value]="settings().gap"
+      (valueChange)="change('gap', $event)"
+    >
       <option value="none">{{ 'None' | text }}</option>
       <option value="small">{{ 'Small' | text }}</option>
       <option value="medium">{{ 'Medium' | text }}</option>
       <option value="large">{{ 'Large' | text }}</option>
-    </select>
-  </label>
-  <label>
-    {{ 'Side' | text }}
-    <select
-      #side
+    </select></label
+  >
+  <label
+    >{{ 'Side' | text }}<select
+      dsSelect
       [value]="settings().side"
-      (change)="change('side', side.value)"
+      (valueChange)="change('side', $event)"
     >
       <option value="start">{{ 'Before the main part' | text }}</option>
       <option value="end">{{ 'After the main part' | text }}</option>
-    </select>
-  </label>
-  <label>
-    {{ 'Width of the sidebar' | text }}
-    <select
-      #width
+    </select></label
+  >
+  <label
+    >{{ 'Width of the sidebar' | text }}<select
+      dsSelect
       [value]="settings().width"
-      (change)="change('width', width.value)"
+      (valueChange)="change('width', $event)"
     >
       <option value="narrow">{{ 'Narrow' | text }}</option>
       <option value="medium">{{ 'Medium' | text }}</option>
       <option value="wide">{{ 'Wide' | text }}</option>
-    </select>
-  </label>
-  <label class="check">
-    <input
-      #sticky
-      type="checkbox"
-      [checked]="settings().sticky"
-      (change)="change('sticky', sticky.checked)"
-    />
-    {{ 'Keep the sidebar in view while scrolling' | text }}
-  </label>
-  <label class="check">
-    <input
-      #openOnPhone
-      type="checkbox"
-      [checked]="settings().openOnPhone"
-      (change)="change('openOnPhone', openOnPhone.checked)"
-    />
-    {{ 'Start unfolded on a phone' | text }}
-  </label>
+    </select></label
+  >
+  <ds-checkbox
+    [checked]="settings().sticky"
+    (checkedChange)="change('sticky', $event)"
+    >{{ 'Keep the sidebar in view while scrolling' | text }}</ds-checkbox
+  >
+  <ds-checkbox
+    [checked]="settings().openOnPhone"
+    (checkedChange)="change('openOnPhone', $event)"
+    >{{ 'Start unfolded on a phone' | text }}</ds-checkbox
+  >
 </fieldset>
