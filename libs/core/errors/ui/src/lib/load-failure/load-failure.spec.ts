@@ -8,9 +8,12 @@ describe(LoadFailure, () => {
   it('says when something is gone, where trying again makes no sense', async () => {
     mountLoadFailure({ status: 404 });
 
-    expect(await screen.findByText('This isn’t here any more')).toBeInstanceOf(
-      HTMLElement,
-    );
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'This isn’t here any more',
+      }),
+    ).toBeInstanceOf(HTMLElement);
     expect(screen.queryByRole('button')).toBeNull();
   });
 
