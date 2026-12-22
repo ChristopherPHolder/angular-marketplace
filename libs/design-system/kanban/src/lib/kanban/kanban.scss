@@ -59,9 +59,7 @@ li {
   border: 1px solid var(--color-border);
   border-radius: calc(var(--radius) * 0.75);
   background: var(--color-background);
-  transition:
-    box-shadow var(--motion),
-    border-color var(--motion);
+  transition: box-shadow var(--motion);
 
   &.lifted {
     position: relative;
@@ -103,7 +101,6 @@ button {
 
   &:hover:enabled {
     background: var(--color-surface);
-    color: var(--color-text);
   }
 
   &:focus-visible {
