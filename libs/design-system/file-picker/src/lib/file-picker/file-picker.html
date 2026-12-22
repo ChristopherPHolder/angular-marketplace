@@ -1,0 +1,36 @@
+<label
+  [class.dragging]="dragging()"
+  [class.disabled]="disabled()"
+  (dragover)="dragOver($event)"
+  (dragleave)="dragging.set(false)"
+  (drop)="drop($event)"
+>
+  <ds-icon [name]="icon()" [size]="28" />
+  <span class="text"><ng-content /></span>
+  <input
+    #field
+    type="file"
+    [attr.aria-invalid]="invalid() || null"
+    [accept]="accept()"
+    [multiple]="multiple()"
+    [disabled]="disabled()"
+    [required]="required() && !value().length"
+    (change)="choose(field)"
+    (blur)="touch.emit()"
+  />
+</label>
+@if (value().length) {
+<ul>
+  @for (file of value(); track file) {
+  <li>
+    <ds-picked-file
+      [file]="file"
+      [language]="language()"
+      [removeLabel]="removeLabel()(file)"
+      [disabled]="disabled()"
+      (removed)="remove(file)"
+    />
+  </li>
+  }
+</ul>
+}

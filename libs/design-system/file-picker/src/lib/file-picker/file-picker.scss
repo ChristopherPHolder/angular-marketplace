@@ -1,0 +1,77 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 6) calc(var(--space) * 4);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--motion),
+    background-color var(--motion);
+
+  &:hover,
+  &.dragging {
+    border-color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  &:has([aria-invalid='true']) {
+    border-color: var(--color-danger);
+  }
+
+  &.disabled {
+    border-color: var(--color-border);
+    background: none;
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.text {
+  color: var(--color-text);
+}
+
+/* Out of sight, but it takes every press and drop. */
+input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: inherit;
+
+  &::file-selector-button {
+    cursor: inherit;
+  }
+
+  /* Not every browser tells about drops on something disabled. */
+  &:disabled {
+    pointer-events: none;
+  }
+}
+
+ds-icon {
+  color: var(--color-primary);
+}
+
+ul {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
