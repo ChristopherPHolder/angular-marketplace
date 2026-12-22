@@ -1,20 +1,15 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
+import { PageSkeleton } from '@marketplace/core/layout/ui';
 
-/** Stands in for the layout while it loads, so nothing jumps when it arrives. */
 @Component({
   selector: 'layout-results-filters-on-top-skeleton',
-  imports: [Skeleton, SkeletonGroup, TextPipe],
+  imports: [PageSkeleton],
   template: `
-    <ds-skeleton-group [label]="'Loading the page' | text">
-      <div>
-        <ds-skeleton class="summary" shape="block" />
-        <ds-skeleton class="filters" shape="block" />
-        <ds-skeleton class="main" shape="block" />
-      </div>
-    </ds-skeleton-group>
+    <core-page-skeleton
+      desktop="'summary' 64px 'filters' 60px 'main' 1fr / 100%"
+      phone="'summary' 56px 'filters' 48px 'main' 1fr / 100%"
+      [looks]="{ filters: 'flat', main: 'cards' }"
+    />
   `,
-  styleUrl: './filters-on-top-skeleton.scss',
 })
 export class FiltersOnTopSkeleton {}
