@@ -1,11 +1,10 @@
-<core-page-layout page="studio/layouts/layout-editor">
-  <ng-template coreSlot="main">
-    <core-page-heading
+<core-page-layout page="studio/layouts/layout-editor"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
       [heading]="store.page()?.block?.label ?? 'Layout editor'"
       intro="Say what goes where. The page beside it follows every change."
-    />
-    <studio-draft-editor [editing]="editing" [ready]="store.isLoaded()">
-      <ng-template>
+    /><studio-draft-editor [editing]="editing" [ready]="store.isLoaded()"
+      ><ng-template>
         @if (store.page()?.isOn === false) {
           <ds-alert tone="warning">{{
             'The module of this page is switched off, so nobody can open it.'
@@ -36,28 +35,46 @@
         </section>
         <section class="places">
           <h2>{{ 'Places' | text }}</h2>
-          @for (place of store.places(); track place) {
-            <studio-place-editor
-              [place]="place"
-              [sections]="store.configuration().slots[place] ?? []"
-              [locked]="!editing.canManage()"
-              (changed)="fill(place, $event)"
-              (opened)="spot.set($event)"
-            />
+          @if (editing.canManage()) {
+            <div class="tools">
+              <studio-arrange-like
+                [pages]="store.pages()"
+                [current]="store.page()?.block?.name"
+                (taken)="store.arrangeLike($event)"
+              />
+              <button
+                dsButton
+                type="button"
+                variant="ghost"
+                (click)="store.startOver()"
+              >
+                {{ 'Start over' | text }}
+              </button>
+            </div>
           }
+          <studio-layout-hints
+            [hints]="hints()"
+            (opened)="places().open($event)"
+          />
+          <studio-arrangement-editor
+            [slots]="store.configuration().slots"
+            [places]="store.places()"
+            [parts]="parts"
+            [notes]="notes"
+            [forListings]="store.page()?.block?.about === 'listings'"
+            [locked]="!editing.canManage()"
+            (changed)="store.change({ slots: $event })"
+          />
         </section>
-        <p>
+        <p class="links">
           <a coreMarketLink="studio/layouts">{{ 'All pages' | text }}</a>
+          <a
+            coreMarketLink="studio/publishing/versions"
+            [marketLinkParams]="{ part: 'studio/layouts' }"
+            >{{ 'How it looked before' | text }}</a
+          >
         </p>
-      </ng-template>
-    </studio-draft-editor>
-    @if (editing.canManage()) {
-      <studio-widget-drawer
-        [slots]="store.configuration().slots"
-        [places]="store.places()"
-        [(spot)]="spot"
-        (changed)="store.change({ slots: $event })"
-      />
-    }
-  </ng-template>
-</core-page-layout>
+      </ng-template></studio-draft-editor
+    ></ng-template
+  ></core-page-layout
+>

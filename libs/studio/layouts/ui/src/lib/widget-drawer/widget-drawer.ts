@@ -1,35 +1,31 @@
 import {
   Component,
   computed,
-  inject,
   input,
   model,
   output,
+  resource,
 } from '@angular/core';
-import {
-  PageConfiguration,
-  WidgetPlacement,
-} from '@marketplace/core/configuration/util';
+import { Slots, WidgetPlacement } from '@marketplace/core/configuration/util';
 import { labelOf, toWords } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Drawer } from '@marketplace/design-system/drawer';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Select } from '@marketplace/design-system/select';
-import { WidgetLibraryStore } from '@marketplace/studio/widget-library/data-access';
 import {
   PlacementForm,
   WidgetChoice,
 } from '@marketplace/studio/widget-library/ui';
+import { ArrangementParts } from '../arrangement-parts';
 import {
   Spot,
   addWidget,
-  removeWidget,
+  duplicate,
+  remove,
   replaceWidget,
   widgetAt,
 } from '../spots';
-
-type Slots = PageConfiguration['slots'];
 
 /** Chooses a widget for a place, then says how it looks there. */
 @Component({
@@ -47,13 +43,12 @@ type Slots = PageConfiguration['slots'];
   styleUrl: './widget-drawer.scss',
 })
 export class WidgetDrawer {
-  private readonly library = inject(WidgetLibraryStore);
-
   /** What it is about. It is closed without one. */
   readonly spot = model<Spot>();
   readonly slots = input.required<Slots>();
   /** Every place of the template. */
   readonly places = input.required<readonly string[]>();
+  readonly parts = input.required<ArrangementParts>();
   readonly changed = output<Slots>();
 
   protected readonly placement = computed(() => {
@@ -62,19 +57,24 @@ export class WidgetDrawer {
   });
   protected readonly block = computed(() => {
     const placement = this.placement();
-    return placement && this.library.find(placement.widget);
+    return this.parts()
+      .widgets()
+      .find(({ name }) => name === placement?.widget);
   });
-  protected readonly settings = this.library.settings(
-    () => this.placement()?.widget,
+  private readonly read = resource({
+    params: () => {
+      const widget = this.placement()?.widget;
+      return widget === undefined ? undefined : { widget, parts: this.parts() };
+    },
+    // Nothing to choose is an answer too.
+    loader: async ({ params: { widget, parts } }) =>
+      (await parts.settingsOf(widget)) ?? null,
+  });
+  protected readonly settings = computed(() =>
+    this.read.hasValue() ? this.read.value() : undefined,
   );
   protected readonly choices = computed(() =>
-    this.spot() && !this.placement()
-      ? (this.library.widgets() ?? []).map((widget) => ({
-          ...widget,
-          isOff: !this.library.isOn(widget),
-          uses: this.library.uses().get(widget.name)?.length,
-        }))
-      : [],
+    this.spot() && !this.placement() ? this.parts().widgets() : [],
   );
   protected readonly heading = computed(() => {
     const placement = this.placement();
@@ -98,10 +98,18 @@ export class WidgetDrawer {
     if (spot) this.changed.emit(replaceWidget(this.slots(), spot, placement));
   }
 
-  protected remove(): void {
+  protected takeAway(): void {
     const spot = this.spot();
-    if (spot) this.changed.emit(removeWidget(this.slots(), spot));
+    if (spot) this.changed.emit(remove(this.slots(), spot));
     this.spot.set(undefined);
+  }
+
+  /** The same again behind it, and that one is open next. */
+  protected repeat(): void {
+    const spot = this.spot();
+    if (spot?.index === undefined) return;
+    this.changed.emit(duplicate(this.slots(), spot));
+    this.spot.set({ ...spot, index: spot.index + 1 });
   }
 
   /** To the end of the first group there. */
@@ -110,11 +118,7 @@ export class WidgetDrawer {
     const placement = this.placement();
     if (!spot || !placement || slot === spot.slot) return;
     const target = { slot, section: 0 };
-    const slots = addWidget(
-      removeWidget(this.slots(), spot),
-      target,
-      placement,
-    );
+    const slots = addWidget(remove(this.slots(), spot), target, placement);
     this.changed.emit(slots);
     this.spot.set({ ...target, index: slots[slot][0].widgets.length - 1 });
   }

@@ -1,0 +1,95 @@
+<ds-drop-area
+  [accepts]="fits"
+  [announce]="announce"
+  [help]="
+    'Press Space, choose a place with the arrow keys, and press Space again.'
+      | text
+  "
+  (dropped)="move($event)"
+>
+  @for (place of filled(); track place.name) {
+    <section [attr.aria-label]="place.label | text">
+      <header>
+        <h3>{{ place.label | text }}</h3>
+        @if (!locked()) {
+          @if (forListings() && !place.hasMark && place.groups.length) {
+            <button
+              dsButton
+              type="button"
+              variant="ghost"
+              size="small"
+              (click)="mark(place.name)"
+            >
+              {{ 'Make room for the kind of listing' | text }}
+            </button>
+          }
+          <button
+            dsButton
+            type="button"
+            variant="ghost"
+            size="small"
+            [attr.aria-label]="
+              'Add a group to {place}' | text: { place: place.label | text }
+            "
+            (click)="
+              spot.set({ slot: place.name, section: place.groups.length })
+            "
+          >
+            {{
+              (place.groups.length ? 'Another group' : 'Add something') | text
+            }}
+          </button>
+        }
+      </header>
+      @if (notes()[place.name]; as note) {
+        <p>{{ note | text }}</p>
+      }
+      @for (group of place.groups; track $index) {
+        @let at = { slot: place.name, section: $index };
+        @if (!locked()) {
+          <ds-drop-place
+            [place]="at"
+            [name]="
+              'as a group in {place}, number {number}'
+                | text: { place: place.label | text, number: $index + 1 }
+            "
+          />
+        }
+        <studio-group-editor
+          [group]="group"
+          [at]="at"
+          [parts]="parts()"
+          [locked]="locked()"
+          (changed)="changed.emit(replaceGroup(slots(), at, $event))"
+          (removed)="changed.emit(remove(slots(), at))"
+          (duplicated)="changed.emit(duplicate(slots(), at))"
+          (added)="spot.set(at)"
+          (opened)="
+            spot.set({ slot: at.slot, section: at.section, index: $event })
+          "
+        />
+      }
+      @if (!locked()) {
+        <ds-drop-place
+          [place]="{ slot: place.name, section: place.groups.length }"
+          [name]="
+            'as the last group in {place}' | text: { place: place.label | text }
+          "
+        >
+          @if (!place.groups.length) {
+            {{ 'Nothing here yet' | text }}
+          }
+        </ds-drop-place>
+      }
+    </section>
+  }
+</ds-drop-area>
+@if (!locked()) {
+  <studio-widget-drawer
+    [slots]="slots()"
+    [places]="places()"
+    [parts]="parts()"
+    [(spot)]="spot"
+    (changed)="changed.emit($event)"
+  />
+}

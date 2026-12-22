@@ -1,6 +1,12 @@
-:host {
+ds-drop-area {
   display: grid;
-  gap: calc(var(--space) * 2);
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 3);
+}
+
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   padding: calc(var(--space) * 3);
   border-radius: var(--radius);
   background: var(--color-surface);
@@ -8,12 +14,13 @@
 
 header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: calc(var(--space) * 2);
 }
 
 h3 {
+  flex: 1;
   margin: 0;
   font-size: 1rem;
 }
