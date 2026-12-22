@@ -39,11 +39,12 @@ let written = 0;
 const touched = new Set();
 const skipped = [];
 for (const library of plan.values()) {
+  const asked = wanted.some((start) => library.path.startsWith(start));
+  // Others may be halfway through a library of theirs.
+  if (wanted.length && !asked) continue;
   const folder = join(root, 'libs', library.path);
   const state = stateOf(folder);
-  if (state === 'handwritten') continue;
-  const asked = wanted.some((start) => library.path.startsWith(start));
-  if (!(asked || (!wanted.length && state === 'generated'))) continue;
+  if (state === 'handwritten' || !(asked || state === 'generated')) continue;
 
   const [, module] = KINDS.find(([pattern]) => pattern.test(library.path));
   const { filesFor } = await import(module);
