@@ -481,7 +481,7 @@
           "name": "overview",
           "pages": ["my purchases"],
           "widgets": ["waiting for you", "spending summary"],
-          "uses": ["history"],
+          "uses": [],
           "entities": ["order"]
         },
         {
@@ -489,7 +489,8 @@
           "pages": ["buyer protection"],
           "widgets": ["protection badge"],
           "uses": [],
-          "entities": ["order"]
+          "entities": ["order"],
+          "access": "anyone"
         },
         {
           "name": "history",
@@ -501,24 +502,17 @@
         {
           "name": "delivery",
           "pages": ["track delivery", "delivery preferences"],
-          "widgets": ["delivery estimate"],
-          "uses": ["history"],
+          "widgets": ["delivery estimate", "pickup points"],
+          "uses": [],
           "entities": ["shipment"]
         },
         {
-          "name": "pickup",
-          "pages": ["arrange a pickup"],
-          "widgets": ["pickup points"],
-          "uses": ["history"],
-          "entities": ["shipment", "address"]
-        },
-        {
           "name": "returns",
-          "pages": ["start a return", "return", "return label"],
+          "pages": ["start a return", "return label"],
           "widgets": ["return eligibility"],
-          "uses": ["history", "refunds"],
-          "entities": ["order", "shipment"],
-          "core": ["processes"]
+          "uses": [],
+          "entities": ["claim", "order"],
+          "core": ["documents"]
         },
         {
           "name": "refunds",
@@ -531,37 +525,36 @@
           "name": "claims",
           "pages": ["claims", "open a claim", "claim"],
           "widgets": ["claim status"],
-          "uses": ["history", "refunds"],
-          "entities": ["claim", "order"],
-          "core": ["processes"]
+          "uses": [],
+          "entities": ["claim", "order"]
         },
         {
           "name": "cancellations",
           "pages": ["cancel an order"],
           "widgets": ["cancel button"],
-          "uses": ["history", "refunds"],
+          "uses": ["history"],
           "entities": ["order"]
         },
         {
           "name": "invoices",
           "pages": ["invoices", "invoice"],
           "widgets": [],
-          "uses": ["history"],
-          "entities": ["invoice"]
+          "uses": [],
+          "entities": ["invoice"],
+          "core": ["documents"]
         },
         {
           "name": "handover",
           "pages": ["handover checklist", "transfer of ownership"],
           "widgets": ["handover status"],
           "uses": ["history"],
-          "entities": ["order"],
-          "core": ["processes"]
+          "entities": ["order"]
         },
         {
           "name": "warranties",
-          "pages": ["warranties", "warranty claim"],
+          "pages": ["warranties"],
           "widgets": ["warranty status"],
-          "uses": ["history"],
+          "uses": [],
           "entities": ["order"]
         }
       ],

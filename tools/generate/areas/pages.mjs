@@ -18,7 +18,14 @@ const KINDS = {
 export function pageFiles(at) {
   const domain = domainOf(at.domain);
   const page = domain.pages.find(({ slug }) => slug === at.name);
-  const all = KINDS[page.kind]({ domain, page });
+  const all = KINDS[page.kind]({
+    // Lists offer their steps for several at once, which not everybody needs.
+    domain:
+      page.kind === 'list' && !domain.canChooseSeveral
+        ? { ...domain, verbs: [] }
+        : domain,
+    page,
+  });
   return library({
     plan: at.plan,
     path: at.path,

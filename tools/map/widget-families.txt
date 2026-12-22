@@ -84,7 +84,7 @@ orders/overview: waiting for you = collection, spending summary = chart
 orders/protection: protection badge = badge
 orders/history: latest order = progress
 orders/delivery: delivery estimate = progress
-orders/pickup: pickup points = map
+orders/delivery: pickup points = map
 orders/returns: return eligibility = check
 orders/refunds: refund status = progress
 orders/claims: claim status = progress

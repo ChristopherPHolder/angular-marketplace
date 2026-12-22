@@ -1,7 +1,7 @@
 /** `<area>/<domain>/data-access`: the store, and what answers its actions. */
 import { camel, pascal, slug } from '../names.mjs';
 import { library, plain, spec } from './code.mjs';
-import { domainOf } from './domain.mjs';
+import { domainOf, sideOf } from './domain.mjs';
 import { MORE_STORES, SPECIAL_STORES } from './special-stores.mjs';
 import {
   OPENS,
@@ -44,6 +44,12 @@ const lower = (label) => label[0].toLowerCase() + label.slice(1);
 export const nameMany = (entity) => lower(entity.labelMany);
 export const nameOne = (entity) => lower(entity.label);
 
+/** What is asked for. Who sells here also buys, so it says which side it means. */
+const asking = (domain, entity) => {
+  const side = sideOf(domain.areaName, entity);
+  return `{ ${side ? `side: '${side}', ` : ''}...asked }`;
+};
+
 /** What a store says about each topic it sends. */
 const topicsOf = (domain) =>
   domain.sends
@@ -63,6 +69,10 @@ function pushOf({ name, when, text, value, tone, action }, subject) {
     : push;
 }
 
+/** Until every list asks `canRemove`, only buyers go without. */
+const removes = ({ canRemove, canChooseSeveral }) =>
+  canRemove || canChooseSeveral;
+
 function storeParts(domain) {
   const { main, others, storeName, uses, verbs, asks, keeps, hears, area } =
     domain;
@@ -75,6 +85,7 @@ function storeParts(domain) {
   const fields = [];
   const methods = [];
   const before = [];
+  const mayRemove = removes(domain);
   const isNotifying = topics.length > 0 || hears.length > 0;
 
   for (const entity of [main, ...others].filter(Boolean)) {
@@ -111,7 +122,7 @@ function storeParts(domain) {
       this.version();
       ${refreshes.join('\n      ')}
       const asked = request();
-      return asked && { ...asked };
+      return asked && ${asking(domain, main)};
     });
   }
 
@@ -163,11 +174,15 @@ const ALLOWED: readonly ${typeName}Status[] = [${allowed.map((one) => `'${one}'`
     const ${variable} = await this.repository.change(id, changes);
     this.refresh();
     return ${variable};
-  }
+  }${
+    mayRemove
+      ? `
 
   async remove(ids: Iterable<string>): Promise<void> {
     await Promise.all([...ids].map((id) => this.repository.remove(id)));
     this.refresh();
+  }`
+      : ''
   }`);
     for (const topic of topics.filter((one) => one.on in OPERATIONS)) {
       methods.push(
@@ -185,7 +200,14 @@ const ALLOWED: readonly ${typeName}Status[] = [${allowed.map((one) => `'${one}'`
   }
   for (const entity of others) {
     methods.push(`${many(entity)}(request: () => ListRequest | undefined = () => ({})): ResourceRef<Page<${entity.typeName}> | undefined> {
-    return this.${many(entity)}Loader.list(request);
+    return this.${many(entity)}Loader.list(${
+      sideOf(domain.areaName, entity)
+        ? `() => {
+      const asked = request();
+      return asked && ${asking(domain, entity)};
+    }`
+        : 'request'
+    });
   }
 
   ${entity.variable}(id: () => string | undefined): ResourceRef<${entity.typeName} | undefined> {
@@ -313,7 +335,8 @@ function storeSpec(domain, topics) {
         next.some((one) => verbs.includes(one)) && value,
     );
     const to = from?.next.find((one) => verbs.includes(one));
-    tests.push(`it('lists again after something was removed', async () => {
+    if (removes(domain))
+      tests.push(`it('lists again after something was removed', async () => {
     const { store, ${variable}Fake } = createStore();
     ${variable}Fake.set${manyName}(${main.propertyName}Mother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
