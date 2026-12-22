@@ -6,7 +6,22 @@ const SHORT = {
   choice: 'single-choice',
   choices: 'multiple-choice',
   yes: 'yes-or-no',
+  money: 'price',
 };
+/** A number of these is a measurement, which some markets also want to read in other units. */
+const MEASURED = {
+  measurement: [
+    ...['mm', 'cm', 'm', 'km', 'in', 'm²', 'cm³', 'nm', 'kn', 'ct', 'MP', 'GB'],
+    ...['W', 'kW', 'kWh', 'V', 'Ah', 'Ω', 'Nm', 'bar', 'dB', '°C', 'kcal'],
+    ...['kg/m²', 'kWh/m²', 'W/mK', 'Mbit/s', 'kbit/s'],
+  ],
+  volume: ['l', 'ml'],
+  weight: ['g', 'kg', 't'],
+};
+const typeOf = (short, unit) =>
+  (short === 'number' &&
+    Object.keys(MEASURED).find((type) => MEASURED[type].includes(unit))) ||
+  (SHORT[short] ?? short);
 /** Written `4.2 x 1.8 x 1.5 m`. */
 const readDimensions = (text) => {
   const [, width, height, depth, unit] =
@@ -18,9 +33,10 @@ const readDimensions = (text) => {
     unit,
   };
 };
+/** `650 g`, or only the number when the attribute says the unit. */
 const amountOf = (text) => {
   const [value, unit] = text.split(' ');
-  return { value: Number(value), unit };
+  return unit ? { value: Number(value), unit } : Number(value);
 };
 /** How an example is written, by the type of its field. */
 const READ = {
@@ -34,10 +50,11 @@ const READ = {
   tags: (text) => list(text),
   language: (text) => list(text),
   dimensions: readDimensions,
+  measurement: amountOf,
+  price: Number,
   weight: amountOf,
   volume: amountOf,
   distance: amountOf,
-  measurement: amountOf,
   'age-range': (text) => {
     const [from, to] = text.split('-').map(Number);
     return to ? { from, to } : { from };
@@ -55,6 +72,9 @@ const FILTERS = {
   size: 'list',
   colour: 'list',
   number: 'range',
+  price: 'range',
+  percentage: 'range',
+  measurement: 'range',
   year: 'range',
   duration: 'range',
   'yes-or-no': 'yes-no',
@@ -65,6 +85,8 @@ const FILTERS = {
  *
  * - `*` puts it on cards, where only the most important ones have room.
  * - `choice`, `choices` and `yes` are short for the fields with longer names.
+ * - `money` is a price in the currency of the market.
+ * - `number km` is a measurement, `number kg` a weight, and `number people` just a number.
  * - A choice lists all it can be. The first one is the example.
  * - `choices` name what one listing may have after a `>`: `Lift; Garden > Lift, Garden; Garden`.
  */
@@ -75,7 +97,7 @@ export function readFacts(text) {
     .map((line) => {
       const [head, kind, told] = line.split('|').map((cell) => cell.trim());
       const [short, ...unit] = kind.split(' ');
-      const type = SHORT[short] ?? short;
+      const type = typeOf(short, unit.join(' '));
       const label = head.replace('*', '');
       const [first, chosen] = told.split('>');
       const all = first.split(';').map((one) => one.trim());
@@ -97,7 +119,9 @@ export function readFacts(text) {
         example,
         ...(others.length && { others }),
         ...(head.endsWith('*') && { onCard: true }),
-        ...(FILTERS[type] && { filter: FILTERS[type] }),
+        ...((FILTERS[type] ?? (short === 'number' && 'range')) && {
+          filter: FILTERS[type] ?? 'range',
+        }),
       };
     });
 }
@@ -145,5 +169,17 @@ export function attributesOfKit({ facts, widgets }) {
   for (const { attributes = [] } of Object.values(widgets))
     for (const one of attributes)
       if (!names.has(one.name)) names.set(one.name, one);
-  return [...names.values()];
+  return [...names.values()].map(asPrice);
+}
+
+/** Amounts are written as plain numbers here. Listings keep them with their currency. */
+function asPrice(attribute) {
+  if (attribute.type !== 'price') return attribute;
+  const { example, others } = attribute;
+  const priced = (amount) => ({ amount, currency: 'EUR' });
+  return {
+    ...attribute,
+    example: priced(example),
+    ...(others && { others: others.map(priced) }),
+  };
 }

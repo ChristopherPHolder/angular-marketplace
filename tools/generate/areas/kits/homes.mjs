@@ -30,7 +30,7 @@ Renovated in | year | 2019; 2005
 Condition | choice | Move-in ready; Renovated; Needs renovation; New build
 Heating | choice | Heat pump; Gas; District heating; Oil; Wood
 Energy use a year | number kWh/m² | 78; 142; 210; 38
-Monthly charges | number | 285; 190; 420
+Monthly charges | money | 285; 190; 420
 Free from | date | 2026-06-01; 2026-04-01; 2026-09-01
 Outside | choices | Balcony; Terrace; Garden; Roof terrace > Terrace, Garden; Balcony
 Parking | choice | Garage; Parking space; On the street
@@ -155,7 +155,7 @@ const perPart = (price: number, parts: number | undefined) =>
           attribute: {
             name: 'usual-price-per-m',
             label: 'Usual price for a square metre around here',
-            type: 'number',
+            type: 'price',
           },
           example: 3700,
         },
@@ -209,9 +209,9 @@ const perPart = (price: number, parts: number | undefined) =>
 Kind | choice | Flat; House; Room; Studio
 Rooms* | number | 3; 2; 4; 1
 Floor area* | number m² | 74; 52; 96; 28
-Rent without charges | number | 940; 720; 1380
-Charges | number | 185; 140; 240
-Deposit | number | 2820; 2160; 4140
+Rent without charges | money | 940; 720; 1380
+Charges | money | 185; 140; 240
+Deposit | money | 2820; 2160; 4140
 Free from* | date | 2026-05-01; 2026-04-01; 2026-06-15
 Shortest stay | number months | 12; 6; 24
 Furnished* | yes | no; yes
@@ -313,8 +313,8 @@ const back = deposit;`,
 Use* | choice | Office; Shop; Warehouse; Workshop; Restaurant; Mixed
 Floor area* | number m² | 640; 180; 2400
 Split into units from | number m² | 120; 60; 800
-Rent for a square metre* | number | 14.5; 28; 6.2
-Rent a year | number | 111000; 60500; 178000
+Rent for a square metre* | money | 14.5; 28; 6.2
+Rent a year | money | 111000; 60500; 178000
 Ceiling height | number m | 3.2; 2.8; 8.4
 Floor load | number kg/m² | 500; 350; 5000
 Loading docks | number | 0; 1; 4
@@ -507,7 +507,7 @@ Bathrooms | number | 2; 1
 Shortest stay | number nights | 3; 2; 7
 Arrival from | time | 16:00; 15:00
 Departure until | time | 10:00; 11:00
-Cleaning | number | 85; 45; 140
+Cleaning | money | 85; 45; 140
 Dogs | choice | Welcome; On request; Not allowed
 View | choice | Sea; Mountains; Forest; Town; Garden
 To the water | number m | 350; 40; 2800

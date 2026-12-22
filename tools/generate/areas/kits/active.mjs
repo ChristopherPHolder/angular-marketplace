@@ -102,7 +102,7 @@ Made for | choices | Hall; Grass; Clay; Snow; Water > Hall, Clay; Grass
 Age group | age-range | 18; 4-12; 13-17
 Can be printed | yes | yes; no
 Condition | choice | New; Hardly used; Used
-Price for ten | number | 22; 14
+Price for ten | money | 22; 14
 `,
     (fact) => ({
       'size-chart': sizes({

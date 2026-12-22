@@ -25,9 +25,9 @@ export const BUSINESS = {
   'equipment-hire': kit(
     `
 Machine* | choice | Mini digger; Lift; Generator; Van; Tent; Sound system; Drill
-Price for a day* | number | 95; 24; 380
-Price for a week | number | 420; 90; 1650
-Deposit* | number | 300; 50; 1500
+Price for a day* | money | 95; 24; 380
+Price for a week | money | 420; 90; 1650
+Deposit* | money | 300; 50; 1500
 Weight | weight | 1.8 t; 32 kg; 7.5 t
 Runs on | choice | Diesel; Mains; Battery; Petrol
 Licence needed | choice | None; Car; Truck; Operator’s licence
@@ -122,12 +122,12 @@ const cheaper = Math.floor(week / day) + 1;`,
   wholesale: kit(
     `
 Product group* | choice | Food; Textiles; Packaging; Household; Electronics; Cosmetics
-Smallest order* | number | 200; 24; 5000
+Smallest order* | number pieces | 200; 24; 5000
 Sold in | choice | Boxes; Pallets; Pieces; Rolls
 Pieces in a box* | number | 24; 12; 500
 Boxes on a pallet | number | 60; 40
 Ready in* | number days | 14; 3; 45
-Price from a hundred | number | 3.6; 0.4; 18
+Price from a hundred | money | 3.6; 0.4; 18
 Own label possible | yes | yes; no
 Comes from | country | ES; DE; PT
 Best before, from delivery | number months | 9; 24
@@ -317,7 +317,7 @@ Needs a crane | yes | yes; no
 Kind* | choice | Solar system; Heat pump; Battery; Electricity contract; Charging box; Gas contract
 Power* | number kW | 9.8; 5; 11
 Makes a year | number kWh | 9400; 0; 4800
-Price for a kWh* | number | 0.31; 0.27; 0.38
+Price for a kWh* | money | 0.31; 0.27; 0.38
 Guarantee* | number years | 25; 10; 2
 Installed within | number weeks | 8; 2; 16
 Contract runs | number months | 12; 24; 1
@@ -422,8 +422,8 @@ const saving = made * (used / 100) * price + made * (1 - used / 100) * sold;`,
     `
 Cause* | choice | Children; Animals; Nature; Sea rescue; Health; Neighbourhood; Culture
 Helps in* | text | Port Alder; Hollowdale and around
-Goal* | number | 12000; 900; 250000
-Reached so far | number | 7850; 120; 96000
+Goal* | money | 12000; 900; 250000
+Reached so far | money | 7850; 120; 96000
 Runs until | date | 2026-05-31; 2026-12-31
 Goes into the project | percentage | 91; 84; 97
 Meals made possible | number | 18400; 600
@@ -453,8 +453,7 @@ Report every | choice | Three months; Year; Month
       'goal-progress': goal({
         doc: 'How much has come together, and what is missing.',
         title: 'How far we are',
-        attribute: fact.all('Reached so far').attribute,
-        example: 7850,
+        ...fact('Reached so far'),
         target: 12000,
         unit: 'money',
         reached: 'We made it! What comes now goes into next winter.',
@@ -520,10 +519,10 @@ const meals = Math.floor(total / 2.4);`,
     `
 Kind* | choice | Café; Shop; Workshop; Online shop; Practice; Hotel; Agency
 Founded in* | year | 2008; 1964; 2021
-Turnover a year* | number | 480000; 95000; 3200000
-Profit a year* | number | 72000; 18000; 410000
+Turnover a year* | money | 480000; 95000; 3200000
+Profit a year* | money | 72000; 18000; 410000
 People | number | 9; 1; 48
-Rent a month | number | 3200; 0; 14000
+Rent a month | money | 3200; 0; 14000
 Contract for the rooms until | date | 2031-12-31; 2028-06-30
 Reason | choice | Retiring; Something new; Too much work; Family
 Stock included | yes | yes; no
@@ -621,7 +620,7 @@ const years = earned > 0 ? Math.round((worth / earned) * 10) / 10 : 0;`,
     `
 Kind* | choice | Contract; Prepaid; Data only; For children; For companies
 Data* | number GB | 20; 5; 100
-Price a month* | number | 14.9; 4.9; 39.9
+Price a month* | money | 14.9; 4.9; 39.9
 Speed | number Mbit/s | 150; 50; 500
 Minutes and texts | choice | As many as you like; 200 a month; None
 Contract runs* | number months | 1; 24; 12
@@ -629,7 +628,7 @@ Connects with | choice | 5G; 4G
 eSIM | yes | yes; no
 Abroad | choice | EU included; Whole world; Costs extra
 Keep your number | yes | yes; no
-One-off fee | number | 0; 9.9; 39
+One-off fee | money | 0; 9.9; 39
 Slower after the data | number kbit/s | 64; 128
 `,
     (fact) => ({
@@ -654,7 +653,7 @@ Slower after the data | number kbit/s | 64; 128
         doc: 'Three plans beside each other.',
         title: 'Which plan?',
         per: 'a month',
-        best: 'The usual',
+        best: 1,
         choose: 'Take this plan',
         path: 'kits/mobile-plans',
         attribute: { name: 'plans-offered', label: 'Plans' },

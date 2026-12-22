@@ -373,7 +373,7 @@ Weight | weight | 1.7 kg; 2.4 kg; 5.8 kg
 Case included | yes | yes; no
 Brushless | yes | yes; no
 Condition | choice | Used; New; Like new; For repair
-For hire, a day | number | 14; 28; 0
+For hire, a day | money | 14; 28; 0
 `,
     (fact) => ({
       'battery-platform': tags({
@@ -466,7 +466,7 @@ const even = Math.ceil(buying / daily);`,
 Kind* | choice | Paper; Pens; Ink; Folders; Labels; Furniture
 Article number | text | OF-20118; OF-7741
 In a pack* | number | 500; 12; 1
-Price of a piece | number | 0.01; 0.85; 24
+Price of a piece | money | 0.01; 0.85; 24
 Format | choice | A4; A5; A3; Letter
 Colour | colour | White; Blue; Black
 Recycled* | yes | yes; no

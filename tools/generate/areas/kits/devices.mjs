@@ -126,11 +126,11 @@ Storage* | choice | 128 GB; 64 GB; 256 GB; 512 GB
 Memory | number GB | 8; 6; 12
 Colour* | colour | Graphite; Mint; White
 Condition* | choice | Very good; Like new; Good; Cracked
-Battery capacity left* | number % | 88; 97; 79
+Battery capacity left* | percentage | 88; 97; 79
 Network | choice | 5G; 4G
 Locked to a network | yes | no; yes
 SIM | choice | One SIM and eSIM; Two SIMs; eSIM only
-Screen size | number inches | 6.1; 6.7; 5.4
+Screen size | number in | 6.1; 6.7; 5.4
 Updates until | year | 2029; 2027; 2031
 Screen replaced | yes | no; yes
 Signed out of every account | yes | yes; no
@@ -228,7 +228,7 @@ Processor* | text | Halvard 7, 8 cores; Orrin M2, 10 cores; Halvard 5, 6 cores
 Memory* | number GB | 16; 8; 32; 64
 Storage* | number GB | 512; 256; 2000
 Graphics | text | Quill RTX 60, 8 GB; Built into the processor; Quill RTX 80, 16 GB
-Screen size | number inches | 14; 16; 27
+Screen size | number in | 14; 16; 27
 Resolution | text | 2560 × 1600; 1920 × 1080; 3840 × 2160
 Battery lasts | number h | 11; 6; 18
 System | choice | Included; Free one installed; None

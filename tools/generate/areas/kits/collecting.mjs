@@ -531,7 +531,7 @@ Weight | weight | 1.2 kg; 0.3 kg; 4.5 kg
 Condition* | choice | Good; New; Like new; Worn; For repair
 Owned for* | number months | 26; 4; 120
 Reason for selling | choice | Not used; Too small; Moving; Got a new one
-Original price* | number | 180; 45; 1200
+Original price* | money | 180; 45; 1200
 Flaws | choice | Small marks; None; One repair; Something is missing
 Smoke-free home | yes | yes; no
 Pets at home | yes | no; yes

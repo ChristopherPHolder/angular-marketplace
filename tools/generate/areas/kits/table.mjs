@@ -125,7 +125,7 @@ const perKilogram = (price: number, grams: number | undefined) =>
           attribute: {
             name: 'usual-price-per-kilogram',
             label: 'Usual price for a kilogram',
-            type: 'number',
+            type: 'price',
           },
           example: 10,
         },
@@ -144,7 +144,7 @@ Grapes* | tags | Merlot, Cabernet Franc; Riesling; Pinot Noir
 Region* | text | Upper Harbour Valley; Rivermouth Coast; Hollowdale
 Country | country | AT; ES; IT
 Winery | text | Marrowby Estate; The Copper Press; Tidewater Cellars
-Alcohol | number % | 13.5; 11; 14.5
+Alcohol | percentage | 13.5; 11; 14.5
 Taste | choice | Dry; Off-dry; Sweet
 Bottle | choice | 0.75 l; 1.5 l; 0.375 l
 Aged in | choice | Oak; Steel; Clay; Concrete
@@ -259,13 +259,13 @@ Points | number of 100 | 91; 88; 95
   restaurants: kit(
     `
 Kitchen* | choice | Italian; Japanese; Austrian; Indian; Mexican; Vegetarian; Café
-Main course from* | number | 14; 9; 28
+Main course from* | money | 14; 9; 28
 Seats | number | 48; 16; 120
 Outside* | choice | Terrace; Garden; None
 For kinds of eating | choices | Vegetarian; Vegan; Gluten-free; Halal; Kosher > Vegetarian, Gluten-free; Vegetarian, Vegan
 Brings food home* | yes | yes; no
 Minutes to the door | number min | 35; 25; 55
-Smallest order | number | 15; 10; 30
+Smallest order | money | 15; 10; 30
 Takes reservations | yes | yes; no
 Step-free | yes | yes; no
 Children’s menu | yes | yes; no

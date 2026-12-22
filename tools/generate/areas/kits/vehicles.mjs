@@ -683,7 +683,7 @@ Weight* | number kg | 9.4; 12.8; 24.5
 Gears | number | 22; 12; 8
 Brakes | choice | Hydraulic disc; Mechanical disc; Rim
 Electric | yes | no; yes
-Battery capacity left | number % | 91; 78; 64
+Battery capacity left | percentage | 91; 78; 64
 Range on one charge | number km | 90; 60; 120
 Tyre width | number mm | 32; 28; 57
 Serial number | serial-number | HT-448210-K; BR-107733-C
@@ -774,7 +774,7 @@ Goes where | choice | Front left; Front right; Rear; Both sides; Engine bay
 Weight | weight | 3.4 kg; 0.8 kg; 21 kg
 Approved for the road | yes | yes; no
 Special tools needed | yes | no; yes
-Deposit for the old part | number | 45; 0; 120
+Deposit for the old part | money | 45; 0; 120
 Fitting time | number min | 50; 20; 180
 Taken from a car with | number km | 61000; 118000
 `,
@@ -972,7 +972,7 @@ Total time* | number h | 3180; 6420; 410
 Engine time since overhaul* | number h | 640; 1750; 410
 Seats* | number | 4; 2; 6
 Useful load | number kg | 390; 210; 620
-Cruise speed | number kt | 122; 98; 174
+Cruise speed | number kn | 122; 98; 174
 Range | number nm | 690; 380; 1100
 Fuel | choice | Avgas; Jet fuel; Car petrol; None
 Airworthiness review until | date | 2026-10-30; 2026-06-12

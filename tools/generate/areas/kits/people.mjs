@@ -21,7 +21,7 @@ export const PEOPLE = {
 Job title* | text | Nurse for the night shift; Baker; Bookkeeper
 Hours a week* | number h | 38; 20; 40
 Contract* | choice | Permanent; For a year; Internship; By the hour
-Pay a month* | number | 3400; 2600; 5200
+Pay a month* | money | 3400; 2600; 5200
 Place | text | Westbrook; Port Alder; From home
 From home | choice | Two days a week; Never; Always
 Starts | date | 2026-05-01; 2026-04-01
@@ -120,8 +120,8 @@ Company size | number people | 85; 12; 2400
   freelancers: kit(
     `
 Works as* | choice | Designer; Developer; Photographer; Writer; Consultant; Illustrator
-Price for an hour* | number | 85; 45; 140
-Price for a day | number | 640; 340; 1050
+Price for an hour* | money | 85; 45; 140
+Price for a day | money | 640; 340; 1050
 Works from | choice | From home; At your place; Both
 Lives in | text | Lindenau; Port Alder
 Languages* | language | en, de; en; es, en
@@ -221,15 +221,15 @@ Rounds of changes | number | 2; 1; 3
   'home-services': kit(
     `
 Trade* | choice | Plumber; Electrician; Painter; Cleaner; Gardener; Joiner; Mover
-Price for an hour* | number | 58; 24; 95
-Way there | number | 25; 0; 45
+Price for an hour* | money | 58; 24; 95
+Way there | money | 25; 0; 45
 Comes within* | number days | 3; 0; 14
 Works up to | number km | 30; 12; 80
 In an emergency | choice | At night, too; In the daytime; No
 People who come | number | 2; 1; 5
 Years doing this | number years | 14; 3; 41
 Guarantee | number years | 5; 2; 1
-Insured up to | number | 3000000; 1000000
+Insured up to | money | 3000000; 1000000
 Bring their own material | yes | yes; no
 `,
     (fact) => ({
@@ -328,7 +328,7 @@ Kind* | choice | Doctor; Dentist; Physiotherapy; Psychotherapy; Midwife; Opticia
 Field* | text | Knees and shoulders; Teeth of children; Sleep
 Next appointment in* | number days | 4; 1; 38
 An appointment takes | number min | 30; 50; 15
-Price without insurance | number | 75; 120; 40
+Price without insurance | money | 75; 120; 40
 Insurance | choice | Public and private; Private only; You pay yourself
 New patients* | yes | yes; no
 Languages | language | en, de; en; es, en
@@ -415,7 +415,7 @@ Years of practice | number years | 18; 6; 30
   'care-services': kit(
     `
 Kind* | choice | Care at home; Day care; Company; Night watch; Childcare; Care home
-Price for an hour* | number | 28; 19; 46
+Price for an hour* | money | 28; 19; 46
 Hours a week* | number h | 12; 4; 40
 Paid by insurance | choice | Partly; Fully; No
 Languages | language | en, es; de; en
@@ -502,7 +502,7 @@ Experience* | number years | 11; 2; 25
     `
 Subject* | choice | Maths; English; Physics; Chemistry; Music; Spanish; Drawing
 For whom* | choice | Year 5 to 10; Primary school; Before the final exam; Adults
-Price for an hour* | number | 32; 18; 60
+Price for an hour* | money | 32; 18; 60
 A lesson takes | number min | 60; 45; 90
 Where | choice | Online; At your place; At mine
 Group up to | number people | 1; 4; 8
@@ -584,8 +584,8 @@ Homework | choice | A little; None; Every time
 Service* | choice | Translation; Proofreading; Writing; Interpreting; Subtitles
 From* | language | en; de; es
 Into* | language | de; en; es
-Price for a word* | number | 0.12; 0.08; 0.22
-Smallest order | number | 40; 25; 90
+Price for a word* | money | 0.12; 0.08; 0.22
+Smallest order | money | 40; 25; 90
 Words a day | number | 2200; 5000; 1200
 Sworn | yes | yes; no
 Mother tongue | language | de; en; es

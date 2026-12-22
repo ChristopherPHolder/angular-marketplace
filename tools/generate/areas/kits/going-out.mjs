@@ -42,7 +42,7 @@ Venue* | text | Harbour Hall; Old Mint Theatre; Westbrook Stadium
 City | text | Port Alder; Eastmere; Westbrook
 Seat* | text | Block C, row 8, seats 14 and 15; Standing
 Tickets | number | 2; 1; 4
-Price printed on it | number | 68; 24; 115
+Price printed on it | money | 68; 24; 115
 Comes as | choice | On the phone; Paper; To print
 May be passed on | yes | yes; no
 From age | number years | 6; 0; 16
@@ -446,14 +446,14 @@ Kind* | choice | Band; DJ; Magician; Speaker; Dancer; Clown; Solo musician
 Plays for* | text | Weddings and parties; Companies; Children
 People on stage* | number | 4; 1; 9
 Plays for how long | number min | 120; 45; 300
-Fee from* | number | 1400; 350; 6000
+Fee from* | money | 1400; 350; 6000
 Lives in | text | Westbrook; Rivermouth
 Travels up to | number km | 300; 50; 1000
 Languages | language | en, de; es
 Brings own sound | yes | yes; no
 Room needed on stage | text | 4 × 3 m; 2 × 2 m
 Shows a year | number | 60; 12; 140
-Cost of a kilometre | number | 0.6; 0.45
+Cost of a kilometre | money | 0.6; 0.45
 `,
     (fact) => ({
       'sample-set': player({
@@ -544,7 +544,7 @@ const total = driving + hotel;`,
 Kind* | choice | Venue; Dress; Photographer; Catering; Rings; Flowers; Music
 Style* | choice | Classic; Boho; Country; Modern; By the sea
 Guests up to* | number | 120; 40; 300
-Price for a guest* | number | 95; 60; 180
+Price for a guest* | money | 95; 60; 180
 Free on Saturdays | choice | A few left; Many; None this year
 Booked ahead | number months | 12; 4; 18
 Overnight stays | number | 24; 0; 80
@@ -659,7 +659,7 @@ Theme* | choice | Pirates; Space; The twenties; Jungle; Halloween; Unicorns
 Size* | size | M; S; L; XL; 104; 116; 128; 140
 For how many* | number people | 8; 1; 30
 For hire | yes | yes; no
-Price for a day | number | 18; 5; 90
+Price for a day | money | 18; 5; 90
 Washed after every party | yes | yes; no
 Used again | yes | yes; no
 Includes | tags | Coat, Hat, Belt; Plates, Cups, Napkins

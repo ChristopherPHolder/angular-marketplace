@@ -548,10 +548,10 @@ Layers | yes | yes; no
     `
 Kind* | choice | Shop; Blog; App; Community; Service; Only the name
 Online since* | year | 2017; 2022; 2010
-Profit a month* | number | 2400; 350; 11800
-Income a month | number | 4100; 520; 23500
+Profit a month* | money | 2400; 350; 11800
+Income a month | money | 4100; 520; 23500
 Visitors a month* | number | 48200; 6100; 310000
-Costs a month | number | 310; 45; 5400
+Costs a month | money | 310; 45; 5400
 Hours of work a week | number h | 6; 2; 35
 Newsletter readers | number | 8900; 0; 41000
 Name ends with | choice | .com; .shop; .app; .org
