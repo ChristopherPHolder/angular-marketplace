@@ -1,8 +1,9 @@
 import { inputBinding, outputBinding, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Note } from '@marketplace/core/activity/util';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { Note, Notes } from './notes';
+import { Notes } from './notes';
 
 const NOTE: Note = {
   id: '1',

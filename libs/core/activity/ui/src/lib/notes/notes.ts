@@ -11,20 +11,12 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { Note } from '@marketplace/core/activity/util';
 import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Textarea } from '@marketplace/design-system/textarea';
-
-export interface Note {
-  readonly id: string;
-  readonly at: string;
-  readonly personName: string;
-  readonly text: string;
-  /** Only those can be removed. */
-  readonly isMine: boolean;
-}
 
 /** What people on one side write down about something, and only they can read. */
 @Component({

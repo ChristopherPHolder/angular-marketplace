@@ -1,8 +1,9 @@
 import { inputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { LogEntry } from '@marketplace/core/activity/util';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { ActivityLog, LogEntry } from './activity-log';
+import { ActivityLog } from './activity-log';
 
 describe(ActivityLog, () => {
   it('starts with the latest', async () => {

@@ -1,22 +1,8 @@
 import { Component, computed, input, signal } from '@angular/core';
+import { LogEntry } from '@marketplace/core/activity/util';
 import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Timeline, TimelineItem } from '@marketplace/design-system/timeline';
-
-/** One thing that happened, in the words of the page. */
-export interface LogEntry {
-  readonly id: string;
-  readonly at: string;
-  /** Nothing when it happened by itself. */
-  readonly personName?: string;
-  /** What it was, such as `Price changed`. */
-  readonly label: string;
-  /** What it was before, and what it is now, ready to read. */
-  readonly from?: string;
-  readonly to?: string;
-  /** What the person wrote about it. */
-  readonly text?: string;
-}
 
 /** Enough to see what is going on lately, without pushing the page away. */
 const FEW = 6;
