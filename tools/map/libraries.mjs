@@ -800,6 +800,8 @@ export function planLibraries() {
             // Some blocks write a day their own way.
             ...(isBlocks ? [core('localization', 'util')] : []),
             ...needs('ui', 'util'),
+            // Parts of theirs inside of ours, such as the form of a widget.
+            ...shows('ui'),
           ],
           domain.parts ?? partsOf(domain),
         );
