@@ -1,0 +1,56 @@
+<core-page-layout page="studio/texts/texts"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Texts"
+      intro="Say it in your own words. Whatever you leave alone keeps the words of the app."
+    /><studio-draft-editor [editing]="editing" [ready]="store.isReady()"
+      ><ng-template>
+        <div class="tools">
+          <ds-search-field
+            [label]="'Search for a text' | text"
+            [clearLabel]="'Clear' | text"
+            [(value)]="wanted"
+          />
+          <label
+            ><input
+              type="checkbox"
+              [checked]="onlyOwn()"
+              (change)="onlyOwn.set($any($event.target).checked)"
+            />
+            {{ 'Only my own words' | text }}</label
+          >
+        </div>
+        @for (one of found().slice(0, shown()); track one.english) {
+          <studio-text-row
+            [original]="one.english"
+            [now]="one.standard"
+            [value]="one.own"
+            [locked]="!editing.canManage()"
+            placeholder="Your own words"
+            (written)="store.say(one.english, $event)"
+          />
+        } @empty {
+          <p>{{ 'There is no text like that.' | text }}</p>
+        }
+        @if (found().length > shown()) {
+          <p>
+            <button
+              dsButton
+              type="button"
+              variant="secondary"
+              (click)="shown.set(shown() + PAGE)"
+            >
+              {{ 'Show more' | text }}
+            </button>
+            {{ '{count} texts' | text: { count: found().length } }}
+          </p>
+        }
+        <p>
+          <a coreMarketLink="studio/texts/translations">{{
+            'Translations of what you wrote yourself' | text
+          }}</a>
+        </p>
+      </ng-template></studio-draft-editor
+    ></ng-template
+  ></core-page-layout
+>

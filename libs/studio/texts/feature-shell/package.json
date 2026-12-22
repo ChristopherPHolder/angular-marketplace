@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/studio/texts/feature-shell",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/layout/data-access": "0.0.1",
+    "@marketplace/core/permissions/data-access": "0.0.1",
+    "@marketplace/studio/texts/feature-texts": "0.0.1",
+    "@marketplace/studio/texts/feature-translations": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

@@ -1,0 +1,54 @@
+<core-page-layout page="studio/texts/translations"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Translations"
+      intro="The app speaks these languages by itself. What you wrote yourself, somebody has to translate."
+    /><studio-draft-editor [editing]="editing" [ready]="store.isReady()"
+      ><ng-template>
+        <ds-segmented-control
+          [label]="'Language' | text"
+          [value]="language()?.code ?? ''"
+          (valueChange)="chosen.set($event)"
+        >
+          @for (one of store.languages(); track one.code) {
+            <ds-segmented-option [value]="one.code">{{
+              one.name
+            }}</ds-segmented-option>
+          }
+        </ds-segmented-control>
+        @if (language(); as language) {
+          <ds-meter
+            [label]="language.name"
+            [value]="language.texts.length - language.missing.length"
+            [max]="language.texts.length || 1"
+            [valueText]="
+              '{done} of {all} done'
+                | text
+                  : {
+                      done: language.texts.length - language.missing.length,
+                      all: language.texts.length,
+                    }
+            "
+          />
+          @for (one of rows(); track one.original) {
+            <studio-text-row
+              [original]="one.original"
+              [value]="one.translation"
+              [language]="language.code"
+              [locked]="!editing.canManage()"
+              placeholder="Not translated yet"
+              (written)="store.translate(language.code, one.original, $event)"
+            />
+          } @empty {
+            <p>{{ 'The market wrote nothing itself yet.' | text }}</p>
+          }
+        }
+        <p>
+          <a coreMarketLink="studio/texts">{{
+            'All texts of the app' | text
+          }}</a>
+        </p>
+      </ng-template></studio-draft-editor
+    ></ng-template
+  ></core-page-layout
+>
