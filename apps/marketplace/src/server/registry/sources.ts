@@ -48,8 +48,14 @@ import { createDemoVenueSource } from '@marketplace/sources/demo/venue';
 import { createDemoVenueEventSource } from '@marketplace/sources/demo/venue-event';
 import { createDemoSeasonSource } from '@marketplace/sources/demo/season';
 import { createDemoTicketSource } from '@marketplace/sources/demo/ticket';
+import { createDemoAppSource } from '@marketplace/sources/demo/app';
 import { createDemoWorkflowSource } from '@marketplace/sources/demo/workflow';
 import { createDemoWorkflowRunSource } from '@marketplace/sources/demo/workflow-run';
+import { createDemoInstalledAppSource } from '@marketplace/sources/demo/installed-app';
+import { createDemoApiKeySource } from '@marketplace/sources/demo/api-key';
+import { createDemoWebhookSource } from '@marketplace/sources/demo/webhook';
+import { createDemoWebhookDeliverySource } from '@marketplace/sources/demo/webhook-delivery';
+import { createDemoApiRequestSource } from '@marketplace/sources/demo/api-request';
 import { createCommercePlatformListingSource } from '@marketplace/sources/commerce-platform/listing';
 import { createCommercePlatformCategorySource } from '@marketplace/sources/commerce-platform/category';
 import { createCommercePlatformCollectionSource } from '@marketplace/sources/commerce-platform/collection';
@@ -191,8 +197,22 @@ export const sources: readonly PlannedSource[] = [
   { source: 'demo', kind: 'venue-event', create: createDemoVenueEventSource },
   { source: 'demo', kind: 'season', create: createDemoSeasonSource },
   { source: 'demo', kind: 'ticket', create: createDemoTicketSource },
+  { source: 'demo', kind: 'app', create: createDemoAppSource },
   { source: 'demo', kind: 'workflow', create: createDemoWorkflowSource },
   { source: 'demo', kind: 'workflow-run', create: createDemoWorkflowRunSource },
+  {
+    source: 'demo',
+    kind: 'installed-app',
+    create: createDemoInstalledAppSource,
+  },
+  { source: 'demo', kind: 'api-key', create: createDemoApiKeySource },
+  { source: 'demo', kind: 'webhook', create: createDemoWebhookSource },
+  {
+    source: 'demo',
+    kind: 'webhook-delivery',
+    create: createDemoWebhookDeliverySource,
+  },
+  { source: 'demo', kind: 'api-request', create: createDemoApiRequestSource },
   {
     source: 'commerce-platform',
     kind: 'listing',
