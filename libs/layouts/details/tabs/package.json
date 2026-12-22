@@ -10,7 +10,8 @@
     "@marketplace/core/motion/ui": "0.0.1",
     "@marketplace/design-system/form-field": "0.0.1",
     "@marketplace/design-system/select": "0.0.1",
-    "@marketplace/design-system/skeleton": "0.0.1"
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/toolkit/ids": "0.0.1"
   },
   "sideEffects": false,
   "private": true

@@ -1,15 +1,13 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, input, linkedSignal } from '@angular/core';
+import { Component, inject, input, linkedSignal } from '@angular/core';
 import { LayoutSlots } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PhoneSheet } from '@marketplace/design-system/bottom-sheet';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { SkipLink } from '@marketplace/design-system/link';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { DEFAULTS, readOptions } from '../side-menu-options';
-
-/** Two of these on one page, such as in the studio, need ids of their own. */
-let count = 0;
 
 /**
  * Header, menu and footer share one column at the side, which folds away with a
@@ -30,7 +28,7 @@ export class SideMenu {
   readonly slots = input.required<LayoutSlots>();
   readonly options = input(DEFAULTS, { transform: readOptions });
 
-  protected readonly menuId = `layout-menu-${count++}`;
+  protected readonly menuId = inject(UniqueIds).next('layout-menu');
   protected readonly folded = linkedSignal(() => this.options().folded);
 
   protected foldFromKeyboard(event: Event): void {

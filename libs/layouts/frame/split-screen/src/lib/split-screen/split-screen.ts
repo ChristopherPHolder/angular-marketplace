@@ -12,10 +12,8 @@ import { PhoneSheet } from '@marketplace/design-system/bottom-sheet';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { SkipLink } from '@marketplace/design-system/link';
+import { UniqueIds } from '@marketplace/toolkit/ids';
 import { DEFAULTS, readOptions } from '../split-screen-options';
-
-/** Two of these on one page, such as in the studio, need ids of their own. */
-let count = 0;
 
 /**
  * Two halves that scroll by themselves. Drag the line between them, or move it
@@ -36,7 +34,7 @@ export class SplitScreen {
   readonly slots = input.required<LayoutSlots>();
   readonly options = input(DEFAULTS, { transform: readOptions });
 
-  protected readonly menuId = `layout-menu-${count++}`;
+  protected readonly menuId = inject(UniqueIds).next('layout-menu');
   protected readonly share = linkedSignal(() => this.options().share);
   private readonly host =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
