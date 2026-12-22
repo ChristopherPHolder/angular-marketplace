@@ -1,82 +1,67 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { screen, within } from '@testing-library/dom';
+import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { HeaderAndFooterDesktop } from './header-and-footer-desktop/header-and-footer-desktop';
-import { readHeaderAndFooterOptions } from './header-and-footer-options';
-import { HeaderAndFooterPhone } from './header-and-footer-phone/header-and-footer-phone';
 import { HeaderAndFooterSettings } from './header-and-footer-settings/header-and-footer-settings';
 import { HeaderAndFooterSkeleton } from './header-and-footer-skeleton/header-and-footer-skeleton';
+import { HeaderAndFooter } from './header-and-footer/header-and-footer';
 
-describe.each([
-  ['phone', HeaderAndFooterPhone],
-  ['desktop', HeaderAndFooterDesktop],
-])('header-and-footer on a %s', (_, layout) => {
+describe(HeaderAndFooter, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual([
-        'the aside',
-        'the footer',
-        'the header',
-        'the main',
-        'the navigation',
-      ]);
+    await expect.poll(readSlots).toBe('header navigation main aside footer');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('header-and-footer options', () => {
-  it('gives the menu a row of its own', async () => {
-    mountLayout(HeaderAndFooterDesktop, { navigation: 'below' });
+  it('names the button that opens the menu on a phone', async () => {
+    mountPage();
+    const menu = await screen.findByRole('navigation', { name: 'Main menu' });
 
-    const header = await screen.findByRole('banner');
-    expect(within(header).queryByText('the navigation')).toBeNull();
-    expect(screen.getByRole('navigation').textContent).toBe('the navigation');
+    const button = screen.getByRole('button', { name: 'Menu' });
+
+    await expect.poll(() => menu.id).toBeTruthy();
+    expect(button.getAttribute('popovertarget')).toBe(menu.id);
   });
 
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readHeaderAndFooterOptions({
-        width: 'nonsense',
-        navigation: 'nonsense',
-        stickyHeader: 'nonsense',
-      }),
-    ).toEqual({ width: 'wide', navigation: 'beside', stickyHeader: true });
+  it('skips to the content', async () => {
+    mountPage();
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Skip to content' }),
+    );
+
+    expect(document.activeElement).toBe(screen.getByRole('main'));
   });
 });
 
 describe(HeaderAndFooterSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(HeaderAndFooterSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          width: 'nonsense',
+          navigation: 'nonsense',
+          stickyHeader: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
     await userEvent.click(
-      await screen.findByLabelText('Keep the header in view'),
+      await screen.findByRole('switch', { name: 'Keep the header in view' }),
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
+      width: 'wide',
+      navigation: 'beside',
       stickyHeader: false,
     });
   });
@@ -84,60 +69,46 @@ describe(HeaderAndFooterSettings, () => {
 
 describe(HeaderAndFooterSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(HeaderAndFooterSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(HeaderAndFooterSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [HeaderAndFooter],
   template: `
     <ng-template #header><p>the header</p></ng-template>
     <ng-template #navigation><p>the navigation</p></ng-template>
     <ng-template #main><p>the main</p></ng-template>
     <ng-template #aside><p>the aside</p></ng-template>
     <ng-template #footer><p>the footer</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full()
-            ? { header, navigation, main, aside, footer }
-            : { main },
-        }
-      "
+    <layout-frame-header-and-footer
+      [options]="options()"
+      [slots]="full() ? { header, navigation, main, aside, footer } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

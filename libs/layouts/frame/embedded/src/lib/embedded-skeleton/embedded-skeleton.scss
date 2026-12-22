@@ -5,52 +5,41 @@
 
 div {
   display: grid;
-  gap: calc(var(--space) * 2);
-  min-block-size: 100dvh;
-}
-
-.phone {
-  grid-template:
-    'header' 40px
-    'main' 320px / 100%;
-  min-block-size: 0;
-}
-
-.desktop {
   grid-template:
     'header header' 48px
     'main aside' 360px / 1fr 220px;
+  gap: calc(var(--space) * 2);
   min-block-size: 0;
 }
 
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
-}
-
-.main {
-  background:
-    repeating-linear-gradient(
-      transparent 0 160px,
-      var(--color-background) 160px 176px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      var(--color-border) 0 calc(50% - 8px),
-      var(--color-background) calc(50% - 8px) calc(50% + 8px)
-    );
+@each $part in (header, main, aside) {
+  .#{$part} {
+    grid-area: $part;
+  }
 }
 
 .header {
-  border-radius: 0;
+  --radius: 0;
 }
 
-@keyframes breathe {
-  from {
-    opacity: 0.35;
+.main {
+  mask:
+    repeating-linear-gradient(black 0 160px, transparent 160px 176px),
+    repeating-linear-gradient(
+      90deg,
+      black 0 calc(50% - 8px),
+      transparent calc(50% - 8px) calc(50% + 8px)
+    );
+  mask-composite: intersect;
+}
+
+@media (width < 48rem) {
+  div {
+    grid-template:
+      'header' 48px
+      'main' 320px / 100%;
   }
-  to {
-    opacity: 0.8;
+  .aside {
+    display: none;
   }
 }

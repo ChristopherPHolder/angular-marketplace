@@ -8,21 +8,15 @@ export interface KioskOptions {
   readonly size: (typeof SIZES)[number];
 }
 
-export const KIOSK_DEFAULTS: KioskOptions = {
-  scrollButtons: true,
-  size: 'large',
-};
+export const DEFAULTS: KioskOptions = { scrollButtons: true, size: 'large' };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readKioskOptions({
-  scrollButtons,
-  size,
-}: Options): KioskOptions {
+export function readOptions({ scrollButtons, size }: Options): KioskOptions {
   return {
     scrollButtons:
       typeof scrollButtons === 'boolean'
         ? scrollButtons
-        : KIOSK_DEFAULTS.scrollButtons,
-    size: SIZES.find((known) => known === size) ?? KIOSK_DEFAULTS.size,
+        : DEFAULTS.scrollButtons,
+    size: SIZES.find((known) => known === size) ?? DEFAULTS.size,
   };
 }

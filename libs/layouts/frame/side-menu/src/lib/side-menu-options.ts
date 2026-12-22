@@ -4,21 +4,16 @@ const SIDES = ['start', 'end'] as const;
 
 export interface SideMenuOptions {
   readonly side: (typeof SIDES)[number];
+  /** On large screens. A phone always starts without it. */
   readonly folded: boolean;
 }
 
-export const SIDE_MENU_DEFAULTS: SideMenuOptions = {
-  side: 'start',
-  folded: false,
-};
+export const DEFAULTS: SideMenuOptions = { side: 'start', folded: false };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readSideMenuOptions({
-  side,
-  folded,
-}: Options): SideMenuOptions {
+export function readOptions({ side, folded }: Options): SideMenuOptions {
   return {
-    side: SIDES.find((known) => known === side) ?? SIDE_MENU_DEFAULTS.side,
-    folded: typeof folded === 'boolean' ? folded : SIDE_MENU_DEFAULTS.folded,
+    side: SIDES.find((known) => known === side) ?? DEFAULTS.side,
+    folded: typeof folded === 'boolean' ? folded : DEFAULTS.folded,
   };
 }

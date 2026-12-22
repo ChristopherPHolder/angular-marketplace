@@ -1,37 +1,28 @@
-<fieldset>
-  <legend>{{ 'Header and footer' | text }}</legend>
-  <label
-    >{{ 'Page width' | text }}
-    <select #width (change)="change({ width: width.value })">
-      <option value="narrow" [selected]="settings().width === 'narrow'">
-        {{ 'Narrow' | text }}
-      </option>
-      <option value="wide" [selected]="settings().width === 'wide'">
-        {{ 'Wide' | text }}
-      </option>
-      <option value="full" [selected]="settings().width === 'full'">
-        {{ 'Full' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Page width' | text">
+  <select
+    dsSelect
+    [value]="options().width"
+    (valueChange)="change({ width: $event })"
   >
-  <label
-    >{{ 'Menu on large screens' | text }}
-    <select #navigation (change)="change({ navigation: navigation.value })">
-      <option value="beside" [selected]="settings().navigation === 'beside'">
-        {{ 'Beside' | text }}
-      </option>
-      <option value="below" [selected]="settings().navigation === 'below'">
-        {{ 'Below' | text }}
-      </option>
-    </select></label
+    <option value="narrow">{{ 'Narrow' | text }}</option>
+    <option value="wide">{{ 'Wide' | text }}</option>
+    <option value="full">{{ 'Full' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-form-field [label]="'Menu on large screens' | text">
+  <select
+    dsSelect
+    [value]="options().navigation"
+    (valueChange)="change({ navigation: $event })"
   >
-  <label class="switch"
-    ><input
-      #stickyHeader
-      type="checkbox"
-      [checked]="settings().stickyHeader"
-      (change)="change({ stickyHeader: stickyHeader.checked })"
-    />
-    {{ 'Keep the header in view' | text }}</label
-  >
-</fieldset>
+    <option value="beside">{{ 'Beside' | text }}</option>
+    <option value="below">{{ 'Below' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-switch
+  labelFirst
+  [checked]="options().stickyHeader"
+  (checkedChange)="change({ stickyHeader: $event })"
+>
+  {{ 'Keep the header in view' | text }}
+</ds-switch>

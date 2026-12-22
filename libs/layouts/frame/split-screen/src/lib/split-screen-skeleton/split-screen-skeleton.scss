@@ -5,44 +5,28 @@
 
 div {
   display: grid;
+  grid-template:
+    'header aside' 68px
+    'main aside' 1fr / 1fr 1fr;
   gap: calc(var(--space) * 3);
   min-block-size: 100dvh;
 }
 
-.phone {
-  grid-template:
-    'aside' 50dvh
-    'main' 1fr / 100%;
-}
-
-.desktop {
-  grid-template:
-    'header aside' 68px
-    'main aside' 1fr / 1fr 1fr;
-}
-
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
+@each $part in (header, aside, main) {
+  .#{$part} {
+    grid-area: $part;
+  }
 }
 
 .aside {
-  border-radius: 0;
+  --radius: 0;
 }
 
-.main {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 12px,
-    transparent 12px 28px
-  );
-}
-
-@keyframes breathe {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 0.8;
+@media (width < 48rem) {
+  div {
+    grid-template:
+      'header' 60px
+      'aside' 45dvh
+      'main' 1fr / 100%;
   }
 }

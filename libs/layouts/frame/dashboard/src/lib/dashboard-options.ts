@@ -7,20 +7,15 @@ export interface DashboardOptions {
   readonly asideOpen: boolean;
 }
 
-export const DASHBOARD_DEFAULTS: DashboardOptions = {
+export const DEFAULTS: DashboardOptions = {
   density: 'comfortable',
   asideOpen: true,
 };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readDashboardOptions({
-  density,
-  asideOpen,
-}: Options): DashboardOptions {
+export function readOptions({ density, asideOpen }: Options): DashboardOptions {
   return {
-    density:
-      DENSITYS.find((known) => known === density) ?? DASHBOARD_DEFAULTS.density,
-    asideOpen:
-      typeof asideOpen === 'boolean' ? asideOpen : DASHBOARD_DEFAULTS.asideOpen,
+    density: DENSITYS.find((known) => known === density) ?? DEFAULTS.density,
+    asideOpen: typeof asideOpen === 'boolean' ? asideOpen : DEFAULTS.asideOpen,
   };
 }

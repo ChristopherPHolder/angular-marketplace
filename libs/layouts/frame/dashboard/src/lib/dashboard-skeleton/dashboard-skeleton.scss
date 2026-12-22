@@ -5,49 +5,31 @@
 
 div {
   display: grid;
+  grid-template:
+    'menu header header' 56px
+    'menu main aside' 1fr / 232px 1fr 320px;
   gap: calc(var(--space) * 3);
   min-block-size: 100dvh;
 }
 
-.phone {
-  grid-template:
-    'header' 52px
-    'menu' 48px
-    'main' 1fr / 100%;
-}
-
-.desktop {
-  grid-template:
-    'menu header header' 56px
-    'menu main aside' 1fr / 232px 1fr 320px;
-}
-
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
-}
-
-.header {
-  border-radius: 0;
-}
-
-.menu {
-  border-radius: 0;
+@each $part in (menu, header, main, aside) {
+  .#{$part} {
+    grid-area: $part;
+  }
 }
 
 .main {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 43px,
-    var(--color-background) 43px 48px
-  );
+  mask: repeating-linear-gradient(black 0 44px, transparent 44px 50px);
 }
 
-@keyframes breathe {
-  from {
-    opacity: 0.35;
+@media (width < 48rem) {
+  div {
+    grid-template:
+      'header' 56px
+      'menu' 52px
+      'main' 1fr / 100%;
   }
-  to {
-    opacity: 0.8;
+  .aside {
+    display: none;
   }
 }

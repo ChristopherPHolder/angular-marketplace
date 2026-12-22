@@ -5,46 +5,28 @@
 
 div {
   display: grid;
+  grid-template: 'menu main aside' 1fr / 272px 1fr 300px;
   gap: calc(var(--space) * 4);
   min-block-size: 100dvh;
 }
 
-.phone {
-  grid-template:
-    'header' 56px
-    'main' 1fr / 100%;
-}
-
-.desktop {
-  grid-template: 'menu main aside' 1fr / 272px 1fr 300px;
-}
-
-span {
-  border-radius: var(--radius);
-  background: var(--color-border);
-  animation: breathe calc(var(--motion) * 8) ease-in-out infinite alternate;
-}
-
-.header {
-  border-radius: 0;
-}
-
-.main {
-  background: repeating-linear-gradient(
-    var(--color-border) 0 12px,
-    transparent 12px 28px
-  );
+@each $part in (menu, main, aside) {
+  .#{$part} {
+    grid-area: $part;
+  }
 }
 
 .menu {
-  border-radius: 0;
+  --radius: 0;
 }
 
-@keyframes breathe {
-  from {
-    opacity: 0.35;
+@media (width < 48rem) {
+  div {
+    grid-template:
+      'menu' 56px
+      'main' 1fr / 100%;
   }
-  to {
-    opacity: 0.8;
+  .aside {
+    display: none;
   }
 }

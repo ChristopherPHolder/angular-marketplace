@@ -1,0 +1,46 @@
+@if (slots()['header'] || slots()['navigation']) {
+  <button [dsSkipLink]="content">{{ 'Skip to content' | text }}</button>
+}
+@if (slots()['header']; as header) {
+  <header><ng-container [ngTemplateOutlet]="header" /></header>
+}
+@if (slots()['navigation']; as navigation) {
+  <nav [attr.aria-label]="'Main menu' | text">
+    <ng-container [ngTemplateOutlet]="navigation" />
+  </nav>
+}
+<div #pane class="pane">
+  <main #content id="content" tabindex="-1">
+    <ng-container [ngTemplateOutlet]="slots()['main'] ?? null" />
+  </main>
+  @if (slots()['aside']; as aside) {
+    <aside><ng-container [ngTemplateOutlet]="aside" /></aside>
+  }
+  @if (slots()['footer']; as footer) {
+    <footer><ng-container [ngTemplateOutlet]="footer" /></footer>
+  }
+</div>
+@if (options().scrollButtons) {
+  <div class="scroll">
+    <button
+      dsButton
+      type="button"
+      size="large"
+      variant="secondary"
+      [attr.aria-label]="'Scroll up' | text"
+      (click)="scroll(pane, -1)"
+    >
+      <ds-icon name="chevron-up" [size]="20" />
+    </button>
+    <button
+      dsButton
+      type="button"
+      size="large"
+      variant="secondary"
+      [attr.aria-label]="'Scroll down' | text"
+      (click)="scroll(pane, 1)"
+    >
+      <ds-icon name="chevron-down" [size]="20" />
+    </button>
+  </div>
+}

@@ -1,25 +1,20 @@
-<fieldset>
-  <legend>{{ 'Distraction free' | text }}</legend>
-  <label
-    >{{ 'Page width' | text }}
-    <select #width (change)="change({ width: width.value })">
-      <option value="narrow" [selected]="settings().width === 'narrow'">
-        {{ 'Narrow' | text }}
-      </option>
-      <option value="medium" [selected]="settings().width === 'medium'">
-        {{ 'Medium' | text }}
-      </option>
-    </select></label
+<ds-form-field [label]="'Page width' | text">
+  <select
+    dsSelect
+    [value]="options().width"
+    (valueChange)="change({ width: $event })"
   >
-  <label
-    >{{ 'Where the menu is' | text }}
-    <select #menu (change)="change({ menu: menu.value })">
-      <option value="corner" [selected]="settings().menu === 'corner'">
-        {{ 'Corner' | text }}
-      </option>
-      <option value="footer" [selected]="settings().menu === 'footer'">
-        {{ 'Footer' | text }}
-      </option>
-    </select></label
+    <option value="narrow">{{ 'Narrow' | text }}</option>
+    <option value="medium">{{ 'Medium' | text }}</option>
+  </select>
+</ds-form-field>
+<ds-form-field [label]="'Where the menu is' | text">
+  <select
+    dsSelect
+    [value]="options().menu"
+    (valueChange)="change({ menu: $event })"
   >
-</fieldset>
+    <option value="corner">{{ 'Corner' | text }}</option>
+    <option value="footer">{{ 'Footer' | text }}</option>
+  </select>
+</ds-form-field>

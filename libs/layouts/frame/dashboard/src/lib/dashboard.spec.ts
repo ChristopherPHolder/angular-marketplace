@@ -1,82 +1,55 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { DashboardDesktop } from './dashboard-desktop/dashboard-desktop';
-import { readDashboardOptions } from './dashboard-options';
-import { DashboardPhone } from './dashboard-phone/dashboard-phone';
 import { DashboardSettings } from './dashboard-settings/dashboard-settings';
 import { DashboardSkeleton } from './dashboard-skeleton/dashboard-skeleton';
+import { Dashboard } from './dashboard/dashboard';
 
-describe.each([
-  ['phone', DashboardPhone],
-  ['desktop', DashboardDesktop],
-])('dashboard on a %s', (_, layout) => {
+describe(Dashboard, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual([
-        'the aside',
-        'the footer',
-        'the header',
-        'the main',
-        'the navigation',
-      ]);
+    await expect.poll(readSlots).toBe('header navigation main aside footer');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('dashboard options', () => {
-  it('closes the panel', async () => {
-    mountLayout(DashboardDesktop);
-    const button = await screen.findByRole('button', {
-      name: 'Close the panel',
-    });
-    expect(screen.getByRole('complementary').textContent).toBe('the aside');
+  it('folds the panel', async () => {
+    mountPage();
+    const panel = await screen.findByRole<HTMLDetailsElement>('group');
+    await expect.poll(() => panel.open).toBe(true);
 
-    await userEvent.click(button);
+    await userEvent.click(screen.getByText('Overview'));
 
-    await expect.poll(() => screen.queryByRole('complementary')).toBeNull();
-  });
-
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readDashboardOptions({ density: 'nonsense', asideOpen: 'nonsense' }),
-    ).toEqual({ density: 'comfortable', asideOpen: true });
+    expect(panel.open).toBe(false);
   });
 });
 
 describe(DashboardSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(DashboardSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          density: 'nonsense',
+          asideOpen: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
     await userEvent.click(
-      await screen.findByLabelText('Start with the panel open'),
+      await screen.findByRole('switch', { name: 'Start with the panel open' }),
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
+      density: 'comfortable',
       asideOpen: false,
     });
   });
@@ -84,60 +57,46 @@ describe(DashboardSettings, () => {
 
 describe(DashboardSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(DashboardSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(DashboardSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [Dashboard],
   template: `
     <ng-template #header><p>the header</p></ng-template>
     <ng-template #navigation><p>the navigation</p></ng-template>
     <ng-template #main><p>the main</p></ng-template>
     <ng-template #aside><p>the aside</p></ng-template>
     <ng-template #footer><p>the footer</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full()
-            ? { header, navigation, main, aside, footer }
-            : { main },
-        }
-      "
+    <layout-frame-dashboard
+      [options]="options()"
+      [slots]="full() ? { header, navigation, main, aside, footer } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

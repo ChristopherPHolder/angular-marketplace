@@ -1,80 +1,67 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { ImmersiveDesktop } from './immersive-desktop/immersive-desktop';
-import { readImmersiveOptions } from './immersive-options';
-import { ImmersivePhone } from './immersive-phone/immersive-phone';
 import { ImmersiveSettings } from './immersive-settings/immersive-settings';
 import { ImmersiveSkeleton } from './immersive-skeleton/immersive-skeleton';
+import { Immersive } from './immersive/immersive';
 
-describe.each([
-  ['phone', ImmersivePhone],
-  ['desktop', ImmersiveDesktop],
-])('immersive on a %s', (_, layout) => {
+describe(Immersive, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual([
-        'the aside',
-        'the footer',
-        'the header',
-        'the main',
-        'the navigation',
-      ]);
+    await expect.poll(readSlots).toBe('header navigation main aside footer');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('immersive options', () => {
-  it('opens and closes the extra panel', async () => {
-    mountLayout(ImmersiveDesktop, { asideOpen: true });
-    const button = await screen.findByRole('button', { name: 'Show less' });
-    expect(button.getAttribute('aria-expanded')).toBe('true');
+  it('turns a clear header solid once somebody scrolls', async () => {
+    mountPage();
+    const header = await screen.findByRole('banner');
+    expect(header.className).toBe('');
 
-    await userEvent.click(button);
+    vi.stubGlobal('scrollY', 200);
+    onTestFinished(() => void vi.unstubAllGlobals());
+    window.dispatchEvent(new Event('scroll'));
 
-    await expect.poll(() => button.getAttribute('aria-expanded')).toBe('false');
+    await expect.poll(() => header.className).toBe('solid');
   });
 
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readImmersiveOptions({ header: 'nonsense', asideOpen: 'nonsense' }),
-    ).toEqual({ header: 'clear', asideOpen: false });
+  it('starts with the extra panel open', async () => {
+    mountPage({ asideOpen: true });
+
+    const panel = await screen.findByRole<HTMLDetailsElement>('group');
+
+    await expect.poll(() => panel.open).toBe(true);
   });
 });
 
 describe(ImmersiveSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(ImmersiveSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          header: 'nonsense',
+          asideOpen: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
     await userEvent.click(
-      await screen.findByLabelText('Start with the extra panel open'),
+      await screen.findByRole('switch', {
+        name: 'Start with the extra panel open',
+      }),
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
+      header: 'clear',
       asideOpen: true,
     });
   });
@@ -82,60 +69,46 @@ describe(ImmersiveSettings, () => {
 
 describe(ImmersiveSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(ImmersiveSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(ImmersiveSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [Immersive],
   template: `
     <ng-template #header><p>the header</p></ng-template>
     <ng-template #navigation><p>the navigation</p></ng-template>
     <ng-template #main><p>the main</p></ng-template>
     <ng-template #aside><p>the aside</p></ng-template>
     <ng-template #footer><p>the footer</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full()
-            ? { header, navigation, main, aside, footer }
-            : { main },
-        }
-      "
+    <layout-frame-immersive
+      [options]="options()"
+      [slots]="full() ? { header, navigation, main, aside, footer } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }

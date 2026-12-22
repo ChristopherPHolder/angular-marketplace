@@ -9,28 +9,23 @@ export interface HeaderAndFooterOptions {
   readonly stickyHeader: boolean;
 }
 
-export const HEADER_AND_FOOTER_DEFAULTS: HeaderAndFooterOptions = {
+export const DEFAULTS: HeaderAndFooterOptions = {
   width: 'wide',
   navigation: 'beside',
   stickyHeader: true,
 };
 
 /** Configuration may hold anything: what makes no sense gets its default. */
-export function readHeaderAndFooterOptions({
+export function readOptions({
   width,
   navigation,
   stickyHeader,
 }: Options): HeaderAndFooterOptions {
   return {
-    width:
-      WIDTH_CHOICES.find((known) => known === width) ??
-      HEADER_AND_FOOTER_DEFAULTS.width,
+    width: WIDTH_CHOICES.find((known) => known === width) ?? DEFAULTS.width,
     navigation:
-      NAVIGATIONS.find((known) => known === navigation) ??
-      HEADER_AND_FOOTER_DEFAULTS.navigation,
+      NAVIGATIONS.find((known) => known === navigation) ?? DEFAULTS.navigation,
     stickyHeader:
-      typeof stickyHeader === 'boolean'
-        ? stickyHeader
-        : HEADER_AND_FOOTER_DEFAULTS.stickyHeader,
+      typeof stickyHeader === 'boolean' ? stickyHeader : DEFAULTS.stickyHeader,
   };
 }

@@ -1,89 +1,66 @@
-import { NgComponentOutlet } from '@angular/common';
-import {
-  Component,
-  Type,
-  input,
-  inputBinding,
-  outputBinding,
-} from '@angular/core';
+import { Component, input, inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { screen, within } from '@testing-library/dom';
+import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Options } from '@marketplace/core/configuration/util';
-import { BottomTabsDesktop } from './bottom-tabs-desktop/bottom-tabs-desktop';
-import { readBottomTabsOptions } from './bottom-tabs-options';
-import { BottomTabsPhone } from './bottom-tabs-phone/bottom-tabs-phone';
 import { BottomTabsSettings } from './bottom-tabs-settings/bottom-tabs-settings';
 import { BottomTabsSkeleton } from './bottom-tabs-skeleton/bottom-tabs-skeleton';
+import { BottomTabs } from './bottom-tabs/bottom-tabs';
 
-describe.each([
-  ['phone', BottomTabsPhone],
-  ['desktop', BottomTabsDesktop],
-])('bottom-tabs on a %s', (_, layout) => {
+describe(BottomTabs, () => {
   it('places every slot once', async () => {
-    const { getSlots } = mountLayout(layout);
+    const { readSlots } = mountPage();
 
-    await expect
-      .poll(() => getSlots())
-      .toEqual([
-        'the aside',
-        'the footer',
-        'the header',
-        'the main',
-        'the navigation',
-      ]);
+    await expect.poll(readSlots).toBe('navigation header main aside footer');
   });
 
   it('leaves nothing behind for slots nobody filled', async () => {
-    mountLayout(layout, {}, false);
+    mountPage({}, { full: false });
 
     await expect.poll(() => document.body.textContent?.trim()).toBe('the main');
   });
-});
 
-describe('bottom-tabs options', () => {
-  it('opens the footer when a market wants it in view', async () => {
-    mountLayout(BottomTabsPhone, { footer: 'open' });
+  it('tucks the tabs away on the way down and brings them back on the way up', async () => {
+    mountPage({ hideOnScroll: true });
+    const tabs = await screen.findByRole('navigation', { name: 'Main menu' });
 
-    const footer = await screen.findByRole('contentinfo');
-    expect(within(footer).getByRole<HTMLDetailsElement>('group').open).toBe(
-      true,
-    );
+    scrollTo(500);
+    await expect.poll(() => tabs.className).toBe('tucked');
+
+    scrollTo(300);
+    await expect.poll(() => tabs.className).toBe('');
   });
 
-  it('falls back when the configuration makes no sense', () => {
-    expect(
-      readBottomTabsOptions({
-        bar: 'nonsense',
-        footer: 'nonsense',
-        rail: 'nonsense',
-        hideOnScroll: 'nonsense',
-      }),
-    ).toEqual({
-      bar: 'floating',
-      footer: 'folded',
-      rail: 'start',
-      hideOnScroll: false,
-    });
-  });
+  function scrollTo(scrollY: number) {
+    vi.stubGlobal('scrollY', scrollY);
+    onTestFinished(() => void vi.unstubAllGlobals());
+    window.dispatchEvent(new Event('scroll'));
+  }
 });
 
 describe(BottomTabsSettings, () => {
-  it('reports a change and keeps what it does not know', async () => {
+  it('reports a change, with defaults for what makes no sense', async () => {
     const optionsChange = vi.fn<(options: Options) => void>();
     TestBed.createComponent(BottomTabsSettings, {
       bindings: [
-        inputBinding('options', () => ({ from: 'elsewhere' })),
+        inputBinding('options', () => ({
+          bar: 'nonsense',
+          rail: 'nonsense',
+          hideOnScroll: 'nonsense',
+        })),
         outputBinding('optionsChange', optionsChange),
       ],
     });
 
     await userEvent.click(
-      await screen.findByLabelText('Hide the tab bar on the way down'),
+      await screen.findByRole('switch', {
+        name: 'Hide the tab bar on the way down',
+      }),
     );
 
     expect(optionsChange).toHaveBeenCalledExactlyOnceWith({
-      from: 'elsewhere',
+      bar: 'floating',
+      rail: 'start',
       hideOnScroll: true,
     });
   });
@@ -91,60 +68,46 @@ describe(BottomTabsSettings, () => {
 
 describe(BottomTabsSkeleton, () => {
   it('says that the page is loading', async () => {
-    TestBed.createComponent(BottomTabsSkeleton, {
-      bindings: [inputBinding('screen', () => 'phone')],
-    });
+    TestBed.createComponent(BottomTabsSkeleton);
 
-    const region = await screen.findByRole('region', { busy: true });
-    expect(region.ariaLabel).toBe('Loading the page');
+    const status = await screen.findByRole('status');
+    await expect.poll(() => status.textContent).toContain('Loading the page');
   });
 });
 
 @Component({
-  imports: [NgComponentOutlet],
+  imports: [BottomTabs],
   template: `
     <ng-template #header><p>the header</p></ng-template>
     <ng-template #navigation><p>the navigation</p></ng-template>
     <ng-template #main><p>the main</p></ng-template>
     <ng-template #aside><p>the aside</p></ng-template>
     <ng-template #footer><p>the footer</p></ng-template>
-    <ng-container
-      *ngComponentOutlet="
-        layout();
-        inputs: {
-          options: options(),
-          slots: full()
-            ? { header, navigation, main, aside, footer }
-            : { main },
-        }
-      "
+    <layout-frame-bottom-tabs
+      [options]="options()"
+      [slots]="full() ? { header, navigation, main, aside, footer } : { main }"
     />
   `,
 })
 class Page {
-  readonly layout = input.required<Type<unknown>>();
   readonly options = input.required<Options>();
   readonly full = input.required<boolean>();
 }
 
-function mountLayout(
-  layout: Type<unknown>,
-  options: Options = {},
-  full = true,
-) {
+function mountPage(options: Options = {}, { full = true } = {}) {
   TestBed.createComponent(Page, {
     bindings: [
-      inputBinding('layout', () => layout),
       inputBinding('options', () => options),
       inputBinding('full', () => full),
     ],
   });
 
   return {
-    getSlots: () =>
+    /** In the order of the page, which screen readers follow too. */
+    readSlots: () =>
       screen
         .queryAllByText(/^the /)
-        .map((slot) => slot.textContent)
-        .sort(),
+        .map((slot) => slot.textContent?.slice(4))
+        .join(' '),
   };
 }
