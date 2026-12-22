@@ -320,6 +320,10 @@ export function planLibraries() {
         core('configuration', 'util'),
         core('localization', 'util'),
         core('localization', 'ui'),
+        // It asks for its lines the way every form does.
+        ...(type === 'table'
+          ? [core('forms', 'util'), core('forms', 'ui')]
+          : []),
       ],
       map.fields.surfaces,
     );

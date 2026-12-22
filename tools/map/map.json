@@ -4968,8 +4968,7 @@
       "person or company",
       "barcode",
       "composition",
-      "table",
-      "nutrition table"
+      "table"
     ]
   },
   "entityViews": ["card", "label", "skeleton"],

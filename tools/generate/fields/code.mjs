@@ -3,8 +3,10 @@
 const MODULES = {
   '@angular/core':
     'Component DestroyRef Pipe PipeTransform afterNextRender computed effect inject input linkedSignal output signal untracked',
-  '@marketplace/core/catalog/util': 'AttributeDefinition RangeFilter',
+  '@marketplace/core/catalog/util':
+    'AttributeDefinition RangeFilter columnsOf mostLinesOf rowsIn',
   '@marketplace/core/configuration/util': 'MarketStore Options',
+  '@marketplace/core/forms/util': 'RowColumn rowOf',
   '@marketplace/core/localization/util': 'Texts',
   '@marketplace/design-system/color-picker': 'ColorSwatch',
   '@marketplace/design-system/combobox': 'ComboboxOption',
@@ -37,6 +39,7 @@ const TEMPLATE_PARTS = [
   ...'Button Input Link Select Table Textarea'
     .split(' ')
     .map((name) => [new RegExp(`\\sds${name}[\\s>/]`), name]),
+  [/<core-rows-control[\s>/]/, 'RowsControl'],
   [/\|\s*text\b/, 'TextPipe'],
   [/\|\s*money\b/, 'MoneyPipe'],
   [/\|\s*number\b/, 'NumberPipe'],
@@ -177,7 +180,9 @@ export function importsFor(code, own, parts = []) {
     add(
       name.endsWith('Pipe')
         ? '@marketplace/core/localization/ui'
-        : `@marketplace/design-system/${LIBRARY_OF[name] ?? kebab(name)}`,
+        : name === 'RowsControl'
+          ? '@marketplace/core/forms/ui'
+          : `@marketplace/design-system/${LIBRARY_OF[name] ?? kebab(name)}`,
       name,
     );
   }
