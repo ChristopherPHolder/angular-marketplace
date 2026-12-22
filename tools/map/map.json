@@ -1312,6 +1312,7 @@
           "pages": [],
           "uses": [],
           "entities": [],
+          "needs": ["editor"],
           "widgets": [
             "rich text",
             "quote",
