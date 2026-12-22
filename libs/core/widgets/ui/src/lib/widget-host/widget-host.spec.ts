@@ -54,10 +54,10 @@ describe(WidgetHost, () => {
     expect(screen.getByTestId('page').className).toBe('core-only-phone');
   });
 
-  it('lets a widget say that it has nothing to show where a label announces it', async () => {
+  it('tells a widget what announces it, which must not lead to nothing', async () => {
     mountHost({ widget: 'listing/details/documents', label: 'Papers' });
 
-    await expect.poll(readPage).toBe('No papers');
+    await expect.poll(readPage).toBe('Papers: none');
   });
 
   it('reports a widget that breaks and shows nothing instead', async () => {
@@ -162,8 +162,9 @@ class Broken {
 
 @Component({
   selector: 'core-documents',
-  template: `{{ options['whenEmpty'] === 'say' ? 'No papers' : '' }}`,
+  template: `{{ widget.label }}:
+    {{ widget.options['whenEmpty'] === 'say' ? 'none' : '' }}`,
 })
 class Documents {
-  protected readonly options = injectWidget().options;
+  protected readonly widget = injectWidget();
 }

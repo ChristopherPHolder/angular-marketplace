@@ -97,7 +97,7 @@ export class WidgetHost {
     const options = { ...(label && SPOKEN_FOR), ...placement.options };
     const injector = Injector.create({
       parent: this.injector,
-      providers: [provideWidget({ design, options, context })],
+      providers: [provideWidget({ design, options, context, label })],
     });
     return [{ name, component, injector }];
   });
