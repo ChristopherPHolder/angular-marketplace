@@ -6,12 +6,12 @@ export const wholeMap = JSON.parse(
 );
 
 /**
- * What the libraries are generated from. An area or domain with `"later": true`
- * isn't in it, and neither is what leads there. See docs/later.md.
+ * What the libraries are generated from. An area, domain or entity with
+ * `"later": true` isn't in it, and neither is what leads there. See docs/later.md.
  */
 export const map = withoutLater(wholeMap);
 
-function withoutLater({ areas, links, ...others }) {
+function withoutLater({ areas, links, entities, sources, ...others }) {
   const now = areas
     .filter(({ later }) => !later)
     .map((area) => {
@@ -31,8 +31,16 @@ function withoutLater({ areas, links, ...others }) {
     now.some(({ name, domains }) =>
       domains.some((domain) => `${name}/${domain.name}` === path),
     );
+  const waiting = new Set(
+    entities.filter(({ later }) => later).map(({ name }) => `entities/${name}`),
+  );
   return {
     ...others,
+    entities: entities.filter(({ later }) => !later),
+    sources: sources.map((source) => ({
+      ...source,
+      provides: source.provides.filter((path) => !waiting.has(path)),
+    })),
     areas: now,
     links: links.filter(({ from, to }) => isPlanned(from) && isPlanned(to)),
   };
