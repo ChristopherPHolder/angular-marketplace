@@ -10,6 +10,7 @@
     "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/code-input": "0.0.1",
     "@marketplace/design-system/form-field": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
     "@marketplace/design-system/input": "0.0.1"
   },
   "sideEffects": false,
