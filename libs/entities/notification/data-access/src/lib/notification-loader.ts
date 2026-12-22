@@ -40,13 +40,14 @@ export class NotificationLoader {
     });
   }
 
-  /** One page of them, the way the request describes. */
+  /** One page of them, the way the request describes. Nothing is loaded while there is none. */
   list(
-    request: () => ListRequest = () => ({}),
+    request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Notification> | undefined> {
+    const first = untracked(request);
     return resource({
       id: this.idFor(
-        `list:${JSON.stringify(toQueryParams(untracked(request)))}`,
+        first ? `list:${JSON.stringify(toQueryParams(first))}` : 'no list',
       ),
       params: request,
       loader: ({ params }) => this.repository.list(params),

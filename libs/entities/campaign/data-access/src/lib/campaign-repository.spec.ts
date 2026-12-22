@@ -4,6 +4,7 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
+import type { ListRequest } from '@marketplace/core/api/util';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import type { Campaign } from '@marketplace/entities/campaign/model';
 import { CampaignLoader } from './campaign-loader';
@@ -141,6 +142,26 @@ describe(CampaignLoader, () => {
     id.set('demo:2');
 
     await expect.poll(() => one.value()?.id).toBe('demo:2');
+  });
+
+  it('loads a list only once somebody knows what to ask for', async () => {
+    const { api } = createCampaignRepository();
+    api.onGet('markets/orbit/campaigns', {
+      items: createMany(2),
+      total: 2,
+      page: 1,
+      pageSize: 24,
+    });
+    const request = signal<ListRequest | undefined>(undefined);
+    const some = TestBed.runInInjectionContext(() =>
+      TestBed.inject(CampaignLoader).list(request),
+    );
+    expect(some.status()).toBe('idle');
+
+    request.set({ text: 'comet' });
+
+    await expect.poll(() => some.value()?.total).toBe(2);
+    expect(api.reads.map(({ params }) => params?.['text'])).toEqual(['comet']);
   });
 
   it('says when a list could not be loaded', async () => {
