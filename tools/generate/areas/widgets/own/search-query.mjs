@@ -154,7 +154,7 @@ li button { display: flex; align-items: center; gap: calc(var(--space) * 3); inl
   <label><span>{{ 'Where' | text }}</span><input #place dsInput autocomplete="address-level2" [placeholder]="'Anywhere' | text" /></label>
   <div><span aria-hidden="true">{{ 'When' | text }}</span><ds-date-range-picker [(value)]="days" [earliest]="today" [language]="language" [label]="'When' | text" [fromLabel]="'From' | text" [toLabel]="'Until' | text" [openLabel]="'Open the calendar' | text" [previousLabel]="'Previous month' | text" [nextLabel]="'Next month' | text" /></div>
   ${SUBMIT}`,
-          "{ text: (field.value() + ' ' + place.value).trim(), days: days() }",
+          "{ text: (field.value() + ' ' + place.value()).trim(), days: days() }",
         ),
         styles: `form { display: grid; gap: calc(var(--space) * 3); align-items: end; ${BOX} }
 label, div { display: grid; gap: var(--space); }
@@ -164,67 +164,6 @@ span { font-size: 0.875rem; font-weight: 600; }
   protected readonly language = inject(MarketStore).configuration().language;
   protected readonly today = toDay(new Date());
   protected readonly days = signal<DayRange | null>(null);`,
-      },
-      segmented: {
-        doc: 'First how somebody wants to buy, then what.',
-        template: form(
-          `<ds-segmented-control [(value)]="mode" [label]="'How do you want to buy?' | text">
-    @for (one of modes; track one.value) {
-      <ds-segmented-option [value]="one.value" [label]="one.label | text" />
-    }
-  </ds-segmented-control>
-  <div>
-    ${FIELD}
-    ${SUBMIT}
-  </div>`,
-          '{ text: field.value(), filters: mode() ? { saleMode: [mode()] } : {} }',
-        ),
-        styles: `form { display: grid; justify-items: start; gap: calc(var(--space) * 3); }
-div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: calc(var(--space) * 2); inline-size: 100%; }`,
-        members: `${LIST}
-  protected readonly modes = MODES;
-  protected readonly mode = signal('');`,
-        before: `const MODES = [
-  { value: '', label: 'Everything' },
-  { value: 'fixed-price', label: 'Buy' },
-  { value: 'auction', label: 'Auctions' },
-  { value: 'rental', label: 'Rent' },
-];`,
-      },
-      overlay: {
-        doc: 'Looks like a field, and opens the search with the whole screen to itself.',
-        template: `<button type="button" aria-haspopup="dialog" (click)="opened.emit()">
-  <ds-icon name="search" /> <span>{{ text() || (options().placeholder | text) }}</span>
-</button>`,
-        styles: `button { display: flex; align-items: center; gap: calc(var(--space) * 3); inline-size: 100%; min-block-size: 52px; padding-inline: calc(var(--space) * 5); border: 1px solid var(--color-border); border-radius: 99px; background: var(--color-surface); ${MUTED} font: inherit; text-align: start; cursor: text; }`,
-      },
-      conversational: {
-        doc: 'A sentence with gaps, for people who don’t think in filters.',
-        template: form(
-          `<p>
-    {{ 'I’m looking for' | text }}
-    <input #field dsInput [value]="text()" [attr.aria-label]="options().placeholder | text" [placeholder]="'something nice' | text" />
-    {{ 'in' | text }}
-    <select #category dsSelect [options]="categories()" [placeholder]="'any category' | text" [attr.aria-label]="'Category' | text"></select>
-    {{ 'for at most' | text }}
-    <input #most dsInput type="number" inputmode="decimal" min="0" [attr.aria-label]="'Highest price' | text" [placeholder]="'any price' | text" />
-  </p>
-  ${SUBMIT.replace("'Search'", "'Show me'")}`,
-          'asked(field.value(), category.value(), most.value())',
-        ),
-        styles: `p { margin: 0 0 calc(var(--space) * 5); font: 500 clamp(1.25rem, 4cqi, 1.875rem) / 2 var(--font-heading); }
-input, select { display: inline-block; inline-size: auto; max-inline-size: 100%; font: inherit; }
-input[type='number'] { inline-size: 8em; }`,
-        members: `  /** Whatever somebody left open isn’t asked for. */
-  protected asked(text: string, category: string, most: string): Asked {
-    return {
-      text,
-      filters: {
-        ...(category && { categoryId: [category] }),
-        ...(most && { price: { max: Number(most) } }),
-      },
-    };
-  }`,
       },
     },
     mount: {
@@ -244,7 +183,7 @@ input[type='number'] { inline-size: 8em; }`,
       `  it('leads to the results, and remembers the words', async () => {
     mountSearchBar();
 
-    await userEvent.type(await screen.findByLabelText('What are you looking for?'), 'road bike{Enter}');
+    await userEvent.type(await screen.findByRole('combobox', { name: 'What are you looking for?' }), 'road bike{Enter}');
 
     await expect.poll(() => TestBed.inject(Router).url).toBe('/wheels/search/results/results?q=road%20bike');
     expect(TestBed.inject(RecentSearches).texts()).toEqual(['road bike']);
@@ -252,7 +191,7 @@ input[type='number'] { inline-size: 8em; }`,
       `  it('suggests what others look for', async () => {
     mountSearchBar();
 
-    await userEvent.type(await screen.findByLabelText('What are you looking for?'), 'roa');
+    await userEvent.type(await screen.findByRole('combobox', { name: 'What are you looking for?' }), 'roa');
 
     await expect
       .poll(() => [...document.querySelectorAll('option')].map(({ value }) => value))
@@ -262,27 +201,10 @@ input[type='number'] { inline-size: 8em; }`,
     mountSearchBar({ design: 'with-category' });
     await screen.findByRole('option', { name: 'Bikes' });
 
-    await userEvent.selectOptions(screen.getByLabelText('Category'), 'Bikes');
+    await userEvent.selectOptions(screen.getByLabelText('Category'), 'demo:3');
     await userEvent.click(screen.getByRole('button', { name: 'Search' }));
 
     await expect.poll(() => TestBed.inject(Router).url).toContain('f.categoryId=demo:3');
-  });`,
-      `  it('goes by how somebody wants to buy', async () => {
-    mountSearchBar({ design: 'segmented' });
-
-    await userEvent.click(await screen.findByRole('radio', { name: 'Auctions' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Search' }));
-
-    await expect.poll(() => TestBed.inject(Router).url).toContain('f.saleMode=auction');
-  });`,
-      `  it('reads a sentence', async () => {
-    mountSearchBar({ design: 'conversational' });
-
-    await userEvent.type(await screen.findByLabelText('What are you looking for?'), 'a lamp');
-    await userEvent.type(screen.getByLabelText('Highest price'), '40');
-    await userEvent.click(screen.getByRole('button', { name: 'Show me' }));
-
-    await expect.poll(() => TestBed.inject(Router).url).toContain('q=a%20lamp&f.price=..40');
   });`,
       `  it('looks for a place as well', async () => {
     mountSearchBar({ design: 'with-place-and-dates' });
@@ -292,12 +214,14 @@ input[type='number'] { inline-size: 8em; }`,
 
     await expect.poll(() => TestBed.inject(Router).url).toContain('q=Eastmere');
   });`,
-      `  it('opens the search with the whole screen to itself', async () => {
-    mountSearchBar({ design: 'overlay' });
+      `  it('opens with the whole screen to itself where a market wants that', async () => {
+    mountSearchBar();
+    useMarket({ market: 'wheels', interactions: { searching: 'full-screen' } });
 
-    await userEvent.click(await screen.findByRole('button', { name: 'What are you looking for?' }));
+    await userEvent.click(await screen.findByRole('combobox', { name: 'What are you looking for?' }));
 
-    expect(await screen.findByRole('dialog', { name: 'Search' })).toBeInstanceOf(HTMLElement);
+    const dialog = within(await screen.findByRole('dialog', { name: 'Search' }));
+    expect(dialog.getByLabelText('What are you looking for?')).toBeInstanceOf(HTMLElement);
   });`,
     ],
   };
@@ -319,6 +243,12 @@ export function suggestions(at) {
   const category = `<a dsLink look="quiet" [coreMarketLink]="'discovery/categories/category/' + category.id">{{ category | categoryTitle }}</a>`;
   return {
     ...base,
+    resources: [
+      {
+        ...base.resources[0],
+        isEmpty: '!words().length && !categories.value().items.length',
+      },
+    ],
     doc: 'What to look for next: what others search that begins like it, and where most is happening.',
     options: [
       text('title', 'Heading', 'You could also look for'),
@@ -363,46 +293,6 @@ a { display: flex; align-items: center; gap: calc(var(--space) * 2); min-block-s
         styles: `${PLAIN_LIST}
 .pictures { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 9rem), 1fr)); gap: calc(var(--space) * 3); }
 .words { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 4); margin-block-start: calc(var(--space) * 4); }`,
-      },
-      grouped: {
-        doc: 'Words and categories apart from each other.',
-        template: `<div class="groups">
-  @if (words().length) {
-    <section>
-      <h3>{{ 'Searches' | text }}</h3>
-      <ul>
-        @for (word of words(); track word) {
-          <li>${word}</li>
-        }
-      </ul>
-    </section>
-  }
-  <section>
-    <h3>{{ 'Categories' | text }}</h3>
-    <ul>
-      @for (category of categories(); track category.id) {
-        <li>${category} <small>{{ category.listings | number }}</small></li>
-      }
-    </ul>
-  </section>
-</div>`,
-        styles: `${PLAIN_LIST}
-.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: calc(var(--space) * 6); }
-h3 { margin: 0 0 calc(var(--space) * 2); font-size: 0.875rem; ${MUTED} }
-li { padding-block: calc(var(--space) * 1.5); }
-small { ${MUTED} }`,
-      },
-      trending: {
-        doc: 'What most people are after, as a ranking.',
-        template: `<ol>
-  @for (category of categories(); track category.id; let place = $index) {
-    <li><span aria-hidden="true">{{ place + 1 }}</span> ${category} <ds-icon name="trend-up" [size]="16" /></li>
-  }
-</ol>`,
-        styles: `${PLAIN_LIST}
-li { display: flex; align-items: baseline; gap: calc(var(--space) * 3); padding-block: calc(var(--space) * 2); border-block-end: 1px solid var(--color-border); }
-li span { inline-size: 1.5em; font: 700 1.25rem / 1 var(--font-heading); color: var(--color-primary); }
-ds-icon { margin-inline-start: auto; color: var(--color-success); }`,
       },
     },
     mount: {
@@ -453,7 +343,7 @@ export function recentSearches(at) {
     ],
     skeleton: 'bar',
     designs: {
-      full: {
+      one: {
         doc: 'Line by line, each with a way to forget it.',
         template: `<ul>
   @for (text of texts(); track text) {
@@ -464,22 +354,6 @@ ${clear}`,
         styles: `${PLAIN_LIST}
 li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: calc(var(--space) * 3); min-block-size: 44px; border-block-end: 1px solid var(--color-border); }
 ds-icon { ${MUTED} }`,
-      },
-      chips: {
-        doc: 'Small and round, to throw away one by one.',
-        template: `<ds-chip-group [label]="options().title | text">
-  @for (text of texts(); track text) {
-    <ds-chip [removeLabel]="'Forget {what}' | text: { what: text }" (removed)="forgotten.emit(text)">${link}</ds-chip>
-  }
-</ds-chip-group>`,
-      },
-      sentence: {
-        doc: 'The last one as a question, for the top of a page.',
-        template: `<p>
-  {{ 'Still looking for' | text }}
-  <a dsLink coreMarketLink="${RESULTS}" [marketLinkParams]="{ q: texts()[0] }">{{ texts()[0] }}</a>?
-</p>`,
-        styles: 'p { margin: 0; font-size: 1.125rem; }',
       },
     },
     mount: {
@@ -497,8 +371,8 @@ ds-icon { ${MUTED} }`,
     const link = await screen.findByRole('link', { name: 'blue lamp' });
     await expect.poll(() => link.getAttribute('href')).toBe('/wheels/search/results/results?q=blue%20lamp');
   });`,
-      `  it.each(['full', 'chips'])('forgets one as “%s”', async (design) => {
-    mountRecentSearches({ design });
+      `  it('forgets one, and keeps the others', async () => {
+    mountRecentSearches();
 
     await userEvent.click(await screen.findByRole('button', { name: 'Forget blue lamp' }));
 
@@ -603,27 +477,13 @@ function changesBetween(one: string, other: string): number {
       ),
     ],
     designs: {
-      full: {
+      one: {
         doc: 'The question, and what was looked for.',
         template: `<h2>${words}</h2>
 <p>{{ 'Nothing was found for “{what}”.' | text: { what: asked() } }}</p>`,
         styles: `h2, p { margin: 0; }
 h2 { font: 600 1.25rem / 1.4 var(--font-heading); }
 p { ${MUTED} }`,
-      },
-      bar: {
-        doc: 'A line across the page, above the results.',
-        template: `<p><ds-icon name="info" /> ${words}</p>`,
-        styles: `p { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); margin: 0; padding: calc(var(--space) * 3) calc(var(--space) * 4); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); }`,
-      },
-      card: {
-        doc: 'A box with a button, for thumbs.',
-        template: `<div>
-  <p>{{ 'Nothing was found for “{what}”.' | text: { what: asked() } }}</p>
-  <a dsButton variant="secondary" coreMarketLink="${RESULTS}" [marketLinkParams]="{ q: better() }">{{ 'Look for {what}' | text: { what: better() } }}</a>
-</div>`,
-        styles: `div { display: grid; justify-items: start; gap: calc(var(--space) * 3); ${BOX} }
-p { margin: 0; }`,
       },
     },
     mount: {
