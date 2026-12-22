@@ -1,0 +1,84 @@
+import { Words } from '../words';
+
+/** What only `blocks` says, in Spanish. */
+export const blocks: Words = {
+  'A reward with your order': 'Un regalo con tu pedido',
+  'Ask about it': 'Pregunta',
+  'Bought here, repaired here, passed on here.':
+    'Comprado aquí, reparado aquí, traspasado aquí.',
+  'Can I ask something before I decide?':
+    '¿Puedo preguntar algo antes de decidirme?',
+  'Cheaper together': 'Juntos, más barato',
+  'Code that leads to the app': 'Código que lleva a la app',
+  Copied: 'Copiado',
+  'Copy the code {code}': 'Copiar el código {code}',
+  Decide: 'Decide',
+  'Every seller has a page. It says how long they have been here and what others say about them.':
+    'Cada vendedor tiene su página. Allí dice desde cuándo está aquí y qué opinan los demás.',
+  'Everything here is offered by people and shops. Each of them has a page with what they sell and what others say about them.':
+    'Todo lo que ves aquí lo ofrecen personas y tiendas. Cada una tiene una página con lo que vende y lo que opinan los demás.',
+  'Everything people here have for sale, in one place.':
+    'Todo lo que se vende aquí, en un solo lugar.',
+  'Everything you saved, and a message as soon as somebody answers.':
+    'Todo lo que guardaste, y un aviso en cuanto alguien responda.',
+  'Find it': 'Encuéntralo',
+  'Find your next favourite': 'Encuentra tu próximo favorito',
+  'For Android': 'Para Android',
+  'For iPhone and iPad': 'Para iPhone y iPad',
+  'Good things deserve a second look.': 'Lo bueno merece una segunda mirada.',
+  'Have a closer look': 'Verlo de cerca',
+  Highlights: 'Destacados',
+  'How do I find something again?': '¿Cómo vuelvo a encontrar algo?',
+  'How it works here': 'Así funciona',
+  'Looks good together': 'Queda bien junto',
+  'Made to be used': 'Hecho para usarse',
+  'Names you know': 'Nombres que conoces',
+  'Nothing for sale right now': 'Ahora mismo no hay nada a la venta',
+  'Nothing planned right now': 'Ahora mismo no hay nada previsto',
+  'Nothing to read yet': 'Todavía no hay nada que leer',
+  'On this page': 'En esta página',
+  'Or point the camera of your phone at the code.':
+    'O apunta con la cámara del móvil al código.',
+  'Press the heart. What you saved waits for you in one place.':
+    'Pulsa el corazón. Lo que guardas te espera en un solo sitio.',
+  'Questions people ask': 'Preguntas frecuentes',
+  'Read on: {title}': 'Seguir leyendo: {title}',
+  'Save your search, and we tell you when something new fits.':
+    'Guarda tu búsqueda y te avisamos cuando haya algo nuevo que encaje.',
+  'Search, or look through the categories.': 'Busca o mira las categorías.',
+  'See all of it': 'Verlo todo',
+  'See it move': 'Míralo en movimiento',
+  'See the details': 'Ver los detalles',
+  'See what people here have for sale, and save what you like.':
+    'Mira lo que se vende aquí y guarda lo que te guste.',
+  'Start looking': 'Empezar a buscar',
+  'Take the market with you': 'Llévate el mercado contigo',
+  'Take your time. What you save is easy to find again.':
+    'Tómate tu tiempo. Lo que guardas es fácil de volver a encontrar.',
+  'The Reader': 'La revista',
+  'There are no promotions right now': 'Ahora mismo no hay promociones',
+  'There are no sellers yet': 'Todavía no hay vendedores',
+  'There are no videos yet': 'Todavía no hay vídeos',
+  'Until {day}': 'Hasta el {day}',
+  'What if I don’t find it?': '¿Y si no lo encuentro?',
+  'What it costs | On its page, below the name':
+    'Cuánto cuesta | En su página, debajo del nombre',
+  'What people save most': 'Lo que más se guarda',
+  'What you saved | Behind the heart in the menu':
+    'Lo que guardaste | Detrás del corazón del menú',
+  'Where to find what': 'Dónde está cada cosa',
+  'Who am I dealing with?': '¿Con quién trato?',
+  'Who offers it | On its page, with what others say about them':
+    'Quién lo ofrece | En su página, con lo que opinan los demás',
+  'Who sells here': 'Quién vende aquí',
+  'Worth a look': 'Vale la pena mirarlo',
+  'Write to the seller about anything you want to know.':
+    'Escribe al vendedor para saber lo que necesites.',
+  'Yes. The page of everything here has a way to write to the seller.':
+    'Sí. Desde la página de cada cosa puedes escribir al vendedor.',
+  'You find it': 'Lo encuentras',
+  'You want to know': 'Quieres saber',
+  '{amount} off': '{amount} de descuento',
+  '{count} min': '{count} min',
+  '{share} off': '{share} de descuento',
+};

@@ -1,0 +1,293 @@
+import { Words } from '../words';
+
+/** What only `purchase` says, in German. */
+export const purchase: Words = {
+  '12 months': '12 Monate',
+  '3 months': '3 Monate',
+  '6 months': '6 Monate',
+  'A fair offer gets an answer sooner.':
+    'Ein fairer Vorschlag bekommt schneller eine Antwort.',
+  Accept: 'Annehmen',
+  'Add a payment method': 'Zahlungsart hinzufügen',
+  'Add the amount': 'Betrag hinzufügen',
+  'Added to your balance.': 'Ihrem Guthaben hinzugefügt.',
+  'All bids stay secret until the end. Say what it is worth to you, you can only bid once.':
+    'Alle Gebote bleiben bis zum Schluss geheim. Bieten Sie, was es Ihnen wert ist, Sie haben nur ein Gebot.',
+  'All together': 'Alles zusammen',
+  'Also for deposits': 'Auch für Kautionen',
+  'Arrives by e-mail within minutes, or on the day you choose.':
+    'Kommt in wenigen Minuten per E-Mail oder am Tag Ihrer Wahl.',
+  'Ask for more': 'Mehr verlangen',
+  'At least {amount}': 'Mindestens {amount}',
+  'Back into the bag': 'Zurück in den Warenkorb',
+  Bag: 'Warenkorb',
+  'Bank account': 'Bankkonto',
+  'Bids so far': 'Bisherige Gebote',
+  'Both of you have signed. Each has a copy in their e-mail.':
+    'Beide haben unterschrieben. Jeder hat eine Kopie per E-Mail.',
+  'Both sides kept their word. It stays here for ten years.':
+    'Beide Seiten haben Wort gehalten. Der Vertrag bleibt zehn Jahre hier.',
+  'Buy a gift card': 'Geschenkkarte kaufen',
+  'Buy it now': 'Jetzt kaufen',
+  'Buy the gift card': 'Geschenkkarte kaufen',
+  Checkout: 'Kasse',
+  Confirmation: 'Bestätigung',
+  'Costs nothing extra': 'Kostet nichts extra',
+  'Delivery is worked out in the next step.':
+    'Die Lieferung wird im nächsten Schritt berechnet.',
+  'Dispute it': 'Beanstanden',
+  'Do you have a code?': 'Haben Sie einen Code?',
+  'Do you have a gift card?': 'Haben Sie einen Gutschein?',
+  'Does it come from abroad?': 'Kommt es aus dem Ausland?',
+  Duties: 'Zoll',
+  Duty: 'Zollsatz',
+  'E-mail': 'E-Mail',
+  'Ended on {day}': 'Beendet am {day}',
+  'Ends on {day}': 'Endet am {day}',
+  'Ends with': 'Endet auf',
+  'Escrow status': 'Treuhand',
+  'Every month': 'Jeden Monat',
+  'Every three months': 'Alle drei Monate',
+  'Every two weeks': 'Alle zwei Wochen',
+  Expires: 'Läuft ab',
+  'Five percent less': 'Fünf Prozent weniger',
+  'For what lasts a while': 'Für alles, was eine Weile hält',
+  'For what runs out quickly': 'Für alles, was schnell leer ist',
+  'For whom': 'Für wen',
+  'For: any': 'Für: alle',
+  'Full name': 'Vollständiger Name',
+  'GC-7K2M-90QX': 'GC-7K2M-90QX',
+  'Go to checkout': 'Zur Kasse',
+  'Guest checkout': 'Ohne Konto bestellen',
+  'Handover: any': 'Übergabe: alle',
+  'How do you want to pay?': 'Wie möchten Sie bezahlen?',
+  'How many': 'Wie viele',
+  'How much of it is tax?': 'Wie viel davon ist Steuer?',
+  'How should it come?': 'Wie soll es kommen?',
+  'I agree to the terms': 'Ich stimme den Bedingungen zu',
+  'I have read the contract': 'Ich habe den Vertrag gelesen',
+  'It is held for you. We told the seller.':
+    'Es ist für Sie zurückgelegt. Der Anbieter weiß Bescheid.',
+  'It is in your bag': 'Es liegt im Warenkorb',
+  'It is on its way, wrapped as you like it.':
+    'Sie ist unterwegs, verpackt, wie Sie es mögen.',
+  'It is yours for seven days': 'Es ist sieben Tage für Sie reserviert',
+  'It works. The checkout shows what you save':
+    'Der Code gilt. An der Kasse sehen Sie, was Sie sparen',
+  'Keep for later': 'Für später aufheben',
+  'Kept for later': 'Für später',
+  'Latest bids': 'Neueste Gebote',
+  'Let it come by itself': 'Lassen Sie es von selbst kommen',
+  'Mark as paid': 'Als bezahlt markieren',
+  'Money we hold until both sides are happy.':
+    'Geld, das wir verwahren, bis beide Seiten zufrieden sind.',
+  'More orders': 'Weitere Bestellungen',
+  'Most people take this': 'Die meisten nehmen das',
+  'My bids': 'Meine Gebote',
+  'My offers': 'Meine Preisvorschläge',
+  'My reservations': 'Meine Reservierungen',
+  'Name on it': 'Name darauf',
+  'New bids show up here by themselves.':
+    'Neue Gebote erscheinen hier von selbst.',
+  'New bookings show up here by themselves.':
+    'Neue Buchungen erscheinen hier von selbst.',
+  'New offer for {what}': 'Neuer Preisvorschlag für {what}',
+  'New offers show up here by themselves.':
+    'Neue Preisvorschläge erscheinen hier von selbst.',
+  'New payments show up here by themselves.':
+    'Neue Zahlungen erscheinen hier von selbst.',
+  'New promotions show up here by themselves.':
+    'Neue Aktionen erscheinen hier von selbst.',
+  'No account needed. We only use your e-mail address for this order.':
+    'Kein Konto nötig. Wir nutzen Ihre E-Mail-Adresse nur für diese Bestellung.',
+  'No bids yet': 'Noch keine Gebote',
+  'No bookings yet': 'Noch keine Buchungen',
+  'No offers yet': 'Noch keine Preisvorschläge',
+  'No orders yet': 'Noch keine Bestellungen',
+  'No payments yet': 'Noch keine Zahlungen',
+  'No promotions yet': 'Noch keine Aktionen',
+  'Nobody has bid yet. The first one leads':
+    'Noch hat niemand geboten. Das erste Gebot führt',
+  'Not the seller. They see that the money is there, and send it.':
+    'Nicht den Verkäufer. Er sieht, dass das Geld da ist, und verschickt es.',
+  'Note for the driver': 'Hinweis für die Zustellung',
+  'One code for each order. It counts for everything that isn’t reduced already.':
+    'Ein Code pro Bestellung. Er gilt für alles, was noch nicht reduziert ist.',
+  'One less': 'Eins weniger',
+  'One more': 'Eins mehr',
+  'Open an order to see this': 'Öffnen Sie eine Bestellung, um das zu sehen',
+  'Paid with: any': 'Bezahlt mit: allen',
+  'Pay a deposit': 'Anzahlung leisten',
+  'Pay as a guest': 'Als Gast bezahlen',
+  'Pay in parts': 'In Raten zahlen',
+  'Pay it back': 'Zurückzahlen',
+  'Pay like this': 'So bezahlen',
+  'Pay now': 'Jetzt bezahlen',
+  'Pay the rest any time': 'Den Rest jederzeit zahlen',
+  'Payment methods': 'Zahlungsarten',
+  'People: highest first': 'Meiste Personen zuerst',
+  'Price with tax': 'Preis mit Steuer',
+  'Price without tax': 'Preis ohne Steuer',
+  'Put it in the bag': 'In den Warenkorb',
+  'Rates differ by country and by what it is. This is what to expect, not the bill.':
+    'Die Sätze hängen vom Land und von der Ware ab. Das ist ein Richtwert, keine Rechnung.',
+  'Read it once more. Your name counts as a signature.':
+    'Lesen Sie ihn noch einmal. Ihr Name gilt als Unterschrift.',
+  'Read the contract': 'Vertrag lesen',
+  'Redeem a gift card': 'Geschenkkarte einlösen',
+  'Remind me before it runs out': 'Vor Ablauf erinnern',
+  Reserve: 'Reservieren',
+  'Reserve it': 'Reservieren',
+  'Risk: highest first': 'Höchstes Risiko zuerst',
+  'Sales contract': 'Kaufvertrag',
+  'Save it': 'Speichern',
+  'Saved. You can pay with it from now on.':
+    'Gespeichert. Sie können ab jetzt damit bezahlen.',
+  'See everything': 'Alles ansehen',
+  'See the whole bag': 'Ganzen Warenkorb ansehen',
+  'Send it on': 'Weiterschicken',
+  'Send the offer': 'Preisvorschlag senden',
+  'Seven percent less': 'Sieben Prozent weniger',
+  Sign: 'Unterschreiben',
+  'Sign a contract': 'Vertrag unterschreiben',
+  'Sign the contract': 'Vertrag unterschreiben',
+  'Signed. Both of you get a copy by e-mail.':
+    'Unterschrieben. Sie erhalten beide eine Kopie per E-Mail.',
+  'Six percent on top': 'Sechs Prozent Aufschlag',
+  'Skip one month': 'Einen Monat aussetzen',
+  'Skip one whenever you like': 'Jederzeit eine Lieferung auslassen',
+  'Somebody bid more than you for {what}': 'Jemand hat mehr geboten: {what}',
+  'Somebody was quicker, this one is gone':
+    'Jemand war schneller, das ist schon weg',
+  'Something that should be added': 'Etwas, das ergänzt werden soll',
+  Subscribe: 'Abonnieren',
+  Subscriptions: 'Abonnements',
+  'Take {title} out': '{title} herausnehmen',
+  'Tax at the border': 'Steuer bei der Einfuhr',
+  'Tax in it': 'Enthaltene Steuer',
+  'Tax where you live': 'Steuersatz an Ihrem Wohnort',
+  'Ten percent less': 'Zehn Prozent weniger',
+  'Ten percent now, and nobody else can buy it for seven days. You get it back if it isn’t as described.':
+    'Jetzt zehn Prozent, und sieben Tage lang kann es niemand sonst kaufen. Sie bekommen das Geld zurück, wenn es nicht der Beschreibung entspricht.',
+  'Ten percent off your first order': 'Zehn Prozent auf Ihre erste Bestellung',
+  'Thank you. We sent the confirmation to your e-mail address.':
+    'Danke. Die Bestätigung ist an Ihre E-Mail-Adresse unterwegs.',
+  'Thank you. Your order is in, and the seller knows.':
+    'Danke. Ihre Bestellung ist da, und der Anbieter weiß Bescheid.',
+  'The card you used last': 'Die zuletzt benutzte Karte',
+  'The cards and accounts you can pay with.':
+    'Die Karten und Konten, mit denen Sie bezahlen können.',
+  'The code is on the back of the card, or in the e-mail.':
+    'Der Code steht auf der Rückseite der Karte oder in der E-Mail.',
+  'The code on the back': 'Der Code auf der Rückseite',
+  'The codes you can use right now.':
+    'Die Codes, die Sie jetzt einlösen können.',
+  'The first part in 30 days': 'Die erste Rate in 30 Tagen',
+  'The first part today': 'Die erste Rate heute',
+  'The offers you made, and what came back.':
+    'Ihre Preisvorschläge und was daraus wurde.',
+  'The seller answers within two days. You only pay when they say yes.':
+    'Der Verkäufer antwortet innerhalb von zwei Tagen. Sie zahlen nur, wenn er zusagt.',
+  'The seller gets paid': 'Der Verkäufer wird bezahlt',
+  'The seller has signed. Read it, and put your name below.':
+    'Der Verkäufer hat unterschrieben. Lesen Sie den Vertrag und unterschreiben Sie unten.',
+  'The seller has two days to answer.':
+    'Der Verkäufer hat zwei Tage Zeit für eine Antwort.',
+  'The seller holds it for you, and nobody else can buy it meanwhile.':
+    'Der Verkäufer hält es für Sie zurück, und niemand sonst kann es solange kaufen.',
+  'The seller holds it for you, and nobody else can buy it.':
+    'Der Anbieter legt es für Sie zurück, und niemand sonst kann es kaufen.',
+  'The seller would take a little more. It is your turn.':
+    'Der Verkäufer möchte etwas mehr. Sie sind dran.',
+  'Their e-mail': 'E-Mail der beschenkten Person',
+  'Their name': 'Name der beschenkten Person',
+  'They said no. You can try once more with a higher one.':
+    'Abgelehnt. Sie können es noch einmal mit einem höheren Angebot versuchen.',
+  'They said yes. Pay within two days to keep it.':
+    'Angenommen. Zahlen Sie innerhalb von zwei Tagen, dann gehört es Ihnen.',
+  'This auction is over. It ended at {amount}':
+    'Diese Auktion ist vorbei. Sie endete bei {amount}',
+  'This one has no end': 'Diese Auktion hat kein Ende',
+  'This one is sold in another way': 'Das wird auf andere Weise verkauft',
+  'This one isn’t sold at an auction': 'Das wird nicht versteigert',
+  'Three short steps, and it is yours.':
+    'Drei kurze Schritte, und es gehört Ihnen.',
+  'Time to bid': 'Zeit zum Bieten',
+  'Two percent on top': 'Zwei Prozent Aufschlag',
+  'Type it in at the checkout. What is left stays on the card.':
+    'Geben Sie ihn an der Kasse ein. Was übrig ist, bleibt auf der Karte.',
+  'Use it': 'Einlösen',
+  'Use it first': 'Zuerst verwenden',
+  'Use the code HELLO10 at the checkout.':
+    'Nutzen Sie an der Kasse den Code HELLO10.',
+  'Used first': 'Zuerst verwendet',
+  'Used: highest first': 'Meistgenutzt zuerst',
+  Vouchers: 'Gutscheine',
+  'We couldn’t load the bids': 'Die Gebote ließen sich nicht laden',
+  'We couldn’t load the offers': 'Die Preisvorschläge ließen sich nicht laden',
+  'We couldn’t load the orders': 'Die Bestellungen ließen sich nicht laden',
+  'We couldn’t load the payments': 'Die Zahlungen ließen sich nicht laden',
+  'We couldn’t load this order': 'Wir konnten diese Bestellung nicht laden',
+  'We couldn’t load your bag': 'Ihr Warenkorb ließ sich nicht laden',
+  'We keep your money until all is well':
+    'Wir behalten Ihr Geld, bis alles in Ordnung ist',
+  'We never see the full number. Our payment partner keeps it.':
+    'Wir sehen nie die ganze Nummer. Unser Zahlungspartner verwahrt sie.',
+  'What comes by itself, and when the next one is due.':
+    'Was von selbst kommt und wann das nächste fällig ist.',
+  'What do you call it?': 'Wie nennen Sie es?',
+  'What fits most people': 'Passt für die meisten',
+  'What is held for you, and until when.':
+    'Was für Sie zurückgelegt ist und bis wann.',
+  'What is in it': 'Was dabei ist',
+  'What it costs': 'Was es kostet',
+  'What was ordered': 'Was bestellt wurde',
+  'What you add waits here until you are ready.':
+    'Was Sie hineinlegen, wartet hier, bis Sie so weit sind.',
+  'What you are about to buy. Prices can change until you pay.':
+    'Was Sie gleich kaufen. Preise können sich bis zur Zahlung ändern.',
+  'What you pay in the end stands in the checkout.':
+    'Was Sie am Ende zahlen, steht an der Kasse.',
+  'When you say all is well, or when the three days are over.':
+    'Wenn Sie sagen, dass alles in Ordnung ist, oder wenn die drei Tage um sind.',
+  'Where you lead, and where somebody was quicker.':
+    'Wo Sie vorn liegen und wo jemand schneller war.',
+  'Who leads, and how long it still takes.':
+    'Wer vorn liegt und wie lange es noch dauert.',
+  'With the card or wallet you used last. You check everything before you pay.':
+    'Mit der zuletzt benutzten Karte oder Wallet. Sie prüfen alles, bevor Sie zahlen.',
+  Withdraw: 'Zurückziehen',
+  'Write to the seller': 'Dem Verkäufer schreiben',
+  You: 'Sie',
+  'You have a look': 'Sie sehen es sich an',
+  'You have kept nothing for later': 'Sie haben nichts für später aufgehoben',
+  'You have no contracts yet': 'Sie haben noch keine Verträge',
+  'You have three days once it is with you. Tell us when something is wrong.':
+    'Sie haben drei Tage, sobald es bei Ihnen ist. Sagen Sie uns, wenn etwas nicht stimmt.',
+  'You haven’t offered anything yet': 'Sie haben noch nichts angeboten',
+  'You pay in the next step. We keep the money until it is with you.':
+    'Sie zahlen im nächsten Schritt. Wir behalten das Geld, bis es bei Ihnen ist.',
+  'You pay us': 'Sie zahlen an uns',
+  'Your bag': 'Ihr Warenkorb',
+  'Your bag is empty': 'Ihr Warenkorb ist leer',
+  'Your bid': 'Ihr Gebot',
+  'Your bid of {amount} is in': 'Ihr Gebot über {amount} ist abgegeben',
+  'Your code': 'Ihr Code',
+  'Your contract': 'Ihr Vertrag',
+  'Your first order will show up here.':
+    'Ihre erste Bestellung erscheint hier.',
+  'Your full name': 'Ihr vollständiger Name',
+  'Your message': 'Ihre Nachricht',
+  'Your offer': 'Ihr Angebot',
+  'Your offer is on its way. The seller has two days to answer.':
+    'Ihr Preisvorschlag ist unterwegs. Der Anbieter hat zwei Tage Zeit für die Antwort.',
+  'Your order is in. Thank you!': 'Ihre Bestellung ist da. Danke!',
+  'a month': 'im Monat',
+  'each time': 'pro Lieferung',
+  orders: 'Bestellungen',
+  promotions: 'Aktionen',
+  '{answer} is one of our gift cards': '{answer} ist einer unserer Gutscheine',
+  '{answer} isn’t one of ours. They start with GC and have ten signs':
+    '{answer} ist keiner von unseren. Sie beginnen mit GC und haben zehn Zeichen',
+  '{count} things': '{count} Artikel',
+};

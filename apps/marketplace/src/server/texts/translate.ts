@@ -6,11 +6,12 @@ import { HttpError } from '../http/http-error';
 import { OpenMarket } from '../markets/open-market';
 import { de } from './de';
 import { es } from './es';
+import { Words, allWords } from './words';
 
-const OURS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+const OURS: Readonly<Record<string, Words>> = {
   en: {},
-  de,
-  es,
+  de: allWords(de),
+  es: allWords(es),
 };
 
 /** The source's words, then the app's own, then what the market says its own way. */
