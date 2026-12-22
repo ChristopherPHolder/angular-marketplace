@@ -1456,9 +1456,20 @@
         {
           "name": "scales",
           "pages": [],
-          "widgets": ["class label", "wear meter", "level", "suitable range"],
+          "widgets": [
+            "class label",
+            "wear meter",
+            "level",
+            "suitable range",
+            "profile"
+          ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "designs": {
+            "class label": ["ladder", "badges"],
+            "profile": ["wheel", "bars"]
+          },
+          "needs": ["charts"]
         },
         {
           "name": "checklists",
