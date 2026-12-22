@@ -8,6 +8,7 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { LayoutRegistry } from '@marketplace/core/layout/util';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
+import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
 import { Payment } from '@marketplace/entities/payment/model';
 import {
   PaymentRepositoryFake,
@@ -41,6 +42,7 @@ export function provideGiftCardsFakes(
       } satisfies LayoutRegistry,
     },
     providePaymentRepositoryFake(),
+    provideListingRepositoryFake(),
     provideEnvironmentInitializer(() => {
       inject(PaymentRepositoryFake).setPayments(
         seed.payments ?? paymentMother.list(5),

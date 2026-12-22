@@ -4,6 +4,7 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
+import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
 import {
   PaymentRepositoryFake,
   paymentMother,
@@ -57,6 +58,7 @@ describe(GiftCardsStore, () => {
         provideMarket({ market: 'wheels' }),
         provideApiClientFake(),
         providePaymentRepositoryFake(),
+        provideListingRepositoryFake(),
       ],
     });
     return {
