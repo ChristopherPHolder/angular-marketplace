@@ -5,7 +5,8 @@
     "@angular/core": "^22.3.0",
     "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/layout/util": "0.0.1",
-    "@marketplace/studio/markets/data-access": "0.0.1"
+    "@marketplace/studio/markets/data-access": "0.0.1",
+    "@marketplace/studio/widget-library/data-access": "0.0.1"
   },
   "sideEffects": false,
   "private": true
