@@ -59,7 +59,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`product-data`](#product-data)                             | Running the company  |      10 |      21 |       7 |        68 |        210 |
 | [`customers`](#customers)                                   | Running the company  |      10 |      22 |       7 |        69 |        218 |
 | [`finance`](#finance)                                       | Running the company  |      10 |      21 |      10 |        71 |        220 |
-| [`business`](#business)                                     | Buying               |      10 |      20 |       9 |        69 |        208 |
+| [`business`](#business)                                     | Buying               |       9 |      17 |       8 |        61 |        179 |
 | [`compliance`](#compliance)                                 | Running the company  |      10 |      24 |       8 |        72 |        238 |
 | [`staff`](#staff)                                           | Running the company  |      10 |      22 |       8 |        70 |        222 |
 | [`repairs`](#repairs)                                       | Running the company  |      10 |      20 |       8 |        68 |        204 |
@@ -76,18 +76,18 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        82 |        246 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **500** | **653** | **490** | **3,240** |  **8,498** |
+| **Total**                                                   |                      | **499** | **650** | **489** | **3,232** |  **8,469** |
 
-These libraries import each other 35,339 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 35,231 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
-| `feature`     |       653 | A page, opened by a route                                  |
-| `widget`      |       490 | A self-contained piece that a layout can place on any page |
-| `ui`          |       611 | Presentational components                                  |
-| `data-access` |       437 | State and API calls                                        |
-| `testing`     |       429 | Fakes and sample data for the tests of other libraries     |
-| `shell`       |       322 | A domain's routes                                          |
+| `feature`     |       650 | A page, opened by a route                                  |
+| `widget`      |       489 | A self-contained piece that a layout can place on any page |
+| `ui`          |       610 | Presentational components                                  |
+| `data-access` |       436 | State and API calls                                        |
+| `testing`     |       428 | Fakes and sample data for the tests of other libraries     |
+| `shell`       |       321 | A domain's routes                                          |
 | `util`        |       108 | Types and plain functions                                  |
 | `source`      |       123 | Fulfils one contract for one outside system, on the server |
 | `contract`    |        67 | What the app needs from a source, as an interface          |
@@ -1042,9 +1042,6 @@ flowchart LR
   business --- business_today["<b>today</b>"]
   business_today --- business_today_pages["company purchasing"]:::pages
   business_today_pages --- business_today_widgets["company spending"]:::widgets
-  business --- business_quotes["<b>quotes</b>"]
-  business_quotes --- business_quotes_pages["quotes<br/>quote<br/>ask for a quote"]:::pages
-  business_quotes_pages --- business_quotes_widgets["open quotes"]:::widgets
   business --- business_requisitions["<b>requisitions</b>"]
   business_requisitions --- business_requisitions_pages["purchase requests<br/>purchase request<br/>ask to buy something"]:::pages
   business_requisitions_pages --- business_requisitions_widgets["my purchase requests"]:::widgets

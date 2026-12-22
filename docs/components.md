@@ -6,16 +6,16 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 | Where                              | Components | How it is counted                                                                                |
 | ---------------------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
-| Pages                              |      4,952 | 653 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs                     |        602 | 97 of the 490 widgets have several designs to choose from, the others have one                   |
-| Widget loading states and settings |        980 | One of each per widget                                                                           |
-| Shared parts of domains            |        999 | 3 per domain                                                                                     |
+| Pages                              |      4,929 | 650 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
+| Widget designs                     |        601 | 97 of the 489 widgets have several designs to choose from, the others have one                   |
+| Widget loading states and settings |        978 | One of each per widget                                                                           |
+| Shared parts of domains            |        996 | 3 per domain                                                                                     |
 | Fields                             |        238 | 34 types, shown in 7 places                                                                      |
 | Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                            |
 | Entities                           |        236 | 3 views each, and more where a page shows them                                                   |
 | Design system                      |        246 | 82 components with 2 inner parts each                                                            |
 | Core                               |        107 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**                          |  **8,498** |                                                                                                  |
+| **Total**                          |  **8,469** |                                                                                                  |
 
 <!-- /map -->
 

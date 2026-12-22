@@ -2181,15 +2181,6 @@ export const domains: readonly Domain[] = [
     pages: ['company-purchasing'],
   },
   {
-    module: 'business/quotes',
-    access: 'signed-in',
-    view: 'business.quotes.view',
-    manage: 'business.quotes.manage',
-    isAlwaysOn: false,
-    uses: [],
-    pages: ['quotes', 'quote', 'ask-for-a-quote'],
-  },
-  {
     module: 'business/requisitions',
     access: 'signed-in',
     view: 'business.requisitions.view',

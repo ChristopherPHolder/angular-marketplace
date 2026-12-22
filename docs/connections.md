@@ -75,7 +75,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   shown["<b>Widgets it shows</b><br/>similar listings, from discovery/recommendations<br/>offer button, from purchase/offers<br/>buy box, from purchase/bag<br/>bid box, from purchase/auctions<br/>deposit, from purchase/payments<br/>contact seller, from communication/messages<br/>monthly cost, from services/finance<br/>transport estimate, from services/transport<br/>variant picker, from listing/variants<br/>size table, from product/sizes<br/>floor plan, from product/drawings<br/>seat map, from product/seating<br/>share of a day, from product/facts<br/>recall notice, from compliance/recalls"]
-  started["<b>Actions it starts</b><br/>bag.add, in purchase/bag<br/>saved.toggle, in discovery/saved<br/>compare.add, in discovery/compare<br/>offer.start, in purchase/offers<br/>message.start, in communication/messages<br/>report.start, in communication/abuse-reports<br/>quote.start, in business/quotes<br/>requisition.start, in business/requisitions<br/>trade-in.start, in repairs/trade-in"]
+  started["<b>Actions it starts</b><br/>bag.add, in purchase/bag<br/>saved.toggle, in discovery/saved<br/>compare.add, in discovery/compare<br/>offer.start, in purchase/offers<br/>message.start, in communication/messages<br/>report.start, in communication/abuse-reports<br/>requisition.start, in business/requisitions<br/>trade-in.start, in repairs/trade-in<br/>quote.start, in product/requests"]
   shown --> page["<b>listing/details</b>"] --> started
 ```
 
@@ -159,7 +159,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `abuse-report`      | communication, operations                                                                                                                                |
 | `case`              | communication, purchasing, compliance, operations                                                                                                        |
 | `source-connection` | product-data, studio, platform                                                                                                                           |
-| `quote`             | services, product, business, repairs                                                                                                                     |
+| `quote`             | services, product, repairs                                                                                                                               |
 | `task`              | warehouse, fleet, purchasing, product-data, customers, finance, compliance, staff, repairs                                                               |
 | `document`          | purchasing, customers, finance, compliance, staff                                                                                                        |
 | `company`           | customers, business                                                                                                                                      |
@@ -194,13 +194,13 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 3,240 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 3,232 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,497 |
-| `core/session/data-access`              |          1,375 |
-| `entities/listing/ui`                   |            887 |
+| `core/api/data-access`                  |          1,492 |
+| `core/session/data-access`              |          1,370 |
+| `entities/listing/ui`                   |            881 |
 | `core/reporting/ui`                     |            114 |
 | `entities/order/data-access`            |            281 |
 | `purchase/bag/data-access`              |              7 |
@@ -304,13 +304,14 @@ How many of the 3,240 libraries depend on these, directly or through others. The
 | bag.add            | `blocks/ads`              | `purchase/bag`                |
 | bag.add            | `business/order-lists`    | `purchase/bag`                |
 | bag.add            | `business/quick-order`    | `purchase/bag`                |
-| quote.start        | `listing/details`         | `business/quotes`             |
 | requisition.start  | `listing/details`         | `business/requisitions`       |
 | message.start      | `customers/timelines`     | `communication/messages`      |
 | trade-in.start     | `listing/details`         | `repairs/trade-in`            |
 | consignment.start  | `selling/onboarding`      | `saleroom/consignments`       |
 | absentee-bid.start | `purchase/auctions`       | `saleroom/absentee-bids`      |
 | task.start         | `compliance/audits`       | `staff/tasks`                 |
+| quote.start        | `listing/details`         | `product/requests`            |
+| requisition.start  | `product/requests`        | `business/requisitions`       |
 
 ### Topics
 
