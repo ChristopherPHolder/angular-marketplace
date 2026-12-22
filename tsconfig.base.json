@@ -1632,6 +1632,15 @@
       "@marketplace/sources/demo/user": [
         "./libs/sources/demo/user/src/index.ts"
       ],
+      "@marketplace/sources/finance-provider/connection": [
+        "./libs/sources/finance-provider/connection/src/index.ts"
+      ],
+      "@marketplace/sources/finance-provider/payout": [
+        "./libs/sources/finance-provider/payout/src/index.ts"
+      ],
+      "@marketplace/sources/finance-provider/quote": [
+        "./libs/sources/finance-provider/quote/src/index.ts"
+      ],
       "@marketplace/sources/made-up/world": [
         "./libs/sources/made-up/world/src/index.ts"
       ],
