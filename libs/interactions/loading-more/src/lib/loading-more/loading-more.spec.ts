@@ -10,30 +10,10 @@ import { TestBed } from '@angular/core/testing';
 import { fakeIntersectionObserver } from '@marketplace/toolkit/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { LoadingMoreChoice, addPage } from './loading-more';
-import { LoadingMoreDirective } from './loading-more-directive';
+import { LoadingMoreChoice } from '../loading-more';
+import { LoadingMore } from './loading-more';
 
-describe(addPage, () => {
-  const [chair, table, lamp] = [
-    { id: 'chair' },
-    { id: 'table' },
-    { id: 'lamp' },
-  ];
-
-  it('adds to the list without showing anything twice', () => {
-    expect(addPage('endless', [chair, table], [table, lamp])).toEqual([
-      chair,
-      table,
-      lamp,
-    ]);
-  });
-
-  it('replaces the list when there are pages', () => {
-    expect(addPage('pages', [chair, table], [lamp])).toEqual([lamp]);
-  });
-});
-
-describe(LoadingMoreDirective, () => {
+describe(LoadingMore, () => {
   it('loads by itself, and again while the button stays in view', async () => {
     const { browser, readLoads, finishLoading } = await mountList('endless');
 
@@ -88,6 +68,16 @@ describe(LoadingMoreDirective, () => {
     await expect.poll(() => screen.queryByRole('button')).toBeNull();
   });
 
+  it('makes way for page numbers', async () => {
+    TestBed.createComponent(List, {
+      bindings: [inputBinding('choice', () => 'pages')],
+    });
+
+    await screen.findByText('Page 1 of 9');
+
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
   const getButton = () => screen.getByRole('button', { name: 'Show more' });
   const isBusy = () => getButton().ariaDisabled === 'true';
 
@@ -121,17 +111,21 @@ class Loads {
 
 @Component({
   selector: 'interaction-list',
-  imports: [LoadingMoreDirective],
+  imports: [LoadingMore],
   template: `<button
-    type="button"
-    [interactionLoadingMore]="choice()"
-    [loading]="loads.loading()"
-    [hasMore]="loads.hasMore()"
-    [pagesInARow]="2"
-    (loadMore)="loads.start()"
-  >
-    Show more
-  </button>`,
+      type="button"
+      #more="interactionLoadingMore"
+      [interactionLoadingMore]="choice()"
+      [loading]="loads.loading()"
+      [hasMore]="loads.hasMore()"
+      [pagesInARow]="2"
+      (loadMore)="loads.start()"
+    >
+      Show more
+    </button>
+    @if (more.choice() === 'pages') {
+      <p>Page 1 of 9</p>
+    }`,
 })
 class List {
   readonly choice = input.required<LoadingMoreChoice>();

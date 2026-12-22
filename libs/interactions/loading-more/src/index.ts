@@ -1,2 +1,2 @@
 export * from './lib/loading-more';
-export * from './lib/loading-more-directive';
+export * from './lib/loading-more/loading-more';
