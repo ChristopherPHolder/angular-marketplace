@@ -71,8 +71,8 @@ listing/location: map = map, distance = check
 purchase/bag: bag button = counter, saved for later = collection
 purchase/offers: offer button = action, offer status = progress
 purchase/auctions: bid history = collection
-purchase/checkout: address step = picker, delivery step = picker, payment step = picker, express checkout = action
-purchase/payments: payment form = form, deposit = action, wallet buttons = action, installment picker = plans
+purchase/checkout: express checkout = action
+purchase/payments: deposit = action, installment picker = plans
 purchase/vouchers: voucher field = form, voucher banner = notice
 purchase/gift-cards: gift card balance = check
 purchase/reservations: reserve button = action

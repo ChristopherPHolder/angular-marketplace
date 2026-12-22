@@ -398,13 +398,7 @@
         {
           "name": "checkout",
           "pages": ["checkout", "guest checkout", "confirmation"],
-          "widgets": [
-            "order summary",
-            "address step",
-            "delivery step",
-            "payment step",
-            "express checkout"
-          ],
+          "widgets": ["order summary", "express checkout"],
           "uses": ["payments", "taxes"],
           "entities": ["order", "address"],
           "core": ["processes"]
@@ -412,12 +406,7 @@
         {
           "name": "payments",
           "pages": ["payment methods", "add a payment method"],
-          "widgets": [
-            "payment form",
-            "deposit",
-            "wallet buttons",
-            "installment picker"
-          ],
+          "widgets": ["deposit", "installment picker"],
           "uses": [],
           "entities": ["payment"],
           "access": "signed-in"

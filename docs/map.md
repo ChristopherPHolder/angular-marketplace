@@ -39,7 +39,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      20 |        76 |        187 |
 | [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        84 |        168 |
 | [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        90 |        212 |
-| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      27 |        95 |        202 |
+| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        90 |        184 |
 | [`orders`](#orders)                                         | Buying               |      12 |      23 |      14 |        85 |        158 |
 | [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |       104 |        204 |
 | [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        91 |        208 |
@@ -63,14 +63,14 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        82 |        246 |
 | Toolkit                                                     |                      |         |         |         |        12 |            |
-| **Total**                                                   |                      | **362** | **395** | **398** | **2,237** |  **4,446** |
+| **Total**                                                   |                      | **362** | **395** | **393** | **2,232** |  **4,428** |
 
-These libraries import each other 24,251 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 24,162 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                      |
 | ------------- | --------: | ---------------------------------------------------------- |
 | `feature`     |       395 | A page, opened by a route                                  |
-| `widget`      |       398 | A self-contained piece that a layout can place on any page |
+| `widget`      |       393 | A self-contained piece that a layout can place on any page |
 | `ui`          |       473 | Presentational components                                  |
 | `data-access` |       286 | State and API calls                                        |
 | `testing`     |       278 | Fakes and sample data for the tests of other libraries     |
@@ -253,10 +253,10 @@ flowchart LR
   purchase_auctions_pages --- purchase_auctions_widgets["bid box<br/>countdown<br/>bid history"]:::widgets
   purchase --- purchase_checkout["<b>checkout</b>"]
   purchase_checkout --- purchase_checkout_pages["checkout<br/>guest checkout<br/>confirmation"]:::pages
-  purchase_checkout_pages --- purchase_checkout_widgets["order summary<br/>address step<br/>delivery step<br/>payment step<br/>express checkout"]:::widgets
+  purchase_checkout_pages --- purchase_checkout_widgets["order summary<br/>express checkout"]:::widgets
   purchase --- purchase_payments["<b>payments</b>"]
   purchase_payments --- purchase_payments_pages["payment methods<br/>add a payment method"]:::pages
-  purchase_payments_pages --- purchase_payments_widgets["payment form<br/>deposit<br/>wallet buttons<br/>installment picker"]:::widgets
+  purchase_payments_pages --- purchase_payments_widgets["deposit<br/>installment picker"]:::widgets
   purchase --- purchase_vouchers["<b>vouchers</b>"]
   purchase_vouchers --- purchase_vouchers_pages["vouchers"]:::pages
   purchase_vouchers_pages --- purchase_vouchers_widgets["voucher field<br/>voucher banner"]:::widgets
