@@ -1,0 +1,16 @@
+header,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+header {
+  justify-content: space-between;
+  padding: 1rem;
+  border-block-end: 1px solid #d5d9e0;
+}
+
+main {
+  padding: 1rem;
+}

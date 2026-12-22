@@ -1,0 +1,18 @@
+<header>
+  <a routerLink="/">Marketplace</a>
+  <nav>
+    <a routerLink="/boats">Boats</a>
+    <a routerLink="/horses">Horses</a>
+    <a routerLink="/checkout">Bag ({{ bag.count() }})</a>
+    @if (auth.user(); as user) {
+    <button type="button" (click)="auth.signOut()">
+      Sign out {{ user.name }}
+    </button>
+    } @else {
+    <a routerLink="/sign-in">Sign in</a>
+    }
+  </nav>
+</header>
+<main>
+  <router-outlet />
+</main>
