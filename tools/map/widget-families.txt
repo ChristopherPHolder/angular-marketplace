@@ -155,7 +155,6 @@ community/experts: expert answer = spotlight
 
 product/facts: fact table = facts
 product/scales: level = scale
-product/compatibility: fits mine = check, space check = check, combination check = check, code lookup = check, coverage check = check
 product/sizes: size table = sizes, size converter = sizes, size finder = finder, how it fits = scale
 product/calculators: running costs = calculator, quantity needed = calculator, bulk price = calculator, return on investment = calculator
 product/advice: needs quiz = finder, match score = match

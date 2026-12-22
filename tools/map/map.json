@@ -1538,12 +1538,11 @@
             "fits mine",
             "space check",
             "combination check",
-            "code lookup",
-            "coverage check"
+            "code lookup"
           ],
           "uses": [],
           "entities": ["listing"],
-          "signedInPages": ["my things", "add a thing"]
+          "asks": "browser"
         },
         {
           "name": "sizes",
