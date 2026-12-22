@@ -6,7 +6,7 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 | Where                              | Components | How it is counted                                                                        |
 | ---------------------------------- | ---------: | ---------------------------------------------------------------------------------------- |
-| Pages                              |      2,880 | 496 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
+| Pages                              |      2,708 | 496 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
 | Widget designs                     |      1,909 | 571 named below, and a full and a compact one for each of the other 669 widgets          |
 | Widget loading states and settings |      1,682 | One of each per widget                                                                   |
 | Seller forms                       |        455 | One per kit widget, to enter what it shows                                               |
@@ -16,7 +16,7 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Entities                           |        301 | 9 views each, and 22 more listing cards                                                  |
 | Design system                      |        243 | 81 components with 2 inner parts each                                                    |
 | Core                               |         99 | 32 chart parts, 16 printed documents and others                                          |
-| **Total**                          |  **9,247** |                                                                                          |
+| **Total**                          |  **9,075** |                                                                                          |
 
 <!-- /map -->
 

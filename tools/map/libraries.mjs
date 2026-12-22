@@ -351,7 +351,9 @@ export function planLibraries() {
             core('layout', 'ui'),
             core('seo', 'data-access'),
             core('errors', 'ui'),
+            core('errors', 'util'),
             core('navigation', 'ui'),
+            core('navigation', 'data-access'),
             core('permissions', 'util'),
             core('api', 'util'),
             core('session', 'util'),
@@ -361,6 +363,7 @@ export function planLibraries() {
               : []),
             ...(kinds.get(page) === 'list'
               ? [
+                  core('tables', 'ui'),
                   core('tables', 'util'),
                   'interactions/applying-filters',
                   'interactions/confirming',
@@ -377,7 +380,11 @@ export function planLibraries() {
               ? [core('processes', 'ui'), core('processes', 'util')]
               : []),
             ...(kinds.get(page) === 'form'
-              ? [core('forms', 'ui'), core('forms', 'util')]
+              ? [
+                  core('forms', 'data-access'),
+                  core('forms', 'ui'),
+                  core('forms', 'util'),
+                ]
               : []),
             ...(sends('action', 'from') ? [core('actions', 'util')] : []),
           ],

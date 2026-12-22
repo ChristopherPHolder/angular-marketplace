@@ -4943,7 +4943,6 @@
   "pageParts": {
     "list": [
       "page",
-      "toolbar",
       "filter bar",
       "row",
       "card",

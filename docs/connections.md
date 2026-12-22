@@ -149,7 +149,7 @@ How many of the 3,048 libraries depend on these, directly or through others. The
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
 | `core/api/data-access`                  |          1,228 |
-| `core/session/data-access`              |            653 |
+| `core/session/data-access`              |          1,107 |
 | `entities/listing/ui`                   |          1,317 |
 | `core/reporting/ui`                     |            106 |
 | `entities/order/data-access`            |            199 |
