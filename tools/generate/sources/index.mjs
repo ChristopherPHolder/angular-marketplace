@@ -2,9 +2,11 @@
  * Writes the libraries in `sources/`.
  *
  * - `code/<source>/<library>/` holds code that is the same every time, as `.ts.txt`
+ * - `demo-entities.mjs` says what is special about each kind of thing in the demo
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { demoEntityFiles } from './demo.mjs';
 import { kitAttributesFile } from './kit-attributes.mjs';
 
 export async function filesFor({ path }, { map }) {
@@ -13,7 +15,10 @@ export async function filesFor({ path }, { map }) {
   if (path === 'sources/demo/connection') {
     files['lib/kit-attributes.ts'] = await kitAttributesFile(map);
   }
-  return Object.keys(files).length ? files : undefined;
+  const isEntity = map.entities.some(({ name }) => name === thing);
+  if (source === 'demo' && isEntity) Object.assign(files, demoEntityFiles(thing));
+  // The rest of the generator skips what nobody can write yet.
+  return files['index.ts'] ? files : undefined;
 }
 
 /** The code somebody wrote down for this library, if any. */
