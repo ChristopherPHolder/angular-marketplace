@@ -62,4 +62,24 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/showcases/widget-video-reel').then(
       (m) => m.VideoReelWidget,
     ),
+  'text/rich-text': () =>
+    import('@marketplace/blocks/text/widget-rich-text').then(
+      (m) => m.RichTextWidget,
+    ),
+  'text/quote': () =>
+    import('@marketplace/blocks/text/widget-quote').then((m) => m.QuoteWidget),
+  'text/questions-and-answers-block': () =>
+    import('@marketplace/blocks/text/widget-questions-and-answers-block').then(
+      (m) => m.QuestionsAndAnswersBlockWidget,
+    ),
+  'text/steps': () =>
+    import('@marketplace/blocks/text/widget-steps').then((m) => m.StepsWidget),
+  'text/text-table': () =>
+    import('@marketplace/blocks/text/widget-text-table').then(
+      (m) => m.TextTableWidget,
+    ),
+  'text/contents-list': () =>
+    import('@marketplace/blocks/text/widget-contents-list').then(
+      (m) => m.ContentsListWidget,
+    ),
 };

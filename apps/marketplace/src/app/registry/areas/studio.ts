@@ -3,6 +3,12 @@ import { Routes } from '@angular/router';
 
 export const domains: Routes = [
   {
+    path: 'markets',
+    data: { domainPermission: 'studio.markets.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/markets/feature-shell').then((m) => m.routes),
+  },
+  {
     path: 'themes',
     data: { domainPermission: 'studio.themes.view' },
     loadChildren: () =>
@@ -37,6 +43,14 @@ export const domains: Routes = [
       import('@marketplace/studio/texts/feature-shell').then((m) => m.routes),
   },
   {
+    path: 'notification-rules',
+    data: { domainPermission: 'studio.notification-rules.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/notification-rules/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
     path: 'publishing',
     data: { domainPermission: 'studio.publishing.view' },
     loadChildren: () =>
@@ -49,5 +63,19 @@ export const domains: Routes = [
     data: { domainPermission: 'studio.modules.view' },
     loadChildren: () =>
       import('@marketplace/studio/modules/feature-shell').then((m) => m.routes),
+  },
+  {
+    path: 'presets',
+    data: { domainPermission: 'studio.presets.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/presets/feature-shell').then((m) => m.routes),
+  },
+  {
+    path: 'interactions',
+    data: { domainPermission: 'studio.interactions.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/interactions/feature-shell').then(
+        (m) => m.routes,
+      ),
   },
 ];

@@ -16,6 +16,8 @@ const read = object<Promotion>(
     endsAt: moment,
   },
   {
+    sellerId: text,
+    sellerName: text,
     code: text,
     percentage: number,
     amount: money,

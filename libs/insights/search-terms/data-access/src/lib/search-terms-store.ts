@@ -108,4 +108,11 @@ export class SearchTermsStore {
   ): ResourceRef<readonly BreakdownPart[] | undefined> {
     return this.reports.breakdown('searches', 'term', range);
   }
+
+  /** What people searched for without finding anything. */
+  missed(
+    range: () => DateRange,
+  ): ResourceRef<readonly BreakdownPart[] | undefined> {
+    return this.reports.breakdown('missed-searches', 'term', range);
+  }
 }

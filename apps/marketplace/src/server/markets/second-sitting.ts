@@ -59,9 +59,6 @@ export const secondSitting: MarketDefinition = {
       'listing/location',
       'purchase/offers',
       'purchase/reservations',
-      'services/transport',
-      'community/stories',
-      'community/members',
     ],
     catalog: {
       furniture: {
@@ -182,13 +179,10 @@ export const secondSitting: MarketDefinition = {
       },
     ],
     pages: {
-      [LANDING]: greeting(
-        {
-          title: 'Furniture with a past',
-          text: 'Tables, lamps and armchairs from people nearby, ready to be picked up.',
-        },
-        'community/stories/story-strip',
-      ),
+      [LANDING]: greeting({
+        title: 'Furniture with a past',
+        text: 'Tables, lamps and armchairs from people nearby, ready to be picked up.',
+      }),
       [DETAILS]: {
         template: 'compact',
         slots: {

@@ -15,6 +15,16 @@ describe(BlockHeading, () => {
     expect(screen.queryByRole('heading')).toBeNull();
   });
 
+  it('can be found by a link to its heading', async () => {
+    TestBed.createComponent(BlockHeading, {
+      bindings: [inputBinding('heading', () => 'Größen & Maße')],
+    });
+
+    expect(
+      await screen.findByRole('heading', { name: 'Größen & Maße' }),
+    ).toHaveProperty('id', 'größen-maße');
+  });
+
   it.each([1, 2] as const)('can be a heading of level %i', async (level) => {
     TestBed.createComponent(BlockHeading, {
       bindings: [

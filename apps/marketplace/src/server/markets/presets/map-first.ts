@@ -1,9 +1,9 @@
 import { Preset } from '../market-definition';
 import { DETAILS, LANDING, RESULTS, section } from '../page-parts';
 
-/** Places before products. */
 export const mapFirst: Preset = {
   name: 'map first',
+  about: 'Places before products.',
   configuration: {
     frame: 'header-and-footer',
     pages: {

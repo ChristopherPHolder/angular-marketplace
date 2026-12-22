@@ -52,14 +52,11 @@ export const labelled = (
  * A start page that opens with a market's own words above the search, in the
  * market's language. The rest of the page stays as the preset has it.
  */
-export const greeting = (
-  words: { readonly title: string; readonly text: string },
-  ...before: readonly string[]
-) => ({
+export const greeting = (words: {
+  readonly title: string;
+  readonly text: string;
+}) => ({
   slots: {
-    hero: [
-      ...before.map((name) => section('stack', [name], { gap: 'small' })),
-      section('stack', [widget('blocks/heroes/search-hero', words)]),
-    ],
+    hero: [section('stack', [widget('blocks/heroes/search-hero', words)])],
   },
 });

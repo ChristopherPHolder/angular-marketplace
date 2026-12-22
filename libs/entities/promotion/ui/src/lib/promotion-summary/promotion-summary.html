@@ -7,6 +7,13 @@
     <dt>{{ 'Name' | text }}</dt>
     <dd>{{ promotion().name }}</dd>
   </div>
+  @let sellerNameValue = promotion().sellerName;
+  @if (sellerNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Seller' | text }}</dt>
+      <dd>{{ sellerNameValue }}</dd>
+    </div>
+  }
   @let codeValue = promotion().code;
   @if (codeValue !== undefined) {
     <div>

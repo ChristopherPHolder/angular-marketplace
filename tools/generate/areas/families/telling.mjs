@@ -62,7 +62,9 @@ export const action = family((at, say) => {
       about: about ? aboutId(about) : undefined,
       injects: [
         kind === 'action' && '  private readonly actions = inject(Actions);',
-        kind === 'run' && !say.withoutStore && injectStore(at),
+        (kind === 'run' || (isLink && say.when)) &&
+          !say.withoutStore &&
+          injectStore(at),
         say.injects,
       ]
         .filter(Boolean)
@@ -88,7 +90,8 @@ export const action = family((at, say) => {
 }`,
       members: isLink
         ? `  protected readonly params: Params = ${about ? `this.${about} ? ${params.replace(" ?? ''", '')} : {}` : '{}'};
-  protected readonly label = signal(this.options.title);`
+  protected readonly label = signal(this.options.title);
+${say.when ? `  protected readonly isAvailable = computed(() => ${say.when});` : ''}`
         : `  protected readonly working = new Attempt();
   private readonly isDone = signal(false);
   protected readonly label = computed(() => (this.isDone() ? ${quote(done ?? say.label)} : this.options.title));

@@ -11,7 +11,7 @@ export const sharedBlockParts = () => [
   @if (level() === 1) {
     <h1>{{ heading() | text }}</h1>
   } @else {
-    <h2>{{ heading() | text }}</h2>
+    <h2 [id]="anchorOf(heading())">{{ heading() | text }}</h2>
   }
 }
 @if (text()) {
@@ -19,15 +19,27 @@ export const sharedBlockParts = () => [
 }`,
     styles: `:host { display: grid; gap: calc(var(--space) * 2); }
 :host(.centred) { text-align: center; justify-items: center; }
-h1, h2 { margin: 0; font-family: var(--font-heading); font-size: var(--heading-size, clamp(1.25rem, 1rem + 1.5cqi, 2rem)); line-height: 1.15; text-wrap: balance; }
+h1, h2 { margin: 0; scroll-margin-block-start: calc(var(--space) * 24); font-family: var(--font-heading); font-size: var(--heading-size, clamp(1.25rem, 1rem + 1.5cqi, 2rem)); line-height: 1.15; text-wrap: balance; }
 p { max-inline-size: 60ch; margin: 0; color: color-mix(in srgb, currentcolor 78%, transparent); }`,
     host: `{ '[class.centred]': 'centred()' }`,
     members: `  readonly heading = input('');
   readonly text = input('');
   /** What a page opens with is its title, so there it is 1. */
   readonly level = input<1 | 2>(2);
-  readonly centred = input(false, { transform: booleanAttribute });`,
+  readonly centred = input(false, { transform: booleanAttribute });
+
+  protected readonly anchorOf = anchorOf;`,
   }),
+  plain(
+    'anchor-of',
+    `/** The \`id\` of the block with this heading, for a link to it: "Sizes & fit" is at \`#sizes-fit\`. */
+export const anchorOf = (heading: string) =>
+  heading
+    .toLowerCase()
+    .split(/[^\\p{L}\\p{N}]+/u)
+    .filter(Boolean)
+    .join('-');`,
+  ),
   spec(
     `BlockHeading`,
     `describe(BlockHeading, () => {
@@ -36,6 +48,12 @@ p { max-inline-size: 60ch; margin: 0; color: color-mix(in srgb, currentcolor 78%
 
     expect(await screen.findByText('Only a sentence')).toBeInstanceOf(HTMLElement);
     expect(screen.queryByRole('heading')).toBeNull();
+  });
+
+  it('can be found by a link to its heading', async () => {
+    TestBed.createComponent(BlockHeading, { bindings: [inputBinding('heading', () => 'Größen & Maße')] });
+
+    expect(await screen.findByRole('heading', { name: 'Größen & Maße' })).toHaveProperty('id', 'größen-maße');
   });
 
   it.each([1, 2] as const)('can be a heading of level %i', async (level) => {

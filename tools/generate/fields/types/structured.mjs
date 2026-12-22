@@ -546,272 +546,331 @@ function readRows(rows: readonly Row[]): readonly Share[] | undefined {
   tests: [],
 };
 
-const nutritionTable = {
-  type: 'NutritionTable',
+const COLUMNS = {
+  settings: {
+    columns: [
+      { label: 'Day', type: 'date' },
+      { label: 'Work', type: 'text' },
+      { label: 'Read off', type: 'number', unit: 'km' },
+      { label: 'Invoice', type: 'yes-no' },
+    ],
+  },
+};
+const tableColumns = `
+  protected readonly columns = computed(() => columnsOf(this.attribute()));`;
+
+const table = {
+  type: 'readonly string[]',
+  attribute: COLUMNS,
   model: `
-/** What has to be on food, in the order in which it has to be there. */
-export interface NutritionTable {
-  /** What the numbers are for, such as "100 g" or "100 ml". */
-  readonly per: string;
-  /** In kilocalories. */
-  readonly energy: number;
-  /** In grams, as all others. */
-  readonly fat?: number;
-  readonly saturates?: number;
-  readonly carbohydrates?: number;
-  readonly sugars?: number;
-  readonly fibre?: number;
-  readonly protein?: number;
-  readonly salt?: number;
+/** One text per line: \`2024-03-01 | New brakes | 84000\`. */
+export function readTable(value: unknown): readonly string[] | undefined {
+  const rows = rowsIn(value).map(rowOf).filter(Boolean);
+  return Array.isArray(value) && rows.length ? rows : undefined;
 }
 
-export type Nutrient = Exclude<keyof NutritionTable, 'per' | 'energy'>;
-
-/** \`within\` is part of the one before it. */
-export const NUTRIENTS: readonly {
-  readonly name: Nutrient;
-  readonly label: string;
-  readonly within?: boolean;
-}[] = [
-  { name: 'fat', label: 'Fat' },
-  { name: 'saturates', label: 'of which saturates', within: true },
-  { name: 'carbohydrates', label: 'Carbohydrates' },
-  { name: 'sugars', label: 'of which sugars', within: true },
-  { name: 'fibre', label: 'Fibre' },
-  { name: 'protein', label: 'Protein' },
-  { name: 'salt', label: 'Salt' },
-];
-
-/** What an adult needs in a day, by EU regulation 1169/2011. */
-export const DAILY_NEED: Readonly<
-  Partial<Record<Nutrient | 'energy', number>>
-> = {
-  energy: 2000,
-  fat: 70,
-  saturates: 20,
-  carbohydrates: 260,
-  sugars: 90,
-  protein: 50,
-  salt: 6,
-};
-
-export function readNutritionTable(value: unknown): NutritionTable | undefined {
-  const parts = partsOf(value);
-  const energy = readAmount(parts['energy']);
-  if (energy === undefined) return undefined;
-  const amounts = NUTRIENTS.flatMap(({ name }) => {
-    const amount = readAmount(parts[name]);
-    return amount === undefined ? [] : [[name, amount]];
-  });
+/** What the lines say, without the columns in which none of them says anything. */
+export function tableIn(
+  rows: readonly string[],
+  columns: readonly RowColumn[],
+): { columns: readonly RowColumn[]; lines: readonly (readonly string[])[] } {
+  const lines = rowsIn(rows);
+  const filled = columns.filter((_, index) => lines.some((line) => line[index]));
   return {
-    per: textIn(parts['per']) ?? '100 g',
-    energy,
-    ...Object.fromEntries(amounts),
+    columns: filled,
+    lines: lines.map((line) =>
+      filled.map((column) => line[columns.indexOf(column)] ?? ''),
+    ),
   };
 }
 
-function readAmount(value: unknown): number | undefined {
-  const amount = finite(value);
-  return amount !== undefined && amount >= 0 ? amount : undefined;
+/** The way the market writes it, by what the column is for. */
+export function writeCell(
+  value: string,
+  { type, unit, options }: RowColumn,
+  texts: Texts,
+): string {
+    if (options) {
+      const known = options.find((option) => option.value === value);
+      return texts.text(known?.label ?? value);
+    }
+    if (type === 'number' && value && Number.isFinite(Number(value))) {
+    if (unit === '%') {
+      return texts.number(Number(value) / 100, {
+        style: 'percent',
+        maximumFractionDigits: 1,
+      });
+    }
+      const number = texts.number(Number(value), {
+        maximumFractionDigits: 2,
+      });
+      return unit ? \`\${number}\\u00a0\${texts.text(unit)}\` : number;
+    }
+    if (type === 'date' && /^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {
+      return texts.date(value);
+    }
+    if (type === 'yes-no' && value) {
+      return texts.text(value === 'yes' ? 'Yes' : 'No');
+    }
+  return value;
 }`,
   pipes: {
-    energy: {
-      doc: 'In both units that have to be there: "1,046 kJ / 250 kcal".',
-      from: 'number | undefined',
-      takes: "length?: 'short'",
+    cell: {
+      doc: '"Mar 1, 2024", "84,000 km" or "Yes", by what the column is for.',
+      from: 'string | undefined',
+      takes: 'column: RowColumn',
       code: `
-    const calories = \`\${this.texts.number(value, { maximumFractionDigits: 0 })}\\u00a0kcal\`;
-    if (length) return calories;
-    const joules = this.texts.number(value * 4.184, {
-      maximumFractionDigits: 0,
-    });
-    return \`\${joules}\\u00a0kJ / \${calories}\`;`,
+    return writeCell(value, column, this.texts);`,
     },
-    grams: {
-      from: 'number | undefined',
+    line: {
+      doc: 'A whole line, for places that are too small for a table: "Mar 1, 2024, New brakes, 84,000 km".',
+      from: 'string | undefined',
+      takes: 'columns: readonly RowColumn[]',
       code: `
-    const grams = this.texts.number(value, { maximumFractionDigits: 2 });
-    return \`\${grams}\\u00a0g\`;`,
-    },
-    dailyShare: {
-      doc: 'How much of what an adult needs in a day it is: "13%".',
-      from: 'number | undefined',
-      takes: "of: Nutrient | 'energy'",
-      code: `
-    const need = DAILY_NEED[of];
-    return need
-      ? this.texts.number(value / need, {
-          style: 'percent',
-          maximumFractionDigits: 0,
-        })
-      : '';`,
+    const cells = rowsIn(value)[0] ?? [];
+    return columns
+      .map((column, index) => writeCell(cells[index] ?? '', column, this.texts))
+      .filter(Boolean)
+      .join(', ');`,
     },
   },
   display: {
     template: `
-@if (value(); as table) {
-  <table dsTable compact>
-    <caption>{{ 'Nutrition per {amount}' | text: { amount: table.per } }}</caption>
-    <thead>
-      <tr>
-        <th scope="col">{{ 'Nutrient' | text }}</th>
-        <th scope="col" data-numeric>{{ 'Amount' | text }}</th>
-        <th scope="col" data-numeric><abbr [title]="'Of what an adult needs in a day' | text">{{ 'Daily' | text }}</abbr></th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row">{{ 'Energy' | text }}</th>
-        <td data-numeric>{{ table.energy | energy }}</td>
-        <td data-numeric>{{ table.energy | dailyShare: 'energy' }}</td>
-      </tr>
-      @for (nutrient of nutrients; track nutrient.name) {
-        @if (table[nutrient.name] !== undefined) {
+@if (value()) {
+  <ds-table-container [label]="attribute().label | text">
+    <table dsTable compact>
+      <caption class="visually-hidden">{{ attribute().label | text }}</caption>
+      <thead>
+        <tr>
+          @for (column of table().columns; track column.name) {
+            <th scope="col" [attr.data-numeric]="column.type === 'number' ? '' : null">{{ column.label | text }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (line of table().lines; track $index) {
           <tr>
-            <th scope="row" [class.within]="nutrient.within">{{ nutrient.label | text }}</th>
-            <td data-numeric>{{ table[nutrient.name] | grams }}</td>
-            <td data-numeric>{{ table[nutrient.name] | dailyShare: nutrient.name }}</td>
+            @for (column of table().columns; track column.name) {
+              @let text = line[$index] | cell: column;
+              @if ($first) {
+                <th scope="row">{{ text }}</th>
+              } @else {
+                <td [attr.data-numeric]="column.type === 'number' ? '' : null">{{ text }}</td>
+              }
+            }
           </tr>
         }
-      }
-    </tbody>
-  </table>
+      </tbody>
+    </table>
+  </ds-table-container>
 }`,
     styles: `
-:host { display: block; max-inline-size: 28em; }
-caption { padding-block-end: var(--space); font-weight: 600; text-align: start; }
+:host { display: block; min-inline-size: 0; }
+table { inline-size: auto; max-inline-size: none; font-variant-numeric: tabular-nums; }
 th[scope='row'] { font-weight: inherit; text-align: start; }
-th.within { padding-inline-start: calc(var(--space) * 6); color: var(--color-text-muted); }
-abbr { text-decoration: none; }`,
+.visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }`,
     members: `
-  protected readonly nutrients = NUTRIENTS;`,
+  protected readonly table = computed(() =>
+    tableIn(this.value() ?? [], columnsOf(this.attribute())),
+  );`,
   },
-  cardLabel: "value()?.energy | energy: 'short'",
-  filter: presenceFilter('Only with nutrition facts'),
-  formInput: {
-    doc: 'In the sell form, in the order of the label it is copied from.',
+  cardLabel: {
+    doc: 'On a card, which only has room for how many lines there are: "Service book (3)".',
     template: `
-<ds-form-field [label]="'Values are for' | text">
-  <select dsSelect [options]="amounts()" [value]="draft().per ?? ''" (valueChange)="change('per', $event)"></select>
-</ds-form-field>
-<ds-form-field [label]="'Energy in kcal' | text">
-  <input dsInput type="text" inputmode="decimal" autocomplete="off" [required]="attribute().required ?? false" [value]="draft().energy ?? ''" (valueChange)="change('energy', $event)" />
-</ds-form-field>
-@for (nutrient of nutrients; track nutrient.name) {
-  <ds-form-field [label]="'{nutrient} in g' | text: { nutrient: (nutrient.label | text) }">
-    <input dsInput type="text" inputmode="decimal" autocomplete="off" [value]="draft()[nutrient.name] ?? ''" (valueChange)="change(nutrient.name, $event)" />
-  </ds-form-field>
+@if (value(); as rows) {
+  <!-- The card reads the name out already. -->
+  <span aria-hidden="true">{{ attribute().label | text }}</span> ({{ rows.length | number }})
 }`,
-    styles: `
-:host { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); gap: calc(var(--space) * 3); }`,
-    members: `
-  protected readonly nutrients = NUTRIENTS;
-  protected readonly amounts = computed<SelectOption[]>(() =>
-    uniqueBy(
-      ['100 g', '100 ml', this.draft().per ?? '100 g'].map((amount) => ({
-        value: amount,
-        label: amount,
-      })),
-      ({ value }) => value,
-    ),
-  );
-  /** As it was typed, so that "0," can become "0,5". */
-  protected readonly draft = linkedSignal<NutritionTable | undefined, Draft>({
-    source: this.value,
-    computation: (value, previous) =>
-      previous &&
-      JSON.stringify(readDraftOf(previous.value)) === JSON.stringify(value)
-        ? previous.value
-        : draftOf(value),
-  });
-
-  protected change(part: keyof NutritionTable, text: string): void {
-    this.draft.update((draft) => ({ ...draft, [part]: text }));
-    this.valueChange.emit(readDraftOf(this.draft()));
-  }`,
-    helpers: `
-type Draft = Partial<Record<keyof NutritionTable, string>>;
-
-function draftOf(value: NutritionTable | undefined): Draft {
-  const texts = Object.entries(value ?? {}).map(([name, amount]) => [
-    name,
-    String(amount),
-  ]);
-  return { per: '100 g', ...Object.fromEntries(texts) };
-}
-
-function readDraftOf({ per, ...amounts }: Draft): NutritionTable | undefined {
-  const numbers = Object.entries(amounts)
-    .filter(([, text]) => text.trim())
-    .map(([name, text]) => [name, Number(text.replace(',', '.'))]);
-  return readNutritionTable({ per, ...Object.fromEntries(numbers) });
-}`,
+  },
+  filter: {
+    ...presenceFilter('Only with Table'),
+    template: `
+<ds-switch [checked]="value()" (checkedChange)="valueChange.emit($event || undefined)">
+  {{ 'Only with {name}' | text: { name: (attribute().label | text) } }}
+</ds-switch>`,
+  },
+  formInput: {
+    doc: 'In the sell form: one line after the other, with a question for every column.',
+    template: `
+<core-rows-control [columns]="columns()" [most]="most()" [value]="value() ?? []" (valueChange)="valueChange.emit(read($event))" />`,
+    members: `${tableColumns}
+  protected readonly most = computed(() => mostLinesOf(this.attribute()));
+  protected readonly read = readTable;`,
     tests: [
       [
-        'copies a label, with the decimals people type',
+        'takes one line after the other',
         `
-  const changed = edit($FormInput);
-  const fat = await screen.findByLabelText<HTMLInputElement>('Fat in g');
+  const changed = edit($FormInput, ['2024-03-01 | New brakes | 84000 | yes']);
 
-  await userEvent.type(fat, '3,5');
-  expect(changed).toHaveBeenLastCalledWith(undefined);
-  await userEvent.type(screen.getByLabelText('Energy in kcal'), '250');
-  await userEvent.selectOptions(screen.getByLabelText('Values are for'), '100 ml');
+  await userEvent.click(await screen.findByRole('button', { name: 'Add a line' }));
+  const line = within(await screen.findByRole('group', { name: 'New line' }));
+  await userEvent.type(line.getByLabelText('Work'), 'Oil');
 
-  expect(changed).toHaveBeenLastCalledWith({
-    per: '100 ml',
-    energy: 250,
-    fat: 3.5,
-  });
-  expect(fat.value).toBe('3,5');`,
+  expect(changed).toHaveBeenLastCalledWith([
+    '2024-03-01 | New brakes | 84000 | yes',
+    '| Oil |  |',
+  ]);`,
       ],
     ],
   },
   comparisonCell: {
-    doc: 'Next to other listings: what most people compare.',
     template: `
-@if (value(); as table) {
-  <div>{{ table.energy | energy: 'short' }}</div>
-  @if (table.sugars !== undefined) {
-    <div>{{ 'Sugars' | text }} {{ table.sugars | grams }}</div>
+<ul>
+  @for (row of value(); track $index) {
+    <li>{{ row | line: columns() }}</li>
   }
-  @if (table.protein !== undefined) {
-    <div>{{ 'Protein' | text }} {{ table.protein | grams }}</div>
+</ul>`,
+    styles: `
+ul { display: grid; gap: var(--space); margin: 0; padding: 0; list-style: none; }`,
+    members: tableColumns,
+  },
+  tableCell: {
+    doc: 'In a table, one line high: the first line, and how many more there are.',
+    template: `
+@if (value(); as rows) {
+  {{ rows[0] | line: columns() }}
+  @if (rows.length > 1) {
+    +{{ rows.length - 1 | number }}
   }
-  <div class="per">{{ 'per {amount}' | text: { amount: table.per } }}</div>
 }`,
     styles: `
-.per { color: var(--color-text-muted); font-size: 0.875em; }`,
+:host { white-space: nowrap; }`,
+    members: tableColumns,
   },
-  tableCell: "value()?.energy | energy: 'short'",
-  settings: settings({ filter: 'yes-no' }),
+  settings: settings({
+    filter: 'yes-no',
+    template: `
+<div role="group" [attr.aria-label]="'Columns' | text">
+  <core-rows-control [columns]="asked()" [value]="written()" (valueChange)="write($event)" />
+</div>`,
+    members: `
+  /** What there is to say about a column, which makes a small table itself. */
+  protected readonly asked = computed<readonly RowColumn[]>(() => [
+    { name: 'label', label: 'Name', type: 'text', required: true },
+    {
+      name: 'type',
+      label: 'What goes in it',
+      type: 'text',
+      options: [
+        { value: 'text', label: 'A few words' },
+        { value: 'number', label: 'Any number' },
+        { value: 'date', label: 'A day' },
+        { value: 'yes-no', label: 'Yes or no' },
+      ],
+    },
+    { name: 'unit', label: 'Unit', type: 'text' },
+    { name: 'options', label: 'Choices, with commas between', type: 'text' },
+    { name: 'required', label: 'Required', type: 'yes-no' },
+  ]);
+  /** Stays as it was typed for as long as it means the same. */
+  protected readonly written = linkedSignal<
+    readonly RowColumn[],
+    readonly string[]
+  >({
+    source: () => columnsOf(this.settings()),
+    computation: (columns, previous) =>
+      previous && isSame(columnsIn(previous.value), columns)
+        ? previous.value
+        : columns.map(rowOfColumn),
+  });
+
+  protected write(rows: readonly string[]): void {
+    this.written.set(rows);
+    this.setOwn({ columns: columnsIn(rows) });
+  }
+`,
+    helpers: `
+function rowOfColumn({ label, type, unit, options, required }: RowColumn) {
+  const choices = options?.map(({ value }) => value).join(', ');
+  return rowOf([label, type, unit ?? '', choices ?? '', required ? 'yes' : '']);
+}
+
+function columnsIn(rows: readonly string[]): readonly RowColumn[] {
+  const columns = rowsIn(rows).map(([label, type, unit, options, required]) => ({
+    label,
+    type,
+    unit,
+    options: (options ?? '').split(',').filter((option) => option.trim()),
+    required: required === 'yes',
+  }));
+  return columnsOf({ label: '', settings: { columns } });
+}
+
+const isSame = (one: unknown, other: unknown) =>
+  JSON.stringify(one) === JSON.stringify(other);`,
+    tests: [
+      [
+        'lets the market write the columns',
+        `
+  const changed = edit($Settings, undefined, {
+    settings: { columns: [{ label: 'Day', type: 'date' }] },
+  });
+
+  await userEvent.click(await screen.findByRole('button', { name: 'Add a line' }));
+  const line = within(await screen.findByRole('group', { name: 'New line' }));
+  await userEvent.type(line.getByLabelText('Name'), 'Read off');
+  const second = within(await screen.findByRole('group', { name: 'Line 2' }));
+  await userEvent.selectOptions(second.getByLabelText('What goes in it'), 'number');
+  await userEvent.type(second.getByLabelText('Unit'), 'km');
+
+  expect(changed).toHaveBeenLastCalledWith({
+    ...attribute,
+    settings: {
+      columns: [
+        { name: 'day', label: 'Day', type: 'date' },
+        { name: 'read-off', label: 'Read off', type: 'number', unit: 'km' },
+      ],
+    },
+  });`,
+      ],
+    ],
+  }),
   shows: [
     [
-      { per: '100 g', energy: 250, fat: 3.5, saturates: 1, salt: 0 },
-      'Nutrition per 100 g NutrientAmountDailyEnergy1,046 kJ / 250 kcal13% Fat 3.5 g 5% of which saturates 1 g 5% Salt 0 g 0%',
+      [
+        '2024-03-01 | New brakes | 84000 | yes',
+        '2023-02-11 | Oil | 71000 | no',
+      ],
+      'Table Day Work Read off Invoice Mar 1, 2024 New brakes 84,000 km Yes Feb 11, 2023 Oil 71,000 km No',
     ],
+    [['2024-03-01 | New brakes'], 'Table Day Work Mar 1, 2024 New brakes'],
+    [
+      ['fat | 3.5 | 5'],
+      'Table Fact Per 100 g Of a day Fat 3.5 g 5%',
+      {
+        settings: {
+          columns: [
+            { label: 'Fact', options: [{ value: 'fat', label: 'Fat' }] },
+            { label: 'Per 100 g', type: 'number', unit: 'g' },
+            { label: 'Of a day', type: 'number', unit: '%' },
+          ],
+        },
+      },
+    ],
+    [['Oak'], 'Table Table Oak', { settings: {} }],
   ],
-  hides: [{ per: '100 g' }, { energy: '250' }, { energy: -1 }, 250, null, []],
+  hides: ['New brakes', [], [' | | '], [{ work: 'Oil' }], 12, null],
   short: [
-    ['CardLabel', { energy: 250 }, '250 kcal'],
-    ['TableCell', { energy: 1250 }, '1,250 kcal'],
+    ['CardLabel', ['2024-03-01 | Oil', '2023-02-11 | Oil'], 'Table (2)'],
+    ['TableCell', ['2024-03-01 | Oil'], 'Mar 1, 2024, Oil'],
+    ['TableCell', ['2024-03-01 | Oil', '| Brakes'], 'Mar 1, 2024, Oil +1'],
     [
       'ComparisonCell',
-      { energy: 250, protein: 8 },
-      '250 kcalProtein 8 gper 100 g',
+      ['2024-03-01 | Oil | 84000'],
+      'Mar 1, 2024, Oil, 84,000 km',
     ],
   ],
   tests: [
     [
       'is a table people can go through row by row',
       `
-  show($Display, { energy: 250, sugars: 30 });
+  show($Display, ['2024-03-01 | New brakes | 84000']);
 
-  const row = await screen.findByRole('row', { name: /sugars/ });
-  expect(within(row).getByRole('rowheader').textContent.trim()).toBe('of which sugars');
+  const row = await screen.findByRole('row', { name: /brakes/ });
+  expect(within(row).getByRole('rowheader').textContent.trim()).toBe('Mar 1, 2024');
   expect(within(row).getAllByRole('cell').map((cell) => cell.textContent.trim())).toEqual([
-    '30\\u00a0g',
-    '33%',
+    'New brakes',
+    '84,000\\u00a0km',
   ]);`,
     ],
   ],
@@ -820,5 +879,5 @@ function readDraftOf({ per, ...amounts }: Draft): NutritionTable | undefined {
 export const structured = {
   dimensions,
   composition,
-  'nutrition table': nutritionTable,
+  table,
 };

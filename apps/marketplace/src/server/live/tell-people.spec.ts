@@ -66,6 +66,29 @@ describe(tellPeople, () => {
     },
   );
 
+  it('tells the seller behind an order what comes back', async () => {
+    const told = await tellAbout({
+      kind: 'claim',
+      item: { id: 'demo:1', orderId: 'demo:7', reason: 'damaged' },
+      by: ADA,
+    });
+
+    expect(told).toEqual([[BEN, 'return.requested']]);
+  });
+
+  it('tells the buyer once their money is on its way back', async () => {
+    const payment = { id: 'demo:1', orderId: 'demo:7', payerId: ADA };
+
+    const told = await tellAbout({
+      kind: 'payment',
+      before: { ...payment, status: 'paid' },
+      item: { ...payment, status: 'refunded' },
+      by: BEN,
+    });
+
+    expect(told).toEqual([[ADA, 'refund.sent']]);
+  });
+
   it('tells whoever had the highest bid until now', async () => {
     const told = await tellAbout({
       kind: 'bid',
@@ -102,6 +125,7 @@ describe(tellPeople, () => {
     };
     const data = {
       find: async (kind: string) => kinds[kind],
+      findOne: async () => ({ id: 'demo:7', sellerId: 'demo:kicks' }),
       all: async (kind: string) => kinds[kind],
     } as unknown as MarketData;
 

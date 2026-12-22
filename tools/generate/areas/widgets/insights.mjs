@@ -32,7 +32,6 @@ const reached = ({ value, target = 0, goodWhen }: Metric) =>
         base: {
           ...base,
           inputs: [],
-          mount: { ...base.mount, providers: ['provideApiClientFake()'] },
         },
         rowDoc: 'One of the numbers a seller has a goal for.',
         members: `  protected readonly parts = computed((): readonly ${at.name}Part[] => {

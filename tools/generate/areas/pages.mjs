@@ -79,7 +79,7 @@ export const isPrivate = ({ access }) => access !== 'anyone';
 
 export const describePage = (domain, page) => `describePage(() => ({
       title: ${page.configName === LANDING ? 'this.market().name' : JSON.stringify(titleOf(page))},
-      description: ${JSON.stringify(page.intro)},${isPrivate(domain) ? '\n      isPrivate: true,' : ''}
+      description: ${JSON.stringify(page.intro.replaceAll("'", '’'))},${isPrivate(domain) ? '\n      isPrivate: true,' : ''}
     }));`;
 
 /** People who may look, but not touch, see no buttons. */

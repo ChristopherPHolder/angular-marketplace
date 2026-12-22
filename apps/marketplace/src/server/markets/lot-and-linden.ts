@@ -50,11 +50,6 @@ export const lotAndLinden: MarketDefinition = {
       'listing/history',
       'purchase/auctions',
       'purchase/escrow',
-      'services/valuation',
-      'services/transport',
-      'services/insurance',
-      'community/stories',
-      'community/members',
     ],
     catalog: {
       art: {
@@ -129,12 +124,6 @@ export const lotAndLinden: MarketDefinition = {
         path: 'purchase/auctions/my-bids',
         icon: 'list',
         module: 'purchase/auctions',
-      },
-      {
-        label: 'Have something valued',
-        path: 'services/valuation',
-        icon: 'chart',
-        module: 'services/valuation',
       },
     ],
     pages: {

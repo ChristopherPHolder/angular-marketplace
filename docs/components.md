@@ -4,18 +4,18 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 <!-- map -->
 
-| Where                              | Components | How it is counted                                                                        |
-| ---------------------------------- | ---------: | ---------------------------------------------------------------------------------------- |
-| Pages                              |      1,566 | 394 pages, 7 or 8 parts each, depending on whether it is a list, a form or a detail page |
-| Widget designs                     |        505 | 97 of the 393 widgets have several designs to choose from, the others have one           |
-| Widget loading states and settings |        786 | One of each per widget                                                                   |
-| Shared parts of domains            |        639 | 3 per domain                                                                             |
-| Fields                             |        245 | 35 types, shown in 7 places                                                              |
-| Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                    |
-| Entities                           |        110 | 3 views each, and more where a page shows them                                           |
-| Design system                      |        246 | 82 components with 2 inner parts each                                                    |
-| Core                               |        107 | 32 chart parts, 16 printed documents and others                                          |
-| **Total**                          |  **4,342** |                                                                                          |
+| Where                              | Components | How it is counted                                                                                |
+| ---------------------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
+| Pages                              |      4,929 | 650 pages, 7.6 parts each on average, depending on whether it is a list, a form or a detail page |
+| Widget designs                     |        601 | 97 of the 489 widgets have several designs to choose from, the others have one                   |
+| Widget loading states and settings |        978 | One of each per widget                                                                           |
+| Shared parts of domains            |        996 | 3 per domain                                                                                     |
+| Fields                             |        238 | 34 types, shown in 7 places                                                                      |
+| Layouts                            |        120 | 60 frames, page templates and arrangements, each with a loading state                            |
+| Entities                           |        236 | 3 views each, and more where a page shows them                                                   |
+| Design system                      |        246 | 82 components with 2 inner parts each                                                            |
+| Core                               |        107 | 32 chart parts, 16 printed documents and others                                                  |
+| **Total**                          |  **8,469** |                                                                                                  |
 
 <!-- /map -->
 
@@ -114,7 +114,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | ---------- | --------------------------------------------- | ---------------------- | ------: |
 | collection | several things of one kind                    | rows, carousel         |      28 |
 | spotlight  | one thing worth a closer look                 | one                    |      11 |
-| progress   | something of your own, and how far it is      | one                    |      19 |
+| progress   | something of your own, and how far it is      | one                    |      18 |
 | stat       | a number, and how it moves                    | one                    |      12 |
 | chart      | numbers over time                             | one                    |      16 |
 | ranking    | who or what comes first                       | one                    |      13 |
@@ -143,7 +143,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | pictures   | pictures on a subject                         | strip, mosaic          |       4 |
 | turn       | something seen from all sides                 | one                    |       3 |
 | player     | something to hear or to watch                 | one                    |       2 |
-| map        | places, and what is there                     | one                    |      10 |
+| map        | places, and what is there                     | one                    |       9 |
 | picker     | one of several to choose                      | list, tiles            |      11 |
 | action     | one thing to do                               | one                    |      11 |
 | notice     | something to know right now                   | one                    |       9 |
@@ -177,8 +177,8 @@ Sections that fit on any page: 15 groups, 57 blocks and 42 designs.
 
 ## Fields
 
-The catalog describes a product with fields. Each of the 35 types has a component for each of 7 places: display, card label, filter, form input, comparison cell, table cell, settings.
+The catalog describes a product with fields. Each of the 34 types has a component for each of 7 places: display, card label, filter, form input, comparison cell, table cell, settings.
 
-text, number, measurement, dimensions, price, yes or no, single choice, multiple choice, colour, size, date, date range, time, duration, schedule, number range, rating, grade, country, language, place, address, phone number, email address, link, file, image, video, audio, certificate, person or company, barcode, composition, table, nutrition table.
+text, number, measurement, dimensions, price, yes or no, single choice, multiple choice, colour, size, date, date range, time, duration, schedule, number range, rating, grade, country, language, place, address, phone number, email address, link, file, image, video, audio, certificate, person or company, barcode, composition, table.
 
 <!-- /lists -->

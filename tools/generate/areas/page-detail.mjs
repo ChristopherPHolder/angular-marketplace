@@ -281,7 +281,7 @@ ${
       const ${variable} = this.${variable}.hasValue() ? this.${variable}.value() : undefined;
       return {
         title: ${variable} ? ${propertyName}Title(${variable}) : ${JSON.stringify(titleOf(page))},
-        description: ${field ? `${variable}?.${field.name}` : JSON.stringify(page.intro)},${picture && isPublic ? `\n        image: ${variable}?.${picture.name}${picture.kind === 'pictures' ? '[0]' : ''}?.src,` : ''}${isPublic ? '' : '\n        isPrivate: true,'}
+        description: ${field ? `${variable}?.${field.name}` : JSON.stringify(page.intro.replaceAll("'", '’'))},${picture && isPublic ? `\n        image: ${variable}?.${picture.name}${picture.kind === 'pictures' ? '[0]' : ''}?.src,` : ''}${isPublic ? '' : '\n        isPrivate: true,'}
       };
     });
   }
@@ -492,7 +492,7 @@ const INSIDES = {
       <li [class.own]="message.authorId === conversation().startedById">
         <strong>{{ message.authorName }}</strong>
         <p>{{ message.text }}</p>
-        <time [attr.datetime]="message.at">{{ message.at | date }}</time>
+        <time [attr.datetime]="message.sentAt">{{ message.sentAt | date }}</time>
       </li>
     }
   </ol>

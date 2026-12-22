@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { listingMother } from '@marketplace/entities/listing/testing';
 import { createTestServer } from '../testing/create-test-server';
 
 const WEEK = 'from=2026-03-02&to=2026-03-08';
@@ -39,6 +40,48 @@ describe('reportRoutes', () => {
       'Tablet',
     ]);
     expect(parts[0].value).toBeGreaterThan(parts[2].value);
+  });
+
+  it('names what this market sells, and what people type to find it', async () => {
+    const server = await createTestServer({
+      items: {
+        listing: [
+          listingMother.build({
+            id: '1',
+            title: 'Runner One, blue',
+            status: 'live',
+            views: 90,
+          }),
+          listingMother.build({
+            id: '2',
+            title: 'Court Classic low',
+            status: 'live',
+            views: 40,
+          }),
+          listingMother.build({
+            id: '3',
+            title: 'Trail Pro',
+            status: 'sold',
+            views: 70,
+          }),
+        ],
+      },
+    });
+    const ben = await server.signedIn('ben');
+    const labels = async (path: string) => {
+      const parts = await ben.get(`/api/reports/${path}?${WEEK}`);
+      return parts.json().map(({ label }: { label: string }) => label);
+    };
+
+    expect(await labels('revenue/by/listing')).toEqual([
+      'Runner One, blue',
+      'Court Classic low',
+    ]);
+    expect(await labels('searches/by/term')).toEqual([
+      'runner one',
+      'court classic',
+    ]);
+    expect(await labels('missed-searches/by/term')).toEqual(['trail pro']);
   });
 
   it.each([

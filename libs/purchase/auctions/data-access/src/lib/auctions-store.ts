@@ -69,12 +69,14 @@ export class AuctionsStore {
 
   async bid(draft: BidDraft): Promise<Bid> {
     const created = await this.repository.create(draft);
-    this.notifications.push({
-      topic: 'auction.outbid',
-      text: 'Somebody bid more than you for {what}',
-      values: { what: created.listingName },
-      tone: 'warning',
-    });
+    if (created.status === 'outbid') {
+      this.notifications.push({
+        topic: 'auction.outbid',
+        text: 'Somebody bid more than you for {what}',
+        values: { what: created.listingName },
+        tone: 'warning',
+      });
+    }
     this.refresh();
     return created;
   }

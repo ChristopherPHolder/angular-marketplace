@@ -1,3 +1,4 @@
+import { ListRequest, Side } from '@marketplace/core/api/util';
 import { HttpError } from '../http/http-error';
 import { Body } from '../http/schemas';
 import { Visitor, can, requireSignedIn } from '../session/visitor';
@@ -38,10 +39,13 @@ export class EntityAccess {
   }
 
   checkCreate(): void {
-    const { create } = this.rules;
+    const { create, seller } = this.rules;
     if (create === 'anyone') return;
     requireSignedIn(this.visitor);
-    if (create !== 'signed-in' && !this.hasOneOf(create)) refuse();
+    if (create === 'signed-in') return;
+    if (!this.hasOneOf(create)) refuse();
+    // Without a seller it would look as if the market itself had made it.
+    if (seller && !this.visitor.sellerId && !this.isStaff) refuse();
   }
 
   async canSee(item: Item): Promise<boolean> {
@@ -63,10 +67,21 @@ export class EntityAccess {
   }
 
   /** Whether it belongs in a list that somebody only looks through. */
-  async canFind(item: Item): Promise<boolean> {
+  async canFind(item: Item, request: ListRequest = {}): Promise<boolean> {
+    if (this.isStaff) return true;
     const { unlistedStatuses = [] } = this.rules;
-    const isUnlisted = unlistedStatuses.includes(String(item['status']));
-    return (!isUnlisted || this.isStaff) && this.canSee(item);
+    if (unlistedStatuses.includes(String(item['status']))) return false;
+    // Whoever may filter by a budget finds it out by guessing.
+    if (this.asksForPrivate(request) && !(await this.isOwner(item))) {
+      return false;
+    }
+    return this.canSee(item);
+  }
+
+  /** Whether they bought this, or sell it. Staff only see their own this way. */
+  async isOn(side: Side, item: Item): Promise<boolean> {
+    const { isMaker, isSeller, canRead } = await this.sidesOf(item);
+    return side === 'selling' ? isSeller : isMaker || (canRead && !isSeller);
   }
 
   async checkChange(item: Item, changes: Body): Promise<void> {
@@ -74,6 +89,7 @@ export class EntityAccess {
     if (this.isStaff) return;
     const { isMaker, isSeller } = await this.sidesOf(item);
     if (!isMaker && !isSeller) refuse();
+    this.checkApproval(String(item['status']), changes);
     const { sellerFields, sellerStatuses = [] } = this.rules;
     if (!sellerFields || (isMaker && isSeller)) return;
     const isAllowed = Object.keys(changes).every((name) =>
@@ -96,16 +112,29 @@ export class EntityAccess {
 
   /** Whoever makes something is who the session says, whatever was sent. */
   sign(draft: Body, listingSellerId?: string): Body {
-    const { people = [], seller, create, sellerFields = [] } = this.rules;
+    const {
+      people = [],
+      seller,
+      create,
+      sellerFields = [],
+      approvals = {},
+    } = this.rules;
     const [maker, other] = people;
     const { user, sellerId } = this.visitor;
     const isSeller = Array.isArray(create);
     const owner = isSeller ? sellerId : listingSellerId;
+    const skipsApproval =
+      !this.isStaff &&
+      Object.values(approvals).flat().includes(String(draft['status']));
     return {
       // A new offer isn't accepted yet, and a new review has no answer.
       ...without(
         this.withoutOthers(draft),
-        isSeller ? [] : ['status', ...sellerFields],
+        isSeller
+          ? skipsApproval
+            ? ['status']
+            : []
+          : ['status', ...sellerFields],
       ),
       // Such as the person a message goes to.
       ...(other && draft[other] ? { [other]: draft[other] } : {}),
@@ -117,8 +146,27 @@ export class EntityAccess {
   async show(item: Item): Promise<Item> {
     const { privateFields } = this.rules;
     if (!privateFields || this.isStaff) return item;
-    const { isMaker } = await this.sidesOf(item);
-    return isMaker ? item : (without(item, privateFields) as Item);
+    return (await this.isOwner(item))
+      ? item
+      : (without(item, privateFields) as Item);
+  }
+
+  private asksForPrivate({ filters = {}, sort = '' }: ListRequest): boolean {
+    const { privateFields = [] } = this.rules;
+    const asked = [...Object.keys(filters), sort.replace(/^-/, '')];
+    return asked.some((name) => privateFields.includes(name.split('.')[0]));
+  }
+
+  private checkApproval(status: string, changes: Body): void {
+    const { approvals = {} } = this.rules;
+    if (approvals[status]?.includes(String(changes['status']))) {
+      throw new HttpError(403, 'Somebody from the market has to approve this');
+    }
+  }
+
+  private async isOwner(item: Item): Promise<boolean> {
+    const { isMaker, isSeller } = await this.sidesOf(item);
+    return isMaker || isSeller;
   }
 
   private withoutOthers(draft: Body): Body {

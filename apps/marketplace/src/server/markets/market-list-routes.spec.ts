@@ -71,6 +71,7 @@ describe('list of markets', () => {
 
     expect(presets).toContainEqual({
       name: 'app-like',
+      about: expect.stringContaining('tabs'),
       configuration: expect.objectContaining({ frame: 'bottom-tabs' }),
     });
   });

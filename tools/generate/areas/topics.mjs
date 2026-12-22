@@ -138,8 +138,7 @@ export const TOPICS = {
   },
   'session.new-device': {
     on: 'recordSignIn',
-    text: '{what} signed in on a new device',
-    value: 'name',
+    text: 'You signed in on a new device. If that wasn’t you, change your password.',
     tone: 'warning',
   },
   'role.changed': {
@@ -515,21 +514,16 @@ export const OPERATIONS = {
     code: (
       push,
     ) => `/** Somebody signed in from somewhere new, and wants to know if it wasn’t them. */
-  async recordSignIn(user: User): Promise<User> {
-    const seen = await this.repository.change(user.id, { lastSeenAt: new Date().toISOString() });
-    ${push('seen')}
+  recordSignIn(): void {
+    ${push()}
     this.refresh();
-    return seen;
   }`,
     tests: (topic) => [
-      `it('warns about a new device', async () => {
-    const { store, userFake } = createStore();
-    const user = userMother.build({ lastSeenAt: undefined });
-    userFake.setUsers([user]);
+      `it('warns about a new device', () => {
+    const { store } = createStore();
 
-    const seen = await store.recordSignIn(user);
+    store.recordSignIn();
 
-    expect(seen.lastSeenAt).toBeDefined();
     expect(TestBed.inject(Notifications).open()).toMatchObject([{ topic: '${topic}' }]);
   });`,
     ],

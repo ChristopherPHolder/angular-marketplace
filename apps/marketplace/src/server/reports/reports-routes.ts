@@ -11,17 +11,11 @@ import { HttpError } from '../http/http-error';
 import { requireSignedIn } from '../session/visitor';
 import { onDay, partOf, together } from './made-up-metric';
 import { madeUpNumber } from './made-up-number';
+import { partNames } from './part-names';
 
 const LONGEST_RANGE = 731;
 /** Areas whose people work with numbers. */
 const AREAS = ['insights', 'analytics', 'selling', 'earnings', 'advertising'];
-
-const PARTS: Readonly<Record<string, readonly string[]>> = {
-  country: ['Germany', 'Spain', 'Austria', 'Switzerland', 'Italy', 'France'],
-  device: ['Phone', 'Desktop', 'Tablet'],
-  source: ['Search engines', 'Direct', 'Newsletter', 'Social media', 'Ads'],
-};
-const OTHER_PARTS = ['First', 'Second', 'Third', 'Fourth', 'Fifth'];
 
 const name = { type: 'string', pattern: '^[a-z][a-z0-9-]{0,60}$' } as const;
 const day = { type: 'string', format: 'date' } as const;
@@ -114,7 +108,7 @@ export const reportRoutes: FastifyPluginAsync = async (app) => {
         metric,
         daysIn(range).map((one) => onDay(metric, about, one)),
       );
-      const labels = Object.hasOwn(PARTS, part) ? PARTS[part] : OTHER_PARTS;
+      const labels = await partNames(part, metric, request.currentMarket);
       return labels.map((label, index) => {
         const share = 0.45 * 0.6 ** index;
         const change = madeUpNumber(`${metric} ${label} ${about}`, 0.8, 1.2);

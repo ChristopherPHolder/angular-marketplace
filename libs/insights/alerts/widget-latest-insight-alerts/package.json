@@ -1,0 +1,20 @@
+{
+  "name": "@marketplace/insights/alerts/widget-latest-insight-alerts",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/forms/ui": "0.0.1",
+    "@marketplace/core/forms/util": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/empty-state": "0.0.1",
+    "@marketplace/design-system/link": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/entities/notification/ui": "0.0.1",
+    "@marketplace/insights/alerts/data-access": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

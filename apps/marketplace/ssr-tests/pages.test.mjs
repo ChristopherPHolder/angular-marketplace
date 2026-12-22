@@ -41,6 +41,8 @@ const get = async (path, headers = {}) => {
   };
 };
 
+const titlesIn = (html) => (html.match(/<h1\b/g) ?? []).length;
+
 // One of every kind that visitors may see. `{guides}` is the first guide there is.
 for (const address of [
   '/',
@@ -78,8 +80,25 @@ for (const address of [
     assert.match(onPhone.headers.get('cache-control'), /public.*s-maxage/);
     assert.equal(onPhone.headers.get('vary'), 'Cookie');
     assert.equal(onPhone.headers.get('set-cookie'), null);
+    assert.equal(titlesIn(onPhone.html), 1, 'titles of the first level');
   });
 }
+
+test('every market opens with one title, whatever stands at its top', async () => {
+  const markets = await (await fetch(`${ORIGIN}/api/markets`)).json();
+
+  const titles = await Promise.all(
+    markets.map(async ({ market }) => [
+      market,
+      titlesIn((await get(`/${market}`)).html),
+    ]),
+  );
+
+  assert.deepEqual(
+    titles.filter(([, count]) => count !== 1),
+    [],
+  );
+});
 
 test('a page has its content, language and colors before any script runs', async () => {
   const { html } = await get('/wohnhafen/sign-in');

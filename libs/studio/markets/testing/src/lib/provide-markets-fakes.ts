@@ -62,6 +62,7 @@ const MARKETS: readonly MarketSummary[] = [
 const PRESETS: readonly Preset[] = [
   {
     name: 'app-like',
+    about: 'Bottom tabs and swiping.',
     configuration: {
       frame: 'bottom-tabs',
       pages: {

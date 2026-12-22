@@ -1,0 +1,24 @@
+<figure [class.alone]="!options().picture">
+  @if (options().picture) {
+    <img
+      [src]="options().picture"
+      alt=""
+      width="640"
+      height="800"
+      loading="lazy"
+    />
+  } @else {
+    <span class="mark" aria-hidden="true">“</span>
+  }
+  <div class="words">
+    <blockquote>{{ options().quote | text }}</blockquote>
+    @if (options().author) {
+      <figcaption>
+        <b>{{ options().author }}</b>
+        @if (options().about) {
+          <span>{{ options().about | text }}</span>
+        }
+      </figcaption>
+    }
+  </div>
+</figure>

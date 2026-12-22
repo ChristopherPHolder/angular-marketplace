@@ -4,13 +4,21 @@ import { readFileSync } from 'node:fs';
 interface PlanFile {
   readonly areas: readonly {
     readonly name: string;
+    /** Planned, and not built for now. */
+    readonly later?: boolean;
     readonly domains: readonly {
       readonly name: string;
+      readonly later?: boolean;
       readonly pages?: readonly string[];
       readonly widgets?: readonly string[];
     }[];
   }[];
-  readonly links: readonly { readonly via: string; readonly name: string }[];
+  readonly links: readonly {
+    readonly via: string;
+    readonly name: string;
+    /** Where it comes from: `<area>/<domain>`. */
+    readonly from: string;
+  }[];
   readonly layouts: readonly Named[];
   readonly interactions: readonly {
     readonly name: string;
@@ -32,25 +40,37 @@ const slug = (text: string) =>
     .replace(/[^a-z\d]+/g, '-')
     .replace(/^-|-$/g, '');
 
-/** Every name a market's configuration can use, whether it was built yet or not. */
+/**
+ * Every name a market's configuration can use, whether it was built yet or not.
+ * What the plan leaves for later isn't among them.
+ */
 export function readPlan() {
   // Tests run from the root of the repository.
   const file = readFileSync('tools/map/map.json', 'utf8');
   const plan = JSON.parse(file) as PlanFile;
-  const domains = plan.areas.flatMap(({ name: area, domains }) =>
-    domains.map((domain) => ({ ...domain, module: `${area}/${domain.name}` })),
+  const everything = plan.areas.flatMap(({ name: area, later, domains }) =>
+    domains.map((domain) => ({
+      ...domain,
+      later: later || domain.later,
+      module: `${area}/${domain.name}`,
+    })),
   );
+  const domains = everything.filter(({ later }) => !later);
+  const isLater = (path: string) =>
+    everything.some(({ module, later }) => later && module === path);
   const below = (part: 'pages' | 'widgets') =>
     domains.flatMap((domain) =>
       (domain[part] ?? []).map((name) => `${domain.module}/${slug(name)}`),
     );
   return {
-    areas: plan.areas.map(({ name }) => name),
+    areas: plan.areas.filter(({ later }) => !later).map(({ name }) => name),
     modules: domains.map(({ module }) => module),
+    /** Also what comes later. */
+    everyModule: everything.map(({ module }) => module),
     pages: below('pages'),
     widgets: below('widgets'),
     topics: plan.links
-      .filter(({ via }) => via === 'topic')
+      .filter(({ via, from }) => via === 'topic' && !isLater(from))
       .map(({ name }) => name),
     layouts: (kind: string) =>
       plan.layouts.find((one) => one.kind === kind)?.options.map(slug) ?? [],

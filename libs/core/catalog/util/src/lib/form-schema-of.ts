@@ -8,6 +8,7 @@ import {
   FormSchema,
   toOptions,
 } from '@marketplace/core/forms/util';
+import { columnsOf, mostLinesOf } from './table-columns';
 
 /** The fields a plain input can fill in. Any other draws its own `form-input`. */
 const PLAIN: Readonly<Record<string, FieldType>> = {
@@ -21,6 +22,7 @@ const PLAIN: Readonly<Record<string, FieldType>> = {
   'yes-or-no': 'yes-no',
   'single-choice': 'choice',
   'multiple-choice': 'choices',
+  table: 'rows',
 };
 
 /** The part of the sell form that asks about this kind of listing. */
@@ -46,5 +48,9 @@ function fieldOf(attribute: AttributeDefinition): FieldSchema {
     // A field that draws itself also shows its unit.
     unit: type === 'custom' ? undefined : format === 'percent' ? '%' : unit,
     options: options && toOptions(options),
+    ...(type === 'rows' && {
+      columns: columnsOf(attribute),
+      most: mostLinesOf(attribute),
+    }),
   };
 }

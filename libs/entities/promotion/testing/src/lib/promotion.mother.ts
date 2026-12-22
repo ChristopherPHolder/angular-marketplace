@@ -48,6 +48,11 @@ function create(n: number): Promotion {
       ],
       n,
     ),
+    sellerId: n % 4 === 3 ? undefined : `demo:${(n % 7) + 1}`,
+    sellerName:
+      n % 4 === 3
+        ? undefined
+        : pick(['Fennel & Finch', 'Harbour Supply', 'Studio Orrin'], n),
     code:
       n % 4 === 3 ? undefined : pick(['WELCOME10', 'SPRING', 'FREESHIP'], n),
     kind: pick(

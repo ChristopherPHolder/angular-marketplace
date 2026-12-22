@@ -4,6 +4,7 @@ import { component, kebab, library, spec } from './code.mjs';
 import { drawDesigns, testsFor } from './designs.mjs';
 import { domainOf } from './domain.mjs';
 import { usesBrowserStorage } from './special-stores.mjs';
+import { hasApiAround } from './stores.mjs';
 import {
   choice,
   literal,
@@ -201,6 +202,7 @@ ${failure}`;
 
   const domain = domainOf(at.domain);
   const { asks: sends, keeps } = domain;
+  const usesStore = make.injects?.includes(`inject(${domain.storeName})`);
   const { context, seed, fixtures, repository, emptySeed } = mount;
   const providers = [
     context
@@ -211,8 +213,10 @@ ${failure}`;
     "provideRouter([{ path: '**', children: [] }])",
     ...(usesBrowserStorage(domain) ? ['provideBrowserStorageFake()'] : []),
     ...new Set([
-      // The store of these sends or keeps something itself.
-      ...(sends || keeps ? ['provideApiClientFake()'] : []),
+      // The store of these sends or keeps something itself, or asks one that does.
+      ...(sends || keeps || (usesStore && hasApiAround(domain))
+        ? ['provideApiClientFake()']
+        : []),
       ...(mount.providers ?? []),
     ]),
   ];

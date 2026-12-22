@@ -6,6 +6,7 @@ import { BLOCKS } from './widgets/blocks.mjs';
 import { DISCOVERY } from './widgets/discovery.mjs';
 import { INSIGHTS } from './widgets/insights.mjs';
 import { LISTING } from './widgets/listing.mjs';
+import { ORDERS } from './widgets/orders.mjs';
 import { PURCHASE } from './widgets/purchase.mjs';
 import { SEARCH } from './widgets/search.mjs';
 
@@ -15,6 +16,7 @@ const AREAS = {
   listing: LISTING,
   search: SEARCH,
   purchase: PURCHASE,
+  orders: ORDERS,
   insights: INSIGHTS,
   blocks: BLOCKS,
 };

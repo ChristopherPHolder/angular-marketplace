@@ -11,7 +11,7 @@ import {
 } from '../http/schemas';
 import { HttpError } from '../http/http-error';
 import { OpenMarket } from '../markets/open-market';
-import { Visitor } from '../session/visitor';
+import { Visitor, requireSignedIn } from '../session/visitor';
 import { countListings } from './category-tree';
 import { EntityAccess, Item, Lookup } from './entity-access';
 import { ENTITY_RULES, KIND_BY_PLURAL } from './entity-rules';
@@ -65,6 +65,7 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
           properties: {
             ...listQuery.properties,
             ids: { type: 'string', maxLength: 8000 },
+            side: { type: 'string', enum: ['buying', 'selling'] },
           },
         },
         response: { 200: pageOf(anyItem) },
@@ -82,11 +83,18 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
       const {
         page = 1,
         pageSize = PAGE_SIZE,
+        side,
         ...wanted
       } = fromQueryParams(request.query);
+      if (side) requireSignedIn(request.visitor);
       const category = await data.catalogNameOf(wanted.filters?.['categoryId']);
       const all = await data.all(kind, wanted, { ...facts, category });
-      const visible = await filterAsync(all, (item) => access.canFind(item));
+      const visible = await filterAsync(
+        all,
+        async (item) =>
+          (await access.canFind(item, wanted)) &&
+          (!side || (await access.isOn(side, item))),
+      );
       const start = (page - 1) * pageSize;
       return {
         items: await show(visible.slice(start, start + pageSize)),

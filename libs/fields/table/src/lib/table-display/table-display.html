@@ -1,0 +1,39 @@
+@if (value()) {
+  <ds-table-container [label]="attribute().label | text">
+    <table dsTable compact>
+      <caption class="visually-hidden">
+        {{
+          attribute().label | text
+        }}
+      </caption>
+      <thead>
+        <tr>
+          @for (column of table().columns; track column.name) {
+            <th
+              scope="col"
+              [attr.data-numeric]="column.type === 'number' ? '' : null"
+            >
+              {{ column.label | text }}
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (line of table().lines; track $index) {
+          <tr>
+            @for (column of table().columns; track column.name) {
+              @let text = line[$index] | cell: column;
+              @if ($first) {
+                <th scope="row">{{ text }}</th>
+              } @else {
+                <td [attr.data-numeric]="column.type === 'number' ? '' : null">
+                  {{ text }}
+                </td>
+              }
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </ds-table-container>
+}

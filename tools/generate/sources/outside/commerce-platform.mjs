@@ -90,9 +90,9 @@ export default {
     },
     {
       entity: 'promotion', path: 'discounts', record: 'Discount', prefix: 'disc_', about: 'Something off, with or without a code.',
-      renames: { name: 'title', kind: 'type', percentage: 'percent_off', amount: 'amount_off', minimum: 'minimum_purchase', used: 'usage_count', limit: 'usage_limit' },
+      renames: { name: 'title', sellerId: 'vendor_id', sellerName: 'vendor_name', kind: 'type', percentage: 'percent_off', amount: 'amount_off', minimum: 'minimum_purchase', used: 'usage_count', limit: 'usage_limit' },
       over: '20', idOf: '`disc_${index + 1}`', weights: { status: { active: 5, planned: 1, ended: 2 } },
-      seed: { name: "`${chance.pick(['Welcome', 'Clear out', 'Second one', 'Weekend'])} ${index + 1}`" },
+      seed: { name: "`${chance.pick(['Welcome', 'Clear out', 'Second one', 'Weekend'])} ${index + 1}`", sellerId: 'world.sellers[index % 3 ? 0 : index].id' },
     },
     {
       entity: 'user', path: 'customers', record: 'Customer', prefix: 'cus_', about: 'Somebody with an account in the shop.', cannot: ['remove'],

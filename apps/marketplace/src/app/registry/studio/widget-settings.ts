@@ -85,6 +85,118 @@ export const widgetSettings: Readonly<
     import('@marketplace/discovery/events/widget-upcoming-events').then(
       (m) => m.UpcomingEventsSettings,
     ),
+  'search/results/result-list': () =>
+    import('@marketplace/search/results/widget-result-list').then(
+      (m) => m.ResultListSettings,
+    ),
+  'search/results/result-map': () =>
+    import('@marketplace/search/results/widget-result-map').then(
+      (m) => m.ResultMapSettings,
+    ),
+  'search/results/result-gallery': () =>
+    import('@marketplace/search/results/widget-result-gallery').then(
+      (m) => m.ResultGallerySettings,
+    ),
+  'search/results/sort-menu': () =>
+    import('@marketplace/search/results/widget-sort-menu').then(
+      (m) => m.SortMenuSettings,
+    ),
+  'search/results/result-grid': () =>
+    import('@marketplace/search/results/widget-result-grid').then(
+      (m) => m.ResultGridSettings,
+    ),
+  'search/results/result-calendar': () =>
+    import('@marketplace/search/results/widget-result-calendar').then(
+      (m) => m.ResultCalendarSettings,
+    ),
+  'search/results/result-comparison': () =>
+    import('@marketplace/search/results/widget-result-comparison').then(
+      (m) => m.ResultComparisonSettings,
+    ),
+  'search/results/grouped-results': () =>
+    import('@marketplace/search/results/widget-grouped-results').then(
+      (m) => m.GroupedResultsSettings,
+    ),
+  'search/results/no-results': () =>
+    import('@marketplace/search/results/widget-no-results').then(
+      (m) => m.NoResultsSettings,
+    ),
+  'search/query/search-bar': () =>
+    import('@marketplace/search/query/widget-search-bar').then(
+      (m) => m.SearchBarSettings,
+    ),
+  'search/query/suggestions': () =>
+    import('@marketplace/search/query/widget-suggestions').then(
+      (m) => m.SuggestionsSettings,
+    ),
+  'search/query/recent-searches': () =>
+    import('@marketplace/search/query/widget-recent-searches').then(
+      (m) => m.RecentSearchesSettings,
+    ),
+  'search/query/spelling-correction': () =>
+    import('@marketplace/search/query/widget-spelling-correction').then(
+      (m) => m.SpellingCorrectionSettings,
+    ),
+  'search/filters/filter-panel': () =>
+    import('@marketplace/search/filters/widget-filter-panel').then(
+      (m) => m.FilterPanelSettings,
+    ),
+  'search/filters/active-filters': () =>
+    import('@marketplace/search/filters/widget-active-filters').then(
+      (m) => m.ActiveFiltersSettings,
+    ),
+  'search/filters/quick-filters': () =>
+    import('@marketplace/search/filters/widget-quick-filters').then(
+      (m) => m.QuickFiltersSettings,
+    ),
+  'search/filters/price-histogram': () =>
+    import('@marketplace/search/filters/widget-price-histogram').then(
+      (m) => m.PriceHistogramSettings,
+    ),
+  'search/map-search/draw-an-area': () =>
+    import('@marketplace/search/map-search/widget-draw-an-area').then(
+      (m) => m.DrawAnAreaSettings,
+    ),
+  'search/map-search/nearby-listings': () =>
+    import('@marketplace/search/map-search/widget-nearby-listings').then(
+      (m) => m.NearbyListingsSettings,
+    ),
+  'search/map-search/location-picker': () =>
+    import('@marketplace/search/map-search/widget-location-picker').then(
+      (m) => m.LocationPickerSettings,
+    ),
+  'search/photo-search/photo-search-button': () =>
+    import('@marketplace/search/photo-search/widget-photo-search-button').then(
+      (m) => m.PhotoSearchButtonSettings,
+    ),
+  'search/voice-search/voice-search-button': () =>
+    import('@marketplace/search/voice-search/widget-voice-search-button').then(
+      (m) => m.VoiceSearchButtonSettings,
+    ),
+  'search/chat-search/search-chat': () =>
+    import('@marketplace/search/chat-search/widget-search-chat').then(
+      (m) => m.SearchChatSettings,
+    ),
+  'search/guided-search/finder-teaser': () =>
+    import('@marketplace/search/guided-search/widget-finder-teaser').then(
+      (m) => m.FinderTeaserSettings,
+    ),
+  'search/number-search/number-field': () =>
+    import('@marketplace/search/number-search/widget-number-field').then(
+      (m) => m.NumberFieldSettings,
+    ),
+  'search/saved-searches/save-this-search': () =>
+    import('@marketplace/search/saved-searches/widget-save-this-search').then(
+      (m) => m.SaveThisSearchSettings,
+    ),
+  'search/saved-searches/new-matches': () =>
+    import('@marketplace/search/saved-searches/widget-new-matches').then(
+      (m) => m.NewMatchesSettings,
+    ),
+  'search/wanted/wanted-card': () =>
+    import('@marketplace/search/wanted/widget-wanted-card').then(
+      (m) => m.WantedCardSettings,
+    ),
   'listing/details/gallery': () =>
     import('@marketplace/listing/details/widget-gallery').then(
       (m) => m.GallerySettings,
@@ -205,6 +317,162 @@ export const widgetSettings: Readonly<
     import('@marketplace/listing/location/widget-distance').then(
       (m) => m.DistanceSettings,
     ),
+  'purchase/bag/buy-box': () =>
+    import('@marketplace/purchase/bag/widget-buy-box').then(
+      (m) => m.BuyBoxSettings,
+    ),
+  'purchase/bag/bag-summary': () =>
+    import('@marketplace/purchase/bag/widget-bag-summary').then(
+      (m) => m.BagSummarySettings,
+    ),
+  'purchase/bag/bag-button': () =>
+    import('@marketplace/purchase/bag/widget-bag-button').then(
+      (m) => m.BagButtonSettings,
+    ),
+  'purchase/bag/saved-for-later': () =>
+    import('@marketplace/purchase/bag/widget-saved-for-later').then(
+      (m) => m.SavedForLaterSettings,
+    ),
+  'purchase/offers/offer-button': () =>
+    import('@marketplace/purchase/offers/widget-offer-button').then(
+      (m) => m.OfferButtonSettings,
+    ),
+  'purchase/offers/offer-status': () =>
+    import('@marketplace/purchase/offers/widget-offer-status').then(
+      (m) => m.OfferStatusSettings,
+    ),
+  'purchase/auctions/bid-box': () =>
+    import('@marketplace/purchase/auctions/widget-bid-box').then(
+      (m) => m.BidBoxSettings,
+    ),
+  'purchase/auctions/countdown': () =>
+    import('@marketplace/purchase/auctions/widget-countdown').then(
+      (m) => m.CountdownSettings,
+    ),
+  'purchase/auctions/bid-history': () =>
+    import('@marketplace/purchase/auctions/widget-bid-history').then(
+      (m) => m.BidHistorySettings,
+    ),
+  'purchase/checkout/order-summary': () =>
+    import('@marketplace/purchase/checkout/widget-order-summary').then(
+      (m) => m.OrderSummarySettings,
+    ),
+  'purchase/checkout/express-checkout': () =>
+    import('@marketplace/purchase/checkout/widget-express-checkout').then(
+      (m) => m.ExpressCheckoutSettings,
+    ),
+  'purchase/payments/deposit': () =>
+    import('@marketplace/purchase/payments/widget-deposit').then(
+      (m) => m.DepositSettings,
+    ),
+  'purchase/payments/installment-picker': () =>
+    import('@marketplace/purchase/payments/widget-installment-picker').then(
+      (m) => m.InstallmentPickerSettings,
+    ),
+  'purchase/vouchers/voucher-field': () =>
+    import('@marketplace/purchase/vouchers/widget-voucher-field').then(
+      (m) => m.VoucherFieldSettings,
+    ),
+  'purchase/vouchers/voucher-banner': () =>
+    import('@marketplace/purchase/vouchers/widget-voucher-banner').then(
+      (m) => m.VoucherBannerSettings,
+    ),
+  'purchase/gift-cards/gift-card-balance': () =>
+    import('@marketplace/purchase/gift-cards/widget-gift-card-balance').then(
+      (m) => m.GiftCardBalanceSettings,
+    ),
+  'purchase/reservations/reserve-button': () =>
+    import('@marketplace/purchase/reservations/widget-reserve-button').then(
+      (m) => m.ReserveButtonSettings,
+    ),
+  'purchase/subscriptions/subscribe-and-save': () =>
+    import(
+      '@marketplace/purchase/subscriptions/widget-subscribe-and-save'
+    ).then((m) => m.SubscribeAndSaveSettings),
+  'purchase/escrow/escrow-explainer': () =>
+    import('@marketplace/purchase/escrow/widget-escrow-explainer').then(
+      (m) => m.EscrowExplainerSettings,
+    ),
+  'purchase/contracts/contract-status': () =>
+    import('@marketplace/purchase/contracts/widget-contract-status').then(
+      (m) => m.ContractStatusSettings,
+    ),
+  'purchase/taxes/tax-estimate': () =>
+    import('@marketplace/purchase/taxes/widget-tax-estimate').then(
+      (m) => m.TaxEstimateSettings,
+    ),
+  'purchase/taxes/import-duties': () =>
+    import('@marketplace/purchase/taxes/widget-import-duties').then(
+      (m) => m.ImportDutiesSettings,
+    ),
+  'insights/summary/performance-score': () =>
+    import('@marketplace/insights/summary/widget-performance-score').then(
+      (m) => m.PerformanceScoreSettings,
+    ),
+  'insights/summary/what-changed': () =>
+    import('@marketplace/insights/summary/widget-what-changed').then(
+      (m) => m.WhatChangedSettings,
+    ),
+  'insights/visibility/impressions-chart': () =>
+    import('@marketplace/insights/visibility/widget-impressions-chart').then(
+      (m) => m.ImpressionsChartSettings,
+    ),
+  'insights/visibility/search-position': () =>
+    import('@marketplace/insights/visibility/widget-search-position').then(
+      (m) => m.SearchPositionSettings,
+    ),
+  'insights/visibility/visibility-tips': () =>
+    import('@marketplace/insights/visibility/widget-visibility-tips').then(
+      (m) => m.VisibilityTipsSettings,
+    ),
+  'insights/search-terms/top-search-terms': () =>
+    import('@marketplace/insights/search-terms/widget-top-search-terms').then(
+      (m) => m.TopSearchTermsSettings,
+    ),
+  'insights/search-terms/missed-searches': () =>
+    import('@marketplace/insights/search-terms/widget-missed-searches').then(
+      (m) => m.MissedSearchesSettings,
+    ),
+  'insights/traffic/views-chart': () =>
+    import('@marketplace/insights/traffic/widget-views-chart').then(
+      (m) => m.ViewsChartSettings,
+    ),
+  'insights/engagement/favourites-trend': () =>
+    import('@marketplace/insights/engagement/widget-favourites-trend').then(
+      (m) => m.FavouritesTrendSettings,
+    ),
+  'insights/conversion/conversion-chart': () =>
+    import('@marketplace/insights/conversion/widget-conversion-chart').then(
+      (m) => m.ConversionChartSettings,
+    ),
+  'insights/revenue/revenue-chart': () =>
+    import('@marketplace/insights/revenue/widget-revenue-chart').then(
+      (m) => m.RevenueChartSettings,
+    ),
+  'insights/revenue/best-sellers': () =>
+    import('@marketplace/insights/revenue/widget-best-sellers').then(
+      (m) => m.BestSellersSettings,
+    ),
+  'insights/customers/buyer-map': () =>
+    import('@marketplace/insights/customers/widget-buyer-map').then(
+      (m) => m.BuyerMapSettings,
+    ),
+  'insights/benchmarks/benchmark-card': () =>
+    import('@marketplace/insights/benchmarks/widget-benchmark-card').then(
+      (m) => m.BenchmarkCardSettings,
+    ),
+  'insights/ad-impact/ad-contribution': () =>
+    import('@marketplace/insights/ad-impact/widget-ad-contribution').then(
+      (m) => m.AdContributionSettings,
+    ),
+  'insights/forecasts/demand-chart': () =>
+    import('@marketplace/insights/forecasts/widget-demand-chart').then(
+      (m) => m.DemandChartSettings,
+    ),
+  'insights/alerts/latest-insight-alerts': () =>
+    import('@marketplace/insights/alerts/widget-latest-insight-alerts').then(
+      (m) => m.LatestInsightAlertsSettings,
+    ),
   'blocks/banners/image-banner': () =>
     import('@marketplace/blocks/banners/widget-image-banner').then(
       (m) => m.ImageBannerSettings,
@@ -264,6 +532,30 @@ export const widgetSettings: Readonly<
   'blocks/showcases/video-reel': () =>
     import('@marketplace/blocks/showcases/widget-video-reel').then(
       (m) => m.VideoReelSettings,
+    ),
+  'blocks/text/rich-text': () =>
+    import('@marketplace/blocks/text/widget-rich-text').then(
+      (m) => m.RichTextSettings,
+    ),
+  'blocks/text/quote': () =>
+    import('@marketplace/blocks/text/widget-quote').then(
+      (m) => m.QuoteSettings,
+    ),
+  'blocks/text/questions-and-answers-block': () =>
+    import('@marketplace/blocks/text/widget-questions-and-answers-block').then(
+      (m) => m.QuestionsAndAnswersBlockSettings,
+    ),
+  'blocks/text/steps': () =>
+    import('@marketplace/blocks/text/widget-steps').then(
+      (m) => m.StepsSettings,
+    ),
+  'blocks/text/text-table': () =>
+    import('@marketplace/blocks/text/widget-text-table').then(
+      (m) => m.TextTableSettings,
+    ),
+  'blocks/text/contents-list': () =>
+    import('@marketplace/blocks/text/widget-contents-list').then(
+      (m) => m.ContentsListSettings,
     ),
   'studio/themes/theme-preview': () =>
     import('@marketplace/studio/themes/widget-theme-preview').then(

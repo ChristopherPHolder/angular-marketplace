@@ -239,8 +239,9 @@ const ANSWERS = {
   yes: true,
 };
 const answerFor = (field) => {
-  if (field.type === 'choice') return field.answer ?? field.choices[0];
-  if (field.type === 'choices') return [field.answer ?? field.choices[0]];
+  const [first] = field.choices ?? [];
+  if (field.type === 'choice') return field.answer ?? said(first);
+  if (field.type === 'choices') return [field.answer ?? said(first)];
   if (field.type === 'number')
     return Math.min(field.max ?? Infinity, Math.max(field.min ?? 1, 5));
   return ANSWERS[field.type];

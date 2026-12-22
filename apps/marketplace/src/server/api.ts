@@ -1,6 +1,8 @@
 import fastifyCookie from '@fastify/cookie';
 import { FastifyPluginAsync } from 'fastify';
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
+import { EntityChange } from './data/entity-routes';
+import { followUp } from './data/follow-up';
 import { refuseForgeries } from './http/forgery';
 import { HttpError, sendError, sendMissing } from './http/http-error';
 import { LiveHub } from './live/live-hub';
@@ -115,14 +117,20 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
       return demoPeople;
     },
   );
+  /** Tells people about a change, and about what follows from it. */
+  function announce(change: EntityChange): void {
+    tellPeople(hub, change).catch((error: unknown) =>
+      app.log.error(error, 'telling people'),
+    );
+    followUp(change).then(
+      (changes) => changes.forEach(announce),
+      (error: unknown) => app.log.error(error, 'following up'),
+    );
+  }
   await app.register(marketRoutes, {
     prefix: '/markets/:market',
     markets: open,
     requests: new RequestStore(),
-    onChange: (change) => {
-      tellPeople(hub, change).catch((error: unknown) =>
-        app.log.error(error, 'telling people'),
-      );
-    },
+    onChange: announce,
   });
 };

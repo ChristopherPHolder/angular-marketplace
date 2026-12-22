@@ -1,0 +1,223 @@
+import { Words } from '../words';
+
+/** What only `listing` says, in Spanish. */
+export const listing: Words = {
+  ' km': ' km',
+  '% of the usual price': '% del precio habitual',
+  'A little less than others ask': 'Un poco menos de lo que piden otros',
+  'About this one': 'Sobre este anuncio',
+  'About what others ask': 'Más o menos lo que piden otros',
+  'About where it is': 'Dónde está, más o menos',
+  'Add to bag': 'Añadir a la cesta',
+  'Age and condition first, then the season. Two owners more cost about five percent.':
+    'Primero la edad y el estado, luego la temporada. Dos dueños más cuestan cerca de un cinco por ciento.',
+  'All questions': 'Todas las preguntas',
+  'All reviews': 'Todas las opiniones',
+  'Almost gone': 'Casi agotado',
+  'Answers within hours': 'Responde en unas horas',
+  'Ask for these days': 'Pedir estos días',
+  'Ask for this time': 'Pedir esta hora',
+  'Ask the seller': 'Pregunta a quien vende',
+  'Asked by buyers, answered by the seller.':
+    'Preguntan los compradores y responde el vendedor.',
+  Availability: 'Disponibilidad',
+  'Back to the listing': 'Volver al anuncio',
+  'Book a viewing': 'Reservar una visita',
+  'Book this viewing': 'Reservar esta visita',
+  'Bring your ID, and take your time. You don’t have to decide there.':
+    'Lleva tu documento de identidad y tómate tu tiempo. No tienes que decidir allí.',
+  'Change or cancel': 'Cambiar o cancelar',
+  'Choose something first': 'Elige algo primero',
+  'Choose the rest too': 'Elige también lo demás',
+  'Choose yours': 'Elige el tuyo',
+  'Come and see it': 'Ven a verlo',
+  'Condition report': 'Informe de estado',
+  Documents: 'Documentos',
+  'Does it come to you?': '¿Llega hasta ti?',
+  'Doesn’t work, or not all of it': 'No funciona, o no del todo',
+  'Done by': 'Hecho por',
+  'Earlier listings like this one, and what they went for.':
+    'Anuncios anteriores como este y por cuánto se vendieron.',
+  'Enough for everybody': 'Hay para todos',
+  'Every picture and video, as large as your screen.':
+    'Todas las fotos y vídeos, tan grandes como tu pantalla.',
+  'Everyone who sells here, with the best rated first.':
+    'Todos los que venden aquí, los mejor valorados primero.',
+  'Fair price': 'Precio justo',
+  'For parts': 'Para piezas',
+  'Found helpful: highest first': 'Más útiles primero',
+  'From people who really bought it.': 'De gente que lo compró de verdad.',
+  'Full-screen gallery': 'Galería a pantalla completa',
+  General: 'General',
+  Good: 'Bueno',
+  'Good price': 'Buen precio',
+  'Good to know about this seller': 'Lo que conviene saber de este vendedor',
+  'Hardly used. You have to look for marks':
+    'Casi sin uso. Hay que buscar las marcas',
+  'Have a look at this:': 'Mira esto:',
+  'High price': 'Precio alto',
+  'How good is this price?': '¿Qué tal es este precio?',
+  'How we compare': 'Cómo comparamos',
+  Inspected: 'Revisado',
+  'Key facts': 'Lo más importante',
+  'Like new': 'Como nuevo',
+  'Link copied': 'Enlace copiado',
+  'Listing details': 'Detalles del anuncio',
+  'Listing history': 'Historial del anuncio',
+  'Listing map': 'Mapa del anuncio',
+  'Listing preview': 'Vista previa del anuncio',
+  'Look at it from all sides': 'Míralo por todos los lados',
+  'Lower Quay': 'Lower Quay',
+  'More from this seller': 'Más de este vendedor',
+  'More than 100 sales': 'Más de 100 ventas',
+  'More than others ask. There may be a good reason for it':
+    'Más de lo que piden otros. Puede haber un buen motivo',
+  'Name your price. We write to you once, on the day it costs that or less.':
+    'Di tu precio. Te escribimos una vez, el día que cueste eso o menos.',
+  'Never used, in its packaging': 'Sin usar, en su embalaje',
+  'New question: {what}': 'Pregunta nueva: {what}',
+  'New questions show up here by themselves.':
+    'Las nuevas preguntas aparecen aquí solas.',
+  'New review: {what}': 'Opinión nueva: {what}',
+  'New reviews show up here by themselves.':
+    'Las nuevas opiniones aparecen aquí solas.',
+  'New sellers show up here by themselves.':
+    'Los nuevos vendedores aparecen aquí solos.',
+  'No questions yet': 'Todavía no hay preguntas',
+  'No reviews yet': 'Todavía no hay opiniones',
+  'No sellers yet': 'Aún no hay vendedores',
+  'Nobody answered yet': 'Aún no hay respuesta',
+  'Nobody has added photos yet': 'Todavía nadie ha añadido fotos',
+  'Nobody has asked anything yet': 'Todavía nadie ha preguntado nada',
+  'Nobody has inspected this one yet': 'Nadie lo ha revisado todavía',
+  'Nobody has reviewed this yet': 'Todavía no hay opiniones',
+  Northford: 'Northford',
+  'Nothing free': 'Nada libre',
+  'Nothing more is known about this one yet': 'Todavía no se sabe más',
+  'Open a listing to see who sells it':
+    'Abre un anuncio para ver quién lo vende',
+  Owner: 'Propietario',
+  'Papers checked by us': 'Documentación comprobada por nosotros',
+  'Photos from buyers': 'Fotos de compradores',
+  'Pick a time that suits you both.':
+    'Elige una hora que os vaya bien a los dos.',
+  'Picture {number}': 'Foto {number}',
+  Plenty: 'Hay de sobra',
+  'Post the review': 'Publicar la opinión',
+  'Press the first day, then the last':
+    'Pulsa el primer día y después el último',
+  'Price guide': 'Guía de precios',
+  'Price so far': 'Precio hasta ahora',
+  'Questions and answers': 'Preguntas y respuestas',
+  'Questions and answers are public, so they help the next person too. Don’t write down phone numbers or addresses.':
+    'Las preguntas y respuestas son públicas y ayudan a los siguientes. No escribas teléfonos ni direcciones.',
+  'Rated 4.5 or better': 'Valoración de 4,5 o más',
+  'Rating: highest first': 'Mejor valorados primero',
+  'Rating: lowest first': 'Peor valorados primero',
+  'Read all reviews': 'Leer todas las opiniones',
+  'Ready to be sent': 'Listo para enviar',
+  'Report it': 'Denunciar',
+  'Sales: highest first': 'Con más ventas primero',
+  'Save it for later': 'Guardar para después',
+  'Seller directory': 'Todos los vendedores',
+  'Seller profile': 'Perfil del vendedor',
+  'Sellers often get more. Save it, and we tell you':
+    'A menudo reciben más. Guárdalo y te avisamos',
+  'Send question': 'Enviar pregunta',
+  'Service history': 'Historial de mantenimiento',
+  'Show all {count} pictures': 'Ver las {count} fotos',
+  'Show in full screen': 'Ver a pantalla completa',
+  'Show picture {number} in full screen':
+    'Ver la foto {number} a pantalla completa',
+  'Side {number} of {count}': 'Lado {number} de {count}',
+  Since: 'Desde',
+  'Sold by: any': 'Vendido por: todos',
+  'Sold out': 'Agotado',
+  Specifications: 'Ficha técnica',
+  Taken: 'Ocupado',
+  'Tell me when it gets cheaper': 'Avísame cuando baje de precio',
+  'Tell others what you would have liked to know.':
+    'Cuenta lo que te habría gustado saber.',
+  'Thank you. It appears as soon as we have read it.':
+    'Gracias. Aparecerá en cuanto lo hayamos leído.',
+  'The circle shows the area. The exact address comes after you agree on a time.':
+    'El círculo muestra la zona. La dirección exacta llega cuando acordéis una hora.',
+  'The map belongs to a listing. Open one, and follow the link to its map.':
+    'El mapa pertenece a un anuncio. Abre uno y sigue el enlace a su mapa.',
+  'The price hasn’t changed since it is here':
+    'El precio no ha cambiado desde que está aquí',
+  'The seller doesn’t say anything about {answer}. Ask them':
+    'El vendedor no dice nada sobre {answer}. Pregúntale',
+  'The seller has your request. We tell you once it is confirmed.':
+    'El vendedor tiene tu solicitud. Te avisamos cuando la confirme.',
+  'The seller hasn’t said anything about this yet':
+    'Quien vende aún no ha dicho nada de esto',
+  'The seller hasn’t said where it can be brought':
+    'Quien vende no ha dicho adónde lo lleva',
+  'The seller hasn’t said who had it before':
+    'Quien vende no ha dicho quién lo tuvo antes',
+  'The seller hasn’t written anything about it':
+    'Quien vende no ha escrito nada',
+  'The seller still has to say yes.': 'El vendedor aún tiene que confirmarla.',
+  'There are no documents with this one': 'Este anuncio no tiene documentos',
+  'There are no pictures from all sides yet':
+    'Todavía no hay fotos de todos los lados',
+  'There are no pictures yet': 'Todavía no hay fotos',
+  'There are no viewings at the moment. Write to the seller for one':
+    'Ahora mismo no hay visitas. Escribe a quien vende para pedir una',
+  'There are only a few left': 'Quedan pocos',
+  'There are too few others to compare the price with':
+    'Hay muy pocos con los que comparar el precio',
+  'There is no service history': 'No hay historial de mantenimiento',
+  'There is no video yet': 'Todavía no hay vídeo',
+  'There is only one version of this': 'Solo hay una versión',
+  'This seller has nothing else at the moment':
+    'Este vendedor no tiene nada más ahora mismo',
+  'This seller is new here': 'Este vendedor es nuevo aquí',
+  'Turn left': 'Girar a la izquierda',
+  'Turn right': 'Girar a la derecha',
+  'Usually answers within {hours} hours': 'Suele responder en {hours} horas',
+  'Usually answers within: highest first': 'Respuesta más lenta primero',
+  'Very good price': 'Precio muy bueno',
+  'Watch it': 'Ver el vídeo',
+  'Watch the price': 'Seguir el precio',
+  'We are watching it for you': 'Lo vigilamos por ti',
+  'We couldn’t load the questions': 'No pudimos cargar las preguntas',
+  'We couldn’t load the reviews': 'No pudimos cargar las opiniones',
+  'We couldn’t load this seller': 'No hemos podido cargar a este vendedor',
+  'We look at what was really paid in the last ninety days, not at what was asked.':
+    'Miramos lo que se pagó de verdad en los últimos noventa días, no lo que se pedía.',
+  'Well below what others ask for something like it':
+    'Muy por debajo de lo que piden otros por algo parecido',
+  'What buyers say': 'Lo que dicen quienes compraron',
+  'What moves a price': 'Qué mueve un precio',
+  'What things like this cost right now.':
+    'Lo que cuestan ahora cosas parecidas.',
+  'When it is free': 'Cuándo está libre',
+  'Where it is': 'Dónde está',
+  'Where it is, and what is around it. The exact address comes after you agree.':
+    'Dónde está y qué hay alrededor. La dirección exacta llega cuando os pongáis de acuerdo.',
+  'Who had it before': 'Quién lo tuvo antes',
+  Work: 'Trabajo',
+  'Works as it should, with small marks from use':
+    'Funciona bien, con pequeñas marcas de uso',
+  'Works, and shows its age': 'Funciona, y se le notan los años',
+  'Write a message': 'Escribir un mensaje',
+  'Write a review': 'Escribir una opinión',
+  'Yes, it comes to {answer}': 'Sí, llega a {answer}',
+  'You have no viewings coming up': 'No tienes visitas próximas',
+  'Your next viewing': 'Tu próxima visita',
+  'Your price': 'Tu precio',
+  'Your question': 'Tu pregunta',
+  'Your question is on its way': 'Tu pregunta está en camino',
+  'Your town or postcode': 'Tu localidad o código postal',
+  addresses: 'direcciones',
+  bookings: 'reservas',
+  files: 'archivos',
+  left: 'disponibles',
+  questions: 'preguntas',
+  reviews: 'opiniones',
+  sellers: 'vendedores',
+  '{count} reviews': '{count} opiniones',
+  '{count} stars': '{count} estrellas',
+};

@@ -18,7 +18,12 @@ import { OfferPageSkeleton } from '../offer-page-skeleton/offer-page-skeleton';
 import { OfferPageStory } from '../offer-page-story/offer-page-story';
 
 const ACTIONS: readonly MenuAction[] = [
-  { name: 'checkout.start', label: 'Go to checkout', icon: 'credit-card' },
+  {
+    name: 'checkout.start',
+    label: 'Go to checkout',
+    icon: 'credit-card',
+    isMain: true,
+  },
 ];
 
 /** Where you two stand. */
@@ -58,11 +63,9 @@ export class OfferPage {
 
   protected readonly id = injectRouteId();
   protected readonly offer = this.store.one(this.id);
-  private readonly around = this.store.list(() => ({ pageSize: 5 }));
+  private readonly around = this.store.listings(() => ({ pageSize: 4 }));
   protected readonly others = computed(() =>
-    this.around.hasValue()
-      ? this.around.value().items.filter(({ id }) => id !== this.id())
-      : [],
+    this.around.hasValue() ? this.around.value().items : [],
   );
   protected readonly actions = ACTIONS;
   protected readonly moments = computed((): readonly Moment[] => {

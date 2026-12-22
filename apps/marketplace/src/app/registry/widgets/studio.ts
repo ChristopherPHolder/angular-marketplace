@@ -2,6 +2,10 @@
 import { WidgetLoads } from '../../widgets/widgets-of';
 
 export const loads: WidgetLoads = {
+  'markets/market-switcher': () =>
+    import('@marketplace/studio/markets/widget-market-switcher').then(
+      (m) => m.MarketSwitcherWidget,
+    ),
   'themes/theme-preview': () =>
     import('@marketplace/studio/themes/widget-theme-preview').then(
       (m) => m.ThemePreviewWidget,
@@ -29,5 +33,13 @@ export const loads: WidgetLoads = {
   'modules/module-status': () =>
     import('@marketplace/studio/modules/widget-module-status').then(
       (m) => m.ModuleStatusWidget,
+    ),
+  'presets/preset-preview': () =>
+    import('@marketplace/studio/presets/widget-preset-preview').then(
+      (m) => m.PresetPreviewWidget,
+    ),
+  'interactions/interaction-preview': () =>
+    import('@marketplace/studio/interactions/widget-interaction-preview').then(
+      (m) => m.InteractionPreviewWidget,
     ),
 };

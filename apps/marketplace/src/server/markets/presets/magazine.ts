@@ -1,9 +1,9 @@
 import { Preset } from '../market-definition';
 import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
 
-/** Stories first, large pictures. */
 export const magazine: Preset = {
   name: 'magazine',
+  about: 'Stories first, large pictures.',
   configuration: {
     frame: 'magazine',
     pages: {

@@ -27,12 +27,14 @@ export class InteractionsStore {
   );
   /** Missing while it loads. */
   readonly interactions = computed(
-    (): readonly MarketInteraction[] | undefined =>
-      this.all.value()?.interactions.map((block) => {
+    (): readonly MarketInteraction[] | undefined => {
+      if (!this.all.hasValue()) return undefined;
+      return this.all.value().interactions.map((block) => {
         const before = this.published()[block.name] ?? block.standard;
         const value = this.chosen()[block.name] ?? block.standard;
         return { block, value, isChanged: value !== before };
-      }),
+      });
+    },
   );
 
   choose({ name, standard }: InteractionBlock, value: string): void {

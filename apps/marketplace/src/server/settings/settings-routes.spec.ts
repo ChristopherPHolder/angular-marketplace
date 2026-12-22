@@ -40,6 +40,49 @@ describe('settingsRoutes', () => {
     expect((await server.visitor().get(PAGE)).statusCode).toBe(401);
   });
 
+  it('gives everybody settings of their own on pages for everybody', async () => {
+    const server = await createTestServer();
+    const mine =
+      '/api/markets/sneakers/settings/account/preferences/accessibility';
+    const [ben, ada] = [
+      await server.signedIn('ben'),
+      await server.signedIn('ada'),
+    ];
+
+    await ada.put(mine, { units: 'miles' });
+
+    expect((await ada.get(mine)).json()).toEqual({ units: 'miles' });
+    expect((await ben.get(mine)).json()).toEqual({});
+    expect((await server.visitor().get(mine)).statusCode).toBe(401);
+    // They have no token yet, so this is refused even earlier.
+    expect((await server.visitor().put(mine, {})).statusCode).not.toBe(200);
+  });
+
+  it('never shows a seller what another seller saved', async () => {
+    const server = await createTestServer();
+    const drafts = '/api/markets/sneakers/settings/selling/editor/drafts';
+    const ben = await server.signedIn('ben');
+    const cleo = await server.signedIn('cleo');
+
+    await ben.put(drafts, { days: 30 });
+    await cleo.put(drafts, { days: 7 });
+
+    expect((await ben.get(drafts)).json()).toEqual({ days: 30 });
+  });
+
+  it('is shared by the people who run a market', async () => {
+    const server = await createTestServer();
+    const texts = '/api/markets/sneakers/settings/studio/texts/texts';
+    const [elif, finn] = [
+      await server.signedIn('elif'),
+      await server.signedIn('finn'),
+    ];
+
+    await elif.put(texts, { sort: 'newest' });
+
+    expect((await finn.get(texts)).json()).toEqual({ sort: 'newest' });
+  });
+
   it.each(['selling/editor/nothing', 'selling/nothing/drafts', 'a/b/c'])(
     "doesn't know %s",
     async (path) => {

@@ -1,0 +1,66 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (listing.value().saleMode !== 'auction') {
+    <ds-empty-state
+      [heading]="'This one isn’t sold at an auction' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @if (isRunning()) {
+      @switch (design) {
+        @case ('live') {
+          <purchase-bid-box-live
+            [current]="current()"
+            [least]="least()"
+            [count]="count()"
+            [bids]="latest()"
+            [busy]="bidding.isBusy()"
+            (placed)="place($event)"
+          />
+        }
+        @case ('sealed') {
+          <purchase-bid-box-sealed
+            [least]="least()"
+            [start]="listing.value().price"
+            [bids]="latest()"
+            [busy]="bidding.isBusy()"
+            (placed)="place($event)"
+          />
+        }
+        @default {
+          <purchase-bid-box-simple
+            [current]="current()"
+            [least]="least()"
+            [count]="count()"
+            [bids]="latest()"
+            [busy]="bidding.isBusy()"
+            (placed)="place($event)"
+          />
+        }
+      }
+      @if (mine(); as bid) {
+        <ds-alert tone="success">{{
+          'Your bid of {amount} is in' | text: { amount: bid | money }
+        }}</ds-alert>
+      } @else if (bidding.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    } @else {
+      <ds-alert>{{
+        'This auction is over. It ended at {amount}'
+          | text: { amount: current() | money }
+      }}</ds-alert>
+    }
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <purchase-bid-box-skeleton />
+}

@@ -1,0 +1,50 @@
+@if (!orderId) {
+  <ds-empty-state [heading]="'Open an order to see this' | text" [level]="3" />
+} @else if (order.hasValue()) {
+  @if (!label) {
+    <h2>{{ options.title | text }}</h2>
+  }
+  <section class="view">
+    <ul>
+      @for (line of order.value().lines; track line.listingId) {
+        <li>
+          <ds-image ratio="1" [src]="line.picture?.src" alt="" />
+          <span
+            >{{ line.listingName }}
+            <small
+              >{{ line.quantity | number }} × {{ line.price | money }}</small
+            ></span
+          >
+        </li>
+      }
+    </ul>
+    <dl>
+      <div>
+        <dt>{{ 'Delivery' | text }}</dt>
+        <dd>
+          {{
+            order.value().delivery.amount
+              ? (order.value().delivery | money)
+              : ('Free' | text)
+          }}
+        </dd>
+      </div>
+      <div>
+        <dt>{{ 'Of which tax' | text }}</dt>
+        <dd>{{ order.value().tax | money }}</dd>
+      </div>
+      <div class="total">
+        <dt>{{ 'Total' | text }}</dt>
+        <dd>{{ order.value().total | money }}</dd>
+      </div>
+    </dl>
+    <p><ds-icon name="truck" /> {{ order.value().addressName }}</p>
+  </section>
+} @else if (order.error()) {
+  <core-error-message
+    message="We couldn’t load this order"
+    (retry)="order.reload()"
+  />
+} @else {
+  <purchase-order-summary-skeleton />
+}

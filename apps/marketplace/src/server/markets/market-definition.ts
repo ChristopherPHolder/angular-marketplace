@@ -18,5 +18,7 @@ export interface MarketDefinition {
 export interface Preset {
   /** As in the plan. */
   readonly name: string;
+  /** What it is good for, in a few words. */
+  readonly about: string;
   readonly configuration: ConfigurationLayer;
 }

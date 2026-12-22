@@ -494,14 +494,14 @@
         {
           "name": "history",
           "pages": ["orders", "order", "buy again"],
-          "widgets": ["latest order", "order status"],
+          "widgets": ["latest order"],
           "uses": [],
           "entities": ["order"]
         },
         {
           "name": "delivery",
           "pages": ["track delivery", "delivery preferences"],
-          "widgets": ["delivery estimate", "tracking map"],
+          "widgets": ["delivery estimate"],
           "uses": ["history"],
           "entities": ["shipment"]
         },
@@ -1307,6 +1307,7 @@
           "pages": [],
           "uses": [],
           "entities": [],
+          "needs": ["editor"],
           "widgets": [
             "rich text",
             "quote",
@@ -1650,6 +1651,961 @@
       ]
     },
     {
+      "name": "warehouse",
+      "purpose": "Keep goods and get them out of the door",
+      "core": [],
+      "domains": [
+        {
+          "name": "today",
+          "pages": ["warehouse today"],
+          "widgets": ["warehouse load"],
+          "uses": [],
+          "entities": ["task", "stock-item"]
+        },
+        {
+          "name": "receiving",
+          "pages": ["expected deliveries", "receive a delivery"],
+          "widgets": ["arrivals today"],
+          "uses": ["stock"],
+          "entities": ["purchase-order", "stock-item"]
+        },
+        {
+          "name": "places",
+          "pages": ["storage places", "storage place", "warehouse plan"],
+          "widgets": ["free space"],
+          "uses": [],
+          "entities": ["storage-place"]
+        },
+        {
+          "name": "stock",
+          "pages": ["stock", "stock item", "correct the stock"],
+          "widgets": ["running low"],
+          "uses": ["places"],
+          "entities": ["stock-item", "storage-place"]
+        },
+        {
+          "name": "movements",
+          "pages": ["stock movements", "move goods"],
+          "widgets": [],
+          "uses": ["stock"],
+          "entities": ["stock-movement", "stock-item"]
+        },
+        {
+          "name": "picking",
+          "pages": ["pick lists", "pick a list"],
+          "widgets": ["waiting picks"],
+          "uses": ["stock"],
+          "entities": ["task", "order"]
+        },
+        {
+          "name": "packing",
+          "pages": ["orders to pack", "pack an order"],
+          "widgets": ["packed today"],
+          "uses": [],
+          "entities": ["order", "shipment"]
+        },
+        {
+          "name": "dispatch",
+          "pages": ["loading dock", "hand over to a carrier"],
+          "widgets": ["next pickups"],
+          "uses": ["packing"],
+          "entities": ["shipment"]
+        },
+        {
+          "name": "stocktaking",
+          "pages": ["stock counts", "count a place", "count differences"],
+          "widgets": ["last count"],
+          "uses": ["places", "stock"],
+          "entities": ["stock-item", "task"]
+        },
+        {
+          "name": "returned-goods",
+          "pages": ["returned parcels", "check a returned item"],
+          "widgets": ["returns to check"],
+          "uses": ["stock"],
+          "entities": ["claim", "stock-item"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "fleet",
+      "purpose": "Bring it to the customer with vehicles of your own",
+      "core": [],
+      "domains": [
+        {
+          "name": "today",
+          "pages": ["deliveries today"],
+          "widgets": ["drivers on the road"],
+          "uses": [],
+          "entities": ["route", "shipment"]
+        },
+        {
+          "name": "routes",
+          "pages": ["routes", "route", "plan a route"],
+          "widgets": ["late stops"],
+          "uses": ["drivers", "vehicles"],
+          "entities": ["route", "shipment"]
+        },
+        {
+          "name": "my-tour",
+          "pages": ["my tour", "stop", "proof of delivery"],
+          "widgets": ["next stop"],
+          "uses": [],
+          "entities": ["route", "shipment"]
+        },
+        {
+          "name": "drivers",
+          "pages": ["drivers", "driver"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["user", "shift"]
+        },
+        {
+          "name": "vehicles",
+          "pages": ["vehicles", "vehicle", "add a vehicle"],
+          "widgets": ["vehicles off the road"],
+          "uses": [],
+          "entities": ["vehicle"]
+        },
+        {
+          "name": "maintenance",
+          "pages": ["maintenance plan", "report a defect"],
+          "widgets": ["next inspections"],
+          "uses": ["vehicles"],
+          "entities": ["vehicle", "task"]
+        },
+        {
+          "name": "delivery-areas",
+          "pages": ["delivery areas", "delivery area", "draw a delivery area"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["delivery-area"]
+        },
+        {
+          "name": "time-windows",
+          "pages": ["time windows", "edit time windows"],
+          "widgets": ["bookable times"],
+          "uses": ["delivery-areas"],
+          "entities": ["delivery-area"]
+        },
+        {
+          "name": "failed-deliveries",
+          "pages": ["failed deliveries", "try again"],
+          "widgets": ["failed today"],
+          "uses": ["routes"],
+          "entities": ["shipment"]
+        },
+        {
+          "name": "costs",
+          "pages": ["cost per delivery"],
+          "widgets": ["delivery cost trend"],
+          "uses": [],
+          "entities": ["metric"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "stores",
+      "purpose": "Sell across the counter",
+      "core": [],
+      "domains": [
+        {
+          "name": "today",
+          "pages": ["store today"],
+          "widgets": ["store sales"],
+          "uses": [],
+          "entities": ["store", "order"]
+        },
+        {
+          "name": "directory",
+          "pages": ["stores", "store", "edit a store"],
+          "widgets": ["store status"],
+          "uses": [],
+          "entities": ["store"]
+        },
+        {
+          "name": "counter",
+          "pages": ["counter", "take a payment", "receipt"],
+          "widgets": ["last receipts"],
+          "uses": ["tills"],
+          "entities": ["order", "payment", "listing"]
+        },
+        {
+          "name": "tills",
+          "pages": ["tills", "till", "close the till"],
+          "widgets": ["cash difference"],
+          "uses": ["directory"],
+          "entities": ["till"]
+        },
+        {
+          "name": "pickup-desk",
+          "pages": ["orders to pick up", "hand over an order"],
+          "widgets": ["waiting pickups"],
+          "uses": [],
+          "entities": ["order"]
+        },
+        {
+          "name": "counter-returns",
+          "pages": ["returns at the counter", "take back an item"],
+          "widgets": [],
+          "uses": ["tills"],
+          "entities": ["claim", "order"]
+        },
+        {
+          "name": "store-stock",
+          "pages": ["stock in this store", "ask another store"],
+          "widgets": ["stock in stores"],
+          "uses": ["directory"],
+          "entities": ["stock-item", "store"]
+        },
+        {
+          "name": "appointments",
+          "pages": ["store appointments", "store appointment"],
+          "widgets": ["next appointments"],
+          "uses": [],
+          "entities": ["booking", "store"]
+        },
+        {
+          "name": "price-tags",
+          "pages": ["price tags", "print price tags"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "comparison",
+          "pages": ["stores compared"],
+          "widgets": ["best stores"],
+          "uses": ["directory"],
+          "entities": ["metric", "store"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "purchasing",
+      "purpose": "Buy what gets sold",
+      "core": [],
+      "domains": [
+        {
+          "name": "today",
+          "pages": ["purchasing today"],
+          "widgets": ["open purchase orders"],
+          "uses": [],
+          "entities": ["purchase-order", "task"]
+        },
+        {
+          "name": "suppliers",
+          "pages": ["suppliers", "supplier", "add a supplier"],
+          "widgets": ["supplier card"],
+          "uses": [],
+          "entities": ["supplier"]
+        },
+        {
+          "name": "supplier-prices",
+          "pages": ["supplier prices", "compare suppliers"],
+          "widgets": ["price changes"],
+          "uses": ["suppliers"],
+          "entities": ["supplier-price", "supplier"]
+        },
+        {
+          "name": "purchase-orders",
+          "pages": ["purchase orders", "purchase order", "order goods"],
+          "widgets": ["late deliveries"],
+          "uses": ["suppliers"],
+          "entities": ["purchase-order", "supplier"]
+        },
+        {
+          "name": "reordering",
+          "pages": ["what to reorder", "reorder rules"],
+          "widgets": ["reorder suggestions"],
+          "uses": ["purchase-orders"],
+          "entities": ["stock-item", "supplier"]
+        },
+        {
+          "name": "approvals",
+          "pages": ["purchases to approve", "approve a purchase"],
+          "widgets": ["purchases to approve"],
+          "uses": ["purchase-orders"],
+          "entities": ["purchase-order"]
+        },
+        {
+          "name": "supplier-bills",
+          "pages": ["supplier bills", "check a supplier bill"],
+          "widgets": ["bills to check"],
+          "uses": ["purchase-orders"],
+          "entities": ["invoice", "purchase-order"]
+        },
+        {
+          "name": "complaints",
+          "pages": ["complaints to suppliers", "complaint", "file a complaint"],
+          "widgets": [],
+          "uses": ["suppliers"],
+          "entities": ["case", "supplier"]
+        },
+        {
+          "name": "agreements",
+          "pages": [
+            "supply agreements",
+            "supply agreement",
+            "add an agreement"
+          ],
+          "widgets": ["agreements that end soon"],
+          "uses": ["suppliers"],
+          "entities": ["document", "supplier"]
+        },
+        {
+          "name": "supplier-quality",
+          "pages": ["supplier quality"],
+          "widgets": ["supplier score"],
+          "uses": ["suppliers"],
+          "entities": ["metric", "supplier"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "product-data",
+      "purpose": "Say the right thing about every product",
+      "core": [],
+      "domains": [
+        {
+          "name": "today",
+          "pages": ["product data today"],
+          "widgets": ["completeness of products"],
+          "uses": [],
+          "entities": ["item", "task"]
+        },
+        {
+          "name": "items",
+          "pages": ["items", "item", "edit an item"],
+          "widgets": ["recently changed items"],
+          "uses": [],
+          "entities": ["item"]
+        },
+        {
+          "name": "missing-details",
+          "pages": ["missing details", "fill in details"],
+          "widgets": ["missing details"],
+          "uses": ["items"],
+          "entities": ["item"]
+        },
+        {
+          "name": "translations",
+          "pages": ["items to translate", "translate an item"],
+          "widgets": ["translation progress"],
+          "uses": ["items"],
+          "entities": ["item"]
+        },
+        {
+          "name": "pictures",
+          "pages": ["item pictures", "assign pictures"],
+          "widgets": ["items without pictures"],
+          "uses": ["items"],
+          "entities": ["item", "media-asset"]
+        },
+        {
+          "name": "item-groups",
+          "pages": ["item groups", "item group", "build an item group"],
+          "widgets": [],
+          "uses": ["items"],
+          "entities": ["item"]
+        },
+        {
+          "name": "related-items",
+          "pages": ["related items", "relate items"],
+          "widgets": [],
+          "uses": ["items"],
+          "entities": ["item"]
+        },
+        {
+          "name": "approvals",
+          "pages": ["items to approve", "approve an item"],
+          "widgets": ["items to approve"],
+          "uses": ["items"],
+          "entities": ["item"]
+        },
+        {
+          "name": "duplicates",
+          "pages": ["possible duplicates", "merge items"],
+          "widgets": [],
+          "uses": ["items"],
+          "entities": ["item"]
+        },
+        {
+          "name": "outlets",
+          "pages": ["where items appear", "outlet rules"],
+          "widgets": ["outlet errors"],
+          "uses": ["items"],
+          "entities": ["item", "source-connection"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "customers",
+      "purpose": "Know customers and look after them",
+      "core": [],
+      "domains": [
+        {
+          "name": "today",
+          "pages": ["customers today"],
+          "widgets": ["new customers"],
+          "uses": [],
+          "entities": ["user", "task"]
+        },
+        {
+          "name": "timelines",
+          "pages": ["customers", "customer timeline"],
+          "widgets": ["customer summary"],
+          "uses": [],
+          "entities": ["user", "order", "conversation"]
+        },
+        {
+          "name": "segments",
+          "pages": ["segments", "segment", "build a segment"],
+          "widgets": ["segment size"],
+          "uses": [],
+          "entities": ["segment", "user"]
+        },
+        {
+          "name": "follow-ups",
+          "pages": ["follow-ups", "plan a follow-up"],
+          "widgets": ["follow-ups due"],
+          "uses": ["timelines"],
+          "entities": ["task", "user"]
+        },
+        {
+          "name": "calls",
+          "pages": ["call list", "log a call"],
+          "widgets": [],
+          "uses": ["timelines"],
+          "entities": ["conversation", "user"]
+        },
+        {
+          "name": "win-back",
+          "pages": ["customers at risk", "win a customer back"],
+          "widgets": ["customers at risk"],
+          "uses": ["segments"],
+          "entities": ["user", "promotion"]
+        },
+        {
+          "name": "key-accounts",
+          "pages": ["key accounts", "key account", "account plan"],
+          "widgets": ["key account health"],
+          "uses": [],
+          "entities": ["company", "order"]
+        },
+        {
+          "name": "goodwill",
+          "pages": ["goodwill", "offer goodwill"],
+          "widgets": ["goodwill this month"],
+          "uses": ["timelines"],
+          "entities": ["promotion", "user"]
+        },
+        {
+          "name": "portfolios",
+          "pages": ["my customers", "hand over customers"],
+          "widgets": [],
+          "uses": ["timelines"],
+          "entities": ["user"]
+        },
+        {
+          "name": "letters",
+          "pages": ["letters", "letter", "write a letter"],
+          "widgets": [],
+          "uses": ["timelines"],
+          "entities": ["document", "user"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "finance",
+      "purpose": "Know what is owed, paid and left",
+      "core": [],
+      "domains": [
+        {
+          "name": "today",
+          "pages": ["finance today"],
+          "widgets": ["cash position"],
+          "uses": [],
+          "entities": ["ledger-entry", "bank-transaction"]
+        },
+        {
+          "name": "ledger",
+          "pages": ["ledger", "ledger entry", "book an entry"],
+          "widgets": ["latest entries"],
+          "uses": ["accounts"],
+          "entities": ["ledger-entry", "ledger-account"]
+        },
+        {
+          "name": "accounts",
+          "pages": ["ledger accounts", "ledger account"],
+          "widgets": ["account balance"],
+          "uses": [],
+          "entities": ["ledger-account"]
+        },
+        {
+          "name": "bank-matching",
+          "pages": ["bank transactions", "match a payment"],
+          "widgets": ["unmatched payments"],
+          "uses": ["ledger"],
+          "entities": ["bank-transaction", "invoice"]
+        },
+        {
+          "name": "receivables",
+          "pages": ["open invoices", "open invoice"],
+          "widgets": ["overdue invoices"],
+          "uses": [],
+          "entities": ["invoice"]
+        },
+        {
+          "name": "reminders",
+          "pages": ["payment reminders", "send reminders"],
+          "widgets": ["reminders to send"],
+          "uses": ["receivables"],
+          "entities": ["invoice"]
+        },
+        {
+          "name": "payables",
+          "pages": ["bills to pay", "pay bills"],
+          "widgets": ["bills due"],
+          "uses": ["ledger"],
+          "entities": ["invoice", "supplier"]
+        },
+        {
+          "name": "month-end",
+          "pages": ["closing checklist", "close the month"],
+          "widgets": ["closing progress"],
+          "uses": ["ledger"],
+          "entities": ["task", "ledger-entry"]
+        },
+        {
+          "name": "tax-returns",
+          "pages": ["tax returns", "tax return"],
+          "widgets": ["next tax return"],
+          "uses": ["ledger"],
+          "entities": ["document", "metric"]
+        },
+        {
+          "name": "budgets",
+          "pages": ["budgets", "budget", "plan a budget"],
+          "widgets": ["budget used"],
+          "uses": [],
+          "entities": ["budget"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "business",
+      "purpose": "Buy for a company",
+      "core": [],
+      "domains": [
+        {
+          "name": "today",
+          "pages": ["company purchasing"],
+          "widgets": ["company spending"],
+          "uses": [],
+          "entities": ["company", "order"]
+        },
+        {
+          "name": "requisitions",
+          "pages": [
+            "purchase requests",
+            "purchase request",
+            "ask to buy something"
+          ],
+          "widgets": ["my purchase requests"],
+          "uses": ["cost-centers"],
+          "entities": ["requisition", "listing"]
+        },
+        {
+          "name": "approvals",
+          "pages": ["requests to approve", "approval rules"],
+          "widgets": ["requests to approve"],
+          "uses": ["requisitions"],
+          "entities": ["requisition", "budget"]
+        },
+        {
+          "name": "team-budgets",
+          "pages": ["team budgets", "team budget", "set a team budget"],
+          "widgets": ["budget left"],
+          "uses": ["cost-centers"],
+          "entities": ["budget", "company"]
+        },
+        {
+          "name": "order-lists",
+          "pages": ["order lists", "order list", "edit an order list"],
+          "widgets": ["reorder in one step"],
+          "uses": [],
+          "entities": ["collection", "listing"]
+        },
+        {
+          "name": "quick-order",
+          "pages": ["quick order"],
+          "widgets": ["quick order"],
+          "uses": [],
+          "entities": ["listing"]
+        },
+        {
+          "name": "agreed-prices",
+          "pages": ["agreed prices"],
+          "widgets": ["your price"],
+          "uses": [],
+          "entities": ["price", "listing", "company"]
+        },
+        {
+          "name": "cost-centers",
+          "pages": ["cost centers", "edit a cost center"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["company"]
+        },
+        {
+          "name": "spending",
+          "pages": ["spending report"],
+          "widgets": ["spending by team"],
+          "uses": ["cost-centers"],
+          "entities": ["metric", "company"]
+        }
+      ],
+      "access": "signed-in",
+      "group": "buying"
+    },
+    {
+      "name": "compliance",
+      "purpose": "Keep the rules, and be able to prove it",
+      "core": [],
+      "domains": [
+        {
+          "name": "today",
+          "pages": ["compliance today"],
+          "widgets": ["open duties"],
+          "uses": [],
+          "entities": ["task"]
+        },
+        {
+          "name": "recalls",
+          "pages": ["recalls", "recall", "start a recall"],
+          "widgets": ["recall notice"],
+          "uses": [],
+          "entities": ["recall", "item"]
+        },
+        {
+          "name": "privacy-requests",
+          "pages": ["privacy requests", "privacy request"],
+          "widgets": ["privacy requests due"],
+          "uses": [],
+          "entities": ["case", "user"]
+        },
+        {
+          "name": "records",
+          "pages": ["records", "record", "keep a record"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["document"]
+        },
+        {
+          "name": "retention",
+          "pages": ["retention rules", "edit a retention rule"],
+          "widgets": ["records to delete"],
+          "uses": ["records"],
+          "entities": ["document"]
+        },
+        {
+          "name": "product-safety",
+          "pages": ["safety checks", "check an item"],
+          "widgets": ["missing certificates"],
+          "uses": ["records"],
+          "entities": ["item", "document"]
+        },
+        {
+          "name": "name-checks",
+          "pages": ["name checks", "name check"],
+          "widgets": ["hits to check"],
+          "uses": [],
+          "entities": ["user", "case"]
+        },
+        {
+          "name": "data-incidents",
+          "pages": [
+            "data incidents",
+            "data incident",
+            "report a data incident"
+          ],
+          "widgets": [],
+          "uses": [],
+          "entities": ["case"]
+        },
+        {
+          "name": "policies",
+          "pages": ["policies", "policy", "confirm a policy"],
+          "widgets": ["policies to confirm"],
+          "uses": [],
+          "entities": ["document"]
+        },
+        {
+          "name": "audits",
+          "pages": ["audits", "audit", "prepare an audit"],
+          "widgets": ["next audit"],
+          "uses": ["records"],
+          "entities": ["task", "document"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "staff",
+      "purpose": "Plan the work and look after the team",
+      "core": [],
+      "domains": [
+        {
+          "name": "today",
+          "pages": ["my work day"],
+          "widgets": ["my next shift"],
+          "uses": [],
+          "entities": ["shift", "task"]
+        },
+        {
+          "name": "shifts",
+          "pages": ["shift plan", "shift", "plan a shift"],
+          "widgets": ["open shifts"],
+          "uses": [],
+          "entities": ["shift", "user"]
+        },
+        {
+          "name": "swaps",
+          "pages": ["shifts to swap", "offer a shift"],
+          "widgets": [],
+          "uses": ["shifts"],
+          "entities": ["shift", "user"]
+        },
+        {
+          "name": "time-clock",
+          "pages": ["my hours", "correct my hours"],
+          "widgets": ["clock in"],
+          "uses": ["shifts"],
+          "entities": ["time-entry"]
+        },
+        {
+          "name": "absences",
+          "pages": ["absences", "absence", "ask for time off"],
+          "widgets": ["days off left"],
+          "uses": [],
+          "entities": ["absence", "user"]
+        },
+        {
+          "name": "training",
+          "pages": ["courses", "course"],
+          "widgets": ["training due"],
+          "uses": [],
+          "entities": ["training", "user"]
+        },
+        {
+          "name": "tasks",
+          "pages": ["my tasks", "task", "hand out a task"],
+          "widgets": ["my tasks"],
+          "uses": [],
+          "entities": ["task", "user"]
+        },
+        {
+          "name": "handbook",
+          "pages": ["handbook", "handbook page"],
+          "widgets": [],
+          "uses": [],
+          "entities": ["document"]
+        },
+        {
+          "name": "colleagues",
+          "pages": ["colleagues", "colleague"],
+          "widgets": ["who is here"],
+          "uses": ["shifts"],
+          "entities": ["user", "shift"]
+        },
+        {
+          "name": "first-days",
+          "pages": ["first days", "first days plan"],
+          "widgets": ["first days progress"],
+          "uses": ["tasks"],
+          "entities": ["task", "user"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "repairs",
+      "purpose": "Fix it, grade it and sell it again",
+      "core": [],
+      "domains": [
+        {
+          "name": "today",
+          "pages": ["workshop today"],
+          "widgets": ["workshop load"],
+          "uses": [],
+          "entities": ["repair", "task"]
+        },
+        {
+          "name": "intake",
+          "pages": ["items taken in", "take in an item"],
+          "widgets": ["waiting items"],
+          "uses": [],
+          "entities": ["repair"]
+        },
+        {
+          "name": "grading",
+          "pages": ["items to grade", "grade an item"],
+          "widgets": ["grades this month"],
+          "uses": ["intake"],
+          "entities": ["repair", "listing"]
+        },
+        {
+          "name": "jobs",
+          "pages": ["repairs", "repair", "work on a repair"],
+          "widgets": ["repair status"],
+          "uses": [],
+          "entities": ["repair"]
+        },
+        {
+          "name": "estimates",
+          "pages": ["repair estimates", "estimate a repair"],
+          "widgets": ["estimates to approve"],
+          "uses": ["jobs"],
+          "entities": ["quote", "repair"]
+        },
+        {
+          "name": "spare-parts",
+          "pages": ["spare parts", "order a spare part"],
+          "widgets": ["missing parts"],
+          "uses": ["jobs"],
+          "entities": ["stock-item", "repair"]
+        },
+        {
+          "name": "final-checks",
+          "pages": ["items to check", "final check"],
+          "widgets": [],
+          "uses": ["jobs"],
+          "entities": ["repair"]
+        },
+        {
+          "name": "resale",
+          "pages": ["ready to sell", "put it up for sale"],
+          "widgets": ["resale value"],
+          "uses": ["grading"],
+          "entities": ["repair", "listing"]
+        },
+        {
+          "name": "trade-in",
+          "pages": ["trade in an item", "my trade-ins"],
+          "widgets": ["trade-in value"],
+          "uses": [],
+          "entities": ["quote", "listing"],
+          "access": "signed-in"
+        },
+        {
+          "name": "recycling",
+          "pages": ["items to recycle", "hand over for recycling"],
+          "widgets": [],
+          "uses": ["grading"],
+          "entities": ["repair"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "saleroom",
+      "purpose": "Run auctions in a room and online",
+      "core": [],
+      "domains": [
+        {
+          "name": "today",
+          "pages": ["saleroom today"],
+          "widgets": ["next sale"],
+          "uses": [],
+          "entities": ["auction-sale", "lot"]
+        },
+        {
+          "name": "sales",
+          "pages": ["auction sales", "auction sale", "plan a sale"],
+          "widgets": ["sale countdown"],
+          "uses": [],
+          "entities": ["auction-sale"]
+        },
+        {
+          "name": "consignments",
+          "pages": ["consignments", "consignment", "take in a consignment"],
+          "widgets": ["consignments to answer"],
+          "uses": [],
+          "entities": ["consignment", "user"]
+        },
+        {
+          "name": "lots",
+          "pages": ["lots", "lot", "describe a lot"],
+          "widgets": ["lots without pictures"],
+          "uses": ["sales", "consignments"],
+          "entities": ["lot", "listing"]
+        },
+        {
+          "name": "catalogs",
+          "pages": ["sale catalogs", "sale catalog"],
+          "widgets": ["catalog preview"],
+          "uses": ["sales"],
+          "entities": ["auction-sale", "lot"],
+          "access": "anyone"
+        },
+        {
+          "name": "bidders",
+          "pages": ["bidders", "bidder", "register to bid"],
+          "widgets": ["bidders to approve"],
+          "uses": [],
+          "entities": ["bidder", "auction-sale"]
+        },
+        {
+          "name": "live",
+          "pages": ["live saleroom", "auctioneer desk"],
+          "widgets": ["live sale"],
+          "uses": ["lots", "bidders"],
+          "entities": ["bid", "lot", "auction-sale"]
+        },
+        {
+          "name": "absentee-bids",
+          "pages": ["absentee bids", "leave a bid"],
+          "widgets": [],
+          "uses": ["lots", "bidders"],
+          "entities": ["bid", "lot"]
+        },
+        {
+          "name": "settlement",
+          "pages": ["sale results", "settle a lot"],
+          "widgets": ["sale total"],
+          "uses": ["lots"],
+          "entities": ["lot", "invoice"]
+        },
+        {
+          "name": "unsold",
+          "pages": ["unsold lots", "offer after the sale"],
+          "widgets": [],
+          "uses": ["lots"],
+          "entities": ["lot", "offer"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
       "name": "studio",
       "purpose": "Configure the markets",
       "core": [],
@@ -1853,7 +2809,7 @@
           "pages": ["presets"],
           "laterPages": ["preset editor"],
           "widgets": ["preset preview"],
-          "uses": ["themes", "layouts", "interactions"],
+          "uses": ["markets"],
           "needs": ["configuration", "theming", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market"]
@@ -2293,6 +3249,161 @@
     {
       "name": "quote",
       "uses": ["price"]
+    },
+    {
+      "name": "task",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "document",
+      "uses": ["media-asset"],
+      "views": ["row"]
+    },
+    {
+      "name": "company",
+      "uses": ["address"],
+      "views": ["row"]
+    },
+    {
+      "name": "budget",
+      "uses": ["company", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "item",
+      "uses": ["category", "media-asset"],
+      "views": ["row", "tile"]
+    },
+    {
+      "name": "segment",
+      "uses": [],
+      "views": ["row"]
+    },
+    {
+      "name": "supplier",
+      "uses": ["address"],
+      "views": ["row"]
+    },
+    {
+      "name": "supplier-price",
+      "uses": ["supplier", "item", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "purchase-order",
+      "uses": ["supplier", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "storage-place",
+      "uses": [],
+      "views": ["row"]
+    },
+    {
+      "name": "stock-item",
+      "uses": ["item", "storage-place"],
+      "views": ["row"]
+    },
+    {
+      "name": "stock-movement",
+      "uses": ["stock-item", "user"],
+      "views": ["row"]
+    },
+    {
+      "name": "vehicle",
+      "uses": [],
+      "views": ["row"]
+    },
+    {
+      "name": "route",
+      "uses": ["vehicle", "user"],
+      "views": ["row"]
+    },
+    {
+      "name": "delivery-area",
+      "uses": [],
+      "views": ["row"]
+    },
+    {
+      "name": "store",
+      "uses": ["address"],
+      "views": ["row"]
+    },
+    {
+      "name": "till",
+      "uses": ["store", "user"],
+      "views": ["row"]
+    },
+    {
+      "name": "shift",
+      "uses": ["user", "store"],
+      "views": ["row"]
+    },
+    {
+      "name": "time-entry",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "absence",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "training",
+      "uses": ["media-asset"],
+      "views": ["row"]
+    },
+    {
+      "name": "ledger-account",
+      "uses": [],
+      "views": ["row"]
+    },
+    {
+      "name": "ledger-entry",
+      "uses": ["ledger-account", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "bank-transaction",
+      "uses": ["price"],
+      "views": ["row"]
+    },
+    {
+      "name": "requisition",
+      "uses": ["user", "company", "listing", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "recall",
+      "uses": ["item"],
+      "views": ["row"]
+    },
+    {
+      "name": "repair",
+      "uses": ["user", "item", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "auction-sale",
+      "uses": ["media-asset"],
+      "views": ["row"]
+    },
+    {
+      "name": "consignment",
+      "uses": ["user", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "lot",
+      "uses": ["auction-sale", "listing", "price"],
+      "views": ["row", "tile"]
+    },
+    {
+      "name": "bidder",
+      "uses": ["user", "auction-sale"],
+      "views": ["row"]
     }
   ],
   "core": [
@@ -2672,12 +3783,12 @@
     "rating",
     "rating-input",
     "resizable-panel",
+    "scale",
     "scroll-area",
     "search-field",
     "segmented-control",
     "select",
     "signature-pad",
-    "scale",
     "skeleton",
     "slider",
     "spinner",
@@ -3398,6 +4509,228 @@
       "name": "bag.add",
       "from": "blocks/ads",
       "to": "purchase/bag"
+    },
+    {
+      "via": "topic",
+      "name": "goods.received",
+      "from": "warehouse/receiving",
+      "to": "purchasing/purchase-orders"
+    },
+    {
+      "via": "topic",
+      "name": "order.packed",
+      "from": "warehouse/packing",
+      "to": "orders/delivery"
+    },
+    {
+      "via": "topic",
+      "name": "order.placed",
+      "from": "purchase/checkout",
+      "to": "warehouse/picking"
+    },
+    {
+      "via": "topic",
+      "name": "return.checked",
+      "from": "warehouse/returned-goods",
+      "to": "orders/refunds"
+    },
+    {
+      "via": "topic",
+      "name": "parcel.delivered",
+      "from": "fleet/my-tour",
+      "to": "orders/delivery"
+    },
+    {
+      "via": "topic",
+      "name": "delivery.failed",
+      "from": "fleet/my-tour",
+      "to": "fleet/failed-deliveries"
+    },
+    {
+      "via": "topic",
+      "name": "stock.low",
+      "from": "warehouse/stock",
+      "to": "purchasing/reordering"
+    },
+    {
+      "via": "topic",
+      "name": "purchase.approved",
+      "from": "purchasing/approvals",
+      "to": "purchasing/purchase-orders"
+    },
+    {
+      "via": "topic",
+      "name": "bill.checked",
+      "from": "purchasing/supplier-bills",
+      "to": "finance/payables"
+    },
+    {
+      "via": "topic",
+      "name": "till.closed",
+      "from": "stores/tills",
+      "to": "finance/ledger"
+    },
+    {
+      "via": "topic",
+      "name": "budget.exceeded",
+      "from": "finance/budgets",
+      "to": "purchasing/approvals"
+    },
+    {
+      "via": "topic",
+      "name": "item.approved",
+      "from": "product-data/approvals",
+      "to": "selling/inventory"
+    },
+    {
+      "via": "topic",
+      "name": "recall.started",
+      "from": "compliance/recalls",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "recall.started",
+      "from": "compliance/recalls",
+      "to": "warehouse/stock"
+    },
+    {
+      "via": "topic",
+      "name": "requisition.approved",
+      "from": "business/approvals",
+      "to": "business/requisitions"
+    },
+    {
+      "via": "topic",
+      "name": "task.assigned",
+      "from": "staff/tasks",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "shift.offered",
+      "from": "staff/swaps",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "repair.finished",
+      "from": "repairs/jobs",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "lot.sold",
+      "from": "saleroom/live",
+      "to": "saleroom/settlement"
+    },
+    {
+      "via": "topic",
+      "name": "sale.settled",
+      "from": "saleroom/settlement",
+      "to": "finance/receivables"
+    },
+    {
+      "via": "topic",
+      "name": "goodwill.offered",
+      "from": "customers/goodwill",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "action",
+      "name": "bag.add",
+      "from": "business/order-lists",
+      "to": "purchase/bag"
+    },
+    {
+      "via": "action",
+      "name": "bag.add",
+      "from": "business/quick-order",
+      "to": "purchase/bag"
+    },
+    {
+      "via": "action",
+      "name": "requisition.start",
+      "from": "listing/details",
+      "to": "business/requisitions"
+    },
+    {
+      "via": "action",
+      "name": "message.start",
+      "from": "customers/timelines",
+      "to": "communication/messages"
+    },
+    {
+      "via": "action",
+      "name": "trade-in.start",
+      "from": "listing/details",
+      "to": "repairs/trade-in"
+    },
+    {
+      "via": "action",
+      "name": "consignment.start",
+      "from": "selling/onboarding",
+      "to": "saleroom/consignments"
+    },
+    {
+      "via": "action",
+      "name": "absentee-bid.start",
+      "from": "purchase/auctions",
+      "to": "saleroom/absentee-bids"
+    },
+    {
+      "via": "action",
+      "name": "task.start",
+      "from": "compliance/audits",
+      "to": "staff/tasks"
+    },
+    {
+      "via": "widget",
+      "name": "your price",
+      "from": "business/agreed-prices",
+      "to": "listing/pricing"
+    },
+    {
+      "via": "widget",
+      "name": "stock in stores",
+      "from": "stores/store-stock",
+      "to": "listing/availability"
+    },
+    {
+      "via": "widget",
+      "name": "recall notice",
+      "from": "compliance/recalls",
+      "to": "listing/details"
+    },
+    {
+      "via": "widget",
+      "name": "live sale",
+      "from": "saleroom/live",
+      "to": "purchase/auctions"
+    },
+    {
+      "via": "widget",
+      "name": "next stop",
+      "from": "fleet/my-tour",
+      "to": "orders/delivery"
+    },
+    {
+      "via": "widget",
+      "name": "my next shift",
+      "from": "staff/today",
+      "to": "account/profile"
+    },
+    {
+      "via": "action",
+      "name": "quote.start",
+      "from": "listing/details",
+      "to": "product/requests"
+    },
+    {
+      "via": "action",
+      "name": "requisition.start",
+      "from": "product/requests",
+      "to": "business/requisitions"
     }
   ],
   "toolkit": [
@@ -3454,7 +4787,38 @@
         "core/media",
         "core/maps",
         "core/notifications",
-        "core/authentication"
+        "core/authentication",
+        "entities/task",
+        "entities/document",
+        "entities/company",
+        "entities/budget",
+        "entities/item",
+        "entities/segment",
+        "entities/supplier",
+        "entities/supplier-price",
+        "entities/purchase-order",
+        "entities/storage-place",
+        "entities/stock-item",
+        "entities/stock-movement",
+        "entities/vehicle",
+        "entities/route",
+        "entities/delivery-area",
+        "entities/store",
+        "entities/till",
+        "entities/shift",
+        "entities/time-entry",
+        "entities/absence",
+        "entities/training",
+        "entities/ledger-account",
+        "entities/ledger-entry",
+        "entities/bank-transaction",
+        "entities/requisition",
+        "entities/recall",
+        "entities/repair",
+        "entities/auction-sale",
+        "entities/consignment",
+        "entities/lot",
+        "entities/bidder"
       ]
     },
     {
@@ -3603,15 +4967,40 @@
       "person or company",
       "barcode",
       "composition",
-      "table",
-      "nutrition table"
+      "table"
     ]
   },
   "entityViews": ["card", "label", "skeleton"],
   "pageParts": {
-    "list": ["page", "filter bar", "row", "card", "bulk actions"],
-    "form": ["page"],
-    "detail": ["page", "header", "summary", "main section", "related section"]
+    "list": [
+      "page",
+      "filter bar",
+      "row",
+      "summary",
+      "bulk actions",
+      "side panel",
+      "empty state",
+      "saved views"
+    ],
+    "form": [
+      "page",
+      "section 1",
+      "section 2",
+      "section 3",
+      "repeated group",
+      "summary",
+      "errors"
+    ],
+    "detail": [
+      "page",
+      "header",
+      "summary",
+      "main section",
+      "related section",
+      "history",
+      "notes",
+      "action dialog"
+    ]
   },
   "layouts": [
     {

@@ -1,0 +1,33 @@
+@if (listings.hasValue()) {
+  @if (!shown().length) {
+    <ds-empty-state
+      [heading]="'You have kept nothing for later' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('carousel') {
+        <purchase-saved-for-later-carousel
+          [options]="options"
+          [listings]="shown()"
+        />
+      }
+      @default {
+        <purchase-saved-for-later-rows
+          [options]="options"
+          [listings]="shown()"
+        />
+      }
+    }
+  }
+} @else if (listings.error()) {
+  <core-error-message
+    message="We couldn’t load the listings"
+    (retry)="listings.reload()"
+  />
+} @else {
+  <purchase-saved-for-later-skeleton />
+}

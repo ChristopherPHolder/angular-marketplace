@@ -72,7 +72,12 @@ const SHAPES: readonly (readonly [string, Partial<AttributeDefinition>, unknown]
   ['dimensions', {}, { width: number, height: number, depth: number, unit: 'cm' }],
   ['number-range', {}, { from: number, to: number }],
   ['composition', { options: ['Oak', 'Ash'] }, [{ name: 'Oak', share: number }, { name: 'Ash', share: number }]],
-  ['nutrition-table', {}, expect.objectContaining({ per: '100 g', energy: number, salt: number })],
+  ['table', { name: 'nutrition' }, expect.arrayContaining([expect.stringMatching(/^Energy \| \d+ kJ \/ \d+ kcal \| \d+$/)])],
+  [
+    'table',
+    { settings: { columns: [{ label: 'Part', options: ['Sole'] }, { label: 'Wear', type: 'number', unit: '%' }] } },
+    [expect.stringMatching(/^Sole \| \d+$/)],
+  ],
 ];
 
 describe(attributeValue, () => {

@@ -8,6 +8,8 @@
     "@marketplace/core/session/testing": "0.0.1",
     "@marketplace/core/tracking/testing": "0.0.1",
     "@marketplace/core/widgets/testing": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1",
+    "@marketplace/entities/listing/testing": "0.0.1",
     "@marketplace/entities/offer/model": "0.0.1",
     "@marketplace/entities/offer/testing": "0.0.1"
   },

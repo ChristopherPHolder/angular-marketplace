@@ -1,0 +1,53 @@
+import { Component, computed, input, output } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Button } from '@marketplace/design-system/button';
+import { Icon } from '@marketplace/design-system/icon';
+import { NumberInput } from '@marketplace/design-system/number-input';
+import { Listing, listingPrice } from '@marketplace/entities/listing/model';
+import { PriceLabel } from '@marketplace/entities/price/ui';
+import { BuyBoxOptions } from '../buy-box-options';
+import { BuyBoxWay } from '../buy-box-way';
+
+/** A box with the price, how many, and a wide button. */
+@Component({
+  selector: 'purchase-buy-box-stacked',
+  imports: [Button, Icon, NumberInput, PriceLabel, TextPipe],
+  templateUrl: './buy-box-stacked.html',
+  styles: `
+    :host {
+      display: grid;
+      gap: calc(var(--space) * 4);
+      padding: calc(var(--space) * 5);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-surface);
+    }
+    .price {
+      font-size: 1.5rem;
+    }
+    .many {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: calc(var(--space) * 3);
+      color: var(--color-text-muted);
+    }
+    p {
+      margin: 0;
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+      text-wrap: pretty;
+    }
+  `,
+})
+export class BuyBoxStacked {
+  readonly options = input.required<BuyBoxOptions>();
+  readonly listing = input.required<Listing>();
+  readonly way = input.required<BuyBoxWay | undefined>();
+  readonly isAvailable = input.required<boolean>();
+  readonly quantity = input.required<number>();
+  readonly changed = output<number>();
+  readonly pressed = output<void>();
+
+  protected readonly price = computed(() => listingPrice(this.listing()));
+}

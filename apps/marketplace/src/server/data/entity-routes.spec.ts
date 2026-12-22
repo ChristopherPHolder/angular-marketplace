@@ -1,9 +1,12 @@
 // @vitest-environment node
 import { bookingMother } from '@marketplace/entities/booking/testing';
+import { campaignMother } from '@marketplace/entities/campaign/testing';
 import { conversationMother } from '@marketplace/entities/conversation/testing';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { offerMother } from '@marketplace/entities/offer/testing';
 import { orderMother } from '@marketplace/entities/order/testing';
+import { paymentMother } from '@marketplace/entities/payment/testing';
+import { promotionMother } from '@marketplace/entities/promotion/testing';
 import { reviewMother } from '@marketplace/entities/review/testing';
 import {
   TestServerOptions,
@@ -154,6 +157,57 @@ describe('entityRoutes', () => {
     expect((await ada.get(url)).json()).toMatchObject({ status: 'accepted' });
   });
 
+  it("keeps sellers out of each other's promotions, and out of the market's own", async () => {
+    const promotion = [
+      promotionMother.build({
+        id: 'demo:1',
+        status: 'planned',
+        sellerId: 'demo:kicks',
+      }),
+      promotionMother.build({
+        id: 'demo:2',
+        status: 'active',
+        sellerId: 'demo:other',
+      }),
+      promotionMother.build({
+        id: 'demo:3',
+        status: 'active',
+        sellerId: undefined,
+      }),
+    ];
+    const server = await setup({ promotion });
+    const [ben, cleo] = [
+      await server.signedIn('ben'),
+      await server.signedIn('cleo'),
+    ];
+    const nameIt = async (client: Client, id: string) =>
+      (await client.put(`${MARKET}/promotions/${id}`, { name: 'Mine' }))
+        .statusCode;
+
+    const mine = await ben.get(`${MARKET}/promotions?side=selling`);
+
+    expect(mine.json()).toMatchObject({ total: 1, items: [{ id: 'demo:1' }] });
+    // Planned, so only its own seller knows about it.
+    expect(await nameIt(cleo, 'demo:1')).toBe(404);
+    expect(await nameIt(ben, 'demo:1')).toBe(200);
+    expect(await nameIt(ben, 'demo:2')).toBe(403);
+    expect(await nameIt(ben, 'demo:3')).toBe(403);
+  });
+
+  it('signs a promotion with the seller who makes it, and needs one', async () => {
+    const server = await setup({ promotion: [] });
+    const make = async (name: 'ben' | 'hana') =>
+      (await server.signedIn(name)).post(`${MARKET}/promotions`, {
+        name: 'Two for one',
+        sellerId: 'demo:other',
+      });
+
+    expect((await make('ben')).json()).toMatchObject({
+      sellerId: 'demo:kicks',
+    });
+    expect((await make('hana')).statusCode).toBe(403);
+  });
+
   it('lets a seller answer a review, but not improve it', async () => {
     const review = reviewMother.build({
       id: 'demo:1',
@@ -190,6 +244,65 @@ describe('entityRoutes', () => {
     ]).toEqual([1, 1, 0]);
   });
 
+  it('keeps apart what somebody bought and what they sell', async () => {
+    const bought = orderMother.build({
+      id: 'demo:1',
+      buyerId: 'demo:ben',
+      sellerId: 'demo:other',
+    });
+    const sold = orderMother.build({
+      id: 'demo:2',
+      buyerId: 'demo:ada',
+      sellerId: 'demo:kicks',
+    });
+    const server = await setup({ order: [bought, sold], listing });
+    const ben = await server.signedIn('ben');
+    const idsOf = async (query: string) =>
+      (await ben.get(`${MARKET}/${query}`))
+        .json()
+        .items.map(({ id }: Item) => id);
+
+    expect(await idsOf('orders')).toHaveLength(2);
+    expect(await idsOf('orders?side=buying')).toEqual(['demo:1']);
+    expect(await idsOf('orders?side=selling')).toEqual(['demo:2']);
+    expect(await idsOf('listings?side=selling')).toHaveLength(2);
+
+    const answers = [
+      await ben.get(`${MARKET}/orders?side=both`),
+      await server.visitor().get(`${MARKET}/listings?side=selling`),
+      await (
+        await server.signedIn('ada')
+      ).get(`${MARKET}/listings?side=selling`),
+    ];
+    expect(answers.map(({ statusCode }) => statusCode)).toEqual([
+      400, 401, 200,
+    ]);
+    expect(answers[2].json().items).toEqual([]);
+  });
+
+  it('pays a buyer back once an order is cancelled', async () => {
+    const order = orderMother.build({
+      id: 'demo:1',
+      status: 'paid',
+      buyerId: 'demo:ada',
+      sellerId: 'demo:kicks',
+    });
+    const payment = paymentMother.build({
+      id: 'demo:1',
+      status: 'paid',
+      orderId: 'demo:1',
+      payerId: 'demo:ada',
+    });
+    const server = await setup({ order: [order], payment: [payment] });
+    const ada = await server.signedIn('ada');
+
+    await ada.put(`${MARKET}/orders/demo:1`, { status: 'cancelled' });
+
+    await expect
+      .poll(async () => (await ada.get(`${MARKET}/payments/demo:1`)).json())
+      .toMatchObject({ status: 'refunded' });
+  });
+
   it("keeps what an order costs, and leaves the seller's steps to them", async () => {
     const order = orderMother.build({
       id: 'demo:1',
@@ -205,6 +318,96 @@ describe('entityRoutes', () => {
     expect((await ada.get(url)).json().total).toEqual(order.total);
     expect((await ada.put(url, { status: 'paid' })).statusCode).toBe(403);
     expect((await ada.put(url, { status: 'cancelled' })).statusCode).toBe(200);
+  });
+
+  it('shows a running ad to everybody, and what it costs only to its seller', async () => {
+    const euros = (amount: number) => ({ amount, currency: 'EUR' });
+    const ad = campaignMother.build({
+      id: 'demo:1',
+      status: 'running',
+      advertiserId: 'demo:kicks',
+      budget: euros(500),
+    });
+    const paused = { ...ad, id: 'demo:2', status: 'paused' as const };
+    const server = await setup({ campaign: [ad, paused] });
+    const seenBy = async (client: Client) =>
+      (await client.get(`${MARKET}/campaigns`))
+        .json()
+        .items.map(({ id, budget }: Item) => [id, budget]);
+
+    expect(await seenBy(server.visitor())).toEqual([['demo:1', undefined]]);
+    expect(await seenBy(await server.signedIn('cleo'))).toEqual([
+      ['demo:1', undefined],
+    ]);
+    const everything = [
+      ['demo:1', euros(500)],
+      ['demo:2', euros(500)],
+    ];
+    expect(await seenBy(await server.signedIn('ben'))).toEqual(everything);
+    expect(await seenBy(await server.signedIn('dora'))).toEqual(everything);
+  });
+
+  it.each(['filter.clicks=12', 'sort=-clicks'])(
+    'tells nobody a private number who asks with %s',
+    async (query) => {
+      const ad = campaignMother.build({
+        id: 'demo:1',
+        status: 'running',
+        advertiserId: 'demo:kicks',
+      });
+      // This source compares texts, as they stand in an address.
+      const campaign = [{ ...ad, clicks: '12' }];
+      const server = await setup({ campaign });
+      const foundBy = async (client: Client) =>
+        (await client.get(`${MARKET}/campaigns?${query}`)).json().total;
+
+      expect(await foundBy(server.visitor())).toBe(0);
+      expect(await foundBy(await server.signedIn('cleo'))).toBe(0);
+      expect(await foundBy(await server.signedIn('ben'))).toBe(1);
+      expect(await foundBy(await server.signedIn('dora'))).toBe(1);
+    },
+  );
+
+  it('leaves it to the market to approve an ad, but not to pause it', async () => {
+    const ad = campaignMother.build({
+      id: 'demo:1',
+      status: 'review',
+      advertiserId: 'demo:kicks',
+    });
+    const server = await setup({ campaign: [ad] });
+    const url = `${MARKET}/campaigns/demo:1`;
+    const [ben, dora] = [
+      await server.signedIn('ben'),
+      await server.signedIn('dora'),
+    ];
+    const setTo = async (client: Client, status: string) =>
+      (await client.put(url, { status })).statusCode;
+
+    expect(await setTo(ben, 'running')).toBe(403);
+    expect(await setTo(ben, 'rejected')).toBe(403);
+    expect(await setTo(dora, 'running')).toBe(200);
+    expect(await setTo(ben, 'paused')).toBe(200);
+    expect(await setTo(ben, 'running')).toBe(200);
+  });
+
+  it("doesn't let a new ad skip the review, or start with clicks", async () => {
+    const server = await setup({ campaign: [] });
+    const gus = await server.signedIn('gus');
+
+    const made = await gus.post(`${MARKET}/campaigns`, {
+      name: 'Shoes for rain',
+      status: 'running',
+      clicks: 900,
+    });
+    const sent = await gus.post(`${MARKET}/campaigns`, {
+      name: 'Shoes for snow',
+      status: 'review',
+    });
+
+    expect(made.json()).toMatchObject({ advertiserId: 'demo:billboard' });
+    expect(made.json()).not.toHaveProperty('status');
+    expect(made.json()).not.toHaveProperty('clicks');
+    expect(sent.json()).toMatchObject({ status: 'review' });
   });
 
   it("doesn't let anybody put words in somebody else's mouth", async () => {

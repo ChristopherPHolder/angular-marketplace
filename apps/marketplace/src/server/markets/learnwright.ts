@@ -51,8 +51,6 @@ export const learnwright: MarketDefinition = {
       'listing/media',
       'purchase/subscriptions',
       'purchase/gift-cards',
-      'community/forums',
-      'community/experts',
     ],
     catalog: {
       course: {
@@ -128,12 +126,6 @@ export const learnwright: MarketDefinition = {
         path: 'discovery/events',
         icon: 'calendar',
         module: 'discovery/events',
-      },
-      {
-        label: 'Ask an expert',
-        path: 'community/experts',
-        icon: 'users',
-        module: 'community/experts',
       },
     ],
     pages: {

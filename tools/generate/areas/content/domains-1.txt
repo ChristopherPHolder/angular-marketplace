@@ -149,7 +149,7 @@ my purchases | What is on its way, and what needs you.
 # orders/protection | order | | What happens when something goes wrong.
 buyer protection | We hold your payment until you have what you ordered.
   * What is covered: It didn't arrive, it is damaged, or it isn't what the listing said.
-  * What isn't: You paid outside this market, or you changed your mind after fourteen days.
+  * What isn't: You paid outside this market, or you changed your mind after thirty days.
   * How long: Thirty days from the day it arrived. For vehicles and machines, fourteen.
 # orders/history | order | paid,cancelled | What somebody ordered so far.
 orders | Everything you ordered, with the newest on top.
@@ -166,7 +166,7 @@ arrange a pickup | ask | Book the pickup | Booked. Bring the code from the e-mai
   Where: Place!~choice Harbour Street 12/Station Square/Mill Lane depot; Somebody else picks it up~yes; Their name
   When: Day!~date; Time!~time
 # orders/returns | order | returned | Sending something back.
-start a return | ask | Ask for the return | The seller knows. The label is in your e-mail. | You have fourteen days, and don't have to say why. It helps the seller if you do.
+start a return | ask | Ask for the return | The seller knows. The label is in your e-mail. | You have thirty days, and don't have to say why. It helps the seller if you do.
   What: Reason!~choice Doesn't fit/Damaged/Not as described/Changed my mind; What happened?~long; Opened or used~yes
   How: How does it go back?!~choice Drop it at a shop/Have it picked up; What do you want instead?!~choice My money/Another one/Store credit
 return | How far your return is.
@@ -314,7 +314,7 @@ scheduled exports | rows Name; Every; Next~date; Goes to | Files that come by th
   Weekly views | Week | 2026-03-16 | team@harbour.example
 # earnings/balance | payment | | What a seller has in their account.
 balance | What is yours, what is on hold, and what comes next.
-  * Why some of it waits: We hold a payment until the buyer has had two days to look at what arrived.
+  * Why some of it waits: We hold a payment until the buyer has had three days to look at what arrived.
 transactions | Every payment in and out.
 # earnings/payouts | payout | cancelled,scheduled | Money on its way to the bank.
 payouts | What went to your bank, and what is next.

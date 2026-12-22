@@ -18,6 +18,18 @@ const NEW: Readonly<Record<string, Told>> = {
   review: { topic: 'review.posted', text: 'Somebody wrote a review' },
   question: { topic: 'question.asked', text: 'Somebody has a question' },
   booking: { topic: 'booking.requested', text: 'Somebody wants to come by' },
+  claim: {
+    topic: 'claim.opened',
+    text: 'A buyer reported a problem',
+    tone: 'warning',
+  },
+};
+
+/** For these reasons a claim is about sending something back. */
+const RETURNS = ['changed-mind', 'damaged', 'not-as-described'];
+const RETURN: Told = {
+  topic: 'return.requested',
+  text: 'A buyer wants to send something back',
 };
 
 /** And whoever made it hears what became of it, by its new status. */
@@ -43,6 +55,29 @@ const NEXT: Readonly<Record<string, Readonly<Record<string, Told>>>> = {
       tone: 'warning',
     },
   },
+  payment: {
+    refunded: {
+      topic: 'refund.sent',
+      text: 'Your money is on its way back',
+      tone: 'success',
+    },
+    'partly-refunded': {
+      topic: 'refund.sent',
+      text: 'Part of your money is on its way back',
+      tone: 'success',
+    },
+  },
+  claim: {
+    decided: {
+      topic: 'claim.resolved',
+      text: 'There is an answer to your claim',
+      tone: 'success',
+    },
+    'waiting-for-buyer': {
+      topic: 'claim.answered',
+      text: 'The seller has a question for you',
+    },
+  },
   question: {
     answered: {
       topic: 'question.answered',
@@ -66,6 +101,8 @@ const NEXT: Readonly<Record<string, Readonly<Record<string, Told>>>> = {
 const MAKERS: Readonly<Record<string, string>> = {
   offer: 'buyerId',
   order: 'buyerId',
+  payment: 'payerId',
+  claim: 'openedById',
   question: 'askedById',
   booking: 'guestId',
 };
@@ -102,7 +139,10 @@ export async function tellPeople(
     return;
   }
   if (!before) {
-    if (NEW[kind]) await tell(await sellerBehind(data, item), NEW[kind]);
+    const isReturn =
+      kind === 'claim' && RETURNS.includes(String(item['reason']));
+    const told = isReturn ? RETURN : NEW[kind];
+    if (told) await tell(await sellerBehind(data, item), told);
     return;
   }
   if (before['status'] === item['status']) return;
@@ -113,7 +153,11 @@ export async function tellPeople(
     await tell(await sellerBehind(data, item), told);
 }
 
-async function sellerBehind(data: MarketData, item: Item): Promise<unknown> {
+async function sellerBehind(data: MarketData, about: Item): Promise<unknown> {
+  const item =
+    typeof about['orderId'] === 'string'
+      ? await data.findOne('order', about['orderId'])
+      : about;
   const listingId = item['listingId'];
   const listings =
     item['sellerId'] || typeof listingId !== 'string'

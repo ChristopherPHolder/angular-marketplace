@@ -13,7 +13,12 @@ import { SellerProfilePageSkeleton } from '../seller-profile-page-skeleton/selle
 import { SellerProfilePageStory } from '../seller-profile-page-story/seller-profile-page-story';
 
 const ACTIONS: readonly MenuAction[] = [
-  { name: 'message.start', label: 'Write a message', icon: 'message' },
+  {
+    name: 'message.start',
+    label: 'Write a message',
+    icon: 'message',
+    isMain: true,
+  },
 ];
 
 /** Who they are, and how others found them. */

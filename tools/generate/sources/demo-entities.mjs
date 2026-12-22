@@ -705,6 +705,8 @@ const FEE = 0.06;`,
         id,
         name,
         status,
+        // The market itself gives every fifth, and the seller people sign in as most of the others.
+        sellerId: index % 5 === 4 ? undefined : demo.world.sellers[index % 3 ? 0 : index].id,
         kind,
         code: chance.happens(0.7) ? \`\${name.replace(/[^A-Za-z]/g, '').slice(0, 6).toUpperCase()}\${10 + index}\` : undefined,
         percentage: kind === 'percentage' ? chance.between(1, 6) * 5 : undefined,

@@ -9,6 +9,8 @@
     "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/navigation/util": "0.0.1",
     "@marketplace/core/notifications/util": "0.0.1",
+    "@marketplace/entities/listing/data-access": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1",
     "@marketplace/entities/offer/data-access": "0.0.1",
     "@marketplace/entities/offer/model": "0.0.1"
   },

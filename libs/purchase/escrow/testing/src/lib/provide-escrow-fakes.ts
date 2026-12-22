@@ -9,6 +9,7 @@ import { LayoutRegistry } from '@marketplace/core/layout/util';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
+import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
 import { Order } from '@marketplace/entities/order/model';
 import {
   OrderRepositoryFake,
@@ -51,6 +52,7 @@ export function provideEscrowFakes(
     },
     providePaymentRepositoryFake(),
     provideOrderRepositoryFake(),
+    provideListingRepositoryFake(),
     provideEnvironmentInitializer(() => {
       inject(PaymentRepositoryFake).setPayments(
         seed.payments ?? paymentMother.list(5),

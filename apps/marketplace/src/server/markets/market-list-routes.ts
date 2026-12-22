@@ -12,7 +12,11 @@ const presets = Object.values(allPresets);
 
 const preset = {
   type: 'object',
-  properties: { name: { type: 'string' }, configuration: anyObject },
+  properties: {
+    name: { type: 'string' },
+    about: { type: 'string' },
+    configuration: anyObject,
+  },
 } as const;
 
 export interface MarketListOptions {

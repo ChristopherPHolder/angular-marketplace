@@ -45,12 +45,14 @@ export class NotificationRulesPage {
   );
   protected readonly groups = computed(() => {
     const before = this.draft.published()?.notifications ?? [];
-    const topics = (this.all.value()?.topics ?? []).map(({ name }) => {
-      const [about, happens = about] = name.split('.');
-      const show = placeIn(this.rules(), name);
-      const isChanged = show !== placeIn(before, name);
-      return { name, about, label: toWords(happens), show, isChanged };
-    });
+    const topics = (this.all.hasValue() ? this.all.value().topics : []).map(
+      ({ name }) => {
+        const [about, happens = about] = name.split('.');
+        const show = placeIn(this.rules(), name);
+        const isChanged = show !== placeIn(before, name);
+        return { name, about, label: toWords(happens), show, isChanged };
+      },
+    );
     return [...groupBy(topics, ({ about }) => about)].map(([name, topics]) => ({
       name,
       label: toWords(name),

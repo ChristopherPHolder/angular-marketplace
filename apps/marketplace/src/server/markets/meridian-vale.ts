@@ -52,8 +52,6 @@ export const meridianVale: MarketDefinition = {
       'listing/viewings',
       'purchase/offers',
       'purchase/escrow',
-      'services/insurance',
-      'services/valuation',
     ],
     catalog: {
       watch: {
@@ -133,12 +131,6 @@ export const meridianVale: MarketDefinition = {
         path: 'discovery/guides',
         icon: 'bookmark',
         module: 'discovery/guides',
-      },
-      {
-        label: 'Valuation',
-        path: 'services/valuation',
-        icon: 'chart',
-        module: 'services/valuation',
       },
     ],
     pages: {

@@ -51,7 +51,7 @@ const KINDS: Readonly<Record<string, Kind>> = {
   discounts: {
     prefix: 'disc_',
     first: firstDiscounts,
-    fresh: (input, id) => newDiscount(input as DiscountInput, id),
+    fresh: (input, id, book) => newDiscount(input as DiscountInput, id, book),
   },
   customers: {
     prefix: 'cus_',

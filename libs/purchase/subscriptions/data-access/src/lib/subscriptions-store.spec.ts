@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
+import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
 import {
   OrderRepositoryFake,
   orderMother,
@@ -50,6 +51,7 @@ describe(SubscriptionsStore, () => {
         provideMarket({ market: 'wheels' }),
         provideApiClientFake(),
         provideOrderRepositoryFake(),
+        provideListingRepositoryFake(),
         providePaymentRepositoryFake(),
       ],
     });

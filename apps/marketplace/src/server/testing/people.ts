@@ -1,7 +1,7 @@
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
 import { Person } from '../session/person';
 
-/** Ada buys, Ben and Cleo sell. The others work for the market: Dora with people, Elif and Finn in the studio. */
+/** Ada buys, Ben and Cleo sell. The others work for the market: Dora with people, Elif and Finn in the studio. Gus sells and pays for ads. Hana may sell, but has no shop yet. */
 export const people = {
   ada: { id: 'demo:ada', name: 'Ada', secret: 'refresh-token' },
   ben: {
@@ -13,6 +13,7 @@ export const people = {
       'selling.editor.view',
       'selling.editor.manage',
       'selling.sales.view',
+      'selling.promotions.manage',
     ],
   },
   cleo: {
@@ -41,6 +42,17 @@ export const people = {
     id: 'demo:finn',
     name: 'Finn',
     permissions: ['studio.texts.view', 'studio.texts.manage'],
+  },
+  gus: {
+    id: 'demo:gus',
+    name: 'Gus',
+    sellerId: 'demo:billboard',
+    permissions: ['advertising.campaigns.manage'],
+  },
+  hana: {
+    id: 'demo:hana',
+    name: 'Hana',
+    permissions: ['selling.promotions.manage'],
   },
 } satisfies Record<string, Person>;
 

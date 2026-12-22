@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { ENTITY_RULES } from './data/entity-rules';
-import { domains } from './registry/domains';
 import { createTestServer } from './testing/create-test-server';
+import { readPlan } from './testing/plan';
 
 describe('api', () => {
   it('lists the markets', async () => {
@@ -80,9 +80,11 @@ describe('api', () => {
     },
   );
 
-  it('asks only for permissions the plan has', () => {
+  it('asks only for permissions the plan has, or gets later', () => {
     const planned = new Set(
-      domains.flatMap(({ view, manage }) => [view, manage]),
+      readPlan()
+        .everyModule.map((module) => module.replace('/', '.'))
+        .flatMap((domain) => [`${domain}.view`, `${domain}.manage`]),
     );
     const asked = Object.values(ENTITY_RULES)
       .flatMap(({ read, create, staff }) => [read, create, staff].flat())
