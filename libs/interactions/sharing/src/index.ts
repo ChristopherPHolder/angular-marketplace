@@ -1,2 +1,2 @@
 export * from './lib/sharing';
-export * from './lib/share';
+export * from './lib/sharing/sharing';
