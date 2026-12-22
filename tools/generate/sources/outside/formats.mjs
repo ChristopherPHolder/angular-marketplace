@@ -285,7 +285,7 @@ const USES = [
 ];
 
 /** `formats.ts` of a connection, with only what that system needs. */
-export function formatsFile({ source, what, names, theirIds, ownIds }) {
+export function formatsFile({ source, what, names, ownIds }) {
   const code = [...names].sort().flatMap((name) => FORMATS[name].code ?? []);
   const text = code.join('\n\n');
   return `${USES.filter(([type]) => new RegExp(`\\b${type}\\b`).test(text))

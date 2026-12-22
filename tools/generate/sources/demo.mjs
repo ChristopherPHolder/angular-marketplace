@@ -64,7 +64,6 @@ export function demoEntityFiles(name) {
   const make = `make${many}`;
   const usesChance = own.make.includes('chance');
   const usesCount = /\bcount\(/.test(own.make);
-  const modelTypes = record === typeName ? [] : [];
   const canBecome = `can${typeName}Become`;
 
   const world = [...(usesChance || own.before?.includes('Chance') ? ['type Chance'] : []), ...from];
@@ -157,8 +156,6 @@ const KNOWN_NAMES = { 'user demo:1': 'Ada Field', 'user demo:2': 'Milo Brandt', 
 function specFile({ entity, own, source, references }) {
   const { name, typeName, plural, label, labelMany, statuses } = entity;
   const { draft, expects = {}, few } = own;
-  const many = camel(plural);
-  const article = /^[aeio]/i.test(label) ? 'an' : 'a';
   const start = statuses?.find(({ value }) => value === (own.begin?.status?.replaceAll("'", '') ?? statuses[0].value));
   const refused = statuses?.find(({ value }) => value !== start.value && !start.next.includes(value));
   const known = references

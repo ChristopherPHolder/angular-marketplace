@@ -2,7 +2,7 @@
 import { pascal } from '../../names.mjs';
 import { formatsFile } from './formats.mjs';
 import { bookFile, recordsFile } from './records.mjs';
-import { DEMO_KEY, standInFile } from './stand-in.mjs';
+import { standInFile } from './stand-in.mjs';
 
 export function connectionFiles(system) {
   const { name, what, resources, extra = {} } = system;
