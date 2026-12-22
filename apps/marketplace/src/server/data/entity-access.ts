@@ -1,5 +1,5 @@
 import { HttpError } from '../http/http-error';
-import { Body } from '../http/read';
+import { Body } from '../http/schemas';
 import { Visitor, can, requireSignedIn } from '../session/visitor';
 import { EntityRules } from './entity-rules';
 
@@ -7,23 +7,27 @@ export interface Item extends Body {
   readonly id: string;
 }
 
+/** Finds what something is about. */
+export type Lookup = (
+  kind: 'order' | 'listing',
+  id: string,
+) => Promise<Item | undefined>;
+
+/** On which side of something a visitor stands. */
+interface Sides {
+  /** They made it, or it is addressed to them. */
+  readonly isMaker: boolean;
+  readonly isSeller: boolean;
+  readonly canRead: boolean;
+}
+
 /** What one visitor may do with one kind of thing. */
 export class EntityAccess {
   constructor(
     private readonly rules: EntityRules,
     private readonly visitor: Visitor,
-    /** Whether the order something is about belongs to this visitor. */
-    private readonly ownsOrder: (orderId: string) => Promise<boolean>,
+    private readonly lookup: Lookup,
   ) {}
-
-  get isStaff(): boolean {
-    return this.hasOneOf(this.rules.staff);
-  }
-
-  /** Everybody sees the same, so nothing has to be looked at one by one. */
-  get seesOnlyPublic(): boolean {
-    return this.rules.read === 'anyone' && !this.visitor.user;
-  }
 
   /** Before asking anybody for a list. */
   checkRead(): void {
@@ -46,39 +50,50 @@ export class EntityAccess {
     if (read === 'anyone') {
       const isPublic =
         !publicStatuses || publicStatuses.includes(String(item['status']));
-      return isPublic || this.owns(item);
+      return isPublic || (await this.sidesOf(item)).canRead;
     }
-    return read === 'theirs' ? this.owns(item) : this.hasOneOf(read);
+    if (read === 'theirs') return (await this.sidesOf(item)).canRead;
+    return this.hasOneOf(read);
   }
 
   async checkChange(item: Item, changes: Body): Promise<void> {
     requireSignedIn(this.visitor);
     if (this.isStaff) return;
-    if (!(await this.owns(item))) refuse();
-    const answers = this.rules.sellerStatuses ?? [];
-    if (answers.includes(String(changes['status'])) && !this.isSellerOf(item)) {
+    const { isMaker, isSeller } = await this.sidesOf(item);
+    if (!isMaker && !isSeller) refuse();
+    const { sellerFields, sellerStatuses = [] } = this.rules;
+    if (!sellerFields || (isMaker && isSeller)) return;
+    const isAllowed = Object.keys(changes).every((name) =>
+      isSeller
+        ? sellerFields.includes(name)
+        : name === 'status' || !sellerFields.includes(name),
+    );
+    if (!isAllowed) refuse();
+    if (isMaker && sellerStatuses.includes(String(changes['status']))) {
       throw new HttpError(403, 'That is up to the seller');
     }
   }
 
-  /** What somebody sends, without what isn't theirs to say. */
-  clean(draft: Body): Body {
-    const { staffFields = [], people = [], seller } = this.rules;
-    const refused = this.isStaff
-      ? ['id']
-      : ['id', ...staffFields, ...people, ...(seller ? [seller] : [])];
-    return without(draft, refused);
+  /** What somebody changes, without what isn't theirs to say. */
+  clean(changes: Body): Body {
+    const { fixedFields = [] } = this.rules;
+    const own = this.withoutOthers(changes);
+    return this.isStaff ? own : without(own, fixedFields);
   }
 
   /** Whoever makes something is who the session says, whatever was sent. */
   sign(draft: Body, listingSellerId?: string): Body {
-    const { people = [], seller, create } = this.rules;
+    const { people = [], seller, create, sellerFields = [] } = this.rules;
     const [maker, other] = people;
     const { user, sellerId } = this.visitor;
     const isSeller = Array.isArray(create);
     const owner = isSeller ? sellerId : listingSellerId;
     return {
-      ...this.clean(draft),
+      // A new offer isn't accepted yet, and a new review has no answer.
+      ...without(
+        this.withoutOthers(draft),
+        isSeller ? [] : ['status', ...sellerFields],
+      ),
       // Such as the person a message goes to.
       ...(other && draft[other] ? { [other]: draft[other] } : {}),
       ...(maker && maker !== 'id' && user ? { [maker]: user.id } : {}),
@@ -88,26 +103,42 @@ export class EntityAccess {
 
   async show(item: Item): Promise<Item> {
     const { privateFields } = this.rules;
-    if (!privateFields || this.isStaff || (await this.owns(item))) return item;
-    return without(item, privateFields) as Item;
+    if (!privateFields || this.isStaff) return item;
+    const { isMaker } = await this.sidesOf(item);
+    return isMaker ? item : (without(item, privateFields) as Item);
   }
 
-  private async owns(item: Item): Promise<boolean> {
-    const { people = [], throughOrder } = this.rules;
-    const { user } = this.visitor;
-    if (!user) return false;
-    if (people.some((field) => item[field] === user.id)) return true;
-    if (this.isSellerOf(item)) return true;
-    const orderId = item['orderId'];
-    return throughOrder && typeof orderId === 'string'
-      ? this.ownsOrder(orderId)
-      : false;
+  private withoutOthers(draft: Body): Body {
+    const { staffFields = [], people = [], seller } = this.rules;
+    if (this.isStaff) return without(draft, ['id']);
+    const theirs = seller ? [...people, seller] : people;
+    return without(draft, ['id', ...staffFields, ...theirs]);
   }
 
-  private isSellerOf(item: Item): boolean {
-    const { seller } = this.rules;
-    const { sellerId } = this.visitor;
-    return Boolean(seller && sellerId && item[seller] === sellerId);
+  private get isStaff(): boolean {
+    return this.hasOneOf(this.rules.staff);
+  }
+
+  private async sidesOf(item: Item): Promise<Sides> {
+    const { people = [], seller, throughOrder, throughListing } = this.rules;
+    const { user, sellerId } = this.visitor;
+    if (!user) return { isMaker: false, isSeller: false, canRead: false };
+    const isMaker = people.some((field) => item[field] === user.id);
+    const sells = (one: Item | undefined, field: string) =>
+      Boolean(sellerId && one?.[field] === sellerId);
+    const order = throughOrder && (await this.find('order', item['orderId']));
+    const listing =
+      throughListing && (await this.find('listing', item['listingId']));
+    const isSeller =
+      (seller ? sells(item, seller) : false) ||
+      (order ? sells(order, 'sellerId') : false) ||
+      (listing ? sells(listing, 'sellerId') : false);
+    const isBuyer = order ? order['buyerId'] === user.id : false;
+    return { isMaker, isSeller, canRead: isMaker || isSeller || isBuyer };
+  }
+
+  private async find(kind: 'order' | 'listing', id: unknown) {
+    return typeof id === 'string' ? this.lookup(kind, id) : undefined;
   }
 
   private hasOneOf(permissions: readonly string[]): boolean {

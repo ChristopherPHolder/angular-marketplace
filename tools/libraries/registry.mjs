@@ -150,10 +150,28 @@ export const areas: Routes = [${areas.join(',\n')}];
       return [`{ source: '${source}', kind: '${kind}', create: ${create} }`];
     }),
   );
-  files[`${SERVER}/sources.ts`] = `${HEADER}${imports.join('\n')}
+  const connections = map.sources.flatMap(({ name: source }) => {
+    const library = `sources/${source}/connection`;
+    const create = `create${pascal(source)}Connection`;
+    if (!has(library, create)) return [];
+    imports.push(`import { ${create} } from '${importPathOf(library)}';`);
+    return [`'${source}': ${create}`];
+  });
+  files[`${SERVER}/sources.ts`] = `${HEADER}import { MarketConfiguration } from '@marketplace/core/configuration/util';
+${imports.join('\n')}
+
+export interface PlannedSource {
+  readonly source: string;
+  readonly kind: string;
+  /** Each source has a connection of its own type, made by the function below. */
+  readonly create: (market: MarketConfiguration, connection: never) => unknown;
+}
 
 /** Every source there is an adapter for. A market chooses among them. */
-export const sources = [${sources.join(',\n')}] as const;
+export const sources: readonly PlannedSource[] = [${sources.join(',\n')}];
+
+/** How to reach each of them. Once per server is enough. */
+export const connections: Readonly<Record<string, () => unknown>> = {${connections.join(',\n')}};
 `;
 
   const facts = domains.map(({ area, domain, path }) => {

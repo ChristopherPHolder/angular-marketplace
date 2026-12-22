@@ -20,13 +20,22 @@ export interface EntityRules {
   readonly people?: readonly string[];
   /** The field with the seller it belongs to. */
   readonly seller?: string;
-  /** Belongs to whoever the order belongs to. */
+  /** Both sides of the order it is about can see it, and the seller changes it. */
   readonly throughOrder?: boolean;
+  /** The seller of the listing it is about is the seller here too. */
+  readonly throughListing?: boolean;
   /** Fields nobody sees or sets who isn't staff or the owner. */
   readonly privateFields?: readonly string[];
   /** Fields only staff can set. */
   readonly staffFields?: readonly string[];
-  /** The seller's answer, which the other side can't give for them. */
+  /**
+   * What the seller says about something another person made. They can't change
+   * the rest, such as the stars of a review, and nobody else can say it for them.
+   */
+  readonly sellerFields?: readonly string[];
+  /** Settled once it is made, such as what an order costs. */
+  readonly fixedFields?: readonly string[];
+  /** Steps only the seller can take. */
   readonly sellerStatuses?: readonly string[];
 }
 
@@ -124,6 +133,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     people: ['authorId'],
     seller: 'sellerId',
     staffFields: ['status'],
+    sellerFields: ['answer'],
   },
   question: {
     plural: 'questions',
@@ -132,13 +142,19 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     staff: ['operations.moderation.manage'],
     publicStatuses: ['open', 'answered'],
     people: ['askedById'],
+    throughListing: true,
+    sellerFields: ['answer', 'answeredById'],
+    sellerStatuses: ['answered'],
   },
   booking: {
     plural: 'bookings',
     read: 'theirs',
     create: 'signed-in',
-    staff: ['selling.sales.manage', 'operations.order-admin.manage'],
+    staff: ['operations.order-admin.manage'],
     people: ['guestId'],
+    throughListing: true,
+    sellerFields: ['status'],
+    sellerStatuses: ['confirmed', 'completed', 'declined', 'missed'],
   },
   offer: {
     plural: 'offers',
@@ -147,6 +163,8 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     staff: ['operations.order-admin.manage'],
     people: ['buyerId'],
     seller: 'sellerId',
+    fixedFields: ['listingId', 'askingPrice'],
+    sellerFields: ['status', 'counterAmount'],
     sellerStatuses: ['accepted', 'countered', 'declined'],
   },
   bid: {
@@ -165,6 +183,9 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     staff: ['operations.order-admin.manage'],
     people: ['buyerId'],
     seller: 'sellerId',
+    sellerFields: ['status', 'expectedAt'],
+    fixedFields: ['lines', 'subtotal', 'delivery', 'tax', 'total'],
+    sellerStatuses: ['paid', 'preparing', 'ready', 'shipped', 'delivered'],
   },
   shipment: {
     plural: 'shipments',
@@ -179,6 +200,8 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     create: 'anyone',
     staff: ['operations.payment-admin.manage'],
     people: ['payerId'],
+    staffFields: ['status'],
+    fixedFields: ['amount', 'orderId'],
     throughOrder: true,
   },
   payout: {
@@ -208,7 +231,8 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     plural: 'promotions',
     read: 'anyone',
     create: ['selling.promotions.manage'],
-    staff: ['selling.promotions.manage'],
+    // Promotions don't say whose they are, so a seller can't change them yet.
+    staff: ['studio.selling-rules.manage'],
     publicStatuses: ['active'],
   },
   campaign: {

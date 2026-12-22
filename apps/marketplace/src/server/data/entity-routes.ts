@@ -1,19 +1,28 @@
-import { Request, Router } from 'express';
+import { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { Page, fromQueryParams } from '@marketplace/core/api/util';
-import { SourceFacts } from '@marketplace/core/sources/util';
-import { answer, HttpError } from '../http/http-error';
-import { readBody } from '../http/read';
+import {
+  Body,
+  item as anyItem,
+  listQuery,
+  nothing,
+  openObject,
+  pageOf,
+  sourceId,
+} from '../http/schemas';
+import { HttpError } from '../http/http-error';
+import { OpenMarket } from '../markets/open-market';
 import { Visitor } from '../session/visitor';
-import { EntityAccess, Item } from './entity-access';
+import { EntityAccess, Item, Lookup } from './entity-access';
 import { ENTITY_RULES, KIND_BY_PLURAL } from './entity-rules';
 import { MarketData } from './market-data';
+import { withOwnMessages } from './own-messages';
 
 const PAGE_SIZE = 24;
 const IDS_AT_ONCE = 100;
 
 /** Something was made or changed, for whoever wants to tell people about it. */
 export interface EntityChange {
-  readonly market: string;
+  readonly market: OpenMarket;
   readonly kind: string;
   readonly item: Item;
   readonly before?: Item;
@@ -21,135 +30,200 @@ export interface EntityChange {
 }
 
 export interface EntityRoutesOptions {
-  readonly market: string;
-  readonly facts: SourceFacts;
-  readonly data: MarketData;
-  readonly visitorOf: (request: Request) => Visitor;
-  readonly onChange?: (change: EntityChange) => void;
+  readonly onChange: (change: EntityChange) => void;
 }
 
+interface Address {
+  readonly entities: string;
+  readonly id: string;
+}
+type Asked = FastifyRequest<{ Params: Pick<Address, 'entities'> }>;
+
+const entities = { type: 'string', enum: [...KIND_BY_PLURAL.keys()] };
+const listParams = { type: 'object', properties: { entities } };
+const itemParams = {
+  type: 'object',
+  properties: { entities, id: sourceId },
+};
+
 /** `/:entities` and `/:entities/:id`, the same for all of them. */
-export function entityRoutes(options: EntityRoutesOptions): Router {
-  const { market, facts, data, visitorOf, onChange } = options;
-  const routes = Router();
-
-  routes.param('entities', (_request, _response, next, plural: string) =>
-    next(
-      KIND_BY_PLURAL.has(plural)
-        ? undefined
-        : new HttpError(404, "This doesn't exist"),
-    ),
-  );
-
-  routes.get(
+export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
+  app,
+  { onChange },
+) => {
+  app.get<{
+    Params: Pick<Address, 'entities'>;
+    Querystring: Readonly<Record<string, string>>;
+  }>(
     '/:entities',
-    answer(async (request, response) => {
-      const { kind, access } = open(request);
+    {
+      schema: {
+        params: listParams,
+        querystring: {
+          ...listQuery,
+          properties: {
+            ...listQuery.properties,
+            ids: { type: 'string', maxLength: 8000 },
+          },
+        },
+        response: { 200: pageOf(anyItem) },
+      },
+    },
+    async (request): Promise<Page<Item>> => {
+      const { kind, access, data, facts } = open(request);
       access.checkRead();
-      if (typeof request.query['ids'] === 'string') {
+      if (request.query['ids'] !== undefined) {
         const ids = request.query['ids'].split(',').slice(0, IDS_AT_ONCE);
-        response.json(await showAll(access, await data.find(kind, ids)));
-        return;
+        const items = await showAll(access, await data.find(kind, ids));
+        const { length } = items;
+        return { items, total: length, page: 1, pageSize: length };
       }
       const {
         page = 1,
         pageSize = PAGE_SIZE,
         ...wanted
       } = fromQueryParams(request.query);
-      const category = await categoryPath(wanted.filters?.['categoryId']);
+      const category = await categoryPath(data, wanted.filters?.['categoryId']);
       const all = await data.all(kind, wanted, { ...facts, category });
       const visible = await filterAsync(all, (item) => access.canSee(item));
       const start = (page - 1) * pageSize;
-      const found: Page<Item> = {
+      return {
         items: await showAll(access, visible.slice(start, start + pageSize)),
         total: visible.length,
         page,
         pageSize,
       };
-      response.json(found);
-    }),
+    },
   );
 
-  routes.get(
+  app.get<{ Params: Address }>(
     '/:entities/:id',
-    answer(async (request, response) => {
-      const { kind, access } = open(request);
+    { schema: { params: itemParams, response: { 200: anyItem } } },
+    async (request) => {
+      const { kind, access, data } = open(request);
       access.checkRead();
-      const item = await visibleItem(kind, request.params['id'], access);
-      response.json(await access.show(item));
-    }),
+      return access.show(
+        await visibleItem(data, kind, request.params.id, access),
+      );
+    },
   );
 
-  routes.post(
+  app.post<{ Params: Pick<Address, 'entities'>; Body: Body }>(
     '/:entities',
-    answer(async (request, response) => {
-      const { kind, access, visitor } = open(request);
-      access.checkCreate();
-      const draft = readBody(request.body);
-      const signed = access.sign(draft, await sellerOf(draft['listingId']));
-      const category = await categoryPath(signed['categoryId']);
-      const item = await data.create(kind, signed, { ...facts, category });
-      onChange?.({ market, kind, item, visitor });
-      response.status(201).json(await access.show(item));
-    }),
+    {
+      bodyLimit: 200 * 1024,
+      onRequest: async (request) => open(request).access.checkCreate(),
+      schema: {
+        params: listParams,
+        body: openObject,
+        response: { 201: anyItem },
+      },
+    },
+    async (request, reply) => {
+      const { kind, access, visitor, market, data, facts } = open(request);
+      const seller = await sellerOf(data, listingIn(request.body));
+      const draft = withOwnMessages(access.sign(request.body, seller), visitor);
+      const category = await categoryPath(data, draft['categoryId']);
+      const item = await data.create(kind, draft, { ...facts, category });
+      onChange({ market, kind, item, visitor });
+      reply.code(201);
+      return access.show(item);
+    },
   );
 
-  routes.put(
+  app.put<{ Params: Address; Body: Body }>(
     '/:entities/:id',
-    answer(async (request, response) => {
-      const { kind, access, visitor } = open(request);
-      const before = await visibleItem(kind, request.params['id'], access);
-      const changes = readBody(request.body);
-      await access.checkChange(before, changes);
-      const item = await data.change(kind, before.id, access.clean(changes));
-      onChange?.({ market, kind, item, before, visitor });
-      response.json(await access.show(item));
-    }),
+    {
+      bodyLimit: 200 * 1024,
+      schema: {
+        params: itemParams,
+        body: openObject,
+        response: { 200: anyItem },
+      },
+    },
+    async (request) => {
+      const { kind, access, visitor, market, data } = open(request);
+      const before = await visibleItem(data, kind, request.params.id, access);
+      await access.checkChange(before, request.body);
+      const changes = withOwnMessages(
+        access.clean(request.body),
+        visitor,
+        before,
+      );
+      const item = await data.change(kind, before.id, changes);
+      onChange({ market, kind, item, before, visitor });
+      return access.show(item);
+    },
   );
 
-  routes.delete(
+  app.delete<{ Params: Address }>(
     '/:entities/:id',
-    answer(async (request, response) => {
-      const { kind, access } = open(request);
-      const item = await visibleItem(kind, request.params['id'], access);
+    { schema: { params: itemParams, response: { 204: nothing } } },
+    async (request, reply) => {
+      const { kind, access, data } = open(request);
+      const item = await visibleItem(data, kind, request.params.id, access);
       await access.checkChange(item, {});
       await data.remove(kind, item.id);
-      response.status(204).end();
-    }),
+      reply.code(204);
+    },
   );
+};
 
-  return routes;
+function open({ params, visitor, market }: Asked) {
+  const kind = KIND_BY_PLURAL.get(params.entities);
+  if (!kind) throw new HttpError(404, "This doesn't exist");
+  const { data, configuration } = market;
+  const access = new EntityAccess(ENTITY_RULES[kind], visitor, lookUp(data));
+  const facts = { language: configuration.language };
+  return { kind, access, visitor, market, data, facts };
+}
 
-  function open(request: Request) {
-    const kind = KIND_BY_PLURAL.get(request.params['entities']) as string;
-    const visitor = visitorOf(request);
-    const accessTo = (one: string): EntityAccess =>
-      new EntityAccess(ENTITY_RULES[one], visitor, async (orderId) => {
-        const [order] = await data.find('order', [orderId]);
-        return order ? accessTo('order').canSee(order) : false;
-      });
-    return { kind, visitor, access: accessTo(kind) };
-  }
+/** Remembers during one request: a list often asks for the same listing. */
+function lookUp(data: MarketData): Lookup {
+  const known = new Map<string, Promise<Item | undefined>>();
+  return (kind, id) => {
+    const found = known.get(id) ?? data.find(kind, [id]).then(([one]) => one);
+    known.set(id, found);
+    return found;
+  };
+}
 
-  /** Somebody who may not see it hears the same as when it doesn't exist. */
-  async function visibleItem(kind: string, id: string, access: EntityAccess) {
-    const item = await data.findOne(kind, id);
-    if (await access.canSee(item)) return item;
-    throw new HttpError(404, "This doesn't exist");
-  }
+/** Somebody who may not see it hears the same as when it doesn't exist. */
+async function visibleItem(
+  data: MarketData,
+  kind: string,
+  id: string,
+  access: EntityAccess,
+): Promise<Item> {
+  const item = await data.findOne(kind, id);
+  if (await access.canSee(item)) return item;
+  throw new HttpError(404, "This doesn't exist");
+}
 
-  async function sellerOf(listingId: unknown): Promise<string | undefined> {
-    if (typeof listingId !== 'string') return undefined;
-    const listing = await data.findOne('listing', listingId);
-    return listing['sellerId'] as string | undefined;
-  }
+/** What a draft is about. An order is about whatever is on its first line. */
+function listingIn(draft: Body): unknown {
+  const lines = draft['lines'];
+  const [first] = Array.isArray(lines) ? lines : [];
+  return draft['listingId'] ?? (first as Body | undefined)?.['listingId'];
+}
 
-  /** A market can take each category from another source, and names it by its path. */
-  async function categoryPath(id: unknown): Promise<string | undefined> {
-    if (typeof id !== 'string') return undefined;
-    const [category] = await data.find('category', [id]);
-    return category?.['path'] as string | undefined;
-  }
+async function sellerOf(
+  data: MarketData,
+  listingId: unknown,
+): Promise<string | undefined> {
+  if (typeof listingId !== 'string') return undefined;
+  const listing = await data.findOne('listing', listingId);
+  return listing['sellerId'] as string | undefined;
+}
+
+/** A market can take each category from another source, and names it by its path. */
+async function categoryPath(
+  data: MarketData,
+  id: unknown,
+): Promise<string | undefined> {
+  if (typeof id !== 'string') return undefined;
+  const [category] = await data.find('category', [id]);
+  return category?.['path'] as string | undefined;
 }
 
 async function showAll(access: EntityAccess, items: readonly Item[]) {

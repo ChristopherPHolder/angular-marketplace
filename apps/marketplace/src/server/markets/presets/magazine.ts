@@ -1,0 +1,93 @@
+import { Preset } from '../market-definition';
+import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
+
+/** Stories first, large pictures. */
+export const magazine: Preset = {
+  name: 'magazine',
+  configuration: {
+    frame: 'magazine',
+    pages: {
+      [LANDING]: {
+        template: 'magazine',
+        slots: {
+          hero: [section('stack', ['blocks/heroes/editorial-hero'])],
+          main: [
+            section('stack', ['discovery/guides/guide-teaser']),
+            section('stack', ['blocks/carousels/listing-carousel']),
+            section('stack', ['blocks/text/quote']),
+            section('stack', ['discovery/collections/collection-grid']),
+          ],
+          extra: [
+            section('stack', [
+              'blocks/feeds/article-list',
+              'discovery/landing/newsletter-signup',
+            ]),
+          ],
+        },
+      },
+      [RESULTS]: {
+        template: 'filters-on-top',
+        slots: {
+          summary: [
+            section('stack', [
+              'search/filters/active-filters',
+              'search/results/sort-menu',
+            ]),
+          ],
+          filters: [section('stack', ['search/filters/quick-filters'])],
+          main: [
+            section('stack', [
+              'search/results/result-gallery',
+              'search/results/no-results',
+            ]),
+          ],
+        },
+      },
+      [DETAILS]: {
+        template: 'long-story',
+        slots: {
+          media: [section('stack', ['listing/details/gallery'])],
+          summary: [
+            section('stack', [
+              'listing/details/key-facts',
+              'purchase/bag/buy-box',
+            ]),
+          ],
+          main: [
+            section('stack', ['listing/details/description'], {
+              width: 'reading',
+            }),
+            section('stack', ['listing/details/specifications']),
+            section('stack', ['listing/reviews/review-list']),
+          ],
+          side: [
+            section('stack', [
+              labelled('Seller', 'listing/sellers/seller-card'),
+            ]),
+          ],
+          related: [
+            section('stack', [
+              'discovery/guides/related-guides',
+              'discovery/recommendations/similar-listings',
+            ]),
+          ],
+        },
+      },
+    },
+    interactions: {
+      'opening-a-listing': 'go-to-the-page',
+      'pointing-at-a-card': 'nothing',
+      'swiping-a-card': 'nothing',
+      'loading-more': 'button',
+      'applying-filters': 'at-once',
+      'moving-a-carousel': 'drag',
+      'appearing-on-screen': 'slide',
+      'changing-page': 'picture-grows-into-the-next-page',
+      searching: 'full-screen',
+      scrolling: 'normal',
+      waiting: 'blurred-preview',
+      confirming: 'ask-first',
+      'showing-feedback': 'banner',
+    },
+  },
+};

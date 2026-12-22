@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { Body } from '../http/read';
+import { Body } from '../http/schemas';
 
 /** What somebody asked for with a form that isn't about an entity. */
 export interface SentRequest {

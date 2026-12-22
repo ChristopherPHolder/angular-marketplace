@@ -1,0 +1,22 @@
+import { ConfigurationLayer } from '@marketplace/core/configuration/util';
+import { SourceRoutes } from '@marketplace/core/sources/util';
+
+/** One market: a preset, what makes it different, and where its data comes from. */
+export interface MarketDefinition {
+  /** For the list of demo markets, in the market's own language. */
+  readonly description: string;
+  readonly preset: Preset;
+  readonly configuration: ConfigurationLayer & {
+    readonly market: string;
+    readonly name: string;
+  };
+  /** By kind. Whatever isn't named comes from `demo`. Never sent to a browser. */
+  readonly sources?: SourceRoutes;
+}
+
+/** A look and feel to start from. Any market can use any of them. */
+export interface Preset {
+  /** As in the plan. */
+  readonly name: string;
+  readonly configuration: ConfigurationLayer;
+}

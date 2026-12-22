@@ -1,0 +1,28 @@
+import fastify, { FastifyInstance, FastifyServerOptions } from 'fastify';
+import { ApiOptions, api } from './api';
+import { setSecurityHeaders } from './http/security-headers';
+import { PagesOptions, servePages } from './pages';
+
+export interface ServerOptions extends ApiOptions {
+  readonly pages?: PagesOptions;
+  readonly logger?: FastifyServerOptions['logger'];
+}
+
+/** The one server of this app: its data under `/api`, and its pages. */
+export function createServer({
+  pages,
+  logger = false,
+  ...options
+}: ServerOptions): FastifyInstance {
+  const app = fastify({
+    logger,
+    // Ids of other systems can be long.
+    routerOptions: { maxParamLength: 300 },
+    // A form can hold a text, a number or a list in the same place.
+    ajv: { customOptions: { allowUnionTypes: true } },
+  });
+  app.addHook('onRequest', setSecurityHeaders);
+  app.register(api, { prefix: '/api', ...options });
+  if (pages) servePages(app, pages);
+  return app;
+}

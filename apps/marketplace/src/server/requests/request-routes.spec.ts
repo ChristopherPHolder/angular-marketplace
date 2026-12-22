@@ -1,109 +1,104 @@
 // @vitest-environment node
-import express from 'express';
-import { answerErrors } from '../http/http-error';
-import { Visitor } from '../session/visitor';
-import { startServer } from '../testing/start-server';
-import { visitorWith } from '../testing/visitors';
-import { requestRoutes } from './request-routes';
-import { RequestStore } from './request-store';
+import { createTestServer } from '../testing/create-test-server';
 
+const REQUESTS = '/api/markets/sneakers/requests';
 const testDrive = {
   kind: 'kits/cars/test-drive',
   about: 'demo:12',
-  answers: { day: '2027-01-14', phone: '030 1234' },
+  answers: { day: '2027-01-14', phone: '030 1234', extras: ['Seat', 'Child'] },
 };
 
 describe('requestRoutes', () => {
   it('keeps what somebody asked for, and shows it to them', async () => {
-    const { ask, read } = await setup();
+    const ada = await (await createTestServer()).signedIn('ada');
 
-    const sent = await ask('ada', testDrive);
+    const sent = await ada.post(REQUESTS, testDrive);
 
-    expect(sent.status).toBe(201);
-    expect(await sent.json()).toMatchObject({ ...testDrive, status: 'sent' });
-    const { items, total } = await (await read('ada')).json();
-    expect(total).toBe(1);
-    expect(items).toMatchObject([testDrive]);
+    expect(sent.statusCode).toBe(201);
+    expect(sent.json()).toMatchObject({ ...testDrive, status: 'sent' });
+    expect((await ada.get(REQUESTS)).json()).toMatchObject({
+      total: 1,
+      items: [testDrive],
+    });
   });
 
-  it("shows nobody else's requests", async () => {
-    const { ask, read } = await setup();
-    await ask('ada', testDrive);
+  it("shows nobody else's requests, and none from another market", async () => {
+    const server = await createTestServer();
+    const [ada, ben] = [
+      await server.signedIn('ada'),
+      await server.signedIn('ben'),
+    ];
+    await ada.post(REQUESTS, testDrive);
 
-    expect(await (await read('ben')).json()).toMatchObject({ total: 0 });
+    expect((await ben.get(REQUESTS)).json()).toMatchObject({ total: 0 });
+    expect((await ada.get('/api/markets/homes/requests')).json()).toMatchObject(
+      { total: 0 },
+    );
   });
 
   it('ignores who somebody says they are', async () => {
-    const { ask, read } = await setup();
+    const server = await createTestServer();
+    const ben = await server.signedIn('ben');
 
-    await ask('ben', { ...testDrive, personId: 'ada', id: 'mine' });
+    await ben.post(REQUESTS, { ...testDrive, personId: 'demo:ada' });
 
-    expect(await (await read('ada')).json()).toMatchObject({ total: 0 });
+    const ada = await server.signedIn('ada');
+    expect((await ada.get(REQUESTS)).json()).toMatchObject({ total: 0 });
   });
 
   it('takes requests from visitors, who have to sign in to read any', async () => {
-    const { ask, read } = await setup();
+    const visitor = (await createTestServer()).visitor();
+    await visitor.get('/api/session');
 
-    expect((await ask('', testDrive)).status).toBe(201);
-    expect((await read('')).status).toBe(401);
+    expect((await visitor.post(REQUESTS, testDrive)).statusCode).toBe(201);
+    expect((await visitor.get(REQUESTS)).statusCode).toBe(401);
   });
 
   it('shows only the kind asked for', async () => {
-    const { ask, read } = await setup();
-    await ask('ada', testDrive);
-    await ask('ada', { ...testDrive, kind: 'kits/homes/viewing' });
+    const ada = await (await createTestServer()).signedIn('ada');
+    await ada.post(REQUESTS, testDrive);
+    await ada.post(REQUESTS, { ...testDrive, kind: 'kits/homes/viewing' });
 
-    const answer = await read('ada', '?kind=kits/homes/viewing');
+    const found = await ada.get(`${REQUESTS}?kind=kits/homes/viewing`);
 
-    expect(await answer.json()).toMatchObject({
+    expect(found.json()).toMatchObject({
       total: 1,
       items: [{ kind: 'kits/homes/viewing' }],
     });
   });
 
   it.each([
-    'kits/spaceships/test-drive',
-    'kits/cars',
-    'kits/cars/test-drive/more',
-    'kits/cars/../secrets',
-  ])('refuses %s, which is no form of ours', async (kind) => {
-    const { ask } = await setup();
+    ['kits/spaceships/test-drive', 422],
+    ['kits/cars', 400],
+    ['kits/cars/test-drive/more', 400],
+    ['kits/cars/../secrets', 400],
+  ])('refuses %s, which is no form of ours', async (kind, status) => {
+    const ada = await (await createTestServer()).signedIn('ada');
 
-    expect((await ask('ada', { ...testDrive, kind })).status).toBe(422);
+    const answer = await ada.post(REQUESTS, { ...testDrive, kind });
+
+    expect(answer.statusCode).toBe(status);
   });
 
-  it('refuses a body that is too large', async () => {
-    const { ask } = await setup();
-    const answers = { message: 'a'.repeat(40_000) };
+  it('refuses a body that is too large or too deep', async () => {
+    const ada = await (await createTestServer()).signedIn('ada');
+    const long = { ...testDrive, answers: { message: 'a'.repeat(40_000) } };
+    const deep = {
+      ...testDrive,
+      answers: JSON.parse(`${'{"a":'.repeat(50)}1${'}'.repeat(50)}`),
+    };
 
-    expect((await ask('ada', { ...testDrive, answers })).status).toBe(413);
+    expect((await ada.post(REQUESTS, long)).statusCode).toBe(413);
+    expect((await ada.post(REQUESTS, deep)).statusCode).toBe(400);
   });
 
   it('stops somebody who keeps sending', async () => {
-    const { ask } = await setup();
-    for (let sent = 0; sent < 30; sent++) await ask('ada', testDrive);
+    const server = await createTestServer();
+    const ada = await server.signedIn('ada');
+    for (let sent = 0; sent < 30; sent++) await ada.post(REQUESTS, testDrive);
 
-    expect((await ask('ada', testDrive)).status).toBe(429);
-    expect((await ask('ben', testDrive)).status).toBe(201);
+    expect((await ada.post(REQUESTS, testDrive)).statusCode).toBe(429);
+    const ben = await server.signedIn('ben');
+    expect((await ben.post(REQUESTS, testDrive)).statusCode).toBe(201);
   });
 });
-
-/** Who is asking is the first part of the address here, to have several people. */
-async function setup() {
-  const app = express();
-  const store = new RequestStore();
-  const visitorOf = ({ baseUrl }: { baseUrl: string }): Visitor => {
-    const name = baseUrl.slice('/as-'.length);
-    return name ? visitorWith(name) : {};
-  };
-  for (const name of ['', 'ada', 'ben']) {
-    app.use(`/as-${name}`, requestRoutes({ market: 'cars', store, visitorOf }));
-  }
-  app.use(answerErrors);
-  const client = (await startServer(app))();
-  return {
-    ask: (name: string, body: unknown) =>
-      client.send('POST', `/as-${name}`, body),
-    read: (name: string, query = '') => client.get(`/as-${name}${query}`),
-  };
-}

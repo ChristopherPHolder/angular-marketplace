@@ -5,9 +5,10 @@ import {
   SourceRegistry,
   combine,
 } from '@marketplace/core/sources/data-access';
+import { ErrorReporter } from '@marketplace/core/errors/util';
 import { SourceFacts, SourceRoutes } from '@marketplace/core/sources/util';
 import { HttpError } from '../http/http-error';
-import { Body } from '../http/read';
+import { Body } from '../http/schemas';
 import { Item } from './entity-access';
 
 export type ItemSource = DataSource<Item, Body>;
@@ -25,12 +26,10 @@ export class MarketData {
   constructor(
     definitions: readonly SourceDefinition[],
     private readonly routes: SourceRoutes,
-    timeout = 2000,
+    private readonly report: ErrorReporter['report'],
+    private readonly timeout = 2000,
   ) {
-    this.registry = new SourceRegistry(definitions, {
-      timeout,
-      report: (error, where) => console.error(`[source] ${where}`, error),
-    });
+    this.registry = new SourceRegistry(definitions, { timeout, report });
   }
 
   /** Who answers questions that aren't about one kind of thing, such as a search. */
@@ -65,21 +64,16 @@ export class MarketData {
 
   /** In the order asked for. What doesn't exist, or nobody answers for, is left out. */
   async find(kind: string, ids: readonly string[]): Promise<readonly Item[]> {
-    const known = ids.filter((id) => this.canAnswerFor(kind, id));
-    const answer = await this.registry.loadMany<ItemSource, Item>(
-      kind,
-      known,
-      (source, ownIds) => source.find(ownIds),
-      (id) => this.lastKnown.get(`${kind} ${id}`),
-    );
-    this.remember(kind, answer);
-    return answer.items;
+    return (await this.load(kind, ids)).items;
   }
 
   async findOne(kind: string, id: string): Promise<Item> {
-    const [item] = await this.find(kind, [id]);
-    if (!item) throw new HttpError(404, "This doesn't exist");
-    return item;
+    const { items, missing } = await this.load(kind, [id]);
+    if (items[0]) return items[0];
+    // Not the same: with one of them it helps to come back later.
+    throw missing.length
+      ? new HttpError(503, "We can't reach this right now")
+      : new HttpError(404, "This doesn't exist");
   }
 
   create(kind: string, draft: Body, facts?: SourceFacts): Promise<Item> {
@@ -103,6 +97,20 @@ export class MarketData {
     );
     await implementation.remove(id);
     this.lastKnown.delete(`${kind} ${sourceId}`);
+  }
+
+  private async load(
+    kind: string,
+    ids: readonly string[],
+  ): Promise<Combined<Item>> {
+    const answer = await this.registry.loadMany<ItemSource, Item>(
+      kind,
+      ids.filter((id) => this.canAnswerFor(kind, id)),
+      (source, ownIds) => source.find(ownIds),
+      (id) => this.lastKnown.get(`${kind} ${id}`),
+    );
+    this.remember(kind, answer);
+    return answer;
   }
 
   private sourcesOf(kind: string, facts: SourceFacts): readonly string[] {

@@ -1,0 +1,89 @@
+import { Preset } from '../market-definition';
+import { DETAILS, LANDING, RESULTS, labelled, section } from '../page-parts';
+
+/** Lots of white space, few choices per screen. */
+export const cleanShop: Preset = {
+  name: 'clean shop',
+  configuration: {
+    frame: 'header-and-footer',
+    pages: {
+      [LANDING]: {
+        template: 'shop-window',
+        slots: {
+          hero: [section('stack', ['discovery/landing/hero'])],
+          main: [
+            section('stack', ['discovery/categories/category-grid']),
+            section('stack', ['blocks/carousels/listing-carousel']),
+            section('stack', ['discovery/collections/collection-grid']),
+          ],
+          extra: [
+            section('stack', ['discovery/landing/trust-strip']),
+            section('stack', ['discovery/landing/newsletter-signup']),
+          ],
+        },
+      },
+      [RESULTS]: {
+        template: 'filters-beside',
+        slots: {
+          summary: [
+            section('stack', [
+              'search/filters/active-filters',
+              'search/results/sort-menu',
+            ]),
+          ],
+          filters: [section('stack', ['search/filters/filter-panel'])],
+          main: [
+            section('stack', [
+              'search/results/result-grid',
+              'search/results/no-results',
+            ]),
+          ],
+        },
+      },
+      [DETAILS]: {
+        template: 'two-columns',
+        slots: {
+          media: [section('stack', ['listing/details/gallery'])],
+          summary: [
+            section('stack', [
+              'listing/details/key-facts',
+              'listing/variants/variant-picker',
+              'purchase/bag/buy-box',
+              'listing/availability/stock-level',
+            ]),
+          ],
+          main: [
+            section('accordion', [
+              labelled('Description', 'listing/details/description'),
+              labelled('Details', 'listing/details/specifications'),
+              labelled('Reviews', 'listing/reviews/review-list'),
+            ]),
+          ],
+          side: [section('stack', ['listing/sellers/seller-card'])],
+          related: [
+            section('stack', [
+              'discovery/recommendations/similar-listings',
+              'discovery/recommendations/recently-viewed',
+            ]),
+          ],
+        },
+      },
+    },
+    interactions: {
+      'opening-a-listing': 'go-to-the-page',
+      'pointing-at-a-card': 'second-image',
+      'swiping-a-card': 'next-image',
+      'loading-more': 'button',
+      'applying-filters': 'at-once',
+      'adding-to-the-bag': 'message',
+      'moving-a-carousel': 'arrows',
+      'appearing-on-screen': 'fade',
+      'changing-page': 'fade',
+      searching: 'as-you-type',
+      scrolling: 'shrinking-header',
+      waiting: 'skeleton',
+      confirming: 'undo-afterwards',
+      'showing-feedback': 'toast',
+    },
+  },
+};

@@ -1,0 +1,129 @@
+import { NewNotification } from '@marketplace/core/notifications/util';
+import { Item } from '../data/entity-access';
+import { EntityChange } from '../data/entity-routes';
+import { MarketData } from '../data/market-data';
+import { LiveHub } from './live-hub';
+
+type Told = Pick<NewNotification, 'topic' | 'text' | 'tone'>;
+
+/** The seller hears about these when somebody makes one. */
+const NEW: Readonly<Record<string, Told>> = {
+  offer: { topic: 'offer.received', text: 'You received an offer' },
+  order: {
+    topic: 'order.placed',
+    text: 'You sold something',
+    tone: 'success',
+  },
+  review: { topic: 'review.posted', text: 'Somebody wrote a review' },
+  question: { topic: 'question.asked', text: 'Somebody has a question' },
+  booking: { topic: 'booking.requested', text: 'Somebody wants to come by' },
+};
+
+/** And whoever made it hears what became of it, by its new status. */
+const NEXT: Readonly<Record<string, Readonly<Record<string, Told>>>> = {
+  offer: {
+    accepted: {
+      topic: 'offer.accepted',
+      text: 'Your offer was accepted',
+      tone: 'success',
+    },
+    countered: {
+      topic: 'offer.countered',
+      text: 'You got a counter-offer',
+    },
+    declined: { topic: 'offer.declined', text: 'Your offer was declined' },
+  },
+  order: {
+    shipped: { topic: 'order.shipped', text: 'Your order is on its way' },
+    ready: { topic: 'order.ready', text: 'Your order is ready for pickup' },
+    cancelled: {
+      topic: 'order.cancelled',
+      text: 'An order was cancelled',
+      tone: 'warning',
+    },
+  },
+  question: {
+    answered: {
+      topic: 'question.answered',
+      text: 'Your question was answered',
+    },
+  },
+  booking: {
+    confirmed: {
+      topic: 'booking.confirmed',
+      text: 'Your appointment is confirmed',
+      tone: 'success',
+    },
+    declined: {
+      topic: 'booking.declined',
+      text: 'Your appointment was declined',
+      tone: 'warning',
+    },
+  },
+};
+
+const MAKERS: Readonly<Record<string, string>> = {
+  offer: 'buyerId',
+  order: 'buyerId',
+  question: 'askedById',
+  booking: 'guestId',
+};
+
+/** Tells the other side about a change, while they are looking at the app. */
+export async function tellPeople(
+  hub: LiveHub,
+  { market: { data }, kind, item, before, visitor }: EntityChange,
+): Promise<void> {
+  const tell = (personId: unknown, told: Told | undefined) => {
+    // Nobody needs to hear what they did themselves.
+    if (!told || typeof personId !== 'string') return;
+    if (personId !== visitor.user?.id) hub.notify(personId, told);
+  };
+
+  if (kind === 'conversation') {
+    const told = { topic: 'message.received', text: 'You have a new message' };
+    tell(item['startedById'], told);
+    tell(item['withId'], told);
+    return;
+  }
+  if (kind === 'bid' && !before) {
+    const text = 'Somebody bid more than you';
+    tell(await previousBidder(data, item), {
+      topic: 'auction.outbid',
+      text,
+      tone: 'warning',
+    });
+    return;
+  }
+  if (!before) {
+    if (NEW[kind]) tell(await sellerBehind(data, item), NEW[kind]);
+    return;
+  }
+  if (before['status'] === item['status']) return;
+  const told = NEXT[kind]?.[String(item['status'])];
+  if (!told) return;
+  tell(item[MAKERS[kind] ?? ''], told);
+  if (item['status'] === 'cancelled')
+    tell(await sellerBehind(data, item), told);
+}
+
+async function sellerBehind(data: MarketData, item: Item): Promise<unknown> {
+  const listingId = item['listingId'];
+  const listings =
+    item['sellerId'] || typeof listingId !== 'string'
+      ? []
+      : await data.find('listing', [listingId]);
+  const sellerId = item['sellerId'] ?? listings[0]?.['sellerId'];
+  if (typeof sellerId !== 'string') return undefined;
+  const [seller] = await data.find('seller', [sellerId]);
+  return seller?.['userId'];
+}
+
+async function previousBidder(data: MarketData, bid: Item): Promise<unknown> {
+  const listingId = String(bid['listingId']);
+  const bids = await data.all('bid', {
+    filters: { listingId },
+    sort: '-amount',
+  });
+  return bids.find(({ id }) => id !== bid.id)?.['bidderId'];
+}

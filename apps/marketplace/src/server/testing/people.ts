@@ -1,0 +1,46 @@
+import { AuthenticationSource } from '@marketplace/core/authentication/contract';
+import { Person } from '../session/person';
+
+/** Ada buys, Ben and Cleo sell, Dora works for the market. */
+export const people = {
+  ada: { id: 'demo:ada', name: 'Ada', secret: 'refresh-token' },
+  ben: {
+    id: 'demo:ben',
+    name: 'Ben',
+    organization: 'Kicks & Co',
+    sellerId: 'demo:kicks',
+    permissions: [
+      'selling.editor.view',
+      'selling.editor.manage',
+      'selling.sales.view',
+    ],
+  },
+  cleo: {
+    id: 'demo:cleo',
+    name: 'Cleo',
+    sellerId: 'demo:other',
+    permissions: ['selling.editor.manage'],
+  },
+  dora: {
+    id: 'demo:dora',
+    name: 'Dora',
+    permissions: [
+      'operations.moderation.manage',
+      'operations.order-admin.manage',
+    ],
+  },
+} satisfies Record<string, Person>;
+
+export type Name = keyof typeof people;
+
+/** Everybody's password is `demo`, and their address their name. */
+export const accounts: AuthenticationSource = {
+  signIn: async ({ email, password }) =>
+    password === 'demo'
+      ? Object.values(people).find(
+          ({ name }) => `${name.toLowerCase()}@example.com` === email,
+        )
+      : undefined,
+  confirm: async (_personId, password) => password === 'demo',
+  signOut: async () => undefined,
+};
