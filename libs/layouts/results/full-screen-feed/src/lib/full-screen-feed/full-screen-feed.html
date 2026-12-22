@@ -21,7 +21,7 @@
           class="opener"
           type="button"
           variant="secondary"
-          [attr.popovertarget]="panelId"
+          [attr.popovertarget]="panelSheet.id()"
           [attr.aria-label]="'Filters and more' | text"
         >
           <ds-icon name="filter" [size]="20" />
@@ -29,8 +29,8 @@
         <div
           class="panel"
           role="group"
+          #panelSheet="dsPhoneSheet"
           dsPhoneSheet="bottom"
-          [id]="panelId"
           [closeLabel]="'Show results' | text"
           [attr.aria-label]="'Filters and more' | text"
         >
