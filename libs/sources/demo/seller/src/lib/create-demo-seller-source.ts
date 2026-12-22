@@ -29,8 +29,8 @@ export function createDemoSellerSource(
       ? demo.nameOf('address', item.addressId)
       : undefined,
   });
-  const table = demo.table<Seller>('seller', sellerTitle, (chance) =>
-    makeSellers(demo, chance).map(settle),
+  const table = demo.table<Seller>('seller', sellerTitle, (start, chance) =>
+    makeSellers(start, chance).map(settle),
   );
 
   return demoSource<Seller, SellerDraft, SellerRecord>({

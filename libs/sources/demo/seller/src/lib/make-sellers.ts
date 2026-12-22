@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import {
   type Chance,
   draw,
@@ -18,7 +18,7 @@ const ABOUT = [
 
 /** Sellers on the first day, the same ones every time the server starts. */
 export function makeSellers(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly SellerRecord[] {
   return demo.world.sellers.map(

@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Metric } from '@marketplace/entities/metric/model';
 
@@ -32,7 +32,7 @@ const DAYS = { day: 1, week: 7, month: 30, quarter: 91 };
 
 /** Numbers on the first day, the same ones every time the server starts. */
 export function makeMetrics(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly Metric[] {
   return count(60, (number) => {

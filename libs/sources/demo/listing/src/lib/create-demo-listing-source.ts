@@ -27,8 +27,8 @@ export function createDemoListingSource(
     sellerName: demo.nameOf('seller', item.sellerId),
     categoryName: demo.nameOf('category', item.categoryId),
   });
-  const table = demo.table<Listing>('listing', listingTitle, (chance) =>
-    makeListings(demo, chance).map(settle),
+  const table = demo.table<Listing>('listing', listingTitle, (start, chance) =>
+    makeListings(start, chance).map(settle),
   );
 
   return demoSource<Listing, ListingDraft, ListingRecord>({

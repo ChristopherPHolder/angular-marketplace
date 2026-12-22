@@ -23,8 +23,10 @@ export function createDemoPromotionSource(
   const demo = connection.market(market);
 
   const settle = (item: Promotion): Promotion => item;
-  const table = demo.table<Promotion>('promotion', promotionTitle, (chance) =>
-    makePromotions(demo, chance).map(settle),
+  const table = demo.table<Promotion>(
+    'promotion',
+    promotionTitle,
+    (start, chance) => makePromotions(start, chance).map(settle),
   );
 
   return demoSource<Promotion, PromotionDraft, Promotion>({

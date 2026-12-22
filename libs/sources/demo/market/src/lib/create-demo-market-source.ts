@@ -28,8 +28,8 @@ export function createDemoMarketSource(
     publishedAt:
       item.publishedAt ?? (item.status === 'live' ? demo.at(0) : undefined),
   });
-  const table = demo.table<Market>('market', marketTitle, (chance) =>
-    makeMarkets(demo, chance).map(settle),
+  const table = demo.table<Market>('market', marketTitle, (start, chance) =>
+    makeMarkets(start, chance).map(settle),
   );
 
   return demoSource<Market, MarketDraft, MarketRecord>({

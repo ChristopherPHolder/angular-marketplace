@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Payout } from '@marketplace/entities/payout/model';
 
@@ -7,7 +7,7 @@ export type PayoutRecord = Omit<Payout, 'sellerName' | 'fees' | 'amount'>;
 
 /** Payouts on the first day, the same ones every time the server starts. */
 export function makePayouts(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly PayoutRecord[] {
   return count(80, (number) => {

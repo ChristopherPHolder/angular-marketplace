@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance, CITIES } from '@marketplace/sources/made-up/world';
 import type { Shipment } from '@marketplace/entities/shipment/model';
 
@@ -22,7 +22,7 @@ const STEPS = ['Handed over', 'Sorted', 'On the van', 'Delivered'];
 
 /** Deliveries on the first day, the same ones every time the server starts. */
 export function makeShipments(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly ShipmentRecord[] {
   const sent = demo.world.orders.filter(

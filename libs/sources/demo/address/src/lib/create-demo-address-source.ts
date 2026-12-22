@@ -25,8 +25,8 @@ export function createDemoAddressSource(
     ...item,
     userName: demo.nameOf('user', item.userId),
   });
-  const table = demo.table<Address>('address', addressTitle, (chance) =>
-    makeAddresses(demo, chance).map(settle),
+  const table = demo.table<Address>('address', addressTitle, (start, chance) =>
+    makeAddresses(start, chance).map(settle),
   );
 
   return demoSource<Address, AddressDraft, AddressRecord>({

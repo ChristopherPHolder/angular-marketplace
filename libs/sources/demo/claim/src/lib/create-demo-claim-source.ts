@@ -27,8 +27,8 @@ export function createDemoClaimSource(
     orderName: demo.nameOf('order', item.orderId),
     openedByName: demo.nameOf('user', item.openedById),
   });
-  const table = demo.table<Claim>('claim', claimTitle, (chance) =>
-    makeClaims(demo, chance).map(settle),
+  const table = demo.table<Claim>('claim', claimTitle, (start, chance) =>
+    makeClaims(start, chance).map(settle),
   );
 
   return demoSource<Claim, ClaimDraft, ClaimRecord>({

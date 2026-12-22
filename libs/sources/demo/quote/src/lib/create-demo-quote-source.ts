@@ -29,8 +29,8 @@ export function createDemoQuoteSource(
       ? demo.nameOf('listing', item.listingId)
       : undefined,
   });
-  const table = demo.table<Quote>('quote', quoteTitle, (chance) =>
-    makeQuotes(demo, chance).map(settle),
+  const table = demo.table<Quote>('quote', quoteTitle, (start, chance) =>
+    makeQuotes(start, chance).map(settle),
   );
 
   return demoSource<Quote, QuoteDraft, QuoteRecord>({

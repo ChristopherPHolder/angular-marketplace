@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Claim } from '@marketplace/entities/claim/model';
 
@@ -35,7 +35,7 @@ const PROBLEMS = [
 
 /** Claims on the first day, the same ones every time the server starts. */
 export function makeClaims(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly ClaimRecord[] {
   const orders = demo.world.orders.filter(

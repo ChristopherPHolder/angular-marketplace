@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Question } from '@marketplace/entities/question/model';
 
@@ -26,7 +26,7 @@ const ASKED = [
 
 /** Questions on the first day, the same ones every time the server starts. */
 export function makeQuestions(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly QuestionRecord[] {
   return count(90, (number) => {

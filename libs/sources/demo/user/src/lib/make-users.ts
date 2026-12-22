@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance, draw } from '@marketplace/sources/made-up/world';
 import type { User } from '@marketplace/entities/user/model';
 
@@ -11,7 +11,7 @@ const ABOUT = [
 ];
 
 /** People on the first day, the same ones every time the server starts. */
-export function makeUsers(demo: DemoMarket, chance: Chance): readonly User[] {
+export function makeUsers(demo: DemoStart, chance: Chance): readonly User[] {
   return demo.world.people.map(({ id, name, email, role, city }, index) => ({
     id,
     name,

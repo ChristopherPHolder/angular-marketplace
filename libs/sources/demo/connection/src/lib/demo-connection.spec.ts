@@ -41,6 +41,30 @@ describe(createDemoConnection, () => {
     ).toHaveLength(1);
   });
 
+  it('fills a table with the first day, whenever somebody first asks for it', () => {
+    const clock = fixedClock();
+    const demo = createDemoConnection({ now: clock.now }).market(homes);
+    demo.table(
+      'user',
+      ({ name }: { id: string; name: string }) => name,
+      () => [{ id: 'demo:1', name: 'Ada Marsh' }],
+    );
+    clock.advance({ days: 3 });
+
+    const notes = demo.table(
+      'note',
+      ({ id }) => id,
+      (start) => [
+        { id: 'demo:1', by: start.nameOf('user', 'demo:1'), at: start.at(-1) },
+      ],
+    );
+
+    expect(notes.all()).toEqual([
+      { id: 'demo:1', by: 'Ada Field', at: '2026-03-08T12:00:00.000Z' },
+    ]);
+    expect(demo.at(-1)).toBe('2026-03-11T12:00:00.000Z');
+  });
+
   it('counts on from what is there', () => {
     const table = createDemoConnection()
       .market(homes)

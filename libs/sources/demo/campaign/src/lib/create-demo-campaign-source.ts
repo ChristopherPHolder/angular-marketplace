@@ -29,8 +29,10 @@ export function createDemoCampaignSource(
       ? demo.nameOf('promotion', item.promotionId)
       : undefined,
   });
-  const table = demo.table<Campaign>('campaign', campaignTitle, (chance) =>
-    makeCampaigns(demo, chance).map(settle),
+  const table = demo.table<Campaign>(
+    'campaign',
+    campaignTitle,
+    (start, chance) => makeCampaigns(start, chance).map(settle),
   );
 
   return demoSource<Campaign, CampaignDraft, CampaignRecord>({

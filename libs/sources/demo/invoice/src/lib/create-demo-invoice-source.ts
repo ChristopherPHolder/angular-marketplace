@@ -37,8 +37,8 @@ export function createDemoInvoiceSource(
       paidAt: item.paidAt ?? (item.status === 'paid' ? demo.at(0) : undefined),
     };
   };
-  const table = demo.table<Invoice>('invoice', invoiceTitle, () =>
-    makeInvoices(demo).map(settle),
+  const table = demo.table<Invoice>('invoice', invoiceTitle, (start) =>
+    makeInvoices(start).map(settle),
   );
 
   return demoSource<Invoice, InvoiceDraft, InvoiceRecord>({

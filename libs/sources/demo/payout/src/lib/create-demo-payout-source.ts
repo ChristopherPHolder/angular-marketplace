@@ -34,8 +34,8 @@ export function createDemoPayoutSource(
       amount: demo.money(item.gross.amount - fees.amount),
     };
   };
-  const table = demo.table<Payout>('payout', payoutTitle, (chance) =>
-    makePayouts(demo, chance).map(settle),
+  const table = demo.table<Payout>('payout', payoutTitle, (start, chance) =>
+    makePayouts(start, chance).map(settle),
   );
 
   return demoSource<Payout, PayoutDraft, PayoutRecord>({

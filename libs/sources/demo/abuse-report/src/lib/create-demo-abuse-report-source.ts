@@ -38,7 +38,7 @@ export function createDemoAbuseReportSource(
   const table = demo.table<AbuseReport>(
     'abuse-report',
     abuseReportTitle,
-    (chance) => makeAbuseReports(demo, chance).map(settle),
+    (start, chance) => makeAbuseReports(start, chance).map(settle),
   );
 
   return demoSource<AbuseReport, AbuseReportDraft, AbuseReportRecord>({

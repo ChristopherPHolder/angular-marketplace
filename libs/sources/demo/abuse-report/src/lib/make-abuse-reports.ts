@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { AbuseReport } from '@marketplace/entities/abuse-report/model';
 
@@ -55,7 +55,7 @@ const CASES = [
 
 /** Reports on the first day, the same ones every time the server starts. */
 export function makeAbuseReports(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly AbuseReportRecord[] {
   return count(70, (number) => {

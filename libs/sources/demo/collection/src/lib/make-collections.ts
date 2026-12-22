@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import {
   type Chance,
   draw,
@@ -24,7 +24,7 @@ const THEMES = [
 
 /** Collections on the first day, the same ones every time the server starts. */
 export function makeCollections(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly Collection[] {
   return count(60, (number) => {

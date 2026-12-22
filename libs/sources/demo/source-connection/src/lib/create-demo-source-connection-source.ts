@@ -32,7 +32,7 @@ export function createDemoSourceConnectionSource(
   const table = demo.table<SourceConnection>(
     'source-connection',
     sourceConnectionTitle,
-    (chance) => makeSourceConnections(demo, chance).map(settle),
+    (start, chance) => makeSourceConnections(start, chance).map(settle),
   );
 
   return demoSource<

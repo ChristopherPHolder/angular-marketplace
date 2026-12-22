@@ -42,8 +42,8 @@ export function createDemoOrderSource(
       ),
     };
   };
-  const table = demo.table<Order>('order', orderTitle, (chance) =>
-    makeOrders(demo, chance).map(settle),
+  const table = demo.table<Order>('order', orderTitle, (start, chance) =>
+    makeOrders(start, chance).map(settle),
   );
 
   return demoSource<Order, OrderDraft, OrderRecord>({

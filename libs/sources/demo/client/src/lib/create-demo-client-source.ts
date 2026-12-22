@@ -23,8 +23,8 @@ export function createDemoClientSource(
   const demo = connection.market(market);
 
   const settle = (item: Client): Client => item;
-  const table = demo.table<Client>('client', clientTitle, (chance) =>
-    makeClients(demo, chance).map(settle),
+  const table = demo.table<Client>('client', clientTitle, (start, chance) =>
+    makeClients(start, chance).map(settle),
   );
 
   return demoSource<Client, ClientDraft, Client>({

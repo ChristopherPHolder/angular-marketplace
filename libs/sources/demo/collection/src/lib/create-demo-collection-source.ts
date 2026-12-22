@@ -26,7 +26,7 @@ export function createDemoCollectionSource(
   const table = demo.table<Collection>(
     'collection',
     collectionTitle,
-    (chance) => makeCollections(demo, chance).map(settle),
+    (start, chance) => makeCollections(start, chance).map(settle),
   );
 
   return demoSource<Collection, CollectionDraft, Collection>({

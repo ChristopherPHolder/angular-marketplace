@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance, drawLogo } from '@marketplace/sources/made-up/world';
 import type { Market } from '@marketplace/entities/market/model';
 
@@ -23,7 +23,7 @@ const MODULES = [
 
 /** Markets on the first day, the same ones every time the server starts. */
 export function makeMarkets(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly MarketRecord[] {
   const { language, currency, modules } = demo.configuration;

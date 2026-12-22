@@ -29,8 +29,10 @@ export function createDemoCategorySource(
       : undefined,
     marketName: demo.nameOf('market', item.marketId),
   });
-  const table = demo.table<Category>('category', categoryTitle, (chance) =>
-    makeCategories(demo, chance).map(settle),
+  const table = demo.table<Category>(
+    'category',
+    categoryTitle,
+    (start, chance) => makeCategories(start, chance).map(settle),
   );
 
   return demoSource<Category, CategoryDraft, CategoryRecord>({

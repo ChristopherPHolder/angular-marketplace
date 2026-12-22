@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance, draw } from '@marketplace/sources/made-up/world';
 import type { Category } from '@marketplace/entities/category/model';
 
@@ -7,7 +7,7 @@ export type CategoryRecord = Omit<Category, 'parentName' | 'marketName'>;
 
 /** Categories on the first day, the same ones every time the server starts. */
 export function makeCategories(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly CategoryRecord[] {
   return demo.world.categories.map(

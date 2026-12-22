@@ -34,17 +34,13 @@ interface Drawer {
   readonly nameOf: (item: Named) => string;
 }
 
-/** One market of the demo: what there was at the start, and what people changed since. */
-export class DemoMarket {
-  readonly world: World;
-  private readonly drawers = new Map<string, Drawer>();
-
+/** One market of the demo as it was on the first day. Tables are filled from this. */
+export class DemoStart {
   constructor(
     readonly configuration: MarketConfiguration,
+    readonly world: World,
     readonly now: () => Date,
-  ) {
-    this.world = makeWorld(configuration, now());
-  }
+  ) {}
 
   /** In what this market is paid in, without halves of a cent. */
   money(amount: number): Money {
@@ -59,15 +55,35 @@ export class DemoMarket {
     return new Date(this.now().getTime() + days * DAY).toISOString();
   }
 
-  /** The same table every time it is asked for, filled the first time. */
+  nameOf(kind: WorldKind, id: string): string {
+    // Things from other sources can be meant as well, and we don't know those.
+    return this.world.nameOf(kind, id) ?? id;
+  }
+}
+
+/** The same market now, with what people changed since. */
+export class DemoMarket extends DemoStart {
+  private readonly drawers = new Map<string, Drawer>();
+  private readonly start: DemoStart;
+
+  constructor(configuration: MarketConfiguration, now: () => Date) {
+    const firstDay = now();
+    super(configuration, makeWorld(configuration, firstDay), now);
+    this.start = new DemoStart(configuration, this.world, () => firstDay);
+  }
+
+  /**
+   * The same table every time it is asked for, filled the first time. When that is, and
+   * what was asked for before, makes no difference to what is in it.
+   */
   table<T extends Named>(
     kind: string,
     nameOf: (item: T) => string,
-    fill: (chance: Chance) => readonly T[],
+    fill: (start: DemoStart, chance: Chance) => readonly T[],
   ): DemoTable<T> {
     let drawer = this.drawers.get(kind);
     if (!drawer) {
-      const items = fill(this.chanceFor(kind));
+      const items = fill(this.start, this.chanceFor(kind));
       drawer = { table: new DemoTable(items), nameOf } as unknown as Drawer;
       this.drawers.set(kind, drawer);
     }
@@ -80,12 +96,10 @@ export class DemoMarket {
   }
 
   /** What somebody or something is called now, also after it was renamed. */
-  nameOf(kind: WorldKind, id: string): string {
+  override nameOf(kind: WorldKind, id: string): string {
     const drawer = this.drawers.get(kind);
     const item = drawer?.table.get(id);
-    if (drawer && item) return drawer.nameOf(item);
-    // Things from other sources can be meant as well, and we don't know those.
-    return this.world.nameOf(kind, id) ?? id;
+    return drawer && item ? drawer.nameOf(item) : super.nameOf(kind, id);
   }
 
   /** What a listing costs and who sells it, also when it was added later. */

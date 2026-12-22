@@ -38,7 +38,7 @@ export function createDemoConversationSource(
   const table = demo.table<Conversation>(
     'conversation',
     conversationTitle,
-    (chance) => makeConversations(demo, chance).map(settle),
+    (start, chance) => makeConversations(start, chance).map(settle),
   );
 
   return demoSource<Conversation, ConversationDraft, ConversationRecord>({

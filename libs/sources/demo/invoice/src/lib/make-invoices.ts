@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 
 import type { Invoice } from '@marketplace/entities/invoice/model';
 
@@ -9,7 +9,7 @@ export type InvoiceRecord = Omit<
 >;
 
 /** Invoices on the first day, the same ones every time the server starts. */
-export function makeInvoices(demo: DemoMarket): readonly InvoiceRecord[] {
+export function makeInvoices(demo: DemoStart): readonly InvoiceRecord[] {
   return demo.world.orders.slice(0, 90).map((order, index) => {
     const isPaid = !['placed', 'cancelled'].includes(order.status);
     const issued =

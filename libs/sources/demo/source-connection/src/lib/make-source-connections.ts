@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { SourceConnection } from '@marketplace/entities/source-connection/model';
 
@@ -16,7 +16,7 @@ const KNOWN = [
 
 /** Connected sources on the first day, the same ones every time the server starts. */
 export function makeSourceConnections(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly SourceConnectionRecord[] {
   return count(60, (number) => {

@@ -29,7 +29,7 @@ export function createDemoMediaAssetSource(
   const table = demo.table<MediaAsset>(
     'media-asset',
     mediaAssetTitle,
-    (chance) => makeMediaAssets(demo, chance).map(settle),
+    (start, chance) => makeMediaAssets(start, chance).map(settle),
   );
 
   return demoSource<MediaAsset, MediaAssetDraft, MediaAssetRecord>({

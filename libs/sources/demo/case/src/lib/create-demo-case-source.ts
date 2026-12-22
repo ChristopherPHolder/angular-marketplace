@@ -32,8 +32,8 @@ export function createDemoCaseSource(
       ? demo.nameOf('conversation', item.conversationId)
       : undefined,
   });
-  const table = demo.table<Case>('case', caseTitle, (chance) =>
-    makeCases(demo, chance).map(settle),
+  const table = demo.table<Case>('case', caseTitle, (start, chance) =>
+    makeCases(start, chance).map(settle),
   );
 
   return demoSource<Case, CaseDraft, CaseRecord>({

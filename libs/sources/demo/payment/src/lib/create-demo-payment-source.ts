@@ -30,8 +30,8 @@ export function createDemoPaymentSource(
       item.settledAt ?? (item.status === 'paid' ? demo.at(0) : undefined),
     refunded: item.status === 'refunded' ? item.amount : item.refunded,
   });
-  const table = demo.table<Payment>('payment', paymentTitle, (chance) =>
-    makePayments(demo, chance).map(settle),
+  const table = demo.table<Payment>('payment', paymentTitle, (start, chance) =>
+    makePayments(start, chance).map(settle),
   );
 
   return demoSource<Payment, PaymentDraft, PaymentRecord>({

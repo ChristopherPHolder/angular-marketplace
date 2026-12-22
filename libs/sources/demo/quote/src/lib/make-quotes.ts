@@ -1,4 +1,4 @@
-import type { DemoMarket } from '@marketplace/sources/demo/connection';
+import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Quote } from '@marketplace/entities/quote/model';
 
@@ -34,7 +34,7 @@ const SERVICES = [
 
 /** Quotes on the first day, the same ones every time the server starts. */
 export function makeQuotes(
-  demo: DemoMarket,
+  demo: DemoStart,
   chance: Chance,
 ): readonly QuoteRecord[] {
   return count(70, (number) => {

@@ -31,8 +31,10 @@ export function createDemoQuestionSource(
       : undefined,
     answeredAt: item.answeredAt ?? (item.answer ? demo.at(0) : undefined),
   });
-  const table = demo.table<Question>('question', questionTitle, (chance) =>
-    makeQuestions(demo, chance).map(settle),
+  const table = demo.table<Question>(
+    'question',
+    questionTitle,
+    (start, chance) => makeQuestions(start, chance).map(settle),
   );
 
   return demoSource<Question, QuestionDraft, QuestionRecord>({
