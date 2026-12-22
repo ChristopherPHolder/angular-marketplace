@@ -522,6 +522,7 @@ export const match = family(
     );
     const verdict = verdicts[score >= 75 ? 2 : score >= 50 ? 1 : 0];
     return dress(at, say, feed, {
+      before: say.before,
       skeleton: 'row',
       inputs: [
         { name: 'score', type: 'number', value: 'score()' },
