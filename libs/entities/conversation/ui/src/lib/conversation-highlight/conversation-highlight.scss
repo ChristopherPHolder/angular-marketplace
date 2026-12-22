@@ -5,6 +5,9 @@
   display: grid;
   gap: calc(var(--space) * 2);
 }
+ds-badge {
+  justify-self: start;
+}
 
 .bubble {
   margin: 0;
