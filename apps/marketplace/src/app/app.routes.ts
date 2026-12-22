@@ -9,15 +9,18 @@ import {
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
 import { restoreLanguage } from '@marketplace/core/localization/data-access';
+import { mountArea } from './areas/mount-area';
 import { MarketFrame } from './market/market-frame/market-frame';
 import { frameLayoutWithTools } from './market/market-tools';
 import { NotFoundPage } from './not-found/not-found-page/not-found-page';
-import { areas } from './registry/areas';
+import { areas as registered } from './registry/areas';
 
 /** A market's own address shows its landing page. */
 const LANDING = 'discovery/landing';
 /** Signs people in, once it exists. Until then we do it ourselves. */
 const ACCESS = 'account/access';
+
+const areas = registered.map(mountArea);
 
 export const appRoutes: Routes = [
   {

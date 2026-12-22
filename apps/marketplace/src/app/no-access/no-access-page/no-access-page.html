@@ -1,0 +1,8 @@
+<h1>{{ "You don't have access to this" | text }}</h1>
+<p>
+  @if (user(); as user) {
+    {{ 'You are signed in as {name}.' | text: { name: user.name } }}
+  }
+  {{ 'Ask whoever manages your account, or sign in as somebody else.' | text }}
+</p>
+<a dsButton coreMarketLink="">{{ 'Back to the start' | text }}</a>

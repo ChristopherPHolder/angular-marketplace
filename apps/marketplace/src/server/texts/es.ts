@@ -35,6 +35,10 @@ export const es: Readonly<Record<string, string>> = {
     'Puede que se haya vendido, que haya cambiado de sitio o que nunca haya estado aquí.',
   'Back to the start': 'Volver al inicio',
   'See all demo markets': 'Ver todos los mercados de prueba',
+  "You don't have access to this": 'No tienes acceso a esto',
+  'You are signed in as {name}.': 'Has entrado como {name}.',
+  'Ask whoever manages your account, or sign in as somebody else.':
+    'Pregunta a quien gestiona tu cuenta o entra con otra.',
   'You are offline.': 'No tienes conexión.',
   'Sending your changes…': 'Enviando tus cambios…',
   "Some changes from when you were offline couldn't be saved.":
