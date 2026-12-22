@@ -1,0 +1,18 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  max-inline-size: 44rem;
+}
+form {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 3);
+}
+ds-form-field {
+  inline-size: 100%;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+}

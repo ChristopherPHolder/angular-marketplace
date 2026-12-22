@@ -1,0 +1,69 @@
+@if (isAsked()) {
+  <form (submit)="answer($event)">
+    <ds-form-field [label]="'Your answer' | text">
+      <textarea dsTextarea rows="3" required [(value)]="words"></textarea>
+    </ds-form-field>
+    <button
+      dsButton
+      type="submit"
+      [disabled]="!words().trim()"
+      [loading]="sending.isBusy()"
+    >
+      {{ 'Send the answer' | text }}
+    </button>
+  </form>
+}
+@if (sending.problem(); as problem) {
+  <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+}
+@if (isWithdrawing()) {
+  <ds-alert tone="warning" [heading]="'Take the claim back?' | text">
+    <p>
+      {{ 'You can’t open it again, and the seller gets the money.' | text }}
+    </p>
+    <div class="buttons">
+      <button
+        dsButton
+        variant="danger"
+        size="small"
+        type="button"
+        (click)="move('withdrawn')"
+      >
+        {{ 'Take it back' | text }}
+      </button>
+      <button
+        dsButton
+        variant="ghost"
+        size="small"
+        type="button"
+        (click)="isWithdrawing.set(false)"
+      >
+        {{ 'Keep it' | text }}
+      </button>
+    </div>
+  </ds-alert>
+} @else if (canEscalate() || canWithdraw()) {
+  <div class="buttons">
+    @if (canEscalate()) {
+      <button
+        dsButton
+        variant="secondary"
+        type="button"
+        [loading]="sending.isBusy()"
+        (click)="move('escalated')"
+      >
+        {{ 'Ask us to decide' | text }}
+      </button>
+    }
+    @if (canWithdraw()) {
+      <button
+        dsButton
+        variant="ghost"
+        type="button"
+        (click)="isWithdrawing.set(true)"
+      >
+        {{ 'It is solved' | text }}
+      </button>
+    }
+  </div>
+}
