@@ -88,8 +88,8 @@ function reportParts({ domain, page, name, prefix }) {
 @if (failed()) {
   <core-error-message message="We couldn’t count this" (retry)="reload()" />
 } @else if (report(); as shown) {
-  <${prefix}-main-section [label]="chosenOne().label" [report]="shown" [format]="chosenOne().format"${drawsParts ? ' [parts]="parts.value() ?? []"' : ''} />
-  ${usesParts || notes.length ? `<${prefix}-related-section${usesParts ? ` [parts]="parts.value() ?? []" [format]="${drawsParts ? 'firstFormat' : 'firstFormat'}"` : ''} />` : ''}
+  <${prefix}-main-section [label]="chosenOne().label" [report]="shown" [format]="chosenOne().format"${drawsParts ? ' [parts]="parts.hasValue() ? parts.value() : []"' : ''} />
+  ${usesParts || notes.length ? `<${prefix}-related-section${usesParts ? ` [parts]="parts.hasValue() ? parts.value() : []" [format]="${drawsParts ? 'firstFormat' : 'firstFormat'}"` : ''} />` : ''}
 } @else {
   <ds-skeleton-group [label]="'Loading' | text">
     <ds-skeleton shape="block" height="18rem" />
@@ -237,7 +237,7 @@ h2 { margin: 0 0 calc(var(--space) * 4); font-family: var(--font-heading); font-
 
     await userEvent.click(await screen.findByRole('button', { name: /${metrics[1][1]}/ }));
 
-    expect(await screen.findByRole('heading', { name: '${metrics[1][1]}' })).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByRole('heading', { level: 2, name: '${metrics[1][1]}' })).toBeInstanceOf(HTMLElement);
   });`
       : ''
   }

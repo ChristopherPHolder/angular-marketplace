@@ -3,7 +3,7 @@ import { pascal } from '../names.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
 import { kitMotherParts } from './kits.mjs';
-import { allEntities, many, nameMany } from './stores.mjs';
+import { allEntities, hasApiAround, many, nameMany } from './stores.mjs';
 
 /** Somebody who may do everything here. Pages for anyone are tested as anyone. */
 const signIn = ({ access, areaName, name }) =>
@@ -69,7 +69,7 @@ export function ${provide}(${own.length ? `seed: ${typeName}Seed = {}` : ''}): E
       domain.path,
     )
       ? `it('starts with a few ${nameMany(domain.main)}', async () => {
-    TestBed.configureTestingModule({ providers: [${provide}()] });
+    TestBed.configureTestingModule({ providers: [${provide}()${hasApiAround(domain) ? ', provideApiClientFake()' : ''}] });
 
     const page = TestBed.runInInjectionContext(() => TestBed.inject(${storeName}).list());
 
@@ -138,6 +138,7 @@ export function ${provide}(market: ConfigurationLayer = {}): EnvironmentProvider
     parts,
     testing: [
       'core/configuration/util',
+      'core/api/testing',
       ...entities.map(({ name }) => `entities/${name}/data-access`),
     ],
   });
