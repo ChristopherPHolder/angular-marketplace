@@ -1,29 +1,49 @@
 /** What people read while they look around and search in German, by the English text in the code. */
 export const looking: Readonly<Record<string, string>> = {
   // Heroes, banners and other blocks
+  '## Before you decide': '## Bevor Sie sich entscheiden',
+  '- Ask what you want to know': '- Fragen Sie, was Sie wissen möchten',
+  '- Look at all the pictures': '- Sehen Sie sich alle Bilder an',
+  '- Read what the seller writes about it':
+    '- Lesen Sie, was der Anbieter dazu schreibt',
+  '> If you aren’t sure, save it and come back tomorrow.':
+    '> Wenn Sie unsicher sind, merken Sie es sich und kommen Sie morgen wieder.',
   'A reward with your order': 'Ein Dankeschön zu Ihrer Bestellung',
   Announcements: 'Neuigkeiten',
+  'Ask about it': 'Nachfragen',
   'Bought here, repaired here, passed on here.':
     'Hier gekauft, hier repariert, hier weitergegeben.',
+  'Can I ask something before I decide?':
+    'Kann ich etwas fragen, bevor ich mich entscheide?',
   'Cheaper together': 'Zusammen günstiger',
   'Code that leads to the app': 'Code, der zur App führt',
   'Copy the code {code}': 'Code {code} kopieren',
+  Decide: 'Entscheiden',
   'Don’t show this again': 'Nicht mehr zeigen',
   'Ends in': 'Endet in',
+  'Every seller has a page. It says how long they have been here and what others say about them.':
+    'Alle, die hier verkaufen, haben eine Seite. Dort steht, seit wann sie dabei sind und was andere über sie sagen.',
+  'Everything here is offered by people and shops. Each of them has a page with what they sell and what others say about them.':
+    'Alles hier wird von Menschen und Läden angeboten. Alle haben eine Seite mit dem, was sie verkaufen, und dem, was andere über sie sagen.',
   'Everything people here have for sale, in one place.':
     'Alles, was hier angeboten wird, an einem Ort.',
   'Everything you saved, and a message as soon as somebody answers.':
     'Alles, was Sie gemerkt haben, und eine Nachricht, sobald jemand antwortet.',
+  'Find it': 'Finden',
   'Find it.': 'Finden.',
   'Find your next favourite': 'Finden Sie Ihr nächstes Lieblingsstück',
   'Follow sellers you like': 'Anbietern folgen, die Ihnen gefallen',
   'For Android': 'Für Android',
   'For iPhone and iPad': 'Für iPhone und iPad',
   'Get the app': 'App laden',
+  'Good things deserve a second look.':
+    'Gute Dinge verdienen einen zweiten Blick.',
   'Have a closer look': 'Genauer ansehen',
   'Have a look': 'Ansehen',
   'Hear about it when a price drops': 'Erfahren, wenn ein Preis sinkt',
   Highlights: 'Höhepunkte',
+  'How do I find something again?': 'Wie finde ich etwas wieder?',
+  'How it works here': 'So geht es hier',
   'I am looking for': 'Ich suche',
   'Keep what you like': 'Behalten, was Ihnen gefällt',
   'Looks good together': 'Passt gut zusammen',
@@ -34,13 +54,21 @@ export const looking: Readonly<Record<string, string>> = {
   'Nothing for sale right now': 'Gerade gibt es nichts zu kaufen',
   'Nothing planned right now': 'Gerade ist nichts geplant',
   'Nothing to read yet': 'Noch nichts zu lesen',
+  'On this page': 'Auf dieser Seite',
   'Pass it on.': 'Weitergeben.',
   'Point the camera of your phone at the code.':
     'Richten Sie die Kamera Ihres Telefons auf den Code.',
   'Or point the camera of your phone at the code.':
     'Oder richten Sie die Kamera Ihres Telefons auf den Code.',
+  'Press the heart. What you saved waits for you in one place.':
+    'Tippen Sie auf das Herz. Was Sie gemerkt haben, wartet an einem Ort auf Sie.',
+  'Questions people ask': 'Häufige Fragen',
   'Read on: {title}': 'Weiterlesen: {title}',
   'Save what you want to see again': 'Merken, was Sie wiedersehen möchten',
+  'Save your search, and we tell you when something new fits.':
+    'Speichern Sie Ihre Suche, und wir sagen Ihnen, wenn etwas Neues passt.',
+  'Search, or look through the categories.':
+    'Suchen Sie, oder sehen Sie die Kategorien durch.',
   'See all of it': 'Alles davon ansehen',
   'See it move': 'In Bewegung sehen',
   'See the details': 'Einzelheiten ansehen',
@@ -52,6 +80,8 @@ export const looking: Readonly<Record<string, string>> = {
   'Start looking': 'Jetzt suchen',
   'Stop the words': 'Text anhalten',
   'Take the market with you': 'Nehmen Sie den Markt mit',
+  'Take your time. What you save is easy to find again.':
+    'Lassen Sie sich Zeit. Was Sie merken, finden Sie leicht wieder.',
   'The Reader': 'Das Magazin',
   'There are no promotions right now': 'Gerade gibt es keine Aktionen',
   'There are no sellers yet': 'Noch gibt es keine Anbieter',
@@ -59,6 +89,9 @@ export const looking: Readonly<Record<string, string>> = {
   'There is no such category yet': 'Diese Kategorie gibt es noch nicht',
   'Until it starts': 'Bis es losgeht',
   'Until {day}': 'Bis {day}',
+  'What if I don’t find it?': 'Was, wenn ich es nicht finde?',
+  'What it costs | On its page, below the name':
+    'Was es kostet | Auf seiner Seite, unter dem Namen',
   'What kind': 'Welche Art',
   'What people save most': 'Was am häufigsten gemerkt wird',
   'any category': 'jeder Kategorie',
@@ -69,8 +102,20 @@ export const looking: Readonly<Record<string, string>> = {
   '{amount} off': '{amount} Rabatt',
   '{count} min': '{count} Min.',
   '{share} off': '{share} Rabatt',
+  'What you saved | Behind the heart in the menu':
+    'Was Sie gemerkt haben | Hinter dem Herz im Menü',
+  'Where to find what': 'Wo Sie was finden',
+  'Who am I dealing with?': 'Mit wem habe ich es zu tun?',
+  'Who offers it | On its page, with what others say about them':
+    'Wer es anbietet | Auf seiner Seite, mit dem, was andere sagen',
   'Who sells here': 'Wer hier verkauft',
   'Worth a look': 'Einen Blick wert',
+  'Write to the seller about anything you want to know.':
+    'Schreiben Sie dem Anbieter, was Sie wissen möchten.',
+  'Yes. The page of everything here has a way to write to the seller.':
+    'Ja. Auf jeder Seite können Sie dem Anbieter schreiben.',
+  'You find it': 'Das finden Sie',
+  'You want to know': 'Das möchten Sie wissen',
   // The start page, collections, guides and deals
   'All collections': 'Alle Sammlungen',
   'All favourites': 'Ganze Merkliste',

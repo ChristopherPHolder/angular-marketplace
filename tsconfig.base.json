@@ -89,6 +89,24 @@
       "@marketplace/blocks/showcases/widget-video-reel": [
         "./libs/blocks/showcases/widget-video-reel/src/index.ts"
       ],
+      "@marketplace/blocks/text/widget-contents-list": [
+        "./libs/blocks/text/widget-contents-list/src/index.ts"
+      ],
+      "@marketplace/blocks/text/widget-questions-and-answers-block": [
+        "./libs/blocks/text/widget-questions-and-answers-block/src/index.ts"
+      ],
+      "@marketplace/blocks/text/widget-quote": [
+        "./libs/blocks/text/widget-quote/src/index.ts"
+      ],
+      "@marketplace/blocks/text/widget-rich-text": [
+        "./libs/blocks/text/widget-rich-text/src/index.ts"
+      ],
+      "@marketplace/blocks/text/widget-steps": [
+        "./libs/blocks/text/widget-steps/src/index.ts"
+      ],
+      "@marketplace/blocks/text/widget-text-table": [
+        "./libs/blocks/text/widget-text-table/src/index.ts"
+      ],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"
       ],

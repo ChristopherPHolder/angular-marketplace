@@ -1,0 +1,31 @@
+{
+  "name": "blocks-text-widget-steps",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/blocks/text/widget-steps/src",
+  "prefix": "blocks",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:blocks", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/blocks/text/widget-steps/ng-package.json",
+        "tsConfig": "libs/blocks/text/widget-steps/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/blocks/text/widget-steps/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

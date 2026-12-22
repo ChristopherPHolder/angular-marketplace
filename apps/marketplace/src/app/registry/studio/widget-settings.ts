@@ -265,6 +265,30 @@ export const widgetSettings: Readonly<
     import('@marketplace/blocks/showcases/widget-video-reel').then(
       (m) => m.VideoReelSettings,
     ),
+  'blocks/text/rich-text': () =>
+    import('@marketplace/blocks/text/widget-rich-text').then(
+      (m) => m.RichTextSettings,
+    ),
+  'blocks/text/quote': () =>
+    import('@marketplace/blocks/text/widget-quote').then(
+      (m) => m.QuoteSettings,
+    ),
+  'blocks/text/questions-and-answers-block': () =>
+    import('@marketplace/blocks/text/widget-questions-and-answers-block').then(
+      (m) => m.QuestionsAndAnswersBlockSettings,
+    ),
+  'blocks/text/steps': () =>
+    import('@marketplace/blocks/text/widget-steps').then(
+      (m) => m.StepsSettings,
+    ),
+  'blocks/text/text-table': () =>
+    import('@marketplace/blocks/text/widget-text-table').then(
+      (m) => m.TextTableSettings,
+    ),
+  'blocks/text/contents-list': () =>
+    import('@marketplace/blocks/text/widget-contents-list').then(
+      (m) => m.ContentsListSettings,
+    ),
   'studio/themes/theme-preview': () =>
     import('@marketplace/studio/themes/widget-theme-preview').then(
       (m) => m.ThemePreviewSettings,
