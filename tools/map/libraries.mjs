@@ -20,6 +20,12 @@ const OVERVIEW_PARTS = [
 /** Domains that keep something in this browser. */
 const REMEMBERS = ['purchase/bag', 'discovery/saved', 'discovery/compare'];
 
+/** Pages that are a map more than anything else. */
+const ON_A_MAP = [
+  'search/map-search/feature-search-on-a-map',
+  'listing/location/feature-listing-map',
+];
+
 /** What else a widget needs, going by what it is called. */
 const DRAWS = [
   [
@@ -272,7 +278,11 @@ export function planLibraries() {
       core('media', 'util'),
       core('catalog', 'util'),
     ];
-    add(connection, 'sources', 'source', translating);
+    add(connection, 'sources', 'source', [
+      // Until a client has the real one, a stand-in answers with the demo's data.
+      ...(name === 'demo' ? [] : ['sources/demo/connection']),
+      ...translating,
+    ]);
     for (const provided of provides) {
       const thing = provided.split('/')[1];
       add(`sources/${name}/${thing}`, 'sources', 'source', [
@@ -339,6 +349,10 @@ export function planLibraries() {
             core('permissions', 'util'),
             core('api', 'util'),
             core('session', 'util'),
+            core('configuration', 'util'),
+            ...(ON_A_MAP.includes(page)
+              ? [core('maps', 'ui'), core('maps', 'util')]
+              : []),
             ...(kinds.get(page) === 'list'
               ? [
                   core('tables', 'util'),
