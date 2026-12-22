@@ -38,12 +38,11 @@ describe(MenuList, () => {
     await expect.poll(getCurrentLinks).toEqual(['Offers']);
   });
 
-  it('can be told from other menus', async () => {
+  it('leaves the landmark to the frame around it', async () => {
     mountMenu();
 
-    await expect
-      .poll(() => screen.queryByRole('navigation', { name: 'Main menu' }))
-      .not.toBeNull();
+    await expect.poll(() => screen.queryByRole('list')).not.toBeNull();
+    expect(screen.queryByRole('navigation')).toBeNull();
   });
 
   function getCurrentLinks() {
@@ -59,7 +58,6 @@ describe(MenuList, () => {
   }
 
   const bindings = [
-    inputBinding('label', () => 'Main menu'),
     inputBinding('items', () => [
       { label: 'Home', path: '', icon: 'home' },
       { label: 'Search', path: 'search', icon: 'search' },
