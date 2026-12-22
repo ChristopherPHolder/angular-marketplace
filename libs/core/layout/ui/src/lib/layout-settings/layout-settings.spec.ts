@@ -62,9 +62,9 @@ describe(LayoutSettings, () => {
     const columns = await screen.findByRole('slider', { name: 'Columns' });
 
     fireEvent.change(columns, { target: { value: '4' } });
-    fireEvent.change(screen.getByLabelText('Title'), {
-      target: { value: 'Similar' },
-    });
+    await userEvent.clear(screen.getByLabelText('Title'));
+    await userEvent.type(screen.getByLabelText('Title'), 'Similar');
+    await userEvent.tab();
 
     expect(options()).toEqual({ columns: 4, title: 'Similar' });
   });

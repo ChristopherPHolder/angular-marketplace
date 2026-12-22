@@ -42,7 +42,7 @@
           #control
           dsInput
           [value]="asText(value)"
-          (change)="change(name, control.value)"
+          (change)="change(name, control.value())"
         />
       </ds-form-field>
     }
