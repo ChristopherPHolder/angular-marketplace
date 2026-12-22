@@ -28,6 +28,11 @@ export interface TextField extends Field<string> {
   readonly kind: 'text';
 }
 
+/** Several texts, in an order that means something. */
+export interface TextsField extends Field<readonly string[]> {
+  readonly kind: 'texts';
+}
+
 /** Several of the same, each with options of its own. */
 export interface ListField<T extends object = object>
   extends Field<readonly T[]> {
@@ -51,6 +56,7 @@ export type OptionField =
   | NumberField
   | YesNoField
   | TextField
+  | TextsField
   | ListField;
 
 /**
@@ -129,22 +135,38 @@ export function text(standard: string, label: string): TextField {
   };
 }
 
-/** Empty to start with. */
+/** Texts, and not one text with commas: `['Small', 'Medium, slim']`. */
+export function texts(standard: readonly string[], label: string): TextsField {
+  return {
+    kind: 'texts',
+    label,
+    standard,
+    read: (value) =>
+      Array.isArray(value)
+        ? value.filter((one) => typeof one === 'string' && one.trim())
+        : standard,
+  };
+}
+
+/** @param standard nothing, if you leave it out */
 export function listOf<T extends object>(
   item: OptionsDeclaration<T>,
   label: string,
   texts: ListTexts,
   next: (items: readonly T[]) => T = () => item.standard,
+  standard: readonly T[] = [],
 ): ListField<T> {
   return {
     kind: 'list',
     label,
-    standard: [],
+    standard,
     item,
     texts,
     next,
     read: (value) =>
-      Array.isArray(value) ? value.map((one) => item.read(one ?? {})) : [],
+      Array.isArray(value)
+        ? value.map((one) => item.read(one ?? {}))
+        : standard,
   };
 }
 

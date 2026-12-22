@@ -1,4 +1,4 @@
-import { Options } from '@marketplace/core/configuration/util';
+import { Options } from '../market-configuration';
 import { OptionField } from './option-fields';
 
 /** What a market can choose about a layout. Everything else follows from it. */

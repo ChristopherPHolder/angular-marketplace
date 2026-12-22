@@ -1,4 +1,4 @@
-import { ChoiceField, oneOf } from './option-fields';
+import { ChoiceField, oneOf } from '@marketplace/core/configuration/util';
 
 export type Distance = 'none' | 'small' | 'medium' | 'large';
 

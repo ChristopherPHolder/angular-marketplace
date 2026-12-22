@@ -4,6 +4,7 @@ import {
   listOf,
   oneOf,
   text,
+  texts,
   wholeNumber,
   yesNo,
 } from './option-fields';
@@ -20,6 +21,17 @@ const OPTIONS = defineOptions({
   dividers: yesNo(false, 'Lines between'),
   title: text('More', 'Title'),
   places: listOf(PLACE, 'Places', { item: 'Place', add: 'Add', remove: 'No' }),
+});
+
+const LEVELS = defineOptions({
+  names: texts(['Low', 'High'], 'Names'),
+  marks: listOf(
+    PLACE,
+    'Marks',
+    { item: 'Mark', add: 'Add', remove: 'No' },
+    undefined,
+    [{ row: 2 }],
+  ),
 });
 
 describe(defineOptions, () => {
@@ -91,6 +103,25 @@ describe(defineOptions, () => {
       { row: 1 },
       { row: 9 },
     ]);
+  });
+
+  it('starts lists with what a declaration gives them', () => {
+    expect(LEVELS.standard).toEqual({
+      names: ['Low', 'High'],
+      marks: [{ row: 2 }],
+    });
+    expect(LEVELS.read({ names: [], marks: [] })).toEqual({
+      names: [],
+      marks: [],
+    });
+  });
+
+  it('leaves out of several texts what is no text', () => {
+    expect(LEVELS.read({ names: ['Mild', 3, ' ', 'Hot'] }).names).toEqual([
+      'Mild',
+      'Hot',
+    ]);
+    expect(LEVELS.read({ names: 'Mild' }).names).toEqual(['Low', 'High']);
   });
 
   it('makes labels of words that have none', () => {
