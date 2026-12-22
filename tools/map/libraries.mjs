@@ -604,17 +604,24 @@ export function planLibraries() {
       const hasUi = Boolean(domain.parts);
       const hasStore = loadsSomething(domain);
       const at = (library) => `${area.name}/${domain.name}/${library}`;
+      /** What a tool for running a market works with, such as the layouts there are. */
+      const needs = (...libraries) =>
+        drawnWith([...(area.needs ?? []), ...(domain.needs ?? [])], libraries);
       /** Calculations and rules of its own, written by hand: `"util": true`. */
-      const rules = domain.util ? [at('util')] : [];
+      const rulesOf = ({ uses }) =>
+        uses
+          .filter((name) => find(area.domains, name).util)
+          .map((name) => `${area.name}/${name}/util`);
+      // Whoever builds on another domain knows its rules, too.
+      const rules = [...(domain.util ? [at('util')] : []), ...rulesOf(domain)];
       if (domain.util) {
         add(at('util'), 'area', 'util', [
+          ...rulesOf(domain),
           ...domain.entities
             .filter((entity) => entityHas(entity, 'model'))
             .map((entity) => `entities/${entity}/model`),
           // What its rules are about, such as pictures.
-          ...(domain.needs ?? [])
-            .filter((name) => find(map.core, name).libraries.includes('util'))
-            .map((name) => core(name, 'util')),
+          ...needs('util'),
         ]);
       }
       const entities = (library) =>
@@ -626,9 +633,6 @@ export function planLibraries() {
           (link) =>
             link.via === via && link[side] === `${area.name}/${domain.name}`,
         );
-      /** What a tool for running a market works with, such as the layouts there are. */
-      const needs = (...libraries) =>
-        drawnWith([...(area.needs ?? []), ...(domain.needs ?? [])], libraries);
       /** Domains whose pages this one's build on: they share a draft and a preview. */
       const shows = (...libraries) =>
         (domain.shows ?? []).flatMap((name) =>
