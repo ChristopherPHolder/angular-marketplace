@@ -40,22 +40,19 @@ const get = async (path, headers = {}) => {
   };
 };
 
-/**
- * Some libraries count their ids for as long as the server runs, so these
- * differ between two requests of the same phone too.
- */
-const withoutCounters = (html) => html.replace(/([a-z])-\d+(?=")/g, '$1');
-
-for (const path of ['/', '/solestead/sign-in', '/wohnhafen/sign-in']) {
+for (const path of [
+  '/',
+  '/solestead/sign-in',
+  '/solestead/listing/details/demo:85',
+  '/wohnhafen/sign-in',
+  '/wohnhafen/listing/sellers/seller-directory',
+]) {
   test(`${path} is the same for every device, so one copy serves all`, async () => {
     const onPhone = await get(path, { 'user-agent': PHONE });
     const onDesktop = await get(path, { 'user-agent': DESKTOP });
 
     assert.equal(onPhone.status, 200);
-    assert.equal(
-      withoutCounters(onPhone.html),
-      withoutCounters(onDesktop.html),
-    );
+    assert.equal(onPhone.html, onDesktop.html);
     assert.match(onPhone.headers.get('cache-control'), /public.*s-maxage/);
     assert.equal(onPhone.headers.get('vary'), 'Cookie');
     assert.equal(onPhone.headers.get('set-cookie'), null);
@@ -74,6 +71,7 @@ for (const [what, path] of [
   ['a market that does not exist', '/nowhere'],
   ['a domain the market has switched off', '/solestead/listing/history'],
   ['a page its domain does not have', '/solestead/listing/details/a/b/c'],
+  ['a listing that is gone', '/solestead/listing/details/demo:0'],
   ['an area that does not exist', '/solestead/nothing/here'],
 ]) {
   test(`${what} is not found`, async () => {
