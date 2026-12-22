@@ -1,0 +1,73 @@
+<header>
+  <h2>{{ year().year }}</h2>
+  <p>
+    {{ '{amount} in total' | text: { amount: (year().total | money) } }}
+    @if (year().tax.amount) {
+      · {{ '{amount} of it tax' | text: { amount: (year().tax | money) } }}
+    }
+  </p>
+  <div>
+    <button
+      dsButton
+      variant="secondary"
+      size="small"
+      type="button"
+      (click)="printing.set(meant())"
+    >
+      <ds-icon name="receipt" />
+      {{ 'Print {count}' | text: { count: meant().length } }}
+    </button>
+    <button
+      dsButton
+      variant="secondary"
+      size="small"
+      type="button"
+      (click)="save()"
+    >
+      <ds-icon name="download" />
+      {{ 'Save as a table' | text }}
+    </button>
+  </div>
+</header>
+<core-data-table
+  selectable
+  [label]="'Invoices {year}' | text: { year: year().year }"
+  [columns]="columns"
+  [rows]="year().invoices"
+  [id]="idOf"
+  [rowLabel]="nameOf"
+  [(selected)]="selected"
+>
+  <ng-template
+    coreTableCell="number"
+    [coreTableCellOf]="year().invoices"
+    let-invoice
+  >
+    <a dsLink [coreMarketLink]="'orders/invoices/invoice/' + invoice.id">{{
+      invoice.number
+    }}</a>
+    @if (invoice.kind === 'credit-note') {
+      <small>{{ 'Credit note' | text }}</small>
+    }
+  </ng-template>
+  <ng-template
+    coreTableCell="status"
+    [coreTableCellOf]="year().invoices"
+    let-invoice
+  >
+    <entity-invoice-label [invoice]="invoice" />
+  </ng-template>
+  <ng-template
+    coreTableCell="total"
+    [coreTableCellOf]="year().invoices"
+    let-invoice
+    >{{ invoice.total | money }}</ng-template
+  >
+</core-data-table>
+@if (printing().length) {
+  <orders-invoice-papers
+    [invoices]="printing()"
+    [name]="'Invoices {year}' | text: { year: year().year }"
+    (printed)="printing.set([])"
+  />
+}

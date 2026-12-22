@@ -1,0 +1,57 @@
+<core-page-layout
+  page="orders/invoices/invoice"
+  [context]="{
+    orderId: invoice.hasValue() ? (invoice.value().orderId ?? '') : '',
+  }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading heading="Invoice" />
+    @if (invoice.hasValue()) {
+      @let shown = invoice.value();
+
+      @if (isLate()) {
+        <ds-alert tone="danger">{{
+          '{amount} should have been paid by {day}.'
+            | text: { amount: (shown.total | money), day: (shown.dueAt | date) }
+        }}</ds-alert>
+      } @else if (shown.status === 'open') {
+        <ds-alert tone="warning">{{
+          'Please pay {amount} by {day}.'
+            | text: { amount: (shown.total | money), day: (shown.dueAt | date) }
+        }}</ds-alert>
+      } @else if (shown.status === 'cancelled') {
+        <ds-alert tone="info">{{
+          'The seller called this invoice off. You don’t have to pay it.' | text
+        }}</ds-alert>
+      }
+      @if (paper(); as document) {
+        <div class="paper">
+          <core-invoice #sheet [document]="document" />
+        </div>
+      }
+    } @else if (invoice.error()) {
+      <core-load-failure [error]="invoice.error()" (retry)="invoice.reload()" />
+    } @else {
+      <ds-loading-state like="picture" [label]="'Loading' | text" />
+    }
+  </ng-template>
+  @if (invoice.hasValue()) {
+    <ng-template coreSlot="side">
+      <div class="buttons">
+        <button dsButton wide type="button" (click)="print()">
+          <ds-icon name="receipt" />
+          {{ 'Print, or save as PDF' | text }}
+        </button>
+        @if (invoice.value().orderId; as orderId) {
+          <a
+            dsButton
+            wide
+            variant="secondary"
+            [coreMarketLink]="'orders/history/order/' + orderId"
+            >{{ 'See the order' | text }}</a
+          >
+        }
+      </div>
+    </ng-template>
+  }
+</core-page-layout>
