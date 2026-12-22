@@ -6,3 +6,4 @@ export { demoSource } from './lib/demo-source';
 export { DemoTable } from './lib/demo-table';
 export { CITIES, STREET_NAMES, personName } from './lib/made-up-names';
 export * from './lib/world';
+export type { City } from './lib/made-up-names';
