@@ -14,6 +14,7 @@ import {
   addressMother,
   provideAddressRepositoryFake,
 } from '@marketplace/entities/address/testing';
+import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
 import { Order } from '@marketplace/entities/order/model';
 import {
   OrderRepositoryFake,
@@ -51,6 +52,7 @@ export function provideCheckoutFakes(
     provideOrderRepositoryFake(),
     provideAddressRepositoryFake(),
     providePaymentRepositoryFake(),
+    provideListingRepositoryFake(),
     provideEnvironmentInitializer(() => {
       inject(OrderRepositoryFake).setOrders(seed.orders ?? orderMother.list(5));
       inject(AddressRepositoryFake).setAddresses(

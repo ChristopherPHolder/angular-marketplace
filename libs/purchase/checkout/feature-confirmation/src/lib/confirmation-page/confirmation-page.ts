@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
+import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
@@ -15,10 +15,6 @@ import { ConfirmationPageHeading } from '../confirmation-page-heading/confirmati
 import { ConfirmationPageRelated } from '../confirmation-page-related/confirmation-page-related';
 import { ConfirmationPageSkeleton } from '../confirmation-page-skeleton/confirmation-page-skeleton';
 import { ConfirmationPageStory } from '../confirmation-page-story/confirmation-page-story';
-
-const ACTIONS: readonly MenuAction[] = [
-  { name: 'transport.quote', label: 'Have it delivered', icon: 'truck' },
-];
 
 /** We have your order, and this is what happens next. */
 @Component({
@@ -50,7 +46,6 @@ export class ConfirmationPage {
       ? this.around.value().items.filter(({ id }) => id !== this.id())
       : [],
   );
-  protected readonly actions = ACTIONS;
 
   protected readonly steps = computed(() =>
     this.order.hasValue() ? this.store.steps(this.order.value()) : [],
