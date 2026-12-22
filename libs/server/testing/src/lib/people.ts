@@ -135,6 +135,8 @@ export function createAccounts(): AuthenticationSource {
       const person = everybody.get(email);
       return person && isRight(person.id, password) ? person : undefined;
     },
+    find: async (id) =>
+      [...everybody.values()].find((person) => person.id === id),
     confirm: async (id, password) => isRight(id, password),
     signOut: async () => undefined,
     accounts: {

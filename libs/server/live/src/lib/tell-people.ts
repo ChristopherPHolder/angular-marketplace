@@ -1,6 +1,6 @@
 import { NewNotification } from '@marketplace/core/notifications/util';
 import { EntityChange } from '@marketplace/server/entities';
-import { Item, MarketData } from '@marketplace/server/open-market';
+import { Item, MarketData, OpenMarket } from '@marketplace/server/open-market';
 import { LiveHub } from './live-hub';
 import { writeTo } from './write-to-people';
 
@@ -135,8 +135,7 @@ export async function tellPeople(
           },
         }
       : said;
-    if (hub.countFor(personId)) hub.notify(personId, message);
-    else await writeTo(personId, message, market);
+    await tellPerson(hub, personId, message, market);
   };
 
   if (kind === 'conversation') {
@@ -169,6 +168,17 @@ export async function tellPeople(
   await tell(item[MAKERS[kind] ?? ''], told);
   if (item['status'] === 'cancelled')
     await tell(await sellerBehind(data, item), told);
+}
+
+/** At once, or by email if they aren't here. */
+export async function tellPerson(
+  hub: LiveHub,
+  personId: string,
+  message: NewNotification,
+  market: OpenMarket,
+): Promise<void> {
+  if (hub.countFor(personId)) hub.notify(personId, message);
+  else await writeTo(personId, message, market);
 }
 
 async function sellerBehind(data: MarketData, about: Item): Promise<unknown> {

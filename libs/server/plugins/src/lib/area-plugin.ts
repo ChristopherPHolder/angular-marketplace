@@ -1,6 +1,8 @@
 import { FastifyInstance, FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { ListRequest } from '@marketplace/core/api/util';
 import { MarketConfiguration } from '@marketplace/core/configuration/util';
+import { NewNotification } from '@marketplace/core/notifications/util';
+import { SessionUser } from '@marketplace/core/session/util';
 import { Body } from '@marketplace/server/http';
 import { Visitor } from '@marketplace/server/session';
 
@@ -39,10 +41,25 @@ export interface MarketItems {
   service<Contract>(kind: string): Contract | undefined;
 }
 
+/** Those who can sign in to the market, also while they aren't here. */
+export interface MarketPeople {
+  /**
+   * With what they may do right now, so ask again each time something happens in
+   * their name. `undefined` once they left, or when nobody can say.
+   */
+  find(personId: string): Promise<MarketPerson | undefined>;
+  /** At once, or by email if they aren't looking. */
+  tell(personId: string, notification: NewNotification): Promise<void>;
+}
+
+/** Without anything their identity provider gave us to keep. */
+export type MarketPerson = SessionUser & Pick<Visitor, 'sellerId'>;
+
 /** The market a request is about, as far as an area needs it. */
 export interface AreaMarket {
   readonly configuration: MarketConfiguration;
   readonly data: MarketItems;
+  readonly people: MarketPeople;
   /** For what staff do that isn't a change of an entity. */
   readonly audit: { add(visitor: Visitor, did: string, toWhat: string): void };
 }

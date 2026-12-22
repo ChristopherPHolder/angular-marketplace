@@ -2,7 +2,7 @@
 import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { AreaMarket } from '@marketplace/server/plugins';
 import { visitorOf, SessionStore } from '@marketplace/server/session';
-import { people } from '@marketplace/server/testing';
+import { createAccounts, people } from '@marketplace/server/testing';
 import { EntityChange } from '@marketplace/server/entities';
 import {
   History,
@@ -48,19 +48,52 @@ describe(createAreaMarket, () => {
   });
 });
 
+describe('its people', () => {
+  it('are found without what their provider gave us to keep', async () => {
+    const { area } = setUp();
+
+    expect(await area.people.find('demo:ada')).toEqual({
+      id: 'demo:ada',
+      name: 'Ada',
+      permissions: [],
+    });
+    expect(await area.people.find('demo:ben')).toMatchObject({
+      sellerId: 'demo:kicks',
+      permissions: expect.arrayContaining(['selling.sales.view']),
+    });
+    expect(await area.people.find('demo:gone')).toBeUndefined();
+  });
+
+  it('hear what an area has to say', async () => {
+    const { area, told } = setUp();
+
+    await area.people.tell('demo:ada', { topic: 'test', text: 'Hello' });
+
+    expect(told).toEqual([['demo:ada', 'Hello']]);
+  });
+});
+
 function setUp() {
+  const told: [string, string][] = [];
   const orders = new MemorySource('demo', []);
   const history = new History();
   const heard: EntityChange[] = [];
   const market = {
     configuration: { language: 'en' } as MarketConfiguration,
     data: new MarketData(
-      [{ source: 'demo', kind: 'order', create: () => orders }],
-      { order: [{ use: 'demo' }] },
+      [
+        { source: 'demo', kind: 'order', create: () => orders },
+        { source: 'demo', kind: 'authentication', create: createAccounts },
+      ],
+      { order: [{ use: 'demo' }], authentication: [{ use: 'demo' }] },
       () => undefined,
     ),
     history,
   } as unknown as OpenMarket;
-  const area: AreaMarket = createAreaMarket(market, (one) => heard.push(one));
-  return { area, history, heard };
+  const area: AreaMarket = createAreaMarket(
+    market,
+    (one) => heard.push(one),
+    async (personId, { text }) => void told.push([personId, text]),
+  );
+  return { area, history, heard, told };
 }

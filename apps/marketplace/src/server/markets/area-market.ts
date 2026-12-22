@@ -1,5 +1,7 @@
+import { AuthenticationSource } from '@marketplace/core/authentication/contract';
+import { NewNotification } from '@marketplace/core/notifications/util';
 import { AreaMarket } from '@marketplace/server/plugins';
-import { Visitor } from '@marketplace/server/session';
+import { Person, Visitor, toSessionUser } from '@marketplace/server/session';
 import {
   ENTITY_RULES,
   EntityAccess,
@@ -8,10 +10,17 @@ import {
 } from '@marketplace/server/entities';
 import { Item, OpenMarket } from '@marketplace/server/open-market';
 
+export type TellPerson = (
+  personId: string,
+  notification: NewNotification,
+  market: OpenMarket,
+) => Promise<void>;
+
 /** What the areas get of a market. It writes the way a page does, so nobody misses it. */
 export function createAreaMarket(
   market: OpenMarket,
   onChange: (change: EntityChange) => void,
+  tell: TellPerson,
 ): AreaMarket {
   const { data, history, audit } = market;
   const sideOf = (kind: string, item: Item, visitor: Visitor) => {
@@ -23,6 +32,16 @@ export function createAreaMarket(
       return market.configuration;
     },
     audit,
+    people: {
+      async find(personId) {
+        const source = data.service<AuthenticationSource>('authentication');
+        const person: Person | undefined = await source?.find?.(personId);
+        return (
+          person && { ...toSessionUser(person), sellerId: person.sellerId }
+        );
+      },
+      tell: (personId, notification) => tell(personId, notification, market),
+    },
     data: {
       all: (kind, request) => data.all(kind, request),
       find: (kind, ids) => data.find(kind, ids),

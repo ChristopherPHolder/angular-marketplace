@@ -18,9 +18,10 @@ import {
   SESSION_COOKIE,
   SessionStore,
   knowVisitors,
+  toSessionUser,
 } from '@marketplace/server/session';
 import { Client } from './client';
-import { Name, people } from './people';
+import { Name, createAccounts, people } from './people';
 
 export interface PluginServerOptions {
   /** What the market has, by kind: `{ order: [sneakers] }`. */
@@ -40,6 +41,7 @@ export async function createPluginServer(
 ) {
   const app = fastify({ ajv: { customOptions: { allowUnionTypes: true } } });
   const sessions = new SessionStore();
+  const told: { to: string; topic: string }[] = [];
   const listeners: ChangeListener[] = [];
   const audited: { who?: string; did: string; toWhat: string }[] = [];
   const market: AreaMarket = {
@@ -50,6 +52,15 @@ export async function createPluginServer(
     data: itemsOf(items, services, (change) =>
       listeners.forEach((hear) => void hear(change, market)),
     ),
+    people: {
+      async find(id) {
+        const person: Person | undefined = await createAccounts().find?.(id);
+        return (
+          person && { ...toSessionUser(person), sellerId: person.sellerId }
+        );
+      },
+      tell: async (to, { topic }) => void told.push({ to, topic }),
+    },
     audit: {
       add: ({ user }, did, toWhat) =>
         audited.push({ who: user?.name, did, toWhat }),
@@ -86,6 +97,8 @@ export async function createPluginServer(
     },
     /** What staff did, as the audit log has it. */
     audited,
+    /** Who got which notification. */
+    told,
     /** What the market has now. */
     data: market.data,
   };
