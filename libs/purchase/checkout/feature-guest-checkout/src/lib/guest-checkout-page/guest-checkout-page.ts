@@ -34,12 +34,6 @@ import { STEPS } from '../guest-checkout-steps';
       }
     </ng-template>
   </core-page-layout>`,
-  styles: `
-    core-form-flow {
-      display: block;
-      max-inline-size: 42rem;
-    }
-  `,
 })
 export class GuestCheckoutPage {
   private readonly store = inject(CheckoutStore);

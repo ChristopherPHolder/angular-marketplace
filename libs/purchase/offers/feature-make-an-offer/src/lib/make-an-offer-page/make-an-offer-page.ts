@@ -54,12 +54,6 @@ import { offerDraftFrom } from '../offer-draft';
       }
     </ng-template>
   </core-page-layout>`,
-  styles: `
-    core-form-flow {
-      display: block;
-      max-inline-size: 42rem;
-    }
-  `,
 })
 export class MakeAnOfferPage {
   private readonly store = inject(OffersStore);

@@ -26,7 +26,6 @@ import { STEPS } from '../add-a-payment-method-steps';
   ],
   templateUrl: './add-a-payment-method-page.html',
   styles: `
-    core-form-flow,
     ds-skeleton-group {
       display: block;
       max-inline-size: 42rem;

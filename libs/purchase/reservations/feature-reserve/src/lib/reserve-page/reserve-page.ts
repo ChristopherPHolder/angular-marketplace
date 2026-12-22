@@ -52,12 +52,6 @@ import { STEPS } from '../reserve-steps';
       }
     </ng-template>
   </core-page-layout>`,
-  styles: `
-    core-form-flow {
-      display: block;
-      max-inline-size: 42rem;
-    }
-  `,
 })
 export class ReservePage {
   private readonly store = inject(ReservationsStore);

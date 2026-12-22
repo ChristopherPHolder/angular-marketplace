@@ -31,12 +31,6 @@ import { STEPS } from '../redeem-a-gift-card-steps';
       }
     </ng-template>
   </core-page-layout>`,
-  styles: `
-    core-form-flow {
-      display: block;
-      max-inline-size: 42rem;
-    }
-  `,
 })
 export class RedeemAGiftCardPage {
   private readonly store = inject(GiftCardsStore);
