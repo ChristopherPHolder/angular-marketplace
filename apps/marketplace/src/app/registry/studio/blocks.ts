@@ -3069,13 +3069,9 @@ export const blocks: Blocks = {
     { name: 'content.approved', label: 'Content: approved' },
     { name: 'form.answered', label: 'Form: answered' },
     { name: 'campaign.started', label: 'Campaign: started' },
-    { name: 'contest.won', label: 'Contest: won' },
     { name: 'application.received', label: 'Application: received' },
     { name: 'webhook.failed', label: 'Webhook: failed' },
     { name: 'approval.requested', label: 'Approval: requested' },
-    { name: 'course.finished', label: 'Course: finished' },
-    { name: 'document.signed', label: 'Document: signed' },
-    { name: 'show.started', label: 'Show: started' },
   ],
   fieldTypes: [
     { value: 'text', label: 'Text' },
