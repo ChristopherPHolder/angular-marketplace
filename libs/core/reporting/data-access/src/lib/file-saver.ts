@@ -7,10 +7,15 @@ export class FileSaver {
 
   saveCsv(name: string, csv: string): void {
     // Without this mark, some spreadsheets show "Ã¤" instead of "ä".
-    const file = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' });
+    this.save(`${name}.csv`, '\uFEFF' + csv, 'text/csv');
+  }
+
+  /** @param type such as `text/calendar` */
+  save(name: string, content: string, type: string): void {
+    const file = new Blob([content], { type: `${type};charset=utf-8` });
     const link = this.document.createElement('a');
     link.href = URL.createObjectURL(file);
-    link.download = `${name}.csv`;
+    link.download = name;
     link.click();
     URL.revokeObjectURL(link.href);
   }
