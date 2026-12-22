@@ -11,7 +11,7 @@ Decision 8 gave boats and horses their own folders of code. Every new market wou
 - A **market** is a configuration sent by the backend: theme, catalog, layouts, ways of selling and rules.
 - A market can sell anything, or everything. Boats and horses are no longer special.
 - No area is named after what it sells.
-- If a kind of product needs something special, it is a widget any market may use, such as a floor plan. [Decision 17](0017-designs-kits-and-fields.md) groups these in kits.
+- If a kind of product needs something special, it is a widget any market may use, such as a floor plan. [Decision 22](0022-by-what-it-does.md) says how these are named.
 - Configuration is data only. It is validated, and gaps are filled with defaults.
 
 [The core](../core.md#configuration-what-a-market-is) shows how it works.

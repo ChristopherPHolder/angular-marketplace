@@ -1,6 +1,6 @@
 # 17. Grow through designs, kits and fields
 
-Status: accepted
+Status: accepted, except for kits, which [22](0022-by-what-it-does.md) replaces. The number of components is no goal any more.
 
 ## Context
 
