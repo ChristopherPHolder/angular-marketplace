@@ -45,8 +45,11 @@ export const TAB_SELECTION = new InjectionToken<TabSelection>('TAB_SELECTION');
 export class Tab {
   private readonly selection = inject(TAB_SELECTION);
 
-  /** What `selected` of the tabs is called when this one is open. */
-  readonly value = input.required<string>();
+  /**
+   * What `selected` of the tabs is called when this one is open. Always say it.
+   * It is empty until then, because the tabs before this one ask for it earlier.
+   */
+  readonly value = input('');
   readonly label = input.required<string>();
   /** A short extra behind the label, such as the number of reviews. */
   readonly badge = input<string | number>();

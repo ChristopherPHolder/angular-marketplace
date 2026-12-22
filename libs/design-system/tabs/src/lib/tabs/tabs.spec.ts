@@ -53,7 +53,25 @@ describe(Tabs, () => {
     await expect.poll(getOpenPanel).toBe('True to size.');
     expect(screen.queryByText('Great grip.')).not.toBeNull();
   });
+
+  it('opens the right one of a list that comes from data', async () => {
+    TestBed.createComponent(TabsFromData);
+
+    await expect.poll(getOpenPanel).toBe('About fit');
+  });
 });
+
+@Component({
+  imports: [Tabs, Tab],
+  template: `
+    <ds-tabs label="About this shoe" selected="fit">
+      @for (name of ['size', 'fit', 'care']; track name) {
+        <ds-tab [value]="name" [label]="name">About {{ name }}</ds-tab>
+      }
+    </ds-tabs>
+  `,
+})
+class TabsFromData {}
 
 @Component({
   imports: [Tabs, Tab],
