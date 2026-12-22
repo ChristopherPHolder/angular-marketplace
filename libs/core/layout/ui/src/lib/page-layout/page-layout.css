@@ -3,6 +3,11 @@ core-page-layout {
   min-width: 0;
 }
 
+/* Below what the page brings, and below other sections. */
+core-page-layout * + core-section {
+  margin-top: calc(var(--space, 4px) * 8);
+}
+
 /*
  * What a market wants on one kind of screen only. On the other one this
  * disappears: whatever says so itself, whatever an arrangement put around such
