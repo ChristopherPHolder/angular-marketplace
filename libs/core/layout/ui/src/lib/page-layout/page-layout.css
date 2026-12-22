@@ -61,6 +61,12 @@ core-page-layout
   display: none !important;
 }
 
+/* The template says what this is, so the only thing in it doesn't say it again. */
+core-page-layout .core-titled > * > h2,
+core-page-layout .core-titled core-widget-host > * > h2 {
+  display: none;
+}
+
 /*
  * Templates bring their own space. Without one the parts are simply below each
  * other, and a frame says with `--frame-edge` how much room lines them up with

@@ -27,13 +27,21 @@
     </section>
   }
   @if (slots()['side']; as side) {
-    <details [coreOnly]="side.only" [open]="options().unfolded">
+    <details
+      [class.core-titled]="side.isSingle"
+      [coreOnly]="side.only"
+      [open]="options().unfolded"
+    >
       <summary>{{ 'Good to know' | text }}</summary>
       <ng-container [ngTemplateOutlet]="side.content" />
     </details>
   }
   @if (slots()['related']; as related) {
-    <details [coreOnly]="related.only" [open]="options().unfolded">
+    <details
+      [class.core-titled]="related.isSingle"
+      [coreOnly]="related.only"
+      [open]="options().unfolded"
+    >
       <summary>{{ 'Similar' | text }}</summary>
       <ng-container [ngTemplateOutlet]="related.content" />
     </details>

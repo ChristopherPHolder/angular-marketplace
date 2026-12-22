@@ -16,7 +16,7 @@ import {
   bootstrapApplication,
   provideClientHydration,
 } from '@angular/platform-browser';
-import { screen } from '@testing-library/dom';
+import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import {
   MarketStore,
@@ -41,6 +41,7 @@ import { PageLayout } from './page-layout';
 
 const GALLERY = { widget: 'listing/details/gallery' };
 const PRICE = { widget: 'listing/pricing/price', label: 'What it costs' };
+const SIMILAR = { widget: 'discovery/recommendations/similar-listings' };
 const NOTHING = { widget: 'listing/details/documents' };
 const GONE = { widget: 'kits/gone/gone' };
 
@@ -146,6 +147,17 @@ describe(PageLayout, () => {
     expect(displayOfBoxes('main')).toEqual(['none', 'block']);
     expect(getComputedStyle(screen.getByTestId('side')).display).toBe('none');
     expect(getComputedStyle(screen.getByTestId('main')).display).toBe('block');
+  });
+
+  it('says no title twice where the template has one for a single thing', async () => {
+    mountPage({
+      side: [{ arrange: 'boxes', widgets: [SIMILAR] }],
+      detail: [{ arrange: 'boxes', widgets: [SIMILAR, PRICE] }],
+    });
+
+    await expect.poll(() => read('detail')).toContain('Similar');
+    expect(displayOfHeading('side')).toBe('none');
+    expect(displayOfHeading('detail')).toBe('block');
   });
 
   it('is the same page on every device, from the server to a resized window', async () => {
@@ -273,6 +285,11 @@ describe(PageLayout, () => {
     return [...boxes].map((box) => getComputedStyle(box).display);
   }
 
+  function displayOfHeading(slot: string) {
+    const heading = within(screen.getByTestId(slot)).getByText('Similar');
+    return getComputedStyle(heading).display;
+  }
+
   /** Of the sections in a slot, each followed by its widgets. */
   function namesOf(slot: string) {
     const parts = screen
@@ -326,7 +343,11 @@ class BlocksPage {
   template: `
     @for (name of ['main', 'side', 'detail']; track name) {
       @if (slots()[name]; as slot) {
-        <div [attr.data-testid]="name" [attr.data-only]="slot.only">
+        <div
+          [class.core-titled]="slot.isSingle"
+          [attr.data-testid]="name"
+          [attr.data-only]="slot.only"
+        >
           <ng-container [ngTemplateOutlet]="slot.content" />
         </div>
       }
@@ -399,6 +420,9 @@ class Price {
   protected readonly widget = injectWidget();
 }
 
+@Component({ selector: 'core-similar', template: `<h2>Similar</h2>` })
+class Similar {}
+
 /** It hides itself, because there is nothing to show. */
 @Component({
   selector: 'core-nothing',
@@ -410,6 +434,7 @@ class Nothing {}
 const WIDGETS = {
   [GALLERY.widget]: Gallery,
   [PRICE.widget]: Price,
+  [SIMILAR.widget]: Similar,
   [NOTHING.widget]: Nothing,
 };
 const LAYOUTS: Readonly<Record<string, Type<unknown>>> = {

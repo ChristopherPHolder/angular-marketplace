@@ -62,7 +62,11 @@
 </div>
 <div #next class="part" tabindex="-1">
   @if (slots()['related']; as related) {
-    <section class="next" [coreOnly]="related.only">
+    <section
+      class="next"
+      [class.core-titled]="related.isSingle"
+      [coreOnly]="related.only"
+    >
       <h2>{{ 'What comes next' | text }}</h2>
       <ng-container [ngTemplateOutlet]="related.content" />
     </section>

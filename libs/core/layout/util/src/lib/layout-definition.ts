@@ -33,6 +33,11 @@ export interface LayoutSlot {
    * ```
    */
   readonly only?: 'phone' | 'desktop';
+  /**
+   * There is one thing in it. A template that gives it a title puts the class
+   * `core-titled` around it, so the title isn't there twice.
+   */
+  readonly isSingle?: boolean;
 }
 
 /**
