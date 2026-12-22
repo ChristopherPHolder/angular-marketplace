@@ -6,6 +6,9 @@
         [link]="'listing/details/' + item.listingId"
       >
         <div slot="actions" class="actions">
+          @if (item.version) {
+            <span>{{ item.version }}</span>
+          }
           <ds-number-input
             [value]="item.quantity"
             (valueChange)="changed.emit({ id: item.id, quantity: $event ?? 1 })"
@@ -31,7 +34,13 @@
             size="small"
             iconOnly
             [attr.aria-label]="
-              'Take {title} out' | text: { title: item.listing.title }
+              'Take {title} out'
+                | text
+                  : {
+                      title: item.version
+                        ? item.listing.title + ', ' + item.version
+                        : item.listing.title,
+                    }
             "
             (click)="changed.emit({ id: item.id, quantity: 0 })"
           >
