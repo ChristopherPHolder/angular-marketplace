@@ -49,10 +49,16 @@ import { createPaymentProviderInvoiceSource } from '@marketplace/sources/payment
 import { createPaymentProviderClaimSource } from '@marketplace/sources/payment-provider/claim';
 import { createShippingProviderShipmentSource } from '@marketplace/sources/shipping-provider/shipment';
 import { createShippingProviderQuoteSource } from '@marketplace/sources/shipping-provider/quote';
+import { createReviewProviderReviewSource } from '@marketplace/sources/review-provider/review';
+import { createReviewProviderQuestionSource } from '@marketplace/sources/review-provider/question';
+import { createSupportToolCaseSource } from '@marketplace/sources/support-tool/case';
+import { createSupportToolConversationSource } from '@marketplace/sources/support-tool/conversation';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import { createCommercePlatformConnection } from '@marketplace/sources/commerce-platform/connection';
 import { createPaymentProviderConnection } from '@marketplace/sources/payment-provider/connection';
 import { createShippingProviderConnection } from '@marketplace/sources/shipping-provider/connection';
+import { createReviewProviderConnection } from '@marketplace/sources/review-provider/connection';
+import { createSupportToolConnection } from '@marketplace/sources/support-tool/connection';
 
 export interface PlannedSource {
   readonly source: string;
@@ -188,6 +194,22 @@ export const sources: readonly PlannedSource[] = [
     kind: 'quote',
     create: createShippingProviderQuoteSource,
   },
+  {
+    source: 'review-provider',
+    kind: 'review',
+    create: createReviewProviderReviewSource,
+  },
+  {
+    source: 'review-provider',
+    kind: 'question',
+    create: createReviewProviderQuestionSource,
+  },
+  { source: 'support-tool', kind: 'case', create: createSupportToolCaseSource },
+  {
+    source: 'support-tool',
+    kind: 'conversation',
+    create: createSupportToolConversationSource,
+  },
 ];
 
 /** How to reach each of them. Once per server is enough. */
@@ -196,4 +218,6 @@ export const connections: Readonly<Record<string, () => unknown>> = {
   'commerce-platform': createCommercePlatformConnection,
   'payment-provider': createPaymentProviderConnection,
   'shipping-provider': createShippingProviderConnection,
+  'review-provider': createReviewProviderConnection,
+  'support-tool': createSupportToolConnection,
 };
