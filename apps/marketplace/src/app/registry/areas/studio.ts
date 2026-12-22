@@ -22,4 +22,10 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'modules',
+    data: { domainPermission: 'studio.modules.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/modules/feature-shell').then((m) => m.routes),
+  },
 ];

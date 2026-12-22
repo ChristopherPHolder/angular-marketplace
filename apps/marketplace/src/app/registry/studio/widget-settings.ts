@@ -253,4 +253,8 @@ export const widgetSettings: Readonly<
     import('@marketplace/studio/widget-library/widget-widget-picker').then(
       (m) => m.WidgetPickerSettings,
     ),
+  'studio/modules/module-status': () =>
+    import('@marketplace/studio/modules/widget-module-status').then(
+      (m) => m.ModuleStatusSettings,
+    ),
 };

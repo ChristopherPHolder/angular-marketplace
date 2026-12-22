@@ -18,4 +18,8 @@ export const loads: WidgetLoads = {
     import('@marketplace/studio/widget-library/widget-widget-picker').then(
       (m) => m.WidgetPickerWidget,
     ),
+  'modules/module-status': () =>
+    import('@marketplace/studio/modules/widget-module-status').then(
+      (m) => m.ModuleStatusWidget,
+    ),
 };

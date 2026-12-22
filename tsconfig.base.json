@@ -24,14 +24,26 @@
       "@marketplace/blocks/banners/ui": [
         "./libs/blocks/banners/ui/src/index.ts"
       ],
+      "@marketplace/blocks/banners/widget-announcement-strip": [
+        "./libs/blocks/banners/widget-announcement-strip/src/index.ts"
+      ],
       "@marketplace/blocks/banners/widget-app-download": [
         "./libs/blocks/banners/widget-app-download/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-category-banner": [
+        "./libs/blocks/banners/widget-category-banner/src/index.ts"
       ],
       "@marketplace/blocks/banners/widget-image-banner": [
         "./libs/blocks/banners/widget-image-banner/src/index.ts"
       ],
       "@marketplace/blocks/banners/widget-promo-tile": [
         "./libs/blocks/banners/widget-promo-tile/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-sign-in-nudge": [
+        "./libs/blocks/banners/widget-sign-in-nudge/src/index.ts"
+      ],
+      "@marketplace/blocks/banners/widget-sticky-banner": [
+        "./libs/blocks/banners/widget-sticky-banner/src/index.ts"
       ],
       "@marketplace/blocks/heroes/data-access": [
         "./libs/blocks/heroes/data-access/src/index.ts"
@@ -2774,6 +2786,24 @@
       "@marketplace/studio/markets/ui": [
         "./libs/studio/markets/ui/src/index.ts"
       ],
+      "@marketplace/studio/modules/data-access": [
+        "./libs/studio/modules/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/modules/feature-module-settings": [
+        "./libs/studio/modules/feature-module-settings/src/index.ts"
+      ],
+      "@marketplace/studio/modules/feature-modules": [
+        "./libs/studio/modules/feature-modules/src/index.ts"
+      ],
+      "@marketplace/studio/modules/feature-shell": [
+        "./libs/studio/modules/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/modules/ui": [
+        "./libs/studio/modules/ui/src/index.ts"
+      ],
+      "@marketplace/studio/modules/widget-module-status": [
+        "./libs/studio/modules/widget-module-status/src/index.ts"
+      ],
       "@marketplace/studio/themes/data-access": [
         "./libs/studio/themes/data-access/src/index.ts"
       ],
@@ -2829,18 +2859,6 @@
       "@marketplace/toolkit/urls": ["./libs/toolkit/urls/src/index.ts"],
       "@marketplace/toolkit/validation": [
         "./libs/toolkit/validation/src/index.ts"
-      ],
-      "@marketplace/blocks/banners/widget-announcement-strip": [
-        "./libs/blocks/banners/widget-announcement-strip/src/index.ts"
-      ],
-      "@marketplace/blocks/banners/widget-category-banner": [
-        "./libs/blocks/banners/widget-category-banner/src/index.ts"
-      ],
-      "@marketplace/blocks/banners/widget-sign-in-nudge": [
-        "./libs/blocks/banners/widget-sign-in-nudge/src/index.ts"
-      ],
-      "@marketplace/blocks/banners/widget-sticky-banner": [
-        "./libs/blocks/banners/widget-sticky-banner/src/index.ts"
       ]
     },
     "isolatedModules": true,
