@@ -1,0 +1,26 @@
+<a class="brand" coreMarketLink="">{{ market().name }}</a>
+<form
+  class="search"
+  role="search"
+  (submit)="$event.preventDefault(); search(field.value().trim())"
+>
+  <ds-search-field
+    #field
+    [label]="'Search' | text"
+    [clearLabel]="'Clear' | text"
+    [placeholder]="'What are you looking for?' | text"
+  />
+</form>
+<div class="tools">
+  <a
+    class="search-link"
+    coreMarketLink="search/results"
+    [attr.aria-label]="'Search' | text"
+  >
+    <ds-icon name="search" [size]="22" />
+  </a>
+  @for (tool of tools(); track tool.widget) {
+    <core-widget-host [placement]="tool" [screen]="screen()" />
+  }
+  <mkt-account-menu />
+</div>

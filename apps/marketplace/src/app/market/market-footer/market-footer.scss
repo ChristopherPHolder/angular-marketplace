@@ -1,0 +1,41 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--space) * 6) calc(var(--space) * 12);
+}
+
+.about {
+  max-inline-size: 36ch;
+
+  strong {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+  }
+
+  p {
+    margin: var(--space) 0 0;
+  }
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--space) * 5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: inherit;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}

@@ -1,0 +1,15 @@
+<div class="about">
+  <strong>{{ market().name }}</strong>
+  <p>{{ 'A demo market. Everything in it is made up.' | text }}</p>
+</div>
+<ul [attr.aria-label]="'Help and legal' | text">
+  @for (link of service(); track link.path) {
+    <li>
+      <a [coreMarketLink]="link.path">{{ link.label | text }}</a>
+    </li>
+  }
+  <li>
+    <a routerLink="/">{{ 'All demo markets' | text }}</a>
+  </li>
+</ul>
+<mkt-language-switch />

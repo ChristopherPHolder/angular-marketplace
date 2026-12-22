@@ -1,0 +1,37 @@
+import { Component, computed, inject } from '@angular/core';
+import { MarketStore } from '@marketplace/core/configuration/util';
+import { ScreenSize } from '@marketplace/core/layout/util';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Navigation } from '@marketplace/core/navigation/data-access';
+import { MarketLink } from '@marketplace/core/navigation/ui';
+import { WidgetHost } from '@marketplace/core/widgets/ui';
+import { WidgetRegistry } from '@marketplace/core/widgets/util';
+import { Icon } from '@marketplace/design-system/icon';
+import { SearchField } from '@marketplace/design-system/search-field';
+import { ScrollingHeader } from '@marketplace/interactions/scrolling';
+import { AccountMenu } from '../account-menu/account-menu';
+import { HEADER_TOOLS } from '../market-tools';
+
+/** The market's name, a way to search, and what belongs to the person. */
+@Component({
+  selector: 'mkt-market-header',
+  imports: [AccountMenu, Icon, MarketLink, SearchField, TextPipe, WidgetHost],
+  hostDirectives: [ScrollingHeader],
+  templateUrl: './market-header.html',
+  styleUrl: './market-header.scss',
+})
+export class MarketHeader {
+  private readonly widgets = inject(WidgetRegistry);
+  private readonly navigation = inject(Navigation);
+  protected readonly market = inject(MarketStore).configuration;
+  protected readonly screen = inject(ScreenSize).screen;
+
+  protected readonly tools = computed(() =>
+    HEADER_TOOLS.filter(({ widget }) => this.widgets.find(widget)),
+  );
+
+  protected search(text: string): void {
+    const query = text ? `?${new URLSearchParams({ q: text })}` : '';
+    void this.navigation.open(`search/results${query}`);
+  }
+}
