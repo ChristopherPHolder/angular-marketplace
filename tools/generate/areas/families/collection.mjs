@@ -7,9 +7,6 @@ import { number, quote, text } from '../options.mjs';
 import { namesOf, several } from './about.mjs';
 import { WITH_HEADING, family } from './dress.mjs';
 
-/** What the design names of a list of things mean, when a widget has no designs of its own. */
-const USUAL = { full: 'grid', compact: 'compact rows' };
-
 const VIEWS = {
   card: 'card',
   row: 'row',
@@ -33,6 +30,9 @@ export function viewOf(at, entity, kind, { view, item = 'item' } = {}) {
   const link = path ? ` [link]="'${path}/' + ${item}.id"` : '';
   return `<entity-${name}-${shape} [${propertyName}]="${item}"${link} />`;
 }
+
+/** Enough to find a handful of them that fit. */
+const POOL = 60;
 
 /** One thing on each line, with the columns that say most about it. */
 export function tableLook(at, entity, items, label = 'options().title') {
@@ -82,7 +82,10 @@ function inOrder(entity, { sort = '', with: own = '' }) {
  * @param say.bySeller true for what the seller behind a listing has besides it
  * @param say.kept `{ call, arrange, clear }` for what somebody keeps themselves, such as
  *   favourites: code that loads them all at once, and that keeps four of them in a test
+ * @param say.where which of them, for what no source can look for: code such as
+ *   `({ listings }) => listings > 0`. When it fits none of them, all of them show.
  * @param say.all { path, label } where all of them are
+ * @param say.as the look when there is one design, such as `rows` or `carousel`. A grid otherwise.
  * @param say.views by design: a view of the entity instead of the usual one
  * @param say.arrangements by design: the look to use instead of the one with its name
  */
@@ -102,7 +105,9 @@ export const collection = family((at, say) => {
     (filters || bySeller) &&
       `filters: { ${[filters, bySeller && 'sellerId'].filter(Boolean).join(', ')} }`,
     // One more, because the one on the page is left out.
-    `pageSize: this.options.count${bySeller ? ' + 1' : ''}`,
+    say.where
+      ? `pageSize: ${POOL}`
+      : `pageSize: this.options.count${bySeller ? ' + 1' : ''}`,
   ]
     .filter(Boolean)
     .join(', ');
@@ -125,6 +130,9 @@ export const collection = family((at, say) => {
     base.mount.context = "{ listingId: 'demo:4' }";
     base.mount.emptySeed = `{ ${plural}: ${variable}Mother.list(4).slice(3) }`;
   }
+  if (say.where) {
+    base.inputs = [{ ...base.inputs[0], value: 'shown()' }];
+  }
   if (kept) {
     const [one] = base.resources;
     one.call = kept.call;
@@ -135,9 +143,10 @@ export const collection = family((at, say) => {
     base.mount.providers = kept.providers;
     base.testing = [...base.testing, ...(kept.testing ?? [])];
   }
+  const named = at.designs?.length ? at.designs : [say.as ?? 'grid'];
   const designs = Object.fromEntries(
-    at.designs.map((design) => {
-      const look = say.arrangements?.[design] ?? USUAL[design] ?? design;
+    named.map((design) => {
+      const look = say.arrangements?.[design] ?? design;
       return [
         design,
         {
@@ -146,7 +155,9 @@ export const collection = family((at, say) => {
             : arrange(look, {
                 items: plural,
                 ownCells: true,
-                pairs: say.entity === 'listing',
+                // What has a small view fits twice on a phone.
+                pairs: ['listing', 'category'].includes(say.entity),
+                isCounted: true,
                 track: 'item.id',
                 type: entity.typeName,
                 label: 'options().title',
@@ -190,27 +201,36 @@ export const collection = family((at, say) => {
           ? `  protected readonly shown = computed(() =>
     (this.${plural}.hasValue() ? (this.${plural}.value() ?? []) : [])${kept.without ? `.filter(({ id }) => id !== ${kept.without})` : ''}.slice(0, this.options.count),
   );`
-          : ''),
+          : say.where
+            ? `  protected readonly shown = computed(() => {
+    const all = this.${plural}.hasValue() ? (this.${plural}.value()?.items ?? []) : [];
+    const fitting = all.filter(${say.where});
+    return (fitting.length ? fitting : all).slice(0, this.options.count);
+  });`
+            : ''),
     parts: say.parts ?? [],
     styles: `${WITH_HEADING}${say.all ? '\na[dsLink] { display: inline-block; margin-block-start: calc(var(--space) * 4); }' : ''}`,
     designs,
-    skeleton: at.designs.every((design) => /row|list|compact/.test(design))
+    skeleton: named.every((design) => /row|list/.test(design))
       ? 'list'
       : 'grid',
     proof: say.proof ?? `${variable}Mother.list(1)[0].${title}`,
-    tests: say.tests ?? [
-      `  it('shows no more than the market wants', async () => {
+    tests: [
+      ...(say.moreTests ?? []),
+      ...(say.tests ?? [
+        `  it('shows no more than the market wants', async () => {
     mount${at.name}({ options: { count: 2 } });
 
     await screen.findAllByText(${variable}Mother.list(1)[0].${title});
     expect(screen.queryByText(${variable}Mother.list(3)[2].${title})).toBeNull();
   });`,
-      `  it('leaves the heading to a tab around it', async () => {
+        `  it('leaves the heading to a tab around it', async () => {
     mount${at.name}({ label: 'In a tab' });
 
     await screen.findAllByText(${variable}Mother.list(1)[0].${title});
     expect(screen.queryByRole('heading', { name: ${quote(say.title)} })).toBeNull();
   });`,
+      ]),
     ],
   };
 });
