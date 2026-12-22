@@ -4,6 +4,7 @@ import { blocks } from './blocks';
 import { communication } from './communication';
 import { community } from './community';
 import { companySite } from './company-site';
+import { company } from './company';
 import { content } from './content';
 import { discovery } from './discovery';
 import { earnings } from './earnings';
@@ -21,6 +22,7 @@ import { venues } from './venues';
 /** By area, so that several people can add words at the same time. */
 export const es = {
   shared,
+  company,
   discovery,
   search,
   listing,
