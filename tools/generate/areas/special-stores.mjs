@@ -2,7 +2,11 @@
 import { plain, spec } from './code.mjs';
 
 /** Remembered in this browser, per market. */
-const remembering = (type, key, empty) => `private readonly storage = inject(BrowserStorage);
+const remembering = (
+  type,
+  key,
+  empty,
+) => `private readonly storage = inject(BrowserStorage);
   private readonly key = \`${key}:\${inject(MarketStore).configuration().market}\`;
   private readonly kept = signal<${type}>(${empty});`;
 
@@ -15,7 +19,11 @@ const readKept = (type) => `constructor() {
     });
   }`;
 
-const create = (store, entity = 'listing', extra = '') => `function createStore() {
+const create = (
+  store,
+  entity = 'listing',
+  extra = '',
+) => `function createStore() {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),

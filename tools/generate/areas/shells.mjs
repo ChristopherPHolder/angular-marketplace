@@ -9,17 +9,27 @@ import { titleOf } from './pages.mjs';
 export function shellFiles(at) {
   const domain = domainOf(at.domain);
   const { access, areaName, name, path, signedInPages } = domain;
-  const needsSignIn = (page) => access === 'signed-in' || signedInPages.includes(page.name);
+  const needsSignIn = (page) =>
+    access === 'signed-in' || signedInPages.includes(page.name);
   const all = [
     ...(domain.isAlwaysOn ? [] : [`moduleGuard('${path}')`]),
-    ...(access === 'permission' ? [`permissionGuard('${permissionFor(areaName, name)}')`] : []),
+    ...(access === 'permission'
+      ? [`permissionGuard('${permissionFor(areaName, name)}')`]
+      : []),
     ...(access === 'signed-in' ? ['signedInGuard'] : []),
   ];
   const addressOf = (page) =>
-    [page.isFirst ? '' : page.slug, page.needsId ? ':id' : ''].filter(Boolean).join('/');
+    [page.isFirst ? '' : page.slug, page.needsId ? ':id' : '']
+      .filter(Boolean)
+      .join('/');
   // An id fits everything, so words come first.
-  const pages = [...domain.pages].sort((a, b) => Number(addressOf(a).startsWith(':')) - Number(addressOf(b).startsWith(':')));
-  const own = (page) => (access === 'anyone' && needsSignIn(page) ? ['signedInGuard'] : []);
+  const pages = [...domain.pages].sort(
+    (a, b) =>
+      Number(addressOf(a).startsWith(':')) -
+      Number(addressOf(b).startsWith(':')),
+  );
+  const own = (page) =>
+    access === 'anyone' && needsSignIn(page) ? ['signedInGuard'] : [];
   const routeOf = (page) => `{
         path: '${addressOf(page)}',${addressOf(page) ? '' : "\n        pathMatch: 'full',"}
         title: ${JSON.stringify(titleOf(page))},${own(page).length ? `\n        canMatch: [${own(page).join(', ')}],` : ''}
@@ -28,13 +38,17 @@ export function shellFiles(at) {
       }`;
   const code = `/**
  * ${domain.purpose}
- *${[
-   access === 'permission' && ` Only for people with \`${permissionFor(areaName, name)}\`.`,
-   access === 'signed-in' && ' Visitors sign in first.',
-   !domain.isAlwaysOn && ' Where a market switched it off, these pages don’t exist.',
- ]
-   .filter(Boolean)
-   .join('') || ' Every market has these pages.'}
+ *${
+   [
+     access === 'permission' &&
+       ` Only for people with \`${permissionFor(areaName, name)}\`.`,
+     access === 'signed-in' && ' Visitors sign in first.',
+     !domain.isAlwaysOn &&
+       ' Where a market switched it off, these pages don’t exist.',
+   ]
+     .filter(Boolean)
+     .join('') || ' Every market has these pages.'
+ }
  */
 export const routes: Routes = [
   ${
@@ -50,10 +64,15 @@ export const routes: Routes = [
   }
 ];
 `;
-  const plainPage = pages.find((page) => !page.needsId && (access !== 'anyone' || own(page).length));
-  const protectedAddress = plainPage && [path, addressOf(plainPage)].filter(Boolean).join('/');
+  const plainPage = pages.find(
+    (page) => !page.needsId && (access !== 'anyone' || own(page).length),
+  );
+  const protectedAddress =
+    plainPage && [path, addressOf(plainPage)].filter(Boolean).join('/');
   const anyPage = pages.find((page) => !page.needsId) ?? pages[0];
-  const anyAddress = [path, addressOf(anyPage).replace(':id', 'demo:1')].filter(Boolean).join('/');
+  const anyAddress = [path, addressOf(anyPage).replace(':id', 'demo:1')]
+    .filter(Boolean)
+    .join('/');
   const tests = [
     `it('has a page behind every address', async () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
@@ -127,7 +146,9 @@ export const routes: Routes = [
     prefix: at.prefix,
     parts: [
       plain('routes', code),
-      spec('routes', specCode, { from: { reflectComponentType: '@angular/core' } }),
+      spec('routes', specCode, {
+        from: { reflectComponentType: '@angular/core' },
+      }),
     ],
     testing: ['core/modules/util', 'core/session/util'],
   });
