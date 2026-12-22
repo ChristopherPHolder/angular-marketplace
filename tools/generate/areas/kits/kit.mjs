@@ -20,6 +20,7 @@ const MEASURED = {
 };
 /** Types that have become a setting of another one. */
 const MEANT = {
+  'energy-class': { type: 'grade', settings: { coloured: true } },
   tags: { type: 'multiple-choice', settings: { own: true } },
   'long-text': { type: 'text', settings: { format: 'long' } },
   'serial-number': { type: 'text', settings: { format: 'code' } },
