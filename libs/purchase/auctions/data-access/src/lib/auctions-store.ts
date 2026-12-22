@@ -1,0 +1,106 @@
+import {
+  ResourceRef,
+  Service,
+  Signal,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { ListRequest, Page } from '@marketplace/core/api/util';
+import { Notifications } from '@marketplace/core/notifications/util';
+import {
+  BidLoader,
+  BidRepository,
+} from '@marketplace/entities/bid/data-access';
+import {
+  Bid,
+  BidDraft,
+  BidStatus,
+  nextBidStatuses,
+} from '@marketplace/entities/bid/model';
+import { ListingLoader } from '@marketplace/entities/listing/data-access';
+import { Listing } from '@marketplace/entities/listing/model';
+
+/** What can be done here. Others may do more elsewhere. */
+const ALLOWED: readonly BidStatus[] = ['withdrawn'];
+
+/** Bidding until the time is up. */
+@Service()
+export class AuctionsStore {
+  private readonly bidsLoader = inject(BidLoader);
+  private readonly listingsLoader = inject(ListingLoader);
+  private readonly repository = inject(BidRepository);
+  private readonly notifications = inject(Notifications);
+  private readonly version = signal(0);
+
+  /** Bids, a page at a time. Loads again when something changed here. */
+  list(
+    request: () => ListRequest = () => ({}),
+  ): ResourceRef<Page<Bid> | undefined> {
+    return this.bidsLoader.list(() => {
+      this.version();
+      return { ...request() };
+    });
+  }
+
+  one(id: () => string | undefined): ResourceRef<Bid | undefined> {
+    return this.bidsLoader.one(id);
+  }
+
+  /** How many there are, such as `count({ status: 'leading' })`. */
+  count(
+    filters: Readonly<Record<string, string>> = {},
+  ): Signal<number | undefined> {
+    const page = this.list(() => ({ filters, pageSize: 1 }));
+    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
+  }
+
+  /** What can be done with this one now. */
+  steps(bid: Bid): readonly BidStatus[] {
+    return nextBidStatuses(bid).filter((status) => ALLOWED.includes(status));
+  }
+
+  async move(bid: Bid, status: BidStatus): Promise<Bid> {
+    const moved = await this.repository.change(bid.id, { status });
+    this.refresh();
+    return moved;
+  }
+
+  async bid(draft: BidDraft): Promise<Bid> {
+    const created = await this.repository.create(draft);
+    this.notifications.push({
+      topic: 'auction.outbid',
+      text: 'Somebody bid more than you for {what}',
+      values: { what: created.listingName },
+      tone: 'warning',
+    });
+    this.refresh();
+    return created;
+  }
+
+  async change(id: string, changes: Partial<BidDraft>): Promise<Bid> {
+    const bid = await this.repository.change(id, changes);
+    this.refresh();
+    return bid;
+  }
+
+  async remove(ids: Iterable<string>): Promise<void> {
+    await Promise.all([...ids].map((id) => this.repository.remove(id)));
+    this.refresh();
+  }
+
+  /** Lists that are open load again. */
+  refresh(): void {
+    this.version.update((version) => version + 1);
+  }
+
+  listings(
+    request: () => ListRequest = () => ({}),
+  ): ResourceRef<Page<Listing> | undefined> {
+    return this.listingsLoader.list(request);
+  }
+
+  listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
+    return this.listingsLoader.one(id);
+  }
+}

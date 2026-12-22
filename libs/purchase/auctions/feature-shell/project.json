@@ -1,0 +1,31 @@
+{
+  "name": "purchase-auctions-feature-shell",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/purchase/auctions/feature-shell/src",
+  "prefix": "purchase",
+  "projectType": "library",
+  "tags": ["layer:area", "type:shell", "scope:purchase", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/purchase/auctions/feature-shell/ng-package.json",
+        "tsConfig": "libs/purchase/auctions/feature-shell/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/purchase/auctions/feature-shell/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

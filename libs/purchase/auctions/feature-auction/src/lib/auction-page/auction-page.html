@@ -1,0 +1,35 @@
+<core-page-layout page="purchase/auctions/auction" [context]="{ bidId: id() }">
+  <ng-template coreSlot="main">
+    @if (bid.hasValue()) {
+      @let shown = bid.value();
+      <purchase-auction-page-header [bid]="shown">
+        <purchase-auctions-next-steps
+          [statuses]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [actions]="actions" [params]="{ bidId: shown.id }" />
+      </purchase-auction-page-header>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <div class="columns">
+        <div>
+          <purchase-auction-page-main-section [bid]="shown" />
+          <section>
+            <h2>{{ 'What happened when' | text }}</h2>
+            <core-moments [moments]="moments()" />
+          </section>
+        </div>
+        <aside>
+          <purchase-auction-page-summary [bid]="shown" />
+        </aside>
+      </div>
+      <purchase-auction-page-related-section [items]="others()" />
+    } @else if (bid.error()) {
+      <core-load-failure [error]="bid.error()" (retry)="bid.reload()" />
+    } @else {
+      <purchase-auction-page-skeleton />
+    }
+  </ng-template>
+</core-page-layout>
