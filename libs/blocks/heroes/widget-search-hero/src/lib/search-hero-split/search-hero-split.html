@@ -1,0 +1,26 @@
+<div class="hero">
+  <div class="words">
+    <blocks-heroes-heading
+      [heading]="options().title"
+      [text]="options().text"
+    />
+    <blocks-heroes-search [placeholder]="options().placeholder" />
+  </div>
+  @if (listings()[0]; as listing) {
+    <a class="picture" [coreMarketLink]="'listing/details/' + listing.id">
+      @if (listing.pictures[0]; as picture) {
+        <core-media-image
+          ratio="auto"
+          [picture]="picture"
+          [sizes]="{ phone: '100vw', desktop: '50vw' }"
+          priority
+        />
+      }
+      <span class="tag"
+        ><b>{{ listing | listingTitle }}</b> {{ listing.price | money }}</span
+      >
+    </a>
+  } @else {
+    <span class="picture"></span>
+  }
+</div>

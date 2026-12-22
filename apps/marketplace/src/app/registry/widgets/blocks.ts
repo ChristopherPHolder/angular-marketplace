@@ -30,4 +30,28 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/banners/widget-sign-in-nudge').then(
       (m) => m.SignInNudgeWidget,
     ),
+  'heroes/search-hero': () =>
+    import('@marketplace/blocks/heroes/widget-search-hero').then(
+      (m) => m.SearchHeroWidget,
+    ),
+  'heroes/video-hero': () =>
+    import('@marketplace/blocks/heroes/widget-video-hero').then(
+      (m) => m.VideoHeroWidget,
+    ),
+  'heroes/slider-hero': () =>
+    import('@marketplace/blocks/heroes/widget-slider-hero').then(
+      (m) => m.SliderHeroWidget,
+    ),
+  'heroes/product-hero': () =>
+    import('@marketplace/blocks/heroes/widget-product-hero').then(
+      (m) => m.ProductHeroWidget,
+    ),
+  'heroes/editorial-hero': () =>
+    import('@marketplace/blocks/heroes/widget-editorial-hero').then(
+      (m) => m.EditorialHeroWidget,
+    ),
+  'heroes/event-hero': () =>
+    import('@marketplace/blocks/heroes/widget-event-hero').then(
+      (m) => m.EventHeroWidget,
+    ),
 };

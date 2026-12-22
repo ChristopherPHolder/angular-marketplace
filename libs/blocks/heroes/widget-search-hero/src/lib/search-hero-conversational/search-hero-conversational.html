@@ -1,0 +1,27 @@
+<form blocksHeroesSearching class="hero">
+  <p>
+    <span>{{ 'I am looking for' | text }}</span>
+    <input
+      name="q"
+      autocomplete="off"
+      enterkeyhint="search"
+      [placeholder]="'something special' | text"
+      [attr.aria-label]="'What it is' | text"
+    />
+    <span>{{ 'in' | text }}</span>
+    <span class="select">
+      <select name="q" [attr.aria-label]="'What kind' | text">
+        <option value="">{{ 'any category' | text }}</option>
+        @for (category of categories(); track category.id) {
+          <option [value]="category | categoryTitle">
+            {{ category | categoryTitle }}
+          </option>
+        }
+      </select>
+      <ds-icon name="chevron-down" />
+    </span>
+  </p>
+  <button dsButton type="submit" size="large">
+    {{ 'Show me' | text }} <ds-icon name="arrow-right" />
+  </button>
+</form>

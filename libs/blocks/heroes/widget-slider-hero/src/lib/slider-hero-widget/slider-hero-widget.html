@@ -1,0 +1,46 @@
+@switch (design) {
+  @case ('slide') {
+    @defer (on immediate; hydrate on viewport) {
+      <blocks-slider-hero-slide [slides]="slides()" />
+    } @placeholder {
+      <blocks-slider-hero-skeleton />
+    }
+  }
+  @case ('stacked-cards') {
+    @defer (on immediate; hydrate on viewport) {
+      <blocks-slider-hero-stacked-cards
+        [options]="options"
+        [slides]="slides()"
+      />
+    } @placeholder {
+      <blocks-slider-hero-skeleton />
+    }
+  }
+  @case ('with-thumbnails') {
+    @defer (on immediate; hydrate on viewport) {
+      <blocks-slider-hero-with-thumbnails
+        [options]="options"
+        [slides]="slides()"
+      />
+    } @placeholder {
+      <blocks-slider-hero-skeleton />
+    }
+  }
+  @case ('with-progress') {
+    @defer (on immediate; hydrate on viewport) {
+      <blocks-slider-hero-with-progress
+        [options]="options"
+        [slides]="slides()"
+      />
+    } @placeholder {
+      <blocks-slider-hero-skeleton />
+    }
+  }
+  @default {
+    @defer (on immediate; hydrate on viewport) {
+      <blocks-slider-hero-fade [options]="options" [slides]="slides()" />
+    } @placeholder {
+      <blocks-slider-hero-skeleton />
+    }
+  }
+}

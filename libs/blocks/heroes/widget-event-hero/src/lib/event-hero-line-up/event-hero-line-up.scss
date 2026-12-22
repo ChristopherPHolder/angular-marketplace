@@ -1,0 +1,79 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--space) * 12)
+    clamp(calc(var(--space) * 5), 5cqi, calc(var(--space) * 14));
+  border-radius: var(--radius);
+  background: conic-gradient(
+    from 200deg at 50% 120%,
+    var(--color-primary),
+    color-mix(in oklab, var(--color-primary), var(--color-text) 55%) 90deg,
+    var(--color-primary)
+  );
+  color: var(--color-on-primary);
+}
+ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: calc(var(--space) * 3) calc(var(--space) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li:first-child {
+  flex: 1 0 100%;
+}
+a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(var(--space) * 2);
+  color: inherit;
+  font: 700 clamp(1.125rem, 0.75rem + 1.6cqi, 2rem) / 1.1 var(--font-heading);
+  text-decoration: none;
+}
+time {
+  font: 600 0.8125rem var(--font-body);
+  white-space: nowrap;
+}
+li:first-child a {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--space) * 3);
+  font-size: clamp(2.5rem, 1rem + 8cqi, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-transform: uppercase;
+}
+li:first-child time {
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 4);
+  border: 2px solid currentcolor;
+  border-radius: 99px;
+  font-size: 1.125rem;
+  letter-spacing: 0;
+}
+li:nth-child(2) a,
+li:nth-child(3) a {
+  font-size: clamp(1.5rem, 0.75rem + 3cqi, 3.25rem);
+}
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 1);
+  font: 600 1rem var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+a:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 6px;
+}
+@media (hover: hover) {
+  a:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.12em;
+  }
+}

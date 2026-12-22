@@ -1,0 +1,46 @@
+@if (guides.hasValue()) {
+  @if (!guides.value().items.length) {
+    <ds-empty-state [heading]="'Nothing to read yet' | text" [level]="3" />
+  } @else {
+    @switch (design) {
+      @case ('quote') {
+        @defer (on immediate; hydrate on viewport) {
+          <blocks-editorial-hero-quote [guides]="guides.value().items" />
+        } @placeholder {
+          <blocks-editorial-hero-skeleton />
+        }
+      }
+      @case ('portrait') {
+        @defer (on immediate; hydrate on viewport) {
+          <blocks-editorial-hero-portrait [guides]="guides.value().items" />
+        } @placeholder {
+          <blocks-editorial-hero-skeleton />
+        }
+      }
+      @case ('index') {
+        @defer (on immediate; hydrate on viewport) {
+          <blocks-editorial-hero-index [guides]="guides.value().items" />
+        } @placeholder {
+          <blocks-editorial-hero-skeleton />
+        }
+      }
+      @default {
+        @defer (on immediate; hydrate on viewport) {
+          <blocks-editorial-hero-magazine
+            [options]="options"
+            [guides]="guides.value().items"
+          />
+        } @placeholder {
+          <blocks-editorial-hero-skeleton />
+        }
+      }
+    }
+  }
+} @else if (guides.error()) {
+  <core-error-message
+    message="We couldn’t load the guides"
+    (retry)="guides.reload()"
+  />
+} @else {
+  <blocks-editorial-hero-skeleton />
+}

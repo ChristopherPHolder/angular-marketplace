@@ -45,6 +45,31 @@
       "@marketplace/blocks/banners/widget-sticky-banner": [
         "./libs/blocks/banners/widget-sticky-banner/src/index.ts"
       ],
+      "@marketplace/blocks/heroes/data-access": [
+        "./libs/blocks/heroes/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/testing": [
+        "./libs/blocks/heroes/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/ui": ["./libs/blocks/heroes/ui/src/index.ts"],
+      "@marketplace/blocks/heroes/widget-editorial-hero": [
+        "./libs/blocks/heroes/widget-editorial-hero/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/widget-event-hero": [
+        "./libs/blocks/heroes/widget-event-hero/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/widget-product-hero": [
+        "./libs/blocks/heroes/widget-product-hero/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/widget-search-hero": [
+        "./libs/blocks/heroes/widget-search-hero/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/widget-slider-hero": [
+        "./libs/blocks/heroes/widget-slider-hero/src/index.ts"
+      ],
+      "@marketplace/blocks/heroes/widget-video-hero": [
+        "./libs/blocks/heroes/widget-video-hero/src/index.ts"
+      ],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"
       ],

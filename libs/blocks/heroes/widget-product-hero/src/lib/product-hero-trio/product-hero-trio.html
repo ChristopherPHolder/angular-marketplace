@@ -1,0 +1,31 @@
+<div class="hero">
+  @for (one of listings(); track one.id) {
+    <article [class.first]="$first">
+      <a
+        class="picture"
+        [coreMarketLink]="'listing/details/' + one.id"
+        [attr.aria-label]="one | listingTitle"
+      >
+        @if (one.pictures[0]; as picture) {
+          <core-media-image
+            ratio="auto"
+            [picture]="picture"
+            [sizes]="{ phone: '90vw', desktop: '35vw' }"
+          />
+        }
+      </a>
+      <div class="step">
+        <h2>{{ one | listingTitle }}</h2>
+        <p class="price">{{ one.price | money }}</p>
+        @if ($first) {
+          <a
+            dsButton
+            size="large"
+            [coreMarketLink]="'listing/details/' + one.id"
+            >{{ options().label | text }}</a
+          >
+        }
+      </div>
+    </article>
+  }
+</div>
