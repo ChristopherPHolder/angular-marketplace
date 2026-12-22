@@ -86,6 +86,23 @@ export function planLibraries() {
     );
   }
 
+  for (const { kind, options } of map.layouts) {
+    for (const option of options) {
+      add(
+        `layouts/${kind}/${slug(option)}`,
+        'core',
+        'ui',
+        [core('layout', 'util'), core('motion', 'ui')],
+        ['layout', 'skeleton', 'settings'],
+      );
+    }
+  }
+  for (const { name } of map.interactions) {
+    add(`interactions/${slug(name)}`, 'core', 'util', [
+      core('interactions', 'util'),
+    ]);
+  }
+
   const entityHas = (name, library) =>
     (find(map.entities, name)?.libraries ?? ENTITY_LIBRARIES).includes(library);
   for (const { name, uses, views = [] } of map.entities) {

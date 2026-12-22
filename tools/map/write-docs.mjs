@@ -119,9 +119,11 @@ ${map.areas
 | [Sources](white-label.md#sources-where-the-data-comes-from) | | ${map.sources.length} | | | ${under('sources')} | |
 | [Core](core.md) | | ${map.core.length} | | | ${under('core')} | ${componentsUnder('core')} |
 | [Fields](components.md#fields) | | ${map.fields.types.length} | | | ${under('fields')} | ${componentsUnder('fields')} |
+| [Layouts](layouts.md) | | ${map.layouts.length} | | | ${under('layouts')} | ${componentsUnder('layouts')} |
+| [Interactions](layouts.md#interactions) | | | | | ${under('interactions')} | |
 | Design system | | | | | ${under('design-system')} | ${componentsUnder('design-system')} |
 | Toolkit | | | | | ${under('toolkit')} | |
-| **Total** | | **${domains + map.entities.length + map.sources.length + map.core.length + map.fields.types.length}** | **${pages}** | **${widgets}** | **${number(libraries.size)}** | **${number(componentsIn(all))}** |
+| **Total** | | **${domains + map.entities.length + map.sources.length + map.core.length + map.fields.types.length + map.layouts.length}** | **${pages}** | **${widgets}** | **${number(libraries.size)}** | **${number(componentsIn(all))}** |
 
 These libraries import each other ${number(imports)} times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
@@ -470,6 +472,7 @@ await writeSection(
 | Seller forms | ${kitWidgets} | One per kit widget, to enter what it shows |
 | Shared parts of domains | ${number(areaUi)} | 3 per domain, ${kits.shared.length} per kit |
 | Fields | ${uiIn('fields')} | ${map.fields.types.length} types, shown in ${map.fields.surfaces.length} places |
+| Layouts | ${uiIn('layouts')} | ${under('layouts')} frames, page templates and arrangements, each with a loading state and settings |
 | Entities | ${uiIn('entities')} | ${map.entityViews.length} views each, and ${map.entities.find(({ name }) => name === 'listing').views.length} more listing cards |
 | Design system | ${uiIn('design-system')} | ${map.designSystem.length} components with 2 inner parts each |
 | Core | ${uiIn('core')} | ${map.core.find(({ name }) => name === 'charts').components.length} chart parts, ${map.core.find(({ name }) => name === 'documents').components.length} printed documents and others |
@@ -510,6 +513,41 @@ The catalog describes a product with fields. Each of the ${map.fields.types.leng
 ${map.fields.types.join(', ')}.
 `,
   'lists',
+);
+
+await writeSection(
+  'docs/layouts.md',
+  `
+| Kind | What it is | Options |
+| --- | --- | --- |
+${map.layouts
+  .map(
+    ({ kind, purpose, options }) =>
+      `| ${title(kind)} | ${purpose} | ${options.join(', ')} |`,
+  )
+  .join('\n')}
+`,
+  'layouts',
+);
+await writeSection(
+  'docs/layouts.md',
+  `
+| When | Options |
+| --- | --- |
+${map.interactions
+  .map(({ name, options }) => `| ${title(name)} | ${options.join(', ')} |`)
+  .join('\n')}
+`,
+  'interactions',
+);
+await writeSection(
+  'docs/layouts.md',
+  `
+| Preset | Feels like |
+| --- | --- |
+${map.presets.map(({ name, like }) => `| ${title(name)} | ${title(like)} |`).join('\n')}
+`,
+  'presets',
 );
 
 console.log(

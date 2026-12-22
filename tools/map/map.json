@@ -1791,30 +1791,6 @@
           }
         },
         {
-          "name": "containers",
-          "pages": [],
-          "widgets": [
-            "section",
-            "columns",
-            "tabs block",
-            "accordion block",
-            "drawer block",
-            "pop-up",
-            "scroll scene"
-          ],
-          "uses": [],
-          "entities": [],
-          "designs": {
-            "section": ["plain", "boxed", "full width", "split background"],
-            "columns": ["two", "three", "uneven", "sticky side"],
-            "tabs block": ["top", "side", "pills"],
-            "accordion block": ["single", "multiple"],
-            "drawer block": ["left", "right", "bottom"],
-            "pop-up": ["centre", "corner", "exit"],
-            "scroll scene": ["pinned", "reveal", "horizontal"]
-          }
-        },
-        {
           "name": "shopfronts",
           "pages": [],
           "widgets": [
@@ -3043,8 +3019,14 @@
         },
         {
           "name": "layouts",
-          "pages": ["pages", "layout editor", "layout history"],
-          "widgets": ["layout preview"],
+          "pages": [
+            "pages",
+            "layout editor",
+            "layout history",
+            "choose a frame",
+            "choose a page template"
+          ],
+          "widgets": ["layout preview", "screen size preview"],
           "uses": ["markets", "widget-library"],
           "entities": ["market"]
         },
@@ -3177,6 +3159,20 @@
           "name": "web-addresses",
           "pages": ["web addresses"],
           "widgets": [],
+          "uses": ["markets"],
+          "entities": ["market"]
+        },
+        {
+          "name": "presets",
+          "pages": ["presets", "preset editor"],
+          "widgets": ["preset preview"],
+          "uses": ["themes", "layouts", "interactions"],
+          "entities": ["market"]
+        },
+        {
+          "name": "interactions",
+          "pages": ["interaction settings"],
+          "widgets": ["interaction preview"],
           "uses": ["markets"],
           "entities": ["market"]
         }
@@ -3673,9 +3669,24 @@
     {
       "name": "layout",
       "group": "page",
-      "purpose": "Picks a page layout and fills its slots",
+      "purpose": "Picks the frame, page template and arrangements, and fills their slots",
       "libraries": ["ui", "data-access", "util"],
       "uses": ["configuration", "widgets"]
+    },
+    {
+      "name": "interactions",
+      "group": "page",
+      "purpose": "Decides how things respond, such as what a click on a card does",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["configuration"]
+    },
+    {
+      "name": "motion",
+      "group": "page",
+      "purpose": "Animations and gestures that respect what people have switched off",
+      "libraries": ["ui", "util"],
+      "uses": ["configuration"],
+      "components": ["reveal", "swipe area", "page transition"]
     },
     {
       "name": "widgets",
@@ -4952,5 +4963,253 @@
       "actions menu",
       "skeleton"
     ]
-  }
+  },
+  "layouts": [
+    {
+      "kind": "frame",
+      "purpose": "What stays around every page",
+      "options": [
+        "header and footer",
+        "side menu",
+        "bottom tabs",
+        "split screen",
+        "dashboard",
+        "distraction-free",
+        "immersive",
+        "magazine",
+        "embedded",
+        "kiosk"
+      ]
+    },
+    {
+      "kind": "landing",
+      "purpose": "Page template for landing and campaign pages",
+      "options": [
+        "shop window",
+        "magazine",
+        "search first",
+        "single product",
+        "endless feed",
+        "link hub"
+      ]
+    },
+    {
+      "kind": "results",
+      "purpose": "Page template for search and categories",
+      "options": [
+        "filters beside",
+        "filters on top",
+        "split map",
+        "full-screen feed",
+        "table"
+      ]
+    },
+    {
+      "kind": "details",
+      "purpose": "Page template for one listing",
+      "options": [
+        "two columns",
+        "gallery first",
+        "sticky summary",
+        "long story",
+        "tabs",
+        "split screen",
+        "compact"
+      ]
+    },
+    {
+      "kind": "checkout",
+      "purpose": "Page template for paying",
+      "options": [
+        "one page",
+        "steps",
+        "accordion",
+        "side sheet",
+        "conversation"
+      ]
+    },
+    {
+      "kind": "workspace",
+      "purpose": "Page template for sellers and staff",
+      "options": [
+        "list and detail",
+        "dashboard grid",
+        "board",
+        "table",
+        "form with preview"
+      ]
+    },
+    {
+      "kind": "personal",
+      "purpose": "Page template for account and orders",
+      "options": ["side menu", "tiles", "tabs", "timeline"]
+    },
+    {
+      "kind": "arrangement",
+      "purpose": "How a section places its widgets",
+      "options": [
+        "stack",
+        "columns",
+        "sidebar",
+        "even grid",
+        "masonry",
+        "bento",
+        "free grid",
+        "swiper",
+        "tabs",
+        "accordion",
+        "steps",
+        "overlap",
+        "sticky pair",
+        "scroll scenes",
+        "resizable panes",
+        "drawer",
+        "pop-up",
+        "sticky bar"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "name": "opening a listing",
+      "options": [
+        "go to the page",
+        "quick view",
+        "side panel",
+        "expand in place",
+        "new tab"
+      ]
+    },
+    {
+      "name": "pointing at a card",
+      "options": [
+        "nothing",
+        "lift",
+        "second image",
+        "play video",
+        "show buttons"
+      ]
+    },
+    {
+      "name": "swiping a card",
+      "options": ["nothing", "next image", "save or skip", "show actions"]
+    },
+    {
+      "name": "adding to the bag",
+      "options": [
+        "message",
+        "open the bag",
+        "fly to the bag",
+        "go to checkout",
+        "count on the button"
+      ]
+    },
+    {
+      "name": "loading more",
+      "options": ["pages", "button", "endless"]
+    },
+    {
+      "name": "applying filters",
+      "options": ["at once", "with a button", "with a result count"]
+    },
+    {
+      "name": "viewing images",
+      "options": [
+        "zoom on hover",
+        "magnifier",
+        "lightbox",
+        "pinch",
+        "swipe down to close"
+      ]
+    },
+    {
+      "name": "moving a carousel",
+      "options": ["drag", "arrows", "dots", "thumbnails", "automatic", "wheel"]
+    },
+    {
+      "name": "opening menus",
+      "options": ["click", "hover", "press and hold"]
+    },
+    {
+      "name": "appearing on screen",
+      "options": ["nothing", "fade", "slide", "scale", "one after another"]
+    },
+    {
+      "name": "scrolling",
+      "options": [
+        "normal",
+        "snap",
+        "pinned sections",
+        "shrinking header",
+        "hide header on the way down"
+      ]
+    },
+    {
+      "name": "changing page",
+      "options": [
+        "nothing",
+        "fade",
+        "slide",
+        "picture grows into the next page"
+      ]
+    },
+    {
+      "name": "showing feedback",
+      "options": ["toast", "inline", "banner", "dialog"]
+    },
+    {
+      "name": "confirming",
+      "options": ["ask first", "undo afterwards", "hold to confirm"]
+    },
+    {
+      "name": "waiting",
+      "options": ["skeleton", "spinner", "progress bar", "blurred preview"]
+    },
+    {
+      "name": "sharing",
+      "options": ["system menu", "own menu", "copy link"]
+    },
+    {
+      "name": "searching",
+      "options": ["as you type", "on enter", "full-screen"]
+    },
+    {
+      "name": "picking a variant",
+      "options": ["update in place", "slide to the image", "open a sheet"]
+    }
+  ],
+  "presets": [
+    {
+      "name": "clean shop",
+      "like": "lots of white space, few choices per screen"
+    },
+    {
+      "name": "dense marketplace",
+      "like": "many listings, tables, quick filters"
+    },
+    {
+      "name": "magazine",
+      "like": "stories first, large pictures"
+    },
+    {
+      "name": "luxury",
+      "like": "full-screen pictures, slow movement"
+    },
+    {
+      "name": "app-like",
+      "like": "bottom tabs, sheets and swiping"
+    },
+    {
+      "name": "map first",
+      "like": "places before products"
+    },
+    {
+      "name": "auction house",
+      "like": "live updates and countdowns"
+    },
+    {
+      "name": "trade counter",
+      "like": "tables, bulk orders, keyboard use"
+    }
+  ]
 }
