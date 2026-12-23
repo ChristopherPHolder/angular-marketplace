@@ -3026,6 +3026,7 @@
         "./libs/selling/sales/testing/src/index.ts"
       ],
       "@marketplace/server/http": ["./libs/server/http/src/index.ts"],
+      "@marketplace/server/kinds": ["./libs/server/kinds/src/index.ts"],
       "@marketplace/server/markets": ["./libs/server/markets/src/index.ts"],
       "@marketplace/server/plugins": ["./libs/server/plugins/src/index.ts"],
       "@marketplace/server/session": ["./libs/server/session/src/index.ts"],

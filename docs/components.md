@@ -7,14 +7,14 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Where                   | Components | How it is counted                                                                                |
 | ----------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
 | Pages                   |      1,923 | 469 pages, 4.1 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs          |        520 | 90 of the 414 widgets have several designs to choose from, the others have one                   |
+| Widget designs          |        519 | 90 of the 413 widgets have several designs to choose from, the others have one                   |
 | Shared parts of domains |         65 | What several pages and widgets of a domain show, where there is any                              |
 | Fields                  |        238 | 34 types, shown in 7 places                                                                      |
 | Layouts                 |        122 | 61 frames, page templates and arrangements, each with a loading state                            |
 | Entities                |        187 | 3 views each, and more where a page shows them                                                   |
 | Design system           |        264 | 88 components with 2 inner parts each                                                            |
 | Core                    |        114 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**               |  **3,451** |                                                                                                  |
+| **Total**               |  **3,450** |                                                                                                  |
 
 <!-- /map -->
 
@@ -127,7 +127,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | match      | a score, and what it is made of               | one                    |       5 |
 | scale      | where something stands on a scale             | steps, dial            |       8 |
 | form       | a question to somebody, or a wish             | one                    |      12 |
-| check      | type something in, and get an answer          | one                    |      11 |
+| check      | type something in, and get an answer          | one                    |       6 |
 | calculator | numbers to play with, and what they come to   | one                    |      12 |
 | finder     | a few questions that end in advice            | one                    |       3 |
 | builder    | parts to choose, and their price together     | one                    |       2 |
