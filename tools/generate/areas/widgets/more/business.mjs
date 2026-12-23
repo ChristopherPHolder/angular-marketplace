@@ -76,7 +76,8 @@ export default {
     doc: 'What the company pays for this, by how many it takes.',
     title: 'Your agreed price',
     attribute: { name: 'agreed-prices', label: 'Agreed prices' },
-    columns: 'from:From pieces:number|price:Price each:money|until:Agreed until:day',
+    columns:
+      'from:From pieces:number|price:Price each:money|until:Agreed until:day',
     rows: [
       '1 | 49 | 2026-12-31',
       '10 | 44 | 2026-12-31',
@@ -86,11 +87,11 @@ export default {
     rowDoc: 'A price from so many pieces on.',
   }),
   'spending/spending-by-team': tally({
-    entity: 'budget',
-    doc: 'Which team spent how much of its budget.',
+    entity: 'metric',
+    doc: 'Which team spent how much.',
     title: 'Spending by team',
-    by: ['team'],
-    sum: ['spent'],
+    by: ['label'],
+    sum: ['value'],
     part: 'Team',
     value: 'Spent',
     empty: 'No team has spent anything yet',

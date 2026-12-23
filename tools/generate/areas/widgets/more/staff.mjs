@@ -1,5 +1,10 @@
 /** What somebody who works here sees: the next shift, time off and tasks. */
-import { countdown, meter, tally, worklist } from '../../families/company-work.mjs';
+import {
+  countdown,
+  meter,
+  tally,
+  worklist,
+} from '../../families/company-work.mjs';
 import { action } from '../../families/telling.mjs';
 
 export default {
@@ -23,7 +28,6 @@ export default {
   }),
   'time-clock/clock-in': action({
     doc: 'The way to start the clock at the beginning of a day.',
-    title: 'Time clock',
     label: 'Open my hours',
     text: 'Clock in when you start, and clock out when you leave.',
     icon: 'clock',

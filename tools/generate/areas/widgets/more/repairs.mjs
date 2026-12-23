@@ -45,6 +45,12 @@ export default {
       title: 'Repair status',
       empty: 'There is no repair at the moment',
       status: statusOf('repair', ['working']),
+      next: {
+        received: 'Somebody looks at it soon.',
+        diagnosed: 'We know what is wrong. The repair comes next.',
+        working: 'It is on the bench right now.',
+        ready: 'Come and pick it up.',
+      },
       linkLabel: 'See the repair',
     })(at),
   'estimates/estimates-to-approve': worklist({
@@ -54,7 +60,7 @@ export default {
     empty: 'No estimate waits for a yes',
     status: ['offered', 'requested'],
     by: ['validUntil'],
-    as: 'list',
+    as: 'table',
   }),
   'spare-parts/missing-parts': worklist({
     entity: 'stock-item',
@@ -63,6 +69,7 @@ export default {
     empty: 'All parts are there',
     // No source compares two fields, so this is done here.
     where: '({ quantity, reorderAt }) => quantity <= reorderAt',
+    with: 'quantity: 2, reorderAt: 5',
     by: ['quantity'],
     as: 'table',
   }),
@@ -76,7 +83,11 @@ export default {
       'hours:Hours of work:h:1.5:0:20:0.5',
       'rate:Cost of an hour:money:45:10:150:5',
     ],
-    results: ['left:What is left:money', 'value:Selling price:money', 'cost:Cost of the repair:money'],
+    results: [
+      'left:What is left:money',
+      'value:Selling price:money',
+      'cost:Cost of the repair:money',
+    ],
     body: `const value = (price * share) / 100;
 const cost = parts + hours * rate;
 const left = value - cost;`,

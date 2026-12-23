@@ -1,5 +1,10 @@
 /** What waits for whoever keeps the company within the rules. */
-import { countdown, meter, tally, worklist } from '../../families/company-work.mjs';
+import {
+  countdown,
+  meter,
+  tally,
+  worklist,
+} from '../../families/company-work.mjs';
 
 export default {
   'today/open-duties': worklist({
@@ -28,7 +33,7 @@ export default {
     empty: 'No request waits for an answer',
     status: ['open', 'new'],
     by: ['answerBy'],
-    as: 'list',
+    as: 'table',
   }),
   'retention/records-to-delete': worklist({
     entity: 'document',
@@ -46,6 +51,7 @@ export default {
     empty: 'Every item has what it needs',
     // No source looks for what is missing, so this is done here.
     where: '({ missing }) => !!missing?.length',
+    with: "missing: ['Certificate']",
     by: ['updatedAt'],
     as: 'table',
   }),
@@ -56,7 +62,7 @@ export default {
     empty: 'No hit waits to be checked',
     status: ['new', 'open'],
     by: ['openedAt'],
-    as: 'rows',
+    as: 'table',
   }),
   'policies/policies-to-confirm': meter({
     entity: 'document',

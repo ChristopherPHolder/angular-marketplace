@@ -12,13 +12,19 @@ import { number, quote, text } from '../options.mjs';
 import { namesOf, several } from './about.mjs';
 import { collection } from './collection.mjs';
 import { MUTED, dress, family } from './dress.mjs';
-import { timeBoxes, TIME_BOXES, timeLeftMembers, timeLeftParts } from './time-left.mjs';
+import {
+  timeBoxes,
+  TIME_BOXES,
+  timeLeftMembers,
+  timeLeftParts,
+} from './time-left.mjs';
 
 /** The first of the named fields the entity has, or else the first of one of the kinds. */
 function fieldOf(entity, names = [], kinds = []) {
   return (
-    names.map((name) => entity.fields.find((one) => one.name === name)).find(Boolean) ??
-    entity.fields.find((one) => kinds.includes(one.kind))
+    names
+      .map((name) => entity.fields.find((one) => one.name === name))
+      .find(Boolean) ?? entity.fields.find((one) => kinds.includes(one.kind))
   );
 }
 
@@ -29,7 +35,9 @@ const statusOf = (entity, names = []) =>
 
 /** The field that says whose it is, when there is one. */
 const ownerOf = (entity, names) =>
-  names.map((name) => entity.fields.find((one) => one.name === name)).find(Boolean);
+  names
+    .map((name) => entity.fields.find((one) => one.name === name))
+    .find(Boolean);
 
 const SESSION = '  private readonly session = inject(Session);';
 
@@ -66,8 +74,14 @@ export const worklist = (say) => (at) => {
   const make = collection({
     ...say,
     sort: by?.name ?? entity.sort,
-    filters: [status && `status: '${status}'`, mine?.filter].filter(Boolean).join(', ') || undefined,
-    with: [status && `status: '${status}'`, mine?.seed].filter(Boolean).join(', ') || undefined,
+    filters:
+      [status && `status: '${status}'`, mine?.filter]
+        .filter(Boolean)
+        .join(', ') || undefined,
+    with:
+      [status && `status: '${status}'`, say.with, mine?.seed]
+        .filter(Boolean)
+        .join(', ') || undefined,
     // A title put together from several fields can't be asked for by one name.
     ...(firstOfPattern && {
       proof: `${entity.variable}Mother.list(1)[0].${firstOfPattern}, { exact: false }`,
@@ -81,7 +95,11 @@ const itemsOf = (plural) =>
   `(this.${plural}.hasValue() ? (this.${plural}.value()?.items ?? []) : [])`;
 
 const amountOf = (field) =>
-  !field ? '1' : field.kind === 'money' ? `(one.${field.name}?.amount ?? 0)` : `(one.${field.name} ?? 0)`;
+  !field
+    ? '1'
+    : field.kind === 'money'
+      ? `(one.${field.name}?.amount ?? 0)`
+      : `(one.${field.name} ?? 0)`;
 
 const formatOf = (field) =>
   field?.kind === 'money'
@@ -97,9 +115,11 @@ function groupsOf(at, entity, names) {
         : entity.fields.find((one) => one.name === name),
     )
     .find(Boolean);
-  const field = named ?? (entity.statuses
-    ? { name: 'status', options: entity.statuses }
-    : fieldOf(entity, [], ['choice', 'text']));
+  const field =
+    named ??
+    (entity.statuses
+      ? { name: 'status', options: entity.statuses }
+      : fieldOf(entity, [], ['choice', 'text']));
   if (field.options) {
     const constant = `${at.name.replace(/([a-z\d])([A-Z])/g, '$1_$2').toUpperCase()}_GROUPS`;
     return {
@@ -112,7 +132,8 @@ const ${constant}: Readonly<Record<string, string>> = {
       injects: '  private readonly texts = inject(Texts);',
     };
   }
-  const shown = field.kind === 'reference' ? (field.nameField ?? field.name) : field.name;
+  const shown =
+    field.kind === 'reference' ? (field.nameField ?? field.name) : field.name;
   return { key: `one.${shown} ?? '–'`, label: 'key' };
 }
 
@@ -129,7 +150,9 @@ export const tally = family((at, say) => {
   const entity = entityOf(say.entity);
   const { plural, variable } = namesOf(entity);
   const sum = say.sum && fieldOf(entity, say.sum, ['money', 'number']);
-  const groups = say.key ? { key: say.key, label: 'key' } : groupsOf(at, entity, say.by);
+  const groups = say.key
+    ? { key: say.key, label: 'key' }
+    : groupsOf(at, entity, say.by);
   const base = several(at, say.entity, {
     request: '{ pageSize: 100 }',
     empty: say.empty,
@@ -170,7 +193,7 @@ export const tally = family((at, say) => {
         ...base.mount,
         seed: {
           ...base.mount.seed,
-          value: `{ ${plural}: ${variable}Mother.list(4) }`,
+          value: `{ ${plural}: ${entity.propertyName}Mother.list(4) }`,
         },
       },
       proof: undefined,
@@ -211,7 +234,9 @@ export const meter = family((at, say) => {
   const mine = mineOf(entity, say.mine);
   const filters = [say.filters, mine?.filter].filter(Boolean).join(', ');
   const base = several(at, say.entity, {
-    request: filters ? `{ filters: { ${filters} }, pageSize: 100 }` : '{ pageSize: 100 }',
+    request: filters
+      ? `{ filters: { ${filters} }, pageSize: 100 }`
+      : '{ pageSize: 100 }',
     empty: say.empty,
   });
   const whole = say.whole && fieldOf(entity, [say.whole]);
@@ -220,7 +245,8 @@ export const meter = family((at, say) => {
   const seeded = [
     done && `status: '${done}'`,
     say.filters,
-    sum && `${sum.name}: ${sum.kind === 'money' ? "{ amount: 7, currency: 'EUR' }" : each}`,
+    sum &&
+      `${sum.name}: ${sum.kind === 'money' ? "{ amount: 7, currency: 'EUR' }" : each}`,
     whole && `${whole.name}: { amount: 10, currency: 'EUR' }`,
     from && `${from}: '2026-03-02T00:00:00Z', ${until}: '2026-03-08T00:00:00Z'`,
     mine?.seed,
@@ -244,7 +270,11 @@ export const meter = family((at, say) => {
         : [],
       inputs: [
         { name: 'value', type: 'number', value: 'value()' },
-        { name: 'target', type: 'number', value: say.target ? 'options.target' : 'target()' },
+        {
+          name: 'target',
+          type: 'number',
+          value: say.target ? 'options.target' : 'target()',
+        },
       ],
       members: `  private readonly all = computed(() => ${itemsOf(plural)});
   protected readonly value = computed(() =>
@@ -269,7 +299,7 @@ ${
         ...base.mount,
         seed: {
           ...base.mount.seed,
-          value: `{ ${plural}: ${variable}Mother.list(4${seeded ? `, { ${seeded} }` : ''}) }`,
+          value: `{ ${plural}: ${entity.propertyName}Mother.list(4${seeded ? `, { ${seeded} }` : ''}) }`,
         },
       },
       proof: undefined,
@@ -299,12 +329,20 @@ export const countdown = family((at, say) => {
   const when = fieldOf(entity, say.when, ['date']);
   const mine = mineOf(entity, say.mine);
   const status = say.status && statusOf(entity, say.status);
-  const filters = [status && `status: '${status}'`, say.filters, mine?.filter].filter(Boolean).join(', ');
+  const filters = [status && `status: '${status}'`, say.filters, mine?.filter]
+    .filter(Boolean)
+    .join(', ');
   const base = several(at, say.entity, {
     request: `{ sort: '${when.name}', ${filters ? `filters: { ${filters} }, ` : ''}pageSize: 50 }`,
     empty: say.empty,
   });
-  const seeded = [`id: 'demo:1'`, status && `status: '${status}'`, say.filters, mine?.seed, `${when.name}: '2030-05-04T10:00:00Z'`]
+  const seeded = [
+    `id: 'demo:1'`,
+    status && `status: '${status}'`,
+    say.filters,
+    mine?.seed,
+    `${when.name}: '2030-05-04T10:00:00Z'`,
+  ]
     .filter(Boolean)
     .join(', ');
   const path = detailPathFor(domainOf(at.domain), entity);
@@ -319,7 +357,9 @@ export const countdown = family((at, say) => {
       resources: [{ ...one, isEmpty: '!next()' }],
       options: [text('link', 'Text of the link', say.linkLabel)],
       parts: timeLeftParts(),
-      inputs: [{ name: 'next', type: `${typeName} | undefined`, value: 'next()' }],
+      inputs: [
+        { name: 'next', type: `${typeName} | undefined`, value: 'next()' },
+      ],
       members: `  /** The first one that hasn’t started yet. */
   protected readonly next = computed(() =>
     ${itemsOf(plural)}.find((one) => Date.parse(one.${when.name} ?? '') > Date.now()),
@@ -343,7 +383,7 @@ a { display: inline-block; margin-block-start: calc(var(--space) * 3); ${MUTED} 
         ...base.mount,
         seed: {
           ...base.mount.seed,
-          value: `{ ${plural}: [${variable}Mother.build({ ${seeded} })] }`,
+          value: `{ ${plural}: [${entity.propertyName}Mother.build({ ${seeded} })] }`,
         },
       },
       proof: undefined,

@@ -1,5 +1,10 @@
 /** What runs a sale room: the next sale, the lots and the people who bid. */
-import { countdown, meter, tally, worklist } from '../../families/company-work.mjs';
+import {
+  countdown,
+  meter,
+  tally,
+  worklist,
+} from '../../families/company-work.mjs';
 import { spotlight } from '../../families/telling.mjs';
 
 export default {
@@ -38,6 +43,7 @@ export default {
     empty: 'Every lot has its picture',
     // No source looks for what is missing, so this is done here.
     where: '({ picture }) => !picture',
+    with: 'picture: undefined',
     by: ['number'],
     as: 'rows',
   }),
