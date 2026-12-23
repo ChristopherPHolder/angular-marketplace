@@ -1,0 +1,57 @@
+<core-page-layout page="services/insurance/insurance-quote">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Insure it"
+      intro="What it costs, what is covered, and who pays when something happens."
+    />
+    <core-with-summary>
+      <div class="questions">
+        @if (item(); as item) {
+          <entity-listing-row
+            [listing]="item"
+            [link]="'listing/details/listing-details/' + item.id"
+          />
+        } @else if (listing.isLoading()) {
+          <ds-skeleton shape="block" height="5rem" />
+        }
+        <services-priced-choice
+          label="Which cover?"
+          per="a month"
+          [options]="covers()"
+          [value]="choice().cover"
+          (valueChange)="change({ cover: $event })"
+        />
+        <services-insurance-questions
+          [choice]="choice()"
+          [known]="!!item()"
+          (changed)="change($event)"
+        />
+      </div>
+      <div slot="summary" class="summary">
+        <h2>{{ price().cover.name | text }}</h2>
+        <p aria-live="polite">
+          <strong>{{ price().monthly | amount: 'money' }}</strong>
+          {{ 'a month' | text }}
+          <small>{{
+            '{total} a year'
+              | text: { total: (price().yearly | amount: 'money') }
+          }}</small>
+        </p>
+        <services-ask-for-offer
+          label="Ask for this cover"
+          [busy]="asking.isBusy()"
+          [problem]="asking.problem()"
+          (asked)="ask()"
+        />
+      </div>
+      <ng-container slot="more">
+        <core-page-section heading="What each cover pays for" name="covers">
+          <services-cover-comparison [chosen]="choice().cover" />
+        </core-page-section>
+        <core-page-section heading="Try it out" name="example">
+          <services-payout-example [choice]="choice()" />
+        </core-page-section>
+      </ng-container>
+    </core-with-summary>
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,28 @@
+.questions {
+  display: grid;
+  gap: calc(var(--space) * 8);
+}
+
+.summary {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+h2,
+p {
+  margin: 0;
+}
+
+p {
+  color: var(--color-text-muted);
+}
+
+strong {
+  color: var(--color-text);
+  font: 700 1.75rem / 1.2 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+small {
+  display: block;
+}
