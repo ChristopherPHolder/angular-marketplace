@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Options } from '@marketplace/core/configuration/util';
+import { Viewer } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import {
   PREVIEW_PARAMETER,
@@ -49,6 +50,8 @@ export class LivePreview {
   readonly path = input('');
   /** Whole sections, as in a draft. */
   readonly changes = input<Options>({});
+  /** Who sees it, for what isn't for everybody. */
+  readonly viewer = input<Viewer>();
 
   /** The page somebody went to inside the preview, as the configuration calls it. */
   readonly opened = output<string>();
@@ -82,7 +85,7 @@ export class LivePreview {
       window.addEventListener('message', listen);
       destroyed.onDestroy(() => window.removeEventListener('message', listen));
       // It may have been there before we listened.
-      this.show(this.changes());
+      this.show();
 
       if (typeof ResizeObserver === 'undefined') return;
       const observer = new ResizeObserver(([{ contentRect }]) =>
@@ -91,18 +94,23 @@ export class LivePreview {
       observer.observe(this.host.nativeElement);
       destroyed.onDestroy(() => observer.disconnect());
     });
-    effect(() => this.show(this.changes()));
+    effect(() => this.show());
   }
 
   private hear(event: MessageEvent<unknown>): void {
     if (event.source !== this.frame().nativeElement.contentWindow) return;
     if (!isPreviewMessage<PreviewOpened>(event, 'studio:opened')) return;
-    this.show(this.changes());
+    this.show();
     this.opened.emit((event.data as PreviewOpened).page);
   }
 
-  private show(changes: Options): void {
-    const message: ShowDraft = { type: 'studio:show', changes };
+  private show(): void {
+    const viewer = this.viewer();
+    const message: ShowDraft = {
+      type: 'studio:show',
+      changes: this.changes(),
+      ...(viewer && { viewer }),
+    };
     // The server has no window behind its frames.
     this.frame().nativeElement.contentWindow?.postMessage(
       message,

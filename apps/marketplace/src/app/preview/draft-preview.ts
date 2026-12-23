@@ -13,6 +13,7 @@ import {
   Options,
 } from '@marketplace/core/configuration/util';
 import { pageLayout } from '@marketplace/core/layout/data-access';
+import { Conditions, Viewer } from '@marketplace/core/layout/util';
 import { Notifications } from '@marketplace/core/notifications/util';
 import {
   PreviewOpened,
@@ -32,6 +33,7 @@ export class DraftPreview {
   private readonly router = inject(Router);
   private readonly market = inject(MarketStore);
   private readonly api = inject(ApiClient);
+  private readonly conditions = inject(Conditions);
   private readonly notifications = inject(Notifications);
   private readonly injector = inject(EnvironmentInjector);
   private readonly destroyed = inject(DestroyRef);
@@ -47,7 +49,8 @@ export class DraftPreview {
     const listen = (event: MessageEvent<unknown>) => {
       if (event.source !== window.parent) return;
       if (!isPreviewMessage<ShowDraft>(event, 'studio:show')) return;
-      void this.show((event.data as ShowDraft).changes);
+      const { changes, viewer } = event.data as ShowDraft;
+      void this.show(changes, viewer);
     };
     window.addEventListener('message', listen);
     this.destroyed.onDestroy(() =>
@@ -90,7 +93,8 @@ export class DraftPreview {
     }
   }
 
-  private async show(changes: Options): Promise<void> {
+  private async show(changes: Options, viewer: Viewer = {}): Promise<void> {
+    this.conditions.lookAs(viewer);
     this.changes = changes;
     if (!this.published) return;
     // Words of the language somebody reads stay below the market's own.
