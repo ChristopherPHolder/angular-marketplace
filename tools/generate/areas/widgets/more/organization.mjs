@@ -1,0 +1,318 @@
+/** `organization`: who belongs to a company, what they may do and what the company owes. */
+import {
+  byDomain,
+  far,
+  groups,
+  heads,
+  howTo,
+  list,
+  reading,
+  table,
+  toDo,
+  until,
+  worked,
+} from './shared/short.mjs';
+
+export default byDomain({
+  home: {
+    'members joining': list(
+      'user',
+      'Joining soon',
+      'People invited who have not signed in yet.',
+      'No invitation is open',
+      { status: ['invited'], by: ['-joinedAt'], as: 'compact rows', count: 5 },
+    ),
+    'account health': groups(
+      'company',
+      'Companies by state',
+      'Which accounts are active, paused or ended.',
+      'There are no accounts',
+      ['status', 'State', 'Accounts'],
+    ),
+    'setup steps': toDo(
+      'Set up your company',
+      'The first things an administrator does.',
+      [
+        'Add your units | So orders land in the right place',
+        'Invite your colleagues | Each with a role',
+        'Set approval rules | Before the first large order',
+        'Choose payment terms | With your account manager',
+      ],
+    ),
+  },
+  units: {
+    'unit switcher': list(
+      'company',
+      'Your units',
+      'The units of the company, to switch between.',
+      'There is only one unit',
+      { status: ['active'], by: ['name'], as: 'compact rows' },
+    ),
+    'units without approver': list(
+      'address',
+      'Places without a contact',
+      'Addresses with nobody named to receive for them.',
+      'Every place has somebody',
+      { by: ['label'], as: 'detailed rows', count: 4 },
+    ),
+    'unit spending': groups(
+      'company',
+      'Units by industry',
+      'What kind of business the units do.',
+      'No unit is set up',
+      ['industry', 'Industry', 'Units'],
+    ),
+  },
+  members: {
+    'my colleagues': list(
+      'user',
+      'My colleagues',
+      'The people who work in the same company.',
+      'You are the only one here',
+      { status: ['active'], by: ['name'], as: 'grid', count: 8 },
+    ),
+    'inactive members': list(
+      'user',
+      'Not seen lately',
+      'Members who have not signed in for the longest time.',
+      'Everybody was here lately',
+      { status: ['active'], by: ['lastSeenAt'], as: 'table' },
+    ),
+    'invite status': groups(
+      'user',
+      'Invitations and members',
+      'How many are invited, active or blocked.',
+      'Nobody is invited',
+      ['status', 'State', 'People'],
+    ),
+  },
+  roles: {
+    'my permissions': list(
+      'role',
+      'My roles',
+      'The roles somebody holds, and what they allow.',
+      'You hold no role',
+      { status: ['active'], by: ['name'], as: 'detailed rows' },
+    ),
+    'roles without holders': list(
+      'role',
+      'Roles in draft',
+      'Roles not given to anybody yet.',
+      'Every role has a holder',
+      { status: ['draft', 'retired'], by: ['name'], as: 'rows' },
+    ),
+    'risky combinations': reading(
+      'Combinations to avoid',
+      'Two permissions that should not meet in one person.',
+      [
+        'Order and approve | The one who buys should not say yes to it.',
+        'Add suppliers and pay them | It opens the door to fraud.',
+        'Change roles and approve | Rights should be given by somebody else.',
+      ],
+    ),
+  },
+  'approval-rules': {
+    'who approves this': howTo(
+      'Who approves what',
+      'How a request finds the person who says yes.',
+      [
+        'Below the limit | The buyer decides alone.',
+        'Above the limit | The unit’s approver is asked.',
+        'Large amounts | A second signature is needed.',
+      ],
+    ),
+    'rule conflicts': list(
+      'approval-rule',
+      'Paused and draft rules',
+      'Rules that could clash once they are live.',
+      'No rule waits',
+      { status: ['draft', 'paused'], by: ['name'], as: 'table' },
+    ),
+    'slow approvals': list(
+      'approval-rule',
+      'Rules with many steps',
+      'Rules that take the longest because many have to agree.',
+      'No rule is slow',
+      { status: ['active'], by: ['-steps'], as: 'compact rows', count: 4 },
+    ),
+  },
+  'spending-limits': {
+    'my remaining limit': far(
+      'budget',
+      'Your limit left',
+      'What of the own budget is still free.',
+      'You have no limit set',
+      ['spent', 'left'],
+      { done: ['active'], sum: ['spent'], whole: 'amount', mine: ['ownerId'] },
+    ),
+    'near the limit': list(
+      'budget',
+      'Budgets close to the limit',
+      'Budgets to watch because much is spent.',
+      'No budget is near its limit',
+      { status: ['active'], by: ['-spent'], as: 'table', count: 5 },
+    ),
+    'raise requests': heads(
+      'Need a higher limit?',
+      'Where to ask for more room.',
+      'Ask the owner of the budget before you split an order.',
+      'See budgets',
+      'organization/spending-limits',
+    ),
+  },
+  delegations: {
+    'who covers for whom': list(
+      'approval-rule',
+      'Who covers',
+      'Rules with somebody who steps in.',
+      'No cover is set',
+      { status: ['active'], by: ['name'], as: 'detailed rows' },
+    ),
+    'starting soon': list(
+      'user',
+      'Newly added people',
+      'People who could take over a delegation.',
+      'Nobody was added',
+      { by: ['-joinedAt'], as: 'rows', count: 4 },
+    ),
+    'my delegation': toDo(
+      'Before you are away',
+      'What to hand over so nothing waits.',
+      [
+        'Name a cover | Somebody with the same limit',
+        'Set the days | From the first to the last',
+        'Tell your team | So they know whom to ask',
+      ],
+    ),
+  },
+  'payment-terms': {
+    'credit left': far(
+      'invoice',
+      'Credit used',
+      'What of the open bills is paid.',
+      'There are no bills',
+      ['paid', 'open'],
+      { done: ['paid'], sum: ['total'], whole: 'total' },
+    ),
+    'overdue total': groups(
+      'invoice',
+      'Bills by state',
+      'What is open and what is overdue.',
+      'Nothing is owed',
+      ['status', 'State', 'Amount'],
+      'total',
+    ),
+    'next due date': until(
+      'invoice',
+      'Next payment due',
+      'The time until the next bill has to be paid.',
+      'Nothing is due',
+      'dueAt',
+      'Open the bill',
+      'open',
+    ),
+  },
+  'tax-exemptions': {
+    'certificates expiring': list(
+      'certificate',
+      'Exemptions that end',
+      'Tax certificates to renew, the soonest first.',
+      'No certificate ends soon',
+      { status: ['valid'], by: ['expiresAt'], as: 'rows' },
+    ),
+    'covered regions': groups(
+      'certificate',
+      'Certificates by kind',
+      'What is proven with certificates.',
+      'No certificate is on file',
+      ['kind', 'Kind', 'Certificates'],
+    ),
+    'review state': list(
+      'certificate',
+      'In review',
+      'Certificates sent in and not yet accepted.',
+      'Nothing is in review',
+      { status: ['pending'], by: ['issuedAt'], as: 'detailed rows' },
+    ),
+  },
+  'account-contacts': {
+    'my account manager': list(
+      'user',
+      'Your account manager',
+      'The person on our side who looks after the company.',
+      'No manager is assigned yet',
+      { status: ['active'], by: ['name'], as: 'detailed rows', count: 1 },
+    ),
+    'escalation contact': reading(
+      'When it is urgent',
+      'Who to reach when the usual way is too slow.',
+      [
+        'First the account manager | Within one working day.',
+        'Then the service desk | Every day from 7 to 19.',
+        'For outages | Call the emergency number.',
+      ],
+    ),
+    'open conversations': list(
+      'conversation',
+      'Open conversations',
+      'What is being talked about with us.',
+      'No conversation is open',
+      { status: ['open'], by: ['-lastMessageAt'], as: 'list' },
+    ),
+  },
+  'standing-instructions': {
+    'active instructions': list(
+      'document',
+      'Instructions in force',
+      'The agreed rules of the company that apply now.',
+      'No instruction is in force',
+      { status: ['final'], by: ['-updatedAt'], as: 'table' },
+    ),
+    'unread changes': list(
+      'document',
+      'Changed lately',
+      'Instructions that were updated and may be new to you.',
+      'Nothing has changed',
+      {
+        status: ['final', 'review'],
+        by: ['-updatedAt'],
+        as: 'compact rows',
+        count: 4,
+      },
+    ),
+    'unit exceptions': table(
+      'Exceptions by unit',
+      'Where a unit does it differently.',
+      'name:Unit|rule:Rule|instead:Instead',
+      [
+        'Workshop | Delivery to the dock | Deliveries go to hall 3',
+        'Office north | Approval at 500 | Approval at 250',
+      ],
+    ),
+  },
+  'account-documents': {
+    'missing documents': toDo(
+      'Documents every account needs',
+      'What has to be on file.',
+      [
+        'Framework agreement | Signed by both sides',
+        'Company register entry | Not older than a year',
+        'Direct debit mandate | If paying by debit',
+      ],
+    ),
+    'recently filed': list(
+      'document',
+      'Recently filed',
+      'The newest documents of the account.',
+      'No document was filed',
+      { by: ['-updatedAt'], as: 'rows', count: 5 },
+    ),
+    'signature requests': list(
+      'document',
+      'Waiting for a signature',
+      'Documents somebody has to look at and sign.',
+      'Nothing waits for a signature',
+      { status: ['review'], by: ['updatedAt'], as: 'detailed rows' },
+    ),
+  },
+});
