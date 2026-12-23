@@ -32,9 +32,7 @@ const TABS = [
   styles: `
     :host {
       display: block;
-      max-inline-size: 100%;
-      overflow-x: auto;
-      scrollbar-width: thin;
+      margin-block-end: calc(var(--space) * 4);
     }
     .count {
       margin-inline-start: var(--space);
