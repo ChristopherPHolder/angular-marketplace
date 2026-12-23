@@ -143,6 +143,7 @@ export const widgets: readonly WidgetDefinition[] = [
       overview: ['open-service-offers'],
       finance: ['monthly-cost', 'affordable-price'],
       insurance: ['insurance-offer'],
+      inspections: ['inspection-offer'],
     },
     () => import('./widgets/services').then((m) => m.loads),
   ),
@@ -217,6 +218,9 @@ export const widgets: readonly WidgetDefinition[] = [
       ],
     },
     () => import('./widgets/product').then((m) => m.loads),
+  ),
+  ...widgetsOf('content', { media: ['media-picker'] }, () =>
+    import('./widgets/content').then((m) => m.loads),
   ),
   ...widgetsOf(
     'company-site',

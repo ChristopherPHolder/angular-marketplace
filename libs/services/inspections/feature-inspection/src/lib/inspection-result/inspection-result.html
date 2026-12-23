@@ -1,0 +1,58 @@
+<core-page-section heading="What we found" name="findings">
+  <p class="summary">
+    {{ report().summary | text }}
+    <small>{{ report().inspector }}</small>
+  </p>
+  @if (report().findings.length) {
+    <div class="findings">
+      <services-inspection-drawing
+        [outline]="report().outline"
+        [findings]="report().findings"
+        [(selected)]="selected"
+      />
+      <services-finding-list
+        [findings]="report().findings"
+        [(selected)]="selected"
+      />
+    </div>
+  }
+</core-page-section>
+<core-page-section heading="Every part we checked" name="parts">
+  <services-checked-parts [parts]="report().parts" />
+</core-page-section>
+@if (offer(); as offer) {
+  <core-page-section heading="What to do with it" name="offer">
+    <dl>
+      <div>
+        <dt>{{ 'The seller asks for' | text }}</dt>
+        <dd>{{ offer.price | amount: 'money' }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'Repairs that come first' | text }}</dt>
+        <dd>{{ costs().now | amount: 'money' }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'Repairs within a year' | text }}</dt>
+        <dd>{{ costs().soon | amount: 'money' }}</dd>
+      </div>
+      <div class="fair">
+        <dt>{{ 'A price you could offer' | text }}</dt>
+        <dd>{{ offer.fair | amount: 'money' }}</dd>
+      </div>
+    </dl>
+    @if (canOffer && offer.isLower) {
+      <a
+        dsButton
+        coreMarketLink="purchase/offers"
+        [marketLinkParams]="{ listingId: listing()?.id }"
+        >{{ 'Make an offer' | text }}</a
+      >
+    } @else {
+      <a
+        dsButton
+        [coreMarketLink]="'listing/details/listing-details/' + listing()?.id"
+        >{{ 'Back to the listing' | text }}</a
+      >
+    }
+  </core-page-section>
+}

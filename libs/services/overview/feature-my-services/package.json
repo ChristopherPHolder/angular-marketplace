@@ -15,6 +15,7 @@
     "@marketplace/design-system/chip": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/link": "0.0.1",
     "@marketplace/design-system/list": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/entities/booking/model": "0.0.1",

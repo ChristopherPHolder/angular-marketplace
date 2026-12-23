@@ -1,0 +1,115 @@
+<core-page-layout page="operations/moderation/review-queue">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Review queue"
+      intro="Listings wait here until somebody has looked at them."
+    >
+      <a dsLink coreMarketLink="operations/moderation/house-rules">{{
+        'House rules' | text
+      }}</a>
+    </core-page-heading>
+    <div [dsShortcuts]="shortcuts()" [dsShortcutsOff]="keysOff()">
+      @if (queue.hasValue()) {
+        <p class="count" role="status">
+          {{ '{count} waiting' | text: { count: total() } }}
+          @if (doneCount()) {
+            · {{ '{count} decided by you' | text: { count: doneCount() } }}
+          }
+        </p>
+        <operations-last-decision (takenBack)="show($event)" />
+        <ds-split-view
+          listWidth="22rem"
+          [listLabel]="'Waiting' | text"
+          [detailLabel]="'The open listing' | text"
+          [backLabel]="'All that wait' | text"
+          [detailOpen]="!!view().listing"
+          (detailOpenChange)="$event || show('')"
+        >
+          <div slot="list">
+            <div class="choices">
+              <select
+                dsSelect
+                [attr.aria-label]="'Show' | text"
+                [value]="view().show"
+                (valueChange)="change({ show: $event })"
+              >
+                <option value="all">{{ 'Everything' | text }}</option>
+                <option value="serious">
+                  {{ 'With serious hints' | text }}
+                </option>
+                <option value="asked">
+                  {{ 'Waiting for a second look' | text }}
+                </option>
+              </select>
+              <select
+                dsSelect
+                [attr.aria-label]="'Sort by' | text"
+                [value]="view().sort"
+                (valueChange)="change({ sort: $event })"
+              >
+                <option value="waiting">{{ 'Longest waiting' | text }}</option>
+                <option value="serious">{{ 'Most serious' | text }}</option>
+              </select>
+            </div>
+            @if (waiting().length) {
+              <operations-waiting-list
+                [waiting]="waiting()"
+                [current]="view().listing"
+                (picked)="show($event)"
+              />
+            } @else {
+              <core-list-empty
+                heading="Nothing waits"
+                hint="New listings appear here by themselves."
+                icon="check"
+                [isNarrowed]="view().show !== 'all'"
+                (cleared)="change({ show: 'all' })"
+              />
+            }
+          </div>
+          @if (open(); as listing) {
+            <operations-listing-check
+              [listing]="listing"
+              [rules]="rules()"
+              [canDecide]="canDecide()"
+              (decided)="decide($event)"
+            />
+          } @else if (elsewhere.error()) {
+            <core-load-failure
+              [error]="elsewhere.error()"
+              (retry)="elsewhere.reload()"
+            />
+          } @else {
+            <ds-loading-state like="card" [label]="'Loading' | text" />
+          }
+          <ds-empty-state
+            slot="empty"
+            icon="list"
+            [heading]="'Pick one, or start with the first' | text"
+            [level]="2"
+          >
+            @if (waiting().length) {
+              <button dsButton type="button" (click)="move(1)">
+                {{ 'Start' | text }}
+              </button>
+            }
+          </ds-empty-state>
+        </ds-split-view>
+        <ds-shortcut-list
+          [label]="'Keys' | text"
+          [shortcuts]="keysOff() ? [] : shortcuts()"
+        >
+          <ds-switch
+            [checked]="!keysOff()"
+            (checkedChange)="keysOff.set(!$event)"
+            >{{ 'Use keys' | text }}</ds-switch
+          >
+        </ds-shortcut-list>
+      } @else if (queue.error()) {
+        <core-load-failure [error]="queue.error()" (retry)="queue.reload()" />
+      } @else {
+        <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+      }
+    </div>
+  </ng-template>
+</core-page-layout>

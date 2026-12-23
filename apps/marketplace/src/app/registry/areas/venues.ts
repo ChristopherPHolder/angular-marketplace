@@ -4,6 +4,13 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 
 export const domains: Routes = [
   {
+    path: 'events',
+    canMatch: [moduleGuard('venues/events')],
+    data: { domainPermission: 'venues.events.view' },
+    loadChildren: () =>
+      import('@marketplace/venues/events/feature-shell').then((m) => m.routes),
+  },
+  {
     path: 'halls',
     canMatch: [moduleGuard('venues/halls')],
     data: { domainPermission: 'venues.halls.view' },

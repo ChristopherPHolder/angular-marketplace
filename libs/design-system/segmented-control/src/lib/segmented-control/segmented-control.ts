@@ -1,6 +1,7 @@
 import {
   Component,
   ElementRef,
+  afterRenderEffect,
   booleanAttribute,
   computed,
   inject,
@@ -8,17 +9,20 @@ import {
   model,
   output,
 } from '@angular/core';
+import { FadingEdges } from '@marketplace/design-system/scroll-area';
 import { UniqueIds } from '@marketplace/toolkit/ids';
 import type { FormValueControl } from '@angular/forms/signals';
 
 /**
  * Switches between two to five short options, such as list and map.
  * Put `ds-segmented-option` elements inside. They are radio buttons underneath.
+ * Where they don't fit, they scroll sideways, with the chosen one in sight.
  */
 @Component({
   selector: 'ds-segmented-control',
-  template: `<ng-content />`,
+  template: `<div class="options"><ng-content /></div>`,
   styleUrl: './segmented-control.scss',
+  hostDirectives: [FadingEdges],
   host: {
     role: 'radiogroup',
     '[class.stretched]': 'stretched()',
@@ -47,6 +51,14 @@ export class SegmentedControl implements FormValueControl<string> {
   private readonly id = inject(UniqueIds).next('ds-segmented-control');
   private readonly element =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly edges = inject(FadingEdges);
+
+  constructor() {
+    afterRenderEffect(() => {
+      this.value();
+      if (this.edges.overflows()) this.showChosen();
+    });
+  }
 
   focus(options?: FocusOptions): void {
     const target =
@@ -59,5 +71,16 @@ export class SegmentedControl implements FormValueControl<string> {
     if (!this.element.contains(event.relatedTarget as Node | null)) {
       this.touch.emit();
     }
+  }
+
+  /** In the middle, so one sees that there is something on both sides. Only this scrolls, not the page. */
+  private showChosen(): void {
+    const chosen = this.element.querySelector('input:checked');
+    if (!chosen) return;
+    const middleOf = (one: Element) => {
+      const { left, width } = one.getBoundingClientRect();
+      return left + width / 2;
+    };
+    this.element.scrollLeft += middleOf(chosen) - middleOf(this.element);
   }
 }

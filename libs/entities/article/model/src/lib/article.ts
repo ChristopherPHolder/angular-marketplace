@@ -50,12 +50,12 @@ export interface Article {
   readonly authorName: string;
   readonly reviewerId?: string;
   readonly reviewerName?: string;
-  readonly stage: ArticleStage;
+  readonly stage?: ArticleStage;
   readonly changes?: ArticleText;
   readonly translations: readonly ArticleTranslation[];
   readonly customerName?: string;
   readonly figures: readonly ArticleFigure[];
-  readonly posts: readonly ArticlePost[];
+  readonly posts?: readonly ArticlePost[];
   readonly searchTitle?: string;
   readonly searchDescription?: string;
   readonly keyword?: string;

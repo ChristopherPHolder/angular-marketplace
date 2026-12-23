@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { RecordHistories } from '@marketplace/core/activity/data-access';
+import { RecordHistories } from '@marketplace/core/activity/util';
 import {
   RecordHistoriesFake,
   provideRecordHistoriesFake,

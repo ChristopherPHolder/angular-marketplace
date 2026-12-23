@@ -16,10 +16,7 @@ const read = object<Form>(
     language: text,
     needsAccount: flag,
     once: flag,
-    ownerId: text,
-    ownerName: text,
     answers: number,
-    opened: number,
     updatedAt: moment,
   },
   {
@@ -27,6 +24,9 @@ const read = object<Form>(
     most: number,
     opensAt: moment,
     closesAt: moment,
+    ownerId: text,
+    ownerName: text,
+    opened: number,
   },
 );
 

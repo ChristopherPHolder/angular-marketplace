@@ -9,6 +9,8 @@
     "@marketplace/core/session/testing": "0.0.1",
     "@marketplace/core/tracking/testing": "0.0.1",
     "@marketplace/core/widgets/testing": "0.0.1",
+    "@marketplace/entities/ticket/model": "0.0.1",
+    "@marketplace/entities/ticket/testing": "0.0.1",
     "@marketplace/entities/venue-event/model": "0.0.1",
     "@marketplace/entities/venue-event/testing": "0.0.1",
     "@marketplace/entities/venue/model": "0.0.1",

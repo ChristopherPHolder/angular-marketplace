@@ -91,4 +91,13 @@ export const actions: readonly ActionDefinition[] = [
         (m) => m.companySwitch,
       ),
   },
+  {
+    name: 'media.pick',
+    module: 'content/media',
+    permission: 'content.media.view',
+    load: () =>
+      import('@marketplace/content/media/widget-media-picker').then(
+        (m) => m.mediaPick,
+      ),
+  },
 ];

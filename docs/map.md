@@ -46,18 +46,18 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        67 |         60 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        35 |         62 |
 | [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        29 |         38 |
-| [`services`](#services)                                     | For everyone         |       8 |      15 |       9 |        64 |         94 |
+| [`services`](#services)                                     | For everyone         |       8 |      15 |       9 |        64 |         93 |
 | [`account`](#account)                                       | For everyone         |      10 |      24 |       9 |        65 |        115 |
 | [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        51 |         80 |
 | [`community`](#community)                                   | For everyone         |       3 |       8 |       3 |        20 |         36 |
 | [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      55 |        85 |         84 |
 | [`product`](#product)                                       | For everyone         |      25 |      31 |      89 |       150 |        261 |
-| [`content`](#content)                                       | Running the company  |      10 |      26 |       6 |        63 |        119 |
+| [`content`](#content)                                       | Running the company  |      10 |      26 |       6 |        65 |        121 |
 | [`marketing`](#marketing)                                   | Running the company  |       8 |      22 |       5 |        51 |         99 |
 | [`company-site`](#company-site)                             | For everyone         |       7 |      19 |      13 |        49 |         91 |
 | [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        48 |         84 |
 | [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        42 |         69 |
-| [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        48 |         90 |
+| [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        50 |         92 |
 | [`studio`](#studio)                                         | Running a market     |      21 |      52 |      19 |       142 |        265 |
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        52 |         40 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        79 |        124 |
@@ -71,19 +71,19 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                      |         |         |         |        93 |        279 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |        27 |            |
-| **Total**                                                   |                      | **410** | **471** | **414** | **2,385** |  **3,527** |
+| **Total**                                                   |                      | **410** | **471** | **414** | **2,389** |  **3,530** |
 
-These libraries import each other 30,050 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 30,325 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
 | `feature`     |       449 | A page opened by a route, or a few that always change together                   |
 | `widget`      |       414 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       310 | Presentational components                                                        |
+| `ui`          |       312 | Presentational components                                                        |
 | `data-access` |       323 | State and API calls                                                              |
 | `testing`     |       316 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
-| `util`        |       137 | Types and plain functions                                                        |
+| `util`        |       139 | Types and plain functions                                                        |
 | `server`      |       140 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        58 | What the app needs from a source, as an interface                                |
 

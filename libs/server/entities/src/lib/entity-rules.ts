@@ -117,8 +117,11 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: 'anyone',
     create: 'signed-in',
     staff: ['content.media.manage'],
+    look: ['content.media.view'],
     publicStatuses: ['ready'],
     people: ['ownerId'],
+    // Somebody may have covered something in it, such as a face.
+    privateFields: ['original'],
   },
   client: {
     plural: 'clients',

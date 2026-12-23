@@ -1,0 +1,97 @@
+<core-page-layout page="venues/events/event-page">
+  <ng-template coreSlot="main">
+    @if (event.hasValue()) {
+      @let one = event.value();
+      <core-page-heading [heading]="one.title" [intro]="one.subtitle ?? ''">
+        @if (canManage()) {
+          <button dsButton type="button" variant="secondary" (click)="edit()">
+            <ds-icon name="edit" />
+            {{ 'Change' | text }}
+          </button>
+          <a
+            dsButton
+            variant="ghost"
+            coreMarketLink="venues/events/plan-an-event"
+            [marketLinkParams]="{ like: one.id }"
+            >{{ 'Plan another evening' | text }}</a
+          >
+        }
+      </core-page-heading>
+      <p class="when">
+        <entity-venue-event-label [venueEvent]="one" />
+        <time [attr.datetime]="one.startsAt">{{
+          one.startsAt | time: 'with-day'
+        }}</time>
+        @if (one.doorsAt) {
+          <span>{{
+            'Doors open at {time}' | text: { time: (one.doorsAt | time) }
+          }}</span>
+        }
+        @if (hasHalls()) {
+          <a [coreMarketLink]="'venues/halls/hall/' + one.venueId">{{
+            one.venueName
+          }}</a>
+        } @else {
+          <span>{{ one.venueName }}</span>
+        }
+      </p>
+      @if (places().length) {
+        <nav [attr.aria-label]="'Work on this event' | text">
+          @for (place of places(); track place.module) {
+            <a
+              dsButton
+              variant="secondary"
+              [coreMarketLink]="place.module + '/' + place.page + '/' + one.id"
+              >{{ place.label | text }}</a
+            >
+          }
+        </nav>
+      }
+      <venues-event-sales
+        [event]="one"
+        [plan]="plan()"
+        [tickets]="tickets.hasValue() ? tickets.value().items : []"
+      />
+      @if (one.description) {
+        <p class="description">{{ one.description }}</p>
+      }
+      @defer (when isEditing()) {
+        <ds-dialog
+          [(open)]="isEditing"
+          [heading]="'About this event' | text"
+          [closeLabel]="'Close' | text"
+        >
+          @if (saving.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+          }
+          @if (isEditing() && halls.hasValue()) {
+            <venues-event-facts
+              [event]="one"
+              [halls]="halls.value().items"
+              [others]="others.hasValue() ? others.value().items : []"
+              [typed]="typed()"
+              [busy]="saving.isBusy()"
+              (values)="typed.set($event)"
+              (submitted)="save($event)"
+            />
+          }
+        </ds-dialog>
+      }
+    } @else if (event.error()) {
+      <core-load-failure [error]="event.error()" (retry)="event.reload()" />
+    } @else {
+      <ds-skeleton shape="block" height="2.5rem" width="50%" />
+      <ds-skeleton shape="block" height="40vh" />
+    }
+  </ng-template>
+  <ng-template coreSlot="side" use="default">
+    @if (event.hasValue()) {
+      <div class="side">
+        <venues-event-steps [event]="event.value()" [plan]="plan()" />
+        @if (canManage()) {
+          <venues-event-status [event]="event.value()" />
+        }
+      </div>
+    }
+  </ng-template>
+</core-page-layout>

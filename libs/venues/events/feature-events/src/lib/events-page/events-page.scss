@@ -1,0 +1,14 @@
+ds-segmented-control {
+  margin-block-end: calc(var(--space) * 4);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  container-type: inline-size;
+}
+
+li + li {
+  border-block-start: 1px solid var(--color-border);
+}

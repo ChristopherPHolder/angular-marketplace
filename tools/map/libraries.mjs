@@ -667,6 +667,10 @@ export function planLibraries() {
           ...(domain.arranged ? [arrangedPage, arrangedStart] : []),
           core('layout', 'data-access'),
           core('layout', 'util'),
+          // Asks before somebody leaves what they didn't save.
+          ...((domain.needs ?? []).includes('editor')
+            ? [core('editor', 'util')]
+            : []),
           ...(isAlwaysOn(area, domain) ? [] : [core('modules', 'data-access')]),
           ...(guarded
             ? [
@@ -822,6 +826,10 @@ export function planLibraries() {
                   core('tables', 'ui'),
                   core('tables', 'util'),
                 ]
+              : []),
+            // They take pictures in, if somebody may add some.
+            ...((domain.core ?? []).includes('media')
+              ? [core('media', 'data-access'), core('permissions', 'util')]
               : []),
             // What a seller said about a listing is in its attributes.
             ...(domain.entities.includes('listing')

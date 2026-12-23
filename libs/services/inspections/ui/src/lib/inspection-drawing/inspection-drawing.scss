@@ -1,0 +1,73 @@
+:host {
+  position: relative;
+  display: block;
+  /* The places of the findings are measured from the left of the drawing. */
+  direction: ltr;
+}
+
+svg {
+  display: block;
+  inline-size: 100%;
+}
+
+path,
+circle {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.shape {
+  fill: var(--color-surface-muted, var(--color-surface));
+  stroke: var(--color-text);
+  stroke-width: 1.5;
+}
+
+.ground {
+  stroke: var(--color-border);
+}
+
+button {
+  --tone: var(--color-text-muted);
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--color-surface);
+  font: 700 0.8125rem / 1 var(--font-body);
+  translate: -50% -50%;
+  cursor: pointer;
+  transition: scale 150ms;
+
+  &::after {
+    position: absolute;
+    inset: -0.5rem;
+    content: '';
+  }
+
+  &[aria-pressed='true'] {
+    z-index: 1;
+    outline: 2px solid var(--tone);
+    scale: 1.25;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-focus, var(--color-primary));
+    outline-offset: 2px;
+  }
+}
+
+.now {
+  --tone: var(--color-danger);
+}
+
+.soon {
+  --tone: var(--color-warning-strong, var(--color-warning));
+}

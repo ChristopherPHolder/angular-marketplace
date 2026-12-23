@@ -33,6 +33,8 @@ export function toMediaAsset(photoRow: PhotoRow): MediaAsset {
     kind: ourWord(KIND_WORDS, photoRow.FILE_TYPE, 'image'),
     picture:
       photoRow.PREVIEW === null ? undefined : fromAddress(photoRow.PREVIEW),
+    original:
+      photoRow.ORIGINAL === null ? undefined : fromAddress(photoRow.ORIGINAL),
     address: photoRow.URL,
     alt: photoRow.CAPTION ?? undefined,
     credit: photoRow.TAKEN_BY ?? undefined,
@@ -40,6 +42,12 @@ export function toMediaAsset(photoRow: PhotoRow): MediaAsset {
     tags: fromPiped(photoRow.TAGS),
     bytes: fromDigits(photoRow.FILE_SIZE),
     seconds: photoRow.LENGTH === null ? undefined : fromDigits(photoRow.LENGTH),
+    clipStart:
+      photoRow.CLIP_START === null
+        ? undefined
+        : fromDigits(photoRow.CLIP_START),
+    clipEnd:
+      photoRow.CLIP_END === null ? undefined : fromDigits(photoRow.CLIP_END),
     ownerId: photoRow.DEALER_CONTACT_NO,
     ownerName: photoRow.DEALER_CONTACT,
     uploadedAt: fromDotted(photoRow.TAKEN_ON),

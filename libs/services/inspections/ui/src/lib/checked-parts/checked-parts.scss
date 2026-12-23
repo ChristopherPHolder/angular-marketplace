@@ -1,0 +1,39 @@
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: calc(var(--space) * 5) calc(var(--space) * 8);
+  margin: 0;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  display: grid;
+  gap: calc(var(--space) * 1);
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.grade {
+  --tone: var(--color-success);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  margin-block-start: calc(var(--space) * 2);
+}
+
+.weak .grade {
+  --tone: var(--color-danger);
+}
+
+i {
+  block-size: 0.375rem;
+  border-radius: 1rem;
+  background: var(--color-border);
+}
+
+.filled {
+  background: var(--tone);
+}

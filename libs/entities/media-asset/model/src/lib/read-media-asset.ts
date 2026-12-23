@@ -29,9 +29,12 @@ const read = object<MediaAsset>(
   },
   {
     picture: picture,
+    original: picture,
     alt: text,
     credit: text,
     seconds: number,
+    clipStart: number,
+    clipEnd: number,
   },
 );
 

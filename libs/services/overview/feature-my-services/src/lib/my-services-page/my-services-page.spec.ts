@@ -64,6 +64,21 @@ describe(MyServicesPage, () => {
     expect(days.textContent).not.toContain('Old boat');
   });
 
+  it('leads to what was found, once somebody was there', async () => {
+    await openServices({
+      modules: ['services/inspections'],
+      appointments: [
+        appointment({ id: 'demo:5', endsAt: '2026-03-01T10:00:00Z' }),
+      ],
+    });
+
+    const reports = await screen.findByRole('region', { name: 'Reports' });
+
+    expect(within(reports).getByRole('link').getAttribute('href')).toBe(
+      '/wheels/services/inspections/inspection/demo:5',
+    );
+  });
+
   it('leads to what this market does, and nothing else', async () => {
     await openServices({ modules: ['services/transport'] });
 

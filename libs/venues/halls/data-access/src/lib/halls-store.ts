@@ -1,5 +1,10 @@
 import { ResourceRef, Service, inject, signal } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  ListRequest,
+  Page,
+  ShownOnes,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import {
   VenueEventLoader,
   VenueEventRepository,
@@ -20,18 +25,16 @@ export class HallsStore {
   private readonly eventLoader = inject(VenueEventLoader);
   private readonly events = inject(VenueEventRepository);
   private readonly version = signal(0);
+  private readonly shown = new ShownOnes<Venue>();
 
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Venue> | undefined> {
-    return this.loader.list(() => {
-      this.version();
-      return request();
-    });
+    return reloadOn(this.loader.list(request), this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Venue | undefined> {
-    return this.loader.one(id);
+    return this.shown.add(this.loader.one(id));
   }
 
   /** What is still to come in a hall, the next one first. */
@@ -70,8 +73,9 @@ export class HallsStore {
     return this.changed(this.repository.change(id, changes));
   }
 
-  private async changed<T>(work: Promise<T>): Promise<T> {
+  private async changed(work: Promise<Venue>): Promise<Venue> {
     const done = await work;
+    this.shown.replace(done);
     this.version.update((version) => version + 1);
     return done;
   }

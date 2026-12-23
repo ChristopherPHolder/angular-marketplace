@@ -34,14 +34,15 @@ export function createDemoAuthenticationSource(
         return other && buyer(other);
       },
       add: async ({ name, email }) =>
-        buyer(
-          await users.create({
+        buyer({
+          ...(await users.create({
             name,
             email,
             role: 'member',
             language: market.language,
-          }),
-        ),
+          })),
+          email,
+        }),
     },
     now,
   );

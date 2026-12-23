@@ -2,7 +2,7 @@
 events today | What happens today, hour by hour, and what still needs somebody.
 # venues/events | venue-event | | Events from the first idea to the last guest.
 events | Everything that is planned, on sale or over.
-event page | How it sells, who works, and what is still open.
+event page | How it sells, and what is still to do.
 plan an event | ask | Plan it | It is planned. Set the prices next. | What it is, where and when. Prices come afterwards.
 # venues/halls | venue | | Where people sit and stand.
 halls | Every hall, with its places and what is on there.

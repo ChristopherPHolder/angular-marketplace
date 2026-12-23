@@ -1,0 +1,79 @@
+<core-page-layout page="venues/events/events">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Events"
+      intro="Everything that is planned, on sale or over."
+    >
+      @if (canManage()) {
+        <a dsButton coreMarketLink="venues/events/plan-an-event">
+          <ds-icon name="plus" />
+          {{ 'Plan an event' | text }}
+        </a>
+      }
+    </core-page-heading>
+    <ds-segmented-control
+      [label]="'What to show' | text"
+      [value]="address.filters().view"
+      (valueChange)="address.show({ view: $event })"
+    >
+      @for (view of views; track view.value) {
+        <ds-segmented-option [value]="view.value">{{
+          view.label | text
+        }}</ds-segmented-option>
+      }
+    </ds-segmented-control>
+    @if (!isMonth()) {
+      <core-list-toolbar
+        searchLabel="Search by name or hall"
+        [orders]="orders"
+        [text]="address.text()"
+        [sort]="address.sort()"
+        [total]="list.hasValue() ? list.value().total : undefined"
+        (textChange)="address.show({ text: $event })"
+        (sortChange)="address.show({ sort: $event })"
+      />
+    }
+    @if (list.hasValue()) {
+      @if (isMonth()) {
+        <venues-events-month
+          [month]="month()"
+          [events]="events()"
+          [today]="today"
+          (monthChange)="address.show({ month: $event })"
+        />
+      } @else {
+        <ul>
+          @for (event of events(); track event.id) {
+            <li>
+              <venues-event-line
+                [event]="event"
+                [clash]="clashes().has(event.id)"
+              />
+            </li>
+          }
+        </ul>
+        @if (!events().length) {
+          <core-list-empty
+            icon="calendar"
+            heading="Nothing here"
+            hint="What you plan shows up here."
+            [isNarrowed]="address.text() !== ''"
+            (cleared)="address.clear()"
+          />
+        }
+        <core-list-pages
+          [count]="address.pageCount(list.value().total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the events"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <entity-venue-event-skeleton like="row" [count]="6" />
+    }
+  </ng-template>
+</core-page-layout>

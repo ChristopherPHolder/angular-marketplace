@@ -1,0 +1,44 @@
+.editor {
+  display: grid;
+  gap: calc(var(--space) * 5);
+}
+
+.picture {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 2);
+  min-inline-size: 0;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+
+  span {
+    margin-inline-start: auto;
+    overflow-wrap: anywhere;
+    color: var(--color-text-muted);
+  }
+}
+
+.mirrored {
+  transform: scaleX(-1);
+}
+
+ds-tabs {
+  min-inline-size: 0;
+}
+
+ds-alert {
+  display: block;
+  margin-block-start: calc(var(--space) * 4);
+}
+
+@media (width >= 64rem) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: start;
+  }
+}

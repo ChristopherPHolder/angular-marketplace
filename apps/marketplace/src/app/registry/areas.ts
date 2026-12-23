@@ -106,7 +106,7 @@ export const areas: readonly Area[] = [
   },
   {
     path: 'services',
-    domains: ['overview', 'finance', 'insurance'],
+    domains: ['overview', 'finance', 'insurance', 'inspections'],
     load: () => import('./areas/services').then((m) => m.domains),
   },
   {
@@ -120,13 +120,18 @@ export const areas: readonly Area[] = [
     load: () => import('./areas/product').then((m) => m.domains),
   },
   {
+    path: 'content',
+    domains: ['media'],
+    load: () => import('./areas/content').then((m) => m.domains),
+  },
+  {
     path: 'company-site',
     domains: ['home', 'about'],
     load: () => import('./areas/company-site').then((m) => m.domains),
   },
   {
     path: 'venues',
-    domains: ['halls'],
+    domains: ['events', 'halls'],
     load: () => import('./areas/venues').then((m) => m.domains),
   },
   {

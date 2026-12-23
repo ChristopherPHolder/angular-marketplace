@@ -74,7 +74,7 @@ const DESCRIPTIONS = {
       text('name', 'Name', {
         examples: ['Ada Field', 'Milo Brandt', 'Noor Vale'],
       }),
-      text('email', 'Email', { examples: MADE_UP_MAIL }),
+      text('email', 'Email', { ...optional, examples: MADE_UP_MAIL }),
       text('phone', 'Phone', {
         ...optional,
         examples: ['+00 555 0101', '+00 555 0144'],
@@ -96,7 +96,7 @@ const DESCRIPTIONS = {
         ],
       }),
       flag('verified', 'Identity checked', system),
-      number('purchases', 'Purchases', { ...system, range: [0, 40] }),
+      number('purchases', 'Purchases', { ...system, ...optional, range: [0, 40] }),
       date('joinedAt', 'Member since', { ...system, ...past(1500) }),
       date('lastSeenAt', 'Last seen', { ...system, ...optional, ...past(30) }),
     ],
@@ -274,6 +274,8 @@ const DESCRIPTIONS = {
         model: '3D model',
       }),
       picture('picture', 'Preview', optional),
+      // Kept when somebody edits a picture, so that nothing is lost.
+      picture('original', 'As it was before', optional),
       text('address', 'Address', { ...system, examples: ['/media/front.jpg'] }),
       text('alt', 'Description', {
         ...optional,
@@ -288,7 +290,6 @@ const DESCRIPTIONS = {
         examples: ['front', 'detail', 'outdoor', 'team'],
       }),
       number('bytes', 'Size', {
-        ...system,
         range: [20000, 6000000],
         unit: 'byte',
       }),
@@ -298,6 +299,9 @@ const DESCRIPTIONS = {
         range: [5, 300],
         unit: 'second',
       }),
+      // A video keeps all of its film. Players start and stop here.
+      number('clipStart', 'Starts at', { ...optional, unit: 'second' }),
+      number('clipEnd', 'Stops at', { ...optional, unit: 'second' }),
       reference('ownerId', 'Uploaded by', 'user'),
       date('uploadedAt', 'Uploaded', { ...system, ...past(400) }),
     ],
@@ -1316,11 +1320,11 @@ const DESCRIPTIONS = {
           'New members',
         ],
       }),
-      money('budget', 'Budget', { range: [50, 3000] }),
-      money('spent', 'Spent', { ...system, range: [0, 50] }),
-      number('impressions', 'Shown', { ...system, range: [100, 90000] }),
-      number('clicks', 'Clicks', { ...system, range: [2, 2500] }),
-      number('sales', 'Sales', { ...system, range: [0, 80] }),
+      money('budget', 'Budget', { ...optional, range: [50, 3000] }),
+      money('spent', 'Spent', { ...system, ...optional, range: [0, 50] }),
+      number('impressions', 'Shown', { ...system, ...optional, range: [100, 90000] }),
+      number('clicks', 'Clicks', { ...system, ...optional, range: [2, 2500] }),
+      number('sales', 'Sales', { ...system, ...optional, range: [0, 80] }),
       date('startsAt', 'Starts', { days: [-60, 10] }),
       date('endsAt', 'Ends', { ...optional, days: [11, 60] }),
     ],

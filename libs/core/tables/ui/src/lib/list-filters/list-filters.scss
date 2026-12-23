@@ -6,13 +6,6 @@ form {
   margin-block-end: calc(var(--space) * 5);
 }
 
-// Many options scroll sideways on a phone instead of making the page wider.
-ds-segmented-control {
-  max-inline-size: 100%;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
 select {
   flex: 0 1 12rem;
 }

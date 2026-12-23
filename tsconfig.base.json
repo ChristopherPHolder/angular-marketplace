@@ -344,6 +344,37 @@
       "@marketplace/company-site/parts/util": [
         "./libs/company-site/parts/util/src/index.ts"
       ],
+      "@marketplace/content/articles/util": [
+        "./libs/content/articles/util/src/index.ts"
+      ],
+      "@marketplace/content/media/data-access": [
+        "./libs/content/media/data-access/src/index.ts"
+      ],
+      "@marketplace/content/media/feature-media-details": [
+        "./libs/content/media/feature-media-details/src/index.ts"
+      ],
+      "@marketplace/content/media/feature-media": [
+        "./libs/content/media/feature-media/src/index.ts"
+      ],
+      "@marketplace/content/media/feature-picture-editor": [
+        "./libs/content/media/feature-picture-editor/src/index.ts"
+      ],
+      "@marketplace/content/media/feature-shell": [
+        "./libs/content/media/feature-shell/src/index.ts"
+      ],
+      "@marketplace/content/media/feature-video-trimmer": [
+        "./libs/content/media/feature-video-trimmer/src/index.ts"
+      ],
+      "@marketplace/content/media/testing": [
+        "./libs/content/media/testing/src/index.ts"
+      ],
+      "@marketplace/content/media/ui": ["./libs/content/media/ui/src/index.ts"],
+      "@marketplace/content/media/util": [
+        "./libs/content/media/util/src/index.ts"
+      ],
+      "@marketplace/content/media/widget-media-picker": [
+        "./libs/content/media/widget-media-picker/src/index.ts"
+      ],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"
       ],
@@ -3403,8 +3434,29 @@
       "@marketplace/services/finance/widget-monthly-cost": [
         "./libs/services/finance/widget-monthly-cost/src/index.ts"
       ],
+      "@marketplace/services/inspections/data-access": [
+        "./libs/services/inspections/data-access/src/index.ts"
+      ],
+      "@marketplace/services/inspections/feature-book-an-inspection": [
+        "./libs/services/inspections/feature-book-an-inspection/src/index.ts"
+      ],
+      "@marketplace/services/inspections/feature-inspection": [
+        "./libs/services/inspections/feature-inspection/src/index.ts"
+      ],
+      "@marketplace/services/inspections/feature-shell": [
+        "./libs/services/inspections/feature-shell/src/index.ts"
+      ],
+      "@marketplace/services/inspections/testing": [
+        "./libs/services/inspections/testing/src/index.ts"
+      ],
+      "@marketplace/services/inspections/ui": [
+        "./libs/services/inspections/ui/src/index.ts"
+      ],
       "@marketplace/services/inspections/util": [
         "./libs/services/inspections/util/src/index.ts"
+      ],
+      "@marketplace/services/inspections/widget-inspection-offer": [
+        "./libs/services/inspections/widget-inspection-offer/src/index.ts"
       ],
       "@marketplace/services/insurance/data-access": [
         "./libs/services/insurance/data-access/src/index.ts"
@@ -4050,6 +4102,28 @@
       "@marketplace/toolkit/urls": ["./libs/toolkit/urls/src/index.ts"],
       "@marketplace/toolkit/validation": [
         "./libs/toolkit/validation/src/index.ts"
+      ],
+      "@marketplace/venues/events/data-access": [
+        "./libs/venues/events/data-access/src/index.ts"
+      ],
+      "@marketplace/venues/events/feature-event-page": [
+        "./libs/venues/events/feature-event-page/src/index.ts"
+      ],
+      "@marketplace/venues/events/feature-events": [
+        "./libs/venues/events/feature-events/src/index.ts"
+      ],
+      "@marketplace/venues/events/feature-plan-an-event": [
+        "./libs/venues/events/feature-plan-an-event/src/index.ts"
+      ],
+      "@marketplace/venues/events/feature-shell": [
+        "./libs/venues/events/feature-shell/src/index.ts"
+      ],
+      "@marketplace/venues/events/testing": [
+        "./libs/venues/events/testing/src/index.ts"
+      ],
+      "@marketplace/venues/events/ui": ["./libs/venues/events/ui/src/index.ts"],
+      "@marketplace/venues/events/util": [
+        "./libs/venues/events/util/src/index.ts"
       ],
       "@marketplace/venues/halls/data-access": [
         "./libs/venues/halls/data-access/src/index.ts"

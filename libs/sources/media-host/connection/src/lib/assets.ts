@@ -10,6 +10,7 @@ export interface Asset {
   readonly filename: string;
   readonly resource_type: string;
   readonly preview: Image | null;
+  readonly original: Image | null;
   readonly secure_url: string;
   readonly alt_text: string | null;
   readonly credit_line: string | null;
@@ -17,6 +18,8 @@ export interface Asset {
   readonly tags: readonly string[];
   readonly bytes: number;
   readonly duration: number | null;
+  readonly clip_start: number | null;
+  readonly clip_end: number | null;
   readonly uploader_ref: string;
   readonly uploader_name: string;
   readonly created_ms: number;
@@ -25,7 +28,7 @@ export interface Asset {
 /** What can be said about one. The rest is up to them. */
 export type AssetInput = Omit<
   Asset,
-  'id' | 'secure_url' | 'bytes' | 'duration' | 'uploader_name' | 'created_ms'
+  'id' | 'secure_url' | 'duration' | 'uploader_name' | 'created_ms'
 >;
 
 /** What is there on the first day. */
@@ -40,6 +43,7 @@ export function firstAssets({ world, chance, at }: Book): readonly Asset[] {
       filename: `${listing.type}-${ownNumber(listing.id)}.svg`,
       resource_type: chance.weighted({ image: 1 }),
       preview: toImage(listing.pictures[0]),
+      original: null,
       secure_url: listing.pictures[0].src,
       alt_text: listing.title,
       credit_line: chance.happens(0.6)
@@ -49,6 +53,8 @@ export function firstAssets({ world, chance, at }: Book): readonly Asset[] {
       tags: chance.some(['front', 'detail', 'outdoor', 'team'], 2),
       bytes: listing.pictures[0].src.length,
       duration: null,
+      clip_start: chance.happens(0.6) ? chance.between(1, 9) : null,
+      clip_end: chance.happens(0.6) ? chance.between(1, 9) : null,
       uploader_ref: ownerId,
       uploader_name: world.nameOf('user', ownerId) ?? '',
       created_ms: toMillis(at(-chance.mostlyLow(0, 400))),
@@ -64,7 +70,6 @@ export function newAsset(
 ): Asset {
   return {
     secure_url: input.preview?.url ?? '',
-    bytes: 0,
     duration: null,
     uploader_name:
       world.nameOf('user', input.uploader_ref) ?? input.uploader_ref,

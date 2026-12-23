@@ -1,0 +1,109 @@
+<core-page-layout page="services/inspections/book-an-inspection">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Have it looked at"
+      intro="Somebody who knows what to look at goes there, before you pay."
+    />
+    @if (item(); as item) {
+      <core-with-summary>
+        <div class="steps">
+          <entity-listing-row
+            [listing]="item"
+            [link]="'listing/details/listing-details/' + item.id"
+          />
+          <services-priced-choice
+            label="How thoroughly?"
+            [options]="plans"
+            [value]="plan().id"
+            (valueChange)="change({ plan: $event })"
+          />
+          <section>
+            <h2>{{ 'When?' | text }}</h2>
+            <ds-form-field [label]="'Day' | text">
+              <input
+                dsInput
+                type="date"
+                [min]="days.from"
+                [max]="days.to"
+                [value]="wish().day"
+                (valueChange)="change({ day: $event })"
+              />
+            </ds-form-field>
+            @if (!times().from) {
+              <p>
+                {{ 'Nobody works on this day. Choose another one.' | text }}
+              </p>
+            } @else if (times().areKnown && !times().free.length) {
+              <p>{{ 'This day is full. Choose another one.' | text }}</p>
+            } @else {
+              <ds-time-picker
+                look="slots"
+                [label]="'Time' | text"
+                [locale]="language()"
+                [min]="times().from"
+                [max]="times().to"
+                [unavailable]="times().taken"
+                [value]="time()"
+                (valueChange)="change({ time: $event })"
+              />
+            }
+          </section>
+        </div>
+        <div slot="summary" class="summary">
+          <h2>{{ plan().name | text }}</h2>
+          <ul>
+            @for (part of plan().includes; track part) {
+              <li>{{ part | text }}</li>
+            }
+          </ul>
+          <dl>
+            <div>
+              <dt>{{ 'Where' | text }}</dt>
+              <dd>{{ item.location.city }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'When' | text }}</dt>
+              <dd aria-live="polite">
+                @if (time(); as time) {
+                  {{ wish().day | date }}, {{ time }}
+                } @else {
+                  {{ 'Choose a time' | text }}
+                }
+              </dd>
+            </div>
+            <div class="total">
+              <dt>{{ 'You pay' | text }}</dt>
+              <dd>{{ plan().price | amount: 'money' }}</dd>
+            </div>
+          </dl>
+          @if (booking.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+          }
+          <button
+            type="button"
+            dsButton
+            [disabled]="!time()"
+            [loading]="booking.isBusy()"
+            (click)="book(item.id)"
+          >
+            {{ 'Book this visit' | text }}
+          </button>
+          <small>{{
+            'You can cancel until the day before. This is a demo: nobody really comes.'
+              | text
+          }}</small>
+        </div>
+      </core-with-summary>
+    } @else if (listing.isLoading()) {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    } @else {
+      <ds-empty-state
+        icon="search"
+        [level]="2"
+        [heading]="'What should we look at?' | text"
+      >
+        {{ 'Open something you like, and book the visit from there.' | text }}
+      </ds-empty-state>
+    }
+  </ng-template>
+</core-page-layout>

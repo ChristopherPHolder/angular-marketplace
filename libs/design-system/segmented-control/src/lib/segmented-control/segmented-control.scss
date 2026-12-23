@@ -1,20 +1,35 @@
+// Options that don't fit are swiped to, or chosen one after the other.
 :host {
   --segment-height: calc(var(--space) * 8);
 
   display: inline-grid;
-  grid-auto-columns: minmax(0, auto);
+  max-inline-size: 100%;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  border-radius: calc(var(--radius) + 3px);
+  color: var(--color-text);
+  scrollbar-width: none;
+}
+
+.options {
+  display: grid;
+  // As wide as its words, which are never cut off.
+  grid-auto-columns: max-content;
   grid-auto-flow: column;
   box-sizing: border-box;
-  max-inline-size: 100%;
+  inline-size: max-content;
+  min-inline-size: 100%;
   padding: 3px;
-  border-radius: calc(var(--radius) + 3px);
+  border-radius: inherit;
   background: color-mix(in srgb, var(--color-text) 8%, transparent);
-  color: var(--color-text);
 }
 
 :host(.stretched) {
   display: grid;
-  grid-auto-columns: minmax(0, 1fr);
+
+  .options {
+    grid-auto-columns: minmax(max-content, 1fr);
+  }
 }
 
 :host(.small) {

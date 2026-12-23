@@ -1,0 +1,127 @@
+<core-page-layout page="content/media/media">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Files"
+      intro="Every picture and film, in folders."
+    >
+      @if (canManage()) {
+        <button type="button" dsButton (click)="isAdding.set(true)">
+          <ds-icon name="upload" /> {{ 'Add pictures' | text }}
+        </button>
+      }
+    </core-page-heading>
+    <div class="library">
+      <content-folder-list
+        [folders]="folderList()"
+        [current]="address.filters().folder"
+        (opened)="address.show({ folder: $event })"
+      />
+      <div class="files">
+        <core-list-toolbar
+          searchLabel="Search in files"
+          [orders]="orders"
+          [text]="address.text()"
+          [sort]="address.sort()"
+          [total]="total()"
+          (textChange)="address.show({ text: $event })"
+          (sortChange)="address.show({ sort: $event })"
+        />
+        <div class="filters">
+          <select
+            dsSelect
+            [attr.aria-label]="'Kind' | text"
+            [value]="address.filters().kind"
+            (valueChange)="address.show({ kind: $event })"
+          >
+            <option value="">{{ 'All kinds' | text }}</option>
+            @for (kind of kinds; track kind.value) {
+              <option [value]="kind.value">{{ kind.label | text }}</option>
+            }
+          </select>
+          <select
+            dsSelect
+            [attr.aria-label]="'Where it stands' | text"
+            [value]="address.filters().status"
+            (valueChange)="address.show({ status: $event })"
+          >
+            <option value="">{{ 'In use' | text }}</option>
+            @for (status of statuses; track status.value) {
+              <option [value]="status.value">{{ status.label | text }}</option>
+            }
+          </select>
+          <button
+            type="button"
+            dsButton
+            [variant]="address.filters().alt ? 'primary' : 'secondary'"
+            [attr.aria-pressed]="!!address.filters().alt"
+            (click)="address.show({ alt: address.filters().alt ? '' : '-' })"
+          >
+            {{ 'Without a description' | text }}
+          </button>
+        </div>
+        @if (chosen().length) {
+          <content-move-files
+            [files]="chosen()"
+            [folders]="folderNames()"
+            [busy]="work.isBusy()"
+            (changed)="change(chosen(), $event)"
+            (archived)="change($event, { status: 'archived' })"
+            (cleared)="chosen.set([])"
+          />
+        }
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        @if (files.hasValue()) {
+          @let found = files.value();
+          @if (found.items.length) {
+            <ul>
+              @for (file of found.items; track file.id) {
+                <li>
+                  <content-media-tile
+                    [file]="file"
+                    [link]="'content/media/media-details/' + file.id"
+                    [chosen]="chosenIds().has(file.id)"
+                    (toggled)="toggle(file)"
+                  />
+                </li>
+              }
+            </ul>
+            <core-list-pages
+              [count]="address.pageCount(found.total)"
+              [page]="address.page()"
+              (pageChange)="address.show({ page: $event })"
+            />
+          } @else {
+            <core-list-empty
+              icon="image"
+              heading="No files here"
+              hint="Add pictures, and use them in everything you write."
+              [isNarrowed]="address.isNarrowed()"
+              (cleared)="address.clear()"
+            />
+          }
+        } @else if (files.error()) {
+          <core-error-message
+            message="We couldn’t load the files"
+            (retry)="files.reload()"
+          />
+        } @else {
+          <entity-media-asset-skeleton like="card" [count]="6" />
+        }
+      </div>
+    </div>
+    <ds-drawer
+      [(open)]="isAdding"
+      [heading]="'Add pictures' | text"
+      [closeLabel]="'Close' | text"
+    >
+      @if (isAdding()) {
+        <content-add-files
+          [folders]="folderNames()"
+          [into]="address.filters().folder"
+        />
+      }
+    </ds-drawer>
+  </ng-template>
+</core-page-layout>

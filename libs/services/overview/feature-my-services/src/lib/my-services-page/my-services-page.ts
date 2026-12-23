@@ -6,7 +6,7 @@ import {
   PageSection,
   Slot,
 } from '@marketplace/core/layout/ui';
-import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { Modules } from '@marketplace/core/modules/util';
 import { injectAddressValues } from '@marketplace/core/navigation/data-access';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -26,6 +26,7 @@ import {
   sortOffers,
 } from '@marketplace/services/overview/data-access';
 import { OfferLine } from '@marketplace/services/overview/ui';
+import { VisitLine } from '../visit-line/visit-line';
 import { SERVICE_STARTS } from '../service-starts';
 
 /** Everything somebody asked for around what they buy, by what it needs from them. */
@@ -38,7 +39,6 @@ import { SERVICE_STARTS } from '../service-starts';
     CardLink,
     Chip,
     ChipGroup,
-    DatePipe,
     EmptyState,
     Icon,
     List,
@@ -52,6 +52,7 @@ import { SERVICE_STARTS } from '../service-starts';
     PageSection,
     Slot,
     TextPipe,
+    VisitLine,
   ],
   templateUrl: './my-services-page.html',
   styleUrl: './my-services-page.scss',
@@ -60,6 +61,7 @@ export class MyServicesPage {
   private readonly store = inject(OverviewStore);
   private readonly modules = inject(Modules);
   private readonly now = new Date();
+  protected readonly hasInspections = this.modules.isOn('services/inspections');
 
   protected readonly offers = this.store.offers();
   private readonly appointments = this.store.appointments();
@@ -82,15 +84,28 @@ export class MyServicesPage {
     const offers = this.all().filter((offer) => !kind || offer.kind === kind);
     return offers.length ? sortOffers(offers, this.now) : undefined;
   });
-  protected readonly planned = computed(() => {
-    const page = this.appointments.hasValue()
-      ? this.appointments.value()
-      : undefined;
-    const now = this.now.toISOString();
-    return (page?.items ?? []).filter(
-      (one) => isBookingOpen(one) && one.endsAt > now,
-    );
-  });
+  private readonly visits = computed(() =>
+    this.appointments.hasValue()
+      ? (this.appointments.value()?.items ?? [])
+      : [],
+  );
+  protected readonly planned = computed(() =>
+    this.visits().filter(
+      (one) => isBookingOpen(one) && one.endsAt > this.now.toISOString(),
+    ),
+  );
+  /** Visits that took place have a report. The last one comes first. */
+  protected readonly reports = computed(() =>
+    this.hasInspections
+      ? this.visits()
+          .filter(
+            ({ status, endsAt }) =>
+              ['confirmed', 'completed'].includes(status) &&
+              endsAt <= this.now.toISOString(),
+          )
+          .toReversed()
+      : [],
+  );
   protected readonly starts = computed(() =>
     SERVICE_STARTS.filter(({ module }) => this.modules.isOn(module)),
   );

@@ -1,0 +1,55 @@
+<svg viewBox="0 0 200 110" aria-hidden="true">
+  @switch (outline()) {
+    @case ('vehicle') {
+      <path class="ground" d="M6 98h188" />
+      <path
+        class="shape"
+        d="M12 78V60c0-6 4-10 10-11l26-5 20-20c3-3 6-4 10-4h40c5 0 9 2 12 6l16 19 32 6c7 1 11 5 11 12v15c0 3-2 5-5 5h-14a18 18 0 0 0-36 0H66a18 18 0 0 0-36 0H17c-3 0-5-2-5-5z"
+      />
+      <path
+        d="M56 45l17-16c2-2 4-3 7-3h16v19zM103 26h14c3 0 6 1 8 4l12 15h-34z"
+      />
+      <path d="M100 50v33M107 54h9M184 56l-8-1M12 60h7" />
+      <circle class="shape" cx="48" cy="84" r="13" />
+      <circle cx="48" cy="84" r="5" />
+      <circle class="shape" cx="152" cy="84" r="13" />
+      <circle cx="152" cy="84" r="5" />
+    }
+    @case ('home') {
+      <path class="ground" d="M6 82h188" />
+      <path class="shape" d="M34 82V42L100 10l66 32v40z" />
+      <path d="M24 47L100 10l76 37M132 25V12h12v19" />
+      <path
+        d="M44 52h20v18H44zM54 52v18M44 61h20M136 52h20v18h-20zM146 52v18M136 61h20"
+      />
+      <path d="M90 82V54h20v28M106 69h0" />
+      <path class="shape" d="M34 82h132v22H34z" />
+      <path d="M136 87h14v14h-14zM150 91h10v-9M40 98h20M40 92h20" />
+    }
+    @case ('item') {
+      <path class="ground" d="M14 100h172" />
+      <path class="shape" d="M52 26l84-10 26 14-84 11z" />
+      <path class="shape" d="M52 26v58l26 12V41z" />
+      <path class="shape" d="M78 41v55l84-12V30z" />
+      <path
+        d="M86 47l68-9v17l-68 10zM86 70l68-10v18l-68 10zM116 53l8-1M116 76l8-1"
+      />
+      <path d="M57 87v8M78 96v6M160 85v8" />
+    }
+  }
+</svg>
+<div role="group" [attr.aria-label]="'Where it is' | text">
+  @for (pin of pins(); track pin.id) {
+    <button
+      type="button"
+      [class]="pin.urgency"
+      [style.inset-inline-start.%]="pin.at.x"
+      [style.inset-block-start.%]="pin.at.y"
+      [attr.aria-pressed]="pin.id === selected()"
+      [attr.aria-label]="pin.number + ' ' + (pin.title | text)"
+      (click)="select(pin.id)"
+    >
+      {{ pin.number }}
+    </button>
+  }
+</div>

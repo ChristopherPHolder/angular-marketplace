@@ -1,0 +1,30 @@
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  align-items: end;
+  gap: calc(var(--space) * 3);
+}
+
+figure {
+  display: grid;
+  justify-items: center;
+  gap: var(--space);
+  margin: 0;
+}
+
+svg {
+  max-inline-size: 100%;
+  inline-size: 9rem;
+  max-block-size: 9rem;
+  border-radius: var(--radius);
+}
+
+.round {
+  inline-size: 6rem;
+  border-radius: 50%;
+}
+
+figcaption {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}

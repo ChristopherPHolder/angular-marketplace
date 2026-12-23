@@ -145,19 +145,21 @@ export const layoutOptions: Readonly<
   const handled = new Map(
     map.links
       .filter(({ via }) => via === 'action')
-      .map(({ name, to }) => [name, to]),
+      .map((link) => [link.name, link]),
   );
-  const actions = [...handled].flatMap(([action, to]) => {
+  const actions = [...handled].flatMap(([action, link]) => {
+    // Something that shows a part of a page, such as a dialog, is in a widget.
+    const { to, in: library = 'data-access', permission = 'manage' } = link;
     const { area, domain } = domains.find(({ path }) => path === to);
-    if (!has(`${to}/data-access`, camel(action))) return [];
+    if (!has(`${to}/${library}`, camel(action))) return [];
     const access = accessTo(area, domain);
     const needs = {
       anyone: '',
       'signed-in': 'signedIn: true,',
-      permission: `permission: '${permissionFor(area.name, domain.name, 'manage')}',`,
+      permission: `permission: '${permissionFor(area.name, domain.name, permission)}',`,
     }[access];
     return [
-      `{ name: '${action}', module: '${to}', ${needs} load: ${load(`${to}/data-access`, camel(action))} }`,
+      `{ name: '${action}', module: '${to}', ${needs} load: ${load(`${to}/${library}`, camel(action))} }`,
     ];
   });
   files[`${APP}/actions.ts`] = list(

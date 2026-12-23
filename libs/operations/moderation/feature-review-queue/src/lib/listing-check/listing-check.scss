@@ -1,0 +1,75 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 5);
+  padding: calc(var(--space) * 5);
+  container-type: inline-size;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 6);
+}
+
+@container (width >= 56rem) {
+  .columns {
+    grid-template: auto 1fr / minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: calc(var(--space) * 8);
+  }
+
+  operations-checked-listing {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    align-content: start;
+  }
+
+  .hints,
+  .rest {
+    grid-column: 2;
+  }
+}
+
+.rest {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 7);
+}
+
+h3 {
+  margin: 0 0 calc(var(--space) * 3);
+  font: 600 1.125rem / 1.3 var(--font-heading);
+}
+
+ul {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The decision stays in reach, however long the listing is. */
+footer {
+  position: sticky;
+  inset-block-end: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: calc(var(--space) * 3);
+  margin: 0 calc(var(--space) * -5) calc(var(--space) * -5);
+  padding: calc(var(--space) * 3) calc(var(--space) * 5);
+  border-block-start: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+core-decision-form {
+  flex: 1 1 18rem;
+  max-block-size: 60dvh;
+  overflow: auto;
+}

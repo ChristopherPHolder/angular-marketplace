@@ -1,0 +1,49 @@
+:host {
+  display: block;
+}
+
+ds-canvas {
+  block-size: clamp(16rem, min(62dvh, 100vi), 44rem);
+}
+
+svg {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+}
+
+.outside {
+  pointer-events: none;
+
+  path {
+    fill: rgb(0 0 0 / 55%);
+  }
+}
+
+/* Thirds: where people look first. */
+.crop {
+  --line: rgb(255 255 255 / 55%);
+  --thin: calc(1px / var(--canvas-zoom, 1));
+
+  background:
+    linear-gradient(var(--line) 0 0) 33.33% 0 / var(--thin) 100% no-repeat,
+    linear-gradient(var(--line) 0 0) 66.66% 0 / var(--thin) 100% no-repeat,
+    linear-gradient(var(--line) 0 0) 0 33.33% / 100% var(--thin) no-repeat,
+    linear-gradient(var(--line) 0 0) 0 66.66% / 100% var(--thin) no-repeat;
+}
+
+/* As large on the screen however close somebody looks. */
+.focus span {
+  position: absolute;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: radial-gradient(#ffffff 0 5px, rgb(0 0 0 / 25%) 6px);
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 60%);
+  transform: translate(-50%, -50%) scale(calc(1 / var(--canvas-zoom, 1)));
+}
+
+.focus:focus-visible span {
+  box-shadow: 0 0 0 4px var(--color-focus);
+}

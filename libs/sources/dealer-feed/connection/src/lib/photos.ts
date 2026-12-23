@@ -10,6 +10,7 @@ export interface PhotoRow {
   readonly NAME: string;
   readonly FILE_TYPE: string;
   readonly PREVIEW: string | null;
+  readonly ORIGINAL: string | null;
   readonly URL: string;
   readonly CAPTION: string | null;
   readonly TAKEN_BY: string | null;
@@ -17,6 +18,8 @@ export interface PhotoRow {
   readonly TAGS: string;
   readonly FILE_SIZE: string;
   readonly LENGTH: string | null;
+  readonly CLIP_START: string | null;
+  readonly CLIP_END: string | null;
   readonly DEALER_CONTACT_NO: string;
   readonly DEALER_CONTACT: string;
   readonly TAKEN_ON: string;
@@ -34,6 +37,7 @@ export function firstPhotos({ world, chance, at }: Book): readonly PhotoRow[] {
       NAME: `stock-${ownNumber(listing.id)}.svg`,
       FILE_TYPE: chance.weighted({ IMAGE: 1 }),
       PREVIEW: toAddress(listing.pictures[0]),
+      ORIGINAL: null,
       URL: listing.pictures[0].src,
       CAPTION: listing.title,
       TAKEN_BY: chance.happens(0.6)
@@ -43,6 +47,8 @@ export function firstPhotos({ world, chance, at }: Book): readonly PhotoRow[] {
       TAGS: toPiped(chance.some(['front', 'detail', 'outdoor', 'team'], 2)),
       FILE_SIZE: toDigits(listing.pictures[0].src.length),
       LENGTH: null,
+      CLIP_START: chance.happens(0.6) ? toDigits(chance.between(1, 9)) : null,
+      CLIP_END: chance.happens(0.6) ? toDigits(chance.between(1, 9)) : null,
       DEALER_CONTACT_NO: ownerId,
       DEALER_CONTACT: world.nameOf('user', ownerId) ?? '',
       TAKEN_ON: toDotted(at(-chance.mostlyLow(0, 400))),

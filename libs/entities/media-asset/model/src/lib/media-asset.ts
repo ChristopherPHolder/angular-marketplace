@@ -9,6 +9,7 @@ export interface MediaAsset {
   readonly name: string;
   readonly kind: MediaAssetKind;
   readonly picture?: Picture;
+  readonly original?: Picture;
   readonly address: string;
   readonly alt?: string;
   readonly credit?: string;
@@ -18,6 +19,10 @@ export interface MediaAsset {
   readonly bytes: number;
   /** In seconds. */
   readonly seconds?: number;
+  /** In seconds. */
+  readonly clipStart?: number;
+  /** In seconds. */
+  readonly clipEnd?: number;
   readonly ownerId: string;
   readonly ownerName: string;
   readonly uploadedAt: string;
@@ -26,7 +31,7 @@ export interface MediaAsset {
 /** What somebody fills in. Everything else is up to whoever keeps it. */
 export type MediaAssetDraft = Omit<
   MediaAsset,
-  'id' | 'address' | 'bytes' | 'seconds' | 'ownerName' | 'uploadedAt' | 'status'
+  'id' | 'address' | 'seconds' | 'ownerName' | 'uploadedAt' | 'status'
 > & {
   /** Without it, a new one starts as `processing`. */
   readonly status?: MediaAssetStatus;

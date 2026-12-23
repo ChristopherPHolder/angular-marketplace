@@ -65,6 +65,10 @@ export const widgetSettings: Readonly<
     import('@marketplace/services/insurance/widget-insurance-offer').then(
       (m) => m.insuranceOfferSettings,
     ),
+  'services/inspections/inspection-offer': () =>
+    import('@marketplace/services/inspections/widget-inspection-offer').then(
+      (m) => m.inspectionOfferSettings,
+    ),
   'account/profile/profile-completeness': () =>
     import('@marketplace/account/profile/widget-profile-completeness').then(
       (m) => m.profileCompletenessSettings,
@@ -184,6 +188,10 @@ export const widgetSettings: Readonly<
   'product/compatibility/code-lookup': () =>
     import('@marketplace/product/compatibility/widget-code-lookup').then(
       (m) => m.codeLookupSettings,
+    ),
+  'content/media/media-picker': () =>
+    import('@marketplace/content/media/widget-media-picker').then(
+      (m) => m.mediaPickerSettings,
     ),
   'company-site/home/opening': () =>
     import('@marketplace/company-site/home/widget-opening').then(

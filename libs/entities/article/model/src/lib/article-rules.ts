@@ -124,7 +124,7 @@ export function articleProblem(after: Article): string | undefined {
     return 'The address can only have small letters, numbers and dashes';
   if (status === 'scheduled' && !publishAt) return 'Say when it goes online';
   if (status !== 'published' && status !== 'scheduled') return undefined;
-  if (kind === 'social' ? !posts.length : !body.length)
+  if (kind === 'social' ? !posts?.length : !body.length)
     return 'There is nothing in it yet';
   return undefined;
 }

@@ -1,0 +1,44 @@
+<core-page-layout page="content/media/media-details">
+  <ng-template coreSlot="main">
+    @if (file.hasValue()) {
+      @let one = file.value();
+      <p class="back">
+        <a coreMarketLink="content/media">{{ 'All files' | text }}</a>
+        / {{ one.folder }}
+      </p>
+      <core-page-heading [heading]="one.name">
+        <entity-media-asset-label [mediaAsset]="one" />
+      </core-page-heading>
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <div class="details">
+        <div class="shown">
+          <content-media-player [file]="one" />
+          <content-file-steps
+            [file]="one"
+            [canManage]="canManage()"
+            [busy]="work.isBusy()"
+            [inUse]="!!articles()?.length"
+            (restored)="restore(one)"
+            (moved)="change({ status: $event })"
+            (removed)="remove()"
+          />
+          <content-file-use [file]="one" [articles]="articles()" />
+        </div>
+        <content-file-form
+          [file]="one"
+          [folders]="folderNames()"
+          [readonly]="!canManage()"
+          [busy]="work.isBusy()"
+          (saved)="change($event)"
+        />
+      </div>
+    } @else if (file.error()) {
+      <core-load-failure [error]="file.error()" (retry)="file.reload()" />
+    } @else {
+      <entity-media-asset-skeleton like="card" />
+    }
+    <core-leave-question />
+  </ng-template>
+</core-page-layout>
