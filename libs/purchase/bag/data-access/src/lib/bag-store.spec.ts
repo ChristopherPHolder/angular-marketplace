@@ -73,6 +73,22 @@ describe(BagStore, () => {
     expect(store.lines().map(lineId)).toEqual(['demo:1#l', 'demo:1#gone']);
   });
 
+  it('asks less for each where somebody takes many', () => {
+    const store = createStore();
+    const nails = listingMother.build({
+      id: 'demo:1',
+      price: { amount: 5, currency: 'EUR' },
+      attributes: { 'price-steps': ['10 | 4'] },
+    });
+    store.add('demo:1', 9);
+    const total = () => bagTotal(bagItems(store.lines(), [nails]))?.amount;
+    expect(total()).toBe(45);
+
+    store.add('demo:1');
+
+    expect(total()).toBe(40);
+  });
+
   it('takes something out at zero, and puts something aside', () => {
     const store = createStore();
     store.add('demo:1');

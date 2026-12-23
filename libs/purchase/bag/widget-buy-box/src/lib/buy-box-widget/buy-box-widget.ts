@@ -11,6 +11,7 @@ import {
   CHOSEN_VARIANT,
   ListingSaleMode,
   asVariant,
+  atQuantity,
   chosenVariant,
   isListingAvailable,
 } from '@marketplace/entities/listing/model';
@@ -80,6 +81,13 @@ export class BuyBoxWidget {
   protected readonly quantity = computed(() =>
     Math.max(1, Math.min(this.howMany() ?? 1, this.version()?.quantity ?? 1)),
   );
+  /** With what each one costs for whoever takes that many. */
+  protected readonly priced = computed(() => {
+    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    return (
+      listing && asVariant(atQuantity(listing, this.quantity()), this.variant())
+    );
+  });
   protected readonly isAvailable = computed(() => {
     const listing = this.version();
     return (

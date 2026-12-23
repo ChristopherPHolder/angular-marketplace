@@ -42,6 +42,19 @@ describe(BuyBoxWidget, () => {
     ]);
   });
 
+  it('asks less for each where somebody takes more', async () => {
+    const attributes = { 'price-steps': ['2 | 850'] };
+    mountBuyBox({
+      design: 'stacked',
+      seed: { listings: [{ ...listing, attributes }] },
+    });
+    await screen.findByText('€900');
+
+    await userEvent.click(screen.getByRole('button', { name: 'One more' }));
+
+    expect(await screen.findByText('€850')).toBeInstanceOf(HTMLElement);
+  });
+
   it('sells the version somebody chose elsewhere on the page', async () => {
     const attributes = {
       variants: ['Size=M | 3 | | 900', 'Size=L | 2 | | 950'],
