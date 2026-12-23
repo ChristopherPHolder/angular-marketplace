@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/services/inspections/testing",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/api/testing": "0.0.1",
+    "@marketplace/entities/booking/testing": "0.0.1",
+    "@marketplace/services/inspections/util": "0.0.1",
+    "@marketplace/services/overview/testing": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

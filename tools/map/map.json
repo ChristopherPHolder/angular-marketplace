@@ -983,16 +983,17 @@
           "widgets": ["inspection offer"],
           "uses": ["overview"],
           "entities": ["booking", "listing"],
-          "signedInPages": ["book an inspection", "inspection"],
+          "signedInPages": ["inspection"],
           "shows": ["overview"],
           "core": ["session"],
-          "needs": ["api", "configuration", "localization"],
-          "parts": [
-            "visit time",
-            "inspection drawing",
-            "finding list",
-            "checked parts"
-          ]
+          "needs": [
+            "api",
+            "configuration",
+            "localization",
+            "modules",
+            "reporting"
+          ],
+          "parts": ["inspection drawing", "finding list", "checked parts"]
         },
         {
           "name": "transport",
