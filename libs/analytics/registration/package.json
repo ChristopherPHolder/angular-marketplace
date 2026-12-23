@@ -1,0 +1,17 @@
+{
+  "name": "@marketplace/analytics/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/analytics/acquisition/feature-shell": "0.0.1",
+    "@marketplace/analytics/health/feature-shell": "0.0.1",
+    "@marketplace/analytics/sales/feature-shell": "0.0.1",
+    "@marketplace/analytics/seller-performance/feature-shell": "0.0.1",
+    "@marketplace/analytics/service-quality/feature-shell": "0.0.1",
+    "@marketplace/analytics/supply/feature-shell": "0.0.1",
+    "@marketplace/analytics/widget-performance/feature-shell": "0.0.1",
+    "@marketplace/core/areas/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

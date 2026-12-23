@@ -5,7 +5,6 @@ import { ORDER_STATUSES } from '@marketplace/entities/order/model';
 import { editSections } from '@marketplace/studio/markets/data-access';
 import { DraftEditor } from '@marketplace/studio/markets/ui';
 import {
-  labelOf,
   SellingRulesStore,
 } from '@marketplace/studio/selling-rules/data-access';
 import { IfNobodyActs } from '../if-nobody-acts/if-nobody-acts';

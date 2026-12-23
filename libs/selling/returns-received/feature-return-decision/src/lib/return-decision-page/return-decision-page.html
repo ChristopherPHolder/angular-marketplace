@@ -1,0 +1,120 @@
+<core-page-layout
+  page="selling/returns-received/return-decision"
+  [context]="{ claimId: id(), orderId: order()?.id ?? '' }"
+>
+  @if (claim.hasValue()) {
+    @let shown = claim.value();
+    <ng-template coreSlot="main">
+      <a class="back" coreMarketLink="selling/returns-received">
+        <ds-icon name="arrow-left" [size]="16" />
+        {{ 'Returns to handle' | text }}
+      </a>
+      <div class="names">
+        <h1>{{ shown | claimTitle }}</h1>
+        <entity-claim-label [claim]="shown" />
+        @if (isMyTurn()) {
+          <selling-due [at]="shown.answerBy" />
+        }
+      </div>
+      <figure>
+        <blockquote>{{ shown.description }}</blockquote>
+        <figcaption>
+          {{ shown.openedByName }}, {{ shown.openedAt | date }}
+        </figcaption>
+      </figure>
+      @if (shown.evidence.length) {
+        <core-media-gallery
+          [label]="'Photos of what is wrong' | text"
+          [pictures]="shown.evidence"
+          [sizes]="{ phone: '100vw', desktop: '50vw' }"
+        />
+      }
+      <selling-return-facts
+        [claim]="shown"
+        [order]="order()"
+        [shipments]="parcels()"
+      />
+      @if (isMyTurn()) {
+        <selling-decide-form
+          [claim]="shown"
+          [order]="order()"
+          [busy]="work.isBusy()"
+          [problem]="work.problem()"
+          (answered)="answer(shown, $event)"
+        />
+        @if (canAskForIt()) {
+          <section class="first">
+            <h2>{{ 'Not sure yet?' | text }}</h2>
+            <p>
+              {{
+                'Let them send it back or show you more first. You decide when it is with you.'
+                  | text
+              }}
+            </p>
+            <button
+              dsButton
+              variant="secondary"
+              type="button"
+              [disabled]="work.isBusy()"
+              (click)="waitForBuyer(shown)"
+            >
+              {{ 'Wait for the buyer' | text }}
+            </button>
+          </section>
+        }
+      } @else if (shown.decision) {
+        <ds-alert tone="success" role="status">
+          <strong>{{ 'This is what they read' | text }}</strong>
+          <p>{{ shown.decision }}</p>
+        </ds-alert>
+      } @else if (shown.status === 'waiting-for-buyer') {
+        <p role="status">
+          {{
+            'Now it is their turn. You hear from us when they answer.' | text
+          }}
+        </p>
+      } @else if (shown.status === 'escalated') {
+        <p role="status">
+          {{ 'We look at it now and decide within three days.' | text }}
+        </p>
+      }
+    </ng-template>
+    <ng-template coreSlot="side">
+      <dl>
+        <div>
+          <dt>{{ 'Order' | text }}</dt>
+          <dd>
+            <a
+              dsLink
+              [coreMarketLink]="'selling/sales/sale/' + shown.orderId"
+              >{{ shown.orderName }}</a
+            >
+          </dd>
+        </div>
+        <div>
+          <dt>{{ 'What is wrong' | text }}</dt>
+          <dd>{{ shown.reason | choice: reasons }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'They wish' | text }}</dt>
+          <dd>{{ shown.wish | choice: wishes }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'Amount' | text }}</dt>
+          <dd>{{ shown.amount | money }}</dd>
+        </div>
+      </dl>
+      @for (parcel of parcels(); track parcel.id) {
+        <entity-shipment-card [shipment]="parcel" />
+      }
+    </ng-template>
+  } @else if (claim.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="claim.error()" (retry)="claim.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="main">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

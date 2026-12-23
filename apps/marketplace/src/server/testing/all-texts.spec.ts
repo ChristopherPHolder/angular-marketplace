@@ -15,10 +15,11 @@ const used = new Map([
   // The generator knows its texts better, such as the ones in a constant.
   ...listedTexts('tools/generate/texts', [...IN_ENGLISH, 'sources']),
   ...usedTexts([
-    // Not `start/`: choosing a market is English, before any market is open.
-    'apps/marketplace/src/app/{market,no-access,not-found}/**/*.{ts,html}',
+    // Not `start`: choosing a market is English, before any market is open. Not what staff see.
+    'libs/shell/{account-menu,backend,market,no-access,not-found}/src/lib/**/*.{ts,html}',
     // Neither `libs/server` nor `libs/<area>/server`: what they refuse is for the page to say.
-    `libs/!(${[...IN_ENGLISH, 'sources', 'server'].join('|')})/!(server)/**/src/lib/**/*.{ts,html}`,
+    // A registration has words for the studio.
+    `libs/!(${[...IN_ENGLISH, 'sources', 'server', 'shell'].join('|')})/!(server|registration)/**/src/lib/**/*.{ts,html}`,
   ]),
 ]);
 

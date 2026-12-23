@@ -1,0 +1,136 @@
+<core-page-layout
+  page="selling/offers-received/answer-an-offer"
+  [context]="{ offerId: id(), listingId: offer.value()?.listingId ?? '' }"
+>
+  @if (offer.hasValue()) {
+    @let shown = offer.value();
+    <ng-template coreSlot="main">
+      <a class="back" coreMarketLink="selling/offers-received">
+        <ds-icon name="arrow-left" [size]="16" />
+        {{ 'Offers received' | text }}
+      </a>
+      <div class="names">
+        <h1>
+          {{
+            '{buyer} offers {amount}'
+              | text: { buyer: shown.buyerName, amount: (shown.amount | money) }
+          }}
+        </h1>
+        <entity-offer-label [offer]="shown" />
+        @if (canAnswer()) {
+          <selling-due [at]="shown.expiresAt" />
+        }
+      </div>
+      @if (shown.message; as message) {
+        <blockquote>{{ message }}</blockquote>
+      }
+      <selling-price-line
+        [offer]="shown"
+        [others]="others()"
+        [counter]="thought() ?? shown.counterAmount?.amount"
+      />
+      <p class="help">
+        @if (isBeaten()) {
+          {{ 'Somebody else offers more for it right now.' | text }}
+        } @else if (below()) {
+          {{
+            'That is {percent}% below your price.' | text: { percent: below() }
+          }}
+        } @else {
+          {{ 'That is your price, or more.' | text }}
+        }
+        @if (others().length) {
+          {{
+            (others().length === 1 ? '1 other offer' : '{count} other offers')
+              | text: { count: others().length }
+          }}
+        }
+      </p>
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (canAnswer()) {
+        <div class="answers">
+          <button
+            dsButton
+            type="button"
+            [loading]="work.isBusy() && !isCountering()"
+            (click)="accept(shown)"
+          >
+            {{ 'Accept {amount}' | text: { amount: (shown.amount | money) } }}
+          </button>
+          <button
+            dsButton
+            variant="secondary"
+            type="button"
+            [attr.aria-expanded]="isCountering()"
+            (click)="isCountering.set(!isCountering()); thought.set(undefined)"
+          >
+            {{ 'Ask for more' | text }}
+          </button>
+          <core-next-steps
+            [steps]="no"
+            [busy]="work.isBusy()"
+            (chosen)="decline(shown)"
+          />
+        </div>
+        @if (isCountering()) {
+          <selling-counter-form
+            [offer]="shown"
+            [busy]="work.isBusy()"
+            (thought)="thought.set($event)"
+            (asked)="counter(shown, $event)"
+          />
+        }
+      } @else {
+        <p role="status">
+          @switch (shown.status) {
+            @case ('accepted') {
+              {{
+                'You agreed. We keep it for them for two days, until they paid.'
+                  | text
+              }}
+            }
+            @case ('countered') {
+              {{ 'Now it is their turn.' | text }}
+            }
+            @case ('paid') {
+              {{ 'It is paid. You find it in your sales.' | text }}
+              <a dsLink coreMarketLink="selling/sales">{{ 'Sales' | text }}</a>
+            }
+            @default {
+              {{ 'Nothing is left to do here.' | text }}
+            }
+          }
+        </p>
+      }
+    </ng-template>
+    <ng-template coreSlot="side">
+      @if (listing.value(); as about) {
+        <entity-listing-horizontal-card
+          [listing]="about"
+          [link]="'listing/details/' + about.id"
+        />
+      }
+      @if (canAsk()) {
+        <button
+          class="ask"
+          dsButton
+          variant="secondary"
+          type="button"
+          (click)="ask(shown)"
+        >
+          {{ 'Write to {buyer}' | text: { buyer: shown.buyerName } }}
+        </button>
+      }
+    </ng-template>
+  } @else if (offer.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="offer.error()" (retry)="offer.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="main">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

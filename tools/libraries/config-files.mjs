@@ -8,6 +8,8 @@ export const nameOf = (path) => path.replaceAll('/', '-');
 export const importPathOf = (path) => `@marketplace/${path}`;
 
 const PREFIXES = {
+  // These were in the app, and are still what it looks like.
+  shell: 'mkt',
   'design-system': 'ds',
   entities: 'entity',
   fields: 'field',

@@ -1,0 +1,30 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space);
+  color: var(--color-text-muted);
+}
+.names,
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  margin-block: calc(var(--space) * 4);
+}
+h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  text-wrap: balance;
+}
+blockquote {
+  margin: 0 0 calc(var(--space) * 6);
+  padding-inline-start: calc(var(--space) * 4);
+  border-inline-start: 3px solid var(--color-primary);
+}
+.help {
+  color: var(--color-text-muted);
+}
+.ask {
+  margin-block-start: calc(var(--space) * 4);
+}

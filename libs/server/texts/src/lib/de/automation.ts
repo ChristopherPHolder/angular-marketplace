@@ -108,7 +108,7 @@ export const automation: Words = {
   'Runs most': 'Läuft am meisten',
   'Fails most': 'Scheitert am meisten',
   'Add at least one way to go': 'Füge mindestens einen Weg hinzu',
-  'Choose a decision table': 'Wähle eine Entscheidungstabelle',
+  'Choose a decision table': 'Bitte eine Entscheidungstabelle wählen',
   'Choose what it starts with': 'Wähle, womit es beginnt',
   'Choose what to do': 'Wähle, was getan wird',
   'Choose what to tell apart': 'Wähle, was unterschieden wird',
@@ -139,7 +139,7 @@ export const automation: Words = {
   contains: 'enthält',
   'Correct what is missing first': 'Korrigiere zuerst, was fehlt',
   'It does something you may not do yourself':
-    'Es tut etwas, das du selbst nicht darfst',
+    'Es tut etwas, das Sie selbst nicht dürfen',
   'It is already over': 'Es ist schon vorbei',
   'Nobody is asked about this any more': 'Hierzu wird niemand mehr gefragt',
   'Nobody knows whom to write to': 'Niemand weiß, wem zu schreiben ist',
@@ -160,7 +160,7 @@ export const automation: Words = {
   'What this was about is gone': 'Worum es ging, gibt es nicht mehr',
   'Whoever looks after this workflow may not do that':
     'Wer diesen Ablauf betreut, darf das nicht',
-  'You weren’t asked about this': 'Du wurdest dazu nicht gefragt',
+  'You weren’t asked about this': 'Sie wurden dazu nicht gefragt',
   'It ran more often in an hour than it may':
     'Es lief in einer Stunde öfter, als es darf',
   'Workflows started each other too often':
@@ -171,8 +171,8 @@ export const automation: Words = {
     'Den Schritt, in dem es wartet, gibt es nicht mehr',
   'No line of the table fits': 'Keine Zeile der Tabelle passt',
   '{name} is still waiting for your answer':
-    '{name} wartet noch auf deine Antwort',
-  '{name} needs your answer': '{name} braucht deine Antwort',
+    '{name} wartet noch auf Ihre Antwort',
+  '{name} needs your answer': '{name} braucht Ihre Antwort',
   'Go on': 'Weitermachen',
   'Say what it does, such as “Check large orders”.':
     'Sag, was er tut, etwa „Große Bestellungen prüfen“.',
@@ -213,7 +213,7 @@ export const automation: Words = {
   '{count} hours': '{count} Stunden',
   Workflows: 'Abläufe',
   'Versions of a workflow': 'Versionen eines Ablaufs',
-  'You aren’t allowed to do this yourself': 'Das darfst du selbst nicht',
+  'You aren’t allowed to do this yourself': 'Das dürfen Sie selbst nicht',
   'Leave it empty, and it says what it does.':
     'Bleibt es leer, steht da, was er tut.',
   'What has to be true': 'Was stimmen muss',
@@ -314,7 +314,7 @@ export const automation: Words = {
     'Was von selbst passiert, wenn etwas geschieht, und was dabei herauskam.',
   'New workflow': 'Neuer Ablauf',
   'Start with one thing you do by hand every day.':
-    'Fang mit etwas an, das du jeden Tag von Hand machst.',
+    'Fangen Sie mit etwas an, das Sie jeden Tag von Hand machen.',
   'We can’t show the workflows right now.':
     'Wir können die Abläufe gerade nicht zeigen.',
   'Every day at {time}': 'Jeden Tag um {time}',
@@ -327,7 +327,7 @@ export const automation: Words = {
   'On day {day} of the month at {time}': 'Am {day}. des Monats um {time}',
   'On day {day} every {count} months at {time}':
     'Am {day}. alle {count} Monate um {time}',
-  'What to do with the workflow': 'Was du mit dem Ablauf tun kannst',
+  'What to do with the workflow': 'Was Sie mit dem Ablauf tun können',
   'Try it with something else': 'Mit etwas anderem ausprobieren',
   'Fill in “{name}”': '„{name}“ ausfüllen',
   'Try the step again': 'Den Schritt noch einmal versuchen',

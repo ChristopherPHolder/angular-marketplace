@@ -1,0 +1,20 @@
+{
+  "name": "@marketplace/shell/account-menu",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/modules/util": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/permissions/util": "0.0.1",
+    "@marketplace/core/session/util": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/dropdown": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/menu": "0.0.1",
+    "rxjs": "^7.8.0"
+  },
+  "sideEffects": false,
+  "private": true
+}

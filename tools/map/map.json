@@ -603,13 +603,17 @@
         }
       ],
       "access": "signed-in",
-      "group": "buying"
+      "group": "buying",
+      "server": {
+        "core": ["notifications"]
+      }
     },
     {
       "name": "selling",
       "purpose": "Run a business on the marketplace",
       "server": {
-        "core": ["session"]
+        "core": ["notifications", "documents"],
+        "entities": ["address", "payment", "seller"]
       },
       "core": [],
       "parts": ["due", "device preview", "listing choice", "stage tabs"],
@@ -618,9 +622,20 @@
         {
           "name": "overview",
           "pages": ["seller home"],
-          "widgets": ["sales today", "to-do list", "seller news"],
-          "uses": ["sales", "inventory"],
-          "entities": ["order", "listing"]
+          "widgets": ["sales today", "to-do list"],
+          "uses": ["sales", "inventory", "offers-received", "returns-received"],
+          "entities": ["order", "listing"],
+          "util": true,
+          "parts": ["task board", "today figures"],
+          "needs": [
+            "actions",
+            "configuration",
+            "errors",
+            "localization",
+            "modules",
+            "navigation",
+            "notifications"
+          ]
         },
         {
           "name": "onboarding",
@@ -691,14 +706,36 @@
           "uses": [],
           "entities": ["order", "shipment", "claim"],
           "util": true,
-          "needs": ["charts", "documents", "media", "modules", "reporting"]
+          "needs": [
+            "actions",
+            "catalog",
+            "charts",
+            "configuration",
+            "documents",
+            "errors",
+            "localization",
+            "media",
+            "modules",
+            "navigation",
+            "processes",
+            "reporting"
+          ]
         },
         {
           "name": "repricing",
           "pages": ["pricing rules", "price suggestions"],
           "widgets": ["price suggestion"],
-          "uses": ["inventory"],
-          "entities": ["price", "listing"]
+          "uses": ["sales"],
+          "entities": ["listing"],
+          "util": true,
+          "parts": ["market scale"],
+          "needs": [
+            "charts",
+            "configuration",
+            "errors",
+            "localization",
+            "navigation"
+          ]
         },
         {
           "name": "promotions",
@@ -732,21 +769,50 @@
           "pages": ["shipping profiles", "shipping labels"],
           "widgets": ["labels to print"],
           "uses": ["sales"],
-          "entities": ["shipment"]
+          "entities": ["shipment", "order"],
+          "util": true,
+          "knows": ["editor"],
+          "shows": ["editor"],
+          "needs": [
+            "configuration",
+            "documents",
+            "errors",
+            "localization",
+            "navigation",
+            "notifications"
+          ]
         },
         {
           "name": "returns-received",
           "pages": ["returns to handle", "return decision"],
           "widgets": ["open returns"],
           "uses": ["sales"],
-          "entities": ["order", "claim"]
+          "entities": ["order", "claim", "shipment"],
+          "util": true,
+          "needs": [
+            "errors",
+            "localization",
+            "media",
+            "navigation",
+            "notifications"
+          ]
         },
         {
           "name": "offers-received",
           "pages": ["offers received", "answer an offer"],
           "widgets": ["new offers"],
           "uses": ["inventory"],
-          "entities": ["offer"]
+          "entities": ["offer", "listing"],
+          "util": true,
+          "needs": [
+            "actions",
+            "configuration",
+            "errors",
+            "localization",
+            "navigation",
+            "page-state",
+            "processes"
+          ]
         },
         {
           "name": "team",
@@ -2855,7 +2921,6 @@
       "domains": [
         {
           "name": "home",
-          "later": true,
           "pages": ["content home"],
           "widgets": ["waiting for me"],
           "uses": [],
@@ -2912,11 +2977,11 @@
           "shows": ["page-builder"],
           "needs": ["localization"],
           "entities": ["article"],
-          "access": "anyone"
+          "access": "anyone",
+          "testedWith": "page-builder"
         },
         {
           "name": "emails",
-          "later": true,
           "pages": ["email templates", "email editor", "test an email"],
           "widgets": [],
           "uses": ["media"],
@@ -2925,7 +2990,6 @@
         },
         {
           "name": "forms",
-          "later": true,
           "pages": ["forms", "form builder", "form answers"],
           "widgets": ["form answers today"],
           "uses": [],
@@ -2966,7 +3030,6 @@
         },
         {
           "name": "calendar",
-          "later": true,
           "pages": ["content calendar"],
           "widgets": ["published this week"],
           "uses": [],
@@ -2986,7 +3049,6 @@
         },
         {
           "name": "translation-desk",
-          "later": true,
           "pages": [
             "content to translate",
             "translate side by side",
@@ -2999,7 +3061,6 @@
         },
         {
           "name": "search-engines",
-          "later": true,
           "pages": ["search engine check", "page titles", "redirects"],
           "widgets": ["search engine score"],
           "uses": ["articles"],
@@ -3312,7 +3373,8 @@
           "arranged": ["contact", "talk to sales", "book a demo"],
           "util": true,
           "needs": ["forms"],
-          "core": ["forms"]
+          "core": ["forms"],
+          "testedWith": "core/api"
         }
       ],
       "access": "anyone",
@@ -3868,7 +3930,8 @@
             "charts",
             "layout",
             "tables"
-          ]
+          ],
+          "testedWith": "halls"
         },
         {
           "name": "entry",
@@ -3957,13 +4020,15 @@
           ],
           "uses": [],
           "needs": [
+            "areas",
             "configuration",
             "api",
             "layout",
             "widgets",
             "errors",
             "permissions",
-            "consent"
+            "consent",
+            "preview"
           ],
           "entities": ["market"]
         },
@@ -4003,7 +4068,13 @@
             "widget drawer"
           ],
           "uses": ["markets", "widget-library"],
-          "needs": ["configuration", "layout", "widgets", "localization"],
+          "needs": [
+            "areas",
+            "configuration",
+            "layout",
+            "widgets",
+            "localization"
+          ],
           "shows": ["markets", "widget-library"],
           "entities": ["market"]
         },
@@ -4014,7 +4085,14 @@
           "parts": ["placement form", "widget choice"],
           "uses": ["markets"],
           "core": ["widgets"],
-          "needs": ["configuration", "forms", "layout", "modules", "widgets"],
+          "needs": [
+            "areas",
+            "configuration",
+            "forms",
+            "layout",
+            "modules",
+            "widgets"
+          ],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -4054,7 +4132,7 @@
           "pages": ["menus", "menu editor"],
           "widgets": [],
           "uses": ["markets"],
-          "needs": ["configuration", "layout", "localization"],
+          "needs": ["areas", "configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market", "category"],
           "testedWith": "markets"
@@ -4180,7 +4258,7 @@
           "widgets": ["module status"],
           "parts": ["module row"],
           "uses": ["markets"],
-          "needs": ["configuration", "layout", "localization"],
+          "needs": ["areas", "configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market"],
           "testedWith": "markets"
@@ -5158,11 +5236,25 @@
       ]
     },
     {
+      "name": "preview",
+      "group": "page",
+      "purpose": "What the studio and the market in its frame tell each other",
+      "libraries": ["util"],
+      "uses": ["configuration", "layout"]
+    },
+    {
       "name": "page-state",
       "group": "page",
       "purpose": "Holds what several widgets of one page share, such as the chosen variant",
       "libraries": ["data-access", "util"],
       "uses": []
+    },
+    {
+      "name": "areas",
+      "group": "page",
+      "purpose": "What a part of the business tells the app about itself",
+      "libraries": ["util"],
+      "uses": ["actions", "layout", "widgets"]
     },
     {
       "name": "actions",
@@ -5373,7 +5465,7 @@
       "purpose": "Signs people in and out, and confirms it's them before something sensitive",
       "libraries": ["contract", "data-access", "util", "testing"],
       "uses": ["api", "session"],
-      "onlyUsedBy": ["account"]
+      "onlyUsedBy": ["account", "shell"]
     },
     {
       "name": "session",
@@ -6565,6 +6657,132 @@
       "name": "papers to sign",
       "from": "documents/home",
       "to": "account/profile"
+    }
+  ],
+  "shell": [
+    {
+      "name": "not-found",
+      "type": "feature",
+      "purpose": "What stands where nothing is",
+      "uses": [],
+      "core": ["configuration", "localization", "navigation", "seo"],
+      "components": ["not found page"]
+    },
+    {
+      "name": "no-access",
+      "type": "feature",
+      "purpose": "What somebody sees who may not open a page",
+      "uses": [],
+      "core": ["localization", "navigation", "seo", "session"],
+      "components": ["no access page"]
+    },
+    {
+      "name": "areas",
+      "type": "shell",
+      "purpose": "Gives every area and its domains an address in a market",
+      "uses": ["not-found", "no-access"],
+      "core": ["areas", "configuration", "modules", "permissions", "session"]
+    },
+    {
+      "name": "backend",
+      "type": "data-access",
+      "purpose": "How the app asks our server, and what it does when that says no",
+      "uses": [],
+      "core": [
+        "api",
+        "authentication",
+        "configuration",
+        "errors",
+        "localization",
+        "navigation",
+        "notifications",
+        "session"
+      ]
+    },
+    {
+      "name": "account-menu",
+      "type": "ui",
+      "purpose": "Signing in, or the places that belong to whoever is signed in",
+      "uses": [],
+      "core": [
+        "localization",
+        "modules",
+        "navigation",
+        "permissions",
+        "session"
+      ],
+      "components": ["account menu"]
+    },
+    {
+      "name": "market",
+      "type": "feature",
+      "purpose": "Stands around every page of a market: header, menu and footer",
+      "uses": ["account-menu", "backend"],
+      "core": [
+        "actions",
+        "configuration",
+        "consent",
+        "layout",
+        "localization",
+        "modules",
+        "navigation",
+        "notifications",
+        "offline",
+        "widgets"
+      ],
+      "interactions": ["adding to the bag", "scrolling"],
+      "components": [
+        "market frame",
+        "market header",
+        "market footer",
+        "language switch"
+      ]
+    },
+    {
+      "name": "staff",
+      "type": "feature",
+      "purpose": "Stands around every page for the people who run a market",
+      "uses": ["account-menu", "backend"],
+      "core": [
+        "actions",
+        "areas",
+        "configuration",
+        "layout",
+        "navigation",
+        "notifications",
+        "offline"
+      ],
+      "components": ["staff frame", "staff menu"]
+    },
+    {
+      "name": "staff-look",
+      "type": "data-access",
+      "purpose": "Puts the look for staff on, and gives the market its own back",
+      "uses": [],
+      "core": ["configuration", "localization"]
+    },
+    {
+      "name": "start",
+      "type": "feature",
+      "purpose": "The list of every market, and people to try them as",
+      "uses": [],
+      "core": [
+        "api",
+        "authentication",
+        "errors",
+        "localization",
+        "seo",
+        "session",
+        "theming"
+      ],
+      "components": ["start page", "demo people"]
+    },
+    {
+      "name": "preview",
+      "type": "data-access",
+      "purpose": "Shows a draft of the studio on top of what is published",
+      "uses": [],
+      "core": ["api", "configuration", "layout", "notifications", "preview"]
     }
   ],
   "server": [

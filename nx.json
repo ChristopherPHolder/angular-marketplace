@@ -21,7 +21,8 @@
     },
     "@nx/angular:unit-test": {
       "cache": true,
-      "inputs": ["default", "^production"]
+      "inputs": ["default", "^production"],
+      "options": { "isolate": true }
     },
     "@nx/angular:application": {
       "cache": true,

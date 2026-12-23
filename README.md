@@ -4,7 +4,7 @@ A demo of what a large enterprise Angular codebase feels like to work in: one ap
 
 What it sells, how it looks, how pages are arranged and which features exist come from the backend. The same build runs a sneaker shop, a site for flats, an art auction and a wholesaler. Everything in it is made up, and nothing is stored: the server forgets it when it stops.
 
-The plan is about 1,630 libraries with about 3,100 components. The core, the design system and the server are written by hand, most of the rest [is generated](tools/generate/README.md) and tagged as such. We are still filling it in: [the map](docs/map.md) is the plan, `libs` is what exists.
+It has 1,819 libraries with 1,938 components, about 617,000 lines and 10,800 tests. The core, the design system, the server and the special tools are written by hand, much of the rest [is generated](tools/generate/README.md) and tagged as such. [The map](docs/map.md) shows all of it.
 
 ## Commands
 
@@ -44,6 +44,7 @@ docs/                 How it is structured, and why
 - [Building a library](docs/building.md): how the code is written and tested, for people and agents
 - [The map](docs/map.md): every area, domain, page and widget
 - [Later](docs/later.md): what we left out for now, and how to pick it up
+- [Known gaps](docs/known-gaps.md): what the demo doesn't do, or not well
 - [Connections](docs/connections.md): how the areas work together, and what a change reaches
 - [Layouts and interactions](docs/layouts.md): what a market can arrange and how it behaves
 - [Components](docs/components.md): every widget design and block

@@ -1,9 +1,10 @@
 /**
- * What the app knows about the libraries: every widget, layout, field, action,
- * area and source that exists, by the name the configuration uses.
+ * What there is: every widget, layout, field, action, page and source, by the
+ * name the configuration uses. Nobody lists a library by hand.
  *
- * `sync.mjs` writes these files into `apps/marketplace`. Nothing in the app
- * lists a library by hand.
+ * Each area says what it has in `libs/<area>/registration`, and so do the layouts
+ * and the fields. `apps/marketplace` only lists the areas, so a new widget
+ * changes its own area and nothing else.
  */
 import { dirname, join } from 'node:path';
 import { camel, pascal, permissionFor, slug } from '../generate/names.mjs';
@@ -16,11 +17,28 @@ import { textOf } from './files.mjs';
 export const REGISTRY_FOLDERS = [
   'apps/marketplace/src/app/registry',
   'apps/marketplace/src/server/registry',
+  'libs/*/registration/src',
 ];
 
+export const registrationOf = (folder) => `libs/${folder}/registration/src`;
+/** `company-site` → `companySiteArea` */
+const areaName = ({ name }) => `${camel(name)}Area`;
+
 const [APP, SERVER] = REGISTRY_FOLDERS;
+const LAYOUTS = registrationOf('layouts');
+const FIELDS = registrationOf('fields');
 /** Read by the parts of the server that ask what a domain is. */
 const DOMAINS = 'libs/server/domains/src/lib/domains.ts';
+/** Those who run the markets, or the company behind them. Sellers work in the market itself. */
+const isForStaff = ({ group, access }) =>
+  ['company', 'market', 'platform'].includes(group) && access === 'permission';
+/** What somebody made in an area for staff, for everybody to see. */
+function forVisitors(area, open) {
+  const names = open
+    .filter((domain) => accessTo(area, domain) !== 'permission')
+    .map(({ name }) => `'${name}'`);
+  return isForStaff(area) && names.length ? `\n  forVisitors: [${names}],` : '';
+}
 const HEADER =
   '// Written by `npm run libraries` from the plan. Changes are overwritten.\n';
 
@@ -47,9 +65,25 @@ export function registryFiles(root) {
     })),
   );
 
-  // Only the names are in the first download, see `widgetsOf()`.
-  const widgets = map.areas.flatMap((area) => {
-    const names = [];
+  const { modules, pages, widgets, ...sharedBlocks } = studioBlocks(libraries);
+  const registered = map.areas.filter((area) => {
+    const file = areaFiles(area);
+    Object.assign(files, file);
+    return Object.keys(file).length > 0;
+  });
+  files[`${APP}/areas.ts`] =
+    `${HEADER}import { AreaRegistration } from '@marketplace/core/areas/util';
+${registered.map((area) => `import { ${areaName(area)} } from '${importPathOf(`${area.name}/registration`)}';`).join('\n')}
+
+/** Every part of the business. What it has is up to itself. */
+export const areas: readonly AreaRegistration[] = [${registered.map(areaName).join(', ')}];
+`;
+
+  /** The names are in the first download. Where things are is loaded with the first one of them. */
+  function areaFiles(area) {
+    const own = {};
+    const src = registrationOf(area.name);
+    const widgets = [];
     const loads = [];
     for (const domain of area.domains) {
       const path = `${area.name}/${domain.name}`;
@@ -57,7 +91,7 @@ export function registryFiles(root) {
         has(`${path}/widget-${slug(widget)}`, `${pascal(widget)}Widget`),
       );
       if (!found.length) continue;
-      names.push(
+      widgets.push(
         `'${domain.name}': [${found.map((widget) => `'${slug(widget)}'`)}]`,
       );
       for (const widget of found) {
@@ -68,21 +102,112 @@ export function registryFiles(root) {
         loads.push(`'${domain.name}/${slug(widget)}': ${from}`);
       }
     }
-    if (!loads.length) return [];
-    files[`${APP}/widgets/${area.name}.ts`] =
-      `${HEADER}import { WidgetLoads } from '../../widgets/widgets-of';
+    if (loads.length) {
+      own[`${src}/lib/widgets.ts`] =
+        `${HEADER}import { WidgetLoads } from '@marketplace/core/areas/util';
 
 export const loads: WidgetLoads = {${loads.join(',\n')}};
 `;
-    return [
-      `...widgetsOf('${area.name}', {${names}}, () => import('./widgets/${area.name}').then((m) => m.loads))`,
-    ];
-  });
-  files[`${APP}/widgets.ts`] =
-    `${HEADER}import { WidgetDefinition } from '@marketplace/core/widgets/util';
-${widgets.length ? "import { widgetsOf } from '../widgets/widgets-of';\n" : ''}
-export const widgets: readonly WidgetDefinition[] = [${widgets.join(',\n')}];
+    }
+
+    const open = area.domains.filter((domain) =>
+      has(`${area.name}/${domain.name}/feature-shell`, 'routes'),
+    );
+    if (open.length) own[`${src}/lib/routes.ts`] = routesFile(area, open);
+
+    const actions = actionsOf(area);
+    if (!Object.keys(own).length && !actions.length) return {};
+    own[`${src}/lib/blocks.ts`] = blocksFile(area);
+    own[`${src}/lib/area.ts`] =
+      `${HEADER}import { AreaRegistration${loads.length ? ', widgetsOf' : ''} } from '@marketplace/core/areas/util';
+
+export const ${areaName(area)}: AreaRegistration = {
+  path: '${area.name}',
+  isForStaff: ${isForStaff(area)},${forVisitors(area, open)}
+  domains: [${open.map(({ name }) => `'${name}'`)}],
+  load: ${open.length ? "() => import('./routes').then((m) => m.domains)" : 'async () => []'},
+  widgets: ${loads.length ? `widgetsOf('${area.name}', {${widgets}}, () => import('./widgets').then((m) => m.loads))` : '[]'},
+  actions: [${actions.join(',\n')}],
+  loadBlocks: () => import('./blocks').then((m) => m.blocks),
+};
 `;
+    own[`${src}/index.ts`] =
+      `${HEADER}export { ${areaName(area)} } from './lib/area';\n`;
+    return own;
+  }
+
+  /** For the studio: what this area offers, in words. */
+  function blocksFile(area) {
+    const isOurs = (module) => module.startsWith(`${area.name}/`);
+    const settings = area.domains.flatMap((domain) =>
+      domain.widgets.flatMap((widget) => {
+        const path = `${area.name}/${domain.name}`;
+        const library = `${path}/widget-${slug(widget)}`;
+        const name = `${camel(widget)}Settings`;
+        return libraries.exportsOf(library).has(name)
+          ? [`'${path}/${slug(widget)}': ${load(library, name)}`]
+          : [];
+      }),
+    );
+    const own = {
+      modules: modules.filter(({ name }) => isOurs(name)),
+      pages: pages.filter(({ module }) => isOurs(module)),
+      widgets: widgets.filter(({ module }) => isOurs(module)),
+    };
+    return `${HEADER}import { AreaBlocks } from '@marketplace/core/areas/util';
+
+export const blocks: AreaBlocks = {
+  ${Object.entries(own)
+    .map(([name, list]) => `${name}: ${JSON.stringify(list)},`)
+    .join('\n')}
+  widgetSettings: {${settings.join(',\n')}},
+};
+`;
+  }
+
+  function actionsOf(area) {
+    // The same action is linked to from many places.
+    const handled = new Map(
+      map.links
+        .filter(({ via }) => via === 'action')
+        .map((link) => [link.name, link]),
+    );
+    return [...handled].flatMap(([action, link]) => {
+      // Something that shows a part of a page, such as a dialog, is in a widget.
+      const { to, in: library = 'data-access', permission = 'manage' } = link;
+      const found = domains.find(({ path }) => path === to);
+      if (found.area !== area) return [];
+      if (!has(`${to}/${library}`, camel(action))) return [];
+      const needs = {
+        anyone: '',
+        'signed-in': 'signedIn: true,',
+        permission: `permission: '${permissionFor(area.name, found.domain.name, permission)}',`,
+      }[accessTo(area, found.domain)];
+      return [
+        `{ name: '${action}', module: '${to}', ${needs} load: ${load(`${to}/${library}`, camel(action))} }`,
+      ];
+    });
+  }
+
+  function routesFile(area, open) {
+    const routes = open.map((domain) => {
+      const path = `${area.name}/${domain.name}`;
+      // Nothing of a domain that is switched off is downloaded.
+      const guard = isAlwaysOn(area, domain)
+        ? ''
+        : `canMatch: [moduleGuard('${path}')], `;
+      const permission =
+        accessTo(area, domain) === 'permission'
+          ? `data: { domainPermission: '${permissionFor(area.name, domain.name)}' }, `
+          : '';
+      return `{ path: '${domain.name}', ${guard}${permission}loadChildren: ${load(`${path}/feature-shell`, 'routes')} }`;
+    });
+    const isGuarded = routes.some((route) => route.includes('moduleGuard('));
+    return `${HEADER}import { Routes } from '@angular/router';
+${isGuarded ? "import { moduleGuard } from '@marketplace/core/modules/data-access';\n" : ''}
+export const domains: Routes = [${routes.join(',\n')}];
+`;
+  }
 
   const layouts = map.layouts.flatMap(({ kind, options }) =>
     options.flatMap((option) => {
@@ -91,15 +216,15 @@ export const widgets: readonly WidgetDefinition[] = [${widgets.join(',\n')}];
       if (!has(library, name)) return [];
       // One export per file: a lazy chunk holds whatever its file exports, and
       // the library's own index also has the editor for the studio.
-      const file = `layouts/${kind}/${slug(option)}`;
-      files[`${APP}/${file}.ts`] =
+      const file = `${kind}/${slug(option)}`;
+      files[`${LAYOUTS}/lib/${file}.ts`] =
         `${HEADER}export { ${name} } from '${importPathOf(library)}';`;
       return [
         `{ kind: '${kind}', name: '${slug(option)}', load: () => import('./${file}').then((m) => m.${name}) }`,
       ];
     }),
   );
-  files[`${APP}/layouts.ts`] = list(
+  files[`${LAYOUTS}/lib/layouts.ts`] = list(
     'layouts',
     'LayoutDefinition',
     '@marketplace/core/layout/util',
@@ -115,7 +240,14 @@ export const widgets: readonly WidgetDefinition[] = [${widgets.join(',\n')}];
         : [];
     }),
   );
-  files[`${APP}/layout-options.ts`] =
+  files[`${LAYOUTS}/index.ts`] =
+    `${HEADER}export { layouts } from './lib/layouts';
+
+/** What can be chosen about each layout. Only the studio asks for it. */
+export const loadLayoutOptions = () =>
+  import('./lib/layout-options').then((m) => m.layoutOptions);
+`;
+  files[`${LAYOUTS}/lib/layout-options.ts`] =
     `${HEADER}import { OptionsDeclaration } from '@marketplace/core/layout/util';
 
 /** What a market can choose about each layout, by \`<kind>/<name>\`. */
@@ -136,74 +268,14 @@ export const layoutOptions: Readonly<
     );
     return [`{ type: '${slug(type)}', load: { ${loads} } }`];
   });
-  files[`${APP}/fields.ts`] = list(
+  files[`${FIELDS}/index.ts`] =
+    `${HEADER}export { fields } from './lib/fields';\n`;
+  files[`${FIELDS}/lib/fields.ts`] = list(
     'fields',
     'FieldDefinition',
     '@marketplace/core/catalog/util',
     fields,
   );
-
-  const handled = new Map(
-    map.links
-      .filter(({ via }) => via === 'action')
-      .map((link) => [link.name, link]),
-  );
-  const actions = [...handled].flatMap(([action, link]) => {
-    // Something that shows a part of a page, such as a dialog, is in a widget.
-    const { to, in: library = 'data-access', permission = 'manage' } = link;
-    const { area, domain } = domains.find(({ path }) => path === to);
-    if (!has(`${to}/${library}`, camel(action))) return [];
-    const access = accessTo(area, domain);
-    const needs = {
-      anyone: '',
-      'signed-in': 'signedIn: true,',
-      permission: `permission: '${permissionFor(area.name, domain.name, permission)}',`,
-    }[access];
-    return [
-      `{ name: '${action}', module: '${to}', ${needs} load: ${load(`${to}/${library}`, camel(action))} }`,
-    ];
-  });
-  files[`${APP}/actions.ts`] = list(
-    'actions',
-    'ActionDefinition',
-    '@marketplace/core/actions/util',
-    actions,
-  );
-
-  const areas = map.areas.flatMap((area) => {
-    const open = area.domains.filter((domain) =>
-      has(`${area.name}/${domain.name}/feature-shell`, 'routes'),
-    );
-    if (!open.length) return [];
-    const routes = open.map((domain) => {
-      const path = `${area.name}/${domain.name}`;
-      // Nothing of a domain that is switched off is downloaded.
-      const guard = isAlwaysOn(area, domain)
-        ? ''
-        : `canMatch: [moduleGuard('${path}')], `;
-      const permission =
-        accessTo(area, domain) === 'permission'
-          ? `data: { domainPermission: '${permissionFor(area.name, domain.name)}' }, `
-          : '';
-      return `{ path: '${domain.name}', ${guard}${permission}loadChildren: ${load(`${path}/feature-shell`, 'routes')} }`;
-    });
-    const isGuarded = routes.some((route) => route.includes('moduleGuard('));
-    files[`${APP}/areas/${area.name}.ts`] =
-      `${HEADER}import { Routes } from '@angular/router';
-${isGuarded ? "import { moduleGuard } from '@marketplace/core/modules/data-access';\n" : ''}
-export const domains: Routes = [${routes.join(',\n')}];
-`;
-    const names = open.map(({ name }) => `'${name}'`);
-    return [
-      `{ path: '${area.name}', domains: [${names}], load: () => import('./areas/${area.name}').then((m) => m.domains) }`,
-    ];
-  });
-  files[`${APP}/areas.ts`] =
-    `${HEADER}import { Area } from '../areas/mount-area';
-
-/** Every area with pages, at the same address in every market. */
-export const areas: readonly Area[] = [${areas.join(',\n')}];
-`;
 
   const imports = [];
   const sources = map.sources.flatMap(({ name: source, provides }) =>
@@ -241,29 +313,11 @@ export const sources: readonly PlannedSource[] = [${sources.join(',\n')}];
 export const connections: Readonly<Record<string, () => unknown>> = {${connections.join(',\n')}};
 `;
 
-  // The studio offers what there is, and the app is the only one that knows.
-  files[`${APP}/studio/blocks.ts`] =
-    `${HEADER}import { Blocks } from '@marketplace/studio/markets/data-access';
+  files[`${APP}/shared-blocks.ts`] =
+    `${HEADER}import { SharedBlocks } from '@marketplace/studio/markets/data-access';
 
-/** Everything a market can be made of. */
-export const blocks: Blocks = ${JSON.stringify(studioBlocks(libraries))};
-`;
-  const settings = domains.flatMap(({ domain, path }) =>
-    domain.widgets.flatMap((widget) => {
-      const library = `${path}/widget-${slug(widget)}`;
-      const name = `${camel(widget)}Settings`;
-      return libraries.exportsOf(library).has(name)
-        ? [`'${path}/${slug(widget)}': ${load(library, name)}`]
-        : [];
-    }),
-  );
-  files[`${APP}/studio/widget-settings.ts`] =
-    `${HEADER}import { WidgetSettings } from '@marketplace/core/widgets/util';
-
-/** What can be chosen about each widget. */
-export const widgetSettings: Readonly<
-  Record<string, () => Promise<WidgetSettings>>
-> = {${settings.join(',\n')}};
+/** What a market can be made of and that belongs to no area. */
+export const sharedBlocks: SharedBlocks = ${JSON.stringify(sharedBlocks)};
 `;
 
   const plugins = map.areas.flatMap(({ name, server }) =>

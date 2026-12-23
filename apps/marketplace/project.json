@@ -37,7 +37,7 @@
           "budgets": [
             {
               "type": "initial",
-              "maximumWarning": "520kb",
+              "maximumWarning": "560kb",
               "maximumError": "600kb"
             },
             {
@@ -90,7 +90,7 @@
       "dependsOn": ["build"],
       "executor": "nx:run-commands",
       "options": {
-        "command": "node --test apps/marketplace/ssr-tests/pages.test.mjs"
+        "command": "node --test apps/marketplace/ssr-tests/*.test.mjs"
       }
     },
     "test-browser": {

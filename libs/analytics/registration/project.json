@@ -1,0 +1,25 @@
+{
+  "name": "analytics-registration",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/analytics/registration/src",
+  "prefix": "analytics",
+  "projectType": "library",
+  "tags": ["layer:area", "type:registration", "scope:analytics"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/analytics/registration/ng-package.json",
+        "tsConfig": "libs/analytics/registration/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/analytics/registration/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

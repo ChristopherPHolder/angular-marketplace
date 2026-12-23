@@ -5,7 +5,8 @@
  *   npm run libraries -- core/ toolkit/    also create the planned ones whose path starts like this
  *   npm run libraries -- --check           change nothing, fail if something is out of step or used by nobody
  *
- * It never touches `src` once that exists.
+ * It never touches `src` once that exists, except in `<area>/registration`,
+ * which it writes itself. See `registry.mjs`.
  */
 import {
   existsSync,
@@ -41,6 +42,9 @@ const outOfStep = [];
 const imported = new Map();
 const problems = [];
 
+// First, because it writes the code of the registrations.
+await writeRegistry();
+
 const paths = [...plan.keys()].filter(
   (path) =>
     existsSync(join(root, 'libs', path, 'src')) ||
@@ -64,7 +68,9 @@ for (const path of paths) {
       problems.push(`${path} imports ${target}, but the map doesn't say so`);
   }
 
-  if (imports.hasCode && !imports.tested && library.type !== 'contract') {
+  // Interfaces, and lists that are written from the plan.
+  const isPlain = ['contract', 'registration'].includes(library.type);
+  if (imports.hasCode && !imports.tested && !isPlain) {
     problems.push(`${path} has no tests`);
   }
 
@@ -86,7 +92,6 @@ for (const path of paths) {
 }
 
 await writePaths();
-await writeRegistry();
 
 problems.push(...findCircles());
 if (checkOnly) problems.push(...findUnused());
@@ -204,12 +209,21 @@ async function writePaths() {
   await write(file, JSON.stringify(config));
 }
 
-/** What the app loads by name. Also takes away what is no longer in the plan. */
+/** What is loaded by name. Also takes away what is no longer in the plan. */
 async function writeRegistry() {
   const registry = registryFiles(root);
   problems.push(...registry.problems);
   for (const [file, content] of Object.entries(registry.files)) {
     await write(join(root, file), content);
+  }
+  // An area that waits for later has nothing to say, not even in its settings.
+  for (const folder of globSync('libs/*/registration', { cwd: root })) {
+    const isNeeded = Object.keys(registry.files).some((file) =>
+      file.startsWith(`${folder}/`),
+    );
+    if (isNeeded) continue;
+    if (checkOnly) outOfStep.push(folder);
+    else rmSync(join(root, folder), { recursive: true });
   }
   for (const folder of REGISTRY_FOLDERS) {
     for (const file of globSync(`${folder}/**/*.ts`, { cwd: root })) {

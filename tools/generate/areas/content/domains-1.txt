@@ -105,7 +105,7 @@ my offers | The offers you made, and what came back.
 auction | Who leads, and how long it still takes.
 my bids | Where you lead, and where somebody was quicker.
 # purchase/checkout | order | paid,cancelled | From a full bag to a paid order.
-checkout | ask | Pay now | Thank you. Your order is in, and the seller knows. | Three short steps, and it is yours.
+checkout | ask | Pay now | Thank you. Your order is in, and the seller knows. | A few short steps, and it is yours.
   Address: Full name!; Street and number!; Postal code!; City!; Phone~phone
   Delivery: How should it come?!~choice Parcel/Freight/Pickup; Note for the driver~long
   Payment: How do you want to pay?!~choice Card/Bank transfer/Wallet/Installments; I agree to the terms!~yes

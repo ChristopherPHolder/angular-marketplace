@@ -252,6 +252,7 @@ const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 /** The kinds of library each kind may import. `import()` counts too. */
 const ALLOWED_TYPES = {
+  registration: ['shell', 'widget', 'ui', 'data-access', 'util'],
   shell: ['feature', 'data-access', 'util'],
   feature: ['ui', 'data-access', 'util'],
   widget: ['ui', 'data-access', 'util'],
@@ -266,6 +267,7 @@ const ACCESS = ['anyone', 'signed-in', 'permission'];
 /** Until a client connects the real system, every source answers from here. */
 const MADE_UP_WORLD = 'sources/made-up/world';
 const LAYERS = [
+  'shell',
   'area',
   'server',
   'sources',
@@ -274,6 +276,8 @@ const LAYERS = [
   'design-system',
   'toolkit',
 ];
+/** What stands around the pages knows no area: the app tells it which there are. */
+const BELOW_SHELL = ['shell', 'core', 'design-system', 'toolkit'];
 const ENTITY_LIBRARIES = ['model', 'contract', 'data-access', 'ui', 'testing'];
 
 /** Every planned library, with the ones it imports. */
@@ -536,6 +540,25 @@ export function planLibraries() {
         ...translating,
       ]);
     }
+  }
+
+  for (const entry of map.shell) {
+    const { name, type, uses, core: needed, components = [] } = entry;
+    add(
+      `shell/${name}`,
+      'shell',
+      type,
+      [
+        ...uses.map((used) => `shell/${used}`),
+        ...needed.flatMap((used) =>
+          find(map.core, used)
+            .libraries.filter((one) => ALLOWED_TYPES[type].includes(one))
+            .map((one) => core(used, one)),
+        ),
+        ...(entry.interactions ?? []).map((one) => `interactions/${slug(one)}`),
+      ],
+      components,
+    );
   }
 
   const coreForServer = (names) =>
@@ -970,7 +993,7 @@ export function planLibraries() {
         ...basics.filter((path) => !path.endsWith('/ui')),
       ]);
       // What only this browser keeps needs no fake of its own: "asks": "browser".
-      // Others are tested with the fakes of a domain they build on: "testedWith": "markets".
+      // Others are tested with fakes that exist, of a domain or of core: "testedWith": "markets".
       if (domain.asks === 'browser' || domain.testedWith) continue;
       add(at('testing'), 'area', 'testing', [
         at('data-access'),
@@ -1001,6 +1024,33 @@ export function planLibraries() {
       ]);
     }
   }
+  // What there is, for the app. It loads all of it, but only once it is needed.
+  const under = (folder, ...types) =>
+    [...libraries.values()]
+      .filter((one) => one.path.startsWith(`${folder}/`))
+      .filter(({ type }) => types.includes(type))
+      .map(({ path }) => path);
+  for (const { name } of map.areas) {
+    const handlers = map.links
+      .filter(({ via, to }) => via === 'action' && to.startsWith(`${name}/`))
+      .map(({ to }) => `${to}/data-access`)
+      .filter((path) => libraries.has(path));
+    add(`${name}/registration`, 'area', 'registration', [
+      core('areas', 'util'),
+      core('modules', 'data-access'),
+      ...under(name, 'shell', 'widget'),
+      ...handlers,
+    ]);
+  }
+  add('layouts/registration', 'core', 'registration', [
+    core('layout', 'util'),
+    ...under('layouts', 'ui'),
+  ]);
+  add('fields/registration', 'core', 'registration', [
+    core('catalog', 'util'),
+    ...under('fields', 'ui'),
+  ]);
+
   return libraries;
 }
 
@@ -1157,6 +1207,9 @@ export function findProblems(libraries) {
         )
       ) {
         problems.push(`${path} may not import ${target}`);
+      }
+      if (layer === 'shell' && !BELOW_SHELL.includes(other.layer)) {
+        problems.push(`${path} imports ${target}, but knows no area`);
       }
       if (layer === 'area' && other.layer === 'area') {
         if (path.split('/')[0] !== target.split('/')[0]) {

@@ -1,0 +1,77 @@
+<h2>{{ 'Your answer' | text }}</h2>
+<form (submit)="send($event)">
+  <ds-radio
+    appearance="card"
+    [label]="'What do you do about it?' | text"
+    [value]="kind()"
+    (valueChange)="choose($event)"
+  >
+    @for (choice of choices(); track choice.kind) {
+      <ds-radio-option [value]="choice.kind" [description]="choice.then | text">
+        {{ choice.label | text }}
+        @if (choice.isWish) {
+          <ds-badge tone="primary">{{ 'What they wish' | text }}</ds-badge>
+        }
+      </ds-radio-option>
+    }
+  </ds-radio>
+  @if (kind(); as kind) {
+    @if (kind === 'partial-refund') {
+      <div class="part">
+        <div class="shares" role="group" [attr.aria-label]="'Ideas' | text">
+          @for (part of parts(); track part.percent) {
+            <button
+              dsButton
+              variant="secondary"
+              size="small"
+              type="button"
+              [attr.aria-pressed]="written() === '' + part.amount"
+              (click)="written.set('' + part.amount)"
+            >
+              {{ part.percent }}%
+            </button>
+          }
+        </div>
+        <ds-form-field
+          [label]="'How much they get back' | text"
+          [note]="claim().amount.currency"
+          [help]="'Of {amount}' | text: { amount: (claim().amount | money) }"
+        >
+          <input
+            dsInput
+            type="number"
+            inputmode="decimal"
+            min="0"
+            step="any"
+            [(value)]="written"
+          />
+        </ds-form-field>
+      </div>
+    }
+    @if (canRestock()) {
+      @for (line of order()?.lines ?? []; track line.listingId) {
+        <ds-checkbox
+          [checked]="shelf().has(line.listingId)"
+          (checkedChange)="restock(line.listingId, $event)"
+          >{{
+            '{item} can be sold again' | text: { item: line.listingName }
+          }}</ds-checkbox
+        >
+      }
+    }
+    <ds-form-field [label]="'What they will read' | text">
+      <textarea dsTextarea rows="4" [(value)]="words"></textarea>
+    </ds-form-field>
+    @if (mistake() ?? problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    <button
+      dsButton
+      type="submit"
+      [variant]="kind === 'decline' ? 'secondary' : 'primary'"
+      [loading]="busy()"
+    >
+      {{ 'Send your answer' | text }}
+    </button>
+  }
+</form>

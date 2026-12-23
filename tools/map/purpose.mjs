@@ -15,6 +15,12 @@ const LIBRARY = {
 /** One or two sentences about a library, for its README. */
 export function purposeOf(path) {
   const [folder, name, library = ''] = path.split('/');
+  if (name === 'registration') {
+    const what = { layouts: 'layout', fields: 'kind of attribute' }[folder];
+    return what
+      ? `Every ${what} there is, by the name a configuration uses. Written by \`npm run libraries\`.`
+      : 'The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.';
+  }
   switch (folder) {
     case 'toolkit':
       return `Plain functions for ${words(name)}. No business meaning.`;
@@ -30,6 +36,8 @@ export function purposeOf(path) {
       return `${find(map.core, name).purpose}. ${LIBRARY[library]}`;
     case 'entities':
       return `${words(name)[0].toUpperCase()}${words(name).slice(1)}. ${LIBRARY[library]}`;
+    case 'shell':
+      return `${find(map.shell, name).purpose}. Part of the app, around the pages of the areas.`;
     case 'server':
       return `${find(map.server, name).purpose}. Runs on the server only.`;
     case 'sources':

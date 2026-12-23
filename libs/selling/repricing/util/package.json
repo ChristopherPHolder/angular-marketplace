@@ -1,0 +1,9 @@
+{
+  "name": "@marketplace/selling/repricing/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/entities/listing/model": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

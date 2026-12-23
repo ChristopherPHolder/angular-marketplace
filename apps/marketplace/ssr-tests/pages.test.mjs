@@ -140,6 +140,16 @@ for (const [path, forBuyers, forVisitors] of [
   });
 }
 
+test('the address of an area leads to its first page', async () => {
+  const { status, headers } = await get('/encore-row/discovery?from=mail');
+
+  assert.equal(status, 302);
+  assert.match(
+    headers.get('location'),
+    /^\/encore-row\/discovery\/[a-z-]+\?from=mail$/,
+  );
+});
+
 const INSIGHTS = '/solestead/insights/summary';
 
 test('a visitor signs in before a page for sellers, and comes back', async () => {

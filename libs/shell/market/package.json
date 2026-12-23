@@ -1,0 +1,31 @@
+{
+  "name": "@marketplace/shell/market",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/actions/util": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/consent/util": "0.0.1",
+    "@marketplace/core/layout/data-access": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/data-access": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/modules/util": "0.0.1",
+    "@marketplace/core/navigation/data-access": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/notifications/ui": "0.0.1",
+    "@marketplace/core/notifications/util": "0.0.1",
+    "@marketplace/core/offline/ui": "0.0.1",
+    "@marketplace/core/widgets/ui": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/search-field": "0.0.1",
+    "@marketplace/interactions/adding-to-the-bag": "0.0.1",
+    "@marketplace/interactions/scrolling": "0.0.1",
+    "@marketplace/shell/account-menu": "0.0.1",
+    "@marketplace/shell/backend": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

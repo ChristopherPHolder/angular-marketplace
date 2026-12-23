@@ -1,0 +1,51 @@
+:host {
+  display: grid;
+  grid-template-columns: calc(var(--space) * 20) minmax(0, 1fr);
+  gap: calc(var(--space) * 4);
+  padding-block: calc(var(--space) * 5);
+  border-block-end: 1px solid var(--color-border);
+}
+form {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+h2,
+p {
+  margin: 0;
+}
+h2 {
+  font: 600 1.125rem / 1.4 var(--font-heading);
+}
+entity-listing-picture {
+  align-self: start;
+}
+.about {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 2);
+}
+.about p {
+  color: var(--color-text-muted);
+}
+.prices strong {
+  margin-inline-start: calc(var(--space) * 2);
+  font-size: 1.5rem;
+}
+s {
+  color: var(--color-text-muted);
+}
+.do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+@container (inline-size > 48rem) {
+  :host {
+    grid-template-columns: calc(var(--space) * 28) minmax(0, 1fr) 17rem;
+    gap: calc(var(--space) * 6);
+  }
+  form {
+    grid-column: auto;
+  }
+}

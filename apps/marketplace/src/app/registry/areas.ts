@@ -1,217 +1,42 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
-import { Area } from '../areas/mount-area';
+import { AreaRegistration } from '@marketplace/core/areas/util';
+import { discoveryArea } from '@marketplace/discovery/registration';
+import { searchArea } from '@marketplace/search/registration';
+import { listingArea } from '@marketplace/listing/registration';
+import { purchaseArea } from '@marketplace/purchase/registration';
+import { ordersArea } from '@marketplace/orders/registration';
+import { sellingArea } from '@marketplace/selling/registration';
+import { insightsArea } from '@marketplace/insights/registration';
+import { servicesArea } from '@marketplace/services/registration';
+import { accountArea } from '@marketplace/account/registration';
+import { blocksArea } from '@marketplace/blocks/registration';
+import { productArea } from '@marketplace/product/registration';
+import { contentArea } from '@marketplace/content/registration';
+import { companySiteArea } from '@marketplace/company-site/registration';
+import { automationArea } from '@marketplace/automation/registration';
+import { venuesArea } from '@marketplace/venues/registration';
+import { studioArea } from '@marketplace/studio/registration';
+import { analyticsArea } from '@marketplace/analytics/registration';
+import { operationsArea } from '@marketplace/operations/registration';
 
-/** Every area with pages, at the same address in every market. */
-export const areas: readonly Area[] = [
-  {
-    path: 'discovery',
-    domains: [
-      'landing',
-      'categories',
-      'collections',
-      'recommendations',
-      'guides',
-      'saved',
-      'compare',
-      'deals',
-      'trends',
-      'events',
-    ],
-    load: () => import('./areas/discovery').then((m) => m.domains),
-  },
-  {
-    path: 'search',
-    domains: [
-      'results',
-      'query',
-      'filters',
-      'map-search',
-      'photo-search',
-      'chat-search',
-      'guided-search',
-      'number-search',
-      'saved-searches',
-      'wanted',
-    ],
-    load: () => import('./areas/search').then((m) => m.domains),
-  },
-  {
-    path: 'listing',
-    domains: [
-      'details',
-      'history',
-      'questions',
-      'reviews',
-      'sellers',
-      'pricing',
-      'viewings',
-      'media',
-      'condition',
-      'location',
-    ],
-    load: () => import('./areas/listing').then((m) => m.domains),
-  },
-  {
-    path: 'purchase',
-    domains: [
-      'bag',
-      'offers',
-      'auctions',
-      'checkout',
-      'payments',
-      'vouchers',
-      'gift-cards',
-      'reservations',
-      'subscriptions',
-      'escrow',
-      'contracts',
-    ],
-    load: () => import('./areas/purchase').then((m) => m.domains),
-  },
-  {
-    path: 'orders',
-    domains: [
-      'overview',
-      'protection',
-      'history',
-      'delivery',
-      'returns',
-      'refunds',
-      'claims',
-      'cancellations',
-      'invoices',
-      'handover',
-      'warranties',
-    ],
-    load: () => import('./areas/orders').then((m) => m.domains),
-  },
-  {
-    path: 'selling',
-    domains: [
-      'onboarding',
-      'editor',
-      'inventory',
-      'promotions',
-      'shopfront',
-      'reputation',
-      'team',
-    ],
-    load: () => import('./areas/selling').then((m) => m.domains),
-  },
-  {
-    path: 'insights',
-    domains: [
-      'summary',
-      'visibility',
-      'search-terms',
-      'traffic',
-      'engagement',
-      'conversion',
-      'revenue',
-      'customers',
-      'benchmarks',
-      'ad-impact',
-      'forecasts',
-      'alerts',
-      'exports',
-    ],
-    load: () => import('./areas/insights').then((m) => m.domains),
-  },
-  {
-    path: 'services',
-    domains: [
-      'overview',
-      'finance',
-      'insurance',
-      'inspections',
-      'transport',
-      'valuation',
-      'paperwork',
-      'rentals',
-    ],
-    load: () => import('./areas/services').then((m) => m.domains),
-  },
-  {
-    path: 'account',
-    domains: [
-      'access',
-      'profile',
-      'addresses',
-      'security',
-      'privacy',
-      'preferences',
-      'loyalty',
-    ],
-    load: () => import('./areas/account').then((m) => m.domains),
-  },
-  {
-    path: 'product',
-    domains: ['records', 'checklists', 'compatibility', 'sizes', 'calculators'],
-    load: () => import('./areas/product').then((m) => m.domains),
-  },
-  {
-    path: 'content',
-    domains: ['articles', 'media'],
-    load: () => import('./areas/content').then((m) => m.domains),
-  },
-  {
-    path: 'company-site',
-    domains: [
-      'home',
-      'about',
-      'press',
-      'careers',
-      'applications',
-      'pricing',
-      'contact',
-    ],
-    load: () => import('./areas/company-site').then((m) => m.domains),
-  },
-  {
-    path: 'automation',
-    domains: ['workflows', 'runs'],
-    load: () => import('./areas/automation').then((m) => m.domains),
-  },
-  {
-    path: 'venues',
-    domains: ['events', 'halls', 'price-plans', 'holds', 'box-office'],
-    load: () => import('./areas/venues').then((m) => m.domains),
-  },
-  {
-    path: 'studio',
-    domains: [
-      'markets',
-      'themes',
-      'layouts',
-      'widget-library',
-      'catalog',
-      'navigation',
-      'texts',
-      'notification-rules',
-      'selling-rules',
-      'publishing',
-      'modules',
-      'presets',
-      'interactions',
-    ],
-    load: () => import('./areas/studio').then((m) => m.domains),
-  },
-  {
-    path: 'analytics',
-    domains: [
-      'health',
-      'sales',
-      'acquisition',
-      'supply',
-      'seller-performance',
-      'widget-performance',
-      'service-quality',
-    ],
-    load: () => import('./areas/analytics').then((m) => m.domains),
-  },
-  {
-    path: 'operations',
-    domains: ['moderation', 'reported', 'disputes', 'fraud'],
-    load: () => import('./areas/operations').then((m) => m.domains),
-  },
+/** Every part of the business. What it has is up to itself. */
+export const areas: readonly AreaRegistration[] = [
+  discoveryArea,
+  searchArea,
+  listingArea,
+  purchaseArea,
+  ordersArea,
+  sellingArea,
+  insightsArea,
+  servicesArea,
+  accountArea,
+  blocksArea,
+  productArea,
+  contentArea,
+  companySiteArea,
+  automationArea,
+  venuesArea,
+  studioArea,
+  analyticsArea,
+  operationsArea,
 ];

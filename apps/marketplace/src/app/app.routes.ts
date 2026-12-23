@@ -1,9 +1,5 @@
-import {
-  EnvironmentInjector,
-  inject,
-  runInInjectionContext,
-} from '@angular/core';
-import { CanActivateFn, Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Routes } from '@angular/router';
 import {
   NOT_FOUND_PATH,
   marketGuard,
@@ -12,26 +8,23 @@ import {
   MarketStore,
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
-import { restoreLanguage } from '@marketplace/core/localization/data-access';
-import { mountArea, mountAt } from './areas/mount-area';
-import { MarketFrame } from './market/market-frame/market-frame';
-import { frameLayoutWithTools } from './market/market-tools';
-import { NotFoundPage } from './not-found/not-found-page/not-found-page';
+import { mountArea, mountAt } from '@marketplace/shell/areas';
+import { MarketFrame, frameLayoutWithTools } from '@marketplace/shell/market';
+import { NotFoundPage } from '@marketplace/shell/not-found';
+import { leaveStaffLook } from '@marketplace/shell/staff-look';
 import { areas } from './registry/areas';
-import { isStaffArea } from './staff/staff-areas';
-import { StaffLook } from './staff/staff-look';
 
 /** A market's own address shows its landing page. */
 const landing = mountAt('', ['discovery', 'landing'], areas);
 
-/** Whoever comes back from working on a market sees it like everybody else. */
-const showMarket: CanActivateFn = async (...route) => {
-  const look = inject(StaffLook);
-  const injector = inject(EnvironmentInjector);
-  await look.leave();
-  await runInInjectionContext(injector, () => restoreLanguage(...route));
-  return true;
-};
+/** Not everything next to what staff works on is for staff. */
+const isForStaff = (path: string, domain = '') =>
+  areas.some(
+    (area) =>
+      area.isForStaff &&
+      area.path === path &&
+      !area.forVisitors?.includes(domain),
+  );
 
 export const appRoutes: Routes = [
   {
@@ -40,7 +33,7 @@ export const appRoutes: Routes = [
     // Whoever comes back from a market leaves its look and language behind.
     canActivate: [() => inject(MarketStore).use(mergeConfiguration()) ?? true],
     loadComponent: () =>
-      import('./start/start-page/start-page').then((m) => m.StartPage),
+      import('@marketplace/shell/start').then((m) => m.StartPage),
   },
   { path: NOT_FOUND_PATH, component: NotFoundPage },
   {
@@ -49,19 +42,24 @@ export const appRoutes: Routes = [
     children: [
       {
         path: '',
-        canMatch: [(_route, [area]) => isStaffArea(area?.path)],
-        loadChildren: () =>
-          import('./staff/staff.routes').then((m) => m.staffRoutes),
+        canMatch: [
+          (_route, [area, domain]) => isForStaff(area?.path, domain?.path),
+        ],
+        loadChildren: () => import('./staff.routes').then((m) => m.staffRoutes),
       },
       {
         path: '',
-        canActivate: [showMarket],
+        canActivate: [leaveStaffLook],
         resolve: { frame: frameLayoutWithTools },
         component: MarketFrame,
         children: [
           ...landing,
           { path: 'sign-in', redirectTo: 'account/access' },
-          ...areas.filter(({ path }) => !isStaffArea(path)).map(mountArea),
+          ...areas
+            .filter(({ path, domains }) =>
+              domains.some((domain) => !isForStaff(path, domain)),
+            )
+            .map(mountArea),
           { path: '**', component: NotFoundPage },
         ],
       },

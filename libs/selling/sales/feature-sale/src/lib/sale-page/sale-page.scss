@@ -1,0 +1,60 @@
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+}
+h2 {
+  margin-block-end: calc(var(--space) * 3);
+  font-size: 1.25rem;
+}
+ul {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space);
+  color: var(--color-text-muted);
+}
+.names,
+.papers,
+.problems li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+}
+.names,
+.papers {
+  margin-block: calc(var(--space) * 4);
+}
+.lines li + li {
+  padding-block-start: calc(var(--space) * 3);
+  border-block-start: 1px solid var(--color-border);
+}
+.problems {
+  margin-block-start: calc(var(--space) * 5);
+  padding: calc(var(--space) * 4);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius);
+}
+.parcels {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+/* Only for the printer. */
+.slip {
+  display: none;
+}
+@media print {
+  .slip {
+    display: block;
+  }
+}
+selling-sale-money {
+  margin-block-start: calc(var(--space) * 8);
+}

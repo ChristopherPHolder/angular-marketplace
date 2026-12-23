@@ -1,0 +1,14 @@
+{
+  "name": "@marketplace/selling/sales/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/documents/util": "0.0.1",
+    "@marketplace/core/media/util": "0.0.1",
+    "@marketplace/core/processes/util": "0.0.1",
+    "@marketplace/core/reporting/util": "0.0.1",
+    "@marketplace/entities/order/model": "0.0.1",
+    "@marketplace/toolkit/money": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

@@ -703,4 +703,10 @@ export const orders: Words = {
   'Your claims': 'Ihre Beschwerden',
   'days left': 'Tage übrig',
   'months left': 'Monate übrig',
+  'Your order is there. Is everything as it should be?':
+    'Ihre Bestellung ist da. Ist alles so, wie es sein soll?',
+  'Your buyer answered. It is your turn.':
+    'Ihr Käufer hat geantwortet. Jetzt sind Sie dran.',
+  'We look into a claim ourselves now':
+    'Wir sehen uns eine Reklamation jetzt selbst an',
 };

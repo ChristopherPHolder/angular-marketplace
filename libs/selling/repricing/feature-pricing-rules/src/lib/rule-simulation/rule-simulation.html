@@ -1,0 +1,80 @@
+<h3>{{ 'What it would do today' | text }}</h3>
+@if (result().lines.length) {
+  <ul class="sums">
+    <li>
+      <strong>{{ result().cheaper }}</strong> {{ 'cheaper' | text }}
+    </li>
+    <li>
+      <strong>{{ result().dearer }}</strong> {{ 'more expensive' | text }}
+    </li>
+    <li>
+      <strong>{{ result().same }}</strong> {{ 'stay the same' | text }}
+    </li>
+  </ul>
+  <p>
+    {{
+      'All of it together: {before} now, {after} then'
+        | text
+          : {
+              before: (money(result().before) | money),
+              after: (money(result().after) | money),
+            }
+    }}
+  </p>
+  <table>
+    <caption class="hidden">
+      {{
+        'What changes most' | text
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Item' | text }}</th>
+        <th scope="col">{{ 'Now' | text }}</th>
+        <th scope="col">{{ 'Then' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (line of shown(); track line.listing.id) {
+        <tr>
+          <th scope="row">
+            {{ line.listing.title }}
+            @if (line.next; as next) {
+              <small>{{ next.reason.text | text: next.reason.values }}</small>
+              @if (next.isAtLimit) {
+                <small>{{ 'Your limit holds it here' | text }}</small>
+              }
+            }
+          </th>
+          <td>{{ line.listing.price | money }}</td>
+          <td>
+            @if (line.next; as next) {
+              <strong>{{ money(next.amount) | money }}</strong>
+            } @else {
+              {{ 'the same' | text }}
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  @if (result().lines.length > shown().length) {
+    <p>
+      {{
+        'and {count} more'
+          | text: { count: result().lines.length - shown().length }
+      }}
+    </p>
+  }
+  @if (chart(); as chart) {
+    <core-area-chart
+      [label]="chart.label"
+      [height]="200"
+      [categories]="chart.categories"
+      [series]="chart.series"
+      [format]="format"
+    />
+  }
+} @else {
+  <p>{{ 'You have nothing online that this rule is about.' | text }}</p>
+}

@@ -4,8 +4,8 @@ import {
   Slots,
 } from '@marketplace/core/configuration/util';
 import { OptionsDeclaration } from '@marketplace/core/layout/util';
-import { layoutOptions } from '../../app/registry/layout-options';
-import { widgetSettings } from '../../app/registry/studio/widget-settings';
+import { loadLayoutOptions } from '@marketplace/layouts/registration';
+import { widgetSettings } from './built-blocks';
 import { kindOf } from './configuration-problems';
 
 /** Options no layout knows, or that it would replace by its standard, one line each. */
@@ -34,6 +34,7 @@ export async function optionProblemsOf({
   ];
   const problems = used.map(async ({ layout, options = {} }) => {
     // The plan has layouts that aren't built yet.
+    const layoutOptions = await loadLayoutOptions();
     const declaration = await layoutOptions[layout]?.();
     return declaration
       ? unread(options, declaration).map((option) => `${layout}: ${option}`)

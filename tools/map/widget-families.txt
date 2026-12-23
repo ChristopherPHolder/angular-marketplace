@@ -91,7 +91,7 @@ orders/claims: claim status = progress
 orders/cancellations: cancel button = action
 orders/handover: handover status = progress
 orders/warranties: warranty status = progress
-selling/overview: sales today = stat, to-do list = checklist, seller news = explainer
+selling/overview: sales today = stat, to-do list = checklist
 selling/onboarding: setup checklist = checklist
 selling/editor: listing quality = match, photo tips = explainer
 selling/inventory: stock alerts = collection, expiring listings = collection

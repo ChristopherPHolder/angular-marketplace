@@ -1,4 +1,5 @@
 import { Service, Signal, computed, inject, resource } from '@angular/core';
+import { WidgetBlock } from '@marketplace/core/areas/util';
 import {
   MarketConfiguration,
   WidgetPlacement,
@@ -7,7 +8,6 @@ import { WidgetSettings } from '@marketplace/core/widgets/util';
 import {
   BuildingBlocks,
   StudioDraft,
-  WidgetBlock,
 } from '@marketplace/studio/markets/data-access';
 import { groupBy } from '@marketplace/toolkit/collections';
 

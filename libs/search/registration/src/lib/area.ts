@@ -1,0 +1,59 @@
+// Written by `npm run libraries` from the plan. Changes are overwritten.
+import { AreaRegistration, widgetsOf } from '@marketplace/core/areas/util';
+
+export const searchArea: AreaRegistration = {
+  path: 'search',
+  isForStaff: false,
+  domains: [
+    'results',
+    'query',
+    'filters',
+    'map-search',
+    'photo-search',
+    'chat-search',
+    'guided-search',
+    'number-search',
+    'saved-searches',
+    'wanted',
+  ],
+  load: () => import('./routes').then((m) => m.domains),
+  widgets: widgetsOf(
+    'search',
+    {
+      results: [
+        'result-list',
+        'result-map',
+        'result-gallery',
+        'sort-menu',
+        'result-grid',
+        'result-calendar',
+        'result-comparison',
+        'grouped-results',
+        'no-results',
+      ],
+      query: [
+        'search-bar',
+        'suggestions',
+        'recent-searches',
+        'spelling-correction',
+      ],
+      filters: [
+        'filter-panel',
+        'active-filters',
+        'quick-filters',
+        'price-histogram',
+      ],
+      'map-search': ['draw-an-area', 'nearby-listings', 'location-picker'],
+      'photo-search': ['photo-search-button'],
+      'voice-search': ['voice-search-button'],
+      'chat-search': ['search-chat'],
+      'guided-search': ['finder-teaser'],
+      'number-search': ['number-field'],
+      'saved-searches': ['save-this-search', 'new-matches'],
+      wanted: ['wanted-card'],
+    },
+    () => import('./widgets').then((m) => m.loads),
+  ),
+  actions: [],
+  loadBlocks: () => import('./blocks').then((m) => m.blocks),
+};

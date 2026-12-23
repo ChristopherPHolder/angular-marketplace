@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { ContactDesk } from '@marketplace/company-site/contact/data-access';
 import { demoDays } from '@marketplace/company-site/contact/util';
-import { CompanyTextPipe, Part } from '@marketplace/company-site/parts/ui';
+import { Part } from '@marketplace/company-site/parts/ui';
 import { injectFormFlow } from '@marketplace/core/forms/data-access';
 import { FormFlowView, FormSuccess } from '@marketplace/core/forms/ui';
 import { toOptions } from '@marketplace/core/forms/util';
@@ -25,7 +25,6 @@ import { BookADemoOptions, readBookADemoOptions } from '../book-a-demo-options';
 @Component({
   selector: 'company-site-book-a-demo-widget',
   imports: [
-    CompanyTextPipe,
     DatePipe,
     FormFlowView,
     FormSuccess,

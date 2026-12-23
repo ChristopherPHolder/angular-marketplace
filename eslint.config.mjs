@@ -55,6 +55,16 @@ const depConstraints = [
     sourceTag: 'layer:app',
     onlyDependOnLibsWithTags: ['layer:*'],
   },
+  {
+    // Around the pages of the areas. It knows none of them: the app tells it.
+    sourceTag: 'layer:shell',
+    onlyDependOnLibsWithTags: tags('layer', [
+      'shell',
+      'core',
+      'design-system',
+      'toolkit',
+    ]),
+  },
   ...LAYERS.map((layer, index) => ({
     sourceTag: `layer:${layer}`,
     onlyDependOnLibsWithTags: tags('layer', LAYERS.slice(index)),
@@ -104,8 +114,24 @@ const depConstraints = [
   // What it is for.
   { sourceTag: 'type:app', onlyDependOnLibsWithTags: ['type:*'] },
   {
+    // Lists what there is. Only the app may use it, which has every type.
+    sourceTag: 'type:registration',
+    onlyDependOnLibsWithTags: tags('type', [
+      'shell',
+      'widget',
+      'ui',
+      'data-access',
+      'util',
+    ]),
+  },
+  {
     sourceTag: 'type:shell',
-    onlyDependOnLibsWithTags: tags('type', ['feature', 'data-access', 'util']),
+    onlyDependOnLibsWithTags: tags('type', [
+      'feature',
+      'data-access',
+      'util',
+      'testing',
+    ]),
   },
   ...['feature', 'widget'].map((type) => ({
     sourceTag: `type:${type}`,
@@ -184,6 +210,11 @@ const eslintConfig = [
   {
     files: ['**/*.ts', '**/*.js', '**/*.mjs'],
     rules: {
+      // `_` says that something is there and not needed. A guard for a template names what it checks.
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { argsIgnorePattern: '^(_|context$)', varsIgnorePattern: '^_' },
+      ],
       '@nx/enforce-module-boundaries': [
         'error',
         {

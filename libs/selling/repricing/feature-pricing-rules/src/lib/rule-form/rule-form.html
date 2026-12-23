@@ -1,0 +1,115 @@
+@let shown = draft();
+<form (submit)="save($event)">
+  <div class="answers">
+    <ds-form-field [label]="'Name' | text">
+      <input
+        dsInput
+        maxlength="60"
+        [value]="shown.name"
+        (input)="change({ name: read($event) })"
+      />
+    </ds-form-field>
+    <ds-form-field [label]="'What it is about' | text">
+      <select
+        dsSelect
+        [value]="shown.categoryId ?? ''"
+        (change)="change({ categoryId: read($event) || undefined })"
+      >
+        <option value="">{{ 'Everything I sell' | text }}</option>
+        @for (category of categories(); track category.id) {
+          <option [value]="category.id">{{ category.name }}</option>
+        }
+      </select>
+    </ds-form-field>
+    <ds-radio
+      appearance="card"
+      [label]="'What the price should do' | text"
+      [value]="shown.goal"
+      (valueChange)="aim($event)"
+    >
+      @for (goal of goals; track goal.value) {
+        <ds-radio-option [value]="goal.value" [description]="goal.hint | text">
+          {{ goal.label | text }}
+        </ds-radio-option>
+      }
+    </ds-radio>
+    @if (shown.goal !== 'match') {
+      <ds-form-field
+        note="%"
+        [label]="
+          (shown.goal === 'ages' ? 'How much less each week' : 'How far away')
+            | text
+        "
+      >
+        <input
+          dsInput
+          type="number"
+          inputmode="decimal"
+          min="1"
+          max="50"
+          [value]="'' + shown.percent"
+          (input)="change({ percent: +read($event) })"
+        />
+      </ds-form-field>
+    }
+    <div class="limits">
+      <ds-form-field
+        note="%"
+        [label]="'Never below' | text"
+        [help]="'Of what it cost at first' | text"
+      >
+        <input
+          dsInput
+          type="number"
+          inputmode="numeric"
+          min="10"
+          max="100"
+          [value]="'' + shown.floor"
+          (input)="change({ floor: +read($event) })"
+        />
+      </ds-form-field>
+      <ds-form-field
+        note="%"
+        [label]="'Never above' | text"
+        [help]="'Of what it cost at first' | text"
+      >
+        <input
+          dsInput
+          type="number"
+          inputmode="numeric"
+          min="100"
+          max="300"
+          [value]="'' + shown.ceiling"
+          (input)="change({ ceiling: +read($event) })"
+        />
+      </ds-form-field>
+    </div>
+    <ds-segmented-control
+      [label]="'How prices look' | text"
+      [value]="shown.ending"
+      (valueChange)="end($event)"
+    >
+      @for (ending of endings; track ending.value) {
+        <ds-segmented-option [value]="ending.value">{{
+          ending.label | text
+        }}</ds-segmented-option>
+      }
+    </ds-segmented-control>
+    @if (mistake() ?? problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    <div class="do">
+      <button dsButton type="submit" [loading]="busy()">
+        {{ 'Save' | text }}
+      </button>
+      <button dsButton variant="ghost" type="button" (click)="closed.emit()">
+        {{ 'Cancel' | text }}
+      </button>
+    </div>
+  </div>
+  <selling-rule-simulation
+    [rule]="shown"
+    [listings]="listings()"
+    [market]="market()"
+  />
+</form>

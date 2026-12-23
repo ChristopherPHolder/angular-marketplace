@@ -1,8 +1,8 @@
 import { Service, computed, inject, resource } from '@angular/core';
+import { ModuleBlock } from '@marketplace/core/areas/util';
 import {
   Blocks,
   BuildingBlocks,
-  ModuleBlock,
   StudioDraft,
 } from '@marketplace/studio/markets/data-access';
 

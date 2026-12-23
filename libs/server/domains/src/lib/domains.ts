@@ -526,7 +526,12 @@ export const domains: readonly Domain[] = [
     view: 'selling.overview.view',
     manage: 'selling.overview.manage',
     isAlwaysOn: false,
-    uses: ['selling/sales', 'selling/inventory'],
+    uses: [
+      'selling/sales',
+      'selling/inventory',
+      'selling/offers-received',
+      'selling/returns-received',
+    ],
     pages: ['seller-home'],
   },
   {
@@ -571,7 +576,7 @@ export const domains: readonly Domain[] = [
     view: 'selling.repricing.view',
     manage: 'selling.repricing.manage',
     isAlwaysOn: false,
-    uses: ['selling/inventory'],
+    uses: ['selling/sales'],
     pages: ['pricing-rules', 'price-suggestions'],
   },
   {
@@ -1082,8 +1087,17 @@ export const domains: readonly Domain[] = [
     view: 'content.page-builder.view',
     manage: 'content.page-builder.manage',
     isAlwaysOn: false,
-    uses: ['content/media'],
+    uses: ['content/articles'],
     pages: ['content-pages', 'page-builder', 'page-preview'],
+  },
+  {
+    module: 'content/pages',
+    access: 'anyone',
+    view: 'content.pages.view',
+    manage: 'content.pages.manage',
+    isAlwaysOn: false,
+    uses: [],
+    pages: ['page'],
   },
   {
     module: 'content/media',
@@ -1456,7 +1470,7 @@ export const domains: readonly Domain[] = [
     manage: 'content.approvals.manage',
     isAlwaysOn: false,
     uses: ['content/articles'],
-    pages: ['content-to-approve', 'review-content'],
+    pages: [],
   },
   {
     module: 'operations/support-desk',

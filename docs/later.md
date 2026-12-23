@@ -50,7 +50,7 @@ One domain after the other works best, each with a commit of its own.
 | [`staff`](#staff)                 |      10 |    22 |       8 |
 | [`repairs`](#repairs)             |      10 |    20 |       8 |
 | [`saleroom`](#saleroom)           |      10 |    23 |       8 |
-| [`content`](#content)             |      11 |    25 |       6 |
+| [`content`](#content)             |      11 |    23 |       5 |
 | [`marketing`](#marketing)         |      14 |    40 |      11 |
 | [`company-site`](#company-site)   |       7 |    16 |       5 |
 | [`developers`](#developers)       |      12 |    27 |       6 |
@@ -586,7 +586,7 @@ Connections that wait for it:
 
 ## Content
 
-Create, translate and publish what people read and see. 11 of its 14 domains are left out, the others exist.
+Create, translate and publish what people read and see. 11 of its 15 domains are left out, the others exist.
 
 | Domain             | Pages                                                  | Widgets             | Needs first |
 | ------------------ | ------------------------------------------------------ | ------------------- | ----------- |
@@ -596,7 +596,7 @@ Create, translate and publish what people read and see. 11 of its 14 domains are
 | `surveys`          | surveys, survey builder, survey results                |                     | `forms`     |
 | `social-posts`     | social posts, write a social post                      | next posts          | `media`     |
 | `calendar`         | content calendar                                       | published this week |             |
-| `approvals`        | content to approve, review content                     | content to approve  | `articles`  |
+| `approvals`        |                                                        |                     | `articles`  |
 | `translation-desk` | content to translate, translate side by side, glossary |                     | `articles`  |
 | `search-engines`   | search engine check, page titles, redirects            | search engine score | `articles`  |
 | `content-types`    | content types, content type editor                     |                     | `forms`     |
@@ -904,6 +904,7 @@ Works with entities that don't wait: `client`, `market`, `source-connection`, `i
 ## Parts of domains that exist
 
 - `account/access`: the widget "sign in prompt"
+- `content/approvals`: the page "content to approve", the page "review content", the widget "content to approve"
 - `studio/notification-rules`: the page "rule editor"
 - `studio/presets`: the page "preset editor"
 - `analytics/health`: the widget "metric tile", the widget "live activity"

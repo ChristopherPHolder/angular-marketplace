@@ -1,0 +1,88 @@
+<core-page-layout page="selling/sales/sales">
+  <ng-template coreSlot="main">
+    <core-page-heading heading="Sales" />
+    <selling-stage-tabs
+      [tabs]="tabs"
+      [value]="address.filters()['stage']"
+      (valueChange)="address.show({ stage: $event })"
+    />
+    <core-list-toolbar
+      searchLabel="Search by number, buyer or item"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    @if (work.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        @if (chosen().size) {
+          <core-bulk-actions
+            [count]="chosen().size"
+            [steps]="canManage() ? steps() : []"
+            [canRemove]="false"
+            [busy]="work.isBusy()"
+            (moved)="moveAll($event)"
+            (cleared)="chosen.set(nothing)"
+          />
+          <div class="papers">
+            <button
+              dsButton
+              variant="secondary"
+              type="button"
+              (click)="print()"
+            >
+              {{ 'Print the pick list' | text }}
+            </button>
+            @if (canManage() && canLabel()) {
+              <a
+                dsButton
+                variant="secondary"
+                coreMarketLink="selling/shipping/shipping-labels"
+                [marketLinkParams]="{ orders: ids() }"
+                >{{ 'Make shipping labels' | text }}</a
+              >
+            }
+            <button dsButton variant="ghost" type="button" (click)="save()">
+              {{ 'Save as a table' | text }}
+            </button>
+          </div>
+          <details>
+            <summary>{{ 'Look at the pick list' | text }}</summary>
+            <selling-pick-list [orders]="chosenOnes()" />
+          </details>
+        }
+        <selling-sales-table
+          selectable
+          [orders]="found.items"
+          [(chosen)]="chosen"
+        />
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="package"
+          heading="Nothing here yet"
+          hint="When somebody buys something from you, it shows up here."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load your sales"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="8" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

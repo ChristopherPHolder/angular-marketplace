@@ -1,0 +1,23 @@
+<core-notification-outlet (action)="actions.run($event)" />
+<core-offline-banner />
+<core-frame-layout>
+  <ng-template coreSlot="header">
+    <div class="bar">
+      <a class="market" coreMarketLink="">
+        <ds-icon name="arrow-left" [size]="18" />
+        <span>{{ market().name }}</span>
+      </a>
+      <mkt-staff-menu />
+      <mkt-account-menu (signOut)="signOut.run()" />
+    </div>
+  </ng-template>
+  <ng-template coreSlot="navigation"
+    ><core-section-menu
+      [sections]="place.sections()"
+      [current]="place.path()"
+      [pages]="place.pages()"
+  /></ng-template>
+  <ng-template coreSlot="main"
+    ><div class="page"><router-outlet /></div
+  ></ng-template>
+</core-frame-layout>

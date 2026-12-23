@@ -50,4 +50,15 @@ export const WORK_PAGES = {
       main: [section('stack', ['orders/delivery/pickup-points'])],
     },
   },
+  'selling/overview/seller-home': {
+    template: 'personal/tabs',
+    slots: {
+      main: [
+        section('stack', [
+          'selling/sales/sales-chart',
+          widget('selling/repricing/price-suggestion', { whenEmpty: 'hide' }),
+        ]),
+      ],
+    },
+  },
 } satisfies ConfigurationLayer['pages'];

@@ -10,6 +10,7 @@
     "@marketplace/core/layout/util": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/preview/util": "0.0.1",
     "@marketplace/design-system/alert": "0.0.1",
     "@marketplace/design-system/badge": "0.0.1",
     "@marketplace/design-system/button": "0.0.1",
