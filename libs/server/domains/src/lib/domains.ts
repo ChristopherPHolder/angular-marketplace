@@ -875,7 +875,7 @@ export const domains: readonly Domain[] = [
     view: 'account.privacy.view',
     manage: 'account.privacy.manage',
     isAlwaysOn: true,
-    uses: [],
+    uses: ['account/access'],
     pages: ['data-and-consent', 'download-my-data', 'delete-account'],
   },
   {

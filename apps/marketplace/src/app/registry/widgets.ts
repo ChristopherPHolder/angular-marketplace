@@ -165,9 +165,11 @@ export const widgets: readonly WidgetDefinition[] = [
   ...widgetsOf(
     'account',
     {
-      profile: ['profile-completeness'],
+      profile: ['profile-completeness', 'account-menu'],
       addresses: ['address-picker'],
       security: ['security-check'],
+      privacy: ['consent-banner'],
+      loyalty: ['points-balance', 'reward-offer'],
     },
     () => import('./widgets/account').then((m) => m.loads),
   ),

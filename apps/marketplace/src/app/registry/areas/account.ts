@@ -30,4 +30,26 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'privacy',
+    loadChildren: () =>
+      import('@marketplace/account/privacy/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'preferences',
+    loadChildren: () =>
+      import('@marketplace/account/preferences/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'loyalty',
+    canMatch: [moduleGuard('account/loyalty')],
+    loadChildren: () =>
+      import('@marketplace/account/loyalty/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];
