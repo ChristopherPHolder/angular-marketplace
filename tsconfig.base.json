@@ -4072,6 +4072,28 @@
       "@marketplace/toolkit/validation": [
         "./libs/toolkit/validation/src/index.ts"
       ],
+      "@marketplace/venues/events/data-access": [
+        "./libs/venues/events/data-access/src/index.ts"
+      ],
+      "@marketplace/venues/events/feature-event-page": [
+        "./libs/venues/events/feature-event-page/src/index.ts"
+      ],
+      "@marketplace/venues/events/feature-events": [
+        "./libs/venues/events/feature-events/src/index.ts"
+      ],
+      "@marketplace/venues/events/feature-plan-an-event": [
+        "./libs/venues/events/feature-plan-an-event/src/index.ts"
+      ],
+      "@marketplace/venues/events/feature-shell": [
+        "./libs/venues/events/feature-shell/src/index.ts"
+      ],
+      "@marketplace/venues/events/testing": [
+        "./libs/venues/events/testing/src/index.ts"
+      ],
+      "@marketplace/venues/events/ui": ["./libs/venues/events/ui/src/index.ts"],
+      "@marketplace/venues/events/util": [
+        "./libs/venues/events/util/src/index.ts"
+      ],
       "@marketplace/venues/halls/data-access": [
         "./libs/venues/halls/data-access/src/index.ts"
       ],
