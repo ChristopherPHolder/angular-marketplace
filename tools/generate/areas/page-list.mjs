@@ -27,6 +27,7 @@ import { VERBS } from './topics.mjs';
 import { rowsParts } from './page-rows.mjs';
 import { SEARCHED, searchedParts } from './page-search.mjs';
 import { entityOf } from './about.mjs';
+import { withWays } from './ways.mjs';
 
 const REMEMBERED = {
   'discovery/saved/favourites': { list: 'list', toggle: 'toggle' },
@@ -160,6 +161,14 @@ function pagePart(at) {
   const prefix = tag(at);
   // On a list of orders, the word is taken.
   const ways = call === 'orders' ? 'waysToSort' : 'orders';
+  const looks = withWays(
+    at,
+    'found.items',
+    link,
+    isBrowsing
+      ? arranged(entity, 'grid', { items: 'found.items', label: `'${entity.labelMany}'`, link })
+      : `<${prefix}-table [items]="found.items"${selects ? ' [(chosen)]="chosen"' : ''} [sort]="address.sort()" (sortChange)="address.show({ sort: $event })" />`,
+  );
   const settings = [
     `sort: '${sorts[0][0]}'`,
     filters.length &&
@@ -211,7 +220,7 @@ ${filters.length ? `<core-list-filters [fields]="fields" [filters]="address.filt
     }`
         : ''
     }
-    ${isBrowsing ? arranged(entity, 'grid', { items: 'found.items', label: `'${entity.labelMany}'`, link }) : `<${prefix}-table [items]="found.items"${selects ? ' [(chosen)]="chosen"' : ''} [sort]="address.sort()" (sortChange)="address.show({ sort: $event })" />`}
+    ${looks.markup}
     <core-list-pages [count]="address.pageCount(found.total)" [page]="address.page()" (pageChange)="address.show({ page: $event })" />
   } @else {
     <core-list-empty icon="${entity.icon}" heading="No ${typographic(nameMany(entity))} yet" hint="${typographic(EMPTY_HINTS[entity.name] ?? `New ${nameMany(entity)} show up here by themselves.`)}" [isNarrowed]="address.isNarrowed()" (cleared)="address.clear()" />
@@ -270,7 +279,7 @@ ${
           : ''
       }`
     : ''
-}`,
+}${looks.members}`,
   });
 }
 
@@ -549,15 +558,22 @@ function rememberedParts({ domain, page, entity }) {
   @if (shown(); as all) {
     @if (items.value()?.length) {
       <core-list-toolbar searchLabel="Search in what you saved" [total]="all.length" live [text]="words()" (textChange)="words.set($event)" />
-      ${arranged(entity, 'grid', {
-        items: 'all',
-        label: `'${typographic(titleOf(page))}'`,
-        link,
-        below: `<button type="button" dsButton size="small" variant="ghost" (click)="store.${toggle}(${variable}.id)">
+      ${
+        withWays(
+          { domain, entity },
+          'all',
+          link,
+          arranged(entity, 'grid', {
+            items: 'all',
+            label: `'${typographic(titleOf(page))}'`,
+            link,
+            below: `<button type="button" dsButton size="small" variant="ghost" (click)="store.${toggle}(${variable}.id)">
         <ds-icon name="heart" [filled]="true" [size]="16" />
         {{ 'Let go' | text }}
       </button>`,
-      })}
+          }),
+        ).markup
+      }
     } @else {
       <ds-empty-state icon="heart" [heading]="'Nothing saved yet' | text">
         <p>{{ 'Press the heart on anything you like, and it waits for you here.' | text }}</p>

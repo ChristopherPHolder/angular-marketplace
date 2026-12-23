@@ -16,6 +16,8 @@ import { component, isPrivate, spec, titleOf } from './pages.mjs';
 import { many, nameMany, nameOne, readerOf } from './stores.mjs';
 import { VERBS } from './topics.mjs';
 import { happyPath, hasWay } from './usual-way.mjs';
+import { SPECIAL_STORES } from './special-stores.mjs';
+import { canQuickEdit, hasInspector } from './ways.mjs';
 
 /** What each action is called on a button, and what it needs to know. */
 const ACTIONS = {
@@ -208,6 +210,13 @@ function pagePart({
     domain.access === 'permission'
       ? permissionFor(domain.areaName, domain.name, 'manage')
       : undefined;
+  const inspects = hasInspector(entity);
+  // Only the store of what a domain is about can change it.
+  const edits = isMain && !SPECIAL_STORES[domain.path] && canQuickEdit(entity);
+  const inspector = inspects
+    ? `<entity-${entity.name}-inspector [${variable}]="shown"${edits ? ` [editable]="${permission ? 'canEdit()' : 'true'}" (saved)="save($event)"` : ''} />
+      ${edits ? `@if (saving.problem(); as problem) {\n<ds-alert tone="danger">{{ problem | text }}</ds-alert>\n}` : ''}`
+    : '';
   const call = isMain
     ? 'this.store.one(this.id)'
     : `this.store.${readerOf(entity)}(this.id)`;
@@ -251,7 +260,7 @@ function pagePart({
       }
     </ng-template>
     ${
-      hasStory || dates.length
+      hasStory || dates.length || inspects
         ? `<ng-template coreSlot="main"${story}>
       ${hasStory ? `<${parts.story} [${variable}]="shown" />` : ''}
       ${
@@ -262,6 +271,7 @@ function pagePart({
       </section>`
           : ''
       }
+      ${inspector}
     </ng-template>`
         : ''
     }
@@ -297,7 +307,12 @@ section:first-child { margin-block-start: 0; }
     }h2 { margin: 0 0 calc(var(--space) * 4); font: 600 1.25rem / 1.3 var(--font-heading); }
 .amount { margin: 0; font: 600 1.5rem / 1.3 var(--font-heading); }`,
     members: `  private readonly store = inject(${domain.storeName});
-${permission && steps ? '  private readonly permissions = inject(Permissions);' : ''}
+${permission && (steps || edits) ? '  private readonly permissions = inject(Permissions);' : ''}
+${
+  edits
+    ? `${permission ? `  protected readonly canEdit = computed(() => this.permissions.can('${permission}'));\n` : ''}  protected readonly saving = new Attempt();`
+    : ''
+}
 ${isSold ? '  private readonly market = inject(MarketStore);' : ''}
 ${follows ? '  private readonly layout = viewChild.required(PageLayout);' : ''}
 
@@ -344,6 +359,15 @@ ${
     const ${variable} = this.${variable}.value();
     if (!${variable}) return;
     await this.moving.run(async () => this.${variable}.set(await this.store.move(${variable}, status)));
+  }`
+    : ''
+}${
+  edits
+    ? `
+  protected async save(changes: Partial<${Type}>): Promise<void> {
+    const ${variable} = this.${variable}.value();
+    if (!${variable}) return;
+    await this.saving.run(async () => this.${variable}.set(await this.store.change(${variable}.id, changes)));
   }`
     : ''
 }`,
