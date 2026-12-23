@@ -594,6 +594,300 @@ export const blocks: AreaBlocks = {
       isForStaff: false,
     },
   ],
-  widgets: [],
-  widgetSettings: {},
+  widgets: [
+    {
+      name: 'treasury/home/cash-today',
+      label: 'Cash today',
+      module: 'treasury/home',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/home/low-balances',
+      label: 'Low balances',
+      module: 'treasury/home',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/home/pending-moves',
+      label: 'Pending moves',
+      module: 'treasury/home',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/cash-forecast/next-shortfall',
+      label: 'Next shortfall',
+      module: 'treasury/cash-forecast',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/cash-forecast/inflows',
+      label: 'Inflows',
+      module: 'treasury/cash-forecast',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/cash-forecast/outflows',
+      label: 'Outflows',
+      module: 'treasury/cash-forecast',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/payment-approvals/awaiting-two-signatures',
+      label: 'Awaiting two signatures',
+      module: 'treasury/payment-approvals',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/payment-approvals/cut-off-time',
+      label: 'Cut off time',
+      module: 'treasury/payment-approvals',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/payment-approvals/batch-total',
+      label: 'Batch total',
+      module: 'treasury/payment-approvals',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/credit-risk/watch-list',
+      label: 'Watch list',
+      module: 'treasury/credit-risk',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/credit-risk/overdue-exposure',
+      label: 'Overdue exposure',
+      module: 'treasury/credit-risk',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/credit-risk/reviews-due',
+      label: 'Reviews due',
+      module: 'treasury/credit-risk',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/collections-agency/promises-due',
+      label: 'Promises due',
+      module: 'treasury/collections-agency',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/collections-agency/recovered',
+      label: 'Recovered',
+      module: 'treasury/collections-agency',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/collections-agency/write-offs',
+      label: 'Write offs',
+      module: 'treasury/collections-agency',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/chargebacks/respond-by',
+      label: 'Respond by',
+      module: 'treasury/chargebacks',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/chargebacks/at-risk-amount',
+      label: 'At risk amount',
+      module: 'treasury/chargebacks',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/chargebacks/ratio-alert',
+      label: 'Ratio alert',
+      module: 'treasury/chargebacks',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/payment-providers/cheapest-route',
+      label: 'Cheapest route',
+      module: 'treasury/payment-providers',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/payment-providers/decline-rate',
+      label: 'Decline rate',
+      module: 'treasury/payment-providers',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/payment-providers/outages',
+      label: 'Outages',
+      module: 'treasury/payment-providers',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/loans/headroom',
+      label: 'Headroom',
+      module: 'treasury/loans',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/loans/next-interest',
+      label: 'Next interest',
+      module: 'treasury/loans',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/loans/covenants',
+      label: 'Covenants',
+      module: 'treasury/loans',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/guarantees/expiring',
+      label: 'Expiring',
+      module: 'treasury/guarantees',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/guarantees/committed-amount',
+      label: 'Committed amount',
+      module: 'treasury/guarantees',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/guarantees/claims',
+      label: 'Claims',
+      module: 'treasury/guarantees',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/currency-conversion/best-rate-today',
+      label: 'Best rate today',
+      module: 'treasury/currency-conversion',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/currency-conversion/spread-paid',
+      label: 'Spread paid',
+      module: 'treasury/currency-conversion',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/currency-conversion/scheduled',
+      label: 'Scheduled',
+      module: 'treasury/currency-conversion',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/fraud-payments/held-payments',
+      label: 'Held payments',
+      module: 'treasury/fraud-payments',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/fraud-payments/false-declines',
+      label: 'False declines',
+      module: 'treasury/fraud-payments',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/fraud-payments/loss-rate',
+      label: 'Loss rate',
+      module: 'treasury/fraud-payments',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/period-close/days-to-close',
+      label: 'Days to close',
+      module: 'treasury/period-close',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/period-close/blockers',
+      label: 'Blockers',
+      module: 'treasury/period-close',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'treasury/period-close/my-tasks',
+      label: 'My tasks',
+      module: 'treasury/period-close',
+      designs: [],
+      isForStaff: false,
+    },
+  ],
+  widgetSettings: {
+    'treasury/cash-forecast/inflows': () =>
+      import('@marketplace/treasury/cash-forecast/widget-inflows').then(
+        (m) => m.inflowsSettings,
+      ),
+    'treasury/cash-forecast/outflows': () =>
+      import('@marketplace/treasury/cash-forecast/widget-outflows').then(
+        (m) => m.outflowsSettings,
+      ),
+    'treasury/collections-agency/recovered': () =>
+      import('@marketplace/treasury/collections-agency/widget-recovered').then(
+        (m) => m.recoveredSettings,
+      ),
+    'treasury/payment-providers/outages': () =>
+      import('@marketplace/treasury/payment-providers/widget-outages').then(
+        (m) => m.outagesSettings,
+      ),
+    'treasury/loans/headroom': () =>
+      import('@marketplace/treasury/loans/widget-headroom').then(
+        (m) => m.headroomSettings,
+      ),
+    'treasury/loans/covenants': () =>
+      import('@marketplace/treasury/loans/widget-covenants').then(
+        (m) => m.covenantsSettings,
+      ),
+    'treasury/guarantees/expiring': () =>
+      import('@marketplace/treasury/guarantees/widget-expiring').then(
+        (m) => m.expiringSettings,
+      ),
+    'treasury/guarantees/claims': () =>
+      import('@marketplace/treasury/guarantees/widget-claims').then(
+        (m) => m.claimsSettings,
+      ),
+    'treasury/currency-conversion/scheduled': () =>
+      import('@marketplace/treasury/currency-conversion/widget-scheduled').then(
+        (m) => m.scheduledSettings,
+      ),
+    'treasury/period-close/blockers': () =>
+      import('@marketplace/treasury/period-close/widget-blockers').then(
+        (m) => m.blockersSettings,
+      ),
+  },
 };

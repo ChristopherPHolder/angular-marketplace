@@ -4,11 +4,13 @@ One library with these parts. Import each by its own path, such as `@marketplace
 
 - [home/feature-shell](home/feature-shell/README.md): Teach sellers, staff and customers (home). The routes.
 - [home/feature-learning-home](home/feature-learning-home/README.md): Teach sellers, staff and customers (home). The "learning home" page.
+- [home/widget-continue-learning](home/widget-continue-learning/README.md): Teach sellers, staff and customers (home). The "continue learning" widget.
 - [home/data-access](home/data-access/README.md): Teach sellers, staff and customers (home). Loads, keeps and changes it.
 - [home/testing](home/testing/README.md): Teach sellers, staff and customers (home). Fakes and sample data for tests.
 - [catalog/feature-shell](catalog/feature-shell/README.md): Teach sellers, staff and customers (catalog). The routes.
 - [catalog/feature-all-courses](catalog/feature-all-courses/README.md): Teach sellers, staff and customers (catalog). The "all courses" page.
 - [catalog/feature-course-page](catalog/feature-course-page/README.md): Teach sellers, staff and customers (catalog). The "course page" page.
+- [catalog/widget-course-tip](catalog/widget-course-tip/README.md): Teach sellers, staff and customers (catalog). The "course tip" widget.
 - [catalog/data-access](catalog/data-access/README.md): Teach sellers, staff and customers (catalog). Loads, keeps and changes it.
 - [catalog/testing](catalog/testing/README.md): Teach sellers, staff and customers (catalog). Fakes and sample data for tests.
 - [lessons/feature-shell](lessons/feature-shell/README.md): Teach sellers, staff and customers (lessons). The routes.
@@ -18,6 +20,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [exercises/feature-shell](exercises/feature-shell/README.md): Teach sellers, staff and customers (exercises). The routes.
 - [exercises/feature-exercise](exercises/feature-exercise/README.md): Teach sellers, staff and customers (exercises). The "exercise" page.
 - [exercises/feature-exercise-result](exercises/feature-exercise-result/README.md): Teach sellers, staff and customers (exercises). The "exercise result" page.
+- [exercises/widget-question-of-the-day](exercises/widget-question-of-the-day/README.md): Teach sellers, staff and customers (exercises). The "question of the day" widget.
 - [exercises/data-access](exercises/data-access/README.md): Teach sellers, staff and customers (exercises). Loads, keeps and changes it.
 - [exercises/testing](exercises/testing/README.md): Teach sellers, staff and customers (exercises). Fakes and sample data for tests.
 - [exams/feature-shell](exams/feature-shell/README.md): Teach sellers, staff and customers (exams). The routes.
@@ -33,12 +36,14 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [paths/feature-shell](paths/feature-shell/README.md): Teach sellers, staff and customers (paths). The routes.
 - [paths/feature-learning-paths](paths/feature-learning-paths/README.md): Teach sellers, staff and customers (paths). The "learning paths" page.
 - [paths/feature-learning-path](paths/feature-learning-path/README.md): Teach sellers, staff and customers (paths). The "learning path" page.
+- [paths/widget-path-progress](paths/widget-path-progress/README.md): Teach sellers, staff and customers (paths). The "path progress" widget.
 - [paths/data-access](paths/data-access/README.md): Teach sellers, staff and customers (paths). Loads, keeps and changes it.
 - [paths/testing](paths/testing/README.md): Teach sellers, staff and customers (paths). Fakes and sample data for tests.
 - [webinars/feature-shell](webinars/feature-shell/README.md): Teach sellers, staff and customers (webinars). The routes.
 - [webinars/feature-webinars](webinars/feature-webinars/README.md): Teach sellers, staff and customers (webinars). The "webinars" page.
 - [webinars/feature-webinar](webinars/feature-webinar/README.md): Teach sellers, staff and customers (webinars). The "webinar" page.
 - [webinars/feature-webinar-room](webinars/feature-webinar-room/README.md): Teach sellers, staff and customers (webinars). The "webinar room" page.
+- [webinars/widget-next-webinar](webinars/widget-next-webinar/README.md): Teach sellers, staff and customers (webinars). The "next webinar" widget.
 - [webinars/data-access](webinars/data-access/README.md): Teach sellers, staff and customers (webinars). Loads, keeps and changes it.
 - [webinars/testing](webinars/testing/README.md): Teach sellers, staff and customers (webinars). Fakes and sample data for tests.
 - [course-editor/feature-shell](course-editor/feature-shell/README.md): Teach sellers, staff and customers (course editor). The routes.
@@ -51,6 +56,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [groups/feature-learning-groups](groups/feature-learning-groups/README.md): Teach sellers, staff and customers (groups). The "learning groups" page.
 - [groups/feature-learning-group](groups/feature-learning-group/README.md): Teach sellers, staff and customers (groups). The "learning group" page.
 - [groups/feature-assign-a-course](groups/feature-assign-a-course/README.md): Teach sellers, staff and customers (groups). The "assign a course" page.
+- [groups/widget-overdue-courses](groups/widget-overdue-courses/README.md): Teach sellers, staff and customers (groups). The "overdue courses" widget.
 - [groups/data-access](groups/data-access/README.md): Teach sellers, staff and customers (groups). Loads, keeps and changes it.
 - [groups/testing](groups/testing/README.md): Teach sellers, staff and customers (groups). Fakes and sample data for tests.
 - [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

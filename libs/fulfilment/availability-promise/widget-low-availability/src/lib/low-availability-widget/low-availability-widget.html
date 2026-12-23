@@ -1,0 +1,25 @@
+@if (stockItems.hasValue()) {
+  @if (!stockItems.value().items.length) {
+    <ds-empty-state [heading]="'Everything is available' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-stock-item-row
+        *coreEach="let stockItem of stockItems.value().items"
+        [stockItem]="stockItem"
+        [link]="
+          'fulfilment/availability-promise/availability-pool/' + stockItem.id
+        "
+      />
+    </core-arrangement>
+  }
+} @else if (stockItems.error()) {
+  <core-error-message
+    message="We couldn’t load the stock"
+    (retry)="stockItems.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

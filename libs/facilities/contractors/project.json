@@ -1,0 +1,31 @@
+{
+  "name": "facilities-contractors",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/facilities/contractors",
+  "prefix": "facilities",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:facilities"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/facilities/contractors/ng-package.json",
+        "tsConfig": "libs/facilities/contractors/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/facilities/contractors/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

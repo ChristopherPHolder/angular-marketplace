@@ -1,0 +1,21 @@
+{
+  "name": "@marketplace/records/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/records/auctions": "0.0.1",
+    "@marketplace/records/catalog": "0.0.1",
+    "@marketplace/records/governance": "0.0.1",
+    "@marketplace/records/logistics": "0.0.1",
+    "@marketplace/records/money": "0.0.1",
+    "@marketplace/records/outreach": "0.0.1",
+    "@marketplace/records/people": "0.0.1",
+    "@marketplace/records/sales": "0.0.1",
+    "@marketplace/records/stock": "0.0.1",
+    "@marketplace/records/technology": "0.0.1",
+    "@marketplace/records/work": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

@@ -1,0 +1,88 @@
+<core-page-layout page="records/governance/abuse-reports">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Reports"
+      intro="Every record of this kind: reports."
+    />
+    <nav [attr.aria-label]="'Other records' | text">
+      <a coreMarketLink="records/governance/cases">{{ 'Cases' | text }}</a>
+      <a coreMarketLink="records/governance/approval-rules">{{
+        'Approval rules' | text
+      }}</a>
+      <a coreMarketLink="records/governance/business-rules">{{
+        'Rules' | text
+      }}</a>
+      <a coreMarketLink="records/governance/policies">{{
+        'Policies' | text
+      }}</a>
+      <a coreMarketLink="records/governance/certificates">{{
+        'Certificates' | text
+      }}</a>
+      <a coreMarketLink="records/governance/incidents">{{
+        'Incidents' | text
+      }}</a>
+      <a coreMarketLink="records/governance/forms">{{ 'Forms' | text }}</a>
+      <a coreMarketLink="records/governance/form-answers">{{
+        'Answers' | text
+      }}</a>
+    </nav>
+    <core-list-toolbar
+      searchLabel="Search in reports"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <entity-abuse-report-ways
+          [abuseReports]="found.items"
+          link="records/governance/abuse-reports"
+          [editable]="canManage()"
+          (moved)="move($event.ids, $event.status)"
+        >
+          <ul>
+            @for (one of found.items; track one.id) {
+              <li>
+                <entity-abuse-report-row
+                  [abuseReport]="one"
+                  [link]="'records/governance/abuse-reports/' + one.id"
+                />
+              </li>
+            }
+          </ul>
+        </entity-abuse-report-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          heading="Nothing here yet"
+          hint="Records show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the records"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

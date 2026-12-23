@@ -1,0 +1,31 @@
+{
+  "name": "trust-safety-counterfeits",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/trust-safety/counterfeits",
+  "prefix": "trust-safety",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:trust-safety"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/trust-safety/counterfeits/ng-package.json",
+        "tsConfig": "libs/trust-safety/counterfeits/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/trust-safety/counterfeits/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

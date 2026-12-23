@@ -1,0 +1,31 @@
+{
+  "name": "quality-audits-supplier",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/quality/audits-supplier",
+  "prefix": "quality",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:quality"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/quality/audits-supplier/ng-package.json",
+        "tsConfig": "libs/quality/audits-supplier/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/quality/audits-supplier/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

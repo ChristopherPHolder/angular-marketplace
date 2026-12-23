@@ -1,0 +1,29 @@
+@if (messageTemplates.hasValue()) {
+  @if (!messageTemplates.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nothing is waiting to go out' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-message-template-row
+        *coreEach="let messageTemplate of messageTemplates.value().items"
+        [messageTemplate]="messageTemplate"
+        [link]="
+          'seller-relations/announcements-desk/seller-bulletin/' +
+          messageTemplate.id
+        "
+      />
+    </core-arrangement>
+  }
+} @else if (messageTemplates.error()) {
+  <core-error-message
+    message="We couldn’t load the messages"
+    (retry)="messageTemplates.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

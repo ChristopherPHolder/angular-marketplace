@@ -1,0 +1,22 @@
+@if (liveShows.hasValue()) {
+  @if (!liveShows.value().items.length) {
+    <ds-empty-state [heading]="'No show is on' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="carousel" [label]="options.title | text">
+      <entity-live-show-card
+        *coreEach="let liveShow of liveShows.value().items"
+        [liveShow]="liveShow"
+      />
+    </core-arrangement>
+  }
+} @else if (liveShows.error()) {
+  <core-error-message
+    message="We couldn’t load the live shows"
+    (retry)="liveShows.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

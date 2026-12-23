@@ -1,0 +1,31 @@
+{
+  "name": "@marketplace/records/technology",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/errors": "0.0.1",
+    "@marketplace/core/layout": "0.0.1",
+    "@marketplace/core/localization": "0.0.1",
+    "@marketplace/core/navigation": "0.0.1",
+    "@marketplace/core/permissions": "0.0.1",
+    "@marketplace/core/seo": "0.0.1",
+    "@marketplace/core/tables": "0.0.1",
+    "@marketplace/design-system": "0.0.1",
+    "@marketplace/entities/api-key": "0.0.1",
+    "@marketplace/entities/api-request": "0.0.1",
+    "@marketplace/entities/app": "0.0.1",
+    "@marketplace/entities/installed-app": "0.0.1",
+    "@marketplace/entities/market": "0.0.1",
+    "@marketplace/entities/metric": "0.0.1",
+    "@marketplace/entities/release": "0.0.1",
+    "@marketplace/entities/source-connection": "0.0.1",
+    "@marketplace/entities/sync-run": "0.0.1",
+    "@marketplace/entities/webhook": "0.0.1",
+    "@marketplace/entities/webhook-delivery": "0.0.1",
+    "@marketplace/entities/workflow": "0.0.1",
+    "@marketplace/entities/workflow-run": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

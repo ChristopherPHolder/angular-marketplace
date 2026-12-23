@@ -1,0 +1,49 @@
+@if (rentals.hasValue()) {
+  @if (!rentals.value().items.length) {
+    <ds-empty-state
+      [heading]="'Everything came back in time' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Rental' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Price' | text }}</th>
+            <th scope="col">{{ 'From' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of rentals.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="'rentals/late-returns/late-case/' + item.id"
+                  >{{ item | rentalTitle }}</a
+                >
+              </th>
+              <td><entity-rental-label [rental]="item" /></td>
+              <td>{{ item.price | money }}</td>
+              <td>
+                <time [attr.datetime]="item.from">{{ item.from | date }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (rentals.error()) {
+  <core-error-message
+    message="We couldn’t load the rentals"
+    (retry)="rentals.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/cross-border/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/cross-border/brokers": "0.0.1",
+    "@marketplace/cross-border/commodity-codes": "0.0.1",
+    "@marketplace/cross-border/duties": "0.0.1",
+    "@marketplace/cross-border/exchange-risk": "0.0.1",
+    "@marketplace/cross-border/home": "0.0.1",
+    "@marketplace/cross-border/import-taxes": "0.0.1",
+    "@marketplace/cross-border/local-payments": "0.0.1",
+    "@marketplace/cross-border/local-rules": "0.0.1",
+    "@marketplace/cross-border/restrictions": "0.0.1",
+    "@marketplace/cross-border/sizing-localization": "0.0.1",
+    "@marketplace/cross-border/trade-agreements": "0.0.1",
+    "@marketplace/cross-border/translations": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

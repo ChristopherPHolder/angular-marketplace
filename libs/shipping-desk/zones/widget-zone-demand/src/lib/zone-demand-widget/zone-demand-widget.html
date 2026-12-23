@@ -1,0 +1,31 @@
+@if (deliveryAreas.hasValue()) {
+  @if (!rows().length) {
+    <ds-empty-state [heading]="'No zones yet' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-line-chart
+      [label]="'Days' | text"
+      [categories]="labels()"
+      [series]="series()"
+      [format]="{ maximumFractionDigits: 1 }"
+    />
+    <ds-stat-group>
+      @for (figure of figures(); track figure.name) {
+        <ds-stat
+          [label]="figure.name | text"
+          [value]="figure.value | number: { maximumFractionDigits: 1 }"
+          [changeNote]="figure.label"
+        />
+      }
+    </ds-stat-group>
+  }
+} @else if (deliveryAreas.error()) {
+  <core-error-message
+    message="We couldn’t load the delivery areas"
+    (retry)="deliveryAreas.reload()"
+  />
+} @else {
+  <ds-loading-state like="chart" [label]="'Loading' | text" />
+}

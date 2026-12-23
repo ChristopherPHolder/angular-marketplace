@@ -1,0 +1,26 @@
+@if (plans.hasValue()) {
+  @if (!plans.value().items.length) {
+    <ds-empty-state [heading]="'No cycle is open' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ul class="items" [attr.aria-label]="options.title | text">
+      @for (item of plans.value().items; track item.id) {
+        <li>
+          <entity-plan-row
+            [plan]="item"
+            [link]="'planning/home/planning-cycle/' + item.id"
+          />
+        </li>
+      }
+    </ul>
+  }
+} @else if (plans.error()) {
+  <core-error-message
+    message="We couldn’t load the plans"
+    (retry)="plans.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

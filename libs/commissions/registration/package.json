@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/commissions/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/commissions/home": "0.0.1",
+    "@marketplace/commissions/incentive-offers": "0.0.1",
+    "@marketplace/commissions/listing-fees": "0.0.1",
+    "@marketplace/commissions/negotiated-terms": "0.0.1",
+    "@marketplace/commissions/payout-runs": "0.0.1",
+    "@marketplace/commissions/reconciliation": "0.0.1",
+    "@marketplace/commissions/reserves-holds": "0.0.1",
+    "@marketplace/commissions/revenue-planning": "0.0.1",
+    "@marketplace/commissions/schedules": "0.0.1",
+    "@marketplace/commissions/seller-invoices": "0.0.1",
+    "@marketplace/commissions/seller-plans": "0.0.1",
+    "@marketplace/commissions/tax-collection": "0.0.1",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

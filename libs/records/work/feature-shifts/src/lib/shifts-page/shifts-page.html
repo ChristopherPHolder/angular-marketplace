@@ -1,0 +1,84 @@
+<core-page-layout page="records/work/shifts">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Shifts"
+      intro="Every record of this kind: shifts."
+    />
+    <nav [attr.aria-label]="'Other records' | text">
+      <a coreMarketLink="records/work/tasks">{{ 'Tasks' | text }}</a>
+      <a coreMarketLink="records/work/time-entries">{{
+        'Time entries' | text
+      }}</a>
+      <a coreMarketLink="records/work/absences">{{ 'Absences' | text }}</a>
+      <a coreMarketLink="records/work/trainings">{{ 'Trainings' | text }}</a>
+      <a coreMarketLink="records/work/jobs">{{ 'Jobs' | text }}</a>
+      <a coreMarketLink="records/work/job-applications">{{
+        'Applicants' | text
+      }}</a>
+      <a coreMarketLink="records/work/courses">{{ 'Courses' | text }}</a>
+      <a coreMarketLink="records/work/course-progresses">{{
+        'Progress in courses' | text
+      }}</a>
+      <a coreMarketLink="records/work/projects">{{ 'Projects' | text }}</a>
+      <a coreMarketLink="records/work/documents">{{ 'Documents' | text }}</a>
+    </nav>
+    <core-list-toolbar
+      searchLabel="Search in shifts"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <entity-shift-ways
+          [shifts]="found.items"
+          link="records/work/shifts"
+          [editable]="canManage()"
+          (moved)="move($event.ids, $event.status)"
+        >
+          <ul>
+            @for (one of found.items; track one.id) {
+              <li>
+                <entity-shift-row
+                  [shift]="one"
+                  [link]="'records/work/shifts/' + one.id"
+                />
+              </li>
+            }
+          </ul>
+        </entity-shift-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          heading="Nothing here yet"
+          hint="Records show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the records"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

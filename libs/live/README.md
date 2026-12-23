@@ -4,11 +4,13 @@ One library with these parts. Import each by its own path, such as `@marketplace
 
 - [home/feature-shell](home/feature-shell/README.md): Sell and entertain in live shows (home). The routes.
 - [home/feature-live-now](home/feature-live-now/README.md): Sell and entertain in live shows (home). The "live now" page.
+- [home/widget-live-now](home/widget-live-now/README.md): Sell and entertain in live shows (home). The "live now" widget.
 - [home/data-access](home/data-access/README.md): Sell and entertain in live shows (home). Loads, keeps and changes it.
 - [home/testing](home/testing/README.md): Sell and entertain in live shows (home). Fakes and sample data for tests.
 - [shows/feature-shell](shows/feature-shell/README.md): Sell and entertain in live shows (shows). The routes.
 - [shows/feature-shows](shows/feature-shows/README.md): Sell and entertain in live shows (shows). The "shows" page.
 - [shows/feature-show](shows/feature-show/README.md): Sell and entertain in live shows (shows). The "show" page.
+- [shows/widget-next-show](shows/widget-next-show/README.md): Sell and entertain in live shows (shows). The "next show" widget.
 - [shows/data-access](shows/data-access/README.md): Sell and entertain in live shows (shows). Loads, keeps and changes it.
 - [shows/testing](shows/testing/README.md): Sell and entertain in live shows (shows). Fakes and sample data for tests.
 - [room/feature-shell](room/feature-shell/README.md): Sell and entertain in live shows (room). The routes.
@@ -18,6 +20,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [replays/feature-shell](replays/feature-shell/README.md): Sell and entertain in live shows (replays). The routes.
 - [replays/feature-replays](replays/feature-replays/README.md): Sell and entertain in live shows (replays). The "replays" page.
 - [replays/feature-replay](replays/feature-replay/README.md): Sell and entertain in live shows (replays). The "replay" page.
+- [replays/widget-best-moments](replays/widget-best-moments/README.md): Sell and entertain in live shows (replays). The "best moments" widget.
 - [replays/data-access](replays/data-access/README.md): Sell and entertain in live shows (replays). Loads, keeps and changes it.
 - [replays/testing](replays/testing/README.md): Sell and entertain in live shows (replays). Fakes and sample data for tests.
 - [planning/feature-shell](planning/feature-shell/README.md): Sell and entertain in live shows (planning). The routes.
@@ -34,6 +37,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [audience/feature-shell](audience/feature-shell/README.md): Sell and entertain in live shows (audience). The routes.
 - [audience/feature-audience-questions](audience/feature-audience-questions/README.md): Sell and entertain in live shows (audience). The "audience questions" page.
 - [audience/feature-audience-vote](audience/feature-audience-vote/README.md): Sell and entertain in live shows (audience). The "audience vote" page.
+- [audience/widget-live-vote](audience/widget-live-vote/README.md): Sell and entertain in live shows (audience). The "live vote" widget.
 - [audience/data-access](audience/data-access/README.md): Sell and entertain in live shows (audience). Loads, keeps and changes it.
 - [audience/testing](audience/testing/README.md): Sell and entertain in live shows (audience). Fakes and sample data for tests.
 - [moderation/feature-shell](moderation/feature-shell/README.md): Sell and entertain in live shows (moderation). The routes.
@@ -42,6 +46,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [moderation/testing](moderation/testing/README.md): Sell and entertain in live shows (moderation). Fakes and sample data for tests.
 - [results/feature-shell](results/feature-shell/README.md): Sell and entertain in live shows (results). The routes.
 - [results/feature-show-results](results/feature-show-results/README.md): Sell and entertain in live shows (results). The "show results" page.
+- [results/widget-show-sales](results/widget-show-sales/README.md): Sell and entertain in live shows (results). The "show sales" widget.
 - [results/data-access](results/data-access/README.md): Sell and entertain in live shows (results). Loads, keeps and changes it.
 - [results/testing](results/testing/README.md): Sell and entertain in live shows (results). Fakes and sample data for tests.
 - [hosts/feature-shell](hosts/feature-shell/README.md): Sell and entertain in live shows (hosts). The routes.

@@ -1,0 +1,99 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import {
+  InvoiceRepositoryFake,
+  invoiceMother,
+} from '@marketplace/entities/invoice/testing';
+import {
+  FreightAuditSeed,
+  provideFreightAuditFakes,
+} from '@marketplace/shipping-desk/freight-audit/testing';
+import { CreditsPendingWidget } from '../credits-pending-widget/credits-pending-widget';
+
+describe(CreditsPendingWidget, () => {
+  it('shows no more than the market wants', async () => {
+    mountCreditsPending({ options: { count: 2 } });
+
+    await screen.findAllByText(invoiceMother.list(1)[0].number);
+    expect(screen.queryByText(invoiceMother.list(3)[2].number)).toBeNull();
+  });
+
+  it('leaves the heading to a tab around it', async () => {
+    mountCreditsPending({ label: 'In a tab' });
+
+    await screen.findAllByText(invoiceMother.list(1)[0].number);
+    expect(
+      screen.queryByRole('heading', { name: 'Credits pending' }),
+    ).toBeNull();
+  });
+
+  it('disappears when there is nothing to show', async () => {
+    mountCreditsPending({
+      seed: { invoices: [] },
+      options: { whenEmpty: 'hide' },
+    });
+
+    const words = await screen.findByText('No credit is pending');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountCreditsPending({ seed: { invoices: [] } });
+
+    const words = await screen.findByText('No credit is pending');
+    expect(words.closest('[hidden]')).toBeNull();
+  });
+
+  it('can be tried again when loading failed', async () => {
+    const repository = mountCreditsPending({ refusal: 503 });
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    repository.refuse(undefined);
+    await userEvent.click(again);
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
+      .toBeNull();
+  });
+
+  it('says what matters', async () => {
+    mountCreditsPending();
+
+    expect(
+      (await screen.findAllByText(invoiceMother.list(1)[0].number)).length,
+    ).toBeGreaterThan(0);
+  });
+
+  function mountCreditsPending({
+    seed = {
+      invoices: invoiceMother.list(4, {
+        status: 'open',
+        dueAt: '2026-03-02T10:00:00Z',
+      }),
+    },
+    refusal,
+    ...placed
+  }: Partial<PlacedWidget> & {
+    readonly seed?: FreightAuditSeed;
+    readonly refusal?: number;
+  } = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWidget(placed),
+        provideFreightAuditFakes(seed),
+        provideRouter([{ path: '**', children: [] }]),
+        provideApiClientFake(),
+      ],
+    });
+    const repository = TestBed.inject(InvoiceRepositoryFake);
+    repository.refuse(refusal);
+    TestBed.createComponent(CreditsPendingWidget);
+    return repository;
+  }
+});

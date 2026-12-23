@@ -1,0 +1,28 @@
+@if (reviews.hasValue()) {
+  @if (!reviews.value().items.length) {
+    <ds-empty-state [heading]="'Nobody has rated yet' | text" [level]="3" />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="star" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ reviews.value().items[0] | reviewTitle }}</h2>
+        <p>{{ reviews.value().items[0].text }}</p>
+
+        <a
+          dsButton
+          size="large"
+          [coreMarketLink]="'field-service/customer-ratings'"
+          >{{ options.link | text }}</a
+        >
+      </div>
+    </div>
+  }
+} @else if (reviews.error()) {
+  <core-error-message
+    message="We couldn’t load the reviews"
+    (retry)="reviews.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

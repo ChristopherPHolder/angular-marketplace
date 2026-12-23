@@ -1,0 +1,92 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import {
+  ExperimentRepositoryFake,
+  experimentMother,
+} from '@marketplace/entities/experiment/testing';
+import {
+  ABTestsSeed,
+  provideABTestsFakes,
+} from '@marketplace/personalization/a-b-tests/testing';
+import { RunningTestsWidget } from '../running-tests-widget/running-tests-widget';
+
+describe(RunningTestsWidget, () => {
+  it('shows no more than the market wants', async () => {
+    mountRunningTests({ options: { count: 2 } });
+
+    await screen.findAllByText(experimentMother.list(1)[0].name);
+    expect(screen.queryByText(experimentMother.list(3)[2].name)).toBeNull();
+  });
+
+  it('leaves the heading to a tab around it', async () => {
+    mountRunningTests({ label: 'In a tab' });
+
+    await screen.findAllByText(experimentMother.list(1)[0].name);
+    expect(screen.queryByRole('heading', { name: 'Running tests' })).toBeNull();
+  });
+
+  it('disappears when there is nothing to show', async () => {
+    mountRunningTests({
+      seed: { experiments: [] },
+      options: { whenEmpty: 'hide' },
+    });
+
+    const words = await screen.findByText('No test is running');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountRunningTests({ seed: { experiments: [] } });
+
+    const words = await screen.findByText('No test is running');
+    expect(words.closest('[hidden]')).toBeNull();
+  });
+
+  it('can be tried again when loading failed', async () => {
+    const repository = mountRunningTests({ refusal: 503 });
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    repository.refuse(undefined);
+    await userEvent.click(again);
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
+      .toBeNull();
+  });
+
+  it('says what matters', async () => {
+    mountRunningTests();
+
+    expect(
+      (await screen.findAllByText(experimentMother.list(1)[0].name)).length,
+    ).toBeGreaterThan(0);
+  });
+
+  function mountRunningTests({
+    seed = { experiments: experimentMother.list(4, { status: 'running' }) },
+    refusal,
+    ...placed
+  }: Partial<PlacedWidget> & {
+    readonly seed?: ABTestsSeed;
+    readonly refusal?: number;
+  } = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWidget(placed),
+        provideABTestsFakes(seed),
+        provideRouter([{ path: '**', children: [] }]),
+        provideApiClientFake(),
+      ],
+    });
+    const repository = TestBed.inject(ExperimentRepositoryFake);
+    repository.refuse(refusal);
+    TestBed.createComponent(RunningTestsWidget);
+    return repository;
+  }
+});

@@ -1,0 +1,23 @@
+@if (budgets.hasValue()) {
+  @if (!budgets.value().items.length) {
+    <ds-empty-state [heading]="'No budget is overdrawn' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-budget-row
+        *coreEach="let budget of budgets.value().items"
+        [budget]="budget"
+        [link]="'planning/open-to-buy/buying-budget/' + budget.id"
+      />
+    </core-arrangement>
+  }
+} @else if (budgets.error()) {
+  <core-error-message
+    message="We couldn’t load the budgets"
+    (retry)="budgets.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

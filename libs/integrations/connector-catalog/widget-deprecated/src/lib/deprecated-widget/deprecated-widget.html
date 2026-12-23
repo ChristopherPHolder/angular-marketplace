@@ -1,0 +1,53 @@
+@if (apps.hasValue()) {
+  @if (!apps.value().items.length) {
+    <ds-empty-state [heading]="'Nothing is being retired' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'App' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Costs' | text }}</th>
+            <th scope="col">{{ 'Category' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of apps.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'integrations/connector-catalog/connector-profile/' +
+                    item.id
+                  "
+                  >{{ item | appTitle }}</a
+                >
+              </th>
+              <td><entity-app-label [app]="item" /></td>
+              <td>
+                @if (item.price !== undefined) {
+                  {{ item.price | money }}
+                } @else {
+                  –
+                }
+              </td>
+              <td>{{ item.category | choice: categoryOptions }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (apps.error()) {
+  <core-error-message
+    message="We couldn’t load the apps"
+    (retry)="apps.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

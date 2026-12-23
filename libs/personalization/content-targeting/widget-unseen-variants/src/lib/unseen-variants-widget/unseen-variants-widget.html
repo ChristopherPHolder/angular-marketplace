@@ -1,0 +1,51 @@
+@if (articles.hasValue()) {
+  @if (!articles.value().items.length) {
+    <ds-empty-state [heading]="'Everything has been seen' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Article' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Kind' | text }}</th>
+            <th scope="col">{{ 'Changed' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of shown(); track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'personalization/content-targeting/content-variant/' +
+                    item.id
+                  "
+                  >{{ item | articleTitle }}</a
+                >
+              </th>
+              <td><entity-article-label [article]="item" /></td>
+              <td>{{ item.kind | choice: kindOptions }}</td>
+              <td>
+                <time [attr.datetime]="item.updatedAt">{{
+                  item.updatedAt | date
+                }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (articles.error()) {
+  <core-error-message
+    message="We couldn’t load the articles"
+    (retry)="articles.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

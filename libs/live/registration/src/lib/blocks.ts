@@ -233,6 +233,42 @@ export const blocks: AreaBlocks = {
       isForStaff: false,
     },
   ],
-  widgets: [],
+  widgets: [
+    {
+      name: 'live/home/live-now',
+      label: 'Live now',
+      module: 'live/home',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'live/shows/next-show',
+      label: 'Next show',
+      module: 'live/shows',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'live/replays/best-moments',
+      label: 'Best moments',
+      module: 'live/replays',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'live/audience/live-vote',
+      label: 'Live vote',
+      module: 'live/audience',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'live/results/show-sales',
+      label: 'Show sales',
+      module: 'live/results',
+      designs: [],
+      isForStaff: false,
+    },
+  ],
   widgetSettings: {},
 };

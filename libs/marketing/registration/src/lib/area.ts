@@ -25,8 +25,13 @@ export const marketingArea: AreaRegistration = {
   widgets: widgetsOf(
     'marketing',
     {
+      plan: ['running-campaigns'],
+      campaigns: ['campaign-result'],
       newsletters: ['newsletter-result'],
       coupons: ['coupons-used'],
+      contests: ['running-contest'],
+      launches: ['launch-countdown'],
+      partners: ['partner-link'],
       'spin-and-win': ['wheel-of-offers', 'scratch-card', 'advent-calendar'],
       'price-comparison': ['feed-health'],
     },

@@ -442,7 +442,7 @@ a { display: grid; grid-template-columns: auto 1fr auto auto; align-items: cente
  */
 export const trail = family((at, say) => {
   const entity = entityOf(say.entity);
-  const { variable, typeName, plural } = namesOf(entity);
+  const { variable, typeName, plural, propertyName } = namesOf(entity);
   const id = `${variable}Id`;
   const domain = domainOf(at.domain);
   const call = domain.main === entity ? 'one' : variable;

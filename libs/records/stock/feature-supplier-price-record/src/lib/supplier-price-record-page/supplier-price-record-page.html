@@ -1,0 +1,34 @@
+<core-page-layout page="records/stock/supplier-price-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/stock/supplier-prices">{{
+      'Supplier prices' | text
+    }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading
+        [heading]="shown | supplierPriceTitle"
+        intro="Supplier price"
+      />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-supplier-price-inspector
+        [supplierPrice]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-supplier-price-label [supplierPrice]="shown" />
+        <entity-supplier-price-highlight [supplierPrice]="shown" />
+        <entity-supplier-price-card [supplierPrice]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,25 @@
+@if (certificates.hasValue()) {
+  @if (!certificates.value().items.length) {
+    <ds-empty-state [heading]="'No certificates yet' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement even [label]="options.title | text">
+      <entity-certificate-card
+        *coreEach="let certificate of certificates.value().items"
+        [certificate]="certificate"
+        [link]="
+          'insurance/certificates-of-cover/cover-certificate/' + certificate.id
+        "
+      />
+    </core-arrangement>
+  }
+} @else if (certificates.error()) {
+  <core-error-message
+    message="We couldn’t load the certificates"
+    (retry)="certificates.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/fulfilment/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/fulfilment/availability-promise": "0.0.1",
+    "@marketplace/fulfilment/backorders": "0.0.1",
+    "@marketplace/fulfilment/dropship": "0.0.1",
+    "@marketplace/fulfilment/exceptions": "0.0.1",
+    "@marketplace/fulfilment/home": "0.0.1",
+    "@marketplace/fulfilment/nodes": "0.0.1",
+    "@marketplace/fulfilment/peak-readiness": "0.0.1",
+    "@marketplace/fulfilment/pickup-network": "0.0.1",
+    "@marketplace/fulfilment/preorders": "0.0.1",
+    "@marketplace/fulfilment/sourcing-rules": "0.0.1",
+    "@marketplace/fulfilment/splits": "0.0.1",
+    "@marketplace/fulfilment/store-fulfilment": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

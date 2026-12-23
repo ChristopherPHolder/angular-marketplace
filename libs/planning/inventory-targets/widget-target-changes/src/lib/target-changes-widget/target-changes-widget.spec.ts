@@ -1,0 +1,96 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import {
+  GoalRepositoryFake,
+  goalMother,
+} from '@marketplace/entities/goal/testing';
+import {
+  InventoryTargetsSeed,
+  provideInventoryTargetsFakes,
+} from '@marketplace/planning/inventory-targets/testing';
+import { TargetChangesWidget } from '../target-changes-widget/target-changes-widget';
+
+describe(TargetChangesWidget, () => {
+  it('shows no more than the market wants', async () => {
+    mountTargetChanges({ options: { count: 2 } });
+
+    await screen.findAllByText(goalMother.list(1)[0].title);
+    expect(screen.queryByText(goalMother.list(3)[2].title)).toBeNull();
+  });
+
+  it('leaves the heading to a tab around it', async () => {
+    mountTargetChanges({ label: 'In a tab' });
+
+    await screen.findAllByText(goalMother.list(1)[0].title);
+    expect(
+      screen.queryByRole('heading', { name: 'Target changes' }),
+    ).toBeNull();
+  });
+
+  it('disappears when there is nothing to show', async () => {
+    mountTargetChanges({ seed: { goals: [] }, options: { whenEmpty: 'hide' } });
+
+    const words = await screen.findByText('No target was changed');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountTargetChanges({ seed: { goals: [] } });
+
+    const words = await screen.findByText('No target was changed');
+    expect(words.closest('[hidden]')).toBeNull();
+  });
+
+  it('can be tried again when loading failed', async () => {
+    const repository = mountTargetChanges({ refusal: 503 });
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    repository.refuse(undefined);
+    await userEvent.click(again);
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
+      .toBeNull();
+  });
+
+  it('says what matters', async () => {
+    mountTargetChanges();
+
+    expect(
+      (await screen.findAllByText(goalMother.list(1)[0].title)).length,
+    ).toBeGreaterThan(0);
+  });
+
+  function mountTargetChanges({
+    seed = {
+      goals: goalMother.list(4, {
+        status: 'at-risk',
+        dueAt: '2026-03-02T10:00:00Z',
+      }),
+    },
+    refusal,
+    ...placed
+  }: Partial<PlacedWidget> & {
+    readonly seed?: InventoryTargetsSeed;
+    readonly refusal?: number;
+  } = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWidget(placed),
+        provideInventoryTargetsFakes(seed),
+        provideRouter([{ path: '**', children: [] }]),
+        provideApiClientFake(),
+      ],
+    });
+    const repository = TestBed.inject(GoalRepositoryFake);
+    repository.refuse(refusal);
+    TestBed.createComponent(TargetChangesWidget);
+    return repository;
+  }
+});

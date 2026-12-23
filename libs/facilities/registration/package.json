@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/facilities/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/facilities/building-incidents": "0.0.1",
+    "@marketplace/facilities/cleaning": "0.0.1",
+    "@marketplace/facilities/contractors": "0.0.1",
+    "@marketplace/facilities/energy": "0.0.1",
+    "@marketplace/facilities/equipment": "0.0.1",
+    "@marketplace/facilities/home": "0.0.1",
+    "@marketplace/facilities/keys-and-badges": "0.0.1",
+    "@marketplace/facilities/preventive": "0.0.1",
+    "@marketplace/facilities/safety-walks": "0.0.1",
+    "@marketplace/facilities/spaces": "0.0.1",
+    "@marketplace/facilities/spare-supplies": "0.0.1",
+    "@marketplace/facilities/visitors-log": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

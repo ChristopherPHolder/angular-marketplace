@@ -1,0 +1,26 @@
+@if (recalls.hasValue()) {
+  @if (!recalls.value().items.length) {
+    <ds-empty-state
+      [heading]="'Every buyer has been told' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-recall-row
+        *coreEach="let recall of recalls.value().items"
+        [recall]="recall"
+        [link]="'trust-safety/product-recalls/recall-match/' + recall.id"
+      />
+    </core-arrangement>
+  }
+} @else if (recalls.error()) {
+  <core-error-message
+    message="We couldn’t load the recalls"
+    (retry)="recalls.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

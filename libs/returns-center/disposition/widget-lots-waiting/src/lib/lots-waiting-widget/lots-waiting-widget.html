@@ -1,0 +1,26 @@
+@if (stockItems.hasValue()) {
+  @if (!stockItems.value().items.length) {
+    <ds-empty-state [heading]="'No lot is waiting' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ul class="items" [attr.aria-label]="options.title | text">
+      @for (item of stockItems.value().items; track item.id) {
+        <li>
+          <entity-stock-item-row
+            [stockItem]="item"
+            [link]="'returns-center/disposition/disposition-lot/' + item.id"
+          />
+        </li>
+      }
+    </ul>
+  }
+} @else if (stockItems.error()) {
+  <core-error-message
+    message="We couldn’t load the stock"
+    (retry)="stockItems.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

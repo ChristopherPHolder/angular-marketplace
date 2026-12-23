@@ -1,0 +1,99 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import {
+  CertificateRepositoryFake,
+  certificateMother,
+} from '@marketplace/entities/certificate/testing';
+import {
+  ProductFootprintSeed,
+  provideProductFootprintFakes,
+} from '@marketplace/sustainability/product-footprint/testing';
+import { ClaimsToCheckWidget } from '../claims-to-check-widget/claims-to-check-widget';
+
+describe(ClaimsToCheckWidget, () => {
+  it('shows no more than the market wants', async () => {
+    mountClaimsToCheck({ options: { count: 2 } });
+
+    await screen.findAllByText(certificateMother.list(1)[0].title);
+    expect(screen.queryByText(certificateMother.list(3)[2].title)).toBeNull();
+  });
+
+  it('leaves the heading to a tab around it', async () => {
+    mountClaimsToCheck({ label: 'In a tab' });
+
+    await screen.findAllByText(certificateMother.list(1)[0].title);
+    expect(
+      screen.queryByRole('heading', { name: 'Claims to check' }),
+    ).toBeNull();
+  });
+
+  it('disappears when there is nothing to show', async () => {
+    mountClaimsToCheck({
+      seed: { certificates: [] },
+      options: { whenEmpty: 'hide' },
+    });
+
+    const words = await screen.findByText('No claim waits');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountClaimsToCheck({ seed: { certificates: [] } });
+
+    const words = await screen.findByText('No claim waits');
+    expect(words.closest('[hidden]')).toBeNull();
+  });
+
+  it('can be tried again when loading failed', async () => {
+    const repository = mountClaimsToCheck({ refusal: 503 });
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    repository.refuse(undefined);
+    await userEvent.click(again);
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
+      .toBeNull();
+  });
+
+  it('says what matters', async () => {
+    mountClaimsToCheck();
+
+    expect(
+      (await screen.findAllByText(certificateMother.list(1)[0].title)).length,
+    ).toBeGreaterThan(0);
+  });
+
+  function mountClaimsToCheck({
+    seed = {
+      certificates: certificateMother.list(4, {
+        status: 'pending',
+        expiresAt: '2026-03-02T10:00:00Z',
+      }),
+    },
+    refusal,
+    ...placed
+  }: Partial<PlacedWidget> & {
+    readonly seed?: ProductFootprintSeed;
+    readonly refusal?: number;
+  } = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWidget(placed),
+        provideProductFootprintFakes(seed),
+        provideRouter([{ path: '**', children: [] }]),
+        provideApiClientFake(),
+      ],
+    });
+    const repository = TestBed.inject(CertificateRepositoryFake);
+    repository.refuse(refusal);
+    TestBed.createComponent(ClaimsToCheckWidget);
+    return repository;
+  }
+});

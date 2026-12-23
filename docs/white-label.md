@@ -50,7 +50,7 @@ Switching one off removes its routes, menu links, widgets and actions together. 
 
 <!-- map -->
 
-776 of the 842 domains can be switched off:
+776 of the 853 domains can be switched off:
 
 | Area               | Always on                                       | Can be switched off                                                                                                                                                                                                                                                                                                                                    |
 | ------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -127,6 +127,7 @@ Switching one off removes its routes, menu links, widgets and actions together. 
 | `sustainability`   |                                                 | home, emissions, product-footprint, green-claims, packaging-footprint, circular, supplier-footprint, offsets, low-impact-delivery, repairability, waste, disclosures                                                                                                                                                                                   |
 | `treasury`         |                                                 | home, cash-forecast, payment-approvals, credit-risk, collections-agency, chargebacks, payment-providers, loans, guarantees, currency-conversion, fraud-payments, period-close                                                                                                                                                                          |
 | `field-service`    |                                                 | home, dispatch, technicians, service-catalog, site-surveys, installation-jobs, parts-on-van, service-contracts, quotes-on-site, visit-payments, customer-ratings, remote-help                                                                                                                                                                          |
+| `records`          | all                                             |                                                                                                                                                                                                                                                                                                                                                        |
 
 <!-- /map -->
 

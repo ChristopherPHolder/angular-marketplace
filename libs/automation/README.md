@@ -54,11 +54,13 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [connectors/widget-connector-health](connectors/widget-connector-health/README.md): Let routine work happen by itself (connectors). The "connector health" widget.
 - [connectors/data-access](connectors/data-access/README.md): Let routine work happen by itself (connectors). Loads, keeps and changes it.
 - [connectors/testing](connectors/testing/README.md): Let routine work happen by itself (connectors). Fakes and sample data for tests.
+- [data-flows/util](data-flows/util/README.md): Let routine work happen by itself (data flows). Types and plain functions.
 - [data-flows/feature-shell](data-flows/feature-shell/README.md): Let routine work happen by itself (data flows). The routes.
 - [data-flows/feature-data-flows](data-flows/feature-data-flows/README.md): Let routine work happen by itself (data flows). The "data flows" page.
 - [data-flows/feature-data-flow-editor](data-flows/feature-data-flow-editor/README.md): Let routine work happen by itself (data flows). The "data flow editor" page.
 - [data-flows/data-access](data-flows/data-access/README.md): Let routine work happen by itself (data flows). Loads, keeps and changes it.
 - [data-flows/testing](data-flows/testing/README.md): Let routine work happen by itself (data flows). Fakes and sample data for tests.
+- [robots/util](robots/util/README.md): Let routine work happen by itself (robots). Types and plain functions.
 - [robots/feature-shell](robots/feature-shell/README.md): Let routine work happen by itself (robots). The routes.
 - [robots/feature-assistants-at-work](robots/feature-assistants-at-work/README.md): Let routine work happen by itself (robots). The "assistants at work" page.
 - [robots/feature-assistant-setup](robots/feature-assistant-setup/README.md): Let routine work happen by itself (robots). The "assistant setup" page.

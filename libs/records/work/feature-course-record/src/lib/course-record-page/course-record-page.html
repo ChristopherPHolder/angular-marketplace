@@ -1,0 +1,30 @@
+<core-page-layout page="records/work/course-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/work/courses">{{ 'Courses' | text }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading [heading]="shown | courseTitle" intro="Course" />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-course-inspector
+        [course]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-course-label [course]="shown" />
+        <entity-course-highlight [course]="shown" />
+        <entity-course-card [course]="shown" />
+        <entity-course-tile [course]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

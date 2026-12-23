@@ -1,0 +1,31 @@
+{
+  "name": "integrations-field-mappings",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/integrations/field-mappings",
+  "prefix": "integrations",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:integrations"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/integrations/field-mappings/ng-package.json",
+        "tsConfig": "libs/integrations/field-mappings/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/integrations/field-mappings/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

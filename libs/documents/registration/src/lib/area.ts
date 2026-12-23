@@ -1,5 +1,5 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
-import { AreaRegistration } from '@marketplace/core/areas/util';
+import { AreaRegistration, widgetsOf } from '@marketplace/core/areas/util';
 
 export const documentsArea: AreaRegistration = {
   path: 'documents',
@@ -17,7 +17,15 @@ export const documentsArea: AreaRegistration = {
     'labels',
   ],
   load: () => import('./routes').then((m) => m.domains),
-  widgets: [],
+  widgets: widgetsOf(
+    'documents',
+    {
+      home: ['papers-to-sign'],
+      contracts: ['contracts-that-end-soon'],
+      signing: ['waiting-for-signature'],
+    },
+    () => import('./widgets').then((m) => m.loads),
+  ),
   actions: [
     {
       name: 'sign.start',

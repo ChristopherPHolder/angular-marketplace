@@ -1,0 +1,3 @@
+export type { PopularSwapsOptions } from './lib/popular-swaps-options';
+export * from './lib/popular-swaps-widget/popular-swaps-widget';
+export * from './lib/popular-swaps-settings';

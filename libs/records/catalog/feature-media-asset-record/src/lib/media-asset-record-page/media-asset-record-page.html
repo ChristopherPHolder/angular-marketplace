@@ -1,0 +1,30 @@
+<core-page-layout page="records/catalog/media-asset-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/catalog/media-assets">{{ 'Files' | text }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading [heading]="shown | mediaAssetTitle" intro="File" />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-media-asset-inspector
+        [mediaAsset]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-media-asset-label [mediaAsset]="shown" />
+        <entity-media-asset-highlight [mediaAsset]="shown" />
+        <entity-media-asset-card [mediaAsset]="shown" />
+        <entity-media-asset-tile [mediaAsset]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

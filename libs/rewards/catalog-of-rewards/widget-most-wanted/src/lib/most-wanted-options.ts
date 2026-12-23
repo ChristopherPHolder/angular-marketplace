@@ -1,0 +1,23 @@
+/** What a market can choose about this widget. */
+export interface MostWantedOptions {
+  readonly title: string;
+  readonly count: number;
+  readonly whenEmpty: 'hide' | 'say';
+}
+
+export const MOST_WANTED_DEFAULTS: MostWantedOptions = {
+  title: 'Most wanted',
+  count: 6,
+  whenEmpty: 'say',
+};
+
+/** Fills the gaps, and keeps numbers within what makes sense. */
+export function readMostWantedOptions(
+  options: Partial<MostWantedOptions> = {},
+): MostWantedOptions {
+  const chosen = { ...MOST_WANTED_DEFAULTS, ...options };
+  return {
+    ...chosen,
+    count: Math.min(24, Math.max(1, chosen.count)),
+  };
+}

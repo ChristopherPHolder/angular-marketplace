@@ -1,0 +1,23 @@
+@if (markets.hasValue()) {
+  @if (!markets.value().items.length) {
+    <ds-empty-state [heading]="'Nothing new' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement even [label]="options.title | text">
+      <entity-market-card
+        *coreEach="let tradingMarket of markets.value().items"
+        [market]="tradingMarket"
+        [link]="'cross-border/home/country-file/' + tradingMarket.id"
+      />
+    </core-arrangement>
+  }
+} @else if (markets.error()) {
+  <core-error-message
+    message="We couldn’t load the markets"
+    (retry)="markets.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

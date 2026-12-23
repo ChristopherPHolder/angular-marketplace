@@ -1,0 +1,38 @@
+@if (quotes.hasValue()) {
+  @if (!quotes.value().items.length) {
+    <ds-empty-state [heading]="'No request is waiting' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Quote' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Total' | text }}</th>
+            <th scope="col">{{ 'Kind' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of quotes.value().items; track item.id) {
+            <tr>
+              <th scope="row">{{ item | quoteTitle }}</th>
+              <td><entity-quote-label [quote]="item" /></td>
+              <td>{{ item.total | money }}</td>
+              <td>{{ item.kind | choice: kindOptions }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (quotes.error()) {
+  <core-error-message
+    message="We couldn’t load the quotes"
+    (retry)="quotes.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

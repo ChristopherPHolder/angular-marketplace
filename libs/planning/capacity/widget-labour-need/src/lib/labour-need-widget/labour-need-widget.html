@@ -1,0 +1,23 @@
+@if (stores.hasValue()) {
+  @if (!stores.value().items.length) {
+    <ds-empty-state [heading]="'Every store is staffed' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-store-row
+        *coreEach="let shop of stores.value().items"
+        [store]="shop"
+        [link]="'planning/capacity/capacity-plan/' + shop.id"
+      />
+    </core-arrangement>
+  }
+} @else if (stores.error()) {
+  <core-error-message
+    message="We couldn’t load the stores"
+    (retry)="stores.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

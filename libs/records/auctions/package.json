@@ -1,0 +1,29 @@
+{
+  "name": "@marketplace/records/auctions",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/errors": "0.0.1",
+    "@marketplace/core/layout": "0.0.1",
+    "@marketplace/core/localization": "0.0.1",
+    "@marketplace/core/navigation": "0.0.1",
+    "@marketplace/core/permissions": "0.0.1",
+    "@marketplace/core/seo": "0.0.1",
+    "@marketplace/core/tables": "0.0.1",
+    "@marketplace/design-system": "0.0.1",
+    "@marketplace/entities/auction-sale": "0.0.1",
+    "@marketplace/entities/bid": "0.0.1",
+    "@marketplace/entities/bidder": "0.0.1",
+    "@marketplace/entities/consignment": "0.0.1",
+    "@marketplace/entities/live-show": "0.0.1",
+    "@marketplace/entities/lot": "0.0.1",
+    "@marketplace/entities/plan": "0.0.1",
+    "@marketplace/entities/season": "0.0.1",
+    "@marketplace/entities/ticket": "0.0.1",
+    "@marketplace/entities/venue": "0.0.1",
+    "@marketplace/entities/venue-event": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

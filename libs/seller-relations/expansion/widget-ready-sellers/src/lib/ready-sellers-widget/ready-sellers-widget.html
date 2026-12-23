@@ -1,0 +1,46 @@
+@if (sellers.hasValue()) {
+  @if (!sellers.value().items.length) {
+    <ds-empty-state [heading]="'Nobody is ready yet' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Seller' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Kind' | text }}</th>
+            <th scope="col">{{ 'Here since' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of shown(); track item.id) {
+            <tr>
+              <th scope="row">
+                <a dsLink [coreMarketLink]="'listing/sellers/' + item.id">{{
+                  item | sellerTitle
+                }}</a>
+              </th>
+              <td><entity-seller-label [seller]="item" /></td>
+              <td>{{ item.kind | choice: kindOptions }}</td>
+              <td>
+                <time [attr.datetime]="item.joinedAt">{{
+                  item.joinedAt | date
+                }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (sellers.error()) {
+  <core-error-message
+    message="We couldn’t load the sellers"
+    (retry)="sellers.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

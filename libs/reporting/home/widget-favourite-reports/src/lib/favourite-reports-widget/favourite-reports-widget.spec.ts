@@ -1,0 +1,99 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import {
+  ReportRepositoryFake,
+  reportMother,
+} from '@marketplace/entities/report/testing';
+import {
+  HomeSeed,
+  provideHomeFakes,
+} from '@marketplace/reporting/home/testing';
+import { FavouriteReportsWidget } from '../favourite-reports-widget/favourite-reports-widget';
+
+describe(FavouriteReportsWidget, () => {
+  it('shows no more than the market wants', async () => {
+    mountFavouriteReports({ options: { count: 2 } });
+
+    await screen.findAllByText(reportMother.list(1)[0].title);
+    expect(screen.queryByText(reportMother.list(3)[2].title)).toBeNull();
+  });
+
+  it('leaves the heading to a tab around it', async () => {
+    mountFavouriteReports({ label: 'In a tab' });
+
+    await screen.findAllByText(reportMother.list(1)[0].title);
+    expect(
+      screen.queryByRole('heading', { name: 'Favourite reports' }),
+    ).toBeNull();
+  });
+
+  it('disappears when there is nothing to show', async () => {
+    mountFavouriteReports({
+      seed: { reports: [] },
+      options: { whenEmpty: 'hide' },
+    });
+
+    const words = await screen.findByText('No report yet');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountFavouriteReports({ seed: { reports: [] } });
+
+    const words = await screen.findByText('No report yet');
+    expect(words.closest('[hidden]')).toBeNull();
+  });
+
+  it('can be tried again when loading failed', async () => {
+    const repository = mountFavouriteReports({ refusal: 503 });
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    repository.refuse(undefined);
+    await userEvent.click(again);
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
+      .toBeNull();
+  });
+
+  it('says what matters', async () => {
+    mountFavouriteReports();
+
+    expect(
+      (await screen.findAllByText(reportMother.list(1)[0].title)).length,
+    ).toBeGreaterThan(0);
+  });
+
+  function mountFavouriteReports({
+    seed = {
+      reports: reportMother.list(4, {
+        status: 'published',
+        lastRunAt: '2026-03-02T10:00:00Z',
+      }),
+    },
+    refusal,
+    ...placed
+  }: Partial<PlacedWidget> & {
+    readonly seed?: HomeSeed;
+    readonly refusal?: number;
+  } = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWidget(placed),
+        provideHomeFakes(seed),
+        provideRouter([{ path: '**', children: [] }]),
+        provideApiClientFake(),
+      ],
+    });
+    const repository = TestBed.inject(ReportRepositoryFake);
+    repository.refuse(refusal);
+    TestBed.createComponent(FavouriteReportsWidget);
+    return repository;
+  }
+});

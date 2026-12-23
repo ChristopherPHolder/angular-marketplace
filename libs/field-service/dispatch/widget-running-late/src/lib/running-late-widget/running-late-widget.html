@@ -1,0 +1,60 @@
+@if (routes.hasValue()) {
+  @if (!routes.value().items.length) {
+    <ds-empty-state [heading]="'Nobody is late' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Round' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Leaves' | text }}</th>
+            <th scope="col">{{ 'Distance' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of routes.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'field-service/dispatch/dispatch-slot/' + item.id
+                  "
+                  >{{ item | routeTitle }}</a
+                >
+              </th>
+              <td><entity-route-label [route]="item" /></td>
+              <td>
+                <time [attr.datetime]="item.startsAt">{{
+                  item.startsAt | date
+                }}</time>
+              </td>
+              <td>
+                {{
+                  item.distance
+                    | number
+                      : {
+                          style: 'unit',
+                          unit: 'kilometer',
+                          unitDisplay: 'long',
+                        }
+                }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (routes.error()) {
+  <core-error-message
+    message="We couldn’t load the rounds"
+    (retry)="routes.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

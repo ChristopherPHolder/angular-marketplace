@@ -1,0 +1,48 @@
+@if (bookings.hasValue()) {
+  @if (!next()) {
+    <ds-empty-state [heading]="'You have booked nothing' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @if (next(); as one) {
+      <p class="name">{{ next()! | bookingTitle }}</p>
+      <div
+        class="boxes"
+        role="timer"
+        [attr.aria-label]="
+          (time().days
+            ? '{days} days and {hours} hours left'
+            : '{hours} hours and {minutes} minutes left'
+          )
+            | text
+              : {
+                  days: time().days,
+                  hours: time().hours,
+                  minutes: time().minutes,
+                }
+        "
+      >
+        <span
+          ><b>{{ time().days | number: { minimumIntegerDigits: 2 } }}</b>
+          {{ 'days' | text }}</span
+        >
+        <span
+          ><b>{{ time().hours | number: { minimumIntegerDigits: 2 } }}</b>
+          {{ 'hours' | text }}</span
+        >
+        <span
+          ><b>{{ time().minutes | number: { minimumIntegerDigits: 2 } }}</b>
+          {{ 'minutes' | text }}</span
+        >
+      </div>
+    }
+  }
+} @else if (bookings.error()) {
+  <core-error-message
+    message="We couldn’t load the bookings"
+    (retry)="bookings.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

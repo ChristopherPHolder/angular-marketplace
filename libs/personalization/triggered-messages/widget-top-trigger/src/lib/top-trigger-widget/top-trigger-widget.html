@@ -1,0 +1,53 @@
+@if (messageTemplates.hasValue()) {
+  @if (!messageTemplates.value().items.length) {
+    <ds-empty-state [heading]="'No message yet' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Message' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'What it is for' | text }}</th>
+            <th scope="col">{{ 'Changed' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of messageTemplates.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'personalization/triggered-messages/triggered-message/' +
+                    item.id
+                  "
+                  >{{ item | messageTemplateTitle }}</a
+                >
+              </th>
+              <td>
+                <entity-message-template-label [messageTemplate]="item" />
+              </td>
+              <td>{{ item.purpose | choice: purposeOptions }}</td>
+              <td>
+                <time [attr.datetime]="item.updatedAt">{{
+                  item.updatedAt | date
+                }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (messageTemplates.error()) {
+  <core-error-message
+    message="We couldn’t load the messages"
+    (retry)="messageTemplates.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

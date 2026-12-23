@@ -566,6 +566,13 @@ export const blocks: AreaBlocks = {
       isForStaff: false,
     },
     {
+      name: 'company-site/investors/share-price',
+      label: 'Share price',
+      module: 'company-site/investors',
+      designs: [],
+      isForStaff: false,
+    },
+    {
       name: 'company-site/responsibility/climate-progress',
       label: 'Climate progress',
       module: 'company-site/responsibility',
@@ -590,6 +597,13 @@ export const blocks: AreaBlocks = {
       name: 'company-site/customers-stories/story-of-the-week',
       label: 'Story of the week',
       module: 'company-site/customers-stories',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'company-site/trust/service-status-now',
+      label: 'Service status now',
+      module: 'company-site/trust',
       designs: [],
       isForStaff: false,
     },

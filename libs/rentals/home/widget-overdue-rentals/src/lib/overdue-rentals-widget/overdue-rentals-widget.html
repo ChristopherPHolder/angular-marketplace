@@ -1,0 +1,23 @@
+@if (rentals.hasValue()) {
+  @if (!rentals.value().items.length) {
+    <ds-empty-state [heading]="'Nobody is late' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-rental-row
+        *coreEach="let rental of rentals.value().items"
+        [rental]="rental"
+        [link]="'rentals/home/rental-record/' + rental.id"
+      />
+    </core-arrangement>
+  }
+} @else if (rentals.error()) {
+  <core-error-message
+    message="We couldn’t load the rentals"
+    (retry)="rentals.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

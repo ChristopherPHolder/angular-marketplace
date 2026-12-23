@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/rentals/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/rentals/asset-returns": "0.0.1",
+    "@marketplace/rentals/availability-calendar": "0.0.1",
+    "@marketplace/rentals/damage": "0.0.1",
+    "@marketplace/rentals/delivery-runs": "0.0.1",
+    "@marketplace/rentals/deposits": "0.0.1",
+    "@marketplace/rentals/fleet-of-assets": "0.0.1",
+    "@marketplace/rentals/handovers": "0.0.1",
+    "@marketplace/rentals/home": "0.0.1",
+    "@marketplace/rentals/late-returns": "0.0.1",
+    "@marketplace/rentals/long-term": "0.0.1",
+    "@marketplace/rentals/rate-plans": "0.0.1",
+    "@marketplace/rentals/renter-checks": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

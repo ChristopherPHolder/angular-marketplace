@@ -1,0 +1,28 @@
+@if (projects.hasValue()) {
+  @if (!projects.value().items.length) {
+    <ds-empty-state
+      [heading]="'There is no project to copy' | text"
+      [level]="3"
+    />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="workflow" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ projects.value().items[0] | projectTitle }}</h2>
+        <p>{{ projects.value().items[0].summary }}</p>
+
+        <a dsButton size="large" [coreMarketLink]="'projects/templates'">{{
+          options.link | text
+        }}</a>
+      </div>
+    </div>
+  }
+} @else if (projects.error()) {
+  <core-error-message
+    message="We couldn’t load the projects"
+    (retry)="projects.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

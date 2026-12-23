@@ -1,0 +1,28 @@
+@if (incidents.hasValue()) {
+  @if (!incidents.value().items.length) {
+    <ds-empty-state [heading]="'Nothing ever happened' | text" [level]="3" />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="activity" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ incidents.value().items[0] | incidentTitle }}</h2>
+        <p>{{ incidents.value().items[0].summary }}</p>
+
+        <a
+          dsButton
+          size="large"
+          [coreMarketLink]="'facilities/building-incidents'"
+          >{{ options.link | text }}</a
+        >
+      </div>
+    </div>
+  }
+} @else if (incidents.error()) {
+  <core-error-message
+    message="We couldn’t load the incidents"
+    (retry)="incidents.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

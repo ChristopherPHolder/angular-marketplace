@@ -1,0 +1,35 @@
+<core-page-layout page="records/logistics/delivery-area-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/logistics/delivery-areas">{{
+      'Delivery areas' | text
+    }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading
+        [heading]="shown | deliveryAreaTitle"
+        intro="Delivery area"
+      />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-delivery-area-inspector
+        [deliveryArea]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-delivery-area-label [deliveryArea]="shown" />
+        <entity-delivery-area-highlight [deliveryArea]="shown" />
+        <entity-delivery-area-card [deliveryArea]="shown" />
+        <entity-delivery-area-tile [deliveryArea]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

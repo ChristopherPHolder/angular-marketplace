@@ -1,0 +1,97 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import {
+  BookingRepositoryFake,
+  bookingMother,
+} from '@marketplace/entities/booking/testing';
+import {
+  VisitorsLogSeed,
+  provideVisitorsLogFakes,
+} from '@marketplace/facilities/visitors-log/testing';
+import { HostsToTellWidget } from '../hosts-to-tell-widget/hosts-to-tell-widget';
+
+describe(HostsToTellWidget, () => {
+  it('shows no more than the market wants', async () => {
+    mountHostsToTell({ options: { count: 2 } });
+
+    await screen.findAllByText(bookingMother.list(1)[0].listingName);
+    expect(screen.queryByText(bookingMother.list(3)[2].listingName)).toBeNull();
+  });
+
+  it('leaves the heading to a tab around it', async () => {
+    mountHostsToTell({ label: 'In a tab' });
+
+    await screen.findAllByText(bookingMother.list(1)[0].listingName);
+    expect(screen.queryByRole('heading', { name: 'Hosts to tell' })).toBeNull();
+  });
+
+  it('disappears when there is nothing to show', async () => {
+    mountHostsToTell({
+      seed: { bookings: [] },
+      options: { whenEmpty: 'hide' },
+    });
+
+    const words = await screen.findByText('Every host knows');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountHostsToTell({ seed: { bookings: [] } });
+
+    const words = await screen.findByText('Every host knows');
+    expect(words.closest('[hidden]')).toBeNull();
+  });
+
+  it('can be tried again when loading failed', async () => {
+    const repository = mountHostsToTell({ refusal: 503 });
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    repository.refuse(undefined);
+    await userEvent.click(again);
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
+      .toBeNull();
+  });
+
+  it('says what matters', async () => {
+    mountHostsToTell();
+
+    expect(
+      (await screen.findAllByText(bookingMother.list(1)[0].listingName)).length,
+    ).toBeGreaterThan(0);
+  });
+
+  function mountHostsToTell({
+    seed = {
+      bookings: bookingMother.list(4, {
+        status: 'requested',
+        startsAt: '2026-03-02T10:00:00Z',
+      }),
+    },
+    refusal,
+    ...placed
+  }: Partial<PlacedWidget> & {
+    readonly seed?: VisitorsLogSeed;
+    readonly refusal?: number;
+  } = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWidget(placed),
+        provideVisitorsLogFakes(seed),
+        provideRouter([{ path: '**', children: [] }]),
+        provideApiClientFake(),
+      ],
+    });
+    const repository = TestBed.inject(BookingRepositoryFake);
+    repository.refuse(refusal);
+    TestBed.createComponent(HostsToTellWidget);
+    return repository;
+  }
+});

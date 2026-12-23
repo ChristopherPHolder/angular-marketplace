@@ -1,0 +1,26 @@
+@if (forms.hasValue()) {
+  @if (!forms.value().items.length) {
+    <ds-empty-state [heading]="'Every check exists' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ul class="items" [attr.aria-label]="options.title | text">
+      @for (item of forms.value().items; track item.id) {
+        <li>
+          <entity-form-row
+            [form]="item"
+            [link]="'field-service/site-surveys/site-survey/' + item.id"
+          />
+        </li>
+      }
+    </ul>
+  }
+} @else if (forms.error()) {
+  <core-error-message
+    message="We couldn’t load the forms"
+    (retry)="forms.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

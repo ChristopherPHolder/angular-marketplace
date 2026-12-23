@@ -1,0 +1,30 @@
+<core-page-layout page="records/work/task-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/work/tasks">{{ 'Tasks' | text }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading [heading]="shown | taskTitle" intro="Task" />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-task-inspector
+        [task]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-task-label [task]="shown" />
+        <entity-task-highlight [task]="shown" />
+        <entity-task-card [task]="shown" />
+        <entity-task-tile [task]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

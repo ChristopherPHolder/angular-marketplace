@@ -1,0 +1,23 @@
+@if (businessRules.hasValue()) {
+  @if (!businessRules.value().items.length) {
+    <ds-empty-state [heading]="'No new terms are waiting' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-business-rule-row
+        *coreEach="let businessRule of businessRules.value().items"
+        [businessRule]="businessRule"
+        [link]="'merchandising/synonyms/synonym-group/' + businessRule.id"
+      />
+    </core-arrangement>
+  }
+} @else if (businessRules.error()) {
+  <core-error-message
+    message="We couldn’t load the rules"
+    (retry)="businessRules.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

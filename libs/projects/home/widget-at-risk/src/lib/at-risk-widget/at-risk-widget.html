@@ -1,0 +1,26 @@
+@if (projects.hasValue()) {
+  @if (!projects.value().items.length) {
+    <ds-empty-state
+      [heading]="'Every project is on course' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-project-row
+        *coreEach="let project of projects.value().items"
+        [project]="project"
+        [link]="'projects/home/project-page/' + project.id"
+      />
+    </core-arrangement>
+  }
+} @else if (projects.error()) {
+  <core-error-message
+    message="We couldn’t load the projects"
+    (retry)="projects.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

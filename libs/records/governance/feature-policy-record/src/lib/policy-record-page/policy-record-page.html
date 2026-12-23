@@ -1,0 +1,30 @@
+<core-page-layout page="records/governance/policy-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/governance/policies">{{ 'Policies' | text }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading [heading]="shown | policyTitle" intro="Policy" />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-policy-inspector
+        [policy]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-policy-label [policy]="shown" />
+        <entity-policy-highlight [policy]="shown" />
+        <entity-policy-card [policy]="shown" />
+        <entity-policy-tile [policy]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

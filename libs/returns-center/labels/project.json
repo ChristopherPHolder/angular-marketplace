@@ -1,0 +1,31 @@
+{
+  "name": "returns-center-labels",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/returns-center/labels",
+  "prefix": "returns-center",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:returns-center"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/returns-center/labels/ng-package.json",
+        "tsConfig": "libs/returns-center/labels/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/returns-center/labels/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

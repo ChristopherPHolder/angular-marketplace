@@ -1,0 +1,21 @@
+@if (tasks.hasValue()) {
+  @if (!tasks.value().items.length) {
+    <ds-empty-state [heading]="'No checklist is open' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ul class="items" [attr.aria-label]="options.title | text">
+      @for (item of tasks.value().items; track item.id) {
+        <li><entity-task-row [task]="item" /></li>
+      }
+    </ul>
+  }
+} @else if (tasks.error()) {
+  <core-error-message
+    message="We couldn’t load the tasks"
+    (retry)="tasks.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}
