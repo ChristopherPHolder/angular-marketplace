@@ -473,7 +473,7 @@ export const blocks: Blocks = {
       label: 'Finance',
       area: 'services',
       about: 'Paying over time.',
-      uses: [],
+      uses: ['services/overview'],
       isAlwaysOn: false,
     },
     {

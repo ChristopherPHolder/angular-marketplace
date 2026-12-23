@@ -877,7 +877,7 @@ export const domains: readonly Domain[] = [
     view: 'services.finance.view',
     manage: 'services.finance.manage',
     isAlwaysOn: false,
-    uses: [],
+    uses: ['services/overview'],
     pages: ['finance-calculator', 'finance-application', 'my-loan'],
   },
   {
@@ -886,8 +886,8 @@ export const domains: readonly Domain[] = [
     view: 'services.insurance.view',
     manage: 'services.insurance.manage',
     isAlwaysOn: false,
-    uses: [],
-    pages: ['insurance-quote', 'my-policies'],
+    uses: ['services/overview'],
+    pages: ['insurance-quote', 'my-policy'],
   },
   {
     module: 'services/inspections',
@@ -895,8 +895,8 @@ export const domains: readonly Domain[] = [
     view: 'services.inspections.view',
     manage: 'services.inspections.manage',
     isAlwaysOn: false,
-    uses: [],
-    pages: ['book-an-inspection', 'my-inspections', 'inspection'],
+    uses: ['services/overview'],
+    pages: ['book-an-inspection', 'inspection'],
   },
   {
     module: 'services/transport',
@@ -904,8 +904,8 @@ export const domains: readonly Domain[] = [
     view: 'services.transport.view',
     manage: 'services.transport.manage',
     isAlwaysOn: false,
-    uses: [],
-    pages: ['transport-quote', 'book-transport', 'my-transports'],
+    uses: ['services/overview'],
+    pages: ['transport-quote', 'my-transport'],
   },
   {
     module: 'services/valuation',
@@ -913,7 +913,7 @@ export const domains: readonly Domain[] = [
     view: 'services.valuation.view',
     manage: 'services.valuation.manage',
     isAlwaysOn: false,
-    uses: [],
+    uses: ['services/overview'],
     pages: ['value-my-item'],
   },
   {
@@ -922,8 +922,8 @@ export const domains: readonly Domain[] = [
     view: 'services.paperwork.view',
     manage: 'services.paperwork.manage',
     isAlwaysOn: false,
-    uses: [],
-    pages: ['paperwork-help', 'order-paperwork', 'my-paperwork'],
+    uses: ['services/overview'],
+    pages: ['paperwork-help', 'my-paperwork'],
   },
   {
     module: 'services/rentals',
@@ -932,7 +932,7 @@ export const domains: readonly Domain[] = [
     manage: 'services.rentals.manage',
     isAlwaysOn: false,
     uses: [],
-    pages: ['rentals', 'rental-booking'],
+    pages: ['rental-handover'],
   },
   {
     module: 'account/access',

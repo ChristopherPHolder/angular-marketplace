@@ -3012,6 +3012,7 @@
       "@marketplace/services/rentals/util": [
         "./libs/services/rentals/util/src/index.ts"
       ],
+      "@marketplace/services/server": ["./libs/services/server/src/index.ts"],
       "@marketplace/services/transport/util": [
         "./libs/services/transport/util/src/index.ts"
       ],

@@ -46,7 +46,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        67 |         60 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        35 |         62 |
 | [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        29 |         38 |
-| [`services`](#services)                                     | For everyone         |       8 |      19 |       9 |        61 |         96 |
+| [`services`](#services)                                     | For everyone         |       8 |      15 |       9 |        64 |         94 |
 | [`account`](#account)                                       | For everyone         |      10 |      24 |       9 |        64 |        112 |
 | [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        51 |         80 |
 | [`community`](#community)                                   | For everyone         |       3 |       8 |       3 |        20 |         36 |
@@ -70,21 +70,21 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        88 |        264 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
-| Server                                                      |                      |         |         |         |         7 |            |
-| **Total**                                                   |                      | **404** | **473** | **414** | **2,299** |  **3,447** |
+| Server                                                      |                      |         |         |         |         8 |            |
+| **Total**                                                   |                      | **404** | **469** | **414** | **2,302** |  **3,445** |
 
-These libraries import each other 27,512 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 27,719 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       450 | A page opened by a route, or a few that always change together                   |
+| `feature`     |       446 | A page opened by a route, or a few that always change together                   |
 | `widget`      |       414 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       289 | Presentational components                                                        |
+| `ui`          |       295 | Presentational components                                                        |
 | `data-access` |       316 | State and API calls                                                              |
 | `testing`     |       308 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
 | `util`        |       116 | Types and plain functions                                                        |
-| `server`      |       115 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `server`      |       116 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        53 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
@@ -512,23 +512,23 @@ flowchart LR
   services_finance --- services_finance_pages["finance calculator<br/>finance application<br/>my loan"]:::pages
   services_finance_pages --- services_finance_widgets["monthly cost<br/>affordable price"]:::widgets
   services --- services_insurance["<b>insurance</b>"]
-  services_insurance --- services_insurance_pages["insurance quote<br/>my policies"]:::pages
+  services_insurance --- services_insurance_pages["insurance quote<br/>my policy"]:::pages
   services_insurance_pages --- services_insurance_widgets["insurance offer"]:::widgets
   services --- services_inspections["<b>inspections</b>"]
-  services_inspections --- services_inspections_pages["book an inspection<br/>my inspections<br/>inspection"]:::pages
+  services_inspections --- services_inspections_pages["book an inspection<br/>inspection"]:::pages
   services_inspections_pages --- services_inspections_widgets["inspection offer"]:::widgets
   services --- services_transport["<b>transport</b>"]
-  services_transport --- services_transport_pages["transport quote<br/>book transport<br/>my transports"]:::pages
+  services_transport --- services_transport_pages["transport quote<br/>my transport"]:::pages
   services_transport_pages --- services_transport_widgets["transport estimate"]:::widgets
   services --- services_valuation["<b>valuation</b>"]
   services_valuation --- services_valuation_pages["value my item"]:::pages
   services_valuation_pages --- services_valuation_widgets["valuation teaser"]:::widgets
   services --- services_paperwork["<b>paperwork</b>"]
-  services_paperwork --- services_paperwork_pages["paperwork help<br/>order paperwork<br/>my paperwork"]:::pages
+  services_paperwork --- services_paperwork_pages["paperwork help<br/>my paperwork"]:::pages
   services_paperwork_pages --- services_paperwork_widgets["paperwork checklist"]:::widgets
   services --- services_rentals["<b>rentals</b>"]
-  services_rentals --- services_rentals_pages["rentals<br/>rental booking"]:::pages
-  services_rentals_pages --- services_rentals_widgets["rental offer"]:::widgets
+  services_rentals --- services_rentals_pages["rental handover"]:::pages
+  services_rentals_pages --- services_rentals_widgets["rental price"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
