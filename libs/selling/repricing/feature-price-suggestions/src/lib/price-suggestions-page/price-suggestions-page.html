@@ -1,0 +1,55 @@
+<core-page-layout page="selling/repricing/price-suggestions">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Price suggestions"
+      intro="What similar things cost here, and what that means for yours."
+    />
+    @if (work.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (changed(); as count) {
+      <p role="status">
+        {{ 'Prices changed: {count}' | text: { count } }}
+      </p>
+    }
+    @if (suggestions(); as found) {
+      <div class="table">
+        @for (one of found; track one.listing.id) {
+          <selling-suggestion-item
+            [listing]="one.listing"
+            [suggestion]="one.next"
+            [market]="one.market"
+            [busy]="busyWith() === one.listing.id"
+            (taken)="take(one, $event)"
+            (left)="leave(one.listing.id)"
+          />
+        } @empty {
+          <ds-empty-state
+            icon="check"
+            [heading]="'Your prices are fine' | text"
+          >
+            <p>
+              {{
+                'We compare them with those of others every time you come here.'
+                  | text
+              }}
+            </p></ds-empty-state
+          >
+        }
+      </div>
+      <a
+        dsButton
+        variant="secondary"
+        coreMarketLink="selling/repricing/pricing-rules"
+        >{{ 'Let a rule do it' | text }}</a
+      >
+    } @else if (listings.error() ?? market.error(); as error) {
+      <core-load-failure
+        [error]="error"
+        (retry)="listings.reload(); market.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
