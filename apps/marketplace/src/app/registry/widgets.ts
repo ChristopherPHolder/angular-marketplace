@@ -180,6 +180,13 @@ export const widgets: readonly WidgetDefinition[] = [
         'contents-list',
       ],
       'calls-to-action': ['button-row', 'contact-card', 'download-card'],
+      notices: [
+        'not-found',
+        'maintenance',
+        'coming-soon',
+        'age-check',
+        'country-choice',
+      ],
     },
     () => import('./widgets/blocks').then((m) => m.loads),
   ),

@@ -202,6 +202,27 @@
       "@marketplace/blocks/media/widget-video-block": [
         "./libs/blocks/media/widget-video-block/src/index.ts"
       ],
+      "@marketplace/blocks/notices/data-access": [
+        "./libs/blocks/notices/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/notices/testing": [
+        "./libs/blocks/notices/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/notices/widget-age-check": [
+        "./libs/blocks/notices/widget-age-check/src/index.ts"
+      ],
+      "@marketplace/blocks/notices/widget-coming-soon": [
+        "./libs/blocks/notices/widget-coming-soon/src/index.ts"
+      ],
+      "@marketplace/blocks/notices/widget-country-choice": [
+        "./libs/blocks/notices/widget-country-choice/src/index.ts"
+      ],
+      "@marketplace/blocks/notices/widget-maintenance": [
+        "./libs/blocks/notices/widget-maintenance/src/index.ts"
+      ],
+      "@marketplace/blocks/notices/widget-not-found": [
+        "./libs/blocks/notices/widget-not-found/src/index.ts"
+      ],
       "@marketplace/blocks/parts/ui": ["./libs/blocks/parts/ui/src/index.ts"],
       "@marketplace/blocks/showcases/data-access": [
         "./libs/blocks/showcases/data-access/src/index.ts"

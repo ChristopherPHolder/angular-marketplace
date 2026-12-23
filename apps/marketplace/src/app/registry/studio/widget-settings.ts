@@ -93,6 +93,10 @@ export const widgetSettings: Readonly<
     import('@marketplace/blocks/text/widget-steps').then(
       (m) => m.stepsSettings,
     ),
+  'blocks/notices/maintenance': () =>
+    import('@marketplace/blocks/notices/widget-maintenance').then(
+      (m) => m.maintenanceSettings,
+    ),
   'product/facts/fact-table': () =>
     import('@marketplace/product/facts/widget-fact-table').then(
       (m) => m.factTableSettings,

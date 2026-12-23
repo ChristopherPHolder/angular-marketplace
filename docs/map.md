@@ -73,7 +73,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Server                                                      |                      |         |         |         |        16 |            |
 | **Total**                                                   |                      | **405** | **471** | **414** | **2,337** |  **3,496** |
 
-These libraries import each other 29,497 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 29,514 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
