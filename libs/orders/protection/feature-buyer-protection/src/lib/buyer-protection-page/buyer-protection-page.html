@@ -1,0 +1,29 @@
+<core-page-layout page="orders/protection/buyer-protection">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Buyer protection"
+      intro="We hold your payment until you have what you ordered."
+    />
+    <orders-held-money />
+    <section>
+      <h2>{{ 'Where your money is' | text }}</h2>
+      <ol>
+        @for (step of steps; track step.name) {
+          <li>
+            <h3>{{ step.name | text }}</h3>
+            <p>{{ step.text | text }}</p>
+          </li>
+        }
+      </ol>
+    </section>
+    <orders-protection-cases />
+    <section>
+      <h2>{{ 'What we can’t help with' | text }}</h2>
+      <ul>
+        @for (exception of exceptions; track exception) {
+          <li>{{ exception | text }}</li>
+        }
+      </ul>
+    </section>
+  </ng-template>
+</core-page-layout>
