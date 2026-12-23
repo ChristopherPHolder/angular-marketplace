@@ -24,19 +24,41 @@ env:
 jobs:
   measure:
     name: ${{ matrix.name }}
+    # 4 cores and 16 GB of memory for a public repository.
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    env:
+      # Per Node process, so less where four of them run at once.
+      NODE_OPTIONS: --max-old-space-size=${{ matrix.memory || 4096 }}
     strategy:
       fail-fast: false
       matrix:
+        # Lint and tests are spread over several machines: see tools/ci/shard.mjs.
         include:
-          - name: Lint
-            run: npx nx run-many -t lint --parallel=4 --outputStyle=static
-          - name: Test
-            run: npx nx run-many -t test --parallel=4 --outputStyle=static
+          - name: Lint, part 1 of 2
+            run: node tools/ci/shard.mjs lint 1/2 --parallel=4 --outputStyle=static
+          - name: Lint, part 2 of 2
+            run: node tools/ci/shard.mjs lint 2/2 --parallel=4 --outputStyle=static
+          - name: Test, part 1 of 8
+            run: node tools/ci/shard.mjs test 1/8 --parallel=4 --outputStyle=static
+          - name: Test, part 2 of 8
+            run: node tools/ci/shard.mjs test 2/8 --parallel=4 --outputStyle=static
+          - name: Test, part 3 of 8
+            run: node tools/ci/shard.mjs test 3/8 --parallel=4 --outputStyle=static
+          - name: Test, part 4 of 8
+            run: node tools/ci/shard.mjs test 4/8 --parallel=4 --outputStyle=static
+          - name: Test, part 5 of 8
+            run: node tools/ci/shard.mjs test 5/8 --parallel=4 --outputStyle=static
+          - name: Test, part 6 of 8
+            run: node tools/ci/shard.mjs test 6/8 --parallel=4 --outputStyle=static
+          - name: Test, part 7 of 8
+            run: node tools/ci/shard.mjs test 7/8 --parallel=4 --outputStyle=static
+          - name: Test, part 8 of 8
+            run: node tools/ci/shard.mjs test 8/8 --parallel=4 --outputStyle=static
           - name: Build, from source
             run: npx nx build marketplace --outputStyle=static
             then: npx nx run-many -t test-ssr test-browser -p marketplace --outputStyle=static
+            memory: 12288
           - name: Build, libraries first
             run: npx nx build-incremental marketplace --parallel=4 --outputStyle=static
           - name: Plan and code agree
@@ -53,17 +75,20 @@ jobs:
         shell: bash
         run: |
           start=$SECONDS
-          ${{ matrix.run }} 2>&1 | tee run.log
+          status=0
+          ${{ matrix.run }} 2>&1 | tee run.log || status=$?
           took=$((SECONDS - start))
+          result=$([ "$status" -eq 0 ] && echo "$took seconds" || echo "failed after $took seconds")
           {
-            echo "### ${{ matrix.name }}: $((took / 60)) min $((took % 60)) s"
+            echo "## ${{ matrix.name }}: $result"
             echo
-            echo "$(nproc) cores, $(free -g | awk '/Mem:/{print $2}') GB of memory"
+            echo "$((took / 60)) min $((took % 60)) s on $(nproc) cores with $(free -g | awk '/Mem:/{print $2}') GB of memory"
             echo '```'
-            grep -E "Successfully ran|Run duration|Cache:|Critical path" run.log || true
+            sed 's/\x1b\[[0-9;]*m//g' run.log | grep -E "^Part |Initial total|bundle generation|Successfully ran|Run duration|Cache:|Critical path" || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           rm run.log
+          exit "$status"
       - name: And then
         if: matrix.then
         run: ${{ matrix.then }}
