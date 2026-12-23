@@ -1,0 +1,14 @@
+p {
+  color: var(--color-text-muted);
+}
+h3 {
+  margin-block: calc(var(--space) * 8) calc(var(--space) * 3);
+  font-size: 1.125rem;
+}
+textarea {
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+}
+ds-file-picker {
+  margin-block: calc(var(--space) * 3);
+}

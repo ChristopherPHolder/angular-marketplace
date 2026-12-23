@@ -1,4 +1,7 @@
 /** `entities/<entity>/ui`: one component per view in the plan. */
+import { globSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { pascal } from '../names.mjs';
 import { constant, everyField, optionsName, quote, withNames } from './kinds.mjs';
 import { LISTING_CARDS, listingViews } from './listing-views.mjs';
@@ -39,6 +42,19 @@ const PIPES = [
   [/\| number\b/, 'NumberPipe'],
 ];
 
+/** Parts of these libraries that somebody wrote. They stay as they are. */
+const BY_HAND = { listing: ['listing-collection'] };
+
+const writtenByHand = ({ name }) =>
+  Object.fromEntries(
+    (BY_HAND[name] ?? []).flatMap((part) => {
+      const src = fileURLToPath(new URL(`../../../libs/entities/${name}/ui/src`, import.meta.url));
+      return globSync(`lib/${part}/*`, { cwd: src })
+        .sort()
+        .map((file) => [file, readFileSync(join(src, file), 'utf8')]);
+    }),
+  );
+
 export function uiFiles(entity, { views }) {
   const look = lookOf(entity);
   const all = {
@@ -69,6 +85,7 @@ export function uiFiles(entity, { views }) {
   }
   files[`lib/${entity.name}-title-pipe.ts`] = titlePipeFile(entity);
   files[`lib/${entity.name}-ui.spec.ts`] = specFile(entity, look, views);
+  Object.assign(files, writtenByHand(entity));
   files['index.ts'] = Object.keys(files)
     .filter((name) => /^lib.*\.ts$/.test(name) && !/spec/.test(name))
     .map((name) => `export * from './${name.replace(/\.ts$/, '')}';`)
@@ -162,6 +179,14 @@ function lookOf(entity) {
     subtitle: find(look.subtitle),
     amount: find(look.amount),
     facts: look.facts.map(find).filter(Boolean),
+    // Some of them are about something else: an event has a date, not a time to read it.
+    special: look.special && {
+      when: look.special.when,
+      // The one they depend on is there, so nobody has to ask again.
+      facts: look.special.facts
+        .map(find)
+        .map((one) => (one.name === look.special.when ? { ...one, optional: false, path: one.name } : one)),
+    },
     text: find(look.text),
     moment: find(look.moment),
     highlight: look.highlight,
@@ -254,7 +279,7 @@ const ownLabel = ({ statuses }) => (statuses ? ['label'] : []);
 const when = (field, write) =>
   field.optional
     ? `@let ${field.name}Value = $$.${field.name};\n@if (${field.name}Value !== undefined) {\n${write(`${field.name}Value`)}\n}`
-    : write(`$$.${field.name}`);
+    : write(field.path ?? `$$.${field.name}`);
 
 /** Its name. With a link, that covers the whole card. */
 const titleLink = (entity) => `@if (link(); as path) {
@@ -304,6 +329,18 @@ const factList = (entity, facts, compact) =>
       ),
     )
     .join('\n');
+
+/** `write` for the usual facts, or for the others where one has them. */
+const withSpecial = ({ special }, facts, write) =>
+  special
+    ? `@if ($$.${special.when}; as ${special.when}) {\n${write(special.facts)}\n} @else {\n${write(facts)}\n}`
+    : write(facts);
+
+/** The one of them that says most in a small place: a number or a date, not what kind it is. */
+const mainFact = (entity, facts) => {
+  const one = facts.find(({ kind }) => kind !== 'choice') ?? facts[0];
+  return when(one, (path) => `<span class="main">${present(entity, one, path, true)}</span>`);
+};
 
 const ACTIONS = `<ng-content select="[slot=actions]" />`;
 const a = (word) => `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word.toLowerCase()}`;
@@ -382,7 +419,7 @@ ${image ? '' : MARK_STYLES}
   ${look.subtitle && look.subtitle.kind !== 'choice' ? when(look.subtitle, (path) => `<span class="subtitle">${present(entity, look.subtitle, path)}</span>`) : ''}
 </div>
 <dl>
-  ${factList(entity, facts, true)}
+  ${withSpecial(look, facts, (some) => factList(entity, some, true))}
 </dl>
 <div class="end">
   ${look.amount ? when(look.amount, (path) => `<strong>${present(entity, look.amount, path)}</strong>`) : ''}
@@ -416,11 +453,11 @@ dl { display: none; flex: 3 1 0; grid-auto-columns: minmax(0, 1fr); grid-auto-fl
         ? `<ds-image ratio="1" [src]="${imagePath(look.image)}?.src" [alt]="${imagePath(look.image)}?.alt ?? ''" />
 <div class="caption">
   ${titleLink(entity)}
-  ${when(main, (path) => `<span class="main">${present(entity, main, path, true)}</span>`)}
+  ${withSpecial(look, [main], (some) => mainFact(entity, some))}
 </div>`
         : `${mark(entity, look, 'large')}
 ${titleLink(entity)}
-${when(main, (path) => `<span class="main">${present(entity, main, path, true)}</span>`)}`,
+${withSpecial(look, [main], (some) => mainFact(entity, some))}`,
       styles: `:host { position: relative; display: grid; overflow: clip; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); aspect-ratio: 1; color: var(--color-text); font: 600 0.9375rem / 1.3 var(--font-body); ${
         look.image ? '' : 'place-content: center; place-items: center; gap: calc(var(--space) * 2); padding: calc(var(--space) * 3); text-align: center; '
       }}
@@ -494,7 +531,7 @@ ${NAME_LINE_STYLES}`,
     <div class="actions">${ACTIONS}</div>
   </div>
   <dl>
-    ${factList(entity, facts)}
+    ${withSpecial(look, facts, (some) => factList(entity, some))}
   </dl>
 </header>`,
       styles: `:host { display: block; container-type: inline-size; color: var(--color-text); font-family: var(--font-body); }

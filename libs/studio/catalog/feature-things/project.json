@@ -1,0 +1,31 @@
+{
+  "name": "studio-catalog-feature-things",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/studio/catalog/feature-things/src",
+  "prefix": "studio",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:studio"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/studio/catalog/feature-things/ng-package.json",
+        "tsConfig": "libs/studio/catalog/feature-things/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/studio/catalog/feature-things/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

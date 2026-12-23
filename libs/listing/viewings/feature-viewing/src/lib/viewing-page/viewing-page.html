@@ -33,16 +33,12 @@
     <ng-template coreSlot="related" use="default">
       @if (others().length) {
         <h2>{{ 'Listings' | text }}</h2>
-        <core-card-grid small [row]="4">
-          @for (listing of others(); track listing.id) {
-            <li>
-              <entity-listing-minimal-card
-                [listing]="listing"
-                [link]="'listing/details/' + listing.id"
-              />
-            </li>
-          }
-        </core-card-grid>
+        <entity-listing-collection
+          even
+          [label]="'Listings' | text"
+          link="listing/details"
+          [listings]="others()"
+        />
       }
     </ng-template>
   } @else if (booking.error()) {

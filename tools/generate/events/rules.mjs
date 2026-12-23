@@ -139,7 +139,7 @@ export function seasonProblem({ status, eventIds, startsAt, endsAt, discount }: 
   },
 
   ticket: {
-    exports: ['resaleProblem'],
+    exports: ['resaleProblem', 'admissionOf'],
     imports: MONEY,
     code: `
 /** Why somebody can't ask for this much. \`limit\` is a share of what the ticket cost, in percent. */
@@ -148,6 +148,42 @@ export function resaleProblem({ price }: Pick<Ticket, 'price'>, asking: Money, l
   if (asking.amount < 0) return 'A price is less than nothing';
   const most = Math.round(price.amount * limit) / 100;
   return asking.amount > most ? 'That is more than the organizer allows' : undefined;
+}
+
+/** What the door says to a ticket. Only \`welcome\` and \`goodbye\` change it. */
+export type AdmissionResult =
+  | 'welcome'
+  | 'goodbye'
+  | 'already-inside'
+  | 'not-inside'
+  | 'other-event'
+  | 'for-resale'
+  | 'not-paid'
+  | 'cancelled'
+  | 'unknown';
+
+/**
+ * Whether a ticket opens the door. The server asks this, and so does a phone at
+ * the door without a connection, so both always say the same.
+ */
+export function admissionOf(
+  ticket: Pick<Ticket, 'status' | 'eventId'> | undefined,
+  { eventId, leaves = false }: { readonly eventId: string; readonly leaves?: boolean },
+): AdmissionResult {
+  if (!ticket) return 'unknown';
+  if (ticket.eventId !== eventId) return 'other-event';
+  switch (ticket.status) {
+    case 'reserved':
+      return 'not-paid';
+    case 'cancelled':
+      return 'cancelled';
+    case 'offered':
+      return 'for-resale';
+    case 'inside':
+      return leaves ? 'goodbye' : 'already-inside';
+    default:
+      return leaves ? 'not-inside' : 'welcome';
+  }
 }`,
     tests: `
   it('keeps the price of a resale within the limit', () => {
@@ -156,6 +192,24 @@ export function resaleProblem({ price }: Pick<Ticket, 'price'>, asking: Money, l
     expect(resaleProblem(ticket, { amount: 44, currency: 'EUR' }, 110)).toBeUndefined();
     expect(resaleProblem(ticket, { amount: 44.01, currency: 'EUR' }, 110)).toBe('That is more than the organizer allows');
     expect(resaleProblem(ticket, { amount: 10, currency: 'CHF' }, 110)).toBe('Ask for it in the currency it was bought in');
+  });
+
+  it.each([
+    ['valid', false, 'welcome'],
+    ['outside', false, 'welcome'],
+    ['inside', false, 'already-inside'],
+    ['inside', true, 'goodbye'],
+    ['valid', true, 'not-inside'],
+    ['offered', false, 'for-resale'],
+    ['reserved', false, 'not-paid'],
+    ['cancelled', false, 'cancelled'],
+  ] as const)('says to a ticket that is %s (leaving: %s): %s', (status, leaves, result) => {
+    expect(admissionOf(create({ status, eventId: 'demo:5' }), { eventId: 'demo:5', leaves })).toBe(result);
+  });
+
+  it('knows the evening a ticket is for', () => {
+    expect(admissionOf(create({ status: 'valid', eventId: 'demo:4' }), { eventId: 'demo:5' })).toBe('other-event');
+    expect(admissionOf(undefined, { eventId: 'demo:5' })).toBe('unknown');
   });`,
   },
 };

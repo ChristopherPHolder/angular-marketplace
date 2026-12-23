@@ -1,7 +1,7 @@
 /** Lists that come from the search engine: what somebody looked for, narrowed down by what the market's catalog asks. */
 import { entityOf } from './about.mjs';
 import { filterFields } from './filter-fields.mjs';
-import { cardGrid } from './grids.mjs';
+import { arranged } from './arranged.mjs';
 import { component, describePage, headingOf, spec } from './pages.mjs';
 
 /** Which pages these are, and what they always ask for. */
@@ -57,7 +57,7 @@ export function searchedParts({ domain, page }) {
       @if (result.items.length) {
         <${prefix}-counts [facets]="result.facets" [filters]="filters()" (filtersChange)="show($event)" />
         <div class="results" [attr.aria-busy]="search.isLoading()">
-          ${cardGrid(entityOf('listing'), 'result.items', { link: 'listing/details' })}
+          ${arranged(entityOf('listing'), 'grid', { items: 'result.items', label: "'What we found'", link: 'listing/details' })}
         </div>
         <core-list-pages [count]="search.pages()" [page]="search.query().page" (pageChange)="search.goToPage($event)" />
       } @else {

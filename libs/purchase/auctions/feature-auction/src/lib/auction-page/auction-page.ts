@@ -2,12 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
-import {
-  CardGrid,
-  PageLayout,
-  RecordHeading,
-  Slot,
-} from '@marketplace/core/layout/ui';
+import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { Moment, Moments, NextSteps } from '@marketplace/core/processes/ui';
@@ -20,7 +15,7 @@ import {
   BidLabel,
   BidTitlePipe,
 } from '@marketplace/entities/bid/ui';
-import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
+import { ListingCollection } from '@marketplace/entities/listing/ui';
 import { AuctionsStore } from '@marketplace/purchase/auctions/data-access';
 import { AuctionPageFacts } from '../auction-page-facts/auction-page-facts';
 import { AuctionPageStory } from '../auction-page-story/auction-page-story';
@@ -45,8 +40,7 @@ const ACTIONS: readonly MenuAction[] = [
     BidHighlight,
     BidLabel,
     BidTitlePipe,
-    CardGrid,
-    ListingMinimalCard,
+    ListingCollection,
     LoadFailure,
     LoadingState,
     Moments,

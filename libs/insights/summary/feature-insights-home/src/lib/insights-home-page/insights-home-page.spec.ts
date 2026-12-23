@@ -2,66 +2,62 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { metricTitle } from '@marketplace/entities/metric/model';
 import {
-  ApiClientFake,
-  provideApiClientFake,
-} from '@marketplace/core/api/testing';
-import { answerMetric } from '@marketplace/core/reporting/testing';
-import { provideSummaryFakes } from '@marketplace/insights/summary/testing';
+  MetricRepositoryFake,
+  metricMother,
+} from '@marketplace/entities/metric/testing';
+import {
+  SummarySeed,
+  provideSummaryFakes,
+} from '@marketplace/insights/summary/testing';
 import { InsightsHomePage } from '../insights-home-page/insights-home-page';
 
 describe(InsightsHomePage, () => {
-  it('counts what it is about', async () => {
-    openPage();
+  it('shows the newest', async () => {
+    openPage({ metrics: [metricMother.build({ id: 'demo:3' })] });
 
-    expect((await screen.findAllByText('Revenue')).length).toBeGreaterThan(0);
     expect(
-      await screen.findByText('30 days, compared with as many before'),
-    ).toBeInstanceOf(HTMLElement);
+      (
+        await screen.findAllByText(
+          metricTitle(metricMother.build({ id: 'demo:3' })),
+        )
+      ).length,
+    ).toBeGreaterThan(0);
   });
 
-  it('draws the number somebody presses', async () => {
-    openPage();
+  it('says so when there is nothing yet', async () => {
+    openPage({ metrics: [] });
 
-    await userEvent.click(
-      await screen.findByRole('button', { name: /Orders/ }),
+    expect(await screen.findByText('Nothing here yet')).toBeInstanceOf(
+      HTMLElement,
     );
-
-    expect(
-      await screen.findByRole('heading', { level: 2, name: 'Orders' }),
-    ).toBeInstanceOf(HTMLElement);
   });
 
   it('can be tried again when it fails', async () => {
-    const api = openPage({ isDown: true });
+    const fake = openPage({}, 503);
     const again = await screen.findByRole('button', { name: 'Try again' });
 
-    answer(api);
+    fake.refuse(undefined);
     await userEvent.click(again);
 
     expect(
-      await screen.findByText('30 days, compared with as many before'),
-    ).toBeInstanceOf(HTMLElement);
+      (await screen.findAllByText(metricTitle(metricMother.list(5)[0]))).length,
+    ).toBeGreaterThan(0);
   });
 
-  function openPage({ isDown = false }: { readonly isDown?: boolean } = {}) {
+  function openPage(seed: SummarySeed = {}, refusal?: number) {
     TestBed.configureTestingModule({
       providers: [
-        provideSummaryFakes(),
+        provideSummaryFakes(seed),
         provideApiClientFake(),
         provideRouter([]),
       ],
     });
-    const api = TestBed.inject(ApiClientFake);
-    if (!isDown) answer(api);
+    const fake = TestBed.inject(MetricRepositoryFake);
+    fake.refuse(refusal);
     TestBed.createComponent(InsightsHomePage);
-    return api;
-  }
-
-  function answer(api: ApiClientFake): void {
-    api.onGet('reports/revenue', answerMetric('revenue', { perDay: 6 }));
-    api.onGet('reports/orders', answerMetric('orders', { perDay: 9 }));
-    api.onGet('reports/views', answerMetric('views', { perDay: 12 }));
-    api.onGet('reports/rating', answerMetric('rating', { perDay: 15 }));
+    return fake;
   }
 });

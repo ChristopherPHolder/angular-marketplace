@@ -4,13 +4,12 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import { ListingCollection } from '@marketplace/entities/listing/ui';
 import { SellersStore } from '@marketplace/listing/sellers/data-access';
-import { MoreFromThisSellerCarousel } from '../more-from-this-seller-carousel/more-from-this-seller-carousel';
 import {
   MoreFromThisSellerOptions,
   readMoreFromThisSellerOptions,
 } from '../more-from-this-seller-options';
-import { MoreFromThisSellerRows } from '../more-from-this-seller-rows/more-from-this-seller-rows';
 
 /** What else whoever sells this has to offer. */
 @Component({
@@ -18,9 +17,8 @@ import { MoreFromThisSellerRows } from '../more-from-this-seller-rows/more-from-
   imports: [
     EmptyState,
     ErrorMessage,
+    ListingCollection,
     LoadingState,
-    MoreFromThisSellerCarousel,
-    MoreFromThisSellerRows,
     TextPipe,
   ],
   templateUrl: './more-from-this-seller-widget.html',
@@ -74,4 +72,5 @@ export class MoreFromThisSellerWidget {
       .filter(({ id }) => id !== this.widget.context['listingId'])
       .slice(0, this.options.count),
   );
+  protected readonly like = this.design === 'carousel' ? 'carousel' : 'rows';
 }

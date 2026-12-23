@@ -1,0 +1,38 @@
+<table>
+  <caption>
+    {{
+      'Contrast goes from 1 to 21. Texts take 4.5, shapes 3.' | text
+    }}
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">{{ 'Example' | text }}</th>
+      <th scope="col">{{ 'What' | text }}</th>
+      <th scope="col">{{ 'Contrast' | text }}</th>
+      <th scope="col">{{ 'Takes' | text }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows(); track row.id) {
+      <tr [class.hard]="row.isHard">
+        <td>
+          <span
+            class="sample"
+            aria-hidden="true"
+            [style.color]="row.color"
+            [style.background]="row.back"
+            >Aa</span
+          >
+        </td>
+        <th scope="row">{{ '{color} on {on}' | text: row.names }}</th>
+        <td>
+          {{ row.contrast | number }}
+          @if (row.isHard) {
+            <ds-icon name="warning" [label]="'Hard to read' | text" />
+          }
+        </td>
+        <td>{{ row.needed | number }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

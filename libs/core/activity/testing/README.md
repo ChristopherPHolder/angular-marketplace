@@ -1,3 +1,3 @@
 # core-activity-testing
 
-Histories in memory, for tests.
+What happened to a record, and notes about it. Fakes and sample data for tests.

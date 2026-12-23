@@ -8,13 +8,12 @@
     @if (list.hasValue()) {
       <h2>{{ 'The newest' | text }}</h2>
       @if (list.value().items.length) {
-        <core-card-grid>
-          @for (mediaAsset of list.value().items; track mediaAsset.id) {
-            <li>
-              <entity-media-asset-card [mediaAsset]="mediaAsset" />
-            </li>
-          }
-        </core-card-grid>
+        <core-arrangement even [label]="'The newest' | text">
+          <entity-media-asset-card
+            *coreEach="let mediaAsset of list.value().items"
+            [mediaAsset]="mediaAsset"
+          />
+        </core-arrangement>
       } @else {
         <ds-empty-state
           icon="image"

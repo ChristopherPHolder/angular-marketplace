@@ -2,19 +2,14 @@ import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
-import {
-  CardGrid,
-  PageLayout,
-  RecordHeading,
-  Slot,
-} from '@marketplace/core/layout/ui';
+import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { Moment, Moments, NextSteps } from '@marketplace/core/processes/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
+import { ListingCollection } from '@marketplace/entities/listing/ui';
 import { OrderStatus, orderTitle } from '@marketplace/entities/order/model';
 import { OrderLabel, OrderTitlePipe } from '@marketplace/entities/order/ui';
 import { SubscriptionsStore } from '@marketplace/purchase/subscriptions/data-access';
@@ -27,8 +22,7 @@ import { SubscriptionPageStory } from '../subscription-page-story/subscription-p
   imports: [
     ActionsMenu,
     Alert,
-    CardGrid,
-    ListingMinimalCard,
+    ListingCollection,
     LoadFailure,
     LoadingState,
     Moments,

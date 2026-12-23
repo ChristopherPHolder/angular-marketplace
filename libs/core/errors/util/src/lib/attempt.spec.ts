@@ -22,6 +22,14 @@ describe(Attempt, () => {
     expect(attempt.problem()).toBeUndefined();
   });
 
+  it('can say something else for each thing that goes wrong', async () => {
+    const attempt = new Attempt((error) => `No: ${error}`);
+
+    await attempt.run(() => Promise.reject('too late'));
+
+    expect(attempt.problem()).toBe('No: too late');
+  });
+
   it('explains when somebody else was quicker', async () => {
     const attempt = new Attempt();
 

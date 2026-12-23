@@ -14,4 +14,8 @@ export const loads: WidgetLoads = {
     import('@marketplace/services/finance/widget-affordable-price').then(
       (m) => m.AffordablePriceWidget,
     ),
+  'insurance/insurance-offer': () =>
+    import('@marketplace/services/insurance/widget-insurance-offer').then(
+      (m) => m.InsuranceOfferWidget,
+    ),
 };

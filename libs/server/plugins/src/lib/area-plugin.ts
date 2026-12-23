@@ -24,6 +24,11 @@ export interface MarketItems {
    * worked out. Whoever is asking has to stand in it.
    */
   create(kind: string, draft: Body): Promise<MarketItem>;
+  /**
+   * Whoever keeps this kind of thing, for what only they can do in one step, such
+   * as holding seats: `service<PlaceDesk>('ticket')`. Missing when nobody does.
+   */
+  service<Contract>(kind: string): Contract | undefined;
 }
 
 /** The market a request is about, as far as an area needs it. */

@@ -1,79 +1,58 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { MarketStore } from '@marketplace/core/configuration/util';
+import { Component, computed, inject } from '@angular/core';
+import { ListRequest } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { DateRangePicker } from '@marketplace/core/reporting/ui';
-import {
-  DateRange,
-  metricFormat,
-  rangeOf,
-  toDay,
-} from '@marketplace/core/reporting/util';
+import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
-import { Skeleton, SkeletonGroup } from '@marketplace/design-system/skeleton';
-import {
-  SUMMARY_METRICS,
-  SummaryStore,
-} from '@marketplace/insights/summary/data-access';
-import {
-  InsightsHomePageFigure,
-  InsightsHomePageFigures,
-} from '../insights-home-page-figures/insights-home-page-figures';
-import { InsightsHomePageMainSection } from '../insights-home-page-main-section/insights-home-page-main-section';
+import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import { Stat, StatGroup } from '@marketplace/design-system/stat';
+import { MetricRow } from '@marketplace/entities/metric/ui';
+import { SummaryStore } from '@marketplace/insights/summary/data-access';
+
+const REQUEST: ListRequest = { pageSize: 6 };
 
 /** How your shop did, and what changed most. */
 @Component({
   selector: 'insights-insights-home-page',
   imports: [
-    DateRangePicker,
+    EmptyState,
     ErrorMessage,
-    InsightsHomePageFigures,
-    InsightsHomePageMainSection,
+    LoadingState,
+    MetricRow,
+    NumberPipe,
     PageHeading,
     PageLayout,
-    Skeleton,
-    SkeletonGroup,
     Slot,
+    Stat,
+    StatGroup,
     TextPipe,
   ],
   templateUrl: './insights-home-page.html',
+  styles: `
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.375rem / 1.3 var(--font-heading);
+    }
+    ds-stat-group {
+      display: block;
+      margin-block-end: calc(var(--space) * 8);
+    }
+    ul {
+      display: grid;
+      gap: calc(var(--space) * 3);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  `,
 })
 export class InsightsHomePage {
   private readonly store = inject(SummaryStore);
-  private readonly currency = inject(MarketStore).configuration().currency;
 
-  protected readonly range = signal<DateRange>(
-    rangeOf('last-30-days', toDay(new Date())),
-  );
-  private readonly reports = SUMMARY_METRICS.map(({ name, label, unit }) => ({
-    name,
-    label,
-    format: metricFormat(unit, this.currency),
-    report: this.store.report(name, this.range),
-  }));
-
-  /** The number the chart shows. */
-  protected readonly chosen = signal<string>(SUMMARY_METRICS[0].name);
-  protected readonly chosenOne = computed(
-    () =>
-      this.reports.find(({ name }) => name === this.chosen()) ??
-      this.reports[0],
-  );
-  protected readonly report = computed(() => {
-    const { report } = this.chosenOne();
-    return report.hasValue() ? report.value() : undefined;
-  });
-  protected readonly failed = computed(() =>
-    Boolean(this.chosenOne().report.error()),
-  );
-  protected readonly figures = computed((): readonly InsightsHomePageFigure[] =>
-    this.reports.map(({ name, label, format, report }) => ({
-      name,
-      label,
-      format,
-      report: report.hasValue() ? report.value() : undefined,
-    })),
+  protected readonly list = this.store.list(() => REQUEST);
+  protected readonly total = computed(() =>
+    this.list.hasValue() ? this.list.value().total : undefined,
   );
 
   constructor() {
@@ -82,9 +61,5 @@ export class InsightsHomePage {
       description: 'How your shop did, and what changed most.',
       isPrivate: true,
     }));
-  }
-
-  protected reload(): void {
-    for (const { report } of this.reports) report.reload();
   }
 }

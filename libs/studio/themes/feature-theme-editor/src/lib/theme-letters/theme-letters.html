@@ -1,0 +1,51 @@
+<div class="fields">
+  @for (choice of choices(); track choice.name) {
+    <ds-form-field [label]="choice.label | text">
+      <select
+        dsSelect
+        [value]="choice.value"
+        [disabled]="locked()"
+        (valueChange)="changed.emit({ name: choice.name, value: $event })"
+      >
+        @for (option of choice.options; track option.value) {
+          <option [value]="option.value">{{ option.label | text }}</option>
+        }
+      </select>
+    </ds-form-field>
+  }
+  <ds-form-field
+    [label]="'Size of all texts' | text"
+    [help]="'Of the size people chose in their browser.' | text"
+  >
+    <ds-slider
+      showValue
+      [min]="85"
+      [max]="130"
+      [step]="5"
+      [value]="size()"
+      [format]="percent"
+      [disabled]="locked()"
+      (valueChange)="
+        changed.emit({
+          name: 'text-size',
+          value: $event === 100 ? '' : $event + '%',
+        })
+      "
+    />
+  </ds-form-field>
+</div>
+<ol class="scale" [attr.aria-label]="'Sizes' | text">
+  @for (step of steps(); track step.label) {
+    <li>
+      <span
+        [style.font-family]="step.font"
+        [style.font-size.px]="step.pixels"
+        [class.heading]="step.isHeading"
+        >{{ step.label | text }}</span
+      >
+      <small>{{
+        '{pixels} px' | text: { pixels: step.pixels | number }
+      }}</small>
+    </li>
+  }
+</ol>

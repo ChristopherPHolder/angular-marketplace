@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { NotificationSource } from '@marketplace/core/notifications/contract';
 import { NewNotification } from '@marketplace/core/notifications/util';
-import { OpenMarket } from '../markets/open-market';
+import { OpenMarket } from '@marketplace/server/open-market';
 
 /** What a market shows this quietly isn't worth an email. */
 const QUIET = ['inbox', 'nothing'];

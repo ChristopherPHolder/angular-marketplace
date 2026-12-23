@@ -10,16 +10,22 @@
     }
     @switch (design) {
       @case ('carousel') {
-        <purchase-bid-history-carousel
-          [options]="options"
-          [bids]="bids.value().items"
-        />
+        <core-arrangement like="carousel" [label]="options.title | text">
+          <entity-bid-card
+            *coreEach="let bid of bids.value().items"
+            [bid]="bid"
+            [link]="'purchase/auctions/' + bid.id"
+          />
+        </core-arrangement>
       }
       @default {
-        <purchase-bid-history-rows
-          [options]="options"
-          [bids]="bids.value().items"
-        />
+        <core-arrangement like="rows" [label]="options.title | text">
+          <entity-bid-row
+            *coreEach="let bid of bids.value().items"
+            [bid]="bid"
+            [link]="'purchase/auctions/' + bid.id"
+          />
+        </core-arrangement>
       }
     }
   }

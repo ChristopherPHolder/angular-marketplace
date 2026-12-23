@@ -37,7 +37,7 @@ reset password | ask | Send the link | If we know that address, the link is on i
   Account: E-mail!~email
 sign in with a code | ask | Sign in | Welcome back. | No password. We send you six digits.
   Code: E-mail!~email; The six digits!
-confirm it's you | ask | Confirm | Thank you. Go on where you were. | Just to be safe, before you change something important.
+confirm identity | ask | Confirm | Thank you. Go on where you were. | Just to be safe, before you change something important.
   You: Password!~password; I trust this device~yes
 choose a company | settings | Continue | You now act for this company. | You belong to more than one. For which do you buy today?
   Company: Company!~choice Harbour Supply/Fennel & Finch/Just me; Ask me each time~yes
@@ -328,7 +328,6 @@ dashboard editor | settings | Save the dashboard | Saved. | Up to twelve numbers
   Share: Share with~choice Only me/The team/Everyone
 # operations/moderation | listing | live,rejected,review | Looking at listings before others do.
 review queue status=review | The oldest first. Most take less than a minute.
-listing review | Read it, look at the pictures, then decide.
 # operations/reported | abuse-report | investigating,action-taken,dismissed | What people told us.
 reports | What people told us, with the most urgent on top.
 report | What was said, about what, and by whom.

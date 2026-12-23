@@ -17,9 +17,9 @@ import { Category, CategoryDraft } from '@marketplace/entities/category/model';
 import {
   CatalogStore,
   CategoriesStore,
-  freeName,
 } from '@marketplace/studio/catalog/data-access';
 import { CategoryForm } from '../category-form/category-form';
+import { freeSlug } from '@marketplace/toolkit/text';
 
 /** The tree of categories, and one of them to change. */
 @Component({
@@ -93,7 +93,7 @@ export class CategoriesPage {
       const name = this.texts.text('New category');
       const id = await this.store.add(
         name,
-        freeName(name, this.paths()),
+        freeSlug(name, this.paths()),
         parent,
       );
       if (parent)

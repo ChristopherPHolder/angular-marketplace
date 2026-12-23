@@ -4,6 +4,7 @@ import {
   maskAllButLast,
   shorten,
   slugify,
+  freeSlug,
 } from './text';
 
 describe(shorten, () => {
@@ -53,5 +54,18 @@ describe(joinWords, () => {
     expect(joinWords(['rot', 'blau'], 'de', 'disjunction')).toBe(
       'rot oder blau',
     );
+  });
+});
+
+describe(freeSlug, () => {
+  it('counts on when somebody had the same idea', () => {
+    expect(freeSlug('Shoe size', ['weight'])).toBe('shoe-size');
+    expect(freeSlug('Shoe size', ['shoe-size', 'shoe-size-2'])).toBe(
+      'shoe-size-3',
+    );
+  });
+
+  it('finds one for words an address can’t have', () => {
+    expect(freeSlug('???', [])).toBe('other');
   });
 });

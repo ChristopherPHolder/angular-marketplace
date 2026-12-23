@@ -1,7 +1,6 @@
 import { NewNotification } from '@marketplace/core/notifications/util';
-import { Item } from '../data/entity-access';
-import { EntityChange } from '../data/entity-routes';
-import { MarketData } from '../data/market-data';
+import { EntityChange } from '@marketplace/server/entities';
+import { Item, MarketData } from '@marketplace/server/open-market';
 import { LiveHub } from './live-hub';
 import { writeTo } from './write-to-people';
 

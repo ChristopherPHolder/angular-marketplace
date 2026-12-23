@@ -10,16 +10,22 @@
     }
     @switch (design) {
       @case ('carousel') {
-        <discovery-trending-now-carousel
-          [options]="options"
-          [categories]="shown()"
-        />
+        <core-arrangement like="carousel" [label]="options.title | text">
+          <entity-category-card
+            *coreEach="let category of shown()"
+            [category]="category"
+            [link]="'discovery/categories/category/' + category.id"
+          />
+        </core-arrangement>
       }
       @default {
-        <discovery-trending-now-rows
-          [options]="options"
-          [categories]="shown()"
-        />
+        <core-arrangement like="rows" [label]="options.title | text">
+          <entity-category-row
+            *coreEach="let category of shown()"
+            [category]="category"
+            [link]="'discovery/categories/category/' + category.id"
+          />
+        </core-arrangement>
       }
     }
     <a dsLink look="standalone" coreMarketLink="discovery/trends/trends">{{

@@ -31,7 +31,9 @@
             {{ 'Add a kind' | text }}
           </button>
           <studio-new-kind
-            [kinds]="store.kinds()"
+            heading="A new kind of listing"
+            help="In the words of a seller, such as “Road bike”."
+            [models]="models()"
             [like]="like()"
             [(open)]="isAdding"
             (made)="add($event)"

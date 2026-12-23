@@ -1,5 +1,6 @@
 /** Ways to look at what a search found. They share the search of the page they are on. */
 import { entityOf } from '../../about.mjs';
+import { arranged, isArrangement } from '../../arranged.mjs';
 import { arrange } from '../../looks.mjs';
 import { number, text } from '../../options.mjs';
 import { injectStore, seedOf } from '../../families/about.mjs';
@@ -118,19 +119,30 @@ const drawn = (at, looks) =>
         design,
         look === 'table'
           ? tableLook(at, entityOf('listing'), 'listings', "'What we found'")
-          : {
-              ...arrange(look, {
-                items: 'listings',
-                ownCells: true,
-                pairs: true,
-                track: 'item.id',
-                type: 'Listing',
-                label: "'What we found'",
-                group,
-                cell: (kind) => viewOf(at, entityOf('listing'), kind, { view }),
-              }),
-              ...(doc && { doc }),
-            },
+          : isArrangement(look)
+            ? {
+                isArrangement: true,
+                template: arranged(entityOf('listing'), look, {
+                  items: 'listings()',
+                  label: "'What we found'",
+                  link: 'listing/details',
+                  view,
+                }),
+              }
+            : {
+                ...arrange(look, {
+                  items: 'listings',
+                  ownCells: true,
+                  pairs: true,
+                  track: 'item.id',
+                  type: 'Listing',
+                  label: "'What we found'",
+                  group,
+                  cell: (kind) =>
+                    viewOf(at, entityOf('listing'), kind, { view }),
+                }),
+                ...(doc && { doc }),
+              },
       ],
     ),
   );

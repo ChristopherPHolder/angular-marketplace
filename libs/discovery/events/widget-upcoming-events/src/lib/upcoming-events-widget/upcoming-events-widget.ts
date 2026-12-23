@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
@@ -7,25 +8,27 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { EventsStore } from '@marketplace/discovery/events/data-access';
-import { UpcomingEventsCarousel } from '../upcoming-events-carousel/upcoming-events-carousel';
+import { GuideCard, GuideRow } from '@marketplace/entities/guide/ui';
+import { toDay } from '@marketplace/toolkit/dates';
 import {
   UpcomingEventsOptions,
   readUpcomingEventsOptions,
 } from '../upcoming-events-options';
-import { UpcomingEventsRows } from '../upcoming-events-rows/upcoming-events-rows';
 
 /** Meetings, courses and fairs around the market. */
 @Component({
   selector: 'discovery-upcoming-events-widget',
   imports: [
+    Arrangement,
+    Each,
     EmptyState,
     ErrorMessage,
+    GuideCard,
+    GuideRow,
     Link,
     LoadingState,
     MarketLink,
     TextPipe,
-    UpcomingEventsCarousel,
-    UpcomingEventsRows,
   ],
   templateUrl: './upcoming-events-widget.html',
   styles: `
@@ -55,7 +58,11 @@ export class UpcomingEventsWidget {
   protected readonly options = readUpcomingEventsOptions(this.widget.options);
   protected readonly guides = this.store.list(() => ({
     sort: 'startsAt',
-    filters: { kind: 'event', status: 'published' },
+    filters: {
+      kind: 'event',
+      status: 'published',
+      startsAt: `${toDay(new Date())}..`,
+    },
     pageSize: this.options.count,
   }));
 }

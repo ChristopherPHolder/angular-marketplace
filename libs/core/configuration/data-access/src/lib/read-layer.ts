@@ -2,6 +2,7 @@ import {
   ConfigurationLayer,
   ListingType,
   MarketConfiguration,
+  OwnedKind,
 } from '@marketplace/core/configuration/util';
 
 const isText = (value: unknown) => typeof value === 'string';
@@ -29,6 +30,21 @@ function readCatalog(catalog: Record<string, unknown>) {
       if (!isListingType(type)) return [];
       const { slots, ...rest } = type;
       return [[name, isSlots(slots) ? { ...rest, slots } : rest]];
+    }),
+  );
+}
+
+/** Without a list that makes sense, something goes with everything. */
+function readThings(things: Record<string, unknown>) {
+  return Object.fromEntries(
+    Object.entries(readCatalog(things)).map(([name, type]) => {
+      const { goesWith, ...rest } = type as OwnedKind;
+      return [
+        name,
+        isList(goesWith) && goesWith?.every(isText)
+          ? { ...rest, goesWith }
+          : rest,
+      ];
     }),
   );
 }
@@ -69,6 +85,6 @@ export function readLayer(answer: unknown): ConfigurationLayer {
   return {
     ...layer,
     ...(isObject(catalog) ? { catalog: readCatalog(catalog) } : {}),
-    ...(isObject(things) ? { things: readCatalog(things) } : {}),
+    ...(isObject(things) ? { things: readThings(things) } : {}),
   };
 }

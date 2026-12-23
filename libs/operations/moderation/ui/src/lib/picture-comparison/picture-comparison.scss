@@ -1,0 +1,55 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  container-type: inline-size;
+}
+
+.pictures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--space) * 2);
+}
+
+figure {
+  display: grid;
+  gap: var(--space);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+figcaption {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Both lie in the same place, and only the lower one keeps its name in the way. */
+.over,
+.difference {
+  grid-template-columns: 1fr;
+  isolation: isolate;
+
+  figure {
+    grid-area: 1 / 1;
+  }
+
+  .theirs figcaption {
+    text-align: end;
+  }
+}
+
+.over figcaption,
+.difference figcaption {
+  inline-size: 48%;
+}
+
+.over .theirs figcaption,
+.difference .theirs figcaption {
+  justify-self: end;
+}
+
+.difference .theirs core-media-image {
+  mix-blend-mode: difference;
+}

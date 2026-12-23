@@ -30,6 +30,10 @@ export const loads: WidgetLoads = {
     import('@marketplace/studio/catalog/widget-listing-page-preview').then(
       (m) => m.ListingPagePreviewWidget,
     ),
+  'catalog/thing-preview': () =>
+    import('@marketplace/studio/catalog/widget-thing-preview').then(
+      (m) => m.ThingPreviewWidget,
+    ),
   'catalog/catalog-gaps': () =>
     import('@marketplace/studio/catalog/widget-catalog-gaps').then(
       (m) => m.CatalogGapsWidget,

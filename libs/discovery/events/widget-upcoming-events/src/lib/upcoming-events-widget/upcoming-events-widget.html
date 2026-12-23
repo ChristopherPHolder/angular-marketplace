@@ -10,16 +10,22 @@
     }
     @switch (design) {
       @case ('carousel') {
-        <discovery-upcoming-events-carousel
-          [options]="options"
-          [guides]="guides.value().items"
-        />
+        <core-arrangement like="carousel" [label]="options.title | text">
+          <entity-guide-card
+            *coreEach="let guide of guides.value().items"
+            [guide]="guide"
+            [link]="'discovery/events/event/' + guide.id"
+          />
+        </core-arrangement>
       }
       @default {
-        <discovery-upcoming-events-rows
-          [options]="options"
-          [guides]="guides.value().items"
-        />
+        <core-arrangement like="rows" [label]="options.title | text">
+          <entity-guide-row
+            *coreEach="let guide of guides.value().items"
+            [guide]="guide"
+            [link]="'discovery/events/event/' + guide.id"
+          />
+        </core-arrangement>
       }
     }
     <a

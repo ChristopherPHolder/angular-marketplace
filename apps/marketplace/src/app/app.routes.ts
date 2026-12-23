@@ -23,10 +23,6 @@ import { StaffLook } from './staff/staff-look';
 
 /** A market's own address shows its landing page. */
 const landing = mountAt('', ['discovery', 'landing'], areas);
-/** Signs people in, once it exists. Until then we do it ourselves. */
-const access = areas.some(
-  ({ path, domains }) => path === 'account' && domains.includes('access'),
-);
 
 /** Whoever comes back from working on a market sees it like everybody else. */
 const showMarket: CanActivateFn = async (...route) => {
@@ -64,15 +60,7 @@ export const appRoutes: Routes = [
         component: MarketFrame,
         children: [
           ...landing,
-          access
-            ? { path: 'sign-in', redirectTo: 'account/access' }
-            : {
-                path: 'sign-in',
-                loadComponent: () =>
-                  import('./sign-in/sign-in-page/sign-in-page').then(
-                    (m) => m.SignInPage,
-                  ),
-              },
+          { path: 'sign-in', redirectTo: 'account/access' },
           ...areas.filter(({ path }) => !isStaffArea(path)).map(mountArea),
           { path: '**', component: NotFoundPage },
         ],

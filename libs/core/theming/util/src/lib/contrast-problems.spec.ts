@@ -17,6 +17,17 @@ describe(findContrastProblems, () => {
     ]);
   });
 
+  it('looks at the night on its own', () => {
+    const theme = { 'night-color-background': '#12141a' };
+
+    const problems = findContrastProblems(theme);
+
+    expect(problems).toContainEqual(
+      expect.objectContaining({ color: 'color-text', atNight: true }),
+    );
+    expect(problems.every(({ atNight }) => atNight)).toBe(true);
+  });
+
   it('checks a chosen color against the ones that were left alone', () => {
     expect(
       findContrastProblems({ 'color-background': '#111111' }),

@@ -959,7 +959,7 @@
           "entities": ["listing", "quote"],
           "signedInPages": ["my policy"],
           "shows": ["overview"],
-          "core": ["session"],
+          "core": ["navigation", "session"],
           "needs": ["api", "configuration", "forms", "localization"],
           "parts": [
             "insurance questions",
@@ -1059,14 +1059,15 @@
             "register",
             "reset password",
             "sign in with a code",
-            "confirm it's you",
+            "confirm identity",
             "choose a company"
           ],
           "widgets": ["sign in prompt"],
           "uses": [],
           "entities": ["user"],
           "access": "anyone",
-          "core": ["authentication", "session"],
+          "core": ["authentication", "session", "forms"],
+          "parts": ["access card", "code step"],
           "alwaysOn": true
         },
         {
@@ -3516,6 +3517,7 @@
     {
       "name": "venues",
       "purpose": "Plan events, sell places and let people in",
+      "server": {},
       "core": [],
       "domains": [
         {
@@ -3664,11 +3666,17 @@
         },
         {
           "name": "themes",
-          "pages": ["theme editor", "theme gallery"],
+          "pages": ["theme editor", "theme gallery", "style guide"],
           "widgets": ["theme preview"],
-          "parts": ["contrast list", "theme sample"],
+          "parts": ["contrast list", "day or night", "theme sample", "themed"],
           "uses": ["markets"],
-          "needs": ["configuration", "theming", "layout", "localization"],
+          "needs": [
+            "configuration",
+            "theming",
+            "layout",
+            "localization",
+            "reporting"
+          ],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -3704,10 +3712,17 @@
             "listing type",
             "listing page",
             "attributes",
-            "categories"
+            "categories",
+            "things",
+            "thing"
           ],
-          "widgets": ["kind preview", "listing page preview", "catalog gaps"],
-          "parts": ["attribute traits"],
+          "widgets": [
+            "kind preview",
+            "listing page preview",
+            "thing preview",
+            "catalog gaps"
+          ],
+          "parts": ["attribute traits", "question editor", "new kind"],
           "uses": ["markets", "layouts"],
           "needs": [
             "catalog",
@@ -3966,14 +3981,34 @@
     {
       "name": "operations",
       "purpose": "Keep the markets safe and running",
+      "server": {},
       "core": [],
       "domains": [
         {
           "name": "moderation",
-          "pages": ["review queue", "listing review"],
+          "pages": ["review queue", "house rules"],
           "widgets": ["queue size"],
           "uses": [],
-          "entities": ["listing", "abuse-report"]
+          "entities": ["listing", "abuse-report", "seller"],
+          "util": true,
+          "needs": [
+            "activity",
+            "catalog",
+            "configuration",
+            "forms",
+            "localization",
+            "media",
+            "permissions",
+            "processes"
+          ],
+          "parts": [
+            "checked listing",
+            "marked text",
+            "policy hints",
+            "picture comparison",
+            "look alikes",
+            "seller glance"
+          ]
         },
         {
           "name": "reported",
@@ -4597,7 +4632,13 @@
       "group": "market",
       "purpose": "Runs the steps of a sale, booking or claim, in the order the market chose",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "components": ["process progress", "next steps", "status way", "moments"],
+      "components": [
+        "process progress",
+        "next steps",
+        "status way",
+        "moments",
+        "decision form"
+      ],
       "interactions": ["confirming"],
       "uses": ["configuration", "permissions", "api"]
     },
@@ -4627,6 +4668,7 @@
         "layout settings",
         "record heading",
         "card grid",
+        "arrangement",
         "page skeleton",
         "items skeleton",
         "open item",
@@ -4774,9 +4816,11 @@
       "name": "activity",
       "group": "page",
       "purpose": "What happened to a record, and notes about it",
-      "libraries": ["ui", "util"],
+      "libraries": ["feature", "ui", "data-access", "util", "testing"],
       "components": ["activity log", "notes"],
-      "uses": ["localization"]
+      "uses": ["localization", "api", "configuration"],
+      "pageUses": ["errors"],
+      "pageComponents": ["record history"]
     },
     {
       "name": "tables",
@@ -4914,8 +4958,8 @@
     {
       "name": "sources",
       "group": "base",
-      "purpose": "On the server: picks the source that answers a request, and combines answers",
-      "libraries": ["data-access", "util", "testing"],
+      "purpose": "On the server: which source answers for what, and whose id something has",
+      "libraries": ["util", "testing"],
       "uses": ["configuration", "errors"],
       "onlyUsedBy": ["sources"]
     }
@@ -4981,10 +5025,12 @@
     "resizable-panel",
     "scale",
     "scheduler",
+    "scan-code",
     "scroll-area",
     "search-field",
     "segmented-control",
     "select",
+    "shortcuts",
     "signature-pad",
     "skeleton",
     "slider",
@@ -6048,18 +6094,21 @@
     {
       "name": "http",
       "purpose": "Refusals, limits and shapes that every route shares",
+      "forAreas": true,
       "uses": [],
       "core": ["api"]
     },
     {
       "name": "session",
       "purpose": "Who sent a request, and what they may do",
+      "forAreas": true,
       "uses": ["http"],
       "core": ["authentication", "session"]
     },
     {
       "name": "plugins",
       "purpose": "What the server gives to an area that has routes of its own",
+      "forAreas": true,
       "uses": ["http", "session"],
       "core": ["api", "configuration"]
     },
@@ -6082,10 +6131,41 @@
       "core": ["configuration", "sources"]
     },
     {
+      "name": "domains",
+      "purpose": "What each part of the business is called on the server, who may open it, and what it needs",
+      "uses": [],
+      "core": []
+    },
+    {
+      "name": "sources",
+      "purpose": "Picks the source that answers, and puts the answers of several together",
+      "uses": [],
+      "core": ["errors", "sources"]
+    },
+    {
+      "name": "versions",
+      "purpose": "What a market shows, what it is about to show, and what it showed before",
+      "uses": ["http"],
+      "core": ["configuration", "theming"]
+    },
+    {
+      "name": "open-market",
+      "purpose": "A market that is running: its data, its history and what its staff did",
+      "uses": ["http", "session", "markets", "sources", "versions"],
+      "core": ["api", "configuration", "errors", "sources"]
+    },
+    {
+      "name": "entities",
+      "purpose": "Reads and changes everything a market has, and decides who may",
+      "uses": ["http", "session", "open-market"],
+      "core": ["api", "editor"],
+      "entities": ["article", "guide", "order", "payment"]
+    },
+    {
       "name": "testing",
-      "purpose": "A small server for one plugin, people to sign in as, and a browser to ask with",
-      "uses": ["http", "session", "plugins"],
-      "core": ["authentication", "configuration"]
+      "purpose": "Small servers for a few routes, people to sign in as, and a browser to ask with",
+      "uses": ["http", "session", "plugins", "sources", "open-market"],
+      "core": ["api", "authentication", "configuration", "sources"]
     }
   ],
   "toolkit": [

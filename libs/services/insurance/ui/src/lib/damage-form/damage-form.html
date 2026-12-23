@@ -1,0 +1,53 @@
+<form novalidate (submit)="send($event)">
+  <ds-form-field [label]="'What happened?' | text">
+    <select dsSelect [value]="risk()" (valueChange)="setRisk($event)">
+      @for (risk of risks; track risk) {
+        <option [value]="risk">{{ risk | text }}</option>
+      }
+    </select>
+  </ds-form-field>
+  <ds-form-field
+    [label]="'On which day?' | text"
+    [error]="wasSent() ? (dayProblem() | text) : ''"
+  >
+    <input
+      dsInput
+      type="date"
+      [required]="true"
+      [max]="today()"
+      [invalid]="wasSent() && !!dayProblem()"
+      [(value)]="happenedOn"
+    />
+  </ds-form-field>
+  <ds-form-field
+    [label]="'About what does it cost?' | text"
+    [help]="'A guess is enough. We look at the bill later.' | text"
+    [error]="wasSent() ? (costProblem() | text) : ''"
+  >
+    <ds-number-input
+      [required]="true"
+      [min]="1"
+      [step]="10"
+      [invalid]="wasSent() && !!costProblem()"
+      [decreaseLabel]="'Less' | text"
+      [increaseLabel]="'More' | text"
+      [(value)]="cost"
+    />
+  </ds-form-field>
+  <ds-form-field [label]="'Tell us more' | text">
+    <textarea dsTextarea [maxLength]="2000" [(value)]="text"></textarea>
+  </ds-form-field>
+  @if (cost()) {
+    <p aria-live="polite">
+      @if (!payout().isCovered) {
+        {{ 'This cover doesn’t pay for that.' | text }}
+      } @else {
+        {{ 'You probably get' | text }}
+        <strong>{{ payout().pays | amount: 'money' }}</strong>
+      }
+    </p>
+  }
+  <button type="submit" dsButton [loading]="busy()">
+    {{ 'Report it' | text }}
+  </button>
+</form>

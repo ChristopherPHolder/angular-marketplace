@@ -55,10 +55,10 @@ import { DepositOptions, readDepositOptions } from '../deposit-options';
 })
 export class DepositWidget {
   private readonly widget = injectWidget<DepositOptions>();
+  protected readonly listingId = this.widget.context['listingId'];
   private readonly store = inject(PaymentsStore);
   private readonly session = inject(Session);
   private readonly listing = this.store.listing(() => this.listingId);
-  protected readonly listingId = this.widget.context['listingId'];
   protected readonly options = readDepositOptions(this.widget.options);
   protected readonly working = new Attempt();
   private readonly isDone = signal(false);

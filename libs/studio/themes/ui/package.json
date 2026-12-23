@@ -5,7 +5,9 @@
     "@angular/core": "^22.3.0",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/theming/util": "0.0.1",
-    "@marketplace/design-system/icon": "0.0.1"
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/segmented-control": "0.0.1"
   },
   "sideEffects": false,
   "private": true

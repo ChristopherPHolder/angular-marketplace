@@ -23,6 +23,18 @@ describe(AuthenticationFake, () => {
     expect(fake.signedIn()).toBeUndefined();
   });
 
+  it('asks for a code when the account is protected with one', async () => {
+    const { authentication, fake } = createAuthentication();
+    fake.protectWithSecondStep();
+
+    const first = await authentication.signIn(AuthenticationFake.ACCOUNT);
+    expect(fake.signedIn()).toBeUndefined();
+    const second = await authentication.enterCode(AuthenticationFake.CODE);
+
+    expect([first, second]).toEqual(['code-needed', 'signed-in']);
+    expect(fake.signedIn()).toBeDefined();
+  });
+
   it('refuses for the reason the test gives', async () => {
     const { authentication, fake } = createAuthentication();
     fake.refuse('too-many-attempts');

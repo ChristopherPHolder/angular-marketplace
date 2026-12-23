@@ -9,6 +9,9 @@ describe(readTheme, () => {
       shadow: '0 2px 12px rgb(0 0 0 / 12%), inset 0 0 1px #000',
       'font-heading': '"Open Sans", Fraunces, sans-serif',
       motion: '150ms',
+      'text-size': '106%',
+      'radius-button': '999px',
+      'night-color-text': '#f1f2f6',
     };
 
     expect(readTheme(values)).toEqual({ theme: values, rejected: [] });
@@ -35,6 +38,12 @@ describe(readTheme, () => {
 
     expect(theme).toEqual({});
     expect(rejected).toHaveLength(8);
+  });
+
+  it('never makes texts too small or too large', () => {
+    const { rejected } = readTheme({ 'text-size': '60%' });
+    expect(rejected).toEqual(['text-size']);
+    expect(readTheme({ 'text-size': '14px' }).theme).toEqual({});
   });
 
   it('gives a length without a unit one, so it can be calculated with', () => {

@@ -1,0 +1,42 @@
+@let one = listing();
+<h2>
+  <operations-marked-text [text]="one.title" [hints]="titleHints()" />
+</h2>
+<p class="facts">
+  <strong>{{ one.price | money }}</strong>
+  <span>{{ one.categoryName }}</span>
+  <span>{{ one.location.city }}</span>
+</p>
+@if (one.pictures.length) {
+  <core-media-gallery
+    [label]="one.title"
+    [pictures]="one.pictures"
+    (opened)="enlarge($event)"
+  />
+  @if (isLarge()) {
+    @defer {
+      <ds-lightbox
+        [pictures]="one.pictures"
+        [label]="one.title"
+        [closeLabel]="'Close' | text"
+        [previousLabel]="'Previous picture' | text"
+        [nextLabel]="'Next picture' | text"
+        [(open)]="isLarge"
+        [(index)]="picture"
+      />
+    }
+  }
+}
+<section>
+  <h3>{{ 'Description' | text }}</h3>
+  @if (one.description; as description) {
+    <p class="words">
+      <operations-marked-text [text]="description" [hints]="wordHints()" />
+    </p>
+  } @else {
+    <p class="none">{{ 'They wrote nothing.' | text }}</p>
+  }
+</section>
+@if (type(); as type) {
+  <core-specifications [type]="type" [values]="one.attributes" />
+}

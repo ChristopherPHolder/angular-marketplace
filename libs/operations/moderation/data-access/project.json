@@ -1,0 +1,31 @@
+{
+  "name": "operations-moderation-data-access",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/operations/moderation/data-access/src",
+  "prefix": "operations",
+  "projectType": "library",
+  "tags": ["layer:area", "type:data-access", "scope:operations"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/operations/moderation/data-access/ng-package.json",
+        "tsConfig": "libs/operations/moderation/data-access/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/operations/moderation/data-access/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

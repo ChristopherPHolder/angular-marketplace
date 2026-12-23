@@ -57,34 +57,34 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`company-site`](#company-site)                             | For everyone         |       7 |      19 |      13 |        49 |         91 |
 | [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        48 |         84 |
 | [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        36 |         63 |
-| [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        47 |         90 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      49 |      18 |       138 |        239 |
+| [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        48 |         90 |
+| [`studio`](#studio)                                         | Running a market     |      21 |      52 |      19 |       142 |        265 |
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        52 |         40 |
-| [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        76 |        115 |
+| [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        79 |        124 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        34 |         46 |
 | [Entities](connections.md#entities)                         |                      |      48 |         |         |       238 |        187 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       109 |            |
-| [Core](core.md)                                             |                      |      36 |         |         |       119 |        120 |
+| [Core](core.md)                                             |                      |      36 |         |         |       121 |        123 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        61 |        122 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
-| Design system                                               |                      |         |         |         |        88 |        264 |
+| Design system                                               |                      |         |         |         |        89 |        267 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
-| Server                                                      |                      |         |         |         |         9 |            |
-| **Total**                                                   |                      | **404** | **469** | **413** | **2,308** |  **3,450** |
+| Server                                                      |                      |         |         |         |        16 |            |
+| **Total**                                                   |                      | **404** | **472** | **414** | **2,324** |  **3,491** |
 
-These libraries import each other 27,895 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 29,252 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       446 | A page opened by a route, or a few that always change together                   |
-| `widget`      |       413 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       297 | Presentational components                                                        |
+| `feature`     |       450 | A page opened by a route, or a few that always change together                   |
+| `widget`      |       414 | A self-contained piece that a layout can place on any page                       |
+| `ui`          |       299 | Presentational components                                                        |
 | `data-access` |       317 | State and API calls                                                              |
-| `testing`     |       308 | Fakes and sample data for the tests of other libraries                           |
+| `testing`     |       309 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
-| `util`        |       119 | Types and plain functions                                                        |
-| `server`      |       117 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `util`        |       120 | Types and plain functions                                                        |
+| `server`      |       124 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        53 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
@@ -934,7 +934,7 @@ flowchart LR
   studio_markets --- studio_markets_pages["markets<br/>market settings<br/>create a market"]:::pages
   studio_markets_pages --- studio_markets_widgets["market switcher"]:::widgets
   studio --- studio_themes["<b>themes</b>"]
-  studio_themes --- studio_themes_pages["theme editor<br/>theme gallery"]:::pages
+  studio_themes --- studio_themes_pages["theme editor<br/>theme gallery<br/>style guide"]:::pages
   studio_themes_pages --- studio_themes_widgets["theme preview"]:::widgets
   studio --- studio_layouts["<b>layouts</b>"]
   studio_layouts --- studio_layouts_pages["pages<br/>layout editor<br/>choose a frame<br/>choose a page template"]:::pages
@@ -943,8 +943,8 @@ flowchart LR
   studio_widget-library --- studio_widget-library_pages["widgets<br/>widget options"]:::pages
   studio_widget-library_pages --- studio_widget-library_widgets["widget picker"]:::widgets
   studio --- studio_catalog["<b>catalog</b>"]
-  studio_catalog --- studio_catalog_pages["listing types<br/>listing type<br/>listing page<br/>attributes<br/>categories"]:::pages
-  studio_catalog_pages --- studio_catalog_widgets["kind preview<br/>listing page preview<br/>catalog gaps"]:::widgets
+  studio_catalog --- studio_catalog_pages["listing types<br/>listing type<br/>listing page<br/>attributes<br/>categories<br/>things<br/>thing"]:::pages
+  studio_catalog_pages --- studio_catalog_widgets["kind preview<br/>listing page preview<br/>thing preview<br/>catalog gaps"]:::widgets
   studio --- studio_navigation["<b>navigation</b>"]
   studio_navigation --- studio_navigation_pages["menus<br/>menu editor"]:::pages
   studio --- studio_texts["<b>texts</b>"]
@@ -1047,7 +1047,7 @@ Keep the markets safe and running.
 flowchart LR
   operations(["<b>operations</b>"])
   operations --- operations_moderation["<b>moderation</b>"]
-  operations_moderation --- operations_moderation_pages["review queue<br/>listing review"]:::pages
+  operations_moderation --- operations_moderation_pages["review queue<br/>house rules"]:::pages
   operations_moderation_pages --- operations_moderation_widgets["queue size"]:::widgets
   operations --- operations_reported["<b>reported</b>"]
   operations_reported --- operations_reported_pages["reports<br/>report"]:::pages

@@ -61,6 +61,10 @@ export const widgetSettings: Readonly<
     import('@marketplace/services/finance/widget-affordable-price').then(
       (m) => m.affordablePriceSettings,
     ),
+  'services/insurance/insurance-offer': () =>
+    import('@marketplace/services/insurance/widget-insurance-offer').then(
+      (m) => m.insuranceOfferSettings,
+    ),
   'blocks/showcases/lookbook': () =>
     import('@marketplace/blocks/showcases/widget-lookbook').then(
       (m) => m.lookbookSettings,

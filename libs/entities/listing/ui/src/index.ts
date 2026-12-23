@@ -1,4 +1,5 @@
 export * from './lib/listing-card/listing-card';
+export * from './lib/listing-collection/listing-collection';
 export * from './lib/listing-comparison-card/listing-comparison-card';
 export * from './lib/listing-detailed-card/listing-detailed-card';
 export * from './lib/listing-highlight/listing-highlight';

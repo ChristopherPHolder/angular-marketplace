@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/services/insurance/ui",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/form-field": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/input": "0.0.1",
+    "@marketplace/design-system/number-input": "0.0.1",
+    "@marketplace/design-system/radio": "0.0.1",
+    "@marketplace/design-system/segmented-control": "0.0.1",
+    "@marketplace/design-system/select": "0.0.1",
+    "@marketplace/design-system/slider": "0.0.1",
+    "@marketplace/design-system/table": "0.0.1",
+    "@marketplace/design-system/textarea": "0.0.1",
+    "@marketplace/services/insurance/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

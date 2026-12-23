@@ -5,6 +5,8 @@ import {
   MarketsStore,
   StudioDraft,
 } from '@marketplace/studio/markets/data-access';
+import { ThemesStore } from '@marketplace/studio/themes/data-access';
+import { DayOrNight } from '@marketplace/studio/themes/ui';
 import { PagePreview } from '@marketplace/studio/markets/ui';
 import {
   ThemePreviewOptions,
@@ -14,16 +16,32 @@ import {
 /** The theme being edited, on real pages of the market. */
 @Component({
   selector: 'studio-theme-preview-widget',
-  imports: [PagePreview],
-  template: `<studio-page-preview
-    [market]="market()"
-    [pages]="pages()"
-    [changes]="changes()"
-  />`,
+  imports: [DayOrNight, PagePreview],
+  template: `@if (themes.hasNight()) {
+      <studio-day-or-night
+        [time]="themes.time()"
+        (timeChange)="themes.time.set($any($event))"
+      />
+    }
+    <studio-page-preview
+      [market]="market()"
+      [pages]="pages()"
+      [changes]="changes()"
+    />`,
   styles: `
     :host {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--space) * 2);
       block-size: 100%;
+    }
+
+    studio-day-or-night {
+      align-self: center;
+    }
+
+    studio-page-preview {
+      flex: 1;
     }
   `,
 })
@@ -31,6 +49,7 @@ export class ThemePreviewWidget {
   private readonly options = readThemePreviewOptions(
     injectWidget<ThemePreviewOptions>().options,
   );
+  protected readonly themes = inject(ThemesStore);
   private readonly draft = inject(StudioDraft);
   private readonly store = inject(MarketStore);
 
@@ -38,7 +57,13 @@ export class ThemePreviewWidget {
   protected readonly pages = inject(MarketsStore).previewPages();
   protected readonly changes = computed(() => {
     const changes = this.draft.changes();
-    if (this.options.changes === 'the whole draft') return changes;
-    return changes.theme ? { theme: changes.theme } : {};
+    // With colors for the night, the device of whoever looks must not decide.
+    const theme =
+      changes.theme || this.themes.hasNight()
+        ? { theme: { ...this.themes.shown() } as Record<string, string> }
+        : {};
+    return this.options.changes === 'the whole draft'
+      ? { ...changes, ...theme }
+      : theme;
   });
 }

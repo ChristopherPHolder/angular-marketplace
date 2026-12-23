@@ -1,0 +1,132 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+ul {
+  --least: min(100%, 16rem);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--least), 1fr));
+  gap: calc(var(--space) * 5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.small {
+  --least: min(calc(50% - var(--space) * 1.5), 13rem);
+
+  gap: calc(var(--space) * 6) calc(var(--space) * 3);
+}
+
+.large-tiles {
+  --least: min(100%, 24rem);
+
+  gap: calc(var(--space) * 8);
+}
+
+.wall {
+  gap: 2px;
+}
+
+.rows {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+
+  li {
+    padding-block: calc(var(--space) * 4);
+    border-block-end: 1px solid var(--color-border);
+  }
+}
+
+.mosaic {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: calc(var(--space) * 2);
+
+  li:nth-child(5n + 1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+.masonry {
+  display: block;
+  columns: 14rem;
+  column-gap: calc(var(--space) * 4);
+
+  &.small {
+    columns: 2 10rem;
+    column-gap: calc(var(--space) * 3);
+  }
+
+  li {
+    break-inside: avoid;
+    margin-block-end: calc(var(--space) * 4);
+  }
+}
+
+/* As many columns as it takes to leave nobody alone in the last row. */
+.grid.even {
+  grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
+}
+
+.grid.even.small {
+  --columns: 2;
+}
+
+@container (width >= 34rem) {
+  .grid.even {
+    --columns: 2;
+  }
+
+  .grid.even.small {
+    --columns: 3;
+
+    &:has(> :last-child:nth-child(3n + 1)) {
+      --columns: 4;
+    }
+  }
+}
+
+@container (width >= 40rem) {
+  .mosaic {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container (width >= 48rem) {
+  .grid.even:has(> :last-child:nth-child(3n)) {
+    --columns: 3;
+  }
+}
+
+@container (width >= 60rem) {
+  .grid.even {
+    --columns: 3;
+
+    &:has(> :last-child:nth-child(4n)),
+    &:has(> :last-child:nth-child(3n + 1)) {
+      --columns: 4;
+    }
+  }
+
+  .grid.even.small {
+    --columns: 4;
+
+    &:has(> :last-child:nth-child(4n + 1)),
+    &:has(> :last-child:nth-child(5n)) {
+      --columns: 5;
+    }
+
+    &:has(> :last-child:nth-child(6n)) {
+      --columns: 6;
+    }
+  }
+}

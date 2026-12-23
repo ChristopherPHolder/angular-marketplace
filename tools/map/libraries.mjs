@@ -275,11 +275,14 @@ export function planLibraries() {
     for (const library of own) {
       const imports = library === 'util' ? [] : [core(name, 'util')];
       if (library === 'testing') {
-        imports.push(core(name, 'data-access'));
+        if (own.includes('data-access'))
+          imports.push(core(name, 'data-access'));
         // A fake of something that talks to the backend answers in its place.
         for (const used of uses) {
           const { libraries: theirs } = find(map.core, used);
-          if (theirs.includes('testing')) imports.push(core(used, 'testing'));
+          if (theirs.includes('testing')) {
+            imports.push(core(used, 'testing'), core(used, 'util'));
+          }
         }
       }
       if (library === 'ui') {
@@ -428,6 +431,7 @@ export function planLibraries() {
               core('catalog', 'ui'),
               core('catalog', 'util'),
               core('configuration', 'util'),
+              core('layout', 'ui'),
               'interactions/opening-a-listing',
               'interactions/pointing-at-a-card',
             ]
@@ -502,9 +506,15 @@ export function planLibraries() {
         .libraries.filter((one) => ['contract', 'util'].includes(one))
         .map((one) => core(name, one)),
     );
-  for (const { name, uses, core: needed } of map.server) {
+  /** What the server may know about a kind of thing: no loading, no looks. */
+  const entityForServer = (entity) =>
+    ['model', 'contract']
+      .filter((library) => entityHas(entity, library))
+      .map((library) => `entities/${entity}/${library}`);
+  for (const { name, uses, core: needed, entities = [] } of map.server) {
     add(`server/${name}`, 'server', name === 'testing' ? 'testing' : 'server', [
       ...uses.map((used) => `server/${used}`),
+      ...entities.flatMap(entityForServer),
       ...coreForServer(needed),
     ]);
   }
@@ -517,16 +527,13 @@ export function planLibraries() {
     ]);
     add(`${name}/server`, 'server', 'server', [
       ...map.server
-        .filter((one) => one.name !== 'testing')
+        // The rest is how the server works, and none of an area's business.
+        .filter(({ forAreas }) => forAreas)
         .map((one) => `server/${one.name}`),
       ...domains
         .filter(({ util }) => util)
         .map((domain) => `${name}/${domain.name}/util`),
-      ...[...entities].flatMap((entity) =>
-        ['model', 'contract']
-          .filter((library) => entityHas(entity, library))
-          .map((library) => `entities/${entity}/${library}`),
-      ),
+      ...[...entities].flatMap(entityForServer),
       ...coreForServer([
         'api',
         'configuration',
@@ -647,6 +654,10 @@ export function planLibraries() {
                 core('session', 'data-access'),
               ]
             : []),
+          // Its pages are for visitors, or for whoever is signed in.
+          ...((domain.core ?? []).includes('authentication')
+            ? [core('session', 'data-access'), core('session', 'util')]
+            : []),
         ]);
       }
       for (const { library, pages } of features) {
@@ -719,6 +730,12 @@ export function planLibraries() {
             ...((domain.core ?? []).includes('processes')
               ? [core('processes', 'ui'), core('processes', 'util')]
               : []),
+            ...((domain.core ?? []).includes('authentication')
+              ? [
+                  core('authentication', 'data-access'),
+                  core('authentication', 'util'),
+                ]
+              : []),
             ...(kinds.includes('form')
               ? [
                   core('forms', 'data-access'),
@@ -756,6 +773,8 @@ export function planLibraries() {
             core('widgets', 'util'),
             core('page-state', 'util'),
             core('actions', 'util'),
+            // Several things in one of the usual arrangements.
+            ...(domain.entities.length ? [core('layout', 'ui')] : []),
             core('errors', 'ui'),
             core('navigation', 'ui'),
             core('navigation', 'util'),
@@ -825,6 +844,10 @@ export function planLibraries() {
                   core(name, 'util'),
                 ])
               : []),
+            // Pages with one question each share the card around it.
+            ...((domain.core ?? []).includes('authentication')
+              ? [core('layout', 'ui')]
+              : []),
             // Forms that more than one page or widget of a domain shows.
             ...((domain.core ?? []).includes('forms')
               ? [core('forms', 'ui'), core('forms', 'util')]
@@ -854,6 +877,10 @@ export function planLibraries() {
         ...((domain.core ?? []).includes('session')
           ? [core('session', 'util')]
           : []),
+        // Signing in fails in its own ways, and somebody has to explain them.
+        ...((domain.core ?? []).includes('authentication')
+          ? [core('authentication', 'util'), core('errors', 'util')]
+          : []),
         ...(area.core.includes('reporting') ? [core('reporting', 'util')] : []),
         ...(sends('topic', 'from') || sends('topic', 'to')
           ? [core('notifications', 'util')]
@@ -867,7 +894,7 @@ export function planLibraries() {
         domain.asks === 'browser'
           ? [core('storage', 'util')]
           : []),
-        ...needs('util'),
+        ...needs('data-access', 'util'),
         ...basics.filter((path) => !path.endsWith('/ui')),
       ]);
       // What only this browser keeps needs no fake of its own: "asks": "browser".
@@ -879,9 +906,16 @@ export function planLibraries() {
         core('configuration', 'testing'),
         core('configuration', 'util'),
         core('session', 'testing'),
+        ...rules,
+        // For what isn't about one of its entities, such as settings.
+        core('api', 'testing'),
+        ...((domain.core ?? []).includes('authentication')
+          ? [core('authentication', 'testing')]
+          : []),
         ...(domain.pages.length
           ? [
               core('layout', 'util'),
+              core('layout', 'testing'),
               core('tracking', 'testing'),
               core('widgets', 'testing'),
             ]

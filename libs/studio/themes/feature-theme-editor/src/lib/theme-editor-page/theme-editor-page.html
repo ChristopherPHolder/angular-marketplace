@@ -6,21 +6,117 @@
     />
     <studio-draft-editor [editing]="editing">
       <ng-template>
-        <p>
+        <p class="ways">
           <a coreMarketLink="studio/themes/theme-gallery">{{
             'Start from a finished theme' | text
           }}</a>
+          <a coreMarketLink="studio/themes/style-guide">{{
+            'See every part in it' | text
+          }}</a>
+          <a
+            coreMarketLink="studio/publishing/versions"
+            [marketLinkParams]="{ part: 'studio/themes' }"
+            >{{ 'Earlier versions' | text }}</a
+          >
+          <button
+            dsButton
+            type="button"
+            variant="ghost"
+            size="small"
+            (click)="isFile.set(true)"
+          >
+            {{ 'The theme as a file' | text }}
+          </button>
         </p>
-        <studio-theme-colors
-          [theme]="store.theme()"
-          [locked]="!editing.canManage()"
-          (changed)="store.set($event.name, $event.value)"
+        <studio-contrast-list
+          [problems]="store.problems()"
+          [canFix]="editing.canManage()"
+          (fixed)="store.makeReadable()"
         />
-        <studio-contrast-list [problems]="store.problems()" />
-        <studio-theme-shape
+        <ds-tabs [label]="'Parts of the theme' | text">
+          <ds-tab value="colors" [label]="'Colors' | text">
+            <div class="part">
+              <div class="ways">
+                @if (store.hasNight()) {
+                  <studio-day-or-night
+                    [time]="store.time()"
+                    (timeChange)="store.time.set($any($event))"
+                  />
+                }
+                @if (editing.canManage()) {
+                  <button
+                    dsButton
+                    type="button"
+                    variant="secondary"
+                    size="small"
+                    (click)="isMaking.set(true)"
+                  >
+                    {{ 'All colors from one' | text }}
+                  </button>
+                  @if (store.hasNight()) {
+                    <button
+                      dsButton
+                      type="button"
+                      variant="ghost"
+                      size="small"
+                      (click)="store.removeNight()"
+                    >
+                      {{ 'The same all day' | text }}
+                    </button>
+                  } @else {
+                    <button
+                      dsButton
+                      type="button"
+                      variant="ghost"
+                      size="small"
+                      (click)="store.addNight()"
+                    >
+                      {{ 'Add colors for the night' | text }}
+                    </button>
+                  }
+                }
+              </div>
+              <studio-theme-colors
+                [theme]="store.theme()"
+                [atNight]="store.time() === 'night'"
+                [locked]="!editing.canManage()"
+                (changed)="store.set($event.name, $event.value)"
+              />
+            </div>
+          </ds-tab>
+          <ds-tab value="letters" [label]="'Letters' | text">
+            <studio-theme-letters
+              class="part"
+              [theme]="store.theme()"
+              [locked]="!editing.canManage()"
+              (changed)="store.set($event.name, $event.value)"
+            />
+          </ds-tab>
+          <ds-tab value="shape" [label]="'Shape' | text">
+            <studio-theme-shape
+              class="part"
+              [theme]="store.theme()"
+              [locked]="!editing.canManage()"
+              (changed)="store.set($event.name, $event.value)"
+            />
+          </ds-tab>
+          <ds-tab value="eyes" [label]="'Who can read it' | text">
+            <div class="part">
+              <studio-telling-colors [theme]="store.shown()" />
+              <studio-contrast-table [theme]="store.shown()" />
+            </div>
+          </ds-tab>
+        </ds-tabs>
+        <studio-theme-palette
+          [theme]="store.theme()"
+          [(open)]="isMaking"
+          (made)="store.paint($event)"
+        />
+        <studio-theme-file-dialog
           [theme]="store.theme()"
           [locked]="!editing.canManage()"
-          (changed)="store.set($event.name, $event.value)"
+          [(open)]="isFile"
+          (brought)="store.paint($event)"
         />
       </ng-template>
     </studio-draft-editor>

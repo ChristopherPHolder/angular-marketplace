@@ -17,16 +17,13 @@
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
-        <core-card-grid>
-          @for (category of found.items; track category.id) {
-            <li>
-              <entity-category-card
-                [category]="category"
-                [link]="'discovery/categories/category/' + category.id"
-              />
-            </li>
-          }
-        </core-card-grid>
+        <core-arrangement [label]="'Categories' | text">
+          <entity-category-card
+            *coreEach="let category of found.items"
+            [category]="category"
+            [link]="'discovery/categories/category/' + category.id"
+          />
+        </core-arrangement>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"

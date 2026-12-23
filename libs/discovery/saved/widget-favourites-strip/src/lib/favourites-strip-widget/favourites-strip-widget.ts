@@ -7,12 +7,11 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SavedStore } from '@marketplace/discovery/saved/data-access';
-import { FavouritesStripCarousel } from '../favourites-strip-carousel/favourites-strip-carousel';
+import { ListingCollection } from '@marketplace/entities/listing/ui';
 import {
   FavouritesStripOptions,
   readFavouritesStripOptions,
 } from '../favourites-strip-options';
-import { FavouritesStripRows } from '../favourites-strip-rows/favourites-strip-rows';
 
 /** What somebody saved, with today’s price. */
 @Component({
@@ -20,9 +19,8 @@ import { FavouritesStripRows } from '../favourites-strip-rows/favourites-strip-r
   imports: [
     EmptyState,
     ErrorMessage,
-    FavouritesStripCarousel,
-    FavouritesStripRows,
     Link,
+    ListingCollection,
     LoadingState,
     MarketLink,
     TextPipe,
@@ -60,4 +58,5 @@ export class FavouritesStripWidget {
       this.options.count,
     ),
   );
+  protected readonly like = this.design === 'carousel' ? 'carousel' : 'rows';
 }

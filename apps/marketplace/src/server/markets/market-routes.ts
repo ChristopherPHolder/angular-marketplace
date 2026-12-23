@@ -1,7 +1,10 @@
 import { FastifyPluginAsync } from 'fastify';
-import { EntityChange, entityRoutes } from '../data/entity-routes';
-import { HttpError, anyObject } from '@marketplace/server/http';
-import { historyRoutes } from '../history/history-routes';
+import {
+  EntityChange,
+  entityRoutes,
+  historyRoutes,
+} from '@marketplace/server/entities';
+import { anyObject } from '@marketplace/server/http';
 import { requestRoutes } from '../requests/request-routes';
 import { RequestStore } from '../requests/request-store';
 import { SearchIndexes } from '../search/search-indexes';
@@ -11,14 +14,7 @@ import { versionRoutes } from '../versions/version-routes';
 import { translate } from '@marketplace/server/texts';
 import { registerAreaPlugins } from '@marketplace/server/plugins';
 import { areaPlugins } from '../registry/area-plugins';
-import { OpenMarket } from './open-market';
-
-declare module 'fastify' {
-  interface FastifyRequest {
-    /** The market in the address. Only below `/markets/:market`. */
-    market: OpenMarket;
-  }
-}
+import { OpenMarket, marketInAddress } from '@marketplace/server/open-market';
 
 /**
  * The same for everybody, so a proxy may keep it for a moment. A browser asks
@@ -64,11 +60,7 @@ export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
   app,
   { markets, requests, onChange },
 ) => {
-  app.addHook('onRequest', async (request) => {
-    const market = markets.get((request.params as { market: string }).market);
-    if (!market) throw new HttpError(404, "This market doesn't exist");
-    request.market = market;
-  });
+  app.addHook('onRequest', marketInAddress(markets));
 
   app.get(
     '/configuration',

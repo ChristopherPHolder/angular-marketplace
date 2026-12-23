@@ -12,17 +12,6 @@
       <header>
         <h3>{{ place.label | text }}</h3>
         @if (!locked()) {
-          @if (forListings() && !place.hasMark && place.groups.length) {
-            <button
-              dsButton
-              type="button"
-              variant="ghost"
-              size="small"
-              (click)="mark(place.name)"
-            >
-              {{ 'Make room for the kind of listing' | text }}
-            </button>
-          }
           <button
             dsButton
             type="button"
@@ -80,6 +69,20 @@
             {{ 'Nothing here yet' | text }}
           }
         </ds-drop-place>
+      }
+      @if (
+        !locked() && forListings() && !place.hasMark && place.groups.length
+      ) {
+        <button
+          class="mark"
+          dsButton
+          type="button"
+          variant="ghost"
+          size="small"
+          (click)="mark(place.name)"
+        >
+          {{ 'Make room for the kind of listing' | text }}
+        </button>
       }
     </section>
   }

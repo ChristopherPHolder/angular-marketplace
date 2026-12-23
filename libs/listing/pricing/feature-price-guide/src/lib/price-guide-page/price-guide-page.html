@@ -8,16 +8,12 @@
     @if (list.hasValue()) {
       <h2>{{ 'The newest' | text }}</h2>
       @if (list.value().items.length) {
-        <core-card-grid small>
-          @for (listing of list.value().items; track listing.id) {
-            <li>
-              <entity-listing-minimal-card
-                [listing]="listing"
-                [link]="'listing/details/' + listing.id"
-              />
-            </li>
-          }
-        </core-card-grid>
+        <entity-listing-collection
+          even
+          [label]="'The newest' | text"
+          link="listing/details"
+          [listings]="list.value().items"
+        />
       } @else {
         <ds-empty-state
           icon="tag"

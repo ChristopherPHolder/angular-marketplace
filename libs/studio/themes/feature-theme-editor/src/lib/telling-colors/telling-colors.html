@@ -1,0 +1,24 @@
+<ds-form-field [label]="'Look at it as somebody who' | text">
+  <select dsSelect [(value)]="vision">
+    @for (kind of kinds; track kind.value) {
+      <option [value]="kind.value">{{ kind.label | text }}</option>
+    }
+  </select>
+</ds-form-field>
+<ul role="list">
+  @for (one of seen(); track one.name) {
+    <li><span [style.background]="one.color"></span>{{ one.label | text }}</li>
+  }
+</ul>
+@for (pair of alike(); track pair.one + pair.other) {
+  <p>
+    <ds-icon name="warning" />{{
+      '{one} and {other} look the same. Say it with a word or a picture as well.'
+        | text: pair
+    }}
+  </p>
+} @empty {
+  <p class="good">
+    <ds-icon name="success" />{{ 'All of them can be told apart' | text }}
+  </p>
+}

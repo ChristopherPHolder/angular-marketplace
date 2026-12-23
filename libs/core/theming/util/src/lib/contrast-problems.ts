@@ -1,33 +1,39 @@
 import { READABLE_CONTRAST, contrastRatio } from '@marketplace/toolkit/colors';
-import { Theme, ThemeName } from './read-theme';
+import { atNight, byDay, hasNight } from './night';
+import { ColorName, Theme } from './read-theme';
 
-export interface ContrastProblem {
-  readonly color: ThemeName;
-  readonly on: ThemeName;
+/** One color on another one, as people see them together. */
+export interface Contrast {
+  readonly color: ColorName;
+  readonly on: ColorName;
   /** From 1 to 21. */
   readonly contrast: number;
   readonly needed: number;
 }
 
+export interface ContrastProblem extends Contrast {
+  /** Only people whose device is dark have it. */
+  readonly atNight?: true;
+}
+
 /** What a market gets for a color it didn't choose. The same as in the app's `styles.scss`. */
-const DEFAULTS = {
+export const STANDARD_COLORS = {
   'color-primary': '#1f5eff',
   'color-on-primary': '#ffffff',
   'color-background': '#ffffff',
   'color-surface': '#f5f6f8',
   'color-text': '#16181d',
   'color-text-muted': '#5b6270',
+  'color-border': '#d5d9e0',
   'color-success': '#17703a',
   'color-warning': '#8a5300',
   'color-danger': '#b3261e',
   'color-focus': '#1f5eff',
-} as const satisfies Theme;
-
-type CheckedColor = keyof typeof DEFAULTS;
+} as const satisfies Record<ColorName, string>;
 
 const { text, largeText: shape } = READABLE_CONTRAST;
 
-const PAIRS: readonly (readonly [CheckedColor, CheckedColor, number])[] = [
+const PAIRS: readonly (readonly [ColorName, ColorName, number])[] = [
   ['color-on-primary', 'color-primary', text],
   ['color-text', 'color-background', text],
   ['color-text', 'color-surface', text],
@@ -40,11 +46,23 @@ const PAIRS: readonly (readonly [CheckedColor, CheckedColor, number])[] = [
   ['color-focus', 'color-background', shape],
 ];
 
+/** Every color that has to be read or seen on another one, by day. */
+export function contrastsOf(theme: Theme): readonly Contrast[] {
+  const colors = { ...STANDARD_COLORS, ...theme };
+  return PAIRS.map(([color, on, needed]) => ({
+    color,
+    on,
+    contrast: contrastRatio(colors[color], colors[on]),
+    needed,
+  }));
+}
+
 /** What people with weaker eyesight couldn't read. Empty means it can be published. */
 export function findContrastProblems(theme: Theme): readonly ContrastProblem[] {
-  const colors = { ...DEFAULTS, ...theme };
-  return PAIRS.flatMap(([color, on, needed]) => {
-    const contrast = contrastRatio(colors[color], colors[on]);
-    return contrast < needed ? [{ color, on, contrast, needed }] : [];
-  });
+  const isHard = ({ contrast, needed }: Contrast) => contrast < needed;
+  const night = hasNight(theme) ? contrastsOf(atNight(theme)) : [];
+  return [
+    ...contrastsOf(byDay(theme)).filter(isHard),
+    ...night.filter(isHard).map((one) => ({ ...one, atNight: true as const })),
+  ];
 }

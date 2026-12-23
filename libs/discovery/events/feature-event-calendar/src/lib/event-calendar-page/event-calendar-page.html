@@ -8,16 +8,13 @@
     @if (list.hasValue()) {
       <h2>{{ 'The newest' | text }}</h2>
       @if (list.value().items.length) {
-        <core-card-grid>
-          @for (guide of list.value().items; track guide.id) {
-            <li>
-              <entity-guide-card
-                [guide]="guide"
-                [link]="'discovery/events/event/' + guide.id"
-              />
-            </li>
-          }
-        </core-card-grid>
+        <core-arrangement even [label]="'The newest' | text">
+          <entity-guide-card
+            *coreEach="let guide of list.value().items"
+            [guide]="guide"
+            [link]="'discovery/events/event/' + guide.id"
+          />
+        </core-arrangement>
       } @else {
         <ds-empty-state
           icon="file"

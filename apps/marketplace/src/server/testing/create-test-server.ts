@@ -1,39 +1,26 @@
 import { onTestFinished } from 'vitest';
-import { SourceDefinition } from '@marketplace/core/sources/data-access';
-import { SourceRoutes } from '@marketplace/core/sources/util';
+import {
+  Client,
+  MarketServerOptions,
+  Name,
+  createAccounts,
+  memorySources,
+} from '@marketplace/server/testing';
 import { createServer } from '../create-server';
-import { Client, Name, createAccounts } from '@marketplace/server/testing';
-import { MemorySource } from './memory-source';
 
-/** Whatever the `testing` libraries of the entities make. */
-type Thing = { readonly id: string };
-
-export interface TestServerOptions {
-  /** What there is, by kind: `{ listing: [sneaker] }`. */
-  readonly items?: Readonly<Record<string, readonly Thing[]>>;
-  /** More of it, from another system called `feed`. */
-  readonly feed?: Readonly<Record<string, readonly Thing[]>>;
-  /** Sources that aren't about items, such as `search`. */
-  readonly services?: Readonly<Record<string, unknown>>;
-  readonly sources?: SourceRoutes;
-}
+export type TestServerOptions = Omit<MarketServerOptions, 'prefix'>;
 
 /** The real server with two small markets, and data that a test can see through. */
-export async function createTestServer(options: TestServerOptions = {}) {
-  const { items = {}, feed = {}, services = {}, sources } = options;
-  const definitionsFor = (
-    source: string,
-    all: Readonly<Record<string, readonly Thing[]>>,
-  ) =>
-    Object.entries(all).map(([kind, some]) => {
-      const memory = new MemorySource(
-        source,
-        some.map((one) => ({ ...one })),
-      );
-      return { source, kind, create: () => memory };
-    });
+export async function createTestServer({
+  services,
+  sources,
+  ...things
+}: TestServerOptions = {}) {
   const authentication = createAccounts();
-  const sourcesOf = new Map<string, readonly SourceDefinition[]>();
+  const { sourcesFor, source } = memorySources({
+    ...things,
+    services: { authentication, ...services },
+  });
   const app = createServer({
     markets: ['sneakers', 'homes'].map((market) => ({
       description: `Made up ${market}`,
@@ -46,21 +33,7 @@ export async function createTestServer(options: TestServerOptions = {}) {
       },
       sources,
     })),
-    sourcesFor: ({ market }) => {
-      const definitions = [
-        ...definitionsFor('demo', items),
-        ...definitionsFor('feed', feed),
-        ...Object.entries({ authentication, ...services }).map(
-          ([kind, service]) => ({
-            source: 'demo',
-            kind,
-            create: () => service,
-          }),
-        ),
-      ];
-      sourcesOf.set(market, definitions);
-      return definitions;
-    },
+    sourcesFor,
   });
   onTestFinished(() => app.close());
   await app.ready();
@@ -73,10 +46,6 @@ export async function createTestServer(options: TestServerOptions = {}) {
       await client.signIn(`${name}@example.com`);
       return client;
     },
-    source: (source: string, kind: string) =>
-      sourcesOf
-        .get('sneakers')
-        ?.find((one) => one.source === source && one.kind === kind)
-        ?.create() as MemorySource,
+    source,
   };
 }

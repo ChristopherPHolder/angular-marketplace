@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import {
-  CardGrid,
+  Arrangement,
+  Each,
   PageHeading,
   PageLayout,
   Slot,
@@ -29,8 +30,9 @@ const ORDERS: readonly ListOrder[] = [
 @Component({
   selector: 'search-all-filters-page',
   imports: [
-    CardGrid,
+    Arrangement,
     CategoryCard,
+    Each,
     ErrorMessage,
     ListEmpty,
     ListPages,

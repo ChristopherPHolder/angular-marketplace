@@ -1,5 +1,6 @@
 import type { Ticket } from './ticket';
 import {
+  admissionOf,
   canTicketBecome,
   isTicketOpen,
   nextTicketStatuses,
@@ -51,5 +52,35 @@ describe('the rules of a ticket', () => {
     expect(resaleProblem(ticket, { amount: 10, currency: 'CHF' }, 110)).toBe(
       'Ask for it in the currency it was bought in',
     );
+  });
+
+  it.each([
+    ['valid', false, 'welcome'],
+    ['outside', false, 'welcome'],
+    ['inside', false, 'already-inside'],
+    ['inside', true, 'goodbye'],
+    ['valid', true, 'not-inside'],
+    ['offered', false, 'for-resale'],
+    ['reserved', false, 'not-paid'],
+    ['cancelled', false, 'cancelled'],
+  ] as const)(
+    'says to a ticket that is %s (leaving: %s): %s',
+    (status, leaves, result) => {
+      expect(
+        admissionOf(create({ status, eventId: 'demo:5' }), {
+          eventId: 'demo:5',
+          leaves,
+        }),
+      ).toBe(result);
+    },
+  );
+
+  it('knows the evening a ticket is for', () => {
+    expect(
+      admissionOf(create({ status: 'valid', eventId: 'demo:4' }), {
+        eventId: 'demo:5',
+      }),
+    ).toBe('other-event');
+    expect(admissionOf(undefined, { eventId: 'demo:5' })).toBe('unknown');
   });
 });

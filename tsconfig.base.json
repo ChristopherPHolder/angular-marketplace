@@ -243,6 +243,15 @@
       "@marketplace/core/actions/util": [
         "./libs/core/actions/util/src/index.ts"
       ],
+      "@marketplace/core/activity/data-access": [
+        "./libs/core/activity/data-access/src/index.ts"
+      ],
+      "@marketplace/core/activity/feature": [
+        "./libs/core/activity/feature/src/index.ts"
+      ],
+      "@marketplace/core/activity/testing": [
+        "./libs/core/activity/testing/src/index.ts"
+      ],
       "@marketplace/core/activity/ui": ["./libs/core/activity/ui/src/index.ts"],
       "@marketplace/core/activity/util": [
         "./libs/core/activity/util/src/index.ts"
@@ -488,9 +497,6 @@
       "@marketplace/core/session/util": [
         "./libs/core/session/util/src/index.ts"
       ],
-      "@marketplace/core/sources/data-access": [
-        "./libs/core/sources/data-access/src/index.ts"
-      ],
       "@marketplace/core/sources/testing": [
         "./libs/core/sources/testing/src/index.ts"
       ],
@@ -727,6 +733,9 @@
       ],
       "@marketplace/design-system/select": [
         "./libs/design-system/select/src/index.ts"
+      ],
+      "@marketplace/design-system/shortcuts": [
+        "./libs/design-system/shortcuts/src/index.ts"
       ],
       "@marketplace/design-system/signature-pad": [
         "./libs/design-system/signature-pad/src/index.ts"
@@ -2351,6 +2360,21 @@
       "@marketplace/listing/viewings/widget-viewing-slots": [
         "./libs/listing/viewings/widget-viewing-slots/src/index.ts"
       ],
+      "@marketplace/operations/moderation/data-access": [
+        "./libs/operations/moderation/data-access/src/index.ts"
+      ],
+      "@marketplace/operations/moderation/testing": [
+        "./libs/operations/moderation/testing/src/index.ts"
+      ],
+      "@marketplace/operations/moderation/ui": [
+        "./libs/operations/moderation/ui/src/index.ts"
+      ],
+      "@marketplace/operations/moderation/util": [
+        "./libs/operations/moderation/util/src/index.ts"
+      ],
+      "@marketplace/operations/server": [
+        "./libs/operations/server/src/index.ts"
+      ],
       "@marketplace/orders/cancellations/data-access": [
         "./libs/orders/cancellations/data-access/src/index.ts"
       ],
@@ -3025,13 +3049,20 @@
       "@marketplace/selling/sales/testing": [
         "./libs/selling/sales/testing/src/index.ts"
       ],
+      "@marketplace/server/domains": ["./libs/server/domains/src/index.ts"],
+      "@marketplace/server/entities": ["./libs/server/entities/src/index.ts"],
       "@marketplace/server/http": ["./libs/server/http/src/index.ts"],
       "@marketplace/server/kinds": ["./libs/server/kinds/src/index.ts"],
       "@marketplace/server/markets": ["./libs/server/markets/src/index.ts"],
+      "@marketplace/server/open-market": [
+        "./libs/server/open-market/src/index.ts"
+      ],
       "@marketplace/server/plugins": ["./libs/server/plugins/src/index.ts"],
       "@marketplace/server/session": ["./libs/server/session/src/index.ts"],
+      "@marketplace/server/sources": ["./libs/server/sources/src/index.ts"],
       "@marketplace/server/testing": ["./libs/server/testing/src/index.ts"],
       "@marketplace/server/texts": ["./libs/server/texts/src/index.ts"],
+      "@marketplace/server/versions": ["./libs/server/versions/src/index.ts"],
       "@marketplace/services/finance/data-access": [
         "./libs/services/finance/data-access/src/index.ts"
       ],
@@ -3065,8 +3096,29 @@
       "@marketplace/services/inspections/util": [
         "./libs/services/inspections/util/src/index.ts"
       ],
+      "@marketplace/services/insurance/data-access": [
+        "./libs/services/insurance/data-access/src/index.ts"
+      ],
+      "@marketplace/services/insurance/feature-insurance-quote": [
+        "./libs/services/insurance/feature-insurance-quote/src/index.ts"
+      ],
+      "@marketplace/services/insurance/feature-my-policy": [
+        "./libs/services/insurance/feature-my-policy/src/index.ts"
+      ],
+      "@marketplace/services/insurance/feature-shell": [
+        "./libs/services/insurance/feature-shell/src/index.ts"
+      ],
+      "@marketplace/services/insurance/testing": [
+        "./libs/services/insurance/testing/src/index.ts"
+      ],
+      "@marketplace/services/insurance/ui": [
+        "./libs/services/insurance/ui/src/index.ts"
+      ],
       "@marketplace/services/insurance/util": [
         "./libs/services/insurance/util/src/index.ts"
+      ],
+      "@marketplace/services/insurance/widget-insurance-offer": [
+        "./libs/services/insurance/widget-insurance-offer/src/index.ts"
       ],
       "@marketplace/services/overview/data-access": [
         "./libs/services/overview/data-access/src/index.ts"
@@ -3433,6 +3485,12 @@
       "@marketplace/studio/catalog/feature-shell": [
         "./libs/studio/catalog/feature-shell/src/index.ts"
       ],
+      "@marketplace/studio/catalog/feature-thing": [
+        "./libs/studio/catalog/feature-thing/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/feature-things": [
+        "./libs/studio/catalog/feature-things/src/index.ts"
+      ],
       "@marketplace/studio/catalog/ui": [
         "./libs/studio/catalog/ui/src/index.ts"
       ],
@@ -3444,6 +3502,9 @@
       ],
       "@marketplace/studio/catalog/widget-listing-page-preview": [
         "./libs/studio/catalog/widget-listing-page-preview/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/widget-thing-preview": [
+        "./libs/studio/catalog/widget-thing-preview/src/index.ts"
       ],
       "@marketplace/studio/interactions/data-access": [
         "./libs/studio/interactions/data-access/src/index.ts"
@@ -3602,6 +3663,9 @@
       "@marketplace/studio/themes/feature-shell": [
         "./libs/studio/themes/feature-shell/src/index.ts"
       ],
+      "@marketplace/studio/themes/feature-style-guide": [
+        "./libs/studio/themes/feature-style-guide/src/index.ts"
+      ],
       "@marketplace/studio/themes/feature-theme-editor": [
         "./libs/studio/themes/feature-theme-editor/src/index.ts"
       ],
@@ -3676,7 +3740,8 @@
       "@marketplace/venues/halls/ui": ["./libs/venues/halls/ui/src/index.ts"],
       "@marketplace/venues/halls/util": [
         "./libs/venues/halls/util/src/index.ts"
-      ]
+      ],
+      "@marketplace/venues/server": ["./libs/venues/server/src/index.ts"]
     },
     "isolatedModules": true,
     "noImplicitOverride": true,

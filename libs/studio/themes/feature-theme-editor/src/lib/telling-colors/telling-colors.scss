@@ -1,0 +1,34 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: grid;
+  gap: var(--space);
+  font-size: 0.875rem;
+}
+span {
+  block-size: 44px;
+  min-inline-size: 72px;
+  border-radius: var(--radius);
+}
+p {
+  display: flex;
+  gap: calc(var(--space) * 2);
+  align-items: center;
+  margin: 0;
+}
+ds-icon {
+  color: var(--color-warning);
+}
+.good ds-icon {
+  color: var(--color-success);
+}

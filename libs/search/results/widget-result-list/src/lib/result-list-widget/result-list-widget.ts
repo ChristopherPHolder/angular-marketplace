@@ -11,13 +11,12 @@ import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Listing } from '@marketplace/entities/listing/model';
+import { ListingCollection } from '@marketplace/entities/listing/ui';
 import { LoadingMore } from '@marketplace/interactions/loading-more';
-import { ResultListDetailedRows } from '../result-list-detailed-rows/result-list-detailed-rows';
 import {
   ResultListOptions,
   readResultListOptions,
 } from '../result-list-options';
-import { ResultListRows } from '../result-list-rows/result-list-rows';
 import { ResultListTable } from '../result-list-table/result-list-table';
 
 /** What a search found, line by line, to read and compare. */
@@ -28,10 +27,9 @@ import { ResultListTable } from '../result-list-table/result-list-table';
     EmptyState,
     ErrorMessage,
     ListPages,
+    ListingCollection,
     LoadingMore,
     LoadingState,
-    ResultListDetailedRows,
-    ResultListRows,
     ResultListTable,
     TextPipe,
   ],

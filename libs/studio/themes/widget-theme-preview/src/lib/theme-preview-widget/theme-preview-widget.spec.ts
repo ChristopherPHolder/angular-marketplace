@@ -28,6 +28,23 @@ describe(ThemePreviewWidget, () => {
     await expect.poll(sent).toEqual({ name: 'Another name' });
   });
 
+  it('shows the time of day somebody works on, whatever the device wants', async () => {
+    const { sent, store } = await placeWidget({});
+
+    store.addNight();
+    const night = store.theme()['night-color-background'];
+
+    await expect
+      .poll(sent)
+      .toEqual({
+        theme: expect.objectContaining({ 'color-background': night }),
+      });
+    store.time.set('day');
+    await expect.poll(sent).toEqual({
+      theme: expect.not.objectContaining({ 'night-color-background': night }),
+    });
+  });
+
   async function placeWidget(placed: object) {
     TestBed.configureTestingModule({
       providers: [provideThemesFakes(), provideWidget(placed)],

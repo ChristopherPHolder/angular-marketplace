@@ -10,16 +10,22 @@
     }
     @switch (design) {
       @case ('carousel') {
-        <discovery-related-guides-carousel
-          [options]="options"
-          [guides]="guides.value().items"
-        />
+        <core-arrangement like="carousel" [label]="options.title | text">
+          <entity-guide-card
+            *coreEach="let guide of guides.value().items"
+            [guide]="guide"
+            [link]="'discovery/guides/guide/' + guide.id"
+          />
+        </core-arrangement>
       }
       @default {
-        <discovery-related-guides-rows
-          [options]="options"
-          [guides]="guides.value().items"
-        />
+        <core-arrangement like="rows" [label]="options.title | text">
+          <entity-guide-row
+            *coreEach="let guide of guides.value().items"
+            [guide]="guide"
+            [link]="'discovery/guides/guide/' + guide.id"
+          />
+        </core-arrangement>
       }
     }
     <a dsLink look="standalone" coreMarketLink="discovery/guides/guide-index">{{

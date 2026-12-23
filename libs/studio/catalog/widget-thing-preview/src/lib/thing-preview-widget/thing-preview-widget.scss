@@ -1,0 +1,14 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+h2,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 1.125rem;
+}
+p {
+  font-weight: 600;
+}

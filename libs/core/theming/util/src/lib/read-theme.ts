@@ -16,6 +16,12 @@ const color: Reader = (value) =>
 const length: Reader = (value) =>
   value === '0' ? '0px' : matching(/^\d*\.?\d+(px|rem|em)$/)(value);
 
+/** Of the size people chose for all texts in their browser, never instead of it. */
+const textSize: Reader = (value) => {
+  const share = /^(\d{2,3}(?:\.\d+)?)%$/.exec(value)?.[1];
+  return share && +share >= 85 && +share <= 130 ? value : undefined;
+};
+
 const time = matching(/^\d*\.?\d+m?s$/);
 
 /** Names only. A font has to be on the page already; a theme can't load one. */
@@ -28,8 +34,7 @@ const shadow = matching(
   /^(none|(inset|-?[\d.]+(px|rem|em)?|#[\da-f]{3,8}|rgba?\([\d\s.,%/]+\)|,|\s)+)$/i,
 );
 
-/** Everything a market can choose, as listed in `docs/building.md`. */
-const READERS = {
+const COLORS = {
   'color-primary': color,
   'color-on-primary': color,
   'color-background': color,
@@ -41,11 +46,27 @@ const READERS = {
   'color-warning': color,
   'color-danger': color,
   'color-focus': color,
+} as const satisfies Record<string, Reader>;
+
+export type ColorName = keyof typeof COLORS;
+export type NightName = `night-${ColorName}`;
+
+export const COLOR_NAMES = Object.keys(COLORS) as readonly ColorName[];
+
+/** Everything a market can choose, as listed in `docs/building.md`. */
+const READERS = {
+  ...COLORS,
+  ...(Object.fromEntries(
+    COLOR_NAMES.map((name) => [`night-${name}`, color]),
+  ) as Record<NightName, Reader>),
   radius: length,
+  'radius-button': length,
+  'radius-card': length,
   shadow,
   space: length,
   'font-body': fonts,
   'font-heading': fonts,
+  'text-size': textSize,
   motion: time,
 } as const satisfies Record<string, Reader>;
 
@@ -82,9 +103,14 @@ export function readTheme(
 
 /** A market that only picks its brand color still gets buttons people can read. */
 function withReadableButtons(theme: Theme): Theme {
-  const primary = theme['color-primary'];
-  if (!primary || theme['color-on-primary']) return theme;
-  return { ...theme, 'color-on-primary': readableTextOn(primary) };
+  const day = readable(theme, 'color-primary', 'color-on-primary');
+  return readable(day, 'night-color-primary', 'night-color-on-primary');
+}
+
+function readable(theme: Theme, button: ThemeName, text: ThemeName): Theme {
+  const color = theme[button];
+  if (!color || theme[text]) return theme;
+  return { ...theme, [text]: readableTextOn(color) };
 }
 
 function isThemeName(name: string): name is ThemeName {

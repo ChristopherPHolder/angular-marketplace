@@ -8,7 +8,7 @@ import {
   toDay,
 } from '@marketplace/core/reporting/util';
 import { HttpError } from '@marketplace/server/http';
-import { OpenMarket } from '../markets/open-market';
+import { OpenMarket } from '@marketplace/server/open-market';
 import { onDay, partOf, together } from './made-up-metric';
 import { madeUpNumber } from './made-up-number';
 import { Audience } from './report-access';

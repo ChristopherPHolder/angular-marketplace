@@ -10,16 +10,22 @@
     }
     @switch (design) {
       @case ('rows') {
-        <discovery-collection-grid-rows
-          [options]="options"
-          [collections]="collections.value().items"
-        />
+        <core-arrangement like="rows" [label]="options.title | text">
+          <entity-collection-row
+            *coreEach="let collection of collections.value().items"
+            [collection]="collection"
+            [link]="'discovery/collections/collection/' + collection.id"
+          />
+        </core-arrangement>
       }
       @default {
-        <discovery-collection-grid-covers
-          [options]="options"
-          [collections]="collections.value().items"
-        />
+        <core-arrangement even [label]="options.title | text" small>
+          <entity-collection-tile
+            *coreEach="let collection of collections.value().items"
+            [collection]="collection"
+            [link]="'discovery/collections/collection/' + collection.id"
+          />
+        </core-arrangement>
       }
     }
     <a

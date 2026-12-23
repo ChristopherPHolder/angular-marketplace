@@ -1,0 +1,26 @@
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: calc(var(--space) * 5);
+}
+.scale {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: calc(var(--space) * 6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 calc(var(--space) * 4);
+}
+.heading {
+  font-weight: 700;
+  line-height: 1.2;
+}
+small {
+  color: var(--color-text-muted);
+}

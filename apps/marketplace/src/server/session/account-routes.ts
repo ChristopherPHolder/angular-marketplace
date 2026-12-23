@@ -27,7 +27,7 @@ export const accountRoutes: FastifyPluginAsync<DoorOptions> = async (
 
   const accountsOf = (market: string | undefined) => {
     const { accounts } = authentication(market);
-    if (!accounts) throw new HttpError(404, 'Accounts are opened elsewhere');
+    if (!accounts) throw new HttpError(405, 'Accounts are opened elsewhere');
     return accounts;
   };
 

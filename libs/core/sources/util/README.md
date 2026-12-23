@@ -1,3 +1,3 @@
 # core-sources-util
 
-On the server: picks the source that answers a request, and combines answers. Types and plain functions.
+On the server: which source answers for what, and whose id something has. Types and plain functions.

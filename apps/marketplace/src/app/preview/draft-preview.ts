@@ -19,6 +19,7 @@ import {
   ShowDraft,
   isPreviewMessage,
 } from '@marketplace/studio/markets/ui';
+import { keepSame } from '@marketplace/toolkit/collections';
 import { filter } from 'rxjs';
 
 /**
@@ -98,7 +99,13 @@ export class DraftPreview {
       ...(changes['texts'] as MarketConfiguration['texts'] | undefined),
     };
     const { market } = this.published;
-    const configuration = { ...this.published, ...changes, texts, market };
+    // Everything a message brings is new. Only what is different is drawn again.
+    const configuration = keepSame(this.market.configuration(), {
+      ...this.published,
+      ...changes,
+      texts,
+      market,
+    });
     this.market.use(configuration);
     await this.loadLayouts();
     // Draws again with what wasn't loaded the first time.

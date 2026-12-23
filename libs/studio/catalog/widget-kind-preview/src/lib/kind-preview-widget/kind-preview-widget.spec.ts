@@ -28,9 +28,8 @@ describe(KindPreviewWidget, () => {
     await openWidget(0);
     expect(await screen.findByText(/made-up answers/)).toBeTruthy();
 
-    TestBed.inject(CatalogStore).ask('sneaker', {
-      label: 'Weight',
-      type: 'number',
+    TestBed.inject(CatalogStore).change('sneaker', {
+      attributes: [{ name: 'weight', label: 'Weight', type: 'number' }],
     });
 
     expect(await screen.findByLabelText(/Weight/)).toBeTruthy();

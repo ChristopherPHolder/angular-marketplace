@@ -10,16 +10,22 @@
     }
     @switch (design) {
       @case ('covers') {
-        <discovery-collection-carousel-covers
-          [options]="options"
-          [collections]="collections.value().items"
-        />
+        <core-arrangement like="carousel" [label]="options.title | text" small>
+          <entity-collection-tile
+            *coreEach="let collection of collections.value().items"
+            [collection]="collection"
+            [link]="'discovery/collections/collection/' + collection.id"
+          />
+        </core-arrangement>
       }
       @default {
-        <discovery-collection-carousel-cards
-          [options]="options"
-          [collections]="collections.value().items"
-        />
+        <core-arrangement like="carousel" [label]="options.title | text">
+          <entity-collection-card
+            *coreEach="let collection of collections.value().items"
+            [collection]="collection"
+            [link]="'discovery/collections/collection/' + collection.id"
+          />
+        </core-arrangement>
       }
     }
   }

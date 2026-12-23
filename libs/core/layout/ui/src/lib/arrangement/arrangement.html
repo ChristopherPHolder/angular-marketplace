@@ -1,0 +1,35 @@
+@let one = each();
+@if (like() === 'carousel') {
+  <ds-swiper
+    [label]="label()"
+    [previousLabel]="'Previous' | text"
+    [nextLabel]="'Next' | text"
+    [itemsPerView]="small() ? 2.3 : 1.4"
+    [itemsPerViewWide]="small() ? 5 : 4"
+  >
+    @for (item of one.coreEachOf(); track item.id) {
+      <ds-swiper-slide>
+        <ng-container
+          [ngTemplateOutlet]="one.template"
+          [ngTemplateOutletContext]="{ $implicit: item, index: $index }"
+        />
+      </ds-swiper-slide>
+    }
+  </ds-swiper>
+} @else {
+  <ul
+    [attr.aria-label]="label()"
+    [class]="like()"
+    [class.small]="small()"
+    [class.even]="even()"
+  >
+    @for (item of one.coreEachOf(); track item.id) {
+      <li>
+        <ng-container
+          [ngTemplateOutlet]="one.template"
+          [ngTemplateOutletContext]="{ $implicit: item, index: $index }"
+        />
+      </li>
+    }
+  </ul>
+}

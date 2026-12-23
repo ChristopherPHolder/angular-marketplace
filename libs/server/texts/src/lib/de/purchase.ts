@@ -59,6 +59,7 @@ export const purchase: Words = {
   'GC-7K2M-90QX': 'GC-7K2M-90QX',
   'Go to checkout': 'Zur Kasse',
   'Guest checkout': 'Ohne Konto bestellen',
+  'Hand in your bid': 'Gebot abgeben',
   'Handover: any': 'Übergabe: alle',
   'How do you want to pay?': 'Wie möchten Sie bezahlen?',
   'How many': 'Wie viele',
@@ -126,6 +127,7 @@ export const purchase: Words = {
   'Pay the rest any time': 'Den Rest jederzeit zahlen',
   'Payment methods': 'Zahlungsarten',
   'People: highest first': 'Meiste Personen zuerst',
+  'Place your bid': 'Jetzt bieten',
   'Price with tax': 'Preis mit Steuer',
   'Price without tax': 'Preis ohne Steuer',
   'Put it in the bag': 'In den Warenkorb',
@@ -292,4 +294,5 @@ export const purchase: Words = {
   '{count} things': '{count} Artikel',
   'The seller has your offer for {what}':
     'Ihr Preisvorschlag für {what} liegt beim Anbieter',
+  Promotions: 'Aktionen',
 };

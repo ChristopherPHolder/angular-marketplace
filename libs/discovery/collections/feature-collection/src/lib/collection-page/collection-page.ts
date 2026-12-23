@@ -1,12 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import {
-  CardGrid,
-  PageLayout,
-  RecordHeading,
-  Slot,
-} from '@marketplace/core/layout/ui';
+import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
@@ -18,7 +13,7 @@ import {
   CollectionLabel,
   CollectionTitlePipe,
 } from '@marketplace/entities/collection/ui';
-import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
+import { ListingCollection } from '@marketplace/entities/listing/ui';
 import { CollectionPageFacts } from '../collection-page-facts/collection-page-facts';
 import { CollectionPageStory } from '../collection-page-story/collection-page-story';
 
@@ -27,13 +22,12 @@ import { CollectionPageStory } from '../collection-page-story/collection-page-st
   selector: 'discovery-collection-page',
   imports: [
     ActionsMenu,
-    CardGrid,
     CollectionHighlight,
     CollectionLabel,
     CollectionPageFacts,
     CollectionPageStory,
     CollectionTitlePipe,
-    ListingMinimalCard,
+    ListingCollection,
     LoadFailure,
     LoadingState,
     PageLayout,

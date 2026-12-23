@@ -2,7 +2,8 @@ import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import {
-  CardGrid,
+  Arrangement,
+  Each,
   PageLayout,
   RecordHeading,
   Slot,
@@ -27,7 +28,8 @@ import { SalesContractPageStory } from '../sales-contract-page-story/sales-contr
   selector: 'purchase-sales-contract-page',
   imports: [
     ActionsMenu,
-    CardGrid,
+    Arrangement,
+    Each,
     LoadFailure,
     LoadingState,
     Moments,

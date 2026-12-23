@@ -9,8 +9,14 @@
   } @else {
     <span>{{ guide() | guideTitle }}</span>
   }
-  <span class="main">{{
-    guide().minutes
-      | number: { style: 'unit', unit: 'minute', unitDisplay: 'short' }
-  }}</span>
+  @if (guide().startsAt; as startsAt) {
+    <span class="main"
+      ><time [attr.datetime]="startsAt">{{ startsAt | date }}</time></span
+    >
+  } @else {
+    <span class="main">{{
+      guide().minutes
+        | number: { style: 'unit', unit: 'minute', unitDisplay: 'short' }
+    }}</span>
+  }
 </div>

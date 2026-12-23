@@ -19,4 +19,12 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'insurance',
+    canMatch: [moduleGuard('services/insurance')],
+    loadChildren: () =>
+      import('@marketplace/services/insurance/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

@@ -50,6 +50,17 @@ describe(readLayer, () => {
     expect(readLayer({ things: ['bike'] })).toEqual({});
   });
 
+  it('lets something go with everything when it can’t read with what', () => {
+    const bike = { label: 'Bike', attributes: [] };
+
+    expect(
+      readLayer({ things: { bike: { ...bike, goesWith: ['tyre'] } } }),
+    ).toEqual({ things: { bike: { ...bike, goesWith: ['tyre'] } } });
+    expect(
+      readLayer({ things: { bike: { ...bike, goesWith: [{ all: true }] } } }),
+    ).toEqual({ things: { bike } });
+  });
+
   it('leaves out settings it has never heard of', () => {
     expect(readLayer({ script: 'alert(1)' })).toEqual({});
   });

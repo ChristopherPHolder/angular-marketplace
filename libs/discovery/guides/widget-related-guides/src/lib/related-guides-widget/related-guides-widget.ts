@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
@@ -7,24 +8,25 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { GuidesStore } from '@marketplace/discovery/guides/data-access';
-import { RelatedGuidesCarousel } from '../related-guides-carousel/related-guides-carousel';
+import { GuideCard, GuideRow } from '@marketplace/entities/guide/ui';
 import {
   RelatedGuidesOptions,
   readRelatedGuidesOptions,
 } from '../related-guides-options';
-import { RelatedGuidesRows } from '../related-guides-rows/related-guides-rows';
 
 /** More to read, the most read first. */
 @Component({
   selector: 'discovery-related-guides-widget',
   imports: [
+    Arrangement,
+    Each,
     EmptyState,
     ErrorMessage,
+    GuideCard,
+    GuideRow,
     Link,
     LoadingState,
     MarketLink,
-    RelatedGuidesCarousel,
-    RelatedGuidesRows,
     TextPipe,
   ],
   templateUrl: './related-guides-widget.html',

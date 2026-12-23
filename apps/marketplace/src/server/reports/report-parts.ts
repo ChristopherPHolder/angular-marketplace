@@ -2,9 +2,8 @@ import { WidgetPlacement } from '@marketplace/core/configuration/util';
 import { CASE_TOPIC_OPTIONS } from '@marketplace/entities/case/model';
 import { CLAIM_REASON_OPTIONS } from '@marketplace/entities/claim/model';
 import { slugify } from '@marketplace/toolkit/text';
-import { Item } from '../data/entity-access';
 import { HttpError } from '@marketplace/server/http';
-import { OpenMarket } from '../markets/open-market';
+import { Item, OpenMarket } from '@marketplace/server/open-market';
 import { Audience } from './report-access';
 
 /** What a number can be split into. The most of it comes first. */

@@ -1,17 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import {
-  CardGrid,
-  PageLayout,
-  RecordHeading,
-  Slot,
-} from '@marketplace/core/layout/ui';
+import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
+import { ListingCollection } from '@marketplace/entities/listing/ui';
 import { sellerTitle } from '@marketplace/entities/seller/model';
 import {
   SellerHighlight,
@@ -36,8 +31,7 @@ const ACTIONS: readonly MenuAction[] = [
   selector: 'listing-seller-profile-page',
   imports: [
     ActionsMenu,
-    CardGrid,
-    ListingMinimalCard,
+    ListingCollection,
     LoadFailure,
     LoadingState,
     PageLayout,

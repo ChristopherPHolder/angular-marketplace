@@ -52,7 +52,7 @@ flowchart TB
 | `errors`         | Error reporting and fallback screens                                                        |
 | `storage`        | Browser storage that also works on the server                                               |
 | `api`            | HTTP client, protection against forged requests, retries and caching                        |
-| `sources`        | On the server: picks the source that answers a request, and combines answers                |
+| `sources`        | On the server: which source answers for what, and whose id something has                    |
 
 <!-- /map -->
 

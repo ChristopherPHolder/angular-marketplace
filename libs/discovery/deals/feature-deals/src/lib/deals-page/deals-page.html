@@ -34,16 +34,11 @@
           (filtersChange)="show($event)"
         />
         <div class="results" [attr.aria-busy]="search.isLoading()">
-          <core-card-grid small>
-            @for (listing of result.items; track listing.id) {
-              <li>
-                <entity-listing-minimal-card
-                  [listing]="listing"
-                  [link]="'listing/details/' + listing.id"
-                />
-              </li>
-            }
-          </core-card-grid>
+          <entity-listing-collection
+            [label]="'What we found' | text"
+            link="listing/details"
+            [listings]="result.items"
+          />
         </div>
         <core-list-pages
           [count]="search.pages()"

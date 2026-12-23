@@ -7,7 +7,7 @@ import {
   pageOf,
   sourceId,
 } from '@marketplace/server/http';
-import { Domain, domains } from '../registry/domains';
+import { Domain, domains } from '@marketplace/server/domains';
 import {
   requirePermission,
   requireSignedIn,

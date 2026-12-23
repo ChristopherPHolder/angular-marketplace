@@ -14,59 +14,18 @@
               (change)="rename($any($event.target).value)"
             />
           </ds-form-field>
-          <section>
-            <h2>{{ 'Questions' | text }}</h2>
-            @if (kind.attributes.length) {
-              <ds-drag-list
-                [label]="'Questions' | text"
-                [items]="kind.attributes"
-                [handleLabel]="nameHandle"
-                [placeText]="namePlace"
-                [disabled]="!editing.canManage()"
-                [help]="
-                  'Press Space, move it with the arrow keys, and press Space again.'
-                    | text
-                "
-                (itemsChange)="store.change(kind.name, { attributes: $event })"
-              >
-                <ng-template let-attribute>
-                  <button
-                    class="question"
-                    type="button"
-                    (click)="opened.set(attribute.name)"
-                  >
-                    <strong>{{ attribute.label | text }}</strong>
-                    @if (attribute.group; as group) {
-                      <small>{{ group | text }}</small>
-                    }
-                    <studio-attribute-traits
-                      [attribute]="attribute"
-                      [type]="store.labelOf(attribute.type)"
-                    />
-                  </button>
-                </ng-template>
-              </ds-drag-list>
-            } @else {
-              <ds-empty-state
-                icon="info"
-                [heading]="'Sellers are asked nothing yet' | text"
-                >{{
-                  'A title, a price and pictures are always there. Ask for whatever else a buyer wants to know.'
-                    | text
-                }}</ds-empty-state
-              >
-            }
-            @if (editing.canManage()) {
-              <button
-                dsButton
-                type="button"
-                variant="secondary"
-                (click)="isAsking.set(true)"
-              >
-                {{ 'Ask something else' | text }}
-              </button>
-            }
-          </section>
+          <studio-question-editor
+            [about]="kind.name"
+            [questions]="kind.attributes"
+            [fieldTypes]="store.fieldTypes()"
+            [known]="known()"
+            why="Asked in the same way, buyers can filter both kinds at once."
+            [answers]="answers()"
+            [locked]="!editing.canManage()"
+            emptyHeading="Sellers are asked nothing yet"
+            emptyText="A title, a price and pictures are always there. Ask for whatever else a buyer wants to know."
+            (changed)="store.change(kind.name, { attributes: $event })"
+          />
         } @else {
           <ds-empty-state
             icon="tag"
@@ -84,22 +43,6 @@
           }}</a>
         </p>
       </ng-template></studio-draft-editor
-    >
-    @if (editing.canManage() && kind(); as kind) {
-      <studio-question-picker
-        [asked]="kind.attributes"
-        [(open)]="isAsking"
-        (added)="ask($event)"
-        (taken)="store.take(kind.name, $event)"
-      />
-      <studio-attribute-drawer
-        [attribute]="attribute()"
-        [answered]="answers()?.answered(opened() ?? '') ?? 0"
-        [read]="answers()?.read ?? 0"
-        [groups]="groups()"
-        (changed)="store.changeAttribute(kind.name, $event)"
-        (removed)="drop()"
-        (closed)="opened.set(undefined)"
-      />
-    }</ng-template
-></core-page-layout>
+    ></ng-template
+  ></core-page-layout
+>

@@ -177,4 +177,5 @@ export const insights: Words = {
   numbers: 'cifras',
   '{count} days, compared with as many before':
     '{count} días, comparados con otros tantos antes',
+  Numbers: 'Cifras',
 };

@@ -8,17 +8,12 @@
     <p class="found" role="status">
       {{ '{count} found' | text: { count: search.result()?.total ?? 0 } }}
     </p>
-    @switch (design) {
-      @case ('large-tiles') {
-        <search-result-grid-large-tiles [listings]="search.shown().items" />
-      }
-      @case ('masonry') {
-        <search-result-grid-masonry [listings]="search.shown().items" />
-      }
-      @default {
-        <search-result-grid-small-tiles [listings]="search.shown().items" />
-      }
-    }
+    <entity-listing-collection
+      [like]="like"
+      [label]="'What we found' | text"
+      link="listing/details"
+      [listings]="search.shown().items"
+    />
     <button
       type="button"
       class="more"

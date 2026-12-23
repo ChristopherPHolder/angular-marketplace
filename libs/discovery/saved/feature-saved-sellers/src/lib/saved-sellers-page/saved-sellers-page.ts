@@ -1,7 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import {
-  CardGrid,
+  Arrangement,
+  Each,
   PageHeading,
   PageLayout,
   Slot,
@@ -22,8 +23,9 @@ import { SellerCard } from '@marketplace/entities/seller/ui';
 @Component({
   selector: 'discovery-saved-sellers-page',
   imports: [
+    Arrangement,
     Button,
-    CardGrid,
+    Each,
     EmptyState,
     ErrorMessage,
     Icon,
@@ -38,13 +40,13 @@ import { SellerCard } from '@marketplace/entities/seller/ui';
   ],
   templateUrl: './saved-sellers-page.html',
   styles: `
-    li {
+    .one {
       display: grid;
       align-content: space-between;
       justify-items: start;
       gap: calc(var(--space) * 2);
     }
-    li > :first-child {
+    .one > :first-child {
       inline-size: 100%;
     }
   `,

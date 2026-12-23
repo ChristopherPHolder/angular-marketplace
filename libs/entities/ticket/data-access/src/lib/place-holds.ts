@@ -42,7 +42,7 @@ export class PlaceHolds implements PlaceDesk {
   }
 
   private path(holdCode?: string): string {
-    const all = `markets/${this.market.configuration().market}/place-holds`;
+    const all = `markets/${this.market.configuration().market}/areas/venues/place-holds`;
     return holdCode === undefined
       ? all
       : `${all}/${encodeURIComponent(holdCode)}`;

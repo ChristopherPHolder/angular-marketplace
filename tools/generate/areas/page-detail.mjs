@@ -1,6 +1,6 @@
 /** Pages about one thing, whose id is in the address. */
 import { entityOf } from './about.mjs';
-import { cardGrid } from './grids.mjs';
+import { arranged } from './arranged.mjs';
 import { permissionFor, pascal } from '../names.mjs';
 import { detailPathFor } from './domain.mjs';
 import { needsApi, tag } from './page-list.mjs';
@@ -94,6 +94,7 @@ export function detailParts({ domain, page }) {
       : undefined,
     facts: factsOf(entity, domain, { hasHighlight, hasDates: hasHistory }),
     relatedLink: detailPathFor(domain, related),
+    relatedLabel: `'${related === entity ? `More ${nameMany(related)}` : related.labelMany}'`,
   };
   at.hasStory = Boolean(
     progress || at.long.length || INSIDES[entity.name] || picturesOf(entity),
@@ -175,6 +176,7 @@ function pagePart({
   isStaff,
   hasHighlight,
   relatedLink,
+  relatedLabel,
 }) {
   const { typeName: Type, variable, propertyName, contextKey } = entity;
   // Only these pages have widgets to choose a size or colour with.
@@ -252,8 +254,8 @@ function pagePart({
     }
     <ng-template coreSlot="related" use="default">
       @if (others().length) {
-        <h2>{{ '${related === entity ? `More ${nameMany(related)}` : `${related.labelMany}`}' | text }}</h2>
-        ${cardGrid(related, 'others()', { link: relatedLink, row: 4, view: related.name === 'listing' ? undefined : 'tile' })}
+        <h2>{{ ${relatedLabel} | text }}</h2>
+        ${arranged(related, related.name === 'listing' ? 'grid' : 'equal', { items: 'others()', label: relatedLabel, link: relatedLink, isEven: true })}
       }
     </ng-template>
   } @else if (${variable}.error()) {

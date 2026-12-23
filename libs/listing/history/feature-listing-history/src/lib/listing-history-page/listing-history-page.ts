@@ -1,11 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
-import {
-  CardGrid,
-  PageHeading,
-  PageLayout,
-  Slot,
-} from '@marketplace/core/layout/ui';
+import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectListAddress } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
@@ -19,7 +14,7 @@ import {
 import { ListFilter } from '@marketplace/core/tables/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { LISTING_SALE_MODE_OPTIONS } from '@marketplace/entities/listing/model';
-import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
+import { ListingCollection } from '@marketplace/entities/listing/ui';
 import { HistoryStore } from '@marketplace/listing/history/data-access';
 
 const ORDERS: readonly ListOrder[] = [
@@ -37,13 +32,12 @@ const FILTERS: readonly ListFilter[] = [
 @Component({
   selector: 'listing-listing-history-page',
   imports: [
-    CardGrid,
     ErrorMessage,
     ListEmpty,
     ListFilters,
     ListPages,
     ListToolbar,
-    ListingMinimalCard,
+    ListingCollection,
     LoadingState,
     PageHeading,
     PageLayout,

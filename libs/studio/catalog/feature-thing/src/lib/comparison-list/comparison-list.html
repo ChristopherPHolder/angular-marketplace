@@ -1,0 +1,33 @@
+<h2>{{ 'What shows whether it fits' | text }}</h2>
+<ul role="list">
+  @for (one of comparisons(); track one.kind.name) {
+    <li>
+      <a
+        coreMarketLink="studio/catalog/listing-type"
+        [marketLinkParams]="{ kindName: one.kind.name }"
+        >{{ one.kind.label | text }}</a
+      >
+      @for (question of one.questions; track question.attribute.name) {
+        <span [class.wrong]="question.differences.length">
+          <ds-icon
+            [name]="question.differences.length ? 'warning' : 'success'"
+          />
+          {{
+            (question.differences.length
+              ? '{question}, but asked in another way'
+              : '{question}'
+            ) | text: { question: question.attribute.label }
+          }}
+        </span>
+      } @empty {
+        <span class="wrong"
+          ><ds-icon name="warning" />{{
+            'Nothing: both have to ask the same' | text
+          }}</span
+        >
+      }
+    </li>
+  } @empty {
+    <li>{{ 'It goes with nothing so far.' | text }}</li>
+  }
+</ul>

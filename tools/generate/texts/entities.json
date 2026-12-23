@@ -319,6 +319,7 @@
     "Picked by us": "collection/model",
     "Pickup": "address/model",
     "Pieces": "metric/model",
+    "Place": "guide/ui",
     "Placed": "bid/ui",
     "Planned": "payout/model",
     "Poll": "form/model",

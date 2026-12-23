@@ -236,6 +236,7 @@ export const shared: Words = {
   Damage: 'Daño',
   Damaged: 'Dañado',
   Date: 'Fecha',
+  Dates: 'Fechas',
   Day: 'Día',
   Days: 'Días',
   Decided: 'Decidido',
@@ -1194,6 +1195,7 @@ export const shared: Words = {
   'Yes, go on': 'Sí, seguir',
   'You are offline.': 'No tienes conexión.',
   'You are signed in as {name}.': 'Has entrado como {name}.',
+  'You can add up to {count}': 'Puedes añadir hasta {count}',
   'You can keep looking at what is already here.':
     'Puedes seguir mirando lo que ya está aquí.',
   "You can't do this here. Ask whoever manages your account for access.":
@@ -1211,6 +1213,7 @@ export const shared: Words = {
   'Your last {count} changes are sent when you are back.':
     'Tus últimos {count} cambios se enviarán cuando vuelvas.',
   'Your order': 'Tu pedido',
+  'Your photos': 'Tus fotos',
   'Zoom in': 'Acercar',
   'Zoom out': 'Alejar',
   'any category': 'cualquier categoría',
@@ -1285,10 +1288,12 @@ export const shared: Words = {
   '{hours} hours and {minutes} minutes left':
     'Quedan {hours} horas y {minutes} minutos',
   '{minutes} min on foot': '{minutes} min a pie',
+  '{name} didn’t arrive': '{name} no llegó',
   '{name} is empty': '{name} está vacío',
   '{name} is larger than {max} MB': '{name} supera los {max} MB',
   '{name} is not a kind of file we can use':
     'No podemos usar un archivo como {name}',
+  '{name} is on its way': '{name} está en camino',
   '{name} {own}, on a scale from {best} to {worst}':
     '{name} {own}, en una escala de {best} a {worst}',
   '{name}, {place} of {total}': '{name}, {place} de {total}',
@@ -1303,10 +1308,6 @@ export const shared: Words = {
   '{tax} tax included': '{tax} de impuestos incluidos',
   '{value} left': 'Quedan {value}',
   '“{name}” is gone.': '«{name}» ya no está.',
-  'Your photos': 'Tus fotos',
-  '{name} didn’t arrive': '{name} no llegó',
-  '{name} is on its way': '{name} está en camino',
-  'You can add up to {count}': 'Puedes añadir hasta {count}',
   'Find a page': 'Buscar una página',
   'Go to another part': 'Ir a otra parte',
   Parts: 'Partes',
@@ -1320,4 +1321,8 @@ export const shared: Words = {
   'More stories': 'Más historias',
   to: 'a',
   '{name}: any': '{name}: cualquiera',
+  Notes: 'Notas',
+  'Say what they can do about it.': 'Escribe qué pueden hacer.',
+  'What they will read': 'Lo que leerán',
+  'Why?': '¿Por qué?',
 };

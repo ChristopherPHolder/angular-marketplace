@@ -5,8 +5,8 @@ import {
   anyObject,
   openObject,
 } from '@marketplace/server/http';
-import { OpenMarket } from '../markets/open-market';
-import { Domain, domains } from '../registry/domains';
+import { OpenMarket } from '@marketplace/server/open-market';
+import { Domain, domains } from '@marketplace/server/domains';
 import {
   Visitor,
   requirePermission,

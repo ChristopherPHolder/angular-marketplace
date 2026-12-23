@@ -16,31 +16,13 @@ describe(CatalogStore, () => {
     expect(draft.isEdited('catalog')).toBe(true);
   });
 
-  it('asks something new, and takes it back', async () => {
-    const { store } = await openStore();
-
-    const name = store.ask('sneaker', { label: 'Size', type: 'text' });
-    expect(name).toBe('size-2');
-    expect(namesOf(store.kind())).toEqual(['size', 'color', 'size-2']);
-
-    store.drop('sneaker', name);
-    expect(namesOf(store.kind())).toEqual(['size', 'color']);
-  });
-
-  it('doesn’t ask the same thing twice', async () => {
-    const { store } = await openStore();
-    const [size] = store.kind()?.attributes ?? [];
-
-    store.take('sneaker', { ...size, label: 'Another size' });
-
-    expect(namesOf(store.kind())).toEqual(['size', 'color']);
-  });
-
   it('makes every kind ask in the same way', async () => {
     const { store } = await openStore();
     store.add('Boots', 'sneaker');
     const [size] = store.kinds()[1].attributes;
-    store.changeAttribute('boots', { ...size, options: ['44', '45'] });
+    store.change('boots', {
+      attributes: [{ ...size, options: ['44', '45'] }],
+    });
     expect(store.uses()[0].differences).toEqual(['options']);
 
     store.unify({ ...size, options: ['44', '45'] });

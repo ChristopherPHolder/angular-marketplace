@@ -1,3 +1,3 @@
 # core-sources-testing
 
-On the server: picks the source that answers a request, and combines answers. Fakes and sample data for tests.
+On the server: which source answers for what, and whose id something has. Fakes and sample data for tests.

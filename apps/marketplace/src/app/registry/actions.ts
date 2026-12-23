@@ -59,4 +59,12 @@ export const actions: readonly ActionDefinition[] = [
         (m) => m.reviewWrite,
       ),
   },
+  {
+    name: 'insurance.quote',
+    module: 'services/insurance',
+    load: () =>
+      import('@marketplace/services/insurance/data-access').then(
+        (m) => m.insuranceQuote,
+      ),
+  },
 ];

@@ -1,6 +1,6 @@
-import { schemaOf } from '../versions/sections';
+import { schemaOf } from '@marketplace/server/versions';
 import { MarketDefinition, Preset } from '@marketplace/server/markets';
-import { OpenMarket } from './open-market';
+import { OpenMarket } from '@marketplace/server/open-market';
 
 /** What somebody in the studio says about a market they open. */
 export interface NewMarket {

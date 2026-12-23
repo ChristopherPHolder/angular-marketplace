@@ -10,13 +10,25 @@
     </p>
     @switch (design) {
       @case ('detailed-rows') {
-        <search-result-list-detailed-rows [listings]="search.shown().items" />
+        <entity-listing-collection
+          like="rows"
+          [label]="'What we found' | text"
+          card="detailed"
+          link="listing/details"
+          [listings]="search.shown().items"
+        />
       }
       @case ('table') {
         <search-result-list-table [listings]="search.shown().items" />
       }
       @default {
-        <search-result-list-rows [listings]="search.shown().items" />
+        <entity-listing-collection
+          like="rows"
+          [label]="'What we found' | text"
+          card="horizontal"
+          link="listing/details"
+          [listings]="search.shown().items"
+        />
       }
     }
     <button

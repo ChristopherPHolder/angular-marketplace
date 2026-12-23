@@ -1,0 +1,65 @@
+<core-page-layout page="account/access/sign-in">
+  <ng-template coreSlot="main">
+    @if (entrance.asks()) {
+      <account-access-card
+        heading="One more step"
+        intro="You protect your account with a second code."
+        [problem]="entrance.problem()"
+      >
+        <account-code-step
+          from="app"
+          [busy]="entrance.isBusy()"
+          (entered)="enter($event)"
+        />
+        <button
+          slot="others"
+          type="button"
+          dsButton
+          variant="ghost"
+          (click)="entrance.startAgain()"
+        >
+          {{ 'Start again' | text }}
+        </button>
+      </account-access-card>
+    } @else {
+      <account-access-card
+        heading="Sign in"
+        intro="Good to see you again."
+        [problem]="entrance.problem()"
+      >
+        <core-schema-form
+          [schema]="schema"
+          submitLabel="Sign in"
+          busyLabel="Signing in…"
+          [busy]="entrance.isBusy()"
+          (submitted)="send($event)"
+        />
+        <a
+          slot="others"
+          dsLink
+          coreMarketLink="account/access/sign-in-with-a-code"
+          [marketLinkParams]="params()"
+          >{{ 'Send me a code instead' | text }}</a
+        >
+        <a
+          slot="others"
+          dsLink
+          coreMarketLink="account/access/reset-password"
+          [marketLinkParams]="params()"
+          >{{ 'I forgot my password' | text }}</a
+        >
+        <a
+          slot="others"
+          dsLink
+          coreMarketLink="account/access/register"
+          [marketLinkParams]="params()"
+          >{{ 'I’m new here' | text }}</a
+        >
+      </account-access-card>
+      <account-sign-in-page-people
+        [busy]="entrance.isBusy()"
+        (chosen)="signIn($event)"
+      />
+    }
+  </ng-template>
+</core-page-layout>

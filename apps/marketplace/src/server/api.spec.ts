@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { ENTITY_RULES } from './data/entity-rules';
+import { ENTITY_RULES } from '@marketplace/server/entities';
 import { createTestServer } from './testing/create-test-server';
 import { readPlan } from './testing/plan';
 

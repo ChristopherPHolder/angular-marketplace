@@ -12,6 +12,7 @@ describe('routes of studio/themes', () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
       '': 'studio-theme-editor-page',
       'theme-gallery': 'studio-theme-gallery-page',
+      'style-guide': 'studio-style-guide-page',
     });
   });
 

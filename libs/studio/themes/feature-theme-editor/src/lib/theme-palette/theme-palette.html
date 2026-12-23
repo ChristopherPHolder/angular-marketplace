@@ -1,0 +1,49 @@
+<ds-dialog
+  [(open)]="open"
+  [heading]="'All colors from one' | text"
+  [closeLabel]="'Close' | text"
+>
+  @if (open()) {
+    <div class="choices">
+      <ds-form-field [label]="'Main color' | text">
+        <ds-color-picker
+          [(value)]="main"
+          [customLabel]="'Another color' | text"
+          [codeLabel]="'Code of the color' | text"
+        />
+      </ds-form-field>
+      <ds-segmented-control [label]="'Mood' | text" [(value)]="mood">
+        <ds-segmented-option value="light">{{
+          'Light' | text
+        }}</ds-segmented-option>
+        <ds-segmented-option value="dark">{{
+          'Dark' | text
+        }}</ds-segmented-option>
+      </ds-segmented-control>
+      <ds-form-field [label]="'How much the others take of it' | text">
+        <ds-slider
+          showValue
+          [min]="0"
+          [max]="100"
+          [step]="10"
+          [format]="percent"
+          [(value)]="tint"
+        />
+      </ds-form-field>
+      @if (mood() === 'light') {
+        <ds-switch
+          [label]="'With colors for the night' | text"
+          [(checked)]="withNight"
+          >{{ 'With colors for the night' | text }}</ds-switch
+        >
+      }
+    </div>
+    <studio-theme-sample [theme]="day()" />
+    @if (night(); as night) {
+      <studio-theme-sample [theme]="night" />
+    }
+    <button dsButton type="button" (click)="use()">
+      {{ 'Use these colors' | text }}
+    </button>
+  }
+</ds-dialog>

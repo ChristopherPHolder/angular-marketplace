@@ -26,16 +26,13 @@
     <ng-template coreSlot="related" use="default">
       @if (others().length) {
         <h2>{{ 'More orders' | text }}</h2>
-        <core-card-grid [row]="4">
-          @for (order of others(); track order.id) {
-            <li>
-              <entity-order-tile
-                [order]="order"
-                [link]="'purchase/contracts/' + order.id"
-              />
-            </li>
-          }
-        </core-card-grid>
+        <core-arrangement even [label]="'More orders' | text" small>
+          <entity-order-tile
+            *coreEach="let order of others()"
+            [order]="order"
+            [link]="'purchase/contracts/' + order.id"
+          />
+        </core-arrangement>
       }
     </ng-template>
   } @else if (order.error()) {

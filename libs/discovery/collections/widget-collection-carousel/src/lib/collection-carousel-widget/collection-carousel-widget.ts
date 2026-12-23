@@ -1,12 +1,15 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CollectionsStore } from '@marketplace/discovery/collections/data-access';
-import { CollectionCarouselCards } from '../collection-carousel-cards/collection-carousel-cards';
-import { CollectionCarouselCovers } from '../collection-carousel-covers/collection-carousel-covers';
+import {
+  CollectionCard,
+  CollectionTile,
+} from '@marketplace/entities/collection/ui';
 import {
   CollectionCarouselOptions,
   readCollectionCarouselOptions,
@@ -16,8 +19,10 @@ import {
 @Component({
   selector: 'discovery-collection-carousel-widget',
   imports: [
-    CollectionCarouselCards,
-    CollectionCarouselCovers,
+    Arrangement,
+    CollectionCard,
+    CollectionTile,
+    Each,
     EmptyState,
     ErrorMessage,
     LoadingState,

@@ -1,0 +1,37 @@
+@if (thing(); as thing) {
+  <h2>{{ 'What people fill in' | text }}</h2>
+  <core-attribute-form
+    [type]="thing"
+    [values]="answers()"
+    [submitLabel]="'Try it' | text"
+    (valuesChange)="answers.set($event)"
+  />
+  <h2>{{ 'Held against a listing' | text }}</h2>
+  @if (kinds().length > 1) {
+    <ds-form-field [label]="'Kind of listing' | text">
+      <select
+        dsSelect
+        [value]="kind()?.name ?? ''"
+        (valueChange)="wanted.set($event)"
+      >
+        @for (one of kinds(); track one.name) {
+          <option [value]="one.name">{{ one.label | text }}</option>
+        }
+      </select>
+    </ds-form-field>
+  }
+  @if (example(); as listing) {
+    <p>{{ verdict() | text }}</p>
+    <core-comparison-table
+      [type]="shared()"
+      [listings]="[
+        { id: 'own', title: thing.label | text, values: answers() },
+        { id: listing.id, title: listing.title, values: listing.attributes },
+      ]"
+    />
+  } @else {
+    <p>{{ 'There is no listing of this kind to try it on.' | text }}</p>
+  }
+} @else {
+  <ds-empty-state icon="eye" [heading]="'Nothing to look at yet' | text" />
+}
