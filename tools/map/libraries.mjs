@@ -904,9 +904,10 @@ export function planLibraries() {
         ...[...area.core, ...(domain.core ?? [])].map((name) =>
           core(name, 'data-access'),
         ),
-        ...((domain.core ?? []).includes('session')
-          ? [core('session', 'util')]
-          : []),
+        // Who is asking, and what they may do in this market.
+        ...['session', 'permissions', 'modules']
+          .filter((name) => domain.core?.includes(name))
+          .map((name) => core(name, 'util')),
         // Signing in fails in its own ways, and somebody has to explain them.
         ...((domain.core ?? []).includes('authentication')
           ? [core('authentication', 'util'), core('errors', 'util')]
