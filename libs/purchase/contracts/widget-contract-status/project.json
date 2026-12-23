@@ -4,7 +4,7 @@
   "sourceRoot": "libs/purchase/contracts/widget-contract-status/src",
   "prefix": "purchase",
   "projectType": "library",
-  "tags": ["layer:area", "type:widget", "scope:purchase", "origin:generated"],
+  "tags": ["layer:area", "type:widget", "scope:purchase"],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",

@@ -1,0 +1,21 @@
+@let says = words();
+<ds-alert [tone]="says.tone">{{
+  says.text | text: { name: other() }
+}}</ds-alert>
+<ul>
+  @for (one of sides(); track one.side) {
+    <li [class.signed]="one.signature">
+      <ds-icon [name]="one.signature ? 'check' : 'clock'" />
+      <div>
+        <strong>{{ one.isYou ? ('You' | text) : one.name }}</strong>
+        @if (one.signature; as signature) {
+          <time [attr.datetime]="signature.signedAt">{{
+            'Signed on {day}' | text: { day: (signature.signedAt | date) }
+          }}</time>
+        } @else {
+          <span>{{ 'Not signed yet' | text }}</span>
+        }
+      </div>
+    </li>
+  }
+</ul>

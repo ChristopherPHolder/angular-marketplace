@@ -1,43 +1,51 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen, within } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { ApiClientFake } from '@marketplace/core/api/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import { orderTitle } from '@marketplace/entities/order/model';
 import {
-  OrderRepositoryFake,
-  orderMother,
-} from '@marketplace/entities/order/testing';
-import {
-  ContractsSeed,
+  contractMother,
   provideContractsFakes,
 } from '@marketplace/purchase/contracts/testing';
-import { ContractStatusWidget } from '../contract-status-widget/contract-status-widget';
+import { MyContract } from '@marketplace/purchase/contracts/util';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { ContractStatusWidget } from './contract-status-widget';
 
-const order = orderMother.build({ id: 'demo:1', status: 'placed' });
+const PATH = 'markets/wheels/areas/purchase/contracts/demo:7';
 
 describe(ContractStatusWidget, () => {
-  it('says how far it is', async () => {
+  it('leads to what somebody still has to sign', async () => {
     mountContractStatus();
 
-    const way = within(await screen.findByRole('list', { name: 'Progress' }));
-    const now = way.getByRole('listitem', { current: 'step' });
-    expect(now.textContent).toContain('Ordered');
+    const link = await screen.findByRole('link', { name: 'Read and sign it' });
+    expect(link.getAttribute('href')).toBe('/wheels/purchase/contracts/demo:7');
+    expect(screen.getByText('City bike')).toBeInstanceOf(HTMLElement);
   });
 
-  it('says what happens next', async () => {
-    mountContractStatus();
+  it('keeps it at hand afterwards', async () => {
+    mountContractStatus({ contracts: [contractMother.signed()] });
 
     expect(
-      await screen.findByText(
-        'The seller has signed. Read it, and put your name below.',
-      ),
+      await screen.findByRole('link', { name: 'Read the contract' }),
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('disappears when there is nothing to show', async () => {
-    mountContractStatus({ seed: { orders: [] } });
+  it('is about the order on the page', async () => {
+    mountContractStatus({
+      contracts: [
+        contractMother.build({ id: 'demo:8' }),
+        contractMother.build({
+          items: [{ ...contractMother.build().items[0], name: 'Cargo bike' }],
+        }),
+      ],
+      context: { orderId: 'demo:7' },
+    });
+
+    expect(await screen.findByText('Cargo bike')).toBeInstanceOf(HTMLElement);
+  });
+
+  it('disappears when there is nothing to sign', async () => {
+    mountContractStatus({ contracts: [] });
 
     const words = await screen.findByText('You have no contracts yet');
     await expect
@@ -46,54 +54,37 @@ describe(ContractStatusWidget, () => {
   });
 
   it('says so instead where that helps', async () => {
-    mountContractStatus({
-      seed: { orders: [] },
-      options: { whenEmpty: 'say' },
-    });
+    mountContractStatus({ contracts: [], options: { whenEmpty: 'say' } });
 
     const words = await screen.findByText('You have no contracts yet');
     expect(words.closest('[hidden]')).toBeNull();
   });
 
   it('can be tried again when loading failed', async () => {
-    const repository = mountContractStatus({ refusal: 503 });
+    const api = mountContractStatus();
+    api.fail('GET', PATH, 503);
     const again = await screen.findByRole('button', { name: 'Try again' });
 
-    repository.refuse(undefined);
+    api.onGet(PATH, contractMother.build());
     await userEvent.click(again);
 
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
-  it('says what matters', async () => {
-    mountContractStatus();
-
-    expect(
-      (await screen.findAllByText(orderTitle(order))).length,
-    ).toBeGreaterThan(0);
+    expect(await screen.findByText('City bike')).toBeInstanceOf(HTMLElement);
   });
 
   function mountContractStatus({
-    seed = { orders: [order] },
-    refusal,
+    contracts = [contractMother.build()],
     ...placed
   }: Partial<PlacedWidget> & {
-    readonly seed?: ContractsSeed;
-    readonly refusal?: number;
+    readonly contracts?: readonly MyContract[];
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideContractsFakes(seed),
+        provideContractsFakes(contracts),
         provideRouter([{ path: '**', children: [] }]),
-        provideApiClientFake(),
       ],
     });
-    const repository = TestBed.inject(OrderRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(ContractStatusWidget);
-    return repository;
+    return TestBed.inject(ApiClientFake);
   }
 });

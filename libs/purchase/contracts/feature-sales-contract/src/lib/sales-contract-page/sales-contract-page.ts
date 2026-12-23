@@ -1,95 +1,137 @@
-import { Component, computed, inject } from '@angular/core';
-import { ActionsMenu } from '@marketplace/core/actions/ui';
+import {
+  Component,
+  ElementRef,
+  computed,
+  inject,
+  viewChild,
+} from '@angular/core';
+import { ApiError } from '@marketplace/core/api/util';
+import { DocumentPrinter } from '@marketplace/core/documents/data-access';
+import { Contract } from '@marketplace/core/documents/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import {
-  Arrangement,
-  Each,
-  PageLayout,
-  RecordHeading,
-  Slot,
-} from '@marketplace/core/layout/ui';
-import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { Attempt } from '@marketplace/core/errors/util';
+import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Texts } from '@marketplace/core/localization/util';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
-import { Moment, Moments } from '@marketplace/core/processes/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { Session } from '@marketplace/core/session/util';
+import { Alert } from '@marketplace/design-system/alert';
+import { Button } from '@marketplace/design-system/button';
+import { Icon } from '@marketplace/design-system/icon';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { orderTitle } from '@marketplace/entities/order/model';
-import {
-  OrderLabel,
-  OrderTile,
-  OrderTitlePipe,
-} from '@marketplace/entities/order/ui';
 import { ContractsStore } from '@marketplace/purchase/contracts/data-access';
-import { SalesContractPageFacts } from '../sales-contract-page-facts/sales-contract-page-facts';
-import { SalesContractPageStory } from '../sales-contract-page-story/sales-contract-page-story';
+import {
+  ContractAddition,
+  ContractSignature,
+  ContractState,
+} from '@marketplace/purchase/contracts/ui';
+import {
+  MyContract,
+  contractPaper,
+  contractState,
+} from '@marketplace/purchase/contracts/util';
 
-/** What you both agreed on, in plain words. */
+/** What two people agreed on, to read, to sign below and to print. */
 @Component({
   selector: 'purchase-sales-contract-page',
   imports: [
-    ActionsMenu,
-    Arrangement,
-    Each,
+    Alert,
+    Button,
+    Contract,
+    ContractAddition,
+    ContractSignature,
+    ContractState,
+    Icon,
     LoadFailure,
     LoadingState,
-    Moments,
-    MoneyPipe,
-    OrderLabel,
-    OrderTile,
-    OrderTitlePipe,
+    MarketLink,
+    PageHeading,
     PageLayout,
-    RecordHeading,
-    SalesContractPageFacts,
-    SalesContractPageStory,
     Slot,
     TextPipe,
   ],
   templateUrl: './sales-contract-page.html',
   styles: `
+    .paper {
+      overflow-x: auto;
+    }
+    .aside {
+      display: grid;
+      gap: calc(var(--space) * 5);
+    }
+    .buttons {
+      display: grid;
+      gap: calc(var(--space) * 3);
+    }
     section {
+      display: grid;
+      gap: calc(var(--space) * 4);
       margin-block-start: calc(var(--space) * 8);
     }
-    section:first-child {
-      margin-block-start: 0;
+    h2,
+    p {
+      margin: 0;
     }
     h2 {
-      margin: 0 0 calc(var(--space) * 4);
       font: 600 1.25rem / 1.3 var(--font-heading);
-    }
-    .amount {
-      margin: 0;
-      font: 600 1.5rem / 1.3 var(--font-heading);
     }
   `,
 })
 export class SalesContractPage {
   private readonly store = inject(ContractsStore);
+  private readonly printer = inject(DocumentPrinter);
+  private readonly texts = inject(Texts);
+  private readonly sheet = viewChild('sheet', { read: ElementRef });
 
+  protected readonly user = inject(Session).user;
   protected readonly id = injectRouteId();
-  protected readonly order = this.store.one(this.id);
-  private readonly around = this.store.list(() => ({ pageSize: 5 }));
-  protected readonly others = computed(() =>
-    this.around.hasValue()
-      ? this.around.value().items.filter(({ id }) => id !== this.id())
-      : [],
+  protected readonly contract = this.store.contract(this.id);
+  private readonly found = computed(() =>
+    this.contract.hasValue() ? this.contract.value() : undefined,
+  );
+  protected readonly paper = computed(() => {
+    const contract = this.found();
+    return contract && contractPaper(contract, this.texts);
+  });
+  protected readonly state = computed(() => {
+    const contract = this.found();
+    return contract && contractState(contract, contract.side);
+  });
+  /** The server knows best why something can’t be signed or changed any more. */
+  protected readonly sending = new Attempt((error) =>
+    error instanceof ApiError && error.status === 409
+      ? error.message
+      : 'That didn’t work. Try it again in a moment.',
   );
 
-  protected readonly moments = computed((): readonly Moment[] => {
-    const order = this.order.hasValue() ? this.order.value() : undefined;
-    return [
-      { label: 'Ordered', at: order?.placedAt },
-      { label: 'Arrives', at: order?.expectedAt },
-    ];
-  });
-
   constructor() {
-    describePage(() => {
-      const order = this.order.hasValue() ? this.order.value() : undefined;
-      return {
-        title: order ? orderTitle(order) : 'Sales contract',
-        description: order?.note,
-        isPrivate: true,
-      };
-    });
+    describePage(() => ({ title: 'Sales contract', isPrivate: true }));
+  }
+
+  protected sign(signature: Parameters<ContractsStore['sign']>[1]): void {
+    void this.change((id) => this.store.sign(id, signature));
+  }
+
+  protected add(text: string): void {
+    void this.change((id) => this.store.add(id, text));
+  }
+
+  protected print(): void {
+    const sheet = this.sheet()?.nativeElement;
+    const number = this.found()?.number ?? '';
+    if (sheet) {
+      this.printer.print(
+        sheet,
+        this.texts.text('Sales contract {number}', { number }),
+      );
+    }
+  }
+
+  private change(how: (id: string) => Promise<MyContract>): Promise<boolean> {
+    return this.sending.run(async () =>
+      this.contract.set(await how(this.id())),
+    );
   }
 }

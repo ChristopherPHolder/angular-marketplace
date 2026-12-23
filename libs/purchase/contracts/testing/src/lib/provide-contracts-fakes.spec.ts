@@ -1,46 +1,26 @@
 import { TestBed } from '@angular/core/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
-import { OrderRepository } from '@marketplace/entities/order/data-access';
-import {
-  OrderRepositoryFake,
-  orderMother,
-} from '@marketplace/entities/order/testing';
 import { ContractsStore } from '@marketplace/purchase/contracts/data-access';
+import { contractMother } from './contract.mother';
 import { provideContractsFakes } from './provide-contracts-fakes';
 
 describe(provideContractsFakes, () => {
-  it('starts with a few orders', async () => {
+  it('has an order for every contract, and the other way round', async () => {
+    const contract = contractMother.signed();
     TestBed.configureTestingModule({
-      providers: [provideContractsFakes(), provideApiClientFake()],
+      providers: [provideContractsFakes([contract])],
     });
+    const store = TestBed.inject(ContractsStore);
 
-    const page = TestBed.runInInjectionContext(() =>
-      TestBed.inject(ContractsStore).list(),
-    );
-
-    await expect.poll(() => page.value()?.total).toBe(5);
-  });
-
-  it('knows only what the test told it', () => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideContractsFakes({
-          orders: [orderMother.build({ id: 'demo:9' })],
-        }),
-      ],
-    });
-
-    expect(TestBed.inject(OrderRepositoryFake).getOrders()).toMatchObject([
-      { id: 'demo:9' },
+    const [newest, found] = TestBed.runInInjectionContext(() => [
+      store.newest(),
+      store.contract(() => contract.id),
     ]);
-  });
 
-  it('can be told to fail', async () => {
-    TestBed.configureTestingModule({ providers: [provideContractsFakes()] });
-    TestBed.inject(OrderRepositoryFake).refuse(503);
-
-    await expect(
-      TestBed.inject(OrderRepository).get('demo:1'),
-    ).rejects.toMatchObject({ status: 503 });
+    await expect
+      .poll(() => newest.value())
+      .toMatchObject({
+        items: [{ id: contract.id }],
+      });
+    await expect.poll(() => found.value()).toEqual(contract);
   });
 });
