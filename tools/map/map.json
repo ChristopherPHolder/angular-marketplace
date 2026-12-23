@@ -653,7 +653,8 @@
           "widgets": ["promotion status"],
           "uses": ["inventory"],
           "entities": ["promotion", "listing"],
-          "util": true
+          "util": true,
+          "needs": ["processes", "permissions"]
         },
         {
           "name": "shopfront",
