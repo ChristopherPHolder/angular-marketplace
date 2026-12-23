@@ -171,6 +171,7 @@ const FAMILY_NEEDS = {
   match: ['charts'],
   season: ['charts'],
   scale: ['charts'],
+  goal: ['charts'],
   progress: ['processes'],
   map: ['maps'],
   pictures: ['media'],
