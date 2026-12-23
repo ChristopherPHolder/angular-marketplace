@@ -5,6 +5,7 @@
  *
  *   npm run compare                              everything, 5 rounds
  *   npm run compare -- serve --rounds=3
+ *   npm run compare -- one                       a single test file, and watching it
  *   npm run compare -- test --projects=design-system,account
  *   npm run compare -- build --only=legacy       the baseline by itself
  *   npm run compare -- suite --part=2/8          every test once, or a part of it
@@ -18,12 +19,24 @@
  */
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { availableParallelism, cpus, totalmem } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
+import { gzipSync } from 'node:zlib';
+import { startServer } from '../../apps/marketplace/built-server.mjs';
+import { startProxy } from './proxy.mjs';
 import {
   CHROME,
   openBrowser,
@@ -47,8 +60,55 @@ const wanted = args.filter((arg) => !arg.startsWith('--'));
 
 const PAGE = 'http://localhost:4200/solestead';
 const TITLE = 'Sneakers, checked by hand';
-/** The template of a component that is on that page. */
-const TEMPLATE = 'libs/shell/market/src/lib/market-header/market-header.html';
+/** Another page, that nobody has opened yet: Vite compiles it only then. */
+const SECOND_PAGE = {
+  link: 'a.search-link',
+  path: '/solestead/search/results',
+  title: 'Everything there is',
+};
+
+const HEADER = 'libs/shell/market/src/lib/market-header/market-header';
+/**
+ * What somebody changes, all of it on that page. `isShown` is asked in the page,
+ * and has to hold only after this very edit.
+ */
+const EDITS = {
+  template: {
+    file: `${HEADER}.html`,
+    edit: (code, mark) => `<i data-mark="${mark}"></i>${code}`,
+    isShown: (mark) => `document.querySelector('[data-mark="${mark}"]')`,
+  },
+  styles: {
+    file: `${HEADER}.scss`,
+    edit: (code, mark) => `${code}\n:host { --mark: ${mark}; }\n`,
+    isShown: (mark) =>
+      `getComputedStyle(document.querySelector('mkt-market-header')).getPropertyValue('--mark').trim() === '${mark}'`,
+  },
+  class: {
+    file: `${HEADER}.ts`,
+    edit: (code, mark) =>
+      code.replace(
+        'export class MarketHeader {',
+        `$&\n  protected readonly mark = Object.assign(globalThis, { mark: '${mark}' });`,
+      ),
+    isShown: (mark) => `window.mark === '${mark}'`,
+  },
+  /** Nearly every component of the app has one of these below it. */
+  'shared component': {
+    file: 'libs/design-system/icon/src/lib/icon/icon.ts',
+    edit: (code, mark) => code.replace('<svg ', `$&data-mark="${mark}" `),
+    isShown: (mark) => `document.querySelector('svg[data-mark="${mark}"]')`,
+  },
+};
+
+/** One test file, and the component it is about. */
+const TESTED = {
+  project: 'design-system',
+  root: 'libs/design-system',
+  spec: 'button/src/lib/button/button.spec.ts',
+  file: 'libs/design-system/button/src/lib/button/button.ts',
+};
+const DIST = join(root, 'dist/apps/marketplace');
 
 /** Everything that either of them keeps from one run to the next. */
 const CACHES = [
@@ -62,8 +122,14 @@ const legacy = {
   name: 'Legacy (Angular CLI)',
   id: 'legacy',
   suffix: '-legacy',
+  server: 'server.mjs',
 };
-const vite = { name: 'Vite + ngp', id: 'vite', suffix: '' };
+const vite = {
+  name: 'Vite + ngp',
+  id: 'vite',
+  suffix: '',
+  server: 'server.js',
+};
 /** Those in vitest.variants.mts, for the scenarios with tests. `vite` is the target as it is. */
 const tools =
   option('variants')
@@ -80,6 +146,13 @@ const tools =
 
 /** Longer than anything here should take, so what hangs doesn't hold up the rest. */
 const LIMIT = 45 * 60_000;
+/** Runs in the page. `ngh` is what the server leaves for Angular to take over. */
+const IS_READY = `Boolean(document.querySelector('h1')?.textContent.includes('${TITLE}') && !document.querySelector('[ngh]'))`;
+/** What each keeps on the disk, so that the next start is faster. */
+const KEPT = {
+  '.angular': 'the cache of the CLI',
+  'node_modules/.vite': 'the cache of Vite',
+};
 const results = [];
 const failures = [];
 const running = new Set();
@@ -90,6 +163,7 @@ for (const signal of ['SIGINT', 'SIGTERM'])
   });
 
 const NX = join(root, 'node_modules/nx/dist/bin/nx.js');
+const VITEST = join(root, 'node_modules/vitest/vitest.mjs');
 const SHARD = join(root, 'tools/ci/shard.mjs');
 
 const scenarios = {
@@ -103,13 +177,66 @@ const scenarios = {
     }
   },
 
+  /** Also what it makes: how much of it visitors download, and how fast that shows. */
   async build(turns) {
     for (const tool of turns) {
       await attempt(tool, 'production build', async () => {
         const command = [NX, `build${tool.suffix}`, 'marketplace'];
-        record(tool, 'production build, cold', await done(tool, command));
-        rmSync(join(root, 'dist'), { recursive: true, force: true });
-        record(tool, 'production build, again', await done(tool, command));
+        const build = async (what) => {
+          rmSync(join(root, 'dist'), { recursive: true, force: true });
+          record(tool, `production build, ${what}`, await done(tool, command));
+        };
+        await build('cold');
+        record(tool, 'production build', sizesOf(join(DIST, 'browser')));
+        await visit(tool);
+        await build('nothing changed');
+        const { file, edit } = EDITS.template;
+        await withEdits([file], async ([original]) => {
+          writeFileSync(join(root, file), edit(original, 'built'));
+          await build('after an edit');
+        });
+      });
+    }
+  },
+
+  /** What somebody waits for who works on one component and its tests. */
+  async one(turns) {
+    const { project, root: folderOf, spec, file } = TESTED;
+    for (const tool of turns) {
+      await attempt(tool, 'one test file', async () => {
+        const command = [NX, `test${tool.suffix}`, project];
+        const isLegacy = tool.id === 'legacy';
+        command.push(isLegacy ? `--include=${spec}` : `--args=${spec}`);
+        record(tool, 'one test file, cold', await done(tool, command));
+        for (let count = 0; count < 3; count++)
+          record(tool, 'one test file, again', await done(tool, command));
+
+        const watching = isLegacy
+          ? run(tool, [...command, '--watch', '--outputStyle=stream'])
+          : run(tool, [VITEST, '--watch', spec], {
+              TEST_PROJECT: folderOf,
+            });
+        const passed = () =>
+          stripVTControlCharacters(watching.saidAll().toString()).match(
+            /Tests\s+\d+ passed/g,
+          )?.length;
+        try {
+          await until(() => passed() === 1, watching);
+          await withEdits([file], async ([original]) => {
+            for (let count = 1; count <= edits; count++) {
+              await sleep(2000);
+              const since = watching.mark();
+              writeFileSync(
+                join(root, file),
+                `${original}\nexport const edited = ${count};\n`,
+              );
+              await until(() => passed() === count + 1, watching);
+              record(tool, 'one test file, after an edit', since());
+            }
+          });
+        } finally {
+          await watching.stop();
+        }
       });
     }
   },
@@ -182,53 +309,116 @@ async function attempt(tool, what, task) {
 
 /** One start of the dev server, and what somebody does with it. */
 async function session(tool, start, edits = 0) {
-  const path = join(root, TEMPLATE);
-  const original = readFileSync(path, 'utf8');
+  const what = (doing) => `dev server, ${start}: ${doing}`;
+  const files = Object.values(EDITS).map(({ file }) => file);
   const server = run(tool, [NX, `serve${tool.suffix}`, 'marketplace']);
   const browser = await openBrowser();
   try {
-    const { answered, ready } = await shown(browser, server);
-    record(tool, `dev server, ${start}: first answer`, { seconds: answered });
-    record(tool, `dev server, ${start}: page ready`, { seconds: ready });
-    await sleep(5000);
-    record(tool, `dev server, ${start}`, {
-      memory: server.memory(),
-      peak: server.peak(),
+    await browser.send('Page.addScriptToEvaluateOnNewDocument', {
+      source: 'performance.setResourceTimingBufferSize(50_000)',
     });
-    await browser.evaluate('void (window.stayed = true)');
-    for (let count = 0; count < edits; count++) {
-      const mark = `m${Date.now()}`;
-      const start = performance.now();
-      writeFileSync(path, `<i data-mark="${mark}"></i>${original}`);
-      await until(
-        () =>
-          browser.evaluate(
-            `Boolean(document.querySelector('[data-mark="${mark}"]'))`,
-          ),
-        server,
-      );
-      const seconds = since(start);
-      const reloaded = !(await browser.evaluate('window.stayed === true'));
-      await browser.evaluate('void (window.stayed = true)');
-      record(
-        tool,
-        count ? 'template edit, later ones' : 'template edit, first',
-        {
-          seconds,
-          reloaded,
-        },
-      );
-      await sleep(2000);
-    }
+    const starting = server.mark();
+    const { answered } = await shown(browser, server);
+    record(tool, what('first answer'), { seconds: answered });
+    record(tool, what('page ready'), starting());
+    await sleep(5000);
+    // Whoever leaves it open while they read something pays for this.
+    const waiting = server.mark();
+    await sleep(15_000);
+    // It took as long as we waited, which says nothing.
+    record(tool, what('left alone'), { ...waiting(), seconds: undefined });
+
+    const requests = await browser.evaluate(
+      `performance.getEntriesByType('resource').length`,
+    );
+    record(tool, what('page ready'), { requests });
+    await openSecondPage(tool, browser, server, what);
+    record(tool, what('page again'), {
+      seconds: await seconds(() => arrive(browser, server)),
+    });
+
     if (edits)
-      record(tool, 'dev server, after the edits', {
-        memory: server.memory(),
-        peak: server.peak(),
+      await withEdits(files, async (originals) => {
+        for (const [index, [kind, change]] of Object.entries(EDITS).entries()) {
+          // Most edits are to a template. The others only show if they differ.
+          const count = kind === 'template' ? edits : Math.min(edits, 2);
+          for (let time = 0; time < count; time++) {
+            const which = kind === 'template' && !time ? ', first' : '';
+            await show(tool, `${kind} edit${which}`, browser, server, {
+              ...change,
+              original: originals[index],
+            });
+          }
+        }
+        await reportMistake(tool, server, originals[0]);
       });
   } finally {
-    writeFileSync(path, original);
     await browser.close();
     await server.stop();
+  }
+  if (!edits) return;
+  for (const [cache, name] of Object.entries(KEPT))
+    if (existsSync(join(root, cache)))
+      record(tool, `kept on disk in ${name}`, {
+        size: sizeOnDisk(join(root, cache)),
+      });
+}
+
+/** With the app's own link, so only what the second page needs is new. */
+async function openSecondPage(tool, browser, server, what) {
+  const { link, path, title } = SECOND_PAGE;
+  const time = await seconds(async () => {
+    await browser.evaluate(`document.querySelector('${link}').click()`);
+    await until(
+      () =>
+        browser.evaluate(
+          `location.pathname === '${path}' && document.querySelector('h1')?.textContent.includes('${title}')`,
+        ),
+      server,
+    );
+  });
+  record(tool, what('second page'), { seconds: time });
+}
+
+/** From saving a file to seeing it. */
+async function show(
+  tool,
+  what,
+  browser,
+  server,
+  { file, edit, isShown, original },
+) {
+  const mark = `m${Date.now()}`;
+  await browser.evaluate('void (window.stayed = true)');
+  const since = server.mark();
+  writeFileSync(join(root, file), edit(original, mark));
+  await until(() => browser.evaluate(`Boolean(${isShown(mark)})`), server);
+  const values = since();
+  const reloaded = !(await browser.evaluate('window.stayed === true'));
+  record(tool, what, { ...values, reloaded });
+  await sleep(2000);
+}
+
+/** From saving a mistake in a template to reading about it in the terminal. */
+async function reportMistake(tool, server, original) {
+  const name = `mistake${Date.now()}`;
+  const since = server.mark();
+  writeFileSync(
+    join(root, EDITS.template.file),
+    `${original}<i>{{ ${name} }}</i>`,
+  );
+  await until(() => server.said().includes(name), server);
+  record(tool, 'type error, until the terminal says so', since());
+}
+
+/** Gives the task what the files say now, and always puts that back. */
+async function withEdits(files, task) {
+  const paths = files.map((file) => join(root, file));
+  const originals = paths.map((path) => readFileSync(path, 'utf8'));
+  try {
+    await task(originals);
+  } finally {
+    paths.forEach((path, index) => writeFileSync(path, originals[index]));
   }
 }
 
@@ -243,26 +433,136 @@ async function shown(browser, server) {
     return response?.ok;
   }, server);
   const answered = server.seconds();
-  await browser.evaluate(`void (location.href = '${PAGE}')`);
-  await until(
-    () =>
-      browser.evaluate(
-        `document.querySelector('h1')?.textContent.includes('${TITLE}') && !document.querySelector('[ngh]')`,
-      ),
-    server,
+  await arrive(browser, server);
+  return { answered };
+}
+
+/** Loads the page, and waits until Angular took it over. */
+async function arrive(browser, server) {
+  await browser.evaluate(
+    `void (window.isOld = true, location.href = '${PAGE}')`,
   );
-  return { answered, ready: server.seconds() };
+  await until(() => browser.evaluate(`!window.isOld && ${IS_READY}`), server);
+}
+
+/** Loads what was built like a visitor with a new phone and an empty cache. */
+async function visit(tool) {
+  const server = await startServer(tool.server);
+  const proxy = await startProxy(server.origin);
+  try {
+    // One more, because the proxy compresses a file when it is first asked for it.
+    for (let count = 0; count <= 5; count++) {
+      const browser = await openBrowser(['--ignore-certificate-errors']);
+      try {
+        await browser.send('Network.enable');
+        // Lighthouse's phone.
+        await browser.send('Network.emulateNetworkConditions', {
+          offline: false,
+          latency: 150,
+          downloadThroughput: (1.6 * 1024 ** 2) / 8,
+          uploadThroughput: (750 * 1024) / 8,
+        });
+        await browser.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+        await browser.send('Page.addScriptToEvaluateOnNewDocument', {
+          source: `
+            performance.setResourceTimingBufferSize(50_000);
+            new PerformanceObserver((list) => (window.largest = list.getEntries().at(-1).startTime))
+              .observe({ type: 'largest-contentful-paint', buffered: true });`,
+        });
+        await browser.evaluate(
+          `void (location.href = '${proxy.origin}${new URL(PAGE).pathname}')`,
+        );
+        await until(() => browser.evaluate(IS_READY));
+        const ready = await browser.evaluate('performance.now()');
+        // What it downloads after that isn't what the page waited for.
+        const page = await browser.evaluate(`({
+          largest: window.largest,
+          files: performance
+            .getEntriesByType('resource')
+            .map(({ transferSize }) => transferSize),
+        })`);
+        if (!count) continue;
+        record(tool, 'visit on a phone: page shows', {
+          seconds: page.largest / 1000,
+        });
+        record(tool, 'visit on a phone: page works', {
+          seconds: ready / 1000,
+          requests: page.files.length,
+          size: page.files.reduce((sum, size) => sum + size, 0) / 1000 ** 2,
+        });
+      } finally {
+        await browser.close();
+      }
+    }
+  } finally {
+    proxy.stop();
+    await server.stop();
+  }
+}
+
+/** What the first page needs, and everything there is. */
+function sizesOf(folder) {
+  const index = ['index.html', 'index.csr.html']
+    .map((file) => join(folder, file))
+    .find((file) => existsSync(file));
+  const first = new Set();
+  const next = [
+    ...readFileSync(index, 'utf8').matchAll(
+      /(?:src|href)="([^"]+\.(?:js|css))"/g,
+    ),
+  ].map(([, path]) => resolve(folder, path.replace(/^\//, '')));
+  while (next.length) {
+    const file = next.pop();
+    if (first.has(file)) continue;
+    first.add(file);
+    if (!file.endsWith('.js')) continue;
+    for (const [, path] of readFileSync(file, 'utf8').matchAll(
+      /(?:^|[;}\n])\s*(?:import|export)\s*(?:[\w$*{][^"'()]*?from\s*)?["'](\.[^"']+)["']/g,
+    ))
+      next.push(resolve(dirname(file), path));
+  }
+  const all = readdirSync(folder, { recursive: true })
+    .map((file) => join(folder, file))
+    .filter((file) => /\.(js|css)$/.test(file));
+  const megabytes = (files, change = (content) => content) =>
+    files.reduce((sum, file) => sum + change(readFileSync(file)).length, 0) /
+    1000 ** 2;
+  return {
+    'first download': megabytes([...first]),
+    'first download, compressed': megabytes([...first], gzipSync),
+    'files in the first download': first.size,
+    'all code': megabytes(all),
+    'files with code': all.length,
+  };
+}
+
+function sizeOnDisk(folder) {
+  return (
+    readdirSync(folder, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .reduce(
+        (sum, { parentPath, name }) =>
+          sum + statSync(join(parentPath, name)).size,
+        0,
+      ) /
+    1000 ** 2
+  );
 }
 
 async function until(isTrue, server) {
   const giveUpAt = Date.now() + LIMIT;
   while (Date.now() < giveUpAt) {
-    if (server.hasStopped()) fail(`It stopped:\n${server.said()}`);
+    if (server?.hasStopped()) fail(`It stopped:\n${server.said()}`);
     // While a page loads there is nothing to ask.
-    if (await isTrue().catch(() => false)) return;
+    if (
+      await Promise.resolve()
+        .then(isTrue)
+        .catch(() => false)
+    )
+      return;
     await sleep(25);
   }
-  fail(`Nothing after ${LIMIT / 60_000} minutes:\n${server.said()}`);
+  fail(`Nothing after ${LIMIT / 60_000} minutes:\n${server?.said()}`);
 }
 
 async function done(tool, command) {
@@ -286,15 +586,17 @@ async function done(tool, command) {
     writeFileSync(log, task.saidAll());
     fail(`${tool.name} failed, see ${log}:\n${task.said()}`);
   }
-  return { seconds: task.seconds(), peak: task.peak() };
+  return task.values();
 }
 
-function run({ id, variant }, command) {
+function run({ id, variant }, command, more = {}) {
   const start = performance.now();
   const state = join(folder, 'nx', id);
   const output = [];
-  let peak = 0;
+  /** `at` in ms, and what everything it started held then, in GB. */
+  const samples = [];
   let stopped;
+  let final;
   const child = spawn(process.execPath, command, {
     cwd: root,
     detached: true,
@@ -310,22 +612,53 @@ function run({ id, variant }, command) {
       NX_TUI: 'false',
       NX_CACHE_DIRECTORY: join(state, 'cache'),
       NX_WORKSPACE_DATA_DIRECTORY: join(state, 'data'),
+      ...more,
     },
   });
   for (const stream of [child.stdout, child.stderr])
     stream.on('data', (chunk) => output.push(chunk));
-  const memory = () => memoryOf(child.pid);
-  const watching = setInterval(() => (peak = Math.max(peak, memory())), 500);
+  const sample = () =>
+    samples.push({ at: performance.now(), ...memoryOf(child.pid) });
+  const watching = setInterval(sample, 500);
+
+  /** Says what it took from now on, whenever it is asked. */
+  const mark = (from = performance.now()) => {
+    const before = machine();
+    return () => {
+      if (stopped === undefined) sample();
+      const seconds = since(from);
+      const after = machine();
+      const taken = samples.filter(({ at }) => at >= from);
+      const most = (key) => Math.max(0, ...taken.map((one) => one[key]));
+      return {
+        seconds,
+        // Samples come at the same pace, so this is over time.
+        average:
+          taken.reduce((sum, { total }) => sum + total, 0) /
+          (taken.length || 1),
+        peak: most('total'),
+        swapped: most('swapped'),
+        ...Object.fromEntries(
+          Object.entries(after).map(([key, value]) => [
+            key,
+            value - before[key],
+          ]),
+        ),
+      };
+    };
+  };
+  const all = mark(start);
   const exit = once(child, 'exit').then(([code]) => {
     clearInterval(watching);
     stopped = since(start);
+    final = all();
     return code ?? 1;
   });
   const task = {
     exit,
-    memory,
-    peak: () => peak,
-    said: () => Buffer.concat(output).toString().slice(-6000),
+    mark,
+    values: () => final ?? all(),
+    said: () => Buffer.concat(output).toString().slice(-20_000),
     saidAll: () => Buffer.concat(output),
     seconds: () => stopped ?? since(start),
     hasStopped: () => stopped !== undefined,
@@ -343,7 +676,10 @@ function run({ id, variant }, command) {
   return task;
 }
 
-/** What a process and all it started hold, in GB. What they share counts for each. */
+/**
+ * What a process and all it started hold, in GB. What they share counts for each.
+ * Linux also says what it moved to the disk because there was no room.
+ */
 function memoryOf(pid) {
   const children = new Map();
   const sizes = new Map();
@@ -356,10 +692,38 @@ function memoryOf(pid) {
     sizes.set(id, size);
     children.set(parent, [...(children.get(parent) ?? []), id]);
   }
-  const sum = (id) =>
-    (sizes.get(id) ?? 0) +
-    (children.get(id) ?? []).reduce((total, child) => total + sum(child), 0);
-  return sum(pid) / 1024 ** 2;
+  const family = [pid];
+  for (const id of family) family.push(...(children.get(id) ?? []));
+  const sum = (sizeOf) =>
+    family.reduce((total, id) => total + sizeOf(id), 0) / 1024 ** 2;
+  const swapped = process.platform === 'linux' ? sum(swapOf) : 0;
+  return { total: sum((id) => sizes.get(id) ?? 0) + swapped, swapped };
+}
+
+function swapOf(pid) {
+  try {
+    const status = readFileSync(`/proc/${pid}/status`, 'utf8');
+    return Number(status.match(/VmSwap:\s+(\d+)/)?.[1] ?? 0);
+  } catch {
+    // It stopped in the meantime.
+    return 0;
+  }
+}
+
+/**
+ * Seconds that all cores worked, for the whole machine: processes that already
+ * stopped count too. And seconds in which nothing went on for lack of memory.
+ * Only for the runners, where nothing else is going on.
+ */
+function machine() {
+  const pressure = '/proc/pressure/memory';
+  if (!existsSync(pressure)) return {};
+  const [, total] = readFileSync(pressure, 'utf8').match(/full .*total=(\d+)/);
+  return {
+    cpu:
+      cpus().reduce((sum, { times }) => sum + times.user + times.sys, 0) / 1000,
+    stalled: Number(total) / 1000 ** 2,
+  };
 }
 
 function empty() {
@@ -369,6 +733,12 @@ function empty() {
 
 function since(start) {
   return (performance.now() - start) / 1000;
+}
+
+async function seconds(task) {
+  const start = performance.now();
+  await task();
+  return since(start);
 }
 
 function record(tool, what, values) {
@@ -396,7 +766,10 @@ function report(runs) {
   all.push(...wholeSuites(all));
   const valuesOf = (name, what, key) =>
     all
-      .filter((one) => one.tool === name && one.what === what && key in one)
+      .filter(
+        (one) =>
+          one.tool === name && one.what === what && one[key] !== undefined,
+      )
       .map((one) => one[key])
       .sort((a, b) => a - b);
   const middle = (sorted) => {
@@ -413,8 +786,18 @@ function report(runs) {
   const whats = [...new Set(all.map(({ what }) => what))];
   for (const [key, unit, more] of [
     ['seconds', 's', ''],
-    ['memory', 'GB', ': memory'],
     ['peak', 'GB', ': most memory'],
+    ['average', 'GB', ': memory on average'],
+    ['swapped', 'GB', ': most memory that didn’t fit'],
+    ['stalled', 's', ': waiting for memory'],
+    ['cpu', 's', ': work of all cores'],
+    ['requests', 'files', ': requests'],
+    ['size', 'MB', ': size'],
+    ['first download', 'MB', ': first download'],
+    ['first download, compressed', 'MB', ': first download, compressed'],
+    ['files in the first download', 'files', ': files in the first download'],
+    ['all code', 'MB', ': all code'],
+    ['files with code', 'files', ': files with code'],
   ]) {
     for (const what of whats) {
       const values = names.map((name) => valuesOf(name, what, key));
@@ -464,6 +847,9 @@ function wholeSuites(all) {
         seconds: parts.reduce((sum, { seconds }) => sum + seconds, 0),
         // Each has a machine of its own, so this is what the machine needs.
         peak: Math.max(...parts.map(({ peak }) => peak)),
+        average:
+          parts.reduce((sum, { average }) => sum + average, 0) / parts.length,
+        cpu: parts.reduce((sum, { cpu = 0 }) => sum + cpu, 0),
       },
     ];
   });

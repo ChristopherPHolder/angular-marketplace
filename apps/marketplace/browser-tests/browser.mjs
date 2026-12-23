@@ -16,7 +16,7 @@ export const CHROME = [
   '/usr/bin/chromium',
 ].find((path) => path && existsSync(path));
 
-export async function openBrowser() {
+export async function openBrowser(flags = []) {
   const profile = mkdtempSync(join(tmpdir(), 'marketplace-'));
   const chrome = spawn(
     CHROME,
@@ -26,6 +26,7 @@ export async function openBrowser() {
       `--user-data-dir=${profile}`,
       '--no-first-run',
       '--hide-scrollbars',
+      ...flags,
       'about:blank',
     ],
     { stdio: ['ignore', 'ignore', 'pipe'] },
