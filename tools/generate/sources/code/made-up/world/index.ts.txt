@@ -9,6 +9,7 @@ export * from './lib/city-map';
 export * from './lib/company';
 export * from './lib/company-goods';
 export * from './lib/company-stores';
+export * from './lib/company-warehouse';
 export { MADE_UP_FORMS, answersTo, formAbout } from './lib/form-about';
 export type { MadeUpForm } from './lib/form-about';
 export * from './lib/developers';

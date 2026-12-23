@@ -11,7 +11,7 @@ export interface WorldStore {
 }
 
 /** So many stores are open. One of each other kind comes after them. */
-const OPEN_STORES = 5;
+export const OPEN_STORES = 5;
 
 export function makeStores({ world, employees, count }: MakeCompany): readonly WorldStore[] {
   return count(CITIES.length, (number) => {

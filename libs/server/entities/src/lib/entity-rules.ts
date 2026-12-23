@@ -1,4 +1,5 @@
 import { FINANCE_AUCTION_RULES } from './finance-auction-rules';
+import { COMPANY_STOCK_ENTITY_RULES } from './entity-rules-company-stock';
 
 /**
  * Who may see and change what. The systems behind us decide more, such as
@@ -88,6 +89,7 @@ const FORMS = [
 ];
 
 export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
+  ...COMPANY_STOCK_ENTITY_RULES,
   user: {
     plural: 'users',
     read: 'anyone',

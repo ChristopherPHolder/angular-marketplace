@@ -325,7 +325,7 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
     webhook: named(WORLD_WEBHOOKS),
   };
   let company: CompanyWorld | undefined;
-  const behindTheShop = () => (company ??= makeCompany(world, market.market));
+  const behindTheShop = () => (company ??= makeCompany(world, market.market, market.currency));
   let venues: VenueWorld | undefined;
   const halls = () =>
     (venues ??= makeVenues(people, market.market, market.currency, now));
