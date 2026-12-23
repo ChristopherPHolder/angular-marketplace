@@ -33,6 +33,8 @@ export interface WorldZone {
   readonly name: string;
   readonly color: string;
   readonly price: Money;
+  /** For people who show why, such as students. */
+  readonly reduced?: Money;
   readonly places: readonly string[];
   readonly includes?: string;
 }
@@ -109,6 +111,8 @@ export interface WorldTicket {
   readonly enteredAt?: string;
   readonly gate?: string;
   readonly askingPrice?: Money;
+  readonly desk?: string;
+  readonly paidWith?: 'cash' | 'card';
 }
 
 /** Halls, what happens in them and who comes. */
@@ -508,6 +512,10 @@ export function makeVenues(
             name,
             color: String(at + 1),
             price: money(Math.round(full * share)),
+            reduced:
+              kind === 'party'
+                ? undefined
+                : money(Math.round(Math.round(full * share) * 0.7)),
             places,
             includes,
           }),
@@ -625,11 +633,19 @@ function sell(
       chance.happens(0.12);
     const channel = isSeason
       ? 'season'
-      : chance.weighted({ online: 9, door: isOver || isOn ? 2 : 0, guest: 1 });
+      : chance.weighted({ online: 9, door: isOver || isOn ? 2 : 1, guest: 1 });
     const isLate = !isOver && !isOn && chance.happens(0.02);
     const booked = isLate
       ? now - 60_000
-      : Math.min(now, starts) - chance.mostlyLow(0.2, 45) * DAY;
+      : Math.min(now, starts) -
+        (channel === 'door'
+          ? // At the door people buy in the last hours. The others come by on their way.
+            chance.mostlyLow(0.02, isOver || isOn ? 0.1 : 9) * DAY
+          : chance.mostlyLow(0.2, 45) * DAY);
+    const atDesk = channel === 'door' && {
+      desk: chance.pick(['Main desk', 'Main desk', 'Side entrance']),
+      paidWith: chance.pick(['cash', 'card', 'card'] as const),
+    };
     placeIds.forEach((placeId, index) => {
       const price = zoneOf(placeId)?.price.amount ?? 0;
       const paid =
@@ -676,6 +692,7 @@ function sell(
           status === 'offered'
             ? money(paid * chance.pick([0.8, 1, 1]))
             : undefined,
+        ...atDesk,
       });
     });
   };
