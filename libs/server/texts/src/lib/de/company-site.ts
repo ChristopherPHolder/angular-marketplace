@@ -52,7 +52,6 @@ export const companySite: Words = {
   'Customer service and checks': 'Kundenservice und Prüfungen',
   'Decisions belong to whoever knows most about them. Open a group to see who is in it.':
     'Entscheiden soll, wer am meisten darüber weiß. Öffnen Sie eine Gruppe, um zu sehen, wer dazugehört.',
-  Design: 'Gestaltung',
   'Download the picture': 'Bild herunterladen',
   'Download “{picture}”, {size}': '„{picture}“ herunterladen, {size}',
   'Elected by the sellers': 'Von den Verkäufern gewählt',
@@ -115,7 +114,6 @@ export const companySite: Words = {
   Logistics: 'Logistik',
   Management: 'Geschäftsleitung',
   'Many years': 'Viele Jahre',
-  Marketing: 'Marketing',
   'Mirela wrote the first search of the market and still answers when it is down. Leads 140 people who build and run everything.':
     'Mirela hat die erste Suche des Marktplatzes geschrieben und geht noch immer ans Telefon, wenn sie ausfällt. Leitet 140 Menschen, die alles bauen und betreiben.',
   'Money and planning': 'Geld und Planung',
@@ -189,7 +187,6 @@ export const companySite: Words = {
   Strategy: 'Strategie',
   'Supervisory board': 'Aufsichtsrat',
   'Take a picture with you': 'Nehmen Sie ein Bild mit',
-  Team: 'Team',
   'The best thing is often the one that exists already.':
     'Das Beste ist oft das, was es schon gibt.',
   'The company': 'Das Unternehmen',
