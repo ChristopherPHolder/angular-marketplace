@@ -6,8 +6,7 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import { RecordHistories } from '@marketplace/core/activity/data-access';
-import { RecordEntry } from '@marketplace/core/activity/util';
+import { RecordEntry, RecordHistories } from '@marketplace/core/activity/util';
 import {
   ListRequest,
   Page,

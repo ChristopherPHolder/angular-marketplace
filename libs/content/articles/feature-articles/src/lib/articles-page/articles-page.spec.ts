@@ -97,7 +97,9 @@ describe(ArticlesPage, () => {
     await expect
       .poll(() => screen.queryByRole('link', { name: 'Winter tyres' }))
       .toBeNull();
-    expect(screen.getByRole('link', { name: 'We are open' })).toBeTruthy();
+    expect(
+      await screen.findByRole('link', { name: 'We are open' }),
+    ).toBeTruthy();
   });
 
   async function openPage(

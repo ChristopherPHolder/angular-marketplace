@@ -4,8 +4,8 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@marketplace/core/activity/testing": "0.0.1",
     "@marketplace/core/activity/util": "0.0.1",
-    "@marketplace/core/api/testing": "0.0.1",
     "@marketplace/core/configuration/testing": "0.0.1",
     "@marketplace/core/layout/util": "0.0.1",
     "@marketplace/core/media/testing": "0.0.1",

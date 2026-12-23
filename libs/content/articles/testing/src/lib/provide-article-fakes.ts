@@ -7,11 +7,11 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { of } from 'rxjs';
-import { RecordEntry } from '@marketplace/core/activity/util';
 import {
-  ApiClientFake,
-  provideApiClientFake,
-} from '@marketplace/core/api/testing';
+  RecordHistoriesFake,
+  provideRecordHistoriesFake,
+} from '@marketplace/core/activity/testing';
+import { RecordEntry } from '@marketplace/core/activity/util';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { LayoutRegistry } from '@marketplace/core/layout/util';
 import { provideMediaChoiceFake } from '@marketplace/core/media/testing';
@@ -88,7 +88,7 @@ export function provideArticleFakes(
         'content.articles.manage',
       ],
     }),
-    provideApiClientFake(),
+    provideRecordHistoriesFake(),
     provideMediaChoiceFake(CHOSEN_PICTURE),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
@@ -102,9 +102,9 @@ export function provideArticleFakes(
     provideArticleRepositoryFake(),
     provideEnvironmentInitializer(() => {
       inject(ArticleRepositoryFake).setArticles(seed.articles ?? [article()]);
-      inject(ApiClientFake).onGet(
-        `markets/wheels/history/articles/${encodeURIComponent('demo:1')}`,
-        { items: seed.history ?? [] },
+      inject(RecordHistoriesFake).setEntries(
+        { entities: 'articles', id: 'demo:1' },
+        seed.history ?? [],
       );
     }),
   ]);
