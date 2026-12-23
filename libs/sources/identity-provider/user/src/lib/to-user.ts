@@ -46,7 +46,7 @@ export function fromUser(user: UserDraft): AccountInput {
   return {
     status: STATUS_WORDS[user.status ?? 'active'],
     displayName: user.name,
-    userName: user.email,
+    userName: user.email ?? '',
     phoneNumber: user.phone ?? null,
     photo: user.picture === undefined ? null : toAddress(user.picture),
     userType: ROLE_WORDS[user.role],

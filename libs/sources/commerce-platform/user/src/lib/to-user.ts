@@ -45,7 +45,7 @@ export function fromUser(user: UserDraft): CustomerInput {
   return {
     status: STATUS_WORDS[user.status ?? 'active'],
     full_name: user.name,
-    email: user.email,
+    email: user.email ?? '',
     phone: user.phone ?? null,
     avatar: user.picture === undefined ? null : toImage(user.picture),
     role: ROLE_WORDS[user.role],
