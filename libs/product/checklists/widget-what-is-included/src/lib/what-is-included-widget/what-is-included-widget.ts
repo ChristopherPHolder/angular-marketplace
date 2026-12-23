@@ -1,5 +1,5 @@
 import { Component, computed } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { AmountPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Icon } from '@marketplace/design-system/icon';
@@ -13,7 +13,7 @@ import { WHAT_IS_INCLUDED } from '../what-is-included-options';
 /** What comes along and what doesn't, also what the seller forgot to mention. */
 @Component({
   selector: 'product-what-is-included-widget',
-  imports: [Frame, Icon, Link, MarketLink, Progress, TextPipe],
+  imports: [AmountPipe, Frame, Icon, Link, MarketLink, Progress, TextPipe],
   templateUrl: './what-is-included-widget.html',
   styleUrl: './what-is-included-widget.scss',
   host: { '[hidden]': 'listing.isHidden()' },
