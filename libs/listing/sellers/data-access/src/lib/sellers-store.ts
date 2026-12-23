@@ -71,6 +71,13 @@ export class SellersStore {
     return this.listingsLoader.list(request);
   }
 
+  /** These ones, in this order. */
+  listingsWith(
+    ids: () => readonly string[],
+  ): ResourceRef<readonly Listing[] | undefined> {
+    return this.listingsLoader.many(ids);
+  }
+
   listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
     return this.listingsLoader.one(id);
   }

@@ -7,7 +7,7 @@ import { MenuGroup, MenuItem } from '@marketplace/design-system/menu';
 import { Toolbar, ToolbarButton } from '@marketplace/design-system/toolbar';
 import { LandmarkKind } from '@marketplace/toolkit/hall-plan';
 import { PlanDraft } from '@marketplace/venues/halls/data-access';
-import { LANDMARK_NAMES } from '@marketplace/venues/halls/ui';
+import { LANDMARK_NAMES, UndoButtons } from '@marketplace/venues/halls/ui';
 import { NewThing } from '@marketplace/venues/halls/util';
 
 const PARTS: readonly { readonly kind: NewThing; readonly label: string }[] = [
@@ -21,6 +21,7 @@ const PARTS: readonly { readonly kind: NewThing; readonly label: string }[] = [
 @Component({
   selector: 'venues-plan-toolbar',
   imports: [
+    UndoButtons,
     Button,
     Dropdown,
     Icon,

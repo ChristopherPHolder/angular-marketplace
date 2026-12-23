@@ -5,6 +5,7 @@ export const venues: Words = {
   '1, 2, 3 from the left': '1, 2, 3 desde la izquierda',
   '1, 2, 3 from the right': '1, 2, 3 desde la derecha',
   'A new hall': 'Una sala nueva',
+  'A new price': 'Precio nuevo',
   'A place for a wheelchair in {part}, row {row}, has no seat beside it for who comes along.':
     'Un espacio para silla de ruedas en {part}, fila {row}, no tiene al lado un asiento para acompañante.',
   'A price is less than nothing': 'Un precio es menor que cero',
@@ -13,19 +14,29 @@ export const venues: Words = {
   'About this hall': 'Sobre esta sala',
   Across: 'A lo ancho',
   'Add a corner': 'Añadir una esquina',
+  'After that day everybody can buy them. Without a day they stay held.':
+    'Después de ese día cualquiera puede comprarlos. Sin día, siguen reservados.',
   'Aisles after seat': 'Pasillos tras el asiento',
+  'All at the full price, before fees and taxes.':
+    'Todo al precio completo, antes de tasas e impuestos.',
+  'All of them': 'Todas',
+  'All places': 'Todos los sitios',
   'Announce it': 'Anunciarlo',
   'Announce it, so that people can look forward to it.':
     'Anúncialo, para que la gente pueda ilusionarse.',
   Announced: 'Anunciado',
+  'Another price has this name': 'Otro precio ya se llama así',
   'Another reason': 'Otro motivo',
   'Any size': 'Cualquier tamaño',
   Arena: 'Pabellón',
   'Aside, m': 'Desplazada, m',
   'Ask for it in the currency it was bought in':
     'Pida el precio en la moneda de la compra',
+  'At the back': 'Detrás',
   'At the door': 'En taquilla',
+  'At the front': 'Delante',
   'Back to a draft': 'Volver a borrador',
+  'Back to the event': 'Volver al evento',
   'Back to the hall': 'Volver a la sala',
   Balcony: 'Balcón',
   'Before you save': 'Antes de guardar',
@@ -35,13 +46,22 @@ export const venues: Words = {
   'Call it off': 'Cancelarlo',
   'Call this event off?': '¿Cancelar este evento?',
   'Came in': 'Ingresado',
+  'Change all prices': 'Cambiar todos los precios',
   'Change the plan': 'Cambiar el plano',
   'Change these words': 'Cambiar estos textos',
   'Changed last': 'Últimos cambios',
+  'Choose places on the plan and give them a price.':
+    'Elige sitios en el plano y ponles un precio.',
+  'Choose places, and say for whom and until when.':
+    'Elige sitios y di para quién y hasta cuándo.',
   'Choose something on the plan to change it. With Shift you choose several.':
     'Elige algo del plano para cambiarlo. Con Mayús eliges varios.',
+  'Choose the places of {name}': 'Elegir los sitios de {name}',
+  'Choose them': 'Elegirlos',
   'Close it': 'Cerrarla',
   'Close this hall?': '¿Cerrar esta sala?',
+  'Closer to the stage costs more. Change it afterwards.':
+    'Más cerca del escenario cuesta más. Después puedes cambiarlo todo.',
   'Club night': 'Noche de club',
   Concert: 'Concierto',
   'Concert hall': 'Sala de conciertos',
@@ -65,6 +85,7 @@ export const venues: Words = {
     'Dibuja filas, mesas y zonas tal como están en la sala.',
   'Draw the first one, or start with one of ours.':
     'Dibuja la primera o empieza con una plantilla.',
+  'Draw the hall': 'Dibujar la sala',
   'Draw the hall. Nobody can choose a place yet.':
     'Dibuja la sala. Todavía nadie puede elegir sitio.',
   'Draw where people sit and stand first.':
@@ -79,6 +100,7 @@ export const venues: Words = {
     'Todas las salas, con sus plazas y lo que hay programado.',
   'Every other row stands half a seat aside':
     'Una fila de cada dos se desplaza medio asiento',
+  'Everybody can buy them again.': 'Cualquiera puede comprarlos otra vez.',
   'Everything fits.': 'Todo encaja.',
   'Everything on the plan': 'Todo lo que hay en el plano',
   'Everything that is planned, on sale or over.':
@@ -94,24 +116,37 @@ export const venues: Words = {
   'For who comes along': 'Para acompañantes',
   'From which age': 'A partir de qué edad',
   'From {price}': 'Desde {price}',
+  'Front and back': 'Delante y detrás',
+  'Front, middle and back': 'Delante, centro y detrás',
   'Full, if it goes on like this': 'Lleno, si sigue así',
+  'Give every place a price, and see what a full house brings.':
+    'Pon un precio a cada sitio y mira cuánto da un lleno.',
   'Go on with the plan': 'Seguir con el plano',
   'Ground floor': 'Planta baja',
   'Guest list': 'Lista de invitados',
   Guests: 'Invitados',
   Hall: 'Sala',
   Halls: 'Salas',
+  'Held for': 'Reservados para',
   'Held for a moment': 'Reservada un momento',
+  'Held for {name}': 'Reservado para {name}',
   'Held places': 'Sitios reservados',
+  'Held right now': 'Reservados ahora',
+  'Hold places': 'Reservar sitios',
+  'Hold them': 'Reservarlos',
   'How it sells': 'Cómo se vende',
   'How it sells, and what is still to do.':
     'Cómo se vende y qué queda por hacer.',
+  'How much is sold': 'Cuánto se vende',
   'In the last seven days': 'En los últimos siete días',
+  'In the middle': 'En el centro',
   Inside: 'Dentro',
   'It ends before it starts': 'Termina antes de empezar',
+  'It is changed.': 'Está cambiado.',
   'It is over': 'Ha terminado',
   'It is over. Close it, and nobody comes in any more.':
     'Ha terminado. Ciérralo y ya no entrará nadie más.',
+  'It needs a name': 'Falta un nombre',
   'It starts soon, and places are still held: {count}. Ask whether they are needed.':
     'Empieza pronto y aún hay sitios reservados: {count}. Pregunta si hacen falta.',
   'It starts with everything “{title}” has, also its prices. Choose another day.':
@@ -138,13 +173,20 @@ export const venues: Words = {
   'Never sold': 'Nunca a la venta',
   'New hall': 'Nueva sala',
   'Next first': 'Próximos primero',
+  'No end': 'Sin fin',
   'No halls yet': 'Aún no hay salas',
   'No longer sold': 'Ya no se vende',
+  'No name yet': 'Aún sin nombre',
   'No place has a price yet': 'Ninguna plaza tiene precio todavía',
+  'No place has this price yet': 'Ningún sitio tiene aún este precio',
+  'No price': 'Sin precio',
+  'No price yet': 'Aún sin precio',
   'No prices yet': 'Aún sin precios',
   'Not on sale right now': 'Ahora no está a la venta',
   'Not saved yet': 'Sin guardar',
   'Nothing is drawn yet': 'Aún no hay nada dibujado',
+  'Nothing is held. Everybody can buy every place.':
+    'No hay nada reservado. Cualquiera puede comprar cualquier sitio.',
   'Nothing left': 'No queda nada',
   'Nothing planned': 'Nada previsto',
   'Nothing planned in this month.': 'No hay nada planeado este mes.',
@@ -156,15 +198,22 @@ export const venues: Words = {
   'On every floor': 'En todas las plantas',
   'On sale': 'A la venta',
   'On tickets': 'En las entradas',
+  'Once an event is planned, its prices show up here.':
+    'Cuando haya un evento planeado, sus precios aparecerán aquí.',
+  'One of these places is sold or in somebody’s basket':
+    'Uno de estos sitios está vendido o en la cesta de alguien',
   'One on each line, such as a dressing room or the foyer.':
     'Una por línea, por ejemplo un camerino o el vestíbulo.',
   'One on each line, such as a lift or a hearing loop.':
     'Uno por línea, por ejemplo un ascensor o un bucle magnético.',
+  'One price for everybody': 'Un precio para todos',
   Online: 'En línea',
   'Only four walls, 30 by 24 meters': 'Solo cuatro paredes, 30 por 24 metros',
   'Only when there is more than one, such as a balcony':
     'Solo si hay más de una, por ejemplo un balcón',
   'Open air': 'Al aire libre',
+  'Open an event to keep places for somebody.':
+    'Abre un evento para guardar sitios para alguien.',
   'Open it for events': 'Abrirla para eventos',
   'Other rooms': 'Otras estancias',
   Over: 'Terminado',
@@ -172,6 +221,10 @@ export const venues: Words = {
   Past: 'Pasados',
   'Past midnight is fine: 01:00 is the next day.':
     'También pasada la medianoche: 01:00 es el día siguiente.',
+  'Places kept for artists, press and the technical desk.':
+    'Sitios para artistas, prensa y la mesa técnica.',
+  'Places left': 'Sitios libres',
+  'Places without a price: {count}': 'Sitios sin precio: {count}',
   'Places without a price: {count}. Nobody can buy them.':
     'Sitios sin precio: {count}. Nadie puede comprarlos.',
   'Plan an event': 'Planear un evento',
@@ -182,8 +235,14 @@ export const venues: Words = {
   Press: 'Prensa',
   'Press a seat to see what people see from there.':
     'Pulsa un asiento para ver lo que se ve desde allí.',
+  'Price plan editor': 'Editor de precios',
+  'Price plans': 'Planes de precios',
+  'Price {number}': 'Precio {number}',
   Prices: 'Precios',
   'Put them in one line': 'Ponerlos en línea',
+  Reduced: 'Reducido',
+  Release: 'Liberar',
+  'Release {name}': 'Liberar {name}',
   'Resale up to': 'Reventa hasta',
   'Right edges': 'Bordes derechos',
   'Room for': 'Aforo',
@@ -223,6 +282,7 @@ export const venues: Words = {
   'Sold later': 'Se vende más tarde',
   'Sold or held for an event, but gone from this plan: {places}. Bring that back before you save.':
     'Vendido o reservado para un evento, pero ya no está en el plano: {places}. Recupéralo antes de guardar.',
+  'Sold or in a basket': 'Vendido o en una cesta',
   'Sold tickets': 'Entradas vendidas',
   'Sold until': 'A la venta hasta',
   'Something else is in the hall then': 'La sala ya está ocupada entonces',
@@ -235,6 +295,7 @@ export const venues: Words = {
   'Stop selling for now': 'Pausar la venta',
   'Straight rows, two aisles, places for wheelchairs in front':
     'Filas rectas, dos pasillos y espacios para sillas de ruedas delante',
+  'Take the prices of another event': 'Tomar los precios de otro evento',
   Technology: 'Técnica',
   'That is more than the organizer allows':
     'Es más de lo que permite el organizador',
@@ -249,15 +310,22 @@ export const venues: Words = {
   'The plan is saved.': 'El plano está guardado.',
   'The plan, the way in, and what is worth knowing.':
     'El plano, cómo entrar y lo que conviene saber.',
+  'The reduced price isn’t lower': 'El precio reducido no es más bajo',
   'The same room between them': 'El mismo espacio entre ellos',
   'The view from a seat': 'La vista desde un asiento',
   Theatre: 'Teatro',
   'There are no tickets here': 'Aquí no hay entradas',
+  'There are tickets for the other hall': 'Ya hay entradas para la otra sala',
   'There is always another name': 'Ya hay otra con ese nombre',
   'There is no stage, so nobody knows which way to look.':
     'No hay escenario, así que nadie sabe hacia dónde mirar.',
   'There is nowhere to sit or stand yet': 'Todavía no hay plazas',
+  'They are held.': 'Están reservados.',
+  'This hall has no places yet. Draw it first.':
+    'Esta sala aún no tiene sitios. Dibújala primero.',
   'Tickets for one person': 'Entradas por persona',
+  'Tickets sold so far: {count}. They keep the price they were bought for.':
+    'Entradas vendidas hasta ahora: {count}. Conservan el precio al que se compraron.',
   'Tickets sold so far: {count}. This can’t be taken back.':
     'Entradas vendidas hasta ahora: {count}. Esto no se puede deshacer.',
   'Tickets sold until each day': 'Entradas vendidas hasta cada día',
@@ -269,6 +337,7 @@ export const venues: Words = {
     'Dos partes se llaman {part} en las entradas.',
   'Two places have the same name': 'Dos plazas se llaman igual',
   'Two price groups are the same': 'Dos grupos de precio son iguales',
+  'Until when': 'Hasta cuándo',
   Valid: 'Válida',
   'Way in': 'Entrada',
   'Way out': 'Salida',
@@ -276,21 +345,28 @@ export const venues: Words = {
   'We couldn’t load the halls': 'No hemos podido cargar las salas',
   'Went out': 'Ha salido',
   'What does it look like?': '¿Cómo es?',
+  'What each event charges, and what it brings when it is full.':
+    'Lo que cobra cada evento y lo que da cuando está lleno.',
   'What helps people find their way': 'Lo que ayuda a orientarse',
   'What is chosen': 'Lo que está elegido',
   'What is on here': 'Lo que hay aquí',
+  'What it brings': 'Lo que da',
   'What it is called': 'Cómo se llama',
   'What it is, where and when.': 'Qué es, dónde y cuándo.',
   'What it is, where and when. Prices come afterwards.':
     'Qué es, dónde y cuándo. Los precios vienen después.',
   'What one press chooses': 'Lo que elige cada pulsación',
   'What people should know': 'Lo que conviene saber',
+  'What they would bring': 'Lo que darían',
   'What to show': 'Qué mostrar',
   'What you plan shows up here.': 'Lo que planees aparece aquí.',
   'What you see from {seat}': 'Lo que se ve desde {seat}',
+  'When {share} is sold': 'Si se vende el {share}',
   'Where people sit and stand.':
     'Dónde se sienta y dónde está de pie el público.',
+  'Who are they for?': '¿Para quién son?',
   'Whole parts': 'Partes enteras',
+  Why: 'Por qué',
   'Without barriers': 'Sin barreras',
   'Work on this event': 'Trabajar en este evento',
   'You already hold as many places as one may':
@@ -307,6 +383,7 @@ export const venues: Words = {
   '{count} of {total}': '{count} de {total}',
   '{count} of {total} left': 'Quedan {count} de {total}',
   '{count} people': '{count} personas',
+  '{count} places': '{count} sitios',
   '{count} places left': 'Quedan {count} plazas',
   '{count} things chosen': '{count} elementos elegidos',
   '{part} and {other} stand in each other.': '{part} y {other} se solapan.',

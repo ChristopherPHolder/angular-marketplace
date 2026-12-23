@@ -32,5 +32,11 @@ export const SECTION_OWNERS: Readonly<Record<SectionName, SectionOwner>> = {
   interactions: owner('What happens when', 'interactions'),
   notifications: owner('Notifications', 'notification-rules'),
   experiments: owner('Experiments', 'experiments'),
+  selling: owner('How selling works', 'selling-rules'),
+  search: owner('What a search finds first', 'search-tuning'),
+  legal: owner('Terms and notices', 'legal'),
+  addresses: owner('Web addresses', 'web-addresses'),
+  audiences: owner('Groups of people', 'audience-rules'),
+  tests: owner('Tests with two versions', 'experiments'),
   consent: owner('What visitors are asked', 'markets', '/market-settings'),
 };

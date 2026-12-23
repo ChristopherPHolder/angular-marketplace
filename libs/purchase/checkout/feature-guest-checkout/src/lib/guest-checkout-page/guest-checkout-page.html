@@ -9,7 +9,13 @@
     />
   </ng-template>
   <ng-template coreSlot="main" use="last">
-    @if (flow.isDone()) {
+    @if (rules.guests === false) {
+      <ds-empty-state [heading]="'Sign in to buy here' | text">
+        <a slot="actions" dsButton coreMarketLink="account/access">{{
+          'Sign in' | text
+        }}</a>
+      </ds-empty-state>
+    } @else if (flow.isDone()) {
       <core-form-success
         heading="Thank you. We sent the confirmation to your e-mail address."
         (again)="flow.startAgain()"

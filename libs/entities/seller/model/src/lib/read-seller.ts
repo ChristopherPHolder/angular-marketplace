@@ -32,6 +32,7 @@ const read = object<Seller>(
     logo: picture,
     cover: picture,
     about: text,
+    featuredIds: listOf(text),
     addressId: text,
     addressName: text,
   },

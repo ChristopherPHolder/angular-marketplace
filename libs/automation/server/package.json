@@ -7,6 +7,7 @@
     "@marketplace/automation/schedules/util": "0.0.1",
     "@marketplace/automation/workflows/util": "0.0.1",
     "@marketplace/core/notifications/util": "0.0.1",
+    "@marketplace/entities/task/model": "0.0.1",
     "@marketplace/entities/workflow-run/model": "0.0.1",
     "@marketplace/entities/workflow/model": "0.0.1",
     "@marketplace/server/http": "0.0.1",

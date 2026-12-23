@@ -1,0 +1,78 @@
+:host {
+  display: block;
+}
+
+ds-alert {
+  display: block;
+  margin-block-end: calc(var(--space) * 4);
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 6);
+}
+
+.plan {
+  min-inline-size: 0;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: calc(var(--space) * 6);
+}
+
+h2 {
+  margin: 0 0 calc(var(--space) * 3);
+  font-size: 1.125rem;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+}
+
+.scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: calc(var(--space) * 3);
+}
+
+ul {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  justify-items: start;
+}
+
+small {
+  padding-inline-start: calc(var(--space) * 3);
+  color: var(--color-text-muted);
+}
+
+i {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 50%;
+}
+
+@media (width >= 64rem) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+  }
+
+  .plan {
+    position: sticky;
+    inset-block-start: calc(var(--frame-top, 0px) + var(--space) * 4);
+    align-self: start;
+  }
+}

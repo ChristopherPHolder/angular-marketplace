@@ -85,6 +85,12 @@ const CHECKS: Record<keyof MarketConfiguration, (value: unknown) => boolean> = {
   notifications: isList,
   experiments: isObject,
   consent: isConsent,
+  selling: isObject,
+  search: isObject,
+  legal: isObject,
+  addresses: isObject,
+  audiences: isList,
+  tests: isList,
 };
 
 /**

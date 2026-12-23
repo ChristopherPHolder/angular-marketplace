@@ -2,9 +2,29 @@
 import { WidgetLoads } from '../../widgets/widgets-of';
 
 export const loads: WidgetLoads = {
+  'overview/waiting-for-you': () =>
+    import('@marketplace/orders/overview/widget-waiting-for-you').then(
+      (m) => m.WaitingForYouWidget,
+    ),
+  'overview/spending-summary': () =>
+    import('@marketplace/orders/overview/widget-spending-summary').then(
+      (m) => m.SpendingSummaryWidget,
+    ),
+  'protection/protection-badge': () =>
+    import('@marketplace/orders/protection/widget-protection-badge').then(
+      (m) => m.ProtectionBadgeWidget,
+    ),
   'history/latest-order': () =>
     import('@marketplace/orders/history/widget-latest-order').then(
       (m) => m.LatestOrderWidget,
+    ),
+  'delivery/delivery-estimate': () =>
+    import('@marketplace/orders/delivery/widget-delivery-estimate').then(
+      (m) => m.DeliveryEstimateWidget,
+    ),
+  'delivery/pickup-points': () =>
+    import('@marketplace/orders/delivery/widget-pickup-points').then(
+      (m) => m.PickupPointsWidget,
     ),
   'returns/return-eligibility': () =>
     import('@marketplace/orders/returns/widget-return-eligibility').then(
@@ -21,5 +41,13 @@ export const loads: WidgetLoads = {
   'cancellations/cancel-button': () =>
     import('@marketplace/orders/cancellations/widget-cancel-button').then(
       (m) => m.CancelButtonWidget,
+    ),
+  'handover/handover-status': () =>
+    import('@marketplace/orders/handover/widget-handover-status').then(
+      (m) => m.HandoverStatusWidget,
+    ),
+  'warranties/warranty-status': () =>
+    import('@marketplace/orders/warranties/widget-warranty-status').then(
+      (m) => m.WarrantyStatusWidget,
     ),
 };

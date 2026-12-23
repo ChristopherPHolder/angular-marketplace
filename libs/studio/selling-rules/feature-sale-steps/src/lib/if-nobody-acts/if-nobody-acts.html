@@ -1,0 +1,18 @@
+<h2>{{ 'If nobody does anything' | text }}</h2>
+<ds-form-field [label]="'A sale that is' | text">
+  <select dsSelect [(value)]="start">
+    @for (step of steps(); track step.status) {
+      <option [value]="step.status">{{ step.label | text }}</option>
+    }
+  </select>
+</ds-form-field>
+<ds-timeline [label]="'If nobody does anything' | text">
+  @for (moment of story(); track $index) {
+    <ds-timeline-item
+      [heading]="moment.heading | text"
+      [time]="'Day {day}' | text: { day: moment.day }"
+      [state]="$last ? 'current' : 'done'"
+      >{{ moment.says | text }}</ds-timeline-item
+    >
+  }
+</ds-timeline>

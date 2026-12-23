@@ -103,6 +103,11 @@ export class WorkflowsStore {
     return this.follow(this.api.publish(id, note));
   }
 
+  /** Nobody can put a colleague in charge, only themselves. */
+  takeOver({ id }: Pick<Workflow, 'id'>): Promise<Workflow> {
+    return this.follow(this.api.takeOver(id));
+  }
+
   switchOn({ id }: Workflow): Promise<Workflow> {
     return this.save(id, { status: 'on' });
   }

@@ -1,0 +1,31 @@
+{
+  "name": "venues-price-plans-feature-shell",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/venues/price-plans/feature-shell/src",
+  "prefix": "venues",
+  "projectType": "library",
+  "tags": ["layer:area", "type:shell", "scope:venues"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/venues/price-plans/feature-shell/ng-package.json",
+        "tsConfig": "libs/venues/price-plans/feature-shell/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/venues/price-plans/feature-shell/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

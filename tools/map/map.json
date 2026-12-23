@@ -402,6 +402,7 @@
           "widgets": ["order summary", "express checkout"],
           "uses": ["payments", "taxes"],
           "entities": ["order", "address", "listing"],
+          "needs": ["selling"],
           "core": ["processes"]
         },
         {
@@ -702,7 +703,8 @@
           "widgets": ["shopfront status"],
           "uses": ["inventory"],
           "entities": ["seller", "listing"],
-          "util": true
+          "util": true,
+          "needs": ["localization", "media", "permissions", "tables"]
         },
         {
           "name": "reputation",
@@ -2783,7 +2785,8 @@
           "uses": [],
           "entities": ["article"],
           "util": true,
-          "core": ["session", "media"],
+          "parts": ["issue list", "publish panel", "search form"],
+          "core": ["session", "media", "permissions", "modules"],
           "needs": ["media", "editor", "localization", "tables", "activity"]
         },
         {
@@ -3255,7 +3258,9 @@
     {
       "name": "automation",
       "purpose": "Let routine work happen by itself",
-      "server": { "core": ["notifications"] },
+      "server": {
+        "core": ["notifications"]
+      },
       "core": [],
       "domains": [
         {
@@ -3274,7 +3279,7 @@
           "entities": ["workflow", "user"],
           "util": true,
           "core": ["session"],
-          "needs": ["api", "forms", "localization", "tables"],
+          "needs": ["api", "forms", "localization", "modules", "tables"],
           "parts": [
             "workflow list",
             "start form",
@@ -3296,7 +3301,8 @@
           "pages": ["runs", "run"],
           "widgets": ["failed runs"],
           "uses": ["workflows"],
-          "entities": ["workflow-run"]
+          "entities": ["workflow-run"],
+          "parts": ["run list", "run steps"]
         },
         {
           "name": "approvals",
@@ -3642,7 +3648,7 @@
           "uses": [],
           "entities": ["venue", "venue-event", "ticket"],
           "util": true,
-          "needs": ["editor", "localization", "forms", "modules"],
+          "needs": ["editor", "localization", "forms", "modules", "errors"],
           "parts": ["hall details", "hall numbers", "number field"]
         },
         {
@@ -3650,14 +3656,20 @@
           "pages": ["price plans", "price plan editor"],
           "widgets": ["places left"],
           "uses": ["halls", "events"],
-          "entities": ["venue-event"]
+          "entities": ["venue-event", "venue"],
+          "util": true,
+          "shows": ["halls", "events"],
+          "needs": ["editor", "localization"]
         },
         {
           "name": "holds",
           "pages": ["held places", "hold places"],
           "widgets": [],
-          "uses": ["events"],
-          "entities": ["venue-event"]
+          "uses": ["halls", "events"],
+          "entities": ["venue-event", "venue"],
+          "util": true,
+          "shows": ["halls", "events"],
+          "needs": ["localization", "forms", "charts"]
         },
         {
           "name": "guest-lists",
@@ -3747,10 +3759,13 @@
           "pages": ["markets", "market settings", "create a market"],
           "widgets": ["market switcher"],
           "parts": [
+            "before and after",
             "choice row",
             "draft editor",
+            "kind choice",
             "live preview",
             "market tile",
+            "number setting",
             "page preview",
             "save bar"
           ],
@@ -3891,13 +3906,23 @@
         },
         {
           "name": "selling-rules",
-          "pages": ["ways to sell", "fees and limits", "sale steps"],
-          "widgets": [],
+          "pages": [
+            "ways to sell",
+            "fees and limits",
+            "sale steps",
+            "checkout steps"
+          ],
+          "widgets": ["kinds and ways", "fee calculator", "checkout preview"],
           "uses": ["markets"],
-          "needs": ["configuration", "layout", "localization"],
+          "needs": [
+            "configuration",
+            "forms",
+            "layout",
+            "localization",
+            "selling"
+          ],
           "shows": ["markets"],
-          "entities": ["market", "price"],
-          "core": ["processes"]
+          "entities": ["market", "price", "listing", "order"]
         },
         {
           "name": "search-tuning",
@@ -4770,6 +4795,13 @@
       "purpose": "Knows listing types and their attributes; draws specifications, filters and forms from them",
       "libraries": ["ui", "data-access", "util", "testing"],
       "uses": ["configuration", "forms", "errors"]
+    },
+    {
+      "name": "selling",
+      "group": "market",
+      "purpose": "Knows what a market lets sellers do, what a sale costs, and what buyers go through",
+      "libraries": ["util"],
+      "uses": ["configuration", "forms"]
     },
     {
       "name": "processes",
@@ -6324,7 +6356,7 @@
         "open-market",
         "texts"
       ],
-      "core": []
+      "core": ["experiments"]
     },
     {
       "name": "search",

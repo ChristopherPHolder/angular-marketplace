@@ -13,13 +13,13 @@ export class WorkflowsApi {
   private readonly market = inject(MarketStore);
 
   /** From now on this is what runs. The note is for whoever looks back later. */
-  async publish(id: string, note: string): Promise<Workflow> {
-    const answer = await this.api.post<unknown>(`${this.path(id)}/publish`, {
-      note,
-    });
-    const workflow = readWorkflow(answer);
-    if (!workflow) throw new ApiError(502, 'The answer made no sense');
-    return workflow;
+  publish(id: string, note: string): Promise<Workflow> {
+    return this.change(id, 'publish', { note });
+  }
+
+  /** From now on it does everything in the name of whoever is signed in. */
+  takeOver(id: string): Promise<Workflow> {
+    return this.change(id, 'owner');
   }
 
   /** @returns the id of the run */
@@ -28,6 +28,20 @@ export class WorkflowsApi {
       `${this.path(id)}/start`,
     );
     return run.id;
+  }
+
+  private async change(
+    id: string,
+    what: string,
+    body?: object,
+  ): Promise<Workflow> {
+    const answer = await this.api.post<unknown>(
+      `${this.path(id)}/${what}`,
+      body,
+    );
+    const workflow = readWorkflow(answer);
+    if (!workflow) throw new ApiError(502, 'The answer made no sense');
+    return workflow;
   }
 
   private path(id: string): string {

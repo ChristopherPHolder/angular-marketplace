@@ -2,6 +2,10 @@ import { Words } from '../words';
 
 /** What only `selling` says, in Spanish. */
 export const selling: Words = {
+  'At least {limit}': 'Como mínimo {limit}',
+  'At most {limit}': 'Como máximo {limit}',
+  'It takes at least {limit} pictures': 'Hacen falta al menos {limit} imágenes',
+  'Not possible in this market': 'No es posible en este mercado',
   Computer: 'Ordenador',
   'Late since {day}': 'Con retraso desde el {day}',
   'Within a day': 'En un día',
@@ -438,4 +442,36 @@ export const selling: Words = {
   'pieces in all': 'unidades en total',
   rows: 'filas',
   'rows are fine': 'filas están bien',
+  'Add a logo or a photo of yourself': 'Añade un logotipo o una foto tuya',
+  'Add a wide picture for the top':
+    'Añade una imagen ancha para la parte superior',
+  'Another picture': 'Otra imagen',
+  'Another picture: {name}': 'Otra imagen: {name}',
+  'Closed for a while': 'Cerrado por un tiempo',
+  'Edit shopfront': 'Editar el escaparate',
+  'In the window': 'En el escaparate',
+  'It opens as soon as you start selling.':
+    'Se abre en cuanto empieces a vender.',
+  'Nothing is missing. Buyers see who you are.':
+    'No falta nada. Los compradores ven quién eres.',
+  'Open again': 'Volver a abrir',
+  'Put your best things in the window': 'Pon lo mejor en el escaparate',
+  'Say in two sentences who you are': 'Di en dos frases quién eres',
+  'Say what you are good at': 'Di qué se te da bien',
+  'See it as buyers do': 'Verlo como los compradores',
+  'Since when, what you know well, and how you pack or hand over.':
+    'Desde cuándo, qué conoces bien y cómo embalas o entregas.',
+  'Such as repairs': 'Por ejemplo, reparaciones',
+  'Take out': 'Quitar',
+  'Take out {listing}': 'Quitar {listing}',
+  'We couldn’t load your shop': 'No hemos podido cargar tu tienda',
+  'What buyers miss': 'Lo que echan en falta los compradores',
+  'Who you are': 'Quién eres',
+  'You don’t have a shop yet': 'Todavía no tienes una tienda',
+  'Your shop says that you are away. People still see your things, and can write to you.':
+    'Tu tienda indica que estás fuera. Tus cosas se siguen viendo y te pueden escribir.',
+  'Your shopfront': 'Tu tienda',
+  'How many tips at once': 'Cuántos consejos a la vez',
+  'When nothing is missing': 'Cuando no falta nada',
+  'For sale': 'En venta',
 };

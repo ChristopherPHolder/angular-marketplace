@@ -1,0 +1,25 @@
+{
+  "name": "venues-price-plans-testing",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/venues/price-plans/testing/src",
+  "prefix": "venues",
+  "projectType": "library",
+  "tags": ["layer:area", "type:testing", "scope:venues"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/venues/price-plans/testing/ng-package.json",
+        "tsConfig": "libs/venues/price-plans/testing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/venues/price-plans/testing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

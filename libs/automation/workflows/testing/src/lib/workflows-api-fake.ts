@@ -38,18 +38,32 @@ export class WorkflowsApiFake
         },
       ],
     };
-    this.repository.setWorkflows(
-      this.repository
-        .getWorkflows()
-        .map((one) => (one.id === id ? after : one)),
-    );
-    return after;
+    return this.keep(after);
+  }
+
+  async takeOver(id: string): Promise<Workflow> {
+    this.check();
+    const workflow = await this.repository.get(id);
+    return this.keep({
+      ...workflow,
+      ownerId: 'demo:3',
+      ownerName: 'Noor Vale',
+    });
   }
 
   async start(id: string): Promise<string> {
     this.check();
     this.started.push(id);
     return `demo:run-${this.started.length}`;
+  }
+
+  private keep(after: Workflow): Workflow {
+    this.repository.setWorkflows(
+      this.repository
+        .getWorkflows()
+        .map((one) => (one.id === after.id ? after : one)),
+    );
+    return after;
   }
 
   private check(): void {

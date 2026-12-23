@@ -24,6 +24,21 @@ describe(performAction, () => {
     ]);
   });
 
+  it('hands a task to somebody who still works here', async () => {
+    const { world, act } = setUp();
+    const task = { title: 'Look', kind: 'check', priority: 'low' };
+    const claim = { kind: 'claim', item: { id: 'claim-1' } };
+
+    await act('task.start', { ...task, assigneeId: 'noor' }, claim);
+
+    const [{ aboutKind, ...started }] = world.of('task');
+    expect(started).toMatchObject({ assigneeId: 'noor', kind: 'check' });
+    expect(aboutKind).toBeUndefined();
+    await expect(
+      act('task.start', { ...task, assigneeId: 'gone' }),
+    ).rejects.toThrow('isn’t here');
+  });
+
   it('lowers a price, but never below the limit and never upwards', async () => {
     const { world, act } = setUp();
     const listing = (amount: number): About => ({

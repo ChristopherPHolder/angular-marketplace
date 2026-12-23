@@ -20,8 +20,12 @@ import { NumberField } from '@marketplace/venues/halls/ui';
       [value]="part().shape"
       (valueChange)="shape($event)"
     >
-      <ds-segmented-option value="round" [label]="'Round' | text" />
-      <ds-segmented-option value="long" [label]="'Long' | text" />
+      <ds-segmented-option value="round">{{
+        'Round' | text
+      }}</ds-segmented-option>
+      <ds-segmented-option value="long">{{
+        'Long' | text
+      }}</ds-segmented-option>
     </ds-segmented-control>
     <venues-number-field
       label="Seats"

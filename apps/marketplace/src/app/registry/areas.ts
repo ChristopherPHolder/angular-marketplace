@@ -71,18 +71,23 @@ export const areas: readonly Area[] = [
   {
     path: 'orders',
     domains: [
+      'overview',
+      'protection',
       'history',
+      'delivery',
       'returns',
       'refunds',
       'claims',
       'cancellations',
       'invoices',
+      'handover',
+      'warranties',
     ],
     load: () => import('./areas/orders').then((m) => m.domains),
   },
   {
     path: 'selling',
-    domains: ['inventory', 'promotions', 'reputation'],
+    domains: ['editor', 'inventory', 'promotions', 'shopfront', 'reputation'],
     load: () => import('./areas/selling').then((m) => m.domains),
   },
   {
@@ -121,7 +126,7 @@ export const areas: readonly Area[] = [
   },
   {
     path: 'content',
-    domains: ['media'],
+    domains: ['articles', 'media'],
     load: () => import('./areas/content').then((m) => m.domains),
   },
   {
@@ -131,7 +136,7 @@ export const areas: readonly Area[] = [
   },
   {
     path: 'venues',
-    domains: ['events', 'halls'],
+    domains: ['events', 'halls', 'price-plans', 'holds'],
     load: () => import('./areas/venues').then((m) => m.domains),
   },
   {
@@ -145,6 +150,7 @@ export const areas: readonly Area[] = [
       'navigation',
       'texts',
       'notification-rules',
+      'selling-rules',
       'publishing',
       'modules',
       'presets',

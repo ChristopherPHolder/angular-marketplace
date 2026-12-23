@@ -1,0 +1,25 @@
+{
+  "name": "@marketplace/venues/price-plans/feature-price-plans",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/localization/util": "0.0.1",
+    "@marketplace/core/navigation/data-access": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/core/tables/ui": "0.0.1",
+    "@marketplace/design-system/card": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/entities/venue-event/model": "0.0.1",
+    "@marketplace/entities/venue-event/ui": "0.0.1",
+    "@marketplace/toolkit/hall-plan": "0.0.1",
+    "@marketplace/venues/events/data-access": "0.0.1",
+    "@marketplace/venues/events/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

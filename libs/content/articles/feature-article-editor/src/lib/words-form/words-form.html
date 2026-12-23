@@ -1,0 +1,66 @@
+@let words = writing.words();
+<div class="start">
+  <textarea
+    class="title"
+    rows="1"
+    maxlength="200"
+    [attr.aria-label]="'Title' | text"
+    [placeholder]="'Title' | text"
+    [readOnly]="isFixed()"
+    [value]="words.title"
+    (input)="write('title', $event)"
+    (keydown.enter)="$event.preventDefault()"
+  ></textarea>
+  <textarea
+    class="summary"
+    rows="2"
+    maxlength="400"
+    [attr.aria-label]="'Summary' | text"
+    [placeholder]="'What is it about, in one or two sentences?' | text"
+    [readOnly]="isFixed()"
+    [value]="words.summary"
+    (input)="write('summary', $event)"
+  ></textarea>
+  @if (words.picture; as picture) {
+    <figure>
+      <core-media-image [picture]="picture" ratio="16 / 9" />
+      @if (!isFixed()) {
+        <figcaption>
+          @if (media.isThere()) {
+            <button
+              type="button"
+              dsButton
+              size="small"
+              variant="secondary"
+              (click)="choosePicture()"
+            >
+              <ds-icon name="image" /> {{ 'Another picture' | text }}
+            </button>
+          }
+          <button
+            type="button"
+            dsButton
+            size="small"
+            variant="secondary"
+            (click)="writing.write({ picture: undefined })"
+          >
+            <ds-icon name="trash" /> {{ 'Without a picture' | text }}
+          </button>
+        </figcaption>
+      }
+    </figure>
+  } @else if (!isFixed() && media.isThere()) {
+    <button type="button" class="add" (click)="choosePicture()">
+      <ds-icon name="image" /> {{ 'Add a picture for the top' | text }}
+    </button>
+  }
+</div>
+<core-block-editor
+  [label]="'Text of the article' | text"
+  [kinds]="kinds"
+  [disabled]="isFixed()"
+  [value]="words.body"
+  (valueChange)="writing.write({ body: $event })"
+  [(current)]="block"
+  (pictureWanted)="givePicture($event)"
+/>

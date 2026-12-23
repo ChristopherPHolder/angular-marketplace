@@ -1,0 +1,9 @@
+{
+  "name": "@marketplace/selling/shopfront/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/entities/seller/model": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

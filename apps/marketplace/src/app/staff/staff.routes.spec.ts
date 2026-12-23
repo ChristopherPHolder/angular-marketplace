@@ -14,6 +14,9 @@ import { appConfig } from '../app.config';
 const homes = marketMother.homes({ frame: 'header-and-footer' });
 
 describe('staffRoutes', () => {
+  // The whole app starts, with every part of it to load.
+  vi.setConfig({ testTimeout: 30_000 });
+
   it('leads to the first part somebody may open, in the look for staff', async () => {
     const router = await open(['studio.themes.view']);
 

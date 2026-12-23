@@ -37,6 +37,7 @@ export const people = {
     permissions: [
       'operations.moderation.manage',
       'operations.order-admin.manage',
+      'operations.seller-admin.manage',
     ],
   },
   elif: {
@@ -44,7 +45,9 @@ export const people = {
     name: 'Elif',
     permissions: [
       ...['markets', 'themes', 'texts', 'modules', 'layouts', 'navigation'],
-      ...['publishing', 'catalog', 'interactions'],
+      ...['publishing', 'catalog', 'interactions', 'selling-rules'],
+      ...['search-tuning', 'legal', 'web-addresses', 'audience-rules'],
+      'experiments',
     ].flatMap((domain) => [`studio.${domain}.view`, `studio.${domain}.manage`]),
   },
   finn: {

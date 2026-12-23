@@ -1,0 +1,20 @@
+<div>
+  <strong>{{ fee().name }}</strong>
+  <span>{{ takes() }}</span>
+  <small>{{ of() }}</small>
+</div>
+@if (isHidden()) {
+  <ds-badge size="small" tone="warning">{{
+    'Never used: one above takes all of these' | text
+  }}</ds-badge>
+}
+<button
+  dsButton
+  type="button"
+  variant="ghost"
+  size="small"
+  [attr.aria-label]="'Change {name}' | text: { name: fee().name }"
+  (click)="opened.emit()"
+>
+  {{ 'Change' | text }}
+</button>

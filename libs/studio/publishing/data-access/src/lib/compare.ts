@@ -79,8 +79,50 @@ export function compare(
       return namedValues([before[section], after[section]], toWords);
     case 'consent':
       return namedValues([asked(before), asked(after)], toWords);
+    case 'selling':
+    case 'search':
+    case 'legal':
+    case 'addresses':
+    case 'audiences':
+    case 'tests':
+      return namedValues(
+        [everyValue(before[section]), everyValue(after[section])],
+        (name) => name,
+      );
   }
 }
+
+/**
+ * Every value of nested settings under the way to it, such as `Fees: Shoes:
+ * Percent`. Things in a list are called by their own names, not by their place.
+ */
+function everyValue(value: unknown, way: readonly string[] = []): Named {
+  if (Array.isArray(value) && value.some(isObject))
+    return combine(
+      value.map((one, index) => everyValue(one, [...way, callOf(one, index)])),
+    );
+  if (isObject(value))
+    return combine(
+      Object.entries(value).map(([name, one]) =>
+        NAMES.includes(name) ? {} : everyValue(one, [...way, toWords(name)]),
+      ),
+    );
+  if (value === undefined) return {};
+  const said = Array.isArray(value) ? value.join(', ') : String(value);
+  return { [way.join(': ')]: said };
+}
+
+/** What people call something. It stands in the way to its values already. */
+const NAMES: readonly string[] = ['name', 'label', 'title'];
+const callOf = (one: unknown, index: number) => {
+  const { label, title, name, words, host, from } = isObject(one) ? one : {};
+  return String(label ?? title ?? name ?? words ?? host ?? from ?? index + 1);
+};
+
+const combine = (all: readonly Named[]): Named => Object.assign({}, ...all);
+
+const isObject = (value: unknown): value is Readonly<Record<string, unknown>> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const isSame = (one: unknown, other: unknown) =>
   JSON.stringify(one) === JSON.stringify(other);

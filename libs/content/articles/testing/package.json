@@ -1,0 +1,22 @@
+{
+  "name": "@marketplace/content/articles/testing",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/activity/testing": "0.0.1",
+    "@marketplace/core/activity/util": "0.0.1",
+    "@marketplace/core/configuration/testing": "0.0.1",
+    "@marketplace/core/layout/util": "0.0.1",
+    "@marketplace/core/media/testing": "0.0.1",
+    "@marketplace/core/media/util": "0.0.1",
+    "@marketplace/core/session/testing": "0.0.1",
+    "@marketplace/core/tracking/testing": "0.0.1",
+    "@marketplace/core/widgets/testing": "0.0.1",
+    "@marketplace/entities/article/model": "0.0.1",
+    "@marketplace/entities/article/testing": "0.0.1",
+    "rxjs": "^7.8.0"
+  },
+  "sideEffects": false,
+  "private": true
+}

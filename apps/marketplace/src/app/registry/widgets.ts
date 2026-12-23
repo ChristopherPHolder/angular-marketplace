@@ -106,19 +106,26 @@ export const widgets: readonly WidgetDefinition[] = [
   ...widgetsOf(
     'orders',
     {
+      overview: ['waiting-for-you', 'spending-summary'],
+      protection: ['protection-badge'],
       history: ['latest-order'],
+      delivery: ['delivery-estimate', 'pickup-points'],
       returns: ['return-eligibility'],
       refunds: ['refund-status'],
       claims: ['claim-status'],
       cancellations: ['cancel-button'],
+      handover: ['handover-status'],
+      warranties: ['warranty-status'],
     },
     () => import('./widgets/orders').then((m) => m.loads),
   ),
   ...widgetsOf(
     'selling',
     {
+      editor: ['listing-quality', 'photo-tips'],
       inventory: ['stock-alerts', 'expiring-listings'],
       promotions: ['promotion-status'],
+      shopfront: ['shopfront-status'],
       reputation: ['reputation-score'],
     },
     () => import('./widgets/selling').then((m) => m.loads),
@@ -256,6 +263,9 @@ export const widgets: readonly WidgetDefinition[] = [
     },
     () => import('./widgets/company-site').then((m) => m.loads),
   ),
+  ...widgetsOf('venues', { 'price-plans': ['places-left'] }, () =>
+    import('./widgets/venues').then((m) => m.loads),
+  ),
   ...widgetsOf(
     'studio',
     {
@@ -270,6 +280,7 @@ export const widgets: readonly WidgetDefinition[] = [
         'catalog-gaps',
       ],
       texts: ['missing-translations'],
+      'selling-rules': ['kinds-and-ways', 'fee-calculator', 'checkout-preview'],
       publishing: ['unpublished-changes'],
       modules: ['module-status'],
       presets: ['preset-preview'],

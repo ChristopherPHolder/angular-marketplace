@@ -76,6 +76,10 @@ function create(n: number): Seller {
       ],
       n,
     ),
+    featuredIds:
+      n % 4 === 3
+        ? undefined
+        : Array.from({ length: 3 }, (_, index) => `demo:${n + index + 1}`),
     addressId: n % 4 === 3 ? undefined : `demo:${(n % 7) + 1}`,
     addressName:
       n % 4 === 3

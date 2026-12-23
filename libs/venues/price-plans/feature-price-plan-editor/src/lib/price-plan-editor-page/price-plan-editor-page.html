@@ -1,0 +1,194 @@
+<core-page-layout page="venues/price-plans/price-plan-editor">
+  <ng-template coreSlot="main">
+    @if (isReady() && event.hasValue()) {
+      @let one = event.value();
+      <core-page-heading
+        [heading]="one.title"
+        intro="Choose places on the plan and give them a price."
+      >
+        <a
+          dsButton
+          variant="ghost"
+          [coreMarketLink]="'venues/events/event-page/' + one.id"
+          >{{ 'Back to the event' | text }}</a
+        >
+      </core-page-heading>
+      @if (!canManage()) {
+        <ds-alert>{{
+          'You can look around here. Changing it takes another role.' | text
+        }}</ds-alert>
+      } @else if (one.sold) {
+        <ds-alert>{{
+          'Tickets sold so far: {count}. They keep the price they were bought for.'
+            | text: { count: (one.sold | number) }
+        }}</ds-alert>
+      }
+      @if (!draft.plan().parts.length) {
+        <ds-alert tone="warning">
+          {{ 'This hall has no places yet. Draw it first.' | text }}
+          <a
+            [coreMarketLink]="'venues/halls/seating-plan-editor/' + one.venueId"
+            >{{ 'Draw the hall' | text }}</a
+          >
+        </ds-alert>
+      } @else {
+        <div class="desk">
+          <div class="plan">
+            <venues-place-chooser
+              choosesTaken
+              label="The hall and its prices"
+              start="row"
+              [plan]="draft.plan()"
+              [colors]="colors()"
+              [textOf]="textOf()"
+              [(chosen)]="chosen"
+            >
+              @if (canManage() && chosen().length) {
+                @for (
+                  zone of draft.zones();
+                  track zone.id;
+                  let index = $index
+                ) {
+                  <button
+                    dsButton
+                    type="button"
+                    variant="secondary"
+                    size="small"
+                    (click)="give(zone.id)"
+                  >
+                    <i [style.background]="colors()[index].color"></i>
+                    {{ zone.name }} {{ zone.price | money }}
+                  </button>
+                }
+                <button
+                  dsButton
+                  type="button"
+                  variant="secondary"
+                  size="small"
+                  (click)="add()"
+                >
+                  <ds-icon name="plus" [size]="16" />
+                  {{ 'A new price' | text }}
+                </button>
+                <button
+                  dsButton
+                  type="button"
+                  variant="ghost"
+                  size="small"
+                  (click)="give()"
+                >
+                  {{ 'No price' | text }}
+                </button>
+              }
+            </venues-place-chooser>
+          </div>
+          <div class="panels">
+            <section>
+              <div class="head">
+                <h2>{{ 'Prices' | text }}</h2>
+                @if (canManage()) {
+                  <venues-undo-buttons [draft]="draft" />
+                }
+              </div>
+              @if (draft.zones().length) {
+                @if (draft.withoutPrice()) {
+                  <ds-alert tone="warning">
+                    {{
+                      'Places without a price: {count}. Nobody can buy them.'
+                        | text: { count: (draft.withoutPrice() | number) }
+                    }}
+                    <button
+                      dsButton
+                      type="button"
+                      variant="ghost"
+                      size="small"
+                      (click)="chosen.set(draft.placesOf())"
+                    >
+                      {{ 'Choose them' | text }}
+                    </button>
+                  </ds-alert>
+                }
+                <venues-zone-list
+                  [readonly]="!canManage()"
+                  (shown)="chosen.set(draft.placesOf($event))"
+                />
+              } @else if (canManage()) {
+                <venues-price-starter [currency]="currency()" />
+              } @else {
+                <p>{{ 'No prices yet' | text }}</p>
+              }
+            </section>
+            @if (draft.zones().length) {
+              <section>
+                <h2>{{ 'What it brings' | text }}</h2>
+                <venues-house-total [currency]="currency()" />
+              </section>
+            }
+            @if (canManage()) {
+              @if (draft.zones().length) {
+                <ds-accordion-item [heading]="'Change all prices' | text">
+                  <div class="scale">
+                    <venues-number-field
+                      label="More or less"
+                      unit="%"
+                      [min]="-90"
+                      [max]="300"
+                      [(value)]="percent"
+                    />
+                    <button
+                      dsButton
+                      type="button"
+                      variant="secondary"
+                      (click)="draft.scale(percent())"
+                    >
+                      {{ 'Change all prices' | text }}
+                    </button>
+                  </div>
+                </ds-accordion-item>
+              }
+              @if (models().length) {
+                <ds-accordion-item
+                  [heading]="'Take the prices of another event' | text"
+                >
+                  <ul>
+                    @for (model of models(); track model.id) {
+                      <li>
+                        <button
+                          dsButton
+                          type="button"
+                          variant="ghost"
+                          size="small"
+                          (click)="take(model)"
+                        >
+                          {{ model.title }}
+                        </button>
+                        <small>{{ model.startsAt | time: 'with-day' }}</small>
+                      </li>
+                    }
+                  </ul>
+                </ds-accordion-item>
+              }
+            }
+          </div>
+        </div>
+        @if (canManage()) {
+          <venues-save-bar
+            [saving]="saving"
+            [changed]="draft.isChanged()"
+            [ready]="draft.canSave()"
+            [done]="isSaved() ? 'The prices are saved.' : ''"
+            (saved)="save()"
+          />
+        }
+      }
+    } @else if (event.error() ?? hall.error(); as error) {
+      <core-load-failure
+        [error]="error"
+        (retry)="event.reload(); hall.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="2.5rem" width="50%" />
+      <ds-skeleton shape="block" height="60vh" />
+    }
+  </ng-template>
+</core-page-layout>

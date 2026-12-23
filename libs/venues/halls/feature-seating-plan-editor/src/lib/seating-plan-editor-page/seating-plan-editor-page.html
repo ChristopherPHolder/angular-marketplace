@@ -25,18 +25,8 @@
           (marking)="isMarking.set($event)"
           (added)="add($event)"
         />
-        @if ((draft.plan().floors?.length ?? 0) > 1) {
-          <ds-segmented-control
-            [label]="'Floor' | text"
-            [value]="draft.floor() ?? ''"
-            (valueChange)="draft.floor.set($event)"
-          >
-            @for (floor of draft.plan().floors; track floor) {
-              <ds-segmented-option [value]="floor">{{
-                floor
-              }}</ds-segmented-option>
-            }
-          </ds-segmented-control>
+        @if (!isMarking()) {
+          <venues-floor-choice [plan]="draft.plan()" [(floor)]="draft.floor" />
         }
         <div class="desk">
           <div class="plan">
@@ -68,24 +58,13 @@
           </div>
         </div>
         @if (canManage()) {
-          <div class="save">
-            @if (saving.problem(); as problem) {
-              <ds-alert tone="danger">{{ problem | text }}</ds-alert>
-            } @else if (draft.isChanged()) {
-              <span>{{ 'Not saved yet' | text }}</span>
-            } @else if (isSaved()) {
-              <span role="status">{{ 'The plan is saved.' | text }}</span>
-            }
-            <button
-              dsButton
-              type="button"
-              [disabled]="!draft.canSave()"
-              [loading]="saving.isBusy()"
-              (click)="save()"
-            >
-              {{ 'Save' | text }}
-            </button>
-          </div>
+          <venues-save-bar
+            [saving]="saving"
+            [changed]="draft.isChanged()"
+            [ready]="draft.canSave()"
+            [done]="isSaved() ? 'The plan is saved.' : ''"
+            (saved)="save()"
+          />
         }
       }
     } @else if (hall.error() ?? inUse.error(); as error) {

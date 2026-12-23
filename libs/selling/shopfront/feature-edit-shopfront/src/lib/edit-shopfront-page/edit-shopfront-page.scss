@@ -1,0 +1,52 @@
+.columns,
+.form,
+.words,
+.preview {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 6);
+  min-inline-size: 0;
+}
+.form {
+  gap: calc(var(--space) * 8);
+}
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: calc(var(--space) * 6);
+}
+h2 {
+  margin: 0 0 calc(var(--space) * 2);
+  font: 600 1.125rem / 1.3 var(--font-heading);
+}
+ul {
+  display: grid;
+  gap: calc(var(--space) * 1);
+  margin: 0;
+  padding-inline-start: calc(var(--space) * 5);
+}
+.save {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 4);
+}
+@media (width >= 64rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: calc(var(--space) * 12);
+  }
+  .preview {
+    position: sticky;
+    inset-block-start: calc(var(--space) * 20);
+    align-self: start;
+  }
+}
+@media (width < 64rem) {
+  // The button stays within reach, however long the form gets.
+  .save {
+    position: sticky;
+    inset-block-end: 0;
+    padding-block: calc(var(--space) * 3);
+    background: var(--color-background);
+  }
+}

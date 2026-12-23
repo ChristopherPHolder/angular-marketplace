@@ -1,8 +1,12 @@
 nav {
-  display: flex;
-  gap: calc(var(--space) * 2);
   overflow-x: auto;
   padding-block-end: var(--space);
+}
+
+div {
+  display: flex;
+  gap: calc(var(--space) * 2);
+  inline-size: max-content;
 }
 
 button {
@@ -38,8 +42,12 @@ small {
 
 @media (width >= 64rem) {
   nav {
-    flex-direction: column;
     overflow: visible;
+  }
+
+  div {
+    flex-direction: column;
+    inline-size: auto;
   }
 
   button {

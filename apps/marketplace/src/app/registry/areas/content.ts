@@ -4,6 +4,15 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 
 export const domains: Routes = [
   {
+    path: 'articles',
+    canMatch: [moduleGuard('content/articles')],
+    data: { domainPermission: 'content.articles.view' },
+    loadChildren: () =>
+      import('@marketplace/content/articles/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
     path: 'media',
     canMatch: [moduleGuard('content/media')],
     data: { domainPermission: 'content.media.view' },

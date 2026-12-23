@@ -270,6 +270,7 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
         cover: draw({ motif: 'landscape', hue: (index * 71) % 360, view: index % 2, alt: \`Where \${name} works\` }),
         about: chance.pick(ABOUT),
         specialties: chance.some(['Fast answers', 'Careful packing', 'Rare pieces', 'Repairs', 'Home delivery'], 2),
+        featuredIds: demo.world.listings.filter((listing) => listing.sellerId === id && listing.status === 'live').slice(0, index % 3 ? 0 : 3).map((listing) => listing.id),
         addressId,
         city: city.name,
         rating: status === 'pending' ? 0 : chance.between(36, 50) / 10,

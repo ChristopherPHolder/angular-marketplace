@@ -1,0 +1,43 @@
+:host,
+section {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  align-content: start;
+}
+
+section {
+  gap: calc(var(--space) * 3);
+  padding-block-start: calc(var(--space) * 4);
+  border-block-start: 1px solid var(--color-border);
+}
+
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h2 {
+  font: 600 1.125rem / 1.3 var(--font-body);
+}
+
+h3 {
+  font: 600 1rem / 1.3 var(--font-body);
+}
+
+p {
+  color: var(--color-text-muted);
+}
+
+.mentions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.remove {
+  justify-self: start;
+}

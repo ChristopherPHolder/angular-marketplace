@@ -1,0 +1,15 @@
+:host {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2) calc(var(--space) * 4);
+}
+div {
+  display: grid;
+  flex: 1 1 12rem;
+  gap: var(--space);
+}
+small {
+  color: var(--color-text-muted);
+}

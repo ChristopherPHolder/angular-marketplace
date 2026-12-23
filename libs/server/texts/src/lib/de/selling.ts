@@ -2,6 +2,10 @@ import { Words } from '../words';
 
 /** What only `selling` says, in German. */
 export const selling: Words = {
+  'At least {limit}': 'Mindestens {limit}',
+  'At most {limit}': 'Höchstens {limit}',
+  'It takes at least {limit} pictures': 'Es braucht mindestens {limit} Bilder',
+  'Not possible in this market': 'In diesem Markt nicht möglich',
   Computer: 'Computer',
   'Late since {day}': 'Zu spät seit {day}',
   'Within a day': 'Binnen eines Tages',
@@ -44,7 +48,7 @@ export const selling: Words = {
   'Nothing in the archive': 'Nichts im Archiv',
   'Nothing to change yet': 'Noch nichts zu ändern',
   'One change of price or stock for all of them. You see what happens before it does.':
-    'Eine Änderung von Preis oder Bestand für alle. Du siehst vorher, was passiert.',
+    'Eine Änderung von Preis oder Bestand für alle. Sie sehen vorher, was passiert.',
   'Online since {day}. Views: {views}. Saved: {saved}':
     'Online seit {day}. Aufrufe: {views}. Gemerkt: {saved}',
   'Price and stock': 'Preis und Bestand',
@@ -65,17 +69,17 @@ export const selling: Words = {
   'There is enough of everything': 'Von allem ist genug da',
   'There is more of {listing} now': 'Von {listing} gibt es jetzt mehr',
   'There would be no price left': 'Es bliebe kein Preis übrig',
-  'We couldn’t load your listings': 'Wir konnten deine Angebote nicht laden',
+  'We couldn’t load your listings': 'Wir konnten Ihre Angebote nicht laden',
   'What changes': 'Was sich ändert',
   'What it looks like then': 'Wie es dann aussieht',
   'What to do': 'Was tun',
   'What was sold, and what ran out of time. Offer the good ones again.':
-    'Was verkauft wurde und was abgelaufen ist. Biete die guten noch einmal an.',
+    'Was verkauft wurde und was abgelaufen ist. Bieten Sie die guten noch einmal an.',
   'What will change': 'Was sich ändern wird',
   'What you put up for sale shows up here, with how many people looked at it.':
-    'Was du verkaufst, steht hier, mit der Zahl der Leute, die es angesehen haben.',
+    'Was Sie verkaufen, steht hier, mit der Zahl der Leute, die es angesehen haben.',
   'What you sell, and what runs out of time, is kept here.':
-    'Was du verkaufst und was abläuft, bleibt hier erhalten.',
+    'Was Sie verkaufen und was abläuft, bleibt hier erhalten.',
   'Which ones': 'Welche',
   'Whole numbers': 'Ganze Zahlen',
   '{count} more of {listing}': '{count} mehr von {listing}',
@@ -87,7 +91,7 @@ export const selling: Words = {
   'Warn from so many pieces': 'Warnen ab so vielen Stück',
   'All of them': 'Alle',
   'All promotions': 'Alle Aktionen',
-  'At the same time you have:': 'Gleichzeitig läuft bei dir:',
+  'At the same time you have:': 'Gleichzeitig läuft bei Ihnen:',
   'Buyers see it, such as “Spring clearance”.':
     'Käufer sehen ihn, etwa „Frühjahrsputz“.',
   'Cancel the promotion': 'Aktion absagen',
@@ -100,12 +104,12 @@ export const selling: Words = {
   'Ending first': 'Endet zuerst',
   'First day': 'Erster Tag',
   'For everything you sell. You see what buyers will see, and what it does to your prices.':
-    'Für alles, was du verkaufst. Du siehst, was Käufer sehen, und was mit deinen Preisen passiert.',
+    'Für alles, was Sie verkaufen. Sie sehen, was Käufer sehen, und was mit Ihren Preisen passiert.',
   'From 1 to 100 percent': 'Von 1 bis 100 Prozent',
   'From how much on, in {currency}': 'Ab welchem Betrag, in {currency}',
   'Give a few percent off, or free delivery for a week, and see here how often it was used.':
-    'Gib ein paar Prozent Nachlass oder eine Woche lang kostenlosen Versand, und sieh hier, wie oft das genutzt wurde.',
-  'Give it a name': 'Gib ihr einen Namen',
+    'Geben Sie ein paar Prozent Nachlass oder eine Woche lang kostenlosen Versand, und sehen Sie hier, wie oft das genutzt wurde.',
+  'Give it a name': 'Geben Sie ihr einen Namen',
   'How many percent': 'Wie viel Prozent',
   'How much is it?': 'Wie viel ist es?',
   'How much, in {currency}': 'Wie viel, in {currency}',
@@ -119,28 +123,28 @@ export const selling: Words = {
   'Only for people with a code': 'Nur für Leute mit einem Code',
   'Plan the promotion': 'Aktion einplanen',
   'Prices stay as they are. You pay for the delivery.':
-    'Die Preise bleiben, wie sie sind. Du zahlst den Versand.',
+    'Die Preise bleiben, wie sie sind. Sie zahlen den Versand.',
   'Running as well: {count}': 'Außerdem aktiv: {count}',
   'Save as a draft': 'Als Entwurf speichern',
-  'Say from when to when': 'Sag, von wann bis wann',
+  'Say from when to when': 'Sagen Sie, von wann bis wann',
   'Say which one comes next': 'Sagen, welche danach kommt',
-  'Search in your promotions': 'In deinen Aktionen suchen',
+  'Search in your promotions': 'In Ihren Aktionen suchen',
   'Sell more for less, for a while and on days you choose.':
-    'Mehr verkaufen für weniger Geld, eine Zeit lang und an Tagen, die du wählst.',
+    'Mehr verkaufen für weniger Geld, eine Zeit lang und an Tagen, die Sie wählen.',
   'Some of your things would cost less than half. Is that what you want?':
-    'Manches würde weniger als die Hälfte kosten. Willst du das?',
+    'Manches würde weniger als die Hälfte kosten. Wollen Sie das?',
   'Start now': 'Jetzt starten',
   'That is over already': 'Das ist schon vorbei',
   'The next weeks': 'Die nächsten Wochen',
   'Used so far: {count}': 'Bisher genutzt: {count}',
   'We couldn’t load this promotion': 'Wir konnten diese Aktion nicht laden',
-  'We couldn’t load your promotions': 'Wir konnten deine Aktionen nicht laden',
+  'We couldn’t load your promotions': 'Wir konnten Ihre Aktionen nicht laden',
   'What buyers see': 'Was Käufer sehen',
   'What else people should know': 'Was man noch wissen sollte',
   'What it does': 'Was sie bewirkt',
   'What it gives': 'Was sie gibt',
-  'What you give': 'Was du gibst',
-  'Your promotion': 'Deine Aktion',
+  'What you give': 'Was Sie geben',
+  'Your promotion': 'Ihre Aktion',
   optional: 'freiwillig',
   '{count} of {total}': '{count} von {total}',
   '{price} more to buy first': 'Erst noch {price} mehr kaufen',
@@ -155,7 +159,7 @@ export const selling: Words = {
   'Average rating': 'Durchschnittliche Bewertung',
   'Buyers can write a review once their order is there. A friendly note in the parcel helps.':
     'Käufer können eine Bewertung schreiben, sobald ihre Bestellung da ist. Ein netter Zettel im Paket hilft.',
-  'Buyers trust you. Keep it like this.': 'Käufer vertrauen dir. Weiter so.',
+  'Buyers trust you. Keep it like this.': 'Käufer vertrauen Ihnen. Weiter so.',
   'Change the answer': 'Antwort ändern',
   'Change the answer to “{title}”': 'Antwort auf „{title}“ ändern',
   'Everybody can read it, below the review.':
@@ -164,15 +168,15 @@ export const selling: Words = {
   'Five-star reviews to go: {count}':
     'Noch nötige Bewertungen mit fünf Sternen: {count}',
   'Glad you like it, {name}. See you again!':
-    'Schön, dass es dir gefällt, {name}. Bis zum nächsten Mal!',
+    'Schön, dass es Ihnen gefällt, {name}. Bis zum nächsten Mal!',
   'Good to know, {name}. We’ll pay more attention to that.':
     'Gut zu wissen, {name}. Darauf achten wir künftig mehr.',
   'How many stars people gave': 'Wie viele Sterne vergeben wurden',
   'I’m sorry, {name}. Write to me, and we’ll make it right.':
-    'Das tut mir leid, {name}. Schreib mir, dann bringen wir das in Ordnung.',
+    'Das tut mir leid, {name}. Schreiben Sie mir, dann bringen wir das in Ordnung.',
   'Month by month': 'Monat für Monat',
   'Most helpful first': 'Hilfreichste zuerst',
-  'Nobody has reviewed you yet': 'Noch hat dich niemand bewertet',
+  'Nobody has reviewed you yet': 'Noch hat Sie niemand bewertet',
   'On the way to {goal}': 'Auf dem Weg zu {goal}',
   'Publish the answer': 'Antwort veröffentlichen',
   Reputation: 'Ruf',
@@ -182,24 +186,24 @@ export const selling: Words = {
   'Thank you, {name}. What would have made it perfect?':
     'Danke, {name}. Was hätte es perfekt gemacht?',
   'That shouldn’t have happened, {name}. Thank you for being honest.':
-    'Das hätte nicht passieren dürfen, {name}. Danke für deine Ehrlichkeit.',
-  'Waiting for your answer: {count}': 'Warten auf deine Antwort: {count}',
-  'We couldn’t load your reviews': 'Wir konnten deine Bewertungen nicht laden',
+    'Das hätte nicht passieren dürfen, {name}. Danke für Ihre Ehrlichkeit.',
+  'Waiting for your answer: {count}': 'Warten auf Ihre Antwort: {count}',
+  'We couldn’t load your reviews': 'Wir konnten Ihre Bewertungen nicht laden',
   'What buyers think of you, from your latest reviews.':
-    'Was Käufer von dir halten, nach deinen letzten Bewertungen.',
+    'Was Käufer von Ihnen halten, nach Ihren letzten Bewertungen.',
   'With an answer': 'Mit Antwort',
   'With this many more five-star reviews you reach {goal}: {count}':
-    'So viele Bewertungen mit fünf Sternen fehlen dir noch bis {goal}: {count}',
+    'So viele Bewertungen mit fünf Sternen fehlen Ihnen noch bis {goal}: {count}',
   'Without an answer': 'Ohne Antwort',
-  'You answer within': 'Du antwortest innerhalb von',
-  'Your answer to “{title}”': 'Deine Antwort auf „{title}“',
-  'Your reputation': 'Dein Ruf',
+  'You answer within': 'Sie antworten innerhalb von',
+  'Your answer to “{title}”': 'Ihre Antwort auf „{title}“',
+  'Your reputation': 'Ihr Ruf',
   '{count} hours': '{count} Stunden',
   'Say how many reviews wait for an answer':
     'Sagen, wie viele Bewertungen auf eine Antwort warten',
   'The rating a seller should reach':
     'Die Bewertung, die ein Verkäufer erreichen soll',
-  'Search in your reviews': 'In deinen Bewertungen suchen',
+  'Search in your reviews': 'In Ihren Bewertungen suchen',
   'Write an answer': 'Antwort schreiben',
   'A chair, a hand, a bottle: then its size is clear.':
     'Ein Stuhl, eine Hand, eine Flasche: Dann ist die Größe klar.',
@@ -437,4 +441,36 @@ export const selling: Words = {
   'pieces in all': 'Stück insgesamt',
   rows: 'Zeilen',
   'rows are fine': 'Zeilen sind in Ordnung',
+  'Add a logo or a photo of yourself':
+    'Ein Logo oder ein Foto von Ihnen hinzufügen',
+  'Add a wide picture for the top': 'Ein breites Bild für oben hinzufügen',
+  'Another picture': 'Anderes Bild',
+  'Another picture: {name}': 'Anderes Bild: {name}',
+  'Closed for a while': 'Eine Weile geschlossen',
+  'Edit shopfront': 'Schaufenster bearbeiten',
+  'In the window': 'Im Schaufenster',
+  'It opens as soon as you start selling.':
+    'Er öffnet, sobald Sie zu verkaufen beginnen.',
+  'Nothing is missing. Buyers see who you are.':
+    'Es fehlt nichts. Käufer sehen, wer Sie sind.',
+  'Open again': 'Wieder öffnen',
+  'Put your best things in the window': 'Das Beste ins Schaufenster stellen',
+  'Say in two sentences who you are': 'In zwei Sätzen sagen, wer Sie sind',
+  'Say what you are good at': 'Sagen, was Sie gut können',
+  'See it as buyers do': 'So sehen es Käufer',
+  'Since when, what you know well, and how you pack or hand over.':
+    'Seit wann, womit Sie sich auskennen und wie Sie verpacken oder übergeben.',
+  'Such as repairs': 'Zum Beispiel Reparaturen',
+  'Take out': 'Herausnehmen',
+  'Take out {listing}': '{listing} herausnehmen',
+  'We couldn’t load your shop': 'Wir konnten Ihren Laden nicht laden',
+  'What buyers miss': 'Was Käufern fehlt',
+  'Who you are': 'Wer Sie sind',
+  'You don’t have a shop yet': 'Sie haben noch keinen Laden',
+  'Your shop says that you are away. People still see your things, and can write to you.':
+    'In Ihrem Laden steht, dass Sie weg sind. Ihre Sachen sind weiter zu sehen, und man kann Ihnen schreiben.',
+  'Your shopfront': 'Ihr Laden',
+  'How many tips at once': 'Wie viele Tipps auf einmal',
+  'When nothing is missing': 'Wenn nichts fehlt',
+  'For sale': 'Zu verkaufen',
 };

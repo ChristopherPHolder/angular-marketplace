@@ -1,0 +1,32 @@
+.shop {
+  display: grid;
+  gap: calc(var(--space) * 5);
+  padding: calc(var(--space) * 4);
+}
+.cover {
+  display: block;
+  overflow: hidden;
+  block-size: 9rem;
+  border-radius: var(--radius);
+}
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 4);
+}
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  font: 600 1.375rem / 1.2 var(--font-heading);
+}
+.muted {
+  color: var(--color-text-muted);
+}

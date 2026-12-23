@@ -1,0 +1,23 @@
+<core-page-layout page="studio/selling-rules/sale-steps"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Steps of a sale"
+      intro="What happens when a sale stands still because nobody does anything." /><studio-draft-editor
+      [editing]="editing"
+      ><ng-template>
+        <ol>
+          @for (step of store.saleSteps(); track step.status) {
+            <li>
+              <studio-sale-step-row
+                [step]="step"
+                [next]="labelOf(step.next)"
+                [locked]="!editing.canManage()"
+                (changed)="store.setDeadline(step.status, $event)"
+              />
+            </li>
+          }
+        </ol>
+        <studio-if-nobody-acts
+          [rules]="store.rules()"
+        /> </ng-template></studio-draft-editor></ng-template
+></core-page-layout>

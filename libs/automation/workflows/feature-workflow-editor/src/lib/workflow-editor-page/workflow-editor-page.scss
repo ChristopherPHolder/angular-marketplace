@@ -1,0 +1,89 @@
+:host {
+  display: block;
+}
+
+.back {
+  display: inline-flex;
+  gap: calc(var(--space) * 1);
+  align-items: center;
+  color: var(--color-text-muted);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+  align-items: center;
+
+  p {
+    display: flex;
+    gap: calc(var(--space) * 2);
+    align-items: center;
+    margin: 0;
+    margin-inline-start: auto;
+    color: var(--color-text-muted);
+  }
+
+  .failed {
+    color: var(--color-danger);
+  }
+}
+
+.mirrored {
+  transform: scaleX(-1);
+}
+
+.work {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+automation-flow-canvas {
+  block-size: clamp(320px, 60vh, 760px);
+  min-inline-size: 0;
+}
+
+aside {
+  position: relative;
+  display: grid;
+  gap: calc(var(--space) * 4);
+  align-content: start;
+  min-inline-size: 0;
+  padding: calc(var(--space) * 4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h2 {
+    padding-inline-end: calc(var(--space) * 12);
+    font: 600 1.125rem / 1.3 var(--font-body);
+  }
+
+  p {
+    color: var(--color-text-muted);
+  }
+}
+
+.close {
+  position: absolute;
+  inset-block-start: calc(var(--space) * 2);
+  inset-inline-end: calc(var(--space) * 2);
+}
+
+@container (min-width: 60rem) {
+  .work {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+  }
+
+  /* The canvas stays where it is while somebody goes through long settings. */
+  aside {
+    max-block-size: clamp(320px, 60vh, 760px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

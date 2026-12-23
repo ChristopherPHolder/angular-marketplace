@@ -6,6 +6,15 @@
     @let shown = seller.value();
 
     <ng-template coreSlot="summary">
+      @if (shown.cover; as cover) {
+        <ds-image
+          class="cover"
+          ratio="4 / 1"
+          [priority]="true"
+          [src]="cover.src"
+          [alt]="cover.alt"
+        />
+      }
       <core-record-heading
         [heading]="shown | sellerTitle"
         back="listing/sellers/seller-directory"
@@ -30,11 +39,20 @@
       <listing-seller-profile-page-facts [seller]="shown" />
     </ng-template>
     <ng-template coreSlot="related" use="default">
-      @if (others().length) {
-        <h2>{{ 'Listings' | text }}</h2>
+      @if (featured().length) {
+        <h2>{{ 'In the window' | text }}</h2>
         <entity-listing-collection
           even
-          [label]="'Listings' | text"
+          [label]="'In the window' | text"
+          link="listing/details"
+          [listings]="featured()"
+        />
+      }
+      @if (others().length) {
+        <h2>{{ 'For sale' | text }}</h2>
+        <entity-listing-collection
+          even
+          [label]="'For sale' | text"
           link="listing/details"
           [listings]="others()"
         />

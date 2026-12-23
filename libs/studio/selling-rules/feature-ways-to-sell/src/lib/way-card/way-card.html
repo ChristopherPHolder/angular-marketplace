@@ -1,0 +1,56 @@
+<ds-card>
+  <ds-switch
+    labelFirst
+    [checked]="way().isOpen"
+    [disabled]="locked() || isLast()"
+    (checkedChange)="opened.emit($event)"
+    ><strong>{{ way().label | text }}</strong></ds-switch
+  >
+  <p>{{ about() | text }}</p>
+  @if (isLast()) {
+    <p>{{ 'The only way left, so it stays on.' | text }}</p>
+  }
+  @if (way().isOpen) {
+    <div class="numbers">
+      <studio-number-setting
+        [label]="
+          (way().name === 'auction'
+            ? 'How long it runs'
+            : 'How long a listing stays'
+          ) | text
+        "
+        [unit]="'days' | text"
+        [min]="1"
+        [max]="365"
+        [help]="'Empty: until somebody ends it.' | text"
+        [value]="way().rule.days"
+        [locked]="locked()"
+        (changed)="changed.emit({ days: $event })"
+      />
+      @if (least(); as label) {
+        <studio-number-setting
+          [label]="label | text"
+          [unit]="'% of the price' | text"
+          [max]="100"
+          [help]="'Empty: as low as somebody likes.' | text"
+          [value]="way().rule.least"
+          [locked]="locked()"
+          (changed)="changed.emit({ least: $event })"
+        />
+      }
+    </div>
+    <studio-kind-choice
+      [legend]="'Who can use it' | text"
+      everything="Every kind of listing"
+      [kinds]="kinds()"
+      [chosen]="way().rule.kinds"
+      [locked]="locked()"
+      (changed)="changed.emit({ kinds: $event })"
+    />
+    @if (way().rule.kinds?.length === 0) {
+      <ds-alert tone="warning">{{
+        'Without a kind of listing nobody can use it.' | text
+      }}</ds-alert>
+    }
+  }
+</ds-card>

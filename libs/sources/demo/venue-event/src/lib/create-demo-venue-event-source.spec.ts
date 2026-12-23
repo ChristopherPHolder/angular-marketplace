@@ -53,19 +53,17 @@ describe(createDemoVenueEventSource, () => {
   it('counts a ticket that was sold a moment ago', async () => {
     const { events, connection } = setup();
     const { id } = await events.create(draft);
-    const sales = connection
-      .market(harbour)
-      .table<{
-        id: string;
-        eventId: string;
-        placeId: string;
-        status: string;
-        price: { amount: number; currency: string };
-      }>(
-        'ticket',
-        ({ id }) => id,
-        () => [],
-      );
+    const sales = connection.market(harbour).table<{
+      id: string;
+      eventId: string;
+      placeId: string;
+      status: string;
+      price: { amount: number; currency: string };
+    }>(
+      'ticket',
+      ({ id }) => id,
+      () => [],
+    );
 
     sales.put({
       id: 'demo:1',
@@ -101,6 +99,26 @@ describe(createDemoVenueEventSource, () => {
     clock.advance({ days: 1 });
 
     expect(await events.find([id])).toMatchObject([{ unavailable: [] }]);
+  });
+
+  it('never holds a seat somebody bought in the meantime', async () => {
+    const { events } = setup();
+    const [{ unavailable, holds = [] }] = await events.find(['demo:5']);
+    const held = holds.flatMap(({ places }) => places);
+    const sold = unavailable.find((place) => !held.includes(place)) ?? '';
+    const hold = (place: string) => ({
+      id: 'press',
+      name: 'Press',
+      reason: 'press' as const,
+      places: [place],
+    });
+
+    await expect(
+      events.change('demo:5', { holds: [...holds, hold(sold)] }),
+    ).rejects.toMatchObject({
+      status: 409,
+      message: 'One of these places is sold or in somebody’s basket',
+    });
   });
 
   it('starts as a draft, and only goes on sale with a price', async () => {

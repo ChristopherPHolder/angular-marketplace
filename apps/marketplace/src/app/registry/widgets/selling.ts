@@ -2,6 +2,14 @@
 import { WidgetLoads } from '../../widgets/widgets-of';
 
 export const loads: WidgetLoads = {
+  'editor/listing-quality': () =>
+    import('@marketplace/selling/editor/widget-listing-quality').then(
+      (m) => m.ListingQualityWidget,
+    ),
+  'editor/photo-tips': () =>
+    import('@marketplace/selling/editor/widget-photo-tips').then(
+      (m) => m.PhotoTipsWidget,
+    ),
   'inventory/stock-alerts': () =>
     import('@marketplace/selling/inventory/widget-stock-alerts').then(
       (m) => m.StockAlertsWidget,
@@ -13,6 +21,10 @@ export const loads: WidgetLoads = {
   'promotions/promotion-status': () =>
     import('@marketplace/selling/promotions/widget-promotion-status').then(
       (m) => m.PromotionStatusWidget,
+    ),
+  'shopfront/shopfront-status': () =>
+    import('@marketplace/selling/shopfront/widget-shopfront-status').then(
+      (m) => m.ShopfrontStatusWidget,
     ),
   'reputation/reputation-score': () =>
     import('@marketplace/selling/reputation/widget-reputation-score').then(

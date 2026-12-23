@@ -4,6 +4,7 @@ import {
   PlaceBooking,
   VenueEvent,
   VenueEventDraft,
+  activeHolds,
   canVenueEventBecome,
   isPlaceTaken,
   placesTaken,
@@ -16,7 +17,11 @@ import {
   demoSource,
 } from '@marketplace/sources/demo/connection';
 import { groupBy } from '@marketplace/toolkit/collections';
-import { EMPTY_HALL, HallPlan } from '@marketplace/toolkit/hall-plan';
+import {
+  EMPTY_HALL,
+  HallPlan,
+  placesBehind,
+} from '@marketplace/toolkit/hall-plan';
 import type { Money } from '@marketplace/toolkit/money';
 import { VenueEventRecord, makeVenueEvents } from './make-venue-events';
 
@@ -41,6 +46,14 @@ export function createDemoVenueEventSource(
     demo.opened<{ id: string; plan: HallPlan }>('venue')?.get(venueId)?.plan ??
     demo.world.venues.venues.find(({ id }) => id === venueId)?.plan ??
     EMPTY_HALL;
+  /** Those that count right now. One that has ended holds nothing. */
+  const placesHeld = (event: VenueEvent) =>
+    new Set(
+      placesBehind(
+        planOf(event.venueId),
+        activeHolds(event, demo.now()).flatMap(({ places }) => places),
+      ),
+    );
   const salesByEvent = () => {
     const sales =
       demo.opened<Sale>('ticket')?.all() ?? demo.world.venues.tickets;
@@ -95,10 +108,17 @@ export function createDemoVenueEventSource(
     canBecome: canVenueEventBecome,
     problem: (after, before) => {
       const sales = salesByEvent().get(after.id) ?? [];
-      const isSold = sales.some((sale) => isPlaceTaken(sale, demo.now()));
-      return before && before.venueId !== after.venueId && isSold
-        ? 'There are tickets for the other hall'
-        : venueEventProblem(after);
+      const taken = sales.filter((sale) => isPlaceTaken(sale, demo.now()));
+      if (before && before.venueId !== after.venueId && taken.length)
+        return 'There are tickets for the other hall';
+      // Somebody may have been quicker, or has it in their basket.
+      const held = placesHeld(after);
+      if (before && after.holds !== before.holds) {
+        for (const place of placesHeld(before)) held.delete(place);
+        if (taken.some(({ placeId }) => held.has(placeId)))
+          return 'One of these places is sold or in somebody’s basket';
+      }
+      return venueEventProblem(after);
     },
   });
   const countOne = (event: VenueEvent) =>

@@ -1,0 +1,62 @@
+<core-page-layout page="automation/workflows/workflows"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Workflows"
+      intro="What happens by itself when something happens, and what it did."
+    >
+      @if (canManage()) {
+        <button dsButton type="button" (click)="isStarting.set(true)">
+          <ds-icon name="plus" />{{ 'New workflow' | text }}
+        </button>
+      }
+    </core-page-heading>
+    @if (changing.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (workflows.hasValue()) {
+      <automation-workflow-list
+        page="automation/workflows"
+        emptyHint="Start with one thing you do by hand every day."
+        [workflows]="workflows.value().items"
+        [canManage]="canManage()"
+        (switched)="switch($event.workflow, $event.isOn)"
+        (copied)="copy($event)"
+        (archived)="archive($event)"
+      >
+        <ng-template automationWorkflowFact let-workflow>
+          {{ startsWith(workflow) | text }}
+        </ng-template>
+        @if (canManage()) {
+          <button
+            slot="empty"
+            dsButton
+            type="button"
+            (click)="isStarting.set(true)"
+          >
+            {{ 'New workflow' | text }}
+          </button>
+        }
+      </automation-workflow-list>
+    } @else if (workflows.error()) {
+      <core-error-message
+        message="We can’t show the workflows right now."
+        (retry)="workflows.reload()"
+      />
+    } @else {
+      <core-items-skeleton [count]="6" [heights]="['44px', '104px']" />
+    }
+    <ds-drawer
+      [(open)]="isStarting"
+      [heading]="'New workflow' | text"
+      [closeLabel]="'Close' | text"
+    >
+      @if (isStarting()) {
+        @if (starting.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <automation-start-form
+          [busy]="starting.isBusy()"
+          (started)="begin($event)"
+        />
+      }</ds-drawer></ng-template
+></core-page-layout>

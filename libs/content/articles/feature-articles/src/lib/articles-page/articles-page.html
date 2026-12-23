@@ -1,0 +1,118 @@
+<core-page-layout page="content/articles/articles">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Articles"
+      intro="Everything you have written, and where it stands."
+    >
+      @if (store.canWrite()) {
+        <button type="button" dsButton (click)="isStarting.set(true)">
+          <ds-icon name="plus" /> {{ 'New article' | text }}
+        </button>
+      }
+    </core-page-heading>
+    <div class="list">
+      <core-list-toolbar
+        searchLabel="Search in articles"
+        [text]="address.text()"
+        [total]="total()"
+        (textChange)="address.show({ text: $event })"
+      />
+      <core-list-filters
+        [fields]="filters()"
+        [filters]="address.filters()"
+        (filtersChange)="address.show($event)"
+      />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (articles.hasValue()) {
+        @let found = articles.value();
+        @if (found.items.length) {
+          <core-data-table
+            [label]="'Articles' | text"
+            [columns]="columns"
+            [rows]="found.items"
+            [id]="idOf"
+            [rowLabel]="titleOf"
+            [selectable]="store.canWrite()"
+            [busy]="articles.isLoading()"
+            [sort]="sort()"
+            (sortChange)="order($event)"
+            [(selected)]="selected"
+          >
+            <core-bulk-actions
+              coreBulkActions
+              [count]="selected().size"
+              [steps]="steps()"
+              [busy]="work.isBusy()"
+              (moved)="move($event)"
+              (removed)="remove()"
+              (cleared)="selected.set(nothing)"
+            />
+            <ng-template coreTableCell="title" let-article>
+              <div class="article">
+                <div class="title">
+                  <a
+                    [coreMarketLink]="
+                      'content/articles/article-editor/' + article.id
+                    "
+                    >{{ article.title }}</a
+                  >
+                  <small>{{ article.kind | choice: kinds }}</small>
+                </div>
+                @if (store.canWrite()) {
+                  <button
+                    type="button"
+                    dsButton
+                    size="small"
+                    variant="ghost"
+                    [disabled]="work.isBusy()"
+                    [attr.aria-label]="
+                      'Copy {title}' | text: { title: article.title }
+                    "
+                    [title]="'Copy' | text"
+                    (click)="copy(article)"
+                  >
+                    <ds-icon name="copy" />
+                  </button>
+                }
+              </div>
+            </ng-template>
+            <ng-template coreTableCell="status" let-article>
+              <content-article-marks [article]="article" />
+            </ng-template>
+          </core-data-table>
+          <core-list-pages
+            [count]="address.pageCount(found.total)"
+            [page]="address.page()"
+            (pageChange)="address.show({ page: $event })"
+          />
+        } @else {
+          <core-list-empty
+            icon="file"
+            heading="No articles here"
+            hint="Write a guide, news or a page about you."
+            [isNarrowed]="address.isNarrowed()"
+            (cleared)="address.clear()"
+          />
+        }
+      } @else if (articles.error()) {
+        <core-error-message
+          message="We couldn’t load the articles"
+          (retry)="articles.reload()"
+        />
+      } @else {
+        <entity-article-skeleton like="row" [count]="8" />
+      }
+    </div>
+    <ds-dialog
+      [(open)]="isStarting"
+      [heading]="'New article' | text"
+      [closeLabel]="'Close' | text"
+    >
+      @if (isStarting()) {
+        <content-new-article (started)="open($event)" />
+      }
+    </ds-dialog>
+  </ng-template>
+</core-page-layout>

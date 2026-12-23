@@ -14,6 +14,7 @@ export interface Seller {
   readonly cover?: Picture;
   readonly about?: string;
   readonly specialties: readonly string[];
+  readonly featuredIds?: readonly string[];
   readonly addressId?: string;
   readonly addressName?: string;
   readonly city: string;

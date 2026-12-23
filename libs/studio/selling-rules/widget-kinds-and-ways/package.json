@@ -1,0 +1,15 @@
+{
+  "name": "@marketplace/studio/selling-rules/widget-kinds-and-ways",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/selling/util": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/table": "0.0.1",
+    "@marketplace/studio/selling-rules/data-access": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

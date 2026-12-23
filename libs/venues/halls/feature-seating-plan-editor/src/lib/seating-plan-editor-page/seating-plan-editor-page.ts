@@ -19,14 +19,14 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { AccordionItem } from '@marketplace/design-system/accordion';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
-import {
-  SegmentedControl,
-  SegmentedOption,
-} from '@marketplace/design-system/segmented-control';
 import { Skeleton } from '@marketplace/design-system/skeleton';
 import { HallPlan } from '@marketplace/toolkit/hall-plan';
 import { HallsStore, PlanDraft } from '@marketplace/venues/halls/data-access';
-import { HallNumbers } from '@marketplace/venues/halls/ui';
+import {
+  FloorChoice,
+  HallNumbers,
+  SaveBar,
+} from '@marketplace/venues/halls/ui';
 import { NewThing } from '@marketplace/venues/halls/util';
 import { ChosenPanel } from '../chosen-panel/chosen-panel';
 import { HallSize } from '../hall-size/hall-size';
@@ -41,6 +41,8 @@ import { SeatMarker } from '../seat-marker/seat-marker';
 @Component({
   selector: 'venues-seating-plan-editor-page',
   imports: [
+    FloorChoice,
+    SaveBar,
     AccordionItem,
     Alert,
     Button,
@@ -57,8 +59,6 @@ import { SeatMarker } from '../seat-marker/seat-marker';
     PlanStarter,
     PlanToolbar,
     SeatMarker,
-    SegmentedControl,
-    SegmentedOption,
     Skeleton,
     Slot,
     TextPipe,
@@ -67,7 +67,6 @@ import { SeatMarker } from '../seat-marker/seat-marker';
   templateUrl: './seating-plan-editor-page.html',
   styleUrl: './seating-plan-editor-page.scss',
   host: {
-    '(window:beforeunload)': 'warn($event)',
     '(keydown)': 'type($event)',
   },
 })
@@ -144,10 +143,6 @@ export class SeatingPlanEditorPage {
         this.draft.markSaved();
       }),
     );
-  }
-
-  protected warn(event: BeforeUnloadEvent): void {
-    if (this.draft.isChanged()) event.preventDefault();
   }
 
   protected type(event: KeyboardEvent): void {

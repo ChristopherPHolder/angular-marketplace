@@ -1,0 +1,31 @@
+{
+  "name": "venues-holds-feature-shell",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/venues/holds/feature-shell/src",
+  "prefix": "venues",
+  "projectType": "library",
+  "tags": ["layer:area", "type:shell", "scope:venues", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/venues/holds/feature-shell/ng-package.json",
+        "tsConfig": "libs/venues/holds/feature-shell/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/venues/holds/feature-shell/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

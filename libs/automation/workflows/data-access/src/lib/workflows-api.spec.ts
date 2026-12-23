@@ -29,6 +29,15 @@ describe(WorkflowsApi, () => {
     });
   });
 
+  it('puts whoever is signed in charge', async () => {
+    const { api, client } = createWorkflowsApi();
+    client.onPost(`${PATH}/owner`, workflowMother.build({ ownerId: 'demo:3' }));
+
+    await expect(api.takeOver('demo:7')).resolves.toMatchObject({
+      ownerId: 'demo:3',
+    });
+  });
+
   it('starts a run', async () => {
     const { api, client } = createWorkflowsApi();
     client.onPost(`${PATH}/start`, { id: 'demo:31' });

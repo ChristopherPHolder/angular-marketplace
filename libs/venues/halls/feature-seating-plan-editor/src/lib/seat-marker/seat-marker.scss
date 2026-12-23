@@ -3,25 +3,3 @@
   grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--space) * 3);
 }
-
-.how,
-.marks {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: calc(var(--space) * 2) calc(var(--space) * 4);
-}
-
-/* On a phone, what to do with them stays in reach below the plan. */
-.marks {
-  position: sticky;
-  inset-block-end: var(--frame-bottom, 0px);
-  gap: calc(var(--space) * 2);
-  padding-block: calc(var(--space) * 2);
-  background: var(--color-background);
-}
-
-.marks span {
-  color: var(--color-text-muted);
-  font-variant-numeric: tabular-nums;
-}

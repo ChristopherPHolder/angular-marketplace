@@ -117,13 +117,16 @@ export const FLOW_ACTIONS: readonly FlowAction[] = [
     fields: [
       field('text', 'title', 'What is to do', { ...required, max: 120 }),
       field('long-text', 'note', 'Note', { max: 500 }),
+      field('custom', 'assigneeId', 'For whom', {
+        help: 'Leave it empty, and whoever has time takes it.',
+      }),
       field('choice', 'kind', 'Kind', {
         ...required,
         options: options({
-          pick: 'Pick',
-          count: 'Count',
+          check: 'Check',
+          prepare: 'Preparation',
           'follow-up': 'Follow-up',
-          audit: 'Audit',
+          maintenance: 'Maintenance',
           other: 'Something else',
         }),
       }),

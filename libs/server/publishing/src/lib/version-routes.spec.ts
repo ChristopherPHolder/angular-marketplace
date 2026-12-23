@@ -273,6 +273,39 @@ describe('versionRoutes', () => {
     }
   });
 
+  it('tells browsers which tests run, not what is planned or who is in a group', async () => {
+    const { elif, visitor } = await openStudio();
+    const test = {
+      label: 'Blue buttons',
+      goal: 'order.placed',
+      share: 50,
+      versions: [{ name: 'blue', label: 'Blue', changes: {} }],
+    };
+    const changes = {
+      tests: [
+        { ...test, name: 'blue', state: 'running' },
+        { ...test, name: 'green', state: 'draft' },
+      ],
+      audiences: [
+        {
+          name: 'collectors',
+          label: 'Collectors',
+          when: { match: 'all', rules: [] },
+        },
+      ],
+      selling: { limits: { lowestPrice: 5 } },
+    };
+
+    const saved = await elif.post(DRAFT, { revision: 1, changes });
+    await elif.post(VERSIONS, { revision: 2 });
+
+    const shown = (await visitor.get(CONFIGURATION)).json();
+    expect(saved.json()).toMatchObject({ changes });
+    expect(shown.tests).toMatchObject([{ name: 'blue' }]);
+    expect(shown.selling).toEqual({ limits: { lowestPrice: 5 } });
+    expect(shown).not.toHaveProperty('audiences');
+  });
+
   it('ignores settings there are none of, and the address of the market', async () => {
     const { elif } = await openStudio();
     const changes = { script: 'alert(1)', market: 'homes', name: 'Laces' };

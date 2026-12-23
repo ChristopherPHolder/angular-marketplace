@@ -273,6 +273,10 @@ export const widgetSettings: Readonly<
     import('@marketplace/company-site/press/widget-press-contact').then(
       (m) => m.pressContactSettings,
     ),
+  'venues/price-plans/places-left': () =>
+    import('@marketplace/venues/price-plans/widget-places-left').then(
+      (m) => m.placesLeftSettings,
+    ),
   'studio/themes/theme-preview': () =>
     import('@marketplace/studio/themes/widget-theme-preview').then(
       (m) => m.themePreviewSettings,

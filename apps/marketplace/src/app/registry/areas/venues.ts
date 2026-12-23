@@ -17,4 +17,20 @@ export const domains: Routes = [
     loadChildren: () =>
       import('@marketplace/venues/halls/feature-shell').then((m) => m.routes),
   },
+  {
+    path: 'price-plans',
+    canMatch: [moduleGuard('venues/price-plans')],
+    data: { domainPermission: 'venues.price-plans.view' },
+    loadChildren: () =>
+      import('@marketplace/venues/price-plans/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'holds',
+    canMatch: [moduleGuard('venues/holds')],
+    data: { domainPermission: 'venues.holds.view' },
+    loadChildren: () =>
+      import('@marketplace/venues/holds/feature-shell').then((m) => m.routes),
+  },
 ];

@@ -4,14 +4,16 @@ import {
   convertToParamMap,
   provideRouter,
 } from '@angular/router';
-import { screen } from '@testing-library/dom';
+import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { of } from 'rxjs';
 import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
-import { sellerTitle } from '@marketplace/entities/seller/model';
+import { Listing } from '@marketplace/entities/listing/model';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { Seller, sellerTitle } from '@marketplace/entities/seller/model';
 import {
   SellerRepositoryFake,
   sellerMother,
@@ -56,6 +58,37 @@ describe(SellerProfilePage, () => {
     expect(screen.queryByText('Reviews')).toBeNull();
   });
 
+  it('shows what this seller sells, the best first', async () => {
+    const from = (id: string, title: string, sellerId = ONE.id) =>
+      listingMother.build({ id, title, sellerId, status: 'live' });
+    openPage({
+      seller: { ...ONE, featuredIds: ['demo:12', 'demo:13'] },
+      listings: [
+        from('demo:11', 'Hall mirror'),
+        from('demo:12', 'Oak bench'),
+        from('demo:13', 'Not theirs', 'demo:9'),
+        listingMother.build({
+          id: 'demo:14',
+          title: 'Not ready yet',
+          sellerId: ONE.id,
+          status: 'draft',
+        }),
+      ],
+    });
+
+    const shopWindow = await screen.findByRole('list', {
+      name: 'In the window',
+    });
+    expect(within(shopWindow).getByText('Oak bench')).toBeInstanceOf(
+      HTMLElement,
+    );
+    const others = await screen.findByRole('list', { name: 'For sale' });
+    expect(within(others).getByText('Hall mirror')).toBeInstanceOf(HTMLElement);
+    expect(within(others).queryByText('Oak bench')).toBeNull();
+    expect(screen.queryByText('Not theirs')).toBeNull();
+    expect(screen.queryByText('Not ready yet')).toBeNull();
+  });
+
   it('offers only what this market can do', async () => {
     openPage({ unavailable: [] });
 
@@ -75,14 +108,18 @@ describe(SellerProfilePage, () => {
     id = ONE.id,
     refusal,
     unavailable = [],
+    seller = ONE,
+    listings = [],
   }: {
     readonly id?: string;
     readonly refusal?: number;
     readonly unavailable?: readonly string[];
+    readonly seller?: Seller;
+    readonly listings?: readonly Listing[];
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
-        provideSellersFakes({ sellers: [ONE] }),
+        provideSellersFakes({ sellers: [seller], listings }),
         provideActionsFake(),
         provideRouter([]),
         {

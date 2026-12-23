@@ -4,6 +4,13 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 
 export const domains: Routes = [
   {
+    path: 'editor',
+    canMatch: [moduleGuard('selling/editor')],
+    data: { domainPermission: 'selling.editor.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/editor/feature-shell').then((m) => m.routes),
+  },
+  {
     path: 'inventory',
     canMatch: [moduleGuard('selling/inventory')],
     data: { domainPermission: 'selling.inventory.view' },
@@ -18,6 +25,15 @@ export const domains: Routes = [
     data: { domainPermission: 'selling.promotions.view' },
     loadChildren: () =>
       import('@marketplace/selling/promotions/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'shopfront',
+    canMatch: [moduleGuard('selling/shopfront')],
+    data: { domainPermission: 'selling.shopfront.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/shopfront/feature-shell').then(
         (m) => m.routes,
       ),
   },

@@ -1,0 +1,56 @@
+section,
+ds-drop-area {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+}
+h2,
+h3 {
+  margin: 0;
+}
+h2 {
+  flex: 1;
+  font-size: 1.25rem;
+}
+h3 {
+  font-size: 1rem;
+}
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2) calc(var(--space) * 5);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0;
+  margin-block-end: calc(var(--space) * 2);
+  font-weight: 600;
+}
+.left-out {
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+}
+.question {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  min-block-size: 2.75rem;
+}
+[dsDragHandle] {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+}

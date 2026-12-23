@@ -1,6 +1,7 @@
 import { FieldChange, RecordEntry } from '@marketplace/core/activity/util';
-import { articleMother } from '@marketplace/entities/article/testing';
+import { Article } from '@marketplace/entities/article/model';
 import { versionsOf } from './article-versions';
+import { startArticle } from './start-article';
 
 describe(versionsOf, () => {
   it('walks back through what people changed', () => {
@@ -63,8 +64,19 @@ describe(versionsOf, () => {
     expect(before.words.body).toEqual([]);
   });
 
-  const article = (changes: Parameters<typeof articleMother.build>[0]) =>
-    articleMother.build({ status: 'draft', changes: undefined, ...changes });
+  const article = (changes: Partial<Article>): Article => ({
+    ...startArticle('First', {
+      kind: 'guide',
+      language: 'en',
+      authorId: 'demo:7',
+    }),
+    id: 'demo:1',
+    status: 'draft',
+    authorName: 'Ada',
+    updatedAt: '2026-03-01T09:00:00Z',
+    views: 0,
+    ...changes,
+  });
   const titles = (versions: ReturnType<typeof versionsOf>) =>
     versions.map(({ words }) => words.title);
   const entry = (
