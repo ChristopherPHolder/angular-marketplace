@@ -271,6 +271,9 @@ export const widgets: readonly WidgetDefinition[] = [
     },
     () => import('./widgets/company-site').then((m) => m.loads),
   ),
+  ...widgetsOf('automation', { runs: ['failed-runs'] }, () =>
+    import('./widgets/automation').then((m) => m.loads),
+  ),
   ...widgetsOf('venues', { 'price-plans': ['places-left'] }, () =>
     import('./widgets/venues').then((m) => m.loads),
   ),

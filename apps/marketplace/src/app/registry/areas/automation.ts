@@ -12,4 +12,13 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'runs',
+    canMatch: [moduleGuard('automation/runs')],
+    data: { domainPermission: 'automation.runs.view' },
+    loadChildren: () =>
+      import('@marketplace/automation/runs/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

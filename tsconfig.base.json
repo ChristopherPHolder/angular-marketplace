@@ -126,6 +126,24 @@
       "@marketplace/automation/decision-tables/util": [
         "./libs/automation/decision-tables/util/src/index.ts"
       ],
+      "@marketplace/automation/runs/data-access": [
+        "./libs/automation/runs/data-access/src/index.ts"
+      ],
+      "@marketplace/automation/runs/feature-run": [
+        "./libs/automation/runs/feature-run/src/index.ts"
+      ],
+      "@marketplace/automation/runs/feature-runs": [
+        "./libs/automation/runs/feature-runs/src/index.ts"
+      ],
+      "@marketplace/automation/runs/feature-shell": [
+        "./libs/automation/runs/feature-shell/src/index.ts"
+      ],
+      "@marketplace/automation/runs/ui": [
+        "./libs/automation/runs/ui/src/index.ts"
+      ],
+      "@marketplace/automation/runs/widget-failed-runs": [
+        "./libs/automation/runs/widget-failed-runs/src/index.ts"
+      ],
       "@marketplace/automation/schedules/util": [
         "./libs/automation/schedules/util/src/index.ts"
       ],
