@@ -2855,7 +2855,6 @@
       "domains": [
         {
           "name": "home",
-          "later": true,
           "pages": ["content home"],
           "widgets": ["waiting for me"],
           "uses": [],
@@ -2916,7 +2915,6 @@
         },
         {
           "name": "emails",
-          "later": true,
           "pages": ["email templates", "email editor", "test an email"],
           "widgets": [],
           "uses": ["media"],
@@ -2925,7 +2923,6 @@
         },
         {
           "name": "forms",
-          "later": true,
           "pages": ["forms", "form builder", "form answers"],
           "widgets": ["form answers today"],
           "uses": [],
@@ -2966,7 +2963,6 @@
         },
         {
           "name": "calendar",
-          "later": true,
           "pages": ["content calendar"],
           "widgets": ["published this week"],
           "uses": [],
@@ -2986,7 +2982,6 @@
         },
         {
           "name": "translation-desk",
-          "later": true,
           "pages": [
             "content to translate",
             "translate side by side",
@@ -2999,7 +2994,6 @@
         },
         {
           "name": "search-engines",
-          "later": true,
           "pages": ["search engine check", "page titles", "redirects"],
           "widgets": ["search engine score"],
           "uses": ["articles"],
