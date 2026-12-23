@@ -2,6 +2,10 @@ import { Words } from '../words';
 
 /** What only `selling` says, in German. */
 export const selling: Words = {
+  'At least {limit}': 'Mindestens {limit}',
+  'At most {limit}': 'Höchstens {limit}',
+  'It takes at least {limit} pictures': 'Es braucht mindestens {limit} Bilder',
+  'Not possible in this market': 'In diesem Markt nicht möglich',
   Computer: 'Computer',
   'Late since {day}': 'Zu spät seit {day}',
   'Within a day': 'Binnen eines Tages',
