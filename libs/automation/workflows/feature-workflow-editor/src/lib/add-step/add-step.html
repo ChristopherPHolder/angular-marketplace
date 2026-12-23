@@ -1,0 +1,21 @@
+<h2>{{ 'What comes next?' | text }}</h2>
+@for (group of groups(); track group.name) {
+  <section>
+    <h3>{{ group.name | text }}</h3>
+    <ul>
+      @for (step of group.steps; track step.label) {
+        <li>
+          <button type="button" (click)="added.emit(step.made)">
+            <ds-icon [name]="step.icon" />
+            <span>
+              <strong>{{ step.label | text }}</strong>
+              @if (step.about) {
+                <small>{{ step.about | text }}</small>
+              }
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+}

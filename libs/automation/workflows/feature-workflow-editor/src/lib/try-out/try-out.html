@@ -1,0 +1,49 @@
+<h2>{{ 'Try it out' | text }}</h2>
+<p>{{ 'Nothing really happens. Nobody gets a message.' | text }}</p>
+@if (schema().fields.length) {
+  <core-schema-form
+    [schema]="schema()"
+    [value]="example()"
+    [submitLabel]="'Go through it' | text"
+    (submitted)="go($event)"
+  />
+}
+<ol>
+  @for (one of steps(); track one.step.id) {
+    <li>
+      <automation-step-card
+        [step]="one.step"
+        [state]="
+          one.result === 'done'
+            ? 'done'
+            : one.result === 'waited'
+              ? 'waiting'
+              : 'failed'
+        "
+      />
+      @for (text of one.says; track $index) {
+        <p class="says">{{ text }}</p>
+      }
+      @if (one.hours) {
+        <p>{{ 'Waits {count} hours at most' | text: { count: one.hours } }}</p>
+      }
+      @if (one.ways.length) {
+        <ds-segmented-control
+          size="small"
+          [label]="'What happens here' | text"
+          [value]="one.port ?? ''"
+          (valueChange)="decide(one.step, $event)"
+        >
+          @for (way of one.ways; track way.name) {
+            <ds-segmented-option
+              [value]="way.name"
+              [label]="(way.name === 'next' ? 'It works' : way.label) | text"
+            />
+          }
+        </ds-segmented-control>
+      }
+    </li>
+  } @empty {
+    <li>{{ 'Say what it starts with' | text }}</li>
+  }
+</ol>

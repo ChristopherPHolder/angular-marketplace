@@ -1,0 +1,77 @@
+<header>
+  <h2>{{ kind()?.label | text }}</h2>
+  <p>{{ kind()?.about | text }}</p>
+</header>
+@for (problem of problems(); track problem.text) {
+  <ds-alert [tone]="problem.level === 'error' ? 'danger' : 'info'">{{
+    problem | phrase
+  }}</ds-alert>
+}
+<core-schema-form
+  [schema]="schema()"
+  [value]="answers()"
+  [submitLabel]="'Done' | text"
+  (valueChange)="change($event)"
+  (submitted)="closed.emit()"
+>
+  <ng-template coreCustomField let-value="value" let-answer="answer">
+    <ds-rule-builder
+      [value]="toRules(value)"
+      [fields]="ruleFields()"
+      [comparisons]="comparisons()"
+      [texts]="ruleTexts()"
+      [label]="'What has to be true' | text"
+      (valueChange)="answer(fromRules($event))"
+    />
+  </ng-template>
+</core-schema-form>
+@if (mentions().length) {
+  <section>
+    <h3>{{ 'What the text can mention' | text }}</h3>
+    <ul class="mentions">
+      @for (value of mentions(); track value.name) {
+        <li>
+          <button
+            dsButton
+            type="button"
+            size="small"
+            variant="secondary"
+            (click)="mention(value)"
+          >
+            {{ value.label | text }}
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+}
+@if (ways().length) {
+  <section>
+    <h3>{{ 'Where it goes from here' | text }}</h3>
+    @for (way of ways(); track way.name) {
+      <ds-form-field [label]="way.label | text">
+        <select
+          dsSelect
+          [value]="way.to"
+          (valueChange)="lead(way.name, $event)"
+        >
+          <option value="">{{ 'Nothing happens' | text }}</option>
+          @for (step of way.options; track step.id) {
+            <option [value]="step.id">{{ titleOf(step) | text }}</option>
+          }
+        </select>
+      </ds-form-field>
+    }
+  </section>
+}
+@if (step().type !== 'trigger') {
+  <button
+    dsButton
+    type="button"
+    variant="ghost"
+    class="remove"
+    (click)="remove()"
+  >
+    <ds-icon name="trash" />{{ 'Remove this step' | text }}
+  </button>
+}

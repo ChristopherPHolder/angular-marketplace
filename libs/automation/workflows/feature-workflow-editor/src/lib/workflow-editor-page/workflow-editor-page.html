@@ -1,0 +1,280 @@
+<core-page-layout page="automation/workflows/workflow-editor"
+  ><ng-template coreSlot="main">
+    <a class="back" coreMarketLink="automation/workflows"
+      ><ds-icon name="arrow-left" />{{ 'Workflows' | text }}</a
+    >
+    @if (workflow.hasValue()) {
+      @let one = workflow.value();
+      <core-page-heading [heading]="editing.details()?.name ?? one.name">
+        <ds-badge
+          [tone]="one.status === 'on' ? 'success' : 'neutral'"
+          [dot]="true"
+          >{{
+            (one.status === 'on'
+              ? 'On'
+              : one.version
+                ? 'Off'
+                : 'Not published yet'
+            ) | text
+          }}</ds-badge
+        >
+        @if (canManage() && one.version && one.status !== 'archived') {
+          @if (one.status === 'on' && choices.isByHand()) {
+            <button
+              dsButton
+              type="button"
+              variant="secondary"
+              [disabled]="changing.isBusy()"
+              (click)="start(one)"
+            >
+              <ds-icon name="play" />{{ 'Start it now' | text }}
+            </button>
+          }
+          <button
+            dsButton
+            type="button"
+            variant="secondary"
+            [disabled]="changing.isBusy()"
+            (click)="switch(one)"
+          >
+            {{
+              (one.status === 'on' ? 'Switch it off' : 'Switch it on') | text
+            }}
+          </button>
+        }
+      </core-page-heading>
+      @if (news(); as text) {
+        <ds-alert tone="success">
+          {{ text | text }}
+          @if (startedRun(); as run) {
+            <a [coreMarketLink]="'automation/runs/' + run">{{
+              'Look at the run' | text
+            }}</a>
+          }
+        </ds-alert>
+      }
+      @if (changing.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <div class="bar">
+        @if (canManage()) {
+          <button
+            dsButton
+            type="button"
+            variant="ghost"
+            iconOnly
+            [attr.aria-label]="'Undo' | text"
+            [title]="'Undo' | text"
+            [disabled]="!editing.canUndo()"
+            (click)="editing.undo()"
+          >
+            <ds-icon name="returns" />
+          </button>
+          <button
+            dsButton
+            type="button"
+            variant="ghost"
+            iconOnly
+            [attr.aria-label]="'Redo' | text"
+            [title]="'Redo' | text"
+            [disabled]="!editing.canRedo()"
+            (click)="editing.redo()"
+          >
+            <ds-icon class="mirrored" name="returns" />
+          </button>
+          <button dsButton type="button" variant="ghost" (click)="tidyUp()">
+            {{ 'Tidy up' | text }}
+          </button>
+        }
+        <button
+          dsButton
+          type="button"
+          variant="ghost"
+          (click)="show({ kind: 'try' })"
+        >
+          {{ 'Try it out' | text }}
+        </button>
+        @if (canManage()) {
+          <button
+            dsButton
+            type="button"
+            variant="ghost"
+            (click)="show({ kind: 'details' })"
+          >
+            {{ 'Settings' | text }}
+          </button>
+        }
+        <a
+          dsButton
+          variant="ghost"
+          [coreMarketLink]="'automation/workflows/' + one.id + '/versions'"
+          >{{ 'Versions' | text }}</a
+        >
+        <a
+          dsButton
+          variant="ghost"
+          coreMarketLink="automation/runs"
+          [marketLinkParams]="{ workflowId: one.id }"
+          >{{ 'Runs' | text }}</a
+        >
+        @if (canManage()) {
+          <p role="status" [class.failed]="editing.state() === 'failed'">
+            @switch (editing.state()) {
+              @case ('failed') {
+                {{ 'Not saved' | text }}
+                <button
+                  dsButton
+                  type="button"
+                  size="small"
+                  variant="secondary"
+                  (click)="editing.saveNow()"
+                >
+                  {{ 'Try again' | text }}
+                </button>
+              }
+              @case ('saved') {
+                {{
+                  (hasChanges() ? 'Saved as a draft' : 'This is what runs')
+                    | text
+                }}
+              }
+              @default {
+                {{ 'Saving…' | text }}
+              }
+            }
+          </p>
+          <button
+            dsButton
+            type="button"
+            [disabled]="!hasChanges()"
+            (click)="isPublishing.set(true)"
+          >
+            {{ 'Publish' | text }}
+          </button>
+        }
+      </div>
+      <div class="work">
+        <automation-flow-canvas
+          [flow]="editing.flow()"
+          [label]="'The steps of the workflow' | text"
+          [editable]="canManage()"
+          [selected]="step()?.id"
+          [problems]="problems()"
+          [states]="states()"
+          (chosen)="choose($event)"
+          (moved)="move($event)"
+          (added)="show({ kind: 'add', spot: $event })"
+          (connected)="connect($event)"
+        />
+        <aside #aside [attr.aria-label]="'About the workflow' | text">
+          @if (shown()) {
+            <button
+              dsButton
+              type="button"
+              variant="ghost"
+              iconOnly
+              class="close"
+              [attr.aria-label]="'Close' | text"
+              (click)="show()"
+            >
+              <ds-icon name="close" />
+            </button>
+          }
+          @switch (shown()) {
+            @case ('step') {
+              @if (step(); as step) {
+                <automation-step-settings [step]="step" (closed)="show()" />
+              }
+            }
+            @case ('add') {
+              <automation-add-step (added)="add($event)" />
+            }
+            @case ('try') {
+              @defer {
+                <automation-try-out
+                  [flow]="editing.flow()"
+                  (tried)="mark($event)"
+                />
+              } @placeholder {
+                <core-items-skeleton [count]="3" [heights]="['44px']" />
+              }
+            }
+            @case ('details') {
+              <h2>{{ 'Settings' | text }}</h2>
+              <p>
+                {{
+                  '{name} looks after it. It can only do what they may do themselves.'
+                    | text: { name: one.ownerName }
+                }}
+              </p>
+              @if (!isOwn()) {
+                <button
+                  dsButton
+                  type="button"
+                  variant="secondary"
+                  [disabled]="changing.isBusy()"
+                  (click)="takeOver()"
+                >
+                  {{ 'Look after it myself' | text }}
+                </button>
+              }
+              <core-schema-form
+                [schema]="detailsSchema"
+                [value]="detailsStart()"
+                [submitLabel]="'Done' | text"
+                (valueChange)="describe($event)"
+                (submitted)="show()"
+              />
+            }
+            @default {
+              <h2>{{ 'Step by step' | text }}</h2>
+              @for (problem of wholeProblems(); track problem.text) {
+                <ds-alert
+                  [tone]="problem.level === 'error' ? 'danger' : 'info'"
+                  >{{ problem | phrase }}</ds-alert
+                >
+              }
+              @if (mistakes(); as count) {
+                <p>
+                  {{ '{count} things are still missing' | text: { count } }}
+                </p>
+              }
+              <automation-flow-outline
+                [flow]="editing.flow()"
+                [selected]="step()?.id"
+                (chosen)="choose($event)"
+              />
+              @if (canManage() && !editing.flow().steps.length) {
+                <button dsButton type="button" (click)="begin()">
+                  {{ 'Choose what it starts with' | text }}
+                </button>
+              }
+            }
+          }
+        </aside>
+      </div>
+      <ds-drawer
+        [(open)]="isPublishing"
+        [heading]="'Publish' | text"
+        [closeLabel]="'Close' | text"
+      >
+        @if (isPublishing()) {
+          <automation-publish-form
+            [problems]="problems()"
+            [version]="one.version + 1"
+            [busy]="publishing.isBusy()"
+            [problem]="publishing.problem()"
+            (published)="publish($event)"
+            (shown)="look($event)"
+          />
+        }
+      </ds-drawer>
+    } @else if (workflow.error()) {
+      <core-error-message
+        message="We can’t show this workflow right now."
+        (retry)="workflow.reload()"
+      />
+    } @else {
+      <core-items-skeleton [count]="2" [heights]="['44px', '480px']" />
+    }</ng-template
+></core-page-layout>
