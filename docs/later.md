@@ -4,7 +4,7 @@ What the plan has but we don't build for now. Nothing in the app depends on thes
 
 On December 23, 2026 we stopped adding parts and finished what had begun. What nobody had started waits here since then, whole areas such as messages, marketing and earnings included.
 
-An area, domain or entity of [`tools/map/map.json`](../tools/map/map.json) waits when it has `"later": true`, and single parts wait in `laterPages` and `laterWidgets`. The lists below come from there.
+An area, domain or entity of [`tools/map/map.json`](../tools/map/map.json) waits when it has `"later": true`, and single parts wait in `laterPages` and `laterWidgets`. With `"onServer": true` too, its rules and addresses work on the server already and only its pages wait, such as the audit log. The lists below come from there.
 
 ## What is written already
 
