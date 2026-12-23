@@ -101,6 +101,8 @@ Follow the [`angular-testing` skill](../.claude/skills/angular-testing/SKILL.md)
 
 If two components only differ in names, texts or fields, they are one component that takes the difference as data. A settings form is a schema for the shared form, a loading state is one of the shared shapes, and a report is a description for the shared report page.
 
+A widget that only lists or counts records is a [preset](core.md#widgets-that-are-another-one-with-other-options), and needs no code of its own.
+
 `npm run duplicates` finds components with the same template and the same code, and fails if there are any. `npm run duplicates -- orders/` looks at one area. With `--similar`, it also lists those that only share the template: each of them needs a reason.
 
 ## Checking your work
