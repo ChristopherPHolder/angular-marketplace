@@ -1,4 +1,5 @@
 import { Service, inject, signal } from '@angular/core';
+import { ApiError } from '@marketplace/core/api/util';
 import { Authentication } from '@marketplace/core/authentication/data-access';
 import { AuthenticationError } from '@marketplace/core/authentication/util';
 import { WayBack } from './way-back';
@@ -25,10 +26,15 @@ export class IdentityGate {
     try {
       return await does();
     } catch (error) {
-      if (error instanceof AuthenticationError && error.problem === 'expired') {
-        this.open.set(false);
-      }
+      if (isTooLate(error)) this.open.set(false);
       throw error;
     }
   }
+}
+
+/** The session says it in its own words, everything else with a 403. */
+function isTooLate(error: unknown): boolean {
+  return error instanceof AuthenticationError
+    ? error.problem === 'expired'
+    : error instanceof ApiError && error.status === 403;
 }

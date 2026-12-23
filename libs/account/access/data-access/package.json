@@ -5,6 +5,7 @@
     "@angular/core": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@marketplace/core/actions/util": "0.0.1",
+    "@marketplace/core/api/util": "0.0.1",
     "@marketplace/core/authentication/data-access": "0.0.1",
     "@marketplace/core/authentication/util": "0.0.1",
     "@marketplace/core/configuration/util": "0.0.1",
