@@ -31,7 +31,11 @@ export function filesFor(library, { map, plan }) {
 function write(path) {
   if (!written.has(path)) {
     const [area, domain, kind] = path.split('/');
-    const [, writer] = WRITERS.find(([pattern]) => pattern.test(kind));
+    // Some libraries of an area are written by hand, such as `registration`.
+    const [, writer] = WRITERS.find(([pattern]) => pattern.test(kind)) ?? [
+      /./,
+      () => undefined,
+    ];
     const name = kind.replace(/^(feature|widget)-/, '');
     written.set(path, undefined);
     written.set(
