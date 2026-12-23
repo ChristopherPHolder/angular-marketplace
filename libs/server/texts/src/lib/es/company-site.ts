@@ -6,23 +6,23 @@ export const companySite: Words = {
   'A bicycle': 'Una bicicleta',
   'A day of trying it': 'Un día de prueba',
   'A day with the people you would work with. We pay for it.':
-    'Un día con la gente con la que trabajarías. Lo pagamos.',
+    'Un día con la gente con la que trabajaría. Lo pagamos.',
   'A fair': 'Una feria',
   'A few pictures, a price, and it is online':
     'Unas fotos, un precio y ya está en línea',
   'A few words': 'Unas palabras',
   'A few years': 'Unos años',
   'A job board': 'Un portal de empleo',
-  'A job, or something you can do': 'Un puesto, o algo que sabes hacer',
+  'A job, or something you can do': 'Un puesto, o algo que sabe hacer',
   'A kitchen that cooks every day, and nobody eats at the desk.':
     'Una cocina que funciona cada día, y nadie come en su mesa.',
   'A list on a wall': 'Una lista en la pared',
   'A number': 'Un número',
   'A page with your CV or your work':
-    'Una página con tu currículum o tus trabajos',
+    'Una página con su currículum o sus trabajos',
   'A person answers': 'Responde una persona',
   'A person from the team you would join. No program sorts anybody out.':
-    'Una persona del equipo en el que estarías. Ningún programa descarta a nadie.',
+    'Una persona del equipo en el que estaría. Ningún programa descarta a nadie.',
   'A principle that costs nothing isn’t one. So we also say what we don’t do because of it.':
     'Un principio que no cuesta nada no lo es. Por eso también decimos a qué renunciamos por él.',
   'A second city': 'Una segunda ciudad',
@@ -34,19 +34,20 @@ export const companySite: Words = {
   'A week, as it really is': 'Una semana, tal como es',
   'a year': 'al año',
   'a year on top of your pay, for what matters to you.':
-    'al año además de tu sueldo, por lo que te importa.',
+    'al año además de su sueldo, por lo que le importa.',
   'About {company}': 'Sobre {company}',
   'About {days} days in all. You always know what comes next, and who you talk to.':
-    'Unos {days} días en total. Siempre sabes qué viene después y con quién hablas.',
+    'Unos {days} días en total. Siempre sabe qué viene después y con quién habla.',
   'After three years you can leave for three months and come back.':
-    'Después de tres años puedes irte tres meses y volver.',
+    'Después de tres años puede irse tres meses y volver.',
   'All jobs': 'Todos los puestos',
   'All press releases': 'Todos los comunicados',
   'An agreement you can read in ten minutes':
     'Un acuerdo que se lee en diez minutos',
+  'An hour of Spanish': 'Una hora de español',
   'And never this': 'Y nunca esto',
   'And the birthday of your best friend, if you want it.':
-    'Y el cumpleaños de tu mejor amistad, si quieres.',
+    'Y el cumpleaños de su mejor amistad, si quiere.',
   'And what {company} does with {amount}': 'Y qué hace {company} con {amount}',
   'Answers messages': 'Responde mensajes',
   Applied: 'Solicitud enviada',
@@ -54,7 +55,7 @@ export const companySite: Words = {
   'Apply for this job': 'Solicitar este puesto',
   Apprenticeship: 'Formación',
   'Ask about': 'Temas',
-  'Ask me about other jobs too': 'Preguntadme también por otros puestos',
+  'Ask me about other jobs too': 'Pregúntenme también por otros puestos',
   'Asked four weeks after they paid':
     'Preguntados cuatro semanas después de pagar',
   'Backend developer': 'Desarrollo backend',
@@ -105,7 +106,7 @@ export const companySite: Words = {
   'Everybody here spends two days a year in customer service.':
     'Todos aquí pasan dos días al año en atención al cliente.',
   'Everything on {company}, for you and the people you live with.':
-    'Todo en {company}, para ti y las personas con las que vives.',
+    'Todo en {company}, para usted y las personas con las que vive.',
   Experience: 'Experiencia',
   'Fees and shipping are part of the price from the first page on.':
     'Las comisiones y el envío forman parte del precio desde la primera página.',
@@ -133,7 +134,7 @@ export const companySite: Words = {
   'Good things deserve another owner': 'Las cosas buenas merecen otro dueño',
   Group: 'Grupo',
   'Half an hour by phone or video. You ask as much as we do.':
-    'Media hora por teléfono o vídeo. Preguntas tanto como nosotros.',
+    'Media hora por teléfono o vídeo. Pregunta tanto como nosotros.',
   'Hedda led a chain of repair shops for twenty years. The board meets six times a year and appoints the management.':
     'Hedda dirigió durante veinte años una cadena de talleres de reparación. El consejo se reúne seis veces al año y nombra al equipo directivo.',
   'Hide {count} below': 'Ocultar {count} por debajo',
@@ -169,13 +170,13 @@ export const companySite: Words = {
   'Loading pictures': 'Cargando imágenes',
   'Loading press releases': 'Cargando comunicados',
   Logistics: 'Logística',
-  'Look over our shoulders': 'Mira por encima de nuestro hombro',
+  'Look over our shoulders': 'Mire por encima de nuestro hombro',
   'Lunch together': 'Comer juntos',
   'Lunch with the team': 'Comida con el equipo',
   Management: 'Equipo directivo',
   'Many years': 'Muchos años',
   'Mark what matters to you. Some of it has a price, the rest you have to try.':
-    'Marca lo que te importa. Algunas cosas tienen precio, las demás hay que probarlas.',
+    'Marque lo que le importa. Algunas cosas tienen precio, las demás hay que probarlas.',
   'Mirela wrote the first search of the market and still answers when it is down. Leads 140 people who build and run everything.':
     'Mirela escribió el primer buscador del mercado y sigue respondiendo cuando falla. Dirige a 140 personas que lo construyen y mantienen todo.',
   Monday: 'Lunes',
@@ -198,7 +199,7 @@ export const companySite: Words = {
   Noor: 'Noor',
   'Not work': 'No es trabajo',
   'Nothing found. Try another word, or ask us.':
-    'No hay resultados. Prueba con otra palabra o pregúntanos.',
+    'No hay resultados. Pruebe con otra palabra o pregúntenos.',
   'Nothing has been published yet.': 'Todavía no se ha publicado nada.',
   'Nothing like that right now.': 'Ahora no hay nada así.',
   'Nothing of that has a price. That is why it matters.':
@@ -214,7 +215,7 @@ export const companySite: Words = {
   'One million trades': 'Un millón de ventas',
   'One person who knows you': 'Una persona que le conoce',
   'Only people who decide about this job read it. We delete it six months later, or right away when you ask us to.':
-    'Solo lo lee quien decide sobre este puesto. Lo borramos a los seis meses, o enseguida si nos lo pides.',
+    'Solo lo lee quien decide sobre este puesto. Lo borramos a los seis meses, o enseguida si nos lo pide.',
   'Open jobs': 'Puestos abiertos',
   'Open jobs, and what a week looks like':
     'Puestos abiertos y cómo es una semana',
@@ -290,9 +291,9 @@ export const companySite: Words = {
   'Supervisory board': 'Consejo de supervisión',
   'Take a picture with you': 'Llévese una imagen',
   Teams: 'Equipos',
-  'Tell us about you': 'Cuéntanos de ti',
+  'Tell us about you': 'Háblenos de usted',
   'Ten days a year and money for courses. You choose what.':
-    'Diez días al año y dinero para cursos. Tú eliges cuáles.',
+    'Diez días al año y dinero para cursos. Usted elige cuáles.',
   'Ten minutes, without an account and without a formal letter.':
     'Diez minutos, sin cuenta y sin carta formal.',
   'The best thing is often the one that exists already.':
@@ -333,7 +334,7 @@ export const companySite: Words = {
   'Waits for an answer': 'Espera respuesta',
   'Warehouse lead': 'Responsable de almacén',
   'We add half of what you put aside for your pension.':
-    'Añadimos la mitad de lo que ahorras para tu pensión.',
+    'Añadimos la mitad de lo que ahorra para su pensión.',
   'We are 380 people in four cities, and we still answer the phone.':
     'Somos 380 personas en cuatro ciudades y seguimos atendiendo el teléfono.',
   'We aren’t looking for anybody right now. When we do, it is here first.':
@@ -394,9 +395,9 @@ export const companySite: Words = {
   'What went wrong': 'Lo que salió mal',
   'What worked, what didn’t, and what we learned from it.':
     'Lo que salió bien, lo que no y lo que aprendimos.',
-  'What you bring': 'Qué aportas',
-  'What you do': 'Qué haces',
-  'What you get, and what it is worth': 'Qué recibes y cuánto vale',
+  'What you bring': 'Qué aporta',
+  'What you do': 'Qué hace',
+  'What you get, and what it is worth': 'Qué recibe y cuánto vale',
   'What {company} believes in, and where every part of a price goes.':
     'En qué cree {company} y adónde va cada parte de un precio.',
   'What {company} does, how large it is and where to find out more.':
@@ -409,8 +410,8 @@ export const companySite: Words = {
     'Cuándo hay que apagar algo, a cualquier hora',
   'Where people work': 'Dónde se trabaja',
   'Where we go, and what we don’t do': 'Hacia dónde vamos y qué no hacemos',
-  'Where you could start': 'Dónde podrías empezar',
-  'Where you work': 'Dónde trabajas',
+  'Where you could start': 'Dónde podría empezar',
+  'Where you work': 'Dónde trabaja',
   'Where your money goes': 'Adónde va su dinero',
   'Whether everybody can use it': 'Si todo el mundo puede usarlo',
   'Who decides': 'Quién decide',
@@ -437,28 +438,28 @@ export const companySite: Words = {
   'With us or at home': 'Con nosotros o en casa',
   'Work here': 'Trabajar aquí',
   'Work on something people use every day':
-    'Trabaja en algo que se usa cada día',
+    'Trabaje en algo que se usa cada día',
   'Work with us': 'Colaborar con nosotros',
   'Yes with a contract, or no with a reason you can do something with.':
-    'Sí con un contrato, o no con un motivo que te sirva.',
-  'You can apply until': 'Puedes solicitarlo hasta el',
+    'Sí con un contrato, o no con un motivo que le sirva.',
+  'You can apply until': 'Puede solicitarlo hasta el',
   'You can ask before you decide': 'Puede preguntar antes de decidir',
-  'You hear from us': 'Te respondemos',
+  'You hear from us': 'Le respondemos',
   'You hear from us within {count} days, also when it is a no.':
-    'Te respondemos en {count} días, también si es un no.',
-  'You might also like': 'También te puede gustar',
+    'Le respondemos en {count} días, también si es un no.',
+  'You might also like': 'También le puede gustar',
   'You see what it is before you pay for it': 'Sabe lo que es antes de pagarlo',
-  'You try it out': 'Lo pruebas',
-  'You write to us': 'Nos escribes',
+  'You try it out': 'Lo prueba',
+  'You write to us': 'Nos escribe',
   'Your browser doesn’t allow it. Mark the text instead.':
     'Su navegador no lo permite. Seleccione el texto.',
-  'Your email address': 'Tu correo electrónico',
+  'Your email address': 'Su correo electrónico',
   'Your money arrives within three working days':
     'Su dinero llega en tres días laborables',
-  'Your name': 'Tu nombre',
-  'Your phone number': 'Tu número de teléfono',
+  'Your name': 'Su nombre',
+  'Your phone number': 'Su número de teléfono',
   'Yours for as long as you work here, repairs included.':
-    'Tuya mientras trabajes aquí, reparaciones incluidas.',
+    'Suya mientras trabaje aquí, reparaciones incluidas.',
   '{company} brings together people who have something and people who are looking for it.':
     '{company} reúne a quienes tienen algo con quienes lo buscan.',
   '{company} brings together people who have something and people who look for it. Both see what the other pays and what we earn. Ask us for numbers, pictures and people to talk to.':

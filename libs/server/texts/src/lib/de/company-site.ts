@@ -6,23 +6,23 @@ export const companySite: Words = {
   'A bicycle': 'Ein Fahrrad',
   'A day of trying it': 'Ein Probetag',
   'A day with the people you would work with. We pay for it.':
-    'Ein Tag mit den Leuten, mit denen du arbeiten würdest. Wir bezahlen ihn.',
+    'Ein Tag mit den Leuten, mit denen Sie arbeiten würden. Wir bezahlen ihn.',
   'A fair': 'Eine Messe',
   'A few pictures, a price, and it is online':
     'Ein paar Bilder, ein Preis, und schon ist es online',
   'A few words': 'Ein paar Worte',
   'A few years': 'Ein paar Jahre',
   'A job board': 'Eine Jobbörse',
-  'A job, or something you can do': 'Eine Stelle oder etwas, das du kannst',
+  'A job, or something you can do': 'Eine Stelle oder etwas, das Sie können',
   'A kitchen that cooks every day, and nobody eats at the desk.':
     'Eine Küche, die jeden Tag kocht, und niemand isst am Schreibtisch.',
   'A list on a wall': 'Eine Liste an der Wand',
   'A number': 'Eine Zahl',
   'A page with your CV or your work':
-    'Eine Seite mit deinem Lebenslauf oder deinen Arbeiten',
+    'Eine Seite mit Ihrem Lebenslauf oder Ihren Arbeiten',
   'A person answers': 'Ein Mensch antwortet',
   'A person from the team you would join. No program sorts anybody out.':
-    'Ein Mensch aus deinem künftigen Team. Kein Programm sortiert jemanden aus.',
+    'Ein Mensch aus Ihrem künftigen Team. Kein Programm sortiert jemanden aus.',
   'A principle that costs nothing isn’t one. So we also say what we don’t do because of it.':
     'Ein Grundsatz, der nichts kostet, ist keiner. Deshalb sagen wir auch, was wir seinetwegen nicht tun.',
   'A second city': 'Eine zweite Stadt',
@@ -34,19 +34,20 @@ export const companySite: Words = {
   'A week, as it really is': 'Eine Woche, wie sie wirklich ist',
   'a year': 'im Jahr',
   'a year on top of your pay, for what matters to you.':
-    'im Jahr zusätzlich zum Gehalt, für das, was dir wichtig ist.',
+    'im Jahr zusätzlich zum Gehalt, für das, was Ihnen wichtig ist.',
   'About {company}': 'Über {company}',
   'About {days} days in all. You always know what comes next, and who you talk to.':
-    'Insgesamt etwa {days} Tage. Du weißt immer, was als Nächstes kommt und mit wem du sprichst.',
+    'Insgesamt etwa {days} Tage. Sie wissen immer, was als Nächstes kommt und mit wem Sie sprechen.',
   'After three years you can leave for three months and come back.':
-    'Nach drei Jahren kannst du drei Monate gehen und wiederkommen.',
+    'Nach drei Jahren können Sie drei Monate gehen und wiederkommen.',
   'All jobs': 'Alle Stellen',
   'All press releases': 'Alle Pressemitteilungen',
   'An agreement you can read in ten minutes':
     'Ein Vertrag, den man in zehn Minuten liest',
+  'An hour of Spanish': 'Eine Stunde Spanisch',
   'And never this': 'Und das nie',
   'And the birthday of your best friend, if you want it.':
-    'Und der Geburtstag deiner besten Freundin oder deines besten Freundes, wenn du magst.',
+    'Und der Geburtstag Ihrer besten Freundin oder Ihres besten Freundes, wenn Sie mögen.',
   'And what {company} does with {amount}':
     'Und was {company} mit {amount} macht',
   'Answers messages': 'Beantwortet Nachrichten',
@@ -55,7 +56,7 @@ export const companySite: Words = {
   'Apply for this job': 'Auf diese Stelle bewerben',
   Apprenticeship: 'Ausbildung',
   'Ask about': 'Ansprechbar zu',
-  'Ask me about other jobs too': 'Fragt mich auch nach anderen Stellen',
+  'Ask me about other jobs too': 'Fragen Sie mich auch nach anderen Stellen',
   'Asked four weeks after they paid': 'Vier Wochen nach dem Bezahlen gefragt',
   'Backend developer': 'Backend-Entwicklung',
   'Being found': 'Gefunden werden',
@@ -105,7 +106,7 @@ export const companySite: Words = {
   'Everybody here spends two days a year in customer service.':
     'Alle hier arbeiten zwei Tage im Jahr im Kundenservice.',
   'Everything on {company}, for you and the people you live with.':
-    'Alles bei {company}, für dich und alle, mit denen du wohnst.',
+    'Alles bei {company}, für Sie und alle, mit denen Sie wohnen.',
   Experience: 'Erfahrung',
   'Fees and shipping are part of the price from the first page on.':
     'Gebühren und Versand gehören von der ersten Seite an zum Preis.',
@@ -133,7 +134,7 @@ export const companySite: Words = {
   'Good things deserve another owner': 'Gute Dinge verdienen neue Besitzer',
   Group: 'Gruppe',
   'Half an hour by phone or video. You ask as much as we do.':
-    'Eine halbe Stunde am Telefon oder per Video. Du fragst so viel wie wir.',
+    'Eine halbe Stunde am Telefon oder per Video. Sie fragen so viel wie wir.',
   'Hedda led a chain of repair shops for twenty years. The board meets six times a year and appoints the management.':
     'Hedda hat zwanzig Jahre eine Kette von Reparaturwerkstätten geleitet. Der Aufsichtsrat trifft sich sechsmal im Jahr und bestellt die Geschäftsleitung.',
   'Hide {count} below': '{count} darunter ausblenden',
@@ -169,13 +170,13 @@ export const companySite: Words = {
   'Loading pictures': 'Bilder werden geladen',
   'Loading press releases': 'Pressemitteilungen werden geladen',
   Logistics: 'Logistik',
-  'Look over our shoulders': 'Schau uns über die Schulter',
+  'Look over our shoulders': 'Schauen Sie uns über die Schulter',
   'Lunch together': 'Mittagessen zusammen',
   'Lunch with the team': 'Mittagessen mit dem Team',
   Management: 'Geschäftsleitung',
   'Many years': 'Viele Jahre',
   'Mark what matters to you. Some of it has a price, the rest you have to try.':
-    'Markiere, was dir wichtig ist. Manches hat einen Preis, den Rest muss man ausprobieren.',
+    'Markieren Sie, was Ihnen wichtig ist. Manches hat einen Preis, den Rest muss man ausprobieren.',
   'Mirela wrote the first search of the market and still answers when it is down. Leads 140 people who build and run everything.':
     'Mirela hat die erste Suche des Marktplatzes geschrieben und geht noch immer ans Telefon, wenn sie ausfällt. Leitet 140 Menschen, die alles bauen und betreiben.',
   Monday: 'Montag',
@@ -198,7 +199,7 @@ export const companySite: Words = {
   Noor: 'Noor',
   'Not work': 'Keine Arbeit',
   'Nothing found. Try another word, or ask us.':
-    'Nichts gefunden. Versuch ein anderes Wort oder frag uns.',
+    'Nichts gefunden. Versuchen Sie ein anderes Wort oder fragen Sie uns.',
   'Nothing has been published yet.': 'Es wurde noch nichts veröffentlicht.',
   'Nothing like that right now.': 'So etwas gibt es gerade nicht.',
   'Nothing of that has a price. That is why it matters.':
@@ -213,7 +214,7 @@ export const companySite: Words = {
   'One million trades': 'Eine Million Verkäufe',
   'One person who knows you': 'Eine Person, die Sie kennt',
   'Only people who decide about this job read it. We delete it six months later, or right away when you ask us to.':
-    'Nur wer über diese Stelle entscheidet, liest es. Nach sechs Monaten löschen wir es, oder sofort, wenn du uns darum bittest.',
+    'Nur wer über diese Stelle entscheidet, liest es. Nach sechs Monaten löschen wir es, oder sofort, wenn Sie uns darum bitten.',
   'Open jobs': 'Offene Stellen',
   'Open jobs, and what a week looks like':
     'Offene Stellen, und wie eine Woche aussieht',
@@ -290,9 +291,9 @@ export const companySite: Words = {
   'Supervisory board': 'Aufsichtsrat',
   'Take a picture with you': 'Nehmen Sie ein Bild mit',
   Teams: 'Teams',
-  'Tell us about you': 'Erzähl uns von dir',
+  'Tell us about you': 'Erzählen Sie uns von sich',
   'Ten days a year and money for courses. You choose what.':
-    'Zehn Tage im Jahr und Geld für Kurse. Du suchst aus, was.',
+    'Zehn Tage im Jahr und Geld für Kurse. Sie suchen aus, was.',
   'Ten minutes, without an account and without a formal letter.':
     'Zehn Minuten, ohne Konto und ohne förmliches Anschreiben.',
   'The best thing is often the one that exists already.':
@@ -332,7 +333,7 @@ export const companySite: Words = {
   'Waits for an answer': 'Wartet auf Antwort',
   'Warehouse lead': 'Lagerleitung',
   'We add half of what you put aside for your pension.':
-    'Wir legen die Hälfte dazu, wenn du für die Rente sparst.',
+    'Wir legen die Hälfte dazu, wenn Sie für die Rente sparen.',
   'We are 380 people in four cities, and we still answer the phone.':
     'Wir sind 380 Menschen in vier Städten und gehen immer noch ans Telefon.',
   'We aren’t looking for anybody right now. When we do, it is here first.':
@@ -394,9 +395,9 @@ export const companySite: Words = {
   'What went wrong': 'Was schiefging',
   'What worked, what didn’t, and what we learned from it.':
     'Was gelang, was nicht, und was wir daraus gelernt haben.',
-  'What you bring': 'Was du mitbringst',
-  'What you do': 'Was du machst',
-  'What you get, and what it is worth': 'Was du bekommst und was es wert ist',
+  'What you bring': 'Was Sie mitbringen',
+  'What you do': 'Was Sie tun',
+  'What you get, and what it is worth': 'Was Sie bekommen und was es wert ist',
   'What {company} believes in, and where every part of a price goes.':
     'Woran {company} glaubt, und wohin jeder Teil eines Preises geht.',
   'What {company} does, how large it is and where to find out more.':
@@ -409,8 +410,8 @@ export const companySite: Words = {
     'Wann etwas abgeschaltet werden muss, zu jeder Stunde',
   'Where people work': 'Arbeitsort',
   'Where we go, and what we don’t do': 'Wohin wir gehen, und was wir nicht tun',
-  'Where you could start': 'Wo du anfangen könntest',
-  'Where you work': 'Wo du arbeitest',
+  'Where you could start': 'Wo Sie anfangen könnten',
+  'Where you work': 'Wo Sie arbeiten',
   'Where your money goes': 'Wohin Ihr Geld geht',
   'Whether everybody can use it': 'Ob alle es benutzen können',
   'Who decides': 'Wer entscheidet',
@@ -437,30 +438,30 @@ export const companySite: Words = {
   'With us or at home': 'Bei uns oder zu Hause',
   'Work here': 'Hier arbeiten',
   'Work on something people use every day':
-    'Arbeite an etwas, das täglich gebraucht wird',
+    'Arbeiten Sie an etwas, das täglich gebraucht wird',
   'Work with us': 'Mit uns arbeiten',
   'Yes with a contract, or no with a reason you can do something with.':
-    'Ja mit einem Vertrag, oder nein mit einem Grund, der dir weiterhilft.',
-  'You can apply until': 'Bewerben kannst du dich bis',
+    'Ja mit einem Vertrag, oder nein mit einem Grund, der Ihnen weiterhilft.',
+  'You can apply until': 'Bewerben können Sie sich bis',
   'You can ask before you decide':
     'Sie können fragen, bevor Sie sich entscheiden',
-  'You hear from us': 'Du hörst von uns',
+  'You hear from us': 'Sie hören von uns',
   'You hear from us within {count} days, also when it is a no.':
-    'Du hörst innerhalb von {count} Tagen von uns, auch wenn es eine Absage ist.',
-  'You might also like': 'Das könnte dir auch gefallen',
+    'Sie hören innerhalb von {count} Tagen von uns, auch wenn es eine Absage ist.',
+  'You might also like': 'Das könnte Ihnen auch gefallen',
   'You see what it is before you pay for it':
     'Sie sehen, was es ist, bevor Sie bezahlen',
-  'You try it out': 'Du probierst es aus',
-  'You write to us': 'Du schreibst uns',
+  'You try it out': 'Sie probieren es aus',
+  'You write to us': 'Sie schreiben uns',
   'Your browser doesn’t allow it. Mark the text instead.':
     'Ihr Browser erlaubt es nicht. Markieren Sie stattdessen den Text.',
-  'Your email address': 'Deine E-Mail-Adresse',
+  'Your email address': 'Ihre E-Mail-Adresse',
   'Your money arrives within three working days':
     'Ihr Geld ist in drei Werktagen da',
-  'Your name': 'Dein Name',
-  'Your phone number': 'Deine Telefonnummer',
+  'Your name': 'Ihr Name',
+  'Your phone number': 'Ihre Telefonnummer',
   'Yours for as long as you work here, repairs included.':
-    'Deins, solange du hier arbeitest, Reparaturen inklusive.',
+    'Ihres, solange Sie hier arbeiten, Reparaturen inklusive.',
   '{company} brings together people who have something and people who are looking for it.':
     '{company} bringt Menschen, die etwas haben, mit denen zusammen, die es suchen.',
   '{company} brings together people who have something and people who look for it. Both see what the other pays and what we earn. Ask us for numbers, pictures and people to talk to.':
