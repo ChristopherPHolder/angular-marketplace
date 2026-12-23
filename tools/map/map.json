@@ -3516,6 +3516,7 @@
     {
       "name": "venues",
       "purpose": "Plan events, sell places and let people in",
+      "server": {},
       "core": [],
       "domains": [
         {
