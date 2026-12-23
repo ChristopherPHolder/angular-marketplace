@@ -8,11 +8,12 @@
     @if (!label) {
       <h2>{{ options.title | text }}</h2>
     }
-    <ul class="items" [attr.aria-label]="options.title | text">
-      @for (item of notifications.value().items; track item.id) {
-        <li><entity-notification-card [notification]="item" /></li>
-      }
-    </ul>
+    <core-arrangement even [label]="options.title | text">
+      <entity-notification-card
+        *coreEach="let notification of notifications.value().items"
+        [notification]="notification"
+      />
+    </core-arrangement>
     <a
       dsLink
       look="standalone"

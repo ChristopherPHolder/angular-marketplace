@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
@@ -17,6 +18,8 @@ import {
 @Component({
   selector: 'insights-latest-insight-alerts-widget',
   imports: [
+    Arrangement,
+    Each,
     EmptyState,
     ErrorMessage,
     Link,
@@ -26,7 +29,21 @@ import {
     TextPipe,
   ],
   templateUrl: './latest-insight-alerts-widget.html',
-  styleUrl: './latest-insight-alerts-widget.scss',
+  styles: `
+    :host {
+      display: block;
+      container-type: inline-size;
+    }
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.375rem / 1.3 var(--font-heading);
+      text-wrap: balance;
+    }
+    a[dsLink] {
+      display: inline-block;
+      margin-block-start: calc(var(--space) * 4);
+    }
+  `,
   host: {
     '[hidden]': `options.whenEmpty === 'hide' && ((notifications.hasValue() && !notifications.value().items.length))`,
   },

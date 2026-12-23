@@ -3,25 +3,34 @@
     <core-page-heading
       heading="How your shop is doing"
       intro="How your shop did, and what changed most."
-    >
-      <core-date-range-picker [(range)]="range" />
-    </core-page-heading>
-    <insights-insights-home-page-figures
-      [figures]="figures()"
-      [(chosen)]="chosen"
     />
-    @if (failed()) {
-      <core-error-message message="We couldn’t count this" (retry)="reload()" />
-    } @else if (report(); as shown) {
-      <insights-insights-home-page-main-section
-        [label]="chosenOne().label"
-        [report]="shown"
-        [format]="chosenOne().format"
+    <ds-stat-group divided>
+      <ds-stat [label]="'Numbers' | text" [value]="total() ?? 0 | number" />
+    </ds-stat-group>
+    @if (list.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <ul>
+          @for (metric of list.value().items; track metric.id) {
+            <li><entity-metric-row [metric]="metric" /></li>
+          }
+        </ul>
+      } @else {
+        <ds-empty-state
+          icon="chart"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="list.reload()"
       />
     } @else {
-      <ds-skeleton-group [label]="'Loading' | text">
-        <ds-skeleton shape="block" height="18rem" />
-      </ds-skeleton-group>
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>
