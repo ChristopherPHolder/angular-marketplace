@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { ArrangementName } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import {
   injectSearch,
@@ -11,14 +12,19 @@ import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Listing } from '@marketplace/entities/listing/model';
+import { ListingCollection } from '@marketplace/entities/listing/ui';
 import { LoadingMore } from '@marketplace/interactions/loading-more';
-import { ResultGridLargeTiles } from '../result-grid-large-tiles/result-grid-large-tiles';
-import { ResultGridMasonry } from '../result-grid-masonry/result-grid-masonry';
 import {
   ResultGridOptions,
   readResultGridOptions,
 } from '../result-grid-options';
-import { ResultGridSmallTiles } from '../result-grid-small-tiles/result-grid-small-tiles';
+
+/** The arrangement of each design. */
+const LIKE: Readonly<Record<string, ArrangementName>> = {
+  'small-tiles': 'grid',
+  'large-tiles': 'large-tiles',
+  masonry: 'masonry',
+};
 
 /** What a search found, as pictures beside each other. */
 @Component({
@@ -28,11 +34,9 @@ import { ResultGridSmallTiles } from '../result-grid-small-tiles/result-grid-sma
     EmptyState,
     ErrorMessage,
     ListPages,
+    ListingCollection,
     LoadingMore,
     LoadingState,
-    ResultGridLargeTiles,
-    ResultGridMasonry,
-    ResultGridSmallTiles,
     TextPipe,
   ],
   providers: [provideSharedSearch()],
@@ -60,4 +64,5 @@ export class ResultGridWidget {
   protected readonly design = this.widget.design ?? 'small-tiles';
   protected readonly options = readResultGridOptions(this.widget.options);
   protected readonly search = injectSearch<Listing>();
+  protected readonly like = LIKE[this.design];
 }

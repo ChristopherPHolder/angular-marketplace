@@ -5,20 +5,12 @@
     @if (!label) {
       <h2>{{ options.title | text }}</h2>
     }
-    @switch (design) {
-      @case ('carousel') {
-        <search-new-matches-carousel
-          [options]="options"
-          [listings]="listings.value().items"
-        />
-      }
-      @default {
-        <search-new-matches-rows
-          [options]="options"
-          [listings]="listings.value().items"
-        />
-      }
-    }
+    <entity-listing-collection
+      [like]="like"
+      [label]="options.title | text"
+      link="listing/details"
+      [listings]="listings.value().items"
+    />
     <a dsLink look="standalone" coreMarketLink="search/saved-searches">{{
       'All saved searches' | text
     }}</a>

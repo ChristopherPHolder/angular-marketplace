@@ -10,7 +10,12 @@
     </p>
     @switch (design) {
       @case ('wall') {
-        <search-result-gallery-wall [listings]="search.shown().items" />
+        <entity-listing-collection
+          like="wall"
+          [label]="'What we found' | text"
+          link="listing/details"
+          [listings]="search.shown().items"
+        />
       }
       @default {
         <search-result-gallery-swipe-deck [listings]="search.shown().items" />

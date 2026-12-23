@@ -17,16 +17,11 @@
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
-        <core-card-grid small>
-          @for (listing of found.items; track listing.id) {
-            <li>
-              <entity-listing-minimal-card
-                [listing]="listing"
-                [link]="'search/wanted/wanted-ad/' + listing.id"
-              />
-            </li>
-          }
-        </core-card-grid>
+        <entity-listing-collection
+          [label]="'Listings' | text"
+          link="search/wanted/wanted-ad"
+          [listings]="found.items"
+        />
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"
