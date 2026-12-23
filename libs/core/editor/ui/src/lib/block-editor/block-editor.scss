@@ -44,9 +44,9 @@ button {
   grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--space, 4px) * 2);
   padding: calc(var(--space, 4px) * 2);
-  border: 1px solid var(--color-border);
+  /* The list around it draws a frame already. */
+  border: 1px solid transparent;
   border-radius: var(--radius);
-  background: var(--color-background);
 
   &.current {
     border-color: var(--color-primary);
