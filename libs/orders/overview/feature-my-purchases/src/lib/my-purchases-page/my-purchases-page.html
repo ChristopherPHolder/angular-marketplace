@@ -1,0 +1,58 @@
+<core-page-layout page="orders/overview/my-purchases">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="My purchases"
+      intro="What is on its way, and what needs you."
+    />
+    @if (orders.hasValue()) {
+      @if (!orders.value().items.length) {
+        <ds-empty-state
+          icon="package"
+          [level]="2"
+          [heading]="'You haven’t ordered anything yet' | text"
+        >
+          <p>
+            {{ 'From your first order on, you see here where it is.' | text }}
+          </p>
+          <a dsButton coreMarketLink="">{{ 'Look around' | text }}</a>
+        </ds-empty-state>
+      } @else {
+        <section>
+          <h2>{{ 'Waiting for you' | text }}</h2>
+          @if (tasks().length) {
+            <orders-waiting-list [tasks]="tasks()" />
+          } @else {
+            <p>{{ 'Nothing. The others are busy with it.' | text }}</p>
+          }
+        </section>
+        @if (hasParcels()) {
+          <orders-arriving-soon [parcels]="parcels()" />
+        }
+        <section>
+          <h2>{{ 'Bought last' | text }}</h2>
+          <div class="cards">
+            @for (order of latest(); track order.id) {
+              <entity-order-card
+                [order]="order"
+                [link]="'orders/history/order/' + order.id"
+              />
+            }
+          </div>
+          <a dsLink coreMarketLink="orders/history">{{
+            'All your orders' | text
+          }}</a>
+        </section>
+      }
+    } @else if (orders.error()) {
+      <core-error-message
+        message="We couldn’t load the orders"
+        (retry)="orders.reload()"
+      />
+    } @else {
+      <entity-order-skeleton like="row" [count]="3" />
+    }
+    @if (links().length) {
+      <core-page-links [links]="links()" />
+    }
+  </ng-template>
+</core-page-layout>
