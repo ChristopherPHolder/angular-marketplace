@@ -463,6 +463,7 @@
       "@marketplace/content/media/widget-media-picker": [
         "./libs/content/media/widget-media-picker/src/index.ts"
       ],
+      "@marketplace/content/server": ["./libs/content/server/src/index.ts"],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"
       ],
