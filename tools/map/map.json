@@ -1944,7 +1944,10 @@
           "pages": ["expected deliveries", "receive a delivery"],
           "widgets": ["arrivals today"],
           "uses": ["stock"],
-          "entities": ["purchase-order", "stock-item"]
+          "entities": ["purchase-order", "stock-item"],
+          "designs": {
+            "arrivals today": ["compact rows", "table"]
+          }
         },
         {
           "name": "places",
@@ -1958,7 +1961,10 @@
           "pages": ["stock", "stock item", "correct the stock"],
           "widgets": ["running low"],
           "uses": ["places"],
-          "entities": ["stock-item", "storage-place"]
+          "entities": ["stock-item", "storage-place"],
+          "designs": {
+            "running low": ["rows", "table"]
+          }
         },
         {
           "name": "movements",
@@ -2023,7 +2029,10 @@
           "pages": ["routes", "route", "plan a route"],
           "widgets": ["late stops"],
           "uses": ["drivers", "vehicles"],
-          "entities": ["route", "shipment"]
+          "entities": ["route", "shipment"],
+          "designs": {
+            "late stops": ["compact rows", "table"]
+          }
         },
         {
           "name": "my-tour",
@@ -2044,7 +2053,10 @@
           "pages": ["vehicles", "vehicle", "add a vehicle"],
           "widgets": ["vehicles off the road"],
           "uses": [],
-          "entities": ["vehicle"]
+          "entities": ["vehicle"],
+          "designs": {
+            "vehicles off the road": ["cards", "rows"]
+          }
         },
         {
           "name": "maintenance",
@@ -2102,7 +2114,10 @@
           "pages": ["stores", "store", "edit a store"],
           "widgets": ["store status"],
           "uses": [],
-          "entities": ["store"]
+          "entities": ["store"],
+          "designs": {
+            "store status": ["cards", "table"]
+          }
         },
         {
           "name": "counter",
@@ -2174,7 +2189,10 @@
           "pages": ["purchasing today"],
           "widgets": ["open purchase orders"],
           "uses": [],
-          "entities": ["purchase-order", "task"]
+          "entities": ["purchase-order", "task"],
+          "designs": {
+            "open purchase orders": ["table", "detailed rows"]
+          }
         },
         {
           "name": "suppliers",
@@ -2264,7 +2282,10 @@
           "pages": ["items", "item", "edit an item"],
           "widgets": ["recently changed items"],
           "uses": [],
-          "entities": ["item"]
+          "entities": ["item"],
+          "designs": {
+            "recently changed items": ["rows", "cards"]
+          }
         },
         {
           "name": "missing-details",
@@ -2285,7 +2306,10 @@
           "pages": ["item pictures", "assign pictures"],
           "widgets": ["items without pictures"],
           "uses": ["items"],
-          "entities": ["item", "media-asset"]
+          "entities": ["item", "media-asset"],
+          "designs": {
+            "items without pictures": ["cards", "compact rows"]
+          }
         },
         {
           "name": "item-groups",
@@ -2336,7 +2360,10 @@
           "pages": ["customers today"],
           "widgets": ["new customers"],
           "uses": [],
-          "entities": ["user", "task"]
+          "entities": ["user", "task"],
+          "designs": {
+            "new customers": ["rows", "cards"]
+          }
         },
         {
           "name": "timelines",
@@ -2422,14 +2449,20 @@
           "pages": ["ledger", "ledger entry", "book an entry"],
           "widgets": ["latest entries"],
           "uses": ["accounts"],
-          "entities": ["ledger-entry", "ledger-account"]
+          "entities": ["ledger-entry", "ledger-account"],
+          "designs": {
+            "latest entries": ["table", "compact rows"]
+          }
         },
         {
           "name": "accounts",
           "pages": ["ledger accounts", "ledger account"],
           "widgets": ["account balance"],
           "uses": [],
-          "entities": ["ledger-account"]
+          "entities": ["ledger-account"],
+          "designs": {
+            "account balance": ["cards", "table"]
+          }
         },
         {
           "name": "bank-matching",
@@ -2443,7 +2476,10 @@
           "pages": ["open invoices", "open invoice"],
           "widgets": ["overdue invoices"],
           "uses": [],
-          "entities": ["invoice"]
+          "entities": ["invoice"],
+          "designs": {
+            "overdue invoices": ["table", "compact rows"]
+          }
         },
         {
           "name": "reminders",
@@ -4539,7 +4575,8 @@
   "entities": [
     {
       "name": "user",
-      "uses": []
+      "uses": [],
+      "views": ["row"]
     },
     {
       "name": "address",
@@ -4630,15 +4667,17 @@
     {
       "name": "order",
       "uses": ["listing", "user", "address", "price"],
-      "views": ["tile"]
+      "views": ["tile", "row"]
     },
     {
       "name": "shipment",
-      "uses": ["order", "address"]
+      "uses": ["order", "address"],
+      "views": ["row"]
     },
     {
       "name": "payment",
-      "uses": ["order", "price"]
+      "uses": ["order", "price"],
+      "views": ["row"]
     },
     {
       "name": "payout",
@@ -4646,11 +4685,13 @@
     },
     {
       "name": "invoice",
-      "uses": ["order", "price"]
+      "uses": ["order", "price"],
+      "views": ["row"]
     },
     {
       "name": "claim",
-      "uses": ["order", "user"]
+      "uses": ["order", "user"],
+      "views": ["row"]
     },
     {
       "name": "promotion",
@@ -4678,7 +4719,8 @@
     },
     {
       "name": "source-connection",
-      "uses": ["market"]
+      "uses": ["market"],
+      "views": ["row"]
     },
     {
       "name": "quote",
