@@ -1,5 +1,5 @@
 import { ListingType } from '@marketplace/core/configuration/util';
-import { attribute, below, beside, shown } from './parts';
+import { attribute, below, beside, shown, table } from './parts';
 
 /** From 0 to 10, as somebody who wore a pair would say. */
 const feel = (name: string, label: string) =>
@@ -27,6 +27,43 @@ export const shoe: ListingType = {
       onCard: true,
       required: true,
     }),
+    attribute('fits-like', 'Fits like', 'single-choice', {
+      options: ['Smaller', 'True to size', 'Larger'],
+      filter: 'list',
+    }),
+    table(
+      'size-table',
+      'Sizes of this brand',
+      [
+        { name: 'eu', label: 'EU', required: true },
+        { name: 'uk', label: 'UK' },
+        { name: 'us-men', label: 'US men' },
+        { name: 'us-women', label: 'US women' },
+        { name: 'foot', label: 'Your foot', unit: 'cm' },
+      ],
+      {
+        settings: {
+          standard: [
+            '36 | 3.5 | 4.5 | 6 | 22.5',
+            '37 | 4 | 5 | 6.5 | 23',
+            '38 | 5 | 6 | 7.5 | 24',
+            '39 | 6 | 7 | 8.5 | 24.5',
+            '40 | 6.5 | 7.5 | 9 | 25',
+            '41 | 7 | 8 | 9.5 | 26',
+            '42 | 8 | 9 | 10.5 | 26.5',
+            '43 | 9 | 10 | 11.5 | 27.5',
+            '44 | 9.5 | 10.5 | 12 | 28',
+            '45 | 10.5 | 11.5 | 13 | 29',
+          ],
+        },
+      },
+    ),
+    table('worn-by', 'Who wore it', [
+      { name: 'who', label: 'Who' },
+      { name: 'foot', label: 'Foot', type: 'number', unit: 'cm' },
+      { name: 'took', label: 'Took' },
+      { name: 'said', label: 'Said' },
+    ]),
     attribute('width', 'Width', 'single-choice', {
       options: ['Narrow', 'Normal', 'Wide'],
       filter: 'list',
@@ -94,6 +131,11 @@ export const shoe: ListingType = {
   ],
   slots: {
     main: [
+      beside(
+        shown('sizes/size-finder'),
+        shown('sizes/how-it-fits', { title: 'How it fits on the foot' }),
+        shown('sizes/size-converter'),
+      ),
       below(
         shown('scales/level', {
           title: 'How much this pair was worn',

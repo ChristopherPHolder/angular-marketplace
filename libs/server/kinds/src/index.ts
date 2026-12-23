@@ -16,4 +16,5 @@ export { grocery } from './lib/grocery';
 export { shoe } from './lib/shoe';
 export { ticket } from './lib/ticket';
 export { tractor } from './lib/tractor';
+export { watch } from './lib/watch';
 export { tractorAtHome } from './lib/tractor-at-home';
