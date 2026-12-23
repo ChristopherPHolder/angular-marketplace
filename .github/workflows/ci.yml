@@ -32,11 +32,9 @@ jobs:
             run: npx nx run-many -t lint --parallel=4 --outputStyle=static
           - name: Test
             run: npx nx run-many -t test --parallel=4 --outputStyle=static
-          - name: Build, libraries first
-            run: npx nx run-many -t build --parallel=4 --outputStyle=static
+          - name: Build
+            run: npx nx build marketplace --outputStyle=static
             then: npx nx run-many -t test-ssr test-browser -p marketplace --outputStyle=static
-          - name: Build, from source
-            run: npx nx build marketplace --buildLibsFromSource=true --excludeTaskDependencies --outputStyle=static
           - name: Plan and code agree
             run: npm run libraries
             then: git diff --exit-code

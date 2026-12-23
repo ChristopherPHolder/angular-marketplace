@@ -1,0 +1,26 @@
+# Takes over half an hour, so it only runs when somebody starts it. See docs/builds.md.
+name: Incremental build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NX_DAEMON: false
+  NX_TUI: false
+
+jobs:
+  build:
+    name: Build, every library first
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npx nx build-incremental marketplace --parallel=4 --outputStyle=static
