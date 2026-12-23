@@ -69,10 +69,7 @@ export interface EntityRules {
 }
 
 /** The parts of automation that keep what they do as a kind of workflow. */
-const AUTOMATION = [
-  ...['workflows', 'templates', 'approvals', 'schedules'],
-  ...['decision-tables', 'data-flows', 'robots'],
-];
+const AUTOMATION = ['workflows', 'templates', 'approvals'];
 
 const CONTENT = ['content.articles.manage'];
 const FORMS = [
