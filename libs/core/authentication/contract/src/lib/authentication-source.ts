@@ -1,5 +1,9 @@
 import {
   Company,
+  CompanyInvitation,
+  CompanyMember,
+  CompanyRole,
+  CompanyTeam,
   Credentials,
   NewAccount,
 } from '@marketplace/core/authentication/util';
@@ -71,4 +75,40 @@ export interface CompanySource {
     personId: string,
     companyId: string | undefined,
   ): Promise<AuthenticatedPerson | undefined>;
+  /**
+   * The market let a new company in. Whoever asked for it runs it from now on.
+   * Missing where a provider hears about companies in its own way.
+   */
+  open?(company: NewCompany): Promise<void>;
+  /** Missing where a provider keeps the people of a company on pages of its own. */
+  readonly teams?: TeamSource;
 }
+
+export interface NewCompany {
+  /** Of the seller it is. */
+  readonly id: string;
+  readonly name: string;
+  readonly ownerId: string;
+}
+
+/**
+ * Who works for a company, and what each of them may do. It does what it is
+ * told: whether somebody may ask for it is up to the caller.
+ */
+export interface TeamSource {
+  find(companyId: string): Promise<CompanyTeam | undefined>;
+  /** Somebody with this address may act for the company, as soon as they have an account. */
+  invite(
+    companyId: string,
+    invitation: CompanyInvitation,
+  ): Promise<CompanyMember>;
+  giveRole(companyId: string, memberId: string, roleId: string): Promise<void>;
+  remove(companyId: string, memberId: string): Promise<void>;
+  /** A new one without an id. */
+  saveRole(companyId: string, role: SavedRole): Promise<CompanyRole>;
+  removeRole(companyId: string, roleId: string): Promise<void>;
+}
+
+export type SavedRole = Pick<CompanyRole, 'name' | 'permissions'> & {
+  readonly id?: string;
+};
