@@ -1,0 +1,58 @@
+.steps {
+  display: grid;
+  gap: calc(var(--space) * 8);
+}
+
+section,
+.summary {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+section ds-form-field {
+  max-inline-size: 16rem;
+}
+
+h2,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+h2 {
+  font: 600 1.25rem / 1.3 var(--font-heading);
+}
+
+ul {
+  padding-inline-start: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+dl {
+  display: grid;
+  gap: calc(var(--space) * 2);
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: calc(var(--space) * 4);
+  }
+}
+
+dt,
+small,
+p {
+  color: var(--color-text-muted);
+}
+
+dd {
+  text-align: end;
+}
+
+.total {
+  padding-block-start: calc(var(--space) * 3);
+  border-block-start: 1px solid var(--color-border);
+  font-weight: 700;
+}
