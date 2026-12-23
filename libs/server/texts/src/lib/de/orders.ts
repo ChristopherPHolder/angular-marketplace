@@ -272,7 +272,7 @@ export const orders: Words = {
   'Print, or save as PDF': 'Drucken oder als PDF sichern',
   Refund: 'Rückzahlung',
   Refunds: 'Rückzahlungen',
-  'Save as a table': 'Als Tabelle sichern',
+  'Save as a table': 'Als Tabelle speichern',
   'See the order': 'Bestellung ansehen',
   'See the refund': 'Rückzahlung ansehen',
   'The address is wrong': 'Die Adresse stimmt nicht',
