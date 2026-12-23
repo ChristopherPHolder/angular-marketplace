@@ -1,0 +1,11 @@
+{
+  "name": "@marketplace/core/documents",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/localization": "0.0.1",
+    "@marketplace/toolkit": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

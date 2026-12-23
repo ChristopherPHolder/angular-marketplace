@@ -1,0 +1,98 @@
+# design-system
+
+One library with these parts. Import each by its own path, such as `@marketplace/design-system/accordion`.
+
+- [accordion](accordion/README.md): The accordion every page and widget shares.
+- [alert](alert/README.md): The alert every page and widget shares.
+- [avatar](avatar/README.md): The avatar every page and widget shares.
+- [badge](badge/README.md): The badge every page and widget shares.
+- [banner](banner/README.md): The banner every page and widget shares.
+- [bottom-sheet](bottom-sheet/README.md): The bottom sheet every page and widget shares.
+- [breadcrumb](breadcrumb/README.md): The breadcrumb every page and widget shares.
+- [button](button/README.md): The button every page and widget shares.
+- [button-group](button-group/README.md): The button group every page and widget shares.
+- [calendar](calendar/README.md): The calendar every page and widget shares.
+- [canvas](canvas/README.md): The canvas every page and widget shares.
+- [card](card/README.md): The card every page and widget shares.
+- [checkbox](checkbox/README.md): The checkbox every page and widget shares.
+- [checklist](checklist/README.md): The checklist every page and widget shares.
+- [chip](chip/README.md): The chip every page and widget shares.
+- [code-input](code-input/README.md): The code input every page and widget shares.
+- [code-view](code-view/README.md): The code view every page and widget shares.
+- [color-picker](color-picker/README.md): The color picker every page and widget shares.
+- [combobox](combobox/README.md): The combobox every page and widget shares.
+- [command-menu](command-menu/README.md): The command menu every page and widget shares.
+- [copy-button](copy-button/README.md): The copy button every page and widget shares.
+- [countdown](countdown/README.md): The countdown every page and widget shares.
+- [data-grid](data-grid/README.md): The data grid every page and widget shares.
+- [date-picker](date-picker/README.md): The date picker every page and widget shares.
+- [date-range-picker](date-range-picker/README.md): The date range picker every page and widget shares.
+- [dialog](dialog/README.md): The dialog every page and widget shares.
+- [diff-view](diff-view/README.md): The diff view every page and widget shares.
+- [divider](divider/README.md): The divider every page and widget shares.
+- [drag-drop](drag-drop/README.md): The drag drop every page and widget shares.
+- [drag-list](drag-list/README.md): The drag list every page and widget shares.
+- [drawer](drawer/README.md): The drawer every page and widget shares.
+- [dropdown](dropdown/README.md): The dropdown every page and widget shares.
+- [empty-state](empty-state/README.md): The empty state every page and widget shares.
+- [file-picker](file-picker/README.md): The file picker every page and widget shares.
+- [form-field](form-field/README.md): The form field every page and widget shares.
+- [hall-plan](hall-plan/README.md): The hall plan every page and widget shares.
+- [icon](icon/README.md): The icon every page and widget shares.
+- [image](image/README.md): The image every page and widget shares.
+- [image-cropper](image-cropper/README.md): The image cropper every page and widget shares.
+- [inline-edit](inline-edit/README.md): The inline edit every page and widget shares.
+- [input](input/README.md): The input every page and widget shares.
+- [kanban](kanban/README.md): The kanban every page and widget shares.
+- [lightbox](lightbox/README.md): The lightbox every page and widget shares.
+- [link](link/README.md): The link every page and widget shares.
+- [list](list/README.md): The list every page and widget shares.
+- [marquee](marquee/README.md): The marquee every page and widget shares.
+- [masonry](masonry/README.md): The masonry every page and widget shares.
+- [menu](menu/README.md): The menu every page and widget shares.
+- [meter](meter/README.md): The meter every page and widget shares.
+- [notification-dot](notification-dot/README.md): The notification dot every page and widget shares.
+- [number-input](number-input/README.md): The number input every page and widget shares.
+- [page-shell](page-shell/README.md): The page shell every page and widget shares.
+- [pagination](pagination/README.md): The pagination every page and widget shares.
+- [phone-input](phone-input/README.md): The phone input every page and widget shares.
+- [popover](popover/README.md): The popover every page and widget shares.
+- [progress](progress/README.md): The progress every page and widget shares.
+- [radio](radio/README.md): The radio every page and widget shares.
+- [range-slider](range-slider/README.md): The range slider every page and widget shares.
+- [rating](rating/README.md): The rating every page and widget shares.
+- [rating-input](rating-input/README.md): The rating input every page and widget shares.
+- [resizable-panel](resizable-panel/README.md): The resizable panel every page and widget shares.
+- [rule-builder](rule-builder/README.md): The rule builder every page and widget shares.
+- [scale](scale/README.md): The scale every page and widget shares.
+- [scan-code](scan-code/README.md): The scan code every page and widget shares.
+- [scheduler](scheduler/README.md): The scheduler every page and widget shares.
+- [scroll-area](scroll-area/README.md): The scroll area every page and widget shares.
+- [search-field](search-field/README.md): The search field every page and widget shares.
+- [segmented-control](segmented-control/README.md): The segmented control every page and widget shares.
+- [select](select/README.md): The select every page and widget shares.
+- [shortcuts](shortcuts/README.md): The shortcuts every page and widget shares.
+- [signature-pad](signature-pad/README.md): The signature pad every page and widget shares.
+- [skeleton](skeleton/README.md): The skeleton every page and widget shares.
+- [slider](slider/README.md): The slider every page and widget shares.
+- [spinner](spinner/README.md): The spinner every page and widget shares.
+- [split-view](split-view/README.md): The split view every page and widget shares.
+- [stat](stat/README.md): The stat every page and widget shares.
+- [stepper](stepper/README.md): The stepper every page and widget shares.
+- [swiper](swiper/README.md): The swiper every page and widget shares.
+- [switch](switch/README.md): The switch every page and widget shares.
+- [table](table/README.md): The table every page and widget shares.
+- [tabs](tabs/README.md): The tabs every page and widget shares.
+- [tag-input](tag-input/README.md): The tag input every page and widget shares.
+- [textarea](textarea/README.md): The textarea every page and widget shares.
+- [time-picker](time-picker/README.md): The time picker every page and widget shares.
+- [timeline](timeline/README.md): The timeline every page and widget shares.
+- [toast](toast/README.md): The toast every page and widget shares.
+- [toolbar](toolbar/README.md): The toolbar every page and widget shares.
+- [tooltip](tooltip/README.md): The tooltip every page and widget shares.
+- [tour](tour/README.md): The tour every page and widget shares.
+- [transfer-list](transfer-list/README.md): The transfer list every page and widget shares.
+- [tree](tree/README.md): The tree every page and widget shares.
+- [turns](turns/README.md): The turns every page and widget shares.
+- [video](video/README.md): The video every page and widget shares.
+- [virtual-list](virtual-list/README.md): The virtual list every page and widget shares.

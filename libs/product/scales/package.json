@@ -1,0 +1,15 @@
+{
+  "name": "@marketplace/product/scales",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/charts": "0.0.1",
+    "@marketplace/core/configuration": "0.0.1",
+    "@marketplace/core/localization": "0.0.1",
+    "@marketplace/core/widgets": "0.0.1",
+    "@marketplace/design-system": "0.0.1",
+    "@marketplace/product/basics": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

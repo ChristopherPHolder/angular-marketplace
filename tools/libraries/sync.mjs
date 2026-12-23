@@ -21,10 +21,17 @@ import { fileURLToPath } from 'node:url';
 import { format, resolveConfig } from 'prettier';
 import { purposeOf } from '../map/purpose.mjs';
 import { planLibraries } from '../map/libraries.mjs';
-import { VERSION, configFiles, importPathOf } from './config-files.mjs';
+import {
+  VERSION,
+  configFiles,
+  importPathOf,
+  packageOf,
+  partFiles,
+} from './config-files.mjs';
 import { readAhead, remember, textOf } from './files.mjs';
 import { findImports } from './imports.mjs';
 import { REGISTRY_FOLDERS, registryFiles } from './registry.mjs';
+import { MAY_USE } from './type-rules.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const args = process.argv.slice(2);
@@ -40,6 +47,8 @@ const packages = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const prettier = await resolveConfig(join(root, 'package.json'));
 const outOfStep = [];
 const imported = new Map();
+/** The libraries whose code is in several parts, and those parts. */
+const partsOf = new Map();
 const problems = [];
 
 // First, because it writes the code of the registrations.
@@ -66,7 +75,13 @@ for (const path of paths) {
       problems.push(`${path} imports ${target}, which isn't in the map`);
     else if (!free && !library.imports.includes(target))
       problems.push(`${path} imports ${target}, but the map doesn't say so`);
+    else if (!MAY_USE[library.type].includes(plan.get(target).type))
+      problems.push(
+        `${path} is ${library.type}, so it can't use ${target}, which is ${plan.get(target).type}`,
+      );
   }
+  if (library.type === 'ui' && imports.usesHttp)
+    problems.push(`${path} is ui, so it can't ask a server for anything`);
 
   // Interfaces, and lists that are written from the plan.
   const isPlain = ['contract', 'registration'].includes(library.type);
@@ -74,16 +89,19 @@ for (const path of paths) {
     problems.push(`${path} has no tests`);
   }
 
-  const files = configFiles(library, {
-    dependencies: Object.fromEntries(
-      [...imports.published].sort().map((name) => [name, versionOf(name)]),
-    ),
-    generated,
-    tested: imports.tested,
-    purpose: purposeOf(path),
-  });
-  for (const [name, content] of Object.entries(files)) {
-    await write(join(folder, name), content);
+  const name = packageOf(path);
+  const isPart = name !== path;
+  if (isPart) partsOf.set(name, [...(partsOf.get(name) ?? []), path]);
+  const files = isPart
+    ? partFiles(path, { generated, purpose: purposeOf(path) })
+    : configFiles(library, {
+        dependencies: dependenciesOf(path, imports.published),
+        generated,
+        tested: imports.tested,
+        purpose: purposeOf(path),
+      });
+  for (const [file, content] of Object.entries(files)) {
+    await write(join(folder, file), content);
   }
   if (!checkOnly && !existsSync(join(folder, 'src/index.ts'))) {
     mkdirSync(join(folder, 'src'), { recursive: true });
@@ -91,9 +109,10 @@ for (const path of paths) {
   }
 }
 
+for (const [name, parts] of partsOf) await writePackage(name, parts);
 await writePaths();
 
-problems.push(...findCircles());
+problems.push(...findCircles((path) => path), ...findCircles(packageOf));
 if (checkOnly) problems.push(...findUnused());
 for (const problem of problems) console.error(problem);
 if (checkOnly)
@@ -105,16 +124,18 @@ if (problems.length || (checkOnly && outOfStep.length)) process.exitCode = 1;
  * Libraries that need each other. Nx builds nothing at all then, and it counts
  * what tests import as well.
  */
-function findCircles() {
-  const needs = new Map(
-    [...imported].map(([path, { published, inSpecs }]) => [
-      path,
-      [...published, ...inSpecs]
-        .filter((name) => name.startsWith('@marketplace/'))
-        .map((name) => name.slice('@marketplace/'.length))
-        .filter((name) => name !== path && imported.has(name)),
-    ]),
-  );
+function findCircles(projectOf) {
+  const needs = new Map();
+  for (const [path, { published, inSpecs }] of imported) {
+    const project = projectOf(path);
+    const all = needs.get(project) ?? new Set();
+    for (const name of [...published, ...inSpecs]) {
+      const target = name.startsWith('@marketplace/') && name.slice(13);
+      if (imported.has(target) && projectOf(target) !== project)
+        all.add(projectOf(target));
+    }
+    needs.set(project, all);
+  }
   const done = new Set();
   const circles = [];
   const follow = (path, way) => {
@@ -163,10 +184,53 @@ function isForTests(path) {
   return path.endsWith('/testing');
 }
 
-/** Generated libraries say so in their tags. Taking the tag away makes the code yours. */
+/** Generated code says so in its README. Taking that line away makes it yours. */
 function isGenerated(folder) {
-  const file = join(folder, 'project.json');
+  const file = join(folder, 'README.md');
   return textOf(file)?.includes('origin:generated') ?? false;
+}
+
+/** The packages that code imports, with their versions. Never its own. */
+function dependenciesOf(path, names) {
+  const packages = [...names].map((name) =>
+    name.startsWith('@marketplace/')
+      ? importPathOf(packageOf(name.slice('@marketplace/'.length)))
+      : name,
+  );
+  return Object.fromEntries(
+    [...new Set(packages)]
+      .filter((name) => name !== importPathOf(path))
+      .sort()
+      .map((name) => [name, versionOf(name)]),
+  );
+}
+
+/** One library around the parts in a folder. */
+async function writePackage(name, parts) {
+  const types = new Set(parts.map((path) => plan.get(path).type));
+  const inside = parts.map((path) => imported.get(path));
+  const files = configFiles(
+    {
+      path: name,
+      layer: plan.get(parts[0]).layer,
+      type: types.size > 1 ? 'domain' : [...types][0],
+    },
+    {
+      dependencies: dependenciesOf(
+        name,
+        inside.flatMap(({ published }) => [...published]),
+      ),
+      generated: false,
+      hasParts: true,
+      tested: inside.some(({ tested }) => tested),
+      purpose: `One library with these parts. Import each by its own path, such as \`${importPathOf(parts[0])}\`.\n\n${parts.map((path) => `- [${path.slice(name.length + 1)}](${path.slice(name.length + 1)}/README.md): ${purposeOf(path)}`).join('\n')}`,
+    },
+  );
+  files['src/index.ts'] =
+    '// Every part has an entry point of its own.\nexport {};\n';
+  for (const [file, content] of Object.entries(files)) {
+    await write(join(root, 'libs', name, file), content);
+  }
 }
 
 function versionOf(name) {

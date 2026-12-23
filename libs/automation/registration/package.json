@@ -3,11 +3,10 @@
   "version": "0.0.1",
   "peerDependencies": {
     "@angular/router": "^22.3.0",
-    "@marketplace/automation/runs/feature-shell": "0.0.1",
-    "@marketplace/automation/runs/widget-failed-runs": "0.0.1",
-    "@marketplace/automation/workflows/feature-shell": "0.0.1",
-    "@marketplace/core/areas/util": "0.0.1",
-    "@marketplace/core/modules/data-access": "0.0.1"
+    "@marketplace/automation/runs": "0.0.1",
+    "@marketplace/automation/workflows": "0.0.1",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1"
   },
   "sideEffects": false,
   "private": true

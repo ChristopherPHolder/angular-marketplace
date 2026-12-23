@@ -3,14 +3,11 @@
   "version": "0.0.1",
   "peerDependencies": {
     "@angular/router": "^22.3.0",
-    "@marketplace/core/areas/util": "0.0.1",
-    "@marketplace/operations/disputes/feature-shell": "0.0.1",
-    "@marketplace/operations/disputes/widget-open-disputes": "0.0.1",
-    "@marketplace/operations/fraud/feature-shell": "0.0.1",
-    "@marketplace/operations/fraud/widget-risk-score": "0.0.1",
-    "@marketplace/operations/moderation/feature-shell": "0.0.1",
-    "@marketplace/operations/moderation/widget-queue-size": "0.0.1",
-    "@marketplace/operations/reported/feature-shell": "0.0.1"
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/operations/disputes": "0.0.1",
+    "@marketplace/operations/fraud": "0.0.1",
+    "@marketplace/operations/moderation": "0.0.1",
+    "@marketplace/operations/reported": "0.0.1"
   },
   "sideEffects": false,
   "private": true

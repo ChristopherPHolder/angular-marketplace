@@ -1,0 +1,31 @@
+{
+  "name": "automation-schedules",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/automation/schedules",
+  "prefix": "automation",
+  "projectType": "library",
+  "tags": ["layer:area", "type:util", "scope:automation"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/automation/schedules/ng-package.json",
+        "tsConfig": "libs/automation/schedules/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/automation/schedules/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

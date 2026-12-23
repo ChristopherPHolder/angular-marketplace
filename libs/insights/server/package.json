@@ -2,7 +2,7 @@
   "name": "@marketplace/insights/server",
   "version": "0.0.1",
   "peerDependencies": {
-    "@marketplace/entities/order/model": "0.0.1",
+    "@marketplace/entities/order": "0.0.1",
     "@marketplace/server/http": "0.0.1",
     "@marketplace/server/plugins": "0.0.1",
     "@marketplace/server/session": "0.0.1"

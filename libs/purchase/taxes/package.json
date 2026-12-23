@@ -1,0 +1,14 @@
+{
+  "name": "@marketplace/purchase/taxes",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/configuration": "0.0.1",
+    "@marketplace/core/forms": "0.0.1",
+    "@marketplace/core/localization": "0.0.1",
+    "@marketplace/core/widgets": "0.0.1",
+    "@marketplace/toolkit": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

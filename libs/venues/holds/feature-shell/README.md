@@ -1,3 +1,5 @@
 # venues-holds-feature-shell
 
 Plan events, sell places and let people in (holds). The routes.
+
+<!-- origin:generated. Without this line the generator leaves the code alone. -->

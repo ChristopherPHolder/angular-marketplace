@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/sources/data-warehouse",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/api": "0.0.1",
+    "@marketplace/core/configuration": "0.0.1",
+    "@marketplace/entities/metric": "0.0.1",
+    "@marketplace/sources/made-up": "0.0.1",
+    "@marketplace/toolkit": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

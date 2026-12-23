@@ -2,8 +2,7 @@
   "name": "@marketplace/server/search",
   "version": "0.0.1",
   "peerDependencies": {
-    "@marketplace/core/search/contract": "0.0.1",
-    "@marketplace/core/search/util": "0.0.1",
+    "@marketplace/core/search": "0.0.1",
     "@marketplace/server/entities": "0.0.1",
     "@marketplace/server/http": "0.0.1",
     "@marketplace/server/open-market": "0.0.1",

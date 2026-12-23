@@ -1,7 +1,5 @@
 {
   "$schema": "../../../../node_modules/ng-packagr/ng-package.schema.json",
-  "dest": "../../../../dist/libs/company-site/careers/widget-jobs-like-this",
-  "deleteDestPath": false,
   "lib": {
     "entryFile": "src/index.ts"
   }

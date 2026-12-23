@@ -1,0 +1,21 @@
+{
+  "name": "@marketplace/blocks/ads",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/actions": "0.0.1",
+    "@marketplace/core/configuration": "0.0.1",
+    "@marketplace/core/forms": "0.0.1",
+    "@marketplace/core/localization": "0.0.1",
+    "@marketplace/core/media": "0.0.1",
+    "@marketplace/core/navigation": "0.0.1",
+    "@marketplace/core/storage": "0.0.1",
+    "@marketplace/core/widgets": "0.0.1",
+    "@marketplace/design-system": "0.0.1",
+    "@marketplace/entities/campaign": "0.0.1",
+    "@marketplace/entities/listing": "0.0.1",
+    "@marketplace/interactions": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

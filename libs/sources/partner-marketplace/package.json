@@ -1,0 +1,19 @@
+{
+  "name": "@marketplace/sources/partner-marketplace",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/api": "0.0.1",
+    "@marketplace/core/catalog": "0.0.1",
+    "@marketplace/core/configuration": "0.0.1",
+    "@marketplace/core/media": "0.0.1",
+    "@marketplace/entities/category": "0.0.1",
+    "@marketplace/entities/conversation": "0.0.1",
+    "@marketplace/entities/listing": "0.0.1",
+    "@marketplace/entities/offer": "0.0.1",
+    "@marketplace/entities/seller": "0.0.1",
+    "@marketplace/sources/made-up": "0.0.1",
+    "@marketplace/toolkit": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

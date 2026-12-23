@@ -57,4 +57,4 @@ Sources that can't do something list it in `cannot: ['create', 'change', 'remove
 
 ## Making a generated library yours
 
-Remove `origin:generated` from the tags in its `project.json`. From then on the generator leaves it alone.
+Remove the line with `origin:generated` from its `README.md`. From then on the generator leaves it alone.

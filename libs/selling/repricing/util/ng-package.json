@@ -1,7 +1,5 @@
 {
   "$schema": "../../../../node_modules/ng-packagr/ng-package.schema.json",
-  "dest": "../../../../dist/libs/selling/repricing/util",
-  "deleteDestPath": false,
   "lib": {
     "entryFile": "src/index.ts"
   }

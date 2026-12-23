@@ -1,9 +1,0 @@
-{
-  "name": "@marketplace/services/inspections/util",
-  "version": "0.0.1",
-  "peerDependencies": {
-    "@marketplace/toolkit/dates": "0.0.1"
-  },
-  "sideEffects": false,
-  "private": true
-}

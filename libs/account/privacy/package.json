@@ -1,0 +1,26 @@
+{
+  "name": "@marketplace/account/privacy",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@marketplace/account/access": "0.0.1",
+    "@marketplace/core/api": "0.0.1",
+    "@marketplace/core/authentication": "0.0.1",
+    "@marketplace/core/configuration": "0.0.1",
+    "@marketplace/core/consent": "0.0.1",
+    "@marketplace/core/documents": "0.0.1",
+    "@marketplace/core/errors": "0.0.1",
+    "@marketplace/core/forms": "0.0.1",
+    "@marketplace/core/layout": "0.0.1",
+    "@marketplace/core/localization": "0.0.1",
+    "@marketplace/core/navigation": "0.0.1",
+    "@marketplace/core/reporting": "0.0.1",
+    "@marketplace/core/seo": "0.0.1",
+    "@marketplace/core/session": "0.0.1",
+    "@marketplace/core/widgets": "0.0.1",
+    "@marketplace/design-system": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

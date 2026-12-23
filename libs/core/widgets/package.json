@@ -1,0 +1,16 @@
+{
+  "name": "@marketplace/core/widgets",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/actions": "0.0.1",
+    "@marketplace/core/configuration": "0.0.1",
+    "@marketplace/core/errors": "0.0.1",
+    "@marketplace/core/forms": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/core/tracking": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

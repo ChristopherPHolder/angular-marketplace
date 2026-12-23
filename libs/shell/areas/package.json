@@ -4,11 +4,11 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "@marketplace/core/areas/util": "0.0.1",
-    "@marketplace/core/configuration/util": "0.0.1",
-    "@marketplace/core/modules/util": "0.0.1",
-    "@marketplace/core/permissions/util": "0.0.1",
-    "@marketplace/core/session/util": "0.0.1",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/configuration": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/core/permissions": "0.0.1",
+    "@marketplace/core/session": "0.0.1",
     "@marketplace/shell/no-access": "0.0.1",
     "@marketplace/shell/not-found": "0.0.1"
   },

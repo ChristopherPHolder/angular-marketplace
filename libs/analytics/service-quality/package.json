@@ -1,0 +1,12 @@
+{
+  "name": "@marketplace/analytics/service-quality",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/layout": "0.0.1",
+    "@marketplace/core/permissions": "0.0.1",
+    "@marketplace/core/reporting": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

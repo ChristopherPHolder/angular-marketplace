@@ -7,6 +7,30 @@ const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 export const nameOf = (path) => path.replaceAll('/', '-');
 export const importPathOf = (path) => `@marketplace/${path}`;
 
+/** Layers that are one library each. Everything else is one per domain. */
+const WHOLE = ['design-system', 'fields', 'interactions', 'layouts', 'toolkit'];
+
+/**
+ * The library that a path of the plan is a part of. Parts are entry points:
+ * they are imported by their own path, and built and tested together.
+ */
+export const packageOf = (path) => {
+  const [layer, domain] = path.split('/');
+  return WHOLE.includes(layer) ? layer : `${layer}/${domain}`;
+};
+
+const GENERATED =
+  '<!-- origin:generated. Without this line the generator leaves the code alone. -->';
+
+/** All a part has around its code. */
+export const partFiles = (path, { generated, purpose }) => ({
+  'README.md': `# ${nameOf(path)}\n\n${purpose}\n${generated ? `\n${GENERATED}\n` : ''}`,
+  'ng-package.json': json({
+    $schema: `${'../'.repeat(path.split('/').length + 1)}node_modules/ng-packagr/ng-package.schema.json`,
+    lib: { entryFile: 'src/index.ts' },
+  }),
+});
+
 const PREFIXES = {
   // These were in the app, and are still what it looks like.
   shell: 'mkt',
@@ -25,32 +49,33 @@ export const prefixOf = (path) => {
 };
 
 /** What the lint rules in `eslint.config.mjs` look at. */
-export function tagsOf({ path, layer, type }, generated) {
+export function tagsOf({ path, layer, type }) {
   const [folder, mechanism] = path.split('/');
   const tags = [`layer:${layer}`, `type:${type}`];
   // The server's own parts are in the folder `server`.
   if (layer === 'area' || layer === 'server') tags.push(`scope:${folder}`);
   if (folder === 'core') tags.push(`mechanism:${mechanism}`);
-  if (generated) tags.push('origin:generated');
   return tags;
 }
 
 /**
  * @param library one of `planLibraries()`
+ * @param hasParts whether its code is in folders with an entry point each
  * @param tested whether it has specs; a test run without any fails
  * @param dependencies npm packages and `@marketplace/...` paths its code imports
  */
 export function configFiles(
   library,
-  { dependencies, generated, purpose, tested },
+  { dependencies, generated, hasParts, purpose, tested },
 ) {
   const { path, layer } = library;
   const runsOn = layer === 'server' ? ['node'] : [];
   const root = `libs/${path}`;
+  const code = hasParts ? '**' : 'src/**';
   const up = '../'.repeat(root.split('/').length);
 
   return {
-    'README.md': `# ${nameOf(path)}\n\n${purpose}\n`,
+    ...partFiles(path, { generated, purpose }),
 
     'eslint.config.mjs': `import { libraryConfig } from '${up}eslint.config.mjs';
 
@@ -77,10 +102,10 @@ export default await libraryConfig('${prefixOf(path)}');
     'project.json': json({
       name: nameOf(path),
       $schema: `${up}node_modules/nx/schemas/project-schema.json`,
-      sourceRoot: `${root}/src`,
+      sourceRoot: hasParts ? root : `${root}/src`,
       prefix: prefixOf(path),
       projectType: 'library',
-      tags: tagsOf(library, generated),
+      tags: tagsOf(library),
       targets: {
         build: {
           executor: '@nx/angular:ng-packagr-lite',
@@ -125,8 +150,8 @@ export default await libraryConfig('${prefixOf(path)}');
         inlineSources: true,
         types: runsOn,
       },
-      include: ['src/**/*.ts'],
-      exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts'],
+      include: [`${code}/*.ts`],
+      exclude: [`${code}/*.spec.ts`, `${code}/*.test.ts`],
     }),
 
     'tsconfig.lib.prod.json': json({
@@ -141,7 +166,7 @@ export default await libraryConfig('${prefixOf(path)}');
         outDir: `${up}dist/out-tsc`,
         types: ['vitest/globals', ...runsOn],
       },
-      include: ['src/**/*.ts', 'src/**/*.d.ts'],
+      include: [`${code}/*.ts`, `${code}/*.d.ts`],
     }),
   };
 }
