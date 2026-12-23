@@ -540,6 +540,14 @@ export const blocks: Blocks = {
       uses: ['company-site/home'],
       isAlwaysOn: false,
     },
+    {
+      name: 'venues/halls',
+      label: 'Halls',
+      area: 'venues',
+      about: 'Where people sit and stand.',
+      uses: [],
+      isAlwaysOn: false,
+    },
   ],
   pages: [
     {
@@ -1453,6 +1461,32 @@ export const blocks: Blocks = {
       module: 'company-site/about',
       path: 'company-site/about/leadership',
       kind: 'landing',
+      isForStaff: false,
+    },
+    {
+      name: 'venues/halls/halls',
+      label: 'Halls',
+      module: 'venues/halls',
+      path: 'venues/halls',
+      kind: 'results',
+      isForStaff: false,
+    },
+    {
+      name: 'venues/halls/hall',
+      label: 'Hall',
+      module: 'venues/halls',
+      path: 'venues/halls/hall',
+      about: 'venues',
+      kind: 'details',
+      isForStaff: false,
+    },
+    {
+      name: 'venues/halls/seating-plan-editor',
+      label: 'Seating plan editor',
+      module: 'venues/halls',
+      path: 'venues/halls/seating-plan-editor',
+      about: 'venues',
+      kind: 'checkout',
       isForStaff: false,
     },
     {

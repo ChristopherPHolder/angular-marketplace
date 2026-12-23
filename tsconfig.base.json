@@ -3653,6 +3653,28 @@
       "@marketplace/toolkit/urls": ["./libs/toolkit/urls/src/index.ts"],
       "@marketplace/toolkit/validation": [
         "./libs/toolkit/validation/src/index.ts"
+      ],
+      "@marketplace/venues/halls/data-access": [
+        "./libs/venues/halls/data-access/src/index.ts"
+      ],
+      "@marketplace/venues/halls/feature-hall": [
+        "./libs/venues/halls/feature-hall/src/index.ts"
+      ],
+      "@marketplace/venues/halls/feature-halls": [
+        "./libs/venues/halls/feature-halls/src/index.ts"
+      ],
+      "@marketplace/venues/halls/feature-seating-plan-editor": [
+        "./libs/venues/halls/feature-seating-plan-editor/src/index.ts"
+      ],
+      "@marketplace/venues/halls/feature-shell": [
+        "./libs/venues/halls/feature-shell/src/index.ts"
+      ],
+      "@marketplace/venues/halls/testing": [
+        "./libs/venues/halls/testing/src/index.ts"
+      ],
+      "@marketplace/venues/halls/ui": ["./libs/venues/halls/ui/src/index.ts"],
+      "@marketplace/venues/halls/util": [
+        "./libs/venues/halls/util/src/index.ts"
       ]
     },
     "isolatedModules": true,
