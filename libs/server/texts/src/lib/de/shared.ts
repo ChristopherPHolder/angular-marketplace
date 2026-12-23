@@ -1400,4 +1400,6 @@ export const shared: Words = {
   Then: 'Danach',
   "This doesn't exist": 'Das gibt es nicht',
   'Something went wrong on our side': 'Bei uns ist etwas schiefgegangen',
+  Closer: 'Näher heran',
+  'Farther away': 'Weiter weg',
 };

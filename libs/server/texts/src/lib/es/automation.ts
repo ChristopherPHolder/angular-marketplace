@@ -71,8 +71,6 @@ export const automation: Words = {
   'Reorder at': 'Volver a pedir a partir de',
   'Fill up to': 'Reponer hasta',
   'If it fails': 'Si falla',
-  Closer: 'Más cerca',
-  'Farther away': 'Más lejos',
   'Tab goes from step to step. The arrow keys move what has the focus.':
     'Con el tabulador vas de paso en paso. Las flechas mueven el paso elegido.',
   'Add a step after “{step}”, {way}':
