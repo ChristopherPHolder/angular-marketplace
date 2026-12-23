@@ -1,6 +1,8 @@
 :host {
   container-type: inline-size;
   display: grid;
+  /* Its own width doesn't count what is in it, so it takes what there is. */
+  inline-size: 100%;
   gap: calc(var(--space) * 3);
 }
 
