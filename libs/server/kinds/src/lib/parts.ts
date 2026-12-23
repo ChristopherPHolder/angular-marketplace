@@ -54,9 +54,9 @@ export const below = (...widgets: readonly WidgetPlacement[]): Section => ({
   widgets,
 });
 
-/** Small widgets next to each other, as long as there is room. */
+/** Small widgets of different heights, in as many columns as there is room for. */
 export const beside = (...widgets: readonly WidgetPlacement[]): Section => ({
-  arrange: 'even-grid',
-  options: { minWidth: 280 },
+  arrange: 'masonry',
+  options: { gap: 'large', onPhone: 'stack' },
   widgets,
 });

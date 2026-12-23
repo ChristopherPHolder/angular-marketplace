@@ -12,10 +12,10 @@ export const TICKET: Examples = {
     undefined,
   ],
   age: [
-    { from: 6, to: 99 },
-    { from: 4, to: 99 },
-    { from: 18, to: 99 },
-    { from: 16, to: 99 },
+    { from: 6 },
+    { from: 4 },
+    { from: 18 },
+    { from: 16 },
   ],
   'line-up': [
     [

@@ -60,7 +60,12 @@ export const ticket: ListingType = {
       [
         { name: 'block', label: 'Block', required: true },
         { name: 'place', label: 'What you get' },
-        { name: 'price', label: 'Printed price', type: 'number', unit: '€' },
+        {
+          name: 'price',
+          label: 'Printed price',
+          type: 'number',
+          unit: 'money',
+        },
         { name: 'left', label: 'Seats left', type: 'number' },
       ],
       { group: 'The seat' },

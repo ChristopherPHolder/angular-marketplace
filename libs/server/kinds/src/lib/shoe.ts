@@ -119,13 +119,20 @@ export const shoe: ListingType = {
         shown('scales/wear-meter', {
           title: 'What is left in it',
           parts: [
-            { field: 'tread', fresh: 5, worn: 1, perYear: 1.6 },
-            { field: 'foam-pressed', fresh: 0, worn: 45, perYear: 15 },
+            { name: 'Tread', field: 'tread', fresh: 5, worn: 1, perYear: 1.6 },
+            {
+              name: 'Foam',
+              field: 'foam-pressed',
+              fresh: 0,
+              worn: 45,
+              perYear: 15,
+            },
           ],
         }),
         shown('checklists/what-is-included', {
           expected: ['Original box', 'Spare laces', 'Receipt'],
           showsShare: true,
+          offersSearch: false,
         }),
       ),
       beside(
